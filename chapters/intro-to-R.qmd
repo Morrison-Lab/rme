@@ -244,7 +244,8 @@ whose numbers an author then copies into a Word report,
 is not [literate programming](#def-literate-programming).
 The prose and the code live in separate files,
 and no software builds the report from the code,
-so the report goes stale when the script changes.
+so the report goes stale
+when the script changes.
 
 :::
 
