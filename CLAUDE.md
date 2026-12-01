@@ -203,6 +203,16 @@ Before committing any `.qmd`, `.R`, or config file change:
   When monitoring a PR, if a check has been `in_progress` for more than 5--10 minutes without completion, investigate immediately: check job logs for errors, look for blockers, and either fix issues or report what's stuck.
   Do not passively wait for slow or hung jobs to finish.
 
+### renv
+- A lockfile pin holds only as long as renv honors it.
+  renv 1.2.x described an archived locked package with the current CRAN entry's dependencies,
+  so current `runjags` (`rjags (>= 5-5)`) made `renv::restore()` swap the locked rjags 4-17 for 5-5,
+  which needs JAGS 5 and broke every CI restore against the runners' apt JAGS 4.3.2
+  ([#1516](https://github.com/Morrison-Lab/rme/pull/1516) moved to renv 1.3.1, which reads the archived DESCRIPTION).
+- When CI installs a version `renv.lock` doesn't name,
+  look for "The dependency tree was repaired" in the setup-renv log and check the renv version before adding a pin.
+- Keep rjags at 4.x until the runners install JAGS 5.
+
 ## Workflow Responsibility
 
 You are responsible for fixing failures caused by your changes only.
