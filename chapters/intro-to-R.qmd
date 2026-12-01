@@ -211,7 +211,7 @@ both a document for people and code for a computer [@knuth84].
 
 <!-- no-figure: the example is a short source file and one computed number, with nothing to plot -->
 
-This Quarto source file explains a calculation in prose
+Here is a Quarto source file that explains a calculation in prose
 and holds the R code that performs it:
 
 ````markdown
