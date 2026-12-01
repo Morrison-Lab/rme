@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -143,15 +143,15 @@ When subjects have different amounts of follow-up time $t$, a Poisson model for 
 
 ## 2.4 Hazard ratios are not ratios of survival probabilities
 
-A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), which are instantaneous event rates, not [survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). Under proportional hazards, $\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\operatorname{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ (see the [proportional hazards survival theorem](../chapters/proportional-hazards-models.llms.md#thm-ph-surv)), so the hazard ratio enters the survival function as an exponent, not as a multiplier.
+A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), which are instantaneous event rates, not [survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). Under proportional hazards, $\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ (see the [proportional hazards survival theorem](../chapters/proportional-hazards-models.llms.md#thm-ph-surv)), so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 
 > **WARNING:**
 >
-> $\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 2$ and $\operatorname{S}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 0.8$: “the exposed group has half the probability of surviving to $t$, $\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.4$.”
+> $\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 2$ and $\mathbb{S}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 0.8$: “the exposed group has half the probability of surviving to $t$, $\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.4$.”
 
 > **NOTE:**
 >
-> *Solution*. $\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.8^2 = 0.64$, so the ratio of survival probabilities is $0.64/0.8 = 0.8$, and the ratio of cumulative risks is $\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8$. Neither ratio equals the hazard ratio of 2.
+> *Solution*. $\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.8^2 = 0.64$, so the ratio of survival probabilities is $0.64/0.8 = 0.8$, and the ratio of cumulative risks is $\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8$. Neither ratio equals the hazard ratio of 2.
 
 ## 2.5 Censored observations are not event-free
 

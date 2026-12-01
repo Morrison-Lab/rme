@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -154,12 +154,12 @@ run_graphs <- TRUE
 > Survival ([Cox PH](../chapters/proportional-hazards-models.llms.md#def-ph-model)):
 >
 > $$\underbrace{\mu}_{\text{mean}}
-> \xleftarrow[\int_{t=0}^{\infty}{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})dt}]{}
-> \underbrace{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{survival}}
+> \xleftarrow[\int_{t=0}^{\infty}{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})dt}]{}
+> \underbrace{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{survival}}
 > \underset{
 >   \xleftarrow[{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}]{}
 > }{
->   \xrightarrow{-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}
+>   \xrightarrow{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}
 > }
 > \underbrace{{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{cumulative hazard}}
 > \underset{

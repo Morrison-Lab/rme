@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 # 1 Introduction
 
@@ -575,7 +575,7 @@ ggpenguins |> print()
 >
 > *Solution 2*. Generalized linear models have three components:
 >
-> 1.  The **outcome distribution** family: $\operatorname{p}(Y|\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))$
+> 1.  The **outcome distribution** family: $\mathbb{p}(Y|\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))$
 >
 > 2.  The **link function**: $g(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 >

@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -115,7 +115,7 @@ For more resources on causal inference, including additional courses and books, 
 
 Before turning to causal questions, it helps to separate them from descriptive ones.
 
-Suppose we want to know how heavy a cow will be if it eats grass all summer. This question is a descriptive question about the conditional distribution of weight given diet, $\operatorname{p}(Y = y \mid X = \text{grass})$, where $Y$ is weight and $X$ is diet. We have not asked how heavy a cow would be if we *intervened* to make it eat grass all summer.
+Suppose we want to know how heavy a cow will be if it eats grass all summer. This question is a descriptive question about the conditional distribution of weight given diet, $\mathbb{p}(Y = y \mid X = \text{grass})$, where $Y$ is weight and $X$ is diet. We have not asked how heavy a cow would be if we *intervened* to make it eat grass all summer.
 
 Suppose we find some cows eating grass and others eating hay. We can observe the weights of the grass-fed cows and the weights of the hay-fed cows, but we cannot observe what would have happened if we had made the grass-fed cows eat hay instead. Would they have weighed the same as the cows we found eating hay? Several things could make the answer no:
 

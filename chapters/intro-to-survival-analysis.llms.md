@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -209,21 +209,21 @@ For survival data, a more important quantity is the **survival function**:
 >
 > **Definition 4 (Survival function (survivor function))**  
 >
-> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **survival function** or **survivor function**, denoted $\operatorname{S}(t)$, is the probability that the event time is later than $t$. If the event in a clinical trial is death, then $\operatorname{S}(t)$ is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) fraction of the original population at time 0 who have survived up to time $t$ and are still alive at time $t$; that is:
+> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **survival function** or **survivor function**, denoted $\mathbb{S}(t)$, is the probability that the event time is later than $t$. If the event in a clinical trial is death, then $\mathbb{S}(t)$ is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) fraction of the original population at time 0 who have survived up to time $t$ and are still alive at time $t$; that is:
 >
-> $$\operatorname{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
+> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
 
 > **NOTE:**
 >
 > **Theorem 1 (Equivalent expressions for the survival function)** $$\begin{aligned}
-> \operatorname{S}(t) &\stackrel{\text{def}}{=}\Pr(T > t)\\
+> \mathbb{S}(t) &\stackrel{\text{def}}{=}\Pr(T > t)\\
 > &=\int_{u=t}^\infty p(u) du\\
 > &=1-F(t)\\
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Example 6 (exponential distribution)** Since $\operatorname{S}(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) distribution family of models is:
+> **Example 6 (exponential distribution)** Since $\mathbb{S}(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) distribution family of models is:
 >
 > $$P(T> t) =
 > \begin{cases}
@@ -292,13 +292,13 @@ ggplot() +
 >
 > **Theorem 2 (Survival function as expected survival status)** If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive at time $t$ and $A_t = 0$ denoting deceased at time $t$, then:
 >
-> $$\operatorname{S}(t) = \mathbb{P}(A_t=1) = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}$$
+> $$\mathbb{S}(t) = \mathbb{P}(A_t=1) = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}$$
 
 > **NOTE:**
 >
 > **Theorem 3 (Mean as the integral of the survival function)** If $T$ is a nonnegative [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), then:
 >
-> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \operatorname{S}(t)\,dt$$
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt$$
 
 ------------------------------------------------------------------------
 
@@ -365,31 +365,31 @@ ggplot() +
 > >
 > > Figure 2: The same triangular region in the $(t, u)$-plane, described in two equivalent ways: $0 \le t \le u < \infty$ (left, original order) and $0 \le t < \infty,\ t \le u < \infty$ (right, reversed order).
 >
-> [Figure 2](#fig-surv-and-mean-integration-bounds) shows the same integration region under the two equivalent orderings. Since $\operatorname{f}(u) \ge 0$, the third equality step swaps the order of integration by [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) (see the Fubini–Tonelli proof of the [survival-function mean theorem](https://morrison-lab.github.io/pds/expectation.html#thm-surv-mean) in the probability chapter for the formal argument):
+> [Figure 2](#fig-surv-and-mean-integration-bounds) shows the same integration region under the two equivalent orderings. Since $\mathbb{f}(u) \ge 0$, the third equality step swaps the order of integration by [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) (see the Fubini–Tonelli proof of the [survival-function mean theorem](https://morrison-lab.github.io/pds/expectation.html#thm-surv-mean) in the probability chapter for the formal argument):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
-> &= \int_{u=0}^{\infty} u\operatorname{f}(u)\,du\\
-> &= \int_{u=0}^{\infty}\mathopen{}\left(\int_{t=0}^{u} 1\,dt\right)\mathclose{}\operatorname{f}(u)\,du\\
-> &= \int_{u=0}^{\infty}\int_{t=0}^{u} \operatorname{f}(u)\,dt\,du\\
-> &= \int_{t=0}^{\infty}\int_{u=t}^{\infty} \operatorname{f}(u)\,du\,dt\\
+> &= \int_{u=0}^{\infty} u\mathbb{f}(u)\,du\\
+> &= \int_{u=0}^{\infty}\mathopen{}\left(\int_{t=0}^{u} 1\,dt\right)\mathclose{}\mathbb{f}(u)\,du\\
+> &= \int_{u=0}^{\infty}\int_{t=0}^{u} \mathbb{f}(u)\,dt\,du\\
+> &= \int_{t=0}^{\infty}\int_{u=t}^{\infty} \mathbb{f}(u)\,du\,dt\\
 > &= \int_{t=0}^{\infty}\mathbb{P}(T>t)\,dt\\
-> &= \int_{t=0}^{\infty}\operatorname{S}(t)\,dt.
+> &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt.
 > \end{aligned}$$
 
 ## 4.4 The Inverse Survival Function
 
 > **NOTE:**
 >
-> **Definition 5 (Inverse survival function (survival quantile function))** Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ with survival function $\operatorname{S}(t)$ ([Definition 4](#def-surv-fn)), the **inverse survival function** (ISF), also called the **survival quantile function** (SQF), $\operatorname{S}^{-1}(p)$ is the earliest time $t$ at which the survival probability has fallen to or below $p$:
+> **Definition 5 (Inverse survival function (survival quantile function))** Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ with survival function $\mathbb{S}(t)$ ([Definition 4](#def-surv-fn)), the **inverse survival function** (ISF), also called the **survival quantile function** (SQF), $\mathbb{S}^{-1}(p)$ is the earliest time $t$ at which the survival probability has fallen to or below $p$:
 >
-> $$\operatorname{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \operatorname{S}(t) \le p\right\}\mathclose{}, \quad 0 < p < 1.$$
+> $$\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}, \quad 0 < p < 1.$$
 
 > **NOTE:**
 >
-> **Example 7 (Exponential distribution)** For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$, the survival function is $\operatorname{S}(t) = \text{e}^{-{\lambda}t}$.
+> **Example 7 (Exponential distribution)** For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$, the survival function is $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$.
 >
-> Setting $\operatorname{S}(t) = p$ and solving for $t$:
+> Setting $\mathbb{S}(t) = p$ and solving for $t$:
 >
 > $$\begin{aligned}
 > \text{e}^{-{\lambda}t} &= p\\
@@ -399,7 +399,7 @@ ggplot() +
 >
 > so the inverse survival function of the exponential distribution is:
 >
-> $$\operatorname{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}.$$
+> $$\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}.$$
 >
 > > **NOTE:**
 > >
@@ -432,19 +432,19 @@ ggplot() +
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 3: Exponential inverse survival function \operatorname{S}^{-1}(p) = -\log(p)/{\lambda} for various rate parameters {\lambda}.")
+> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 3: Exponential inverse survival function \mathbb{S}^{-1}(p) = -\log(p)/{\lambda} for various rate parameters {\lambda}.")
 > >
-> > Figure 3: Exponential inverse survival function $\operatorname{S}^{-1}(p) = -\log(p)/{\lambda}$ for various rate parameters ${\lambda}$.
+> > Figure 3: Exponential inverse survival function $\mathbb{S}^{-1}(p) = -\log(p)/{\lambda}$ for various rate parameters ${\lambda}$.
 
 > **NOTE:**
 >
-> **Definition 6 (Median survival time)** Given a random time-to-event variable $T$ with survival function $\operatorname{S}(t)$ ([Definition 4](#def-surv-fn)) and inverse survival function $\operatorname{S}^{-1}(p)$ ([Definition 5](#def-inv-surv-fn)), the **median survival time** $t_{\text{med}}$ is the earliest time by which the survival probability has fallen to or below one half:
+> **Definition 6 (Median survival time)** Given a random time-to-event variable $T$ with survival function $\mathbb{S}(t)$ ([Definition 4](#def-surv-fn)) and inverse survival function $\mathbb{S}^{-1}(p)$ ([Definition 5](#def-inv-surv-fn)), the **median survival time** $t_{\text{med}}$ is the earliest time by which the survival probability has fallen to or below one half:
 >
-> $$t_{\text{med}} \stackrel{\text{def}}{=}\operatorname{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \operatorname{S}(t) \le 0.5\right\}\mathclose{}.$$
+> $$t_{\text{med}} \stackrel{\text{def}}{=}\mathbb{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}.$$
 >
 > [\[3, Ch. 2\]](#ref-klein2003survival)
 
-When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is the unique time at which $\operatorname{S}(t_{\text{med}}) = 0.5$: half of the population has experienced the event by $t_{\text{med}}$, and half has not.
+When $\mathbb{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is the unique time at which $\mathbb{S}(t_{\text{med}}) = 0.5$: half of the population has experienced the event by $t_{\text{med}}$, and half has not.
 
 > **NOTE:**
 >
@@ -454,7 +454,7 @@ When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}
 >
 > $$\begin{aligned}
 > t_{\text{med}}
-> &= \operatorname{S}^{-1}(0.5)
+> &= \mathbb{S}^{-1}(0.5)
 > && \text{(definition of median survival time)}
 > \\
 > &= \frac{-{\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{}}}{2}
@@ -470,7 +470,7 @@ When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}
 > && \text{(arithmetic)}
 > \end{aligned}$$
 >
-> [Figure 4 (a)](#fig-isf-surv-exp-median) and [Figure 4 (b)](#fig-isf-isf-exp-median) show the survival function $\operatorname{S}(t) = \text{e}^{-2t}$ and the inverse survival function $\operatorname{S}^{-1}(p) = -\log(p)/2$, each with the median survival point highlighted.
+> [Figure 4 (a)](#fig-isf-surv-exp-median) and [Figure 4 (b)](#fig-isf-isf-exp-median) show the survival function $\mathbb{S}(t) = \text{e}^{-2t}$ and the inverse survival function $\mathbb{S}^{-1}(p) = -\log(p)/2$, each with the median survival point highlighted.
 >
 > > **NOTE:**
 > >
@@ -505,9 +505,9 @@ When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-4-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 4 (a): Survival function \operatorname{S}(t).")
+> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-4-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 4 (a): Survival function \mathbb{S}(t).")
 > >
-> > \(a\) Survival function $\operatorname{S}(t)$.
+> > \(a\) Survival function $\mathbb{S}(t)$.
 > >
 > > Show R code
 > >
@@ -533,11 +533,11 @@ When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-5-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 4 (b): Inverse survival function \operatorname{S}^{-1}(p).")
+> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-5-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 4 (b): Inverse survival function \mathbb{S}^{-1}(p).")
 > >
-> > \(b\) Inverse survival function $\operatorname{S}^{-1}(p)$.
+> > \(b\) Inverse survival function $\mathbb{S}^{-1}(p)$.
 > >
-> > Figure 4: For ${\lambda}= 2$, the survival function $\operatorname{S}(t)$ ([Figure 4 (a)](#fig-isf-surv-exp-median)) and inverse survival function $\operatorname{S}^{-1}(p)$ ([Figure 4 (b)](#fig-isf-isf-exp-median)), with the median survival time $\operatorname{S}^{-1}(0.5) \approx 0.347$ years shown as a red point.
+> > Figure 4: For ${\lambda}= 2$, the survival function $\mathbb{S}(t)$ ([Figure 4 (a)](#fig-isf-surv-exp-median)) and inverse survival function $\mathbb{S}^{-1}(p)$ ([Figure 4 (b)](#fig-isf-isf-exp-median)), with the median survival time $\mathbb{S}^{-1}(0.5) \approx 0.347$ years shown as a red point.
 >
 > In R:
 >
@@ -550,12 +550,12 @@ When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}
 
 > **NOTE:**
 >
-> **Example 9 (A survival function with no finite median (counterexample))** Suppose 60% of patients are cured and never experience the event, while the other 40% have exponentially distributed event times with rate ${\lambda}= 1$ per year, so that $\operatorname{S}(t) = 0.6 + 0.4\,\text{e}^{-t}$. To find $t_{\text{med}}$ ([Definition 6](#def-median-survival)), we look for times $t$ with $\operatorname{S}(t) \le 0.5$:
+> **Example 9 (A survival function with no finite median (counterexample))** Suppose 60% of patients are cured and never experience the event, while the other 40% have exponentially distributed event times with rate ${\lambda}= 1$ per year, so that $\mathbb{S}(t) = 0.6 + 0.4\,\text{e}^{-t}$. To find $t_{\text{med}}$ ([Definition 6](#def-median-survival)), we look for times $t$ with $\mathbb{S}(t) \le 0.5$:
 >
 > $$\begin{aligned}
-> \operatorname{S}(t) \le 0.5
+> \mathbb{S}(t) \le 0.5
 > &\iff 0.6 + 0.4\,\text{e}^{-t} \le 0.5
-> && \text{(substitute $\operatorname{S}(t)$)}
+> && \text{(substitute $\mathbb{S}(t)$)}
 > \\
 > &\iff 0.4\,\text{e}^{-t} \le -0.1
 > && \text{(subtract 0.6 from both sides)}
@@ -564,36 +564,36 @@ When $\operatorname{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}
 > && \text{(divide both sides by $0.4 > 0$)}
 > \end{aligned}$$
 >
-> No $t$ satisfies $\text{e}^{-t} \le -0.25$, because $\text{e}^{-t} > 0$ for every $t$. The set $\mathopen{}\left\{t \ge 0 : \operatorname{S}(t) \le 0.5\right\}\mathclose{}$ is empty, so this population has no finite [median survival time](#def-median-survival) (by the convention $\inf \emptyset = \infty$, $t_{\text{med}} = \infty$).
+> No $t$ satisfies $\text{e}^{-t} \le -0.25$, because $\text{e}^{-t} > 0$ for every $t$. The set $\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}$ is empty, so this population has no finite [median survival time](#def-median-survival) (by the convention $\inf \emptyset = \infty$, $t_{\text{med}} = \infty$).
 
 > **NOTE:**
 >
 > **Theorem 4 (Inverse survival function is the quantile function)** The inverse survival function equals the $(1-p)$th [population quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of $T$:
 >
-> $$\operatorname{S}^{-1}(p) = Q(1 - p),$$
+> $$\mathbb{S}^{-1}(p) = Q(1 - p),$$
 >
-> where $Q(u) = \inf\mathopen{}\left\{t : \operatorname{F}(t) \ge u\right\}\mathclose{}$ is the quantile function of $T$.
+> where $Q(u) = \inf\mathopen{}\left\{t : \mathbb{F}(t) \ge u\right\}\mathclose{}$ is the quantile function of $T$.
 
 > **NOTE:**
 >
-> *Proof*. Since $\operatorname{S}(t) = 1 - \operatorname{F}(t)$,
+> *Proof*. Since $\mathbb{S}(t) = 1 - \mathbb{F}(t)$,
 >
 > $$\begin{aligned}
-> \operatorname{S}(t) \le p
-> &\iff 1 - \operatorname{F}(t) \le p\\
-> &\iff \operatorname{F}(t) \ge 1 - p.
+> \mathbb{S}(t) \le p
+> &\iff 1 - \mathbb{F}(t) \le p\\
+> &\iff \mathbb{F}(t) \ge 1 - p.
 > \end{aligned}$$
 >
 > Therefore,
 >
-> $$\operatorname{S}^{-1}(p)
-> = \inf\mathopen{}\left\{t \ge 0 : \operatorname{S}(t) \le p\right\}\mathclose{}
-> = \inf\mathopen{}\left\{t \ge 0 : \operatorname{F}(t) \ge 1-p\right\}\mathclose{}.$$
+> $$\mathbb{S}^{-1}(p)
+> = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}
+> = \inf\mathopen{}\left\{t \ge 0 : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}.$$
 >
-> Since $T \ge 0$ almost surely, $\operatorname{F}(t) = 0 < 1-p$ for all $t < 0$ (using $p < 1$), so no $t < 0$ satisfies $\operatorname{F}(t) \ge 1-p$; hence the constraint $t \ge 0$ is redundant and can be dropped:
+> Since $T \ge 0$ almost surely, $\mathbb{F}(t) = 0 < 1-p$ for all $t < 0$ (using $p < 1$), so no $t < 0$ satisfies $\mathbb{F}(t) \ge 1-p$; hence the constraint $t \ge 0$ is redundant and can be dropped:
 >
-> $$\inf\mathopen{}\left\{t \ge 0 : \operatorname{F}(t) \ge 1-p\right\}\mathclose{}
-> = \inf\mathopen{}\left\{t : \operatorname{F}(t) \ge 1-p\right\}\mathclose{}
+> $$\inf\mathopen{}\left\{t \ge 0 : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}
+> = \inf\mathopen{}\left\{t : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}
 > = Q(1-p).$$
 
 ## 4.5 The Hazard Function
@@ -606,7 +606,7 @@ Another important quantity is the **hazard function**:
 >
 > The **hazard function**, **hazard rate**, **hazard rate function**, for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$, typically denoted as $\text{h}(t)$ [^1] or $\lambda(t)$, [^2] is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, given $T \ge t$. Specifically, the hazard function is defined as:
 >
-> $${\lambda}(t) \stackrel{\text{def}}{=}\operatorname{p}(T=t|T\ge t)$$
+> $${\lambda}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)$$
 
 > **NOTE:**
 >
@@ -677,25 +677,25 @@ The hazard function has an important relationship to the [density](https://morri
 
 > **NOTE:**
 >
-> **Lemma 1 (Joint probability of a variable with itself)** $$\operatorname{p}(T=t, T\ge t) = \operatorname{p}(T=t)$$
+> **Lemma 1 (Joint probability of a variable with itself)** $$\mathbb{p}(T=t, T\ge t) = \mathbb{p}(T=t)$$
 >
 > > **NOTE:**
 > >
-> > *Proof*. By the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset), if $A\subseteq B$ then ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}} = {\Pr\mathopen{}\left(A\right)\mathclose{}}$. In this chapter, the comma notation $\operatorname{p}(A, B)$ means the joint probability ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}$, and $\operatorname{p}(A)$ means ${\Pr\mathopen{}\left(A\right)\mathclose{}}$. Since $\{T=t\} \subseteq \{T\geq t\}$:
+> > *Proof*. By the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset), if $A\subseteq B$ then ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}} = {\Pr\mathopen{}\left(A\right)\mathclose{}}$. In this chapter, the comma notation $\mathbb{p}(A, B)$ means the joint probability ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}$, and $\mathbb{p}(A)$ means ${\Pr\mathopen{}\left(A\right)\mathclose{}}$. Since $\{T=t\} \subseteq \{T\geq t\}$:
 > >
 > > $$\begin{aligned}
-> > \operatorname{p}(T=t, T\ge t)
+> > \mathbb{p}(T=t, T\ge t)
 > > &\stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\{T=t\} \cap \{T\ge t\}\right)\mathclose{}}
 > > && \text{(comma notation for joint probability)}
 > > \\ &= {\Pr\mathopen{}\left(\{T=t\}\right)\mathclose{}}
 > > && \text{(subset property, since } \{T=t\} \subseteq \{T\ge t\} \text{)}
-> > \\ &\stackrel{\text{def}}{=}\operatorname{p}(T=t)
+> > \\ &\stackrel{\text{def}}{=}\mathbb{p}(T=t)
 > > && \text{(notation for } \Pr \text{)}
 > > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Theorem 6 (Hazard equals density over survival)** $${\lambda}(t)=\frac{f(t)}{\operatorname{S}(t)}$$
+> **Theorem 6 (Hazard equals density over survival)** $${\lambda}(t)=\frac{f(t)}{\mathbb{S}(t)}$$
 
 ------------------------------------------------------------------------
 
@@ -705,7 +705,7 @@ The hazard function has an important relationship to the [density](https://morri
 > {\lambda}(t) &=p(T=t|T\ge t)\\
 > &=\frac{p(T=t, T\ge t)}{p(T \ge t)}\\
 > &=\frac{p(T=t)}{p(T \ge t)}\\
-> &=\frac{f(t)}{\operatorname{S}(t)}
+> &=\frac{f(t)}{\mathbb{S}(t)}
 > \end{aligned}$$
 
 > **NOTE:**
@@ -714,7 +714,7 @@ The hazard function has an important relationship to the [density](https://morri
 >
 > $$\begin{aligned}
 > P(T=t|T \ge t)
-> &= \frac{f(t)}{\operatorname{S}(t)}\\
+> &= \frac{f(t)}{\mathbb{S}(t)}\\
 > &= \frac{\text{1}_{t \ge 0}\cdot {\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}\\
 > &=\text{1}_{t \ge 0}\cdot {\lambda}
 > \end{aligned}$$ [Figure 5](#fig-exp-hazard) shows some examples of exponential hazard functions.
@@ -733,7 +733,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 
 > **NOTE:**
 >
-> **Theorem 7 (transform survival to hazard)** $${\lambda}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\operatorname{S}(t)}\right\}\mathclose{}$$
+> **Theorem 7 (transform survival to hazard)** $${\lambda}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}$$
 
 ------------------------------------------------------------------------
 
@@ -741,11 +741,11 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 >
 > *Proof*. $$\begin{aligned}
 > {\lambda}(t)
-> &= \frac{f(t)}{\operatorname{S}(t)}\\
-> &= \frac{-S'(t)}{\operatorname{S}(t)}\\
-> &= -\frac{S'(t)}{\operatorname{S}(t)}\\
-> &=-\frac{\partial}{\partial t}\log{\operatorname{S}(t)}\\
-> &=\frac{\partial}{\partial t}\mathopen{}\left\{-\log{\operatorname{S}(t)}\right\}\mathclose{}
+> &= \frac{f(t)}{\mathbb{S}(t)}\\
+> &= \frac{-S'(t)}{\mathbb{S}(t)}\\
+> &= -\frac{S'(t)}{\mathbb{S}(t)}\\
+> &=-\frac{\partial}{\partial t}\log{\mathbb{S}(t)}\\
+> &=\frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}
 > \end{aligned}$$
 
 > **NOTE:**
@@ -756,19 +756,19 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 >
 > **Definition 10 (Conditional survival probability at an event time)** At event time $t_i$, the **conditional survival probability** is
 >
-> $$\kappa_i \stackrel{\text{def}}{=}\operatorname{p}(T > t_i \mid T \ge t_i).$$
+> $$\kappa_i \stackrel{\text{def}}{=}\mathbb{p}(T > t_i \mid T \ge t_i).$$
 
 > **NOTE:**
 >
-> **Theorem 8 (Conditional survival is the complement of the discrete hazard increment)** Let ${\lambda}_i \stackrel{\text{def}}{=}\operatorname{p}(T=t_i \mid T \ge t_i)$ be the [discrete hazard increment](#def-discrete-haz-risk) at event time $t_i$. Then $\kappa_i = 1 - {\lambda}_i$.
+> **Theorem 8 (Conditional survival is the complement of the discrete hazard increment)** Let ${\lambda}_i \stackrel{\text{def}}{=}\mathbb{p}(T=t_i \mid T \ge t_i)$ be the [discrete hazard increment](#def-discrete-haz-risk) at event time $t_i$. Then $\kappa_i = 1 - {\lambda}_i$.
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
 > \kappa_i
-> &= \operatorname{p}(T > t_i \mid T \ge t_i) \\
-> &= 1 - \operatorname{p}(T \le t_i \mid T \ge t_i) \\
-> &= 1 - \operatorname{p}(T = t_i \mid T \ge t_i) \\
+> &= \mathbb{p}(T > t_i \mid T \ge t_i) \\
+> &= 1 - \mathbb{p}(T \le t_i \mid T \ge t_i) \\
+> &= 1 - \mathbb{p}(T = t_i \mid T \ge t_i) \\
 > &= 1 - {\lambda}_i.
 > \end{aligned}$$
 
@@ -872,11 +872,11 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 
 ## 4.6 The Cumulative Hazard Function
 
-Since ${\lambda}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\operatorname{S}(t)}\right\}\mathclose{}$ (see [Theorem 7](#thm-h-logS)), we also have:
+Since ${\lambda}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}$ (see [Theorem 7](#thm-h-logS)), we also have:
 
 > **NOTE:**
 >
-> **Corollary 1 (Survival function from the cumulative hazard)** $$\operatorname{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\lambda}(u)du\right\}\mathclose{}} \tag{4}$$
+> **Corollary 1 (Survival function from the cumulative hazard)** $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\lambda}(u)du\right\}\mathclose{}} \tag{4}$$
 
 ------------------------------------------------------------------------
 
@@ -910,9 +910,9 @@ As shown in [Section 10](#sec-nelson-aalen), ${\Lambda}(t)$ is tractable to est
 
 #### Diagram:
 
-$$\operatorname{f}(t)
-\xleftarrow[\operatorname{S}(t){\lambda}(t)]{-S'(t)}
-\operatorname{S}(t)
+$$\mathbb{f}(t)
+\xleftarrow[\mathbb{S}(t){\lambda}(t)]{-S'(t)}
+\mathbb{S}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}}
 {\Lambda}(t)
 \xleftarrow[]{\int_{u=0}^t {\lambda}(u)du}
@@ -920,10 +920,10 @@ $$\operatorname{f}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 \eta(t)$$
 
-$$\operatorname{f}(t)
-\xrightarrow[\int_{u=t}^\infty \operatorname{f}(u)du]{\operatorname{f}(t)/{\lambda}(t)}
-\operatorname{S}(t)
-\xrightarrow[-\log{\operatorname{S}(t)}]{}
+$$\mathbb{f}(t)
+\xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)du]{\mathbb{f}(t)/{\lambda}(t)}
+\mathbb{S}(t)
+\xrightarrow[-\log{\mathbb{S}(t)}]{}
 {\Lambda}(t)
 \xrightarrow[{\Lambda}'(t)]{}
 {\lambda}(t)
@@ -933,46 +933,46 @@ $$\operatorname{f}(t)
 #### Identities:
 
 $$\begin{aligned}
-\operatorname{S}(t) &= 1 - \operatorname{F}(t)\\
+\mathbb{S}(t) &= 1 - \mathbb{F}(t)\\
 &= {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\\
-\operatorname{S}'(t) &= -f(t)\\
-{\Lambda}(t) &= -{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}\\
+\mathbb{S}'(t) &= -f(t)\\
+{\Lambda}(t) &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
 {\Lambda}'(t) &= {\lambda}(t)\\
-{\lambda}(t) &= \frac{\operatorname{f}(t)}{\operatorname{S}(t)}\\
-&= -\frac{\partial}{\partial t}\log{\operatorname{S}(t)} \\
-f(t) &= {\lambda}(t)\cdot \operatorname{S}(t)\\
+{\lambda}(t) &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}\\
+&= -\frac{\partial}{\partial t}\log{\mathbb{S}(t)} \\
+f(t) &= {\lambda}(t)\cdot \mathbb{S}(t)\\
 \end{aligned}$$
 
 Some proofs (others left as exercises):
 
 $$\begin{aligned}
-\operatorname{S}'(t) &= \frac{\partial}{\partial t}(1-\operatorname{F}(t))\\
-&= -\operatorname{F}'(t)\\
-&= -\operatorname{f}(t)\\
+\mathbb{S}'(t) &= \frac{\partial}{\partial t}(1-\mathbb{F}(t))\\
+&= -\mathbb{F}'(t)\\
+&= -\mathbb{f}(t)\\
 \end{aligned}$$
 
 $$\begin{aligned}
-\frac{\partial}{\partial t}{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}
-&= \frac{\operatorname{S}'(t)}{\operatorname{S}(t)}\\
-&= -\frac{\operatorname{f}(t)}{\operatorname{S}(t)}\\
+\frac{\partial}{\partial t}{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
+&= \frac{\mathbb{S}'(t)}{\mathbb{S}(t)}\\
+&= -\frac{\mathbb{f}(t)}{\mathbb{S}(t)}\\
 &= -{\lambda}(t)\\
 \end{aligned}$$
 
 $$\begin{aligned}
 {\Lambda}(t)
 &\stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du\\
-&= \int_0^t -\frac{\partial}{\partial u}{\operatorname{log}\mathopen{}\left\{\operatorname{S}(u)\right\}\mathclose{}} du\\
-&= \mathopen{}\left[-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=0}^{u=t}\\
-&= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{\operatorname{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=t}^{u=0}\\
-&= {\operatorname{log}\mathopen{}\left\{\operatorname{S}(0)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}\\
-&= 0 - {\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}\\
-&=-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}
+&= \int_0^t -\frac{\partial}{\partial u}{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} du\\
+&= \mathopen{}\left[-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=0}^{u=t}\\
+&= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=t}^{u=0}\\
+&= {\operatorname{log}\mathopen{}\left\{\mathbb{S}(0)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+&= 0 - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+&=-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 \end{aligned}$$
 
 Corollary:
 
-$$\operatorname{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$$
+$$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$$
 
 ## 4.8 Hazard versus risk
 
@@ -1080,13 +1080,13 @@ If an event time $T$ is observed exactly as $T=t$, then the [likelihood](https:/
 
 $$\begin{aligned}
 \mathcal{L}(t)
-&= \operatorname{f}(T=t)\\
-&\stackrel{\text{def}}{=}\operatorname{f}_T(t)\\
-&= {\lambda}_T(t)\operatorname{S}_T(t)\\
+&= \mathbb{f}(T=t)\\
+&\stackrel{\text{def}}{=}\mathbb{f}_T(t)\\
+&= {\lambda}_T(t)\mathbb{S}_T(t)\\
 \ell(t)
 &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(t)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t) \operatorname{S}_T(t)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\operatorname{S}_T(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t) \mathbb{S}_T(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}\\
 &= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t)\right\}\mathclose{}} - {\Lambda}_T(t)\\
 \end{aligned}$$
 
@@ -1097,10 +1097,10 @@ If instead the event time $T$ is [censored](#def-right-censor) and only known to
 $$\begin{aligned}
 \mathcal{L}(y)
 &=p_T(T>y)\\
-&\stackrel{\text{def}}{=}\operatorname{S}_T(y)\\
+&\stackrel{\text{def}}{=}\mathbb{S}_T(y)\\
 \ell(y)
 &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(y)\right\}\mathclose{}}\\
-&={\operatorname{log}\mathopen{}\left\{\operatorname{S}(y)\right\}\mathclose{}}\\
+&={\operatorname{log}\mathopen{}\left\{\mathbb{S}(y)\right\}\mathclose{}}\\
 &=-{\Lambda}(y)\\
 \end{aligned}$$
 
@@ -1114,15 +1114,15 @@ Then the complete likelihood of the observed data $(Y,D)$ is:
 
 $$\begin{aligned}
 \mathcal{L}(y,d)
-&= \operatorname{p}(Y=y, D=d)\\
-&= \mathopen{}\left[\operatorname{p}(T=y,C> y)\right]\mathclose{}^d \cdot \mathopen{}\left[\operatorname{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
+&= \mathbb{p}(Y=y, D=d)\\
+&= \mathopen{}\left[\mathbb{p}(T=y,C> y)\right]\mathclose{}^d \cdot \mathopen{}\left[\mathbb{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
 \end{aligned}$$
 
 > **NOTE:**
 >
 > **Definition 14 (Non-informative censoring)** Let $T$ be the event time and $C$ the censoring time for a participant, let $\theta_T$ denote the parameters of the distribution of $T$, and let $\theta_C$ denote the parameters of the distribution of $C$. Censoring is **non-informative** if both of these conditions hold:
 >
-> 1.  $T$ and $C$ are independent, $T \perp\!\!\!\perp C$, so that $\operatorname{p}(T > t, C > c) = \operatorname{S}_T(t)\,\operatorname{S}_C(c)$ for all $t, c \ge 0$;
+> 1.  $T$ and $C$ are independent, $T \perp\!\!\!\perp C$, so that $\mathbb{p}(T > t, C > c) = \mathbb{S}_T(t)\,\mathbb{S}_C(c)$ for all $t, c \ge 0$;
 > 2.  $\theta_T$ and $\theta_C$ share no parameters, so that the distribution of $C$ carries no information about $\theta_T$.
 >
 > [\[3, Ch. 3\]](#ref-klein2003survival)
@@ -1137,17 +1137,17 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 >
 > $$\begin{aligned}
 > \mathcal{L}(3, 0)
-> &= \mathopen{}\left[\operatorname{p}(T=3,C> 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\operatorname{p}(T>3,C=3)\right]\mathclose{}^{1}
+> &= \mathopen{}\left[\mathbb{p}(T=3,C> 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\mathbb{p}(T>3,C=3)\right]\mathclose{}^{1}
 > && \text{(likelihood of $(Y, D)$ with $d = 0$)}
 > \\
-> &= \operatorname{p}(T>3,C=3)
+> &= \mathbb{p}(T>3,C=3)
 > && \text{($x^0 = 1$ and $x^1 = x$)}
 > \\
-> &= \operatorname{p}(T>3)\,\operatorname{p}(C=3)
+> &= \mathbb{p}(T>3)\,\mathbb{p}(C=3)
 > && \text{(independence of $T$ and $C$)}
 > \\
-> &= \operatorname{S}_T(3)\,\operatorname{f}_C(3)
-> && \text{(definitions of $\operatorname{S}_T$ and $\operatorname{f}_C$)}
+> &= \mathbb{S}_T(3)\,\mathbb{f}_C(3)
+> && \text{(definitions of $\mathbb{S}_T$ and $\mathbb{f}_C$)}
 > \\
 > &= \text{e}^{-0.2 \cdot 3} \cdot \frac{1}{4 - 2}
 > && \text{(exponential survival function, uniform density)}
@@ -1162,20 +1162,20 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > && \text{(arithmetic)}
 > \end{aligned}$$
 >
-> The factor $\operatorname{f}_C(3) = 0.5$ does not involve ${\lambda}$, so it does not affect which value of ${\lambda}$ maximizes the likelihood.
+> The factor $\mathbb{f}_C(3) = 0.5$ does not involve ${\lambda}$, so it does not affect which value of ${\lambda}$ maximizes the likelihood.
 
 > **NOTE:**
 >
-> **Example 18 (Informative censoring (counterexample))** Suppose half of a cohort is frail, with event time $T = 1$ year, and half is robust, with $T = 5$ years. Frail patients become too sick to attend follow-up visits and drop out at $C = 0.5$ years, while robust patients stay in the study until it ends at $C = 10$ years. Then $\operatorname{p}(C = 0.5 \mid T = 1) = 1$ but $\operatorname{p}(C = 0.5 \mid T = 5) = 0$, so $T$ and $C$ are dependent and censoring is informative.
+> **Example 18 (Informative censoring (counterexample))** Suppose half of a cohort is frail, with event time $T = 1$ year, and half is robust, with $T = 5$ years. Frail patients become too sick to attend follow-up visits and drop out at $C = 0.5$ years, while robust patients stay in the study until it ends at $C = 10$ years. Then $\mathbb{p}(C = 0.5 \mid T = 1) = 1$ but $\mathbb{p}(C = 0.5 \mid T = 5) = 0$, so $T$ and $C$ are dependent and censoring is informative.
 >
-> The true probability of surviving past 2 years is $\operatorname{S}_T(2) = \operatorname{p}(T > 2) = 0.5$. Everyone still under observation just after $0.5$ years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute
+> The true probability of surviving past 2 years is $\mathbb{S}_T(2) = \mathbb{p}(T > 2) = 0.5$. Everyone still under observation just after $0.5$ years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute
 >
 > $$\begin{aligned}
-> \operatorname{p}(T > 2)
-> &= \operatorname{p}(T > 0.5) \cdot \operatorname{p}(T > 2 \mid T > 0.5)
+> \mathbb{p}(T > 2)
+> &= \mathbb{p}(T > 0.5) \cdot \mathbb{p}(T > 2 \mid T > 0.5)
 > && \text{(chain rule; $\mathopen{}\left\{T > 2\right\}\mathclose{} \subseteq \mathopen{}\left\{T > 0.5\right\}\mathclose{}$)}
 > \\
-> &\approx 1 \cdot \operatorname{p}(T > 2 \mid T > 0.5,\ C > 0.5)
+> &\approx 1 \cdot \mathbb{p}(T > 2 \mid T > 0.5,\ C > 0.5)
 > && \text{(no events before 0.5; treat dropouts as representative)}
 > \\
 > &= 1 \cdot 1
@@ -1189,20 +1189,20 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 
 Typically, survival analyses assume that censoring is non-informative ([Definition 14](#def-noninformative-censoring)); in particular, $C$ and $T$ are mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
-Then the joint likelihood $\operatorname{p}(Y,D)$ factors into the product $\operatorname{p}(Y), \operatorname{p}(D)$, and the likelihood reduces to:
+Then the joint likelihood $\mathbb{p}(Y,D)$ factors into the product $\mathbb{p}(Y), \mathbb{p}(D)$, and the likelihood reduces to:
 
 $$\begin{aligned}
 \mathcal{L}(y,d)
-&= \mathopen{}\left[\operatorname{p}(T=y,C> y)\right]\mathclose{}^d\cdot
-\mathopen{}\left[\operatorname{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
-&= \mathopen{}\left[\operatorname{p}(T=y)\operatorname{p}(C> y)\right]\mathclose{}^d\cdot
-\mathopen{}\left[\operatorname{p}(T>y)\operatorname{p}(C=y)\right]\mathclose{}^{1-d}\\
-&= \mathopen{}\left[\operatorname{f}_T(y)\operatorname{S}_C(y)\right]\mathclose{}^d\cdot
-\mathopen{}\left[\operatorname{S}(y)\operatorname{f}_C(y)\right]\mathclose{}^{1-d}\\
-&= \mathopen{}\left[\operatorname{f}_T(y)^d \operatorname{S}_C(y)^d\right]\mathclose{}\cdot
-\mathopen{}\left[\operatorname{S}_T(y)^{1-d} \operatorname{f}_C(y)^{1-d}\right]\mathclose{}\\
-&= \mathopen{}\left(\operatorname{f}_T(y)^d \cdot \operatorname{S}_T(y)^{1-d}\right)\mathclose{}\cdot
-\mathopen{}\left(\operatorname{f}_C(y)^{1-d} \cdot \operatorname{S}_C(y)^{d}\right)\mathclose{}
+&= \mathopen{}\left[\mathbb{p}(T=y,C> y)\right]\mathclose{}^d\cdot
+\mathopen{}\left[\mathbb{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
+&= \mathopen{}\left[\mathbb{p}(T=y)\mathbb{p}(C> y)\right]\mathclose{}^d\cdot
+\mathopen{}\left[\mathbb{p}(T>y)\mathbb{p}(C=y)\right]\mathclose{}^{1-d}\\
+&= \mathopen{}\left[\mathbb{f}_T(y)\mathbb{S}_C(y)\right]\mathclose{}^d\cdot
+\mathopen{}\left[\mathbb{S}(y)\mathbb{f}_C(y)\right]\mathclose{}^{1-d}\\
+&= \mathopen{}\left[\mathbb{f}_T(y)^d \mathbb{S}_C(y)^d\right]\mathclose{}\cdot
+\mathopen{}\left[\mathbb{S}_T(y)^{1-d} \mathbb{f}_C(y)^{1-d}\right]\mathclose{}\\
+&= \mathopen{}\left(\mathbb{f}_T(y)^d \cdot \mathbb{S}_T(y)^{1-d}\right)\mathclose{}\cdot
+\mathopen{}\left(\mathbb{f}_C(y)^{1-d} \cdot \mathbb{S}_C(y)^{d}\right)\mathclose{}
 \end{aligned}$$
 
 ------------------------------------------------------------------------
@@ -1339,9 +1339,9 @@ $$\begin{aligned}
 f(t) &= {\lambda}\text{e}^{-{\lambda}t}
 \\
 F(t) &= 1-\text{e}^{-{\lambda}t}\\
-\operatorname{S}(t)&= \text{e}^{-{\lambda}t}\\
-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}}&=-{\lambda}t\\
-{\lambda}(t) &= \frac{f(t)}{\operatorname{S}(t)} = \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}={\lambda}
+\mathbb{S}(t)&= \text{e}^{-{\lambda}t}\\
+{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}&=-{\lambda}t\\
+{\lambda}(t) &= \frac{f(t)}{\mathbb{S}(t)} = \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}={\lambda}
 \\
 E(t) &= {\lambda}^{-1}
 \\
@@ -1603,7 +1603,7 @@ Before deriving the estimator, we establish two general probability facts its de
 >
 > **Lemma 2 (Conditional survival as a ratio)** For $\tau_1 < \tau_2$, the conditional probability of surviving past $\tau_2$ given survival past $\tau_1$ is the ratio of [survival function](#def-surv-fn) values:
 >
-> $$\Pr(T > \tau_2 \mid T > \tau_1) = \frac{\operatorname{S}(\tau_2)}{\operatorname{S}(\tau_1)}.
+> $$\Pr(T > \tau_2 \mid T > \tau_1) = \frac{\mathbb{S}(\tau_2)}{\mathbb{S}(\tau_1)}.
 > \tag{10}$$
 
 > **NOTE:**
@@ -1618,17 +1618,17 @@ Before deriving the estimator, we establish two general probability facts its de
 > &= \frac{\Pr(T > \tau_2)}{\Pr(T > \tau_1)}
 > && \text{(}\{T > \tau_2\} \subseteq \{T > \tau_1\}\text{)}
 > \\
-> &= \frac{\operatorname{S}(\tau_2)}{\operatorname{S}(\tau_1)} .
+> &= \frac{\mathbb{S}(\tau_2)}{\mathbb{S}(\tau_1)} .
 > && \text{(definition of the survival function)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Example 20 (Conditional survival ratio for an exponential lifetime)** Let $T \sim \mathrm{Exponential}(\lambda)$, so $\operatorname{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}}$. The probability of surviving past $\tau_2$ given survival past $\tau_1 < \tau_2$ is
+> **Example 20 (Conditional survival ratio for an exponential lifetime)** Let $T \sim \mathrm{Exponential}(\lambda)$, so $\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}}$. The probability of surviving past $\tau_2$ given survival past $\tau_1 < \tau_2$ is
 >
 > $$\begin{aligned}
 > \Pr(T > \tau_2 \mid T > \tau_1)
-> &= \frac{\operatorname{S}(\tau_2)}{\operatorname{S}(\tau_1)}
+> &= \frac{\mathbb{S}(\tau_2)}{\mathbb{S}(\tau_1)}
 > && \text{(conditional survival ratio)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{-\lambda \tau_2\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{-\lambda \tau_1\right\}\mathclose{}}}
@@ -1652,7 +1652,7 @@ Before deriving the estimator, we establish two general probability facts its de
 > &= 1 - \Pr\mathopen{}\left[j \text{ survives past } 4.5 \mid j \text{ at risk at } 4.0\right]\mathclose{}
 > && \text{(complement rule)}
 > \\
-> &= 1 - \frac{\operatorname{S}(4.5)}{\operatorname{S}(4.0)}
+> &= 1 - \frac{\mathbb{S}(4.5)}{\mathbb{S}(4.0)}
 > && \text{(conditional survival ratio)}
 > \\
 > &= 1 - \frac{{\operatorname{exp}\mathopen{}\left\{-\int_{0}^{4.5} {\lambda}(u)\,du\right\}\mathclose{}}}
@@ -1683,28 +1683,28 @@ When the data contain no censored observations ([Definition 1](#def-right-censo
 >
 > **Definition 16 (Empirical survival function without censoring)**  
 >
-> Given event times $Y_1, \dots, Y_n$ with no censoring, the **empirical survival function** $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ is the fraction of observed event times greater than $t$:
+> Given event times $Y_1, \dots, Y_n$ with no censoring, the **empirical survival function** $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is the fraction of observed event times greater than $t$:
 >
-> $$\mathop{\hat{\operatorname{S}}}\nolimits(t) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i > t\right)\mathclose{}}$$
+> $$\mathop{\hat{\mathbb{S}}}\nolimits(t) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i > t\right)\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Theorem 11 (Empirical survival function and empirical CDF)** Without censoring, the empirical survival function equals one minus the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) $\mathop{\hat{\operatorname{F}}}\nolimits(t)$ of the event times:
+> **Theorem 11 (Empirical survival function and empirical CDF)** Without censoring, the empirical survival function equals one minus the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) $\mathop{\hat{\mathbb{F}}}\nolimits(t)$ of the event times:
 >
-> $$\mathop{\hat{\operatorname{S}}}\nolimits(t) = 1 - \mathop{\hat{\operatorname{F}}}\nolimits(t) \tag{11}$$
+> $$\mathop{\hat{\mathbb{S}}}\nolimits(t) = 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t) \tag{11}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
-> \mathop{\hat{\operatorname{S}}}\nolimits(t)
+> \mathop{\hat{\mathbb{S}}}\nolimits(t)
 > &\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i > t\right)\mathclose{}}
 > \\ &= \frac{1}{n}\sum_{i=1}^n\mathopen{}\left[1 - {\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}\right]\mathclose{}
 > \\ &= \frac{1}{n}\sum_{i=1}^n1 - \frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}
 > \\ &= 1 - \frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}
-> \\ &= 1 - \mathop{\hat{\operatorname{F}}}\nolimits(t)
+> \\ &= 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
 > \end{aligned}$$
 
-$\mathop{\hat{\operatorname{S}}}\nolimits(t)$ is a right-continuous step function that starts at $\mathop{\hat{\operatorname{S}}}\nolimits(0) = 1$ and drops by $d_j/n$ at each distinct event time $t_j$, where $d_j$ is the number of events at $t_j$. Without censoring, [Equation 11](#eq-emp-surv-no-cens) matches the [Kaplan-Meier estimator](#def-KM-estimator), as we prove later in [Theorem 13](#thm-KM-est-no-cens).
+$\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that starts at $\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1$ and drops by $d_j/n$ at each distinct event time $t_j$, where $d_j$ is the number of events at $t_j$. Without censoring, [Equation 11](#eq-emp-surv-no-cens) matches the [Kaplan-Meier estimator](#def-KM-estimator), as we prove later in [Theorem 13](#thm-KM-est-no-cens).
 
 > **NOTE:**
 >
@@ -1734,7 +1734,7 @@ $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ is a right-continuous step functio
 > > placebo_surv
 > > ```
 > >
-> > Table 3: Empirical survival function $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ for the placebo arm of `drug6mp`
+> > Table 3: Empirical survival function $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ for the placebo arm of `drug6mp`
 >
 > > **NOTE:**
 > >
@@ -1757,9 +1757,9 @@ $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ is a right-continuous step functio
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 10: Empirical survival curve \mathop{\hat{\operatorname{S}}}\nolimits(t) for the placebo arm of drug6mp")
+> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 10: Empirical survival curve \mathop{\hat{\mathbb{S}}}\nolimits(t) for the placebo arm of drug6mp")
 > >
-> > Figure 10: Empirical survival curve $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ for the placebo arm of `drug6mp`
+> > Figure 10: Empirical survival curve $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ for the placebo arm of `drug6mp`
 
 ## 7.2 Estimating survival in datasets with censoring
 
@@ -1899,7 +1899,7 @@ $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ is a right-continuous step functio
 >
 > $$\hat{\kappa}_i = 1 - \hat{{\lambda}}_i = \frac{r_i - d_i}{r_i}$$
 >
-> $${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
 
 To see why multiplying the conditional survival factors estimates marginal survival, write the ordered distinct exit times as $y_1 < y_2 < \cdots < y_m$. Here $Y$ denotes exit time (either event time or censoring time), while $T$ denotes the underlying event time, which is not always observed.
 
@@ -1953,13 +1953,13 @@ $$\begin{aligned}
 &= \Pr(Y > y_j \mid Y > y_{j-1})
 && \text{(definition of conditional probability)}
 \\
-&= \frac{{\operatorname{S}\mathopen{}\left(y_j\right)\mathclose{}}}{{\operatorname{S}\mathopen{}\left(y_{j-1}\right)\mathclose{}}} ,
+&= \frac{{\mathbb{S}\mathopen{}\left(y_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(y_{j-1}\right)\mathclose{}}} ,
 && \text{(conditional survival ratio)}
 \end{aligned}$$
 
 so, rearranging, the marginal survival through $y_j$ is written recursively:
 
-$${\operatorname{S}\mathopen{}\left(y_j\right)\mathclose{}} = \kappa(y_j)\,{\operatorname{S}\mathopen{}\left(y_{j-1}\right)\mathclose{}}.$$
+$${\mathbb{S}\mathopen{}\left(y_j\right)\mathclose{}} = \kappa(y_j)\,{\mathbb{S}\mathopen{}\left(y_{j-1}\right)\mathclose{}}.$$
 
 The same recursion can be applied repeatedly. If $S_j = \Pr(Y > y_j)$ and $S_0 = 1$, then:
 
@@ -1981,7 +1981,7 @@ To estimate the survival function for the underlying event time $T$, we replace 
 
 $$\begin{aligned}
 \hat{\Pr}(T > t)
-&= {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\\
+&= {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\\
 &= \prod_{k:\, y_k \leq t} \hat{\Pr}(T > y_k \mid T \geq y_k)\\
 &= \prod_{k:\, y_k \leq t} \hat{\kappa}_k\\
 &= \prod_{k:\, y_k \leq t} \frac{r_k - d_k}{r_k}
@@ -2045,7 +2045,7 @@ For any time $t$ between two consecutive exit times, the estimate stays constant
 > - $r^*(y) = r(y) - e(y)$: number at risk after $y$;
 > - $\hat{\kappa}(y) = \hat{\Pr}(T > y \mid T \geq y) = [r(y) - d(y)]/r(y)$: conditional survival factor;
 > - $\hat{{\lambda}}(y) = \hat{\Pr}(T = y \mid T \geq y) = \frac{d(y)}{r(y)} = 1 - \hat{\kappa}(y)$: estimated [discrete hazard](#def-discrete-haz-risk);
-> - ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{k:\, y_k \leq y} \hat{\kappa}(y_k)$: Kaplan-Meier survival estimate. At each exit time $y_k$, update the previous estimate: ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_k\right)\mathclose{}} = {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_{k-1}\right)\mathclose{}} \cdot \hat{\kappa}(y_k)$, with ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_0\right)\mathclose{}} \stackrel{\text{def}}{=}1$.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{k:\, y_k \leq y} \hat{\kappa}(y_k)$: Kaplan-Meier survival estimate. At each exit time $y_k$, update the previous estimate: ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_k\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_{k-1}\right)\mathclose{}} \cdot \hat{\kappa}(y_k)$, with ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_0\right)\mathclose{}} \stackrel{\text{def}}{=}1$.
 >
 > > **NOTE:**
 > >
@@ -2116,7 +2116,7 @@ For any time $t$ between two consecutive exit times, the estimate stays constant
 > >   pander()
 > > ```
 > >
-> > | $y$ | $d(y)$ | $c(y)$ | $e(y)$ | $E(y)$ | $r(y)$ | $r^*(y)$ | $\hat{\kappa}(y)$ | $\hat{{\lambda}}(y)$ | ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}}$ |
+> > | $y$ | $d(y)$ | $c(y)$ | $e(y)$ | $E(y)$ | $r(y)$ | $r^*(y)$ | $\hat{\kappa}(y)$ | $\hat{{\lambda}}(y)$ | ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}}$ |
 > > |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 > > | 1 | 1 | 0 | 1 | 0 | 9 | 8 | $\frac{8}{9} = 0.8889$ | $\frac{1}{9} = 0.1111$ | $\frac{8}{9} = 0.8889$ |
 > > | 3 | 1 | 0 | 1 | 1 | 8 | 7 | $\frac{7}{8} = 0.875$ | $\frac{1}{8} = 0.125$ | $0.8889 \times \frac{7}{8} =
@@ -2225,23 +2225,23 @@ For any time $t$ between two consecutive exit times, the estimate stays constant
 > **Theorem 13 (Kaplan-Meier Estimate with No Censored Observations)** If there are no censored data, and there are $n$ data points, then just after (say) the third event time
 >
 > $$\begin{aligned}
-> \mathop{\hat{\operatorname{S}}}\nolimits(t)
+> \mathop{\hat{\mathbb{S}}}\nolimits(t)
 > &= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
 > \\ &= \mathopen{}\left[\frac{n-d_1}{n}\right]\mathclose{} \mathopen{}\left[\frac{n-d_1-d_2}{n-d_1}\right]\mathclose{} \mathopen{}\left[\frac{n-d_1-d_2-d_3}{n-d_1-d_2}\right]\mathclose{}
 > \\ &= \frac{n-d_1-d_2-d_3}{n}
 > \\ &=1-\frac{d_1+d_2+d_3}{n}
-> \\ &=1-\mathop{\hat{\operatorname{F}}}\nolimits(t)
+> \\ &=1-\mathop{\hat{\mathbb{F}}}\nolimits(t)
 > \end{aligned}$$
 >
-> where $\mathop{\hat{\operatorname{F}}}\nolimits(t)$ is the usual empirical CDF estimate.
+> where $\mathop{\hat{\mathbb{F}}}\nolimits(t)$ is the usual empirical CDF estimate.
 
 ## 7.3 Variance of the Kaplan-Meier estimator
 
-The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ at a single time point $t$ is given by **Greenwood’s formula**:
+The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ at a single time point $t$ is given by **Greenwood’s formula**:
 
 > **NOTE:**
 >
-> **Theorem 14 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)** $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\operatorname{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\operatorname{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)}
+> **Theorem 14 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)** $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)}
 > \tag{12}$$
 >
 > [\[3, Sec. 4.2\]](#ref-klein2003survival), eq. (4.2.2)
@@ -2250,15 +2250,15 @@ We can use [Equation 12](#eq-var-est-surv) for [confidence intervals](https://m
 
 ### 7.3.1 Understanding Greenwood’s formula (optional)
 
-To see where Greenwood’s formula comes from, let $x_i = r_i - d_i$. We approximate the solution treating each time as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with $r_i$ fixed and ignore randomness in times of failure and we treat $x_i$ as independent [binomials](https://morrison-lab.github.io/pds/distributions.html#def-binomial) ${\operatorname{Bin}\mathopen{}\left(r_i, p_i\right)\mathclose{}}$. Letting $\operatorname{S}(t)$ be the “true” survival function
+To see where Greenwood’s formula comes from, let $x_i = r_i - d_i$. We approximate the solution treating each time as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with $r_i$ fixed and ignore randomness in times of failure and we treat $x_i$ as independent [binomials](https://morrison-lab.github.io/pds/distributions.html#def-binomial) ${\operatorname{Bin}\mathopen{}\left(r_i, p_i\right)\mathclose{}}$. Letting $\mathbb{S}(t)$ be the “true” survival function
 
 $$\begin{aligned}
-\mathop{\hat{\operatorname{S}}}\nolimits(t) &=\prod_{t_i \le t}x_i/r_i\\
-\operatorname{S}(t)&=\prod_{t_i \le t}p_i
+\mathop{\hat{\mathbb{S}}}\nolimits(t) &=\prod_{t_i \le t}x_i/r_i\\
+\mathbb{S}(t)&=\prod_{t_i \le t}p_i
 \end{aligned}$$
 
 $$\begin{aligned}
-\frac{\mathop{\hat{\operatorname{S}}}\nolimits(t)}{\operatorname{S}(t)}
+\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}
 &= \prod_{t_i \le t} \frac{x_i}{p_i r_i}
 \\ &= \prod_{t_i \le t} \frac{\hat p_i}{p_i}
 \\ &= \prod_{t_i \le t} \mathopen{}\left(1+\frac{\hat p_i-p_i}{p_i}\right)\mathclose{}
@@ -2266,15 +2266,15 @@ $$\begin{aligned}
 \end{aligned}$$
 
 $$\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\operatorname{S}}}\nolimits(t)}{\operatorname{S}(t)}\right)\mathclose{}}
+{\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
 &\approx {\operatorname{Var}\mathopen{}\left(1+\sum_{t_i \le t} \frac{\hat p_i-p_i}{p_i}\right)\mathclose{}}
 \\ &=\sum_{t_i \le t} \frac{1}{p_i^2}\frac{p_i(1-p_i)}{r_i}
 \\ &= \sum_{t_i \le t} \frac{(1-p_i)}{p_i r_i}
 \\ &\approx\sum_{t_i \le t} \frac{(1-x_i/r_i)}{x_i}
 \\ &=\sum_{t_i \le t} \frac{r_i-x_i}{x_i r_i}
 \\ &=\sum_{t_i \le t} \frac{d_i}{r_i(r_i-d_i)}
-\\ \therefore{\operatorname{Var}\mathopen{}\left(\mathop{\hat{\operatorname{S}}}\nolimits(t)\right)\mathclose{}}
-&\approx \mathop{\hat{\operatorname{S}}}\nolimits(t)^2\sum_{t_i \le t} \frac{d_i}{r_i(r_i-d_i)}
+\\ \therefore{\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}}
+&\approx \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t} \frac{d_i}{r_i(r_i-d_i)}
 \end{aligned}$$
 
 > **NOTE:**
@@ -2797,9 +2797,9 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 >
 > **Definition 20 (Log-rank test (Mantel-Cox test))** The **log-rank test** (also called the **Mantel-Cox test**) for two groups is the hypothesis test of
 >
-> $$H_0:\; \operatorname{S}_1(t) = \operatorname{S}_2(t) \text{ for all } t \ge 0,$$
+> $$H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t) \text{ for all } t \ge 0,$$
 >
-> where $\operatorname{S}_g(t)$ is the survival function of group $g$ (the $G = 2$ case of the null hypothesis in [Section 9.1](#sec-logrank-notation)), that uses the log-rank statistic $\chi^2_{\text{LR}}$ ([Equation 14](#eq-logrank-stat-2grp)) as its test statistic and the $\chi^2_1$ distribution ([Theorem 15](#thm-logrank-two-group)) as its large-sample reference distribution. Its p-value is
+> where $\mathbb{S}_g(t)$ is the survival function of group $g$ (the $G = 2$ case of the null hypothesis in [Section 9.1](#sec-logrank-notation)), that uses the log-rank statistic $\chi^2_{\text{LR}}$ ([Equation 14](#eq-logrank-stat-2grp)) as its test statistic and the $\chi^2_1$ distribution ([Theorem 15](#thm-logrank-two-group)) as its large-sample reference distribution. Its p-value is
 >
 > $$p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X \ge \chi^2_{\text{LR}}\right)\mathclose{}}, \quad X \sim \chi^2_1,$$
 >
@@ -3222,7 +3222,7 @@ Show R code
 >
 > ##### Cumulative Hazard Curves for Bone-Marrow Transplant (`bmt`) data
 >
-> The cumulative hazard ${\Lambda}(t)$ is defined in [Definition 11](#def-cuhaz), and the Kaplan-Meier (product-limit) estimator $\hat{\Lambda}(t) = -{\operatorname{log}\mathopen{}\left\{\mathop{\hat{\operatorname{S}}}\nolimits(t)\right\}\mathclose{}}$ is discussed in [Section 10](#sec-nelson-aalen) alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
+> The cumulative hazard ${\Lambda}(t)$ is defined in [Definition 11](#def-cuhaz), and the Kaplan-Meier (product-limit) estimator $\hat{\Lambda}(t) = -{\operatorname{log}\mathopen{}\left\{\mathop{\hat{\mathbb{S}}}\nolimits(t)\right\}\mathclose{}}$ is discussed in [Section 10](#sec-nelson-aalen) alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
 >
 > Show R code
 >
@@ -3273,10 +3273,10 @@ Show R code
 
 ------------------------------------------------------------------------
 
-Since $\operatorname{S}(t)={\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$, the Nelson-Aalen cumulative hazard estimate can be converted into an alternate estimate of the [survival function](#def-surv-fn):
+Since $\mathbb{S}(t)={\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$, the Nelson-Aalen cumulative hazard estimate can be converted into an alternate estimate of the [survival function](#def-surv-fn):
 
 $$\begin{aligned}
-{\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}
+{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}
 &= {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(t)\right\}\mathclose{}}\\
 &= {\operatorname{exp}\mathopen{}\left\{-\sum_{t_i \le t}\frac{d_i}{r_i}\right\}\mathclose{}}\\
 &= \prod_{t_i \le t}{\operatorname{exp}\mathopen{}\left\{-\frac{d_i}{r_i}\right\}\mathclose{}}\\
@@ -3291,7 +3291,7 @@ Compare these with the corresponding Kaplan-Meier estimates:
 
 $$\begin{aligned}
 \hat{{\Lambda}}_{KM}(t) &= -\sum_{t_i \le t}{\operatorname{log}\mathopen{}\left\{1-\frac{d_i}{r_i}\right\}\mathclose{}}\\
-{\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} &= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
+{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} &= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
 \end{aligned}$$
 
 The product limit estimate and the Nelson-Aalen estimate often do not differ by much. The latter is considered more accurate in small samples and also directly estimates the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted. We can also estimate the cumulative hazard as the negative log of the KM survival function estimate.
@@ -3360,7 +3360,7 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 > - $\hat{{\lambda}}(y) = \frac{d(y)}{r(y)}$: Nelson-Aalen hazard increment;
 > - $\hat{\kappa}(y) = {\operatorname{exp}\mathopen{}\left\{-\hat{{\lambda}}(y)\right\}\mathclose{}}$: Nelson-Aalen conditional survival factor;
 > - $\hat{{\Lambda}}_{NA}(y) = \sum_{k:\, y_k \leq y} \hat{{\lambda}}(y_k)$: Nelson-Aalen cumulative hazard estimate; at each exit time $y_k$, update the previous estimate: $\hat{{\Lambda}}_{NA}(y_k) = \hat{{\Lambda}}_{NA}(y_{k-1}) + \hat{{\lambda}}(y_k)$, with $\hat{{\Lambda}}_{NA}(y_0) \stackrel{\text{def}}{=}0$;
-> - ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(y)\right\}\mathclose{}} = \prod_{k:\, y_k \leq y} \hat{\kappa}(y_k)$: Nelson-Aalen survival estimate.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(y)\right\}\mathclose{}} = \prod_{k:\, y_k \leq y} \hat{\kappa}(y_k)$: Nelson-Aalen survival estimate.
 >
 > > **NOTE:**
 > >
@@ -3436,7 +3436,7 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 > >   pander()
 > > ```
 > >
-> > | $y$ | $d(y)$ | $c(y)$ | $e(y)$ | $E(y)$ | $r(y)$ | $r^*(y)$ | $\hat{{\lambda}}(y)$ | $\hat{\kappa}(y)$ | $\hat{{\Lambda}}_{NA}(y)$ | ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}}$ |
+> > | $y$ | $d(y)$ | $c(y)$ | $e(y)$ | $E(y)$ | $r(y)$ | $r^*(y)$ | $\hat{{\lambda}}(y)$ | $\hat{\kappa}(y)$ | $\hat{{\Lambda}}_{NA}(y)$ | ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}}$ |
 > > |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 > > | 1 | 1 | 0 | 1 | 0 | 9 | 8 | $\frac{1}{9} = 0.1111$ | ${\operatorname{exp}\mathopen{}\left\{-\frac{1}{9}\right\}\mathclose{}} = 0.8948$ | $\frac{1}{9} = 0.1111$ | ${\operatorname{exp}\mathopen{}\left\{-0.1111\right\}\mathclose{}} = 0.8948$ |
 > > | 3 | 1 | 0 | 1 | 1 | 8 | 7 | $\frac{1}{8} = 0.125$ | ${\operatorname{exp}\mathopen{}\left\{-\frac{1}{8}\right\}\mathclose{}} = 0.8825$ | $0.1111 + \frac{1}{8} =
@@ -3543,20 +3543,20 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 
 > **NOTE:**
 >
-> **Definition 22 (Empirical inverse survival function (empirical survival quantile function))** Given a time-to-event dataset, the **empirical inverse survival function** (empirical ISF), also called the **empirical survival quantile function** (empirical SQF), $\mathop{\hat{\operatorname{S}}}\nolimits^{-1}(p)$ replaces the population [survival function](#def-surv-fn) $\operatorname{S}(t)$ with an estimated survival function $\mathop{\hat{\operatorname{S}}}\nolimits(t)$:
+> **Definition 22 (Empirical inverse survival function (empirical survival quantile function))** Given a time-to-event dataset, the **empirical inverse survival function** (empirical ISF), also called the **empirical survival quantile function** (empirical SQF), $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ replaces the population [survival function](#def-surv-fn) $\mathbb{S}(t)$ with an estimated survival function $\mathop{\hat{\mathbb{S}}}\nolimits(t)$:
 >
-> $$\mathop{\hat{\operatorname{S}}}\nolimits^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\operatorname{S}}}\nolimits(t) \le p\right\}\mathclose{}, \quad 0 < p < 1.$$
+> $$\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le p\right\}\mathclose{}, \quad 0 < p < 1.$$
 
-Since $\mathop{\hat{\operatorname{S}}}\nolimits(t)$ is a non-increasing step function, $\mathop{\hat{\operatorname{S}}}\nolimits^{-1}(p)$ equals the smallest observed event time at which the estimated survival probability has dropped to or below $p$.
+Since $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a non-increasing step function, $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ equals the smallest observed event time at which the estimated survival probability has dropped to or below $p$.
 
-**From the Kaplan-Meier estimator.** Substituting ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ from [Definition 19](#def-KM-estimator):
+**From the Kaplan-Meier estimator.** Substituting ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ from [Definition 19](#def-KM-estimator):
 
-$$\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}^{-1}(p)
+$$\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(p)
 = \inf\mathopen{}\left\{t \ge 0 : \prod_{t_i \le t}\mathopen{}\left[1 - \frac{d_i}{r_i}\right]\mathclose{} \le p\right\}\mathclose{}.$$
 
-**From the Nelson-Aalen estimator.** Substituting ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(t)\right\}\mathclose{}}$ from [Definition 21](#def-na-cuhaz-est):
+**From the Nelson-Aalen estimator.** Substituting ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(t)\right\}\mathclose{}}$ from [Definition 21](#def-na-cuhaz-est):
 
-$$\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}^{-1}(p)
+$$\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(p)
 = \inf\mathopen{}\left\{t \ge 0 : {\operatorname{exp}\mathopen{}\left\{-\sum_{t_i \le t}\frac{d_i}{r_i}\right\}\mathclose{}} \le p\right\}\mathclose{}.$$
 
 In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) object using [`quantile()`](https://rdrr.io/r/stats/quantile.html).
@@ -3604,7 +3604,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > )
 > ```
 >
-> | Time (months) | At risk $r_i$ | Events $d_i$ | ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ | ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ |
+> | Time (months) | At risk $r_i$ | Events $d_i$ | ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ | ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ |
 > |---:|---:|---:|---:|---:|
 > | 6 | 21 | 3 | 0.857 | 0.867 |
 > | 7 | 17 | 1 | 0.807 | 0.817 |
@@ -3758,19 +3758,19 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >   theme(legend.position = "top")
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-44-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-44-1.png "Figure 18: Empirical inverse survival function \mathop{\hat{\operatorname{S}}}\nolimits^{-1}(p) for 6-MP patients from the KM and Nelson-Aalen estimators.")
+> > [![](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-44-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-44-1.png "Figure 18: Empirical inverse survival function \mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) for 6-MP patients from the KM and Nelson-Aalen estimators.")
 > >
-> > Figure 18: Empirical inverse survival function $\mathop{\hat{\operatorname{S}}}\nolimits^{-1}(p)$ for 6-MP patients from the KM and Nelson-Aalen estimators.
+> > Figure 18: Empirical inverse survival function $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ for 6-MP patients from the KM and Nelson-Aalen estimators.
 >
-> The rightmost step is drawn out to $p = 1$ for visual continuity only. The [inverse survival function](#def-inv-surv-fn) is defined for $0 < p < 1$; at the boundary, $\mathop{\hat{\operatorname{S}}}\nolimits^{-1}(1) = \inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\operatorname{S}}}\nolimits(t) \le 1\right\}\mathclose{} = 0$, since $\mathop{\hat{\operatorname{S}}}\nolimits(0) = 1$.
+> The rightmost step is drawn out to $p = 1$ for visual continuity only. The [inverse survival function](#def-inv-surv-fn) is defined for $0 < p < 1$; at the boundary, $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(1) = \inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le 1\right\}\mathclose{} = 0$, since $\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1$.
 >
 > The empirical [median survival time](#def-median-survival) is the smallest event time $t$ at which the estimated survival probability falls to or below 0.5.
 >
 > From the table:
 >
-> - ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$ and ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$, so $\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ months.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ months.
 >
-> - ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.557 > 0.5$ and ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.471 \le 0.5$, so $\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}^{-1}(0.5) = 23$ months.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.557 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.471 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(0.5) = 23$ months.
 >
 > In R:
 >

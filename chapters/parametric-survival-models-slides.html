@@ -395,22 +395,22 @@ text-align: center;
 <p>The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> is the baseline parametric model in survival analysis. It assumes a constant <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard rate</a> <span class="math inline">\(\lambda &gt; 0\)</span> over time. This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (the memoryless property).</p>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{f}(t) &amp;\stackrel{\text{def}}{=}\lambda \text{e}^{-\lambda t} &amp;&amp; \text{(probability density function definition for $t \ge 0$)} \\
-{\operatorname{log}\mathopen{}\left\{\operatorname{f}(t)\right\}\mathclose{}} &amp;= {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} - \lambda t &amp;&amp; \text{(taking natural logarithm of density)} \\
-\operatorname{F}(t) &amp;\stackrel{\text{def}}{=}\int_{0}^{t} \operatorname{f}(u) du &amp;&amp; \text{(cumulative distribution function definition)} \\
+\mathbb{f}(t) &amp;\stackrel{\text{def}}{=}\lambda \text{e}^{-\lambda t} &amp;&amp; \text{(probability density function definition for $t \ge 0$)} \\
+{\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}} &amp;= {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} - \lambda t &amp;&amp; \text{(taking natural logarithm of density)} \\
+\mathbb{F}(t) &amp;\stackrel{\text{def}}{=}\int_{0}^{t} \mathbb{f}(u) du &amp;&amp; \text{(cumulative distribution function definition)} \\
 &amp;= \int_{0}^{t} \lambda \text{e}^{-\lambda u} du &amp;&amp; \text{(substituting probability density function)} \\
 &amp;= \mathopen{}\left[ -\text{e}^{-\lambda u} \right]\mathclose{}_{0}^{t} &amp;&amp; \text{(evaluating antiderivative)} \\
 &amp;= 1 - \text{e}^{-\lambda t} &amp;&amp; \text{(evaluating limits of integration)} \\
-\operatorname{S}(t) &amp;\stackrel{\text{def}}{=}1 - \operatorname{F}(t) &amp;&amp; \text{(survival function definition)} \\
+\mathbb{S}(t) &amp;\stackrel{\text{def}}{=}1 - \mathbb{F}(t) &amp;&amp; \text{(survival function definition)} \\
 &amp;= 1 - \mathopen{}\left(1 - \text{e}^{-\lambda t}\right)\mathclose{} &amp;&amp; \text{(substituting cumulative distribution function)} \\
 &amp;= \text{e}^{-\lambda t} &amp;&amp; \text{(simplifying terms)} \\
-{\Lambda}(t) &amp;\stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}} &amp;&amp; \text{(cumulative hazard function definition)} \\
+{\Lambda}(t) &amp;\stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} &amp;&amp; \text{(cumulative hazard function definition)} \\
 &amp;= -{\operatorname{log}\mathopen{}\left\{\text{e}^{-\lambda t}\right\}\mathclose{}} &amp;&amp; \text{(substituting survival function)} \\
 &amp;= \lambda t &amp;&amp; \text{(simplifying logarithm of exponential)} \\
 {\lambda}(t) &amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial t} {\Lambda}(t) &amp;&amp; \text{(hazard function definition as derivative of cumulative hazard)} \\
 &amp;= \frac{\partial}{\partial t} (\lambda t) &amp;&amp; \text{(substituting cumulative hazard)} \\
 &amp;= \lambda &amp;&amp; \text{(differentiating linear term)} \\
-{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} &amp;\stackrel{\text{def}}{=}\int_{0}^{\infty} \operatorname{S}(t) dt &amp;&amp; \text{(expectation formula for non-negative continuous random variable)} \\
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} &amp;\stackrel{\text{def}}{=}\int_{0}^{\infty} \mathbb{S}(t) dt &amp;&amp; \text{(expectation formula for non-negative continuous random variable)} \\
 &amp;= \int_{0}^{\infty} \text{e}^{-\lambda t} dt &amp;&amp; \text{(substituting survival function)} \\
 &amp;= \mathopen{}\left[ -\frac{1}{\lambda} \text{e}^{-\lambda t} \right]\mathclose{}_{0}^{\infty} &amp;&amp; \text{(evaluating antiderivative)} \\
 &amp;= \lambda^{-1} &amp;&amp; \text{(evaluating limits of integration)}
@@ -430,7 +430,7 @@ text-align: center;
 &amp;&amp; \text{(definition of conditional probability)} \\
 &amp;= \frac{\mathbb{P}(T &gt; s + t)}{\mathbb{P}(T &gt; s)}
 &amp;&amp; \text{(the event } T &gt; s + t \text{ implies } T &gt; s \text{)} \\
-&amp;= \frac{\operatorname{S}(s + t)}{\operatorname{S}(s)}
+&amp;= \frac{\mathbb{S}(s + t)}{\mathbb{S}(s)}
 &amp;&amp; \text{(definition of the survival function)} \\
 &amp;= \frac{\text{e}^{-\lambda (s + t)}}{\text{e}^{-\lambda s}}
 &amp;&amp; \text{(exponential survival function)} \\
@@ -461,7 +461,7 @@ text-align: center;
 <p>This value equals <span class="math inline">\(\mathbb{P}(T &gt; 5) = \text{e}^{-0.1 \cdot 5} = \text{e}^{-0.5}\)</span>, the probability that a new subject lasts 5 weeks: the 10 weeks already survived do not change the outlook.</p>
 </div>
 </section><section class="slide level2"><div id="exm-weibull-not-memoryless" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A Weibull distribution with shape 2 is not memoryless (counterexample))</strong></span> Now let <span class="math inline">\(T\)</span> be Weibull with <span class="math inline">\(\lambda = 0.1\)</span> and <span class="math inline">\(p = 2\)</span>, so <span class="math inline">\(\operatorname{S}(t) = \text{e}^{-(0.1 t)^2}\)</span> and the hazard increases over time. Then:</p>
+<p><span class="theorem-title"><strong>Example 2 (A Weibull distribution with shape 2 is not memoryless (counterexample))</strong></span> Now let <span class="math inline">\(T\)</span> be Weibull with <span class="math inline">\(\lambda = 0.1\)</span> and <span class="math inline">\(p = 2\)</span>, so <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-(0.1 t)^2}\)</span> and the hazard increases over time. Then:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(T &gt; 15 \mid T &gt; 10)
@@ -485,15 +485,15 @@ text-align: center;
 <p>Using the parameterization of <span class="citation" data-cites="kalbfleisch2011statistical">Kalbfleisch and Prentice <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{f}(t) &amp;\stackrel{\text{def}}{=}\lambda p (\lambda t)^{p-1} \text{e}^{-(\lambda t)^p} &amp;&amp; \text{(probability density function for $t \ge 0$)} \\
-\operatorname{F}(t) &amp;\stackrel{\text{def}}{=}\int_{0}^{t} \operatorname{f}(u) du &amp;&amp; \text{(cumulative distribution function definition)} \\
+\mathbb{f}(t) &amp;\stackrel{\text{def}}{=}\lambda p (\lambda t)^{p-1} \text{e}^{-(\lambda t)^p} &amp;&amp; \text{(probability density function for $t \ge 0$)} \\
+\mathbb{F}(t) &amp;\stackrel{\text{def}}{=}\int_{0}^{t} \mathbb{f}(u) du &amp;&amp; \text{(cumulative distribution function definition)} \\
 &amp;= \int_{0}^{t} \lambda p (\lambda u)^{p-1} \text{e}^{-(\lambda u)^p} du &amp;&amp; \text{(substituting density function)} \\
 &amp;= \mathopen{}\left[ -\text{e}^{-(\lambda u)^p} \right]\mathclose{}_{0}^{t} &amp;&amp; \text{(evaluating antiderivative via substitution $w = (\lambda u)^p$)} \\
 &amp;= 1 - \text{e}^{-(\lambda t)^p} &amp;&amp; \text{(evaluating limits of integration)} \\
-\operatorname{S}(t) &amp;\stackrel{\text{def}}{=}1 - \operatorname{F}(t) &amp;&amp; \text{(survival function definition)} \\
+\mathbb{S}(t) &amp;\stackrel{\text{def}}{=}1 - \mathbb{F}(t) &amp;&amp; \text{(survival function definition)} \\
 &amp;= 1 - \mathopen{}\left(1 - \text{e}^{-(\lambda t)^p}\right)\mathclose{} &amp;&amp; \text{(substituting cumulative distribution function)} \\
 &amp;= \text{e}^{-(\lambda t)^p} &amp;&amp; \text{(simplifying terms)} \\
-{\Lambda}(t) &amp;\stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t)\right\}\mathclose{}} &amp;&amp; \text{(cumulative hazard function definition)} \\
+{\Lambda}(t) &amp;\stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} &amp;&amp; \text{(cumulative hazard function definition)} \\
 &amp;= -{\operatorname{log}\mathopen{}\left\{\text{e}^{-(\lambda t)^p}\right\}\mathclose{}} &amp;&amp; \text{(substituting survival function)} \\
 &amp;= (\lambda t)^p &amp;&amp; \text{(simplifying logarithm of exponential)} \\
 {\operatorname{log}\mathopen{}\left\{{\Lambda}(t)\right\}\mathclose{}} &amp;= {\operatorname{log}\mathopen{}\left\{(\lambda t)^p\right\}\mathclose{}} &amp;&amp; \text{(taking natural logarithm of cumulative hazard)} \\
@@ -503,7 +503,7 @@ text-align: center;
 &amp;= \frac{\partial}{\partial t} \mathopen{}\left( (\lambda t)^p \right)\mathclose{} &amp;&amp; \text{(substituting cumulative hazard)} \\
 &amp;= p (\lambda t)^{p-1} \cdot \lambda &amp;&amp; \text{(applying power and chain rules of differentiation)} \\
 &amp;= \lambda p (\lambda t)^{p-1} &amp;&amp; \text{(rearranging factors)} \\
-{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} &amp;\stackrel{\text{def}}{=}\int_{0}^{\infty} \operatorname{S}(t) dt &amp;&amp; \text{(expectation formula for non-negative random variable)} \\
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} &amp;\stackrel{\text{def}}{=}\int_{0}^{\infty} \mathbb{S}(t) dt &amp;&amp; \text{(expectation formula for non-negative random variable)} \\
 &amp;= \int_{0}^{\infty} \text{e}^{-(\lambda t)^p} dt &amp;&amp; \text{(substituting survival function)} \\
 &amp;= \frac{1}{\lambda p} \int_{0}^{\infty} u^{\frac{1}{p}-1} \text{e}^{-u} du &amp;&amp; \text{(substituting $u = (\lambda t)^p \implies t = \lambda^{-1} u^{1/p}$)} \\
 &amp;= \lambda^{-1} \cdot \Gamma\mathopen{}\left(1 + \frac{1}{p}\right)\mathclose{} &amp;&amp; \text{(applying definition of Gamma function $\Gamma(z)$)}
@@ -825,10 +825,10 @@ Figure&nbsp;2: Survival functions for Weibull distribution
 {\Lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}\int_{0}^{t} {\lambda}(u \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) du &amp;&amp; \text{(cumulative hazard function definition)} \\
 &amp;= \int_{0}^{t} {\lambda}_0(u) \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) du &amp;&amp; \text{(substituting proportional hazard rate)} \\
 &amp;= \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot {\Lambda}_0(t) &amp;&amp; \text{(factoring constant hazard multiplier out of integral)} \\
-\operatorname{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(survival function in terms of cumulative hazard)} \\
+\mathbb{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(survival function in terms of cumulative hazard)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot {\Lambda}_0(t)\right\}\mathclose{}} &amp;&amp; \text{(substituting cumulative hazard)} \\
 &amp;= \mathopen{}\left[ {\operatorname{exp}\mathopen{}\left\{-{\Lambda}_0(t)\right\}\mathclose{}} \right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(applying exponent laws)} \\
-&amp;= \mathopen{}\left[ \operatorname{S}_0(t) \right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(substituting baseline survival function $\operatorname{S}_0(t)$)}
+&amp;= \mathopen{}\left[ \mathbb{S}_0(t) \right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(substituting baseline survival function $\mathbb{S}_0(t)$)}
 \end{aligned}
 \]</span></p>
 <p>An alternative modeling framework is the <strong>Accelerated Failure Time (AFT)</strong> model. Rather than multiplying the hazard rate, covariates accelerate or decelerate the progression of time itself.</p>
@@ -857,12 +857,12 @@ Figure&nbsp;2: Survival functions for Weibull distribution
 </section><section class="slide level2"><div id="def-aft" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Accelerated failure time model)</strong></span> An <strong>accelerated failure time (AFT) model</strong> for an event time <span class="math inline">\(T\)</span> with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> assumes that</p>
 <p><span id="eq-aft-surv"><span class="math display">\[
-\operatorname{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\operatorname{S}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{}
+\mathbb{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{S}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{}
 \tag{2}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
-<span class="math inline">\(\operatorname{S}_0(t) \stackrel{\text{def}}{=}\mathbb{P}(T &gt; t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a>, and</li>
+<span class="math inline">\(\mathbb{S}_0(t) \stackrel{\text{def}}{=}\mathbb{P}(T &gt; t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a>, and</li>
 <li>
 <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> is the acceleration factor (<a href="#/def-acceleration-factor" class="quarto-xref">Definition&nbsp;2</a>).</li>
 </ul>
@@ -879,13 +879,13 @@ Figure&nbsp;2: Survival functions for Weibull distribution
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-aft" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (An acceleration factor of 4)</strong></span> Suppose the baseline survival function is exponential with mean 40 weeks, <span class="math inline">\(\operatorname{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>, and a covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has acceleration factor <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 4\)</span>. By <a href="#/eq-aft-surv" class="quarto-xref">Equation&nbsp;2</a>, the probability that a subject with covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is still event-free at 10 weeks is:</p>
+<p><span class="theorem-title"><strong>Example 6 (An acceleration factor of 4)</strong></span> Suppose the baseline survival function is exponential with mean 40 weeks, <span class="math inline">\(\mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>, and a covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has acceleration factor <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 4\)</span>. By <a href="#/eq-aft-surv" class="quarto-xref">Equation&nbsp;2</a>, the probability that a subject with covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is still event-free at 10 weeks is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{S}(10 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-&amp;= \operatorname{S}_0(10 \cdot 4)
+\mathbb{S}(10 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+&amp;= \mathbb{S}_0(10 \cdot 4)
 &amp;&amp; \text{(AFT survival function with } t = 10 \text{ and } \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 4 \text{)} \\
-&amp;= \operatorname{S}_0(40)
+&amp;= \mathbb{S}_0(40)
 &amp;&amp; \text{(multiply)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-40/40\right\}\mathclose{}}
 &amp;&amp; \text{(substitute the baseline survival function)} \\
@@ -898,33 +898,33 @@ Figure&nbsp;2: Survival functions for Weibull distribution
 <p>A subject with covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has the same chance of lasting 10 weeks that a baseline subject has of lasting 40 weeks.</p>
 </div>
 </section><section class="slide level2"><div id="thm-aft-quantiles" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (AFT models rescale every quantile)</strong></span> In an AFT model (<a href="#/def-aft" class="quarto-xref">Definition&nbsp;3</a>), suppose the baseline survival function <span class="math inline">\(\operatorname{S}_0\)</span> is continuous and strictly decreasing, and let <span class="math inline">\(t_q^0\)</span> be the baseline time by which a fraction <span class="math inline">\(q\)</span> of subjects have had the event, so that <span class="math inline">\(\operatorname{S}_0(t_q^0) = 1 - q\)</span>. Then the corresponding time for covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is</p>
+<p><span class="theorem-title"><strong>Theorem 3 (AFT models rescale every quantile)</strong></span> In an AFT model (<a href="#/def-aft" class="quarto-xref">Definition&nbsp;3</a>), suppose the baseline survival function <span class="math inline">\(\mathbb{S}_0\)</span> is continuous and strictly decreasing, and let <span class="math inline">\(t_q^0\)</span> be the baseline time by which a fraction <span class="math inline">\(q\)</span> of subjects have had the event, so that <span class="math inline">\(\mathbb{S}_0(t_q^0) = 1 - q\)</span>. Then the corresponding time for covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is</p>
 <p><span class="math display">\[
 t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{t_q^0}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}.
 \]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The time <span class="math inline">\(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> solves <span class="math inline">\(\operatorname{S}(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - q\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The time <span class="math inline">\(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> solves <span class="math inline">\(\mathbb{S}(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - q\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
-1 - q &amp;= \operatorname{S}(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+1 - q &amp;= \mathbb{S}(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;&amp; \text{(definition of } t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)} \\
-&amp;= \operatorname{S}_0\mathopen{}\left(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}
+&amp;= \mathbb{S}_0\mathopen{}\left(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}
 &amp;&amp; \text{(AFT survival function)}
 \end{aligned}
 \]</span></p>
-<p>Because <span class="math inline">\(\operatorname{S}_0\)</span> is strictly decreasing, <span class="math inline">\(t_q^0\)</span> is the only time at which <span class="math inline">\(\operatorname{S}_0\)</span> equals <span class="math inline">\(1 - q\)</span>, so:</p>
+<p>Because <span class="math inline">\(\mathbb{S}_0\)</span> is strictly decreasing, <span class="math inline">\(t_q^0\)</span> is the only time at which <span class="math inline">\(\mathbb{S}_0\)</span> equals <span class="math inline">\(1 - q\)</span>, so:</p>
 <p><span class="math display">\[
 \begin{aligned}
 t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= t_q^0
-&amp;&amp; \text{(} \operatorname{S}_0 \text{ is one-to-one)} \\
+&amp;&amp; \text{(} \mathbb{S}_0 \text{ is one-to-one)} \\
 t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= \frac{t_q^0}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
 &amp;&amp; \text{(divide by } \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &gt; 0 \text{)}
 \end{aligned}
 \]</span></p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-quantiles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Median event times with an acceleration factor of 4)</strong></span> In <a href="#/exm-aft" class="quarto-xref">Example&nbsp;6</a>, the baseline survival function is <span class="math inline">\(\operatorname{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>. Its median (<span class="math inline">\(q = 0.5\)</span>) solves <span class="math inline">\(\operatorname{S}_0(t_{0.5}^0) = 0.5\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 7 (Median event times with an acceleration factor of 4)</strong></span> In <a href="#/exm-aft" class="quarto-xref">Example&nbsp;6</a>, the baseline survival function is <span class="math inline">\(\mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>. Its median (<span class="math inline">\(q = 0.5\)</span>) solves <span class="math inline">\(\mathbb{S}_0(t_{0.5}^0) = 0.5\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{exp}\mathopen{}\left\{-t_{0.5}^0 / 40\right\}\mathclose{}} &amp;= 0.5
@@ -939,15 +939,15 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
 \]</span></p>
-<p>By <a href="#/thm-aft-quantiles" class="quarto-xref">Theorem&nbsp;3</a>, with <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 4\)</span>, the median for covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is <span class="math inline">\(27.73 / 4 \approx 6.93\)</span> weeks. To check: <span class="math inline">\(\operatorname{S}(6.93 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{S}_0(6.93 \cdot 4) = \operatorname{S}_0(27.73) = 0.5\)</span>.</p>
+<p>By <a href="#/thm-aft-quantiles" class="quarto-xref">Theorem&nbsp;3</a>, with <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 4\)</span>, the median for covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is <span class="math inline">\(27.73 / 4 \approx 6.93\)</span> weeks. To check: <span class="math inline">\(\mathbb{S}(6.93 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbb{S}_0(6.93 \cdot 4) = \mathbb{S}_0(27.73) = 0.5\)</span>.</p>
 </div>
 </section><section class="slide level2"><p>We derive the expected survival time under the AFT model using change-of-variables integration:</p>
 <p><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} &amp;\stackrel{\text{def}}{=}\int_{0}^{\infty} \operatorname{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) dt &amp;&amp; \text{(expectation formula for non-negative random variable)} \\
-&amp;= \int_{0}^{\infty} \operatorname{S}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{} dt &amp;&amp; \text{(substituting AFT survival function)} \\
-&amp;= \int_{0}^{\infty} \operatorname{S}_0(u) \cdot \frac{du}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(substituting $u = t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \implies dt = \frac{du}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$)} \\
-&amp;= \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^{-1} \cdot \int_{0}^{\infty} \operatorname{S}_0(u) du &amp;&amp; \text{(factoring constant $\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^{-1}$ out of integral)} \\
+{\mathbb{E}\mathopen{}\left[T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} &amp;\stackrel{\text{def}}{=}\int_{0}^{\infty} \mathbb{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) dt &amp;&amp; \text{(expectation formula for non-negative random variable)} \\
+&amp;= \int_{0}^{\infty} \mathbb{S}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{} dt &amp;&amp; \text{(substituting AFT survival function)} \\
+&amp;= \int_{0}^{\infty} \mathbb{S}_0(u) \cdot \frac{du}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(substituting $u = t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \implies dt = \frac{du}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$)} \\
+&amp;= \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^{-1} \cdot \int_{0}^{\infty} \mathbb{S}_0(u) du &amp;&amp; \text{(factoring constant $\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^{-1}$ out of integral)} \\
 &amp;= \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^{-1} \cdot {\mathbb{E}\mathopen{}\left[T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right]\mathclose{}} &amp;&amp; \text{(substituting baseline expectation formula)}
 \end{aligned}
 \]</span></p>
@@ -955,8 +955,8 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <p>We also derive the cumulative hazard and hazard rate functions under the AFT formulation:</p>
 <p><span class="math display">\[
 \begin{aligned}
-{\Lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(cumulative hazard function definition)} \\
-&amp;= -{\operatorname{log}\mathopen{}\left\{\operatorname{S}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{}\right\}\mathclose{}} &amp;&amp; \text{(substituting AFT survival function)} \\
+{\Lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(cumulative hazard function definition)} \\
+&amp;= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{}\right\}\mathclose{}} &amp;&amp; \text{(substituting AFT survival function)} \\
 &amp;= {\Lambda}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{} &amp;&amp; \text{(substituting baseline cumulative hazard)} \\
 {\lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial t} {\Lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;&amp; \text{(hazard function definition)} \\
 &amp;= \frac{\partial}{\partial t} \mathopen{}\left( {\Lambda}_0\mathopen{}\left( t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \right)\mathclose{} \right)\mathclose{} &amp;&amp; \text{(substituting AFT cumulative hazard)} \\
@@ -966,27 +966,27 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 \end{aligned}
 \]</span></p>
 <h3 id="relationship-between-ph-and-aft-models">Relationship between PH and AFT models</h3>
-<p>If the baseline distribution is exponential with parameter <span class="math inline">\(\lambda\)</span>, substituting <span class="math inline">\(\operatorname{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}}\)</span> into the AFT model yields:</p>
+<p>If the baseline distribution is exponential with parameter <span class="math inline">\(\lambda\)</span>, substituting <span class="math inline">\(\mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}}\)</span> into the AFT model yields:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\operatorname{exp}\mathopen{}\left\{-\lambda \cdot t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(substituting exponential baseline into AFT formula)} \\
+\mathbb{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\operatorname{exp}\mathopen{}\left\{-\lambda \cdot t \cdot \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(substituting exponential baseline into AFT formula)} \\
 &amp;= \mathopen{}\left[ {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}} \right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(applying exponent laws)} \\
-&amp;= \mathopen{}\left[ \operatorname{S}_0(t) \right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(substituting exponential baseline survival function)}
+&amp;= \mathopen{}\left[ \mathbb{S}_0(t) \right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(substituting exponential baseline survival function)}
 \end{aligned}
 \]</span></p>
 <p>This derivation demonstrates that the exponential AFT model is mathematically identical to the exponential PH model.</p>
 <p>The Weibull distribution has the same property.</p>
 </section><section class="slide level2"><div id="thm-weibull-ph-aft" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (A Weibull proportional hazards model is an AFT model)</strong></span> Let <span class="math inline">\(\operatorname{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-(\lambda t)^p\right\}\mathclose{}}\)</span> be a Weibull baseline survival function with scale <span class="math inline">\(\lambda &gt; 0\)</span> and shape <span class="math inline">\(p &gt; 0\)</span>. If subject <span class="math inline">\(i\)</span> has hazard <span class="math inline">\({\lambda}_0(t) \cdot \theta_i\)</span> for a constant <span class="math inline">\(\theta_i &gt; 0\)</span>, then subject <span class="math inline">\(i\)</span>’s survival function is</p>
+<p><span class="theorem-title"><strong>Theorem 4 (A Weibull proportional hazards model is an AFT model)</strong></span> Let <span class="math inline">\(\mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-(\lambda t)^p\right\}\mathclose{}}\)</span> be a Weibull baseline survival function with scale <span class="math inline">\(\lambda &gt; 0\)</span> and shape <span class="math inline">\(p &gt; 0\)</span>. If subject <span class="math inline">\(i\)</span> has hazard <span class="math inline">\({\lambda}_0(t) \cdot \theta_i\)</span> for a constant <span class="math inline">\(\theta_i &gt; 0\)</span>, then subject <span class="math inline">\(i\)</span>’s survival function is</p>
 <p><span class="math display">\[
-\operatorname{S}_i(t) = \operatorname{S}_0\mathopen{}\left( t \cdot \theta_i^{1/p} \right)\mathclose{},
+\mathbb{S}_i(t) = \mathbb{S}_0\mathopen{}\left( t \cdot \theta_i^{1/p} \right)\mathclose{},
 \]</span></p>
 <p>so the model is also an accelerated failure time model, with acceleration factor <span class="math inline">\(\theta_i^{1/p}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
 \begin{aligned}
-\operatorname{S}_i(t)
+\mathbb{S}_i(t)
 &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\int_0^t {\lambda}_0(u) \cdot \theta_i \, du\right\}\mathclose{}}
 &amp;&amp; \text{(survival function in terms of the hazard)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\theta_i \cdot {\Lambda}_0(t)\right\}\mathclose{}}
@@ -997,7 +997,7 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 &amp;&amp; \text{(write $\theta_i = \mathopen{}\left(\theta_i^{1/p}\right)\mathclose{}^p$)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\lambda \cdot t \cdot \theta_i^{1/p}\right)\mathclose{}^p\right\}\mathclose{}}
 &amp;&amp; \text{(combine the $p$-th powers)} \\
-&amp;= \operatorname{S}_0\mathopen{}\left( t \cdot \theta_i^{1/p} \right)\mathclose{}
+&amp;= \mathbb{S}_0\mathopen{}\left( t \cdot \theta_i^{1/p} \right)\mathclose{}
 &amp;&amp; \text{(Weibull baseline survival function at $t \cdot \theta_i^{1/p}$)}
 \end{aligned}
 \]</span></p>
@@ -1016,14 +1016,14 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <p>To check, compute subject <span class="math inline">\(i\)</span>’s survival at 10 weeks both ways:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathopen{}\left[\operatorname{S}_0(10)\right]\mathclose{}^{\theta_i}
+\mathopen{}\left[\mathbb{S}_0(10)\right]\mathclose{}^{\theta_i}
 &amp;= \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-(0.05 \cdot 10)^2\right\}\mathclose{}}\right]\mathclose{}^{4}
 &amp;&amp; \text{(proportional hazards form)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-4 \cdot 0.25\right\}\mathclose{}}
 &amp;&amp; \text{(} (0.5)^2 = 0.25 \text{; exponent laws)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
 &amp;&amp; \text{(multiply)} \\
-\operatorname{S}_0(10 \cdot 2)
+\mathbb{S}_0(10 \cdot 2)
 &amp;= {\operatorname{exp}\mathopen{}\left\{-(0.05 \cdot 20)^2\right\}\mathclose{}}
 &amp;&amp; \text{(AFT form with acceleration factor 2)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
@@ -1033,7 +1033,7 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <p>Both forms give <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}} \approx 0.368\)</span>: a four-fold hazard means that subject <span class="math inline">\(i\)</span> ages twice as fast as baseline.</p>
 </div>
 </section><section class="slide level2"><div id="thm-weibull-log-linear" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The Weibull model is a log-linear model for event times)</strong></span> Suppose subject <span class="math inline">\(i\)</span> has the Weibull proportional hazards survival function <span class="math inline">\(\operatorname{S}_i(t) = {\operatorname{exp}\mathopen{}\left\{-\theta_i (\lambda t)^p\right\}\mathclose{}}\)</span> of <a href="#/thm-weibull-ph-aft" class="quarto-xref">Theorem&nbsp;4</a>, with <span class="math inline">\(\theta_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\)</span> for a linear predictor <span class="math inline">\(\eta_i\)</span>. Define <span class="math inline">\(\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}\)</span> and <span class="math inline">\(\sigma \stackrel{\text{def}}{=}1/p\)</span>, and let <span class="math inline">\(W\)</span> have the standard (minimum) Gumbel distribution, <span class="math inline">\(\mathbb{P}(W &gt; w) = {\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}\)</span>. Then the log event time <span class="math inline">\(Y_i \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{T_i\right\}\mathclose{}}\)</span> has the same distribution as</p>
+<p><span class="theorem-title"><strong>Theorem 5 (The Weibull model is a log-linear model for event times)</strong></span> Suppose subject <span class="math inline">\(i\)</span> has the Weibull proportional hazards survival function <span class="math inline">\(\mathbb{S}_i(t) = {\operatorname{exp}\mathopen{}\left\{-\theta_i (\lambda t)^p\right\}\mathclose{}}\)</span> of <a href="#/thm-weibull-ph-aft" class="quarto-xref">Theorem&nbsp;4</a>, with <span class="math inline">\(\theta_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\)</span> for a linear predictor <span class="math inline">\(\eta_i\)</span>. Define <span class="math inline">\(\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}\)</span> and <span class="math inline">\(\sigma \stackrel{\text{def}}{=}1/p\)</span>, and let <span class="math inline">\(W\)</span> have the standard (minimum) Gumbel distribution, <span class="math inline">\(\mathbb{P}(W &gt; w) = {\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}\)</span>. Then the log event time <span class="math inline">\(Y_i \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{T_i\right\}\mathclose{}}\)</span> has the same distribution as</p>
 <p><span id="eq-weibull-log-linear"><span class="math display">\[
 \alpha - \sigma \eta_i + \sigma W.
 \tag{3}\]</span></span></p>
@@ -1083,7 +1083,7 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 &amp;&amp; \text{(subtract)}
 \end{aligned}
 \]</span></p>
-<p>so the median event time is <span class="math inline">\(\text{e}^{2.1193} \approx 8.33\)</span>. Directly, <span class="math inline">\(\operatorname{S}_0(8.33) = {\operatorname{exp}\mathopen{}\left\{-(0.833)^2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.694\right\}\mathclose{}} \approx 0.5\)</span>.</p>
+<p>so the median event time is <span class="math inline">\(\text{e}^{2.1193} \approx 8.33\)</span>. Directly, <span class="math inline">\(\mathbb{S}_0(8.33) = {\operatorname{exp}\mathopen{}\left\{-(0.833)^2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.694\right\}\mathclose{}} \approx 0.5\)</span>.</p>
 <p>For a subject with hazard ratio <span class="math inline">\(\theta = 4\)</span>, so <span class="math inline">\(\eta = {\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}} \approx 1.3863\)</span>, the median of <span class="math inline">\(Y\)</span> shifts by <span class="math inline">\(-\sigma \eta = -0.5 \cdot 1.3863 \approx -0.6931\)</span>, so the median event time is multiplied by <span class="math inline">\(\text{e}^{-0.6931} = 0.5\)</span>, giving <span class="math inline">\(8.33 \cdot 0.5 \approx 4.16\)</span>.</p>
 </div>
 </section><section class="slide level2"><p>By <a href="#/eq-weibull-log-linear" class="quarto-xref">Equation&nbsp;3</a>, the estimated AFT regression coefficients <span class="math inline">\(\hat{\beta}_{\text{AFT}}\)</span> produced by R’s <code>survreg()</code> function relate directly to the PH regression coefficients <span class="math inline">\(\hat{\beta}_{\text{PH}}\)</span> produced by <code>coxph()</code> via the identity <span class="math inline">\(\hat{\beta}_{\text{AFT}} = -\sigma \hat{\beta}_{\text{PH}}\)</span>.</p>
@@ -1253,7 +1253,7 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <p>The <code>survreg()</code> fit’s <code>rxstandard</code> coefficient, <span class="math inline">\(-1.527\)</span>, is the negative of this log hazard ratio, as the exponential AFT model predicts, and its intercept, <span class="math inline">\(3.686\)</span>, is <span class="math inline">\({\operatorname{log}\mathopen{}\left\{359/9\right\}\mathclose{}}\)</span>, the log of the estimated mean remission time on the new treatment.</p>
 </div>
 <h3 id="diagnostic-complementary-log-log-survival-plot">Diagnostic: complementary log-log survival plot</h3>
-<p>To check whether a Weibull <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards assumption</a> is reasonable, we inspect the complementary log-log transformation of the <a href="../chapters/intro-to-survival-analysis.html#def-KM-estimator">Kaplan-Meier survival curves</a>, <span class="math inline">\(\log(-\log \mathop{\hat{\operatorname{S}}}\nolimits(t)) = p \log \lambda + p \log t\)</span>:</p>
+<p>To check whether a Weibull <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards assumption</a> is reasonable, we inspect the complementary log-log transformation of the <a href="../chapters/intro-to-survival-analysis.html#def-KM-estimator">Kaplan-Meier survival curves</a>, <span class="math inline">\(\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t\)</span>:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="co"># plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,</span></span>
 <span id="cb11-2"><a aria-label="2"></a><span class="co"># so that the ticks are in weeks and in units of cumulative hazard,</span></span>
@@ -1300,7 +1300,7 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <p>— Terry Therneau, <a href="https://stat.ethz.ch/pipermail/r-help/2015-August/431733.html">R-help, August 31, 2015</a></p>
 </blockquote>
 <p>In particular, <code>coxph()</code> constructs risk sets dynamically at each observed failure time <span class="math inline">\(t_j\)</span> using counting process format (<code>time1 = entry</code>, <code>time2 = exit</code>), enabling seamless handling of left-truncation. However, because <a href="../chapters/proportional-hazards-models.html#def-ph-partial-lik">partial likelihood</a> relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.</p>
-<p>Conversely, <code>survreg()</code> accommodates interval-censored outcomes via <code>Surv(time1 = L, time2 = R, type = "interval")</code> by maximizing the interval parametric <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a> <span class="math inline">\(\mathbb{P}(L_i &lt; T_i \le R_i) = \operatorname{F}_0(R_i) - \operatorname{F}_0(L_i)\)</span>. However, standard <code>survreg()</code> assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time <span class="math inline">\(L_{\text{entry}}\)</span>.</p>
+<p>Conversely, <code>survreg()</code> accommodates interval-censored outcomes via <code>Surv(time1 = L, time2 = R, type = "interval")</code> by maximizing the interval parametric <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a> <span class="math inline">\(\mathbb{P}(L_i &lt; T_i \le R_i) = \mathbb{F}_0(R_i) - \mathbb{F}_0(L_i)\)</span>. However, standard <code>survreg()</code> assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time <span class="math inline">\(L_{\text{entry}}\)</span>.</p>
 <p>When a study contains both delayed entry and interval-censored event times, specialized tooling is needed. Among the following R packages, only <code>flexsurv</code> handles both features together; the other two are listed because they cover interval censoring well and are the usual starting points, not because they solve the truncation half:</p>
 <ul>
 <li>

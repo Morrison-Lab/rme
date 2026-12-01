@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -4094,7 +4094,7 @@ Compare with [Table 17](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 8 Model comparisons for logistic models
 
@@ -4916,9 +4916,9 @@ $$\begin{aligned}
 && \text{(model definition of } \pi \text{)}
 \\ &= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_X x + \beta_C C\right\}\mathclose{}} | X=x\right]\mathclose{}}
 && \text{(conditioning on } X = x \text{ fixes } X \text{ at } x \text{)}
-\\ &= \int_c{{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_X x + \beta_C c\right\}\mathclose{}} ~\operatorname{p}(C=c|X=x)~ \partial c}
+\\ &= \int_c{{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_X x + \beta_C c\right\}\mathclose{}} ~\mathbb{p}(C=c|X=x)~ \partial c}
 && \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
-\\ &= \int_c{{\color{red}{\pi(x,c)}}~ \operatorname{p}(C=c|X=x)~ \partial c}
+\\ &= \int_c{{\color{red}{\pi(x,c)}}~ \mathbb{p}(C=c|X=x)~ \partial c}
 && \text{(model definition of } \pi \text{, in reverse)}
 \end{aligned}$$
 

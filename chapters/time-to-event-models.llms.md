@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -95,7 +95,7 @@ However, these outcome observations are not *entirely* missing. We know that tho
 
 > **NOTE:**
 >
-> **Example 1 (Six patients followed for relapse)** Suppose a study follows six cancer patients in remission for up to 12 months, and we want to estimate the 12-month relapse risk, $1 - {\operatorname{S}\mathopen{}\left(12\right)\mathclose{}}$, where $\operatorname{S}$ is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of time to relapse (in months). [Table 1](#tbl-tte-overview-patients) shows each patient’s observed follow-up time and event indicator (1 = relapse observed; 0 = [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor)).
+> **Example 1 (Six patients followed for relapse)** Suppose a study follows six cancer patients in remission for up to 12 months, and we want to estimate the 12-month relapse risk, $1 - {\mathbb{S}\mathopen{}\left(12\right)\mathclose{}}$, where $\mathbb{S}$ is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of time to relapse (in months). [Table 1](#tbl-tte-overview-patients) shows each patient’s observed follow-up time and event indicator (1 = relapse observed; 0 = [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor)).
 >
 > > **NOTE:**
 > >
@@ -117,7 +117,7 @@ However, these outcome observations are not *entirely* missing. We know that tho
 > **Using the censored observations.** The [Kaplan-Meier estimator](../chapters/intro-to-survival-analysis.llms.md#def-KM-estimator) keeps each censored patient in the [risk set](../chapters/intro-to-survival-analysis.llms.md#def-risk-set) until their censoring time [\[1, Ch. 2\]](#ref-kleinbaum2012survival). Relapses occur at 3 months (6 patients at risk) and at 7 months (4 patients at risk: C, D, E, F), so
 >
 > $$\begin{aligned}
-> {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(12\right)\mathclose{}}
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(12\right)\mathclose{}}
 > &= \mathopen{}\left(1 - \frac{1}{6}\right)\mathclose{} \cdot \mathopen{}\left(1 - \frac{1}{4}\right)\mathclose{}
 > && \text{(product over the event times 3 and 7)}
 > \\

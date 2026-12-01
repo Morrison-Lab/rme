@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -93,15 +93,15 @@ run_graphs <- TRUE
 >
 > **Exercise 1** Recall the key characteristics of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential):
 >
-> - [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\operatorname{f}(t)$
-> - [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\operatorname{S}(t)$
+> - [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$
+> - [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$
 > - [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\lambda}(t)$
 
 > **NOTE:**
 >
 > *Solution 1*. $$\begin{aligned}
-> \operatorname{p}(t) &= \lambda e^{-\lambda t}\\
-> \operatorname{S}(t) &= e^{-\lambda t}\\
+> \mathbb{p}(t) &= \lambda e^{-\lambda t}\\
+> \mathbb{S}(t) &= e^{-\lambda t}\\
 > {\lambda}(t) &= \lambda
 > \end{aligned}$$
 >
@@ -111,7 +111,7 @@ run_graphs <- TRUE
 >
 > **Theorem 1 (Survival function of the exponential distribution)** If $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate $\lambda > 0$, then for $t \ge 0$:
 >
-> $$\operatorname{S}(t) = e^{-\lambda t}$$
+> $$\mathbb{S}(t) = e^{-\lambda t}$$
 
 > **NOTE:**
 >
@@ -119,7 +119,7 @@ run_graphs <- TRUE
 
 > **NOTE:**
 >
-> **Example 1 (Survival probability of an exponential time)** Suppose an event time $T$ is exponential with rate $\lambda = 0.1$ events per year. By [Theorem 1](#thm-exp-surv), the probability of surviving past 5 years is $\operatorname{S}(5) = e^{-\lambda \cdot 5}$. The code below computes this value from the formula and from R’s exponential distribution function:
+> **Example 1 (Survival probability of an exponential time)** Suppose an event time $T$ is exponential with rate $\lambda = 0.1$ events per year. By [Theorem 1](#thm-exp-surv), the probability of surviving past 5 years is $\mathbb{S}(5) = e^{-\lambda \cdot 5}$. The code below computes this value from the formula and from R’s exponential distribution function:
 >
 > Show R code
 >
@@ -130,7 +130,7 @@ run_graphs <- TRUE
 > surv_pexp <- pexp(exp_t, rate = exp_lambda, lower.tail = FALSE)
 > ```
 >
-> The formula gives $\operatorname{S}(5) =$ 0.6065, and [`pexp()`](https://rdrr.io/r/stats/Exponential.html) gives 0.6065, so the two agree.
+> The formula gives $\mathbb{S}(5) =$ 0.6065, and [`pexp()`](https://rdrr.io/r/stats/Exponential.html) gives 0.6065, so the two agree.
 
 > **NOTE:**
 >
@@ -171,7 +171,7 @@ Let’s make two generalizations. First, we let the [hazard](../chapters/intro-t
 >
 > **Definition 1 (conditional hazard)** The **conditional hazard** of [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $T$ at value $t$, given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [conditional density](https://morrison-lab.github.io/pds/expectation.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$, given $T \ge t$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
-> $${\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\operatorname{p}(T=t|T\ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{1}$$
+> $${\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{1}$$
 
 > **NOTE:**
 >
@@ -199,7 +199,7 @@ Also:
 >
 > **Definition 4 (Baseline survival function)** The **baseline survival function** is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for an individual whose covariates are all equal to their default values.
 >
-> $$\operatorname{S}_0(t) \stackrel{\text{def}}{=}\operatorname{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})$$
+> $$\mathbb{S}_0(t) \stackrel{\text{def}}{=}\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})$$
 
 Now, let’s define ***how*** the hazard function depends on covariates. We typically use a log link to model the relationship between the hazard function, ${\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the linear component, $\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, as in Poisson models ([models for count outcomes](../chapters/count-regression.llms.md)); specifically:
 
@@ -672,60 +672,60 @@ If ${\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}
 
 > **NOTE:**
 >
-> **Corollary 4 (Linear model for log-negative-log survival)** $${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} =
-> {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\operatorname{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}}  + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+> **Corollary 4 (Linear model for log-negative-log survival)** $${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} =
+> {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}}  + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 
 > **NOTE:**
 >
 > *Proof*. This derivation uses [Theorem 13](#thm-log-cuhaz-parallel).
 >
 > $$\begin{aligned}
-> {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}}
-> &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}} && \text{(substituting } \operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\text{)} \\
+> {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}} && \text{(substituting } \mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\text{)} \\
 > &= {\operatorname{log}\mathopen{}\left\{-(-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))\right\}\mathclose{}} && \text{(logarithm inverts the exponential)} \\
 > &= {\operatorname{log}\mathopen{}\left\{{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} && \text{(double negation)} \\
 > &= {\operatorname{log}\mathopen{}\left\{{\Lambda}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&& \text{(applying the parallel log-cumulative-hazard theorem)} \\
-> &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\operatorname{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&& \text{(substituting baseline cumulative hazard } {\Lambda}_0(t) = -\log \operatorname{S}_0(t)\text{)}
+> &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&& \text{(substituting baseline cumulative hazard } {\Lambda}_0(t) = -\log \mathbb{S}_0(t)\text{)}
 > \end{aligned}
 > \tag{28}$$
 
 > **NOTE:**
 >
-> **Theorem 14 (Survival functions are exponential multiples of** $\operatorname{S}_0(t)$) $$\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\operatorname{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$$
+> **Theorem 14 (Survival functions are exponential multiples of** $\mathbb{S}_0(t)$) $$\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$$
 
 > **NOTE:**
 >
 > *Proof*. This derivation uses [Theorem 12](#thm-ph-cuhaz).
 >
 > $$\begin{aligned}
-> \operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> \mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} && \text{(survival function in terms of cumulative hazard)} \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot {\Lambda}_0(t)\right\}\mathclose{}} && \text{(applying the PH cumulative-hazard theorem)} \\
 > &= \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{- {\Lambda}_0(t)\right\}\mathclose{}}\right)\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} && \text{(power rule for exponents } e^{ab} = (e^a)^b\text{)} \\
-> &= \mathopen{}\left[\operatorname{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} && \text{(survival in terms of cumulative hazard at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{: } \operatorname{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}_0(t)\right\}\mathclose{}}\text{)}
+> &= \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} && \text{(survival in terms of cumulative hazard at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{: } \mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}_0(t)\right\}\mathclose{}}\text{)}
 > \end{aligned}
 > \tag{29}$$
 
 ### 2.0.2 Summary of proportional hazards model structure and assumptions
 
-**Joint [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of data set**: $\mathcal{L}\stackrel{\text{def}}{=}\operatorname{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}| \mathbf{X}= \mathbf{x})$
+**Joint [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of data set**: $\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}| \mathbf{X}= \mathbf{x})$
 
-**Marginal likelihood contribution of obs. *i*** : $\mathcal{L}_i \stackrel{\text{def}}{=}\operatorname{p}(Y_i= y_i, D_i = d_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$
+**Marginal likelihood contribution of obs. *i*** : $\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i= y_i, D_i = d_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$
 
 *[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) Observations Assumption:* $\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i$
 
 *[Non-Informative Censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) Assumption:* $T_i\perp\!\!\!\perp C_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i$
 
-$$\mathcal{L}_i \propto [\operatorname{f}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i} [\operatorname{S}_T(y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{1-d_i}
-= \operatorname{S}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i) \cdot [{\lambda}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i}$$
+$$\mathcal{L}_i \propto [\mathbb{f}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i} [\mathbb{S}_T(y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{1-d_i}
+= \mathbb{S}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i) \cdot [{\lambda}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i}$$
 
-**[Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)**: $\operatorname{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{P}(T > t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \int_{u=t}^{\infty} \operatorname{f}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
+**[Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)**: $\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{P}(T > t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \int_{u=t}^{\infty} \mathbb{f}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
 
-**[Probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)**: $\operatorname{f}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\operatorname{p}(T=t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\operatorname{S}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\lambda}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \operatorname{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
+**[Probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)**: $\mathbb{f}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\mathbb{S}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\lambda}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 
-**[Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz)**: ${\Lambda}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = -{\operatorname{log}\mathopen{}\left\{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
+**[Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz)**: ${\Lambda}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
 
-**[Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard)**: ${\lambda}(t |\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\operatorname{p}(T=t|T\ge t,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\Lambda}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\operatorname{f}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\operatorname{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$
+**[Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard)**: ${\lambda}(t |\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\Lambda}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\mathbb{f}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$
 
 **[Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio)**: $\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}$
 
@@ -989,7 +989,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 >
 > **Lemma 4 (Exact discretization of the survival factor)** Partition $[0, \max_j Y_j]$ into intervals of width $\Delta t$ with left endpoints $\tau$, and assume each observed time $Y_j$ falls on an interval boundary (for an interior $Y_j$ the identity instead holds in the $\Delta t \to 0$ limit). Then each subject’s survival factor is the *exact* product of its per-interval conditional survival probabilities:
 >
-> $$\operatorname{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = \prod_{\tau < Y_j} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{},
+> $$\mathbb{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = \prod_{\tau < Y_j} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{},
 > \tag{30}$$
 >
 > where $q_j(\tau)$ is the [interval failure probability](../chapters/intro-to-survival-analysis.llms.md#def-interval-fail-prob).
@@ -1017,7 +1017,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > so [Equation 30](#eq-surv-discretized) gives
 >
 > $$\begin{aligned}
-> \operatorname{S}(1.5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)
+> \mathbb{S}(1.5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)
 > &= \prod_{\tau \in {\mathopen{}\left\{0,\, 0.5,\, 1.0\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}
 > && \text{(three intervals)}
 > \\
@@ -1028,7 +1028,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > && \text{(arithmetic)}
 > \end{aligned}$$
 >
-> which matches the closed form $\operatorname{S}(1.5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = {\operatorname{exp}\mathopen{}\left\{-0.1 \times 1.5\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.15\right\}\mathclose{}} \approx 0.8607$ exactly, confirming that the discretization introduces no error.
+> which matches the closed form $\mathbb{S}(1.5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = {\operatorname{exp}\mathopen{}\left\{-0.1 \times 1.5\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.15\right\}\mathclose{}} \approx 0.8607$ exactly, confirming that the discretization introduces no error.
 
 > **NOTE:**
 >
@@ -1036,7 +1036,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 >
 > $$\mathcal{L}
 > = \prod_{j=1}^{n}
-> \operatorname{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,
+> \mathbb{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,
 > {\lambda}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)^{D_j},
 > \tag{31}$$
 >
@@ -1044,16 +1044,16 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> *Proof*. A subject observed to fail ($D_j = 1$) contributes the event-time [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) ${\lambda}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,\operatorname{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)$, while a subject still [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) ($D_j = 0$) contributes the survival probability $\operatorname{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)$. Under noninformative censoring the two cases combine into the single contribution $\operatorname{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,{\lambda}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)^{D_j}$ (the [likelihood with censoring](../chapters/intro-to-survival-analysis.llms.md#sec-likelihood-with-censoring) section). Subjects are independent, so the full likelihood is the product of these contributions over $j$.
+> *Proof*. A subject observed to fail ($D_j = 1$) contributes the event-time [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) ${\lambda}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,\mathbb{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)$, while a subject still [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) ($D_j = 0$) contributes the survival probability $\mathbb{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)$. Under noninformative censoring the two cases combine into the single contribution $\mathbb{S}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,{\lambda}(Y_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)^{D_j}$ (the [likelihood with censoring](../chapters/intro-to-survival-analysis.llms.md#sec-likelihood-with-censoring) section). Subjects are independent, so the full likelihood is the product of these contributions over $j$.
 
 > **NOTE:**
 >
 > **Example 5 (A two-subject likelihood)** Suppose subject $1$ fails at $Y_1 = 3$ ($D_1 = 1$) and subject $2$ is still censored at $Y_2 = 5$ ($D_2 = 0$). Then [Equation 31](#eq-obs-lik) gives
 >
 > $$\mathcal{L}
-> = \underbrace{\operatorname{S}(3 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)\,{\lambda}(3 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}_{\text{subject 1 fails}}
+> = \underbrace{\mathbb{S}(3 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)\,{\lambda}(3 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}_{\text{subject 1 fails}}
 > \;\times\;
-> \underbrace{\operatorname{S}(5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}_{\text{subject 2 censored}} .$$
+> \underbrace{\mathbb{S}(5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}_{\text{subject 2 censored}} .$$
 >
 > The failing subject contributes both a survival factor and a hazard factor; the censored subject contributes only a survival factor.
 
@@ -1411,7 +1411,7 @@ $$\mathcal{L}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
     {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{{\Lambda}_0(\tilde{T}_j)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}\right\}\mathclose{}},
 \tag{41}$$
 
-where $\delta_j$ is the event [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) and $\tilde{T}_j$ the observed time for subject $j$ — the same quantities denoted $D_j$ and $Y_j$ in the censored-data likelihood lemma, so $\tilde{T}_j = Y_j = \min(T_j, C_j)$ and $\delta_j = D_j$ — using ${\lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\color{blue}{{\lambda}_0(t)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}$ ([Theorem 8](#thm-ph-haz-decomp)) and $\operatorname{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{{\Lambda}_0(t)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}\right\}\mathclose{}}$ (by [Theorem 12](#thm-ph-cuhaz), using $\operatorname{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$ from the [survival/cumulative hazard relationship](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz)). Take the coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ as given and maximize over the [baseline hazard](#def-base-hazard) ${\lambda}_0(\cdot)$. We build up to the Breslow estimator’s profile-likelihood justification through a chain of lemmas: the [point-mass form](#lem-ph-breslow-point-mass) of the maximizing hazard, the [resulting profile likelihood](#lem-ph-breslow-profile-lik), the [maximizer of each point mass](#lem-ph-breslow-mle), and the [assembly that recovers the partial likelihood](#lem-ph-breslow-closes-loop).
+where $\delta_j$ is the event [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) and $\tilde{T}_j$ the observed time for subject $j$ — the same quantities denoted $D_j$ and $Y_j$ in the censored-data likelihood lemma, so $\tilde{T}_j = Y_j = \min(T_j, C_j)$ and $\delta_j = D_j$ — using ${\lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\color{blue}{{\lambda}_0(t)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}$ ([Theorem 8](#thm-ph-haz-decomp)) and $\mathbb{S}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{{\Lambda}_0(t)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}\right\}\mathclose{}}$ (by [Theorem 12](#thm-ph-cuhaz), using $\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$ from the [survival/cumulative hazard relationship](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz)). Take the coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ as given and maximize over the [baseline hazard](#def-base-hazard) ${\lambda}_0(\cdot)$. We build up to the Breslow estimator’s profile-likelihood justification through a chain of lemmas: the [point-mass form](#lem-ph-breslow-point-mass) of the maximizing hazard, the [resulting profile likelihood](#lem-ph-breslow-profile-lik), the [maximizer of each point mass](#lem-ph-breslow-mle), and the [assembly that recovers the partial likelihood](#lem-ph-breslow-closes-loop).
 
 > **NOTE:**
 >
@@ -2346,7 +2346,7 @@ y_i &\sim N(\eta_i,\sigma^2)
 - In survival analysis, the equivalent of $y_i$ is the event time $t_i$, which is unknown for the [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) observations.
 - The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) event time can be tricky to calculate:
 
-$$\hat{\text{E}}[T|X=x] = \int_{t=0}^{\infty} \mathop{\hat{\operatorname{S}}}\nolimits(t)dt$$
+$$\hat{\text{E}}[T|X=x] = \int_{t=0}^{\infty} \mathop{\hat{\mathbb{S}}}\nolimits(t)dt$$
 
 ### 7.4.4 Wide prediction intervals
 
@@ -2466,7 +2466,7 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 
 ------------------------------------------------------------------------
 
-Suppose that an individual has a survival time $T$ which has [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\operatorname{S}(t)$, meaning that $\Pr(T> t) = \operatorname{S}(t)$. Then $S(T)$ has a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on $(0,1)$:
+Suppose that an individual has a survival time $T$ which has [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$, meaning that $\Pr(T> t) = \mathbb{S}(t)$. Then $S(T)$ has a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on $(0,1)$:
 
 $$\begin{aligned}
 \Pr(S(T_i) \le u)
@@ -4330,14 +4330,14 @@ In the MrOS study, at 5 years of follow-up:
 
 The cumulative incidence at time $t$ is calculated as:
 
-$$\hat{F}_k(t) = \sum_{t_i \le t} {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \times \frac{d_{ki}}{n_i}$$
+$$\hat{F}_k(t) = \sum_{t_i \le t} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \times \frac{d_{ki}}{n_i}$$
 
 where:
 
 - $t_i$ are the ordered event times
 - $d_{ki}$ is the number of type-$k$ events at time $t_i$
 - $n_i$ is the [number at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk) at time $t_i$
-- ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}$ is the [Kaplan-Meier estimate](../chapters/intro-to-survival-analysis.llms.md#def-KM-estimator) of event-free survival just before time $t_i$
+- ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}$ is the [Kaplan-Meier estimate](../chapters/intro-to-survival-analysis.llms.md#def-KM-estimator) of event-free survival just before time $t_i$
 
 The estimation proceeds in steps:
 
@@ -4387,7 +4387,7 @@ These two cumulative incidences sum to less than the overall event probability b
 
 #### Naive vs. Proper Cumulative Incidence
 
-A naive approach treats competing events as censored and uses the standard Kaplan-Meier method: $1 - {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$. This naive Kaplan-Meier approach overestimates the true cumulative incidence because it assumes censored individuals (including those who died) have the same risk as those still event-free.
+A naive approach treats competing events as censored and uses the standard Kaplan-Meier method: $1 - {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$. This naive Kaplan-Meier approach overestimates the true cumulative incidence because it assumes censored individuals (including those who died) have the same risk as those still event-free.
 
 Show R code
 

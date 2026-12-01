@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -25,7 +25,7 @@ $${\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\math
 
 # 2 Epi 203: Statistical inference
 
-$$\mathcal{L}(\theta) \stackrel{\text{def}}{=}\operatorname{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \Theta = \theta)$$
+$$\mathcal{L}(\theta) \stackrel{\text{def}}{=}\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \Theta = \theta)$$
 
 $$\ell\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\theta)\right\}\mathclose{}}$$
 
@@ -139,7 +139,7 @@ $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delt
 
 Generalized linear models have three components:
 
-1.  The **outcome distribution** family: $\operatorname{p}(Y|\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))$
+1.  The **outcome distribution** family: $\mathbb{p}(Y|\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))$
 
 2.  The **link function**: $g(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 
@@ -448,20 +448,20 @@ Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes t
 >
 > | Name | Symbols | Definition |
 > |:---|----|----|
-> | [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\operatorname{f}(t), \operatorname{p}(t)$ | $\operatorname{p}(T=t)$ |
-> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | $\operatorname{F}(t), \mathbb{P}(t)$ | $\mathbb{P}(T\leq t)$ |
-> | [Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | $\operatorname{S}(t), \bar{\operatorname{F}}(t)$ | $\mathbb{P}(T > t)$ |
-> | [Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | $\lambda(t), \operatorname{h}(t)$ | $\operatorname{p}(T=t|T\ge t)$ |
-> | [Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | $\Lambda(t), \operatorname{H}(t)$ | $\int_{u=-\infty}^t {\lambda}(u)du$ |
+> | [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\mathbb{f}(t), \mathbb{p}(t)$ | $\mathbb{p}(T=t)$ |
+> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | $\mathbb{F}(t), \mathbb{P}(t)$ | $\mathbb{P}(T\leq t)$ |
+> | [Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | $\mathbb{P}(T > t)$ |
+> | [Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | $\lambda(t), \mathbb{h}(t)$ | $\mathbb{p}(T=t|T\ge t)$ |
+> | [Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | $\Lambda(t), \mathbb{H}(t)$ | $\int_{u=-\infty}^t {\lambda}(u)du$ |
 > | [Log-hazard function](../chapters/proportional-hazards-models.llms.md#def-loghaz) | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}$ |
 >
 > Table 1: Probability distribution functions
 
 ### 4.2.2 Diagram of survival distribution function relationships
 
-$$\operatorname{f}(t)
-\xleftarrow[\operatorname{S}(t){\lambda}(t)]{-S'(t)}
-\operatorname{S}(t)
+$$\mathbb{f}(t)
+\xleftarrow[\mathbb{S}(t){\lambda}(t)]{-S'(t)}
+\mathbb{S}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}}
 {\Lambda}(t)
 \xleftarrow[]{\int_{u=0}^t {\lambda}(u)du}
@@ -469,10 +469,10 @@ $$\operatorname{f}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 \eta(t)$$
 
-$$\operatorname{f}(t)
-\xrightarrow[\int_{u=t}^\infty \operatorname{f}(u)du]{\operatorname{f}(t)/{\lambda}(t)}
-\operatorname{S}(t)
-\xrightarrow[-\log{\operatorname{S}(t)}]{}
+$$\mathbb{f}(t)
+\xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)du]{\mathbb{f}(t)/{\lambda}(t)}
+\mathbb{S}(t)
+\xrightarrow[-\log{\mathbb{S}(t)}]{}
 {\Lambda}(t)
 \xrightarrow[{\Lambda}'(t)]{}
 {\lambda}(t)
@@ -482,10 +482,10 @@ $$\operatorname{f}(t)
 ### 4.2.3 Survival likelihood contributions, assuming non-informative censoring
 
 $$\begin{aligned}
-\operatorname{p}(Y=y,D=d)
-&= [\operatorname{f}_T(y)]^{d} [\operatorname{S}_T(y)]^{1-d}
+\mathbb{p}(Y=y,D=d)
+&= [\mathbb{f}_T(y)]^{d} [\mathbb{S}_T(y)]^{1-d}
 \\
-&= [{\lambda}_T(y)]^{d} [\operatorname{S}_T(y)]
+&= [{\lambda}_T(y)]^{d} [\mathbb{S}_T(y)]
 \end{aligned}$$
 
 ### 4.2.4 Nonparametric time-to-event distribution estimators
@@ -494,7 +494,7 @@ $$\hat{{\lambda}}_i = \frac{d_i}{r_i}$$
 
 $$\hat{\kappa}_i = 1 - \hat{{\lambda}}_i = \frac{r_i - d_i}{r_i}$$
 
-$${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
+$${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
 
 $$\hat{{\Lambda}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\lambda}}_i$$
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -187,7 +187,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > 1.  Computing a running sum of arbitrary quantities (e.g. summing survival probabilities, or summing $1 - \hat\lambda_j$) instead of summing the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) $\hat\lambda_j = d_j / n_j$.
 >
-> 2.  Computing the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) correctly but then forgetting the final step, ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda(t)\right\}\mathclose{}}$, and reporting the cumulative hazard itself (or the KM product) as the Nelson-Aalen survival estimate.
+> 2.  Computing the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) correctly but then forgetting the final step, ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda(t)\right\}\mathclose{}}$, and reporting the cumulative hazard itself (or the KM product) as the Nelson-Aalen survival estimate.
 
 > **NOTE:**
 >
@@ -195,23 +195,23 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > $$\hat\Lambda(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j}$$
 >
-> and then converts it to a survival estimate using $\operatorname{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$:
+> and then converts it to a survival estimate using $\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}$:
 >
-> $${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda(t)\right\}\mathclose{}}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda(t)\right\}\mathclose{}}$$
 >
 > For example, at $t = 10$:
 >
 > $$\hat\Lambda(10) = \frac{1}{7} = 0.143,
 > \qquad
-> {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(10\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.143\right\}\mathclose{}} = 0.867$$
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(10\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.143\right\}\mathclose{}} = 0.867$$
 >
 > Contrast this with [Kaplan-Meier](../chapters/intro-to-survival-analysis.llms.md#def-KM-estimator), which multiplies [conditional survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-kappa):
 >
-> $${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{j: t_j \le t}\mathopen{}\left(1 - \frac{d_j}{n_j}\right)\mathclose{},
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{j: t_j \le t}\mathopen{}\left(1 - \frac{d_j}{n_j}\right)\mathclose{},
 > \qquad
-> {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(10\right)\mathclose{}} = 1 - \tfrac{1}{7} = 0.857$$
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(10\right)\mathclose{}} = 1 - \tfrac{1}{7} = 0.857$$
 >
-> The two estimators are close but **not** identical, and ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} \ge {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ always. Reporting the same numbers for both, or reporting $\hat\Lambda$ where $\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}$ was asked for, loses credit.
+> The two estimators are close but **not** identical, and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} \ge {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ always. Reporting the same numbers for both, or reporting $\hat\Lambda$ where $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}$ was asked for, loses credit.
 
 ## 2.3 Survival estimates are *step functions*: use the most recent event time
 
@@ -225,9 +225,9 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > *Solution*. $\hat S(t)$ is a **right-continuous step function**: it only changes at observed event times and stays flat in between. To evaluate it at $t = 17$, find the **most recent event time at or before 17**, which is $t = 14$ (the subsequent $t = 15^+$ is a censoring, not an event, so the curve does not step there). So:
 >
-> $${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(14\right)\mathclose{}} = 0.714,
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(14\right)\mathclose{}} = 0.714,
 > \qquad
-> {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(14\right)\mathclose{}} = 0.734$$
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(14\right)\mathclose{}} = 0.734$$
 >
 > Give the actual numbers, not just “it’s flat.”
 
@@ -247,8 +247,8 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > Reading from [Table 1](#tbl-km-na):
 >
-> - ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ first reaches $\le 0.5$ at $t = 18$ (where it drops to $0.476$), so the KM median is **18 months**.
-> - ${\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ first reaches $\le 0.5$ at $t = 21$ (where it drops to $0.319$), so the NA median is **21 months**.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ first reaches $\le 0.5$ at $t = 18$ (where it drops to $0.476$), so the KM median is **18 months**.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ first reaches $\le 0.5$ at $t = 21$ (where it drops to $0.319$), so the NA median is **21 months**.
 >
 > We can confirm this in R:
 >
@@ -319,25 +319,25 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > *Solution*. A full-credit answer connects the likelihood to the linear predictor through a chain of named components and assumptions. Using $\tilde X = (L, H, A, P, B, C)$:
 >
-> **Joint likelihood of the data set:** $$\mathcal{L}\stackrel{\text{def}}{=}\operatorname{p}(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)$$
+> **Joint likelihood of the data set:** $$\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)$$
 >
-> **Marginal likelihood contribution of observation** $i$: $$\mathcal{L}_i \stackrel{\text{def}}{=}\operatorname{p}(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)$$
+> **Marginal likelihood contribution of observation** $i$: $$\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)$$
 >
 > ***[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)-observations assumption*** (used to factor the likelihood): $$\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i$$
 >
-> ***[Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) assumption*** (used so each contribution reduces to survival and hazard terms): $T_i \perp\!\!\!\perp C_i \mid \tilde X_i$, giving $$\mathcal{L}_i \propto \mathopen{}\left[\operatorname{f}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}
-> \mathopen{}\left[\operatorname{S}(y_i \mid \tilde x_i)\right]\mathclose{}^{1 - d_i}
-> = \operatorname{S}(y_i \mid \tilde x_i)\cdot\mathopen{}\left[{\lambda}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}$$
+> ***[Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) assumption*** (used so each contribution reduces to survival and hazard terms): $T_i \perp\!\!\!\perp C_i \mid \tilde X_i$, giving $$\mathcal{L}_i \propto \mathopen{}\left[\mathbb{f}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}
+> \mathopen{}\left[\mathbb{S}(y_i \mid \tilde x_i)\right]\mathclose{}^{1 - d_i}
+> = \mathbb{S}(y_i \mid \tilde x_i)\cdot\mathopen{}\left[{\lambda}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}$$
 >
 > **Distribution functions** (define each one):
 >
-> $$\operatorname{S}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{P}(T > t \mid \tilde X = \tilde x) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t \mid \tilde x)\right\}\mathclose{}}$$
+> $$\mathbb{S}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{P}(T > t \mid \tilde X = \tilde x) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t \mid \tilde x)\right\}\mathclose{}}$$
 >
-> $$\operatorname{f}(t \mid \tilde x) \stackrel{\text{def}}{=}{\lambda}(t \mid \tilde x)\,\operatorname{S}(t \mid \tilde x)$$
+> $$\mathbb{f}(t \mid \tilde x) \stackrel{\text{def}}{=}{\lambda}(t \mid \tilde x)\,\mathbb{S}(t \mid \tilde x)$$
 >
-> $${\lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\operatorname{p}(T = t \mid T \ge t, \tilde X = \tilde x) = \frac{\operatorname{f}(t \mid \tilde x)}{\operatorname{S}(t \mid \tilde x)}$$
+> $${\lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{p}(T = t \mid T \ge t, \tilde X = \tilde x) = \frac{\mathbb{f}(t \mid \tilde x)}{\mathbb{S}(t \mid \tilde x)}$$
 >
-> $${\Lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\int_0^t {\lambda}(u \mid \tilde x)\,du = -\log\operatorname{S}(t \mid \tilde x)$$
+> $${\Lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\int_0^t {\lambda}(u \mid \tilde x)\,du = -\log\mathbb{S}(t \mid \tilde x)$$
 >
 > $$\eta(t \mid \tilde x) \stackrel{\text{def}}{=}\log{\lambda}(t \mid \tilde x)$$
 >
@@ -481,7 +481,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 | \# | Exam Q | Topic | The fix |
 |:--:|:--:|:---|:---|
 | 1 | 1.1 | Risk set after censoring ([Section 2.1](#sec-risk-set)) | Remove **everyone** who has an event *or* is censored from later risk sets. |
-| 2 | 1.1 | Nelson-Aalen ([Section 2.2](#sec-na-exp)) | Sum hazards $d_j/n_j$, then $\mathop{\hat{\operatorname{S}}}\nolimits_{\text{NA}}= {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda\right\}\mathclose{}}$. |
+| 2 | 1.1 | Nelson-Aalen ([Section 2.2](#sec-na-exp)) | Sum hazards $d_j/n_j$, then $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}= {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda\right\}\mathclose{}}$. |
 | 3 | 1.3 | Reading $\hat S(t)$ ([Section 2.3](#sec-step-function)) | Step function: use the most recent event time $\le t$; give the number. |
 | 4 | 1.4 | Median survival ([Section 2.4](#sec-median)) | First $t$ with $\hat S(t) \le 0.5$ — not a mean, not an exponential fit. |
 | 5 | 1.5 | Role of censoring ([Section 2.5](#sec-censoring-role)) | Denominator until censoring; never the event numerator. |

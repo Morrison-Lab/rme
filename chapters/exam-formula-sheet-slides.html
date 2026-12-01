@@ -258,7 +258,7 @@
 <span class="header-section-number">2</span> Epi 203: Statistical inference</h1>
 
 </section><section class="slide level2"><div style="column-count: 2; column-gap: 2em;">
-<p><span class="math display">\[\mathcal{L}(\theta) \stackrel{\text{def}}{=}\operatorname{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \Theta = \theta)\]</span></p>
+<p><span class="math display">\[\mathcal{L}(\theta) \stackrel{\text{def}}{=}\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \Theta = \theta)\]</span></p>
 <p><span class="math display">\[\ell\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\theta)\right\}\mathclose{}}\]</span></p>
 <p><span class="math display">\[\ell'\stackrel{\text{def}}{=}\frac{\partial}{\partial \theta} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\theta)\]</span></p>
 <p><span class="math display">\[\ell''\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{\top}} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\]</span></p>
@@ -377,7 +377,7 @@ t_{n-p}\mathopen{}\left(1-\frac{\alpha}{2}\right)\mathclose{}
 
 </section><section class="slide level2 scrollable"><p>Generalized linear models have three components:</p>
 <ol type="1">
-<li><p>The <strong>outcome distribution</strong> family: <span class="math inline">\(\operatorname{p}(Y|\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))\)</span></p></li>
+<li><p>The <strong>outcome distribution</strong> family: <span class="math inline">\(\mathbb{p}(Y|\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))\)</span></p></li>
 <li><p>The <strong>link function</strong>: <span class="math inline">\(g(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></p></li>
 <li><p>The <strong>linear component</strong>: <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \beta\)</span></p></li>
 </ol>
@@ -635,27 +635,27 @@ Table&nbsp;1: Probability distribution functions
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">Probability density function (PDF)</a></td>
-<td><span class="math inline">\(\operatorname{f}(t), \operatorname{p}(t)\)</span></td>
-<td><span class="math inline">\(\operatorname{p}(T=t)\)</span></td>
+<td><span class="math inline">\(\mathbb{f}(t), \mathbb{p}(t)\)</span></td>
+<td><span class="math inline">\(\mathbb{p}(T=t)\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">Cumulative distribution function (CDF)</a></td>
-<td><span class="math inline">\(\operatorname{F}(t), \mathbb{P}(t)\)</span></td>
+<td><span class="math inline">\(\mathbb{F}(t), \mathbb{P}(t)\)</span></td>
 <td><span class="math inline">\(\mathbb{P}(T\leq t)\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival function</a></td>
-<td><span class="math inline">\(\operatorname{S}(t), \bar{\operatorname{F}}(t)\)</span></td>
+<td><span class="math inline">\(\mathbb{S}(t), \bar{\mathbb{F}}(t)\)</span></td>
 <td><span class="math inline">\(\mathbb{P}(T &gt; t)\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-hazard">Hazard function</a></td>
-<td><span class="math inline">\(\lambda(t), \operatorname{h}(t)\)</span></td>
-<td><span class="math inline">\(\operatorname{p}(T=t|T\ge t)\)</span></td>
+<td><span class="math inline">\(\lambda(t), \mathbb{h}(t)\)</span></td>
+<td><span class="math inline">\(\mathbb{p}(T=t|T\ge t)\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">Cumulative hazard function</a></td>
-<td><span class="math inline">\(\Lambda(t), \operatorname{H}(t)\)</span></td>
+<td><span class="math inline">\(\Lambda(t), \mathbb{H}(t)\)</span></td>
 <td><span class="math inline">\(\int_{u=-\infty}^t {\lambda}(u)du\)</span></td>
 </tr>
 <tr class="even">
@@ -670,9 +670,9 @@ Table&nbsp;1: Probability distribution functions
 </div>
 <h3 id="diagram-of-survival-distribution-function-relationships">Diagram of survival distribution function relationships</h3>
 <p><span class="math display">\[
-\operatorname{f}(t)
-\xleftarrow[\operatorname{S}(t){\lambda}(t)]{-S'(t)}
-\operatorname{S}(t)
+\mathbb{f}(t)
+\xleftarrow[\mathbb{S}(t){\lambda}(t)]{-S'(t)}
+\mathbb{S}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}}
 {\Lambda}(t)
 \xleftarrow[]{\int_{u=0}^t {\lambda}(u)du}
@@ -681,10 +681,10 @@ Table&nbsp;1: Probability distribution functions
 \eta(t)
 \]</span></p>
 <p><span class="math display">\[
-\operatorname{f}(t)
-\xrightarrow[\int_{u=t}^\infty \operatorname{f}(u)du]{\operatorname{f}(t)/{\lambda}(t)}
-\operatorname{S}(t)
-\xrightarrow[-\log{\operatorname{S}(t)}]{}
+\mathbb{f}(t)
+\xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)du]{\mathbb{f}(t)/{\lambda}(t)}
+\mathbb{S}(t)
+\xrightarrow[-\log{\mathbb{S}(t)}]{}
 {\Lambda}(t)
 \xrightarrow[{\Lambda}'(t)]{}
 {\lambda}(t)
@@ -694,16 +694,16 @@ Table&nbsp;1: Probability distribution functions
 <h3 id="survival-likelihood-contributions-assuming-non-informative-censoring">Survival likelihood contributions, assuming non-informative censoring</h3>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{p}(Y=y,D=d)
-&amp;= [\operatorname{f}_T(y)]^{d} [\operatorname{S}_T(y)]^{1-d}
+\mathbb{p}(Y=y,D=d)
+&amp;= [\mathbb{f}_T(y)]^{d} [\mathbb{S}_T(y)]^{1-d}
 \\
-&amp;= [{\lambda}_T(y)]^{d} [\operatorname{S}_T(y)]
+&amp;= [{\lambda}_T(y)]^{d} [\mathbb{S}_T(y)]
 \end{aligned}
 \]</span></p>
 <h3 id="nonparametric-time-to-event-distribution-estimators">Nonparametric time-to-event distribution estimators</h3>
 <p><span class="math display">\[\hat{{\lambda}}_i = \frac{d_i}{r_i}\]</span></p>
 <p><span class="math display">\[\hat{\kappa}_i = 1 - \hat{{\lambda}}_i = \frac{r_i - d_i}{r_i}\]</span></p>
-<p><span class="math display">\[{\mathop{\hat{\operatorname{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></p>
+<p><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></p>
 <p><span class="math display">\[\hat{{\Lambda}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\lambda}}_i\]</span></p>
 <h3 id="proportional-hazards-model-structure">Proportional hazards model structure</h3>
 <table class="caption-top">

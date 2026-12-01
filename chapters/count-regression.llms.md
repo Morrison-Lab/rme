@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 # Acknowledgements
 
@@ -1910,27 +1910,27 @@ glm1_nb |>
 
 > **NOTE:**
 >
-> | Parameter                      | Log-Mean |  SE  |     95% CI     |   z   |   p   |
-> |:-------------------------------|:--------:|:----:|:--------------:|:-----:|:-----:|
-> | (Intercept)                    |   3.52   | 3.18 | (-2.71, 9.76)  | 1.11  | 0.268 |
-> | homeless (homeless)            |   2.02   | 0.90 |  (0.25, 3.79)  | 2.24  | 0.025 |
-> | age                            |  -0.09   | 0.06 | (-0.20, 0.03)  | -1.44 | 0.151 |
-> | sex (F)                        |  -0.35   | 1.16 | (-2.62, 1.92)  | -0.30 | 0.762 |
-> | ethn (AA)                      |   0.27   | 1.15 | (-1.98, 2.52)  | 0.24  | 0.814 |
-> | ethn (Hispanic)                |   2.41   | 2.15 | (-1.80, 6.62)  | 1.12  | 0.262 |
-> | ethn (Other)                   |  -1.94   | 2.11 | (-6.07, 2.20)  | -0.92 | 0.359 |
-> | polydrug (multiple drugs used) |  -3.77   | 1.79 | (-7.28, -0.26) | -2.11 | 0.035 |
-> | hivstat (HIV+)                 |  -2.67   | 1.74 | (-6.09, 0.75)  | -1.53 | 0.126 |
-> | sexabuse (yes)                 |  -2.13   | 1.33 | (-4.74, 0.47)  | -1.61 | 0.108 |
-> | hplsns                         |  -0.01   | 0.10 | (-0.20, 0.18)  | -0.10 | 0.918 |
+> | Parameter                        | Log-Mean |  SE  |     95% CI     |   z   |   p   |
+> |:---------------------------------|:--------:|:----:|:--------------:|:-----:|:-----:|
+> | (Intercept)                      |   3.52   | 3.18 | (-2.71, 9.76)  | 1.11  | 0.268 |
+> | homeless \[homeless\]            |   2.02   | 0.90 |  (0.25, 3.79)  | 2.24  | 0.025 |
+> | age                              |  -0.09   | 0.06 | (-0.20, 0.03)  | -1.44 | 0.151 |
+> | sex \[F\]                        |  -0.35   | 1.16 | (-2.62, 1.92)  | -0.30 | 0.762 |
+> | ethn \[AA\]                      |   0.27   | 1.15 | (-1.98, 2.52)  | 0.24  | 0.814 |
+> | ethn \[Hispanic\]                |   2.41   | 2.15 | (-1.80, 6.62)  | 1.12  | 0.262 |
+> | ethn \[Other\]                   |  -1.94   | 2.11 | (-6.07, 2.20)  | -0.92 | 0.359 |
+> | polydrug \[multiple drugs used\] |  -3.77   | 1.79 | (-7.28, -0.26) | -2.11 | 0.035 |
+> | hivstat \[HIV+\]                 |  -2.67   | 1.74 | (-6.09, 0.75)  | -1.53 | 0.126 |
+> | sexabuse \[yes\]                 |  -2.13   | 1.33 | (-4.74, 0.47)  | -1.61 | 0.108 |
+> | hplsns                           |  -0.01   | 0.10 | (-0.20, 0.18)  | -0.10 | 0.918 |
 >
-> Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
 >
 > | Parameter   | Coefficient |    95% CI    |
 > |:------------|:-----------:|:------------:|
 > | (Intercept) |    0.09     | (0.05, 0.15) |
 >
-> Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
 >
 > Table 7: Negative binomial model for needle-sharing data
 
@@ -1994,28 +1994,28 @@ zinf_pois |>
 
 > **NOTE:**
 >
-> | Parameter                      |  IRR  |  SE  |    95% CI     |   z   |    p    |
-> |:-------------------------------|:-----:|:----:|:-------------:|:-----:|:-------:|
-> | (Intercept)                    | 0.42  | 0.42 | (0.06, 2.94)  | -0.87 |  0.385  |
-> | homeless (homeless)            | 4.13  | 0.90 | (2.70, 6.32)  | 6.54  | \< .001 |
-> | age                            | 1.02  | 0.02 | (0.99, 1.06)  | 1.14  |  0.256  |
-> | sex (F)                        | 10.01 | 3.44 | (5.10, 19.63) | 6.70  | \< .001 |
-> | ethn (AA)                      | 11.21 | 4.24 | (5.35, 23.51) | 6.40  | \< .001 |
-> | ethn (Hispanic)                | 0.62  | 0.25 | (0.28, 1.36)  | -1.20 |  0.230  |
-> | ethn (Other)                   | 1.25  | 0.64 | (0.46, 3.42)  | 0.43  |  0.664  |
-> | polydrug (multiple drugs used) | 0.98  | 0.50 | (0.36, 2.68)  | -0.03 |  0.974  |
-> | hivstat (HIV+)                 | 0.36  | 0.18 | (0.14, 0.97)  | -2.02 |  0.044  |
-> | sexabuse (yes)                 | 0.09  | 0.03 | (0.05, 0.18)  | -6.87 | \< .001 |
-> | hplsns                         | 1.05  | 0.03 | (0.99, 1.12)  | 1.66  |  0.096  |
+> | Parameter                        |  IRR  |  SE  |    95% CI     |   z   |    p    |
+> |:---------------------------------|:-----:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)                      | 0.42  | 0.42 | (0.06, 2.94)  | -0.87 |  0.385  |
+> | homeless \[homeless\]            | 4.13  | 0.90 | (2.70, 6.32)  | 6.54  | \< .001 |
+> | age                              | 1.02  | 0.02 | (0.99, 1.06)  | 1.14  |  0.256  |
+> | sex \[F\]                        | 10.01 | 3.44 | (5.10, 19.63) | 6.70  | \< .001 |
+> | ethn \[AA\]                      | 11.21 | 4.24 | (5.35, 23.51) | 6.40  | \< .001 |
+> | ethn \[Hispanic\]                | 0.62  | 0.25 | (0.28, 1.36)  | -1.20 |  0.230  |
+> | ethn \[Other\]                   | 1.25  | 0.64 | (0.46, 3.42)  | 0.43  |  0.664  |
+> | polydrug \[multiple drugs used\] | 0.98  | 0.50 | (0.36, 2.68)  | -0.03 |  0.974  |
+> | hivstat \[HIV+\]                 | 0.36  | 0.18 | (0.14, 0.97)  | -2.02 |  0.044  |
+> | sexabuse \[yes\]                 | 0.09  | 0.03 | (0.05, 0.18)  | -6.87 | \< .001 |
+> | hplsns                           | 1.05  | 0.03 | (0.99, 1.12)  | 1.66  |  0.096  |
 >
-> Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
 >
-> | Parameter           | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
-> |:--------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
-> | (Intercept)         |    4.84    | 1.92 | (2.22, 10.55) | 3.97  | \< .001 |
-> | homeless (homeless) |    0.53    | 0.27 | (0.20, 1.44)  | -1.24 |  0.216  |
+> | Parameter             | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
+> |:----------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)           |    4.84    | 1.92 | (2.22, 10.55) | 3.97  | \< .001 |
+> | homeless \[homeless\] |    0.53    | 0.27 | (0.20, 1.44)  | -1.24 |  0.216  |
 >
-> Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
 >
 > Table 9: Zero-inflated Poisson model
 
@@ -2043,34 +2043,34 @@ zinf_nb |>
 
 > **NOTE:**
 >
-> | Parameter                      | IRR  |  SE   |        95% CI        |   z   |   p   |
-> |:-------------------------------|:----:|:-----:|:--------------------:|:-----:|:-----:|
-> | (Intercept)                    | 0.58 | 2.93  | (2.76e-05, 12031.38) | -0.11 | 0.914 |
-> | homeless (homeless)            | 2.66 | 1.94  |    (0.64, 11.08)     | 1.34  | 0.180 |
-> | age                            | 1.02 | 0.10  |     (0.85, 1.23)     | 0.26  | 0.798 |
-> | sex (F)                        | 8.11 | 13.94 |    (0.28, 235.47)    | 1.22  | 0.223 |
-> | ethn (AA)                      | 9.40 | 12.29 |    (0.72, 121.95)    | 1.71  | 0.087 |
-> | ethn (Hispanic)                | 0.90 | 1.38  |    (0.04, 18.04)     | -0.07 | 0.945 |
-> | ethn (Other)                   | 1.46 | 2.97  |    (0.03, 77.95)     | 0.19  | 0.851 |
-> | polydrug (multiple drugs used) | 0.79 | 2.02  |  (5.15e-03, 120.47)  | -0.09 | 0.926 |
-> | hivstat (HIV+)                 | 0.42 | 0.52  |     (0.04, 4.72)     | -0.70 | 0.481 |
-> | sexabuse (yes)                 | 0.09 | 0.09  |     (0.01, 0.65)     | -2.40 | 0.016 |
-> | hplsns                         | 1.03 | 0.12  |     (0.83, 1.29)     | 0.30  | 0.767 |
+> | Parameter                        | IRR  |  SE   |        95% CI        |   z   |   p   |
+> |:---------------------------------|:----:|:-----:|:--------------------:|:-----:|:-----:|
+> | (Intercept)                      | 0.58 | 2.93  | (2.76e-05, 12031.38) | -0.11 | 0.914 |
+> | homeless \[homeless\]            | 2.66 | 1.94  |    (0.64, 11.08)     | 1.34  | 0.180 |
+> | age                              | 1.02 | 0.10  |     (0.85, 1.23)     | 0.26  | 0.798 |
+> | sex \[F\]                        | 8.11 | 13.94 |    (0.28, 235.47)    | 1.22  | 0.223 |
+> | ethn \[AA\]                      | 9.40 | 12.29 |    (0.72, 121.95)    | 1.71  | 0.087 |
+> | ethn \[Hispanic\]                | 0.90 | 1.38  |    (0.04, 18.04)     | -0.07 | 0.945 |
+> | ethn \[Other\]                   | 1.46 | 2.97  |    (0.03, 77.95)     | 0.19  | 0.851 |
+> | polydrug \[multiple drugs used\] | 0.79 | 2.02  |  (5.15e-03, 120.47)  | -0.09 | 0.926 |
+> | hivstat \[HIV+\]                 | 0.42 | 0.52  |     (0.04, 4.72)     | -0.70 | 0.481 |
+> | sexabuse \[yes\]                 | 0.09 | 0.09  |     (0.01, 0.65)     | -2.40 | 0.016 |
+> | hplsns                           | 1.03 | 0.12  |     (0.83, 1.29)     | 0.30  | 0.767 |
 >
-> Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
 >
-> | Parameter           | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
-> |:--------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
-> | (Intercept)         |    4.70    | 1.94 | (2.09, 10.56) | 3.75  | \< .001 |
-> | homeless (homeless) |    0.49    | 0.26 | (0.17, 1.40)  | -1.33 |  0.182  |
+> | Parameter             | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
+> |:----------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)           |    4.70    | 1.94 | (2.09, 10.56) | 3.75  | \< .001 |
+> | homeless \[homeless\] |    0.49    | 0.26 | (0.17, 1.40)  | -1.33 |  0.182  |
 >
-> Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
 >
 > | Parameter   | Coefficient |    95% CI    |
 > |:------------|:-----------:|:------------:|
 > | (Intercept) |    1.49     | (0.54, 4.09) |
 >
-> Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
+> \# Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
 >
 > Table 10: Zero-inflated negative binomial model
 

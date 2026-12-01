@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -207,9 +207,9 @@ A risk is a probability, so it is unitless and lies between 0 and 1. A risk is o
 
 > **NOTE:**
 >
-> *Solution 1*. $$\mathop{\hat{\operatorname{p}}}\nolimits(MI|OC) = \frac{13}{5000} = 0.0026$$
+> *Solution 1*. $$\mathop{\hat{\mathbb{p}}}\nolimits(MI|OC) = \frac{13}{5000} = 0.0026$$
 >
-> $$\mathop{\hat{\operatorname{p}}}\nolimits(MI|\neg OC) = \frac{7}{10000} = 7\times 10^{-4}$$
+> $$\mathop{\hat{\mathbb{p}}}\nolimits(MI|\neg OC) = \frac{7}{10000} = 7\times 10^{-4}$$
 
 > **NOTE:**
 >
@@ -321,9 +321,9 @@ See the note about working with percentages in the [algebra page of the lab’s 
 >
 > In [Solution 1](#sol-compute-probs), we estimated that:
 >
-> $$\mathop{\hat{\operatorname{p}}}\nolimits(MI|OC) = 0.0026$$
+> $$\mathop{\hat{\mathbb{p}}}\nolimits(MI|OC) = 0.0026$$
 >
-> $$\mathop{\hat{\operatorname{p}}}\nolimits(MI|\neg OC) = 7\times 10^{-4}$$
+> $$\mathop{\hat{\mathbb{p}}}\nolimits(MI|\neg OC) = 7\times 10^{-4}$$
 >
 > Now, estimate the *[relative risk](#def-RR)* of MI for OC versus non-OC.
 
@@ -341,7 +341,7 @@ See the note about working with percentages in the [algebra page of the lab’s 
 >
 > $$\begin{aligned}
 > \hat\rho(OC, \neg OC)
-> &=\frac{\mathop{\hat{\operatorname{p}}}\nolimits(MI|OC)}{\mathop{\hat{\operatorname{p}}}\nolimits(MI|\neg OC)}\\
+> &=\frac{\mathop{\hat{\mathbb{p}}}\nolimits(MI|OC)}{\mathop{\hat{\mathbb{p}}}\nolimits(MI|\neg OC)}\\
 > &= \frac{0.0026}{7\times 10^{-4}}\\
 > &= 3.714286
 > \end{aligned}$$
@@ -508,7 +508,7 @@ $$\xi(\pi_2,\pi_1) = {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^
 >
 > $$\begin{aligned}
 > \delta(\neg OC, OC)
-> &= \mathop{\hat{\operatorname{p}}}\nolimits(MI|\neg OC) - \mathop{\hat{\operatorname{p}}}\nolimits(MI|OC)\\
+> &= \mathop{\hat{\mathbb{p}}}\nolimits(MI|\neg OC) - \mathop{\hat{\mathbb{p}}}\nolimits(MI|OC)\\
 > &= 7\times 10^{-4} - 0.0026\\
 > &= -0.0019\\
 > &= -\delta(OC, \neg OC)
@@ -539,7 +539,7 @@ $$\xi(\pi_2,\pi_1) = {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^
 >
 > $$\begin{aligned}
 > \rho(\neg OC, OC)
-> &=\frac{\mathop{\hat{\operatorname{p}}}\nolimits(MI|\neg OC)}{\mathop{\hat{\operatorname{p}}}\nolimits(MI|OC)}\\
+> &=\frac{\mathop{\hat{\mathbb{p}}}\nolimits(MI|\neg OC)}{\mathop{\hat{\mathbb{p}}}\nolimits(MI|OC)}\\
 > &= \frac{7\times 10^{-4}}{0.0026}\\
 > &= 0.269231\\
 > &= \frac{1}{\rho(OC, \neg OC)}
@@ -570,7 +570,7 @@ $$\xi(\pi_2,\pi_1) = {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^
 >
 > $$\begin{aligned}
 > \xi(\neg OC, OC)
-> &= \frac{\mathop{\hat{\operatorname{p}}}\nolimits(MI|\neg OC) - \mathop{\hat{\operatorname{p}}}\nolimits(MI|OC)}{\mathop{\hat{\operatorname{p}}}\nolimits(MI|OC)}\\
+> &= \frac{\mathop{\hat{\mathbb{p}}}\nolimits(MI|\neg OC) - \mathop{\hat{\mathbb{p}}}\nolimits(MI|OC)}{\mathop{\hat{\mathbb{p}}}\nolimits(MI|OC)}\\
 > &= \frac{-0.0019}{0.0026}\\
 > &= -0.730769
 > \end{aligned}$$
@@ -1216,48 +1216,48 @@ From this table, we have:
 > \text{ϙ}_{\omega}(A|B) &\stackrel{\text{def}}{=}\frac{\omega(A|B)}{\omega(A|\neg B)}
 > && \text{(definition of odds ratio)}
 > \\ &= \frac
-> {\mathopen{}\left(\frac{\operatorname{p}(A|B)}{\operatorname{p}(\neg A|B)}\right)\mathclose{}}
-> {\mathopen{}\left(\frac{\operatorname{p}(A|\neg B)}{\operatorname{p}(\neg A| \neg B)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(A|B)}{\mathbb{p}(\neg A|B)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(A|\neg B)}{\mathbb{p}(\neg A| \neg B)}\right)\mathclose{}}
 > && \text{(definition of conditional odds)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A|B)}{\operatorname{p}(\neg A|B)}\right)\mathclose{}
-> {\mathopen{}\left(\frac{\operatorname{p}(A|\neg B)}{\operatorname{p}(\neg A| \neg B)}\right)\mathclose{}}^{-1}
+> \mathopen{}\left(\frac{\mathbb{p}(A|B)}{\mathbb{p}(\neg A|B)}\right)\mathclose{}
+> {\mathopen{}\left(\frac{\mathbb{p}(A|\neg B)}{\mathbb{p}(\neg A| \neg B)}\right)\mathclose{}}^{-1}
 > && \text{(division is multiplication by the reciprocal)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A|B)}{\operatorname{p}(\neg A|B)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg A| \neg B)}{\operatorname{p}(A|\neg B)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(A|B)}{\mathbb{p}(\neg A|B)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg A| \neg B)}{\mathbb{p}(A|\neg B)}\right)\mathclose{}
 > && \text{(the reciprocal of a fraction flips it)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A|B)}{\operatorname{p}(\neg A|B)} \cdot\frac{\operatorname{p}(B)}{\operatorname{p}(B)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg A| \neg B)}{\operatorname{p}(A|\neg B)} \cdot\frac{\operatorname{p}(\neg B)}{\operatorname{p}(\neg B)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(A|B)}{\mathbb{p}(\neg A|B)} \cdot\frac{\mathbb{p}(B)}{\mathbb{p}(B)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg A| \neg B)}{\mathbb{p}(A|\neg B)} \cdot\frac{\mathbb{p}(\neg B)}{\mathbb{p}(\neg B)}\right)\mathclose{}
 > && \text{(multiply each factor by 1)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A,B)}{\operatorname{p}(\neg A,B)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg A, \neg B)}{\operatorname{p}(A, \neg B)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(A,B)}{\mathbb{p}(\neg A,B)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg A, \neg B)}{\mathbb{p}(A, \neg B)}\right)\mathclose{}
 > && \text{(law of conditional probability, in each of the four terms)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B,A)}{{\color{red}{\operatorname{p}(B,\neg A)}}}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B, \neg A)}{{\color{teal}{\operatorname{p}(\neg B, A)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B,A)}{{\color{red}{\mathbb{p}(B,\neg A)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B, \neg A)}{{\color{teal}{\mathbb{p}(\neg B, A)}}}\right)\mathclose{}
 > && \text{(joint probabilities are symmetric in their arguments)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B,A)}{{\color{teal}{\operatorname{p}(\neg B, A)}}}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B, \neg A)}{{\color{red}{\operatorname{p}(B,\neg A)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B,A)}{{\color{teal}{\mathbb{p}(\neg B, A)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B, \neg A)}{{\color{red}{\mathbb{p}(B,\neg A)}}}\right)\mathclose{}
 > && \text{(swap the two highlighted denominators)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B,A) / \operatorname{p}(A)}{\operatorname{p}(\neg B, A) / \operatorname{p}(A)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B, \neg A) / \operatorname{p}(\neg A)}{\operatorname{p}(B,\neg A) / \operatorname{p}(\neg A)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B,A) / \mathbb{p}(A)}{\mathbb{p}(\neg B, A) / \mathbb{p}(A)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B, \neg A) / \mathbb{p}(\neg A)}{\mathbb{p}(B,\neg A) / \mathbb{p}(\neg A)}\right)\mathclose{}
 > && \text{(divide the top and bottom of each factor by the same quantity)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B|A)}{\operatorname{p}(\neg B|A)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B| \neg A)}{\operatorname{p}(B|\neg A)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B|A)}{\mathbb{p}(\neg B|A)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B| \neg A)}{\mathbb{p}(B|\neg A)}\right)\mathclose{}
 > && \text{(definition of conditional probability, in each of the four terms)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B|A)}{\operatorname{p}(\neg B|A)}\right)\mathclose{}
-> {\mathopen{}\left(\frac{\operatorname{p}(B|\neg A)}{\operatorname{p}(\neg B| \neg A)}\right)\mathclose{}}^{-1}
+> \mathopen{}\left(\frac{\mathbb{p}(B|A)}{\mathbb{p}(\neg B|A)}\right)\mathclose{}
+> {\mathopen{}\left(\frac{\mathbb{p}(B|\neg A)}{\mathbb{p}(\neg B| \neg A)}\right)\mathclose{}}^{-1}
 > && \text{(a flipped fraction is the reciprocal of the original)}
 > \\ &= \frac
-> {\mathopen{}\left(\frac{\operatorname{p}(B|A)}{\operatorname{p}(\neg B|A)}\right)\mathclose{}}
-> {\mathopen{}\left(\frac{\operatorname{p}(B|\neg A)}{\operatorname{p}(\neg B| \neg A)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(B|A)}{\mathbb{p}(\neg B|A)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(B|\neg A)}{\mathbb{p}(\neg B| \neg A)}\right)\mathclose{}}
 > && \text{(multiplication by the reciprocal is division)}
 > \\ &= \frac{\omega(B|A)}{\omega(B|\neg A)}
 > && \text{(definition of conditional odds)}
@@ -1319,48 +1319,48 @@ Conditional odds ratios have the same reversibility property:
 > \text{ϙ}_{\omega}(A|B, C) &\stackrel{\text{def}}{=}\frac{\omega(A|B, C)}{\omega(A|\neg B, C)}
 > && \text{(definition of odds ratio)}
 > \\ &= \frac
-> {\mathopen{}\left(\frac{\operatorname{p}(A|B, C)}{\operatorname{p}(\neg A|B, C)}\right)\mathclose{}}
-> {\mathopen{}\left(\frac{\operatorname{p}(A|\neg B, C)}{\operatorname{p}(\neg A| \neg B, C)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(A|B, C)}{\mathbb{p}(\neg A|B, C)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(A|\neg B, C)}{\mathbb{p}(\neg A| \neg B, C)}\right)\mathclose{}}
 > && \text{(definition of conditional odds)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A|B, C)}{\operatorname{p}(\neg A|B, C)}\right)\mathclose{}
-> {\mathopen{}\left(\frac{\operatorname{p}(A|\neg B, C)}{\operatorname{p}(\neg A| \neg B, C)}\right)\mathclose{}}^{-1}
+> \mathopen{}\left(\frac{\mathbb{p}(A|B, C)}{\mathbb{p}(\neg A|B, C)}\right)\mathclose{}
+> {\mathopen{}\left(\frac{\mathbb{p}(A|\neg B, C)}{\mathbb{p}(\neg A| \neg B, C)}\right)\mathclose{}}^{-1}
 > && \text{(division is multiplication by the reciprocal)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A|B, C)}{\operatorname{p}(\neg A|B, C)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg A| \neg B, C)}{\operatorname{p}(A|\neg B, C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(A|B, C)}{\mathbb{p}(\neg A|B, C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg A| \neg B, C)}{\mathbb{p}(A|\neg B, C)}\right)\mathclose{}
 > && \text{(the reciprocal of a fraction flips it)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A|B, C)}{\operatorname{p}(\neg A|B, C)} \cdot\frac{\operatorname{p}(B \mid C)}{\operatorname{p}(B \mid C)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg A| \neg B, C)}{\operatorname{p}(A|\neg B, C)} \cdot\frac{\operatorname{p}(\neg B \mid C)}{\operatorname{p}(\neg B \mid C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(A|B, C)}{\mathbb{p}(\neg A|B, C)} \cdot\frac{\mathbb{p}(B \mid C)}{\mathbb{p}(B \mid C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg A| \neg B, C)}{\mathbb{p}(A|\neg B, C)} \cdot\frac{\mathbb{p}(\neg B \mid C)}{\mathbb{p}(\neg B \mid C)}\right)\mathclose{}
 > && \text{(multiply each factor by 1)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(A,B \mid C)}{\operatorname{p}(\neg A,B \mid C)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg A, \neg B \mid C)}{\operatorname{p}(A, \neg B \mid C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(A,B \mid C)}{\mathbb{p}(\neg A,B \mid C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg A, \neg B \mid C)}{\mathbb{p}(A, \neg B \mid C)}\right)\mathclose{}
 > && \text{(law of conditional probability, in each of the four terms)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B,A \mid C)}{{\color{red}{\operatorname{p}(B,\neg A \mid C)}}}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B, \neg A \mid C)}{{\color{teal}{\operatorname{p}(\neg B, A \mid C)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B,A \mid C)}{{\color{red}{\mathbb{p}(B,\neg A \mid C)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B, \neg A \mid C)}{{\color{teal}{\mathbb{p}(\neg B, A \mid C)}}}\right)\mathclose{}
 > && \text{(joint probabilities are symmetric in their arguments)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B,A \mid C)}{{\color{teal}{\operatorname{p}(\neg B, A \mid C)}}}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B, \neg A \mid C)}{{\color{red}{\operatorname{p}(B,\neg A \mid C)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B,A \mid C)}{{\color{teal}{\mathbb{p}(\neg B, A \mid C)}}}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B, \neg A \mid C)}{{\color{red}{\mathbb{p}(B,\neg A \mid C)}}}\right)\mathclose{}
 > && \text{(swap the two highlighted denominators)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B,A \mid C) / \operatorname{p}(A \mid C)}{\operatorname{p}(\neg B, A \mid C) / \operatorname{p}(A \mid C)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B, \neg A \mid C) / \operatorname{p}(\neg A \mid C)}{\operatorname{p}(B,\neg A \mid C) / \operatorname{p}(\neg A \mid C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B,A \mid C) / \mathbb{p}(A \mid C)}{\mathbb{p}(\neg B, A \mid C) / \mathbb{p}(A \mid C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B, \neg A \mid C) / \mathbb{p}(\neg A \mid C)}{\mathbb{p}(B,\neg A \mid C) / \mathbb{p}(\neg A \mid C)}\right)\mathclose{}
 > && \text{(divide the top and bottom of each factor by the same quantity)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B|A, C)}{\operatorname{p}(\neg B|A, C)}\right)\mathclose{}
-> \mathopen{}\left(\frac{\operatorname{p}(\neg B| \neg A, C)}{\operatorname{p}(B|\neg A, C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(B|A, C)}{\mathbb{p}(\neg B|A, C)}\right)\mathclose{}
+> \mathopen{}\left(\frac{\mathbb{p}(\neg B| \neg A, C)}{\mathbb{p}(B|\neg A, C)}\right)\mathclose{}
 > && \text{(definition of conditional probability, in each of the four terms)}
 > \\ &=
-> \mathopen{}\left(\frac{\operatorname{p}(B|A, C)}{\operatorname{p}(\neg B|A, C)}\right)\mathclose{}
-> {\mathopen{}\left(\frac{\operatorname{p}(B|\neg A, C)}{\operatorname{p}(\neg B| \neg A, C)}\right)\mathclose{}}^{-1}
+> \mathopen{}\left(\frac{\mathbb{p}(B|A, C)}{\mathbb{p}(\neg B|A, C)}\right)\mathclose{}
+> {\mathopen{}\left(\frac{\mathbb{p}(B|\neg A, C)}{\mathbb{p}(\neg B| \neg A, C)}\right)\mathclose{}}^{-1}
 > && \text{(a flipped fraction is the reciprocal of the original)}
 > \\ &= \frac
-> {\mathopen{}\left(\frac{\operatorname{p}(B|A, C)}{\operatorname{p}(\neg B|A, C)}\right)\mathclose{}}
-> {\mathopen{}\left(\frac{\operatorname{p}(B|\neg A, C)}{\operatorname{p}(\neg B| \neg A, C)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(B|A, C)}{\mathbb{p}(\neg B|A, C)}\right)\mathclose{}}
+> {\mathopen{}\left(\frac{\mathbb{p}(B|\neg A, C)}{\mathbb{p}(\neg B| \neg A, C)}\right)\mathclose{}}
 > && \text{(multiplication by the reciprocal is division)}
 > \\ &= \frac{\omega(B|A, C)}{\omega(B|\neg A, C)}
 > && \text{(definition of conditional odds)}

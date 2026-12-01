@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-21: 17:33:59 (UTC)
+Last modified: 2026-12-01: 4:33:41 (UTC)
 
 This appendix lists the package versions currently recorded in `renv.lock`. [Table 1](#tbl-renv-package-versions) is generated directly from the lockfile.
 
@@ -245,7 +245,7 @@ This appendix lists the package versions currently recorded in `renv.lock`. [Tab
 > | regress3d      | regress3d      | 1.0.0.9000 | GitHub     |
 > | rematch        | rematch        | 2.0.0      | Repository |
 > | rematch2       | rematch2       | 2.1.2      | Repository |
-> | renv           | renv           | 1.2.2      | Repository |
+> | renv           | renv           | 1.3.1      | Repository |
 > | reprex         | reprex         | 2.1.1      | Repository |
 > | reshape2       | reshape2       | 1.4.5      | Repository |
 > | rex            | rex            | 1.2.2      | Repository |
