@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01: 4:33:41 (UTC)
+Last modified: 2026-12-01: 5:26:43 (UTC)
 
 # 1 Online R learning resources
 
@@ -145,9 +145,36 @@ For a detailed comparison of these approaches, see [`?dplyr_by`](https://dplyr.t
 
 # 9 Quarto
 
-Quarto is a system for writing documents with embedded R code and/or results:
+> **NOTE:**
+>
+> **Definition 1 (Literate programming)** **[Literate programming](https://en.wiktionary.org/wiki/literate_programming)** is a way of writing a program as an explanation for human readers: one source file interleaves prose and code, and software produces from that file both a document for people and code for a computer [\[18\]](#ref-knuth84).
+
+> **NOTE:**
+>
+> **Example 1 (A Quarto file as a literate program)**  
+>
+> Here is a Quarto source file that explains a calculation in prose and holds the R code that performs it:
+>
+> ```` markdown
+> The mean of 2, 4 and 9 is `r mean(c(2, 4, 9))`.
+>
+> ```{r}
+> mean(c(2, 4, 9))
+> ```
+> ````
+>
+> Rendering the file runs the code, and the rendered document shows the result, 5, both in the sentence and below the code chunk. The file is a [literate program](#def-literate-programming), because one source holds the prose and the code, and the render builds the document from it.
+
+> **NOTE:**
+>
+> **Example 2 (A script and a separate report)**  
+>
+> An R script that writes its output to a CSV file, whose numbers an author then copies into a Word report, is not [literate programming](#def-literate-programming). The prose and the code live in separate files, and no software builds the report from the code, so the report goes stale when the script changes.
+
+Quarto is a [literate programming](#def-literate-programming) system for writing documents with embedded R code and its output:
 
 - Read this ASAP: <https://r4ds.hadley.nz/communicate>
+- For the history of the idea and other tools, see the Wikipedia article [Literate programming](https://en.wikipedia.org/wiki/Literate_programming).
 - Then use this for reference: <https://quarto.org/docs/reference/>
 - Learn LaTeX in 30 minutes (not everything in here is relevant to Quarto): <https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes>
 - LaTeX symbol reference guide: <https://oeis.org/wiki/List_of_LaTeX_mathematical_symbols>
@@ -176,8 +203,6 @@ For more details, see:
 - Quarto PDF engine documentation: <https://quarto.org/docs/output-formats/pdf-engine.html>
 - TinyTeX documentation: <https://yihui.org/tinytex/>
 - Video tutorial: [Preparing RStudio to Generate PDF Files with Quarto and TinyTeX](https://www.youtube.com/watch?v=OUWOx80eJqk)
-
-See Knuth [\[18\]](#ref-knuth84) for additional discussion of literate programming.
 
 # 10 One source file, multiple outputs
 

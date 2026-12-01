@@ -3936,7 +3936,7 @@
     "href": "chapters/intro-to-R.html#building-pdf-documents",
     "title": "Statistical Computing in R",
     "section": "\n9.1 Building PDF documents",
-    "text": "9.1 Building PDF documents\nTo compile Quarto documents to PDF, you need a LaTeX installation. TinyTeX is a lightweight, portable LaTeX distribution recommended for use with Quarto.\nRecommended method (run from the terminal/command line):\nquarto install tinytex\nAlternative method (run from the R console):\n\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()\n\nFor more details, see:\n\nQuarto PDF engine documentation: https://quarto.org/docs/output-formats/pdf-engine.html\n\nTinyTeX documentation: https://yihui.org/tinytex/\n\nVideo tutorial: Preparing RStudio to Generate PDF Files with Quarto and TinyTeX\n\n\nSee Knuth [18] for additional discussion of literate programming.",
+    "text": "9.1 Building PDF documents\nTo compile Quarto documents to PDF, you need a LaTeX installation. TinyTeX is a lightweight, portable LaTeX distribution recommended for use with Quarto.\nRecommended method (run from the terminal/command line):\nquarto install tinytex\nAlternative method (run from the R console):\n\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()\n\nFor more details, see:\n\nQuarto PDF engine documentation: https://quarto.org/docs/output-formats/pdf-engine.html\n\nTinyTeX documentation: https://yihui.org/tinytex/\n\nVideo tutorial: Preparing RStudio to Generate PDF Files with Quarto and TinyTeX",
     "crumbs": [
       "Home",
       "Appendices",

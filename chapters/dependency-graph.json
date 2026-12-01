@@ -2045,6 +2045,15 @@
    "external": false
   },
   {
+   "id": "rme/intro-to-R#def-literate-programming",
+   "site": "rme",
+   "page": "intro-to-R",
+   "div": "def-literate-programming",
+   "kind": "def",
+   "title": "Literate programming",
+   "external": false
+  },
+  {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
    "site": "rme",
    "page": "intro-to-survival-analysis",
