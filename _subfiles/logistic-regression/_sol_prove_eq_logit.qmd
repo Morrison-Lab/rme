@@ -1,0 +1,16 @@
+:::{#sol-prove-eq-logit}
+#### Compose the logit function
+
+Using @def-logit-fn and @def-odds-fn:
+
+$$
+\ba
+\logit(\prob)
+&\eqdef \logf{\oddsf{\prob}}
+&& \text{(definition of logit)}
+\\ &= \logf{\frac{\prob}{1-\prob}}
+&& \text{(definition of the odds function)}
+\ea
+$$
+
+:::

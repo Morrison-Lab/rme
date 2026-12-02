@@ -21,7 +21,7 @@ options(digits = 6)
 ```
 
 
-## Acknowledgements {.unnumbered}
+# Acknowledgements {.unnumbered}
 
 This content is adapted from:
 
@@ -100,6 +100,18 @@ for both continuous and [categorical predictors](https://morrison-lab.github.io/
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sec_OR_logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-odds-multiplier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-cor-odds-multiplier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-odds-multiplier-name.qmd >}}
 
 # Estimating logistic regression models
 

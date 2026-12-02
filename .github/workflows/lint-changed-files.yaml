@@ -34,15 +34,20 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y jags libcurl4-openssl-dev libpng-dev libfontconfig1-dev libjpeg-dev libglpk-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libtiff5-dev libwebp-dev libnode109
+          sudo apt-get install -y jags libcurl4-openssl-dev libpng-dev libfontconfig1-dev libjpeg-dev libglpk-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libtiff-dev libwebp-dev libnode-dev
 
       - uses: r-lib/actions/setup-renv@v2
         env:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Add lintr options
+      # object_usage_linter resolves calls between rme's own functions
+      # through the installed namespace. Without this install it falls back
+      # to the global environment and reports every such call as an
+      # undefined function (Morrison-Lab/rme#1487).
+      # lintr finds its configuration, .lintr.R, by itself; no option is set.
+      - name: Install rme so lintr can resolve its functions
         run: |
-          cat('\noptions(lintr.linter_file = ".lintr")\n', file = "~/.Rprofile", append = TRUE)
+          install.packages(".", repos = NULL, type = "source")
         shell: Rscript {0}
 
       - name: Extract and lint files changed by this PR
