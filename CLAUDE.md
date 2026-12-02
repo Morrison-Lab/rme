@@ -47,6 +47,8 @@ Before committing any `.qmd`, `.R`, or config file change:
   - `_quarto-book.yml` --- the book/PDF TOC: add to `book.chapters:` (directly or inside a `part:` grouping)
   - `_quarto-handout.yml` --- a curated PDF-handout subset with its own `render:` list;
     add the page here too if it belongs in the handouts
+- Word (`docx`) handouts are rendered only on request (`publish.yml`'s `word` dispatch input, or the repository variable `RME_RENDER_WORD=true`);
+  the `word` profile (`_quarto-word.yml`, used as `--profile website,word`) adds their link to each HTML page
 - `_quarto.yml` repeats the website profile's format names (`html`, `revealjs`, `pdf`, `docx`) so that Quarto can reuse its cached chapter indexes when it resolves cross-chapter `.qmd` links.
   Without that list, the site render runs out of memory.
   When adding or removing a format in `_quarto-website.yml`, change the list in `_quarto.yml` to match.
@@ -64,6 +66,14 @@ Before committing any `.qmd`, `.R`, or config file change:
   - `{{< slidebreak >}}` and `---` are **not equivalent** and must not be combined: per `_extensions/slidebreak/slidebreak.lua`, the shortcode only renders a rule in the `revealjs` profile and is a no-op everywhere else, while a bare `---` renders a visible `<hr>` in *every* profile (book, website, PDF handout).
     When relocating an example/theorem div next to an existing `---` separator, replace that `---` with `{{< slidebreak >}}` rather than adding the shortcode alongside it --- leaving both introduces a stray `<hr>` in the non-slide renders.
 - Default to `#| code-fold: true` for figure/table chunks
+- Check that every model fit a chapter shows has converged, not only that the chunk ran:
+  read any fitting warnings, and check the fit's own convergence record
+  (`fit$converged` for `glm()` and `MASS::glm.nb()`;
+  `fit$fit$convergence == 0` and `fit$sdr$pdHess` for `glmmTMB::glmmTMB()`).
+  A fit that does not converge can pass one CI render with a warning and fail the next with an error, with no content change:
+  `MASS::glm.nb()` on the needle-sharing data did this on main in 2026-11
+  ([#1505](https://github.com/Morrison-Lab/rme/pull/1505)).
+  For a negative binomial fit on small, zero-heavy data, use `glmmTMB::glmmTMB(family = glmmTMB::nbinom2)`, which maximizes the likelihood directly.
 - Use div format (`:::{#fig-...}`) for figures and tables, not chunk-option `fig-cap`/`tbl-cap`
 - Do not indent `:::` fenced div markers inside lists
 - One source line per major phrase in prose --- keeps git diffs readable and review easier
@@ -165,7 +175,9 @@ Before committing any `.qmd`, `.R`, or config file change:
 - Always merge `main` into the feature branch when starting or resuming work on it
 - Merge `main` again before pushing --- not just before requesting review
 - Verify all changed hyperlinks before requesting review
-- If any `_subfiles/` were edited, add the "clear freezer" label
+- Add the "clear freezer" label only to force a full re-render;
+  the preview already drops the frozen results of pages whose included subfiles changed
+  ([Morrison-Lab/gha#1022](https://github.com/Morrison-Lab/gha/pull/1022))
 - Workflow / `.github/` / CI / infra changes go in their own dedicated PRs --- never mix them with book-content PRs
 - **Fact-check prose and reasoning when reviewing content changes**, per the
   global rule in `Morrison-Lab/ai-config`'s `shared/writing/fact-check-prose.md`:
@@ -190,6 +202,16 @@ Before committing any `.qmd`, `.R`, or config file change:
 - **Do not wait indefinitely for CI or review jobs.**
   When monitoring a PR, if a check has been `in_progress` for more than 5--10 minutes without completion, investigate immediately: check job logs for errors, look for blockers, and either fix issues or report what's stuck.
   Do not passively wait for slow or hung jobs to finish.
+
+### renv
+- A lockfile pin holds only as long as renv honors it.
+  renv 1.2.x described an archived locked package with the current CRAN entry's dependencies,
+  so current `runjags` (`rjags (>= 5-5)`) made `renv::restore()` swap the locked rjags 4-17 for 5-5,
+  which needs JAGS 5 and broke every CI restore against the runners' apt JAGS 4.3.2
+  ([#1516](https://github.com/Morrison-Lab/rme/pull/1516) moved to renv 1.3.1, which reads the archived DESCRIPTION).
+- When CI installs a version `renv.lock` doesn't name,
+  look for "The dependency tree was repaired" in the setup-renv log and check the renv version before adding a pin.
+- Keep rjags at 4.x until the runners install JAGS 5.
 
 ## Workflow Responsibility
 

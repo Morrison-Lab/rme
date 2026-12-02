@@ -1,0 +1,4 @@
+:::{#sol-controls-use-cases}
+[Controls](#def-controls) lack the [outcome](Intro-to-GLMs.qmd#def-outcome) in retrospective case-control studies (@def-cases-retrospective),
+and lack the exposure or treatment in prospective studies (@def-cases-prospective).
+:::

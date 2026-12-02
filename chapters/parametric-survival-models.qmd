@@ -117,8 +117,8 @@ ggplot() +
   geom_function(fun = gamma) +
   geom_point(aes(x = 1:5, y = gamma(1:5))) +
   xlim(1, 5) +
-  xlab("t") +
-  ylab(expression(Gamma(t))) + 
+  xlab("Argument, t") +
+  ylab("Gamma function,\nΓ(t)") +
   theme_bw() + 
   theme(axis.title.y = element_text(angle = 0)) +
   expand_limits(y = 0)
@@ -160,7 +160,7 @@ ggplot() +
   ) +
   theme_bw() +
   xlim(0, 2.5) +
-  ylab("f(t)") +
+  ylab("Density,\nf(t)") +
   theme(axis.title.y = element_text(angle = 0)) +
   theme(legend.position = "bottom") +
   guides(
@@ -266,9 +266,14 @@ We evaluate the hazard rate $\haz(t)$ at months $t = 1, 6, 12$ under three disti
 {{< slidebreak >}}
 
 :::{#exr-weibull}
+Verify the calculations in @exm-weibull-props.
+:::
 
-Verify the calculations in @exm-weibull-props and explain how the shape parameter $p$ affects cumulative hazard curves.
- 
+{{< slidebreak >}}
+
+:::{#exr-weibull-shape}
+In the setting of @exm-weibull-props,
+explain how the shape parameter $p$ affects [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves.
 :::
 
 {{< slidebreak >}}
@@ -357,7 +362,7 @@ ggplot() +
   ) +
   theme_bw() +
   xlim(0, 2.5) +
-  ylab("S(t)") +
+  ylab("Survival\nprobability,\nS(t)") +
   theme(axis.title.y = element_text(angle = 0)) +
   theme(legend.position = "bottom") +
   guides(

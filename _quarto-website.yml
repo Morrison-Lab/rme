@@ -48,6 +48,13 @@ website:
   # https://quarto.org/docs/websites/website-navigation.html#page-navigation
   page-navigation: true
   reader-mode: true
+  # Publishes llms.txt, a plain-text index of the site for language models.
+  # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
+  llms-txt: true
+  # Quarto opens search on a bare "f" or "s" keyup, which also fires after
+  # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
+  search:
+    keyboard-shortcut: ["/"]
   repo-url: https://github.com/Morrison-Lab/rme
   repo-actions: [edit, issue, source]
   google-analytics: "G-VLDZY2T3JF"
@@ -150,6 +157,7 @@ website:
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
+          - chapters/generalized-additive-models.qmd
           - chapters/time-to-event-models.qmd
           - chapters/intro-to-survival-analysis.qmd
           - chapters/proportional-hazards-models.qmd
@@ -169,64 +177,30 @@ bibliography: references.bib
 
 callouty-theorem:
   thm:
-    title-ref: true
-    override-title: false # do not have the filter set
-                          # or override a callout title
-    callout: # parameters of the wrapping callout
-             # see Quarto callout docs for details
-      type: lem  # same color as lem (royal blue); color set in custom-callout block below
-      appearance: minimal
-      collapse: false # foldable, open by default
-  lem:
-    title-ref: true
-    override-title: false
     callout:
       type: lem
-      appearance: minimal
-      collapse: false # foldable, open by default
+  lem:
+    callout:
+      type: lem
   cor:
-    title-ref: true
-    override-title: false
     callout:
       type: cor
-      appearance: minimal
-      collapse: false # foldable, open by default
   prp:
-    title-ref: true
-    override-title: false
     callout:
       type: prp
-      appearance: minimal
-      collapse: false # foldable, open by default
   cnj:
-    title-ref: true
-    override-title: false
     callout:
       type: cnj
-      appearance: minimal
-      collapse: false # foldable, open by default
   def:
-    title-ref: true
-    override-title: false
     callout:
       type: def
-      appearance: minimal
-      collapse: false # foldable, open by default
   exm:
-    title-ref: true
-    override-title: false
     callout:
       type: exm
-      appearance: default
-      collapse: false
       icon: false
   exr:
-    title-ref: true
-    override-title: false
     callout:
       type: exr
-      appearance: minimal
-      collapse: false # foldable, open by default
   proof: # also support wrapping proof-like environments
     override-title: true # override the callout title with
                          # the proof-type label,
@@ -244,12 +218,20 @@ callouty-theorem:
       collapse: true
       icon: false
   remark:
-    title-ref: true
-    override-title: false
     callout:
       type: remark
+  # Figures and tables are wrapped whole; the caption keeps its own
+  # "Figure 1" label, so there is no title override.
+  fig:
+    callout:
+      type: fig
       appearance: minimal
-      collapse: false # foldable, open by default
+      collapse: false
+  tbl:
+    callout:
+      type: tbl
+      appearance: minimal
+      collapse: false
 
 # Color palette for theorem/proof environments.
 # The coatless-quarto/custom-callout extension reads this block and injects
@@ -276,6 +258,10 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
+  fig:
+    color: "#757575"  # neutral grey: a figure or table is not a result
+  tbl:
+    color: "#757575"
 
 format:
   html:
@@ -287,6 +273,9 @@ format:
       dark: [darkly, custom.scss]
     # Replaces Quarto's two-way toggle with a Light / Off-white / Parchment / Dark dropdown.
     include-in-header: theme-picker.html
+    # Word is rendered only on request (rme#1458 decision 2), so the default
+    # site links slides and PDF only. _quarto-word.yml adds the Word link back.
+    format-links: [revealjs, pdf]
     toc: true
     toc-location: right
     toc-depth: 3

@@ -1,0 +1,36 @@
+# Thin caller of Morrison-Lab/gha's natural-number-set check.
+#
+# It flags the natural numbers in math (`\mathbb{N}`, `\Nat`, `\mathbb{N}_0`,
+# the character U+2115, ...) and the integers with a + script
+# (`\mathbb{Z}^+`) on lines a PR adds, and suggests `\nonnegints` (the
+# integers >= 0) or `\posints` (the integers > 0) from the macros library,
+# since sources disagree about whether those sets include 0.
+# It is diff-scoped, so it never reflags older text. Blocking.
+# Mark a deliberate use with
+# `<!-- check-number-sets: allow: <reason> -->`.
+#
+# Why it exists: Ezra, 2026-12-01, approved the rule and a check on changed
+# lines only. The macros came in Morrison-Lab/macros#459, the check in
+# Morrison-Lab/gha#2260; wiring: Morrison-Lab/gha#2259.
+# A manual run scans the whole tree.
+
+name: Check ambiguous natural-number sets
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-number-sets.yml@v3
+    with:
+      # Vendored and submodule files are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      # A manual run has no PR to diff against; make it report the whole tree.
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
