@@ -55,4 +55,7 @@ exclude = [
   "https://www.routledge.com/Generalized-Linear-Mixed-Models-.*",
   "https://regression.ucsf.edu/sites/g/files.*",
   "https://danieldsjoberg.com/ggsurvfit/",
+  # YouTube refuses CI runners' requests with an HTTP/2 protocol error on some runs
+  # (rme#1517 on 2026-12-02; mds and pds made the same exclusion); the links work in a browser.
+  "^https?://(www\\.)?youtube\\.com/",
 ]
