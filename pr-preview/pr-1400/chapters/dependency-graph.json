@@ -3,6 +3,16 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "nodes": [
   {
+   "id": "mds/algebra-exponentials#def-exponential-function",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-exponential-function",
+   "kind": "def",
+   "title": "exponential function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function"
+  },
+  {
    "id": "mds/algebra-exponentials#def-natural-log",
    "site": "mds",
    "page": "algebra-exponentials",
@@ -93,6 +103,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
   },
   {
+   "id": "mds/vector-calculus#def-hessian",
+   "site": "mds",
+   "page": "vector-calculus",
+   "div": "def-hessian",
+   "kind": "def",
+   "title": "hessian",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian"
+  },
+  {
    "id": "mds/vector-calculus#def-partial-derivative",
    "site": "mds",
    "page": "vector-calculus",
@@ -101,6 +121,16 @@
    "title": "partial derivative",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative"
+  },
+  {
+   "id": "mds/vector-calculus#thm-chain-vec",
+   "site": "mds",
+   "page": "vector-calculus",
+   "div": "thm-chain-vec",
+   "kind": "thm",
+   "title": "chain vec",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#thm-chain-vec"
   },
   {
    "id": "mds/vector-calculus#thm-deriv-lincom",
@@ -191,6 +221,16 @@
    "title": "expectation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
+  },
+  {
+   "id": "pds/expectation#thm-lie",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-lie",
+   "kind": "thm",
+   "title": "lie",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-lie"
   },
   {
    "id": "pds/independence#def-cind",
@@ -391,6 +431,16 @@
    "title": "variance",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
+  },
+  {
+   "id": "pds/variance-covariance#thm-total-variance",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "thm-total-variance",
+   "kind": "thm",
+   "title": "total variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance"
   },
   {
    "id": "rme/Intro-to-GLMs#def-canonical-link",
@@ -1725,24 +1775,6 @@
    "external": false
   },
   {
-   "id": "rme/def-incidence-rate#def-incidence-rate",
-   "site": "rme",
-   "page": "def-incidence-rate",
-   "div": "def-incidence-rate",
-   "kind": "def",
-   "title": "Incidence rate",
-   "external": false
-  },
-  {
-   "id": "rme/def-incidence-rate#thm-homogenous-incidence",
-   "site": "rme",
-   "page": "def-incidence-rate",
-   "div": "thm-homogenous-incidence",
-   "kind": "thm",
-   "title": "Incidence rate in a homogenous population",
-   "external": false
-  },
-  {
    "id": "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
    "site": "rme",
    "page": "exam-formula-sheet",
@@ -2010,6 +2042,15 @@
    "div": "thm-re-cov",
    "kind": "thm",
    "title": "Moments of the one-way random-effects model",
+   "external": false
+  },
+  {
+   "id": "rme/intro-to-R#def-literate-programming",
+   "site": "rme",
+   "page": "intro-to-R",
+   "div": "def-literate-programming",
+   "kind": "def",
+   "title": "Literate programming",
    "external": false
   },
   {
@@ -2514,6 +2555,15 @@
    "div": "cor-observed-equals-causal",
    "kind": "cor",
    "title": "Observed and causal marginal risks coincide without confounding",
+   "external": false
+  },
+  {
+   "id": "rme/logistic-regression#cor-odds-multiplier",
+   "site": "rme",
+   "page": "logistic-regression",
+   "div": "cor-odds-multiplier",
+   "kind": "cor",
+   "title": "Odds at one covariate pattern from the odds at another",
    "external": false
   },
   {
@@ -4127,6 +4177,16 @@
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks"
   },
   {
+   "id": "sds/logistic-inference#def-covariate-pattern",
+   "site": "sds",
+   "page": "logistic-inference",
+   "div": "def-covariate-pattern",
+   "kind": "def",
+   "title": "covariate pattern",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern"
+  },
+  {
    "id": "sds/model-validation#def-leverage",
    "site": "sds",
    "page": "model-validation",
@@ -4463,6 +4523,10 @@
    "pds/random-variables#def-normal"
   ],
   [
+   "rme/Linear-models-overview#thm-gaussian-resid-deviation",
+   "rme/Linear-models-overview#def-deviation-subpop-mean"
+  ],
+  [
    "rme/Linear-models-overview#thm-ols-mean-cov",
    "mds/linear-algebra-subspaces#def-full-column-rank"
   ],
@@ -4724,6 +4788,10 @@
   ],
   [
    "rme/causal-inference#thm-rct-identification",
+   "rme/causal-inference#def-ate"
+  ],
+  [
+   "rme/causal-inference#thm-rct-identification",
    "rme/causal-inference#def-consistency"
   ],
   [
@@ -4784,7 +4852,19 @@
   ],
   [
    "rme/count-regression#thm-nb-mixture-moments",
+   "pds/expectation#thm-lie"
+  ],
+  [
+   "rme/count-regression#thm-nb-mixture-moments",
+   "pds/variance-covariance#thm-total-variance"
+  ],
+  [
+   "rme/count-regression#thm-nb-mixture-moments",
    "rme/count-regression#def-nb-reg"
+  ],
+  [
+   "rme/count-regression#thm-pois-deviance-residual",
+   "rme/Linear-models-overview#def-saturated-model"
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
@@ -4796,7 +4876,19 @@
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "rme/count-regression#thm-pois-fitted-totals",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/count-regression#thm-pois-fitted-totals",
+   "sds/intro-MLEs#def-score-equation"
+  ],
+  [
+   "rme/count-regression#thm-pois-two-group-mle",
+   "mds/vector-calculus#def-hessian"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
@@ -4804,7 +4896,15 @@
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "rme/count-regression#thm-pois-two-group-mle",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/count-regression#thm-pois-two-group-mle",
+   "sds/intro-MLEs#def-score-equation"
   ],
   [
    "rme/count-regression#thm-pois-two-group-se",
@@ -4863,10 +4963,6 @@
    "rme/intro-to-survival-analysis#def-risk-set"
   ],
   [
-   "rme/def-incidence-rate#def-incidence-rate",
-   "sds/exploratory-descriptive#def-population"
-  ],
-  [
    "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
    "rme/intro-to-survival-analysis#def-risk-set"
   ],
@@ -4897,6 +4993,14 @@
   [
    "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
    "rme/generalized-additive-models#thm-smoothing-spline-large-penalty"
+  ],
+  [
+   "rme/generalized-additive-models#thm-truncated-power-spline",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "rme/generalized-additive-models#thm-truncated-power-spline",
+   "rme/generalized-additive-models#def-piecewise-polynomial"
   ],
   [
    "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -5055,6 +5159,10 @@
    "sds/nonparametric-models#def-empirical-cdf"
   ],
   [
+   "rme/intro-to-survival-analysis#thm-homogenous-incidence",
+   "rme/intro-to-survival-analysis#def-incidence-rate"
+  ],
+  [
    "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
    "pds/random-variables#def-quantile-function"
   ],
@@ -5087,6 +5195,22 @@
    "sds/estimation#def-estimator"
   ],
   [
+   "rme/logistic-regression#cor-d_odds_d_beta",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#cor-d_odds_d_beta",
+   "rme/logistic-regression#thm-d_odds_d_beta"
+  ],
+  [
+   "rme/logistic-regression#cor-diff-logodds",
+   "rme/logistic-regression#def-diff-covs"
+  ],
+  [
+   "rme/logistic-regression#cor-diff-logodds",
+   "rme/logistic-regression#lem-diff-logodds"
+  ],
+  [
    "rme/logistic-regression#cor-full-sample-pm",
    "rme/logistic-regression#def-causal-marginal-risk"
   ],
@@ -5105,6 +5229,22 @@
   [
    "rme/logistic-regression#cor-full-sample-pm",
    "sds/estimation#def-estimator"
+  ],
+  [
+   "rme/logistic-regression#cor-log-or",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "rme/logistic-regression#cor-log-or",
+   "rme/logistic-regression#cor-logistic-OR"
+  ],
+  [
+   "rme/logistic-regression#cor-logistic-OR",
+   "rme/logistic-regression#def-difflogodds"
+  ],
+  [
+   "rme/logistic-regression#cor-logistic-OR",
+   "rme/logistic-regression#lem-logistic-OR"
   ],
   [
    "rme/logistic-regression#cor-marginal-slope-nonindep",
@@ -5141,6 +5281,22 @@
   [
    "rme/logistic-regression#cor-observed-equals-causal",
    "rme/logistic-regression#thm-observed-marginal-risk"
+  ],
+  [
+   "rme/logistic-regression#cor-odds-multiplier",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "rme/logistic-regression#cor-odds-multiplier",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#cor-odds-multiplier",
+   "rme/logistic-regression#thm-logistic-OR"
+  ],
+  [
+   "rme/logistic-regression#cor-odds-multiplier",
+   "sds/logistic-inference#def-covariate-pattern"
   ],
   [
    "rme/logistic-regression#def-bootstrap-marginal-rd",
@@ -5265,6 +5421,14 @@
   [
    "rme/logistic-regression#lem-d_logodds-d_vb",
    "mds/vector-calculus#thm-deriv-lincom"
+  ],
+  [
+   "rme/logistic-regression#lem-d_logodds-d_x",
+   "mds/vector-calculus#thm-deriv-lincom"
+  ],
+  [
+   "rme/logistic-regression#lem-d_logodds-d_x",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/logistic-regression#lem-subgroup-pm-proportion",
@@ -5415,12 +5579,40 @@
    "sds/estimation#def-estimand"
   ],
   [
+   "rme/logistic-regression#thm-d_odds_d_beta",
+   "mds/vector-calculus#thm-chain-vec"
+  ],
+  [
+   "rme/logistic-regression#thm-d_odds_d_beta",
+   "rme/logistic-regression#lem-d_logodds-d_vb"
+  ],
+  [
+   "rme/logistic-regression#thm-d_odds_d_beta",
+   "rme/logistic-regression#lem-deriv-invodds"
+  ],
+  [
    "rme/logistic-regression#thm-d_pi_d_beta",
    "rme/logistic-regression#lem-d_logodds-d_vb"
   ],
   [
    "rme/logistic-regression#thm-d_pi_d_beta",
    "rme/logistic-regression#thm-d_prob-d_logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-est-se-diff-logodds",
+   "rme/logistic-regression#thm-var-diff-logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-est-se-diff-logodds",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/logistic-regression#thm-est-se-logodds",
+   "rme/logistic-regression#thm-var-logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-est-se-logodds",
+   "sds/intro-MLEs#def-mle"
   ],
   [
    "rme/logistic-regression#thm-g-computation-consistency",
@@ -5553,6 +5745,18 @@
   [
    "rme/parametric-survival-models#thm-weibull-log-linear",
    "rme/parametric-survival-models#thm-weibull-ph-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-props",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-props",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-props",
+   "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/predictor-selection#def-collinearity",
