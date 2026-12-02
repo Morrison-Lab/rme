@@ -67,7 +67,8 @@ ggplot(Wage, aes(age, wage)) +
 ```
 
 **(c)** Choose the number of cut-points $K^*$ for the step function.
-A step function with $K$ cut-points has $K + 1$ intervals, so `cut(age, K + 1)` makes it:
+A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval),
+so `cut(age, K + 1)` makes it:
 
 ```{r}
 #| code-fold: true
