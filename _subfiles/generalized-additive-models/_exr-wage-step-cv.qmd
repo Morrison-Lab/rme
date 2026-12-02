@@ -1,0 +1,78 @@
+::::{#exr-wage-step-cv}
+
+Use the `Wage` data from @exr-wage-polynomial-cv,
+with [outcome](Intro-to-GLMs.qmd#def-outcome) `wage` and [predictor](Intro-to-GLMs.qmd#def-predictors) `age`.
+
+Use [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the number of cut-points $K^*$ for a step-function model of `wage` on `age`,
+and plot the chosen step-function fit.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-wage-step-cv}
+
+A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval),
+so `cut(age, K + 1)` makes it.
+
+::: {.panel-tabset}
+
+#### R
+
+```{r}
+#| code-fold: true
+cv_step <- vapply(1:9, function(K) {
+  wage_cut <- transform(Wage, age_cut = cut(age, K + 1))
+  cv.glm(wage_cut, glm(wage ~ age_cut, data = wage_cut), K = 10)$delta[1]
+}, numeric(1))
+best_K <- which.min(cv_step)
+cat("CV-selected number of cut-points:", best_K, "\n")
+
+fit_step <- lm(wage ~ cut(age, best_K + 1), data = Wage)
+step_df <- cbind(age_grid, fit = predict(fit_step, age_grid))
+ggplot(Wage, aes(age, wage)) +
+  geom_point(alpha = 0.15) +
+  geom_line(data = step_df, aes(y = fit), colour = "tomato", linewidth = 1) +
+  labs(x = "Age", y = "Wage")
+```
+
+#### Python
+
+The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval) of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality -->
+over the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) `age`,
+which is what `cut()` makes in R and what `pd.cut()` makes in Python,
+so both tabs try the same cut-points.
+Equal-width bins follow the step-function lab in @james2021islr2e [§7.8.1].
+[Quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives;
+neither is needed here,
+because [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
+
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+# Step function: K cut-points make K + 1 intervals
+def step_cv(K):
+    cut = pd.cut(Wage["age"], K + 1)
+    dummies = pd.get_dummies(cut, drop_first=True).astype(float).values
+    return -cross_val_score(LinearRegression(), dummies, y, cv=folds,
+                            scoring="neg_mean_squared_error").mean()
+step_errs = [step_cv(K) for K in range(1, 10)]
+best_K = int(np.argmin(step_errs)) + 1
+print(f"CV-selected number of cut-points: {best_K}")
+
+cut, bins = pd.cut(Wage["age"], best_K + 1, retbins=True)
+fit_step = LinearRegression().fit(
+    pd.get_dummies(cut, drop_first=True).astype(float).values, y)
+grid_cut = pd.cut(age_grid, bins, include_lowest=True)
+step_pred = fit_step.predict(
+    pd.get_dummies(grid_cut, drop_first=True).astype(float).values)
+plt.scatter(Wage["age"], Wage["wage"], alpha=0.15, s=6)
+plt.plot(age_grid, step_pred, color="tomato", linewidth=2)
+plt.xlabel("Age"); plt.ylabel("Wage"); plt.show()
+```
+
+:::
+
+::::

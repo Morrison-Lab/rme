@@ -16,6 +16,16 @@ title-only slide. -->
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generalized-additive-models/_exr-wage-poly-band.qmd >}}
+
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exr-wage-step-cv.qmd >}}
+
+
+{{< slidebreak >}}
+
 ### Backfitting algorithm (ESL §9.1.1 / ISLRv2 Applied 11) {#sec-exr-backfitting}
 
 <!-- No slidebreak between this
