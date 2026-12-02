@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02: 19:05:34 (UTC)
+Last modified: 2026-12-02: 19:21:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2052,13 +2052,9 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 3** Using the `Wage` dataset from the `ISLR2` package [\[1\]](#ref-james2021islr2e):
+> **Exercise 3** Use the `Wage` dataset from the `ISLR2` package [\[1\]](#ref-james2021islr2e), with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) `wage` and [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) `age`.
 >
-> **(a)** Use 10-fold cross-validation to choose the polynomial degree $d^*$ for predicting `wage` from `age`. Plot the CV errors for degrees 1 through 10.
->
-> **(b)** Fit the degree-$d^*$ polynomial and plot it with a 95% confidence band.
->
-> **(c)** Separately, choose the number of cut-points $K^*$ for a step-function model using cross-validation. Plot the chosen step-function fit.
+> Use [10-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$ for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) `wage` from `age`, and plot the [CV errors](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) for degrees 1 through 10.
 
 > **NOTE:**
 >
@@ -2085,48 +2081,6 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > ```
 >
 > [![](generalized-additive-models_files/figure-html/unnamed-chunk-29-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-29-1.png)
->
-> **(b)** Fit the degree-$d^*$ [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) and draw its 95% confidence band:
->
-> Show R code
->
-> ``` downlit
-> age_grid <- data.frame(age = seq(min(Wage$age), max(Wage$age)))
-> fit_best <- lm(wage ~ poly(age, best_d), data = Wage)
-> band <- cbind(age_grid,
->               predict(fit_best, age_grid, interval = "confidence"))
-> ggplot(Wage, aes(age, wage)) +
->   geom_point(alpha = 0.15) +
->   geom_ribbon(data = band, aes(y = fit, ymin = lwr, ymax = upr),
->               alpha = 0.3) +
->   geom_line(data = band, aes(y = fit), colour = "steelblue", linewidth = 1) +
->   labs(x = "Age", y = "Wage")
-> ```
->
-> [![](generalized-additive-models_files/figure-html/unnamed-chunk-30-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-30-1.png)
->
-> **(c)** Choose the number of cut-points $K^*$ for the step function. A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval), so `cut(age, K + 1)` makes it:
->
-> Show R code
->
-> ``` downlit
-> cv_step <- vapply(1:9, function(K) {
->   wage_cut <- transform(Wage, age_cut = cut(age, K + 1))
->   cv.glm(wage_cut, glm(wage ~ age_cut, data = wage_cut), K = 10)$delta[1]
-> }, numeric(1))
-> best_K <- which.min(cv_step)
-> cat("CV-selected number of cut-points:", best_K, "\n")
-> #> CV-selected number of cut-points: 7
->
-> fit_step <- lm(wage ~ cut(age, best_K + 1), data = Wage)
-> step_df <- cbind(age_grid, fit = predict(fit_step, age_grid))
-> ggplot(Wage, aes(age, wage)) +
->   geom_point(alpha = 0.15) +
->   geom_line(data = step_df, aes(y = fit), colour = "tomato", linewidth = 1) +
->   labs(x = "Age", y = "Wage")
-> ```
->
-> [![](generalized-additive-models_files/figure-html/unnamed-chunk-31-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-31-1.png)
 >
 > ## Python
 >
@@ -2158,8 +2112,44 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 >     for d in range(1, 11)]
 > best_d = int(np.argmin(cv_errs)) + 1
 > print(f"CV-selected degree: {best_d}")
+> ```
+
+> **NOTE:**
 >
-> # (b) Degree-best_d fit with a 95% confidence band
+> **Exercise 4** Use the `Wage` data and the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$ that [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chose in [Exercise 3](#exr-wage-polynomial-cv).
+>
+> Fit the degree-$d^*$ [polynomial regression](#def-polynomial-regression) of `wage` on `age`, and plot it with a 95% confidence band.
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> ## R
+>
+> Show R code
+>
+> ``` downlit
+> age_grid <- data.frame(age = seq(min(Wage$age), max(Wage$age)))
+> fit_best <- lm(wage ~ poly(age, best_d), data = Wage)
+> band <- cbind(age_grid,
+>               predict(fit_best, age_grid, interval = "confidence"))
+> ggplot(Wage, aes(age, wage)) +
+>   geom_point(alpha = 0.15) +
+>   geom_ribbon(data = band, aes(y = fit, ymin = lwr, ymax = upr),
+>               alpha = 0.3) +
+>   geom_line(data = band, aes(y = fit), colour = "steelblue", linewidth = 1) +
+>   labs(x = "Age", y = "Wage")
+> ```
+>
+> [![](generalized-additive-models_files/figure-html/unnamed-chunk-31-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-31-1.png)
+>
+> ## Python
+>
+> Show R code
+>
+> ``` python
+> # Not run: the rme render has no Python environment.
+> # Degree-best_d fit with a 95% confidence band
 > age_lo, age_hi = Wage["age"].min(), Wage["age"].max()
 > age_grid = np.linspace(age_lo, age_hi, age_hi - age_lo + 1)
 > scaler = StandardScaler().fit(X)
@@ -2173,8 +2163,50 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > plt.fill_between(age_grid, pred["mean_ci_lower"], pred["mean_ci_upper"],
 >                  alpha=0.3)
 > plt.xlabel("Age"); plt.ylabel("Wage"); plt.show()
+> ```
+
+> **NOTE:**
 >
-> # (c) Step function: K cut-points make K + 1 intervals
+> **Exercise 5** Use the `Wage` data from [Exercise 3](#exr-wage-polynomial-cv), with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) `wage` and [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) `age`.
+>
+> Use [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the number of cut-points $K^*$ for a step-function model of `wage` on `age`, and plot the chosen step-function fit.
+
+> **NOTE:**
+>
+> *Solution 5*. A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval), so `cut(age, K + 1)` makes it.
+>
+> ## R
+>
+> Show R code
+>
+> ``` downlit
+> cv_step <- vapply(1:9, function(K) {
+>   wage_cut <- transform(Wage, age_cut = cut(age, K + 1))
+>   cv.glm(wage_cut, glm(wage ~ age_cut, data = wage_cut), K = 10)$delta[1]
+> }, numeric(1))
+> best_K <- which.min(cv_step)
+> cat("CV-selected number of cut-points:", best_K, "\n")
+> #> CV-selected number of cut-points: 7
+>
+> fit_step <- lm(wage ~ cut(age, best_K + 1), data = Wage)
+> step_df <- cbind(age_grid, fit = predict(fit_step, age_grid))
+> ggplot(Wage, aes(age, wage)) +
+>   geom_point(alpha = 0.15) +
+>   geom_line(data = step_df, aes(y = fit), colour = "tomato", linewidth = 1) +
+>   labs(x = "Age", y = "Wage")
+> ```
+>
+> [![](generalized-additive-models_files/figure-html/unnamed-chunk-33-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-33-1.png)
+>
+> ## Python
+>
+> The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval) of equal width over the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) `age`, which is what [`cut()`](https://rdrr.io/r/base/cut.html) makes in R and what `pd.cut()` makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in James et al. [\[1, Sec. 7.8.1\]](#ref-james2021islr2e). [Quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives; neither is needed here, because [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
+>
+> Show R code
+>
+> ``` python
+> # Not run: the rme render has no Python environment.
+> # Step function: K cut-points make K + 1 intervals
 > def step_cv(K):
 >     cut = pd.cut(Wage["age"], K + 1)
 >     dummies = pd.get_dummies(cut, drop_first=True).astype(float).values
@@ -2199,7 +2231,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 4** The **backfitting algorithm** [\[6, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model $Y = \alpha+ \sum_j f_j(X_j) + \varepsilon$ by iteratively smoothing partial residuals.
+> **Exercise 6** The **backfitting algorithm** [\[6, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model $Y = \alpha+ \sum_j f_j(X_j) + \varepsilon$ by iteratively smoothing partial residuals.
 >
 > For $p=2$ predictors with linear component smoothers $\hat{f_j}(X_j) = \hat{\beta}_j X_j$:
 >
@@ -2216,7 +2248,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 6*.
 >
 > ## R
 >
