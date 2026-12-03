@@ -1,0 +1,58 @@
+::::{#exr-wage-poly-band}
+
+Use the `Wage` data and the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$
+that [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chose in @exr-wage-polynomial-cv.
+
+Fit the degree-$d^*$ [polynomial regression](#def-polynomial-regression) of `wage` on `age`,
+and plot it with a 95% confidence band.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-wage-poly-band}
+
+::: {.panel-tabset}
+
+#### R
+
+```{r}
+#| code-fold: true
+age_grid <- data.frame(age = seq(min(Wage$age), max(Wage$age)))
+fit_best <- lm(wage ~ poly(age, best_d), data = Wage)
+band <- cbind(age_grid,
+              predict(fit_best, age_grid, interval = "confidence"))
+ggplot(Wage, aes(age, wage)) +
+  geom_point(alpha = 0.15) +
+  geom_ribbon(data = band, aes(y = fit, ymin = lwr, ymax = upr),
+              alpha = 0.3) +
+  geom_line(data = band, aes(y = fit), colour = "steelblue", linewidth = 1) +
+  labs(x = "Age", y = "Wage")
+```
+
+#### Python
+
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+# Degree-best_d fit with a 95% confidence band
+age_lo, age_hi = Wage["age"].min(), Wage["age"].max()
+age_grid = np.linspace(age_lo, age_hi, age_hi - age_lo + 1)
+scaler = StandardScaler().fit(X)
+poly = PolynomialFeatures(best_d)
+fit_poly = sm.OLS(y, poly.fit_transform(scaler.transform(X))).fit()
+pred = fit_poly.get_prediction(
+    poly.transform(scaler.transform(age_grid.reshape(-1, 1)))
+).summary_frame(alpha=0.05)
+plt.scatter(Wage["age"], Wage["wage"], alpha=0.15, s=6)
+plt.plot(age_grid, pred["mean"], color="steelblue", linewidth=2)
+plt.fill_between(age_grid, pred["mean_ci_lower"], pred["mean_ci_upper"],
+                 alpha=0.3)
+plt.xlabel("Age"); plt.ylabel("Wage"); plt.show()
+```
+
+:::
+
+::::

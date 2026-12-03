@@ -1,0 +1,71 @@
+::::{#exr-wage-polynomial-cv}
+
+Use the `Wage` dataset from the `ISLR2` package [@james2021islr2e],
+with [outcome](Intro-to-GLMs.qmd#def-outcome) `wage` and [predictor](Intro-to-GLMs.qmd#def-predictors) `age`.
+
+Use [10-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$
+for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) `wage` from `age`,
+and plot the [CV errors](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) for degrees 1 through 10.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-wage-polynomial-cv}
+
+::: {.panel-tabset}
+
+#### R
+
+```{r}
+#| code-fold: true
+library(ISLR2)
+library(boot)
+library(ggplot2)
+set.seed(1)
+cv_poly <- vapply(1:10, function(d) {
+  cv.glm(Wage, glm(wage ~ poly(age, d), data = Wage), K = 10)$delta[1]
+}, numeric(1))
+best_d <- which.min(cv_poly)
+cat("CV-selected degree:", best_d, "\n")
+plot(1:10, cv_poly, type = "b", xlab = "Degree", ylab = "CV MSE",
+     main = "Polynomial degree selection")
+points(best_d, cv_poly[best_d], col = "red", pch = 19)
+```
+
+#### Python
+
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.api as sm
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import KFold, cross_val_score
+from ISLP import load_data
+Wage = load_data("Wage")
+X = Wage["age"].values.reshape(-1, 1)
+y = Wage["wage"].values
+folds = KFold(10, shuffle=True, random_state=1)
+
+# Standardize age first: raw age**10 is of order 1e17, which makes the
+# least-squares problem ill-conditioned (the R solution uses orthogonal poly()).
+cv_errs = [-cross_val_score(
+    Pipeline([("scale", StandardScaler()),
+              ("poly", PolynomialFeatures(d, include_bias=False)),
+              ("reg", LinearRegression())]),
+    X, y, cv=folds, scoring="neg_mean_squared_error").mean()
+    for d in range(1, 11)]
+best_d = int(np.argmin(cv_errs)) + 1
+print(f"CV-selected degree: {best_d}")
+```
+
+:::
+
+::::
