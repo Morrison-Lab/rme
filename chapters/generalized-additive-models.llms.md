@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03: 4:07:18 (UTC)
+Last modified: 2026-12-03: 7:35:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1769,7 +1769,7 @@ plt.tight_layout(); plt.show()
 
 ## GAMs: continuous outcome
 
-Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](../chapters/Linear-models-overview.llms.md#def-aic). The book’s lab [\[1, Sec. 7.8.3\]](#ref-james2021islr2e) uses the `gam` package, with [smoothing splines](#def-smoothing-spline) `s(year, 4)` and `s(age, 5)` of 4 and 5 degrees of freedom. It compares, using [`anova()`](https://rdrr.io/r/stats/anova.html), a model without `year`, a model with `year` entering as a straight line, and a model with `year` smooth. This lab uses `mgcv` instead, so the smooths `s(year, k = 4)` and `s(age, k = 5)` have basis dimension 4 and 5, which is not the same as 4 and 5 degrees of freedom, and `mgcv` chooses the amount of smoothing itself. It uses the `mgcv` default `method = "GCV.Cp"` for smoothness selection; for new analyses prefer `method = "REML"` (see [Section 6](#sec-smoothing-splines) and [Section 10](#sec-gam-fitting)).
+Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](../chapters/Linear-models-overview.llms.md#def-aic). The book’s lab [\[1, Sec. 7.8.3\]](#ref-james2021islr2e) uses the `gam` package, with [smoothing splines](#def-smoothing-spline) `s(year, 4)` and `s(age, 5)` of 4 and 5 degrees of freedom. It compares, using [`anova()`](https://rdrr.io/r/stats/anova.html), a model without `year`, a model with `year` entering as a straight line, and a model with `year` smooth. This lab uses `mgcv` instead, so the smooths `s(year, k = 4)` and `s(age, k = 5)` have basis dimension 4 and 5, which is not the same as 4 and 5 degrees of freedom, and `mgcv` chooses the amount of smoothing itself. It uses the `mgcv` default `method = "GCV.Cp"` for smoothness selection; for new analyses prefer `method = "REML"` (see [Section 6](#sec-smoothing-splines) and [Section 10](#sec-gam-fitting)). In the Python tab, `pygam`’s `n_splines = 4` and `n_splines = 5` are likewise basis sizes, not degrees of freedom, and `gridsearch()` chooses the smoothing penalties.
 
 ## R
 
