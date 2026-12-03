@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02: 7:29:21 (UTC)
+Last modified: 2026-12-03: 4:07:18 (UTC)
 
 These appendices contain information that I consider to be important prerequisites for the main content of this course. I will review *some* of this content in class, but not all of it; there simply isn’t enough time to cover it all, and it should be review from your earlier statistics courses. The appendices are also not an exhaustive list of the assumed prerequisites.
 

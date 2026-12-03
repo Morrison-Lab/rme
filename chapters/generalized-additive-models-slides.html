@@ -2594,10 +2594,8 @@ heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
 <div id="exr-wage-polynomial-cv" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3</strong></span> Using the <code>Wage</code> dataset from the <code>ISLR2</code> package <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
-<p><strong>(a)</strong> Use 10-fold cross-validation to choose the polynomial degree <span class="math inline">\(d^*\)</span> for predicting <code>wage</code> from <code>age</code>. Plot the CV errors for degrees 1 through 10.</p>
-<p><strong>(b)</strong> Fit the degree-<span class="math inline">\(d^*\)</span> polynomial and plot it with a 95% confidence band.</p>
-<p><strong>(c)</strong> Separately, choose the number of cut-points <span class="math inline">\(K^*\)</span> for a step-function model using cross-validation. Plot the chosen step-function fit.</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> Use the <code>Wage</code> dataset from the <code>ISLR2</code> package <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <code>wage</code> and <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <code>age</code>.</p>
+<p>Use <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">10-fold cross-validation</a> to choose the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial">polynomial</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d^*\)</span> for <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predicting</a> <code>wage</code> from <code>age</code>, and plot the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate">CV errors</a> for degrees 1 through 10.</p>
 </div>
 </section><section class="slide level2"><div id="sol-wage-polynomial-cv" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span></p>
@@ -2634,20 +2632,149 @@ title-only slide. -->
 <div class="cell" data-python.reticulate="false">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a aria-label="1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
 <span id="cb50-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb50-3"><a aria-label="3"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> PolynomialFeatures</span>
-<span id="cb50-4"><a aria-label="4"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
-<span id="cb50-5"><a aria-label="5"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
-<span id="cb50-6"><a aria-label="6"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_val_score</span>
-<span id="cb50-7"><a aria-label="7"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
-<span id="cb50-8"><a aria-label="8"></a>Wage <span class="op">=</span> load_data(<span class="st">"Wage"</span>)</span>
-<span id="cb50-9"><a aria-label="9"></a>X <span class="op">=</span> Wage[<span class="st">"age"</span>].values.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb50-10"><a aria-label="10"></a>y <span class="op">=</span> Wage[<span class="st">"wage"</span>].values</span>
-<span id="cb50-11"><a aria-label="11"></a>cv_errs <span class="op">=</span> [<span class="op">-</span>cross_val_score(</span>
-<span id="cb50-12"><a aria-label="12"></a>    Pipeline([(<span class="st">"poly"</span>, PolynomialFeatures(d, include_bias<span class="op">=</span><span class="va">False</span>)),</span>
-<span id="cb50-13"><a aria-label="13"></a>              (<span class="st">"reg"</span>, LinearRegression())]),</span>
-<span id="cb50-14"><a aria-label="14"></a>    X, y, cv<span class="op">=</span><span class="dv">10</span>, scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>).mean() <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>)]</span>
-<span id="cb50-15"><a aria-label="15"></a>best_d <span class="op">=</span> <span class="bu">int</span>(np.argmin(cv_errs)) <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb50-16"><a aria-label="16"></a><span class="bu">print</span>(<span class="ss">f"CV-selected degree: </span><span class="sc">{</span>best_d<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb50-3"><a aria-label="3"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb50-4"><a aria-label="4"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb50-5"><a aria-label="5"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb50-6"><a aria-label="6"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> PolynomialFeatures, StandardScaler</span>
+<span id="cb50-7"><a aria-label="7"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb50-8"><a aria-label="8"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb50-9"><a aria-label="9"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold, cross_val_score</span>
+<span id="cb50-10"><a aria-label="10"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
+<span id="cb50-11"><a aria-label="11"></a>Wage <span class="op">=</span> load_data(<span class="st">"Wage"</span>)</span>
+<span id="cb50-12"><a aria-label="12"></a>X <span class="op">=</span> Wage[<span class="st">"age"</span>].values.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb50-13"><a aria-label="13"></a>y <span class="op">=</span> Wage[<span class="st">"wage"</span>].values</span>
+<span id="cb50-14"><a aria-label="14"></a>folds <span class="op">=</span> KFold(<span class="dv">10</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb50-15"><a aria-label="15"></a></span>
+<span id="cb50-16"><a aria-label="16"></a><span class="co"># Standardize age first: raw age**10 is of order 1e17, which makes the</span></span>
+<span id="cb50-17"><a aria-label="17"></a><span class="co"># least-squares problem ill-conditioned (the R solution uses orthogonal poly()).</span></span>
+<span id="cb50-18"><a aria-label="18"></a>cv_errs <span class="op">=</span> [<span class="op">-</span>cross_val_score(</span>
+<span id="cb50-19"><a aria-label="19"></a>    Pipeline([(<span class="st">"scale"</span>, StandardScaler()),</span>
+<span id="cb50-20"><a aria-label="20"></a>              (<span class="st">"poly"</span>, PolynomialFeatures(d, include_bias<span class="op">=</span><span class="va">False</span>)),</span>
+<span id="cb50-21"><a aria-label="21"></a>              (<span class="st">"reg"</span>, LinearRegression())]),</span>
+<span id="cb50-22"><a aria-label="22"></a>    X, y, cv<span class="op">=</span>folds, scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>).mean()</span>
+<span id="cb50-23"><a aria-label="23"></a>    <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>)]</span>
+<span id="cb50-24"><a aria-label="24"></a>best_d <span class="op">=</span> <span class="bu">int</span>(np.argmin(cv_errs)) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb50-25"><a aria-label="25"></a><span class="bu">print</span>(<span class="ss">f"CV-selected degree: </span><span class="sc">{</span>best_d<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-wage-poly-band" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4</strong></span> Use the <code>Wage</code> data and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d^*\)</span> that <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">cross-validation</a> chose in <a href="#/exr-wage-polynomial-cv" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+<p>Fit the degree-<span class="math inline">\(d^*\)</span> <a href="#/def-polynomial-regression">polynomial regression</a> of <code>wage</code> on <code>age</code>, and plot it with a 95% confidence band.</p>
+</div>
+</section><section class="slide level2"><div id="sol-wage-poly-band" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<div class="panel-tabset">
+<ul id="tabset-9" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
+<li><a href="#tabset-9-2">Python</a></li>
+</ul>
+<div class="tab-content">
+<div id="tabset-9-1">
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>age_grid <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">age =</span> <span class="fu">seq</span>(<span class="fu">min</span>(Wage<span class="sc">$</span>age), <span class="fu">max</span>(Wage<span class="sc">$</span>age)))</span>
+<span id="cb51-2"><a aria-label="2"></a>fit_best <span class="ot">&lt;-</span> <span class="fu">lm</span>(wage <span class="sc">~</span> <span class="fu">poly</span>(age, best_d), <span class="at">data =</span> Wage)</span>
+<span id="cb51-3"><a aria-label="3"></a>band <span class="ot">&lt;-</span> <span class="fu">cbind</span>(age_grid,</span>
+<span id="cb51-4"><a aria-label="4"></a>              <span class="fu">predict</span>(fit_best, age_grid, <span class="at">interval =</span> <span class="st">"confidence"</span>))</span>
+<span id="cb51-5"><a aria-label="5"></a><span class="fu">ggplot</span>(Wage, <span class="fu">aes</span>(age, wage)) <span class="sc">+</span></span>
+<span id="cb51-6"><a aria-label="6"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb51-7"><a aria-label="7"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> band, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr),</span>
+<span id="cb51-8"><a aria-label="8"></a>              <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb51-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> band, <span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb51-10"><a aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age"</span>, <span class="at">y =</span> <span class="st">"Wage"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure><p><a href="generalized-additive-models_files/figure-revealjs/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="generalized-additive-models_files/figure-revealjs/unnamed-chunk-31-1.png" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-9-2">
+<div class="cell" data-python.reticulate="false">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a aria-label="1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
+<span id="cb52-2"><a aria-label="2"></a><span class="co"># Degree-best_d fit with a 95% confidence band</span></span>
+<span id="cb52-3"><a aria-label="3"></a>age_lo, age_hi <span class="op">=</span> Wage[<span class="st">"age"</span>].<span class="bu">min</span>(), Wage[<span class="st">"age"</span>].<span class="bu">max</span>()</span>
+<span id="cb52-4"><a aria-label="4"></a>age_grid <span class="op">=</span> np.linspace(age_lo, age_hi, age_hi <span class="op">-</span> age_lo <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb52-5"><a aria-label="5"></a>scaler <span class="op">=</span> StandardScaler().fit(X)</span>
+<span id="cb52-6"><a aria-label="6"></a>poly <span class="op">=</span> PolynomialFeatures(best_d)</span>
+<span id="cb52-7"><a aria-label="7"></a>fit_poly <span class="op">=</span> sm.OLS(y, poly.fit_transform(scaler.transform(X))).fit()</span>
+<span id="cb52-8"><a aria-label="8"></a>pred <span class="op">=</span> fit_poly.get_prediction(</span>
+<span id="cb52-9"><a aria-label="9"></a>    poly.transform(scaler.transform(age_grid.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)))</span>
+<span id="cb52-10"><a aria-label="10"></a>).summary_frame(alpha<span class="op">=</span><span class="fl">0.05</span>)</span>
+<span id="cb52-11"><a aria-label="11"></a>plt.scatter(Wage[<span class="st">"age"</span>], Wage[<span class="st">"wage"</span>], alpha<span class="op">=</span><span class="fl">0.15</span>, s<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb52-12"><a aria-label="12"></a>plt.plot(age_grid, pred[<span class="st">"mean"</span>], color<span class="op">=</span><span class="st">"steelblue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb52-13"><a aria-label="13"></a>plt.fill_between(age_grid, pred[<span class="st">"mean_ci_lower"</span>], pred[<span class="st">"mean_ci_upper"</span>],</span>
+<span id="cb52-14"><a aria-label="14"></a>                 alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb52-15"><a aria-label="15"></a>plt.xlabel(<span class="st">"Age"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"Wage"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-wage-step-cv" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> Use the <code>Wage</code> data from <a href="#/exr-wage-polynomial-cv" class="quarto-xref">Exercise&nbsp;3</a>, with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <code>wage</code> and <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <code>age</code>.</p>
+<p>Use <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">cross-validation</a> to choose the number of cut-points <span class="math inline">\(K^*\)</span> for a step-function model of <code>wage</code> on <code>age</code>, and plot the chosen step-function fit.</p>
+</div>
+</section><section class="slide level2"><div id="sol-wage-step-cv" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>A step function with <span class="math inline">\(K\)</span> cut-points has <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">intervals</a>, so <code>cut(age, K + 1)</code> makes it.</p>
+<div class="panel-tabset">
+<ul id="tabset-10" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-10-1">R</a></li>
+<li><a href="#tabset-10-2">Python</a></li>
+</ul>
+<div class="tab-content">
+<div id="tabset-10-1">
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>cv_step <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>, <span class="cf">function</span>(K) {</span>
+<span id="cb53-2"><a aria-label="2"></a>  wage_cut <span class="ot">&lt;-</span> <span class="fu">transform</span>(Wage, <span class="at">age_cut =</span> <span class="fu">cut</span>(age, K <span class="sc">+</span> <span class="dv">1</span>))</span>
+<span id="cb53-3"><a aria-label="3"></a>  <span class="fu">cv.glm</span>(wage_cut, <span class="fu">glm</span>(wage <span class="sc">~</span> age_cut, <span class="at">data =</span> wage_cut), <span class="at">K =</span> <span class="dv">10</span>)<span class="sc">$</span>delta[<span class="dv">1</span>]</span>
+<span id="cb53-4"><a aria-label="4"></a>}, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb53-5"><a aria-label="5"></a>best_K <span class="ot">&lt;-</span> <span class="fu">which.min</span>(cv_step)</span>
+<span id="cb53-6"><a aria-label="6"></a><span class="fu">cat</span>(<span class="st">"CV-selected number of cut-points:"</span>, best_K, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb53-7"><a aria-label="7"></a><span class="co">#&gt; CV-selected number of cut-points: 7</span></span>
+<span id="cb53-8"><a aria-label="8"></a></span>
+<span id="cb53-9"><a aria-label="9"></a>fit_step <span class="ot">&lt;-</span> <span class="fu">lm</span>(wage <span class="sc">~</span> <span class="fu">cut</span>(age, best_K <span class="sc">+</span> <span class="dv">1</span>), <span class="at">data =</span> Wage)</span>
+<span id="cb53-10"><a aria-label="10"></a>step_df <span class="ot">&lt;-</span> <span class="fu">cbind</span>(age_grid, <span class="at">fit =</span> <span class="fu">predict</span>(fit_step, age_grid))</span>
+<span id="cb53-11"><a aria-label="11"></a><span class="fu">ggplot</span>(Wage, <span class="fu">aes</span>(age, wage)) <span class="sc">+</span></span>
+<span id="cb53-12"><a aria-label="12"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb53-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> step_df, <span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb53-14"><a aria-label="14"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age"</span>, <span class="at">y =</span> <span class="st">"Wage"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure><p><a href="generalized-additive-models_files/figure-revealjs/unnamed-chunk-33-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="generalized-additive-models_files/figure-revealjs/unnamed-chunk-33-1.png" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-10-2">
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bins</a> are <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">intervals</a> of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality --> over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range">range of</a> <code>age</code>, which is what <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> makes in R and what <code>pd.cut()</code> makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.8.1]</a></span>. <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile">Quantile</a> bins (<code>pd.qcut()</code>) or cut-points chosen by hand are the alternatives; neither is needed here, because <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">cross-validation</a> chooses only how many bins to use, from <span class="math inline">\(K = 1\)</span> to <span class="math inline">\(9\)</span> cut-points.</p>
+<div class="cell" data-python.reticulate="false">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a aria-label="1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
+<span id="cb54-2"><a aria-label="2"></a><span class="co"># Step function: K cut-points make K + 1 intervals</span></span>
+<span id="cb54-3"><a aria-label="3"></a><span class="kw">def</span> step_cv(K):</span>
+<span id="cb54-4"><a aria-label="4"></a>    cut <span class="op">=</span> pd.cut(Wage[<span class="st">"age"</span>], K <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb54-5"><a aria-label="5"></a>    dummies <span class="op">=</span> pd.get_dummies(cut, drop_first<span class="op">=</span><span class="va">True</span>).astype(<span class="bu">float</span>).values</span>
+<span id="cb54-6"><a aria-label="6"></a>    <span class="cf">return</span> <span class="op">-</span>cross_val_score(LinearRegression(), dummies, y, cv<span class="op">=</span>folds,</span>
+<span id="cb54-7"><a aria-label="7"></a>                            scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>).mean()</span>
+<span id="cb54-8"><a aria-label="8"></a>step_errs <span class="op">=</span> [step_cv(K) <span class="cf">for</span> K <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>)]</span>
+<span id="cb54-9"><a aria-label="9"></a>best_K <span class="op">=</span> <span class="bu">int</span>(np.argmin(step_errs)) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb54-10"><a aria-label="10"></a><span class="bu">print</span>(<span class="ss">f"CV-selected number of cut-points: </span><span class="sc">{</span>best_K<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb54-11"><a aria-label="11"></a></span>
+<span id="cb54-12"><a aria-label="12"></a>cut, bins <span class="op">=</span> pd.cut(Wage[<span class="st">"age"</span>], best_K <span class="op">+</span> <span class="dv">1</span>, retbins<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb54-13"><a aria-label="13"></a>fit_step <span class="op">=</span> LinearRegression().fit(</span>
+<span id="cb54-14"><a aria-label="14"></a>    pd.get_dummies(cut, drop_first<span class="op">=</span><span class="va">True</span>).astype(<span class="bu">float</span>).values, y)</span>
+<span id="cb54-15"><a aria-label="15"></a>grid_cut <span class="op">=</span> pd.cut(age_grid, bins, include_lowest<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb54-16"><a aria-label="16"></a>step_pred <span class="op">=</span> fit_step.predict(</span>
+<span id="cb54-17"><a aria-label="17"></a>    pd.get_dummies(grid_cut, drop_first<span class="op">=</span><span class="va">True</span>).astype(<span class="bu">float</span>).values)</span>
+<span id="cb54-18"><a aria-label="18"></a>plt.scatter(Wage[<span class="st">"age"</span>], Wage[<span class="st">"wage"</span>], alpha<span class="op">=</span><span class="fl">0.15</span>, s<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb54-19"><a aria-label="19"></a>plt.plot(age_grid, step_pred, color<span class="op">=</span><span class="st">"tomato"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb54-20"><a aria-label="20"></a>plt.xlabel(<span class="st">"Age"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"Wage"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -2660,7 +2787,7 @@ heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
 <div id="exr-backfitting" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4</strong></span> The <strong>backfitting algorithm</strong> <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 9.1.1]</a></span> fits an additive model <span class="math inline">\(Y = \alpha+ \sum_j f_j(X_j) + \varepsilon\)</span> by iteratively smoothing partial residuals.</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> The <strong>backfitting algorithm</strong> <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 9.1.1]</a></span> fits an additive model <span class="math inline">\(Y = \alpha+ \sum_j f_j(X_j) + \varepsilon\)</span> by iteratively smoothing partial residuals.</p>
 <p>For <span class="math inline">\(p=2\)</span> predictors with linear component smoothers <span class="math inline">\(\hat{f_j}(X_j) = \hat{\beta}_j X_j\)</span>:</p>
 <ol type="1">
 <li>Initialise: <span class="math inline">\(\hat{\alpha} = \bar{y}\)</span>, <span class="math inline">\(\hat{f_1} = \hat{f_2} = 0\)</span>.</li>
@@ -2679,60 +2806,60 @@ title-only slide. -->
 <p><strong>(b)</strong> Verify the coefficients match <code>lm(y ~ x1 + x2)</code>.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="sol-backfitting" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <div class="panel-tabset">
-<ul id="tabset-9" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
-<li><a href="#tabset-9-2">Python</a></li>
+<ul id="tabset-11" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-11-1">R</a></li>
+<li><a href="#tabset-11-2">Python</a></li>
 </ul>
 <div class="tab-content">
-<div id="tabset-9-1">
+<div id="tabset-11-1">
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb51-2"><a aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
-<span id="cb51-3"><a aria-label="3"></a>x1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb51-4"><a aria-label="4"></a>x2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb51-5"><a aria-label="5"></a>y <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> x1 <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> x2 <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.5</span>)</span>
-<span id="cb51-6"><a aria-label="6"></a>alpha_hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
-<span id="cb51-7"><a aria-label="7"></a>f1 <span class="ot">&lt;-</span> f2 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
-<span id="cb51-8"><a aria-label="8"></a><span class="cf">for</span> (iter <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="dv">500</span>)) {</span>
-<span id="cb51-9"><a aria-label="9"></a>  r1 <span class="ot">&lt;-</span> y <span class="sc">-</span> alpha_hat <span class="sc">-</span> f2</span>
-<span id="cb51-10"><a aria-label="10"></a>  b1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(r1 <span class="sc">~</span> x1))[<span class="dv">2</span>]</span>
-<span id="cb51-11"><a aria-label="11"></a>  f1 <span class="ot">&lt;-</span> b1 <span class="sc">*</span> x1</span>
-<span id="cb51-12"><a aria-label="12"></a>  f1 <span class="ot">&lt;-</span> f1 <span class="sc">-</span> <span class="fu">mean</span>(f1)</span>
-<span id="cb51-13"><a aria-label="13"></a>  r2 <span class="ot">&lt;-</span> y <span class="sc">-</span> alpha_hat <span class="sc">-</span> f1</span>
-<span id="cb51-14"><a aria-label="14"></a>  b2 <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(r2 <span class="sc">~</span> x2))[<span class="dv">2</span>]</span>
-<span id="cb51-15"><a aria-label="15"></a>  f2 <span class="ot">&lt;-</span> b2 <span class="sc">*</span> x2</span>
-<span id="cb51-16"><a aria-label="16"></a>  f2 <span class="ot">&lt;-</span> f2 <span class="sc">-</span> <span class="fu">mean</span>(f2)</span>
-<span id="cb51-17"><a aria-label="17"></a>}</span>
-<span id="cb51-18"><a aria-label="18"></a>lm_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2)</span>
-<span id="cb51-19"><a aria-label="19"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Backfitting: b1=%.4f, b2=%.4f</span><span class="sc">\n</span><span class="st">"</span>, b1, b2))</span>
-<span id="cb51-20"><a aria-label="20"></a><span class="co">#&gt; Backfitting: b1=3.0106, b2=-1.5267</span></span>
-<span id="cb51-21"><a aria-label="21"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"lm():        b1=%.4f, b2=%.4f</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb51-22"><a aria-label="22"></a>            <span class="fu">coef</span>(lm_fit)[<span class="dv">2</span>], <span class="fu">coef</span>(lm_fit)[<span class="dv">3</span>]))</span>
-<span id="cb51-23"><a aria-label="23"></a><span class="co">#&gt; lm():        b1=3.0106, b2=-1.5267</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb55-2"><a aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb55-3"><a aria-label="3"></a>x1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb55-4"><a aria-label="4"></a>x2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb55-5"><a aria-label="5"></a>y <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> x1 <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> x2 <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.5</span>)</span>
+<span id="cb55-6"><a aria-label="6"></a>alpha_hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb55-7"><a aria-label="7"></a>f1 <span class="ot">&lt;-</span> f2 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
+<span id="cb55-8"><a aria-label="8"></a><span class="cf">for</span> (iter <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="dv">500</span>)) {</span>
+<span id="cb55-9"><a aria-label="9"></a>  r1 <span class="ot">&lt;-</span> y <span class="sc">-</span> alpha_hat <span class="sc">-</span> f2</span>
+<span id="cb55-10"><a aria-label="10"></a>  b1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(r1 <span class="sc">~</span> x1))[<span class="dv">2</span>]</span>
+<span id="cb55-11"><a aria-label="11"></a>  f1 <span class="ot">&lt;-</span> b1 <span class="sc">*</span> x1</span>
+<span id="cb55-12"><a aria-label="12"></a>  f1 <span class="ot">&lt;-</span> f1 <span class="sc">-</span> <span class="fu">mean</span>(f1)</span>
+<span id="cb55-13"><a aria-label="13"></a>  r2 <span class="ot">&lt;-</span> y <span class="sc">-</span> alpha_hat <span class="sc">-</span> f1</span>
+<span id="cb55-14"><a aria-label="14"></a>  b2 <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(r2 <span class="sc">~</span> x2))[<span class="dv">2</span>]</span>
+<span id="cb55-15"><a aria-label="15"></a>  f2 <span class="ot">&lt;-</span> b2 <span class="sc">*</span> x2</span>
+<span id="cb55-16"><a aria-label="16"></a>  f2 <span class="ot">&lt;-</span> f2 <span class="sc">-</span> <span class="fu">mean</span>(f2)</span>
+<span id="cb55-17"><a aria-label="17"></a>}</span>
+<span id="cb55-18"><a aria-label="18"></a>lm_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2)</span>
+<span id="cb55-19"><a aria-label="19"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Backfitting: b1=%.4f, b2=%.4f</span><span class="sc">\n</span><span class="st">"</span>, b1, b2))</span>
+<span id="cb55-20"><a aria-label="20"></a><span class="co">#&gt; Backfitting: b1=3.0106, b2=-1.5267</span></span>
+<span id="cb55-21"><a aria-label="21"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"lm():        b1=%.4f, b2=%.4f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb55-22"><a aria-label="22"></a>            <span class="fu">coef</span>(lm_fit)[<span class="dv">2</span>], <span class="fu">coef</span>(lm_fit)[<span class="dv">3</span>]))</span>
+<span id="cb55-23"><a aria-label="23"></a><span class="co">#&gt; lm():        b1=3.0106, b2=-1.5267</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-9-2">
+<div id="tabset-11-2">
 <div class="cell" data-python.reticulate="false">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a aria-label="1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
-<span id="cb52-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb52-3"><a aria-label="3"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
-<span id="cb52-4"><a aria-label="4"></a>n <span class="op">=</span> <span class="dv">100</span><span class="op">;</span> x1 <span class="op">=</span> rng.standard_normal(n)<span class="op">;</span> x2 <span class="op">=</span> rng.standard_normal(n)</span>
-<span id="cb52-5"><a aria-label="5"></a>y <span class="op">=</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span><span class="op">*</span>x1 <span class="op">-</span> <span class="fl">1.5</span><span class="op">*</span>x2 <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, n)</span>
-<span id="cb52-6"><a aria-label="6"></a>alpha_hat <span class="op">=</span> y.mean()<span class="op">;</span> f1 <span class="op">=</span> np.zeros(n)<span class="op">;</span> f2 <span class="op">=</span> np.zeros(n)</span>
-<span id="cb52-7"><a aria-label="7"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):</span>
-<span id="cb52-8"><a aria-label="8"></a>    r1 <span class="op">=</span> y <span class="op">-</span> alpha_hat <span class="op">-</span> f2</span>
-<span id="cb52-9"><a aria-label="9"></a>    b1 <span class="op">=</span> <span class="bu">float</span>(np.cov(x1, r1)[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">/</span> np.var(x1, ddof<span class="op">=</span><span class="dv">1</span>))</span>
-<span id="cb52-10"><a aria-label="10"></a>    f1 <span class="op">=</span> b1<span class="op">*</span>x1 <span class="op">-</span> (b1<span class="op">*</span>x1).mean()</span>
-<span id="cb52-11"><a aria-label="11"></a>    r2 <span class="op">=</span> y <span class="op">-</span> alpha_hat <span class="op">-</span> f1</span>
-<span id="cb52-12"><a aria-label="12"></a>    b2 <span class="op">=</span> <span class="bu">float</span>(np.cov(x2, r2)[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">/</span> np.var(x2, ddof<span class="op">=</span><span class="dv">1</span>))</span>
-<span id="cb52-13"><a aria-label="13"></a>    f2 <span class="op">=</span> b2<span class="op">*</span>x2 <span class="op">-</span> (b2<span class="op">*</span>x2).mean()</span>
-<span id="cb52-14"><a aria-label="14"></a>X_ols <span class="op">=</span> np.column_stack([np.ones(n), x1, x2])</span>
-<span id="cb52-15"><a aria-label="15"></a>b_ols <span class="op">=</span> np.linalg.lstsq(X_ols, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
-<span id="cb52-16"><a aria-label="16"></a><span class="bu">print</span>(<span class="ss">f"Backfitting: b1=</span><span class="sc">{</span>b1<span class="sc">:.4f}</span><span class="ss">, b2=</span><span class="sc">{</span>b2<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb52-17"><a aria-label="17"></a><span class="bu">print</span>(<span class="ss">f"OLS:         b1=</span><span class="sc">{</span>b_ols[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">, b2=</span><span class="sc">{</span>b_ols[<span class="dv">2</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a aria-label="1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
+<span id="cb56-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb56-3"><a aria-label="3"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb56-4"><a aria-label="4"></a>n <span class="op">=</span> <span class="dv">100</span><span class="op">;</span> x1 <span class="op">=</span> rng.standard_normal(n)<span class="op">;</span> x2 <span class="op">=</span> rng.standard_normal(n)</span>
+<span id="cb56-5"><a aria-label="5"></a>y <span class="op">=</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span><span class="op">*</span>x1 <span class="op">-</span> <span class="fl">1.5</span><span class="op">*</span>x2 <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, n)</span>
+<span id="cb56-6"><a aria-label="6"></a>alpha_hat <span class="op">=</span> y.mean()<span class="op">;</span> f1 <span class="op">=</span> np.zeros(n)<span class="op">;</span> f2 <span class="op">=</span> np.zeros(n)</span>
+<span id="cb56-7"><a aria-label="7"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):</span>
+<span id="cb56-8"><a aria-label="8"></a>    r1 <span class="op">=</span> y <span class="op">-</span> alpha_hat <span class="op">-</span> f2</span>
+<span id="cb56-9"><a aria-label="9"></a>    b1 <span class="op">=</span> <span class="bu">float</span>(np.cov(x1, r1)[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">/</span> np.var(x1, ddof<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb56-10"><a aria-label="10"></a>    f1 <span class="op">=</span> b1<span class="op">*</span>x1 <span class="op">-</span> (b1<span class="op">*</span>x1).mean()</span>
+<span id="cb56-11"><a aria-label="11"></a>    r2 <span class="op">=</span> y <span class="op">-</span> alpha_hat <span class="op">-</span> f1</span>
+<span id="cb56-12"><a aria-label="12"></a>    b2 <span class="op">=</span> <span class="bu">float</span>(np.cov(x2, r2)[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">/</span> np.var(x2, ddof<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb56-13"><a aria-label="13"></a>    f2 <span class="op">=</span> b2<span class="op">*</span>x2 <span class="op">-</span> (b2<span class="op">*</span>x2).mean()</span>
+<span id="cb56-14"><a aria-label="14"></a>X_ols <span class="op">=</span> np.column_stack([np.ones(n), x1, x2])</span>
+<span id="cb56-15"><a aria-label="15"></a>b_ols <span class="op">=</span> np.linalg.lstsq(X_ols, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
+<span id="cb56-16"><a aria-label="16"></a><span class="bu">print</span>(<span class="ss">f"Backfitting: b1=</span><span class="sc">{</span>b1<span class="sc">:.4f}</span><span class="ss">, b2=</span><span class="sc">{</span>b2<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb56-17"><a aria-label="17"></a><span class="bu">print</span>(<span class="ss">f"OLS:         b1=</span><span class="sc">{</span>b_ols[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">, b2=</span><span class="sc">{</span>b_ols[<span class="dv">2</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
