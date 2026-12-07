@@ -157,17 +157,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -220,8 +239,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {
@@ -263,11 +285,71 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 ]]
 end
 
+-- An unlabeled display equation gets the id `eqn-` followed by the first
+-- 8 hex digits of the SHA-1 of its TeX, with whitespace runs collapsed.
+-- The id depends only on the equation itself, so adding, removing or
+-- moving other equations never changes it; editing the equation does.
+-- A repeat of the same TeX on one page gets `-2`, `-3`, ... in page order.
+-- The prefix is not `eq-`, so Quarto's crossref never treats it as a label.
+local AUTO_ID_PREFIX = "eqn-"
+local AUTO_ID_HASH_LENGTH = 8
+
+local function normalize_tex(text)
+  local collapsed = text:gsub("%s+", " ")
+  local trimmed = collapsed:gsub("^ ", ""):gsub(" $", "")
+  return trimmed
+end
+
+local function is_label(inline)
+  return inline ~= nil and inline.t == "Str" and inline.text:match("^{#eq%-") ~= nil
+end
+
+-- A Quarto label is still the literal text `{#eq-...}` when this filter runs,
+-- after the math and at most one Space.
+local function has_label(inlines, i)
+  local next_inline = inlines[i + 1]
+  if is_label(next_inline) then
+    return true
+  end
+  return next_inline ~= nil and next_inline.t == "Space" and is_label(inlines[i + 2])
+end
+
+local function auto_id(text, seen)
+  local hash = pandoc.utils.sha1(normalize_tex(text)):sub(1, AUTO_ID_HASH_LENGTH)
+  local base = AUTO_ID_PREFIX .. hash
+  local count = (seen[base] or 0) + 1
+  seen[base] = count
+  if count == 1 then
+    return base
+  end
+  return base .. "-" .. count
+end
+
+local function wrap_unlabeled_equations(doc)
+  local seen = {}
+  -- Only a paragraph's own inlines: math in a heading would carry its id
+  -- into the table of contents too, and math inside a span such as
+  -- `[$$x$$]{#eq-x}` already has a target.
+  local function wrap(block)
+    for i, inline in ipairs(block.content) do
+      local unlabeled = inline.t == "Math" and inline.mathtype == "DisplayMath"
+        and not has_label(block.content, i)
+      if unlabeled then
+        local attr = pandoc.Attr(auto_id(inline.text, seen), { "equation-anchor-auto" })
+        block.content[i] = pandoc.Span({ inline }, attr)
+      end
+    end
+    return block
+  end
+  return doc:walk({ Para = wrap, Plain = wrap })
+end
+
 function Pandoc(doc)
   if not in_html_output() then
     return nil
   end
 
+  doc = wrap_unlabeled_equations(doc)
   table.insert(doc.blocks, pandoc.RawBlock("html", anchor_script()))
   return doc
 end
