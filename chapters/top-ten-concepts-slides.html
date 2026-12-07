@@ -395,13 +395,13 @@ text-align: center;
 Figure&nbsp;1: Parallel structures of <a href="../chapters/Intro-to-GLMs.html#def-glm">GLMs</a> and survival models. Each row shows the transformation chain from the modeled quantity to the linear predictor <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0\)</span>, where <span class="math inline">\(\eta_0\)</span> denotes the model-specific intercept term, and <span class="math inline">\(\eta_0(t)\)</span> denotes the Cox PH baseline log-hazard term.
 </figcaption><div aria-describedby="fig-model-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <p><a href="../chapters/Linear-models-overview.html#def-lm-general-form">Linear</a> (Gaussian):</p>
-<p><span class="math display">\[\underbrace{\mu}_{\text{mean}}
+<p><span id="eqn-fa4ee434" class="equation-anchor-auto"><span class="math display">\[\underbrace{\mu}_{\text{mean}}
 \underset{\xleftarrow[]{=}}{\xrightarrow[]{=}}
 \underbrace{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) }_{\substack{\text{linear}\\\text{predictor}}}
 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \mu(0)
-\]</span></p>
+\]</span></span></p>
 <p><a href="../chapters/logistic-regression.html#def-logistic-regression">Logistic</a> (Binomial):</p>
-<p><span class="math display">\[\underbrace{\mu}_{\text{mean}}
+<p><span id="eqn-a920ea54" class="equation-anchor-auto"><span class="math display">\[\underbrace{\mu}_{\text{mean}}
 \underset{
   \xleftarrow[\pi \cdot n]{}
 }{
@@ -420,9 +420,9 @@ Figure&nbsp;1: Parallel structures of <a href="../chapters/Intro-to-GLMs.html#de
   \xrightarrow{{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}}}
 }
 \underbrace{\eta}_{\text{log-odds}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta(0)
-\]</span></p>
+\]</span></span></p>
 <p>Count (<a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a>):</p>
-<p><span class="math display">\[\underbrace{\mu}_{\text{mean}}
+<p><span id="eqn-b08b50cc" class="equation-anchor-auto"><span class="math display">\[\underbrace{\mu}_{\text{mean}}
 \underset{
   \xleftarrow[{\lambda}\cdot t]{}
 }{
@@ -436,9 +436,9 @@ Figure&nbsp;1: Parallel structures of <a href="../chapters/Intro-to-GLMs.html#de
 }
 \underbrace{\eta}_{\text{log-rate}}
 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {\operatorname{log}\mathopen{}\left\{{\lambda}(0)\right\}\mathclose{}}
-\]</span></p>
+\]</span></span></p>
 <p>Survival (<a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox PH</a>):</p>
-<p><span class="math display">\[\underbrace{\mu}_{\text{mean}}
+<p><span id="eqn-b5d1c62e" class="equation-anchor-auto"><span class="math display">\[\underbrace{\mu}_{\text{mean}}
 \xleftarrow[\int_{t=0}^{\infty}{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})dt}]{}
 \underbrace{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{survival}}
 \underset{
@@ -460,7 +460,7 @@ Figure&nbsp;1: Parallel structures of <a href="../chapters/Intro-to-GLMs.html#de
 }
 \underbrace{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{log-hazard}}
 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0(t)
-\]</span></p>
+\]</span></span></p>
 </div>
 </figure>
 </div>
@@ -641,17 +641,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -704,8 +723,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

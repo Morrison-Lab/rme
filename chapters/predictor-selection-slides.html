@@ -576,19 +576,19 @@ Table&nbsp;1: Numerical example showing overfitting: lower training error but wo
 <p>To select a model that minimizes <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>, we need a measure of PE that does not simply increase with the number of predictors.</p>
 <p>For <strong><a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var">continuous outcomes</a></strong>:</p>
 <ul>
-<li><p><strong>Adjusted <span class="math inline">\(R^2\)</span></strong> penalizes the number of predictors: <span class="math display">\[\bar R^2 = 1 - \frac{n-1}{n-p-1}(1 - R^2)\]</span> Adding a variable increases <span class="math inline">\(\bar R^2\)</span> only if it reduces the residual variance more than the penalty.</p></li>
-<li><p><strong><a href="../chapters/Linear-models-overview.html#def-aic">AIC</a></strong> and <strong><a href="../chapters/Linear-models-overview.html#def-bic">BIC</a></strong> impose steeper penalties: <span class="math display">\[\text{AIC} = -2\hat{\ell} + 2p, \quad
-\text{BIC} = -2\hat{\ell} + p\log n\]</span> (see <a href="#/sec-pred-sel-aic-bic" class="quarto-xref">Section&nbsp;8</a>).</p></li>
+<li><p><strong>Adjusted <span class="math inline">\(R^2\)</span></strong> penalizes the number of predictors: <span id="eqn-cce2908e" class="equation-anchor-auto"><span class="math display">\[\bar R^2 = 1 - \frac{n-1}{n-p-1}(1 - R^2)\]</span></span> Adding a variable increases <span class="math inline">\(\bar R^2\)</span> only if it reduces the residual variance more than the penalty.</p></li>
+<li><p><strong><a href="../chapters/Linear-models-overview.html#def-aic">AIC</a></strong> and <strong><a href="../chapters/Linear-models-overview.html#def-bic">BIC</a></strong> impose steeper penalties: <span id="eqn-85befd62" class="equation-anchor-auto"><span class="math display">\[\text{AIC} = -2\hat{\ell} + 2p, \quad
+\text{BIC} = -2\hat{\ell} + p\log n\]</span></span> (see <a href="#/sec-pred-sel-aic-bic" class="quarto-xref">Section&nbsp;8</a>).</p></li>
 </ul>
 <p>For <strong><a href="https://morrison-lab.github.io/sds/data.html#def-binary">binary outcomes</a></strong>, common measures include <strong>balanced accuracy</strong> and the <strong>C-statistic</strong>.</p>
-<p><strong>Balanced accuracy</strong>: <span class="math display">\[\text{BA} = \frac{\text{Sensitivity} + \text{Specificity}}{2}\]</span> where <span class="math display">\[\text{Sensitivity} = \Pr(\hat Y = 1 \mid Y = 1), \quad
-\text{Specificity} = \Pr(\hat Y = 0 \mid Y = 0).\]</span> If <span class="math inline">\(J\)</span> is <strong>Youden’s <span class="math inline">\(J\)</span> statistic</strong>, <span class="math display">\[J = \text{Sensitivity} + \text{Specificity} - 1,\]</span> then <span class="math display">\[\text{BA} = \frac{J + 1}{2}.\]</span> So BA is a linear transformation of <span class="math inline">\(J\)</span>, and BA and <span class="math inline">\(J\)</span> are equivalent for comparing models.</p>
-<p><strong>C-statistic</strong> (area under the ROC curve, AUC): <span class="math display">\[
+<p><strong>Balanced accuracy</strong>: <span id="eqn-4b2e5596" class="equation-anchor-auto"><span class="math display">\[\text{BA} = \frac{\text{Sensitivity} + \text{Specificity}}{2}\]</span></span> where <span id="eqn-5b83368d" class="equation-anchor-auto"><span class="math display">\[\text{Sensitivity} = \Pr(\hat Y = 1 \mid Y = 1), \quad
+\text{Specificity} = \Pr(\hat Y = 0 \mid Y = 0).\]</span></span> If <span class="math inline">\(J\)</span> is <strong>Youden’s <span class="math inline">\(J\)</span> statistic</strong>, <span id="eqn-ea4b1afc" class="equation-anchor-auto"><span class="math display">\[J = \text{Sensitivity} + \text{Specificity} - 1,\]</span></span> then <span id="eqn-030a5927" class="equation-anchor-auto"><span class="math display">\[\text{BA} = \frac{J + 1}{2}.\]</span></span> So BA is a linear transformation of <span class="math inline">\(J\)</span>, and BA and <span class="math inline">\(J\)</span> are equivalent for comparing models.</p>
+<p><strong>C-statistic</strong> (area under the ROC curve, AUC): <span id="eqn-1a50f34c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 C \stackrel{\text{def}}{=}{} &amp; \Pr(\hat{\pi}_i &gt; \hat{\pi}_j \mid Y_i = 1, Y_j = 0) \\
 &amp; + \frac{1}{2}\Pr(\hat{\pi}_i = \hat{\pi}_j \mid Y_i = 1, Y_j = 0)
 \end{aligned}
-\]</span> where <span class="math inline">\(\hat{\pi}\)</span> is the predicted event probability. An empirical estimator is <span class="math display">\[
+\]</span></span> where <span class="math inline">\(\hat{\pi}\)</span> is the predicted event probability. An empirical estimator is <span id="eqn-fc44eede" class="equation-anchor-auto"><span class="math display">\[
 \hat{C}
 = \frac{1}{n_1 n_0}
 \sum_{i:Y_i=1}
@@ -597,12 +597,12 @@ C \stackrel{\text{def}}{=}{} &amp; \Pr(\hat{\pi}_i &gt; \hat{\pi}_j \mid Y_i = 1
 I(\hat{\pi}_i &gt; \hat{\pi}_j)
 + \frac{1}{2}I(\hat{\pi}_i = \hat{\pi}_j)
 \right]\mathclose{}.
-\]</span> It measures discrimination: the model’s ability to rank events above non-events.</p>
-<p>For <strong>survival outcomes</strong>, the analogous measure is the <strong>C-index</strong>, defined as <span class="math display">\[
+\]</span></span> It measures discrimination: the model’s ability to rank events above non-events.</p>
+<p>For <strong>survival outcomes</strong>, the analogous measure is the <strong>C-index</strong>, defined as <span id="eqn-aefaf4a6" class="equation-anchor-auto"><span class="math display">\[
 \hat C_{\text{index}}
 = \frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
 {N_{\text{comparable}}},
-\]</span> where pairs are comparable when one subject is observed to fail before the other is known to fail or be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>, and concordance means the subject with earlier failure has the higher predicted <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>.</p>
+\]</span></span> where pairs are comparable when one subject is observed to fail before the other is known to fail or be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>, and concordance means the subject with earlier failure has the higher predicted <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>.</p>
 </section><section id="sec-pred-sel-cv" class="slide level2 scrollable" data-number="4.4"><h2>
 <span class="header-section-number">4.4</span> Optimism and cross-validation</h2>
 <p>Naive estimates of PE evaluated on the same data used to fit the model are <strong>optimistic</strong>: they overstate the model’s ability to predict new data. For example, <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"><span class="math inline">\(R^2\)</span></a> always increases when a predictor is added, even if the predictor is pure noise.</p>
@@ -729,7 +729,7 @@ I(\hat{\pi}_i &gt; \hat{\pi}_j)
 <p>An alternative retention criterion is the <strong>10% change-in-estimate rule</strong> <span class="citation" data-cites="kleinbaum2010logistic vittinghoff2e MickeyGreenland1989 Greenland1989Modeling"><a href="#/references" role="doc-biblioref" onclick="">[7, Ch. 8]</a>, pp.&nbsp;194–212, <a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 10]</a>, pp.&nbsp;257–275, <a href="#/references" role="doc-biblioref" onclick="">[8, p. 125]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9, p. 340]</a></span>:</p>
 <p>Retain a candidate confounder <span class="math inline">\(C\)</span> in the model if dropping it changes the estimated coefficient for the primary predictor by more than 10–15%.</p>
 <p>More precisely, let <span class="math inline">\(\hat\beta\)</span> be the estimated coefficient for the exposure from the <strong>full model</strong> (including <span class="math inline">\(C\)</span>), and let <span class="math inline">\(\hat\beta_0\)</span> be the estimate from the <strong>reduced model</strong> (dropping <span class="math inline">\(C\)</span>). Then <span class="math inline">\(C\)</span> is judged a meaningful confounder if:</p>
-<p><span class="math display">\[\mathopen{}\left| \frac{\hat\beta - \hat\beta_0}{\hat\beta} \right|\mathclose{} &gt; 0.10\]</span></p>
+<p><span id="eqn-62b61893" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left| \frac{\hat\beta - \hat\beta_0}{\hat\beta} \right|\mathclose{} &gt; 0.10\]</span></span></p>
 <p>The threshold is often taken as 10–20%, depending on the context. A smaller threshold (e.g., 10%) retains more variables; a larger threshold (e.g., 20%) allows more aggressive pruning.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -1308,17 +1308,17 @@ Table&nbsp;3: Backward elimination under the 10% change-in-estimate rule, with s
 <p>When comparing non-nested models, we can use information criteria:</p>
 <ul>
 <li>
-<strong>AIC</strong> (<a href="../chapters/Linear-models-overview.html#def-aic">Akaike Information Criterion</a>): <span class="math display">\[\text{AIC} = -2\,\hat{\ell} + 2p\]</span>
+<strong>AIC</strong> (<a href="../chapters/Linear-models-overview.html#def-aic">Akaike Information Criterion</a>): <span id="eqn-c9ac3d01" class="equation-anchor-auto"><span class="math display">\[\text{AIC} = -2\,\hat{\ell} + 2p\]</span></span>
 </li>
 <li>
-<strong>BIC</strong> (<a href="../chapters/Linear-models-overview.html#def-bic">Bayesian Information Criterion</a>): <span class="math display">\[\text{BIC} = -2\,\hat{\ell} + p\log n\]</span>
+<strong>BIC</strong> (<a href="../chapters/Linear-models-overview.html#def-bic">Bayesian Information Criterion</a>): <span id="eqn-f88c8dc3" class="equation-anchor-auto"><span class="math display">\[\text{BIC} = -2\,\hat{\ell} + p\log n\]</span></span>
 </li>
 </ul>
 <p>where <span class="math inline">\(\hat{\ell}\)</span> is the maximized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a>, <span class="math inline">\(p\)</span> is the number of model parameters, and <span class="math inline">\(n\)</span> is the sample size.</p>
 <p>Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty for model complexity, especially for large <span class="math inline">\(n\)</span>.</p>
 </section><section class="slide level2"><div id="exm-aic-bic-compare" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Comparing two models by AIC and BIC)</strong></span> Suppose two candidate models are fit to the same <span class="math inline">\(n = 100\)</span> observations. Model A has <span class="math inline">\(p = 3\)</span> parameters and maximized log-likelihood <span class="math inline">\(\hat{\ell}_A = -120.0\)</span>, while model B has <span class="math inline">\(p = 5\)</span> parameters and <span class="math inline">\(\hat{\ell}_B = -118.5\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-f0fc680a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{AIC}_A
 &amp;= -2(-120.0) + 2 \cdot 3
@@ -1335,9 +1335,9 @@ Table&nbsp;3: Backward elimination under the 10% change-in-estimate rule, with s
 &amp;= 247
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and, with <span class="math inline">\({\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 4.605\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-620a7466" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{BIC}_A
 &amp;= 240 + 3 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}
@@ -1354,26 +1354,26 @@ Table&nbsp;3: Backward elimination under the 10% change-in-estimate rule, with s
 &amp;= 260.03
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Both criteria prefer model A. Model B fits better (<span class="math inline">\(\hat{\ell}_B &gt; \hat{\ell}_A\)</span>), but the penalty for its two extra parameters is larger than the gain from that better fit. The AIC difference is only 1, which is negligible, while the BIC difference of about 6.2 favors model A more clearly, because BIC charges <span class="math inline">\({\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 4.6\)</span> per parameter instead of 2.</p>
 </div>
 </section><section class="slide level2"><div id="thm-aic-lrt" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Information criteria as likelihood ratio thresholds)</strong></span> Let model <span class="math inline">\(M_0\)</span> be nested in model <span class="math inline">\(M_1\)</span>, with <span class="math inline">\(M_1\)</span> having <span class="math inline">\(k\)</span> more parameters than <span class="math inline">\(M_0\)</span>, both fit by maximum likelihood to the same <span class="math inline">\(n\)</span> observations, and let <span class="math inline">\(G^2 \stackrel{\text{def}}{=}2\mathopen{}\left(\hat{\ell}_1 - \hat{\ell}_0\right)\mathclose{}\)</span> be the <a href="../chapters/logistic-regression.html#def-lrt-statistic">likelihood ratio test statistic</a> comparing them. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-19547e20" class="equation-anchor-auto"><span class="math display">\[
 \text{AIC}_1 &lt; \text{AIC}_0
 \quad \text{if and only if} \quad
 G^2 &gt; 2k
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-81ae0fbf" class="equation-anchor-auto"><span class="math display">\[
 \text{BIC}_1 &lt; \text{BIC}_0
 \quad \text{if and only if} \quad
 G^2 &gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(M_0\)</span> have <span class="math inline">\(p\)</span> parameters, so <span class="math inline">\(M_1\)</span> has <span class="math inline">\(p + k\)</span>. For AIC:</p>
-<p><span class="math display">\[
+<p><span id="eqn-30297c22" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{AIC}_0 - \text{AIC}_1
 &amp;= \mathopen{}\left(-2 \hat{\ell}_0 + 2p\right)\mathclose{} - \mathopen{}\left(-2 \hat{\ell}_1 + 2(p + k)\right)\mathclose{}
@@ -1385,9 +1385,9 @@ G^2 &gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 &amp;= G^2 - 2k
 &amp;&amp; \text{(definition of } G^2 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\text{AIC}_1 &lt; \text{AIC}_0\)</span> exactly when <span class="math inline">\(G^2 - 2k &gt; 0\)</span>, that is, when <span class="math inline">\(G^2 &gt; 2k\)</span>. The BIC calculation is the same with each penalty <span class="math inline">\(2\)</span> replaced by <span class="math inline">\({\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd2a4af0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{BIC}_0 - \text{BIC}_1
 &amp;= \mathopen{}\left(-2 \hat{\ell}_0 + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} - \mathopen{}\left(-2 \hat{\ell}_1 + (p + k) {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{}
@@ -1399,12 +1399,12 @@ G^2 &gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 &amp;= G^2 - k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 &amp;&amp; \text{(definition of } G^2 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\text{BIC}_1 &lt; \text{BIC}_0\)</span> exactly when <span class="math inline">\(G^2 &gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aic-lrt" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The significance levels implied by AIC and BIC)</strong></span> Suppose model A in <a href="#/exm-aic-bic-compare" class="quarto-xref">Example&nbsp;4</a> is nested in model B, so model B adds <span class="math inline">\(k = 2\)</span> parameters. The likelihood ratio statistic is</p>
-<p><span class="math display">\[
+<p><span id="eqn-dadb470c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 G^2
 &amp;= 2\mathopen{}\left(-118.5 - (-120.0)\right)\mathclose{}
@@ -1414,10 +1414,10 @@ G^2
 &amp;= 3
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="#/thm-aic-lrt" class="quarto-xref">Theorem&nbsp;1</a>, AIC prefers model B only if <span class="math inline">\(G^2 &gt; 2k = 4\)</span>, and BIC (with <span class="math inline">\(n = 100\)</span>) only if <span class="math inline">\(G^2 &gt; 2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 9.21\)</span>. Since <span class="math inline">\(G^2 = 3\)</span> clears neither threshold, both criteria prefer model A, matching <a href="#/exm-aic-bic-compare" class="quarto-xref">Example&nbsp;4</a>.</p>
 <p>Under <span class="math inline">\(H_0\)</span> (the <span class="math inline">\(k = 2\)</span> extra parameters are zero), <span class="math inline">\(G^2\)</span> approximately follows a <span class="math inline">\(\chi^2_2\)</span> distribution, which is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with mean 2, so <span class="math inline">\(\mathbb{P}(\chi^2_2 &gt; c) = {\operatorname{exp}\mathopen{}\left\{-c/2\right\}\mathclose{}}\)</span>. Choosing model B whenever AIC prefers it therefore acts like a likelihood ratio test at level</p>
-<p><span class="math display">\[
+<p><span id="eqn-b7358ce2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(\chi^2_2 &gt; 4)
 &amp;= {\operatorname{exp}\mathopen{}\left\{-4/2\right\}\mathclose{}}
@@ -1427,9 +1427,9 @@ G^2
 &amp;\approx 0.135
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and choosing by BIC acts like a test at level</p>
-<p><span class="math display">\[
+<p><span id="eqn-86b4cf44" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(\chi^2_2 &gt; 2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}})
 &amp;= {\operatorname{exp}\mathopen{}\left\{-2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} / 2\right\}\mathclose{}}
@@ -1439,7 +1439,7 @@ G^2
 &amp;= \frac{1}{100}
 &amp;&amp; \text{(} {\operatorname{exp}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}\right\}\mathclose{}} = 1/a \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>AIC is a more lenient threshold than the conventional <span class="math inline">\(\alpha = 0.05\)</span>, which is one reason it tends to select larger models, while BIC’s implied level shrinks as <span class="math inline">\(n\)</span> grows.</p>
 </div>
 </section><section id="comparing-models-for-ldl" class="slide level2" data-number="8.2"><h2>
@@ -1534,7 +1534,7 @@ z + \lambda &amp; \text{if } z &lt; -\lambda
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Maximizing <span class="math inline">\(\ell(\beta) - \lambda \mathopen{}\left|\beta\right|\mathclose{}\)</span> is the same as minimizing its negative with <span class="math inline">\(c\)</span> dropped. Expanding the sum of squares:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b9993323" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2 + \lambda \mathopen{}\left|\beta\right|\mathclose{}
 &amp;= \frac{1}{2} \sum_{i=1}^n\mathopen{}\left(y_i^2 - 2 x_i y_i \beta + x_i^2 \beta^2\right)\mathclose{} + \lambda \mathopen{}\left|\beta\right|\mathclose{}
@@ -1544,13 +1544,13 @@ z + \lambda &amp; \text{if } z &lt; -\lambda
 &amp;= \frac{1}{2} \sum_{i=1}^ny_i^2 - z \beta + \frac{\beta^2}{2} + \lambda \mathopen{}\left|\beta\right|\mathclose{}
 &amp;&amp; \text{(} z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i \text{; } \sum_{i=1}^nx_i^2 = 1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The first term does not depend on <span class="math inline">\(\beta\)</span>, so <span class="math inline">\(\hat{\beta}_\lambda\)</span> minimizes</p>
-<p><span class="math display">\[
+<p><span id="eqn-890c3d22" class="equation-anchor-auto"><span class="math display">\[
 f(\beta) \stackrel{\text{def}}{=}\frac{1}{2} \beta^2 - z \beta + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-\]</span></p>
+\]</span></span></p>
 <p>The function <span class="math inline">\(f\)</span> is strictly convex (a strictly convex quadratic plus the convex function <span class="math inline">\(\lambda \mathopen{}\left|\beta\right|\mathclose{}\)</span>), so it has exactly one minimizer. On each side of <span class="math inline">\(0\)</span>, <span class="math inline">\(f\)</span> is a smooth quadratic:</p>
-<p><span class="math display">\[
+<p><span id="eqn-ad5fce92" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(\beta) &amp;= \beta - (z - \lambda)
 &amp;&amp; \text{for } \beta &gt; 0
@@ -1559,7 +1559,7 @@ f'(\beta) &amp;= \beta - (z + \lambda)
 &amp;&amp; \text{for } \beta &lt; 0
 &amp;&amp; \text{(} \mathopen{}\left|\beta\right|\mathclose{} = -\beta \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <ul>
 <li>If <span class="math inline">\(z &gt; \lambda\)</span>, then <span class="math inline">\(z - \lambda &gt; 0\)</span> lies in the region <span class="math inline">\(\beta &gt; 0\)</span>, and <span class="math inline">\(f'(z - \lambda) = 0\)</span> there, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = z - \lambda\)</span>.</li>
 <li>If <span class="math inline">\(z &lt; -\lambda\)</span>, then <span class="math inline">\(z + \lambda &lt; 0\)</span> lies in the region <span class="math inline">\(\beta &lt; 0\)</span>, and <span class="math inline">\(f'(z + \lambda) = 0\)</span> there, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = z + \lambda\)</span>.</li>
@@ -1686,12 +1686,12 @@ Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. 
 </ul>
 <h3 id="sec-pred-sel-vif">Variance inflation factor</h3>
 <p>The <strong>variance inflation factor (VIF)</strong> for predictor <span class="math inline">\(j\)</span> measures how much its variance is inflated by correlation with other predictors:</p>
-<p><span class="math display">\[\text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}\]</span></p>
+<p><span id="eqn-664216b7" class="equation-anchor-auto"><span class="math display">\[\text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}\]</span></span></p>
 <p>where <span class="math inline">\(R_j^2\)</span> is the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"><span class="math inline">\(R^2\)</span></a> from regressing <span class="math inline">\(x_j\)</span> on all other predictors.</p>
 <p>A VIF <span class="math inline">\(&gt; 10\)</span> (or equivalently, <span class="math inline">\(R_j^2 &gt; 0.9\)</span>) indicates problematic collinearity.</p>
 </section><section class="slide level2"><div id="exm-vif-toy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Variance inflation and standard error inflation)</strong></span> Suppose <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> are candidate predictors in a linear model. If <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> have <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> <span class="math inline">\(r = 0.95\)</span>, then regressing <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> gives <span class="math inline">\(R_1^2 = 0.95^2 = 0.9025\)</span>.</p>
-<p>The variance inflation factor for <span class="math inline">\(x_1\)</span> is: <span class="math display">\[\text{VIF}_1 = \frac{1}{1 - 0.9025} = \frac{1}{0.0975} \approx 10.26\]</span></p>
+<p>The variance inflation factor for <span class="math inline">\(x_1\)</span> is: <span id="eqn-1cd48e02" class="equation-anchor-auto"><span class="math display">\[\text{VIF}_1 = \frac{1}{1 - 0.9025} = \frac{1}{0.0975} \approx 10.26\]</span></span></p>
 <p>Because variance is inflated by a factor of 10.26, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of <span class="math inline">\(\hat\beta_1\)</span> is increased by a factor of <span class="math inline">\(\sqrt{10.26} \approx 3.20\)</span> compared to an orthogonal design with <span class="math inline">\(R_1^2 = 0\)</span>.</p>
 </div>
 <div class="cell">
@@ -2049,17 +2049,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -2112,8 +2131,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

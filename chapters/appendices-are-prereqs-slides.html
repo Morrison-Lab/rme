@@ -432,17 +432,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -495,8 +514,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

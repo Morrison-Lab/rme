@@ -441,7 +441,7 @@ Table&nbsp;1: Hypothetical follow-up data for six patients
 <p><strong>Naive approach 1: treat censored patients as event-free.</strong> Counting patients B and D as relapse-free gives <span class="math inline">\(2/6 \approx 0.333\)</span>. This approach can only <em>under</em>estimate the risk, because any relapses that B or D experienced after withdrawal are counted as non-relapses.</p>
 <p><strong>Naive approach 2: drop patients with unknown status.</strong> Discarding patients B and D gives <span class="math inline">\(2/4 = 0.5\)</span>. This approach throws away the information that B stayed relapse-free for 5 months and D for 9 months, so in this example it <em>over</em>estimates the risk.</p>
 <p><strong>Using the censored observations.</strong> The <a href="../chapters/intro-to-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimator</a> keeps each censored patient in the <a href="../chapters/intro-to-survival-analysis.html#def-risk-set">risk set</a> until their censoring time <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 2]</a></span>. Relapses occur at 3 months (6 patients at risk) and at 7 months (4 patients at risk: C, D, E, F), so</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd3d15b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(12\right)\mathclose{}}
 &amp;= \mathopen{}\left(1 - \frac{1}{6}\right)\mathclose{} \cdot \mathopen{}\left(1 - \frac{1}{4}\right)\mathclose{}
@@ -456,7 +456,7 @@ Table&nbsp;1: Hypothetical follow-up data for six patients
 &amp;= 0.625
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and the estimated 12-month risk is <span class="math inline">\(1 - 0.625 = 0.375\)</span>. That estimate lies between the two naive estimates, and it is valid under <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">non-informative censoring</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 1]</a></span>.</p>
 </div>
 </section></section><section><section id="module-roadmap" class="title-slide slide level1 center" data-number="2"><h1>
@@ -619,17 +619,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -682,8 +701,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

@@ -392,13 +392,13 @@ text-align: center;
 </ul>
 </div>
 </section><section class="slide level2"><div id="sol-review-exp-dist" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Solution 1</em>. </span><span id="eqn-02dd45fa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{p}(t) &amp;= \lambda e^{-\lambda t}\\
 \mathbb{S}(t) &amp;= e^{-\lambda t}\\
 {\lambda}(t) &amp;= \lambda
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>Note that the exponential distribution has <strong>constant hazard</strong>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -414,7 +414,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="thm-exp-surv" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Survival function of the exponential distribution)</strong></span> If <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\(\lambda &gt; 0\)</span>, then for <span class="math inline">\(t \ge 0\)</span>:</p>
-<p><span class="math display">\[\mathbb{S}(t) = e^{-\lambda t}\]</span></p>
+<p><span id="eqn-dd13f80e" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = e^{-\lambda t}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-review-exp-dist" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-review-exp-dist" class="quarto-xref">Solution&nbsp;1</a>.</p>
@@ -432,7 +432,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="thm-exp-hazard" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Constant hazard of the exponential distribution)</strong></span> If <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\(\lambda &gt; 0\)</span>, then for <span class="math inline">\(t \ge 0\)</span>:</p>
-<p><span class="math display">\[{\lambda}(t) = \lambda\]</span></p>
+<p><span id="eqn-d1de3198" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t) = \lambda\]</span></span></p>
 <p>In other words, the exponential distribution has <strong>constant hazard</strong>.</p>
 </div>
 <div class="proof">
@@ -546,7 +546,7 @@ text-align: center;
           display:block!important;
       }</style></aside><div id="def-baseline-surv" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Baseline survival function)</strong></span> The <strong>baseline survival function</strong> is the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for an individual whose covariates are all equal to their default values.</p>
-<p><span class="math display">\[\mathbb{S}_0(t) \stackrel{\text{def}}{=}\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\]</span></p>
+<p><span id="eqn-6e281cb0" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}_0(t) \stackrel{\text{def}}{=}\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>Now, let’s define <strong><em>how</em></strong> the hazard function depends on covariates. We typically use a log link to model the relationship between the hazard function, <span class="math inline">\({\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, and the linear component, <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, as in Poisson models (<a href="../chapters/count-regression.html">models for count outcomes</a>); specifically:</p>
 <style type="text/css">
@@ -572,7 +572,7 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\eta(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}\]</span></p>
+      }</style></aside><p><span id="eqn-a4ce7abb" class="equation-anchor-auto"><span class="math display">\[\eta(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-cond-loghaz" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (conditional log-hazard)</strong></span> &nbsp;</p>
@@ -587,7 +587,7 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\lambda}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></p>
+      }</style></aside><p><span id="eqn-d928f65b" class="equation-anchor-auto"><span class="math display">\[\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\lambda}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></span></p>
 </div>
 <aside class="notes"><p>In contrast with Poisson regression, here <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> depends on <strong>both</strong> <span class="math inline">\(t\)</span> <strong>and</strong> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 <style type="text/css">
@@ -613,14 +613,14 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\eta_0(t) \stackrel{\text{def}}{=}\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\]</span></p>
+      }</style></aside><p><span id="eqn-97cae9dc" class="equation-anchor-auto"><span class="math display">\[\eta_0(t) \stackrel{\text{def}}{=}\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-haz-from-loghaz" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Hazard from log-hazard)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 3 (Hazard from log-hazard)</strong></span> <span id="eqn-78abaa68" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-hazard-from-log-hazard-1"><span class="math display">\[
@@ -633,11 +633,11 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-diffloghaz" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (difference in log-hazards)</strong></span> The <strong>difference in log-hazards</strong> between covariate patterns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> at time <span class="math inline">\(t\)</span> is:</p>
-<p><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\]</span></p>
+<p><span id="eqn-c45fbf0c" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-diff-loghaz" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Difference of log-hazards vs hazard ratio)</strong></span> If <span class="math inline">\(\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> is the <a href="#/def-diffloghaz">difference in log-hazard</a> between covariate patterns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> at time <span class="math inline">\(t\)</span>, and <span class="math inline">\(\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> is corresponding hazard ratio, then:</p>
-<p><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})= {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-d378b0e3" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})= {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Using the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio definition</a>:</p>
@@ -655,7 +655,7 @@ text-align: center;
 \tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-hazard-ratio-diffloghaz" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (Hazard ratio vs difference of log-hazards)</strong></span> <span class="math display">\[\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\]</span></p>
+<p><span class="theorem-title"><strong>Corollary 1 (Hazard ratio vs difference of log-hazards)</strong></span> <span id="eqn-b57105e9" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-diff-loghaz" class="quarto-xref">Theorem&nbsp;4</a>.</p>
@@ -680,19 +680,19 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-b36b6100" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;\stackrel{\text{def}}{=}\Delta\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-loghaz-decomp" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Decomposition of log-hazard)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 5 (Decomposition of log-hazard)</strong></span> <span id="eqn-e1dfb99e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-decomposition-of-log-hazard-1"><span class="math display">\[
@@ -709,7 +709,7 @@ text-align: center;
 <p><span class="theorem-title"><strong>Definition 10 (Hazard ratio versus baseline)</strong></span> <span id="eq-def-hr-vs-0"><span class="math display">\[\theta_{{\lambda}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-hazard-ratio-vs-baseline" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 2 (Hazard factor from difference of log-hazard from baseline)</strong></span> <span class="math display">\[\theta_{{\lambda}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></p>
+<p><span class="theorem-title"><strong>Corollary 2 (Hazard factor from difference of log-hazard from baseline)</strong></span> <span id="eqn-81a33242" class="equation-anchor-auto"><span class="math display">\[\theta_{{\lambda}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/cor-hazard-ratio-diffloghaz" class="quarto-xref">Corollary&nbsp;1</a>.</p>
@@ -725,7 +725,7 @@ text-align: center;
 \tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-diffloghaz-log-HR" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 3 (Difference of log-hazard from baseline equals log of the hazard factor)</strong></span> <span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{\theta_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></p>
+<p><span class="theorem-title"><strong>Corollary 3 (Difference of log-hazard from baseline equals log of the hazard factor)</strong></span> <span id="eqn-c9bf55c8" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{\theta_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-diff-loghaz" class="quarto-xref">Theorem&nbsp;4</a>.</p>
@@ -833,7 +833,7 @@ text-align: center;
 <p>Expanding the definition of <span class="math inline">\(\text{ϙ}_{{\lambda}}\)</span>, the first equality writes the ratio as the exponential of a difference of logarithms; the second applies the <a href="#/def-diffloghaz">definition</a> of <span class="math inline">\(\Delta\eta\)</span> as that difference; the third is <a href="#/lem-diffloghaz-ph" class="quarto-xref">Lemma&nbsp;2</a>; and the last substitutes <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><p>So for <a href="#/def-ph-model">proportional hazards models</a>, we can write the hazard ratio using a shorthand notation:</p>
-<p><span class="math display">\[\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})  = \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\]</span></p>
+<p><span id="eqn-dc018d06" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})  = \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\]</span></span></p>
 </section><section class="slide level2"><div id="lem-ph-diffloghaz-0" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 3 (Difference of log-hazard from baseline)</strong></span> <span id="eq-diffloghaz-0-ph"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{18}\]</span></span></p>
 </div>
@@ -850,7 +850,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="thm-hazard-ratio-vs-baseline-ph" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Hazard ratio versus baseline under proportional hazards)</strong></span> If <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, then:</p>
-<p><span class="math display">\[\theta_{{\lambda}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-16468434" class="equation-anchor-auto"><span class="math display">\[\theta_{{\lambda}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/cor-hazard-ratio-vs-baseline" class="quarto-xref">Corollary&nbsp;2</a> and <a href="#/lem-ph-diffloghaz-0" class="quarto-xref">Lemma&nbsp;3</a>.</p>
@@ -866,7 +866,7 @@ text-align: center;
 \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-haz-decomp" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Proportional-hazards decomposition of the hazard)</strong></span> <span class="math display">\[{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\lambda}_0(t)\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></p>
+<p><span class="theorem-title"><strong>Theorem 8 (Proportional-hazards decomposition of the hazard)</strong></span> <span id="eqn-a0ef43b2" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\lambda}_0(t)\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof uses <a href="#/thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a>.</p>
@@ -883,7 +883,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-risk-score" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Risk Score (hazard multiplier, partial hazard))</strong></span> In a Cox proportional hazards model (see <a href="#/def-ph-model" class="quarto-xref">Definition&nbsp;11</a>) with coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <strong>risk score</strong> (also called the <strong>hazard multiplier</strong> or <strong>partial hazard</strong>) for a subject with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
-<p><span class="math display">\[{\theta_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-d14b417a" class="equation-anchor-auto"><span class="math display">\[{\theta_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\]</span></span></p>
 </div>
 <aside class="notes"><p>The risk score <span class="math inline">\({\theta_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is a theoretical quantity depending on the true (unknown) parameter <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 <style type="text/css">
@@ -898,7 +898,7 @@ text-align: center;
           display:block!important;
       }</style></aside></section><section class="slide level2"><p>Also:</p>
 <div id="thm-ph-also" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 9 (Equivalent forms of the proportional-hazards model)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 9 (Equivalent forms of the proportional-hazards model)</strong></span> <span id="eqn-2c71f398" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
 \\
@@ -910,7 +910,7 @@ text-align: center;
 \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\\
 &amp;\stackrel{\text{def}}{=}\beta_1x_1+\cdots+\beta_px_p
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes"><p>This model is <strong>semi-parametric</strong>, because the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> depends on estimated parameters but the <a href="#/def-base-hazard">base hazard function</a> is unspecified. There is no constant term in <span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, because it is absorbed in the base hazard.</p>
 <style type="text/css">
@@ -924,7 +924,7 @@ text-align: center;
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><p>Alternatively, we could define <span class="math inline">\(\beta_0(t) = {\operatorname{log}\mathopen{}\left\{{\lambda}_0(t)\right\}\mathclose{}}\)</span>, and then:</p>
-<p><span class="math display">\[\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p\]</span></p>
+<p><span id="eqn-9119baeb" class="equation-anchor-auto"><span class="math display">\[\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>For two different individuals with covariate patterns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span>, the ratio of the hazard functions (a.k.a. <strong>hazard ratio</strong>, a.k.a. <strong>relative hazard</strong>) is:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -936,13 +936,13 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-158dc77a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}
 &amp;=\frac{{\lambda}_0(t)\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\lambda}_0(t)\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\\
 &amp;=\frac{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>Under the proportional hazards model, this ratio (a.k.a. proportion) does not depend on <span class="math inline">\(t\)</span>. This property is a structural limitation of the model; it is called the <a href="#/def-pha"><strong>proportional hazards assumption</strong></a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -974,7 +974,7 @@ text-align: center;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="thm-haz-ratio-notations" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Relating the hazard-ratio and hazard-factor notations)</strong></span> &nbsp;</p>
-<aside class="notes"><p>We are using two similar notations, <span class="math inline">\(\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> and <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. We can link these notations: <span class="math display">\[\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\]</span></p>
+<aside class="notes"><p>We are using two similar notations, <span class="math inline">\(\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> and <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. We can link these notations: <span id="eqn-1d1a62ac" class="equation-anchor-auto"><span class="math display">\[\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\]</span></span></p>
 <p>Then:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -986,7 +986,7 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\theta_{{\lambda}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\]</span> <span class="math display">\[\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = 1\]</span></p>
+      }</style></aside><p><span id="eqn-84e091ff" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\theta_{{\lambda}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\]</span></span> <span id="eqn-d9d58e0a" class="equation-anchor-auto"><span class="math display">\[\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = 1\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-ph-haz-decomp" class="quarto-xref">Theorem&nbsp;8</a>.</p>
@@ -1041,13 +1041,13 @@ text-align: center;
 </div>
 </section><section class="slide level2"><p>Applying the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">general procedure for interpreting a regression coefficient</a> to the log-hazard linear predictor <span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> (differentiating or differencing with respect to <span class="math inline">\(x_j\)</span>, depending on whether <span class="math inline">\(x_j\)</span> is continuous or discrete, with all other covariates held fixed) yields the following interpretation of <span class="math inline">\(\beta_j\)</span>:</p>
 <p>If only one covariate <span class="math inline">\(x_j\)</span> is changing, then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d9b0a96e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}\mathopen{}\left\{\frac{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\right\}\mathclose{}}
 &amp;=  (x_{1j} - x_{2j}) \cdot \beta_j\\
 &amp;\propto (x_{1j} - x_{2j})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>Specifically, under Cox’s model <span class="math inline">\({\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\lambda}_0(t){\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span>, the log of the hazard ratio is proportional to the difference in <span class="math inline">\(x_j\)</span>, with the proportionality coefficient equal to <span class="math inline">\(\beta_j\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1060,12 +1060,12 @@ text-align: center;
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><p>Further,</p>
-<p><span class="math display">\[
+<p><span id="eqn-74c67766" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}\mathopen{}\left\{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
 &amp;={\operatorname{log}\mathopen{}\left\{{\lambda}_0(t)\right\}\mathclose{}}  + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>Under this structure, covariate effects combine by addition on the <a href="#/def-loghaz">log-hazard</a> scale; log-hazard functions for different covariate patterns should be vertical shifts of each other.</p>
 <p>See also:</p>
 <p><a href="https://en.wikipedia.org/wiki/Proportional_hazards_model#Why_it_is_called_%22proportional%22" class="uri">https://en.wikipedia.org/wiki/Proportional_hazards_model#Why_it_is_called_%22proportional%22</a></p>
@@ -1082,7 +1082,7 @@ text-align: center;
       }</style></aside><h3 id="additional-properties-of-the-proportional-hazards-model">Additional properties of the proportional hazards model</h3>
 <p>If <span class="math inline">\({\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\lambda}_0(t)\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, then:</p>
 <div id="thm-ph-cuhaz" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 12 (Cumulative hazards are also proportional to <span class="math inline">\({\Lambda}_0(t)\)</span>)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 12 (Cumulative hazards are also proportional to <span class="math inline">\({\Lambda}_0(t)\)</span>)</strong></span> <span id="eqn-bfe4e0c2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;\stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u)du\\
@@ -1090,13 +1090,13 @@ text-align: center;
 &amp;= \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\int_{u=0}^t {\lambda}_0(u)du\\
 &amp;= \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\Lambda}_0(t)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\({\Lambda}_0(t) \stackrel{\text{def}}{=}{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \int_{u=0}^t {\lambda}_0(u)du\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-log-cuhaz-parallel" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 13 (The logarithms of cumulative hazard should be parallel)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 13 (The logarithms of cumulative hazard should be parallel)</strong></span> <span id="eqn-0081be42" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} ={\operatorname{log}\mathopen{}\left\{{\Lambda}_0(t)\right\}\mathclose{}}  + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a> and <a href="#/thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a>.</p>
@@ -1111,10 +1111,10 @@ text-align: center;
 \tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-log-nlog-surv" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4 (Linear model for log-negative-log survival)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Corollary 4 (Linear model for log-negative-log survival)</strong></span> <span id="eqn-ccda701b" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} =
 {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}}  + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-log-cuhaz-parallel" class="quarto-xref">Theorem&nbsp;13</a>.</p>
@@ -1130,7 +1130,7 @@ text-align: center;
 \tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-surv" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 14 (Survival functions are exponential multiples of <span class="math inline">\(\mathbb{S}_0(t)\)</span>)</strong></span> <span class="math display">\[\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\]</span></p>
+<p><span class="theorem-title"><strong>Theorem 14 (Survival functions are exponential multiples of <span class="math inline">\(\mathbb{S}_0(t)\)</span>)</strong></span> <span id="eqn-9c9d595a" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>.</p>
@@ -1149,10 +1149,10 @@ text-align: center;
 <p><strong>Marginal likelihood contribution of obs. <em>i</em> </strong>: <span class="math inline">\(\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i= y_i, D_i = d_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\)</span></p>
 <p><em><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independent</a> Observations Assumption:</em> <span class="math inline">\(\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i\)</span></p>
 <p><em><a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">Non-Informative Censoring</a> Assumption:</em> <span class="math inline">\(T_i\perp\!\!\!\perp C_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\)</span></p>
-<p><span class="math display">\[
+<p><span id="eqn-f1db2690" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{L}_i \propto [\mathbb{f}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i} [\mathbb{S}_T(y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{1-d_i}
 = \mathbb{S}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i) \cdot [{\lambda}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i}
-\]</span></p>
+\]</span></span></p>
 <p><strong><a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival function</a></strong>: <span class="math inline">\(\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{P}(T &gt; t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \int_{u=t}^{\infty} \mathbb{f}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span></p>
 <p><strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">Probability density function</a></strong>: <span class="math inline">\(\mathbb{f}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\mathbb{S}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\lambda}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></p>
 <p><strong><a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">Cumulative hazard function</a></strong>: <span class="math inline">\({\Lambda}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span></p>
@@ -1160,7 +1160,7 @@ text-align: center;
 <p><strong><a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratio</a></strong>: <span class="math inline">\(\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\)</span></p>
 <p><strong><a href="#/def-loghaz">Log-Hazard function</a></strong>: <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\lambda(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></p>
 <p><em><a href="#/def-pha">Proportional Hazards Assumption</a>:</em></p>
-<p><span class="math display">\[
+<p><span id="eqn-482adc44" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\lambda}(t |\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\color{blue}{{\lambda}_0(t)}} \cdot {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}
 \\
@@ -1168,17 +1168,17 @@ text-align: center;
 \\
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\color{blue}{\eta_0(t)}} + {\color{red}{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Here and throughout this chapter, we color the <span class="math inline">\({\color{blue}{\text{baseline hazard}}}\)</span> — the part shared by every covariate pattern — and the <span class="math inline">\({\color{red}{\text{covariate hazard ratio}}}\)</span> — the part specific to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> — so the eye can follow each piece through the algebra.</p>
 <p><em>Logarithmic Link Function Assumption:</em></p>
 <ul>
-<li><p><strong>Link function</strong>: <span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span> <span class="math display">\[{\operatorname{log}\mathopen{}\left\{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></p></li>
-<li><p><strong>Inverse link function</strong>: <span class="math display">\[{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span> <span class="math display">\[\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></p></li>
+<li><p><strong>Link function</strong>: <span id="eqn-31d09253" class="equation-anchor-auto"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></span> <span id="eqn-f4b72911" class="equation-anchor-auto"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></span></p></li>
+<li><p><strong>Inverse link function</strong>: <span id="eqn-4ff01aa5" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></span> <span id="eqn-4702c2f3" class="equation-anchor-auto"><span class="math display">\[\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></span></p></li>
 </ul>
 <p><strong>Linear Predictor Component</strong>:</p>
-<p><span class="math display">\[\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span> <span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\]</span></p>
+<p><span id="eqn-7ffa5b87" class="equation-anchor-auto"><span class="math display">\[\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></span> <span id="eqn-19dff76d" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\]</span></span></p>
 <p><em>Linear Predictor Component Functional Form Assumption:</em></p>
-<p><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}\beta_1 x_1 + \cdots + \beta_p x_p\]</span></p>
+<p><span id="eqn-0adb641f" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}\beta_1 x_1 + \cdots + \beta_p x_p\]</span></span></p>
 </section></section><section><section id="testing-the-proportional-hazards-assumption" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Testing the proportional hazards assumption</h1>
 
@@ -1399,7 +1399,7 @@ Figure&nbsp;5: Smoothed Hazard Rate Estimates by Disease Group
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-d1f21a00" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;\stackrel{\text{def}}{=}\beta_1x_{1}+\cdots+\beta_p x_{p}
 \\
@@ -1409,7 +1409,7 @@ Figure&nbsp;5: Smoothed Hazard Rate Estimates by Disease Group
 \\
 &amp;= {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}\,{\color{blue}{{\lambda}_0(t)}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p><strong>Stage 1: estimating the coefficients <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</strong> The key idea is to condition on <em>when</em> the failures happen and ask only <em>which</em> at-risk subject failed at each event time. Over a short interval of width <span class="math inline">\(\Delta t\)</span>, the probability that an at-risk subject <span class="math inline">\(j\)</span> fails at <span class="math inline">\(t_i\)</span> is approximately its hazard times the interval width, <span class="math inline">\({\lambda}(t_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,\Delta t = {\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}\)</span>. So, conditional on exactly one failure at <span class="math inline">\(t_i\)</span> among the risk set <span class="math inline">\(R(t_i)\)</span>, the probability that the subject who failed is subject <span class="math inline">\((i)\)</span> is that subject’s share of the total — and the shared baseline factor <span class="math inline">\({\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\)</span> cancels:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1421,14 +1421,14 @@ Figure&nbsp;5: Smoothed Hazard Rate Estimates by Disease Group
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-a3b1fd12" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(\text{subject } (i) \text{ fails} \mid \text{1 failure at } t_i,\ R(t_i))
 &amp;= \frac{{\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}{\sum_{k \in R(t_i)}{\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}}}
 \\
 &amp;= \frac{{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}{\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>Because the baseline factor cancels, this conditional probability depends only on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Multiplying these probabilities across the <span class="math inline">\(K\)</span> event times gives the <strong>partial likelihood</strong>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1441,14 +1441,14 @@ Figure&nbsp;5: Smoothed Hazard Rate Estimates by Disease Group
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-ph-partial-lik" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Cox PH partial likelihood)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 14 (Cox PH partial likelihood)</strong></span> <span id="eqn-b244e2f6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;\stackrel{\text{def}}{=}\frac{{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}{\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}}}
 \\
 \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;\stackrel{\text{def}}{=}
 \prod_{{\mathopen{}\left\{i:\ d_i = 1\right\}\mathclose{}}} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where, for the distinct event times <span class="math inline">\(t_1 &lt; \cdots &lt; t_K\)</span> of the data set:</p>
 <ul>
 <li>
@@ -1474,17 +1474,17 @@ Figure&nbsp;5: Smoothed Hazard Rate Estimates by Disease Group
           display:block!important;
       }</style></aside><div id="def-first-order-interval-fail-prob" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (First-order interval failure probability)</strong></span> To first order in <span class="math inline">\(\Delta t\)</span>, the <a href="../chapters/intro-to-survival-analysis.html#def-interval-fail-prob">interval failure probability</a> <span class="math inline">\(q_j(\tau)\)</span> is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> times the interval width. We give that approximation its own symbol, the <strong>first-order interval failure probability</strong>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d73f7abd" class="equation-anchor-auto"><span class="math display">\[
 q^*_j(\tau) \stackrel{\text{def}}{=}{\lambda}(\tau)\,\Delta t,
-\]</span></p>
+\]</span></span></p>
 <p>so that</p>
-<p><span class="math display">\[
+<p><span id="eqn-75df0773" class="equation-anchor-auto"><span class="math display">\[
 q_j(\tau) \approx q^*_j(\tau).
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="exm-first-order-interval-fail-prob" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (First-order approximation versus the exact value)</strong></span> Continue the setup of the <a href="../chapters/intro-to-survival-analysis.html#exm-interval-fail-prob">interval failure probability example</a>: subject <span class="math inline">\(j\)</span> has constant hazard <span class="math inline">\({\lambda}(t) = 0.1\)</span> per year, on the half-year interval <span class="math inline">\([4.0,\, 4.5)\)</span> with <span class="math inline">\(\Delta t = 0.5\)</span> years. The first-order approximation replaces the exact value with the hazard times the interval width:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c992a250" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 q^*_j(4.0)
 &amp;= {\lambda}(4.0)\,\Delta t
@@ -1496,7 +1496,7 @@ q^*_j(4.0)
 &amp;= 0.05 .
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The first-order approximation <span class="math inline">\(q^*_j(4.0) = 0.05\)</span> overstates the exact value <span class="math inline">\(q_j(4.0) \approx 0.0488\)</span> by about <span class="math inline">\(0.0012\)</span>, a relative error of roughly <span class="math inline">\(2.5\%\)</span>. The discrepancy is exactly the leading term dropped by the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation">linearization</a> <span class="math inline">\(1 - {\operatorname{exp}\mathopen{}\left\{-x\right\}\mathclose{}} = x - \frac{x^2}{2} + \cdots\)</span>: here <span class="math inline">\(x = {\lambda}(4.0)\,\Delta t = 0.05\)</span>, so the dropped term is <span class="math inline">\(\frac{x^2}{2} = \frac{0.05^2}{2} \approx 0.00125\)</span>, which shrinks to zero as <span class="math inline">\(\Delta t \to 0\)</span>. This vanishing discrepancy is why proofs based on this discretization become exact in the continuous-time limit.</p>
 </div>
 </section><section class="slide level2"><div id="lem-surv-discretized" class="theorem lemma">
@@ -1511,7 +1511,7 @@ q^*_j(4.0)
 </div>
 <div id="exm-surv-discretized" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Discretizing a constant hazard)</strong></span> Suppose subject <span class="math inline">\(j\)</span> has constant hazard <span class="math inline">\({\lambda}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = 0.1\)</span>/yr and is observed to <span class="math inline">\(Y_j = 1.5\)</span> yr, discretized with <span class="math inline">\(\Delta t = 0.5\)</span> yr (three intervals, <span class="math inline">\(\tau = 0,\, 0.5,\, 1.0\)</span>). Each exact per-interval survival factor is</p>
-<p><span class="math display">\[
+<p><span id="eqn-a781f294" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 1 - q_j(\tau)
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\textstyle\int_{\tau}^{\tau + 0.5} 0.1 \, du\right\}\mathclose{}}
@@ -1523,9 +1523,9 @@ q^*_j(4.0)
 &amp;\approx 0.9512 ,
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <a href="#/eq-surv-discretized" class="quarto-xref">Equation&nbsp;30</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-f2fe7739" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(1.5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)
 &amp;= \prod_{\tau \in {\mathopen{}\left\{0,\, 0.5,\, 1.0\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}
@@ -1537,7 +1537,7 @@ q^*_j(4.0)
 &amp;\approx 0.8607 ,
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which matches the closed form <span class="math inline">\(\mathbb{S}(1.5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = {\operatorname{exp}\mathopen{}\left\{-0.1 \times 1.5\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.15\right\}\mathclose{}} \approx 0.8607\)</span> exactly, confirming that the discretization introduces no error.</p>
 </div>
 </section><section class="slide level2"><div id="lem-censored-lik" class="theorem lemma">
@@ -1555,12 +1555,12 @@ q^*_j(4.0)
 </div>
 <div id="exm-censored-lik" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (A two-subject likelihood)</strong></span> Suppose subject <span class="math inline">\(1\)</span> fails at <span class="math inline">\(Y_1 = 3\)</span> (<span class="math inline">\(D_1 = 1\)</span>) and subject <span class="math inline">\(2\)</span> is still censored at <span class="math inline">\(Y_2 = 5\)</span> (<span class="math inline">\(D_2 = 0\)</span>). Then <a href="#/eq-obs-lik" class="quarto-xref">Equation&nbsp;31</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-beb76f20" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{L}
 = \underbrace{\mathbb{S}(3 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)\,{\lambda}(3 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}_{\text{subject 1 fails}}
 \;\times\;
 \underbrace{\mathbb{S}(5 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}_{\text{subject 2 censored}} .
-\]</span></p>
+\]</span></span></p>
 <p>The failing subject contributes both a survival factor and a hazard factor; the censored subject contributes only a survival factor.</p>
 </div>
 </section><section class="slide level2"><div id="def-interval-lik-factor" class="theorem definition">
@@ -1577,10 +1577,10 @@ q_m(\tau), &amp; m \text{ fails in interval } \tau,\\[2pt]
 </div>
 <div id="exm-interval-lik-factor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Per-interval factor for a three-subject risk set)</strong></span> Suppose interval <span class="math inline">\(\tau\)</span> has risk set <span class="math inline">\(R(\tau) = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, with subject <span class="math inline">\(2\)</span> failing in the interval and subjects <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span> surviving it. Then the per-interval likelihood factor is</p>
-<p><span class="math display">\[
+<p><span id="eqn-ba4b9820" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{L}_\tau
 = \mathopen{}\left(1 - q_1(\tau)\right)\mathclose{}\,q_2(\tau)\,\mathopen{}\left(1 - q_3(\tau)\right)\mathclose{} ,
-\]</span></p>
+\]</span></span></p>
 <p>a survival factor for each of subjects <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span> and a failure factor for subject <span class="math inline">\(2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="lem-lik-by-interval" class="theorem lemma">
@@ -1607,17 +1607,17 @@ q_j(Y_j)^{D_j}
 </div>
 <div id="exm-lik-by-interval" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Regrouping a two-subject likelihood)</strong></span> Take two subjects at risk over two intervals with left endpoints <span class="math inline">\(\tau = 0\)</span> and <span class="math inline">\(\tau = 1\)</span>. Subject <span class="math inline">\(1\)</span> survives interval <span class="math inline">\(0\)</span> and fails in interval <span class="math inline">\(1\)</span>; subject <span class="math inline">\(2\)</span> survives both intervals. Grouping the factors <strong>by subject</strong> (<a href="#/eq-lik-by-subject" class="quarto-xref">Equation&nbsp;34</a>) gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-ba04a421" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathopen{}\left(1 - q_1(0)\right)\mathclose{}\,q_1(1)}_{\text{subject 1}}
 \;\times\;
 \underbrace{\mathopen{}\left(1 - q_2(0)\right)\mathclose{}\mathopen{}\left(1 - q_2(1)\right)\mathclose{}}_{\text{subject 2}} ,
-\]</span></p>
+\]</span></span></p>
 <p>while grouping the <em>same</em> factors <strong>by interval</strong> (<a href="#/eq-lik-by-interval" class="quarto-xref">Equation&nbsp;33</a>) gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-3f652819" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathopen{}\left(1 - q_1(0)\right)\mathclose{}\mathopen{}\left(1 - q_2(0)\right)\mathclose{}}_{\tau = 0,\ \text{no failure}}
 \;\times\;
 \underbrace{q_1(1)\mathopen{}\left(1 - q_2(1)\right)\mathclose{}}_{\tau = 1,\ \text{subject 1 fails}} .
-\]</span></p>
+\]</span></span></p>
 <p>The two products contain identical factors; regrouping only changes the order of multiplication, which is why it is exact.</p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>Under the proportional-hazards model, the first-order interval failure probability splits into a shared baseline factor and a subject-specific <a href="#/def-hr-vs-baseline">hazard ratio</a>:</p>
@@ -1633,13 +1633,13 @@ q_j(Y_j)^{D_j}
           display:block!important;
       }</style></aside><div id="def-ph-first-order-interval-fail-prob" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Proportional-hazards first-order interval failure probability)</strong></span> Under the proportional-hazards model (<a href="#/thm-ph-haz-decomp" class="quarto-xref">Theorem&nbsp;8</a>), the first-order interval failure probability (<a href="#/def-first-order-interval-fail-prob" class="quarto-xref">Definition&nbsp;15</a>) factors into a shared baseline term and a subject-specific hazard ratio:</p>
-<p><span class="math display">\[
+<p><span id="eqn-bf888f38" class="equation-anchor-auto"><span class="math display">\[
 q^*_j(\tau) \stackrel{\text{def}}{=}{\color{blue}{{\lambda}_0(\tau)\,\Delta t}}\;{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="exm-ph-first-order-interval-fail-prob" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (First-order approximation under the PH model)</strong></span> Take a half-year interval <span class="math inline">\([4.0,\, 4.5)\)</span> with <span class="math inline">\(\Delta t = 0.5\)</span> yr, baseline hazard <span class="math inline">\({\color{blue}{{\lambda}_0(4.0) = 0.1}}\)</span>/yr, and a subject with hazard ratio <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}} = 2\)</span>. The proportional-hazards factorization splits the first-order probability into the shared baseline factor and the subject’s hazard ratio:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d4899057" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 q^*_j(4.0)
 &amp;= {\color{blue}{{\lambda}_0(4.0)\,\Delta t}}\;{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}
@@ -1654,7 +1654,7 @@ q^*_j(4.0)
 &amp;= 0.10 .
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Equivalently, the subject’s total hazard is <span class="math inline">\({\lambda}(4.0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) = {\color{blue}{{\lambda}_0(4.0)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}} = 0.2\)</span>/yr, so <span class="math inline">\(q^*_j(4.0) = {\lambda}(4.0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\,\Delta t = 0.2 \times 0.5 = 0.10\)</span>.</p>
 </div>
 <aside class="notes"><p>We then build up to the partial likelihood through a chain of proportional-hazards lemmas: the <a href="#/lem-ph-single-subj-fail">single-subject failure probability</a> and the two factors of each event (<a href="#/lem-ph-whether-failure"><em>whether</em></a> a failure occurs and <a href="#/lem-ph-which-subject"><em>which</em></a> subject it is), and finally the assembly that cancels the baseline hazard.</p>
@@ -1689,13 +1689,13 @@ q^*_j(4.0)
 </div>
 <div id="exm-ph-single-subj-fail" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Failure probabilities in a three-subject risk set)</strong></span> This example introduces a running scenario reused later in this section: the risk set <span class="math inline">\(R(t_i) = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> at <span class="math inline">\(t_i = 4\)</span> yr, with hazard ratios <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}} = 1\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}} = 2\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3)}} = 3\)</span>, baseline <span class="math inline">\({\color{blue}{{\lambda}_0(4)}} = 0.1\)</span>/yr, and grid width <span class="math inline">\(\Delta t = 0.5\)</span> yr, so the shared factor is <span class="math inline">\({\color{blue}{{\lambda}_0(4)\,\Delta t}} = 0.05\)</span>. Subject <span class="math inline">\(2\)</span> is the one who fails at <span class="math inline">\(t_i\)</span>. By <a href="#/eq-ph-single-subj" class="quarto-xref">Equation&nbsp;35</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-435cc917" class="equation-anchor-auto"><span class="math display">\[
 q^*_1(4) = 0.05,
 \qquad
 q^*_2(4) = 0.10,
 \qquad
 q^*_3(4) = 0.15 ,
-\]</span></p>
+\]</span></span></p>
 <p>each the shared <span class="math inline">\(0.05\)</span> scaled by that subject’s hazard ratio <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}\)</span>.</p>
 </div>
 <div id="def-ph-risk-set-score" class="theorem definition">
@@ -1707,7 +1707,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 <div id="exm-ph-risk-set-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Risk-set score total in the three-subject risk set)</strong></span> For the running scenario of <a href="#/exm-ph-single-subj-fail" class="quarto-xref">Example&nbsp;9</a> — <span class="math inline">\(R(4) = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> with hazard ratios <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}} = 1\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}} = 2\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3)}} = 3\)</span> — the risk-set score total (<a href="#/eq-ph-risk-set-score" class="quarto-xref">Equation&nbsp;36</a>) is</p>
-<p><span class="math display">\[
+<p><span id="eqn-e223d2ae" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\color{red}{S_i}}
 &amp;= {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}} + {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}} + {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3)}}
@@ -1719,7 +1719,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 &amp;= 6 .
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="lem-ph-whether-failure" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 8 (The whether-a-failure-occurs factor)</strong></span> To first order in <span class="math inline">\(\Delta t\)</span>, the probability of exactly one failure in the interval at <span class="math inline">\(t_i\)</span> is the shared baseline factor times the risk-set score total <span class="math inline">\({\color{red}{S_i}}\)</span> (<a href="#/def-ph-risk-set-score" class="quarto-xref">Definition&nbsp;18</a>):</p>
@@ -1731,14 +1731,14 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Treating subjects’ failure events as <a href="https://morrison-lab.github.io/pds/independence.html#def-cind">conditionally independent</a> given <span class="math inline">\(R(t_i)\)</span> (the Cox-model assumption used throughout; see <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 8.3]</a></span>), the probability of exactly one failure is, by inclusion-exclusion,</p>
-<p><span class="math display">\[
+<p><span id="eqn-45834341" class="equation-anchor-auto"><span class="math display">\[
 \Pr\mathopen{}\left[1 \text{ failure at } t_i \mid R(t_i)\right]\mathclose{}
 = \sum_{k \in R(t_i)}
     \Pr\mathopen{}\left[k \text{ fails} \mid R(t_i)\right]\mathclose{}
     \prod_{m \in R(t_i),\, m \ne k} \Pr\mathopen{}\left[m \text{ survives} \mid R(t_i)\right]\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="#/lem-ph-single-subj-fail" class="quarto-xref">Lemma&nbsp;7</a>, <span class="math inline">\(\Pr\mathopen{}\left[m \text{ fails} \mid R(t_i)\right]\mathclose{} = q_m(t_i) = O(\Delta t)\)</span>, so each surviving product is <span class="math inline">\(\prod_{m \ne k}(1 - O(\Delta t)) = 1 - O(\Delta t)\)</span>, and dropping the <span class="math inline">\(O(\Delta t^2)\)</span> cross-terms (each pair of co-failures has probability <span class="math inline">\(O(\Delta t^2)\)</span>) leaves the sum of the single-subject pieces. Factoring out the shared baseline,</p>
-<p><span class="math display">\[
+<p><span id="eqn-9f7b187a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr\mathopen{}\left[1 \text{ failure at } t_i \mid R(t_i)\right]\mathclose{}
 &amp;\approx
@@ -1761,14 +1761,14 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 {\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\;{\color{red}{S_i}}.
 &amp;&amp; \text{(definition of } {\color{red}{S_i}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="exm-ph-whether-failure" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (One-failure probability in the three-subject risk set)</strong></span> Continue the running scenario of <a href="#/exm-ph-single-subj-fail" class="quarto-xref">Example&nbsp;9</a>, with <span class="math inline">\({\color{blue}{{\lambda}_0(4)\,\Delta t}} = 0.05\)</span> and risk-set score total <span class="math inline">\({\color{red}{S_i}} = 6\)</span> (<a href="#/exm-ph-risk-set-score" class="quarto-xref">Example&nbsp;10</a>). By <a href="#/eq-ph-one-failure" class="quarto-xref">Equation&nbsp;37</a>, the probability that <em>some</em> one subject fails at <span class="math inline">\(t_i = 4\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-0435a279" class="equation-anchor-auto"><span class="math display">\[
 \Pr\mathopen{}\left[1 \text{ failure at } 4 \mid R(4)\right]\mathclose{}
 \approx {\color{blue}{0.05}} \times {\color{red}{6}} = 0.30 .
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="lem-ph-event-chain-rule" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 9 (Chain-rule split of an event factor)</strong></span> Under the no-ties assumption, the probability that subject <span class="math inline">\((i)\)</span> fails at <span class="math inline">\(t_i\)</span>, given the risk set <span class="math inline">\(R(t_i)\)</span>, factors into a <em>which-subject-fails</em> factor and a <em>whether-a-failure-occurs</em> factor:</p>
@@ -1793,11 +1793,11 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 <div id="exm-ph-event-chain-rule" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Splitting the event probability numerically)</strong></span> Continue the running scenario of <a href="#/exm-ph-single-subj-fail" class="quarto-xref">Example&nbsp;9</a>, in which subject <span class="math inline">\(2\)</span> is the one who fails at <span class="math inline">\(t_i = 4\)</span>. The left side of <a href="#/eq-ph-chain-rule" class="quarto-xref">Equation&nbsp;38</a> is subject <span class="math inline">\(2\)</span>’s single-subject failure probability, <span class="math inline">\(q^*_2(4) = 0.10\)</span> (<a href="#/exm-ph-single-subj-fail" class="quarto-xref">Example&nbsp;9</a>), and the whether-a-failure factor is <span class="math inline">\(0.30\)</span> (<a href="#/exm-ph-whether-failure" class="quarto-xref">Example&nbsp;11</a>). The chain rule therefore pins the which-subject factor at</p>
-<p><span class="math display">\[
+<p><span id="eqn-17b0291a" class="equation-anchor-auto"><span class="math display">\[
 \Pr\mathopen{}\left[2 \text{ fails} \mid 1 \text{ failure at } 4,\ R(4)\right]\mathclose{}
 = \frac{\Pr\mathopen{}\left[2 \text{ fails at } 4 \mid R(4)\right]\mathclose{}}{\Pr\mathopen{}\left[1 \text{ failure at } 4 \mid R(4)\right]\mathclose{}}
 \approx \frac{0.10}{0.30} = \frac{1}{3} ,
-\]</span></p>
+\]</span></span></p>
 <p>and indeed <span class="math inline">\(0.10 \approx \tfrac{1}{3} \times 0.30\)</span> reproduces the left side.</p>
 </div>
 <div id="lem-ph-which-subject" class="theorem lemma">
@@ -1811,7 +1811,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Solve <a href="#/eq-ph-chain-rule" class="quarto-xref">Equation&nbsp;38</a> for the which-subject factor and substitute the numerator <span class="math inline">\(q_{(i)}(t_i)\)</span> from <a href="#/lem-ph-single-subj-fail" class="quarto-xref">Lemma&nbsp;7</a> and the denominator <span class="math inline">\({\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\,{\color{red}{S_i}}\)</span> from <a href="#/lem-ph-whether-failure" class="quarto-xref">Lemma&nbsp;8</a>; the shared <span class="math inline">\({\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\)</span> cancels between numerator and denominator:</p>
-<p><span class="math display">\[
+<p><span id="eqn-923daf1b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr\mathopen{}\left[(i) \text{ fails} \mid 1 \text{ failure at } t_i,\ R(t_i)\right]\mathclose{}
 &amp;= \frac{\Pr\mathopen{}\left[(i) \text{ fails at } t_i \mid R(t_i)\right]\mathclose{}}
@@ -1831,12 +1831,12 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 &amp;= \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}).
 &amp;&amp; \text{(definition of } \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The final <span class="math inline">\(=\)</span> is <em>exact</em>: the <span class="math inline">\({\color{blue}{{\lambda}_0(t_i)\,\Delta t}}\)</span> factors cancel algebraically, leaving a ratio independent of <span class="math inline">\(\Delta t\)</span>, so the which-subject factor equals the partial-likelihood contribution <span class="math inline">\(\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> free of both the baseline hazard and the grid width.</p>
 </div>
 <div id="exm-ph-which-subject" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (The which-subject factor in the three-subject risk set)</strong></span> Continue the running scenario of <a href="#/exm-ph-single-subj-fail" class="quarto-xref">Example&nbsp;9</a>, with subject <span class="math inline">\(2\)</span> failing at <span class="math inline">\(t_i = 4\)</span> and <span class="math inline">\({\color{red}{S_i}} = 6\)</span> (<a href="#/exm-ph-whether-failure" class="quarto-xref">Example&nbsp;11</a>). By <a href="#/eq-ph-which-subject" class="quarto-xref">Equation&nbsp;39</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-c9d0a7ed" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 &amp;= \frac{{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}}}{{\color{red}{S_i}}}
@@ -1848,7 +1848,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 &amp;= \frac{1}{3} ,
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>independent of the baseline <span class="math inline">\({\color{blue}{{\lambda}_0(4)}}\)</span> and the grid width <span class="math inline">\(\Delta t\)</span> — the cancellation that the partial likelihood relies on. This value <span class="math inline">\(\tfrac{1}{3}\)</span> matches the one pinned by the chain rule in <a href="#/exm-ph-event-chain-rule" class="quarto-xref">Example&nbsp;12</a>.</p>
 </div>
 <aside class="notes"><p>With the lemmas in hand, the proof assembles them and shows the baseline cancels — confirming that the product is free of <span class="math inline">\({\lambda}_0\)</span>:</p>
@@ -1914,8 +1914,8 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-breslow-baseline-cuhaz-est" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Breslow estimator of the baseline cumulative hazard)</strong></span> <span class="math display">\[\hat {\Lambda}_0(t) \stackrel{\text{def}}{=}
-\sum_{t_i \le t} \frac{d_i}{\sum_{k\in R(t_i)} \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}\]</span></p>
+<p><span class="theorem-title"><strong>Definition 19 (Breslow estimator of the baseline cumulative hazard)</strong></span> <span id="eqn-42b40c0c" class="equation-anchor-auto"><span class="math display">\[\hat {\Lambda}_0(t) \stackrel{\text{def}}{=}
+\sum_{t_i \le t} \frac{d_i}{\sum_{k\in R(t_i)} \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}\]</span></span></p>
 <p>where, for the distinct event times <span class="math inline">\(t_1 &lt; \cdots &lt; t_K\)</span> of the data set:</p>
 <ul>
 <li>
@@ -1928,9 +1928,9 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 <div id="exm-breslow-baseline-cuhaz-est" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Breslow estimator with two event times)</strong></span> Suppose there are two distinct event times <span class="math inline">\(t_1 = 2\)</span> and <span class="math inline">\(t_2 = 4\)</span> (no ties, <span class="math inline">\(d_1 = d_2 = 1\)</span>), with risk-set-weighted totals <span class="math inline">\(\sum_{k \in R(2)} \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) = 10\)</span> and <span class="math inline">\(\sum_{k \in R(4)} \theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) = 6\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-1153e963" class="equation-anchor-auto"><span class="math display">\[
 \hat{\Lambda}_0(4) = \frac{1}{10} + \frac{1}{6} \approx 0.267 .
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes"><p>This estimator reduces to the <a href="../chapters/intro-to-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimator</a> when there are no covariates; several other estimators have also been proposed. To derive it as a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-profile-loglik">profile likelihood</a>, substitute the proportional-hazards decomposition into the full censored-data likelihood (<a href="#/lem-censored-lik" class="quarto-xref">Lemma&nbsp;5</a>):</p>
 <style type="text/css">
@@ -1988,7 +1988,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/eq-ph-breslow-point-mass" class="quarto-xref">Equation&nbsp;42</a>, <span class="math inline">\({\color{blue}{{\Lambda}_0(\tilde{T}_j)}} = \sum_{i\,:\,t_i \le \tilde{T}_j} {\color{blue}{h_{0i}}}\)</span>. Expanding the survival exponent in <a href="#/eq-ph-breslow-full-lik" class="quarto-xref">Equation&nbsp;41</a> and swapping the order of summation:</p>
-<p><span class="math display">\[
+<p><span id="eqn-2e107442" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_j {\color{blue}{{\Lambda}_0(\tilde{T}_j)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}
 &amp;= \sum_j {\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}} \sum_{i:\ t_i \le \tilde{T}_j} {\color{blue}{h_{0i}}}
@@ -2003,9 +2003,9 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 &amp;= \sum_i {\color{blue}{h_{0i}}}\,{\color{red}{S_i}} .
 &amp;&amp; \text{(definition of } S_i \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Here <span class="math inline">\(R(t_i)\)</span> uses the “at risk <em>at</em> <span class="math inline">\(t_i\)</span>” convention (the <a href="../chapters/intro-to-survival-analysis.html#def-risk-set">risk set definition</a>) with the <span class="math inline">\(\ge\)</span> boundary — a subject censored exactly at <span class="math inline">\(t_i\)</span> is in <span class="math inline">\(R(t_i)\)</span> and contributes <span class="math inline">\({\color{blue}{h_{0i}}}\)</span> to <span class="math inline">\({\color{blue}{{\Lambda}_0(\tilde{T}_j)}}\)</span>. Reindexing the hazard-density product in <a href="#/eq-ph-breslow-full-lik" class="quarto-xref">Equation&nbsp;41</a>: subjects with <span class="math inline">\(\delta_j = 0\)</span> contribute a factor of <span class="math inline">\({\color{blue}{{\lambda}_0(\tilde{T}_j)}}^0 = 1\)</span> (no contribution), and for each subject with <span class="math inline">\(\delta_j = 1\)</span> their event occurred at some <span class="math inline">\(t_i\)</span>, so <span class="math inline">\({\color{blue}{{\lambda}_0(\tilde{T}_j)}} = {\color{blue}{h_{0i}}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8fe0afba" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \prod_{j=1}^n \mathopen{}\left[{\color{blue}{{\lambda}_0(\tilde{T}_j)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}\right]\mathclose{}^{\delta_j}
 &amp;= \prod_{j:\,\delta_j=1} {\color{blue}{{\lambda}_0(\tilde{T}_j)}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}
@@ -2014,17 +2014,17 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 &amp;= \prod_{i=1}^K {\color{blue}{h_{0i}}}\,{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}} .
    &amp;&amp; \text{(}{\color{blue}{{\lambda}_0(\tilde{T}_j)}} = {\color{blue}{h_{0i}}} \text{ for event } j \text{ at event time } t_i\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Factoring <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-\sum_i {\color{blue}{h_{0i}}}\,{\color{red}{S_i}}\right\}\mathclose{}} = \prod_i {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{h_{0i}}}\,{\color{red}{S_i}}\right\}\mathclose{}}\)</span> and combining factor-by-factor with the hazard-density product gives <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a>.</p>
 </div>
 <div id="exm-ph-breslow-profile-lik" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Profile likelihood for two event times)</strong></span> Extend the running scenario of <a href="#/exm-ph-single-subj-fail" class="quarto-xref">Example&nbsp;9</a> with an earlier event time <span class="math inline">\(t_1 = 2\)</span> at which subject <span class="math inline">\(4\)</span> fails, with risk set <span class="math inline">\(R(2) = {\mathopen{}\left\{1,2,3,4\right\}\mathclose{}}\)</span> and hazard ratios <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}} = 1\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}} = 2\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3)}} = 3\)</span>, <span class="math inline">\({\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_4)}} = 4\)</span>, so <span class="math inline">\({\color{red}{S_1}} = 10\)</span> (<a href="#/def-ph-risk-set-score" class="quarto-xref">Definition&nbsp;18</a>). Subject <span class="math inline">\(4\)</span> then leaves the risk set, so at <span class="math inline">\(t_2 = 4\)</span> the risk set is <span class="math inline">\(R(4) = {\mathopen{}\left\{1,2,3\right\}\mathclose{}}\)</span> as before, with <span class="math inline">\({\color{red}{S_2}} = 6\)</span> (<a href="#/exm-ph-risk-set-score" class="quarto-xref">Example&nbsp;10</a>). By <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a>, with <span class="math inline">\(K = 2\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-3804846a" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{L}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},\,h_{01},\,h_{02}\right]\mathclose{}
 = \mathopen{}\left[{\color{blue}{h_{01}}} \times {\color{red}{4}} \times {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{h_{01}}} \times {\color{red}{10}}\right\}\mathclose{}}\right]\mathclose{}
   \times
   \mathopen{}\left[{\color{blue}{h_{02}}} \times {\color{red}{2}} \times {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{h_{02}}} \times {\color{red}{6}}\right\}\mathclose{}}\right]\mathclose{} .
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="lem-ph-breslow-mle" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 13 (Profile maximum likelihood estimate of each point mass)</strong></span> The value of <span class="math inline">\({\color{blue}{h_{0i}}}\)</span> that maximizes the profile likelihood <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a> (<a href="#/lem-ph-breslow-profile-lik" class="quarto-xref">Lemma&nbsp;12</a>) is</p>
@@ -2034,14 +2034,14 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Taking logs of <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> is separable in the <span class="math inline">\({\color{blue}{h_{0i}}}\)</span> — each summand depends on only one point mass:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1e8b0cab" class="equation-anchor-auto"><span class="math display">\[
 \ell\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},\,h_{01},\dots,h_{0K}\right]\mathclose{}
 = \sum_{i = 1}^{K} \log{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}
   + \sum_{i = 1}^{K}
     \mathopen{}\left\{\log {\color{blue}{h_{0i}}} - {\color{blue}{h_{0i}}}\,{\color{red}{S_i}}\right\}\mathclose{} .
-\]</span></p>
+\]</span></span></p>
 <p>So each <span class="math inline">\({\color{blue}{h_{0i}}}\)</span> can be maximized separately. Differentiate the <span class="math inline">\(i\)</span>-th summand with respect to <span class="math inline">\({\color{blue}{h_{0i}}}\)</span> and set the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> to zero:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3784a3b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{1}{{\color{blue}{h_{0i}}}} - {\color{red}{S_i}} &amp;= 0
 &amp;&amp; \text{(stationarity condition)}
@@ -2049,16 +2049,16 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 \Longrightarrow\quad {\color{blue}{\hat h_{0i}}} &amp;= \frac{1}{{\color{red}{S_i}}} .
 &amp;&amp; \text{(solve for } {\color{blue}{\hat h_{0i}}} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative">second derivative</a> <span class="math inline">\(-1/{\color{blue}{h_{0i}}}^2 &lt; 0\)</span> confirms this critical point is a maximum, giving <a href="#/eq-ph-breslow-mle" class="quarto-xref">Equation&nbsp;44</a>.</p>
 </div>
 <div id="exm-ph-breslow-mle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Maximum likelihood point masses for two event times)</strong></span> Continue the two-event scenario of <a href="#/exm-ph-breslow-profile-lik" class="quarto-xref">Example&nbsp;16</a>, with <span class="math inline">\({\color{red}{S_1}} = 10\)</span> at <span class="math inline">\(t_1 = 2\)</span> and <span class="math inline">\({\color{red}{S_2}} = 6\)</span> at <span class="math inline">\(t_2 = 4\)</span>. By <a href="#/eq-ph-breslow-mle" class="quarto-xref">Equation&nbsp;44</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-44d05957" class="equation-anchor-auto"><span class="math display">\[
 {\color{blue}{\hat h_{01}}} = \frac{1}{{\color{red}{10}}} = 0.1 ,
 \qquad
 {\color{blue}{\hat h_{02}}} = \frac{1}{{\color{red}{6}}} \approx 0.167 .
-\]</span></p>
+\]</span></span></p>
 <p>Summing gives the Breslow estimator at <span class="math inline">\(t = 4\)</span>: <span class="math inline">\({\color{blue}{\hat{\Lambda}_0(4)}} = {\color{blue}{\hat h_{01}}} + {\color{blue}{\hat h_{02}}} = 0.1 + 0.167 = 0.267\)</span> (<a href="#/def-breslow-baseline-cuhaz-est" class="quarto-xref">Definition&nbsp;19</a>).</p>
 </div>
 <div id="lem-ph-breslow-closes-loop" class="theorem lemma">
@@ -2069,7 +2069,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Substitute <span class="math inline">\({\color{blue}{\hat h_{0i}}} = 1/{\color{red}{S_i}}\)</span> into <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a> term by term:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f5cee8f0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},\,\hat h_{01},\dots,\hat h_{0K}\right]\mathclose{}
 &amp;= \prod_{i = 1}^{K}
@@ -2091,12 +2091,12 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
    \cdot \prod_{i = 1}^{K} \frac{{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}{{\color{red}{S_i}}} .
    &amp;&amp; \text{(collect the } K \text{ factors of } e^{-1}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Under the no-ties assumption each event time <span class="math inline">\(t_i\)</span> has <span class="math inline">\(d_i = 1\)</span>, so <span class="math inline">\(\prod_{i=1}^K \frac{{\color{red}{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}{{\color{red}{S_i}}}\)</span> equals the partial likelihood <span class="math inline">\(\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> of <a href="#/def-ph-partial-lik" class="quarto-xref">Definition&nbsp;14</a>, giving <a href="#/eq-ph-breslow-closes-loop" class="quarto-xref">Equation&nbsp;45</a>.</p>
 </div>
 <div id="exm-ph-breslow-closes-loop" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Verifying the profile likelihood at the MLE)</strong></span> Continue the two-event scenario of <a href="#/exm-ph-breslow-mle" class="quarto-xref">Example&nbsp;17</a>, with <span class="math inline">\({\color{blue}{\hat h_{01}}} = 0.1\)</span>, <span class="math inline">\({\color{red}{S_1}} = 10\)</span>, <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_4) = 4\)</span> at <span class="math inline">\(t_1 = 2\)</span>, and <span class="math inline">\({\color{blue}{\hat h_{02}}} = 1/6\)</span>, <span class="math inline">\({\color{red}{S_2}} = 6\)</span>, <span class="math inline">\(\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) = 2\)</span> at <span class="math inline">\(t_2 = 4\)</span>. Substituting into <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-8cbaac38" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},\,\hat h_{01},\,\hat h_{02}\right]\mathclose{}
 &amp;= \mathopen{}\left[{\color{blue}{0.1}} \times {\color{red}{4}} \times {\operatorname{exp}\mathopen{}\left\{-{\color{blue}{0.1}}\times {\color{red}{10}}\right\}\mathclose{}}\right]\mathclose{}
@@ -2110,7 +2110,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 &amp;= e^{-2}\times\frac{{\color{red}{4}}}{{\color{red}{10}}}\times\frac{{\color{red}{2}}}{{\color{red}{6}}} ,
 &amp;&amp; \text{(collect the two factors of } e^{-1}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>matching <a href="#/eq-ph-breslow-closes-loop" class="quarto-xref">Equation&nbsp;45</a> with <span class="math inline">\(K = 2\)</span> and <span class="math inline">\(\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \frac{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_4)}{S_1}\times\frac{\theta_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}{S_2} = \frac{4}{10}\times\frac{2}{6}\)</span>.</p>
 </div>
 <aside class="notes"><p>With the lemmas in hand, the proof assembles them into the Breslow estimator and shows the profile likelihood recovers the partial likelihood:</p>
@@ -2128,9 +2128,9 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {\color{red}{\theta_{{\lambda}}(
 <p><span class="proof-title"><em>Proof</em>. </span>Adapted from <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 8.3]</a>, Theoretical Note 2, p.&nbsp;258</span>; the original profile-likelihood argument is due to <span class="citation" data-cites="johansen1983extension">Johansen <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. This proof assembles four building-block lemmas: <a href="#/lem-ph-breslow-point-mass" class="quarto-xref">Lemma&nbsp;11</a>, <a href="#/lem-ph-breslow-profile-lik" class="quarto-xref">Lemma&nbsp;12</a>, <a href="#/lem-ph-breslow-mle" class="quarto-xref">Lemma&nbsp;13</a>, and <a href="#/lem-ph-breslow-closes-loop" class="quarto-xref">Lemma&nbsp;14</a>.</p>
 <p>Assume, as in the partial-likelihood proof, that there are no tied event times, so each ordered event time <span class="math inline">\(t_i\)</span> corresponds to exactly one event, and let <span class="math inline">\(K\)</span> denote the number of distinct event times <span class="math inline">\(t_1 &lt; \cdots &lt; t_K\)</span>.</p>
 <p>Take the coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> as given. By <a href="#/lem-ph-breslow-point-mass" class="quarto-xref">Lemma&nbsp;11</a>, the maximizing <span class="math inline">\({\lambda}_0(\cdot)\)</span> places point masses <span class="math inline">\({\color{blue}{h_{0i}}} \stackrel{\text{def}}{=}{\color{blue}{{\lambda}_0(t_i)}}\)</span> only at the <span class="math inline">\(K\)</span> event times. By <a href="#/lem-ph-breslow-profile-lik" class="quarto-xref">Lemma&nbsp;12</a>, substituting this form into <a href="#/eq-ph-breslow-full-lik" class="quarto-xref">Equation&nbsp;41</a> gives the profile likelihood <a href="#/eq-ph-breslow-profile-lik" class="quarto-xref">Equation&nbsp;43</a> in terms of the point masses and the risk-set score totals <span class="math inline">\({\color{red}{S_i}}\)</span> (<a href="#/def-ph-risk-set-score" class="quarto-xref">Definition&nbsp;18</a>). By <a href="#/lem-ph-breslow-mle" class="quarto-xref">Lemma&nbsp;13</a>, each point mass is maximized at <span class="math inline">\({\color{blue}{\hat h_{0i}}} = 1/{\color{red}{S_i}}\)</span>. Summing the estimated point masses over event times <span class="math inline">\(t_i \le t\)</span> gives the <strong>Breslow estimator</strong> of the baseline cumulative hazard,</p>
-<p><span class="math display">\[
+<p><span id="eqn-984f7e77" class="equation-anchor-auto"><span class="math display">\[
 {\color{blue}{\hat {\Lambda}_0(t)}} = \sum_{t_i \le t} {\color{blue}{\hat h_{0i}}} = \sum_{t_i \le t} \frac{1}{{\color{red}{S_i}}} ,
-\]</span></p>
+\]</span></span></p>
 <p>matching <a href="#/def-breslow-baseline-cuhaz-est" class="quarto-xref">Definition&nbsp;19</a> under the no-ties assumption (<span class="math inline">\(d_i = 1\)</span> for every <span class="math inline">\(i\)</span>). With tied event times, the numerator generalizes to <span class="math inline">\(d_i\)</span>, the number of events at <span class="math inline">\(t_i\)</span> (see <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 8.8]</a></span> for the tie-handling adjustments).</p>
 <p>By <a href="#/lem-ph-breslow-closes-loop" class="quarto-xref">Lemma&nbsp;14</a>, substituting <span class="math inline">\({\color{blue}{\hat h_{0i}}}\)</span> back into the profile likelihood recovers the partial likelihood up to a <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>-free constant, <span class="math inline">\(\mathcal{L}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},\,\hat h_{01},\dots,\hat h_{0K}\right]\mathclose{} = e^{-K}\,\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span>, where <span class="math inline">\(\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> is the partial likelihood of <a href="#/def-ph-partial-lik" class="quarto-xref">Definition&nbsp;14</a>. Since <span class="math inline">\(e^{-K}\)</span> does not depend on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the profile likelihood is proportional to <span class="math inline">\(\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span>. This proportionality justifies treating the partial likelihood as a profile likelihood for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, with <span class="math inline">\({\lambda}_0(\cdot)\)</span> concentrated out.</p>
 </div>
@@ -2435,55 +2435,55 @@ Figure&nbsp;6: Survival Functions for Three Groups by KM and Cox Model
 </section></section><section><section id="adjustment-for-ties-optional" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Adjustment for Ties (optional)</h1>
 
-</section><section class="slide level2"></section><section class="slide level2"><p>At each time <span class="math inline">\(t_i\)</span> at which more than one of the subjects has an event, let <span class="math inline">\(d_i\)</span> be the number of events at that time, <span class="math inline">\(D_i\)</span> the set of subjects with events at that time, and let <span class="math inline">\(s_i\)</span> be a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector">covariate vector</a> for an artificial subject obtained by adding up the covariate values for the subjects with an event at time <span class="math inline">\(t_i\)</span>. Let <span class="math display">\[\overline{\Delta\eta}_i = \beta_1s_{i1}+\cdots+\beta_ps_{ip}\]</span> and <span class="math inline">\(\bar\theta_i = {\operatorname{exp}\mathopen{}\left\{\overline{\Delta\eta}_i\right\}\mathclose{}}\)</span>.</p>
+</section><section class="slide level2"></section><section class="slide level2"><p>At each time <span class="math inline">\(t_i\)</span> at which more than one of the subjects has an event, let <span class="math inline">\(d_i\)</span> be the number of events at that time, <span class="math inline">\(D_i\)</span> the set of subjects with events at that time, and let <span class="math inline">\(s_i\)</span> be a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector">covariate vector</a> for an artificial subject obtained by adding up the covariate values for the subjects with an event at time <span class="math inline">\(t_i\)</span>. Let <span id="eqn-304a8cc3" class="equation-anchor-auto"><span class="math display">\[\overline{\Delta\eta}_i = \beta_1s_{i1}+\cdots+\beta_ps_{ip}\]</span></span> and <span class="math inline">\(\bar\theta_i = {\operatorname{exp}\mathopen{}\left\{\overline{\Delta\eta}_i\right\}\mathclose{}}\)</span>.</p>
 <p>Note that</p>
-<p><span class="math display">\[
+<p><span id="eqn-3470f3eb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \overline{\Delta\eta}_i &amp;=\sum_{j \in D_i}\beta_1x_{j1}+\cdots+\beta_px_{jp}\\
 &amp;= \beta_1s_{i1}+\cdots+\beta_ps_{ip}\\
 \bar\theta_i &amp;= {\operatorname{exp}\mathopen{}\left\{\overline{\Delta\eta}_i\right\}\mathclose{}}\\
 &amp;= \prod_{j \in D_i}\theta_i
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <h4 id="breslows-method-for-ties">Breslow’s method for ties</h4>
 <p>Breslow’s method estimates the <a href="#/def-ph-partial-lik">partial likelihood</a> as</p>
-<p><span class="math display">\[
+<p><span id="eqn-493aeb05" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 L(\beta|T) &amp;=
 \prod_i \frac{\bar\theta_i}{[\sum_{k \in R(t_i)} \theta_k]^{d_i}}\\
 &amp;= \prod_i \prod_{j \in D_i}\frac{\theta_j}{\sum_{k \in R(t_i)} \theta_k}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>This method is equivalent to treating each event as distinct and using the non-ties formula. It works best when the number of ties is small. It is the default in many statistical packages, including PROC PHREG in SAS.</p>
 <h4 id="efrons-method-for-ties">Efron’s method for ties</h4>
 <p>The other common method is Efron’s, which is the default in R.</p>
-<p><span class="math display">\[L(\beta|T)=
-\prod_i \frac{\bar\theta_i}{\prod_{j=1}^{d_i}[\sum_{k \in R(t_i)} \theta_k-\frac{j-1}{d_i}\sum_{k \in D_i} \theta_k]}\]</span> This Efron approximation is closer to the exact discrete partial likelihood when there are many ties.</p>
+<p><span id="eqn-34f5e551" class="equation-anchor-auto"><span class="math display">\[L(\beta|T)=
+\prod_i \frac{\bar\theta_i}{\prod_{j=1}^{d_i}[\sum_{k \in R(t_i)} \theta_k-\frac{j-1}{d_i}\sum_{k \in D_i} \theta_k]}\]</span></span> This Efron approximation is closer to the exact discrete partial likelihood when there are many ties.</p>
 <p>The third option in R (and an option also in SAS as <code>discrete</code>) is the “exact” method, which is the same one used for matched logistic regression.</p>
 <h4 id="example-breslows-method">Example: Breslow’s method</h4>
 <p>Suppose as an example we have a time <span class="math inline">\(t\)</span> where there are 20 individuals at risk and three failures. Let the three individuals have risk parameters <span class="math inline">\(\theta_1, \theta_2, \theta_3\)</span> and let the sum of the risk parameters of the remaining 17 individuals be <span class="math inline">\(\theta_R\)</span>. Then the factor in the partial likelihood at time <span class="math inline">\(t\)</span> using Breslow’s method is</p>
 <div class="smaller">
-<p><span class="math display">\[
+<p><span id="eqn-ef6622c0" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left(\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}\right)\mathclose{}
 \mathopen{}\left(\frac{\theta_2}{\theta_R+\theta_1+\theta_2+\theta_3}\right)\mathclose{}
 \mathopen{}\left(\frac{\theta_3}{\theta_R+\theta_1+\theta_2+\theta_3}\right)\mathclose{}
-\]</span></p>
+\]</span></span></p>
 </div>
 <p>If on the other hand, they had died in the order 1, 2, 3, then the contribution to the partial likelihood would be:</p>
 <div class="smaller">
-<p><span class="math display">\[
+<p><span id="eqn-c123d779" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left(\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}\right)\mathclose{}
 \mathopen{}\left(\frac{\theta_2}{\theta_R+\theta_2+\theta_3}\right)\mathclose{}
 \mathopen{}\left(\frac{\theta_3}{\theta_R+\theta_3}\right)\mathclose{}
-\]</span></p>
+\]</span></span></p>
 </div>
 <p>as the <a href="../chapters/intro-to-survival-analysis.html#def-risk-set">risk set</a> got smaller with each failure. The exact method roughly averages the results for the six possible orderings of the failures.</p>
 <h4 id="example-efrons-method">Example: Efron’s method</h4>
 <p>Because the exact failure order among tied event times is unobserved, rather than reducing the denominator by one risk coefficient at each step, Efron’s method reduces it by a uniform fractional amount.</p>
 <div class="smaller">
-<p><span class="math display">\[\mathopen{}\left(\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}\right)\mathclose{}
+<p><span id="eqn-68ef8cb9" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left(\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}\right)\mathclose{}
 \mathopen{}\left(\frac{\theta_2}{\theta_R+2(\theta_1+\theta_2+\theta_3)/3}\right)\mathclose{}
-\mathopen{}\left(\frac{\theta_3}{\theta_R+(\theta_1+\theta_2+\theta_3)/3}\right)\mathclose{}\]</span></p>
+\mathopen{}\left(\frac{\theta_3}{\theta_R+(\theta_1+\theta_2+\theta_3)/3}\right)\mathclose{}\]</span></span></p>
 </div>
 </section></section><section><section id="building-cox-proportional-hazards-models" class="title-slide slide level1 center" data-number="7"><h1>
 <span class="header-section-number">7</span> Building Cox Proportional Hazards Models</h1>
@@ -2856,13 +2856,13 @@ Figure&nbsp;10: Observed and expected cumulative hazard curves for <code>bmt</co
 <li>In <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression</a>, we have a linear predictor for each data point <span class="math inline">\(i\)</span>
 </li>
 </ul>
-<p><span class="math display">\[
+<p><span id="eqn-c3577f60" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \eta_i &amp;= \beta_0+\beta_1x_{1i}+\cdots+\beta_px_{pi}\\
 \hat y_i &amp;=\hat\eta_i = \hat\beta_0+\hat\beta_1x_{1i}+\cdots+\hat\beta_px_{pi}\\
 y_i &amp;\sim N(\eta_i,\sigma^2)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <ul>
 <li>
 <span class="math inline">\(\hat y_i\)</span> estimates the <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation">conditional mean</a> of <span class="math inline">\(y_i\)</span> given the covariate values <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>. This together with the <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a> says that we are predicting the distribution of values of <span class="math inline">\(y\)</span>.</li>
@@ -2877,9 +2877,9 @@ y_i &amp;\sim N(\eta_i,\sigma^2)
 <li>In survival analysis, the equivalent of <span class="math inline">\(y_i\)</span> is the event time <span class="math inline">\(t_i\)</span>, which is unknown for the <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> observations.</li>
 <li>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> event time can be tricky to calculate:</li>
 </ul>
-<p><span class="math display">\[
+<p><span id="eqn-421ec9c6" class="equation-anchor-auto"><span class="math display">\[
 \hat{\text{E}}[T|X=x] = \int_{t=0}^{\infty} \mathop{\hat{\mathbb{S}}}\nolimits(t)dt
-\]</span></p>
+\]</span></span></p>
 <h3 id="wide-prediction-intervals">Wide prediction intervals</h3>
 <p>The nature of time-to-event data results in very wide <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction intervals</a>:</p>
 <ul>
@@ -2908,15 +2908,15 @@ y_i &amp;\sim N(\eta_i,\sigma^2)
 </ul>
 <div id="def-estimated-risk-score" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Estimated Risk Score)</strong></span> The risk score <span class="math inline">\({\theta_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> (<a href="#/def-risk-score" class="quarto-xref">Definition&nbsp;12</a>) depends on the true, unknown coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. After fitting the model, we estimate it by the <strong>estimated risk score</strong>, which substitutes the fitted coefficients <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span class="math display">\[{\hat{\theta}_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-19fc51b1" class="equation-anchor-auto"><span class="math display">\[{\hat{\theta}_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\]</span></span></p>
 </div>
 <h3 id="schoenfeld-residuals">Schoenfeld residuals</h3>
 <div id="def-schoenfeld-residual" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 21 (Schoenfeld Residual)</strong></span> For each subject <span class="math inline">\(i\)</span> who experienced an event (not censored) and for each <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(k\)</span>, the <strong>Schoenfeld residual</strong> is defined as <span class="citation" data-cites="grambsch1994proportional"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-36c6c683" class="equation-anchor-auto"><span class="math display">\[
 r^S_{ik} =
 x_{ik}-\frac{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} x_{jk}\,{\hat{\theta}_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\hat{\theta}_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\({\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\)</span> is the <a href="../chapters/intro-to-survival-analysis.html#def-risk-set">risk set</a> at event time <span class="math inline">\(t_i\)</span> of subject <span class="math inline">\(i\)</span>, <span class="math inline">\(x_{jk}\)</span> is the value of predictor <span class="math inline">\(k\)</span> for subject <span class="math inline">\(j\)</span>, and <span class="math inline">\({\hat{\theta}_{{\lambda}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\)</span> is the estimated risk score (<a href="#/def-estimated-risk-score" class="quarto-xref">Definition&nbsp;20</a>) for subject <span class="math inline">\(j\)</span>.</p>
 </div>
 <aside class="notes"><p>Intuitively, <span class="math inline">\(r^S_{ik}\)</span> measures how unusual subject <span class="math inline">\(i\)</span>’s covariate value is, relative to the risk-weighted average among those at risk when subject <span class="math inline">\(i\)</span> failed. If the <a href="#/def-pha">proportional hazards assumption</a> holds, these residuals should show no systematic trend over time. A trend signals non-proportionality.</p>
@@ -3023,14 +3023,14 @@ x_{ik}-\frac{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} x_
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-7fabe840" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(S(T_i) \le u)
 &amp;= \Pr(T_i &gt; S_i^{-1}(u))\\
 &amp;= S_i(S_i^{-1}(u))\\
 &amp;= u
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>Also, if <span class="math inline">\(U\)</span> has a uniform distribution on <span class="math inline">\((0,1)\)</span>, then what is the distribution of <span class="math inline">\(-\ln(U)\)</span>?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3042,12 +3042,12 @@ x_{ik}-\frac{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} x_
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><p><span class="math display">\[
+      }</style></aside></section><section class="slide level2"><p><span id="eqn-929e0e1c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(-\ln(U) &lt; x) &amp;= \Pr(U&gt;{\operatorname{exp}\mathopen{}\left\{-x\right\}\mathclose{}})\\
 &amp;= 1-e^{-x}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>which is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> of an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with parameter <span class="math inline">\(\lambda=1\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3072,9 +3072,9 @@ x_{ik}-\frac{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} x_
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-37695b67" class="equation-anchor-auto"><span class="math display">\[
 r^{CS}_i \stackrel{\text{def}}{=}\hat {\Lambda}(t_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes"><p>If the estimate <span class="math inline">\(\hat S_i\)</span> is accurate, <span class="math inline">\(r^{CS}_i\)</span> should have an exponential distribution with constant hazard <span class="math inline">\(\lambda=1\)</span>, which means that these values should look like a censored sample from this exponential distribution.</p>
 <style type="text/css">
@@ -3116,7 +3116,7 @@ Figure&nbsp;11: Cumulative Hazard of Cox-Snell Residuals
 <span class="header-section-number">7.6</span> Martingale Residuals</h2>
 <div id="def-martingale-residual" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 23 (Martingale Residual)</strong></span> The <strong>martingale residual</strong> for subject <span class="math inline">\(i\)</span> is:</p>
-<p><span class="math display">\[r^M_i = \delta_i - r^{CS}_i\]</span></p>
+<p><span id="eqn-4c3d1b69" class="equation-anchor-auto"><span class="math display">\[r^M_i = \delta_i - r^{CS}_i\]</span></span></p>
 <p>where <span class="math inline">\(\delta_i = 1\)</span> if subject <span class="math inline">\(i\)</span> experienced the event (<span class="math inline">\(0\)</span> if censored) and <span class="math inline">\(r^{CS}_i = \hat{{\Lambda}}(t_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\)</span> is the Cox-Snell residual (<a href="#/def-CS-resid" class="quarto-xref">Definition&nbsp;22</a>) <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 11.3]</a></span>.</p>
 </div>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -3258,12 +3258,12 @@ Figure&nbsp;11: Cumulative Hazard of Cox-Snell Residuals
 <h3 id="deviance-residuals">Deviance Residuals</h3>
 <div id="def-deviance-residual" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 24 (Deviance Residual)</strong></span> The <strong>deviance residual</strong> for subject <span class="math inline">\(i\)</span> is defined as <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 11.3]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f07f5ca4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 r_i^D &amp;= {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(\delta_i-r_i^M\right)\mathclose{}}\right]\mathclose{}}\\
       &amp;= {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(r_i^{CS}\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\({\operatorname{sign}\mathopen{}\left\{\cdot\right\}\mathclose{}}\)</span> is the sign function, <span class="math inline">\(r_i^M\)</span> is the martingale residual (<a href="#/def-martingale-residual" class="quarto-xref">Definition&nbsp;23</a>), and <span class="math inline">\(r_i^{CS}\)</span> is the Cox-Snell residual (<a href="#/def-CS-resid" class="quarto-xref">Definition&nbsp;22</a>).</p>
 </div>
 <aside class="notes"><p>Deviance residuals are roughly centered on 0 with approximate <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> 1. By symmetrizing the skewed martingale residuals, they make it equally easy to identify unexpectedly early events (large positive <span class="math inline">\(r^D_i\)</span>) and unexpectedly long survival (large negative <span class="math inline">\(r^D_i\)</span>).</p>
@@ -3327,10 +3327,10 @@ Figure&nbsp;13: Deviance Residuals vs.&nbsp;Linear Predictor
 <p>The two largest deviance residuals are observations 1 and 29. Worth examining.</p>
 <h3 id="dfbeta">dfbeta</h3>
 <div id="def-dfbeta" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 25 (dfbeta)</strong></span> The <strong>dfbeta</strong> for observation <span class="math inline">\(i\)</span> is the approximate change in the coefficient vector <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> if subject <span class="math inline">\(i\)</span> were removed from the data: <span class="math display">\[\text{dfbeta}_i \approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}\]</span> computed via a one-step <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-newton-raphson">Newton</a> approximation rather than a full refit <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 11.4]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 25 (dfbeta)</strong></span> The <strong>dfbeta</strong> for observation <span class="math inline">\(i\)</span> is the approximate change in the coefficient vector <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> if subject <span class="math inline">\(i\)</span> were removed from the data: <span id="eqn-6502d8a6" class="equation-anchor-auto"><span class="math display">\[\text{dfbeta}_i \approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}\]</span></span> computed via a one-step <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-newton-raphson">Newton</a> approximation rather than a full refit <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 11.4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-dfbetas" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 26 (dfbetas)</strong></span> The <strong>dfbetas</strong> for observation <span class="math inline">\(i\)</span> standardizes the dfbeta (<a href="#/def-dfbeta" class="quarto-xref">Definition&nbsp;25</a>) by the estimated <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of each coefficient: <span class="math display">\[\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}\]</span></p>
+<p><span class="theorem-title"><strong>Definition 26 (dfbetas)</strong></span> The <strong>dfbetas</strong> for observation <span class="math inline">\(i\)</span> standardizes the dfbeta (<a href="#/def-dfbeta" class="quarto-xref">Definition&nbsp;25</a>) by the estimated <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of each coefficient: <span id="eqn-1dd1ba66" class="equation-anchor-auto"><span class="math display">\[\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}\]</span></span></p>
 </div>
 <aside class="notes"><p>A useful rule of thumb is to examine the observations whose dfbeta values stand out from the rest — those whose removal would shift a coefficient the most — analogous to influence diagnostics such as <a href="../chapters/Linear-models-overview.html#def-cooks-distance">Cook’s distance</a> in linear regression.</p>
 <style type="text/css">
@@ -5020,9 +5020,9 @@ Figure&nbsp;23: Cumulative hazard (cloglog scale) for <code>anderson</code> data
 </ul>
 <h3 id="estimation-of-cumulative-incidence">Estimation of Cumulative Incidence</h3>
 <p>The cumulative incidence at time <span class="math inline">\(t\)</span> is calculated as:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4653956c" class="equation-anchor-auto"><span class="math display">\[
 \hat{F}_k(t) = \sum_{t_i \le t} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \times \frac{d_{ki}}{n_i}
-\]</span></p>
+\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -5364,17 +5364,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -5427,8 +5446,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

@@ -915,7 +915,7 @@ Figure&nbsp;9: Mortality rates of adult flour beetles after five hours’ exposu
 </div>
 </section><section class="slide level2"><div id="def-regression-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Regression model)</strong></span> Regression models are conditional probability distribution models:</p>
-<p><span class="math display">\[\mathbb{P}(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\]</span></p>
+<p><span id="eqn-4afd07fc" class="equation-anchor-auto"><span class="math display">\[\mathbb{P}(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-name-regression-model-variables" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3</strong></span> What are some of the names used for the variables in a regression model <span class="math inline">\(\mathbb{P}(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span>?</p>
@@ -1011,7 +1011,7 @@ Table&nbsp;3: Common pairings of terms for variables <span class="math inline">\
 <ol start="2" type="1">
 <li>The <strong>linear component</strong> (a.k.a. the <em>linear predictor</em> or <em>linear functional form</em>) describing how the covariates combine to define subpopulations:</li>
 </ol>
-<p><span class="math display">\[\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \beta_0 + \beta_1 x_1 + \beta_2 x_2 + ...\]</span></p>
+<p><span id="eqn-fadde55d" class="equation-anchor-auto"><span class="math display">\[\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \beta_0 + \beta_1 x_1 + \beta_2 x_2 + ...\]</span></span></p>
 <hr>
 <ol start="3" type="1">
 <li>The <strong>link function</strong> relating the outcome distribution to the linear component, typically through the mean:</li>
@@ -1032,16 +1032,16 @@ Table&nbsp;3: Common pairings of terms for variables <span class="math inline">\
 </div>
 </section><section class="slide level2"><div id="def-linear-predictor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Linear predictor (linear component))</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}\)</span> be a covariate vector, with a leading 1 for the intercept, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}\)</span> be a vector of regression coefficients. The <strong>linear predictor</strong> (or <strong>linear component</strong>) of a regression model is the function</p>
-<p><span class="math display">\[
+<p><span id="eqn-a94f7cf1" class="equation-anchor-auto"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 \stackrel{\text{def}}{=}\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
 = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
-\]</span></p>
+\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-predictor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Computing a linear predictor)</strong></span> Suppose a model has one covariate, dose <span class="math inline">\(x\)</span>, with coefficients <span class="math inline">\(\beta_0 = -60\)</span> and <span class="math inline">\(\beta_1 = 34\)</span>. At dose <span class="math inline">\(x = 1.8\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1be044a0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \eta(1.8)
 &amp;= \beta_0 + \beta_1 \cdot 1.8
@@ -1053,7 +1053,7 @@ Table&nbsp;3: Common pairings of terms for variables <span class="math inline">\
 \\ &amp;= 1.2
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The model <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + \beta_2 x^2\)</span> also has a linear predictor, with covariates <span class="math inline">\(x_1 \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\)</span> and <span class="math inline">\(x_2 \stackrel{\text{def}}{=}x^2\)</span>: it is a weighted sum of covariates with weights <span class="math inline">\(\beta_0, \beta_1, \beta_2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-linear-predictor-linear-in-coefficients" class="proof remark">
@@ -1064,20 +1064,20 @@ Table&nbsp;3: Common pairings of terms for variables <span class="math inline">\
 </div>
 </section><section class="slide level2"><div id="def-link-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Link function)</strong></span> Let <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}\)</span> be the conditional mean of the outcome. A <strong>link function</strong> is a monotone, differentiable function <span class="math inline">\(g(\cdot)\)</span> that relates the mean to the linear predictor (<a href="#/def-linear-predictor" class="quarto-xref">Definition&nbsp;4</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-5bbc9e75" class="equation-anchor-auto"><span class="math display">\[
 g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} \stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-\]</span></p>
+\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-inverse-link" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Inverse link)</strong></span> When <span class="math inline">\(g\)</span> is strictly monotone on the range of possible means, it has an inverse, the <strong>inverse link</strong> <span class="math inline">\(g^{-1}(\cdot)\)</span>, which maps the linear predictor back to the mean:</p>
-<p><span class="math display">\[
+<p><span id="eqn-88e62921" class="equation-anchor-auto"><span class="math display">\[
 \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-link-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Logit and log links)</strong></span> Take <span class="math inline">\(\eta = 1.2\)</span> from <a href="#/exm-linear-predictor" class="quarto-xref">Example&nbsp;4</a>. With the logit link <span class="math inline">\(g(\mu) = \operatorname{logit}(\mu) = {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1-\mu}\right\}\mathclose{}}\)</span>, the inverse link is <span class="math inline">\(g^{-1}(\eta) = \operatorname{expit}(\eta) = \frac{1}{1 + e^{-\eta}}\)</span>, so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-ce67fb9d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu
 &amp;= \operatorname{expit}(1.2)
@@ -1091,9 +1091,9 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \\ &amp;\approx 0.7685
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Applying the link to this mean recovers the linear predictor:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cdb8d36d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\mu}{1-\mu}
 &amp;= \frac{1/(1 + e^{-1.2})}{e^{-1.2}/(1 + e^{-1.2})}
@@ -1108,7 +1108,7 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \\ &amp;= 1.2
 &amp;&amp; \text{(log inverts exp)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>With the log link <span class="math inline">\(g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span> instead, the inverse link is <span class="math inline">\(g^{-1}(\eta) = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>, so the same linear predictor gives <span class="math inline">\(\mu = e^{1.2} \approx 3.320\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-not-link-function" class="theorem example">
@@ -1163,15 +1163,15 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-interaction-term" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Interaction term)</strong></span> An <strong>interaction term</strong> is a term in the linear predictor formed by multiplying two (or more) covariates together, such as <span class="math inline">\(\beta_{jk} x_j x_k\)</span>; its coefficient <span class="math inline">\(\beta_{jk}\)</span> is called an <strong>interaction coefficient</strong>. A linear predictor with two covariates and their interaction term has the form:</p>
-<p><span class="math display">\[
+<p><span id="eqn-0a270ba7" class="equation-anchor-auto"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-interaction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (A linear predictor with an interaction term)</strong></span> Suppose a model has a numeric covariate <span class="math inline">\(x\)</span>, a binary covariate <span class="math inline">\(z \in \{0, 1\}\)</span>, and linear predictor</p>
-<p><span class="math display">\[\eta(x, z) = 1 + 2x + 3z + 4xz.\]</span></p>
+<p><span id="eqn-565c54a6" class="equation-anchor-auto"><span class="math display">\[\eta(x, z) = 1 + 2x + 3z + 4xz.\]</span></span></p>
 <p>The difference in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span>, holding <span class="math inline">\(z\)</span> fixed, is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d34c9c09" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \eta(x + 1, z) - \eta(x, z)
 &amp;= \mathopen{}\left[1 + 2(x + 1) + 3z + 4(x + 1)z\right]\mathclose{} - \mathopen{}\left[1 + 2x + 3z + 4xz\right]\mathclose{}
@@ -1183,7 +1183,7 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 &amp;= 2 + 4z
 &amp;&amp; \text{(cancel shared terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <ul>
 <li>When <span class="math inline">\(z = 0\)</span>: the difference is <span class="math inline">\(2 + 4 \cdot 0 = 2\)</span>.</li>
 <li>When <span class="math inline">\(z = 1\)</span>: the difference is <span class="math inline">\(2 + 4 \cdot 1 = 6\)</span>.</li>
@@ -1192,7 +1192,7 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 </div>
 </section><section class="slide level2"><div id="exm-no-interaction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (A linear predictor without an interaction term (counterexample))</strong></span> Now drop the interaction term, so that <span class="math inline">\(\eta(x, z) = 1 + 2x + 3z\)</span>. Then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e92c1bc6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \eta(x + 1, z) - \eta(x, z)
 &amp;= \mathopen{}\left[1 + 2(x + 1) + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x + 3z\right]\mathclose{}
@@ -1204,7 +1204,7 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 &amp;= 2
 &amp;&amp; \text{(cancel shared terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The difference per unit of <span class="math inline">\(x\)</span> is <span class="math inline">\(2\)</span> at both <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span>, so this model has no interaction between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>: the lines for <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span> are parallel on the scale of <span class="math inline">\(\eta\)</span>.</p>
 </div>
 </section></section><section><section id="sec-why-link" class="title-slide slide level1 center" data-number="8"><h1>
@@ -1217,7 +1217,7 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 </section><section class="slide level2"><div id="sol-why-link" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>A straight line for <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms (<a href="#/def-interaction" class="quarto-xref">Definition&nbsp;9</a>) until the fitted curve stays in range, but that is hard to get right.</p>
 <p>The link function offers a simpler route. We add all the covariate terms together first, to get the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, and then transform once, with the inverse link <span class="math inline">\(g^{-1}\)</span>. The link <span class="math inline">\(g\)</span> relates the mean to the linear predictor: <span class="math inline">\(g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Applying <span class="math inline">\(g^{-1}\)</span> to both sides gives:</p>
-<p><span class="math display">\[\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}\]</span></p>
+<p><span id="eqn-88e62921-2" class="equation-anchor-auto"><span class="math display">\[\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}\]</span></span></p>
 <p>Choosing the inverse link guarantees the model structure we want:</p>
 <ul>
 <li>with the log link, <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &gt; 0\)</span>, so a mean count is never negative;</li>
@@ -1245,10 +1245,10 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 </section><section class="slide level2"><p>The <a href="#/def-link-function">link functions</a> listed in the structure of a <a href="#/def-glm">GLM</a> are not all on the same footing. For each outcome distribution, the form of its density singles out one link. To say which, we need the density’s <em>natural parameter</em>.</p>
 </section><section class="slide level2"><div id="def-exponential-dispersion-family" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Exponential dispersion family)</strong></span> A distribution belongs to the <strong>exponential dispersion family</strong> if its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> (or <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a>) can be written as</p>
-<p><span class="math display">\[
+<p><span id="eqn-28a21015" class="equation-anchor-auto"><span class="math display">\[
 f(y; \theta, \phi)
 = {\operatorname{exp}\mathopen{}\left\{\frac{y\,\theta - b(\theta)}{\phi} + c(y, \phi)\right\}\mathclose{}}
-\]</span></p>
+\]</span></span></p>
 <p>for some functions <span class="math inline">\(b(\cdot)\)</span> and <span class="math inline">\(c(\cdot, \cdot)\)</span> <span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-natural-parameter" class="theorem definition">
@@ -1259,17 +1259,17 @@ f(y; \theta, \phi)
 </div>
 </section><section class="slide level2"><div id="exm-edf-poisson-bernoulli" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Poisson and Bernoulli distributions in exponential dispersion form)</strong></span> For a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a> outcome with mean <span class="math inline">\(\mu\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-c1cd6258" class="equation-anchor-auto"><span class="math display">\[
 f(y; \mu)
 = \frac{\mu^y e^{-\mu}}{y!}
 = {\operatorname{exp}\mathopen{}\left\{y {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} - \mu - {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}\right\}\mathclose{}},
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\theta \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}e^\theta\)</span>, and <span class="math inline">\(\phi \stackrel{\text{def}}{=}1\)</span>. For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> outcome with success probability <span class="math inline">\(\pi\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-25993fe6" class="equation-anchor-auto"><span class="math display">\[
 f(y; \pi)
 = \pi^y (1 - \pi)^{1 - y}
 = {\operatorname{exp}\mathopen{}\left\{y {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}\right\}\mathclose{}},
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\theta \stackrel{\text{def}}{=}\operatorname{logit}(\pi)\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{1 + e^\theta\right\}\mathclose{}}\)</span>, and <span class="math inline">\(\phi \stackrel{\text{def}}{=}1\)</span>.</p>
 <p>The code below checks both forms against R’s built-in densities, at <span class="math inline">\(\mu = 3\)</span>, <span class="math inline">\(y = 2\)</span> and at <span class="math inline">\(\pi = 0.25\)</span>, <span class="math inline">\(y = 1\)</span>.</p>
 <div class="cell">
@@ -1295,7 +1295,7 @@ f(y; \pi)
 </div>
 </section><section class="slide level2"><div id="exm-edf-gaussian" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (The Gaussian distribution in exponential dispersion form)</strong></span> For a Gaussian outcome <span class="math inline">\(Y \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c02ba03c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(y; \mu, \sigma^2)
 &amp;= \frac{1}{\sqrt{2\pi\sigma^2}} {\operatorname{exp}\mathopen{}\left\{-\frac{(y - \mu)^2}{2\sigma^2}\right\}\mathclose{}}
@@ -1307,10 +1307,10 @@ f(y; \mu, \sigma^2)
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{\frac{y\mu - \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; \text{(distribute the division over the sum, and simplify each term)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Matching this last line to <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;11</a> gives <span class="math inline">\(\theta \stackrel{\text{def}}{=}\mu\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}\theta^2/2\)</span>, <span class="math inline">\(\phi \stackrel{\text{def}}{=}\sigma^2\)</span>, and <span class="math inline">\(c(y, \phi) \stackrel{\text{def}}{=}-\frac{y^2}{2\phi} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\phi\right\}\mathclose{}}\)</span>.</p>
 <p>For instance, take <span class="math inline">\(\mu = 2\)</span>, <span class="math inline">\(\sigma^2 = 4\)</span>, and <span class="math inline">\(y = 3\)</span>. The first term of the exponent is</p>
-<p><span class="math display">\[
+<p><span id="eqn-3d43b581" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{y\theta - b(\theta)}{\phi}
 &amp;= \frac{3 \cdot 2 - 2^2/2}{4}
@@ -1320,24 +1320,24 @@ f(y; \mu, \sigma^2)
 \\ &amp;= 1
 &amp;&amp; \text{(subtract and divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and the second term is <span class="math inline">\(c(3, 4) = -\frac{9}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>, so the exponent is <span class="math inline">\(-\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>. The Gaussian density’s own exponent is also <span class="math inline">\(-\frac{(3 - 2)^2}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}} = -\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>, and both forms give <span class="math inline">\(f(3) \approx 0.1760\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-edf-mean-variance" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Mean and variance in an exponential dispersion family)</strong></span> Let <span class="math inline">\(Y\)</span> have the density <span class="math inline">\(f(y; \theta, \phi)\)</span> of <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;11</a>, and suppose that the support of <span class="math inline">\(Y\)</span> does not depend on <span class="math inline">\(\theta\)</span> and that <span class="math inline">\(b\)</span> is twice differentiable. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-71a8b742" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;= b'(\theta)
 \\
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &amp;= \phi\, b''(\theta)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 3]</a></span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We write the proof with integrals; for a probability mass function, replace each integral with a sum. Because the support does not depend on <span class="math inline">\(\theta\)</span>, we can differentiate under the integral sign.</p>
 <p>The derivative of the density with respect to <span class="math inline">\(\theta\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-69c66fdc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \theta} f(y; \theta, \phi)
 &amp;= f(y; \theta, \phi)
@@ -1346,9 +1346,9 @@ f(y; \mu, \sigma^2)
 \\ &amp;= f(y; \theta, \phi) \frac{y - b'(\theta)}{\phi}
 &amp;&amp; \text{(differentiate term by term)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Every density integrates to 1, for every value of <span class="math inline">\(\theta\)</span>, so differentiating that identity once gives the mean:</p>
-<p><span class="math display">\[
+<p><span id="eqn-9d3680d0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 &amp;= \frac{\partial}{\partial \theta} \int f(y; \theta, \phi)\, dy
 &amp;&amp; \text{(derivative of the constant 1)}
@@ -1359,11 +1359,11 @@ f(y; \mu, \sigma^2)
 \\ &amp;= \frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - b'(\theta)}{\phi}
 &amp;&amp; \text{(definition of expectation, and } \textstyle\int f = 1\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Multiplying both sides by <span class="math inline">\(\phi &gt; 0\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = b'(\theta)\)</span>.</p>
 <hr>
 <p>Differentiating the same identity a second time gives the variance:</p>
-<p><span class="math display">\[
+<p><span id="eqn-02610a1d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 &amp;= \frac{\partial}{\partial \theta} \int \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
 &amp;&amp; \text{(derivative of the constant 0)}
@@ -1378,7 +1378,7 @@ f(y; \mu, \sigma^2)
 \\ &amp;= -\frac{b''(\theta)}{\phi} + \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi^2}
 &amp;&amp; \text{(} b'(\theta) = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\text{, so this is the variance)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Multiplying both sides by <span class="math inline">\(\phi^2\)</span> and rearranging gives <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, b''(\theta)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-edf-mean-variance" class="theorem example">
@@ -1388,7 +1388,7 @@ f(y; \mu, \sigma^2)
 <li><p><strong>Poisson</strong>, with <span class="math inline">\(b(\theta) = e^\theta\)</span> and <span class="math inline">\(\phi = 1\)</span>: <span class="math inline">\(b'(\theta) = b''(\theta) = e^\theta\)</span>. With <span class="math inline">\(\mu = 3\)</span>, so that <span class="math inline">\(\theta = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = e^{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}} = 3\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1 \cdot e^{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}} = 3\)</span>.</p></li>
 </ul>
 <p>For the <strong>Bernoulli</strong> distribution, <span class="math inline">\(b(\theta) = {\operatorname{log}\mathopen{}\left\{1 + e^\theta\right\}\mathclose{}}\)</span> and <span class="math inline">\(\phi = 1\)</span>, so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8b3276fd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 b'(\theta)
 &amp;= \frac{e^\theta}{1 + e^\theta}
@@ -1405,7 +1405,7 @@ b'(\theta)
 \\ &amp;= \operatorname{expit}(\theta)\mathopen{}\left(1 - \operatorname{expit}(\theta)\right)\mathclose{}
 &amp;&amp; \text{(since } \textstyle 1 - \frac{e^\theta}{1 + e^\theta} = \frac{1}{1 + e^\theta}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>With <span class="math inline">\(\pi = 0.25\)</span>, so that <span class="math inline">\(\theta = \operatorname{logit}(0.25)\)</span> and <span class="math inline">\(\operatorname{expit}(\theta) = 0.25\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 0.25\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.25 \cdot 0.75 = 0.1875\)</span>.</p>
 <p>Each result matches the familiar mean and variance of that distribution.</p>
 </div>
@@ -1477,13 +1477,13 @@ b'(\theta)
 </div>
 </section><section class="slide level2"><div id="thm-canonical-link-inverse" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (The canonical link inverts <span class="math inline">\(b'\)</span>)</strong></span> In an exponential dispersion family (<a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;11</a>) that satisfies the conditions of <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a>, with <span class="math inline">\(b''(\theta) &gt; 0\)</span> for every <span class="math inline">\(\theta\)</span>, the canonical link is the inverse of <span class="math inline">\(b'\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e66e0987" class="equation-anchor-auto"><span class="math display">\[
 g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(b''(\theta) &gt; 0\)</span> for every <span class="math inline">\(\theta\)</span>, <span class="math inline">\(b'\)</span> is strictly increasing, so it has an inverse <span class="math inline">\({\mathopen{}\left(b'\right)\mathclose{}}^{-1}\)</span> on its range. By <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-aec65a8d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu &amp;= b'(\theta)
 &amp;&amp; \text{(mean of an exponential dispersion family)}
@@ -1492,7 +1492,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= g(\mu)
 &amp;&amp; \text{(definition of the canonical link)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes"><p>The condition <span class="math inline">\(b''(\theta) &gt; 0\)</span> holds for any distribution whose variance <span class="math inline">\(\phi\, b''(\theta)\)</span> is positive, that is, any distribution that is not concentrated at a single value.</p>
 <style type="text/css">
@@ -1512,7 +1512,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 <li><p><strong>Poisson</strong>: <span class="math inline">\(\mu = b'(\theta) = e^\theta\)</span>, so <span class="math inline">\(\theta = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>, and the canonical link is the log link <span class="math inline">\(g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. At <span class="math inline">\(\mu = 3\)</span>, <span class="math inline">\(g(3) = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986\)</span>.</p></li>
 </ul>
 <p>For the <strong>Bernoulli</strong> distribution, we solve <span class="math inline">\(\mu = b'(\theta) = \operatorname{expit}(\theta)\)</span> for <span class="math inline">\(\theta\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d2deb7c8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu &amp;= \frac{e^\theta}{1 + e^\theta}
 &amp;&amp; \text{(definition of } \operatorname{expit}\text{)}
@@ -1529,7 +1529,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ \operatorname{logit}(\mu) &amp;= \theta
 &amp;&amp; \text{(take logs)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So the canonical link is the logit link. At <span class="math inline">\(\mu = 0.25\)</span>, <span class="math inline">\(g(0.25) = {\operatorname{log}\mathopen{}\left\{0.25 / 0.75\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1/3\right\}\mathclose{}} \approx -1.0986\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-noncanonical-link" class="theorem example">
@@ -1548,7 +1548,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With the canonical link, the natural parameter of observation <span class="math inline">\(i\)</span> is its linear predictor:</p>
-<p><span class="math display">\[
+<p><span id="eqn-2161cdb2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \theta_i &amp;= g(\mu_i)
 &amp;&amp; \text{(definition of the canonical link)}
@@ -1557,14 +1557,14 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(definition of the linear predictor)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The log-likelihood contribution of observation <span class="math inline">\(i\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-5c95c829" class="equation-anchor-auto"><span class="math display">\[
 \ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 \stackrel{\text{def}}{=}\frac{y_i \theta_i - b(\theta_i)}{\phi} + c(y_i, \phi),
-\]</span></p>
+\]</span></span></p>
 <p>and its derivative with respect to <span class="math inline">\(\theta_i\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-f9597b4f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \theta_i} \ell_i
 &amp;= \frac{y_i - b'(\theta_i)}{\phi}
@@ -1572,10 +1572,10 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= \frac{y_i - \mu_i}{\phi}
 &amp;&amp; \text{(the mean is } b'(\theta_i)\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <hr>
 <p>The derivative of <span class="math inline">\(\theta_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with respect to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is the vector <span class="math inline">\(\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}\)</span>. So, by the chain rule:</p>
-<p><span class="math display">\[
+<p><span id="eqn-da5d5585" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i}_{(p+1) \times 1}
 &amp;= \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \theta_i}_{(p+1) \times 1} \underbrace{\frac{\partial}{\partial \theta_i} \ell_i}_{1 \times 1}
@@ -1583,9 +1583,9 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_i - \mu_i}{\phi}
 &amp;&amp; \text{(substitute both derivatives)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The outcomes are independent, so the log-likelihood is the sum <span class="math inline">\(\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span>, and:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3abd062d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 &amp;= \sum_{i=1}^n\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
@@ -1595,7 +1595,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= \frac{1}{\phi} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (y_i - \mu_i)
 &amp;&amp; \text{(factor out } 1/\phi\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Score of a logistic model)</strong></span> Logistic regression uses the canonical link for a Bernoulli outcome (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;16</a>), with <span class="math inline">\(\phi = 1\)</span>, so <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> applies. Take <span class="math inline">\(n = 3\)</span> observations with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}\)</span>, <span class="math inline">\(x = (0, 1, 2)\)</span> and <span class="math inline">\(y = (0, 1, 1)\)</span>, and evaluate the score at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. The fitted means are <span class="math inline">\(\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)\)</span>:</p>
@@ -1632,7 +1632,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 </tbody>
 </table>
 <p>Then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-ed6d7178" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}\mathopen{}\left({(0, 1)}^{\top}\right)\mathclose{}
 &amp;= \sum_{i=1}^3 \begin{pmatrix} 1 \\ x_i \end{pmatrix} (y_i - \mu_i)
@@ -1642,7 +1642,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The second component is positive, so increasing <span class="math inline">\(\beta_1\)</span> from 1 would increase the log-likelihood.</p>
 </div>
 <aside class="notes"><p>The <a href="../chapters/logistic-regression.html#thm-logistic-score-fn">logistic regression chapter</a> derives this score directly from the Bernoulli likelihood, and the <a href="../chapters/count-regression.html#exr-prac-glm-score">Poisson score exercise</a> gives the same form for the log link.</p>
@@ -1658,7 +1658,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-noncanonical-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Score of a Poisson model with the identity link (counterexample))</strong></span> With a non-canonical link, <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> need not hold. Take a Poisson outcome with the identity link, so <span class="math inline">\(\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The log-likelihood contribution is <span class="math inline">\(\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\)</span>, so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fc776e01" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
 &amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mu_i \cdot \frac{\partial}{\partial \mu_i}\ell_i
@@ -1668,7 +1668,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_i - \mu_i}{\mu_i}
 &amp;&amp; \text{(common denominator)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Each residual is divided by <span class="math inline">\(\mu_i\)</span>. For instance, take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}\)</span>, <span class="math inline">\(x = (0, 1)\)</span>, and <span class="math inline">\(y = (2, 1)\)</span>, so <span class="math inline">\(\mu = (1, 2)\)</span>. The correct score is <span class="math inline">\({(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}\)</span>, whereas <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> would give <span class="math inline">\({(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}\)</span>.</p>
 </div>
 </section></section><section><section id="sec-glm-fitting" class="title-slide slide level1 center" data-number="10"><h1>
@@ -1763,7 +1763,7 @@ Table&nbsp;4: Frequency distribution of the number of chronic medical conditions
 <p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 2.3.2]</a></span> describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a <a href="#/def-glm">generalized linear model</a>, those two parts are the three components in the solution to <a href="#/exr-glm-structure" class="quarto-xref">Exercise&nbsp;4</a>: an outcome distribution, a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, and a <a href="#/def-link-function">link function</a> <span class="math inline">\(g(\cdot)\)</span> with <span class="math inline">\(g(\mu) = \eta\)</span>.</p>
 </section><section class="slide level2"><div id="exm-chronic-spec" class="theorem example">
 <p><span class="theorem-title"><strong>Example 21 (Specifying a model for the chronic medical conditions data)</strong></span> The outcome in <a href="#/exm-chronic-eda" class="quarto-xref">Example&nbsp;20</a> is a count with no fixed upper limit, so a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson distribution</a> is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log link (which is also its canonical link; see <a href="#/sec-canonical-link" class="quarto-xref">Section&nbsp;9</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-a2f58ced" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i = 1, \ldots, 49
 \\
@@ -1771,9 +1771,9 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i
 \\
 \eta_i &amp;\stackrel{\text{def}}{=}\beta_0 + \beta_1 x_i
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Under this model, <span class="math inline">\(\mu_{\text{town}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\)</span> is the mean number of conditions for town women, and <span class="math inline">\(\mu_{\text{country}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}\)</span> is the mean for country women, so the ratio of the two group means is</p>
-<p><span class="math display">\[
+<p><span id="eqn-00bb3ca2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\mu_{\text{country}}}{\mu_{\text{town}}}
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}}
@@ -1785,14 +1785,14 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
 &amp;&amp; \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section id="step-2-parameter-estimation" class="slide level2" data-number="10.3"><h2>
 <span class="header-section-number">10.3</span> Step 2: Parameter estimation</h2>
 <p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 2.3.3]</a></span> describes the next step as estimating the model’s parameters, for example by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a> or by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a>. The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.</p>
 </section><section class="slide level2"><div id="exm-chronic-mle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Maximum likelihood estimates for the chronic medical conditions model)</strong></span> Write <span class="math inline">\(n_{\text{town}} \stackrel{\text{def}}{=}26\)</span> and <span class="math inline">\(n_{\text{country}} \stackrel{\text{def}}{=}23\)</span> for the group sizes, and <span class="math inline">\(\bar{y}_{\text{town}}\)</span> and <span class="math inline">\(\bar{y}_{\text{country}}\)</span> for the group sample means. For the model in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;21</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-e1920ad1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\ell\mathopen{}\left(\beta_0, \beta_1\right)\mathclose{}}
 &amp;\stackrel{\text{def}}{=}\sum_{i=1}^{49} {\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} e^{-\mu_i}}{y_i!}\right\}\mathclose{}}
@@ -1807,9 +1807,9 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i
 &amp;= \sum_{i=1}^{49} \mathopen{}\left[y_i (\beta_0 + \beta_1 x_i) - e^{\beta_0 + \beta_1 x_i} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
 &amp;&amp; \text{(definition of } \eta_i \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Differentiating term by term gives the two components of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score">score function</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c3fae82b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial \ell}{\partial \beta_0}
 &amp;= \sum_{i=1}^{49} \mathopen{}\left[y_i - e^{\beta_0 + \beta_1 x_i}\right]\mathclose{}
@@ -1825,9 +1825,9 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i
 &amp;= \sum_{i=1}^{49} x_i (y_i - \mu_i)
 &amp;&amp; \text{(} \mu_i = e^{\eta_i} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Since <span class="math inline">\(x_i = 1\)</span> for country women and <span class="math inline">\(x_i = 0\)</span> for town women, setting <span class="math inline">\(\partial \ell/ \partial \beta_1 = 0\)</span> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-83f0864c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 &amp;= \sum_{i:\, x_i = 1} \mathopen{}\left(y_i - e^{\beta_0 + \beta_1}\right)\mathclose{}
 &amp;&amp; \text{(drop the terms with } x_i = 0 \text{)}
@@ -1838,9 +1838,9 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i
 e^{\beta_0 + \beta_1} &amp;= \bar{y}_{\text{country}}
 &amp;&amp; \text{(rearrange and divide by } n_{\text{country}} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Subtracting the second <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation">score equation</a> from the first leaves only the town women, since <span class="math inline">\(1 - x_i = 1\)</span> exactly when woman <span class="math inline">\(i\)</span> lives in the town:</p>
-<p><span class="math display">\[
+<p><span id="eqn-72fddf93" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 &amp;= \sum_{i=1}^{49} (1 - x_i)(y_i - \mu_i)
 &amp;&amp; \text{(difference of the two score equations)}
@@ -1854,9 +1854,9 @@ e^{\beta_0 + \beta_1} &amp;= \bar{y}_{\text{country}}
 e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 &amp;&amp; \text{(rearrange and divide by } n_{\text{town}} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Taking logs of both solutions gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimates</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-21d5e102" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_0 &amp;= {\operatorname{log}\mathopen{}\left\{\bar{y}_{\text{town}}\right\}\mathclose{}}
 \\
@@ -1869,7 +1869,7 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 &amp;= {\operatorname{log}\mathopen{}\left\{\frac{\bar{y}_{\text{country}}}{\bar{y}_{\text{town}}}\right\}\mathclose{}}
 &amp;&amp; \text{(difference of logs)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>ybar_town <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">0</span>])</span>
 <span id="cb14-2"><a aria-label="2"></a>ybar_country <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">1</span>])</span>
@@ -1890,7 +1890,7 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 </div>
 </section><section class="slide level2"><div id="exm-chronic-concavity" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Checking that the chronic medical conditions estimates are a maximum)</strong></span> To confirm that the estimates in <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;22</a> maximize the log-likelihood, differentiate the score components once more, using <span class="math inline">\(\partial \mu_i / \partial \beta_0 = \mu_i\)</span> and <span class="math inline">\(\partial \mu_i / \partial \beta_1 = x_i \mu_i\)</span> (<a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule">chain rule</a> applied to <span class="math inline">\(\mu_i = e^{\beta_0 + \beta_1 x_i}\)</span>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-20e712a8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial^2 \ell}{\partial \beta_0^2}
 &amp;= -\sum_{i=1}^{49} \mu_i
@@ -1901,9 +1901,9 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 \frac{\partial^2 \ell}{\partial \beta_1^2}
 &amp;= -\sum_{i=1}^{49} x_i^2 \mu_i
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Writing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \stackrel{\text{def}}{=}{(1, x_i)}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1)}^{\top}\)</span>, these three second derivatives are the entries of the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">Hessian matrix</a></p>
-<p><span class="math display">\[
+<p><span id="eqn-642230f0" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{{\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}}_{2 \times 2}
 = -\sum_{i=1}^{49} \mu_i
 \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1}
@@ -1912,7 +1912,7 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1}
 \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{1 \times 2}
 = \underbrace{\begin{pmatrix}1 &amp; x_i \\ x_i &amp; x_i^2\end{pmatrix}}_{2 \times 2}.
-\]</span></p>
+\]</span></span></p>
 <p>For any nonzero vector <span class="math inline">\(\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}_{2 \times 1}\)</span>, <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} {\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = -\sum_{i=1}^{49} \mu_i \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}^2 &lt; 0\)</span>, because every <span class="math inline">\(\mu_i &gt; 0\)</span> and both groups contain women (so <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \neq 0\)</span> for some <span class="math inline">\(i\)</span>). The log-likelihood is therefore <a href="https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex">strictly concave</a>, and the <a href="https://morrison-lab.github.io/mds/optimization.html#def-stationary-point">stationary point</a> we found is its unique maximum.</p>
 </div>
 </section><section id="step-3-checking-model-adequacy" class="slide level2" data-number="10.4"><h2>
@@ -1920,9 +1920,9 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 <p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 2.3.4]</a></span> describes checking a fitted model’s adequacy by examining <a href="../chapters/Linear-models-overview.html#def-resid-fitted">residuals</a>: summaries of how far each observation falls from its <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a>. In a <a href="#/def-glm">generalized linear model</a> the outcome variance usually changes with the mean, so raw differences <span class="math inline">\(y_i - \hat{\mu}_i\)</span> are not on a common scale; dividing by an estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> puts them on one.</p>
 </section><section class="slide level2"><div id="def-pearson-residual-glm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Pearson residual)</strong></span> For a generalized linear model with variance function <span class="math inline">\(V(\mu)\)</span> (<a href="#/def-variance-function" class="quarto-xref">Definition&nbsp;14</a>) and dispersion parameter <span class="math inline">\(\phi = 1\)</span>, the <strong>Pearson residual</strong> for observation <span class="math inline">\(i\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-d603c735" class="equation-anchor-auto"><span class="math display">\[
 r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
-\]</span></p>
+\]</span></span></p>
 <p><span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 7]</a> and 8</span></p>
 </div>
 </section><section class="slide level2"><div id="def-pearson-chisq-glm" class="theorem definition">
@@ -1941,7 +1941,7 @@ r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-chronic-pearson" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (Pearson residuals for the chronic medical conditions model)</strong></span> The town woman who reports 4 conditions has fitted mean <span class="math inline">\(\hat{\mu}_i = \bar{y}_{\text{town}} = 37/26\)</span> (<a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;22</a>), so her Pearson residual is</p>
-<p><span class="math display">\[
+<p><span id="eqn-8051f263" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 r_i
 &amp;= \frac{4 - 37/26}{\sqrt{37/26}}
@@ -1956,7 +1956,7 @@ r_i
 &amp;\approx 2.160
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>r_pearson <span class="ot">&lt;-</span> <span class="fu">residuals</span>(chronic_glm, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
 <span id="cb15-2"><a aria-label="2"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(r_pearson<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -1992,7 +1992,7 @@ Figure&nbsp;10: Pearson residuals from the Poisson model for the chronic medical
 <p>The final step is inference: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 2.3.5]</a></span> lists <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a>, <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests">hypothesis tests</a> about the parameters, and interpretation of the results. By <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle">the central limit theorem for MLEs</a>, in large samples <span class="math inline">\(\hat{\beta}\)</span> is approximately Gaussian, with covariance matrix approximated by the inverse of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\(-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\)</span>. A 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci">Wald confidence interval</a> for <span class="math inline">\(\beta_j\)</span> is then <span class="math inline">\(\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span>, and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald statistic</a> <span class="math inline">\(z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> tests <span class="math inline">\(H_0: \beta_j = 0\)</span>.</p>
 </section><section class="slide level2"><div id="exm-chronic-inference" class="theorem example">
 <p><span class="theorem-title"><strong>Example 25 (Comparing town and country women)</strong></span> In <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;22</a>, the fitted means sum to <span class="math inline">\(\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} \bar{y}_{\text{town}} = 37\)</span> for the town women and <span class="math inline">\(\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} \bar{y}_{\text{country}} = 21\)</span> for the country women. Substituting into the Hessian from <a href="#/exm-chronic-concavity" class="quarto-xref">Example&nbsp;23</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information matrix</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-d0944f73" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
 &amp;= \sum_{i=1}^{49} \hat{\mu}_i \begin{pmatrix}1 &amp; x_i \\ x_i &amp; x_i^2\end{pmatrix}
@@ -2007,17 +2007,17 @@ Figure&nbsp;10: Pearson residuals from the Poisson model for the chronic medical
 &amp;= \underbrace{\begin{pmatrix}58 &amp; 21 \\ 21 &amp; 21\end{pmatrix}}_{2 \times 2}
 &amp;&amp; \text{(} 37 + 21 = 58 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant">determinant</a> is <span class="math inline">\(58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777\)</span>, so its inverse is</p>
-<p><span class="math display">\[
+<p><span id="eqn-414436e3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \underbrace{\mathopen{}\left[-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\right]\mathclose{}^{-1}}_{2 \times 2}
 &amp;= \frac{1}{777} \begin{pmatrix}21 &amp; -21 \\ -21 &amp; 58\end{pmatrix}
 &amp;&amp; \text{(inverse of a } 2 \times 2 \text{ matrix)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The lower-right entry is the estimated variance of <span class="math inline">\(\hat{\beta}_1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-dbe716f1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}
 &amp;= \frac{58}{777}
@@ -2030,7 +2030,7 @@ Figure&nbsp;10: Pearson residuals from the Poisson model for the chronic medical
 \\
 &amp;\approx 0.0746
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>se_b1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">21</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">37</span>)</span>
@@ -2573,17 +2573,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -2636,8 +2655,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

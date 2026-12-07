@@ -574,17 +574,17 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/intro-to-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimator</a> builds the <strong>cumulative hazard</strong> by adding up the instantaneous hazard contributions at each event time:</p>
-<p><span class="math display">\[\hat\Lambda(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j}\]</span></p>
+<p><span id="eqn-6655ae43" class="equation-anchor-auto"><span class="math display">\[\hat\Lambda(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j}\]</span></span></p>
 <p>and then converts it to a survival estimate using <span class="math inline">\(\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda(t)\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-8aa4e1bb" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat\Lambda(t)\right\}\mathclose{}}\]</span></span></p>
 <p>For example, at <span class="math inline">\(t = 10\)</span>:</p>
-<p><span class="math display">\[\hat\Lambda(10) = \frac{1}{7} = 0.143,
+<p><span id="eqn-7953c5a5" class="equation-anchor-auto"><span class="math display">\[\hat\Lambda(10) = \frac{1}{7} = 0.143,
 \qquad
-{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(10\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.143\right\}\mathclose{}} = 0.867\]</span></p>
+{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(10\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.143\right\}\mathclose{}} = 0.867\]</span></span></p>
 <p>Contrast this with <a href="../chapters/intro-to-survival-analysis.html#def-KM-estimator">Kaplan-Meier</a>, which multiplies <a href="../chapters/intro-to-survival-analysis.html#def-kappa">conditional survival probabilities</a>:</p>
-<p><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{j: t_j \le t}\mathopen{}\left(1 - \frac{d_j}{n_j}\right)\mathclose{},
+<p><span id="eqn-63d607a0" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{j: t_j \le t}\mathopen{}\left(1 - \frac{d_j}{n_j}\right)\mathclose{},
 \qquad
-{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(10\right)\mathclose{}} = 1 - \tfrac{1}{7} = 0.857\]</span></p>
+{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(10\right)\mathclose{}} = 1 - \tfrac{1}{7} = 0.857\]</span></span></p>
 <p>The two estimators are close but <strong>not</strong> identical, and <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} \ge {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\)</span> always. Reporting the same numbers for both, or reporting <span class="math inline">\(\hat\Lambda\)</span> where <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\)</span> was asked for, loses credit.</p>
 </div>
 </section><section id="sec-step-function" class="slide level2" data-number="2.3"><h2>
@@ -605,9 +605,9 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat S(t)\)</span> is a <strong>right-continuous step function</strong>: it only changes at observed event times and stays flat in between. To evaluate it at <span class="math inline">\(t = 17\)</span>, find the <strong>most recent event time at or before 17</strong>, which is <span class="math inline">\(t = 14\)</span> (the subsequent <span class="math inline">\(t = 15^+\)</span> is a censoring, not an event, so the curve does not step there). So:</p>
-<p><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(14\right)\mathclose{}} = 0.714,
+<p><span id="eqn-861d010f" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(14\right)\mathclose{}} = 0.714,
 \qquad
-{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(14\right)\mathclose{}} = 0.734\]</span></p>
+{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(14\right)\mathclose{}} = 0.734\]</span></span></p>
 <p>Give the actual numbers, not just “it’s flat.”</p>
 </div>
 </section><section id="sec-median" class="slide level2" data-number="2.4"><h2>
@@ -628,7 +628,7 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>The median survival time is the smallest <span class="math inline">\(t\)</span> at which the estimated survival curve drops to (or below) <span class="math inline">\(0.5\)</span>:</p>
-<p><span class="math display">\[\hat t_{\text{median}} = \min\{t : \hat S(t) \le 0.5\}\]</span></p>
+<p><span id="eqn-381408ad" class="equation-anchor-auto"><span class="math display">\[\hat t_{\text{median}} = \min\{t : \hat S(t) \le 0.5\}\]</span></span></p>
 <p>Reading from <a href="#/tbl-km-na" class="quarto-xref">Table&nbsp;1</a>:</p>
 <ul>
 <li>
@@ -744,11 +744,11 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </figure>
 </div>
 <p>The exam also provided the estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">covariance matrix</a> of the coefficient estimates (on the <span class="math inline">\(\log(HR)\)</span> scale). The relevant entries are:</p>
-<p><span class="math display">\[{\operatorname{Var}}(\hat\beta_L) = 0.024840,
+<p><span id="eqn-435898b1" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}}(\hat\beta_L) = 0.024840,
 \quad
 {\operatorname{Var}}(\hat\beta_H) = 0.021905,
 \quad
-\operatorname{Cov}(\hat\beta_L, \hat\beta_H) = 0.010504\]</span></p>
+\operatorname{Cov}(\hat\beta_L, \hat\beta_H) = 0.010504\]</span></span></p>
 </section><section id="sec-write-model" class="slide level2" data-number="3.1"><h2>
 <span class="header-section-number">3.1</span> Writing the model: name every assumption and show where it is used</h2>
 <p><em>Exam reference: <strong>Exercise 2.1</strong> (10 points) — write the mathematical form of the proportional hazards model corresponding to Table 1.</em></p>
@@ -773,24 +773,24 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>A full-credit answer connects the likelihood to the linear predictor through a chain of named components and assumptions. Using <span class="math inline">\(\tilde X = (L, H, A, P, B, C)\)</span>:</p>
-<p><strong>Joint likelihood of the data set:</strong> <span class="math display">\[\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)\]</span></p>
-<p><strong>Marginal likelihood contribution of observation <span class="math inline">\(i\)</span>:</strong> <span class="math display">\[\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)\]</span></p>
-<p><strong><em><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independent</a>-observations assumption</em></strong> (used to factor the likelihood): <span class="math display">\[\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i\]</span></p>
-<p><strong><em><a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">Non-informative censoring</a> assumption</em></strong> (used so each contribution reduces to survival and hazard terms): <span class="math inline">\(T_i \perp\!\!\!\perp C_i \mid \tilde X_i\)</span>, giving <span class="math display">\[\mathcal{L}_i \propto \mathopen{}\left[\mathbb{f}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}
+<p><strong>Joint likelihood of the data set:</strong> <span id="eqn-60914129" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)\]</span></span></p>
+<p><strong>Marginal likelihood contribution of observation <span class="math inline">\(i\)</span>:</strong> <span id="eqn-d16d0e80" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)\]</span></span></p>
+<p><strong><em><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independent</a>-observations assumption</em></strong> (used to factor the likelihood): <span id="eqn-4eda36be" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i\]</span></span></p>
+<p><strong><em><a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">Non-informative censoring</a> assumption</em></strong> (used so each contribution reduces to survival and hazard terms): <span class="math inline">\(T_i \perp\!\!\!\perp C_i \mid \tilde X_i\)</span>, giving <span id="eqn-fde9470f" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}_i \propto \mathopen{}\left[\mathbb{f}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}
 \mathopen{}\left[\mathbb{S}(y_i \mid \tilde x_i)\right]\mathclose{}^{1 - d_i}
-= \mathbb{S}(y_i \mid \tilde x_i)\cdot\mathopen{}\left[{\lambda}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}\]</span></p>
+= \mathbb{S}(y_i \mid \tilde x_i)\cdot\mathopen{}\left[{\lambda}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}\]</span></span></p>
 <p><strong>Distribution functions</strong> (define each one):</p>
-<p><span class="math display">\[\mathbb{S}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{P}(T &gt; t \mid \tilde X = \tilde x) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t \mid \tilde x)\right\}\mathclose{}}\]</span></p>
-<p><span class="math display">\[\mathbb{f}(t \mid \tilde x) \stackrel{\text{def}}{=}{\lambda}(t \mid \tilde x)\,\mathbb{S}(t \mid \tilde x)\]</span></p>
-<p><span class="math display">\[{\lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{p}(T = t \mid T \ge t, \tilde X = \tilde x) = \frac{\mathbb{f}(t \mid \tilde x)}{\mathbb{S}(t \mid \tilde x)}\]</span></p>
-<p><span class="math display">\[{\Lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\int_0^t {\lambda}(u \mid \tilde x)\,du = -\log\mathbb{S}(t \mid \tilde x)\]</span></p>
-<p><span class="math display">\[\eta(t \mid \tilde x) \stackrel{\text{def}}{=}\log{\lambda}(t \mid \tilde x)\]</span></p>
-<p><strong><em><a href="../chapters/proportional-hazards-models.html#def-pha">Proportional-hazards</a> assumption</em></strong> (used to split the hazard into a baseline that depends only on time and a factor that depends only on covariates): <span class="math display">\[{\lambda}(t \mid \tilde x) = \lambda_0(t)\cdot\theta(\tilde x)\]</span> where <span class="math inline">\(\lambda_0(t)\)</span> is the <strong>unspecified</strong> baseline hazard.</p>
-<p><strong><em>Logarithmic-<a href="../chapters/Intro-to-GLMs.html#sec-why-link">link</a> assumption</em></strong> (used to make the covariate factor a function of a linear predictor): <span class="math display">\[\eta(t \mid \tilde x) = \eta_0(t) + \Delta\eta(\tilde x),
+<p><span id="eqn-c077af87" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{P}(T &gt; t \mid \tilde X = \tilde x) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t \mid \tilde x)\right\}\mathclose{}}\]</span></span></p>
+<p><span id="eqn-13af5554" class="equation-anchor-auto"><span class="math display">\[\mathbb{f}(t \mid \tilde x) \stackrel{\text{def}}{=}{\lambda}(t \mid \tilde x)\,\mathbb{S}(t \mid \tilde x)\]</span></span></p>
+<p><span id="eqn-b6191179" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{p}(T = t \mid T \ge t, \tilde X = \tilde x) = \frac{\mathbb{f}(t \mid \tilde x)}{\mathbb{S}(t \mid \tilde x)}\]</span></span></p>
+<p><span id="eqn-b0a9a5ff" class="equation-anchor-auto"><span class="math display">\[{\Lambda}(t \mid \tilde x) \stackrel{\text{def}}{=}\int_0^t {\lambda}(u \mid \tilde x)\,du = -\log\mathbb{S}(t \mid \tilde x)\]</span></span></p>
+<p><span id="eqn-32b7f2c6" class="equation-anchor-auto"><span class="math display">\[\eta(t \mid \tilde x) \stackrel{\text{def}}{=}\log{\lambda}(t \mid \tilde x)\]</span></span></p>
+<p><strong><em><a href="../chapters/proportional-hazards-models.html#def-pha">Proportional-hazards</a> assumption</em></strong> (used to split the hazard into a baseline that depends only on time and a factor that depends only on covariates): <span id="eqn-a5ed9ecc" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t \mid \tilde x) = \lambda_0(t)\cdot\theta(\tilde x)\]</span></span> where <span class="math inline">\(\lambda_0(t)\)</span> is the <strong>unspecified</strong> baseline hazard.</p>
+<p><strong><em>Logarithmic-<a href="../chapters/Intro-to-GLMs.html#sec-why-link">link</a> assumption</em></strong> (used to make the covariate factor a function of a linear predictor): <span id="eqn-c7b39e14" class="equation-anchor-auto"><span class="math display">\[\eta(t \mid \tilde x) = \eta_0(t) + \Delta\eta(\tilde x),
 \qquad
-\theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}}\]</span></p>
-<p><strong><em>Linear functional-form assumption</em></strong> (used to write the covariate term as a <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combination</a>): <span class="math display">\[\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
-= \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c\]</span></p>
+\theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}}\]</span></span></p>
+<p><strong><em>Linear functional-form assumption</em></strong> (used to write the covariate term as a <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combination</a>): <span id="eqn-75d80e36" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
+= \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c\]</span></span></p>
 <p>Notice that the baseline hazard <span class="math inline">\(\lambda_0(t)\)</span> is carried along symbolically the whole time — we never assume a shape for it.</p>
 </div>
 </section><section id="sec-interpret" class="slide level2" data-number="3.2"><h2>
@@ -844,9 +844,9 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>On the <strong>log</strong> scale, the effect is linear: a change of <span class="math inline">\(c\)</span> units multiplies the <a href="../chapters/proportional-hazards-models.html#def-loghaz">log-hazard</a> by <span class="math inline">\(c \cdot \beta\)</span>. So the hazard ratio for a <span class="math inline">\(c\)</span>-unit change is</p>
-<p><span class="math display">\[HR(c) = {\operatorname{exp}\mathopen{}\left\{c\,\beta\right\}\mathclose{}} = \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}\right)\mathclose{}^c = HR^{\,c}\]</span></p>
+<p><span id="eqn-40316672" class="equation-anchor-auto"><span class="math display">\[HR(c) = {\operatorname{exp}\mathopen{}\left\{c\,\beta\right\}\mathclose{}} = \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}\right)\mathclose{}^c = HR^{\,c}\]</span></span></p>
 <p>A 7.5-year increase is <span class="math inline">\(c = 0.75\)</span> decades, and the per-decade <span class="math inline">\(\widehat{HR} = 1.94\)</span> (i.e.&nbsp;<span class="math inline">\(\hat\beta_A = \log 1.94 = 0.66\)</span>):</p>
-<p><span class="math display">\[\widehat{HR}(0.75) = 1.94^{\,0.75} = {\operatorname{exp}\mathopen{}\left\{0.75 \times 0.66\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{0.495\right\}\mathclose{}} = 1.64\]</span></p>
+<p><span id="eqn-b547ad8c" class="equation-anchor-auto"><span class="math display">\[\widehat{HR}(0.75) = 1.94^{\,0.75} = {\operatorname{exp}\mathopen{}\left\{0.75 \times 0.66\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{0.495\right\}\mathclose{}} = 1.64\]</span></span></p>
 <p>So a 7.5-year-older man has about <strong>64% higher</strong> estimated hazard of CHD, all else equal. The operation is <strong>exponentiation</strong> (<span class="math inline">\(HR^{0.75}\)</span>), not multiplication.</p>
 </div>
 </section><section id="sec-wald" class="slide level2" data-number="3.4"><h2>
@@ -875,10 +875,10 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Work on the <span class="math inline">\(\log(HR)\)</span> (coefficient) scale, where the estimates are approximately <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">normal</a>. The point estimate of the difference is</p>
-<p><span class="math display">\[\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42\]</span></p>
+<p><span id="eqn-dcf05ab0" class="equation-anchor-auto"><span class="math display">\[\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42\]</span></span></p>
 <p>The variance of a <strong>difference</strong> of two estimates uses <strong>all three</strong> relevant entries of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">covariance matrix</a>:</p>
-<p><span class="math display">\[{\operatorname{Var}}(\hat\beta_H - \hat\beta_L)
-= {\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L) - 2\,\operatorname{Cov}(\hat\beta_H, \hat\beta_L)\]</span></p>
+<p><span id="eqn-ce8e3ea5" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}}(\hat\beta_H - \hat\beta_L)
+= {\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L) - 2\,\operatorname{Cov}(\hat\beta_H, \hat\beta_L)\]</span></span></p>
 <p>The <span class="math inline">\(-2\,\operatorname{Cov}\)</span> term is essential — its sign is <strong>minus</strong> for a difference. Plugging in:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>var_H <span class="ot">&lt;-</span> <span class="fl">0.021905</span></span>
@@ -934,8 +934,8 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>A hazard ratio is positive and its sampling distribution is skewed, so the symmetric normal approximation is applied to <span class="math inline">\(\log(HR)\)</span>, and the endpoints are <strong>then</strong> exponentiated. For the heavy-vs-light comparison (<span class="math inline">\(\widehat\Delta = 0.42\)</span>, <span class="math inline">\(\text{SE} = 0.160\)</span>):</p>
-<p><span class="math display">\[\text{log-scale CI:}\quad 0.42 \pm 1.96\times 0.160 = (0.106,\ 0.734)\]</span></p>
-<p><span class="math display">\[\text{HR CI:}\quad \mathopen{}\left(e^{0.106},\ e^{0.734}\right)\mathclose{} = (1.11,\ 2.08)\]</span></p>
+<p><span id="eqn-176e29a5" class="equation-anchor-auto"><span class="math display">\[\text{log-scale CI:}\quad 0.42 \pm 1.96\times 0.160 = (0.106,\ 0.734)\]</span></span></p>
+<p><span id="eqn-b54ff119" class="equation-anchor-auto"><span class="math display">\[\text{HR CI:}\quad \mathopen{}\left(e^{0.106},\ e^{0.734}\right)\mathclose{} = (1.11,\ 2.08)\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>est <span class="ot">&lt;-</span> <span class="fl">0.42</span></span>
 <span id="cb7-2"><a aria-label="2"></a>se  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fl">0.021905</span> <span class="sc">+</span> <span class="fl">0.024840</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.010504</span>)</span>
@@ -1177,17 +1177,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -1240,8 +1259,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

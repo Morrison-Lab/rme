@@ -385,10 +385,10 @@ text-align: center;
 <p><span class="theorem-title"><strong>Definition 1 (Fixed effect)</strong></span> A <strong>fixed effect</strong> is a model term whose coefficient the model treats as an unknown constant, such as the effect of a specific treatment or the mean of a specific group; the goal is to estimate that particular value <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fixed-effect" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A treatment fixed effect)</strong></span> In a trial comparing a new blood-pressure drug with a placebo, let <span class="math inline">\(X = 1\)</span> for the drug group and <span class="math inline">\(X = 0\)</span> for the placebo group, and suppose that the mean systolic blood pressure (in mmHg) is <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 1 (A treatment fixed effect)</strong></span> In a trial comparing a new blood-pressure drug with a placebo, let <span class="math inline">\(X = 1\)</span> for the drug group and <span class="math inline">\(X = 0\)</span> for the placebo group, and suppose that the mean systolic blood pressure (in mmHg) is <span id="eqn-a4d0a003" class="equation-anchor-auto"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} = \beta_0 + \beta_1 x,
-\]</span> with <span class="math inline">\(\beta_0 = 120\)</span> and <span class="math inline">\(\beta_1 = -8\)</span>. Both coefficients are fixed effects: each is a single constant that applies to every participant. The mean in the drug group is:</p>
-<p><span class="math display">\[
+\]</span></span> with <span class="math inline">\(\beta_0 = 120\)</span> and <span class="math inline">\(\beta_1 = -8\)</span>. Both coefficients are fixed effects: each is a single constant that applies to every participant. The mean in the drug group is:</p>
+<p><span id="eqn-88c306b6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y|X=1\right]\mathclose{}}
 &amp;= \beta_0 + \beta_1 \cdot 1
@@ -398,16 +398,16 @@ text-align: center;
 &amp;= 112
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-random-effect" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Random effect)</strong></span> A <strong>random effect</strong> is a model term that treats the groups in the data as a sample from a larger population of groups: each group’s effect is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, and the groups’ effects are drawn from a common distribution, such as <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 2 (Random effect)</strong></span> A <strong>random effect</strong> is a model term that treats the groups in the data as a sample from a larger population of groups: each group’s effect is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, and the groups’ effects are drawn from a common distribution, such as <span id="eqn-a999ed3b" class="equation-anchor-auto"><span class="math display">\[
 \alpha_1, \ldots, \alpha_a \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}.
-\]</span> The parameters of interest are then the parameters of that distribution, especially its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma_\alpha^2\)</span>, rather than the effects of the particular groups in the data <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+\]</span></span> The parameters of interest are then the parameters of that distribution, especially its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma_\alpha^2\)</span>, rather than the effects of the particular groups in the data <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-random-effect" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Patient random effects)</strong></span> Suppose each of 20 patients has their systolic blood pressure measured several times, and patient <span class="math inline">\(i\)</span>’s mean blood pressure is <span class="math inline">\(\mu + \alpha_i\)</span>, with <span class="math inline">\(\mu = 120\)</span> mmHg and patient random effects <span class="math inline">\(\alpha_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}\)</span>, with <span class="math inline">\(\sigma_\alpha = 10\)</span> mmHg. About 95% of a normal distribution lies within 1.96 standard deviations of its mean, so about 95% of patients in the population have mean blood pressures between:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4c5c8733" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu \pm 1.96\,\sigma_\alpha
 &amp;= 120 \pm 1.96 \cdot 10
@@ -417,7 +417,7 @@ text-align: center;
 &amp;= [100.4, 139.6]
 &amp;&amp; \text{(add and subtract)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The quantity this model is built to estimate is <span class="math inline">\(\sigma_\alpha\)</span>, which describes all patients in the population, not only the 20 patients who happen to be in the study.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fixed-vs-random" class="theorem example">
@@ -443,15 +443,15 @@ text-align: center;
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-mixed-model-random-intercept" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Linear mixed model with a random intercept)</strong></span> For example, a linear mixed model with a random intercept for each group is <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 4 (Linear mixed model with a random intercept)</strong></span> For example, a linear mixed model with a random intercept for each group is <span id="eqn-b94c465a" class="equation-anchor-auto"><span class="math display">\[
 Y_{ij} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \alpha_i + \epsilon_{ij},
-\]</span> where <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is a vector of fixed effects, <span class="math inline">\(\alpha_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}\)</span> is the random effect of group <span class="math inline">\(i\)</span>, and <span class="math inline">\(\epsilon_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span> is independent of the <span class="math inline">\(\alpha_i\)</span>s.</p>
+\]</span></span> where <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is a vector of fixed effects, <span class="math inline">\(\alpha_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}\)</span> is the random effect of group <span class="math inline">\(i\)</span>, and <span class="math inline">\(\epsilon_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span> is independent of the <span class="math inline">\(\alpha_i\)</span>s.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mixed-model" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Drug trial with repeated measurements)</strong></span> Combining <a href="#/exm-fixed-effect" class="quarto-xref">Example&nbsp;1</a> and <a href="#/exm-random-effect" class="quarto-xref">Example&nbsp;2</a>, suppose that each patient in the drug trial has blood pressure measured several times, and that <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 5 (Drug trial with repeated measurements)</strong></span> Combining <a href="#/exm-fixed-effect" class="quarto-xref">Example&nbsp;1</a> and <a href="#/exm-random-effect" class="quarto-xref">Example&nbsp;2</a>, suppose that each patient in the drug trial has blood pressure measured several times, and that <span id="eqn-681744b6" class="equation-anchor-auto"><span class="math display">\[
 Y_{ij} = \beta_0 + \beta_1 x_{ij} + \alpha_i + \epsilon_{ij},
-\]</span> with fixed effects <span class="math inline">\(\beta_0 = 120\)</span> and <span class="math inline">\(\beta_1 = -8\)</span>, and patient random effects <span class="math inline">\(\alpha_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, 10^2\right)\mathclose{}}\)</span>. If patient 3 takes the drug (<span class="math inline">\(x_{3j} = 1\)</span>) and that patient’s random effect is <span class="math inline">\(\alpha_3 = 7\)</span>, then the mean blood pressure of patient 3 is:</p>
-<p><span class="math display">\[
+\]</span></span> with fixed effects <span class="math inline">\(\beta_0 = 120\)</span> and <span class="math inline">\(\beta_1 = -8\)</span>, and patient random effects <span class="math inline">\(\alpha_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, 10^2\right)\mathclose{}}\)</span>. If patient 3 takes the drug (<span class="math inline">\(x_{3j} = 1\)</span>) and that patient’s random effect is <span class="math inline">\(\alpha_3 = 7\)</span>, then the mean blood pressure of patient 3 is:</p>
+<p><span id="eqn-d26de1dd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y_{3j}|x_{3j} = 1, \alpha_3 = 7\right]\mathclose{}}
 &amp;= \beta_0 + \beta_1 \cdot 1 + \alpha_3
@@ -461,7 +461,7 @@ Y_{ij} = \beta_0 + \beta_1 x_{ij} + \alpha_i + \epsilon_{ij},
 &amp;= 119
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-not-mixed-model" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (A model with only fixed effects)</strong></span> The model in <a href="#/exm-fixed-effect" class="quarto-xref">Example&nbsp;1</a> is not a mixed-effects model: both of its coefficients are fixed effects, and it has no random effects.</p>
@@ -824,7 +824,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Subtracting the constant <span class="math inline">\(\mu\)</span> does not change a covariance, and covariance is bilinear, so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b5ce5422" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Cov}\mathopen{}\left(Y_{ijk}, Y_{i'j'k'}\right)\mathclose{}}
 &amp;= {\operatorname{Cov}\mathopen{}\left(L_i + B_{ij} + \epsilon_{ijk},\ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}\right)\mathclose{}}
@@ -836,7 +836,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
 &amp;= {\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}}
 &amp;&amp; \text{(} R = 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\(R\)</span> is the sum of the six cross covariances, such as <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(L_i, B_{i'j'}\right)\mathclose{}}\)</span>, each between two independent random variables, so each is 0.</p>
 <p>Each remaining covariance is a variance when its two arguments are the same random variable, and 0 when they are different, independent random variables:</p>
 <ul>
@@ -857,7 +857,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
 </div>
 </section><section class="slide level2"><div id="exm-nested-re-cov" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Correlations in the cooperative trial)</strong></span> With the estimated variance components from <a href="#/exm-coop" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\(\sigma_L^2 = 0.0602\)</span>, <span class="math inline">\(\sigma_B^2 = 0.0054\)</span>, and <span class="math inline">\(\sigma^2 = 0.0063\)</span>, <a href="#/thm-nested-re-cov" class="quarto-xref">Theorem&nbsp;3</a> gives the variance of one measurement:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6071ed92" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(Y_{ijk}\right)\mathclose{}}
 &amp;= 0.0602 + 0.0054 + 0.0063
@@ -866,7 +866,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
 &amp;= 0.0719
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Dividing each covariance by this variance gives the correlations:</p>
 <ul>
 <li>two replicates of the same batch: <span class="math inline">\((0.0602 + 0.0054) / 0.0719 = 0.0656 / 0.0719 \approx 0.912\)</span>;</li>
@@ -1031,9 +1031,9 @@ Figure&nbsp;1: No-pooling and partial-pooling estimates of the county geometric-
 <p>The weight <span class="math inline">\(w_j\)</span> is not arbitrary: even without the normality assumptions, it is the best choice among predictors that move <span class="math inline">\(\bar{y}_j\)</span> toward <span class="math inline">\(\mu\)</span> by a fixed fraction.</p>
 </section><section class="slide level2"><div id="lem-partial-pooling-blp" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (The partial-pooling weight minimizes mean squared error)</strong></span> In the random-intercept model with known <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma_\alpha^2\)</span>, and <span class="math inline">\(\sigma^2\)</span>, consider predictors of the group mean <span class="math inline">\(\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j\)</span> of the form</p>
-<p><span class="math display">\[
+<p><span id="eqn-e650eea5" class="equation-anchor-auto"><span class="math display">\[
 \tilde\mu_j(c) \stackrel{\text{def}}{=}\mu + c\,(\bar{y}_j - \mu)
-\]</span></p>
+\]</span></span></p>
 <p>for a constant <span class="math inline">\(c\)</span>. The mean squared error <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left(\tilde\mu_j(c) - \mu_j\right)\mathclose{}^2\right]\mathclose{}}\)</span> is minimized at <span class="math inline">\(c = w_j\)</span>, the weight in <a href="#/eq-partial-pooling" class="quarto-xref">Equation&nbsp;19</a>, which can also be written as</p>
 <p><span id="eq-partial-pooling-weight"><span class="math display">\[
 w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
@@ -1053,7 +1053,7 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The sample mean of group <span class="math inline">\(j\)</span> is <span class="math inline">\(\bar{y}_j = \mu + \alpha_j + \bar\epsilon_j\)</span>, where <span class="math inline">\(\bar\epsilon_j \stackrel{\text{def}}{=}\frac{1}{n_j}\sum_{i=1}^{n_j}\epsilon_{ij}\)</span> has mean 0 and variance <span class="math inline">\(\sigma^2 / n_j\)</span> and is independent of <span class="math inline">\(\alpha_j\)</span>. The prediction error is</p>
-<p><span class="math display">\[
+<p><span id="eqn-cb47deb1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \tilde\mu_j(c) - \mu_j
 &amp;= \mu + c\,(\alpha_j + \bar\epsilon_j) - (\mu + \alpha_j)
@@ -1068,9 +1068,9 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
 &amp;= (c - 1)\,\alpha_j + c\,\bar\epsilon_j
 &amp;&amp; \text{(collect the } \alpha_j \text{ terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Both terms have mean 0 and are independent, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-c412d144" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
 &amp;= {\operatorname{Var}\mathopen{}\left((c - 1)\,\alpha_j + c\,\bar\epsilon_j\right)\mathclose{}}
@@ -1079,10 +1079,10 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
 &amp;= (c - 1)^2 \sigma_\alpha^2 + c^2 \sigma^2 / n_j
 &amp;&amp; \text{(variance of a sum of independent terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <hr>
 <p>Setting the derivative with respect to <span class="math inline">\(c\)</span> to zero:</p>
-<p><span class="math display">\[
+<p><span id="eqn-bec1cce0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 &amp;= 2 (c - 1) \sigma_\alpha^2 + 2 c\, \sigma^2 / n_j
 &amp;&amp; \text{(differentiate)}
@@ -1102,9 +1102,9 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
 c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The second derivative, <span class="math inline">\(2\sigma_\alpha^2 + 2\sigma^2 / n_j\)</span>, is positive, so this value of <span class="math inline">\(c\)</span> is the minimizer. Dividing its numerator and denominator by <span class="math inline">\(\sigma_\alpha^2 \sigma^2 / n_j\)</span> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-11418e1d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 &amp;= \frac{\sigma_\alpha^2 / (\sigma_\alpha^2 \sigma^2 / n_j)}
@@ -1117,7 +1117,7 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 &amp;= w_j
 &amp;&amp; \text{(definition of } w_j \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-partial-pooling-blp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Mean squared errors for Aitkin County)</strong></span> Use the estimates from <a href="#/exm-radon-shrinkage" class="quarto-xref">Example&nbsp;15</a> as if they were the true values: <span class="math inline">\(\sigma_\alpha^2 = 0.0886\)</span>, <span class="math inline">\(\sigma^2 = 0.587\)</span>, and <span class="math inline">\(n_j = 4\)</span>, so <span class="math inline">\(\sigma^2 / n_j = 0.14675\)</span>. By <a href="#/lem-partial-pooling-blp" class="quarto-xref">Lemma&nbsp;1</a>, <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}} = (c - 1)^2 \cdot 0.0886 + c^2 \cdot 0.14675\)</span>:</p>
@@ -1624,17 +1624,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -1687,8 +1706,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {

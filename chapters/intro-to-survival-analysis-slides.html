@@ -486,7 +486,7 @@ text-align: center;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-exp-pdf" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (exponential distribution)</strong></span> Recall from Epi 202: the pdf of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> family of models is:</p>
-<p><span class="math display">\[p(T=t) = \text{1}_{t \ge 0} \cdot {\lambda}\text{e}^{-{\lambda}t}\]</span></p>
+<p><span id="eqn-7fd2525e" class="equation-anchor-auto"><span class="math display">\[p(T=t) = \text{1}_{t \ge 0} \cdot {\lambda}\text{e}^{-{\lambda}t}\]</span></span></p>
 <p>where <span class="math inline">\({\lambda}&gt; 0\)</span>.</p>
 <hr>
 <p>Here are some examples of exponential pdfs:</p>
@@ -502,17 +502,17 @@ text-align: center;
 </section><section id="the-cumulative-distribution-function-cdf" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> The Cumulative Distribution Function (CDF)</h2>
 <p>The <strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">cumulative distribution function</a></strong> is defined as:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f36d1690" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 F(t) &amp;\stackrel{\text{def}}{=}\Pr(T \le t)\\
 &amp;=\int_{u=-\infty}^t f(u) du
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div id="exm-exp-cdf" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (exponential distribution)</strong></span> Recall from Epi 202: the cdf of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> family of models is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e2a21466" class="equation-anchor-auto"><span class="math display">\[
 P(T\le t) = \text{1}_{t \ge 0} \cdot (1- \text{e}^{-{\lambda}t})
-\]</span> where <span class="math inline">\({\lambda}&gt; 0\)</span>.</p>
+\]</span></span> where <span class="math inline">\({\lambda}&gt; 0\)</span>.</p>
 </div>
 <p>Here are some examples of exponential cdfs:</p>
 <div class="cell">
@@ -549,26 +549,26 @@ P(T\le t) = \text{1}_{t \ge 0} \cdot (1- \text{e}^{-{\lambda}t})
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T &gt; t)\]</span></p>
+      }</style></aside><p><span id="eqn-a8c5d823" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T &gt; t)\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-survival-expressions-1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Equivalent expressions for the survival function)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 1 (Equivalent expressions for the survival function)</strong></span> <span id="eqn-2f5b4faa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t) &amp;\stackrel{\text{def}}{=}\Pr(T &gt; t)\\
 &amp;=\int_{u=t}^\infty p(u) du\\
 &amp;=1-F(t)\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-survfn" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (exponential distribution)</strong></span> Since <span class="math inline">\(\mathbb{S}(t) = 1 - F(t)\)</span>, the survival function of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a> distribution family of models is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4192fab1" class="equation-anchor-auto"><span class="math display">\[
 P(T&gt; t) =
 \begin{cases}
 \text{e}^{-{\lambda}t}, &amp; t \ge 0 \\
 1, &amp; t \le 0
 \end{cases}
-\]</span> where <span class="math inline">\({\lambda}&gt; 0\)</span>.</p>
+\]</span></span> where <span class="math inline">\({\lambda}&gt; 0\)</span>.</p>
 <p><a href="#/fig-exp-survfuns" class="quarto-xref">Figure&nbsp;1</a> shows some examples of exponential survival functions.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
@@ -627,11 +627,11 @@ Figure&nbsp;1: Exponential Survival Functions
 </div>
 </section><section class="slide level2"><div id="thm-surv-fn-as-mean-status" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Survival function as expected survival status)</strong></span> If <span class="math inline">\(A_t\)</span> represents survival status at time <span class="math inline">\(t\)</span>, with <span class="math inline">\(A_t = 1\)</span> denoting alive at time <span class="math inline">\(t\)</span> and <span class="math inline">\(A_t = 0\)</span> denoting deceased at time <span class="math inline">\(t\)</span>, then:</p>
-<p><span class="math display">\[\mathbb{S}(t) = \mathbb{P}(A_t=1) = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-e94416c5" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = \mathbb{P}(A_t=1) = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-surv-and-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Mean as the integral of the survival function)</strong></span> If <span class="math inline">\(T\)</span> is a nonnegative <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, then:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt\]</span></p>
+<p><span id="eqn-935eaa6a" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Adapted from the StatProofBook proof “Mean of non-negative random variable” <span class="citation" data-cites="statproofbook"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> at <a href="https://statproofbook.github.io/P/mean-nnrvar.html" class="uri">https://statproofbook.github.io/P/mean-nnrvar.html</a>.</p>
@@ -711,7 +711,7 @@ Figure&nbsp;2: The same triangular region in the <span class="math inline">\((t,
 </figure>
 </div>
 <p><a href="#/fig-surv-and-mean-integration-bounds" class="quarto-xref">Figure&nbsp;2</a> shows the same integration region under the two equivalent orderings. Since <span class="math inline">\(\mathbb{f}(u) \ge 0\)</span>, the third equality step swaps the order of integration by <a href="https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli">Tonelli’s theorem</a> (see the Fubini–Tonelli proof of the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-surv-mean">survival-function mean theorem</a> in the probability chapter for the formal argument):</p>
-<p><span class="math display">\[
+<p><span id="eqn-7a6ba6a2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
 &amp;= \int_{u=0}^{\infty} u\mathbb{f}(u)\,du\\
@@ -721,26 +721,26 @@ Figure&nbsp;2: The same triangular region in the <span class="math inline">\((t,
 &amp;= \int_{t=0}^{\infty}\mathbb{P}(T&gt;t)\,dt\\
 &amp;= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section id="the-inverse-survival-function" class="slide level2" data-number="4.4"><h2>
 <span class="header-section-number">4.4</span> The Inverse Survival Function</h2>
 <div id="def-inv-surv-fn" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Inverse survival function (survival quantile function))</strong></span> Given a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random time-to-event variable</a> <span class="math inline">\(T\)</span> with survival function <span class="math inline">\(\mathbb{S}(t)\)</span> (<a href="#/def-surv-fn" class="quarto-xref">Definition&nbsp;4</a>), the <strong>inverse survival function</strong> (ISF), also called the <strong>survival quantile function</strong> (SQF), <span class="math inline">\(\mathbb{S}^{-1}(p)\)</span> is the earliest time <span class="math inline">\(t\)</span> at which the survival probability has fallen to or below <span class="math inline">\(p\)</span>:</p>
-<p><span class="math display">\[\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}, \quad 0 &lt; p &lt; 1.\]</span></p>
+<p><span id="eqn-8330f218" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}, \quad 0 &lt; p &lt; 1.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-inv-surv-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Exponential distribution)</strong></span> For an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\({\lambda}&gt; 0\)</span>, the survival function is <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-{\lambda}t}\)</span>.</p>
 <p>Setting <span class="math inline">\(\mathbb{S}(t) = p\)</span> and solving for <span class="math inline">\(t\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f3c9fc3a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{e}^{-{\lambda}t} &amp;= p\\
 -{\lambda}t &amp;= {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\\
 t &amp;= \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so the inverse survival function of the exponential distribution is:</p>
-<p><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}.\]</span></p>
+<p><span id="eqn-1cdc3cab" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}.\]</span></span></p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb5-2"><a aria-label="2"></a></span>
 <span id="cb5-3"><a aria-label="3"></a>p_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
@@ -783,7 +783,7 @@ Figure&nbsp;3: Exponential inverse survival function <span class="math inline">\
 </div>
 </section><section class="slide level2"><div id="def-median-survival" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Median survival time)</strong></span> Given a random time-to-event variable <span class="math inline">\(T\)</span> with survival function <span class="math inline">\(\mathbb{S}(t)\)</span> (<a href="#/def-surv-fn" class="quarto-xref">Definition&nbsp;4</a>) and inverse survival function <span class="math inline">\(\mathbb{S}^{-1}(p)\)</span> (<a href="#/def-inv-surv-fn" class="quarto-xref">Definition&nbsp;5</a>), the <strong>median survival time</strong> <span class="math inline">\(t_{\text{med}}\)</span> is the earliest time by which the survival probability has fallen to or below one half:</p>
-<p><span class="math display">\[t_{\text{med}} \stackrel{\text{def}}{=}\mathbb{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}.\]</span></p>
+<p><span id="eqn-f77f1160" class="equation-anchor-auto"><span class="math display">\[t_{\text{med}} \stackrel{\text{def}}{=}\mathbb{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}.\]</span></span></p>
 <p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 2]</a></span></p>
 </div>
 <aside class="notes"><p>When <span class="math inline">\(\mathbb{S}(t)\)</span> is continuous and strictly decreasing, <span class="math inline">\(t_{\text{med}}\)</span> is the unique time at which <span class="math inline">\(\mathbb{S}(t_{\text{med}}) = 0.5\)</span>: half of the population has experienced the event by <span class="math inline">\(t_{\text{med}}\)</span>, and half has not.</p>
@@ -800,7 +800,7 @@ Figure&nbsp;3: Exponential inverse survival function <span class="math inline">\
       }</style></aside></section><section class="slide level2"><div id="exm-median-survival-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Median survival time of an exponential distribution)</strong></span> Suppose patients in a clinical trial have exponentially distributed survival times with rate <span class="math inline">\({\lambda}= 2\)</span> events per year. What is the median survival time (<a href="#/def-median-survival" class="quarto-xref">Definition&nbsp;6</a>)?</p>
 <p>Using the exponential inverse survival function from <a href="#/exm-inv-surv-exp" class="quarto-xref">Example&nbsp;7</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8f13920c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 t_{\text{med}}
 &amp;= \mathbb{S}^{-1}(0.5)
@@ -818,7 +818,7 @@ t_{\text{med}}
 &amp;\approx 0.347 \text{ years.}
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><a href="#/fig-isf-surv-exp-median" class="quarto-xref">Figure&nbsp;4 (a)</a> and <a href="#/fig-isf-isf-exp-median" class="quarto-xref">Figure&nbsp;4 (b)</a> show the survival function <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-2t}\)</span> and the inverse survival function <span class="math inline">\(\mathbb{S}^{-1}(p) = -\log(p)/2\)</span>, each with the median survival point highlighted.</p>
 <div id="fig-isf-exp-median" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-isf-exp-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -917,7 +917,7 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
 </div>
 </section><section class="slide level2"><div id="exm-median-survival-cure" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (A survival function with no finite median (counterexample))</strong></span> Suppose 60% of patients are cured and never experience the event, while the other 40% have exponentially distributed event times with rate <span class="math inline">\({\lambda}= 1\)</span> per year, so that <span class="math inline">\(\mathbb{S}(t) = 0.6 + 0.4\,\text{e}^{-t}\)</span>. To find <span class="math inline">\(t_{\text{med}}\)</span> (<a href="#/def-median-survival" class="quarto-xref">Definition&nbsp;6</a>), we look for times <span class="math inline">\(t\)</span> with <span class="math inline">\(\mathbb{S}(t) \le 0.5\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b47d010d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t) \le 0.5
 &amp;\iff 0.6 + 0.4\,\text{e}^{-t} \le 0.5
@@ -929,35 +929,35 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
 &amp;\iff \text{e}^{-t} \le -0.25
 &amp;&amp; \text{(divide both sides by $0.4 &gt; 0$)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>No <span class="math inline">\(t\)</span> satisfies <span class="math inline">\(\text{e}^{-t} \le -0.25\)</span>, because <span class="math inline">\(\text{e}^{-t} &gt; 0\)</span> for every <span class="math inline">\(t\)</span>. The set <span class="math inline">\(\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}\)</span> is empty, so this population has no finite <a href="#/def-median-survival">median survival time</a> (by the convention <span class="math inline">\(\inf \emptyset = \infty\)</span>, <span class="math inline">\(t_{\text{med}} = \infty\)</span>).</p>
 </div>
 </section><section class="slide level2"><div id="thm-inv-surv-is-quantile" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Inverse survival function is the quantile function)</strong></span> The inverse survival function equals the <span class="math inline">\((1-p)\)</span>th <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">population quantile</a> of <span class="math inline">\(T\)</span>:</p>
-<p><span class="math display">\[\mathbb{S}^{-1}(p) = Q(1 - p),\]</span></p>
+<p><span id="eqn-9da8108e" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}^{-1}(p) = Q(1 - p),\]</span></span></p>
 <p>where <span class="math inline">\(Q(u) = \inf\mathopen{}\left\{t : \mathbb{F}(t) \ge u\right\}\mathclose{}\)</span> is the quantile function of <span class="math inline">\(T\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(\mathbb{S}(t) = 1 - \mathbb{F}(t)\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-aa9e29d1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t) \le p
 &amp;\iff 1 - \mathbb{F}(t) \le p\\
 &amp;\iff \mathbb{F}(t) \ge 1 - p.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Therefore,</p>
-<p><span class="math display">\[
+<p><span id="eqn-f9384cc8" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{S}^{-1}(p)
 = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}
 = \inf\mathopen{}\left\{t \ge 0 : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 <p>Since <span class="math inline">\(T \ge 0\)</span> almost surely, <span class="math inline">\(\mathbb{F}(t) = 0 &lt; 1-p\)</span> for all <span class="math inline">\(t &lt; 0\)</span> (using <span class="math inline">\(p &lt; 1\)</span>), so no <span class="math inline">\(t &lt; 0\)</span> satisfies <span class="math inline">\(\mathbb{F}(t) \ge 1-p\)</span>; hence the constraint <span class="math inline">\(t \ge 0\)</span> is redundant and can be dropped:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fb785c39" class="equation-anchor-auto"><span class="math display">\[
 \inf\mathopen{}\left\{t \ge 0 : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}
 = \inf\mathopen{}\left\{t : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}
 = Q(1-p).
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"></section><section id="the-hazard-function" class="slide level2 scrollable" data-number="4.5"><h2>
 <span class="header-section-number">4.5</span> The Hazard Function</h2>
@@ -975,7 +975,7 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[{\lambda}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)\]</span></p>
+      }</style></aside><p><span id="eqn-de2f2501" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)\]</span></span></p>
 </div>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>for example in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, and <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span></p></li><li id="fn2"><p>for example, in <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> and <span class="citation" data-cites="kalbfleisch2011statistical">Kalbfleisch and Prentice <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span></p></li></ol></aside></section><section class="slide level2"><div id="rem-hazard-interpretation" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Interpretation of the hazard function). </span>If <span class="math inline">\(T\)</span> represents the time at which an event occurs, then <span class="math inline">\({\lambda}(t)\)</span> is the probability that the event occurs at time <span class="math inline">\(t\)</span>, given that it has not occurred prior to time <span class="math inline">\(t\)</span>.</p>
@@ -985,11 +985,11 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
 </div>
 </section><section class="slide level2"><div id="def-incidence-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Incidence rate)</strong></span> Given a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a> of <span class="math inline">\(N\)</span> individuals indexed by <span class="math inline">\(i\)</span>, each with their own <a href="#/def-hazard">hazard rate</a> <span class="math inline">\({\lambda}_i(t)\)</span>, the <strong>incidence rate</strong> for that population is the mean hazard rate:</p>
-<p><span class="math display">\[\bar{{\lambda}}(t) \stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\lambda}_i(t)\]</span></p>
+<p><span id="eqn-14d946a4" class="equation-anchor-auto"><span class="math display">\[\bar{{\lambda}}(t) \stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\lambda}_i(t)\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-homogenous-incidence" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Incidence rate in a homogenous population)</strong></span> If a population of individuals indexed by <span class="math inline">\(i\)</span> all have identical hazard rates <span class="math inline">\({\lambda}_i(t) = {\lambda}(t)\)</span>, then the <strong>incidence rate</strong> for that population is equal to the hazard rate:</p>
-<p><span class="math display">\[\bar{{\lambda}}(t) = {\lambda}(t)\]</span></p>
+<p><span id="eqn-2fdd81cc" class="equation-anchor-auto"><span class="math display">\[\bar{{\lambda}}(t) = {\lambda}(t)\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-incidence-rate" class="quarto-xref">Definition&nbsp;8</a>, the incidence rate is:</p>
@@ -1039,10 +1039,10 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="lem-joint-prob-same-var" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (Joint probability of a variable with itself)</strong></span> <span class="math display">\[\mathbb{p}(T=t, T\ge t) = \mathbb{p}(T=t)\]</span></p>
+<p><span class="theorem-title"><strong>Lemma 1 (Joint probability of a variable with itself)</strong></span> <span id="eqn-5f245110" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(T=t, T\ge t) = \mathbb{p}(T=t)\]</span></span></p>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset">subset property</a>, if <span class="math inline">\(A\subseteq B\)</span> then <span class="math inline">\({\Pr\mathopen{}\left(A \cap B\right)\mathclose{}} = {\Pr\mathopen{}\left(A\right)\mathclose{}}\)</span>. In this chapter, the comma notation <span class="math inline">\(\mathbb{p}(A, B)\)</span> means the joint probability <span class="math inline">\({\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}\)</span>, and <span class="math inline">\(\mathbb{p}(A)\)</span> means <span class="math inline">\({\Pr\mathopen{}\left(A\right)\mathclose{}}\)</span>. Since <span class="math inline">\(\{T=t\} \subseteq \{T\geq t\}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cdef5274" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{p}(T=t, T\ge t)
 &amp;\stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\{T=t\} \cap \{T\ge t\}\right)\mathclose{}}
@@ -1052,32 +1052,32 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
 \\ &amp;\stackrel{\text{def}}{=}\mathbb{p}(T=t)
 &amp;&amp; \text{(notation for } \Pr \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </section><section class="slide level2"><div id="thm-hazard-dens-surv" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Hazard equals density over survival)</strong></span> <span class="math display">\[{\lambda}(t)=\frac{f(t)}{\mathbb{S}(t)}\]</span></p>
+<p><span class="theorem-title"><strong>Theorem 6 (Hazard equals density over survival)</strong></span> <span id="eqn-fa03eee8" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t)=\frac{f(t)}{\mathbb{S}(t)}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-2456f2bb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\lambda}(t) &amp;=p(T=t|T\ge t)\\
 &amp;=\frac{p(T=t, T\ge t)}{p(T \ge t)}\\
 &amp;=\frac{p(T=t)}{p(T \ge t)}\\
 &amp;=\frac{f(t)}{\mathbb{S}(t)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-haz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (exponential distribution)</strong></span> The hazard function of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> family of models is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-43bb7035" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 P(T=t|T \ge t)
 &amp;= \frac{f(t)}{\mathbb{S}(t)}\\
 &amp;= \frac{\text{1}_{t \ge 0}\cdot {\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}\\
 &amp;=\text{1}_{t \ge 0}\cdot {\lambda}
 \end{aligned}
-\]</span> <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;5</a> shows some examples of exponential hazard functions.</p>
+\]</span></span> <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;5</a> shows some examples of exponential hazard functions.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
 <div class="cell-output-display">
@@ -1093,10 +1093,10 @@ Figure&nbsp;5: Examples of hazard functions for exponential distributions
 </div>
 </section><section class="slide level2"><p>We can also view the hazard function as the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the negative of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">logarithm</a> of the survival function:</p>
 <div id="thm-h-logS" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (transform survival to hazard)</strong></span> <span class="math display">\[{\lambda}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}\]</span></p>
+<p><span class="theorem-title"><strong>Theorem 7 (transform survival to hazard)</strong></span> <span id="eqn-381dd6a4" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-0985a614" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\lambda}(t)
 &amp;= \frac{f(t)}{\mathbb{S}(t)}\\
@@ -1105,20 +1105,20 @@ Figure&nbsp;5: Examples of hazard functions for exponential distributions
 &amp;=-\frac{\partial}{\partial t}\log{\mathbb{S}(t)}\\
 &amp;=\frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-hazard-ratio" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (hazard ratio)</strong></span> <span class="math display">\[\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\]</span></p>
+<p><span class="theorem-title"><strong>Definition 9 (hazard ratio)</strong></span> <span id="eqn-8eb7de2a" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\lambda}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\lambda}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-kappa" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Conditional survival probability at an event time)</strong></span> At event time <span class="math inline">\(t_i\)</span>, the <strong>conditional survival probability</strong> is</p>
-<p><span class="math display">\[\kappa_i \stackrel{\text{def}}{=}\mathbb{p}(T &gt; t_i \mid T \ge t_i).\]</span></p>
+<p><span id="eqn-ce5bdc5f" class="equation-anchor-auto"><span class="math display">\[\kappa_i \stackrel{\text{def}}{=}\mathbb{p}(T &gt; t_i \mid T \ge t_i).\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-kappa-complement" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Conditional survival is the complement of the discrete hazard increment)</strong></span> Let <span class="math inline">\({\lambda}_i \stackrel{\text{def}}{=}\mathbb{p}(T=t_i \mid T \ge t_i)\)</span> be the <a href="#/def-discrete-haz-risk">discrete hazard increment</a> at event time <span class="math inline">\(t_i\)</span>. Then <span class="math inline">\(\kappa_i = 1 - {\lambda}_i\)</span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-9cd92f05" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \kappa_i
 &amp;= \mathbb{p}(T &gt; t_i \mid T \ge t_i) \\
@@ -1126,7 +1126,7 @@ Figure&nbsp;5: Examples of hazard functions for exponential distributions
 &amp;= 1 - \mathbb{p}(T = t_i \mid T \ge t_i) \\
 &amp;= 1 - {\lambda}_i.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-us-time-to-death-2004" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Time to death in the US in 2004)</strong></span> The first day is the most dangerous:</p>
@@ -1256,14 +1256,14 @@ Figure&nbsp;8: Survival Curve in 2004 for US Females
           display:block!important;
       }</style></aside><div id="def-cuhaz" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (cumulative hazard)</strong></span> The <strong>cumulative hazard function</strong>, often denoted <span class="math inline">\(\Lambda(t)\)</span> or <span class="math inline">\(\text{H}(t)\)</span>, is defined as:</p>
-<p><span class="math display">\[{\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du\]</span></p>
+<p><span id="eqn-1028ddc9" class="equation-anchor-auto"><span class="math display">\[{\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du\]</span></span></p>
 </div>
 <p>As shown in <a href="#/sec-nelson-aalen" class="quarto-xref">Section&nbsp;10</a>, <span class="math inline">\({\Lambda}(t)\)</span> is tractable to estimate, and we can then derive an estimate of the <a href="#/def-hazard">hazard function</a> using an approximate <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the estimated cumulative hazard.</p>
 </section><section class="slide level2"><div id="exm-exp-cumhaz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14</strong></span> The cumulative hazard function for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate parameter <span class="math inline">\({\lambda}\)</span> is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6aa027c7" class="equation-anchor-auto"><span class="math display">\[
 {\Lambda}(t) = \mathbb{1}_{t \ge 0}\cdot {\lambda}t
-\]</span></p>
+\]</span></span></p>
 <p><a href="#/fig-cuhaz-exp" class="quarto-xref">Figure&nbsp;9</a> shows some examples of exponential cumulative hazard functions.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
@@ -1281,7 +1281,7 @@ Figure&nbsp;9: Examples of exponential cumulative hazard functions
 </section><section id="some-key-mathematical-relationships-among-survival-concepts" class="slide level2" data-number="4.7"><h2>
 <span class="header-section-number">4.7</span> Some Key Mathematical Relationships among Survival Concepts</h2>
 <h4 id="diagram">Diagram:</h4>
-<p><span class="math display">\[
+<p><span id="eqn-2c951e8d" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{f}(t)
 \xleftarrow[\mathbb{S}(t){\lambda}(t)]{-S'(t)}
 \mathbb{S}(t)
@@ -1291,8 +1291,8 @@ Figure&nbsp;9: Examples of exponential cumulative hazard functions
 {\lambda}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 \eta(t)
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-2d040ffd" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{f}(t)
 \xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)du]{\mathbb{f}(t)/{\lambda}(t)}
 \mathbb{S}(t)
@@ -1302,9 +1302,9 @@ Figure&nbsp;9: Examples of exponential cumulative hazard functions
 {\lambda}(t)
 \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}]{}
 \eta(t)
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><h4 id="identities">Identities:</h4>
-<p><span class="math display">\[
+<p><span id="eqn-fad80996" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t) &amp;= 1 - \mathbb{F}(t)\\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\\
@@ -1315,24 +1315,24 @@ Figure&nbsp;9: Examples of exponential cumulative hazard functions
 &amp;= -\frac{\partial}{\partial t}\log{\mathbb{S}(t)} \\
 f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><p>Some proofs (others left as exercises):</p>
-<p><span class="math display">\[
+<p><span id="eqn-5ebdda24" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}'(t) &amp;= \frac{\partial}{\partial t}(1-\mathbb{F}(t))\\
 &amp;= -\mathbb{F}'(t)\\
 &amp;= -\mathbb{f}(t)\\
 \end{aligned}
-\]</span></p>
-</section><section class="slide level2"><p><span class="math display">\[
+\]</span></span></p>
+</section><section class="slide level2"><p><span id="eqn-855c6076" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial t}{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 &amp;= \frac{\mathbb{S}'(t)}{\mathbb{S}(t)}\\
 &amp;= -\frac{\mathbb{f}(t)}{\mathbb{S}(t)}\\
 &amp;= -{\lambda}(t)\\
 \end{aligned}
-\]</span></p>
-</section><section class="slide level2"><p><span class="math display">\[
+\]</span></span></p>
+</section><section class="slide level2"><p><span id="eqn-b92e6834" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Lambda}(t)
 &amp;\stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du\\
@@ -1344,9 +1344,9 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 &amp;= 0 - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
 &amp;=-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><p>Corollary:</p>
-<p><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-95e7e30b" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\]</span></span></p>
 </section><section id="hazard-versus-risk" class="slide level2" data-number="4.8"><h2>
 <span class="header-section-number">4.8</span> Hazard versus risk</h2>
 <p>In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the <a href="#/def-discrete-haz-risk">discrete-time hazard</a> concerns a single interval (unlike the <a href="#/def-hazard">continuous-time hazard</a>, which is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a>, not a probability). They answer different questions <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 17]</a>, Section 17.2</span>:</p>
@@ -1486,7 +1486,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 </section><section id="sec-likelihood-with-censoring" class="slide level2" data-number="4.9"><h2>
 <span class="header-section-number">4.9</span> Likelihood with censoring</h2>
 <p>If an event time <span class="math inline">\(T\)</span> is observed exactly as <span class="math inline">\(T=t\)</span>, then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs">likelihood</a> of that observation is just its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">probability density function</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-17f98e4f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(t)
 &amp;= \mathbb{f}(T=t)\\
@@ -1498,9 +1498,9 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 &amp;= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}\\
 &amp;= {\operatorname{log}\mathopen{}\left\{{\lambda}_T(t)\right\}\mathclose{}} - {\Lambda}_T(t)\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><p>If instead the event time <span class="math inline">\(T\)</span> is <a href="#/def-right-censor">censored</a> and only known to be after time <span class="math inline">\(y\)</span>, then the likelihood of that censored observation is instead the <a href="#/def-surv-fn">survival function</a> evaluated at the censoring time:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c7f0ec15" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(y)
 &amp;=p_T(T&gt;y)\\
@@ -1510,7 +1510,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 &amp;={\operatorname{log}\mathopen{}\left\{\mathbb{S}(y)\right\}\mathclose{}}\\
 &amp;=-{\Lambda}(y)\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>The simplified likelihood formulation is incomplete because it omits the censoring mechanism. We also observed whether or not the observation was censored. Let <span class="math inline">\(C\)</span> denote the time when censoring would occur (if the event did not occur first); let <span class="math inline">\(f_C(y)\)</span> and <span class="math inline">\(S_C(y)\)</span> be the corresponding density and survival functions for the censoring event.</p>
 <p>Let <span class="math inline">\(Y\)</span> denote the time when observation ended (either by censoring or by the event of interest occurring), and let <span class="math inline">\(D\)</span> be an <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable">indicator</a> variable for the event occurring at <span class="math inline">\(Y\)</span> (so <span class="math inline">\(D=0\)</span> represents a censored observation and <span class="math inline">\(D=1\)</span> represents an uncensored observation). In other words, let <span class="math inline">\(Y \stackrel{\text{def}}{=}\min(T,C)\)</span> and <span class="math inline">\(D \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left\{T \le C\right\}\mathclose{}}\)</span>.</p>
 <p>Then the complete likelihood of the observed data <span class="math inline">\((Y,D)\)</span> is:</p>
@@ -1524,13 +1524,13 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-ccbade84" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(y,d)
 &amp;= \mathbb{p}(Y=y, D=d)\\
 &amp;= \mathopen{}\left[\mathbb{p}(T=y,C&gt; y)\right]\mathclose{}^d \cdot \mathopen{}\left[\mathbb{p}(T&gt;y,C=y)\right]\mathclose{}^{1-d}\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2 scrollable"><div id="def-noninformative-censoring" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Non-informative censoring)</strong></span> Let <span class="math inline">\(T\)</span> be the event time and <span class="math inline">\(C\)</span> the censoring time for a participant, let <span class="math inline">\(\theta_T\)</span> denote the parameters of the distribution of <span class="math inline">\(T\)</span>, and let <span class="math inline">\(\theta_C\)</span> denote the parameters of the distribution of <span class="math inline">\(C\)</span>. Censoring is <strong>non-informative</strong> if both of these conditions hold:</p>
 <ol type="1">
@@ -1555,7 +1555,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
       }</style></aside></section><section class="slide level2"><div id="exm-noninformative-censoring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Administrative censoring)</strong></span> A trial enrolls patients at a steady rate over two years and ends four years after the first enrollment, so each patient’s censoring time <span class="math inline">\(C\)</span> is the time from their enrollment to the end of the study, <span class="math inline">\(C \sim \text{Uniform}(2, 4)\)</span> years. Enrollment dates are set by the recruitment calendar, not by patients’ prognoses, so <span class="math inline">\(T \perp\!\!\!\perp C\)</span>; the censoring parameters <span class="math inline">\(\theta_C = (2, 4)\)</span> are unrelated to the event-time parameters, so censoring is non-informative (<a href="#/def-noninformative-censoring" class="quarto-xref">Definition&nbsp;14</a>).</p>
 <p>Suppose <span class="math inline">\(T \sim \text{Exponential}({\lambda})\)</span> with <span class="math inline">\({\lambda}= 0.2\)</span> per year, and a patient enrolled 3 years before the end of the study is still event-free at the end, so <span class="math inline">\((y, d) = (3, 0)\)</span>. The patient’s likelihood contribution is</p>
-<p><span class="math display">\[
+<p><span id="eqn-6bf9565a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(3, 0)
 &amp;= \mathopen{}\left[\mathbb{p}(T=3,C&gt; 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\mathbb{p}(T&gt;3,C=3)\right]\mathclose{}^{1}
@@ -1582,13 +1582,13 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 &amp;\approx 0.2744.
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The factor <span class="math inline">\(\mathbb{f}_C(3) = 0.5\)</span> does not involve <span class="math inline">\({\lambda}\)</span>, so it does not affect which value of <span class="math inline">\({\lambda}\)</span> maximizes the likelihood.</p>
 </div>
 </section><section class="slide level2"><div id="exm-informative-censoring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Informative censoring (counterexample))</strong></span> Suppose half of a cohort is frail, with event time <span class="math inline">\(T = 1\)</span> year, and half is robust, with <span class="math inline">\(T = 5\)</span> years. Frail patients become too sick to attend follow-up visits and drop out at <span class="math inline">\(C = 0.5\)</span> years, while robust patients stay in the study until it ends at <span class="math inline">\(C = 10\)</span> years. Then <span class="math inline">\(\mathbb{p}(C = 0.5 \mid T = 1) = 1\)</span> but <span class="math inline">\(\mathbb{p}(C = 0.5 \mid T = 5) = 0\)</span>, so <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> are dependent and censoring is informative.</p>
 <p>The true probability of surviving past 2 years is <span class="math inline">\(\mathbb{S}_T(2) = \mathbb{p}(T &gt; 2) = 0.5\)</span>. Everyone still under observation just after <span class="math inline">\(0.5\)</span> years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute</p>
-<p><span class="math display">\[
+<p><span id="eqn-8cb96f75" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{p}(T &gt; 2)
 &amp;= \mathbb{p}(T &gt; 0.5) \cdot \mathbb{p}(T &gt; 2 \mid T &gt; 0.5)
@@ -1603,7 +1603,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 &amp;= 1,
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which overstates the true value <span class="math inline">\(0.5\)</span>.</p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>Typically, survival analyses assume that censoring is non-informative (<a href="#/def-noninformative-censoring" class="quarto-xref">Definition&nbsp;14</a>); in particular, <span class="math inline">\(C\)</span> and <span class="math inline">\(T\)</span> are mutually <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
@@ -1618,7 +1618,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-c2495e6d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(y,d)
 &amp;= \mathopen{}\left[\mathbb{p}(T=y,C&gt; y)\right]\mathclose{}^d\cdot
@@ -1632,7 +1632,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 &amp;= \mathopen{}\left(\mathbb{f}_T(y)^d \cdot \mathbb{S}_T(y)^{1-d}\right)\mathclose{}\cdot
 \mathopen{}\left(\mathbb{f}_C(y)^{1-d} \cdot \mathbb{S}_C(y)^{d}\right)\mathclose{}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>The corresponding <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> is:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1644,7 +1644,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-764295a0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell(y,d)
 &amp;= {\operatorname{log}\mathopen{}\left\{\mathcal{L}(y,d)\right\}\mathclose{}}\\
@@ -1658,7 +1658,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 +
 {\operatorname{log}\mathopen{}\left\{f_C(y)^{1-d} \cdot S_C(y)^{d}\right\}\mathclose{}}
 \end{aligned}
-\]</span> Let</p>
+\]</span></span> Let</p>
 <ul>
 <li>
 <span class="math inline">\(\theta_T\)</span> represent the parameters of <span class="math inline">\(p_T(t)\)</span>,</li>
@@ -1677,7 +1677,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-6fcbf739" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell'(y,d)
 &amp;= \frac{\partial}{\partial \theta}
@@ -1702,7 +1702,7 @@ f_C(y)^{1-d} \cdot S_C(y)^{d}
 \right\}\mathclose{}}
 \right)\mathclose{}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>As long as <span class="math inline">\(\theta_C\)</span> and <span class="math inline">\(\theta_T\)</span> don’t share any parameters, then if censoring is non-informative, the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative">partial derivative</a> with respect to <span class="math inline">\(\theta_T\)</span> is:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1714,7 +1714,7 @@ f_C(y)^{1-d} \cdot S_C(y)^{d}
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-4c5bc2d4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell'_{\theta_T}(y,d)
 &amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \theta_T}\ell(y,d)\\
@@ -1745,7 +1745,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
 f_T(y)^d \cdot S_T(y)^{1-d}
 \right\}\mathclose{}}\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>Thus, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">MLE</a> for <span class="math inline">\(\theta_T\)</span> won’t depend on <span class="math inline">\(\theta_C\)</span>, and we can ignore the distribution of <span class="math inline">\(C\)</span> when estimating the parameters of <span class="math inline">\(f_T(t)=p(T=t)\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1758,7 +1758,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
           overflow: hidden!important;
           display:block!important;
       }</style></aside><p>Then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f996f5c4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(y,d)
 &amp;= f_T(y)^d \cdot S_T(y)^{1-d}\\
@@ -1767,7 +1767,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
 &amp;= h_T(y)^d \cdot S_T(y)\\
 &amp;= S_T(y) \cdot h_T(y)^d \\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>Specifically, if the event occurred at time <span class="math inline">\(y\)</span> (i.e., if <span class="math inline">\(d=1\)</span>), then the likelihood of <span class="math inline">\((Y,D) = (y,d)\)</span> is equal to the <a href="#/def-hazard">hazard function</a> at <span class="math inline">\(y\)</span> times the survival function at <span class="math inline">\(y\)</span>. Otherwise, the likelihood is equal to just the survival function at <span class="math inline">\(y\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1790,7 +1790,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-0480589c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell(y,d)
 &amp;=\text{log}{\mathopen{}\left\{\mathcal{L}(y,d)\right\}\mathclose{}}\\
@@ -1799,7 +1799,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
 &amp;= \text{log}{\mathopen{}\left\{S_T(y)\right\}\mathclose{}} + d\cdot \text{log}{\mathopen{}\left\{h_T(y)\right\}\mathclose{}}\\
 &amp;= -H_T(y) + d\cdot \text{log}{\mathopen{}\left\{h_T(y)\right\}\mathclose{}}\\
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>In other words, the log-likelihood contribution from a single observation <span class="math inline">\((Y,D) = (y,d)\)</span> is equal to the negative <a href="#/def-cuhaz">cumulative hazard</a> at <span class="math inline">\(y\)</span>, plus the log of the hazard at <span class="math inline">\(y\)</span> if the event occurred at time <span class="math inline">\(y\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1823,7 +1823,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
 <li>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">population mean</a> survival time is <span class="math inline">\({\lambda}^{-1}\)</span>
 </li>
 </ul></section><section class="slide level2"><h4 id="mathematical-details-of-exponential-distribution">Mathematical details of exponential distribution</h4>
-<p><span class="math display">\[
+<p><span id="eqn-3f0229b5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(t) &amp;= {\lambda}\text{e}^{-{\lambda}t}
 \\
@@ -1846,7 +1846,7 @@ Var(t) &amp;= {\lambda}^{-2}
 \\
 &amp;= -\varepsilon
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><h4 id="prediction-intervals-for-time-to-event-outcomes">Prediction intervals for time-to-event outcomes</h4>
 <div id="exr-compute-surv-pred" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Construct a prediction interval)</strong></span> Suppose a cancer patient is predicted to have an <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected (mean)</a> lifetime of 7 years after diagnosis, and suppose the distribution is exponential.</p>
@@ -1901,16 +1901,16 @@ Var(t) &amp;= {\lambda}^{-2}
 <li><p>A survival time of <span class="math inline">\(t_i=10\)</span> means that subject <span class="math inline">\(i\)</span> died at time 10. A right-censored time <span class="math inline">\(u_i=10\)</span> means that at time 10, subject <span class="math inline">\(i\)</span> was still alive and that we have no further follow-up.</p></li>
 <li><p>For the moment we will assume that the survival distribution is exponential and that all the subjects have the same parameter <span class="math inline">\({\lambda}\)</span>.</p></li>
 </ul>
-<p>We have <span class="math inline">\(m\)</span> exponential survival times of <span class="math inline">\(t_1, t_2,\ldots,t_m\)</span> and <span class="math inline">\(k\)</span> right-censored values at <span class="math inline">\(u_1,u_2,\ldots,u_k\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of an observed survival time <span class="math inline">\(t_i\)</span> is <span class="math display">\[
+<p>We have <span class="math inline">\(m\)</span> exponential survival times of <span class="math inline">\(t_1, t_2,\ldots,t_m\)</span> and <span class="math inline">\(k\)</span> right-censored values at <span class="math inline">\(u_1,u_2,\ldots,u_k\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of an observed survival time <span class="math inline">\(t_i\)</span> is <span id="eqn-6310c267" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{{\lambda}\text{e}^{-{\lambda}t_i}\right\}\mathclose{}} =
 {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}-{\lambda}t_i
-\]</span> and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs">likelihood</a> of a censored value is the probability of that outcome (survival greater than <span class="math inline">\(u_j\)</span>) so the log-likelihood is</p>
-<p><span class="math display">\[
+\]</span></span> and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs">likelihood</a> of a censored value is the probability of that outcome (survival greater than <span class="math inline">\(u_j\)</span>) so the log-likelihood is</p>
+<p><span id="eqn-732771e8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell_j({\lambda}) &amp;= {\operatorname{log}\mathopen{}\left\{\text{e}^{-{\lambda}u_j}\right\}\mathclose{}}
 \\ &amp;= -{\lambda}u_j
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><div id="thm-mle-exp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (MLE of the exponential rate parameter)</strong></span> Let <span class="math inline">\(T=\sum t_i\)</span> and <span class="math inline">\(U=\sum u_j\)</span>. Then:</p>
 <p><span id="eq-mle-exp"><span class="math display">\[
@@ -1918,7 +1918,7 @@ Var(t) &amp;= {\lambda}^{-2}
 \tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-363f3321" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell({\lambda}) &amp;= \sum_{i=1}^m({\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}-{\lambda}t_i) + \sum_{j=1}^k (-{\lambda}u_j)\\
 &amp;= m {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} -(T+U){\lambda}\\
@@ -1926,18 +1926,18 @@ Var(t) &amp;= {\lambda}^{-2}
 &amp;=m{\lambda}^{-1} -(T+U)\\
 \hat{{\lambda}} &amp;= \frac{m}{T+U}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
-</section><section class="slide level2"><p><span class="math display">\[
+</section><section class="slide level2"><p><span id="eqn-6103b91f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell''&amp;=-m/{\lambda}^2\\
 &amp;&lt; 0\\
 \hat E[T] &amp;= \hat{\lambda}^{-1}\\
 &amp;= \frac{T+U}{m}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><h4 id="fisher-information-and-standard-error">Fisher Information and Standard Error</h4>
-<p><span class="math display">\[
+<p><span id="eqn-30e73b51" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[-\ell''\right]\mathclose{}}
 &amp; = m/{\lambda}^2\\
@@ -1948,7 +1948,7 @@ Var(t) &amp;= {\lambda}^{-2}
 &amp;= \sqrt{{\operatorname{Var}\mathopen{}\left(\hat{\lambda}\right)\mathclose{}}}\\
 &amp;\approx {\lambda}/\sqrt{m}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p><span class="math inline">\(\hat{\lambda}\)</span> depends on the censoring times of the censored observations, but <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\hat{\lambda}\right)\mathclose{}}\)</span> only depends on the number of uncensored observations, <span class="math inline">\(m\)</span>, and not on the number of censored observations (<span class="math inline">\(k\)</span>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2076,7 +2076,7 @@ Table&nbsp;2: Summary statistics for <code>drug6mp</code> data
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\hat{\lambda}= \frac{\sum_{i=1}^nD_i}{\sum_{i=1}^nY_i}\]</span></p>
+      }</style></aside><p><span id="eqn-0d0f1ccd" class="equation-anchor-auto"><span class="math display">\[\hat{\lambda}= \frac{\sum_{i=1}^nD_i}{\sum_{i=1}^nY_i}\]</span></span></p>
 <aside class="notes"><ul>
 <li>For the placebo group, the estimated hazard is just the reciprocal of the sample mean time:</li>
 </ul><style type="text/css">
@@ -2089,7 +2089,7 @@ Table&nbsp;2: Summary statistics for <code>drug6mp</code> data
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-aec18e57" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat {\lambda}_{\text{placebo}}
 &amp;= \frac{\sum_{i=1}^nD_i}{\sum_{i=1}^nY_i}
@@ -2099,20 +2099,20 @@ Table&nbsp;2: Summary statistics for <code>drug6mp</code> data
 \\ &amp;= \frac{1}{8.666667}
 \\ &amp;= 0.115385
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <hr>
 <ul>
 <li>For the 6-MP group, <span class="math inline">\(\hat{\lambda}= 9/359 = 0.025\)</span>
 </li>
 </ul>
-<p><span class="math display">\[
+<p><span id="eqn-f4d4700f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat {\lambda}_{\text{6-MP}}
 &amp;= \frac{\sum_{i=1}^nD_i}{\sum_{i=1}^nY_i}
 \\ &amp;= \frac{9}{359}
 \\ &amp;= 0.02507
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <ul>
 <li>The estimated hazard in the placebo group is 4.6 times as large as in the 6-MP group (assuming the hazard is constant over time).</li>
 </ul>
@@ -2133,9 +2133,9 @@ Table&nbsp;2: Summary statistics for <code>drug6mp</code> data
           display:block!important;
       }</style></aside><div id="def-interval-fail-prob" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Interval failure probability)</strong></span> Choose an interval width <span class="math inline">\(\Delta t\)</span> and grid points <span class="math inline">\(\tau\)</span>. For subject <span class="math inline">\(j\)</span>, the <strong>interval failure probability</strong> at <span class="math inline">\(\tau\)</span> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">conditional probability</a> that <span class="math inline">\(j\)</span> fails during <span class="math inline">\([\tau, \tau + \Delta t)\)</span>, given that <span class="math inline">\(j\)</span> is still at risk at <span class="math inline">\(\tau\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-5c2a9ffd" class="equation-anchor-auto"><span class="math display">\[
 q_j(\tau) \stackrel{\text{def}}{=}\Pr\mathopen{}\left[j \text{ fails in } [\tau,\, \tau + \Delta t) \mid j \text{ at risk at } \tau\right]\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="lem-cond-surv-ratio" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (Conditional survival as a ratio)</strong></span> For <span class="math inline">\(\tau_1 &lt; \tau_2\)</span>, the conditional probability of surviving past <span class="math inline">\(\tau_2\)</span> given survival past <span class="math inline">\(\tau_1\)</span> is the ratio of <a href="#/def-surv-fn">survival function</a> values:</p>
@@ -2145,7 +2145,7 @@ q_j(\tau) \stackrel{\text{def}}{=}\Pr\mathopen{}\left[j \text{ fails in } [\tau,
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(\tau_2 &gt; \tau_1\)</span>, the event <span class="math inline">\(\{T &gt; \tau_2\}\)</span> is a subset of <span class="math inline">\(\{T &gt; \tau_1\}\)</span>, so their intersection is just <span class="math inline">\(\{T &gt; \tau_2\}\)</span> (<a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset">subset property</a>). By the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">definition of conditional probability</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-3b7adfc8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(T &gt; \tau_2 \mid T &gt; \tau_1)
 &amp;= \frac{\Pr(T &gt; \tau_2,\ T &gt; \tau_1)}{\Pr(T &gt; \tau_1)}
@@ -2157,11 +2157,11 @@ q_j(\tau) \stackrel{\text{def}}{=}\Pr\mathopen{}\left[j \text{ fails in } [\tau,
 &amp;= \frac{\mathbb{S}(\tau_2)}{\mathbb{S}(\tau_1)} .
 &amp;&amp; \text{(definition of the survival function)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div id="exm-cond-surv-ratio" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (Conditional survival ratio for an exponential lifetime)</strong></span> Let <span class="math inline">\(T \sim \mathrm{Exponential}(\lambda)\)</span>, so <span class="math inline">\(\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}}\)</span>. The probability of surviving past <span class="math inline">\(\tau_2\)</span> given survival past <span class="math inline">\(\tau_1 &lt; \tau_2\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-d428d50a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(T &gt; \tau_2 \mid T &gt; \tau_1)
 &amp;= \frac{\mathbb{S}(\tau_2)}{\mathbb{S}(\tau_1)}
@@ -2173,12 +2173,12 @@ q_j(\tau) \stackrel{\text{def}}{=}\Pr\mathopen{}\left[j \text{ fails in } [\tau,
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\lambda(\tau_2 - \tau_1)\right\}\mathclose{}} ,
 &amp;&amp; \text{(quotient of exponentials)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which depends only on the elapsed time <span class="math inline">\(\tau_2 - \tau_1\)</span>, not on <span class="math inline">\(\tau_1\)</span> itself — the memoryless property of the exponential distribution.</p>
 </div>
 <div id="exm-interval-fail-prob" class="theorem example">
 <p><span class="theorem-title"><strong>Example 21 (Interval failure probability: exact value)</strong></span> Suppose subject <span class="math inline">\(j\)</span> has constant <a href="#/def-hazard">hazard</a> <span class="math inline">\({\lambda}(t) = 0.1\)</span> per year, and consider the half-year interval <span class="math inline">\([4.0,\, 4.5)\)</span>, so <span class="math inline">\(\Delta t = 0.5\)</span> years. By <a href="#/lem-cond-surv-ratio" class="quarto-xref">Lemma&nbsp;2</a> and the survival/cumulative-hazard relationship (<a href="#/cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;1</a>), the exact probability that <span class="math inline">\(j\)</span> fails in this interval, given survival to year <span class="math inline">\(4\)</span>, is</p>
-<p><span class="math display">\[
+<p><span id="eqn-9dc1e67c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 q_j(4.0)
 &amp;= \Pr\mathopen{}\left[j \text{ fails in } [4.0,\, 4.5) \mid j \text{ at risk at } 4.0\right]\mathclose{}
@@ -2209,7 +2209,7 @@ q_j(4.0)
 &amp;\approx 0.0488 .
 &amp;&amp; \text{(evaluate } e^{-0.05} \approx 0.9512\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section id="estimating-survival-in-datasets-without-censoring" class="slide level2" data-number="7.1"><h2>
 <span class="header-section-number">7.1</span> Estimating survival in datasets without censoring</h2>
@@ -2237,14 +2237,14 @@ q_j(4.0)
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\mathop{\hat{\mathbb{S}}}\nolimits(t) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i &gt; t\right)\mathclose{}}\]</span></p>
+      }</style></aside><p><span id="eqn-b9be5c61" class="equation-anchor-auto"><span class="math display">\[\mathop{\hat{\mathbb{S}}}\nolimits(t) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i &gt; t\right)\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-emp-surv-cdf" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (Empirical survival function and empirical CDF)</strong></span> Without censoring, the empirical survival function equals one minus the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf">empirical CDF</a> <span class="math inline">\(\mathop{\hat{\mathbb{F}}}\nolimits(t)\)</span> of the event times:</p>
 <p><span id="eq-emp-surv-no-cens"><span class="math display">\[\mathop{\hat{\mathbb{S}}}\nolimits(t) = 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t) \tag{11}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-a7b21426" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathop{\hat{\mathbb{S}}}\nolimits(t)
 &amp;\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i &gt; t\right)\mathclose{}}
@@ -2253,7 +2253,7 @@ q_j(4.0)
 \\ &amp;= 1 - \frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}
 \\ &amp;= 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes"><p><span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> is a right-continuous step function that starts at <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1\)</span> and drops by <span class="math inline">\(d_j/n\)</span> at each distinct event time <span class="math inline">\(t_j\)</span>, where <span class="math inline">\(d_j\)</span> is the number of events at <span class="math inline">\(t_j\)</span>. Without censoring, <a href="#/eq-emp-surv-no-cens" class="quarto-xref">Equation&nbsp;11</a> matches the <a href="#/def-KM-estimator">Kaplan-Meier estimator</a>, as we prove later in <a href="#/thm-KM-est-no-cens" class="quarto-xref">Theorem&nbsp;13</a>.</p>
 <style type="text/css">
@@ -2348,7 +2348,7 @@ Figure&nbsp;10: Empirical survival curve <span class="math inline">\(\mathop{\ha
 <li><p>The procedure we usually use is the <a href="#/def-KM-estimator">Kaplan-Meier product-limit</a> estimator of the <a href="#/def-surv-fn">survival function</a>.</p></li>
 <li><p>The Kaplan-Meier estimator is a step function (like the empirical cdf), which changes value only at the event times, not at the censoring times.</p></li>
 <li><p>At each event time <span class="math inline">\(t_i\)</span>, we compute the <a href="#/def-risk-set">at-risk set</a>, which includes all observations whose event time or censoring time is at least <span class="math inline">\(t_i\)</span>. Its size is <span class="math inline">\(r_i\)</span>.</p></li>
-<li><p>If <span class="math inline">\(d_i\)</span> of the observations have an event time (not a censoring time) of <span class="math inline">\(t_i\)</span>, then the group of survivors immediately following time <span class="math inline">\(t_i\)</span> is reduced by the fraction <span class="math display">\[\frac{r_i-d_i}{r_i}=1-\frac{d_i}{r_i}\]</span></p></li>
+<li><p>If <span class="math inline">\(d_i\)</span> of the observations have an event time (not a censoring time) of <span class="math inline">\(t_i\)</span>, then the group of survivors immediately following time <span class="math inline">\(t_i\)</span> is reduced by the fraction <span id="eqn-acda2e99" class="equation-anchor-auto"><span class="math display">\[\frac{r_i-d_i}{r_i}=1-\frac{d_i}{r_i}\]</span></span></p></li>
 </ul>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>risk_cartoon <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
 <span id="cb17-2"><a aria-label="2"></a>  <span class="at">person =</span> <span class="fu">paste</span>(<span class="st">"Person"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>),</span>
@@ -2448,7 +2448,7 @@ Figure&nbsp;11: Cartoon risk-set view showing individual follow-up lines. Filled
 </div>
 </section><section class="slide level2"><div id="def-risk-set" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Risk Set)</strong></span> For a survival study with <span class="math inline">\(n\)</span> subjects, let <span class="math inline">\(T_i\)</span> denote the true event time and <span class="math inline">\(C_i\)</span> the censoring time for subject <span class="math inline">\(i\)</span>, and let <span class="math inline">\(\tilde{T}_i \stackrel{\text{def}}{=}\min(T_i, C_i)\)</span> be the observed follow-up time. The <strong>risk set at time <span class="math inline">\(t\)</span></strong> is</p>
-<p><span class="math display">\[\mathcal{R}(t) \;\stackrel{\text{def}}{=}\; \mathopen{}\left\{i \in \{1, \ldots, n\} : \tilde{T}_i \geq t\right\}\mathclose{},\]</span></p>
+<p><span id="eqn-da9c6f60" class="equation-anchor-auto"><span class="math display">\[\mathcal{R}(t) \;\stackrel{\text{def}}{=}\; \mathopen{}\left\{i \in \{1, \ldots, n\} : \tilde{T}_i \geq t\right\}\mathclose{},\]</span></span></p>
 <p>the set of subjects still under observation (neither having experienced the event nor been censored) immediately before time <span class="math inline">\(t\)</span>.</p>
 </div>
 <div id="exm-risk-set-cartoon" class="theorem example">
@@ -2456,7 +2456,7 @@ Figure&nbsp;11: Cartoon risk-set view showing individual follow-up lines. Filled
 </div>
 </section><section class="slide level2"><div id="def-number-at-risk" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Number at Risk)</strong></span> The <strong>number at risk at time <span class="math inline">\(t\)</span></strong> is</p>
-<p><span class="math display">\[r(t) \;\stackrel{\text{def}}{=}\; \lvert \mathcal{R}(t) \rvert,\]</span></p>
+<p><span id="eqn-f9dcdd25" class="equation-anchor-auto"><span class="math display">\[r(t) \;\stackrel{\text{def}}{=}\; \lvert \mathcal{R}(t) \rvert,\]</span></span></p>
 <p>the size of the risk set <span class="math inline">\(\mathcal{R}(t)\)</span> (<a href="#/def-risk-set" class="quarto-xref">Definition&nbsp;17</a>). At each ordered event time <span class="math inline">\(t_i\)</span>, this count is written <span class="math inline">\(r_i \stackrel{\text{def}}{=}r(t_i)\)</span>.</p>
 </div>
 <div id="exm-number-at-risk-cartoon" class="theorem example">
@@ -2464,22 +2464,22 @@ Figure&nbsp;11: Cartoon risk-set view showing individual follow-up lines. Filled
 </div>
 </section><section class="slide level2"><div id="def-KM-estimator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 19 (Kaplan-Meier Product-Limit Estimator of Survival Function)</strong></span> If a time-to-event data set contains <span class="math inline">\(k\)</span> event times <span class="math inline">\(t_i\)</span>, (<span class="math inline">\(i \in {1:k}\)</span>), where <span class="math inline">\(r_i\)</span> is the <a href="#/def-number-at-risk">number of individuals at risk</a> at time <span class="math inline">\(t_i\)</span> and <span class="math inline">\(d_i\)</span> is the number of events at time <span class="math inline">\(t_i\)</span>, then the <strong>Kaplan-Meier Product-Limit Estimator</strong> of the <a href="#/def-surv-fn">survival function</a> is:</p>
-<p><span class="math display">\[\hat{{\lambda}}_i = \frac{d_i}{r_i}\]</span></p>
-<p><span class="math display">\[\hat{\kappa}_i = 1 - \hat{{\lambda}}_i = \frac{r_i - d_i}{r_i}\]</span></p>
-<p><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></p>
+<p><span id="eqn-5d1a79eb" class="equation-anchor-auto"><span class="math display">\[\hat{{\lambda}}_i = \frac{d_i}{r_i}\]</span></span></p>
+<p><span id="eqn-49f56233" class="equation-anchor-auto"><span class="math display">\[\hat{\kappa}_i = 1 - \hat{{\lambda}}_i = \frac{r_i - d_i}{r_i}\]</span></span></p>
+<p><span id="eqn-aa706302" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>To see why multiplying the conditional survival factors estimates marginal survival, write the ordered distinct exit times as <span class="math inline">\(y_1 &lt; y_2 &lt; \cdots &lt; y_m\)</span>. Here <span class="math inline">\(Y\)</span> denotes exit time (either event time or censoring time), while <span class="math inline">\(T\)</span> denotes the underlying event time, which is not always observed.</p>
 <p>Because <span class="math inline">\(y_{j-1}\)</span> and <span class="math inline">\(y_j\)</span> are consecutive distinct exit times, there are no exits between them. Therefore the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">conditional probability</a> of surviving between these two times is 1:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c4cc65e1" class="equation-anchor-auto"><span class="math display">\[
 \Pr(Y \geq y_j \mid Y &gt; y_{j-1}) = 1.
-\]</span></p>
+\]</span></span></p>
 <p>Then the event <span class="math inline">\(\{Y \geq y_j\}\)</span> is contained in the event <span class="math inline">\(\{Y &gt; y_{j-1}\}\)</span>, because <span class="math inline">\(y_j &gt; y_{j-1}\)</span>. Therefore intersecting <span class="math inline">\(\{Y \geq y_j\}\)</span> with <span class="math inline">\(\{Y &gt; y_{j-1}\}\)</span> does not change the event:</p>
 <div id="thm-km-gaps" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (Consecutive Exit-Time Identity)</strong></span> If <span class="math inline">\(\Pr(Y \geq y_j \mid Y &gt; y_{j-1}) = 1\)</span>, then:</p>
-<p><span class="math display">\[\Pr(Y \geq y_j) = \Pr(Y &gt; y_{j-1})\]</span></p>
+<p><span id="eqn-23e9a697" class="equation-anchor-auto"><span class="math display">\[\Pr(Y \geq y_j) = \Pr(Y &gt; y_{j-1})\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-d08b487f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(Y \geq y_j)
 \\
@@ -2491,11 +2491,11 @@ Figure&nbsp;11: Cartoon risk-set view showing individual follow-up lines. Filled
 \\
 &amp;= \Pr(Y &gt; y_{j-1})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <p>The first equality uses the containment <span class="math inline">\(\{Y \geq y_j\} \subseteq \{Y &gt; y_{j-1}\}\)</span> (<a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset">subset property</a>). The second equality uses the multiplication rule for probabilities, and the third equality uses the between-exit-time survival assumption.</p>
 <p>Let <span class="math inline">\(\kappa(y_j) = \Pr(Y &gt; y_j \mid Y \geq y_j)\)</span> denote the conditional probability of surviving past the exit time <span class="math inline">\(y_j\)</span>, given survival up to <span class="math inline">\(y_j\)</span>. By <a href="#/thm-km-gaps" class="quarto-xref">Theorem&nbsp;12</a>, the conditioning event <span class="math inline">\(\{Y \geq y_j\}\)</span> has the same probability as <span class="math inline">\(\{Y &gt; y_{j-1}\}\)</span>, so <span class="math inline">\(\kappa(y_j)\)</span> is really a conditional survival probability spanning the previous exit time to this one; applying <a href="#/lem-cond-surv-ratio" class="quarto-xref">Lemma&nbsp;2</a> to that pair of times gives:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6d2887ff" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \kappa(y_j)
 &amp;\stackrel{\text{def}}{=}\Pr(Y &gt; y_j \mid Y \geq y_j)
@@ -2519,13 +2519,13 @@ Figure&nbsp;11: Cartoon risk-set view showing individual follow-up lines. Filled
 &amp;= \frac{{\mathbb{S}\mathopen{}\left(y_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(y_{j-1}\right)\mathclose{}}} ,
 &amp;&amp; \text{(conditional survival ratio)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so, rearranging, the marginal survival through <span class="math inline">\(y_j\)</span> is written recursively:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f9d9b6bd" class="equation-anchor-auto"><span class="math display">\[
 {\mathbb{S}\mathopen{}\left(y_j\right)\mathclose{}} = \kappa(y_j)\,{\mathbb{S}\mathopen{}\left(y_{j-1}\right)\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 <p>The same recursion can be applied repeatedly. If <span class="math inline">\(S_j = \Pr(Y &gt; y_j)\)</span> and <span class="math inline">\(S_0 = 1\)</span>, then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-87d801ac" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 S_1
 &amp;= \kappa(y_1)S_0\\
@@ -2537,10 +2537,10 @@ S_3
 &amp;= \kappa(y_3)S_2\\
 &amp;= \kappa(y_3)\kappa(y_2)\kappa(y_1).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Continuing in this way gives <span class="math inline">\(S_j = \prod_{k=1}^j \kappa(y_k)\)</span>.</p>
 <p>To estimate the survival function for the underlying event time <span class="math inline">\(T\)</span>, we replace the conditional survival probabilities <span class="math inline">\(\Pr(T &gt; y_k \mid T \geq y_k)\)</span> with their empirical estimates at the observed exit times. Substituting these empirical estimates into the product representation gives the Kaplan-Meier product-limit estimator:</p>
-<p><span class="math display">\[
+<p><span id="eqn-133febb5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat{\Pr}(T &gt; t)
 &amp;= {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\\
@@ -2548,7 +2548,7 @@ S_3
 &amp;= \prod_{k:\, y_k \leq t} \hat{\kappa}_k\\
 &amp;= \prod_{k:\, y_k \leq t} \frac{r_k - d_k}{r_k}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\(r_k\)</span> is the number at risk at time <span class="math inline">\(y_k\)</span> and <span class="math inline">\(d_k\)</span> is the number of events (not total exits) at time <span class="math inline">\(y_k\)</span>. The empirical factor <span class="math inline">\((r_k - d_k)/r_k\)</span> estimates <span class="math inline">\(\Pr(T &gt; y_k \mid T \geq y_k)\)</span> by counting only events in the numerator, since censoring times do not provide information about the event time distribution.</p>
 <p>For any time <span class="math inline">\(t\)</span> between two consecutive exit times, the estimate stays constant, because the only additional conditional survival factors are 1.</p>
 </section><section class="slide level2"><div id="exr-km-curve-by-hand" class="theorem exercise">
@@ -2943,7 +2943,7 @@ Table&nbsp;5: Kaplan-Meier survival curve calculations
 </div>
 <div id="thm-KM-est-no-cens" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 13 (Kaplan-Meier Estimate with No Censored Observations)</strong></span> If there are no censored data, and there are <span class="math inline">\(n\)</span> data points, then just after (say) the third event time</p>
-<p><span class="math display">\[
+<p><span id="eqn-c87f76fd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathop{\hat{\mathbb{S}}}\nolimits(t)
 &amp;= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
@@ -2952,7 +2952,7 @@ Table&nbsp;5: Kaplan-Meier survival curve calculations
 \\ &amp;=1-\frac{d_1+d_2+d_3}{n}
 \\ &amp;=1-\mathop{\hat{\mathbb{F}}}\nolimits(t)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\(\mathop{\hat{\mathbb{F}}}\nolimits(t)\)</span> is the usual empirical CDF estimate.</p>
 </div>
 </section><section id="variance-of-the-kaplan-meier-estimator" class="slide level2" data-number="7.3"><h2>
@@ -2977,13 +2977,13 @@ Table&nbsp;5: Kaplan-Meier survival curve calculations
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[
+      }</style></aside><p><span id="eqn-a7ac5bfa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathop{\hat{\mathbb{S}}}\nolimits(t) &amp;=\prod_{t_i \le t}x_i/r_i\\
 \mathbb{S}(t)&amp;=\prod_{t_i \le t}p_i
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-4b2a7c3e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}
 &amp;= \prod_{t_i \le t} \frac{x_i}{p_i r_i}
@@ -2991,8 +2991,8 @@ Table&nbsp;5: Kaplan-Meier survival curve calculations
 \\ &amp;= \prod_{t_i \le t} \mathopen{}\left(1+\frac{\hat p_i-p_i}{p_i}\right)\mathclose{}
 \\ &amp;\approx 1+\sum_{t_i \le t} \frac{\hat p_i-p_i}{p_i}
 \end{aligned}
-\]</span></p>
-</section><section class="slide level2"><p><span class="math display">\[
+\]</span></span></p>
+</section><section class="slide level2"><p><span id="eqn-3648d0fe" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
 &amp;\approx {\operatorname{Var}\mathopen{}\left(1+\sum_{t_i \le t} \frac{\hat p_i-p_i}{p_i}\right)\mathclose{}}
@@ -3004,7 +3004,7 @@ Table&nbsp;5: Kaplan-Meier survival curve calculations
 \\ \therefore{\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}}
 &amp;\approx \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t} \frac{d_i}{r_i(r_i-d_i)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </section><section class="slide level2"><div id="exm-KM-drug6mp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 25 (Kaplan-Meier curve for <code>drug6mp</code> data)</strong></span> Here is the <a href="#/def-KM-estimator">Kaplan-Meier</a> estimated survival curve for the patients who received 6-MP in the <code>drug6mp</code> dataset (we will see code to produce figures like this one shortly):</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(KMsurv)</span>
@@ -3748,9 +3748,9 @@ Figure&nbsp;13: KM curve for 6MP patients, calculated by hand
 </section><section id="expected-counts-under-the-null" class="slide level2" data-number="9.2"><h2>
 <span class="header-section-number">9.2</span> Expected counts under the null</h2>
 <p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> is</p>
-<p><span class="math display">\[H_0:\; \text{all $G$ groups have the same survival function.}\]</span></p>
+<p><span id="eqn-ebc35ace" class="equation-anchor-auto"><span class="math display">\[H_0:\; \text{all $G$ groups have the same survival function.}\]</span></span></p>
 <p>Under <span class="math inline">\(H_0\)</span>, the pooled marginal <a href="#/def-hazard">hazard</a> estimate at time <span class="math inline">\(t_i\)</span> is</p>
-<p><span class="math display">\[\hat{{\lambda}}_i = \frac{d_i}{r_i}.\]</span></p>
+<p><span id="eqn-a7a42dfa" class="equation-anchor-auto"><span class="math display">\[\hat{{\lambda}}_i = \frac{d_i}{r_i}.\]</span></span></p>
 <p>The <strong>expected</strong> number of failures in group <span class="math inline">\(g\)</span> at time <span class="math inline">\(t_i\)</span> under <span class="math inline">\(H_0\)</span> is the pooled hazard applied to that group’s <a href="#/def-risk-set">risk set</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, p. 68]</a>, “expected-cell-counts” box</span>:</p>
 <p><span id="eq-logrank-expected"><span class="math display">\[
 e_{gi}
@@ -3759,7 +3759,7 @@ e_{gi}
       \underbrace{d_i}_{\text{total failures}}
 \tag{13}\]</span></span></p>
 <p>The <strong>summed observed minus expected score</strong> for group <span class="math inline">\(g\)</span> over all failure times is:</p>
-<p><span class="math display">\[O_g - E_g \;\stackrel{\text{def}}{=}\; \sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{}.\]</span></p>
+<p><span id="eqn-cb05ac1c" class="equation-anchor-auto"><span class="math display">\[O_g - E_g \;\stackrel{\text{def}}{=}\; \sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{}.\]</span></span></p>
 </section><section id="log-rank-statistic-two-groups" class="slide level2" data-number="9.3"><h2>
 <span class="header-section-number">9.3</span> Log-rank statistic (two groups)</h2>
 <p>For two groups (<span class="math inline">\(G = 2\)</span>), the observed-minus-expected scores satisfy <span class="math inline">\(O_1 - E_1 = -(O_2 - E_2)\)</span> (the total failures at each <span class="math inline">\(t_i\)</span> are by definition partitioned across the two groups), so it does not matter which group we use to form the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic">test statistic</a>.</p>
@@ -3792,9 +3792,9 @@ e_{gi}
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-logrank-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Log-rank test (Mantel-Cox test))</strong></span> The <strong>log-rank test</strong> (also called the <strong>Mantel-Cox test</strong>) for two groups is the hypothesis test of</p>
-<p><span class="math display">\[H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t) \text{ for all } t \ge 0,\]</span></p>
+<p><span id="eqn-03bf9bff" class="equation-anchor-auto"><span class="math display">\[H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t) \text{ for all } t \ge 0,\]</span></span></p>
 <p>where <span class="math inline">\(\mathbb{S}_g(t)\)</span> is the survival function of group <span class="math inline">\(g\)</span> (the <span class="math inline">\(G = 2\)</span> case of the null hypothesis in <a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;9.1</a>), that uses the log-rank statistic <span class="math inline">\(\chi^2_{\text{LR}}\)</span> (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;14</a>) as its test statistic and the <span class="math inline">\(\chi^2_1\)</span> distribution (<a href="#/thm-logrank-two-group" class="quarto-xref">Theorem&nbsp;15</a>) as its large-sample reference distribution. Its p-value is</p>
-<p><span class="math display">\[p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X \ge \chi^2_{\text{LR}}\right)\mathclose{}}, \quad X \sim \chi^2_1,\]</span></p>
+<p><span id="eqn-7a695e55" class="equation-anchor-auto"><span class="math display">\[p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X \ge \chi^2_{\text{LR}}\right)\mathclose{}}, \quad X \sim \chi^2_1,\]</span></span></p>
 <p>and at significance level <span class="math inline">\(\alpha\)</span> the test rejects <span class="math inline">\(H_0\)</span> when <span class="math inline">\(\chi^2_{\text{LR}}\)</span> exceeds the <span class="math inline">\((1 - \alpha)\)</span> quantile of <span class="math inline">\(\chi^2_1\)</span>.</p>
 <p><span class="citation" data-cites="kleinbaum2012survival klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 2]</a></span></p>
 </div>
@@ -3848,7 +3848,7 @@ Table&nbsp;6: Risk-set and failure counts for the hand-computed <a href="#/def-l
 </figure>
 </div>
 <p>Using group <span class="math inline">\(g = 1\)</span>, the observed count is <span class="math inline">\(O_1 = 1 + 1 + 0 = 2\)</span>, and the expected count (<a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;13</a>) is</p>
-<p><span class="math display">\[
+<p><span id="eqn-ecd3515b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 E_1
 &amp;= \sum_{i=1}^{3} \frac{r_{1i}}{r_i}\, d_i
@@ -3863,9 +3863,9 @@ E_1
 &amp;= \frac{5}{6},
 &amp;&amp; \text{(common denominator 6)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(O_1 - E_1 = 2 - 5/6 = 7/6\)</span>. The variance estimate (<a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;15</a>) is</p>
-<p><span class="math display">\[
+<p><span id="eqn-0c5636bf" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}
 &amp;= \sum_{i=1}^{3}
@@ -3886,9 +3886,9 @@ E_1
 &amp;= \frac{17}{36}.
 &amp;&amp; \text{(common denominator 36)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The log-rank statistic (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;14</a>) is then</p>
-<p><span class="math display">\[
+<p><span id="eqn-a499f12a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \chi^2_{\text{LR}}
 &amp;= \frac{(O_1 - E_1)^2}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}}
@@ -3906,17 +3906,17 @@ E_1
 &amp;\approx 2.88.
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The <span class="math inline">\(0.95\)</span> quantile of <span class="math inline">\(\chi^2_1\)</span> is approximately <span class="math inline">\(3.84\)</span>, and <span class="math inline">\(2.88 &lt; 3.84\)</span>, so the log-rank test (<a href="#/def-logrank-test" class="quarto-xref">Definition&nbsp;20</a>) does not reject <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span> (the p-value is approximately <span class="math inline">\(0.09\)</span>). With only four participants, the large-sample <span class="math inline">\(\chi^2_1\)</span> approximation is rough; this example only illustrates the arithmetic.</p>
 </div>
 </section><section id="log-rank-statistic-more-than-two-groups" class="slide level2" data-number="9.4"><h2>
 <span class="header-section-number">9.4</span> Log-rank statistic (more than two groups)</h2>
 <p>For <span class="math inline">\(G \ge 2\)</span> groups, the log-rank statistic still uses the observed-minus-expected scores <span class="math inline">\(O_g - E_g\)</span>, but the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">variance–covariance</a> matrix of the vector <span class="math inline">\(\mathbf{O} - \mathbf{E} \stackrel{\text{def}}{=}(O_1 - E_1, \ldots, O_G - E_G)'\)</span> is nontrivial because the scores are <a href="https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-linearly-independent">linearly dependent</a> (<span class="math inline">\(\sum_g (O_g - E_g) = 0\)</span>). The statistic takes the matrix-quadratic form</p>
-<p><span class="math display">\[
+<p><span id="eqn-ca758108" class="equation-anchor-auto"><span class="math display">\[
 \chi^2_{\text{LR}}
 \;=\; (\mathbf{O} - \mathbf{E})'\,\widehat{\Sigma}^{-}\,(\mathbf{O} - \mathbf{E})
 \;\stackrel{H_0}{\sim}\; \chi^2_{G - 1}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\(\widehat\Sigma\)</span> is the estimated variance–covariance matrix of <span class="math inline">\(\mathbf{O} - \mathbf{E}\)</span> and <span class="math inline">\(\widehat\Sigma^{-}\)</span> is a generalized inverse (any <span class="math inline">\(G - 1\)</span> of the rows/columns suffice, since the scores sum to zero).</p>
 <p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, pp. 71–72]</a> and Chapter 2 Appendix for the matrix formula</span></p>
 <aside class="notes"><p>In practice we don’t compute this by hand — every standard survival package (<code><a href="https://rdrr.io/pkg/survival/man/survdiff.html">survival::survdiff</a></code> in R, <code>sts test</code> in Stata, <code>LIFETEST</code> in SAS) returns the exact log-rank statistic.</p>
@@ -3933,7 +3933,7 @@ E_1
       }</style></aside></section><section id="approximate-pearson-style-statistic" class="slide level2" data-number="9.5"><h2>
 <span class="header-section-number">9.5</span> Approximate (Pearson-style) statistic</h2>
 <p>When only <span class="math inline">\((O_g, E_g)\)</span> are available — e.g., from a printed summary — the variance–covariance matrix can be replaced by the diagonal <span class="math inline">\(E_g\)</span> entries to yield the classic Pearson-style approximation:</p>
-<p><span class="math display">\[X^2 \;\approx\; \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}.\]</span></p>
+<p><span id="eqn-b7e15fdb" class="equation-anchor-auto"><span class="math display">\[X^2 \;\approx\; \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}.\]</span></span></p>
 <p>This approximate statistic is what some textbooks call “the log-rank test”; it is approximately equal to the exact statistic.</p>
 <p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, p. 70]</a> (approximate formula)</span></p>
 </section><section id="the-survdiff-function" class="slide level2" data-number="9.6"><h2>
@@ -4087,7 +4087,7 @@ Table&nbsp;8: Sums of observed and expected events for the 6-MP data.
 </div>
 <hr>
 <p>The Pearson-style approximation to <a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;14</a> is</p>
-<p><span class="math display">\[X^2 \;\approx\; \sum_{g} \frac{(O_g - E_g)^2}{E_g}\]</span></p>
+<p><span id="eqn-84c1f645" class="equation-anchor-auto"><span class="math display">\[X^2 \;\approx\; \sum_{g} \frac{(O_g - E_g)^2}{E_g}\]</span></span></p>
 <p>which we compute directly from <a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;8</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">with</span>(</span>
@@ -4340,7 +4340,7 @@ Figure&nbsp;16: Disease-Free Cumulative Hazard by Disease Group
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span class="math display">\[\hat{{\Lambda}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\lambda}}_i\]</span></p>
+      }</style></aside><p><span id="eqn-dc2c74da" class="equation-anchor-auto"><span class="math display">\[\hat{{\Lambda}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\lambda}}_i\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-var-NA-est" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 16 (Variance of Nelson-Aalen estimator)</strong></span> &nbsp;</p>
@@ -4364,7 +4364,7 @@ Figure&nbsp;16: Disease-Free Cumulative Hazard by Disease Group
 \tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>Since <span class="math inline">\(\mathbb{S}(t)={\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\)</span>, the Nelson-Aalen cumulative hazard estimate can be converted into an alternate estimate of the <a href="#/def-surv-fn">survival function</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-76286c6d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(t)\right\}\mathclose{}}\\
@@ -4372,15 +4372,15 @@ Figure&nbsp;16: Disease-Free Cumulative Hazard by Disease Group
 &amp;= \prod_{t_i \le t}{\operatorname{exp}\mathopen{}\left\{-\frac{d_i}{r_i}\right\}\mathclose{}}\\
 &amp;= \prod_{t_i \le t}\hat{\kappa}^{NA}_i
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\(\hat{\kappa}^{NA}_i = {\operatorname{exp}\mathopen{}\left\{-\hat{{\lambda}}_i\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-d_i/r_i\right\}\mathclose{}}\)</span> is the Nelson-Aalen conditional survival factor (compare with the KM factor <span class="math inline">\(\hat{\kappa}^{KM}_i = 1 - d_i/r_i\)</span>).</p>
 </section><section class="slide level2"><p>Compare these with the corresponding Kaplan-Meier estimates:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1ce2bdc1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat{{\Lambda}}_{KM}(t) &amp;= -\sum_{t_i \le t}{\operatorname{log}\mathopen{}\left\{1-\frac{d_i}{r_i}\right\}\mathclose{}}\\
 {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} &amp;= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <aside class="notes"><p>The product limit estimate and the Nelson-Aalen estimate often do not differ by much. The latter is considered more accurate in small samples and also directly estimates the cumulative hazard. The <code>"fleming-harrington"</code> method for <code>survfit()</code> reduces to Nelson-Aalen when the data are unweighted. We can also estimate the cumulative hazard as the negative log of the KM survival function estimate.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -4754,19 +4754,19 @@ Table&nbsp;9: Nelson-Aalen survival curve calculations
 
 </section><section class="slide level2"><div id="def-emp-inv-surv-fn" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 22 (Empirical inverse survival function (empirical survival quantile function))</strong></span> Given a time-to-event dataset, the <strong>empirical inverse survival function</strong> (empirical ISF), also called the <strong>empirical survival quantile function</strong> (empirical SQF), <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)\)</span> replaces the population <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span> with an estimated survival function <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span>:</p>
-<p><span class="math display">\[\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le p\right\}\mathclose{}, \quad 0 &lt; p &lt; 1.\]</span></p>
+<p><span id="eqn-0ddb1085" class="equation-anchor-auto"><span class="math display">\[\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le p\right\}\mathclose{}, \quad 0 &lt; p &lt; 1.\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>Since <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> is a non-increasing step function, <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)\)</span> equals the smallest observed event time at which the estimated survival probability has dropped to or below <span class="math inline">\(p\)</span>.</p>
 <p><strong>From the Kaplan-Meier estimator.</strong> Substituting <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\)</span> from <a href="#/def-KM-estimator" class="quarto-xref">Definition&nbsp;19</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fef360b7" class="equation-anchor-auto"><span class="math display">\[
 \mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(p)
 = \inf\mathopen{}\left\{t \ge 0 : \prod_{t_i \le t}\mathopen{}\left[1 - \frac{d_i}{r_i}\right]\mathclose{} \le p\right\}\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 <p><strong>From the Nelson-Aalen estimator.</strong> Substituting <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\Lambda}}_{NA}(t)\right\}\mathclose{}}\)</span> from <a href="#/def-na-cuhaz-est" class="quarto-xref">Definition&nbsp;21</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-da9db493" class="equation-anchor-auto"><span class="math display">\[
 \mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(p)
 = \inf\mathopen{}\left\{t \ge 0 : {\operatorname{exp}\mathopen{}\left\{-\sum_{t_i \le t}\frac{d_i}{r_i}\right\}\mathclose{}} \le p\right\}\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 <p>In R, both estimators are computed from a <code>survfit()</code> object using <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code>.</p>
 </section><section class="slide level2"><div id="exm-emp-isf-drug6mp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 31 (Empirical ISF for 6-MP patients)</strong></span> Using the <code>drug6mp</code> dataset, we compute the empirical ISF for the 6-MP patients. The KM and Nelson-Aalen survival estimates at each event time are:</p>
@@ -5687,17 +5687,36 @@ function expandCollapsedAncestors(target) {
   });
 }
 
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || legacyCounterTarget(id);
   if (!target) {
     return;
   }
@@ -5750,8 +5769,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".math.display").forEach(function (mathEl) {
     // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, use the parent element (typically a <p>).
-    const labeledContainer = mathEl.closest("[id^='eq-']");
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
     const target = labeledContainer || mathEl.parentElement;
 
     if (!target) {
