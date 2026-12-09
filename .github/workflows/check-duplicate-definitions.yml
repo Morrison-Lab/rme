@@ -1,0 +1,25 @@
+# Diff-scoped check: flags a def/thm/lem/cor/prp div a PR adds or edits when
+# another div here, or an earlier lab site, already defines its id or name.
+# Link the existing definition, or add
+# <!-- local-definition-ok: how this one differs --> in the div.
+# Copied from Morrison-Lab/gha's examples/check-duplicate-definitions.yml
+# (gha#2371). Only contents:read is needed.
+name: Check duplicate definitions
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: Morrison-Lab/gha/.github/workflows/check-duplicate-definitions.yml@v3
+    with:
+      # Earlier sites in the course sequence: a match there fails.
+      sites: 'mcs mds pds sds'
+      paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'
