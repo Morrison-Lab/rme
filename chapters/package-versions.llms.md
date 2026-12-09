@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09: 13:11:50 (UTC)
+Last modified: 2026-12-09: 18:54:58 (UTC)
 
 This appendix lists the package versions currently recorded in `renv.lock`. [Table 1](#tbl-renv-package-versions) is generated directly from the lockfile.
 
@@ -35,7 +35,7 @@ This appendix lists the package versions currently recorded in `renv.lock`. [Tab
 > | Rdpack         | Rdpack         | 2.6.6      | Repository |
 > | S7             | S7             | 0.2.2      | Repository |
 > | SparseM        | SparseM        | 1.84-2     | Repository |
-> | TMB            | TMB            | 1.9.21     | Repository |
+> | TMB            | TMB            | 1.9.25     | Repository |
 > | V8             | V8             | 8.2.0      | Repository |
 > | abind          | abind          | 1.4-8      | Repository |
 > | arm            | arm            | 1.15-3     | Repository |
