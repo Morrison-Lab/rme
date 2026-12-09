@@ -103,7 +103,7 @@ so the numerator $\text{RSS}_0 - \text{RSS}_1 \dist \sigma^2 \chi^2_q$
 and the denominator $\text{RSS}_1 \dist \sigma^2 \chi^2_{n-p_2}$
 are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) chi-squared [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
 (this independence property follows from the Gauss-Markov theorem and the properties
-of projections in the column spaces of the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)).
+of [projections](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) in the [column spaces](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) of the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)).
 Therefore,
 
 $$

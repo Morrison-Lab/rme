@@ -32,7 +32,7 @@ $$
 $$
 
 Here, $\mX_{\cdot j} \eqdef (x_{1j}, \ldots, x_{nj})$ denotes
-the $j^{th}$ column of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$
+the $j^{th}$ [column of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$
 (the $n$-vector of covariate $j$'s values across all observations),
 in contrast with $\vx_i$,
 which denotes observation $i$'s covariate row vector (a $p$-vector).
