@@ -100,7 +100,7 @@ where $\bar{a} = \frac{1}{n}\sumin a_i$ is the sample mean gestational age
 and $S_{AA} = \sumin (a_i - \bar{a})^2$ is the total variation in gestational age.
 
 To derive @eq-var-fitted-slr,
-first note that for $n$ observations with [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) rows $(1, a_i)$:
+first note that for $n$ observations with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) rows $(1, a_i)$:
 
 $$
 \tp{\mX}\mX
