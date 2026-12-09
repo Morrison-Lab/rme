@@ -3,7 +3,7 @@
 # Link the existing definition, or add
 # <!-- local-definition-ok: how this one differs --> in the div.
 # Copied from Morrison-Lab/gha's examples/check-duplicate-definitions.yml
-# (gha#2371). Only contents:read is needed (the default).
+# (gha#2371). Only contents:read is needed.
 name: Check duplicate definitions
 
 on:
@@ -12,6 +12,9 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check:
