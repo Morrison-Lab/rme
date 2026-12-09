@@ -126,7 +126,7 @@ we use:
 ##### Hat matrix
 
 For an [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) linear model
-with [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) $\mX$,
+with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$,
 the **hat matrix** is
 
 $$\hatmat = \mX(\tp{\mX}\mX)^{-1}\tp{\mX}$$

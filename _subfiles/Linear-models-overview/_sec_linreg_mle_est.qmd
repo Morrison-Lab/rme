@@ -243,7 +243,7 @@ $$
 \sumin \vx_i (\vx_i \cdot \vb) = \sumin \vx_i y_i
 $$
 
-Assume the [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) $\mX$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank) $p+1$.
+Assume the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank) $p+1$.
 This rank condition implies that $\sumin \vx_i \tp{\vx_i} = \tp{\mX}\mX$ is an [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-invertible-matrix) $(p+1) \times (p+1)$ matrix.
 To solve for $\vb$, use the identity $\vx_i (\vx_i \cdot \vb) = (\vx_i \tp{\vx_i})\vb$:
 

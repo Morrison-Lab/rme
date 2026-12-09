@@ -323,7 +323,7 @@ $$D_k \eqdef \frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
 
 **Leverage** ([def](logistic-regression.qmd#def-leverage-glm)):
 $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](Linear-models-overview.qmd#def-hat-matrix)
-(with $\mX$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) of covariate patterns):
+(with $\mX$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns):
 $$\underbrace{\matr{H}}_{q \times q}
 \eqdef
 \underbrace{\matr{W}^{1/2}}_{q \times q}
