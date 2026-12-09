@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09: 18:54:58 (UTC)
+Last modified: 2026-12-09: 19:38:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1899,7 +1899,7 @@ So the vector score equation becomes:
 
 $$\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i$$
 
-Assume the [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank) $p+1$. This rank condition implies that $\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}$ is an [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-invertible-matrix) $(p+1) \times (p+1)$ matrix. To solve for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, use the identity $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+Assume the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank) $p+1$. This rank condition implies that $\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}$ is an [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-invertible-matrix) $(p+1) \times (p+1)$ matrix. To solve for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, use the identity $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 
 $$\begin{aligned}
 \mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
@@ -3255,13 +3255,13 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > crossprod(model.matrix(bw_lm2), bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     8.52651e-14
-> #> age         1.45519e-11
-> #> sexmale:age 3.63798e-12
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
 > sum(bw_resid)
-> #> [1] 2.61124e-13
+> #> [1] 2.45137e-13
 > sum(fitted(bw_lm2) * bw_resid)
-> #> [1] -5.02041e-10
+> #> [1] -5.09317e-10
 > ```
 >
 > All three are zero up to floating-point rounding error, as [Theorem 2](#thm-ols-resid-orthogonal) guarantees. Because the model includes an indicator for male babies, the entry of ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.
@@ -3277,7 +3277,7 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > sum(resid(bw_lm0))
 > #> [1] -75.7726
 > sum(bw$age * resid(bw_lm0))
-> #> [1] -6.96332e-12
+> #> [1] -1.03171e-11
 > ```
 >
 > The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.
@@ -3308,7 +3308,7 @@ Different sources are not fully consistent about these terms. For terminology in
 
 > **NOTE:**
 >
-> **Definition 15 (Hat matrix)** For an [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) linear model with [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) $\mathbf{X}$, the **hat matrix** is
+> **Definition 15 (Hat matrix)** For an [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) linear model with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$, the **hat matrix** is
 >
 > $$H= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}$$
 >
@@ -6046,7 +6046,7 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 > **NOTE:**
 >
-> *Proof*. Under $H_0$, the extra predictors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ contribute nothing, so the numerator $\text{RSS}_0 - \text{RSS}_1 \ \sim \ \sigma^2 \chi^2_q$ and the denominator $\text{RSS}_1 \ \sim \ \sigma^2 \chi^2_{n-p_2}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) chi-squared [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) (this independence property follows from the Gauss-Markov theorem and the properties of projections in the column spaces of the [design matrices](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix)). Therefore,
+> *Proof*. Under $H_0$, the extra predictors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ contribute nothing, so the numerator $\text{RSS}_0 - \text{RSS}_1 \ \sim \ \sigma^2 \chi^2_q$ and the denominator $\text{RSS}_1 \ \sim \ \sigma^2 \chi^2_{n-p_2}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) chi-squared [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) (this independence property follows from the Gauss-Markov theorem and the properties of [projections](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) in the [column spaces](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) of the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)). Therefore,
 >
 > $$F
 > = \frac{(\text{RSS}_0 - \text{RSS}_1)/q}{\text{RSS}_1/(n - p_2)}
@@ -6336,7 +6336,7 @@ For Gaussian linear regression, the covariance formula holds exactly rather than
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 3.31085e-07
+> #> [1] 2.65427e-08
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
@@ -6861,7 +6861,7 @@ $$\begin{aligned}
 
 where $\bar{a} = \frac{1}{n}\sum_{i=1}^na_i$ is the sample mean gestational age and $S_{AA} = \sum_{i=1}^n(a_i - \bar{a})^2$ is the total variation in gestational age.
 
-To derive [Equation 36](#eq-var-fitted-slr), first note that for $n$ observations with [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) rows $(1, a_i)$:
+To derive [Equation 36](#eq-var-fitted-slr), first note that for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) [rows](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $(1, a_i)$:
 
 $${\mathbf{X}}^{\top}\mathbf{X}
 = \begin{pmatrix} n & n\bar{a} \\ n\bar{a} & \sum_{i=1}^na_i^2 \end{pmatrix}$$

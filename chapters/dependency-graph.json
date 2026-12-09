@@ -63,16 +63,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix"
   },
   {
-   "id": "mds/linear-algebra-projections#def-design-matrix",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "def-design-matrix",
-   "kind": "def",
-   "title": "design matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix"
-  },
-  {
    "id": "mds/linear-algebra-special-matrices#def-diagonal-matrix",
    "site": "mds",
    "page": "linear-algebra-special-matrices",
@@ -3917,6 +3907,16 @@
    "external": false
   },
   {
+   "id": "sds/correlation-regression#def-design-matrix",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "def-design-matrix",
+   "kind": "def",
+   "title": "design matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix"
+  },
+  {
    "id": "sds/correlation-regression#def-ols",
    "site": "sds",
    "page": "correlation-regression",
@@ -4404,11 +4404,11 @@
   ],
   [
    "rme/Linear-models-overview#def-hat-matrix",
-   "mds/linear-algebra-projections#def-design-matrix"
+   "rme/Linear-models-overview#def-fitted-value"
   ],
   [
    "rme/Linear-models-overview#def-hat-matrix",
-   "rme/Linear-models-overview#def-fitted-value"
+   "sds/correlation-regression#def-design-matrix"
   ],
   [
    "rme/Linear-models-overview#def-hat-matrix",

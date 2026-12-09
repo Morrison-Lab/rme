@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-09: 18:54:58 (UTC)
+Last modified: 2026-12-09: 19:38:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1947,7 +1947,7 @@ $$\frac{\partial \ell}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\s
 \\
 \mathbf{X}_{\cdot p} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\end{pmatrix}$$
 
-Here, $\mathbf{X}_{\cdot j} \stackrel{\text{def}}{=}(x_{1j}, \ldots, x_{nj})$ denotes the $j^{th}$ column of the [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) $\mathbf{X}$ (the $n$-vector of covariate $j$’s values across all observations), in contrast with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, which denotes observation $i$’s covariate row vector (a $p$-vector).
+Here, $\mathbf{X}_{\cdot j} \stackrel{\text{def}}{=}(x_{1j}, \ldots, x_{nj})$ denotes the $j^{th}$ [column of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ (the $n$-vector of covariate $j$’s values across all observations), in contrast with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, which denotes observation $i$’s covariate row vector (a $p$-vector).
 
 Thus, the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}} = \mathbf{0}_{(p+1) \times 1}$ means that for the [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 
@@ -4094,7 +4094,7 @@ Compare with [Table 17](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 8 Model comparisons for logistic models
 
@@ -7011,7 +7011,7 @@ Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes t
 
 **Cook’s distance** ([def](../chapters/logistic-regression.llms.md#def-cooks-distance-glm)) $$D_k \stackrel{\text{def}}{=}\frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
 
-**Leverage** ([def](../chapters/logistic-regression.llms.md#def-leverage-glm)): $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](../chapters/Linear-models-overview.llms.md#def-hat-matrix) (with $\mathbf{X}$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) of covariate patterns): $$\underbrace{\mathbf{H}}_{q \times q}
+**Leverage** ([def](../chapters/logistic-regression.llms.md#def-leverage-glm)): $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](../chapters/Linear-models-overview.llms.md#def-hat-matrix) (with $\mathbf{X}$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns): $$\underbrace{\mathbf{H}}_{q \times q}
 \stackrel{\text{def}}{=}
 \underbrace{\mathbf{W}^{1/2}}_{q \times q}
 \underbrace{\mathbf{X}}_{q \times p}

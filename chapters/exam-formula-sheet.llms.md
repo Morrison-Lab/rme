@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09: 18:54:58 (UTC)
+Last modified: 2026-12-09: 19:38:36 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -391,7 +391,7 @@ Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes t
 
 **Cook’s distance** ([def](../chapters/logistic-regression.llms.md#def-cooks-distance-glm)) $$D_k \stackrel{\text{def}}{=}\frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
 
-**Leverage** ([def](../chapters/logistic-regression.llms.md#def-leverage-glm)): $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](../chapters/Linear-models-overview.llms.md#def-hat-matrix) (with $\mathbf{X}$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-design-matrix) of covariate patterns): $$\underbrace{\mathbf{H}}_{q \times q}
+**Leverage** ([def](../chapters/logistic-regression.llms.md#def-leverage-glm)): $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](../chapters/Linear-models-overview.llms.md#def-hat-matrix) (with $\mathbf{X}$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns): $$\underbrace{\mathbf{H}}_{q \times q}
 \stackrel{\text{def}}{=}
 \underbrace{\mathbf{W}^{1/2}}_{q \times q}
 \underbrace{\mathbf{X}}_{q \times p}
