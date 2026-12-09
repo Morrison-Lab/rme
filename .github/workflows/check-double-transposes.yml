@@ -1,0 +1,38 @@
+# Thin caller of Morrison-Lab/gha's double-transpose check.
+#
+# It expands the shared transpose macros (`\tp`, `\pt` and the macros built on
+# them, from the latex-macros submodule's macros.qmd) in math a PR touches, and
+# fails on a transpose applied to something that already ends in one, such as
+# `\tp{\vdesign\pt{\vx_1}}` (where `\pt{x}` already prints `(x)^\top`),
+# `\tp{\tp{x}}` or `x^{\top\top}`.
+# It is diff-scoped, so it never reflags older text. Blocking.
+# Mark a deliberate case with
+# `<!-- check-double-transposes: allow: <reason> -->`.
+#
+# Why it exists: Ezra, 2026-12-09, asked why the lds design matrix showed a
+# double transpose and whether to check for it. The check came in
+# Morrison-Lab/gha#2369; wiring: Morrison-Lab/gha#2370.
+# A manual run scans the whole tree.
+
+name: Check double transposes
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-double-transposes.yml@v3
+    with:
+      # Only the public latex-macros submodule is needed for the macro table.
+      submodule-paths: latex-macros
+      # Vendored and submodule files are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      # A manual run has no PR to diff against; make it report the whole tree.
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
