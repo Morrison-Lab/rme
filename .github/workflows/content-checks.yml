@@ -1,0 +1,21 @@
+# Runs every diff-scoped content check in Morrison-Lab/gha in one job, on the
+# lines a pull request adds. A check added to gha runs here after gha's next
+# tag slide, with no change to this file. Turn checks off or set their inputs
+# in .github/content-checks.yml (see the reference page for its format).
+# No push trigger: a push has no base to diff against, so every check would skip.
+name: Content checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/content-checks.yml@v3
+    # with:
+    #   config: '.github/content-checks.yml'   # where the config file is
+    #   only: 'check-heading-titles'           # run only these checks
+    #   whole-tree: true                       # scan every file, not just a PR's additions
+    #   submodules: false                      # skip a private submodule
