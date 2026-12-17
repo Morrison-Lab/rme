@@ -1,0 +1,11 @@
+:::{#def-interaction}
+#### Interaction
+
+Consider a regression model whose linear predictor $\eta(\vx)$
+includes two covariates $x_j$ and $x_k$.
+The model includes an **interaction** between $x_j$ and $x_k$
+when the difference in $\eta(\vx)$ per unit difference in $x_j$,
+holding the other covariates fixed,
+depends on the value of $x_k$
+[@dobson4e, Chapter 6].
+:::
