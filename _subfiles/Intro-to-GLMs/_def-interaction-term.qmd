@@ -12,5 +12,5 @@ $$
 \eta(\vx) \eqdef \b_0 + \b_j x_j + \b_k x_k + \b_{jk} x_j x_k
 $$
 
-Source: [@wikipedia_interaction_term].
+Source: [@wikipedia_interaction_statistics].
 :::
