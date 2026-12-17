@@ -7,14 +7,12 @@ The ratio of two probabilities $\pi_1$ and $\pi_2$,
 
 $$\rho(\pi_1,\pi_2) \eqdef \frac{\pi_1}{\pi_2}$$
 
-is called the:
+is called the **[risk ratio](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-risk-ratio)** of $\pi_1$ compared to $\pi_2$,
+also called the **relative risk ratio** or **probability ratio**.
+Some texts call it the rate ratio,
+which is a different quantity in count regression.
 
-- **[risk ratio](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-risk-ratio)**,
-- **relative risk ratio**,
-- **probability ratio**,
-- or, in some texts, rate ratio (a different quantity in count regression)
-
-of $\pi_1$ compared to $\pi_2$.
+<!-- no-graph: a ratio of two numbers; the worked examples later in this chapter compute it for specific groups -->
 
 Source: [@wikipedia_risk_ratio].
 :::
