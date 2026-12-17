@@ -1,8 +1,10 @@
 :::{#def-interaction-term}
 #### Interaction term
+<!-- local-definition-ok: rme allows products of two or more covariates and names the interaction coefficient, which its GLM chapters use; sds defines the two-predictor interaction term of a GLM (sds#698) -->
 
-An **interaction term** is a term in the linear predictor
-formed by multiplying two (or more) covariates together,
+An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in the linear predictor
+formed by multiplying two (or more) covariates together
+[@wikipedia_interaction_term],
 such as $\b_{jk} x_j x_k$;
 its coefficient $\b_{jk}$ is called an **interaction coefficient**.
 A linear predictor with two covariates and their interaction term has the form:

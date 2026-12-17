@@ -1,11 +1,13 @@
 :::{#def-interaction}
 #### Interaction
+<!-- local-definition-ok: rme states interaction for any regression model's linear predictor eta, which its GLM chapters build on; sds defines it for a GLM's linear combination (sds#698) -->
 
 Consider a regression model whose linear predictor $\eta(\vx)$
 includes two covariates $x_j$ and $x_k$.
-The model includes an **interaction** between $x_j$ and $x_k$
+The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$
 when the difference in $\eta(\vx)$ per unit difference in $x_j$,
 holding the other covariates fixed,
 depends on the value of $x_k$
-[@dobson4e, Chapter 6].
+[@dobson4e, Chapter 6;
+@wiktionary_interaction].
 :::
