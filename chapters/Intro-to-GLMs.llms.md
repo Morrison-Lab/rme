@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17: 11:44:45 (UTC)
+Last modified: 2026-12-17: 18:26:09 (UTC)
 
 # 1 Introduction
 
@@ -656,7 +656,9 @@ ggpenguins |> print()
 
 > **NOTE:**
 >
-> **Definition 6 (Inverse link)** When $g$ is strictly monotone on the range of possible means, it has an inverse, the **inverse link** $g^{-1}(\cdot)$, which maps the linear predictor back to the mean:
+> **Definition 6 (Inverse link)**  
+>
+> When $g$ is strictly monotone on the range of possible means, it has an inverse, the **inverse link** $g^{-1}(\cdot)$, which maps the linear predictor back to the mean:
 >
 > $$\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}$$
 
