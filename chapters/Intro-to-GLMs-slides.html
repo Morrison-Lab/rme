@@ -1154,7 +1154,9 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 <p>The Gaussian linear regression model <span class="math inline">\(Y|X=x \sim {\operatorname{N}\mathopen{}\left(\beta_0 + \beta_1 x, \sigma^2\right)\mathclose{}}\)</span> is also a GLM, with a Gaussian outcome distribution and the identity link <span class="math inline">\(g(\mu) = \mu\)</span>, so that <span class="math inline">\(\mu(x) = \eta(x)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-interaction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Interaction)</strong></span> Consider a regression model whose linear predictor <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> includes two covariates <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span>. The model includes an <strong>interaction</strong> between <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> when the difference in <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> per unit difference in <span class="math inline">\(x_j\)</span>, holding the other covariates fixed, depends on the value of <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 6]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Interaction)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: rme states interaction for any regression model's linear predictor eta, which its GLM chapters build on; sds defines it for a GLM's linear combination (sds#698) -->
+<p>Consider a regression model whose linear predictor <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> includes two covariates <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span>. The model includes an <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction">interaction</a></strong> between <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> when the difference in <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> per unit difference in <span class="math inline">\(x_j\)</span>, holding the other covariates fixed, depends on the value of <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="dobson4e wiktionary_interaction"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 <aside class="notes"><p><a href="#/def-interaction" class="quarto-xref">Definition&nbsp;9</a> describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: <a href="#/def-interaction" class="quarto-xref">Definition&nbsp;9</a> is stated on the scale of the linear predictor <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, which can differ from the scale of the mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <style type="text/css">
@@ -1168,10 +1170,13 @@ g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-interaction-term" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Interaction term)</strong></span> An <strong>interaction term</strong> is a term in the linear predictor formed by multiplying two (or more) covariates together, such as <span class="math inline">\(\beta_{jk} x_j x_k\)</span>; its coefficient <span class="math inline">\(\beta_{jk}\)</span> is called an <strong>interaction coefficient</strong>. A linear predictor with two covariates and their interaction term has the form:</p>
+<p><span class="theorem-title"><strong>Definition 10 (Interaction term)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: rme allows products of two or more covariates and names the interaction coefficient, which its GLM chapters use; sds defines the two-predictor interaction term of a GLM (sds#698) -->
+<p>An <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term">interaction term</a></strong> is a term in the <a href="#/def-linear-predictor">linear predictor</a> formed by multiplying two (or more) covariates together, such as <span class="math inline">\(\beta_{jk} x_j x_k\)</span>; its coefficient <span class="math inline">\(\beta_{jk}\)</span> is called an <strong>interaction coefficient</strong>. A linear predictor with two covariates and their interaction term has the form:</p>
 <p><span id="eqn-0a270ba7" class="equation-anchor-auto"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
 \]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_interaction_term"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-interaction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (A linear predictor with an interaction term)</strong></span> Suppose a model has a numeric covariate <span class="math inline">\(x\)</span>, a binary covariate <span class="math inline">\(z \in \{0, 1\}\)</span>, and linear predictor</p>
@@ -2440,6 +2445,16 @@ Table&nbsp;6: Link functions available in R’s <code><a href="https://rdrr.io/r
 <div id="ref-wikipedia_generalized_linear_model" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Generalized linear model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">https://en.wikipedia.org/wiki/Generalized_linear_model</a>
+</div>
+</div>
+<div id="ref-wiktionary_interaction" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Interaction — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/interaction">https://en.wiktionary.org/wiki/interaction</a>
+</div>
+</div>
+<div id="ref-wikipedia_interaction_term" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Interaction (statistics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Interaction_term">https://en.wikipedia.org/wiki/Interaction_term</a>
 </div>
 </div>
 </div>

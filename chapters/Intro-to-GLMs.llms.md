@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17: 21:09:11 (UTC)
+Last modified: 2026-12-17: 21:37:47 (UTC)
 
 # 1 Introduction
 
@@ -737,15 +737,21 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 
 > **NOTE:**
 >
-> **Definition 9 (Interaction)** Consider a regression model whose linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two covariates $x_j$ and $x_k$. The model includes an **interaction** between $x_j$ and $x_k$ when the difference in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[10, Ch. 6\]](#ref-dobson4e).
+> **Definition 9 (Interaction)**  
+>
+> Consider a regression model whose linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two covariates $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the difference in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[10, Ch. 6\]](#ref-dobson4e), [\[14\]](#ref-wiktionary_interaction).
 
 [Definition 9](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 9](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> **Definition 10 (Interaction term)** An **interaction term** is a term in the linear predictor formed by multiplying two (or more) covariates together, such as $\beta_{jk} x_j x_k$; its coefficient $\beta_{jk}$ is called an **interaction coefficient**. A linear predictor with two covariates and their interaction term has the form:
+> **Definition 10 (Interaction term)**  
+>
+> An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in the [linear predictor](#def-linear-predictor) formed by multiplying two (or more) covariates together, such as $\beta_{jk} x_j x_k$; its coefficient $\beta_{jk}$ is called an **interaction coefficient**. A linear predictor with two covariates and their interaction term has the form:
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k$$
+>
+> Source: [\[15\]](#ref-wikipedia_interaction_term).
 
 > **NOTE:**
 >
@@ -1777,6 +1783,14 @@ Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Av
 \[13\]
 
 Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
+
+\[14\]
+
+Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
+
+\[15\]
+
+Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_term>
 
 Back to top
 

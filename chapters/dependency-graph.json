@@ -4087,6 +4087,26 @@
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm"
   },
   {
+   "id": "sds/exponential-families#def-interaction",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-interaction",
+   "kind": "def",
+   "title": "interaction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-interaction"
+  },
+  {
+   "id": "sds/exponential-families#def-interaction-term",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-interaction-term",
+   "kind": "def",
+   "title": "interaction term",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term"
+  },
+  {
    "id": "sds/exponential-families#def-link-function",
    "site": "sds",
    "page": "exponential-families",
@@ -4311,6 +4331,18 @@
   [
    "rme/Intro-to-GLMs#def-glm",
    "sds/exponential-families#def-glm"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-interaction",
+   "sds/exponential-families#def-interaction"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-interaction-term",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-interaction-term",
+   "sds/exponential-families#def-interaction-term"
   ],
   [
    "rme/Intro-to-GLMs#def-link-function",
