@@ -1,6 +1,7 @@
 :::{#def-RD}
 #### Risk difference
 <!-- local-definition-ok: the difference of any two probabilities, with the delta notation that later sections use; sds defines the risk difference of a group compared with a reference group -->
+<!-- check-literal-math-letters: allow -->
 The **[risk difference](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-risk-difference)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$, and $\pi_2$, is the difference of their values: <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
 $$\delta(\pi_1,\pi_2) \eqdef \pi_1 - \pi_2$$
 
