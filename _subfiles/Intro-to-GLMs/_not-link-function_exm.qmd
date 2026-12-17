@@ -1,0 +1,10 @@
+:::{#exm-not-link-function}
+#### A function that is not a link function
+
+For a Gaussian outcome, whose mean can be any real number,
+$g(\mu) = \mu^2$ is not a valid link function,
+because it is not monotone on $(-\infty, \infty)$.
+Both $\mu = -1$ and $\mu = 1$ give $g(\mu) = 1$,
+so a linear predictor $\eta(\vx) = 1$ does not determine the mean,
+and $g$ has no inverse link.
+:::
