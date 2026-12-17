@@ -1,13 +1,15 @@
 :::{#def-link-function}
 #### Link function
+<!-- local-definition-ok: rme states the link in terms of its own linear predictor eta, which its GLM chapters build on; sds defines the general link function (sds#698) -->
 
 Let $\mu(\vx) \eqdef \E{Y|\vX=\vx}$ be the conditional mean of the outcome.
-A **link function** is a monotone, differentiable function $g(\cdot)$
+A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $g(\cdot)$
 that relates the mean to the linear predictor (@def-linear-predictor):
 
 $$
 g\paren{\mu(\vx)} \eqdef \eta(\vx)
 $$
 
-[@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5].
+[@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5;
+@wikipedia_link_function].
 :::

@@ -1,10 +1,12 @@
 :::{#def-glm}
 #### Generalized linear model
+<!-- local-definition-ok: rme names the three components (random component, linear predictor, link) that its GLM chapters build on; sds defines the general model (sds#698) -->
 
-A **generalized linear model (GLM)** is a regression model (@def-regression-model)
+A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm) (GLM)** is a [regression model](#def-regression-model)
 for an outcome $Y$ given covariates $\vX = \vx$
 with three components
-[@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5]:
+[@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5;
+@wiktionary_glm; @wikipedia_generalized_linear_model]:
 
 1.  an outcome distribution family (the random component):
 given $\vX = \vx$, $Y$ follows a specified distribution family,
