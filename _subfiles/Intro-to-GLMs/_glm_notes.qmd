@@ -1,0 +1,5 @@
+::: notes
+A GLM specifies model structure only:
+its coefficients $\vb$ can be estimated by maximum likelihood,
+by Bayesian methods, or by other inference methods.
+:::

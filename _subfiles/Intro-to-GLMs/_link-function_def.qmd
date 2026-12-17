@@ -1,0 +1,13 @@
+:::{#def-link-function}
+#### Link function
+
+Let $\mu(\vx) \eqdef \E{Y|\vX=\vx}$ be the conditional mean of the outcome.
+A **link function** is a monotone, differentiable function $g(\cdot)$
+that relates the mean to the linear predictor (@def-linear-predictor):
+
+$$
+g\paren{\mu(\vx)} \eqdef \eta(\vx)
+$$
+
+[@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5].
+:::

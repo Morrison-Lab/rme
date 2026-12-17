@@ -1,0 +1,13 @@
+:::{#def-inverse-link}
+#### Inverse link
+<!-- check-informal-definitions: allow -->
+
+When $g$ is strictly monotone on the range of possible means,
+it has an inverse,
+the **inverse link** $g^{-1}(\cdot)$,
+which maps the linear predictor back to the mean:
+
+$$
+\mu(\vx) = g^{-1}\paren{\eta(\vx)}
+$$
+:::
