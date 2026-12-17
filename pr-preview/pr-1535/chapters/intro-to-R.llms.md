@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17: 11:23:45 (UTC)
+Last modified: 2026-12-17: 11:45:26 (UTC)
 
 # 1 Online R learning resources
 
@@ -36,7 +36,7 @@ There are an overwhelming number of great resources for learning R; here are som
 There are several dedicated UC Davis courses on R programming:
 
 - [BIS 015L](https://catalog.ucdavis.edu/search/?q=BIS+015L): Introduction to Data Science for Biologists
-  - see course materials at <https://jmledford3115.github.io/datascibiol/>
+  - see an archived copy of its course materials at <https://web.archive.org/web/20250403021246/https://jmledford3115.github.io/datascibiol/>
 - [ENV 224](https://catalog.ucdavis.edu/search/?q=ENV+224)/ [ECL 224](https://catalog.ucdavis.edu/search/?q=ECL+224): Data Management & Visualization in R
   - see lecture videos and course materials at <https://ucd-rdavis.github.io/R-DAVIS/index.html>
 - [ESP 106](https://catalog.ucdavis.edu/search/?q=ESP+106): Environmental Data Science
