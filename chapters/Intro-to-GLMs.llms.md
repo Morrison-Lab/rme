@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17: 18:26:09 (UTC)
+Last modified: 2026-12-17: 20:30:21 (UTC)
 
 # 1 Introduction
 
@@ -648,11 +648,13 @@ ggpenguins |> print()
 
 > **NOTE:**
 >
-> **Definition 5 (Link function)** Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$ be the conditional mean of the outcome. A **link function** is a monotone, differentiable function $g(\cdot)$ that relates the mean to the linear predictor ([Definition 4](#def-linear-predictor)):
+> **Definition 5 (Link function)**  
+>
+> Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$ be the conditional mean of the outcome. A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $g(\cdot)$ that relates the mean to the linear predictor ([Definition 4](#def-linear-predictor)):
 >
 > $$g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} \stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$$
 >
-> [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e).
+> [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e), [\[11\]](#ref-wikipedia_link_function).
 
 > **NOTE:**
 >
@@ -709,7 +711,9 @@ ggpenguins |> print()
 
 > **NOTE:**
 >
-> **Definition 8 (Generalized linear model)** A **generalized linear model (GLM)** is a regression model ([Definition 1](#def-regression-model)) for an outcome $Y$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e):
+> **Definition 8 (Generalized linear model)**  
+>
+> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm) (GLM)** is a [regression model](#def-regression-model) for an outcome $Y$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e), [\[12\]](#ref-wiktionary_glm), [\[13\]](#ref-wikipedia_generalized_linear_model):
 >
 > 1.  an outcome distribution family (the random component): given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $Y$ follows a specified distribution family, such as Gaussian, Bernoulli, or Poisson, with conditional mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$, and observations are independent given their covariates ([Definition 7](#def-outcome-distribution));
 >
@@ -1761,6 +1765,18 @@ P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol.
 \[10\]
 
 A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[11\]
+
+Wikipedia contributors, “Link function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Link_function>
+
+\[12\]
+
+Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/GLM>
+
+\[13\]
+
+Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
 
 Back to top
 
