@@ -43,6 +43,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
+   "id": "mds/calculus-derivatives#def-differentiable",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-differentiable",
+   "kind": "def",
+   "title": "differentiable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
+  },
+  {
    "id": "mds/indicator-functions#def-support",
    "site": "mds",
    "page": "indicator-functions",
@@ -4067,6 +4077,16 @@
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean"
   },
   {
+   "id": "sds/exponential-families#def-glm",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm",
+   "kind": "def",
+   "title": "glm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm"
+  },
+  {
    "id": "sds/exponential-families#def-interaction",
    "site": "sds",
    "page": "exponential-families",
@@ -4085,6 +4105,16 @@
    "title": "interaction term",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term"
+  },
+  {
+   "id": "sds/exponential-families#def-link-function",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-link-function",
+   "kind": "def",
+   "title": "link function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-link-function"
   },
   {
    "id": "sds/inference#def-confidence-interval",
@@ -4299,6 +4329,10 @@
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
+   "rme/Intro-to-GLMs#def-glm",
+   "sds/exponential-families#def-glm"
+  ],
+  [
    "rme/Intro-to-GLMs#def-interaction",
    "sds/exponential-families#def-interaction"
   ],
@@ -4312,7 +4346,15 @@
   ],
   [
    "rme/Intro-to-GLMs#def-link-function",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-link-function",
    "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-link-function",
+   "sds/exponential-families#def-link-function"
   ],
   [
    "rme/Intro-to-GLMs#def-natural-parameter",
