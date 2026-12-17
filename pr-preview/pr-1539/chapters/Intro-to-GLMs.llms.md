@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17: 20:29:05 (UTC)
+Last modified: 2026-12-17: 20:47:33 (UTC)
 
 # 1 Introduction
 
@@ -747,7 +747,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k$$
 >
-> Source: [\[12\]](#ref-wikipedia_interaction_statistics).
+> Source: [\[12\]](#ref-wikipedia_interaction_term).
 
 > **NOTE:**
 >
@@ -1774,7 +1774,7 @@ Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 
 
 \[12\]
 
-Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_(statistics)>
+Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_term>
 
 Back to top
 
