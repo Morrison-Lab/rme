@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-18: 4:58:19 (UTC)
+Last modified: 2026-12-18: 5:24:39 (UTC)
 
 # 1 Introduction
 
@@ -852,7 +852,9 @@ The [link functions](#def-link-function) listed in the structure of a [GLM](#def
 
 > **NOTE:**
 >
-> **Definition 12 (Natural parameter)** In an exponential dispersion family ([Definition 11](#def-exponential-dispersion-family)), the parameter $\theta$ is the **natural parameter** [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e).
+> **Definition 12 (Natural parameter)**  
+>
+> In an exponential dispersion family ([Definition 11](#def-exponential-dispersion-family)), the parameter $\theta$ is the **[natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter)** [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e), [\[16\]](#ref-wikipedia_natural_parameter).
 
 > **NOTE:**
 >
@@ -1046,7 +1048,9 @@ The [link functions](#def-link-function) listed in the structure of a [GLM](#def
 
 > **NOTE:**
 >
-> **Definition 15 (Canonical link)** In an exponential dispersion family ([Definition 11](#def-exponential-dispersion-family)), the **canonical link** is the link function $g(\cdot)$ ([Definition 5](#def-link-function)) that sets the [linear predictor](#def-linear-predictor) equal to the natural parameter: $g(\mu) \stackrel{\text{def}}{=}\theta$ [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e).
+> **Definition 15 (Canonical link)**  
+>
+> In an exponential dispersion family ([Definition 11](#def-exponential-dispersion-family)), the **[canonical link](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link)** is the [link function](#def-link-function) $g(\cdot)$ that sets the [linear predictor](#def-linear-predictor) equal to the natural parameter: $g(\mu) \stackrel{\text{def}}{=}\theta$ [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e), [\[17\]](#ref-wiktionary_canonical), [\[18\]](#ref-wiktionary_link).
 
 > **NOTE:**
 >
@@ -1791,6 +1795,18 @@ Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 
 \[15\]
 
 Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_term>
+
+\[16\]
+
+Wikipedia contributors, “Natural parameter — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_parameter>
+
+\[17\]
+
+Wiktionary contributors, “Canonical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/canonical>
+
+\[18\]
+
+Wiktionary contributors, “Link — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/link>
 
 Back to top
 

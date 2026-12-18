@@ -4127,6 +4127,16 @@
    "url": "https://morrison-lab.github.io/sds/estimation.html#def-unbiased"
   },
   {
+   "id": "sds/exploratory-descriptive#def-observation",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-observation",
+   "kind": "def",
+   "title": "observation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
+  },
+  {
    "id": "sds/exploratory-descriptive#def-population",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -4145,6 +4155,16 @@
    "title": "sample mean",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean"
+  },
+  {
+   "id": "sds/exponential-families#def-canonical-link",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-canonical-link",
+   "kind": "def",
+   "title": "canonical link",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link"
   },
   {
    "id": "sds/exponential-families#def-glm",
@@ -4215,6 +4235,16 @@
    "title": "link function",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-link-function"
+  },
+  {
+   "id": "sds/exponential-families#def-natural-parameter",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-natural-parameter",
+   "kind": "def",
+   "title": "natural parameter",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter"
   },
   {
    "id": "sds/inference#def-confidence-interval",
@@ -4347,6 +4377,16 @@
    "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression"
   },
   {
+   "id": "sds/logistic-inference#def-replicates",
+   "site": "sds",
+   "page": "logistic-inference",
+   "div": "def-replicates",
+   "kind": "def",
+   "title": "replicates",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates"
+  },
+  {
    "id": "sds/model-validation#def-leverage",
    "site": "sds",
    "page": "model-validation",
@@ -4431,6 +4471,10 @@
    "rme/Intro-to-GLMs#def-link-function"
   ],
   [
+   "rme/Intro-to-GLMs#def-canonical-link",
+   "sds/exponential-families#def-canonical-link"
+  ],
+  [
    "rme/Intro-to-GLMs#def-dispersion-parameter",
    "rme/Intro-to-GLMs#def-exponential-dispersion-family"
   ],
@@ -4489,6 +4533,10 @@
   [
    "rme/Intro-to-GLMs#def-natural-parameter",
    "rme/Intro-to-GLMs#def-exponential-dispersion-family"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-natural-parameter",
+   "sds/exponential-families#def-natural-parameter"
   ],
   [
    "rme/Intro-to-GLMs#def-outcome-distribution",
@@ -4677,6 +4725,18 @@
   [
    "rme/Linear-models-overview#def-predicted-value",
    "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/Linear-models-overview#def-replicates",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/Linear-models-overview#def-replicates",
+   "sds/logistic-inference#def-covariate-pattern"
+  ],
+  [
+   "rme/Linear-models-overview#def-replicates",
+   "sds/logistic-inference#def-replicates"
   ],
   [
    "rme/Linear-models-overview#def-resid-fitted",
