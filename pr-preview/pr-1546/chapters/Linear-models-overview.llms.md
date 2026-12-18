@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-18: 4:41:29 (UTC)
+Last modified: 2026-12-18: 5:01:15 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2378,7 +2378,9 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 
 > **NOTE:**
 >
-> **Definition 7 (Replicates)** If a given covariate pattern has more than one observation in a dataset, those observations are called **replicates**.
+> **Definition 7 (Replicates)**  
+>
+> If a given [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has more than one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a dataset, those observations are called **[replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates)** [\[19\]](#ref-wiktionary_replicates).
 
 > **NOTE:**
 >
@@ -2390,7 +2392,7 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 
 > **NOTE:**
 >
-> *Solution 1* (Replicates in the `birthweight` data). Two covariate patterns are tied for most replicates: males at age 40 weeks and females at age 40 weeks. 40 weeks is the usual length for human pregnancy (Polin et al. [\[19\]](#ref-polin2011fetal)), so this result makes sense.
+> *Solution 1* (Replicates in the `birthweight` data). Two covariate patterns are tied for most replicates: males at age 40 weeks and females at age 40 weeks. 40 weeks is the usual length for human pregnancy (Polin et al. [\[20\]](#ref-polin2011fetal)), so this result makes sense.
 >
 > Show R code
 >
@@ -2566,7 +2568,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 >
 > $$D_0 \stackrel{\text{def}}{=}2\mathopen{}\left(\ell_{\text{sat}} - \ell_0\right)\mathclose{}$$
 >
-> where $\ell_0$ is the maximized log-likelihood of the null model [\[1, Ch. 5\]](#ref-dobson4e), [\[20\]](#ref-wiktionary_null), [\[21\]](#ref-wiktionary_deviance).
+> where $\ell_0$ is the maximized log-likelihood of the null model [\[1, Ch. 5\]](#ref-dobson4e), [\[21\]](#ref-wiktionary_null), [\[22\]](#ref-wiktionary_deviance).
 
 > **NOTE:**
 >
@@ -2974,11 +2976,11 @@ It’s not easy to assess these assumptions from this model. If there are multip
 
 Consider the `hers` data from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e).
 
-The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[22\]](#ref-HulleyStephen1998RToE).
+The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[23\]](#ref-HulleyStephen1998RToE).
 
-The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[22\]](#ref-HulleyStephen1998RToE). Women were followed for a sample mean of 4.1 years [\[22\]](#ref-HulleyStephen1998RToE).
+The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[23\]](#ref-HulleyStephen1998RToE). Women were followed for a sample mean of 4.1 years [\[23\]](#ref-HulleyStephen1998RToE).
 
-The primary outcome was nonfatal myocardial infarction or CHD death [\[22\]](#ref-HulleyStephen1998RToE).
+The primary outcome was nonfatal myocardial infarction or CHD death [\[23\]](#ref-HulleyStephen1998RToE).
 
 > **NOTE:**
 >
@@ -3261,13 +3263,13 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > crossprod(model.matrix(bw_lm2), bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     8.52651e-14
-> #> age         1.45519e-11
-> #> sexmale:age 3.63798e-12
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
 > sum(bw_resid)
-> #> [1] 2.61124e-13
+> #> [1] 2.45137e-13
 > sum(fitted(bw_lm2) * bw_resid)
-> #> [1] -5.02041e-10
+> #> [1] -5.09317e-10
 > ```
 >
 > All three are zero up to floating-point rounding error, as [Theorem 2](#thm-ols-resid-orthogonal) guarantees. Because the model includes an indicator for male babies, the entry of ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.
@@ -3283,7 +3285,7 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > sum(resid(bw_lm0))
 > #> [1] -75.7726
 > sum(bw$age * resid(bw_lm0))
-> #> [1] -6.96332e-12
+> #> [1] -1.03171e-11
 > ```
 >
 > The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.
@@ -4090,7 +4092,7 @@ t_{\text{BF}} \approx t_{n_{1}+n_{2}-2}
 
 #### Breusch–Pagan test (variance changing with covariates)
 
-The Fligner–Killeen and Levene tests compare residual [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across the levels of a grouping variable. The [Breusch–Pagan test](#def-breusch-pagan) instead asks whether the error variance changes with the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) themselves, which can be continuous [\[23\]](#ref-breusch1979simple).
+The Fligner–Killeen and Levene tests compare residual [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across the levels of a grouping variable. The [Breusch–Pagan test](#def-breusch-pagan) instead asks whether the error variance changes with the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) themselves, which can be continuous [\[24\]](#ref-breusch1979simple).
 
 > **NOTE:**
 >
@@ -4100,20 +4102,20 @@ The Fligner–Killeen and Levene tests compare residual [variances](https://morr
 
 > **NOTE:**
 >
-> **Definition 18 (Studentized Breusch–Pagan statistic)** With $R^2_{\text{aux}}$ the coefficient of determination of the auxiliary regression ([Definition 17](#def-auxiliary-regression)), the **studentized Breusch–Pagan statistic** [\[24\]](#ref-koenker1981note) is:
+> **Definition 18 (Studentized Breusch–Pagan statistic)** With $R^2_{\text{aux}}$ the coefficient of determination of the auxiliary regression ([Definition 17](#def-auxiliary-regression)), the **studentized Breusch–Pagan statistic** [\[25\]](#ref-koenker1981note) is:
 >
 > $$\text{BP} \stackrel{\text{def}}{=}n R^2_{\text{aux}}
 > \tag{17}$$
 
 > **NOTE:**
 >
-> **Definition 19 (Original Breusch–Pagan statistic)** In contrast to [Equation 17](#eq-breusch-pagan-stat), the **original Breusch–Pagan statistic** [\[23\]](#ref-breusch1979simple) uses $\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\varepsilon}_i^2$ and regresses $g_i \stackrel{\text{def}}{=}\hat{\varepsilon}_i^2 / \hat{\sigma}^2$ on $z_i$; the statistic is half of that regression’s explained sum of squares.
+> **Definition 19 (Original Breusch–Pagan statistic)** In contrast to [Equation 17](#eq-breusch-pagan-stat), the **original Breusch–Pagan statistic** [\[24\]](#ref-breusch1979simple) uses $\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\varepsilon}_i^2$ and regresses $g_i \stackrel{\text{def}}{=}\hat{\varepsilon}_i^2 / \hat{\sigma}^2$ on $z_i$; the statistic is half of that regression’s explained sum of squares.
 
 > **NOTE:**
 >
-> **Theorem 5 (Null distribution of the Breusch–Pagan statistic)** Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the error variance is constant, ${\operatorname{Var}\mathopen{}\left(Y_i \mid z_i\right)\mathclose{}} = \sigma^2$ for every $i$, both versions of the Breusch–Pagan statistic are approximately $\chi^2_q$ in large samples. The original version also assumes Gaussian errors [\[23\]](#ref-breusch1979simple); the studentized version does not [\[24\]](#ref-koenker1981note).
+> **Theorem 5 (Null distribution of the Breusch–Pagan statistic)** Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the error variance is constant, ${\operatorname{Var}\mathopen{}\left(Y_i \mid z_i\right)\mathclose{}} = \sigma^2$ for every $i$, both versions of the Breusch–Pagan statistic are approximately $\chi^2_q$ in large samples. The original version also assumes Gaussian errors [\[24\]](#ref-breusch1979simple); the studentized version does not [\[25\]](#ref-koenker1981note).
 
-The proof uses large-sample score-test theory, which is beyond the scope of these notes; see Breusch and Pagan [\[23\]](#ref-breusch1979simple) and Koenker [\[24\]](#ref-koenker1981note).
+The proof uses large-sample score-test theory, which is beyond the scope of these notes; see Breusch and Pagan [\[24\]](#ref-breusch1979simple) and Koenker [\[25\]](#ref-koenker1981note).
 
 The null hypothesis concerns the errors, not the residuals: even when the error variance is constant, the residual variances differ with [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) ([Equation 14](#eq-var-resid-leverage)).
 
@@ -4625,7 +4627,7 @@ gamma(3 / 4) * 2^(1 / 4) / sqrt(pi)
 #> [1] 0.822179
 ```
 
-If the line trends upward or downward, the residual variance $\sigma^2$ might not be constant. In a residuals-versus-fitted plot, the same problem shows up as a funnel shape; transforming the outcome $Y$ (for example, with $\log{Y}$ or $\sqrt{Y}$) or using a model that allows non-constant variance can help [\[25, Sec. 3.3.3\]](#ref-james2021islr2e).
+If the line trends upward or downward, the residual variance $\sigma^2$ might not be constant. In a residuals-versus-fitted plot, the same problem shows up as a funnel shape; transforming the outcome $Y$ (for example, with $\log{Y}$ or $\sqrt{Y}$) or using a model that allows non-constant variance can help [\[26, Sec. 3.3.3\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -4678,7 +4680,7 @@ The blue line should be relatively flat and close to 0 here. The curved dashed c
 >
 > This section is adapted from Dobson and Barnett [\[1, Sec. 6.3\]](#ref-dobson4e).
 
-[Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation’s influence on the model fit. [Cook’s distance](#def-cooks-distance) [\[26\]](#ref-cook1977detection) combines them into a single diagnostic.
+[Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation’s influence on the model fit. [Cook’s distance](#def-cooks-distance) [\[27\]](#ref-cook1977detection) combines them into a single diagnostic.
 
 > **NOTE:**
 >
@@ -4732,7 +4734,7 @@ A commonly cited rule of thumb [\[1, Sec. 6.3\]](#ref-dobson4e) flags observatio
 
 $$D_i > 1$$
 
-A more conservative threshold is $D_i > 4/n$ [\[27\]](#ref-bollen1990regression).
+A more conservative threshold is $D_i > 4/n$ [\[28\]](#ref-bollen1990regression).
 
 Observations exceeding either threshold warrant closer inspection: check whether they represent genuine data or recording errors, and consider refitting the model with and without them to assess sensitivity.
 
@@ -4911,7 +4913,7 @@ Suppose the observations have a meaningful order, indexed by $t = 1, \ldots, n$.
 
 > **NOTE:**
 >
-> **Definition 24 (Breusch-Godfrey diagnostic)** For a test of order $p$, we run an auxiliary regression of [residuals](#def-resid-fitted) on: the original regressors, and lagged residuals $e_{t-1}, \ldots, e_{t-p}$. If $R^2_{\text{aux}}$ is from that auxiliary model, the LM statistic is $$\text{LM} = (n - p)R^2_{\text{aux}},$$ and under $H_0: \rho_1 = \cdots = \rho_p = 0$, it is asymptotically $\chi^2_p$ [\[5, Ch. 6\]](#ref-chatterjee2015regression), [\[28, Ch. 11\]](#ref-draper2014applied).
+> **Definition 24 (Breusch-Godfrey diagnostic)** For a test of order $p$, we run an auxiliary regression of [residuals](#def-resid-fitted) on: the original regressors, and lagged residuals $e_{t-1}, \ldots, e_{t-p}$. If $R^2_{\text{aux}}$ is from that auxiliary model, the LM statistic is $$\text{LM} = (n - p)R^2_{\text{aux}},$$ and under $H_0: \rho_1 = \cdots = \rho_p = 0$, it is asymptotically $\chi^2_p$ [\[5, Ch. 6\]](#ref-chatterjee2015regression), [\[29, Ch. 11\]](#ref-draper2014applied).
 
 > **NOTE:**
 >
@@ -5138,11 +5140,11 @@ Suppose the observations have a meaningful order, indexed by $t = 1, \ldots, n$.
 >
 > For both real-data examples, the diagnostics indicate residual dependence, consistent with their time-ordered structure.
 
-No single diagnostic is definitive. In practice, we combine visual and formal diagnostics, and interpret them in the context of study design [\[4, Ch. 12\]](#ref-kutner2005applied), [\[28, Ch. 11\]](#ref-draper2014applied).
+No single diagnostic is definitive. In practice, we combine visual and formal diagnostics, and interpret them in the context of study design [\[4, Ch. 12\]](#ref-kutner2005applied), [\[29, Ch. 11\]](#ref-draper2014applied).
 
 ## 4.9 Model selection
 
-(adapted from Dobson and Barnett [\[1\]](#ref-dobson4e) §6.3.3; for more information on prediction, see James et al. [\[29\]](#ref-james2013introduction) and Harrell [\[30\]](#ref-rms2e)).
+(adapted from Dobson and Barnett [\[1\]](#ref-dobson4e) §6.3.3; for more information on prediction, see James et al. [\[30\]](#ref-james2013introduction) and Harrell [\[31\]](#ref-rms2e)).
 
 If we have a lot of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in our dataset, we might want to choose a small subset to use in our model.
 
@@ -5264,7 +5266,7 @@ $$\operatorname{sRMSE}= \sqrt{
 
 ## 4.10 Train/validation/test splits
 
-In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[25, pp. 198–201\]](#ref-james2021islr2e).
+In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[26, pp. 198–201\]](#ref-james2021islr2e).
 
 - Use the **[training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** to estimate model parameters.
 - Use the **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** to compare candidate models, choose transformations, or tune hyperparameters.
@@ -5274,7 +5276,7 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 
 > **NOTE:**
 >
-> **Example 19 (Numerical example)** The following example ([Example 19](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test [sRMSE](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) on untouched test data [\[25, p. 213\]](#ref-james2021islr2e).
+> **Example 19 (Numerical example)** The following example ([Example 19](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test [sRMSE](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) on untouched test data [\[26, p. 213\]](#ref-james2021islr2e).
 >
 > ``` downlit
 > set.seed(108)
@@ -5693,7 +5695,7 @@ When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-
 
 Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), $C_p$, [AIC](#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise).
 
-For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[29\]](#ref-james2013introduction).
+For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[30\]](#ref-james2013introduction).
 
 Show R code
 
@@ -5729,7 +5731,7 @@ hers_best_subset$metrics |>
 > - It ignores model uncertainty
 > - Results can be unstable across different samples
 >
-> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/predictor-selection.llms.md#sec-pred-sel-lasso) (like Lasso), or subject-matter knowledge instead. See Harrell [\[30\]](#ref-rms2e) and Heinze et al. [\[31\]](#ref-heinze2018variable) for more discussion.
+> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/predictor-selection.llms.md#sec-pred-sel-lasso) (like Lasso), or subject-matter knowledge instead. See Harrell [\[31\]](#ref-rms2e) and Heinze et al. [\[32\]](#ref-heinze2018variable) for more discussion.
 
 Show R code
 
@@ -6342,7 +6344,7 @@ For Gaussian linear regression, the covariance formula holds exactly rather than
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 3.31085e-07
+> #> [1] 2.65427e-08
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
@@ -7191,7 +7193,7 @@ $$\begin{aligned}
 \end{aligned}
 \tag{43}$$
 
-See Hogg et al. [\[32\]](#ref-hoggtanis2015) §7.6 (p. 340).
+See Hogg et al. [\[33\]](#ref-hoggtanis2015) §7.6 (p. 340).
 
 The variance ([Equation 43](#eq-prediction-var)) has two components:
 
@@ -7293,11 +7295,11 @@ We reuse the sequence of ideas developed on `birthweight` — parallel slopes, [
 >
 > This section is based on [\[3, Ch. 4\]](#ref-vittinghoff2e).
 
-The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[22\]](#ref-HulleyStephen1998RToE).
+The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[23\]](#ref-HulleyStephen1998RToE).
 
-The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[22\]](#ref-HulleyStephen1998RToE). Women were followed for a sample mean of 4.1 years [\[22\]](#ref-HulleyStephen1998RToE).
+The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[23\]](#ref-HulleyStephen1998RToE). Women were followed for a sample mean of 4.1 years [\[23\]](#ref-HulleyStephen1998RToE).
 
-The primary outcome was nonfatal myocardial infarction or CHD death [\[22\]](#ref-HulleyStephen1998RToE).
+The primary outcome was nonfatal myocardial infarction or CHD death [\[23\]](#ref-HulleyStephen1998RToE).
 
 Show R code
 
@@ -8534,57 +8536,61 @@ G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics
 
 \[19\]
 
-R. A. Polin, W. W. Fox, and S. H. Abman, *Fetal and neonatal physiology*, 4th ed. Elsevier health sciences, 2011.
+Wiktionary contributors, “Replicates — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/replicates>
 
 \[20\]
 
-Wiktionary contributors, “Null — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/null>
+R. A. Polin, W. W. Fox, and S. H. Abman, *Fetal and neonatal physiology*, 4th ed. Elsevier health sciences, 2011.
 
 \[21\]
 
-Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
+Wiktionary contributors, “Null — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/null>
 
 \[22\]
 
-S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 \[23\]
 
-T. S. Breusch and A. R. Pagan, “A simple test for heteroscedasticity and random coefficient variation,” *Econometrica*, vol. 47, pp. 1287–1294, 1979.
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
 
 \[24\]
 
-R. Koenker, “A note on studentizing a test for heteroscedasticity,” *Journal of Econometrics*, vol. 17, pp. 107–112, 1981.
+T. S. Breusch and A. R. Pagan, “A simple test for heteroscedasticity and random coefficient variation,” *Econometrica*, vol. 47, pp. 1287–1294, 1979.
 
 \[25\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+R. Koenker, “A note on studentizing a test for heteroscedasticity,” *Journal of Econometrics*, vol. 17, pp. 107–112, 1981.
 
 \[26\]
 
-R. D. Cook, “Detection of influential observation in linear regression,” *Technometrics*, vol. 19, no. 1, pp. 15–18, 1977, doi: [10.1080/00401706.1977.10489493](https://doi.org/10.1080/00401706.1977.10489493).
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[27\]
 
-K. A. Bollen and R. W. Jackman, “Regression diagnostics: An expository treatment of outliers and influential cases,” in *Modern methods of data analysis*, J. Fox and J. S. Long, Eds., Newbury Park, CA: Sage, 1990, pp. 257–291.
+R. D. Cook, “Detection of influential observation in linear regression,” *Technometrics*, vol. 19, no. 1, pp. 15–18, 1977, doi: [10.1080/00401706.1977.10489493](https://doi.org/10.1080/00401706.1977.10489493).
 
 \[28\]
 
-N. R. Draper and H. Smith, *Applied regression analysis*, 3rd ed. John Wiley & Sons, 2014. Available: <https://www.wiley.com/en-us/Applied+Regression+Analysis%2C+3rd+Edition-p-9781118625682>
+K. A. Bollen and R. W. Jackman, “Regression diagnostics: An expository treatment of outliers and influential cases,” in *Modern methods of data analysis*, J. Fox and J. S. Long, Eds., Newbury Park, CA: Sage, 1990, pp. 257–291.
 
 \[29\]
 
-G. James, D. Witten, T. Hastie, R. Tibshirani, *et al.*, *An introduction to statistical learning*, vol. 112. Springer, 2013. Available: <https://www.statlearning.com/>
+N. R. Draper and H. Smith, *Applied regression analysis*, 3rd ed. John Wiley & Sons, 2014. Available: <https://www.wiley.com/en-us/Applied+Regression+Analysis%2C+3rd+Edition-p-9781118625682>
 
 \[30\]
 
-F. E. Harrell, *Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis*, 2nd ed. Springer, 2015. doi: [10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7).
+G. James, D. Witten, T. Hastie, R. Tibshirani, *et al.*, *An introduction to statistical learning*, vol. 112. Springer, 2013. Available: <https://www.statlearning.com/>
 
 \[31\]
 
-G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
+F. E. Harrell, *Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis*, 2nd ed. Springer, 2015. doi: [10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7).
 
 \[32\]
+
+G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
+
+\[33\]
 
 R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Ninth edition. Boston: Pearson, 2015.
 

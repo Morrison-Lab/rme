@@ -4127,6 +4127,16 @@
    "url": "https://morrison-lab.github.io/sds/estimation.html#def-unbiased"
   },
   {
+   "id": "sds/exploratory-descriptive#def-observation",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-observation",
+   "kind": "def",
+   "title": "observation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
+  },
+  {
    "id": "sds/exploratory-descriptive#def-population",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -4365,6 +4375,16 @@
    "title": "logistic regression",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression"
+  },
+  {
+   "id": "sds/logistic-inference#def-replicates",
+   "site": "sds",
+   "page": "logistic-inference",
+   "div": "def-replicates",
+   "kind": "def",
+   "title": "replicates",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates"
   },
   {
    "id": "sds/model-validation#def-leverage",
@@ -4705,6 +4725,18 @@
   [
    "rme/Linear-models-overview#def-predicted-value",
    "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/Linear-models-overview#def-replicates",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/Linear-models-overview#def-replicates",
+   "sds/logistic-inference#def-covariate-pattern"
+  ],
+  [
+   "rme/Linear-models-overview#def-replicates",
+   "sds/logistic-inference#def-replicates"
   ],
   [
    "rme/Linear-models-overview#def-resid-fitted",
