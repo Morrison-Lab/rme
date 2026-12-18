@@ -1,13 +1,17 @@
 :::{#def-RR}
 #### Relative risk ratio (risk ratio, probability ratio)
 
+<!-- local-definition-ok: restates the sds risk ratio as a function of any two probabilities, with the symbol rho this chapter uses (rme#1523) -->
+<!-- no-graph: a ratio of two numbers; the worked examples later in this chapter compute it for specific groups -->
+
 The ratio of two probabilities $\pi_1$ and $\pi_2$,
 
 $$\rho(\pi_1,\pi_2) \eqdef \frac{\pi_1}{\pi_2}$$
 
 is called the:
 
-- **risk ratio**,
+<!-- check-informal-definitions: allow -->
+- **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)**,
 - **relative risk ratio**,
 - **probability ratio**,
 - or, in some texts, rate ratio (a different quantity in count regression)
