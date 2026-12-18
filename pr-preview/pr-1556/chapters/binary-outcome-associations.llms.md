@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-18: 5:44:56 (UTC)
+Last modified: 2026-12-18: 9:52:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -605,7 +605,7 @@ In [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-re
 >
 > **Definition 8 (Odds)**  
 >
-> The **odds** of an event $A$, is the probability that the event occurs, divided by the probability that it doesn’t occur. We can represent odds with the Greek letter $\omega$ (“omega”). [^1] Thus, in mathematical notation:
+> The **[odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds)** of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the event occurs, divided by the probability that it doesn’t occur [\[9\]](#ref-wiktionary_odds). We can represent odds with the Greek letter $\omega$ (“omega”). [^1] Thus, in mathematical notation:
 >
 > $$\omega\stackrel{\text{def}}{=}\frac{\Pr(A)}{\Pr(\neg A)} \tag{4}$$
 
@@ -1118,7 +1118,7 @@ Now that we have defined [odds](#def-odds), we can introduce another way of comp
 >
 > **Definition 12 (Odds ratio)**  
 >
-> The **[odds ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio)** for two [conditional odds](#def-c-odds), $\omega_1$ and $\omega_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of those [odds](#def-odds) [\[9\]](#ref-wikipedia_odds_ratio):
+> The **[odds ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio)** for two [conditional odds](#def-c-odds), $\omega_1$ and $\omega_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of those [odds](#def-odds) [\[10\]](#ref-wikipedia_odds_ratio):
 >
 > $$\text{ϙ}(\omega_1, \omega_2) \stackrel{\text{def}}{=}\frac{\omega_1}{\omega_2}$$
 
@@ -1378,7 +1378,7 @@ Conditional odds ratios have the same reversibility property:
 
 > **NOTE:**
 >
-> **Example 16 (Reversibility within age strata in the WCGS data)** [Theorem 12](#thm-conditional-OR-swap) says a [conditional odds ratio](#def-OR) is also reversible: $\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C)$. We can illustrate this equality using data from the Western Collaborative Group Study (`wcgs`) [\[10\]](#ref-rosenman1975coronary), a prospective cohort study of coronary heart disease (CHD) in 3,154 men aged 39–59, which classified each participant’s behavioral pattern as Type A (urgent, competitive) or Type B (relaxed). For this example, we take the covariate $B$ to be behavioral pattern (Type A versus Type B), the outcome $A$ to be CHD by 1969, and the conditioning event $C$ to be an age stratum.
+> **Example 16 (Reversibility within age strata in the WCGS data)** [Theorem 12](#thm-conditional-OR-swap) says a [conditional odds ratio](#def-OR) is also reversible: $\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C)$. We can illustrate this equality using data from the Western Collaborative Group Study (`wcgs`) [\[11\]](#ref-rosenman1975coronary), a prospective cohort study of coronary heart disease (CHD) in 3,154 men aged 39–59, which classified each participant’s behavioral pattern as Type A (urgent, competitive) or Type B (relaxed). For this example, we take the covariate $B$ to be behavioral pattern (Type A versus Type B), the outcome $A$ to be CHD by 1969, and the conditioning event $C$ to be an age stratum.
 >
 > Among participants under 50, the [disease odds ratio](#def-disease-OR) (the [odds](#def-odds) of CHD, comparing Type A to Type B) is 2.212757, and the [exposure odds ratio](#def-exposure-OR) (the odds of Type A, comparing CHD cases to non-cases) is 2.212757; the two agree, as [Theorem 12](#thm-conditional-OR-swap) requires.
 >
@@ -1640,9 +1640,9 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 
 #### Odds Ratios in Cross-Sectional Studies
 
-- If a cross-sectional study is a uniform probability sample of a population (which it rarely is), then we can estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) (sometimes called “prevalence risk” or just “risk”) using standard methods [\[11\]](#ref-LEEJAMES1994ORoR), and we can thus also estimate prevalence differences, [prevalence ratios](#def-RR), and prevalence [odds ratios](#def-OR) comparing sub-populations.
+- If a cross-sectional study is a uniform probability sample of a population (which it rarely is), then we can estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) (sometimes called “prevalence risk” or just “risk”) using standard methods [\[12\]](#ref-LEEJAMES1994ORoR), and we can thus also estimate prevalence differences, [prevalence ratios](#def-RR), and prevalence [odds ratios](#def-OR) comparing sub-populations.
 
-- If the cross-sectional study is a stratified probability sample, then we can estimate prevalence, prevalence differences, prevalence ratios, and prevalence odds ratios using specialized methods for complex surveys [\[12\]](#ref-lumleyComplexSurveys2010).
+- If the cross-sectional study is a stratified probability sample, then we can estimate prevalence, prevalence differences, prevalence ratios, and prevalence odds ratios using specialized methods for complex surveys [\[13\]](#ref-lumleyComplexSurveys2010).
 
 - If the study has sampling biases that we cannot adjust for with survey weights, such as in a convenience sample, then we need to treat it in the same way as a [case-control study](#sec-CC-studies), and we cannot validly estimate prevalence, prevalence differences, or prevalence ratios; we can only validly estimate prevalence *[odds](#def-odds)* ratios.
 
@@ -1654,7 +1654,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 >
 > **Definition 15 (log-odds)**  
 >
-> If $\omega$ is the [odds](#def-odds) of an event $A$, then the **log-odds** of $A$, which we will represent by $\eta$ (“eta”), is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$:
+> If $\omega$ is the [odds](#def-odds) of an event $A$, then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$, which we will represent by $\eta$ (“eta”), is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$ [\[14\]](#ref-wikipedia_log-odds):
 >
 > $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{18}$$
 
@@ -2020,19 +2020,27 @@ J. Starmer, “StatQuest with Josh Starmer.” YouTube channel. Available: <http
 
 \[9\]
 
-Wikipedia contributors, “Odds ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds_ratio>
+Wiktionary contributors, “Odds — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/odds>
 
 \[10\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+Wikipedia contributors, “Odds ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds_ratio>
 
 \[11\]
 
-J. Lee, “Odds ratio or relative risk for cross-sectional data?” *International journal of epidemiology*, vol. 23, no. 1, pp. 201–203, 1994, doi: [10.1093/ije/23.1.201](https://doi.org/10.1093/ije/23.1.201).
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[12\]
 
+J. Lee, “Odds ratio or relative risk for cross-sectional data?” *International journal of epidemiology*, vol. 23, no. 1, pp. 201–203, 1994, doi: [10.1093/ije/23.1.201](https://doi.org/10.1093/ije/23.1.201).
+
+\[13\]
+
 T. Lumley, *Complex surveys : A guide to analysis using R*. in Wiley series in survey methodology. Hoboken, N.J: John Wiley, 2010. doi: [10.1002/9780470580066](https://doi.org/10.1002/9780470580066).
+
+\[14\]
+
+Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Log-odds>
 
 Back to top
 
