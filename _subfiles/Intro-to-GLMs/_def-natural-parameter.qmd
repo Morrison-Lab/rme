@@ -6,5 +6,6 @@
 In an exponential dispersion family (@def-exponential-dispersion-family),
 the parameter $\theta$ is the **[natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter)**
 [@dobson4e, Chapter 3;
-@dunn2018generalized, Chapter 5].
+@dunn2018generalized, Chapter 5;
+@wikipedia_natural_parameter].
 :::
