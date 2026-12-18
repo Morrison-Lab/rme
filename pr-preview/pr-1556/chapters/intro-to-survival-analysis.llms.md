@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-18: 10:14:36 (UTC)
+Last modified: 2026-12-18: 10:34:14 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -604,7 +604,7 @@ Another important quantity is the **hazard function**:
 >
 > **Definition 7 (Hazard function, hazard rate, hazard rate function)**  
 >
-> The **hazard function**, **hazard rate**, **hazard rate function**, for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$, typically denoted as $\text{h}(t)$ [^1] or $\lambda(t)$, [^2] is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, given $T \ge t$. Specifically, the hazard function is defined as:
+> The **[hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-hazard)**, **hazard rate**, **hazard rate function**, for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$, typically denoted as $\text{h}(t)$ [^1] or $\lambda(t)$, [^2] is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, given $T \ge t$ [\[9\]](#ref-wikipedia_hazard_function), [\[10\]](#ref-wikipedia_hazard_rate), [\[11\]](#ref-wiktionary_function). Specifically, the hazard function is defined as:
 >
 > $${\lambda}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)$$
 
@@ -886,7 +886,7 @@ The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-
 >
 > **Definition 11 (cumulative hazard)**  
 >
-> The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**, often denoted $\Lambda(t)$ or $\text{H}(t)$, is defined as [\[9\]](#ref-wiktionary_cumulative), [\[10\]](#ref-wiktionary_hazard):
+> The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**, often denoted $\Lambda(t)$ or $\text{H}(t)$, is defined as [\[12\]](#ref-wiktionary_cumulative), [\[13\]](#ref-wiktionary_hazard):
 >
 > $${\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du$$
 
@@ -978,7 +978,7 @@ $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mat
 
 ## 4.8 Hazard versus risk
 
-In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[11, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
+In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[14, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
 
 > The risk and the hazard are different measures. The denominator of the risk—the number of individuals at baseline—is constant across times $k$ and its numerator—all events between baseline and $k$—is cumulative. That is, the risk will stay flat or increase as $k$ increases. On the other hand, the denominator of the hazard—the number of individuals alive at $k$—varies over time $t$ and its numerator includes only recent events—those during interval $k$. That is, the hazard may increase or decrease over time.
 
@@ -992,7 +992,7 @@ To make that comparison precise, consider an event time $T$ that takes values in
 >
 > **Definition 13 (Discrete-time hazard)**  
 >
-> For each $k$ with $\Pr(T \ge k) > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is ${\lambda}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)$, the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[10\]](#ref-wiktionary_hazard), [\[12\]](#ref-wiktionary_discrete-time).
+> For each $k$ with $\Pr(T \ge k) > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is ${\lambda}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)$, the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[13\]](#ref-wiktionary_hazard), [\[15\]](#ref-wiktionary_discrete-time).
 
 > **NOTE:**
 >
@@ -1492,7 +1492,7 @@ $\hat{\lambda}$ depends on the censoring times of the censored observations, but
 >
 > ##### Overview of study
 >
-> This dataset originates from a clinical trial in 1963 for 6-MP treatment vs. placebo for acute leukemia in 42 children [\[13\]](#ref-freireich1963effect).
+> This dataset originates from a clinical trial in 1963 for 6-MP treatment vs. placebo for acute leukemia in 42 children [\[16\]](#ref-freireich1963effect).
 >
 > - Pairs of children:
 >
@@ -3110,7 +3110,7 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 30 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[14\]](#ref-copelan1991treatment)
+> **Example 30 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[17\]](#ref-copelan1991treatment)
 >
 > > **NOTE:**
 > >
@@ -3852,7 +3852,7 @@ However, the timing of many events is not observed with this level of precision.
 
 ## 12.4 Numerical Example: MIRA HSV-2 Study
 
-The `mira_hsv` dataset from the `rmb` package contains data from the MIRA [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct) evaluating HIV prevention [\[15\]](#ref-debruyn2011mira). Participants were tested for HSV-2 antibodies every 3 months.
+The `mira_hsv` dataset from the `rmb` package contains data from the MIRA [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct) evaluating HIV prevention [\[18\]](#ref-debruyn2011mira). Participants were tested for HSV-2 antibodies every 3 months.
 
 The data have a **panel structure**: one row per participant per visit, with the HSV-2 test result at each visit.
 
@@ -3920,7 +3920,7 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> **Example 32 (Time origin choice in the PBC study)** In the Dickson et al. [\[16\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
+> **Example 32 (Time origin choice in the PBC study)** In the Dickson et al. [\[19\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
 >
 > - **Cohort enrollment**: time from when the patient entered the study
 > - **Diagnosis**: time from PBC diagnosis (more biologically meaningful)
@@ -4012,7 +4012,7 @@ stset years_since_diag, failure(status) entry(disease_dur)
 
 ## 13.8 Numerical Example: PBC Study
 
-The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[16\]](#ref-dickson1989prognosis).
+The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[19\]](#ref-dickson1989prognosis).
 
 Here we demonstrate the effect of [left-truncation](#def-left-truncation) by comparing analyses using two different time scales:
 
@@ -4156,33 +4156,45 @@ J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time 
 
 \[9\]
 
-Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
+Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_function>
 
 \[10\]
 
-Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
+Wikipedia contributors, “Survival analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_rate>
 
 \[11\]
 
-M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 \[12\]
 
-Wiktionary contributors, “Discrete-time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrete-time>
+Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
 
 \[13\]
 
-E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
+Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
 
 \[14\]
 
-E. A. Copelan *et al.*, “Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with BuCy2,” 1991, doi: [10.1182/blood.V78.3.838.838](https://doi.org/10.1182/blood.V78.3.838.838).
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
 
 \[15\]
 
-G. de Bruyn *et al.*, “Safety and effectiveness of the diaphragm used with lubricant gel for prevention of HIV acquisition in southern african women: A randomised controlled trial,” *Sexually Transmitted Infections*, vol. 87, no. 4, pp. 309–315, 2011, doi: [10.1136/sti.2010.044990](https://doi.org/10.1136/sti.2010.044990).
+Wiktionary contributors, “Discrete-time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrete-time>
 
 \[16\]
+
+E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
+
+\[17\]
+
+E. A. Copelan *et al.*, “Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with BuCy2,” 1991, doi: [10.1182/blood.V78.3.838.838](https://doi.org/10.1182/blood.V78.3.838.838).
+
+\[18\]
+
+G. de Bruyn *et al.*, “Safety and effectiveness of the diaphragm used with lubricant gel for prevention of HIV acquisition in southern african women: A randomised controlled trial,” *Sexually Transmitted Infections*, vol. 87, no. 4, pp. 309–315, 2011, doi: [10.1136/sti.2010.044990](https://doi.org/10.1136/sti.2010.044990).
+
+\[19\]
 
 E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, “Prognosis in primary biliary cirrhosis: Model for decision making,” *Hepatology*, vol. 10, no. 1, pp. 1–7, 1989, doi: [10.1002/hep.1840100102](https://doi.org/10.1002/hep.1840100102).
 
