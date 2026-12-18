@@ -1,10 +1,15 @@
 :::{#def-logodds}
 #### log-odds
+
+<!-- local-definition-ok: rme names the log-odds eta for its logistic regression chapter; pds's definition is the general one -->
+
 ::: notes
 If $\omega$ is the [odds](#def-odds) of an event $A$,
-then the **log-odds** of $A$,
+then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$,
 which we will represent by $\logodds$ ("eta"),
-is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$:
+<!-- check-literal-math-letters: allow -->
+is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$
+[@wikipedia_log-odds]:
 :::
 
 $$\logodds \eqdef \logf{\omega}$${#eq-def-logodds}
