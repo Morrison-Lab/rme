@@ -2,6 +2,7 @@
 #### Poisson regression model
 
 <!-- local-definition-ok: restates the sds Poisson regression model with the coefficient and exposure notation this chapter uses (rme#1523) -->
+<!-- def-equiv-ok: the displayed chain predates this link-only edit; restructuring it is rme#1543 -->
 
 Let $Y$ be a count outcome,
 $\vX$ a covariate vector,
