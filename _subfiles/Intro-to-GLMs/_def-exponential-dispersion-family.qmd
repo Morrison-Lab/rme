@@ -1,0 +1,15 @@
+::: {#def-exponential-dispersion-family}
+#### Exponential dispersion family
+
+A distribution belongs to the **exponential dispersion family**
+if its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) (or [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)) can be written as
+
+$$
+f(y; \theta, \phi)
+= \expf{\frac{y\,\theta - b(\theta)}{\phi} + c(y, \phi)}
+$$
+
+for some functions $b(\cdot)$ and $c(\cdot, \cdot)$
+[@dobson4e, Chapter 3;
+@dunn2018generalized, Chapter 5].
+:::

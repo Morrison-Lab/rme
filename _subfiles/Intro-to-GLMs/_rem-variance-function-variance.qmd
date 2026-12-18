@@ -1,0 +1,6 @@
+:::{#rem-variance-function-variance}
+#### The variance function and the variance
+
+By @thm-edf-mean-variance and @def-variance-function,
+$\Varf{Y} = \phi\, V(\mu)$.
+:::

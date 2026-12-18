@@ -1,0 +1,10 @@
+:::{#def-canonical-link}
+#### Canonical link
+
+In an exponential dispersion family (@def-exponential-dispersion-family),
+the **canonical link** is the link function $g(\cdot)$ (@def-link-function)
+that sets the [linear predictor](#def-linear-predictor) equal to the natural parameter:
+$g(\mu) \eqdef \theta$
+[@dobson4e, Chapter 3;
+@dunn2018generalized, Chapter 5].
+:::
