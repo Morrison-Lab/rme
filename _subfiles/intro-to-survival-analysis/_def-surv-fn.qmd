@@ -1,0 +1,20 @@
+:::{#def-surv-fn}
+
+#### Survival function (survivor function)
+
+:::: notes
+Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$,
+the **survival function** or **survivor function**,
+denoted $\surv(t)$,
+is the probability
+that the event time is later than $t$.
+If the event in a clinical trial is death,
+then $\surv(t)$ is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) fraction
+of the original population at time 0
+who have survived up to time $t$
+and are still alive at time $t$; that is:
+::::
+
+$$\surv(t) \eqdef \Pr(T > t)$$
+
+:::

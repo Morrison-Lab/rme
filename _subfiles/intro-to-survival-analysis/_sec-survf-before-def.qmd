@@ -1,0 +1,5 @@
+::: notes
+For survival data, a more important quantity is the **survival
+function**:
+:::
+
