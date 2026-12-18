@@ -9,7 +9,7 @@ the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables
 $\haz_k \eqdef \Pr(T = k \mid T \ge k)$,
 the probability of an event in interval $k$
 <!-- check-literal-math-letters: allow -->
-among those still event-free at the start of interval $k$
-[@wikipedia_discrete-time;
+among the people still event-free at the start of interval $k$
+[@wiktionary_discrete-time;
 @wiktionary_hazard].
 :::
