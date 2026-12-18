@@ -303,6 +303,26 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-event"
   },
   {
+   "id": "pds/probability-basics#def-log-odds",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-log-odds",
+   "kind": "def",
+   "title": "log odds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds"
+  },
+  {
+   "id": "pds/probability-basics#def-odds",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-odds",
+   "kind": "def",
+   "title": "odds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-odds"
+  },
+  {
    "id": "pds/probability-basics#def-probability",
    "site": "pds",
    "page": "probability-basics",
@@ -4924,7 +4944,23 @@
   ],
   [
    "rme/binary-outcome-associations#def-logodds",
+   "pds/probability-basics#def-log-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#def-logodds",
    "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#def-odds",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "rme/binary-outcome-associations#def-odds",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#def-odds",
+   "pds/probability-basics#def-probability"
   ],
   [
    "rme/binary-outcome-associations#def-risk-epi",
