@@ -2,7 +2,6 @@
 #### Deviance and residual deviance
 <!-- local-definition-ok: restates the sds GLM deviance in this chapter's notation (\evb, model M), with the dispersion remark this chapter uses (rme#1523) -->
 
-
 Let $\llik_{\text{sat}}$ be the maximized log-likelihood
 of the saturated model (@def-saturated-model),
 and let $\llik(\evb)$ be the maximized log-likelihood of a model $M$

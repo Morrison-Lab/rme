@@ -2,7 +2,6 @@
 #### Null deviance
 <!-- local-definition-ok: restates the sds GLM null deviance in this chapter's notation, with the null model of @def-null-model (rme#1523) -->
 
-
 <!-- check-literal-math-letters: allow -->
 The **[null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance)** $D_0$ is the [deviance](#def-deviance) of the [null model](#def-null-model):
 
@@ -11,5 +10,7 @@ D_0 \eqdef 2\paren{\llik_{\text{sat}} - \llik_0}
 $$
 
 where $\llik_0$ is the maximized log-likelihood of the null model
-[@dobson4e, Chapter 5].
+[@dobson4e, Chapter 5;
+@wiktionary_null;
+@wiktionary_deviance].
 :::

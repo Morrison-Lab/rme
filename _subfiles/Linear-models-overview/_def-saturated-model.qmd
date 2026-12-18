@@ -2,7 +2,6 @@
 #### Saturated model (full model, maximal model)
 <!-- local-definition-ok: restates the sds GLM saturated model in this chapter's notation (q patterns, \mu_k) (rme#1523) -->
 
-
 Consider a dataset with $q$ distinct covariate patterns $\vx_1, \ldots, \vx_q$,
 and an outcome distribution family
 (for example, Gaussian, Bernoulli, or Poisson).
