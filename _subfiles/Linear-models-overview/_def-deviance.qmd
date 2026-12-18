@@ -1,5 +1,5 @@
 :::{#def-deviance}
-#### Deviance, residual deviance
+#### Deviance and residual deviance
 <!-- local-definition-ok: restates the sds GLM deviance in this chapter's notation (\evb, model M), with the dispersion remark this chapter uses (rme#1523) -->
 
 
@@ -8,7 +8,7 @@ of the saturated model (@def-saturated-model),
 and let $\llik(\evb)$ be the maximized log-likelihood of a model $M$
 with the same outcome distribution family.
 <!-- check-literal-math-letters: allow -->
-The **[deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance)** of model $M$, also called its **residual deviance**, is:
+The **[deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance)** of model $M$, also called the **residual deviance**, is:
 
 $$
 D \eqdef 2\paren{\llik_{\text{sat}} - \llik(\evb)}
