@@ -1,16 +1,13 @@
-::: notes
-In [logistic regression](logistic-regression.qmd#def-logistic-regression), we will make use of a mathematically-convenient transformation of probability, called *odds*:
-:::
-
-{{< slidebreak >}}
-
 :::{#def-odds}
 #### Odds
 
+<!-- local-definition-ok: rme states the odds as Pr(A)/Pr(not A) and introduces the omega symbol for its logistic regression chapter; pds's definition is the general one -->
+
 ::: notes
-The **odds** of an event $A$,
-is the probability that the event occurs,
-divided by the probability that it doesn't occur.
+The **[odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds)** of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$,
+is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the event occurs,
+divided by the probability that it doesn't occur
+[@wiktionary_odds].
 We can represent odds with the Greek letter $\odds$ ("omega").
 ^[The name "omega" is a contraction of "o mega", 
 which means "long o" in Greek,
