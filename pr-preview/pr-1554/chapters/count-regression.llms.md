@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-18: 5:29:51 (UTC)
+Last modified: 2026-12-18: 9:52:47 (UTC)
 
 # Acknowledgements
 
