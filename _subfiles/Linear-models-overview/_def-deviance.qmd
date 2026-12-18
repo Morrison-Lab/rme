@@ -1,5 +1,5 @@
 :::{#def-deviance}
-#### Deviance (residual deviance)
+#### Deviance, residual deviance
 <!-- local-definition-ok: restates the sds GLM deviance in this chapter's notation (\evb, model M), with the dispersion remark this chapter uses (rme#1523) -->
 
 
