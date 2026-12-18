@@ -1,10 +1,12 @@
 :::{#def-saturated-model}
 #### Saturated model (full model, maximal model)
+<!-- local-definition-ok: restates the sds GLM saturated model in this chapter's notation (q patterns, \mu_k) (rme#1523) -->
+
 
 Consider a dataset with $q$ distinct covariate patterns $\vx_1, \ldots, \vx_q$,
 and an outcome distribution family
 (for example, Gaussian, Bernoulli, or Poisson).
-The **saturated model** for that dataset and family
+The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family
 (also called the **full model** or **maximal model**)
 gives each distinct covariate pattern its own free mean parameter:
 
