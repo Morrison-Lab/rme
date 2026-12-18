@@ -33,6 +33,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years"
   },
   {
+   "id": "mds/algebra-sums#def-ratio",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-ratio",
+   "kind": "def",
+   "title": "ratio",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
+  },
+  {
    "id": "mds/calculus-derivatives#def-derivative",
    "site": "mds",
    "page": "calculus-derivatives",
@@ -281,6 +291,16 @@
    "title": "event",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-event"
+  },
+  {
+   "id": "pds/probability-basics#def-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-probability",
+   "kind": "def",
+   "title": "probability",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
   {
    "id": "pds/probability-basics#thm-prob-subset",
@@ -3917,6 +3937,26 @@
    "external": false
   },
   {
+   "id": "sds/categorical-tests#def-odds-ratio",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-odds-ratio",
+   "kind": "def",
+   "title": "odds ratio",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio"
+  },
+  {
+   "id": "sds/categorical-tests#def-risk-difference",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-risk-difference",
+   "kind": "def",
+   "title": "risk difference",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference"
+  },
+  {
    "id": "sds/correlation-regression#def-design-matrix",
    "site": "sds",
    "page": "correlation-regression",
@@ -4658,11 +4698,27 @@
   ],
   [
    "rme/binary-outcome-associations#def-OR",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "rme/binary-outcome-associations#def-OR",
    "rme/binary-outcome-associations#def-c-odds"
   ],
   [
    "rme/binary-outcome-associations#def-OR",
    "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#def-OR",
+   "sds/categorical-tests#def-odds-ratio"
+  ],
+  [
+   "rme/binary-outcome-associations#def-RD",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "rme/binary-outcome-associations#def-RD",
+   "sds/categorical-tests#def-risk-difference"
   ],
   [
    "rme/binary-outcome-associations#def-RRD",
