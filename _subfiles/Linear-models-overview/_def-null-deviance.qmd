@@ -3,7 +3,7 @@
 <!-- local-definition-ok: restates the sds GLM null deviance in this chapter's notation, with the null model of @def-null-model (rme#1523) -->
 
 
-The **[null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance)** $D_0$ is the deviance (@def-deviance) of the null model (@def-null-model):
+The **[null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance)** $D_0$ is the [deviance](#def-deviance) of the [null model](#def-null-model):
 
 $$
 D_0 \eqdef 2\paren{\llik_{\text{sat}} - \llik_0}
