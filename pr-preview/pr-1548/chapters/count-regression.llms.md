@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-18: 3:54:39 (UTC)
+Last modified: 2026-12-18: 4:26:27 (UTC)
 
 # Acknowledgements
 
@@ -112,11 +112,13 @@ This chapter presents models for [count data](https://morrison-lab.github.io/sds
 
 > **NOTE:**
 >
-> **Definition 1 (Poisson regression model)** Let $Y$ be a count outcome, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the events in $Y$ are counted. A **Poisson regression model** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
+> **Definition 1 (Poisson regression model)**  
+>
+> Let $Y$ be a count outcome, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the events in $Y$ are counted. A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
 >
 > $$Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t \sim \operatorname{Pois}(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t))$$
 >
-> whose mean is the event rate $\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure, with the log of the event rate equal to a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+> whose mean is the event rate $\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure, with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate equal to a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[6\]](#ref-wikipedia_poisson_regression), [\[7\]](#ref-wiktionary_model):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}} &= \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},t) \\
@@ -241,7 +243,9 @@ So Poisson regression coefficients are naturally interpreted through rate ratios
 
 > **NOTE:**
 >
-> **Definition 2 (Rate ratio between covariate patterns)** In a model for the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a function of the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **rate ratio** comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is
+> **Definition 2 (Rate ratio between covariate patterns)**  
+>
+> In a model for the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a function of the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is
 >
 > $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}$$
 
@@ -393,7 +397,7 @@ needles <-
 
 This example, from Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), models *risky drug-use behavior* — needle sharing — among injection drug users (IDUs), a behavior of public-health interest because shared syringes can transmit blood-borne infections. We examine how needle-sharing frequency relates to participants’ age, sex, ethnicity, housing status (homelessness), drug-use patterns, HIV serostatus, sexual-abuse history, and hopelessness score; injection frequency reflects how often each participant has the opportunity to share a syringe.
 
-These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[6\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
+These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[8\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
 
 > **NOTE:**
 >
@@ -1066,7 +1070,7 @@ irr <- exp(coef(glm1))
 
 > **NOTE:**
 >
-> **Example 5 (Fitted totals for automobile insurance claims)** The `Insurance` data distributed with the `MASS` R package [\[7\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
+> **Example 5 (Fitted totals for automobile insurance claims)** The `Insurance` data distributed with the `MASS` R package [\[9\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
 >
 > Show R code
 >
@@ -1897,7 +1901,7 @@ glm1_nb <- glmmTMB::glmmTMB(
 )
 ```
 
-We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[8\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[7\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 8](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
+We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[10\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[9\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 8](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
 
 Show R code
 
@@ -2019,7 +2023,7 @@ zinf_pois |>
 >
 > Table 9: Zero-inflated Poisson model
 
-Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[9\]](#ref-pscl08)).
+Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[11\]](#ref-pscl08)).
 
 #### Zero-inflated negative binomial model
 
@@ -2137,7 +2141,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Exercise 7 (Interpreting Poisson regression coefficients)** (adapted from Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 5, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9)
+> **Exercise 7 (Interpreting Poisson regression coefficients)** (adapted from Dunn and Smyth [\[12\]](#ref-dunn2018generalized), Chapter 5, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9)
 >
 > Consider a Poisson log-linear model for the expected number of events $\mu_i$:
 >
@@ -2187,7 +2191,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Exercise 8 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 4)
+> **Exercise 8 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[12\]](#ref-dunn2018generalized), Chapter 4)
 >
 > Consider the Poisson log-linear model ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i$, with $Y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$.
 >
@@ -2262,21 +2266,29 @@ R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. 
 
 \[6\]
 
-J. I. Tsui, E. Vittinghoff, J. A. Hahn, J. L. Evans, P. J. Davidson, and K. Page, “Risk behaviors after hepatitis C virus seroconversion in young injection drug users in San Francisco,” *Drug and Alcohol Dependence*, vol. 105, no. 1–2, pp. 160–163, 2009, doi: [10.1016/j.drugalcdep.2009.05.022](https://doi.org/10.1016/j.drugalcdep.2009.05.022).
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
 
 \[7\]
 
-W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[8\]
 
-M. E. Brooks *et al.*, “glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling,” *The R Journal*, vol. 9, no. 2, pp. 378–400, 2017, doi: [10.32614/RJ-2017-066](https://doi.org/10.32614/RJ-2017-066).
+J. I. Tsui, E. Vittinghoff, J. A. Hahn, J. L. Evans, P. J. Davidson, and K. Page, “Risk behaviors after hepatitis C virus seroconversion in young injection drug users in San Francisco,” *Drug and Alcohol Dependence*, vol. 105, no. 1–2, pp. 160–163, 2009, doi: [10.1016/j.drugalcdep.2009.05.022](https://doi.org/10.1016/j.drugalcdep.2009.05.022).
 
 \[9\]
 
-A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
 
 \[10\]
+
+M. E. Brooks *et al.*, “glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling,” *The R Journal*, vol. 9, no. 2, pp. 378–400, 2017, doi: [10.32614/RJ-2017-066](https://doi.org/10.32614/RJ-2017-066).
+
+\[11\]
+
+A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
+
+\[12\]
 
 P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
