@@ -9,7 +9,7 @@ then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html
 which we will represent by $\logodds$ ("eta"),
 <!-- check-literal-math-letters: allow -->
 is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$
-[@wiktionary_log-odds]:
+[@wikipedia_log-odds]:
 :::
 
 $$\logodds \eqdef \logf{\omega}$${#eq-def-logodds}
