@@ -1,5 +1,8 @@
 ::: {#def-replicates}
 #### Replicates
-If a given covariate pattern has more than one observation in a dataset, 
-those observations are called **replicates**.
+
+<!-- local-definition-ok: rme calls the observations of a pattern replicates only when there are two or more; sds's general definition counts every observation of a pattern -->
+
+If a given [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has more than one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a dataset,
+those observations are called **[replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates)** [@wiktionary_replicate].
 :::
