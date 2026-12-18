@@ -2,6 +2,10 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof.qmd >}}
 
+{{< include _subfiles/Linear-models-overview/_def-replicates.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated.qmd >}}
+
 ## Diagnostics {#sec-diagnose-LMs}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diagnostics.qmd >}}
