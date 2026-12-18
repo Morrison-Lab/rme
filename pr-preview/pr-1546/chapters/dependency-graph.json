@@ -4397,6 +4397,26 @@
    "url": "https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf"
   },
   {
+   "id": "sds/poisson-regression#def-poisson-regression",
+   "site": "sds",
+   "page": "poisson-regression",
+   "div": "def-poisson-regression",
+   "kind": "def",
+   "title": "poisson regression",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression"
+  },
+  {
+   "id": "sds/poisson-regression#def-rate-ratio",
+   "site": "sds",
+   "page": "poisson-regression",
+   "div": "def-rate-ratio",
+   "kind": "def",
+   "title": "rate ratio",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio"
+  },
+  {
    "id": "sds/prediction#def-fitted-value",
    "site": "sds",
    "page": "prediction",
@@ -5062,6 +5082,10 @@
   ],
   [
    "rme/count-regression#def-poisson-reg",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "rme/count-regression#def-poisson-reg",
    "mds/algebra-sums#def-person-years"
   ],
   [
@@ -5077,12 +5101,20 @@
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
+   "rme/count-regression#def-poisson-reg",
+   "sds/poisson-regression#def-poisson-regression"
+  ],
+  [
    "rme/count-regression#def-quasipoisson",
    "rme/Intro-to-GLMs#def-pearson-chisq-glm"
   ],
   [
    "rme/count-regression#def-rate-ratio-patterns",
    "pds/distributions#def-event-rate"
+  ],
+  [
+   "rme/count-regression#def-rate-ratio-patterns",
+   "sds/poisson-regression#def-rate-ratio"
   ],
   [
    "rme/count-regression#def-zip-reg",
