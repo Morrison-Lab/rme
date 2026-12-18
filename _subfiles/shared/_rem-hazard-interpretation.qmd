@@ -1,0 +1,8 @@
+:::{#rem-hazard-interpretation}
+
+##### Interpretation of the hazard function
+
+If $T$ represents the time at which an event occurs,
+then $\haz(t)$ is the probability that the event occurs at time $t$,
+given that it has not occurred prior to time $t$.
+:::
