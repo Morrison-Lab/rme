@@ -1,0 +1,7 @@
+::: notes
+A risk is a probability,
+so it is unitless and lies between 0 and 1.
+A risk is only fully specified once its population and time period are stated:
+"the risk of MI" means nothing until we say
+*whose* risk, and over *how long*.
+:::
