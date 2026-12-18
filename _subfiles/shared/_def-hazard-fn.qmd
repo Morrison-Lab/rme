@@ -2,8 +2,10 @@
 
 ##### Hazard function, hazard rate, hazard rate function
 
+<!-- local-definition-ok: rme's survival chapters state the hazard as the conditional density their sources write; pds's definition is the general limit form -->
+
 ::: notes
-The **hazard function**, **hazard rate**,  **hazard rate function**, 
+The **[hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-hazard)**, **hazard rate**,  **hazard rate function**, 
 for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$,
 typically denoted as 
 $\text{h}(t)$
@@ -15,7 +17,10 @@ $\text{h}(t)$
 or $\lambda(t)$,
 ^[for example, in @me4 and @kalbfleisch2011statistical]
 is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, 
-given $T \ge t$.
+given $T \ge t$
+[@wikipedia_hazard_function;
+@wikipedia_hazard_rate;
+@wiktionary_function].
 Specifically, the hazard function is defined as:
 :::
 
