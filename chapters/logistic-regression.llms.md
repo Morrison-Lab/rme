@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-18: 4:25:10 (UTC)
+Last modified: 2026-12-18: 4:58:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -116,7 +116,9 @@ This content is adapted from:
 
 > **NOTE:**
 >
-> **Definition 1 (Logistic regression model)** **Logistic regression** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes, conditional on one or more *predictors* (also called *covariates*).
+> **Definition 1 (Logistic regression model)**  
+>
+> **[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes, [conditional on](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) one or more *[predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)* (also called *[covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)*) [\[4\]](#ref-wikipedia_logistic_regression).
 
 > **NOTE:**
 >
@@ -176,15 +178,15 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Introduction to Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-03-30.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-1%20Introduction%20to%20Logistic%20Regression.pdf)) continues from [risks and odds ratios](../chapters/binary-outcome-associations.llms.md) to [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm), the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) link, and fitting and interpreting [logistic regression models](#def-logistic-regression) in R [\[4\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Introduction to Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-03-30.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-1%20Introduction%20to%20Logistic%20Regression.pdf)) continues from [risks and odds ratios](../chapters/binary-outcome-associations.llms.md) to [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm), the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) link, and fitting and interpreting [logistic regression models](#def-logistic-regression) in R [\[5\]](#ref-rocke2021epi204).
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*StatQuest: Logistic Regression*](https://www.youtube.com/watch?v=yIYKR4sgzI8) gives a visual overview of logistic regression: modeling the probability of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and fitting the model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) rather than least squares [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*StatQuest: Logistic Regression*](https://www.youtube.com/watch?v=yIYKR4sgzI8) gives a visual overview of logistic regression: modeling the probability of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and fitting the model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) rather than least squares [\[6\]](#ref-starmer-statquest).
 
 > **TIP:**
 >
-> Richard McElreath’s [*Modeling Events*](https://www.youtube.com/watch?v=RuBUVQELw-c) (Statistical Rethinking 2026, Lecture A09) accompanies Chapters 10 and 11 of McElreath [\[6\]](#ref-statrethink2e), which cover generalized linear models for binary and count outcomes. The lecture fits these models using Bayesian inference rather than the maximum likelihood estimation used in this chapter [\[7\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Modeling Events*](https://www.youtube.com/watch?v=RuBUVQELw-c) (Statistical Rethinking 2026, Lecture A09) accompanies Chapters 10 and 11 of McElreath [\[7\]](#ref-statrethink2e), which cover generalized linear models for binary and count outcomes. The lecture fits these models using Bayesian inference rather than the maximum likelihood estimation used in this chapter [\[8\]](#ref-mcelreath2026rethinking).
 
 - In [the OC-MI example](../chapters/binary-outcome-associations.llms.md#exm-oc-mi), we estimated the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) and the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of MI for two groups, defined by oral contraceptive use.
 
@@ -333,7 +335,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 > beetles
 > ```
 >
-> Table 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use it as is; the figures show the dose itself, in mg/L, on a log-spaced axis.
+> Table 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use it as is; the figures show the dose itself, in mg/L, on a log-spaced axis.
 
 > **NOTE:**
 >
@@ -357,7 +359,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > [![](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
 >
-> Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles)
+> Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
 ### 2.0.4 Why don’t we use linear regression?
 
@@ -394,7 +396,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > [![](logistic-regression_files/figure-revealjs/unnamed-chunk-4-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
 >
-> Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles)
+> Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
 ### 2.0.5 Zoom out
 
@@ -408,7 +410,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > [![](logistic-regression_files/figure-revealjs/unnamed-chunk-5-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
 >
-> Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles)
+> Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
 ### 2.0.6 log transformation of dose?
 
@@ -428,7 +430,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > [![](logistic-regression_files/figure-revealjs/unnamed-chunk-6-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
 >
-> Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles)
+> Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
 ### 2.0.7 Logistic regression
 
@@ -450,7 +452,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > [![](logistic-regression_files/figure-revealjs/unnamed-chunk-7-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles].")
 >
-> Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles).
+> Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles).
 
 ### 2.0.8 Three parts to regression models
 
@@ -1004,7 +1006,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Logistic Regression Details Pt1: Coefficients*](https://www.youtube.com/watch?v=vN5cNN2-HWE) explains how [logistic regression](#def-logistic-regression) coefficients are interpreted on the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) scale, for both continuous and [categorical predictors](https://morrison-lab.github.io/sds/data.html#def-categorical-var) [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Logistic Regression Details Pt1: Coefficients*](https://www.youtube.com/watch?v=vN5cNN2-HWE) explains how [logistic regression](#def-logistic-regression) coefficients are interpreted on the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) scale, for both continuous and [categorical predictors](https://morrison-lab.github.io/sds/data.html#def-categorical-var) [\[6\]](#ref-starmer-statquest).
 
 > **NOTE:**
 >
@@ -1351,15 +1353,15 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf)) covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](#def-logistic-regression), [deviance](../chapters/Linear-models-overview.llms.md#def-deviance), and comparing models with [AIC](../chapters/Linear-models-overview.llms.md#def-aic) and [deviance tests](#def-deviance-test) [\[4\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf)) covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](#def-logistic-regression), [deviance](../chapters/Linear-models-overview.llms.md#def-deviance), and comparing models with [AIC](../chapters/Linear-models-overview.llms.md#def-aic) and [deviance tests](#def-deviance-test) [\[5\]](#ref-rocke2021epi204).
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc) introduces the idea of maximum likelihood estimation [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc) introduces the idea of maximum likelihood estimation [\[6\]](#ref-starmer-statquest).
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Logistic Regression Details Pt 2: Maximum Likelihood*](https://www.youtube.com/watch?v=BfKanl1aSG0) shows how maximum likelihood estimation fits a logistic regression curve [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Logistic Regression Details Pt 2: Maximum Likelihood*](https://www.youtube.com/watch?v=BfKanl1aSG0) shows how maximum likelihood estimation fits a logistic regression curve [\[6\]](#ref-starmer-statquest).
 
 ## 5.1 Model
 
@@ -1401,7 +1403,7 @@ We estimate the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 > > beetles
 > > ```
 > >
-> > Table 7: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[8\]](#ref-bliss1935beetles)
+> > Table 7: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 >
 > Show R code
 >
@@ -2180,7 +2182,7 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > && \text{(squared norms are non-negative)}
 > \end{aligned}$$
 >
-> A twice-differentiable function whose Hessian is negative semi-definite everywhere is [concave](https://en.wikipedia.org/wiki/Concave_function) [\[9, Sec. 3.1.4\]](#ref-boyd2004convex), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex), and every [stationary point](https://morrison-lab.github.io/mds/optimization.html#def-stationary-point) (every solution of the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathbf{0}_{(p+1) \times 1}$) is a [global maximum](https://en.wikipedia.org/wiki/Concave_function#Properties) [\[9, Sec. 4.2.2\]](#ref-boyd2004convex). In fact, since $\pi_i = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \in (0,1)$ strictly, every diagonal entry $\pi_i(1-\pi_i)$ is strictly positive; so when $\mathbf{X}$ has full column rank, $\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathbf{0}_{n \times 1}$ only for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathbf{0}_{(p+1) \times 1}$, the Hessian is negative definite, the log-likelihood is strictly concave, and the maximum is unique. Consequently, when the [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-newton-raphson) converges, it converges to the unique global [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), not merely to a local optimum.
+> A twice-differentiable function whose Hessian is negative semi-definite everywhere is [concave](https://en.wikipedia.org/wiki/Concave_function) [\[10, Sec. 3.1.4\]](#ref-boyd2004convex), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex), and every [stationary point](https://morrison-lab.github.io/mds/optimization.html#def-stationary-point) (every solution of the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathbf{0}_{(p+1) \times 1}$) is a [global maximum](https://en.wikipedia.org/wiki/Concave_function#Properties) [\[10, Sec. 4.2.2\]](#ref-boyd2004convex). In fact, since $\pi_i = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \in (0,1)$ strictly, every diagonal entry $\pi_i(1-\pi_i)$ is strictly positive; so when $\mathbf{X}$ has full column rank, $\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathbf{0}_{n \times 1}$ only for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathbf{0}_{(p+1) \times 1}$, the Hessian is negative definite, the log-likelihood is strictly concave, and the maximum is unique. Consequently, when the [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-newton-raphson) converges, it converges to the unique global [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), not merely to a local optimum.
 
 Compare with [the linear regression Hessian](../chapters/Linear-models-overview.llms.md#eq-lm-hess):
 
@@ -2372,7 +2374,7 @@ The printed [deviance](../chapters/Linear-models-overview.llms.md#def-deviance) 
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Inference for Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-06.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-3%20Inference%20for%20Logistic%20Regression.pdf)) covers [likelihood ratio tests](#def-lrt) for nested models, [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction), using the Evans County heart disease data [\[4\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Inference for Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-06.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-3%20Inference%20for%20Logistic%20Regression.pdf)) covers [likelihood ratio tests](#def-lrt) for nested models, [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction), using the Evans County heart disease data [\[5\]](#ref-rocke2021epi204).
 
 ## 6.1 Inference for individual predictor coefficients
 
@@ -2978,7 +2980,7 @@ Compare [Theorem 21](#thm-est-se-diff-logodds) with [confidence intervals](../c
 
 ### 7.0.1 Coronary heart disease (WCGS) study data
 
-Let’s use the data from the Western Collaborative Group Study (WCGS) (Rosenman et al. [\[10\]](#ref-rosenman1975coronary)) to explore multiple [logistic regression](#def-logistic-regression):
+Let’s use the data from the Western Collaborative Group Study (WCGS) (Rosenman et al. [\[11\]](#ref-rosenman1975coronary)) to explore multiple [logistic regression](#def-logistic-regression):
 
 *From Vittinghoff et al. [\[2\]](#ref-vittinghoff2e):*
 
@@ -4100,15 +4102,15 @@ Compare with [Table 17](#tbl-model-corner-point).
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)) covers the [deviance goodness-of-fit test](#def-deviance-test) and the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) [\[4\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)) covers the [deviance goodness-of-fit test](#def-deviance-test) and the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) [\[5\]](#ref-rocke2021epi204).
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Saturated Models and Deviance*](https://www.youtube.com/watch?v=9T0wlKdew6I) explains [saturated models](../chapters/Linear-models-overview.llms.md#def-saturated-model), [null deviance](../chapters/Linear-models-overview.llms.md#def-null-deviance), and residual deviance [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Saturated Models and Deviance*](https://www.youtube.com/watch?v=9T0wlKdew6I) explains [saturated models](../chapters/Linear-models-overview.llms.md#def-saturated-model), [null deviance](../chapters/Linear-models-overview.llms.md#def-null-deviance), and residual deviance [\[6\]](#ref-starmer-statquest).
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Logistic Regression Details Pt 3: R-squared and p-value*](https://www.youtube.com/watch?v=xxFYro8QuXA) explains a likelihood-based pseudo-$R^2$ for [logistic regression](#def-logistic-regression) and the [likelihood ratio test](#def-lrt) of the fitted model against the intercept-only model [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Logistic Regression Details Pt 3: R-squared and p-value*](https://www.youtube.com/watch?v=xxFYro8QuXA) explains a likelihood-based pseudo-$R^2$ for [logistic regression](#def-logistic-regression) and the [likelihood ratio test](#def-lrt) of the fitted model against the intercept-only model [\[6\]](#ref-starmer-statquest).
 
 ### 8.0.1 Deviance test
 
@@ -4173,7 +4175,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 > **NOTE:**
 >
-> **Definition 5 (Hosmer-Lemeshow test)** Hosmer and Lemeshow [\[11\]](#ref-hosmer1980goodness) proposed that we group the patterns by their predicted probabilities according to the model of interest. For example, you could group all of the observations with predicted probabilities of 10% or less together, then group the observations with 11%-20% probability together, and so on; $g=10$ categories in all.
+> **Definition 5 (Hosmer-Lemeshow test)** Hosmer and Lemeshow [\[12\]](#ref-hosmer1980goodness) proposed that we group the patterns by their predicted probabilities according to the model of interest. For example, you could group all of the observations with predicted probabilities of 10% or less together, then group the observations with 11%-20% probability together, and so on; $g=10$ categories in all.
 >
 > Then we can construct a statistic $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^g \frac{(o_c - e_c)^2}{e_c}$$ where $o_c$ is the number of events *observed* in group $c$, and $e_c$ is the number of events expected in group $c$ (based on the sum of the [fitted values](https://morrison-lab.github.io/sds/prediction.html#def-fitted-value) $\hat\pi_i$ for observations in group $c$).
 >
@@ -4181,7 +4183,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 > **NOTE:**
 >
-> The [Hosmer-Lemeshow](#def-hosmer-lemeshow) statistic depends on how the observations are grouped. Changing the number of groups $g$, or the cut points used to form them, can change the value of $X^2$ and its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for the same fitted model, so the test can reach different conclusions depending on the grouping choice. Hosmer et al. [\[12\]](#ref-hosmer1997comparison) compare the Hosmer-Lemeshow test against several alternative goodness-of-fit tests and document this sensitivity.
+> The [Hosmer-Lemeshow](#def-hosmer-lemeshow) statistic depends on how the observations are grouped. Changing the number of groups $g$, or the cut points used to form them, can change the value of $X^2$ and its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for the same fitted model, so the test can reach different conclusions depending on the grouping choice. Hosmer et al. [\[13\]](#ref-hosmer1997comparison) compare the Hosmer-Lemeshow test against several alternative goodness-of-fit tests and document this sensitivity.
 
 > **NOTE:**
 >
@@ -4326,8 +4328,8 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 The deviance test ([Definition 4](#def-deviance-test)) and the Hosmer-Lemeshow test ([Definition 5](#def-hosmer-lemeshow)) assess the fit of a single model in absolute terms. To choose between two competing models, we can instead compare their fits against each other, using criteria that trade off fit against complexity:
 
-- AIC = $-2 * \ell(\hat\theta) + 2 * p$ \[lower is better\] [\[13\]](#ref-akaike1974new) (see [the AIC definition](../chapters/Linear-models-overview.llms.md#def-aic))
-- BIC = $-2 * \ell(\hat\theta) + p * \text{log}(n)$ \[lower is better\] [\[14\]](#ref-schwarz1978estimating) (see [the BIC definition](../chapters/Linear-models-overview.llms.md#def-bic))
+- AIC = $-2 * \ell(\hat\theta) + 2 * p$ \[lower is better\] [\[14\]](#ref-akaike1974new) (see [the AIC definition](../chapters/Linear-models-overview.llms.md#def-aic))
+- BIC = $-2 * \ell(\hat\theta) + p * \text{log}(n)$ \[lower is better\] [\[15\]](#ref-schwarz1978estimating) (see [the BIC definition](../chapters/Linear-models-overview.llms.md#def-bic))
 
 A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is not, by itself, evidence that one model is better than another: adding parameters to a model can never decrease its maximized log-likelihood, so the more complex of two nested models always fits at least as well. For **nested** models, the [likelihood ratio test](#def-lrt) accounts for this complexity difference by testing whether the improvement in fit is larger than chance alone would produce:
 
@@ -4423,15 +4425,15 @@ See also [the likelihood ratio test for linear models](../chapters/Linear-models
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)) covers residuals, [leverage](#def-leverage-glm), and influence diagnostics for grouped and ungrouped logistic models, and [overdispersion](../chapters/count-regression.llms.md#def-overdispersion) [\[4\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)) covers residuals, [leverage](#def-leverage-glm), and influence diagnostics for grouped and ungrouped logistic models, and [overdispersion](../chapters/count-regression.llms.md#def-overdispersion) [\[5\]](#ref-rocke2021epi204).
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Deviance Residuals*](https://www.youtube.com/watch?v=JC56jS2gVUE) explains how [deviance residuals](#def-deviance-residual-logistic) are computed and used [\[5\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Deviance Residuals*](https://www.youtube.com/watch?v=JC56jS2gVUE) explains how [deviance residuals](#def-deviance-residual-logistic) are computed and used [\[6\]](#ref-starmer-statquest).
 
 ### 9.0.1 Logistic regression residuals only work for grouped data
 
-The residual and [leverage](#def-leverage-glm) diagnostics in this section follow the logistic-regression diagnostics developed by Pregibon [\[15\]](#ref-pregibon1981logistic); see also Dobson and Barnett [\[1, Ch. 7\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Ch. 5\]](#ref-vittinghoff2e) for textbook treatments.
+The residual and [leverage](#def-leverage-glm) diagnostics in this section follow the logistic-regression diagnostics developed by Pregibon [\[16\]](#ref-pregibon1981logistic); see also Dobson and Barnett [\[1, Ch. 7\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Ch. 5\]](#ref-vittinghoff2e) for textbook treatments.
 
 Show R code
 
@@ -4895,7 +4897,7 @@ where $h_k$ is the leverage of covariate pattern $k$ ([Definition 11](#def-leve
 
 ## 10.1 Objections to odds ratios
 
-Some scholars have raised objections to the use of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) as an effect measurement [\[16\]](#ref-sackett1996down), [\[17\]](#ref-norton2024requiem).
+Some scholars have raised objections to the use of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) as an effect measurement [\[17\]](#ref-sackett1996down), [\[18\]](#ref-norton2024requiem).
 
 As we saw in [the figure comparing risk differences, risk ratios, and odds ratios](../chapters/binary-outcome-associations.llms.md#fig-rd-rr-or), the odds ratio is not very closely correlated with the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD), and the risk difference is typically the metric that ultimately matters for policy decisions.
 
@@ -5546,7 +5548,7 @@ We can now place the observed and causal marginal risks side by side:
 > > && \text{[causal marginal risk theorem]}
 > > \end{aligned}$$
 
-Under complete randomization of $A$, the design delivers $Z \perp\!\!\!\perp A$ together with the other two identification assumptions as parallel consequences — conditional exchangeability (randomized $A$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the potential outcomes, hence also independent given $Z$) and positivity (every level has positive probability in each stratum) — so consistency and randomization alone suffice [\[18, Ch. 2–3\]](#ref-hernan2020causal). (Marginal independence $Z \perp\!\!\!\perp A$ on its own does not imply exchangeability; randomization is the stronger design assumption that yields all three.)
+Under complete randomization of $A$, the design delivers $Z \perp\!\!\!\perp A$ together with the other two identification assumptions as parallel consequences — conditional exchangeability (randomized $A$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the potential outcomes, hence also independent given $Z$) and positivity (every level has positive probability in each stratum) — so consistency and randomization alone suffice [\[19, Ch. 2–3\]](#ref-hernan2020causal). (Marginal independence $Z \perp\!\!\!\perp A$ on its own does not imply exchangeability; randomization is the stronger design assumption that yields all three.)
 
 > **NOTE:**
 >
@@ -5571,7 +5573,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 
 > **NOTE:**
 >
-> **Definition 21 (G-computation (g-formula, standardization))** **G-computation** (also called the **g-formula** or **standardization**) is a procedure for estimating the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Definition 20](#def-causal-marginal-risk)) from observed data [\[19\]](#ref-robins1986new), see also [\[18, Ch. 13\]](#ref-hernan2020causal):
+> **Definition 21 (G-computation (g-formula, standardization))** **G-computation** (also called the **g-formula** or **standardization**) is a procedure for estimating the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Definition 20](#def-causal-marginal-risk)) from observed data [\[20\]](#ref-robins1986new), see also [\[19, Ch. 13\]](#ref-hernan2020causal):
 >
 > 1.  Fit a regression model for $\hat\pi(a, z) = \widehat{\Pr}(Y = 1 \mid A = a, Z = z)$
 > 2.  For each observation $i$, predict the risk under exposure level $a$, writing $\hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)$ for short
@@ -5618,7 +5620,7 @@ Under the identification assumptions of [Theorem 31](#thm-causal-marginal-risk)
 > **Theorem 32 (Consistency of g-computation)** Suppose:
 >
 > - the data $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, are [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) draws from the population;
-> - the outcome regression is correctly specified, so the fitted coefficients are consistent, $\hat\beta \overset{p}{\to} \beta^*$ (standard [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) consistency for a correctly specified GLM; see Agresti [\[20\]](#ref-agresti2015foundations), Chapter 4);
+> - the outcome regression is correctly specified, so the fitted coefficients are consistent, $\hat\beta \overset{p}{\to} \beta^*$ (standard [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) consistency for a correctly specified GLM; see Agresti [\[21\]](#ref-agresti2015foundations), Chapter 4);
 > - the identification assumptions of [Theorem 31](#thm-causal-marginal-risk) hold;
 > - the predictor vectors are uniformly bounded, $\|x_{a,i}\| \le B < \infty$ (as holds when covariates are bounded).
 >
@@ -5698,7 +5700,7 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 45](#exm-wcgs-causal-margina
 
 > **NOTE:**
 >
-> **Definition 22 (Predictive margins)** A **predictive margin** is the fitted risk $\hat\pi(a, z)$ averaged over a chosen set of observations $S$ the term is due to [\[21\]](#ref-graubard1999predictive), [\[22\]](#ref-lane1982analysis) develop the underlying standardization-as-prediction framework:
+> **Definition 22 (Predictive margins)** A **predictive margin** is the fitted risk $\hat\pi(a, z)$ averaged over a chosen set of observations $S$ the term is due to [\[22\]](#ref-graubard1999predictive), [\[23\]](#ref-lane1982analysis) develop the underlying standardization-as-prediction framework:
 >
 > $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i}$$
 >
@@ -5907,9 +5909,9 @@ The **bootstrap** is generally the most straightforward approach and does not re
 
 ### 10.2.2 Bootstrap inference
 
-Adapted from [\[2, Sec. 3.6\]](#ref-vittinghoff2e), p. 62, [\[23, Sec. 7.11\]](#ref-hastie2009esl2e), and [\[24, Ch. 5\]](#ref-james2021islr2e), Section 5.2.
+Adapted from [\[2, Sec. 3.6\]](#ref-vittinghoff2e), p. 62, [\[24, Sec. 7.11\]](#ref-hastie2009esl2e), and [\[25, Ch. 5\]](#ref-james2021islr2e), Section 5.2.
 
-The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by Efron [\[25\]](#ref-efron1979bootstrap); Efron and Tibshirani [\[26\]](#ref-efron1993introduction) give a book-length treatment. For an introduction to the bootstrap, see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci).
+The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by Efron [\[26\]](#ref-efron1979bootstrap); Efron and Tibshirani [\[27\]](#ref-efron1993introduction) give a book-length treatment. For an introduction to the bootstrap, see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci).
 
 > **NOTE:**
 >
@@ -6028,7 +6030,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Bootstrap confidence interval
 >
-> Now we use the bootstrap to estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) and construct a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). In the non-parametric bootstrap, each iteration applies both the model-fitting step and the covariate standardization to the same bootstrap resample. This joint refit-and-restandardize approach mirrors the original world in the bootstrap world and is standard practice for this type of [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) [\[26, Ch. 6\]](#ref-efron1993introduction). (An alternative would hold the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at the observed values, but is less common for [g-computation](#def-g-computation) estimators.)
+> Now we use the bootstrap to estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) and construct a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). In the non-parametric bootstrap, each iteration applies both the model-fitting step and the covariate standardization to the same bootstrap resample. This joint refit-and-restandardize approach mirrors the original world in the bootstrap world and is standard practice for this type of [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) [\[27, Ch. 6\]](#ref-efron1993introduction). (An alternative would hold the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at the observed values, but is less common for [g-computation](#def-g-computation) estimators.)
 >
 > Show R code
 >
@@ -6430,7 +6432,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 >
 > The marginal risk difference equals the weighted average of the [conditional risk differences](#def-cond-rd) exactly, as [Theorem 34](#thm-collapsibility) guarantees. The marginal risk ratio and marginal odds ratio both differ from the weighted average of their conditional counterparts – though the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)’s discrepancy only shows up in the fourth decimal place here, because the [conditional risk ratios](#def-cond-rrr) happen to be nearly homogeneous across the two age strata ($2.105$ vs. $2.100$).
 >
-> Non-collapsibility is distinct from effect-measure modification. The [conditional odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) vary more across strata ($2.213$ vs. $2.308$), and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here: if the conditional risk ratio were instead **constant** across strata, the marginal risk ratio would reproduce it exactly, just like the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD). The odds ratio’s discrepancy is different in kind: even if the conditional odds ratio were held *constant* across strata, the marginal odds ratio would generally still differ from it (and lie closer to the null) [\[18, Ch. 4\]](#ref-hernan2020causal), [\[27\]](#ref-greenland1999confounding), [\[28\]](#ref-greenland1986identifiability), whereas a constant conditional risk difference or risk ratio always reproduces the corresponding marginal measure exactly.
+> Non-collapsibility is distinct from effect-measure modification. The [conditional odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) vary more across strata ($2.213$ vs. $2.308$), and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here: if the conditional risk ratio were instead **constant** across strata, the marginal risk ratio would reproduce it exactly, just like the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD). The odds ratio’s discrepancy is different in kind: even if the conditional odds ratio were held *constant* across strata, the marginal odds ratio would generally still differ from it (and lie closer to the null) [\[19, Ch. 4\]](#ref-hernan2020causal), [\[28\]](#ref-greenland1999confounding), [\[29\]](#ref-greenland1986identifiability), whereas a constant conditional risk difference or risk ratio always reproduces the corresponding marginal measure exactly.
 
 #### Important considerations when computing marginal effects
 
@@ -6488,9 +6490,9 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
     so $\pi_1 / \pi_0 = r$: like the risk difference, the risk ratio is collapsible under a homogeneous conditional effect.
 
-    Odds ratios are non-collapsible in a **stronger** sense than risk ratios: even when the conditional OR is the same in every stratum, the marginal OR is generally different from it (closer to the null) [\[18, Ch. 4\]](#ref-hernan2020causal), [\[27\]](#ref-greenland1999confounding), [\[28\]](#ref-greenland1986identifiability), whereas a constant conditional RD or RR always reproduces the corresponding marginal RD or RR exactly (the marginal RD is the average ${\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}}$ of the stratum-specific RDs by [Theorem 34](#thm-collapsibility), and the average of a constant is that constant).
+    Odds ratios are non-collapsible in a **stronger** sense than risk ratios: even when the conditional OR is the same in every stratum, the marginal OR is generally different from it (closer to the null) [\[19, Ch. 4\]](#ref-hernan2020causal), [\[28\]](#ref-greenland1999confounding), [\[29\]](#ref-greenland1986identifiability), whereas a constant conditional RD or RR always reproduces the corresponding marginal RD or RR exactly (the marginal RD is the average ${\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}}$ of the stratum-specific RDs by [Theorem 34](#thm-collapsibility), and the average of a constant is that constant).
 
-3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[26, Ch. 6\]](#ref-efron1993introduction), [\[29, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
+3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[27, Ch. 6\]](#ref-efron1993introduction), [\[30, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
 
 4.  **Alternative methods**: The multivariate delta method can also be used to compute standard errors analytically, but the formulas are complex. The [`margins`](https://cran.r-project.org/package=margins) package in R provides implementations of the delta method for marginal effects.
 
@@ -6714,13 +6716,13 @@ See [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-bio
 
 # 11 Further reading
 
-- Hosmer et al. [\[30\]](#ref-hosmer2013applied) is a classic textbook on logistic regression
+- Hosmer et al. [\[31\]](#ref-hosmer2013applied) is a classic textbook on logistic regression
 
 # Exercises
 
 > **NOTE:**
 >
-> **Exercise 29 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[31\]](#ref-dunn2018generalized), Chapter 3)
+> **Exercise 29 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[32\]](#ref-dunn2018generalized), Chapter 3)
 >
 > Two researchers are modeling the probability that a patient experiences a side effect, as a function of dose. Define:
 >
@@ -6990,7 +6992,7 @@ Details in [sec](../chapters/logistic-regression.llms.md#sec-gof); here $q$ is t
 
 **Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](../chapters/logistic-regression.llms.md#def-pearson-residual)) $$X^2 = \sum_{k=1}^q X_k^2 \ \dot{\sim} \ \chi^2(q-p)$$
 
-**AIC and BIC** \[lower is better\] ([AIC](../chapters/Linear-models-overview.llms.md#def-aic) [\[13\]](#ref-akaike1974new); [BIC](../chapters/Linear-models-overview.llms.md#def-bic) [\[14\]](#ref-schwarz1978estimating)) $$\text{AIC} = -2 \ell(\hat{\theta}) + 2p,
+**AIC and BIC** \[lower is better\] ([AIC](../chapters/Linear-models-overview.llms.md#def-aic) [\[14\]](#ref-akaike1974new); [BIC](../chapters/Linear-models-overview.llms.md#def-bic) [\[15\]](#ref-schwarz1978estimating)) $$\text{AIC} = -2 \ell(\hat{\theta}) + 2p,
 \qquad \text{BIC} = -2 \ell(\hat{\theta}) + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$$
 
 **Likelihood ratio test** ([def](../chapters/logistic-regression.llms.md#def-lrt); for nested models with $p_0 < p_1$ parameters — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/Linear-models-overview.llms.md#def-saturated-model)’s) $$\Lambda \stackrel{\text{def}}{=}2(\ell_1(\hat{\theta}_1) - \ell_0(\hat{\theta}_0)),
@@ -7076,113 +7078,117 @@ R. W. Nahhas, *Introduction to regression methods for public health using R*. CR
 
 \[4\]
 
-D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+Wikipedia contributors, “Logistic regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logistic_regression>
 
 \[5\]
 
-J. Starmer, “StatQuest with Josh Starmer.” YouTube channel. Available: <https://statquest.org/>
+D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
 
 \[6\]
 
-R. McElreath, *Statistical rethinking : A Bayesian course with examples in R and Stan*, Second edition. in Chapman & hall/CRC texts in statistical science series. Boca Raton, FL: CRC Press, 2020.
+J. Starmer, “StatQuest with Josh Starmer.” YouTube channel. Available: <https://statquest.org/>
 
 \[7\]
 
-R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
+R. McElreath, *Statistical rethinking : A Bayesian course with examples in R and Stan*, Second edition. in Chapman & hall/CRC texts in statistical science series. Boca Raton, FL: CRC Press, 2020.
 
 \[8\]
 
-C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of Applied Biology*, vol. 22, no. 1, pp. 134–167, 1935, doi: [10.1111/j.1744-7348.1935.tb07713.x](https://doi.org/10.1111/j.1744-7348.1935.tb07713.x).
+R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
 
 \[9\]
 
-S. Boyd and L. Vandenberghe, *Convex optimization*. Cambridge, UK: Cambridge University Press, 2004. Available: <https://web.stanford.edu/~boyd/cvxbook/>
+C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of Applied Biology*, vol. 22, no. 1, pp. 134–167, 1935, doi: [10.1111/j.1744-7348.1935.tb07713.x](https://doi.org/10.1111/j.1744-7348.1935.tb07713.x).
 
 \[10\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+S. Boyd and L. Vandenberghe, *Convex optimization*. Cambridge, UK: Cambridge University Press, 2004. Available: <https://web.stanford.edu/~boyd/cvxbook/>
 
 \[11\]
 
-D. W. Hosmer and S. Lemeshow, “Goodness of fit tests for the multiple logistic regression model,” *Communications in Statistics — Theory and Methods*, vol. 9, no. 10, pp. 1043–1069, 1980, Available: <https://doi.org/10.1080/03610928008827941>
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[12\]
 
-D. W. Hosmer, T. Hosmer, S. Le Cessie, and S. Lemeshow, “A comparison of goodness-of-fit tests for the logistic regression model,” *Statistics in Medicine*, vol. 16, no. 9, pp. 965–980, 1997, Available: <https://doi.org/10.1002/(SICI)1097-0258(19970515)16:9%3C965::AID-SIM509%3E3.0.CO;2-O>
+D. W. Hosmer and S. Lemeshow, “Goodness of fit tests for the multiple logistic regression model,” *Communications in Statistics — Theory and Methods*, vol. 9, no. 10, pp. 1043–1069, 1980, Available: <https://doi.org/10.1080/03610928008827941>
 
 \[13\]
 
-H. Akaike, “A new look at the statistical model identification,” *IEEE Transactions on Automatic Control*, vol. 19, no. 6, pp. 716–723, 1974, Available: <https://doi.org/10.1109/TAC.1974.1100705>
+D. W. Hosmer, T. Hosmer, S. Le Cessie, and S. Lemeshow, “A comparison of goodness-of-fit tests for the logistic regression model,” *Statistics in Medicine*, vol. 16, no. 9, pp. 965–980, 1997, Available: <https://doi.org/10.1002/(SICI)1097-0258(19970515)16:9%3C965::AID-SIM509%3E3.0.CO;2-O>
 
 \[14\]
 
-G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics*, vol. 6, no. 2, pp. 461–464, 1978, Available: <https://doi.org/10.1214/aos/1176344136>
+H. Akaike, “A new look at the statistical model identification,” *IEEE Transactions on Automatic Control*, vol. 19, no. 6, pp. 716–723, 1974, Available: <https://doi.org/10.1109/TAC.1974.1100705>
 
 \[15\]
 
-D. Pregibon, “Logistic regression diagnostics,” *The Annals of Statistics*, vol. 9, no. 4, pp. 705–724, 1981, Available: <https://doi.org/10.1214/aos/1176345513>
+G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics*, vol. 6, no. 2, pp. 461–464, 1978, Available: <https://doi.org/10.1214/aos/1176344136>
 
 \[16\]
 
-D. L. Sackett, J. J. Deeks, and D. G. Altman, “Down with odds ratios!” *BMJ Evidence-Based Medicine*, vol. 1, no. 6, p. 164, 1996.
+D. Pregibon, “Logistic regression diagnostics,” *The Annals of Statistics*, vol. 9, no. 4, pp. 705–724, 1981, Available: <https://doi.org/10.1214/aos/1176345513>
 
 \[17\]
 
-E. C. Norton, B. E. Dowd, M. M. Garrido, and M. L. Maciejewski, “Requiem for odds ratios,” *Health Services Research*, vol. 59, no. 4, p. e14337, 2024, doi: <https://doi.org/10.1111/1475-6773.14337>.
+D. L. Sackett, J. J. Deeks, and D. G. Altman, “Down with odds ratios!” *BMJ Evidence-Based Medicine*, vol. 1, no. 6, p. 164, 1996.
 
 \[18\]
 
-M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+E. C. Norton, B. E. Dowd, M. M. Garrido, and M. L. Maciejewski, “Requiem for odds ratios,” *Health Services Research*, vol. 59, no. 4, p. e14337, 2024, doi: <https://doi.org/10.1111/1475-6773.14337>.
 
 \[19\]
 
-J. Robins, “A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,” *Mathematical Modelling*, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: [10.1016/0270-0255(86)90088-6](https://doi.org/10.1016/0270-0255(86)90088-6).
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
 
 \[20\]
 
-A. Agresti, *Foundations of linear and generalized linear models*. John Wiley & Sons, 2015. Available: <https://www.wiley.com/en-us/Foundations+of+Linear+and+Generalized+Linear+Models-p-9781118730034>
+J. Robins, “A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,” *Mathematical Modelling*, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: [10.1016/0270-0255(86)90088-6](https://doi.org/10.1016/0270-0255(86)90088-6).
 
 \[21\]
 
-B. I. Graubard and E. L. Korn, “Predictive margins with survey data,” *Biometrics*, vol. 55, no. 2, pp. 652–659, 1999, doi: [10.1111/j.0006-341X.1999.00652.x](https://doi.org/10.1111/j.0006-341X.1999.00652.x).
+A. Agresti, *Foundations of linear and generalized linear models*. John Wiley & Sons, 2015. Available: <https://www.wiley.com/en-us/Foundations+of+Linear+and+Generalized+Linear+Models-p-9781118730034>
 
 \[22\]
 
-P. W. Lane and J. A. Nelder, “Analysis of covariance and standardization as instances of prediction,” *Biometrics*, vol. 38, no. 3, pp. 613–621, 1982, doi: [10.2307/2530043](https://doi.org/10.2307/2530043).
+B. I. Graubard and E. L. Korn, “Predictive margins with survey data,” *Biometrics*, vol. 55, no. 2, pp. 652–659, 1999, doi: [10.1111/j.0006-341X.1999.00652.x](https://doi.org/10.1111/j.0006-341X.1999.00652.x).
 
 \[23\]
 
-T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+P. W. Lane and J. A. Nelder, “Analysis of covariance and standardization as instances of prediction,” *Biometrics*, vol. 38, no. 3, pp. 613–621, 1982, doi: [10.2307/2530043](https://doi.org/10.2307/2530043).
 
 \[24\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 \[25\]
 
-B. Efron, “Bootstrap methods: Another look at the jackknife,” *The Annals of Statistics*, vol. 7, no. 1, pp. 1–26, 1979, Available: <https://doi.org/10.1214/aos/1176344552>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[26\]
 
-B. Efron and R. J. Tibshirani, *An introduction to the bootstrap*. in Monographs on statistics and applied probability, no. 57. New York: Chapman & Hall/CRC, 1993. Available: <https://doi.org/10.1201/9780429246593>
+B. Efron, “Bootstrap methods: Another look at the jackknife,” *The Annals of Statistics*, vol. 7, no. 1, pp. 1–26, 1979, Available: <https://doi.org/10.1214/aos/1176344552>
 
 \[27\]
 
-S. Greenland, J. M. Robins, and J. Pearl, “Confounding and collapsibility in causal inference,” *Statistical Science*, vol. 14, no. 1, pp. 29–46, 1999, Available: <https://doi.org/10.1214/ss/1009211805>
+B. Efron and R. J. Tibshirani, *An introduction to the bootstrap*. in Monographs on statistics and applied probability, no. 57. New York: Chapman & Hall/CRC, 1993. Available: <https://doi.org/10.1201/9780429246593>
 
 \[28\]
 
-S. Greenland and J. M. Robins, “Identifiability, exchangeability, and epidemiological confounding,” *International Journal of Epidemiology*, vol. 15, no. 3, pp. 413–419, 1986, Available: <https://doi.org/10.1093/ije/15.3.413>
+S. Greenland, J. M. Robins, and J. Pearl, “Confounding and collapsibility in causal inference,” *Statistical Science*, vol. 14, no. 1, pp. 29–46, 1999, Available: <https://doi.org/10.1214/ss/1009211805>
 
 \[29\]
 
-A. C. Davison and D. V. Hinkley, *Bootstrap methods and their application*. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <https://doi.org/10.1017/CBO9780511802843>
+S. Greenland and J. M. Robins, “Identifiability, exchangeability, and epidemiological confounding,” *International Journal of Epidemiology*, vol. 15, no. 3, pp. 413–419, 1986, Available: <https://doi.org/10.1093/ije/15.3.413>
 
 \[30\]
 
-D. W. Hosmer, S. Lemeshow, and R. X. Sturdivant, *Applied logistic regression*. John Wiley & Sons, 2013. Available: <https://onlinelibrary.wiley.com/doi/book/10.1002/9781118548387>
+A. C. Davison and D. V. Hinkley, *Bootstrap methods and their application*. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <https://doi.org/10.1017/CBO9780511802843>
 
 \[31\]
+
+D. W. Hosmer, S. Lemeshow, and R. X. Sturdivant, *Applied logistic regression*. John Wiley & Sons, 2013. Available: <https://onlinelibrary.wiley.com/doi/book/10.1002/9781118548387>
+
+\[32\]
 
 P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
