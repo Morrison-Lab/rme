@@ -1,0 +1,11 @@
+:::{#def-cuhaz}
+
+##### cumulative hazard
+
+The **cumulative hazard function**,
+often denoted $\Lambda(t)$ or $\text{H}(t)$,
+is defined as:
+
+$$\cuhaz(t) \eqdef \int_{u=0}^t \haz(u) du$$
+
+:::
