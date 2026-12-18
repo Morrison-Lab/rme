@@ -1,5 +1,3 @@
-<!-- check-informal-definitions: ignore-file -->
-
 {{< slidebreak >}}
 
 ::: {#exm-replicate-bw}
