@@ -1,0 +1,6 @@
+::: notes
+The likelihood ratio statistics computed with `lrtest()` in this section
+estimate $\sigma^2$ separately in each model,
+so they are not exactly equal to the deviances in @def-deviance,
+which hold $\sigma^2$ at one common value.
+:::
