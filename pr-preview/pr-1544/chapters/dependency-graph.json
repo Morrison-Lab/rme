@@ -5012,6 +5012,10 @@
   ],
   [
    "rme/count-regression#def-poisson-reg",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "rme/count-regression#def-poisson-reg",
    "mds/algebra-sums#def-person-years"
   ],
   [
