@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-18: 5:23:15 (UTC)
+Last modified: 2026-12-18: 5:43:43 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1819,7 +1819,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 >
 > **Definition 17 (expit function, logistic function, inverse-logit function)**  
 >
-> The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\eta$ [\[13\]](#ref-wikipedia_logistic_function):
+> The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\eta$ [\[13\]](#ref-wikipedia_expit), [\[14\]](#ref-wiktionary_logistic_function), [\[15\]](#ref-wiktionary_function):
 >
 > $$\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}$$
 
@@ -2038,7 +2038,15 @@ T. Lumley, *Complex surveys : A guide to analysis using R*. in Wiley series in s
 
 \[13\]
 
-Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logistic_function>
+Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Expit>
+
+\[14\]
+
+Wiktionary contributors, “Logistic function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic_function>
+
+\[15\]
+
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 Back to top
 
