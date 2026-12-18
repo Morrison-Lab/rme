@@ -1,0 +1,17 @@
+:::{#def-expit}
+
+#### expit function, logistic function, inverse-logit function
+
+<!-- local-definition-ok: rme builds the expit from the inverse-odds of the exponentiated log-odds; mcs defines the same function directly by its formula -->
+<!-- wiktionary-link: no-entry: inverse-logit -->
+
+The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\logodds$, 
+also known as the **inverse-logit function** or **logistic function**, 
+is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\logodds$
+[@wikipedia_expit;
+@wiktionary_logistic_function;
+@wiktionary_function]:
+
+$$\expit(\logodds) \eqdef \invoddsf{\expf{\logodds}}$$
+
+:::

@@ -1,0 +1,35 @@
+{{< include _subfiles/logistic-regression/_thm_odds-from-logodds.qmd >}}
+
+{{< slidebreak >}}
+
+:::{#thm-prob-from-logodds}
+
+#### Probability as a function of log-odds
+
+::: notes
+If $\prob$ is the probability of an event $A$,
+$\odds$ is the corresponding [odds](#def-odds) of $A$,
+and $\logodds$ is the corresponding [log-odds](#def-logodds) of $A$,
+then:
+:::
+
+$$\prob = \frac{\expf{\eta}}{1+\expf{\eta}}$$
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+Using @thm-odds-to-prob and @lem-odds-from-logodds:
+
+$$
+\ba
+\prob &= \frac{\odds}{1+\odds}
+&& \text{(probability as a function of odds)}
+\\ &= \frac{\expf{\logodds}}{1+\expf{\logodds}}
+&& \text{(substitute } \odds = \expf{\logodds} \text{ in both places)}
+\ea
+$$
+:::
+
+{{< slidebreak >}}
