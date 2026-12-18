@@ -4127,6 +4127,36 @@
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm"
   },
   {
+   "id": "sds/exponential-families#def-glm-deviance",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm-deviance",
+   "kind": "def",
+   "title": "glm deviance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance"
+  },
+  {
+   "id": "sds/exponential-families#def-glm-null-deviance",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm-null-deviance",
+   "kind": "def",
+   "title": "glm null deviance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance"
+  },
+  {
+   "id": "sds/exponential-families#def-glm-saturated-model",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm-saturated-model",
+   "kind": "def",
+   "title": "glm saturated model",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model"
+  },
+  {
    "id": "sds/exponential-families#def-interaction",
    "site": "sds",
    "page": "exponential-families",
@@ -4501,6 +4531,10 @@
    "rme/Linear-models-overview#def-saturated-model"
   ],
   [
+   "rme/Linear-models-overview#def-deviance",
+   "sds/exponential-families#def-glm-deviance"
+  ],
+  [
    "rme/Linear-models-overview#def-deviation-subpop-mean",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -4573,6 +4607,10 @@
    "rme/Linear-models-overview#def-null-model"
   ],
   [
+   "rme/Linear-models-overview#def-null-deviance",
+   "sds/exponential-families#def-glm-null-deviance"
+  ],
+  [
    "rme/Linear-models-overview#def-partial-F-statistic",
    "sds/correlation-regression#def-rss"
   ],
@@ -4591,6 +4629,10 @@
   [
    "rme/Linear-models-overview#def-resid-fitted",
    "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "rme/Linear-models-overview#def-saturated-model",
+   "sds/exponential-families#def-glm-saturated-model"
   ],
   [
    "rme/Linear-models-overview#def-scale-location-plot",
