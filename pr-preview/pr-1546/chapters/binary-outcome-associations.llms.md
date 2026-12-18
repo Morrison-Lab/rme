@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-18: 2:46:39 (UTC)
+Last modified: 2026-12-18: 3:14:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -118,7 +118,9 @@ In Epi 203, you have already seen methods for modeling [binary outcomes](https:/
 
 > **NOTE:**
 >
-> **Definition 1 (Risk (incidence proportion, cumulative incidence))** In epidemiology, the **risk** of an outcome event in a population (or a subgroup of a population) over a specified time period is the probability that a member of that population experiences the event during that period [\[5, Ch. 4\]](#ref-me4):
+> **Definition 1 (Risk (incidence proportion, cumulative incidence))**  
+>
+> In epidemiology, the **[risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk)** of an [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) event in a population (or a subgroup of a population) over a specified time period is the probability that a member of that population experiences the event during that period [\[5, Ch. 4\]](#ref-me4):
 >
 > $$\pi \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\text{the event occurs during the period}\right)\mathclose{}}$$
 >
@@ -304,13 +306,15 @@ See the note about working with percentages in the [algebra page of the lab’s 
 
 > **NOTE:**
 >
-> **Definition 6 (Relative risk ratio (risk ratio, probability ratio))** The ratio of two probabilities $\pi_1$ and $\pi_2$,
+> **Definition 6 (Relative risk ratio (risk ratio, probability ratio))**  
+>
+> The ratio of two probabilities $\pi_1$ and $\pi_2$,
 >
 > $$\rho(\pi_1,\pi_2) \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}$$
 >
 > is called the:
 >
-> - **risk ratio**,
+> - **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)**,
 > - **relative risk ratio**,
 > - **probability ratio**,
 > - or, in some texts, rate ratio (a different quantity in count regression)

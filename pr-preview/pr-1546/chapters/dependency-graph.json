@@ -273,6 +273,16 @@
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
   },
   {
+   "id": "pds/loss-risk#def-outcome",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-outcome",
+   "kind": "def",
+   "title": "outcome",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
+  },
+  {
    "id": "pds/probability-basics#def-conditional-prob",
    "site": "pds",
    "page": "probability-basics",
@@ -3947,6 +3957,16 @@
    "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio"
   },
   {
+   "id": "sds/categorical-tests#def-outcome-risk",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-outcome-risk",
+   "kind": "def",
+   "title": "outcome risk",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk"
+  },
+  {
    "id": "sds/categorical-tests#def-risk-difference",
    "site": "sds",
    "page": "categorical-tests",
@@ -3955,6 +3975,16 @@
    "title": "risk difference",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference"
+  },
+  {
+   "id": "sds/categorical-tests#def-risk-ratio",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-risk-ratio",
+   "kind": "def",
+   "title": "risk ratio",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio"
   },
   {
    "id": "sds/correlation-regression#def-design-matrix",
@@ -4791,6 +4821,10 @@
    "sds/categorical-tests#def-risk-difference"
   ],
   [
+   "rme/binary-outcome-associations#def-RR",
+   "sds/categorical-tests#def-risk-ratio"
+  ],
+  [
    "rme/binary-outcome-associations#def-RRD",
    "rme/binary-outcome-associations#def-RD"
   ],
@@ -4825,6 +4859,14 @@
   [
    "rme/binary-outcome-associations#def-logodds",
    "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#def-risk-epi",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-associations#def-risk-epi",
+   "sds/categorical-tests#def-outcome-risk"
   ],
   [
    "rme/binary-outcome-associations#lem-invodds-simplified",
