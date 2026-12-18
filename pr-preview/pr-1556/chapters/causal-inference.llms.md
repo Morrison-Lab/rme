@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-18: 9:52:54 (UTC)
+Last modified: 2026-12-18: 10:14:36 (UTC)
 
 ------------------------------------------------------------------------
 

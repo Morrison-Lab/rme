@@ -353,6 +353,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli"
   },
   {
+   "id": "pds/random-variables#def-cuhaz",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cuhaz",
+   "kind": "def",
+   "title": "cuhaz",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz"
+  },
+  {
    "id": "pds/random-variables#def-discrete-hazard",
    "site": "pds",
    "page": "random-variables",
@@ -5447,6 +5457,10 @@
   [
    "rme/intro-to-survival-analysis#def-KM-estimator",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#def-cuhaz",
+   "pds/random-variables#def-cuhaz"
   ],
   [
    "rme/intro-to-survival-analysis#def-discrete-haz-risk",
