@@ -1,0 +1,60 @@
+
+As shown in @sec-nelson-aalen, $\cuhaz(t)$ is tractable to estimate, and we can then
+derive an estimate of the [hazard function](#def-hazard) using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)
+of the estimated cumulative hazard.
+
+{{< slidebreak >}}
+
+:::{#exm-exp-cumhaz}
+
+The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+with rate parameter $\haz$ is:
+
+$$
+\cuhaz(t) = \indic{t \ge 0}\cdot \haz t
+$$
+
+@fig-cuhaz-exp shows some examples of exponential cumulative hazard functions.
+
+:::
+
+---
+
+```{r, echo = FALSE}
+#| fig-cap: "Examples of exponential cumulative hazard functions"
+#| label: fig-cuhaz-exp
+library(ggplot2)
+ggplot() +
+  geom_abline(
+    aes(col = "0.5", intercept = 0, slope = 0.5)
+  ) +
+  geom_abline(
+    aes(col = "1", intercept = 0, slope = 1)
+  ) +
+  geom_abline(
+    aes(col = "1.5", intercept = 0, slope = 1.5)
+  ) +
+  geom_abline(
+    aes(col = "5", intercept = 0, slope = 5)
+  ) +
+  theme_bw() +
+  ylab(expr(Lambda)) +
+  ylim(0, 5) +
+  guides(col = guide_legend(title = expr(lambda))) +
+  xlab("Time (t)") +
+  xlim(0, 2.5) +
+  theme(
+    axis.title.x =
+      element_text(
+        angle = 0,
+        vjust = 1,
+        hjust = 1
+      ),
+    axis.title.y =
+      element_text(
+        angle = 0,
+        vjust = 1,
+        hjust = 1
+      )
+  )
+```

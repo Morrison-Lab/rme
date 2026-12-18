@@ -1,0 +1,15 @@
+
+Since $\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$ (see @thm-h-logS), we also have:
+
+:::{#cor-surv-int-haz}
+#### Survival function from the cumulative hazard
+
+$$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
+:::
+
+---
+
+::: notes
+The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in @eq-surv-int-haz is important enough to have its own name: **cumulative hazard**.
+:::
+
