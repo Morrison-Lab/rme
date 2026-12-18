@@ -16,7 +16,9 @@ $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distribution
 $$Y \mid \vX = \vx, T = t \sim \Pois(\mu(\vx, t))$$
 
 whose mean is the event rate $\lambda(\vx)$ multiplied by the exposure,
-with the log of the event rate equal to a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor):
+with the log of the event rate equal to a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+[@wikipedia_poisson_regression;
+@wiktionary_model]:
 
 $$
 \ba
