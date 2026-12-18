@@ -4,6 +4,6 @@
 <!-- local-definition-ok: rme's informal framing for epidemiology readers; the formal model is sds's -->
 
 **[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes,
-conditional on one or more *predictors* (also called *covariates*)
+conditional on one or more *predictors* (also called *covariates*) <!-- check-serial-comma: allow -->
 [@wikipedia_logistic_regression].
 :::
