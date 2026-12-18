@@ -18,3 +18,5 @@ When the family has a dispersion parameter
 (such as $\sigma^2$ in a Gaussian model),
 both log-likelihoods are evaluated at the same value of that dispersion parameter.
 :::
+
+{{< include _subfiles/Linear-models-overview/_note_deviance-dispersion.qmd >}}

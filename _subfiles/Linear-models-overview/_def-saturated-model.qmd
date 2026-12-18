@@ -21,3 +21,5 @@ shared by all patterns
 [@dobson4e, Chapter 5].
 
 :::
+
+{{< include _subfiles/Linear-models-overview/_note_saturated-model.qmd >}}

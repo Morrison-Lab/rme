@@ -248,8 +248,6 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 
 {{< include _subfiles/Linear-models-overview/_def-saturated-model.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_note_saturated-model.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-saturated-model.qmd >}}
@@ -370,8 +368,6 @@ The corresponding p-value tells us whether there we have enough evidence to dete
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_def-deviance.qmd >}}
-
-{{< include _subfiles/Linear-models-overview/_note_deviance-dispersion.qmd >}}
 
 {{< slidebreak >}}
 
