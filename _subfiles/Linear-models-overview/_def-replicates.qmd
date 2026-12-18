@@ -1,0 +1,5 @@
+::: {#def-replicates}
+#### Replicates
+If a given covariate pattern has more than one observation in a dataset, 
+those observations are called **replicates**.
+:::
