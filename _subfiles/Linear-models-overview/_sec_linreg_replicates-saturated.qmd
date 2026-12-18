@@ -44,6 +44,7 @@ each covariate pattern is a combination $(s, a)$ of sex $S$ and gestational age 
 that appears in the data,
 so this model has the structure:
 
+<!-- check-informal-definitions: allow -->
 $$
 \ba
 Y \mid S=s, A=a &\sim \ndist{\mu_{s,a}, \sigma^2}
