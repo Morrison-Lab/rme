@@ -7,6 +7,7 @@
 If $\omega$ is the [odds](#def-odds) of an event $A$,
 then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$,
 which we will represent by $\logodds$ ("eta"),
+<!-- check-literal-math-letters: allow -->
 is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$
 [@wiktionary_log-odds]:
 :::
