@@ -363,6 +363,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz"
   },
   {
+   "id": "pds/random-variables#def-discrete-hazard",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-discrete-hazard",
+   "kind": "def",
+   "title": "discrete hazard",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard"
+  },
+  {
    "id": "pds/random-variables#def-exponential",
    "site": "pds",
    "page": "random-variables",
@@ -371,6 +381,16 @@
    "title": "exponential",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-exponential"
+  },
+  {
+   "id": "pds/random-variables#def-hazard",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-hazard",
+   "kind": "def",
+   "title": "hazard",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-hazard"
   },
   {
    "id": "pds/random-variables#def-marginal",
@@ -431,6 +451,16 @@
    "title": "random variable",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-random-variable"
+  },
+  {
+   "id": "pds/random-variables#def-surv-fn",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-surv-fn",
+   "kind": "def",
+   "title": "surv fn",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn"
   },
   {
    "id": "pds/variance-covariance#def-cond-variance",
@@ -1165,7 +1195,7 @@
    "page": "binary-outcome-associations",
    "div": "def-expit",
    "kind": "def",
-   "title": "expit function (logistic function, inverse-logit function)",
+   "title": "expit function, logistic function, inverse-logit function",
    "external": false
   },
   {
@@ -2335,7 +2365,7 @@
    "page": "intro-to-survival-analysis",
    "div": "def-surv-fn",
    "kind": "def",
-   "title": "Survival function (survivor function)",
+   "title": "Survival function, survivor function",
    "external": false
   },
   {
@@ -4926,6 +4956,10 @@
   ],
   [
    "rme/binary-outcome-associations#def-expit",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "rme/binary-outcome-associations#def-expit",
    "rme/binary-outcome-associations#def-inv-odds"
   ],
   [
@@ -5453,8 +5487,16 @@
    "pds/random-variables#def-cuhaz"
   ],
   [
+   "rme/intro-to-survival-analysis#def-discrete-haz-risk",
+   "pds/random-variables#def-discrete-hazard"
+  ],
+  [
    "rme/intro-to-survival-analysis#def-emp-inv-surv-fn",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#def-hazard",
+   "pds/random-variables#def-hazard"
   ],
   [
    "rme/intro-to-survival-analysis#def-hazard",
@@ -5511,6 +5553,10 @@
   [
    "rme/intro-to-survival-analysis#def-surv-fn",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "rme/intro-to-survival-analysis#def-surv-fn",
+   "pds/random-variables#def-surv-fn"
   ],
   [
    "rme/intro-to-survival-analysis#lem-cond-surv-ratio",

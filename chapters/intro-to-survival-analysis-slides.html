@@ -537,8 +537,9 @@ P(T\le t) = \text{1}_{t \ge 0} \cdot (1- \text{e}^{-{\lambda}t})
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-surv-fn" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Survival function (survivor function))</strong></span> &nbsp;</p>
-<aside class="notes"><p>Given a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random time-to-event variable</a> <span class="math inline">\(T\)</span>, the <strong>survival function</strong> or <strong>survivor function</strong>, denoted <span class="math inline">\(\mathbb{S}(t)\)</span>, is the probability that the event time is later than <span class="math inline">\(t\)</span>. If the event in a clinical trial is death, then <span class="math inline">\(\mathbb{S}(t)\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> fraction of the original population at time 0 who have survived up to time <span class="math inline">\(t\)</span> and are still alive at time <span class="math inline">\(t\)</span>; that is:</p>
+<p><span class="theorem-title"><strong>Definition 4 (Survival function, survivor function)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: rme states the survival function for a time-to-event variable and reads it as the expected surviving fraction of a trial population; pds's definition is for any random variable -->
+<aside class="notes"><p>Given a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random time-to-event variable</a> <span class="math inline">\(T\)</span>, the <strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn">survival function</a></strong> or <strong>survivor function</strong>, denoted <span class="math inline">\(\mathbb{S}(t)\)</span>, is the probability <!-- check-literal-math-letters: allow --> that the event time is later than <span class="math inline">\(t\)</span> <!-- check-term-links: allow: "event time" is the time-to-event variable T named on the first line of this div, not a probability event --> <span class="citation" data-cites="wikipedia_survival_function wikipedia_survivor_function"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. If the event in a clinical trial is death, then <span class="math inline">\(\mathbb{S}(t)\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> fraction of the original population at time 0 who have survived up to time <span class="math inline">\(t\)</span> and are still alive at time <span class="math inline">\(t\)</span>; that is:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -634,7 +635,7 @@ Figure&nbsp;1: Exponential Survival Functions
 <p><span id="eqn-935eaa6a" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Adapted from the StatProofBook proof “Mean of non-negative random variable” <span class="citation" data-cites="statproofbook"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> at <a href="https://statproofbook.github.io/P/mean-nnrvar.html" class="uri">https://statproofbook.github.io/P/mean-nnrvar.html</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Adapted from the StatProofBook proof “Mean of non-negative random variable” <span class="citation" data-cites="statproofbook"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> at <a href="https://statproofbook.github.io/P/mean-nnrvar.html" class="uri">https://statproofbook.github.io/P/mean-nnrvar.html</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb4-2"><a aria-label="2"></a>u_max <span class="ot">&lt;-</span> <span class="dv">6</span></span>
 <span id="cb4-3"><a aria-label="3"></a>tri_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, <span class="dv">0</span>), <span class="at">u =</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, u_max))</span>
@@ -784,7 +785,7 @@ Figure&nbsp;3: Exponential inverse survival function <span class="math inline">\
 </section><section class="slide level2"><div id="def-median-survival" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Median survival time)</strong></span> Given a random time-to-event variable <span class="math inline">\(T\)</span> with survival function <span class="math inline">\(\mathbb{S}(t)\)</span> (<a href="#/def-surv-fn" class="quarto-xref">Definition&nbsp;4</a>) and inverse survival function <span class="math inline">\(\mathbb{S}^{-1}(p)\)</span> (<a href="#/def-inv-surv-fn" class="quarto-xref">Definition&nbsp;5</a>), the <strong>median survival time</strong> <span class="math inline">\(t_{\text{med}}\)</span> is the earliest time by which the survival probability has fallen to or below one half:</p>
 <p><span id="eqn-f77f1160" class="equation-anchor-auto"><span class="math display">\[t_{\text{med}} \stackrel{\text{def}}{=}\mathbb{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}.\]</span></span></p>
-<p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 2]</a></span></p>
+<p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 2]</a></span></p>
 </div>
 <aside class="notes"><p>When <span class="math inline">\(\mathbb{S}(t)\)</span> is continuous and strictly decreasing, <span class="math inline">\(t_{\text{med}}\)</span> is the unique time at which <span class="math inline">\(\mathbb{S}(t_{\text{med}}) = 0.5\)</span>: half of the population has experienced the event by <span class="math inline">\(t_{\text{med}}\)</span>, and half has not.</p>
 <style type="text/css">
@@ -964,7 +965,8 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
 <p>Another important quantity is the <strong>hazard function</strong>:</p>
 <div id="def-hazard" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Hazard function, hazard rate, hazard rate function)</strong></span> &nbsp;</p>
-<aside class="notes"><p>The <strong>hazard function</strong>, <strong>hazard rate</strong>, <strong>hazard rate function</strong>, for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> at value <span class="math inline">\(t\)</span>, typically denoted as <span class="math inline">\(\text{h}(t)\)</span> <sup>1</sup> or <span class="math inline">\(\lambda(t)\)</span>, <sup>2</sup> is the conditional <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(t\)</span>, given <span class="math inline">\(T \ge t\)</span>. Specifically, the hazard function is defined as:</p>
+<!-- local-definition-ok: rme's survival chapters state the hazard as the conditional density their sources write; pds's definition is the general limit form -->
+<aside class="notes"><p>The <strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-hazard">hazard function</a></strong>, <strong>hazard rate</strong>, <strong>hazard rate function</strong>, for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> at value <span class="math inline">\(t\)</span>, typically denoted as <span class="math inline">\(\text{h}(t)\)</span> <sup>1</sup> or <span class="math inline">\(\lambda(t)\)</span>, <sup>2</sup> is the conditional <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(t\)</span>, <!-- check-literal-math-letters: allow --> given <span class="math inline">\(T \ge t\)</span> <span class="citation" data-cites="wikipedia_hazard_function wikipedia_hazard_rate wiktionary_function"><a href="#/references" role="doc-biblioref" onclick="">[11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. Specifically, the hazard function is defined as:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -977,7 +979,7 @@ Figure&nbsp;4: For <span class="math inline">\({\lambda}= 2\)</span>, the surviv
           display:block!important;
       }</style></aside><p><span id="eqn-de2f2501" class="equation-anchor-auto"><span class="math display">\[{\lambda}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)\]</span></span></p>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>for example in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, and <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span></p></li><li id="fn2"><p>for example, in <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> and <span class="citation" data-cites="kalbfleisch2011statistical">Kalbfleisch and Prentice <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span></p></li></ol></aside></section><section class="slide level2"><div id="rem-hazard-interpretation" class="proof remark">
+<aside><ol class="aside-footnotes"><li id="fn1"><p>for example in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, and <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span></p></li><li id="fn2"><p>for example, in <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> and <span class="citation" data-cites="kalbfleisch2011statistical">Kalbfleisch and Prentice <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span></p></li></ol></aside></section><section class="slide level2"><div id="rem-hazard-interpretation" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Interpretation of the hazard function). </span>If <span class="math inline">\(T\)</span> represents the time at which an event occurs, then <span class="math inline">\({\lambda}(t)\)</span> is the probability that the event occurs at time <span class="math inline">\(t\)</span>, given that it has not occurred prior to time <span class="math inline">\(t\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-hazard-naming" class="proof remark">
@@ -1257,7 +1259,7 @@ Figure&nbsp;8: Survival Curve in 2004 for US Females
       }</style></aside><div id="def-cuhaz" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (cumulative hazard)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: rme defines the cumulative hazard of a nonnegative event time, integrating from 0; pds's definition integrates from minus infinity and derives the from-0 form as cor-cuhaz-nonneg -->
-<p>The <strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz">cumulative hazard function</a></strong>, often denoted <span class="math inline">\(\Lambda(t)\)</span> or <span class="math inline">\(\text{H}(t)\)</span>, is defined as <span class="citation" data-cites="wiktionary_cumulative wiktionary_hazard"><a href="#/references" role="doc-biblioref" onclick="">[9]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p>The <strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz">cumulative hazard function</a></strong>, often denoted <span class="math inline">\(\Lambda(t)\)</span> or <span class="math inline">\(\text{H}(t)\)</span>, is defined as <span class="citation" data-cites="wiktionary_cumulative wiktionary_hazard"><a href="#/references" role="doc-biblioref" onclick="">[14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>:</p>
 <p><span id="eqn-1028ddc9" class="equation-anchor-auto"><span class="math display">\[{\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du\]</span></span></p>
 </div>
 <p>As shown in <a href="#/sec-nelson-aalen" class="quarto-xref">Section&nbsp;10</a>, <span class="math inline">\({\Lambda}(t)\)</span> is tractable to estimate, and we can then derive an estimate of the <a href="#/def-hazard">hazard function</a> using an approximate <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the estimated cumulative hazard.</p>
@@ -1351,7 +1353,7 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 <p><span id="eqn-95e7e30b" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}\]</span></span></p>
 </section><section id="hazard-versus-risk" class="slide level2" data-number="4.8"><h2>
 <span class="header-section-number">4.8</span> Hazard versus risk</h2>
-<p>In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the <a href="#/def-discrete-haz-risk">discrete-time hazard</a> concerns a single interval (unlike the <a href="#/def-hazard">continuous-time hazard</a>, which is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a>, not a probability). They answer different questions <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 17]</a>, Section 17.2</span>:</p>
+<p>In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the <a href="#/def-discrete-haz-risk">discrete-time hazard</a> concerns a single interval (unlike the <a href="#/def-hazard">continuous-time hazard</a>, which is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a>, not a probability). They answer different questions <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 17]</a>, Section 17.2</span>:</p>
 <blockquote>
 <p>The risk and the hazard are different measures. The denominator of the risk—the number of individuals at baseline—is constant across times <span class="math inline">\(k\)</span> and its numerator—all events between baseline and <span class="math inline">\(k\)</span>—is cumulative. That is, the risk will stay flat or increase as <span class="math inline">\(k\)</span> increases. On the other hand, the denominator of the hazard—the number of individuals alive at <span class="math inline">\(k\)</span>—varies over time <span class="math inline">\(t\)</span> and its numerator includes only recent events—those during interval <span class="math inline">\(k\)</span>. That is, the hazard may increase or decrease over time.</p>
 </blockquote>
@@ -1360,7 +1362,9 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 <p><span class="theorem-title"><strong>Definition 12 (Discrete-time risk)</strong></span> For an event time <span class="math inline">\(T\)</span> that takes values in <span class="math inline">\(\{1, 2, 3, \ldots\}\)</span> and <span class="math inline">\(k = 1, 2, \ldots\)</span>, the <strong>risk</strong> by <span class="math inline">\(k\)</span> is <span class="math inline">\(\pi(k) \stackrel{\text{def}}{=}\Pr(T \le k)\)</span>, the probability of an event in any interval up to and including <span class="math inline">\(k\)</span> among everyone at baseline.</p>
 </div>
 </section><section class="slide level2"><div id="def-discrete-haz-risk" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Discrete-time hazard)</strong></span> For each <span class="math inline">\(k\)</span> with <span class="math inline">\(\Pr(T \ge k) &gt; 0\)</span>, so that someone is still event-free at the start of interval <span class="math inline">\(k\)</span>, the <strong>discrete-time hazard</strong> at <span class="math inline">\(k\)</span> is <span class="math inline">\({\lambda}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)\)</span>, the probability of an event in interval <span class="math inline">\(k\)</span> among those still event-free at the start of interval <span class="math inline">\(k\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 13 (Discrete-time hazard)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: rme states the discrete-time hazard for an event time counted in follow-up intervals 1, 2, 3, ..., writes it h_k, and reads it among those still event-free; pds's definition is for any discrete random variable -->
+<p>For each <span class="math inline">\(k\)</span> with <span class="math inline">\(\Pr(T \ge k) &gt; 0\)</span>, so that someone is still event-free at the start of interval <span class="math inline">\(k\)</span>, the <strong><a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard">discrete-time hazard</a></strong> at <span class="math inline">\(k\)</span> is <span class="math inline">\({\lambda}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)\)</span>, the probability of an event in interval <span class="math inline">\(k\)</span> <!-- check-literal-math-letters: allow --> among the people still event-free at the start of interval <span class="math inline">\(k\)</span> <span class="citation" data-cites="wiktionary_discrete-time wiktionary_hazard"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-haz-vs-risk" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (Hazard versus risk in a cohort)</strong></span> Suppose 1000 people are followed for four years with no censoring, and 100, 50, 40, and 60 of them have the event in years 1 through 4. The hazard divides each year’s events by the number still event-free at the start of that year; the risk divides the running total of events by the 1000 people at baseline:</p>
@@ -1541,9 +1545,9 @@ f(t) &amp;= {\lambda}(t)\cdot \mathbb{S}(t)\\
 <li>
 <span class="math inline">\(\theta_T\)</span> and <span class="math inline">\(\theta_C\)</span> share no parameters, so that the distribution of <span class="math inline">\(C\)</span> carries no information about <span class="math inline">\(\theta_T\)</span>.</li>
 </ol>
-<p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 3]</a></span></p>
+<p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 3]</a></span></p>
 </div>
-<aside class="notes"><p>Terminology varies across textbooks: some authors call condition 1 <em>independent censoring</em> and reserve <em>non-informative censoring</em> for condition 2 <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 1]</a></span>. In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.</p>
+<aside class="notes"><p>Terminology varies across textbooks: some authors call condition 1 <em>independent censoring</em> and reserve <em>non-informative censoring</em> for condition 2 <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, Ch. 1]</a></span>. In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1982,7 +1986,7 @@ Var(t) &amp;= {\lambda}^{-2}
 </ul></section><section class="slide level2"><div id="exm-6mp-leukemia" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Clinical Trial for Pediatric Acute Leukemia)</strong></span> &nbsp;</p>
 <h5 class="smaller" id="overview-of-study">Overview of study</h5>
-<p>This dataset originates from a clinical trial in 1963 for 6-MP treatment vs.&nbsp;placebo for acute leukemia in 42 children <span class="citation" data-cites="freireich1963effect"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
+<p>This dataset originates from a clinical trial in 1963 for 6-MP treatment vs.&nbsp;placebo for acute leukemia in 42 children <span class="citation" data-cites="freireich1963effect"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>.</p>
 <ul>
 <li><p>Pairs of children:</p></li>
 <li><p>matched by remission status at the time of treatment (<code>remstat</code>: <code>1</code> = partial, <code>2</code> = complete)</p></li>
@@ -2964,7 +2968,7 @@ Table&nbsp;5: Kaplan-Meier survival curve calculations
 <p><span class="theorem-title"><strong>Theorem 14 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)</strong></span> <span id="eq-var-est-surv"><span class="math display">\[
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)}
 \tag{12}\]</span></span></p>
-<p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 4.2]</a>, eq. (4.2.2)</span></p>
+<p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 4.2]</a>, eq. (4.2.2)</span></p>
 </div>
 <p>We can use <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;12</a> for <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a> for a survival function or a difference of <a href="#/def-surv-fn">survival functions</a>.</p>
 </section><section class="slide level2"><h3 id="understanding-greenwoods-formula-optional">Understanding Greenwood’s formula (optional)</h3>
@@ -3694,7 +3698,7 @@ Figure&nbsp;13: KM curve for 6MP patients, calculated by hand
 </section><section class="slide level2"><div id="sol-compare-surv-ests" class="proof solution">
 <p><span class="proof-title"><em>Solution 12</em>. </span>One option is the <strong>log-rank test</strong>, which compares the <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> of the <a href="#/def-surv-fn">survival functions</a> of those groups.</p>
 </div>
-</section><section class="slide level2"><aside class="notes"><p>Adapted from <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. IV]</a>, pp.&nbsp;67–68</span>:</p>
+</section><section class="slide level2"><aside class="notes"><p>Adapted from <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, Sec. IV]</a>, pp.&nbsp;67–68</span>:</p>
 <ul>
 <li><p>The log-rank test is a large-sample <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist">chi-square</a> test.</p></li>
 <li><p>The log-rank test uses a <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic">test statistic</a> that compares KM curves between groups across all survival times.</p></li>
@@ -3746,14 +3750,14 @@ Figure&nbsp;13: KM curve for 6MP patients, calculated by hand
 </tbody>
 </table>
 <p>This notation matches the <span class="math inline">\((d_i, r_i)\)</span> notation used for the <a href="#/def-KM-estimator">Kaplan-Meier estimator</a> elsewhere in this chapter; here we additionally split each count by group.</p>
-<p>Kleinbaum <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, pp. 67–69]</a></span> uses <span class="math inline">\(m_{if}\)</span> and <span class="math inline">\(n_{if}\)</span> in place of <span class="math inline">\(d_{gi}\)</span> and <span class="math inline">\(r_{gi}\)</span>; we changed letters here to stay consistent with the <span class="math inline">\((d_i, r_i)\)</span> already used throughout this chapter.</p>
+<p>Kleinbaum <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, pp. 67–69]</a></span> uses <span class="math inline">\(m_{if}\)</span> and <span class="math inline">\(n_{if}\)</span> in place of <span class="math inline">\(d_{gi}\)</span> and <span class="math inline">\(r_{gi}\)</span>; we changed letters here to stay consistent with the <span class="math inline">\((d_i, r_i)\)</span> already used throughout this chapter.</p>
 </section><section id="expected-counts-under-the-null" class="slide level2" data-number="9.2"><h2>
 <span class="header-section-number">9.2</span> Expected counts under the null</h2>
 <p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> is</p>
 <p><span id="eqn-ebc35ace" class="equation-anchor-auto"><span class="math display">\[H_0:\; \text{all $G$ groups have the same survival function.}\]</span></span></p>
 <p>Under <span class="math inline">\(H_0\)</span>, the pooled marginal <a href="#/def-hazard">hazard</a> estimate at time <span class="math inline">\(t_i\)</span> is</p>
 <p><span id="eqn-a7a42dfa" class="equation-anchor-auto"><span class="math display">\[\hat{{\lambda}}_i = \frac{d_i}{r_i}.\]</span></span></p>
-<p>The <strong>expected</strong> number of failures in group <span class="math inline">\(g\)</span> at time <span class="math inline">\(t_i\)</span> under <span class="math inline">\(H_0\)</span> is the pooled hazard applied to that group’s <a href="#/def-risk-set">risk set</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, p. 68]</a>, “expected-cell-counts” box</span>:</p>
+<p>The <strong>expected</strong> number of failures in group <span class="math inline">\(g\)</span> at time <span class="math inline">\(t_i\)</span> under <span class="math inline">\(H_0\)</span> is the pooled hazard applied to that group’s <a href="#/def-risk-set">risk set</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, p. 68]</a>, “expected-cell-counts” box</span>:</p>
 <p><span id="eq-logrank-expected"><span class="math display">\[
 e_{gi}
 \;=\; r_{gi}\,\hat{{\lambda}}_i
@@ -3779,7 +3783,7 @@ e_{gi}
    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}.
 \tag{15}\]</span></span></p>
 <p>For two groups, the variance is the same whether computed for group 1 or group 2.</p>
-<p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, pp. 69–70]</a>, two-group variance formula</span></p>
+<p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, pp. 69–70]</a>, two-group variance formula</span></p>
 </div>
 <aside class="notes"><p><a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;15</a> is the hypergeometric variance for the count of failures from group 1 at <span class="math inline">\(t_i\)</span> conditional on <span class="math inline">\((d_i, r_{1i}, r_{2i})\)</span>, summed over failure times. Each summand has the form <span class="math inline">\(r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]\)</span>.</p>
 <style type="text/css">
@@ -3798,7 +3802,7 @@ e_{gi}
 <p>where <span class="math inline">\(\mathbb{S}_g(t)\)</span> is the survival function of group <span class="math inline">\(g\)</span> (the <span class="math inline">\(G = 2\)</span> case of the null hypothesis in <a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;9.1</a>), that uses the log-rank statistic <span class="math inline">\(\chi^2_{\text{LR}}\)</span> (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;14</a>) as its test statistic and the <span class="math inline">\(\chi^2_1\)</span> distribution (<a href="#/thm-logrank-two-group" class="quarto-xref">Theorem&nbsp;15</a>) as its large-sample reference distribution. Its p-value is</p>
 <p><span id="eqn-7a695e55" class="equation-anchor-auto"><span class="math display">\[p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X \ge \chi^2_{\text{LR}}\right)\mathclose{}}, \quad X \sim \chi^2_1,\]</span></span></p>
 <p>and at significance level <span class="math inline">\(\alpha\)</span> the test rejects <span class="math inline">\(H_0\)</span> when <span class="math inline">\(\chi^2_{\text{LR}}\)</span> exceeds the <span class="math inline">\((1 - \alpha)\)</span> quantile of <span class="math inline">\(\chi^2_1\)</span>.</p>
-<p><span class="citation" data-cites="kleinbaum2012survival klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 2]</a></span></p>
+<p><span class="citation" data-cites="kleinbaum2012survival klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8, Ch. 2]</a></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-logrank-test" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (A log-rank test by hand)</strong></span> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are <span class="math inline">\(t_1 = 1\)</span>, <span class="math inline">\(t_2 = 2\)</span>, and <span class="math inline">\(t_3 = 3\)</span>, with the counts (<a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;9.1</a>) in <a href="#/tbl-logrank-hand" class="quarto-xref">Table&nbsp;6</a>.</p>
@@ -3920,7 +3924,7 @@ E_1
 \;\stackrel{H_0}{\sim}\; \chi^2_{G - 1}
 \]</span></span></p>
 <p>where <span class="math inline">\(\widehat\Sigma\)</span> is the estimated variance–covariance matrix of <span class="math inline">\(\mathbf{O} - \mathbf{E}\)</span> and <span class="math inline">\(\widehat\Sigma^{-}\)</span> is a generalized inverse (any <span class="math inline">\(G - 1\)</span> of the rows/columns suffice, since the scores sum to zero).</p>
-<p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, pp. 71–72]</a> and Chapter 2 Appendix for the matrix formula</span></p>
+<p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, pp. 71–72]</a> and Chapter 2 Appendix for the matrix formula</span></p>
 <aside class="notes"><p>In practice we don’t compute this by hand — every standard survival package (<code><a href="https://rdrr.io/pkg/survival/man/survdiff.html">survival::survdiff</a></code> in R, <code>sts test</code> in Stata, <code>LIFETEST</code> in SAS) returns the exact log-rank statistic.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3937,7 +3941,7 @@ E_1
 <p>When only <span class="math inline">\((O_g, E_g)\)</span> are available — e.g., from a printed summary — the variance–covariance matrix can be replaced by the diagonal <span class="math inline">\(E_g\)</span> entries to yield the classic Pearson-style approximation:</p>
 <p><span id="eqn-b7e15fdb" class="equation-anchor-auto"><span class="math display">\[X^2 \;\approx\; \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}.\]</span></span></p>
 <p>This approximate statistic is what some textbooks call “the log-rank test”; it is approximately equal to the exact statistic.</p>
-<p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, p. 70]</a> (approximate formula)</span></p>
+<p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[8, p. 70]</a> (approximate formula)</span></p>
 </section><section id="the-survdiff-function" class="slide level2" data-number="9.6"><h2>
 <span class="header-section-number">9.6</span> The <code>survdiff</code> function</h2>
 <div class="cell" data-printr.help.sections="[&quot;description&quot;,&quot;usage&quot;]">
@@ -4180,10 +4184,10 @@ Table&nbsp;8: Sums of observed and expected events for the 6-MP data.
       }</style></aside>
 </div>
 </section><section class="slide level2"><div id="exm-bmt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (Bone Marrow Transplant Data)</strong></span> Data from <span class="citation" data-cites="copelan1991treatment">Copelan et al. <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span></p>
+<p><span class="theorem-title"><strong>Example 30 (Bone Marrow Transplant Data)</strong></span> Data from <span class="citation" data-cites="copelan1991treatment">Copelan et al. <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span></p>
 <div id="fig-bmt-mst" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bmt-mst-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;14: Recovery process from a bone marrow transplant (Fig. 1.1 from <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>)
+Figure&nbsp;14: Recovery process from a bone marrow transplant (Fig. 1.1 from <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>)
 </figcaption><div aria-describedby="fig-bmt-mst-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../images/bone marrow multi-stage model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Figure&nbsp;14: Recovery process from a bone marrow transplant (Fig. 1.1 from @klein2003survival)"><img data-src="../images/bone marrow multi-stage model.png"></a>
 </div>
@@ -5071,7 +5075,7 @@ Figure&nbsp;18: Empirical inverse survival function <span class="math inline">\(
 </section><section class="slide level2"></section></section><section><section id="interval-censoring-1" class="title-slide slide level1 center" data-number="12"><h1>
 <span class="header-section-number">12</span> Interval Censoring</h1>
 
-</section><section class="slide level2"><p>This section is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 6]</a></span>.</p>
+</section><section class="slide level2"><p>This section is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, Ch. 6]</a></span>.</p>
 <p>Standard survival analysis assumes that the time of events occurring during the study is known more or less exactly. This situation is almost always the case for well-documented events like:</p>
 <ul>
 <li>Death</li>
@@ -5093,7 +5097,7 @@ Figure&nbsp;18: Empirical inverse survival function <span class="math inline">\(
 <span class="header-section-number">12.3</span> Approaches to Interval Censoring</h2>
 <p><strong>When intervals are regularly spaced:</strong></p>
 <ul>
-<li>Pooled <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 5.5.2]</a></span> can handle <a href="#/def-interval-censoring">interval censoring</a> when intervals arise from a regular study follow-up schedule</li>
+<li>Pooled <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 5.5.2]</a></span> can handle <a href="#/def-interval-censoring">interval censoring</a> when intervals arise from a regular study follow-up schedule</li>
 </ul>
 <p><strong>When intervals are irregular:</strong></p>
 <ul>
@@ -5102,7 +5106,7 @@ Figure&nbsp;18: Empirical inverse survival function <span class="math inline">\(
 <li>Requires specialized methods beyond the scope of these notes</li>
 </ul></section><section id="numerical-example-mira-hsv-2-study" class="slide level2" data-number="12.4"><h2>
 <span class="header-section-number">12.4</span> Numerical Example: MIRA HSV-2 Study</h2>
-<p>The <code>mira_hsv</code> dataset from the <code>rmb</code> package contains data from the MIRA <a href="../chapters/causal-inference.html#sec-causal-rct">randomized trial</a> evaluating HIV prevention <span class="citation" data-cites="debruyn2011mira"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>. Participants were tested for HSV-2 antibodies every 3 months.</p>
+<p>The <code>mira_hsv</code> dataset from the <code>rmb</code> package contains data from the MIRA <a href="../chapters/causal-inference.html#sec-causal-rct">randomized trial</a> evaluating HIV prevention <span class="citation" data-cites="debruyn2011mira"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>. Participants were tested for HSV-2 antibodies every 3 months.</p>
 <p>The data have a <strong>panel structure</strong>: one row per participant per visit, with the HSV-2 test result at each visit.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a><span class="fu">library</span>(rmb)</span>
 <span id="cb60-2"><a aria-label="2"></a></span>
@@ -5254,16 +5258,16 @@ Table&nbsp;10: HSV-2 test results for three example participants in the MIRA stu
 </tr>
 </tbody>
 </table>
-<p>Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> to handle the interval censoring, as described in <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 5.5.2]</a></span>.</p>
+<p>Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> to handle the interval censoring, as described in <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 5.5.2]</a></span>.</p>
 </section></section><section><section id="left-truncation" class="title-slide slide level1 center" data-number="13"><h1>
 <span class="header-section-number">13</span> Left-Truncation</h1>
 
-</section><section class="slide level2"><p>This section is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 6]</a></span>.</p>
+</section><section class="slide level2"><p>This section is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, Ch. 6]</a></span>.</p>
 </section><section id="choosing-the-time-origin" class="slide level2" data-number="13.1"><h2>
 <span class="header-section-number">13.1</span> Choosing the Time Origin</h2>
 <p>Survival times are measured from some initial time, with more than one possible choice of origin.</p>
 <div id="exm-pbc-time-origin" class="theorem example">
-<p><span class="theorem-title"><strong>Example 32 (Time origin choice in the PBC study)</strong></span> In the <span class="citation" data-cites="dickson1989prognosis">Dickson et al. <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span> Primary Biliary Cholangitis (PBC) study, survival time could be measured from:</p>
+<p><span class="theorem-title"><strong>Example 32 (Time origin choice in the PBC study)</strong></span> In the <span class="citation" data-cites="dickson1989prognosis">Dickson et al. <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span> Primary Biliary Cholangitis (PBC) study, survival time could be measured from:</p>
 <ul>
 <li>
 <strong>Cohort enrollment</strong>: time from when the patient entered the study</li>
@@ -5358,7 +5362,7 @@ Table&nbsp;10: HSV-2 test results for three example participants in the MIRA stu
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode numberSource stata number-lines code-with-copy"><code class="sourceCode stata"><span id="cb62-1"><a aria-label="1"></a><span class="kw">stset</span> years_since_diag, failure(status) entry(disease_dur)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section><section id="numerical-example-pbc-study" class="slide level2 scrollable" data-number="13.8"><h2>
 <span class="header-section-number">13.8</span> Numerical Example: PBC Study</h2>
-<p>The <code>pbc</code> dataset from the <code>rmb</code> package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) <span class="citation" data-cites="dickson1989prognosis"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+<p>The <code>pbc</code> dataset from the <code>rmb</code> package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) <span class="citation" data-cites="dickson1989prognosis"><a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>.</p>
 <p>Here we demonstrate the effect of <a href="#/def-left-truncation">left-truncation</a> by comparing analyses using two different time scales:</p>
 <ol type="1">
 <li>Time from enrollment (standard approach, no truncation)</li>
@@ -5481,70 +5485,100 @@ Figure&nbsp;19: <a href="#/def-KM-estimator">Kaplan-Meier</a> survival curves fo
 <div class="csl-right-inline">D. M. Rocke, <span>“<span>Epi</span> 204 lecture notes, <span>Spring</span> 2021.”</span> University of California, Davis, 2021. Available: <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html">https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html</a>
 </div>
 </div>
-<div id="ref-statproofbook" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_survival_function" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Survival function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Survival_function">https://en.wikipedia.org/wiki/Survival_function</a>
+</div>
+</div>
+<div id="ref-wikipedia_survivor_function" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Survival function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Survivor_function">https://en.wikipedia.org/wiki/Survivor_function</a>
+</div>
+</div>
+<div id="ref-statproofbook" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">J. Soch, Ed., <em>The book of statistical proofs</em>. Zenodo, 2023. Available: <a href="https://doi.org/10.5281/ZENODO.4305949">https://doi.org/10.5281/ZENODO.4305949</a>
 </div>
 </div>
 <div id="ref-klein2003survival" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">J. P. Klein and M. L. Moeschberger, <em>Survival analysis: Techniques for censored and truncated data</em>, vol. 1230. Springer, 2003. Available: <a href="https://link.springer.com/book/10.1007/b97377">https://link.springer.com/book/10.1007/b97377</a>
 </div>
 </div>
 <div id="ref-dobson4e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. Available: <a href="https://doi.org/10.1201/9781315182780">https://doi.org/10.1201/9781315182780</a>
 </div>
 </div>
 <div id="ref-vittinghoff2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. Available: <a href="https://doi.org/10.1007/978-1-4614-1353-0">https://doi.org/10.1007/978-1-4614-1353-0</a>
 </div>
 </div>
 <div id="ref-kleinbaum2012survival" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">D. G. Kleinbaum and M. Klein, <em>Survival analysis: A self-learning text</em>, 3rd ed. Springer, 2012. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-6646-9">https://link.springer.com/book/10.1007/978-1-4419-6646-9</a>
 </div>
 </div>
 <div id="ref-me4" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, <em>Modern epidemiology</em>, Fourth edition. Philadelphia: Wolters Kluwer, 2021.</div>
 </div>
 <div id="ref-kalbfleisch2011statistical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">J. D. Kalbfleisch and R. L. Prentice, <em>The statistical analysis of failure time data</em>. John Wiley &amp; Sons, 2011.</div>
 </div>
+<div id="ref-wikipedia_hazard_function" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Failure rate — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hazard_function">https://en.wikipedia.org/wiki/Hazard_function</a>
+</div>
+</div>
+<div id="ref-wikipedia_hazard_rate" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Survival analysis — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hazard_rate">https://en.wikipedia.org/wiki/Hazard_rate</a>
+</div>
+</div>
+<div id="ref-wiktionary_function" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Function — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/function">https://en.wiktionary.org/wiki/function</a>
+</div>
+</div>
 <div id="ref-wiktionary_cumulative" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Cumulative — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/cumulative">https://en.wiktionary.org/wiki/cumulative</a>
 </div>
 </div>
 <div id="ref-wiktionary_hazard" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Hazard — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/hazard">https://en.wiktionary.org/wiki/hazard</a>
 </div>
 </div>
 <div id="ref-hernan2020causal" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">M. A. Hernán and J. M. Robins, <em>Causal inference: What if</em>. Chapman &amp; Hall/CRC, 2020. Available: <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/</a>
 </div>
 </div>
+<div id="ref-wiktionary_discrete-time" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Discrete-time — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/discrete-time">https://en.wiktionary.org/wiki/discrete-time</a>
+</div>
+</div>
 <div id="ref-freireich1963effect" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">
 <span class="nocase">E. J. Freireich <em>et al.</em></span>, <span>“The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,”</span> <em>Blood</em>, vol. 21, pp. 699–716, 1963.</div>
 </div>
 <div id="ref-copelan1991treatment" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">E. A. Copelan <em>et al.</em>, <span>“Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with <span>BuCy2</span>,”</span> 1991, doi: <a href="https://doi.org/10.1182/blood.V78.3.838.838">10.1182/blood.V78.3.838.838</a>.</div>
 </div>
 <div id="ref-debruyn2011mira" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">
 <span class="nocase">G. de Bruyn <em>et al.</em></span>, <span>“Safety and effectiveness of the diaphragm used with lubricant gel for prevention of <span>HIV</span> acquisition in southern african women: A randomised controlled trial,”</span> <em>Sexually Transmitted Infections</em>, vol. 87, no. 4, pp. 309–315, 2011, doi: <a href="https://doi.org/10.1136/sti.2010.044990">10.1136/sti.2010.044990</a>.</div>
 </div>
 <div id="ref-dickson1989prognosis" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, <span>“Prognosis in primary biliary cirrhosis: Model for decision making,”</span> <em>Hepatology</em>, vol. 10, no. 1, pp. 1–7, 1989, doi: <a href="https://doi.org/10.1002/hep.1840100102">10.1002/hep.1840100102</a>.</div>
 </div>
 </div>

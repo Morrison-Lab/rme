@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-18: 10:27:57 (UTC)
+Last modified: 2026-12-18: 11:08:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -207,9 +207,9 @@ For survival data, a more important quantity is the **survival function**:
 
 > **NOTE:**
 >
-> **Definition 4 (Survival function (survivor function))**  
+> **Definition 4 (Survival function, survivor function)**  
 >
-> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **survival function** or **survivor function**, denoted $\mathbb{S}(t)$, is the probability that the event time is later than $t$. If the event in a clinical trial is death, then $\mathbb{S}(t)$ is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) fraction of the original population at time 0 who have survived up to time $t$ and are still alive at time $t$; that is:
+> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **[survival function](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn)** or **survivor function**, denoted $\mathbb{S}(t)$, is the probability that the event time is later than $t$ [\[2\]](#ref-wikipedia_survival_function), [\[3\]](#ref-wikipedia_survivor_function). If the event in a clinical trial is death, then $\mathbb{S}(t)$ is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) fraction of the original population at time 0 who have survived up to time $t$ and are still alive at time $t$; that is:
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
 
@@ -304,7 +304,7 @@ ggplot() +
 
 > **NOTE:**
 >
-> *Proof*. Adapted from the StatProofBook proof “Mean of non-negative random variable” [\[2\]](#ref-statproofbook) at <https://statproofbook.github.io/P/mean-nnrvar.html>.
+> *Proof*. Adapted from the StatProofBook proof “Mean of non-negative random variable” [\[4\]](#ref-statproofbook) at <https://statproofbook.github.io/P/mean-nnrvar.html>.
 >
 > > **NOTE:**
 > >
@@ -442,7 +442,7 @@ ggplot() +
 >
 > $$t_{\text{med}} \stackrel{\text{def}}{=}\mathbb{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}.$$
 >
-> [\[3, Ch. 2\]](#ref-klein2003survival)
+> [\[5, Ch. 2\]](#ref-klein2003survival)
 
 When $\mathbb{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is the unique time at which $\mathbb{S}(t_{\text{med}}) = 0.5$: half of the population has experienced the event by $t_{\text{med}}$, and half has not.
 
@@ -604,7 +604,7 @@ Another important quantity is the **hazard function**:
 >
 > **Definition 7 (Hazard function, hazard rate, hazard rate function)**  
 >
-> The **hazard function**, **hazard rate**, **hazard rate function**, for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$, typically denoted as $\text{h}(t)$ [^1] or $\lambda(t)$, [^2] is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, given $T \ge t$. Specifically, the hazard function is defined as:
+> The **[hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-hazard)**, **hazard rate**, **hazard rate function**, for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$, typically denoted as $\text{h}(t)$ [^1] or $\lambda(t)$, [^2] is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, given $T \ge t$ [\[11\]](#ref-wikipedia_hazard_function), [\[12\]](#ref-wikipedia_hazard_rate), [\[13\]](#ref-wiktionary_function). Specifically, the hazard function is defined as:
 >
 > $${\lambda}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)$$
 
@@ -886,7 +886,7 @@ The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-
 >
 > **Definition 11 (cumulative hazard)**  
 >
-> The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**, often denoted $\Lambda(t)$ or $\text{H}(t)$, is defined as [\[9\]](#ref-wiktionary_cumulative), [\[10\]](#ref-wiktionary_hazard):
+> The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**, often denoted $\Lambda(t)$ or $\text{H}(t)$, is defined as [\[14\]](#ref-wiktionary_cumulative), [\[15\]](#ref-wiktionary_hazard):
 >
 > $${\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\lambda}(u) du$$
 
@@ -978,7 +978,7 @@ $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mat
 
 ## 4.8 Hazard versus risk
 
-In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[11, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
+In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[16, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
 
 > The risk and the hazard are different measures. The denominator of the risk—the number of individuals at baseline—is constant across times $k$ and its numerator—all events between baseline and $k$—is cumulative. That is, the risk will stay flat or increase as $k$ increases. On the other hand, the denominator of the hazard—the number of individuals alive at $k$—varies over time $t$ and its numerator includes only recent events—those during interval $k$. That is, the hazard may increase or decrease over time.
 
@@ -990,7 +990,9 @@ To make that comparison precise, consider an event time $T$ that takes values in
 
 > **NOTE:**
 >
-> **Definition 13 (Discrete-time hazard)** For each $k$ with $\Pr(T \ge k) > 0$, so that someone is still event-free at the start of interval $k$, the **discrete-time hazard** at $k$ is ${\lambda}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)$, the probability of an event in interval $k$ among those still event-free at the start of interval $k$.
+> **Definition 13 (Discrete-time hazard)**  
+>
+> For each $k$ with $\Pr(T \ge k) > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is ${\lambda}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)$, the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[15\]](#ref-wiktionary_hazard), [\[17\]](#ref-wiktionary_discrete-time).
 
 > **NOTE:**
 >
@@ -1127,9 +1129,9 @@ $$\begin{aligned}
 > 1.  $T$ and $C$ are independent, $T \perp\!\!\!\perp C$, so that $\mathbb{p}(T > t, C > c) = \mathbb{S}_T(t)\,\mathbb{S}_C(c)$ for all $t, c \ge 0$;
 > 2.  $\theta_T$ and $\theta_C$ share no parameters, so that the distribution of $C$ carries no information about $\theta_T$.
 >
-> [\[3, Ch. 3\]](#ref-klein2003survival)
+> [\[5, Ch. 3\]](#ref-klein2003survival)
 
-Terminology varies across textbooks: some authors call condition 1 *independent censoring* and reserve *non-informative censoring* for condition 2 [\[6, Ch. 1\]](#ref-kleinbaum2012survival). In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.
+Terminology varies across textbooks: some authors call condition 1 *independent censoring* and reserve *non-informative censoring* for condition 2 [\[8, Ch. 1\]](#ref-kleinbaum2012survival). In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.
 
 > **NOTE:**
 >
@@ -1490,7 +1492,7 @@ $\hat{\lambda}$ depends on the censoring times of the censored observations, but
 >
 > ##### Overview of study
 >
-> This dataset originates from a clinical trial in 1963 for 6-MP treatment vs. placebo for acute leukemia in 42 children [\[12\]](#ref-freireich1963effect).
+> This dataset originates from a clinical trial in 1963 for 6-MP treatment vs. placebo for acute leukemia in 42 children [\[18\]](#ref-freireich1963effect).
 >
 > - Pairs of children:
 >
@@ -2246,7 +2248,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > **Theorem 14 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)** $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)}
 > \tag{12}$$
 >
-> [\[3, Sec. 4.2\]](#ref-klein2003survival), eq. (4.2.2)
+> [\[5, Sec. 4.2\]](#ref-klein2003survival), eq. (4.2.2)
 
 We can use [Equation 12](#eq-var-est-surv) for [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for a survival function or a difference of [survival functions](#def-surv-fn).
 
@@ -2718,7 +2720,7 @@ The [CRAN Survival Analysis Task View](https://cran.r-project.org/web/views/Surv
 >
 > *Solution 12*. One option is the **log-rank test**, which compares the [Kaplan-Meier estimates](#def-KM-estimator) of the [survival functions](#def-surv-fn) of those groups.
 
-Adapted from [\[6, Sec. IV\]](#ref-kleinbaum2012survival), pp. 67–68:
+Adapted from [\[8, Sec. IV\]](#ref-kleinbaum2012survival), pp. 67–68:
 
 - The log-rank test is a large-sample [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) test.
 
@@ -2745,7 +2747,7 @@ For each ordered failure time $t_i$ and each group $g$, define:
 
 This notation matches the $(d_i, r_i)$ notation used for the [Kaplan-Meier estimator](#def-KM-estimator) elsewhere in this chapter; here we additionally split each count by group.
 
-Kleinbaum [\[6, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_{if}$ in place of $d_{gi}$ and $r_{gi}$; we changed letters here to stay consistent with the $(d_i, r_i)$ already used throughout this chapter.
+Kleinbaum [\[8, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_{if}$ in place of $d_{gi}$ and $r_{gi}$; we changed letters here to stay consistent with the $(d_i, r_i)$ already used throughout this chapter.
 
 ## 9.2 Expected counts under the null
 
@@ -2757,7 +2759,7 @@ Under $H_0$, the pooled marginal [hazard](#def-hazard) estimate at time $t_i$ is
 
 $$\hat{{\lambda}}_i = \frac{d_i}{r_i}.$$
 
-The **expected** number of failures in group $g$ at time $t_i$ under $H_0$ is the pooled hazard applied to that group’s [risk set](#def-risk-set) [\[6, p. 68\]](#ref-kleinbaum2012survival), “expected-cell-counts” box:
+The **expected** number of failures in group $g$ at time $t_i$ under $H_0$ is the pooled hazard applied to that group’s [risk set](#def-risk-set) [\[8, p. 68\]](#ref-kleinbaum2012survival), “expected-cell-counts” box:
 
 $$e_{gi}
 \;=\; r_{gi}\,\hat{{\lambda}}_i
@@ -2791,7 +2793,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 >
 > For two groups, the variance is the same whether computed for group 1 or group 2.
 >
-> [\[6, pp. 69–70\]](#ref-kleinbaum2012survival), two-group variance formula
+> [\[8, pp. 69–70\]](#ref-kleinbaum2012survival), two-group variance formula
 
 [Equation 15](#eq-logrank-var-2grp) is the hypergeometric variance for the count of failures from group 1 at $t_i$ conditional on $(d_i, r_{1i}, r_{2i})$, summed over failure times. Each summand has the form $r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]$.
 
@@ -2807,7 +2809,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 >
 > and at significance level $\alpha$ the test rejects $H_0$ when $\chi^2_{\text{LR}}$ exceeds the $(1 - \alpha)$ quantile of $\chi^2_1$.
 >
-> [\[3, Ch. 7\]](#ref-klein2003survival), [\[6, Ch. 2\]](#ref-kleinbaum2012survival)
+> [\[5, Ch. 7\]](#ref-klein2003survival), [\[8, Ch. 2\]](#ref-kleinbaum2012survival)
 
 > **NOTE:**
 >
@@ -2895,7 +2897,7 @@ $$\chi^2_{\text{LR}}
 
 where $\widehat\Sigma$ is the estimated variance–covariance matrix of $\mathbf{O} - \mathbf{E}$ and $\widehat\Sigma^{-}$ is a generalized inverse (any $G - 1$ of the rows/columns suffice, since the scores sum to zero).
 
-[\[6, pp. 71–72\]](#ref-kleinbaum2012survival) and Chapter 2 Appendix for the matrix formula
+[\[8, pp. 71–72\]](#ref-kleinbaum2012survival) and Chapter 2 Appendix for the matrix formula
 
 In practice we don’t compute this by hand — every standard survival package ([`survival::survdiff`](https://rdrr.io/pkg/survival/man/survdiff.html) in R, `sts test` in Stata, `LIFETEST` in SAS) returns the exact log-rank statistic.
 
@@ -2907,7 +2909,7 @@ $$X^2 \;\approx\; \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}.$$
 
 This approximate statistic is what some textbooks call “the log-rank test”; it is approximately equal to the exact statistic.
 
-[\[6, p. 70\]](#ref-kleinbaum2012survival) (approximate formula)
+[\[8, p. 70\]](#ref-kleinbaum2012survival) (approximate formula)
 
 ## 9.6 The `survdiff` function
 
@@ -3108,13 +3110,13 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 30 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[13\]](#ref-copelan1991treatment)
+> **Example 30 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[19\]](#ref-copelan1991treatment)
 >
 > > **NOTE:**
 > >
 > > [![](../images/bone%20marrow%20multi-stage%20model.png)](../images/bone%20marrow%20multi-stage%20model.png "Figure 14: Recovery process from a bone marrow transplant (Fig. 1.1 from @klein2003survival)")
 > >
-> > Figure 14: Recovery process from a bone marrow transplant (Fig. 1.1 from Klein and Moeschberger [\[3\]](#ref-klein2003survival))
+> > Figure 14: Recovery process from a bone marrow transplant (Fig. 1.1 from Klein and Moeschberger [\[5\]](#ref-klein2003survival))
 >
 > ##### Study design
 >
@@ -3814,7 +3816,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 
 # 12 Interval Censoring
 
-This section is adapted from [\[5, Ch. 6\]](#ref-vittinghoff2e).
+This section is adapted from [\[7, Ch. 6\]](#ref-vittinghoff2e).
 
 Standard survival analysis assumes that the time of events occurring during the study is known more or less exactly. This situation is almost always the case for well-documented events like:
 
@@ -3840,7 +3842,7 @@ However, the timing of many events is not observed with this level of precision.
 
 **When intervals are regularly spaced:**
 
-- Pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) [\[5, Sec. 5.5.2\]](#ref-vittinghoff2e) can handle [interval censoring](#def-interval-censoring) when intervals arise from a regular study follow-up schedule
+- Pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) [\[7, Sec. 5.5.2\]](#ref-vittinghoff2e) can handle [interval censoring](#def-interval-censoring) when intervals arise from a regular study follow-up schedule
 
 **When intervals are irregular:**
 
@@ -3850,7 +3852,7 @@ However, the timing of many events is not observed with this level of precision.
 
 ## 12.4 Numerical Example: MIRA HSV-2 Study
 
-The `mira_hsv` dataset from the `rmb` package contains data from the MIRA [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct) evaluating HIV prevention [\[14\]](#ref-debruyn2011mira). Participants were tested for HSV-2 antibodies every 3 months.
+The `mira_hsv` dataset from the `rmb` package contains data from the MIRA [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct) evaluating HIV prevention [\[20\]](#ref-debruyn2011mira). Participants were tested for HSV-2 antibodies every 3 months.
 
 The data have a **panel structure**: one row per participant per visit, with the HSV-2 test result at each visit.
 
@@ -3906,11 +3908,11 @@ The interval-censored structure for these three participants is:
 | 103 | 15 | 18 | (15, 18\] |
 | 119 | 9 | 12 | (9, 12\] |
 
-Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) to handle the interval censoring, as described in [\[5, Sec. 5.5.2\]](#ref-vittinghoff2e).
+Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) to handle the interval censoring, as described in [\[7, Sec. 5.5.2\]](#ref-vittinghoff2e).
 
 # 13 Left-Truncation
 
-This section is adapted from [\[5, Ch. 6\]](#ref-vittinghoff2e).
+This section is adapted from [\[7, Ch. 6\]](#ref-vittinghoff2e).
 
 ## 13.1 Choosing the Time Origin
 
@@ -3918,7 +3920,7 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> **Example 32 (Time origin choice in the PBC study)** In the Dickson et al. [\[15\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
+> **Example 32 (Time origin choice in the PBC study)** In the Dickson et al. [\[21\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
 >
 > - **Cohort enrollment**: time from when the patient entered the study
 > - **Diagnosis**: time from PBC diagnosis (more biologically meaningful)
@@ -4010,7 +4012,7 @@ stset years_since_diag, failure(status) entry(disease_dur)
 
 ## 13.8 Numerical Example: PBC Study
 
-The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[15\]](#ref-dickson1989prognosis).
+The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[21\]](#ref-dickson1989prognosis).
 
 Here we demonstrate the effect of [left-truncation](#def-left-truncation) by comparing analyses using two different time scales:
 
@@ -4126,57 +4128,81 @@ D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California,
 
 \[2\]
 
-J. Soch, Ed., *The book of statistical proofs*. Zenodo, 2023. Available: <https://doi.org/10.5281/ZENODO.4305949>
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_function>
 
 \[3\]
 
-J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, vol. 1230. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survivor_function>
 
 \[4\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+J. Soch, Ed., *The book of statistical proofs*. Zenodo, 2023. Available: <https://doi.org/10.5281/ZENODO.4305949>
 
 \[5\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, vol. 1230. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
 
 \[6\]
 
-D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[7\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
 
 \[8\]
 
-J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
 
 \[9\]
 
-Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[10\]
 
-Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
+J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
 
 \[11\]
 
-M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_function>
 
 \[12\]
 
-E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
+Wikipedia contributors, “Survival analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_rate>
 
 \[13\]
 
-E. A. Copelan *et al.*, “Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with BuCy2,” 1991, doi: [10.1182/blood.V78.3.838.838](https://doi.org/10.1182/blood.V78.3.838.838).
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 \[14\]
 
-G. de Bruyn *et al.*, “Safety and effectiveness of the diaphragm used with lubricant gel for prevention of HIV acquisition in southern african women: A randomised controlled trial,” *Sexually Transmitted Infections*, vol. 87, no. 4, pp. 309–315, 2011, doi: [10.1136/sti.2010.044990](https://doi.org/10.1136/sti.2010.044990).
+Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
 
 \[15\]
+
+Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
+
+\[16\]
+
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+
+\[17\]
+
+Wiktionary contributors, “Discrete-time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrete-time>
+
+\[18\]
+
+E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
+
+\[19\]
+
+E. A. Copelan *et al.*, “Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with BuCy2,” 1991, doi: [10.1182/blood.V78.3.838.838](https://doi.org/10.1182/blood.V78.3.838.838).
+
+\[20\]
+
+G. de Bruyn *et al.*, “Safety and effectiveness of the diaphragm used with lubricant gel for prevention of HIV acquisition in southern african women: A randomised controlled trial,” *Sexually Transmitted Infections*, vol. 87, no. 4, pp. 309–315, 2011, doi: [10.1136/sti.2010.044990](https://doi.org/10.1136/sti.2010.044990).
+
+\[21\]
 
 E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, “Prognosis in primary biliary cirrhosis: Model for decision making,” *Hepatology*, vol. 10, no. 1, pp. 1–7, 1989, doi: [10.1002/hep.1840100102](https://doi.org/10.1002/hep.1840100102).
 
@@ -4184,6 +4210,6 @@ Back to top
 
 ## Footnotes
 
-[^1]: for example in Dobson and Barnett [\[4\]](#ref-dobson4e), Vittinghoff et al. [\[5\]](#ref-vittinghoff2e), Klein and Moeschberger [\[3\]](#ref-klein2003survival), and Kleinbaum and Klein [\[6\]](#ref-kleinbaum2012survival)
+[^1]: for example in Dobson and Barnett [\[6\]](#ref-dobson4e), Vittinghoff et al. [\[7\]](#ref-vittinghoff2e), Klein and Moeschberger [\[5\]](#ref-klein2003survival), and Kleinbaum and Klein [\[8\]](#ref-kleinbaum2012survival)
 
-[^2]: for example, in Rothman et al. [\[7\]](#ref-me4) and Kalbfleisch and Prentice [\[8\]](#ref-kalbfleisch2011statistical)
+[^2]: for example, in Rothman et al. [\[9\]](#ref-me4) and Kalbfleisch and Prentice [\[10\]](#ref-kalbfleisch2011statistical)

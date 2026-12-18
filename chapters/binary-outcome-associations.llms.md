@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-18: 10:27:57 (UTC)
+Last modified: 2026-12-18: 11:08:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1817,7 +1817,9 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Definition 17 (expit function (logistic function, inverse-logit function))** The **expit function** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the exponential of $\eta$:
+> **Definition 17 (expit function, logistic function, inverse-logit function)**  
+>
+> The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\eta$ [\[15\]](#ref-wikipedia_expit), [\[16\]](#ref-wiktionary_logistic_function), [\[17\]](#ref-wiktionary_function):
 >
 > $$\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}$$
 
@@ -2041,6 +2043,18 @@ T. Lumley, *Complex surveys : A guide to analysis using R*. in Wiley series in s
 \[14\]
 
 Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Log-odds>
+
+\[15\]
+
+Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Expit>
+
+\[16\]
+
+Wiktionary contributors, “Logistic function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic_function>
+
+\[17\]
+
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 Back to top
 
