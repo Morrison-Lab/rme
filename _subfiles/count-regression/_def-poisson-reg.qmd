@@ -1,12 +1,14 @@
 :::{#def-poisson-reg}
 #### Poisson regression model
 
+<!-- local-definition-ok: restates the sds Poisson regression model with the coefficient and exposure notation this chapter uses (rme#1523) -->
+
 Let $Y$ be a count outcome,
 $\vX$ a covariate vector,
 and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure)
 (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time)
 over which the events in $Y$ are counted.
-A **Poisson regression model** assumes that,
+A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that,
 given $\vX = \vx$ and $T = t$,
 $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
 
