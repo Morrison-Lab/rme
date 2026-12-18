@@ -1,0 +1,23 @@
+
+{{< slidebreak >}}
+
+:::{#exm-haz-vs-risk}
+#### Hazard versus risk in a cohort
+
+Suppose 1000 people are followed for four years with no censoring,
+and 100, 50, 40, and 60 of them have the event in years 1 through 4.
+The hazard divides each year's events by the number still event-free at the start of that year;
+the risk divides the running total of events by the 1000 people at baseline:
+
+| Year $k$ | Events | Event-free at start of $k$ | $\haz_k$ | Total events by $k$ | $\risk(k)$ |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | 1000 | $100/1000 = 0.100$ | 100 | $0.10$ |
+| 2 | 50 | 900 | $50/900 \approx 0.056$ | 150 | $0.15$ |
+| 3 | 40 | 850 | $40/850 \approx 0.047$ | 190 | $0.19$ |
+| 4 | 60 | 810 | $60/810 \approx 0.074$ | 250 | $0.25$ |
+
+The hazard falls and then rises,
+while the risk increases every year.
+:::
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-risk-from-haz.qmd >}}
