@@ -4357,6 +4357,16 @@
    "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern"
   },
   {
+   "id": "sds/logistic-inference#def-logistic-regression",
+   "site": "sds",
+   "page": "logistic-inference",
+   "div": "def-logistic-regression",
+   "kind": "def",
+   "title": "logistic regression",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression"
+  },
+  {
    "id": "sds/model-validation#def-leverage",
    "site": "sds",
    "page": "model-validation",
@@ -5642,7 +5652,19 @@
   ],
   [
    "rme/logistic-regression#def-logistic-regression",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "rme/logistic-regression#def-logistic-regression",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/logistic-regression#def-logistic-regression",
    "sds/data#def-binary"
+  ],
+  [
+   "rme/logistic-regression#def-logistic-regression",
+   "sds/logistic-inference#def-logistic-regression"
   ],
   [
    "rme/logistic-regression#def-lrt",
