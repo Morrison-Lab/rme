@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-18: 3:40:33 (UTC)
+Last modified: 2026-12-18: 3:54:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2380,7 +2380,7 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 >
 > **Definition 7 (Replicates)**  
 >
-> If a given [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has more than one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a dataset, those observations are called **[replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates)** [\[19\]](#ref-wiktionary_replicate).
+> If a given [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has more than one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a dataset, those observations are called **[replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates)** [\[19\]](#ref-wiktionary_replicates).
 
 > **NOTE:**
 >
@@ -8536,7 +8536,7 @@ G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics
 
 \[19\]
 
-Wiktionary contributors, “Replicate — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/replicate>
+Wiktionary contributors, “Replicates — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/replicates>
 
 \[20\]
 
