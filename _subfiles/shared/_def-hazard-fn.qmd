@@ -1,0 +1,24 @@
+:::{#def-hazard}
+
+##### Hazard function, hazard rate, hazard rate function
+
+::: notes
+The **hazard function**, **hazard rate**,  **hazard rate function**, 
+for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$,
+typically denoted as 
+$\text{h}(t)$
+^[for example in 
+@dobson4e, 
+@vittinghoff2e, 
+@klein2003survival, and 
+@kleinbaum2012survival]
+or $\lambda(t)$,
+^[for example, in @me4 and @kalbfleisch2011statistical]
+is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, 
+given $T \ge t$.
+Specifically, the hazard function is defined as:
+:::
+
+{{< include _subfiles/shared/_eq-def-hazard.qmd >}}
+
+:::
