@@ -1,0 +1,7 @@
+:::{#def-variance-function}
+#### Variance function
+
+In an exponential dispersion family (@def-exponential-dispersion-family), $V(\mu) \eqdef b''(\theta)$,
+written as a function of $\mu \eqdef b'(\theta)$,
+is the **variance function**.
+:::

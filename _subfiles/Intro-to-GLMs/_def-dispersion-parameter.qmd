@@ -1,0 +1,8 @@
+::: {#def-dispersion-parameter}
+#### Dispersion parameter
+
+In an exponential dispersion family (@def-exponential-dispersion-family),
+the parameter $\phi > 0$ is the **dispersion parameter**
+[@dobson4e, Chapter 3;
+@dunn2018generalized, Chapter 5].
+:::
