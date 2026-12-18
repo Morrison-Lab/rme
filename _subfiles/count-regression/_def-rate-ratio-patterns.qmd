@@ -1,9 +1,11 @@
 :::{#def-rate-ratio-patterns}
 #### Rate ratio between covariate patterns
 
+<!-- local-definition-ok: any model for the event rate, where sds defines the rate ratio within Poisson regression (rme#1523) -->
+
 In a model for the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\vx)$
 as a function of the covariate pattern $\vx$,
-the **rate ratio** comparing covariate pattern $\vx$
+the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** comparing covariate pattern $\vx$
 to covariate pattern $\vxs$ is
 
 $$\rateratio(\vx : \vxs) \eqdef \frac{\lambda(\vx)}{\lambda(\vxs)}$$
