@@ -1,0 +1,63 @@
+:::{#thm-press-shortcut}
+#### PRESS from a single fit
+
+For a linear model whose [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
+[fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols),
+with [residuals](Linear-models-overview.qmd#def-resid-fitted) $\resid_i$
+and [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $\leverage{ii} < 1$,
+
+$$\text{PRESS} = \sumin \sqf{\frac{\resid_i}{1 - \leverage{ii}}}.$$ {#eq-press-shortcut}
+
+It needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+[@james2021islr2e, section 5.1.2].
+
+:::
+
+::: proof
+Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$,
+and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](Linear-models-overview.qmd#def-predicted-value) from the fit without it.
+
+First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are.
+The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$:
+that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n - 1$ observations,
+and it makes the added term for observation $i$, $\sqf{u - u}$, equal to zero.
+So the [fitted value](Linear-models-overview.qmd#def-fitted-value) for observation $i$ in the modified data is $u$.
+
+Next, a least squares fitted value is a sum of the outcomes,
+each multiplied by $\leverage{ij}$ from [row $i$ of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [hat matrix](Linear-models-overview.qmd#def-hat-matrix).
+These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+
+$$
+\ba
+u
+&= \sum_{j \neq i} \leverage{ij} y_j + \leverage{ii} u
+\\ &\quad \text{(fitted value in the modified data)}
+\\ &= \sum_{j=1}^n \leverage{ij} y_j - \leverage{ii} y_i + \leverage{ii} u
+\\ &\quad \text{(add and subtract } \leverage{ii} y_i \text{)}
+\\ &= \ey_i - \leverage{ii} y_i + \leverage{ii} u
+\\ &\quad \text{(fitted value in the original data)}
+\\ &= \ey_i - \leverage{ii} \paren{y_i - u}
+\\ &\quad \text{(factor out } -\leverage{ii} \text{)}
+\ea
+$$ {#eq-press-shortcut-fitted}
+
+Subtract both sides of @eq-press-shortcut-fitted from $y_i$:
+
+$$
+\ba
+y_i - u
+&= y_i - \ey_i + \leverage{ii} \paren{y_i - u}
+\\ &\quad \text{(subtract from } y_i \text{)}
+\\ &= \resid_i + \leverage{ii} \paren{y_i - u}
+\\ &\quad \text{(definition of the residual)}
+\\ \paren{1 - \leverage{ii}} \paren{y_i - u}
+&= \resid_i
+\\ &\quad \text{(subtract } \leverage{ii} \paren{y_i - u} \text{ from both sides)}
+\\ y_i - u
+&= \frac{\resid_i}{1 - \leverage{ii}}
+\\ &\quad \text{(divide by } 1 - \leverage{ii} > 0 \text{)}
+\ea
+$$ {#eq-press-shortcut-deleted}
+
+Squaring both sides of @eq-press-shortcut-deleted and summing over $i$ gives @eq-press-shortcut.
+:::
