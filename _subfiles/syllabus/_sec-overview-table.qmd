@@ -14,7 +14,7 @@
 |                   |                                                                                                      |
 |                   | Department of Public Health Sciences                                                                 |
 |                   |                                                                                                      |
-|                   | <https://demorrison.ucdavis.edu/>                                                                    |
+|                   | <https://d-morrison.github.io/>                                                                      |
 |                   |                                                                                                      |
 |                   | Hilary Aralis, Ph.D. (she/her)                                                                       |
 |                   |                                                                                                      |
