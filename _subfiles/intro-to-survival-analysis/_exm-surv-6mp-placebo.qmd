@@ -6,7 +6,7 @@
 In the `drug6mp` dataset (@exm-6mp-leukemia),
 all of the placebo patients ($n = 21$) relapsed (exit times `t1`, no censoring),
 so we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) their [survival function](intro-to-survival-analysis.qmd#def-surv-fn) using @def-emp-surv-no-cens.
-@tbl-surv-placebo-no-cens lists the estimates,
+@tbl-surv-placebo-no-cens lists the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate),
 and @fig-surv-placebo-no-cens shows them as a step function
 that reaches 0 at the last relapse time.
 :::
