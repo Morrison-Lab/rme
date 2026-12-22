@@ -3,7 +3,8 @@
 ##### Interpretation of the hazard function
 
 If $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
-representing the time at which an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs),
+representing the time
+at which an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs),
 then $\haz(t)$ is the event's instantaneous [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of occurrence at time $t$,
 per unit of time,
 given that the event has not occurred prior to time $t$. <!-- check-term-links: allow: "prior to" here means "before", not a Bayesian prior -->

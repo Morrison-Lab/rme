@@ -2,14 +2,15 @@
 
 ##### A hazard larger than 1
 
-Let $T$ be the time at which a person catches their first cold of the year.
+Let $T$ be the time
+at which a person catches their first cold of the year.
 Suppose that at time $t$,
 the [hazard](#def-hazard) of that first cold is $\haz(t) = 3$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
 A [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) cannot equal 3,
 but a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) can.
 
 The approximate probability of catching the first cold in the next day,
-among people who have not caught one before time $t$,
+among people who have not caught one before time $t$ ($T \ge t$),
 is:
 
 $$
