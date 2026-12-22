@@ -215,7 +215,7 @@ to select the [penalty parameter](https://morrison-lab.github.io/sds/model-valid
 that minimizes prediction error.
 The `cv.glmnet` function implements 10-fold cross-validation,
 fitting the LASSO for a grid of $\lambda$ values and evaluating
-[mean squared error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-mse) on held-out folds.
+[mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse) on held-out folds.
 The fitted object provides two key $\lambda$ values:
 `lambda.min` (minimizes CV mean squared error) and
 `lambda.1se` (largest $\lambda$ within [one standard error](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) of the minimum).
