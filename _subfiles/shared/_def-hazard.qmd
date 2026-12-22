@@ -7,7 +7,7 @@
 
 {{< slidebreak >}}
 
-{{< include _subfiles/shared/_exm-hazard-above-one.qmd >}}
+{{< include _subfiles/shared/_exm-hazard-larger-than-one.qmd >}}
 
 {{< slidebreak >}}
 
