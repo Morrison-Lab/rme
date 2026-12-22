@@ -1,0 +1,15 @@
+% Latin Modern, the default PDF text font, has no archaic koppa (U+03D9),
+% the symbol that latex-macros uses for ratios (\ratio, \hazratio, ...),
+% nor its capital (U+03D8, \Ratio).
+% LaTeX drops characters the font lacks, with only a log message.
+% New Computer Modern has the same design and does have them,
+% so use it for those two characters.
+% Quarto installs the font's TeX package (newcomputermodern) when it is missing.
+\usepackage{fontspec}
+\usepackage{newunicodechar}
+\newfontfamily{\koppafont}{NewCM10-Regular.otf}[
+  BoldFont = NewCM10-Bold.otf,
+  ItalicFont = NewCM10-Italic.otf,
+  BoldItalicFont = NewCM10-BoldItalic.otf]
+\newunicodechar{ϙ}{{\koppafont\symbol{"03D9}}}
+\newunicodechar{Ϙ}{{\koppafont\symbol{"03D8}}}
