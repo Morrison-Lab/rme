@@ -7,14 +7,10 @@ Written out one piece at a time, its mean is:
 
 $$
 \ba
-\condE{Y}{\vX = \vx, T = t} &= \mu(\vx,t)
-&& \text{(Poisson mean)} \\
-\mu(\vx,t) &\eqdef \lambda(\vx)\cdot t
-&& \text{(rate times exposure)} \\
-\lambda(\vx) &\eqdef \expf{\eta(\vx)}
-&& \text{(inverse link)} \\
+\condE{Y}{\vX = \vx, T = t} &= \mu(\vx,t) \\
+\mu(\vx,t) &\eqdef \lambda(\vx)\cdot t \\
+\lambda(\vx) &\eqdef \expf{\eta(\vx)} \\
 \eta(\vx) &\eqdef \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
-&& \text{(linear predictor)}
 \ea
 $$ {#eq-mean-poisson}
 
