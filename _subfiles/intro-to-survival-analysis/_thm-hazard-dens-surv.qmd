@@ -1,0 +1,19 @@
+:::{#thm-hazard-dens-surv}
+#### Hazard equals density over survival
+$$\haz(t)=\frac{f(t)}{\surv(t)}$$
+:::
+
+---
+
+::::{.proof}
+
+$$
+\begin{aligned}
+\haz(t) &=p(T=t|T\ge t)\\
+&=\frac{p(T=t, T\ge t)}{p(T \ge t)}\\
+&=\frac{p(T=t)}{p(T \ge t)}\\
+&=\frac{f(t)}{\surv(t)}
+\end{aligned}
+$$
+
+::::

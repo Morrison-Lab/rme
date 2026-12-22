@@ -1,0 +1,26 @@
+:::{#thm-kappa-complement}
+
+#### Conditional survival is the complement of the discrete hazard increment
+
+Let
+$\haz_i \eqdef \p(T=t_i \mid T \ge t_i)$
+be the [discrete hazard increment](#def-discrete-haz-risk)
+at event time $t_i$.
+Then
+$\cs_i = 1 - \haz_i$.
+
+:::
+
+::::{.proof}
+
+$$
+\ba
+\cs_i
+&= \p(T > t_i \mid T \ge t_i) \\
+&= 1 - \p(T \le t_i \mid T \ge t_i) \\
+&= 1 - \p(T = t_i \mid T \ge t_i) \\
+&= 1 - \haz_i.
+\ea
+$$
+
+::::

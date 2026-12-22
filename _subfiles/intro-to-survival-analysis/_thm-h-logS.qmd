@@ -1,0 +1,21 @@
+:::{#thm-h-logS}
+
+#### transform survival to hazard
+
+$$\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$$
+:::
+
+---
+
+::::{.proof}
+$$
+\begin{aligned}
+\haz(t)
+&= \frac{f(t)}{\surv(t)}\\
+&= \frac{-S'(t)}{\surv(t)}\\
+&= -\frac{S'(t)}{\surv(t)}\\
+&=-\deriv{t}\log{\surv(t)}\\
+&=\deriv{t}\cb{-\log{\surv(t)}}
+\end{aligned}
+$$
+::::

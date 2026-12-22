@@ -1,0 +1,13 @@
+:::{#def-hazard-ratio}
+#### Hazard ratio
+
+Let $\haz(t|\vx)$ be the [hazard](#def-hazard) at time $t$
+among people with covariate pattern $\vx$.
+The **hazard ratio** at time $t$,
+comparing covariate pattern $\vx$ to covariate pattern $\vxs$,
+is the hazard at time $t$ for $\vx$
+divided by the hazard at the same time $t$ for $\vxs$:
+
+$$\defHR$$ {#eq-def-hazard-ratio}
+
+:::

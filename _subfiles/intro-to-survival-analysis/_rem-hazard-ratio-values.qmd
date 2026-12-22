@@ -1,0 +1,16 @@
+:::{#rem-hazard-ratio-values}
+#### Reading a hazard ratio
+
+Among people who have not had the event before time $t$,
+the hazard ratio says how the event rates at time $t$ compare:
+
+- If $\hr(t|\vx : \vxs) = 1$, the two groups have the same hazard at time $t$.
+- If $\hr(t|\vx : \vxs) > 1$, the hazard at time $t$ is higher for $\vx$ than for $\vxs$.
+- If $\hr(t|\vx : \vxs) < 1$, the hazard at time $t$ is lower for $\vx$ than for $\vxs$.
+
+The hazard ratio has no units,
+because the units of the two hazards cancel.
+It is a function of $t$,
+so it can differ from one time to another.
+
+:::

@@ -1,0 +1,11 @@
+:::{#def-kappa}
+
+#### Conditional survival probability at an event time
+
+At event time $t_i$,
+the **conditional survival probability**
+is
+
+$$\cs_i \eqdef \p(T > t_i \mid T \ge t_i).$$
+
+:::
