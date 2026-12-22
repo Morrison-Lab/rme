@@ -80,8 +80,8 @@ are worse since they indicate sooner recurrence.
 ##### Exponential model
 
 ::: notes
--   We *can* compute the [hazard rate](#def-hazard), assuming an [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential):
-number of relapses divided by the sum of the exit times (@eq-mle-exp).
+-   We *can* compute the [hazard rate](intro-to-survival-analysis.qmd#def-hazard), assuming an [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential):
+number of relapses divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the exit times ([maximum likelihood estimate](intro-to-survival-analysis.qmd#eq-mle-exp)).
 :::
 
 $$\hat\haz = \frac{\sumin D_i}{\sumin Y_i}$$

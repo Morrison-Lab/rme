@@ -1,0 +1,92 @@
+<script>
+// Part of this chapter moved to two new pages (rme#1561).
+// Send an old link to a moved item to the page that now holds it.
+// Each list holds the ids that moved to that page, read from the rendered pages.
+(function () {
+  var moved = {
+    "nonparametric-survival-analysis.html": [
+      "basic-ideas", "exm-6mp-leukemia", "overview-of-study", "study-design", "tbl-drug6mp",
+      "data-documentation-for-drug6mp", "descriptive-statistics", "tbl-drug6mp-summary",
+      "exponential-model", "eqn-0d0f1ccd", "eqn-aec18e57", "eqn-f4d4700f", "sec-km",
+      "def-interval-fail-prob", "eqn-5c2a9ffd", "lem-cond-surv-ratio", "eq-cond-surv-ratio",
+      "eqn-3b7adfc8", "exm-cond-surv-ratio", "eqn-d428d50a", "exm-interval-fail-prob",
+      "eqn-9dc1e67c", "estimating-survival-in-datasets-without-censoring",
+      "def-emp-surv-no-cens", "eqn-b9be5c61", "thm-emp-surv-cdf", "eq-emp-surv-no-cens",
+      "eqn-a7b21426", "exm-surv-6mp-placebo", "tbl-surv-placebo-no-cens",
+      "fig-surv-placebo-no-cens", "estimating-survival-in-datasets-with-censoring",
+      "eqn-acda2e99", "fig-risk-set-dropout-cartoon", "def-risk-set", "eqn-da9c6f60",
+      "exm-risk-set-cartoon", "def-number-at-risk", "eqn-f9dcdd25",
+      "exm-number-at-risk-cartoon", "def-KM-estimator", "eqn-5d1a79eb", "eqn-49f56233",
+      "eqn-aa706302", "eqn-c4cc65e1", "thm-km-gaps", "eqn-23e9a697", "eqn-d08b487f",
+      "eqn-6d2887ff", "eqn-f9d9b6bd", "eqn-87d801ac", "eqn-133febb5", "exr-km-curve-by-hand",
+      "tbl-surv1", "sol-km-curve-by-hand", "tbl-km-curve", "exr-km-survfit", "sol-km-survfit",
+      "exr-km-survfit-check", "sol-km-survfit-check", "exr-km-graph-1", "sol-km-graph-1",
+      "exr-km-median", "sol-km-median", "thm-KM-est-no-cens", "eqn-c87f76fd",
+      "variance-of-the-kaplan-meier-estimator", "thm-greenwood", "eq-var-est-surv",
+      "understanding-greenwoods-formula-optional", "eqn-a7ac5bfa", "eqn-4b2a7c3e",
+      "eqn-3648d0fe", "exm-KM-drug6mp", "fig-KM-mp6", "kaplan-meier-calculations", "summary",
+      "fig-km-by-hand", "using-the-survival-package-in-r", "the-surv-function",
+      "exm-surv-drug6mp", "the-survfit-function", "exm-survfit-drug6mp",
+      "plotting-estimated-survival-functions", "quantiles-of-survival-curve",
+      "r-packages-ecosystem-for-survival-analysis", "visualization-packages", "ggsurvfit",
+      "survminer", "ggfortify", "additional-modeling-packages", "package-selection-guidance",
+      "the-log-rank-test", "exr-compare-surv-ests", "sol-compare-surv-ests",
+      "sec-logrank-notation", "expected-counts-under-the-null", "eqn-ebc35ace", "eqn-a7a42dfa",
+      "eq-logrank-expected", "eqn-cb05ac1c", "log-rank-statistic-two-groups",
+      "thm-logrank-two-group", "eq-logrank-stat-2grp", "eq-logrank-var-2grp",
+      "def-logrank-test", "eqn-03bf9bff", "eqn-7a695e55", "exm-logrank-test",
+      "tbl-logrank-hand", "eqn-ecd3515b", "eqn-0c5636bf", "eqn-a499f12a",
+      "log-rank-statistic-more-than-two-groups", "eqn-ca758108",
+      "approximate-pearson-style-statistic", "eqn-b7e15fdb", "the-survdiff-function",
+      "exm-survdiff-drug6mp", "tbl-logrank-6mp", "tbl-sum-obs-exp", "eqn-84c1f645", "exm-bmt",
+      "fig-bmt-mst", "study-design-1", "treatment", "inclusion-criteria",
+      "possible-intermediate-events", "end-point-events", "kmsurvbmt-data-in-r",
+      "analysis-plan", "kaplan-meier-survival-curves", "fig-km-bmt",
+      "test-for-differences-among-the-disease-groups", "exm-bmt-cuhaz", "fig-cuhaz-bmt",
+      "sec-nelson-aalen", "def-na-cuhaz-est", "eqn-dc2c74da", "thm-var-NA-est",
+      "eq-var-NA-cuhaz-est", "eqn-76286c6d", "eqn-1ce2bdc1", "application-to-bmt-dataset",
+      "exr-na-curve-by-hand", "sol-na-curve-by-hand", "tbl-na-curve", "exr-na-survfit",
+      "sol-na-survfit", "exr-na-survfit-check", "sol-na-survfit-check", "exr-km-na-graph",
+      "sol-km-na-graph", "exr-na-median", "sol-na-median", "exr-compare-km-na",
+      "sol-compare-km-na", "empirical-inverse-survival-function", "def-emp-inv-surv-fn",
+      "eqn-0ddb1085", "eqn-fef360b7", "eqn-da9db493", "exm-emp-isf-drug6mp",
+      "fig-emp-surv-drug6mp", "fig-emp-isf-drug6mp"
+    ],
+    "interval-censoring-left-truncation.html": [
+      "what-is-interval-censoring", "def-interval-censoring", "common-examples",
+      "approaches-to-interval-censoring", "numerical-example-mira-hsv-2-study",
+      "tbl-mira-hsv-example", "left-truncation", "choosing-the-time-origin",
+      "exm-pbc-time-origin", "what-is-left-truncation", "def-left-truncation",
+      "left-truncation-vs.-staggered-entry", "why-left-truncation-matters",
+      "truncated-vs.-censored-data", "independent-truncation-assumption", "implementation",
+      "numerical-example-pbc-study", "fig-pbc-km-truncation",
+      "effect-of-ignoring-left-truncation", "right-truncation"
+    ]
+  };
+  // Two headings whose ids changed when they moved.
+  var renamed = {
+    "nonparametric-survival-analysis": "nonparametric-survival-analysis.html",
+    "interval-censoring-1": "interval-censoring-left-truncation.html#interval-censoring"
+  };
+  function go() {
+    var id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch (e) {
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(renamed, id)) {
+      location.replace(renamed[id]);
+      return;
+    }
+    for (var page in moved) {
+      if (moved[page].indexOf(id) >= 0) {
+        location.replace(page + location.search + location.hash);
+        return;
+      }
+    }
+  }
+  go();
+  window.addEventListener("hashchange", go);
+})();
+</script>

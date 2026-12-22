@@ -2,8 +2,8 @@
 ## Estimating survival in datasets without censoring
 
 ::: notes
-When the data contain no censored observations (@def-right-censor),
-we can easily estimate the survival function (@def-surv-fn).
+When the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) contain no [censored observations](intro-to-survival-analysis.qmd#def-right-censor),
+we can easily [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [survival function](intro-to-survival-analysis.qmd#def-surv-fn).
 We observe every patient's event time,
 so for any time $t$ we simply count the fraction of patients whose event time is greater than $t$.
 :::

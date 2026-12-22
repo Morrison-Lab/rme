@@ -508,7 +508,7 @@ r^S_{ik} =
 x_{ik}-\frac{\sum_{j\in \risksetf{t_i}} x_{jk}\,\ehazfactorf{\vx_j}}{\sum_{j\in \risksetf{t_i}} \ehazfactorf{\vx_j}}
 $$
 
-where $\risksetf{t_i}$ is the [risk set](intro-to-survival-analysis.qmd#def-risk-set) at event time $t_i$ of subject $i$,
+where $\risksetf{t_i}$ is the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at event time $t_i$ of subject $i$,
 $x_{jk}$ is the value of predictor $k$ for subject $j$,
 and $\ehazfactorf{\vx_j}$ is the estimated risk score (@def-estimated-risk-score) for subject $j$.
 
@@ -528,7 +528,7 @@ A trend signals non-proportionality.
 ::: notes
 We can test for such a trend
 with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time.
-The default in `cox.zph()` uses the [KM survival curve](intro-to-survival-analysis.qmd#def-KM-estimator) as a transform,
+The default in `cox.zph()` uses the [KM survival curve](nonparametric-survival-analysis.qmd#def-KM-estimator) as a transform,
 which handles censoring better than raw ranks.
 The `cox.zph()` function implements a score test proposed in @grambsch1994proportional.
 :::

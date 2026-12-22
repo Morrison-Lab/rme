@@ -43,6 +43,8 @@ book:
     - part: chapters/time-to-event-models.qmd
       chapters:
        - chapters/intro-to-survival-analysis.qmd
+       - chapters/nonparametric-survival-analysis.qmd
+       - chapters/interval-censoring-left-truncation.qmd
        - chapters/proportional-hazards-models.qmd
        - chapters/parametric-survival-models.qmd
        - chapters/midterm-2-review-session.qmd

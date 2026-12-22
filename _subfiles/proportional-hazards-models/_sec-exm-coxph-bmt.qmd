@@ -39,7 +39,7 @@ covariate is better than the one without
 
 -   `Likelihood ratio test` ([chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist))
 -   `Wald test` (also chi-squared), obtained by adding the squares of the z-scores
--   `Score` = [log-rank test](intro-to-survival-analysis.qmd#thm-logrank-two-group), as with comparison of [survival functions](intro-to-survival-analysis.qmd#def-surv-fn).
+-   `Score` = [log-rank test](nonparametric-survival-analysis.qmd#thm-logrank-two-group), as with comparison of [survival functions](intro-to-survival-analysis.qmd#def-surv-fn).
 
 The [likelihood ratio test](logistic-regression.qmd#def-lrt) is probably best in smaller samples, followed
 by the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).

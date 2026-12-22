@@ -1,7 +1,7 @@
 :::{#def-na-cuhaz-est}
 #### Nelson-Aalen Cumulative Hazard Estimator
 :::: notes
-The point [hazard](#def-hazard) at time $t_i$ can be estimated by $d_i/r_i$, which
+The point [hazard](intro-to-survival-analysis.qmd#def-hazard) at time $t_i$ can be estimated by $d_i/r_i$, which
 leads to the **Nelson-Aalen estimator of the cumulative hazard**:
 ::::
 
@@ -33,7 +33,7 @@ $${#eq-var-NA-cuhaz-est}
 
 Since $\surv(t)=\expf{-\cuhaz(t)}$, the Nelson-Aalen cumulative
 hazard estimate can be converted into an alternate estimate of the
-[survival function](#def-surv-fn):
+[survival function](intro-to-survival-analysis.qmd#def-surv-fn):
 
 $$
 \ba

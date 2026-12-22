@@ -13,7 +13,7 @@ $$ {#eq-var-est-surv}
 :::
 
 We can use @eq-var-est-surv for [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for a survival
-function or a difference of [survival functions](#def-surv-fn).
+function or a difference of [survival functions](intro-to-survival-analysis.qmd#def-surv-fn).
 
 {{< slidebreak >}}
 

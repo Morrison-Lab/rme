@@ -1,6 +1,6 @@
 
 ::: notes
-The [Nelson-Aalen estimate](intro-to-survival-analysis.qmd#def-na-cuhaz-est) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) is usually used for estimates of the [hazard](intro-to-survival-analysis.qmd#def-hazard) and often the cumulative hazard.
+The [Nelson-Aalen estimate](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) is usually used for estimates of the [hazard](intro-to-survival-analysis.qmd#def-hazard) and often the cumulative hazard.
 
 If the hazards of the three groups are [proportional](#def-pha),
 the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) remains constant over $t$.

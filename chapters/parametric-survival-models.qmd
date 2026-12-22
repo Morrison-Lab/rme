@@ -689,7 +689,7 @@ In the exponential model, $\eb_{\text{AFT}} = -\eb_{\text{PH}}$, so the AFT coef
 
 ### Diagnostic: complementary log-log survival plot
 
-To check whether a Weibull [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](intro-to-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$:
+To check whether a Weibull [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](nonparametric-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$:
 
 ```{r}
 #| fig-cap: >
@@ -728,8 +728,8 @@ If the complementary log-log curves are approximately linear and parallel across
 
 # Combining left-truncation and interval-censoring
 
-In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](intro-to-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](intro-to-survival-analysis.qmd#def-interval-censoring)**.
-Left-truncation occurs when subjects enter the [risk set](intro-to-survival-analysis.qmd#def-risk-set) only after surviving past an entry time $L_{\text{entry}} > 0$.
+In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](interval-censoring-left-truncation.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](interval-censoring-left-truncation.qmd#def-interval-censoring)**.
+Left-truncation occurs when subjects enter the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) only after surviving past an entry time $L_{\text{entry}} > 0$.
 Interval-censoring occurs when the exact event time $T_i$ is unknown, but is known to fall within an interval $(L_i, R_i]$.
 
 Standard software tools in R make distinct trade-offs between these two observation mechanisms:

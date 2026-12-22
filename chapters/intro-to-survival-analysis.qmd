@@ -1,7 +1,8 @@
 ---
 title: "Introduction to Survival Analysis"
 format:
-  html: default
+  html:
+    include-in-header: ../moved-anchors-intro-to-survival-analysis.html
   revealjs:
     output-file: intro-to-survival-analysis-slides.html
   pdf:
@@ -22,8 +23,8 @@ David Rocke's Epi 204 lecture
 covers censoring,
 survival, density, and hazard functions,
 the exponential model and its [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
-the [Kaplan-Meier estimator](#def-KM-estimator),
-and the [log-rank test](#def-logrank-test)
+the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator),
+and the [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test)
 [@rocke2021epi204].
 :::
 
@@ -34,8 +35,8 @@ This chapter introduces **survival analysis** (also known as *time-to-event anal
 - Parametric models for survival data ([exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull))
 - Nonparametric estimation: the Kaplan-Meier product-limit estimator
 - The log-rank test for comparing survival curves
-- The [Nelson-Aalen cumulative hazard estimator](#def-na-cuhaz-est)
-- The [empirical inverse survival function](#def-emp-inv-surv-fn)
+- The [Nelson-Aalen cumulative hazard estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+- The [empirical inverse survival function](nonparametric-survival-analysis.qmd#def-emp-inv-surv-fn)
 
 # Time-to-event outcomes {.smaller}
 
@@ -65,90 +66,6 @@ Survival outcomes can sometimes be analyzed using binomial models ([logistic reg
 # Parametric Models for Time-to-Event Outcomes
 
 {{< include _subfiles/intro-to-survival-analysis/_sec-surv-intro-parametric-models.qmd >}}
-
-# Nonparametric Survival Analysis
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-nonparametric-surv-intro.qmd >}}
-
-{{< slidebreak >}}
-
-:::{#exm-6mp-leukemia}
-#### Clinical Trial for Pediatric Acute Leukemia
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-6mp.qmd >}}
-
-:::
-
-{{< slidebreak >}}
-
-# The Kaplan-Meier Product Limit Estimator {#sec-km}
-
-::: notes
-Before deriving the estimator, we establish two general probability facts
-its derivation relies on:
-the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$,
-and [a lemma](#lem-cond-surv-ratio) expressing a conditional survival probability as a ratio of
-[survival function](#def-surv-fn) values.
-:::
-
-{{< include _subfiles/intro-to-survival-analysis/_def-interval-fail-prob.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-KM.qmd >}}
-
-# Using the `survival` package in R
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-R.qmd >}}
-
-{{< slidebreak >}}
-
-# The log-rank test
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-logrank-test.qmd >}}
-
-{{< slidebreak >}}
-
-:::{#exm-bmt}
-#### Bone Marrow Transplant Data
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-exm-bmt.qmd >}}
-
-:::
-
-{{< slidebreak >}}
-
-# Nelson-Aalen Estimates of Cumulative Hazard and Survival {#sec-nelson-aalen}
-
-::: {.callout-tip title="Video lecture"}
-David Rocke's Epi 204 lecture
-[*Survival Regression with the Cox Model I*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4)
-([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf))
-covers [Greenwood's variance](#thm-greenwood) for the [Kaplan-Meier estimator](#def-KM-estimator),
-the [cumulative hazard](#def-cuhaz),
-and the [Nelson-Aalen estimator](#def-na-cuhaz-est),
-using the `bmt` data
-[@rocke2021epi204].
-:::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-nelson-aalen.qmd >}}
-
-# Empirical Inverse Survival Function
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-emp-inv-survf.qmd >}}
-
-{{< slidebreak >}}
-
-# Interval Censoring
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-interval-censoring.qmd >}}
-
-# Left-Truncation
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-left-truncation.qmd >}}
-
 
 # References {.unnumbered}
 
