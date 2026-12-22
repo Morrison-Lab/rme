@@ -1,0 +1,82 @@
+:::{#exr-na-curve-by-hand}
+Compute the Nelson-Aalen (NA) estimated survival curve for the data in @tbl-surv1, by hand.
+:::
+
+::::{#sol-na-curve-by-hand .solution}
+
+The first three steps of @exm-km-curve-by-hand are the same,
+so start from the values of $\ehaz(y)$ in @tbl-km-hazard.
+
+This code computes the new quantities:
+
+```{r}
+#| label: na-columns
+#| code-fold: true
+na_curve <-
+  km_curve |>
+  mutate(
+    cusum_hazard = cumsum(hazard),
+    na_surv_curve = exp(-cusum_hazard)
+  )
+
+na_columns <-
+  na_curve |>
+  mutate(
+    hazard_text = over_at_risk(events, "red", at_risk),
+    previous = dplyr::lag(round(cusum_hazard, 4)),
+    hazard_sum = dplyr::if_else(
+      is.na(previous),
+      hazard_text,
+      paste0(previous, " + ", hazard_text)
+    )
+  ) |>
+  transmute(
+    `$\\ecuhaz_{NA}(y)$` = as_math(
+      paste0(hazard_sum, " = ", round(cusum_hazard, 4))
+    ),
+    `$\\esnaaf{y}$` = as_math(round(na_surv_curve, 4))
+  )
+```
+
+**Step 4: add up the values of $\ehaz(y)$.**
+Let $\ecuhaz_{NA}(y) \eqdef \sum_{\set{j:\ y_j \le y}} \ehaz(y_j)$
+be the [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est).
+It starts at 0.
+At each exit time $y_k$, add the new value of $\ehaz$ to the previous result:
+
+$$\ecuhaz_{NA}(y_k) = \ecuhaz_{NA}(y_{k-1}) + \ehaz(y_k)$$ {#eq-na-steps-cuhaz}
+
+@tbl-na-cuhaz adds this quantity.
+
+:::{#tbl-na-cuhaz}
+
+```{r}
+#| label: na-cuhaz
+#| code-fold: true
+knitr::kable(cbind(km_columns[, c(1, 2, 6, 8)], na_columns[, 1]), align = "c")
+```
+
+Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
+
+:::
+
+**Step 5: convert the result.**
+The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is:
+
+$$\esnaaf{y} = \expf{-\ecuhaz_{NA}(y)}$$ {#eq-na-steps-survival}
+
+@tbl-na-curve adds this quantity, and leaves out $\red{d(y)}$ and $\teal{r(y)}$.
+
+:::{#tbl-na-curve}
+
+```{r}
+#| label: na-curve
+#| code-fold: true
+knitr::kable(cbind(km_columns[, c(1, 8)], na_columns), align = "c")
+```
+
+Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](intro-to-survival-analysis.qmd#def-surv-fn) at each exit time.
+
+:::
+
+::::

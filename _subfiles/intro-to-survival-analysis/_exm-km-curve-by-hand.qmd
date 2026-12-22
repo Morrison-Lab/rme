@@ -1,0 +1,174 @@
+:::{#exm-km-curve-by-hand}
+#### Computing a Kaplan-Meier curve by hand
+
+This example builds the [Kaplan-Meier estimate](#def-KM-estimator) for a small simulated [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+one quantity at a time.
+@tbl-surv1 lists the nine subjects and @fig-km-data draws them, where:
+
+- $Y$ is study exit time;
+- $D$ is the reason for study exit: $D = 1$ if the event was seen, and $D = 0$ if the subject was [censored](intro-to-survival-analysis.qmd#def-right-censor); <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+- `S` combines $Y$ and $D$ into a single `Surv()` variable.
+
+::::{#tbl-surv1}
+
+```{r}
+#| label: surv1-data
+#| code-fold: true
+library(tibble)
+data1 <- tibble(
+  Y = c(1, 3, 7, 10, 13, 15, 16, 16, 16),
+  D = c(1, 1, 1,  1,  0,  1,  0,  0,  0),
+  S = survival::Surv(Y, D)
+)
+knitr::kable(data1)
+```
+
+Simulated exit times for @exm-km-curve-by-hand.
+
+::::
+
+{{< slidebreak >}}
+
+::::{#fig-km-data}
+
+```{r}
+#| label: km-data-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "One horizontal line per subject, from time 0 to study exit. Subjects exit with the event at times 1, 3, 7, 10, and 15; one subject is censored at 13, and three are censored at 16."
+library(ggplot2)
+data1 |>
+  dplyr::mutate(subject = factor(dplyr::row_number())) |>
+  ggplot(aes(x = Y, y = subject)) +
+  geom_segment(aes(x = 0, xend = Y)) +
+  geom_point(aes(shape = factor(D, 1:0, c("event", "censored"))), size = 3) +
+  scale_shape_manual(values = c(16, 1)) +
+  labs(x = "Study exit time, y", y = "Subject", shape = "Exit")
+```
+
+Time to study exit for each subject in @tbl-surv1.
+
+::::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_code-km-columns.qmd >}}
+
+{{< slidebreak >}}
+
+**Step 1: tally the exits.**
+For each exit time $y$, let:
+
+- $\red{d(y)}$ be the number who have the event at $y$; <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+- $\orange{c(y)}$ be the number whose exit at $y$ is [censored](intro-to-survival-analysis.qmd#def-right-censor);
+- $e(y) \eqdef \red{d(y)} + \orange{c(y)}$ be the number who exit at $y$ for either reason.
+
+@tbl-km-exits lists these numbers.
+
+::::{#tbl-km-exits}
+
+```{r}
+#| label: km-exits
+#| code-fold: true
+knitr::kable(km_columns[, 1:4], align = "c")
+```
+
+Step 1: exits with the event, without it, and in all, at each exit time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+::::
+
+{{< slidebreak >}}
+
+**Step 2: find who is left.**
+Let $n = 9$ be the number of subjects, and let:
+
+- $E(y)$ be the number who exited before $y$, found by adding up the earlier values of $e$;
+- $\teal{r(y)} \eqdef n - E(y)$ be the [number at risk](#def-number-at-risk) at $y$.
+
+@tbl-km-at-risk adds these two quantities.
+
+::::{#tbl-km-at-risk}
+
+```{r}
+#| label: km-at-risk
+#| code-fold: true
+knitr::kable(km_columns[, 1:6], align = "c")
+```
+
+Step 2: [number at risk](#def-number-at-risk) at each exit time.
+
+::::
+
+{{< slidebreak >}}
+
+**Step 3: divide $\red{d(y)}$ by $\teal{r(y)}$.**
+The [Kaplan-Meier hazard estimate](#def-KM-estimator) at $y$
+is the share of the $\teal{r(y)}$ subjects who are among the $\red{d(y)}$:
+
+$$\ehaz(y) \eqdef \ePr{T = y \given T \ge y} = \frac{\red{d(y)}}{\teal{r(y)}}$$ {#eq-km-steps-hazard}
+
+@tbl-km-hazard adds this quantity.
+From here on, the tables leave out the quantities that are no longer needed.
+
+::::{#tbl-km-hazard}
+
+```{r}
+#| label: km-hazard
+#| code-fold: true
+knitr::kable(km_columns[, c(1, 2, 6, 8)], align = "c")
+```
+
+Step 3: [estimated hazard](#def-KM-estimator) at each exit time.
+
+::::
+
+{{< slidebreak >}}
+
+**Step 4: divide $\magenta{d^*(y)}$ by $\teal{r(y)}$.**
+Let $\magenta{d^*(y)} \eqdef \teal{r(y)} - \red{d(y)}$
+be the number who are counted in $\teal{r(y)}$ but not in $\red{d(y)}$.
+The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [conditional survival probability](intro-to-survival-analysis.qmd#def-kappa) at $y$
+is the share of the $\teal{r(y)}$ subjects who are among the $\magenta{d^*(y)}$:
+
+$$\est{\cs}(y) \eqdef \frac{\magenta{d^*(y)}}{\teal{r(y)}} = 1 - \ehaz(y)$$ {#eq-km-steps-factor}
+
+@tbl-km-factor adds these two quantities.
+
+::::{#tbl-km-factor}
+
+```{r}
+#| label: km-factor
+#| code-fold: true
+knitr::kable(km_columns[, c(1, 2, 6, 8, 7, 9)], align = "c")
+```
+
+Step 4: the value of $\est{\cs}(y)$, for the [conditional survival probability](intro-to-survival-analysis.qmd#def-kappa) at each exit time.
+
+::::
+
+{{< slidebreak >}}
+
+**Step 5: multiply the factors.**
+The [Kaplan-Meier estimate](#def-KM-estimator) starts at 1.
+At each exit time $y_k$, multiply the previous value by the new factor:
+
+$$\eskmf{y_k} = \eskmf{y_{k-1}} \cdot \est{\cs}(y_k)$$ {#eq-km-steps-survival}
+
+@tbl-km-curve adds the result.
+
+::::{#tbl-km-curve}
+
+```{r}
+#| label: km-curve
+#| code-fold: true
+knitr::kable(km_columns[, c(1, 2, 6, 8, 7, 9, 10)], align = "c")
+```
+
+Step 5: [Kaplan-Meier estimate](#def-KM-estimator) at each exit time.
+
+::::
+
+At $y = 13$ and $y = 16$ every exit is [censored](intro-to-survival-analysis.qmd#def-right-censor).
+So $\red{d(y)} = \red{0}$, the factor is 1, and $\eskmf{y}$ does not change.
+
+:::

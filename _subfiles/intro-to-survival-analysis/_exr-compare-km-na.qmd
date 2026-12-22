@@ -1,0 +1,9 @@
+:::{#exr-compare-km-na}
+Describe the similarities and differences between the graphs of the KM and NA survival function estimates.
+:::
+
+:::{#sol-compare-km-na .solution}
+
+The curves are very similar for this data set, with the KM curve returning slightly lower estimates of survival.
+
+:::

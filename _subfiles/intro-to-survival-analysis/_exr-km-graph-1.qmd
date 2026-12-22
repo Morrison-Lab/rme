@@ -1,0 +1,33 @@
+:::{#exr-km-graph-1}
+Graph the KM estimated survival curve for the data in @tbl-surv1.
+:::
+
+:::{#sol-km-graph-1 .solution}
+
+```{r}
+#| label: km-fig
+library(ggplot2)
+km_curve |>
+  ggplot(aes(x = Y, y = km_surv_curve)) +
+  geom_step() +
+  geom_point(data = km_curve |> filter(censored > 0), shape = 3) +
+  ylab("KM Survival Curve") +
+  expand_limits(y = c(0, 1), x = 0) +
+  scale_y_continuous(labels = scales::percent)
+```
+
+or
+
+```{r}
+#| label: autoplot-fig
+library(ggfortify)
+data1 <- data1 |>
+  mutate(
+    surv = Surv(time = Y, event = D)
+  )
+KM_model <- data1 |> survfit(formula = surv ~ 1)
+KM_model |> autoplot()
+
+```
+
+:::
