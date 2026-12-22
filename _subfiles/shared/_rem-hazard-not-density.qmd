@@ -1,0 +1,16 @@
+:::{#rem-hazard-not-density}
+
+##### The hazard function is not a density function
+
+At one fixed time $t$,
+the [hazard](#def-hazard) $\haz(t)$ is a value of a [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density):
+the density of $T$ given $T \ge t$, evaluated at $t$.
+Like any density value, it can be larger than 1.
+
+The hazard function as a whole is not a density function,
+because the condition $T \ge t$ changes with $t$.
+Each value $\haz(t)$ comes from a different conditional density,
+so the values need not [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) to 1.
+For example, if the hazard in @exm-hazard-larger-than-one stays at 3 per year,
+its integral over one year is already 3.
+:::

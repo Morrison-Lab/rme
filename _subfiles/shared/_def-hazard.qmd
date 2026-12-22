@@ -11,4 +11,8 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/shared/_rem-hazard-not-density.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/shared/_rem-hazard-naming.qmd >}}
