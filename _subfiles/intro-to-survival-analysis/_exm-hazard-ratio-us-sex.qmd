@@ -46,7 +46,7 @@ males were dying at about 3 times the rate of females.
 It is largest at age `r which.max(us_hazard_ratios$hazard_ratio)`,
 and it falls to `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[80])` at age 80.
 At age 10 it is `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[10])`,
-so the hazard was slightly lower for males than for females at that age.
+so the hazard was slightly lower for males than for females at that age. <!-- check-term-links: allow: "lower" here is an ordinary comparison of two numbers -->
 
 ::::{#fig-hazard-ratio-us-sex}
 

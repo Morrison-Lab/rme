@@ -6,7 +6,7 @@ the [hazard ratio](#def-hazard-ratio) says how the [event rates](https://morriso
 
 - If $\hr(t|\vx : \vxs) = 1$, the two groups have the same [hazard](#def-hazard) at time $t$.
 - If $\hr(t|\vx : \vxs) > 1$, the hazard at time $t$ is higher for $\vx$ than for $\vxs$.
-- If $\hr(t|\vx : \vxs) < 1$, the hazard at time $t$ is lower for $\vx$ than for $\vxs$.
+- If $\hr(t|\vx : \vxs) < 1$, the hazard at time $t$ is lower for $\vx$ than for $\vxs$. <!-- check-term-links: allow: "lower" here is an ordinary comparison of two numbers -->
 
 The hazard ratio has no units,
 because the units of the two hazards cancel.
