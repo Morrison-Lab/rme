@@ -1,0 +1,69 @@
+When the [linear predictor](#def-linear-predictor) is a straight line in $x$,
+the difference in $\eta$ per unit difference in $x$ is the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of that line:
+the rise divided by the run.
+@fig-interaction-slopes draws the linear predictors from @exm-no-interaction and @exm-interaction.
+Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel.
+With it, one line rises by $2$ and the other by $6$, so they are not parallel.
+
+:::{#fig-interaction-slopes}
+
+```{r}
+#| label: interaction-slopes
+#| fig-alt: "Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x."
+eta_no_interaction <- function(x, z) 1 + 2 * x + 3 * z
+eta_interaction <- function(x, z) 1 + 2 * x + 3 * z + 4 * x * z
+
+slope_panels <- c("No interaction term", "With interaction term")
+
+line_data <- tidyr::expand_grid(
+  panel = factor(slope_panels, slope_panels),
+  z = c(0, 1),
+  x = c(0, 1, 2, 3)
+) |>
+  dplyr::mutate(
+    eta = dplyr::if_else(
+      panel == slope_panels[1],
+      eta_no_interaction(x, z),
+      eta_interaction(x, z)
+    ),
+    z = factor(z)
+  )
+
+# one rise-over-run step per line, from x = 1 to x = 2
+step_data <- line_data |>
+  dplyr::filter(x %in% c(1, 2)) |>
+  tidyr::pivot_wider(names_from = x, values_from = eta, names_prefix = "eta_")
+
+ggplot2::ggplot(line_data) +
+  ggplot2::aes(x = x, y = eta, colour = z) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_segment(
+    data = step_data,
+    ggplot2::aes(x = 1, xend = 2, y = eta_1, yend = eta_1),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    data = step_data,
+    ggplot2::aes(x = 2, xend = 2, y = eta_1, yend = eta_2),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_text(
+    data = step_data,
+    ggplot2::aes(
+      x = 2.08,
+      y = (eta_1 + eta_2) / 2,
+      label = paste("rise", eta_2 - eta_1)
+    ),
+    hjust = 0,
+    show.legend = FALSE
+  ) +
+  ggplot2::facet_wrap(~panel) +
+  ggplot2::labs(x = "x", y = expression(eta(x, z)), colour = "z") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Linear predictors without and with an [interaction term](#def-interaction-term).
+The dashed steps show the rise in $\eta$ over a run of $1$.
+
+:::
