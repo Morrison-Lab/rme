@@ -15,7 +15,6 @@ on:
       - '_subfiles/**'
       - '_quarto.yml'
       - '_quarto-website.yml'
-      - 'pdf-koppa.tex'
       - '_extensions/**'
       - 'filters/**'
       - 'latex-macros'
