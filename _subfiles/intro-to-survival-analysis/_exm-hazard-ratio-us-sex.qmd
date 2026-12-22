@@ -43,10 +43,10 @@ $$
 $$ {#eq-hazard-ratio-us-sex}
 
 Among people who reach age 22 in this population,
-males die at about 3 times the rate of females at that age.
+males die at about `r sprintf("%.0f", us_hazard_ratios$hazard_ratio[22])` times the rate of females at that age.
 
 @fig-hazard-ratio-us-sex shows that this hazard ratio changes with age.
-It is largest at age `r which.max(us_hazard_ratios$hazard_ratio)`,
+Between ages 1 and 109, it is largest at age `r which.max(us_hazard_ratios$hazard_ratio)`,
 and it falls to `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[80])` at age 80.
 At age 10 it is `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[10])`,
 so the hazard is slightly lower for males than for females at that age. <!-- check-term-links: allow: "lower" here is an ordinary comparison of two numbers -->
@@ -59,8 +59,8 @@ so the hazard is slightly lower for males than for females at that age. <!-- che
 #| fig-alt: >
 #|   Line graph of the male-to-female hazard ratio of death
 #|   against age from 1 to 109 years.
-#|   The ratio dips just under 1 at age 10,
-#|   peaks at 3 at age 22,
+#|   The ratio dips just under 1 in late childhood,
+#|   peaks in the early twenties,
 #|   and then declines toward 1 at the oldest ages.
 ggplot2::ggplot(us_hazard_ratios) +
   ggplot2::aes(x = age, y = hazard_ratio) +
