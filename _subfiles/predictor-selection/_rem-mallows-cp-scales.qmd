@@ -11,6 +11,8 @@ The two versions are related by $C_p^* = n C_p / \est{\sigma}^2 - n + 2$.
 Since $n$ and $\est{\sigma}^2$ are the same for every candidate model,
 both versions put the models in the same order.
 
-A model that leaves out no important predictor has $C_p^*$ close to $p + 1$.
+If a model leaves out no predictor that affects the mean [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome),
+its residual sum of squares is $n - p - 1$ times the residual variance on average,
+so $C_p^*$ is close to $(n - p - 1) - n + 2(p + 1) = p + 1$.
 
 :::

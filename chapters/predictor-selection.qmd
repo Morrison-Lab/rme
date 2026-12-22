@@ -200,8 +200,9 @@ especially for large $n$.
 
 [Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by $n$,
 plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](Intro-to-GLMs.qmd#def-predictors).
+Here $\est{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration.
 A smaller value is better.
-If the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) is treated as known,
+If the residual variance is treated as known,
 it [ranks linear models in the same order as AIC](https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error).
 
 {{< slidebreak >}}
@@ -216,7 +217,7 @@ so all five models use the participants whose body mass index was recorded.
 ```{r}
 #| label: fit-model-comparison
 #| code-fold: true
-hers_ldl_bmi <- hers_ldl |> filter(!is.na(BMI))
+hers_ldl_bmi <- hers_ldl |> dplyr::filter(!is.na(BMI))
 
 models_ldl <- list(
   "HT only" = lm(LDL ~ HT, data = hers_ldl_bmi),
@@ -279,7 +280,7 @@ and it favors the model with only hormone therapy and statins.
 - A single [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) is the simplest check:
   fit each model to one part of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compare their errors on the other part.
   The answer depends on how the data happened to be split.
-- [$k$-fold cross-validation](#def-kfold) uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, at the cost of $k$ fits.
+- [$k$-fold cross-validation](#def-kfold) uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, at the cost of $k$ fits per model.
   It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
 - [Nested cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-nested-cv) is for estimating the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of a model that was itself chosen by cross-validation.
 - The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement,
