@@ -17,6 +17,9 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- This id moved to the fitting chapter and the parametric survival chapter still links to it here; the script in moved-anchors.html forwards it. -->
+<a id="def-ph-partial-lik" hidden></a>
+
 # Introduction
 
 {{< include _subfiles/proportional-hazards-models/_exr-review-exp-dist.qmd >}}
