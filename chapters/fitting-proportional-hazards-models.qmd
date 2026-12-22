@@ -1,0 +1,72 @@
+---
+title: "Fitting Proportional Hazards Models"
+format:
+  html: default
+  revealjs:
+    output-file: fitting-proportional-hazards-models-slides.html
+  pdf:
+    output-file: fitting-proportional-hazards-models-handout.pdf
+  docx:
+    output-file: fitting-proportional-hazards-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the estimation sections of the proportional hazards chapter and adds no topic -->
+
+This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
+the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) and the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz)
+of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model).
+
+Like the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter, it colors the
+$\blue{\text{baseline hazard}}$ and the $\red{\text{covariate hazard ratio}}$.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
+
+- the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
+  its [baseline hazard](proportional-hazards-models.qmd#def-base-hazard),
+  and its [risk score](proportional-hazards-models.qmd#def-risk-score)
+- the [cumulative hazard factorization](proportional-hazards-models.qmd#thm-ph-cuhaz)
+
+From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
+
+- the [risk set](nonparametric-survival-analysis.qmd#def-risk-set)
+- the [interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob)
+- the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+
+From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter:
+
+- the [likelihood with censoring](intro-to-survival-analysis.qmd#sec-likelihood-with-censoring)
+:::
+
+# Estimating the coefficients and the baseline hazard
+
+::: {.callout-tip title="Video lecture"}
+David Rocke's Epi 204 lecture
+[*Survival Regression with the Cox Model II*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-06.mp4)
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture11SurvivalRegression.pdf))
+covers partial likelihood estimation,
+adjustment for ties,
+the `coxph()` function,
+inference for hazard ratios,
+and predicted survival curves,
+using the `bmt` data
+[@rocke2021epi204].
+:::
+
+{{< include _subfiles/proportional-hazards-models/_sec_fit-coxph.qmd >}}
+
+# Example: Proportional hazards model for the `bmt` data
+
+{{< include _subfiles/proportional-hazards-models/_sec-exm-coxph-bmt.qmd >}}
+
+# Adjustment for Ties (optional)
+
+{{< include _subfiles/proportional-hazards-models/_sec_coxph-adjust_ties.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

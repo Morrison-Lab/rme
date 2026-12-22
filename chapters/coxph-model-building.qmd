@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## `hodg` Lymphoma Data Set from `KMsurv`
 
 ### Participants
@@ -508,7 +506,7 @@ r^S_{ik} =
 x_{ik}-\frac{\sum_{j\in \risksetf{t_i}} x_{jk}\,\ehazfactorf{\vx_j}}{\sum_{j\in \risksetf{t_i}} \ehazfactorf{\vx_j}}
 $$
 
-where $\risksetf{t_i}$ is the [risk set](intro-to-survival-analysis.qmd#def-risk-set) at event time $t_i$ of subject $i$,
+where $\risksetf{t_i}$ is the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at event time $t_i$ of subject $i$,
 $x_{jk}$ is the value of predictor $k$ for subject $j$,
 and $\ehazfactorf{\vx_j}$ is the estimated risk score (@def-estimated-risk-score) for subject $j$.
 
@@ -518,7 +516,7 @@ and $\ehazfactorf{\vx_j}$ is the estimated risk score (@def-estimated-risk-score
 Intuitively,
 $r^S_{ik}$ measures how unusual subject $i$'s covariate value is,
 relative to the risk-weighted average among those at risk when subject $i$ failed.
-If the [proportional hazards assumption](#def-pha) holds,
+If the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) holds,
 these residuals should show no systematic trend over time.
 A trend signals non-proportionality.
 :::
@@ -528,7 +526,7 @@ A trend signals non-proportionality.
 ::: notes
 We can test for such a trend
 with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time.
-The default in `cox.zph()` uses the [KM survival curve](intro-to-survival-analysis.qmd#def-KM-estimator) as a transform,
+The default in `cox.zph()` uses the [KM survival curve](nonparametric-survival-analysis.qmd#def-KM-estimator) as a transform,
 which handles censoring better than raw ranks.
 The `cox.zph()` function implements a score test proposed in @grambsch1994proportional.
 :::
@@ -719,7 +717,7 @@ martingale
     such that the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the next event at any time is the present observed value,
     and that no better predictor can be derived even with all past values of the series available.
     At least to a close approximation, the stock market is a martingale.
-    Under the assumptions of the [proportional hazards model](#def-ph-model),
+    Under the assumptions of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
     the martingale residuals ordered in time form a martingale.
 
 :::
@@ -1086,8 +1084,8 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
     may be useful.
 -   The two largest residuals seem to be due to unexpectedly early
     deaths, but unfortunately this phenomenon can occur.
--   If hazards don't look [proportional](#def-pha), then we may need to use strata,
-    between which the [base hazards](#def-base-hazard) are permitted to be different.
+-   If hazards don't look [proportional](proportional-hazards-models.qmd#def-pha), then we may need to use strata,
+    between which the [base hazards](proportional-hazards-models.qmd#def-base-hazard) are permitted to be different.
     For
     this problem, the natural strata are the two diseases, because they
     could need to be managed differently anyway.
@@ -1155,7 +1153,7 @@ ggcoxzph(hodg_cox2_zph)
 The diagnostics suggest that the [hazard-ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) profile for disease type
 (and its interaction with graft type) is not constant over time.
 One remedy is a **stratified Cox model**
-that allows separate [baseline hazards](#def-base-hazard) for each disease type,
+that allows separate [baseline hazards](proportional-hazards-models.qmd#def-base-hazard) for each disease type,
 absorbing between-disease trajectory differences into two free baseline functions,
 while still estimating proportional effects of graft type, Karnofsky score, and waiting time.
 :::
@@ -1264,7 +1262,7 @@ data.frame(
 
 ::: notes
 We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](Linear-models-overview.qmd#def-aic) from this comparison:
-the [partial likelihood](#def-ph-partial-lik) of the stratified model `hodg_cox3`
+the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of the stratified model `hodg_cox3`
 is computed within disease-type strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,
 so the two are not on a common scale and their AIC values are not comparable.
@@ -1284,7 +1282,7 @@ David Rocke's Epi 204 lecture
 [*Stratified Cox Models*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-18.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture13StratifiedCoxModels.pdf))
 covers the stratified Cox model for the `anderson` leukemia data,
-where the [proportional hazards assumption](#def-pha) fails for sex
+where the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) fails for sex
 [@rocke2021epi204].
 :::
 
@@ -1443,7 +1441,7 @@ alterations.
 ### The Stratified Cox Model
 
 -   In a stratified Cox model, each stratum, defined by one or more
-    factors, has its own [base survival function](#def-baseline-surv) $\haz_0(t)$.
+    factors, has its own [base survival function](proportional-hazards-models.qmd#def-baseline-surv) $\haz_0(t)$.
 -   But the coefficients for each variable not used in the strata
     definitions are assumed to be the same across strata.
 -   To check if this assumption is reasonable one can include

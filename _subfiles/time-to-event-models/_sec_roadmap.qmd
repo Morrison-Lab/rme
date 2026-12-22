@@ -1,4 +1,4 @@
-The [time-to-event models](time-to-event-models.qmd) module has four chapters.
+The [time-to-event models](time-to-event-models.qmd) module has six chapters.
 
 1. The [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter
 defines the basic quantities for time-to-event data:
@@ -18,12 +18,18 @@ and the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuha
 introduces the [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
 which relates [covariates](Intro-to-GLMs.qmd#def-predictors) to a
 [baseline hazard](proportional-hazards-models.qmd#def-base-hazard)
-through [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio),
-and estimates its coefficients using the
-[partial likelihood](proportional-hazards-models.qmd#def-ph-partial-lik).
-It also introduces [competing risks](proportional-hazards-models.qmd#def-competing-risks).
+through [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio).
 
-4. The [Parametric Survival Models](parametric-survival-models.qmd) chapter
+4. The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter
+[estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the model's [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) using the
+[partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik).
+
+5. The [Building Cox Models](building-cox-models.qmd) chapter
+checks a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with [residuals](building-cox-models.qmd#def-schoenfeld-residual),
+modifies it,
+and introduces [competing risks](building-cox-models.qmd#def-competing-risks).
+
+6. The [Parametric Survival Models](parametric-survival-models.qmd) chapter
 assumes a specific distributional family for the event times,
 such as the [exponential regression model](parametric-survival-models.qmd#def-exp-reg)
 and the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull),

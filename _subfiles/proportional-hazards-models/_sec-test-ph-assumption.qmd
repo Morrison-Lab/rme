@@ -1,6 +1,6 @@
 
 ::: notes
-The [Nelson-Aalen estimate](intro-to-survival-analysis.qmd#def-na-cuhaz-est) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) is usually used for estimates of the [hazard](intro-to-survival-analysis.qmd#def-hazard) and often the cumulative hazard.
+The [Nelson-Aalen estimate](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) is usually used for estimates of the [hazard](intro-to-survival-analysis.qmd#def-hazard) and often the cumulative hazard.
 
 If the hazards of the three groups are [proportional](#def-pha),
 the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) remains constant over $t$.
@@ -8,22 +8,9 @@ We can test this using the ratios of the estimated cumulative hazards,
 which also would be proportional.
 :::
 
+{{< include _subfiles/proportional-hazards-models/_load-bmt.qmd >}}
+
 ```{r}
-#| label: load-bmt
-library(KMsurv)
-library(survival)
-library(dplyr)
-data(bmt)
-
-bmt =
-  bmt |>
-  as_tibble() |>
-  mutate(
-    group =
-      group |>
-      factor(
-        labels = c("ALL","Low Risk AML","High Risk AML")))
-
 nafit = survfit(
   formula = Surv(t2,d3) ~ group,
   type = "fleming-harrington",
