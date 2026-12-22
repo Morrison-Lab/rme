@@ -7,4 +7,8 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/shared/_exm-hazard-above-one.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/shared/_rem-hazard-naming.qmd >}}

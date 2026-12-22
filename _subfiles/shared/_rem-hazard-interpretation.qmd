@@ -2,7 +2,16 @@
 
 ##### Interpretation of the hazard function
 
-If $T$ represents the time at which an event occurs,
-then $\haz(t)$ is the probability that the event occurs at time $t$,
-given that it has not occurred prior to time $t$.
+If $T$ is a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) random variable
+representing the time at which an event occurs,
+then $\haz(t)$ is the event's [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of occurrence at time $t$,
+per unit of time,
+given that the event has not occurred prior to time $t$.
+
+This rate is not a probability:
+its value depends on the unit of time, and it can be larger than 1.
+Multiplying the rate by a small interval width $\Delta t > 0$ gives an approximate probability:
+
+$$\condPr{t \le T < t + \Delta t}{T \ge t} \approx \haz(t)\,\Delta t$$
+
 :::
