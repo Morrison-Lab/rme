@@ -73,6 +73,10 @@ tibble(
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_fig-needles-pois-nb.qmd >}}
+
+{{< slidebreak >}}
+
 #### Zero-inflated models for needle-sharing
 
 Because many participants report zero shared syringes in the past 30 days,
