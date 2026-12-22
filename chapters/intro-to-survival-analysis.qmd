@@ -15,16 +15,16 @@ format:
 {{< include shared-config.qmd >}}
 
 <!-- Ids that moved to the nonparametric chapter and that other chapters still link to here; the script in moved-anchors-intro-to-survival-analysis.html forwards each one. -->
-<span id="def-KM-estimator" hidden></span>
-<span id="def-interval-censoring" hidden></span>
-<span id="def-interval-fail-prob" hidden></span>
-<span id="def-left-truncation" hidden></span>
-<span id="def-logrank-test" hidden></span>
-<span id="def-na-cuhaz-est" hidden></span>
-<span id="def-number-at-risk" hidden></span>
-<span id="def-risk-set" hidden></span>
-<span id="exm-interval-fail-prob" hidden></span>
-<span id="thm-logrank-two-group" hidden></span>
+<a id="def-KM-estimator" hidden></a>
+<a id="def-interval-censoring" hidden></a>
+<a id="def-interval-fail-prob" hidden></a>
+<a id="def-left-truncation" hidden></a>
+<a id="def-logrank-test" hidden></a>
+<a id="def-na-cuhaz-est" hidden></a>
+<a id="def-number-at-risk" hidden></a>
+<a id="def-risk-set" hidden></a>
+<a id="exm-interval-fail-prob" hidden></a>
+<a id="thm-logrank-two-group" hidden></a>
 
 # Overview
 
