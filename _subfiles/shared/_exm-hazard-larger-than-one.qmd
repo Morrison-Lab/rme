@@ -3,9 +3,9 @@
 ##### A hazard larger than 1
 
 Suppose that at time $t$,
-the hazard of catching a cold is $\haz(t) = 3$ events per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
-A probability cannot equal 3,
-but a rate can.
+the [hazard](#def-hazard) of catching a cold is $\haz(t) = 3$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
+A [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) cannot equal 3,
+but a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) can.
 
 The approximate probability of catching a cold in the next day,
 among people who have not caught one before time $t$,
