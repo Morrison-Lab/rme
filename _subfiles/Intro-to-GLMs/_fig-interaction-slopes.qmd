@@ -2,8 +2,10 @@ When the [linear predictor](#def-linear-predictor) is a straight line in $x$,
 that line's [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 the rise divided by the run.
 @fig-interaction-slopes draws the linear predictors from @exm-no-interaction and @exm-interaction.
-Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel.
-With it, one line rises by $2$ and the other by $6$, so they are not parallel.
+Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$,
+so they are parallel.
+With it, one line rises by $2$ and the other by $6$,
+so they are not parallel.
 
 ```{r}
 #| label: build-interaction-slopes
