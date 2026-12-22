@@ -2,13 +2,28 @@
 #### Hazard ratio of death for US males versus females
 
 Let $T$ be age at death,
-and let the covariate be sex.
+and let the [covariate](Intro-to-GLMs.qmd#def-predictors) be sex.
 The `survexp.us` table in the [`survival` package](https://cran.r-project.org/package=survival)
-gives US death rates by age, sex and calendar year.
+gives US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) by age, sex, and calendar year.
+
+```{r}
+#| label: hazard-ratio-us-sex-data
+#| code-fold: true
+load(here::here("Data", "survexp.rda"))
+# the table holds deaths per person-day
+us_death_rates <- 365.25 * 1e5 *
+  survexp.us[as.character(1:109), c("male", "female"), "2004"]
+us_hazard_ratios <- data.frame(
+  age = 1:109,
+  hazard_ratio = us_death_rates[, "male"] / us_death_rates[, "female"]
+)
+```
+
 In 2004, at age 22,
-the hazard of death was 142.1 per 100,000 person-years for males
-and 47.0 per 100,000 person-years for females.
-The hazard ratio at age 22, comparing males to females, is:
+the [hazard](#def-hazard) of death was
+`r sprintf("%.1f", us_death_rates["22", "male"])` per 100,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) for males
+and `r sprintf("%.1f", us_death_rates["22", "female"])` per 100,000 person-years for females.
+The [hazard ratio](#def-hazard-ratio) at age 22, comparing males to females, is:
 
 $$
 \ba
@@ -16,10 +31,10 @@ $$
 &= \frac{\haz(22|\text{male})}{\haz(22|\text{female})}
 && \text{(definition of the hazard ratio)}
 \\
-&= \frac{142.1}{47.0}
+&= \frac{`r sprintf("%.1f", us_death_rates["22", "male"])`}{`r sprintf("%.1f", us_death_rates["22", "female"])`}
 && \text{(substitute the two hazards)}
 \\
-&\approx 3.02
+&\approx `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[22])`
 && \text{(arithmetic)}
 \ea
 $$ {#eq-hazard-ratio-us-sex}
@@ -28,9 +43,9 @@ Among people who reached age 22,
 males were dying at about 3 times the rate of females.
 
 @fig-hazard-ratio-us-sex shows that this hazard ratio changes with age.
-It is largest at age 22,
-and it falls to 1.45 at age 80.
-At age 10 it is 0.91,
+It is largest at age `r which.max(us_hazard_ratios$hazard_ratio)`,
+and it falls to `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[80])` at age 80.
+At age 10 it is `r sprintf("%.2f", us_hazard_ratios$hazard_ratio[10])`,
 so the hazard was slightly lower for males than for females at that age.
 
 ::::{#fig-hazard-ratio-us-sex}
@@ -44,27 +59,20 @@ so the hazard was slightly lower for males than for females at that age.
 #|   The ratio dips just under 1 at age 10,
 #|   peaks at 3 at age 22,
 #|   and then declines toward 1 at the oldest ages.
-load(here::here("Data", "survexp.rda"))
-us_death_rates <- survexp.us[as.character(1:109), , "2004"]
-us_hazard_ratios <- data.frame(
-  age = 1:109,
-  hazard_ratio = us_death_rates[, "male"] / us_death_rates[, "female"]
-)
 ggplot2::ggplot(us_hazard_ratios) +
   ggplot2::aes(x = age, y = hazard_ratio) +
   ggplot2::geom_hline(yintercept = 1, color = "gray50") +
   ggplot2::geom_line(linewidth = 0.9, color = "#0072B2") +
-  ggplot2::scale_y_log10(breaks = c(1, 1.5, 2, 3)) +
   ggplot2::labs(
     x = "Age (years)",
-    y = "Hazard ratio, males to females (log scale)"
+    y = "Hazard ratio, males to females"
   ) +
   ggplot2::theme_bw()
 ```
 
-Hazard ratio of death by age, comparing US males to US females in 2004.
+[Hazard ratio](#def-hazard-ratio) of death by age, comparing US males to US females in 2004.
 The gray line marks a hazard ratio of 1,
-where the two hazards are equal.
+where the two [hazards](#def-hazard) are equal.
 
 ::::
 :::

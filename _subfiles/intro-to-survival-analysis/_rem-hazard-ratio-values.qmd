@@ -1,10 +1,10 @@
 :::{#rem-hazard-ratio-values}
 #### Reading a hazard ratio
 
-Among people who have not had the event before time $t$,
-the hazard ratio says how the event rates at time $t$ compare:
+Among people who have not had the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) before time $t$,
+the [hazard ratio](#def-hazard-ratio) says how the [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) at time $t$ compare:
 
-- If $\hr(t|\vx : \vxs) = 1$, the two groups have the same hazard at time $t$.
+- If $\hr(t|\vx : \vxs) = 1$, the two groups have the same [hazard](#def-hazard) at time $t$.
 - If $\hr(t|\vx : \vxs) > 1$, the hazard at time $t$ is higher for $\vx$ than for $\vxs$.
 - If $\hr(t|\vx : \vxs) < 1$, the hazard at time $t$ is lower for $\vx$ than for $\vxs$.
 
