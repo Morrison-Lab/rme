@@ -1,5 +1,5 @@
 
--   For the 6-MP patients, we cannot ignore the [censored](#def-right-censor) data because we
+-   For the 6-MP patients, we cannot ignore the [censored](intro-to-survival-analysis.qmd#def-right-censor) data because we
 know that the time to relapse is greater than the censoring time.
 
 -   For any time $t$ in months, we know that 6-MP patients with times
@@ -8,7 +8,7 @@ than $t$ have relapsed, but we don't know if patients with censored
 time less than $t$ have relapsed or not.
 
 -   The procedure we usually use is the [Kaplan-Meier product-limit](#def-KM-estimator)
-estimator of the [survival function](#def-surv-fn).
+estimator of the [survival function](intro-to-survival-analysis.qmd#def-surv-fn).
 
 -   The Kaplan-Meier estimator is a step function (like the empirical
 cdf), which changes value only at the event times, not at the

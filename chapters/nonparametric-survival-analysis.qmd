@@ -1,0 +1,132 @@
+---
+title: "Nonparametric Survival Analysis"
+format:
+  html: default
+  revealjs:
+    output-file: nonparametric-survival-analysis-slides.html
+  pdf:
+    output-file: nonparametric-survival-analysis-handout.pdf
+  docx:
+    output-file: nonparametric-survival-analysis-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and compares
+[survival](intro-to-survival-analysis.qmd#def-surv-fn) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+without assuming a parametric model for the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter:
+
+- [right censoring](intro-to-survival-analysis.qmd#def-right-censor)
+- the [survival function](intro-to-survival-analysis.qmd#def-surv-fn)
+  and the [inverse survival function](intro-to-survival-analysis.qmd#def-inv-surv-fn)
+- the [median survival time](intro-to-survival-analysis.qmd#def-median-survival)
+- the [hazard](intro-to-survival-analysis.qmd#def-hazard),
+  the [discrete-time hazard](intro-to-survival-analysis.qmd#def-discrete-haz-risk),
+  and the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio)
+- the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz)
+  and [its relationship to the survival function](intro-to-survival-analysis.qmd#cor-surv-int-haz)
+:::
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-nonparametric-surv-intro.qmd >}}
+
+{{< slidebreak >}}
+
+:::{#exm-6mp-leukemia}
+#### Clinical Trial for Pediatric Acute Leukemia
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-6mp.qmd >}}
+
+:::
+
+{{< slidebreak >}}
+
+# The Kaplan-Meier Product Limit Estimator {#sec-km}
+
+::: notes
+Before deriving the estimator, we establish two general probability facts
+its derivation relies on:
+the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$,
+and [a lemma](#lem-cond-surv-ratio) expressing a conditional survival probability as a ratio of
+[survival function](intro-to-survival-analysis.qmd#def-surv-fn) values.
+:::
+
+{{< include _subfiles/intro-to-survival-analysis/_def-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_lem-cond-surv-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-cond-surv-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-KM.qmd >}}
+
+# Using the `survival` package in R
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-R.qmd >}}
+
+{{< slidebreak >}}
+
+# The log-rank test
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-logrank-test.qmd >}}
+
+{{< slidebreak >}}
+
+:::{#exm-bmt}
+#### Bone Marrow Transplant Data
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-exm-bmt.qmd >}}
+
+:::
+
+{{< slidebreak >}}
+
+# Nelson-Aalen Estimates of Cumulative Hazard and Survival {#sec-nelson-aalen}
+
+::: {.callout-tip title="Video lecture"}
+David Rocke's Epi 204 lecture
+[*Survival Regression with the Cox Model I*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4)
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf))
+covers [Greenwood's variance](#thm-greenwood) for the [Kaplan-Meier estimator](#def-KM-estimator),
+the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz),
+and the [Nelson-Aalen estimator](#def-na-cuhaz-est),
+using the `bmt` data
+[@rocke2021epi204].
+:::
+
+{{< slidebreak >}}
+
+## The Nelson-Aalen estimator and its variance
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-nelson-aalen.qmd >}}
+
+# Empirical Inverse Survival Function
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-emp-inv-survf.qmd >}}
+
+{{< slidebreak >}}
+
+# Interval Censoring
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-interval-censoring.qmd >}}
+
+# Left-Truncation
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-left-truncation.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

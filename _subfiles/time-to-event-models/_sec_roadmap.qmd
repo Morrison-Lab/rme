@@ -1,17 +1,20 @@
-This module has three chapters.
+The [time-to-event models](time-to-event-models.qmd) module has four chapters.
 
-1. [Introduction to Survival Analysis](intro-to-survival-analysis.qmd)
+1. The [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter
 defines the basic quantities for time-to-event data:
 [right censoring](intro-to-survival-analysis.qmd#def-right-censor),
 the [survival function](intro-to-survival-analysis.qmd#def-surv-fn),
 the [hazard function](intro-to-survival-analysis.qmd#def-hazard),
 and the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz).
-It then covers nonparametric methods:
-the [Kaplan-Meier estimator](intro-to-survival-analysis.qmd#def-KM-estimator),
-the [log-rank test](intro-to-survival-analysis.qmd#def-logrank-test),
-and the [Nelson-Aalen estimator](intro-to-survival-analysis.qmd#def-na-cuhaz-est).
 
-2. [Proportional Hazards Models](proportional-hazards-models.qmd)
+2. The [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter
+[estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and compares survival [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+without a parametric model, using
+the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator),
+the [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test),
+and the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est).
+
+3. The [Proportional Hazards Models](proportional-hazards-models.qmd) chapter
 introduces the [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
 which relates [covariates](Intro-to-GLMs.qmd#def-predictors) to a
 [baseline hazard](proportional-hazards-models.qmd#def-base-hazard)
@@ -20,7 +23,7 @@ and estimates its coefficients using the
 [partial likelihood](proportional-hazards-models.qmd#def-ph-partial-lik).
 It also introduces [competing risks](proportional-hazards-models.qmd#def-competing-risks).
 
-3. [Parametric Survival Models](parametric-survival-models.qmd)
+4. The [Parametric Survival Models](parametric-survival-models.qmd) chapter
 assumes a specific distributional family for the event times,
 such as the [exponential regression model](parametric-survival-models.qmd#def-exp-reg)
 and the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull),

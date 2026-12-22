@@ -1,0 +1,13 @@
+:::{#def-emp-surv-no-cens}
+
+#### Empirical survival function without censoring
+
+:::: notes
+Given event times $Y_1, \dots, Y_n$ with no censoring,
+the **empirical survival function** $\esurv(t)$
+is the fraction of observed event times greater than $t$:
+::::
+
+$$\esurv(t) \eqdef \frac{1}{n}\sumin \indicp{Y_i > t}$$
+
+:::
