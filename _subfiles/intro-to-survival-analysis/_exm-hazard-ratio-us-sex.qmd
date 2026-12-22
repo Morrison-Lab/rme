@@ -6,9 +6,9 @@ and let the [covariate](Intro-to-GLMs.qmd#def-predictors) be sex.
 The `survexp.us` table in the [`survival` package](https://cran.r-project.org/package=survival)
 gives US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) by age, sex, and calendar year.
 We use the 2004 rates as the [hazards](#def-hazard) of death
-for a hypothetical population that has the 2004 rates at every age.
-No real birth cohort has exactly these hazards,
-because death rates change from year to year.
+for a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that has the 2004 rates at every age.
+Death rates change from year to year,
+so people born in the same year do not have exactly these hazards over their lives.
 
 ```{r}
 #| label: hazard-ratio-us-sex-data
@@ -73,7 +73,7 @@ ggplot2::ggplot(us_hazard_ratios) +
   ggplot2::theme_bw()
 ```
 
-[Hazard ratio](#def-hazard-ratio) of death by age, comparing males to females at 2004 US death rates.
+[Hazard ratio](#def-hazard-ratio) of death by age, comparing males to females at 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
 The gray line marks a hazard ratio of 1,
 where the two [hazards](#def-hazard) are equal.
 
