@@ -1,0 +1,16 @@
+:::{#exm-exp-haz}
+##### exponential distribution
+
+The hazard function of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of models is:
+
+$$
+\ba
+P(T=t|T \ge t)
+&= \frac{f(t)}{\surv(t)}\\
+&= \frac{\1{t \ge 0}\cdot \haz  \ef{-\haz t}}{\ef{-\haz t}}\\
+&=\1{t \ge 0}\cdot \haz
+\ea
+$$
+@fig-exp-hazard shows some examples of exponential hazard functions.
+
+:::

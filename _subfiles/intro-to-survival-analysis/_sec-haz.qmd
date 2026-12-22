@@ -14,72 +14,15 @@ The hazard function has an important relationship to the [density](https://morri
 which we can use to derive the hazard function for a given probability distribution (@thm-hazard-dens-surv).
 :::
 
-:::::{#lem-joint-prob-same-var}
-
-#### Joint probability of a variable with itself
-
-$$\p(T=t, T\ge t) = \p(T=t)$$
-
-::::::{.proof}
-By the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset), if $A\subseteq B$ then $\Prf{A \cap B} = \Prf{A}$.
-In this chapter, the comma notation $\p(A, B)$ means the joint probability $\Prf{A \cap B}$,
-and $\p(A)$ means $\Prf{A}$.
-Since $\{T=t\} \subseteq \{T\geq t\}$:
-
-$$
-\ba
-\p(T=t, T\ge t)
-&\eqdef \Prf{\{T=t\} \cap \{T\ge t\}}
-&& \text{(comma notation for joint probability)}
-\\ &= \Prf{\{T=t\}}
-&& \text{(subset property, since } \{T=t\} \subseteq \{T\ge t\} \text{)}
-\\ &\eqdef \p(T=t)
-&& \text{(notation for } \Pr \text{)}
-\ea
-$$
-::::::
-:::::
+{{< include _subfiles/intro-to-survival-analysis/_lem-joint-prob-same-var.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-hazard-dens-surv}
-#### Hazard equals density over survival
-$$\haz(t)=\frac{f(t)}{\surv(t)}$$
-:::
-
----
-
-::::{.proof}
-
-$$
-\begin{aligned}
-\haz(t) &=p(T=t|T\ge t)\\
-&=\frac{p(T=t, T\ge t)}{p(T \ge t)}\\
-&=\frac{p(T=t)}{p(T \ge t)}\\
-&=\frac{f(t)}{\surv(t)}
-\end{aligned}
-$$
-
-::::
+{{< include _subfiles/intro-to-survival-analysis/_thm-hazard-dens-surv.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-exp-haz}
-##### exponential distribution
-
-The hazard function of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of models is:
-
-$$
-\ba
-P(T=t|T \ge t)
-&= \frac{f(t)}{\surv(t)}\\
-&= \frac{\1{t \ge 0}\cdot \haz  \ef{-\haz t}}{\ef{-\haz t}}\\
-&=\1{t \ge 0}\cdot \haz
-\ea
-$$
-@fig-exp-hazard shows some examples of exponential hazard functions.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exm-exp-haz.qmd >}}
 
 ---
 
@@ -126,74 +69,24 @@ ggplot() +
 
 We can also view the hazard function as the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the negative of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
 
-:::{#thm-h-logS}
-
-#### transform survival to hazard
-
-$$\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$$
-:::
-
----
-
-::::{.proof}
-$$
-\begin{aligned}
-\haz(t)
-&= \frac{f(t)}{\surv(t)}\\
-&= \frac{-S'(t)}{\surv(t)}\\
-&= -\frac{S'(t)}{\surv(t)}\\
-&=-\deriv{t}\log{\surv(t)}\\
-&=\deriv{t}\cb{-\log{\surv(t)}}
-\end{aligned}
-$$
-::::
+{{< include _subfiles/intro-to-survival-analysis/_thm-h-logS.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-hazard-ratio}
-#### hazard ratio
-$$\defHR$$
-:::
+{{< include _subfiles/intro-to-survival-analysis/_def-hazard-ratio.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-kappa}
-
-#### Conditional survival probability at an event time
-
-At event time $t_i$,
-the **conditional survival probability**
-is
-
-$$\cs_i \eqdef \p(T > t_i \mid T \ge t_i).$$
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_rem-hazard-ratio-values.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-kappa-complement}
+{{< include _subfiles/intro-to-survival-analysis/_exm-hazard-ratio-us-sex.qmd >}}
 
-#### Conditional survival is the complement of the discrete hazard increment
+{{< slidebreak >}}
 
-Let
-$\haz_i \eqdef \p(T=t_i \mid T \ge t_i)$
-be the [discrete hazard increment](#def-discrete-haz-risk)
-at event time $t_i$.
-Then
-$\cs_i = 1 - \haz_i$.
+{{< include _subfiles/intro-to-survival-analysis/_def-kappa.qmd >}}
 
-:::
+{{< slidebreak >}}
 
-::::{.proof}
-
-$$
-\ba
-\cs_i
-&= \p(T > t_i \mid T \ge t_i) \\
-&= 1 - \p(T \le t_i \mid T \ge t_i) \\
-&= 1 - \p(T = t_i \mid T \ge t_i) \\
-&= 1 - \haz_i.
-\ea
-$$
-
-::::
+{{< include _subfiles/intro-to-survival-analysis/_thm-kappa-complement.qmd >}}
