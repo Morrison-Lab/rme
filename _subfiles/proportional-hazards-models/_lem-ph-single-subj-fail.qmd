@@ -29,7 +29,7 @@ Under noninformative censoring, the event $C_j \ge t_i$
 carries no information about $T_j$ given $\vx_j$,
 so conditioning on $j \in R(t_i)$ is equivalent to conditioning on $T_j \ge t_i$ alone.
 This conditional failure probability is exactly the
-[interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob)
+[interval failure probability](intro-to-survival-analysis.qmd#def-interval-fail-prob)
 $q_j(t_i)$.
 The first-order interval failure probability (@def-first-order-interval-fail-prob)
 then gives $q_j(t_i) \approx q^*_j(t_i)$,

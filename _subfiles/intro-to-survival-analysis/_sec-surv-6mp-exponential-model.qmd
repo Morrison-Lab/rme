@@ -1,0 +1,11 @@
+##### Exponential model
+
+::: notes
+-   We *can* compute the [hazard rate](intro-to-survival-analysis.qmd#def-hazard), assuming an [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential):
+its [maximum likelihood estimate](intro-to-survival-analysis.qmd#eq-mle-exp) is the number of relapses
+divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the exit times.
+:::
+
+$$\hat\haz = \frac{\sumin D_i}{\sumin Y_i}$$
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-surv-6mp-placebo-hazard.qmd >}}

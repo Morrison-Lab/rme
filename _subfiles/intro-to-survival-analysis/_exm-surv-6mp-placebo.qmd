@@ -1,0 +1,60 @@
+:::{#exm-surv-6mp-placebo}
+
+#### Estimated survival function for placebo arm of 6-MP study
+
+::: notes
+In the `drug6mp` dataset (@exm-6mp-leukemia),
+all of the placebo patients ($n = 21$) relapsed (exit times `t1`, no censoring),
+so we can estimate their survival function using @def-emp-surv-no-cens:
+:::
+
+::: {#tbl-surv-placebo-no-cens}
+
+```{r}
+#| code-fold: true
+
+library(KMsurv)
+library(dplyr)
+data(drug6mp)
+
+placebo_times <- drug6mp$t1
+emp_cdf <- ecdf(placebo_times)
+
+placebo_surv <-
+  tibble(t = sort(unique(placebo_times))) |>
+  mutate(
+    `n with time > t` = purrr::map_int(t, \(time) sum(placebo_times > time)),
+    `S-hat(t)` = 1 - emp_cdf(t)
+  )
+
+placebo_surv
+```
+
+Empirical survival function $\esurv(t)$ for the placebo arm of `drug6mp`
+:::
+
+::: {#fig-surv-placebo-no-cens}
+
+```{r}
+#| code-fold: true
+
+library(ggplot2)
+
+placebo_surv_plot <-
+  placebo_surv |>
+  select(t, `S-hat(t)`) |>
+  add_row(t = 0, `S-hat(t)` = 1, .before = 1)
+
+ggplot(placebo_surv_plot) +
+  aes(x = t, y = `S-hat(t)`) +
+  geom_step(direction = "hv") +
+  expand_limits(y = c(0, 1)) +
+  xlab("Time since diagnosis (months)") +
+  ylab(expression("Survival probability, " * hat(S)(t))) +
+  theme_bw()
+```
+
+Empirical survival curve $\esurv(t)$ for the placebo arm of `drug6mp`
+:::
+
+:::

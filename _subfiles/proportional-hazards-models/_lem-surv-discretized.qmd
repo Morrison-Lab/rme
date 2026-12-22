@@ -12,7 +12,7 @@ $$
 $$ {#eq-surv-discretized}
 
 where $q_j(\tau)$ is the
-[interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob).
+[interval failure probability](intro-to-survival-analysis.qmd#def-interval-fail-prob).
 :::
 
 {{< slidebreak >}}

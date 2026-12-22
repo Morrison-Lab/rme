@@ -14,6 +14,18 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- Ids that moved to the nonparametric chapter and that other chapters still link to here; the script in moved-anchors-intro-to-survival-analysis.html forwards each one. -->
+<span id="def-KM-estimator" hidden></span>
+<span id="def-interval-censoring" hidden></span>
+<span id="def-interval-fail-prob" hidden></span>
+<span id="def-left-truncation" hidden></span>
+<span id="def-logrank-test" hidden></span>
+<span id="def-na-cuhaz-est" hidden></span>
+<span id="def-number-at-risk" hidden></span>
+<span id="def-risk-set" hidden></span>
+<span id="exm-interval-fail-prob" hidden></span>
+<span id="thm-logrank-two-group" hidden></span>
+
 # Overview
 
 ::: {.callout-tip title="Video lecture"}
@@ -33,10 +45,14 @@ This chapter introduces **survival analysis** (also known as *time-to-event anal
 - Survival outcomes and censoring mechanisms
 - Key distribution functions: [PDF](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
 - Parametric models for survival data ([exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull))
-- Nonparametric estimation: the Kaplan-Meier product-limit estimator
-- The log-rank test for comparing survival curves
-- The [Nelson-Aalen cumulative hazard estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
-- The [empirical inverse survival function](nonparametric-survival-analysis.qmd#def-emp-inv-surv-fn)
+
+The next chapter, [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd), covers:
+
+- the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator)
+- the [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test) for comparing [survival curves](#def-surv-fn)
+- the [Nelson-Aalen cumulative hazard estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+- the [empirical inverse survival function](nonparametric-survival-analysis.qmd#def-emp-inv-surv-fn)
+- [interval-censored](nonparametric-survival-analysis.qmd#def-interval-censoring) and [left-truncated](nonparametric-survival-analysis.qmd#def-left-truncation) data
 
 # Time-to-event outcomes {.smaller}
 

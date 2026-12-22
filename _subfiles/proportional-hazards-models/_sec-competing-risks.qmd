@@ -196,8 +196,8 @@ where:
 
 - $t_i$ are the ordered event times
 - $d_{ki}$ is the number of type-$k$ events at time $t_i$
-- $n_i$ is the [number at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at time $t_i$
-- $\eskmf{t_{i-1}}$ is the [Kaplan-Meier estimate](nonparametric-survival-analysis.qmd#def-KM-estimator) of event-free survival
+- $n_i$ is the [number at risk](intro-to-survival-analysis.qmd#def-number-at-risk) at time $t_i$
+- $\eskmf{t_{i-1}}$ is the [Kaplan-Meier estimate](intro-to-survival-analysis.qmd#def-KM-estimator) of event-free survival
   just before time $t_i$
 
 The estimation proceeds in steps:

@@ -24,7 +24,7 @@ through the correct approach.
 
 The exam had two parts:
 
-- **Part 1** ([Kaplan-Meier](nonparametric-survival-analysis.qmd#def-KM-estimator) and [Nelson-Aalen estimators](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)) used a small data set
+- **Part 1** ([Kaplan-Meier](intro-to-survival-analysis.qmd#def-KM-estimator) and [Nelson-Aalen estimators](intro-to-survival-analysis.qmd#def-na-cuhaz-est)) used a small data set
   of survival times: `10, 14, 14+, 15+, 18, 21, 25` months (the `+` marks
   [censored](intro-to-survival-analysis.qmd#def-right-censor) observations).
 
@@ -91,7 +91,7 @@ Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 
 ## Common mistake
 
-Reducing the [number at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) by **one** at every row, regardless of how many
+Reducing the [number at risk](intro-to-survival-analysis.qmd#def-number-at-risk) by **one** at every row, regardless of how many
 subjects actually left the study. With this mistake, the number at risk after
 the two [censored](intro-to-survival-analysis.qmd#def-right-censor) subjects (at $t = 14^+$ and $t = 15^+$) was computed as $5$
 instead of $4$.
@@ -114,7 +114,7 @@ Track the cohort of 7:
 | 25   | 1 death      | 1 |
 
 At $t = 14$, one subject dies *and* a different subject is censored (the
-`14+`), so **two** subjects leave the [risk set](nonparametric-survival-analysis.qmd#def-risk-set); the count drops from 6 to 4,
+`14+`), so **two** subjects leave the [risk set](intro-to-survival-analysis.qmd#def-risk-set); the count drops from 6 to 4,
 not from 6 to 5. Every subject who has an event **or** is censored is removed
 from all later risk sets.
 :::
@@ -140,7 +140,7 @@ Two versions of this error were common:
 :::
 
 ::: {.solution}
-The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) builds the **cumulative hazard** by adding up the
+The [Nelson-Aalen estimator](intro-to-survival-analysis.qmd#def-na-cuhaz-est) builds the **cumulative hazard** by adding up the
 instantaneous hazard contributions at each event time:
 
 $$\hat\Lambda(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j}$$
@@ -156,7 +156,7 @@ $$\hat\Lambda(10) = \frac{1}{7} = 0.143,
 \qquad
 \esnaaf{10} = \exp{-0.143} = 0.867$$
 
-Contrast this with [Kaplan-Meier](nonparametric-survival-analysis.qmd#def-KM-estimator), which multiplies [conditional survival
+Contrast this with [Kaplan-Meier](intro-to-survival-analysis.qmd#def-KM-estimator), which multiplies [conditional survival
 probabilities](intro-to-survival-analysis.qmd#def-kappa):
 
 $$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{n_j}},
@@ -230,7 +230,7 @@ We can confirm this in R:
 quantile(KM_est, p = 0.5)$quantile
 ```
 
-No distributional assumption (exponential or otherwise) is used: the [Kaplan--Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator) is a
+No distributional assumption (exponential or otherwise) is used: the [Kaplan--Meier estimator](intro-to-survival-analysis.qmd#def-KM-estimator) is a
 nonparametric read-off of the estimated curve.
 :::
 
@@ -248,7 +248,7 @@ from the analysis entirely.
 :::
 
 ::: {.solution}
-A censored subject contributes to the **[risk-set](nonparametric-survival-analysis.qmd#def-risk-set) denominators** ($n_j$) for
+A censored subject contributes to the **[risk-set](intro-to-survival-analysis.qmd#def-risk-set) denominators** ($n_j$) for
 every event time up to and including their censoring time, because we know they
 survived event-free until then. They **never** contribute to an event
 **numerator** ($d_j$), because no event was observed for them.
@@ -257,7 +257,7 @@ In this example, subjects \#3 and \#4 (censored at $14^+$ and $15^+$) are
 counted in the number at risk at $t = 10$ and $t = 14$, which is why those
 denominators are 7 and 6. After their censoring times they drop out of all
 later risk sets.
-This mechanism is exactly what lets [Kaplan-Meier](nonparametric-survival-analysis.qmd#def-KM-estimator) use partial information
+This mechanism is exactly what lets [Kaplan-Meier](intro-to-survival-analysis.qmd#def-KM-estimator) use partial information
 from censored subjects instead of discarding them.
 :::
 

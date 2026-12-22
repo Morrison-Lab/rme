@@ -1,0 +1,23 @@
+:::{#exm-cond-surv-ratio}
+#### Conditional survival ratio for an exponential lifetime
+
+Let $T \sim \mathrm{Exponential}(\lambda)$, so $\surv(t) = \expf{-\lambda t}$.
+The probability of surviving past $\tau_2$ given survival past $\tau_1 < \tau_2$ is
+
+$$
+\ba
+\Pr(T > \tau_2 \mid T > \tau_1)
+&= \frac{\surv(\tau_2)}{\surv(\tau_1)}
+&& \text{(conditional survival ratio)}
+\\
+&= \frac{\expf{-\lambda \tau_2}}{\expf{-\lambda \tau_1}}
+&& \text{(substitute the exponential survival function)}
+\\
+&= \expf{-\lambda(\tau_2 - \tau_1)} ,
+&& \text{(quotient of exponentials)}
+\ea
+$$
+
+which depends only on the elapsed time $\tau_2 - \tau_1$, not on $\tau_1$ itself ---
+the memoryless property of the exponential distribution.
+:::

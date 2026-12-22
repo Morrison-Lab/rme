@@ -11,7 +11,6 @@ project:
     - "chapters/time-to-event-models.qmd"
     - "chapters/intro-to-survival-analysis.qmd"
     - "chapters/nonparametric-survival-analysis.qmd"
-    - "chapters/interval-censoring-left-truncation.qmd"
     - "chapters/proportional-hazards-models.qmd"
     - "chapters/parametric-survival-models.qmd"
     - "chapters/top-ten-concepts.qmd"

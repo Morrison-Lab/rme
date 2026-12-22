@@ -23,7 +23,6 @@ project:
     - chapters/time-to-event-models.qmd
     - chapters/intro-to-survival-analysis.qmd
     - chapters/nonparametric-survival-analysis.qmd
-    - chapters/interval-censoring-left-truncation.qmd
     - chapters/proportional-hazards-models.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/midterm-2-review-session.qmd
@@ -104,8 +103,6 @@ website:
             href: chapters/intro-to-survival-analysis.qmd
           - text: "Nonparametric Survival Analysis"
             href: chapters/nonparametric-survival-analysis.qmd
-          - text: "Interval Censoring and Left-Truncation"
-            href: chapters/interval-censoring-left-truncation.qmd
           - text: "Proportional Hazards Models"
             href: chapters/proportional-hazards-models.qmd
           - text: "Parametric Survival Models"
@@ -167,7 +164,6 @@ website:
           - chapters/time-to-event-models.qmd
           - chapters/intro-to-survival-analysis.qmd
           - chapters/nonparametric-survival-analysis.qmd
-          - chapters/interval-censoring-left-truncation.qmd
           - chapters/proportional-hazards-models.qmd
           - chapters/parametric-survival-models.qmd
           - chapters/midterm-2-review-session.qmd

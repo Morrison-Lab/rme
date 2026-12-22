@@ -13,7 +13,23 @@ format:
 
 {{< include shared-config.qmd >}}
 
-# Nonparametric Survival Analysis
+This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and compares
+[survival](intro-to-survival-analysis.qmd#def-surv-fn) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+without assuming a parametric model for the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From [Introduction to Survival Analysis](intro-to-survival-analysis.qmd):
+
+- [right censoring](intro-to-survival-analysis.qmd#def-right-censor)
+- the [survival function](intro-to-survival-analysis.qmd#def-surv-fn)
+  and the [inverse survival function](intro-to-survival-analysis.qmd#def-inv-surv-fn)
+- the [median survival time](intro-to-survival-analysis.qmd#def-median-survival)
+- the [hazard](intro-to-survival-analysis.qmd#def-hazard),
+  the [discrete-time hazard](intro-to-survival-analysis.qmd#def-discrete-haz-risk),
+  and the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio)
+- the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz)
+  and [its relationship to the survival function](intro-to-survival-analysis.qmd#cor-surv-int-haz)
+:::
 
 {{< include _subfiles/intro-to-survival-analysis/_sec-surv-nonparametric-surv-intro.qmd >}}
 
@@ -39,6 +55,18 @@ and [a lemma](#lem-cond-surv-ratio) expressing a conditional survival probabilit
 :::
 
 {{< include _subfiles/intro-to-survival-analysis/_def-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_lem-cond-surv-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-cond-surv-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-interval-fail-prob.qmd >}}
 
 {{< slidebreak >}}
 
@@ -80,6 +108,8 @@ using the `bmt` data
 
 {{< slidebreak >}}
 
+## The Nelson-Aalen estimator and its variance
+
 {{< include _subfiles/intro-to-survival-analysis/_sec-surv-nelson-aalen.qmd >}}
 
 # Empirical Inverse Survival Function
@@ -87,6 +117,14 @@ using the `bmt` data
 {{< include _subfiles/intro-to-survival-analysis/_sec-emp-inv-survf.qmd >}}
 
 {{< slidebreak >}}
+
+# Interval Censoring
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-interval-censoring.qmd >}}
+
+# Left-Truncation
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-left-truncation.qmd >}}
 
 # References {.unnumbered}
 

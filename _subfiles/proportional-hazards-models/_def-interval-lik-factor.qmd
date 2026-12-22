@@ -16,7 +16,7 @@ q_m(\tau), & m \text{ fails in interval } \tau,\\[2pt]
 $$ {#eq-interval-lik-factor}
 
 where $q_m(\tau)$ is the
-[interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob).
+[interval failure probability](intro-to-survival-analysis.qmd#def-interval-fail-prob).
 :::
 
 :::{#exm-interval-lik-factor}
