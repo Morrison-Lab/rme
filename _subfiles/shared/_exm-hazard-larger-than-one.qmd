@@ -2,12 +2,13 @@
 
 ##### A hazard larger than 1
 
+Let $T$ be the time at which a person catches their first cold of the year.
 Suppose that at time $t$,
-the [hazard](#def-hazard) of catching a cold is $\haz(t) = 3$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
+the [hazard](#def-hazard) of that first cold is $\haz(t) = 3$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
 A [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) cannot equal 3,
 but a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) can.
 
-The approximate probability of catching a cold in the next day,
+The approximate probability of catching the first cold in the next day,
 among people who have not caught one before time $t$,
 is:
 
@@ -65,12 +66,15 @@ ggplot2::ggplot(hazard_width_curves) +
     values = c("#D55E00", "#0072B2")
   ) +
   ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "solid")) +
-  ggplot2::labs(x = "Interval width (years)", y = "Probability, exact or approximate") +
+  ggplot2::labs(
+    x = "Interval width (years)",
+    y = "Probability, exact or approximate"
+  ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Probability of catching a cold within an interval, by interval width, when the hazard is 3 per year throughout.
+Probability of catching a first cold within an interval, by interval width, when the hazard is 3 per year throughout.
 The two curves nearly agree for small widths.
 The approximation passes 1 (grey line) at a width of one third of a year.
 
