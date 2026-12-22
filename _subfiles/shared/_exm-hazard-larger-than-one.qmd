@@ -30,7 +30,7 @@ The approximation needs a small $\Delta t$:
 for half a year, $\haz(t)\,\Delta t = 3 \times 0.5 = 1.5$,
 which cannot be a probability.
 
-@fig-hazard-larger-than-one compares the approximation with the exact probability,
+@fig-hazard-larger-than-one compares the approximation with the exact probability, <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test or an exact sequence -->
 for a hazard that stays at 3 per year.
 
 ::::{#fig-hazard-larger-than-one}
@@ -74,7 +74,9 @@ ggplot2::ggplot(hazard_width_curves) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Probability of catching a first cold within an interval, by interval width, when the hazard is 3 per year throughout.
+[Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of catching a first cold within an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+by interval width,
+when the [hazard](#def-hazard) is 3 per year throughout.
 The two curves nearly agree for small widths.
 The approximation passes 1 (grey line) at a width of one third of a year.
 
