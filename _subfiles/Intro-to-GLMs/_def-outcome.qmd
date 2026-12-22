@@ -1,5 +1,6 @@
 :::{#def-outcome}
 #### Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)
+<!-- local-definition-ok: rme defines the outcome by its place in a regression model and lists each field's name for it; pds defines the outcome of a data point as what a prediction guesses, and the outcome of an experiment, mds's outcome and mcs's label are other concepts (rme#1524) -->
 <!-- def-equiv-ok: 'in other words' rephrases the same definition; it states no result -->
 The **outcome variable** in a regression model
 is the variable whose distribution is being described;
