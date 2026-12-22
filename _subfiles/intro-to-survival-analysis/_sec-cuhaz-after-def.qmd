@@ -1,6 +1,7 @@
 
 As shown in the [section on Nelson-Aalen estimates](nonparametric-survival-analysis.qmd#sec-nelson-aalen),
-$\cuhaz(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and we can then
+$\cuhaz(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate),
+and we can then
 derive an estimate of the [hazard function](#def-hazard) using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)
 of the estimated cumulative hazard.
 
