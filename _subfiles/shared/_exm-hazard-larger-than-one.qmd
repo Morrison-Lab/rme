@@ -43,7 +43,7 @@ for a hazard that stays at 3 per year.
 #|   The approximation is a straight line
 #|   that passes 1 at one third of a year.
 #|   The exact probability starts along the same line,
-#|   then bends and stays below 1.
+#|   then bends and stays less than 1.
 hazard_per_year <- 3
 width_grid <- seq(0, 1, by = 0.01)
 hazard_width_curves <- data.frame(
@@ -59,7 +59,7 @@ hazard_width_curves <- data.frame(
 )
 ggplot2::ggplot(hazard_width_curves) +
   ggplot2::aes(x = width, y = value, color = curve, linetype = curve) +
-  ggplot2::geom_hline(yintercept = 1, color = "grey50") +
+  ggplot2::geom_hline(yintercept = 1, color = "gray50") +
   ggplot2::geom_line(linewidth = 0.9) +
   ggplot2::scale_color_manual(
     name = NULL,
@@ -78,7 +78,7 @@ ggplot2::ggplot(hazard_width_curves) +
 by interval width,
 when the [hazard](#def-hazard) is 3 per year throughout.
 The two curves nearly agree for small widths.
-The approximation passes 1 (grey line) at a width of one third of a year.
+The approximation passes 1 (gray line) at a width of one third of a year.
 
 ::::
 :::
