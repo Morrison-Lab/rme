@@ -1,0 +1,7 @@
+:::{#def-regression-model}
+#### Regression model
+Regression models
+are conditional probability distribution models:
+
+$$\P(Y|\vX)$$
+:::
