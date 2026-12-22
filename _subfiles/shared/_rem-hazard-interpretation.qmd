@@ -15,6 +15,8 @@ Multiplying the rate <!-- check-term-links: allow: "multiplying" here is ordinar
 by a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t > 0$
 gives an approximate probability:
 
-$$\condPr{t \le T < t + \Delta t}{T \ge t} \approx \haz(t)\,\Delta t$$
+$$
+\condPr{T \in [t, t + \Delta t)}{T \ge t} \approx \haz(t)\,\Delta t
+$$ {#eq-hazard-times-width}
 
 :::
