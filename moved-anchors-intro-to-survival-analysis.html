@@ -71,7 +71,7 @@
       return;
     }
     if (Object.prototype.hasOwnProperty.call(renamed, id)) {
-      location.replace(page + renamed[id]);
+      location.replace(page + location.search + renamed[id]);
     } else if (moved.indexOf(id) >= 0) {
       location.replace(page + location.search + location.hash);
     }

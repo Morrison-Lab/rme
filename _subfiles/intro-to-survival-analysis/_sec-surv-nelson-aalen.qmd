@@ -1,8 +1,8 @@
 :::{#def-na-cuhaz-est}
 #### Nelson-Aalen Cumulative Hazard Estimator
 :::: notes
-The point [hazard](intro-to-survival-analysis.qmd#def-hazard) at time $t_i$ can be estimated by $d_i/r_i$, which
-leads to the **Nelson-Aalen estimator of the cumulative hazard**:
+The [discrete-time hazard](intro-to-survival-analysis.qmd#def-discrete-haz-risk) at event time $t_i$ can be estimated by $d_i/r_i$,
+which leads to the **Nelson-Aalen estimator of the cumulative hazard**:
 ::::
 
 {{< include _subfiles/intro-to-survival-analysis/_eq-NA-cuhaz-est.qmd >}}
