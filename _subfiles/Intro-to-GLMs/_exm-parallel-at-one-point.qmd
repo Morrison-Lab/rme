@@ -9,22 +9,20 @@ $$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2)$$ {#eq-parallel-at-one-point}
 - When $z = 0$, this curve is the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) $x^2$, whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $2x$.
 - When $z = 1$, it is the straight line $3 + 4x$, whose derivative is $4$.
 
-The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of a curve at a point is its derivative there,
-so two curves are parallel at a value of $x$ when their derivatives are equal at that value.
+A curve's [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at a given value of $x$ is its derivative there,
+so two curves are parallel at that value when their derivatives there are equal.
 Here $2x = 4$ only at $x = 2$.
 At $x = 2$ the two curves in @fig-parallel-at-one-point have the same slope,
 and at every other $x$ they do not.
 
-Being parallel at one point is therefore not enough to rule out an [interaction](#def-interaction).
+Being parallel at one point is therefore not enough to rule out an [interaction](#def-interaction). <!-- check-term-links: allow: "point" here is one value of x on the plot, in its everyday sense -->
 Without an interaction between $x$ and $z$,
 the two curves have equal slopes at every $x$,
 so the gap between them never changes.
 
-::::{#fig-parallel-at-one-point}
-
 ```{r}
-#| label: parallel-at-one-point
-#| fig-alt: "A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2 and 3, where its slopes are 2, 4 and 6. The straight line has slope 4 everywhere, so the two match only at x = 2."
+#| label: build-parallel-at-one-point
+#| code-fold: true
 eta_curves <- function(x, z) x^2 + z * (3 + 4 * x - x^2)
 
 curve_data <- tidyr::expand_grid(
@@ -41,7 +39,7 @@ tangent_data <- tidyr::expand_grid(z = c(0, 1), x = c(1, 2, 3)) |>
     z = factor(z)
   )
 
-ggplot2::ggplot(curve_data) +
+parallel_plot <- ggplot2::ggplot(curve_data) +
   ggplot2::aes(x = x, y = eta, colour = z) +
   ggplot2::geom_line(linewidth = 1) +
   ggplot2::geom_segment(
@@ -65,21 +63,34 @@ ggplot2::ggplot(curve_data) +
     ),
     show.legend = FALSE
   ) +
-  ggplot2::labs(x = "x", y = expression(eta(x, z)), colour = "z") +
+  ggplot2::labs(
+    x = "Covariate, x",
+    y = expression("Linear predictor, " * eta(x, z)),
+    colour = "z"
+  ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
+::::{#fig-parallel-at-one-point}
+
+```{r}
+#| label: parallel-at-one-point
+#| code-fold: true
+#| fig-alt: "A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2."
+parallel_plot
+```
+
 The two curves from @eq-parallel-at-one-point,
-with [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) to the parabola (dashed) at $x = 1$, $2$ and $3$
+with [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) to the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) (dashed) at $x = 1$, $2$, and $3$
 
 ::::
 
 ::: notes
 For a straight line, the rise over the run is the same for every run,
-and it equals the derivative.
+and it is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative).
 For a curve, it depends on the run:
-on the parabola, the rise from $x = 2$ to $x = 3$ is $9 - 4 = 5$,
+on the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), the rise from $x = 2$ to $x = 3$ is $9 - 4 = 5$,
 although the derivative at $x = 2$ is $4$.
 The derivative is what the rise over the run approaches as the run shrinks to zero.
 :::
