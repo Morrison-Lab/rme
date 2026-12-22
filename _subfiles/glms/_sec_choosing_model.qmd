@@ -5,7 +5,7 @@ primary among which is the type of response variable.
 possibly after applying a logarithmic transformation.
 
 * Patient survival times, which may be [right-censored](intro-to-survival-analysis.qmd#def-right-censor), call for time-to-event methods
-such as [Kaplan-Meier estimation](intro-to-survival-analysis.qmd#def-KM-estimator)
+such as [Kaplan-Meier estimation](nonparametric-survival-analysis.qmd#def-KM-estimator)
 or [Cox proportional hazards regression](proportional-hazards-models.qmd#def-ph-model).
 
 * If the outcome is binary (0/1),

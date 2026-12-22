@@ -174,6 +174,29 @@ ggplot() +
 
 ### Properties of Weibull hazard functions
 
+<!-- No slidebreak here: the heading shares its slide with the exr-weibull-props div. -->
+
+:::{#exr-weibull-props}
+#### Shape of the Weibull hazard
+
+Suppose $T$ has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape parameter $p$.
+
+For which values of $p$ is the [hazard](intro-to-survival-analysis.qmd#def-hazard) increasing, constant, or decreasing over time?
+What shape does the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $\logf{\cuhaz(t)}$ against $\logf{t}$ have?
+
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-weibull-props}
+
+- The [hazard](intro-to-survival-analysis.qmd#def-hazard) is increasing when $p > 1$, constant when $p = 1$, and decreasing when $p < 1$.
+- The [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) is a straight line with [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $p$.
+
+@thm-weibull-props states these properties, and its proof derives them.
+
+:::
+
 {{< slidebreak >}}
 
 :::{#thm-weibull-props}
@@ -689,7 +712,7 @@ In the exponential model, $\eb_{\text{AFT}} = -\eb_{\text{PH}}$, so the AFT coef
 
 ### Diagnostic: complementary log-log survival plot
 
-To check whether a Weibull [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](intro-to-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$:
+To check whether a Weibull [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](nonparametric-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$:
 
 ```{r}
 #| fig-cap: >
@@ -728,8 +751,8 @@ If the complementary log-log curves are approximately linear and parallel across
 
 # Combining left-truncation and interval-censoring
 
-In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](intro-to-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](intro-to-survival-analysis.qmd#def-interval-censoring)**.
-Left-truncation occurs when subjects enter the [risk set](intro-to-survival-analysis.qmd#def-risk-set) only after surviving past an entry time $L_{\text{entry}} > 0$.
+In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](nonparametric-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](nonparametric-survival-analysis.qmd#def-interval-censoring)**.
+Left-truncation occurs when subjects enter the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) only after surviving past an entry time $L_{\text{entry}} > 0$.
 Interval-censoring occurs when the exact event time $T_i$ is unknown, but is known to fall within an interval $(L_i, R_i]$.
 
 Standard software tools in R make distinct trade-offs between these two observation mechanisms:
@@ -741,7 +764,7 @@ Standard software tools in R make distinct trade-offs between these two observat
 > [R-help, August 31, 2015](https://stat.ethz.ch/pipermail/r-help/2015-August/431733.html)
 
 In particular, `coxph()` constructs risk sets dynamically at each observed failure time $t_j$ using counting process format (`time1 = entry`, `time2 = exit`), enabling seamless handling of left-truncation.
-However, because [partial likelihood](proportional-hazards-models.qmd#def-ph-partial-lik) relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.
+However, because [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.
 
 Conversely, `survreg()` accommodates interval-censored outcomes via `Surv(time1 = L, time2 = R, type = "interval")` by maximizing the interval parametric [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\P(L_i < T_i \le R_i) = \cdf_0(R_i) - \cdf_0(L_i)$.
 However, standard `survreg()` assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time $L_{\text{entry}}$.
