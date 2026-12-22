@@ -8,4 +8,32 @@ divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-su
 
 $$\hat\haz = \frac{\sumin D_i}{\sumin Y_i}$$
 
-{{< include _subfiles/intro-to-survival-analysis/_sec-surv-6mp-placebo-hazard.qmd >}}
+-   For the placebo group, the estimated hazard is just the reciprocal of the sample mean time:
+
+$$
+\ba
+\hat \haz_{\text{placebo}}
+&= \frac{\sumin D_i}{\sumin Y_i}
+\\ &= \frac{\sumin 1}{\sumin Y_i}
+\\ &= \frac{n}{\sumin Y_i}
+\\ &= \frac{1}{\bar{Y}}
+\\ &= \frac{1}{`r drug6mp |> pull(t1) |> mean()`}
+\\ &= `r 1/(drug6mp |> pull(t1) |> mean())`
+\ea
+$$
+
+{{< slidebreak >}}
+
+-   For the 6-MP group, $\hat\haz = 9/359 = 0.025$
+
+$$
+\ba
+\hat \haz_{\text{6-MP}}
+&= \frac{\sumin D_i}{\sumin Y_i}
+\\ &= \frac{9}{359}
+\\ &= `r 9/359`
+\ea
+$$
+
+-   The estimated hazard in the placebo group is 4.6 times as
+large as in the 6-MP group (assuming the hazard is constant over time).
