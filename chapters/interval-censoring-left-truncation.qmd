@@ -13,6 +13,21 @@ format:
 
 {{< include shared-config.qmd >}}
 
+This chapter covers two ways, besides [right censoring](intro-to-survival-analysis.qmd#def-right-censor),
+that [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times can be incompletely observed.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From [Introduction to Survival Analysis](intro-to-survival-analysis.qmd):
+
+- [right censoring](intro-to-survival-analysis.qmd#def-right-censor)
+- the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio)
+
+From [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd):
+
+- the [risk set](nonparametric-survival-analysis.qmd#def-risk-set)
+- the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator)
+:::
+
 # Interval Censoring
 
 {{< include _subfiles/intro-to-survival-analysis/_sec-interval-censoring.qmd >}}
