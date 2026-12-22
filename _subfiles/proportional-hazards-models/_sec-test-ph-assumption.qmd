@@ -8,8 +8,6 @@ We can test this using the ratios of the estimated cumulative hazards,
 which also would be proportional.
 :::
 
-{{< include _subfiles/proportional-hazards-models/_load-bmt.qmd >}}
-
 ```{r}
 nafit = survfit(
   formula = Surv(t2,d3) ~ group,

@@ -1,0 +1,30 @@
+:::{#exm-ph-first-order-interval-fail-prob}
+#### First-order approximation under the PH model
+
+Take a half-year interval $[4.0,\, 4.5)$ with $\Delta t = 0.5$ yr,
+baseline hazard $\blue{\haz_0(4.0) = 0.1}$/yr,
+and a subject with hazard ratio $\red{\hazfactor(\vx_j)} = 2$.
+The proportional-hazards factorization splits the first-order probability
+into the shared baseline factor and the subject's hazard ratio:
+
+$$
+\ba
+q^*_j(4.0)
+&= \blue{\haz_0(4.0)\,\Delta t}\;\red{\hazfactor(\vx_j)}
+&& \text{(definition of } q^*_j \text{)}
+\\
+&= \blue{(0.1 \times 0.5)}\;\red{2}
+&& \text{(substitute } \haz_0 = 0.1,\ \Delta t = 0.5,\ \hazfactor = 2\text{)}
+\\
+&= \blue{0.05}\;\red{2}
+&& \text{(arithmetic)}
+\\
+&= 0.10 .
+&& \text{(arithmetic)}
+\ea
+$$
+
+Equivalently, the subject's total hazard is
+$\haz(4.0 \mid \vx_j) = \blue{\haz_0(4.0)}\,\red{\hazfactor(\vx_j)} = 0.2$/yr,
+so $q^*_j(4.0) = \haz(4.0 \mid \vx_j)\,\Delta t = 0.2 \times 0.5 = 0.10$.
+:::
