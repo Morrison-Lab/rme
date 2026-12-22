@@ -12,7 +12,7 @@ have the same time-to-event distribution?
 
 :::{#sol-compare-surv-ests}
 One option is the **log-rank test**,
-which compares the [Kaplan-Meier estimates](#def-KM-estimator) of the [survival functions](#def-surv-fn) of
+which compares the [Kaplan-Meier estimates](#def-KM-estimator) of the [survival functions](intro-to-survival-analysis.qmd#def-surv-fn) of
 those groups.
 :::
 

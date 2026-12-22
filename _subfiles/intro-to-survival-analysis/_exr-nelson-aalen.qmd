@@ -101,7 +101,7 @@ Nelson-Aalen survival curve calculations
 ::::
 
 :::{#exr-na-survfit}
-Implement the NA [survival curve](#def-surv-fn) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in R.
+Implement the NA [survival curve](intro-to-survival-analysis.qmd#def-surv-fn) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in R.
 :::
 
 :::{#sol-na-survfit .solution}
@@ -161,7 +161,7 @@ km_and_na |>
 :::
 
 :::{#exr-na-median}
-Find the NA estimate of [median survival time](#def-median-survival).
+Find the NA estimate of [median survival time](intro-to-survival-analysis.qmd#def-median-survival).
 :::
 
 :::{#sol-na-median .solution}

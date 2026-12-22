@@ -98,7 +98,7 @@ When left-truncation is ignored:
   (especially at early time points)
 - The analysis fails to account
   for undersampling of short survival times
-- [Hazard ratios](#def-hazard-ratio) in [Cox models](proportional-hazards-models.qmd#def-ph-model) may be attenuated
+- [Hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) in [Cox models](proportional-hazards-models.qmd#def-ph-model) may be attenuated
   (effect is less predictable)
 
 The following example illustrates the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) using the PBC data.

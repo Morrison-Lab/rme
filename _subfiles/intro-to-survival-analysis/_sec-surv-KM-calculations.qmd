@@ -91,7 +91,3 @@ km_table |>
   ylab("KM Survival Curve") +
   scale_y_continuous(labels = scales::percent)
 ```
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_exr_survival_prediction_intervals.qmd >}}

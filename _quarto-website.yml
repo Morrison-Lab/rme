@@ -22,6 +22,7 @@ project:
     - chapters/generalized-additive-models.qmd
     - chapters/time-to-event-models.qmd
     - chapters/intro-to-survival-analysis.qmd
+    - chapters/nonparametric-survival-analysis.qmd
     - chapters/proportional-hazards-models.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/midterm-2-review-session.qmd
@@ -100,6 +101,8 @@ website:
             href: chapters/time-to-event-models.qmd
           - text: "Introduction to Survival Analysis"
             href: chapters/intro-to-survival-analysis.qmd
+          - text: "Nonparametric Survival Analysis"
+            href: chapters/nonparametric-survival-analysis.qmd
           - text: "Proportional Hazards Models"
             href: chapters/proportional-hazards-models.qmd
           - text: "Parametric Survival Models"
@@ -160,6 +163,7 @@ website:
           - chapters/generalized-additive-models.qmd
           - chapters/time-to-event-models.qmd
           - chapters/intro-to-survival-analysis.qmd
+          - chapters/nonparametric-survival-analysis.qmd
           - chapters/proportional-hazards-models.qmd
           - chapters/parametric-survival-models.qmd
           - chapters/midterm-2-review-session.qmd

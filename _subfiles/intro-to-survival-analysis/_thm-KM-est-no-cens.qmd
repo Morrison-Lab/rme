@@ -1,0 +1,20 @@
+:::{#thm-KM-est-no-cens}
+#### Kaplan-Meier Estimate with No Censored Observations
+
+If there are no censored data, and there are $n$ data points, then just
+after (say) the third event time
+
+$$
+\begin{aligned}
+\esurv(t)
+&= \prod_{t_i \le t}\sb{1-\frac{d_i}{r_i}}
+\\ &= \sb{\frac{n-d_1}{n}} \sb{\frac{n-d_1-d_2}{n-d_1}} \sb{\frac{n-d_1-d_2-d_3}{n-d_1-d_2}}
+\\ &= \frac{n-d_1-d_2-d_3}{n}
+\\ &=1-\frac{d_1+d_2+d_3}{n}
+\\ &=1-\ecdf(t)
+\end{aligned}
+$$
+
+where $\ecdf(t)$ is the usual empirical CDF estimate.
+
+:::

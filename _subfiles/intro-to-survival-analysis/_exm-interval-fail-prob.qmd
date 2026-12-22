@@ -1,0 +1,43 @@
+:::{#exm-interval-fail-prob}
+#### Interval failure probability: exact value
+
+<!-- no-figure: the example computes one probability, so there is no curve or data to plot -->
+
+Suppose subject $j$ has constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t) = 0.1$ per year,
+and consider the half-year interval $[4.0,\, 4.5)$, so $\Delta t = 0.5$ years.
+By @lem-cond-surv-ratio and the [survival/cumulative-hazard relationship](intro-to-survival-analysis.qmd#cor-surv-int-haz),
+the exact probability that $j$ fails in this interval, given survival to year $4$, is
+
+$$
+\ba
+q_j(4.0)
+&= \Pr\sb{j \text{ fails in } [4.0,\, 4.5) \mid j \text{ at risk at } 4.0}
+&& \text{(definition of } q_j \text{)}
+\\
+&= 1 - \Pr\sb{j \text{ survives past } 4.5 \mid j \text{ at risk at } 4.0}
+&& \text{(complement rule)}
+\\
+&= 1 - \frac{\surv(4.5)}{\surv(4.0)}
+&& \text{(conditional survival ratio)}
+\\
+&= 1 - \frac{\expf{-\int_{0}^{4.5} \haz(u)\,du}}
+            {\expf{-\int_{0}^{4.0} \haz(u)\,du}}
+&& \text{(survival from cumulative hazard)}
+\\
+&= 1 - \expf{-\int_{4.0}^{4.5} \haz(u)\,du}
+&& \text{(quotient of exponentials)}
+\\
+&= 1 - \expf{-\int_{4.0}^{4.5} 0.1 \,du}
+&& \text{(substitute } \haz(u) = 0.1\text{)}
+\\
+&= 1 - \expf{-0.1 \times 0.5}
+&& \text{(constant integrand over width } \Delta t = 0.5\text{)}
+\\
+&= 1 - \expf{-0.05}
+&& \text{(arithmetic)}
+\\
+&\approx 0.0488 .
+&& \text{(evaluate } e^{-0.05} \approx 0.9512\text{)}
+\ea
+$$
+:::
