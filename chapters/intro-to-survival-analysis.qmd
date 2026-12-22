@@ -46,7 +46,7 @@ This chapter introduces **survival analysis** (also known as *time-to-event anal
 - Key distribution functions: [PDF](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
 - Parametric models for survival data ([exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull))
 
-The next chapter, [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd), covers:
+The [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter covers:
 
 - the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator)
 - the [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test) for comparing [survival curves](#def-surv-fn)

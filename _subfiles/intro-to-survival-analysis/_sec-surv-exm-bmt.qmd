@@ -97,7 +97,7 @@ survdiff(surv ~ group, data = bmt)
 
 ##### Cumulative Hazard Curves for Bone-Marrow Transplant (`bmt`) data {#exm-bmt-cuhaz}
 
-The [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) $\cuhaz(t)$ is defined in the previous chapter, and the
+The [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) $\cuhaz(t)$ is defined in the introduction to survival analysis, and the
 Kaplan-Meier (product-limit) estimator $\hat\cuhaz(t) = -\logf{\esurv(t)}$
 is discussed in @sec-nelson-aalen alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
 

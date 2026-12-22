@@ -5,7 +5,10 @@
 ::: notes
 In the `drug6mp` dataset (@exm-6mp-leukemia),
 all of the placebo patients ($n = 21$) relapsed (exit times `t1`, no censoring),
-so we can estimate their survival function using @def-emp-surv-no-cens:
+so we can estimate their survival function using @def-emp-surv-no-cens.
+@tbl-surv-placebo-no-cens lists the estimates,
+and @fig-surv-placebo-no-cens shows them as a step function
+that reaches 0 at the last relapse time.
 :::
 
 ::: {#tbl-surv-placebo-no-cens}

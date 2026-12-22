@@ -1,3 +1,4 @@
+{{< include latex-macros/macros.qmd >}}
 {{< include _subfiles/shared/_def-hazard-fn.qmd >}}
 
 {{< slidebreak >}}

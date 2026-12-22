@@ -1,3 +1,5 @@
+{{< include latex-macros/macros.qmd >}}
+
 ## The Probability Density Function (PDF)  {.smaller}
 
 {{< include _subfiles/intro-to-survival-analysis/_sec-pdf.qmd >}}

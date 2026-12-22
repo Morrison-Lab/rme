@@ -1,3 +1,5 @@
+{{< include latex-macros/macros.qmd >}}
+
 If an event time $T$ is observed exactly as $T=t$, then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs)
 of that observation is just its [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
