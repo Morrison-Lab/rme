@@ -109,11 +109,9 @@ format:
     colorlinks: true
     include-in-header:
       - file: pdf-koppa.tex
+      - file: pdf-tables.tex
       - text: |
           \usepackage{makeidx}
-          \usepackage{needspace}
-          \usepackage{etoolbox}
-          \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
           \makeindex
     include-after-body:
       text: |

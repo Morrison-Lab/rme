@@ -1,0 +1,58 @@
+% Tables in the PDF handouts and the book.
+% Quarto prints tables with the longtable package,
+% which expects to build pages itself.
+% Inside an example, a solution or another boxed div it can't, and four things went wrong there:
+%
+% 1. longtable ends every table with a forced page break (\penalty -30000),
+%    and starts one with a page break when it thinks the page is full.
+%    The box obeyed, and left the rest of the page blank.
+% 2. longtable leaves the foot of the table to the page builder,
+%    so the rule under the last row was missing.
+% 3. A table with wide cells puts each header cell in a minipage.
+%    A minipage prints any footnote that is waiting,
+%    so the links from earlier in the box were printed on top of the header row.
+% 4. A short table could split between two rows, and leave one row on the next page.
+%
+% Outside a box, a table asks for ten lines of space, so that it doesn't start at the foot of a page.
+\usepackage{needspace}
+\usepackage{longtable}
+\makeatletter
+\newsavebox{\boxedtable@footnotes}
+\newsavebox{\boxedtable@table}
+\newif\ifboxedtable@
+% The foot goes where longtable would end the page: right after the last row.
+\def\boxedtable@end{\z@
+  \ifvoid\LT@lastfoot
+    \ifvoid\LT@foot\else\nobreak\copy\LT@foot\fi
+  \else\nobreak\box\LT@lastfoot\fi}
+% The label makes this code run before the footnote code that Quarto adds to the same hook,
+% so that the group opened here is the outer one.
+\AddToHook{env/longtable/before}[boxedtable]{%
+  \par
+  \ifinner
+    % hold the waiting footnotes, and typeset the table by itself to measure it
+    \boxedtable@true
+    \global\setbox\boxedtable@footnotes\box\@mpfootins
+    \setbox\boxedtable@table\vbox\bgroup
+      \let\LT@end@pen\boxedtable@end
+      \let\break\relax
+      \let\vfil\relax
+  \else
+    \boxedtable@false
+    \Needspace{10\baselineskip}%
+  \fi}
+\AddToHook{env/longtable/after}{%
+  \ifboxedtable@
+    \egroup
+    % keep a table of up to half a page together; let a longer one break
+    \ifdim\dimexpr\ht\boxedtable@table+\dp\boxedtable@table\relax<.5\textheight
+      \box\boxedtable@table
+    \else
+      \unvbox\boxedtable@table
+    \fi
+    \global\setbox\@mpfootins\vbox{%
+      \unvbox\boxedtable@footnotes
+      \unvbox\@mpfootins}%
+    \boxedtable@false
+  \fi}
+\makeatother
