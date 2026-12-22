@@ -8,7 +8,7 @@ and [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-lev
 
 $$\text{PRESS} = \sumin \sqf{\frac{\resid_i}{1 - \leverage{ii}}}.$$ {#eq-press-shortcut}
 
-It needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+The right side of @eq-press-shortcut needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 [@james2021islr2e, section 5.1.2].
 
 :::
