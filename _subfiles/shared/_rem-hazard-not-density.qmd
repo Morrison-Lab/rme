@@ -1,0 +1,30 @@
+:::{#rem-hazard-not-density}
+
+##### The hazard function is not a density function
+
+At one fixed time $t$, <!-- check-term-links: allow: "fixed" here means "held at one value", not a fixed effect or a fixed point -->
+the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$.
+For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$,
+divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+
+$$
+\p(T = u \given T \ge t) = \frac{\p(T = u)}{\Prf{T \ge t}}
+$$ {#eq-hazard-cond-density}
+
+For $u < t$, it is 0.
+
+The [hazard](#def-hazard) $\haz(t)$ is the value of this conditional density at $u = t$:
+
+$$
+\haz(t) = \p(T = t \given T \ge t) = \frac{\p(T = t)}{\Prf{T \ge t}}
+$$ {#eq-hazard-cond-density-at-t}
+
+Like any density value, it can be larger than 1.
+
+The [hazard function](#def-hazard) as a whole is not a [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf),
+because the condition $T \ge t$ changes with $t$.
+Each value $\haz(t)$ comes from a different conditional density,
+so the hazard values need not [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) to 1.
+For example, if the hazard in @exm-hazard-larger-than-one stays at 3 per year,
+its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over one year is already 3.
+:::

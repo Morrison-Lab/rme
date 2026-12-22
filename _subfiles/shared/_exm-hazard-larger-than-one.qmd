@@ -1,0 +1,85 @@
+:::{#exm-hazard-larger-than-one}
+
+##### A hazard larger than 1
+
+Let $T$ be the time
+at which a person catches their first cold of the year.
+Suppose that at time $t$,
+the [hazard](#def-hazard) of that first cold is $\haz(t) = 3$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
+A [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) cannot equal 3,
+but a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) can.
+
+The approximate probability of catching the first cold in the next day,
+among people who have not caught one before time $t$ ($T \ge t$),
+is:
+
+$$
+\ba
+\condPr{T \in [t, t + \Delta t)}{T \ge t}
+&\approx \haz(t)\,\Delta t
+&& \text{(approximation for small } \Delta t \text{)}
+\\
+&= 3 \times \frac{1}{365}
+&& \text{(substitute } \haz(t) = 3,\ \Delta t = 1/365 \text{)}
+\\
+&\approx 0.0082
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-hazard-larger-than-one}
+
+The approximation needs a small $\Delta t$:
+for half a year, $\haz(t)\,\Delta t = 3 \times 0.5 = 1.5$,
+which cannot be a probability.
+
+@fig-hazard-larger-than-one compares the approximation with the exact probability, <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test or an exact sequence -->
+for a hazard that stays at 3 per year.
+
+::::{#fig-hazard-larger-than-one}
+
+```{r}
+#| label: hazard-larger-than-one-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Line graph of probability against interval width from 0 to 1 year.
+#|   The approximation is a straight line
+#|   that passes 1 at one third of a year.
+#|   The exact probability starts along the same line,
+#|   then bends and stays less than 1.
+hazard_per_year <- 3
+width_grid <- seq(0, 1, by = 0.01)
+hazard_width_curves <- data.frame(
+  width = rep(width_grid, times = 2),
+  value = c(
+    hazard_per_year * width_grid,
+    1 - exp(-hazard_per_year * width_grid)
+  ),
+  curve = rep(
+    c("Approximation: hazard times width", "Exact probability"),
+    each = length(width_grid)
+  )
+)
+ggplot2::ggplot(hazard_width_curves) +
+  ggplot2::aes(x = width, y = value, color = curve, linetype = curve) +
+  ggplot2::geom_hline(yintercept = 1, color = "gray50") +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = c("#D55E00", "#0072B2")
+  ) +
+  ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "solid")) +
+  ggplot2::labs(
+    x = "Interval width (years)",
+    y = "Probability, exact or approximate"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of catching a first cold within an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+by interval width,
+when the [hazard](#def-hazard) is 3 per year throughout.
+The two curves nearly agree for small widths.
+The approximation passes 1 (gray line) at a width of one third of a year.
+
+::::
+:::

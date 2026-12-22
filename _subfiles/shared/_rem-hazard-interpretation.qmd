@@ -2,7 +2,22 @@
 
 ##### Interpretation of the hazard function
 
-If $T$ represents the time at which an event occurs,
-then $\haz(t)$ is the probability that the event occurs at time $t$,
-given that it has not occurred prior to time $t$.
+If $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+representing the time
+at which an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs),
+then $\haz(t)$ is the event's instantaneous [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of occurrence at time $t$,
+per unit of time,
+given that the event has not occurred prior to time $t$. <!-- check-term-links: allow: "prior to" here means "before", not a Bayesian prior -->
+
+This rate is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+its value depends on the unit of time,
+and it can be larger than 1.
+Multiplying the rate <!-- check-term-links: allow: "multiplying" here is ordinary arithmetic on two numbers -->
+by a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t > 0$
+gives an approximate probability:
+
+$$
+\condPr{T \in [t, t + \Delta t)}{T \ge t} \approx \haz(t)\,\Delta t
+$$ {#eq-hazard-times-width}
+
 :::
