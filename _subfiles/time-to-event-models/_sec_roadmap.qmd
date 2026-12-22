@@ -1,4 +1,4 @@
-This module has four chapters.
+The [time-to-event models](time-to-event-models.qmd) module has four chapters.
 
 1. The [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter
 defines the basic quantities for time-to-event data:
