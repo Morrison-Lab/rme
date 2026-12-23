@@ -1,0 +1,84 @@
+::::{#exm-distributional-sbp}
+#### Blood pressure varies more among older men
+
+In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+older men have higher systolic blood pressure on average,
+and their blood pressures are also more spread out.
+We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models:
+one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age,
+and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation.
+The `gaulss()` family in `mgcv` fits the second model from a list.
+The first `formula` in the list is for the mean and the second is for the standard deviation.
+
+```{r}
+#| label: gam-sbp-distributional
+sbp_constant <- gam(sbp ~ s(age), data = wcgs, method = "REML")
+sbp_spread <- gam(
+  list(sbp ~ s(age), ~ s(age)),
+  family = gaulss(), data = wcgs, method = "REML"
+)
+AIC(sbp_constant, sbp_spread)
+```
+
+The second model has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) standard deviation rises from 11.9 mm Hg at age 39 to 17.5 mm Hg at age 59 (@fig-gam-sbp-distributional).
+
+:::{#fig-gam-sbp-distributional}
+
+```{r}
+#| label: gam-sbp-mean-sd
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Two panels against age from 39 to 59 years. In the left panel, the mean systolic blood pressure rises from about 125 to 134 mm Hg, and the curves of the two models nearly coincide. In the right panel, the standard deviation in the second model rises from about 12 to 17.5 mm Hg, through the middle of the scattered sample values, while the first model is flat at 14.8 mm Hg."
+ages <- data.frame(age = 39:59)
+sbp_spread_fit <- predict(sbp_spread, ages, type = "response")
+sbp_quantities <- c("Mean", "Standard deviation")
+sbp_curves <- data.frame(
+  age = rep(ages$age, 4),
+  value = c(
+    predict(sbp_constant, ages),
+    rep(sqrt(sbp_constant$sig2), nrow(ages)),
+    sbp_spread_fit[, 1],
+    # gaulss() predicts the reciprocal of the standard deviation
+    1 / sbp_spread_fit[, 2]
+  ),
+  quantity = rep(rep(sbp_quantities, each = nrow(ages)), 2),
+  model = rep(
+    c("Constant standard deviation", "Standard deviation varies with age"),
+    each = 2 * nrow(ages)
+  )
+)
+sbp_by_age <- data.frame(
+  age = rep(ages$age, 2),
+  value = c(
+    tapply(wcgs$sbp, wcgs$age, mean),
+    tapply(wcgs$sbp, wcgs$age, sd)
+  ),
+  quantity = rep(sbp_quantities, each = nrow(ages))
+)
+ggplot(sbp_curves) +
+  aes(x = age, y = value) +
+  geom_point(data = sbp_by_age, color = "gray50") +
+  geom_line(aes(color = model, linetype = model), linewidth = 1) +
+  facet_wrap(~quantity, scales = "free_y") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mm Hg)",
+    color = "",
+    linetype = ""
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of systolic blood pressure by age, in two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models.
+Each dot is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) value for one year of age.
+
+:::
+
+The two models give nearly the same mean at every age,
+but they disagree about high blood pressures.
+At age 59,
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a blood pressure over 160 mm Hg is 0.039 with a constant [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
+and 0.069 with a standard deviation that varies with age.
+::::
