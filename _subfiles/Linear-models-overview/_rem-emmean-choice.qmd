@@ -1,0 +1,16 @@
+:::{#rem-emmean-choice}
+#### Choosing the weights
+
+In an [estimated marginal mean](#def-emmean),
+the weights decide which [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) the mean describes. <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+Equal weights describe a population <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+in which every combination of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) is equally common.
+That population suits a balanced experiment [@emmeans].
+In an observational study,
+shares that match the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) or a population of interest
+are usually easier to interpret.
+
+[Predictive margins](logistic-regression.qmd#def-predictive-margins) go one step further:
+they average the [fitted means](Linear-models-overview.qmd#def-fitted-value) over the people in the sample,
+using each person's own [covariates](Intro-to-GLMs.qmd#def-predictors).
+:::

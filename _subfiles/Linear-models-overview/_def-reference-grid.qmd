@@ -1,0 +1,7 @@
+:::{#def-reference-grid}
+#### Reference grid
+
+The **reference grid** of a [regression model](Intro-to-GLMs.qmd#def-regression-model) is a set of [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+It has one pattern for each combination of the levels of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var),
+and every [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [covariate](Intro-to-GLMs.qmd#def-predictors) is set to its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [@emmeans].
+:::

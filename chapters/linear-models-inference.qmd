@@ -41,6 +41,10 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_worked_example.qmd >}}
 
+# Estimated marginal means {#sec-emmeans}
+
+{{< include _subfiles/Linear-models-overview/_sec_emmeans.qmd >}}
+
 # End-of-chapter exercises
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises.qmd >}}

@@ -1,0 +1,30 @@
+:::{#thm-emmean-lincom}
+#### An estimated marginal mean is the fitted mean at the average covariate pattern
+
+In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression),
+let $\bar{\vx}(a) \eqdef \frac{1}{K} \sum_{k=1}^K \vx_k(a)$ be the average of the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
+in @def-emmean.
+Then the [estimated marginal mean](#def-emmean) is the [fitted mean](Linear-models-overview.qmd#def-fitted-value) at that average pattern:
+
+$$
+\bar{\emu}(a) = \dprodf{\bar{\vx}(a)}{\evb}
+$$ {#eq-emmean-lincom}
+:::
+
+::: proof
+$$
+\ba
+\bar{\emu}(a)
+&= \frac{1}{K} \sum_{k=1}^K \emuf{\vx_k(a)}
+&& \text{(definition)}
+\\ &= \frac{1}{K} \sum_{k=1}^K \dprodf{\vx_k(a)}{\evb}
+&& \text{(fitted mean)}
+\\ &= \frac{1}{K} \dprodf{\paren{\sum_{k=1}^K \vx_k(a)}}{\evb}
+&& \text{(factor out } \evb\text{)}
+\\ &= \dprodf{\paren{\frac{1}{K} \sum_{k=1}^K \vx_k(a)}}{\evb}
+&& \text{(move } \tfrac{1}{K} \text{ inside)}
+\\ &= \dprodf{\bar{\vx}(a)}{\evb}
+&& \text{(definition of } \bar{\vx}(a)\text{)}
+\ea
+$$ {#eq-emmean-lincom-proof}
+:::
