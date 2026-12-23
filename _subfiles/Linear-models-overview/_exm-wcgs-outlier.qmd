@@ -1,0 +1,87 @@
+:::{#exm-wcgs-outlier}
+#### An outlier in the WCGS cholesterol data
+
+```{r}
+#| label: wcgs-outlier-fit
+#| code-fold: true
+wcgs_chol <- rmb::wcgs |>
+  haven::zap_labels() |>
+  dplyr::filter(!is.na(chol), !is.na(bmi))
+
+chol_fit <- lm(chol ~ bmi, data = wcgs_chol)
+chol_t <- rstudent(chol_fit)
+outlier <- which.max(abs(chol_t))
+
+n_men <- nrow(wcgs_chol)
+outlier_p <- 2 * pt(-abs(chol_t[[outlier]]), df = n_men - 3)
+outlier_p_adjusted <- min(1, n_men * outlier_p)
+stopifnot(outlier_p_adjusted < 0.001)
+second_p_adjusted <- n_men * 2 *
+  pt(-sort(abs(chol_t), decreasing = TRUE)[[2]], df = n_men - 3)
+
+outlier_h <- hatvalues(chol_fit)[[outlier]]
+h_ratio <- outlier_h / mean(hatvalues(chol_fit))
+outlier_d <- cooks.distance(chol_fit)[[outlier]]
+
+chol_refit <- update(chol_fit, data = wcgs_chol[-outlier, ])
+slope_all <- coef(chol_fit)[["bmi"]]
+slope_without <- coef(chol_refit)[["bmi"]]
+```
+
+@fig-wcgs-outlier plots cholesterol against body mass index
+for `r format(n_men, big.mark = ",")` men in the Western Collaborative Group Study.
+One man's cholesterol was `r wcgs_chol$chol[outlier]` mg/dL.
+The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) `r round(fitted(chol_fit)[[outlier]])` mg/dL for his body mass index,
+and his [externally studentized residual](#def-external-stred) is `r round(chol_t[[outlier]], 1)`.
+
+After a [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni) for testing every man,
+the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for his [residual](#def-resid-fitted) is less than 0.001.
+The next largest residual has a corrected p-value of `r round(second_p_adjusted, 3)`.
+
+:::{#fig-wcgs-outlier}
+
+```{r}
+#| label: wcgs-outlier-plot
+#| code-fold: true
+#| fig-alt: "Scatterplot of cholesterol against body mass index for the WCGS men. Almost all points lie between 100 and 400 mg/dL. One highlighted point is far above the others, at 645 mg/dL and a body mass index of 30. Two fitted lines, with and without that man, rise slowly and nearly overlap."
+line_labels <- c("All men", "Without the outlier")
+wcgs_chol |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = bmi, y = chol) +
+  ggplot2::geom_point(alpha = 0.15) +
+  ggplot2::geom_point(
+    data = wcgs_chol[outlier, ],
+    colour = "red",
+    size = 3
+  ) +
+  ggplot2::geom_abline(
+    data = tibble::tibble(
+      intercept = c(coef(chol_fit)[[1]], coef(chol_refit)[[1]]),
+      slope = c(slope_all, slope_without),
+      fit = line_labels
+    ),
+    ggplot2::aes(
+      intercept = intercept, slope = slope,
+      linetype = fit
+    )
+  ) +
+  ggplot2::labs(
+    x = "Body mass index (kg/m²)",
+    y = "Cholesterol (mg/dL)",
+    linetype = "Fitted line"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Cholesterol and body mass index of the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+The large red dot is the man with the highest cholesterol.
+:::
+
+This man is an outlier,
+but he has little influence on the fit.
+His [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is `r round(h_ratio, 1)` times the mean leverage,
+but it is still only `r format(round(outlier_h, 4), scientific = FALSE)`.
+His [Cook's distance](#def-cooks-distance) is `r round(outlier_d, 2)`.
+Leaving him out changes the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) from `r sprintf("%.2f", slope_all)` to `r sprintf("%.2f", slope_without)` mg/dL per kg/m².
+:::

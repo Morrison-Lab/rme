@@ -1,0 +1,14 @@
+:::{#def-external-stred}
+#### Externally studentized residual
+
+The **externally studentized residual** (also called the **jackknife residual**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$
+is its [residual](#def-resid-fitted) divided by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that doesn't use observation $i$
+[@faraway2002practical, section 7.3]:
+
+$$
+t_i \eqdef \frac{\resid_i}{\es_{(-i)} \sqrt{1 - \leverage{ii}}}
+$$ {#eq-external-stred}
+
+Here $\es_{(-i)}$ is the estimated residual standard deviation
+from the model [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) without observation $i$.
+:::

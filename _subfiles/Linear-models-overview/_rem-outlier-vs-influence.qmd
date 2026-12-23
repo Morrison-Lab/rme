@@ -1,0 +1,16 @@
+:::{#rem-outlier-vs-influence}
+#### Outliers and influential observations are different
+
+An outlier is far from the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line.
+An influential [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) changes the fitted line when we leave it out.
+An observation can be either one without the other:
+
+- The man in @exm-wcgs-outlier is an outlier with little influence,
+  because `r format(n_men - 1, big.mark = ",")` other men also determine the line.
+- An observation with high [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) can pull the line toward itself.
+  Its [residual](#def-resid-fitted) is then small,
+  so a plot of the residuals can hide it.
+
+The [externally studentized residual](#def-external-stred) helps with the second problem,
+because its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without the observation in question.
+:::
