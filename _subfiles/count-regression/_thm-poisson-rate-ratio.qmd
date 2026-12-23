@@ -1,6 +1,8 @@
 :::{#thm-poisson-rate-ratio}
 #### Rate ratios in Poisson regression
 
+<!-- local-definition-ok: restates the sds theorem (https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio) with this chapter's linear predictor $\eta(\vx)$ in place of $\lnf{\lambda(\vx)}$ (rme#1523) -->
+
 In a Poisson regression model (@def-poisson-reg),
 suppose covariate $x_j$ enters the linear predictor $\eta(\vx)$
 only through the single term $\b_j x_j$
@@ -15,6 +17,9 @@ and for any common exposure magnitude $t > 0$,
 the ratio of expected counts equals the same rate ratio:
 
 $$\frac{\mu(\vx, t)}{\mu(\vxs, t)} = \rateratio(\vx : \vxs)$$
+
+The statistics notes state the same [result](https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio)
+with $\lnf{\lambda(\vx)}$ in place of $\eta(\vx)$.
 
 :::
 
