@@ -1,0 +1,72 @@
+:::{#exm-cascade-model}
+#### A logistic regression model as a cascade
+
+In the Western Collaborative Group Study (WCGS),
+let $Y_i$ indicate whether man $i$ developed coronary heart disease (CHD),
+and let $a_i$ be his age in years.
+Here is a [logistic regression model](logistic-regression.qmd#def-logistic-regression) for CHD by age:
+
+$$
+\ba
+Y_i \given \vx_i &\simind \Ber(\pi_i)
+&& \text{(outcome distribution)}
+\\
+\pi_i &= \expitf{\lincomp_i}
+&& \text{(inverse link)}
+\\
+\lincomp_i &= \vx_i \cdot \vb
+&& \text{(linear predictor)}
+\\
+\vx_i &= \tp{(1, a_i)}
+&& \text{(covariates)}
+\ea
+$$ {#eq-cascade-model}
+
+Every symbol on the right-hand side of one line is explained by a later line,
+until only the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $a_i$ and the parameters $\vb$ are left.
+
+Each line of @eq-cascade-model is one modeling choice,
+and we can change one line without rewriting the others.
+For a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](Intro-to-GLMs.qmd#def-outcome), we would change the first two lines.
+To add cholesterol to the model,
+we would add it to $\vx_i$ in the last line,
+and add its coefficient to $\vb$.
+
+@fig-cascade-model shows two lines of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+
+::::{#fig-cascade-model}
+
+```{r}
+#| label: cascade-model-fit
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels against age from 39 to 59 years. In the left panel, the estimated linear predictor rises along a straight line from about -3.0 to -1.5. In the right panel, the estimated probability of coronary heart disease rises along a slightly upward-bending curve from about 0.05 to 0.18."
+wcgs <- readRDS(here::here("inst/extdata/wcgs.rds"))
+wcgs$chd <- as.numeric(wcgs$chd69 == "Yes")
+chd_fit <- glm(chd ~ age, data = wcgs, family = binomial)
+stopifnot(chd_fit$converged)
+
+ages <- data.frame(age = seq(min(wcgs$age), max(wcgs$age), by = 0.5))
+panels <- c("Linear predictor", "Probability of CHD")
+cascade_curves <- data.frame(
+  age = rep(ages$age, 2),
+  value = c(
+    predict(chd_fit, ages, type = "link"),
+    predict(chd_fit, ages, type = "response")
+  ),
+  line = rep(factor(panels, levels = panels), each = nrow(ages))
+)
+ggplot2::ggplot(cascade_curves) +
+  ggplot2::aes(x = age, y = value) +
+  ggplot2::geom_line(linewidth = 1, color = "steelblue") +
+  ggplot2::facet_wrap(~line, scales = "free_y") +
+  ggplot2::labs(x = "Age (years)", y = "Estimate")
+```
+
+[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) and [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of CHD
+by age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+The linear predictor is linear in age,
+and the [inverse link](Intro-to-GLMs.qmd#def-link-function) turns it into a probability.
+
+::::
+:::

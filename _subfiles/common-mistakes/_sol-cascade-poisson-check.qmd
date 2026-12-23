@@ -1,0 +1,45 @@
+:::{#sol-cascade-poisson-check}
+#### Recover the one-line log-likelihood
+
+Start with the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of one person:
+
+$$
+\ba
+\llik_i(\vb)
+&= \logf{\Lik_i(\vb)}
+&& \text{(line 2)}
+\\
+&= \logf{\frac{\mu_i^{y_i} \expf{-\mu_i}}{y_i!}}
+&& \text{(line 3)}
+\\
+&= \logf{\mu_i^{y_i} \expf{-\mu_i}} - \logf{y_i!}
+&& \text{(log of ratio)}
+\\
+&= \logf{\mu_i^{y_i}} + \logf{\expf{-\mu_i}} - \logf{y_i!}
+&& \text{(log of product)}
+\\
+&= y_i \logf{\mu_i} + \logf{\expf{-\mu_i}} - \logf{y_i!}
+&& \text{(log of power)}
+\\
+&= y_i \logf{\mu_i} - \mu_i - \logf{y_i!}
+&& \text{(log and exp cancel)}
+\\
+&= y_i \logf{t_i \lambda_i} - t_i \lambda_i - \logf{y_i!}
+&& \text{(line 4)}
+\\
+&= y_i \paren{\logf{t_i} + \logf{\lambda_i}} - t_i \lambda_i - \logf{y_i!}
+&& \text{(log of product)}
+\\
+&= y_i \paren{\logf{t_i} + \logf{\expf{\lincomp_i}}} - t_i \expf{\lincomp_i} - \logf{y_i!}
+&& \text{(line 5)}
+\\
+&= y_i \paren{\logf{t_i} + \lincomp_i} - t_i \expf{\lincomp_i} - \logf{y_i!}
+&& \text{(log and exp cancel)}
+\\
+&= y_i \paren{\logf{t_i} + \vx_i \cdot \vb} - t_i \expf{\vx_i \cdot \vb} - \logf{y_i!}
+&& \text{(line 6)}
+\ea
+$$ {#eq-poisson-cascade-check}
+
+Adding up the $n$ people, by line 1, gives @eq-poisson-loglik-one-line.
+:::

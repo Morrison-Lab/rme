@@ -1,0 +1,27 @@
+:::{#sol-cascade-poisson}
+#### Rewrite a Poisson log-likelihood as a cascade
+
+Let $\mu_i$ be the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and $\lambda_i$ the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) for person $i$:
+
+$$
+\ba
+\llik(\vb) &= \sumin \llik_i(\vb)
+&& \text{(independent outcomes)}
+\\
+\llik_i(\vb) &= \logf{\Lik_i(\vb)}
+&& \text{(definition)}
+\\
+\Lik_i(\vb) &= \frac{\mu_i^{y_i} \expf{-\mu_i}}{y_i!}
+&& \text{(Poisson outcome)}
+\\
+\mu_i &= t_i \lambda_i
+&& \text{(count = time} \times \text{rate)}
+\\
+\lambda_i &= \expf{\lincomp_i}
+&& \text{(inverse link)}
+\\
+\lincomp_i &= \vx_i \cdot \vb
+&& \text{(linear predictor)}
+\ea
+$$ {#eq-poisson-cascade}
+:::

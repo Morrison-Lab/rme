@@ -1,0 +1,82 @@
+:::{#exm-cascade-likelihood}
+#### A log-likelihood as a cascade
+
+The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the model in @exm-cascade-model fits on one line:
+
+$$
+\llik(\vb) = \sumin \cb{
+y_i \logf{\frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
++ (1 - y_i) \logf{1 - \frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
+}
+$$ {#eq-loglik-one-line}
+
+That line is correct,
+but it writes $\vx_i \cdot \vb$ four times,
+and it doesn't show which part comes from which assumption.
+Here is the same function as a cascade:
+
+$$
+\ba
+\llik(\vb) &= \sumin \llik_i(\vb)
+&& \text{(independent outcomes)}
+\\
+\llik_i(\vb) &= \logf{\Lik_i(\vb)}
+&& \text{(definition)}
+\\
+\Lik_i(\vb) &= \pi_i^{y_i} (1 - \pi_i)^{1 - y_i}
+&& \text{(Bernoulli outcome)}
+\\
+\pi_i &= \expitf{\lincomp_i}
+&& \text{(inverse link)}
+\\
+\lincomp_i &= \vx_i \cdot \vb
+&& \text{(linear predictor)}
+\ea
+$$ {#eq-loglik-cascade}
+
+Code can follow the same steps, with one short function for each equation, starting from the last one:
+
+```{r}
+#| label: cascade-likelihood-code
+#| code-fold: show
+eta <- function(beta) as.vector(model.matrix(chd_fit) %*% beta)
+prob <- function(beta) plogis(eta(beta))
+lik_i <- function(beta) prob(beta)^wcgs$chd * (1 - prob(beta))^(1 - wcgs$chd)
+loglik_i <- function(beta) log(lik_i(beta))
+loglik <- function(beta) sum(loglik_i(beta))
+```
+
+At the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from @exm-cascade-model, `loglik()` returns `r round(loglik(coef(chd_fit)), 2)`,
+and R's own `logLik()` returns `r round(as.numeric(logLik(chd_fit)), 2)`.
+If the two numbers had differed,
+we could have checked each short function separately to find the mistake.
+
+@fig-cascade-loglik uses `loglik()` to draw the log-likelihood.
+
+::::{#fig-cascade-loglik}
+
+```{r}
+#| label: cascade-loglik-graph
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Curve of the log-likelihood against the coefficient of age, from 0.06 to 0.09. The curve is a smooth hill with its peak at the maximum likelihood estimate, 0.074, marked by a dashed vertical line."
+beta_hat <- coef(chd_fit)
+loglik_curve <- data.frame(beta_age = seq(0.06, 0.09, length.out = 61))
+loglik_curve$loglik <- vapply(
+  loglik_curve$beta_age,
+  function(b) loglik(c(beta_hat[1], b)),
+  numeric(1)
+)
+ggplot2::ggplot(loglik_curve) +
+  ggplot2::aes(x = beta_age, y = loglik) +
+  ggplot2::geom_line(linewidth = 1, color = "steelblue") +
+  ggplot2::geom_vline(xintercept = beta_hat[2], linetype = "dashed") +
+  ggplot2::labs(x = "Coefficient of age", y = "Log-likelihood")
+```
+
+[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the coefficient of age in the WCGS model,
+with the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+The dashed line marks the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+
+::::
+:::
