@@ -13,7 +13,7 @@ and plot the chosen step-function fit.
 
 ::::{#sol-wage-step-cv}
 
-A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval),
+A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
 so `cut(age, K + 1)` makes it.
 
 ::: {.panel-tabset}
@@ -39,7 +39,7 @@ ggplot(Wage, aes(age, wage)) +
 
 #### Python
 
-The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/sets.html#def-interval) of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality -->
+The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality -->
 over the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) `age`,
 which is what `cut()` makes in R and what `pd.cut()` makes in Python,
 so both tabs try the same cut-points.

@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-prac-canonical-link}
 #### Canonical link functions
 (adapted from @dobson4e, Chapter 3, and @dunn2018generalized, Chapter 5)

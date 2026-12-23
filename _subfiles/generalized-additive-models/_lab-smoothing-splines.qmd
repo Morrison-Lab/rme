@@ -1,0 +1,55 @@
+:::{.panel-tabset}
+#### R
+```{r}
+#| label: lab-smooth-r
+#| code-fold: true
+fit_ss_16 <- smooth.spline(Wage$age, Wage$wage, df = 16)
+fit_ss_gcv <- smooth.spline(Wage$age, Wage$wage, cv = FALSE)  # GCV
+fit_lo    <- loess(wage ~ age, data = Wage, span = 0.2)
+
+age_seq <- seq(min(Wage$age), max(Wage$age), length.out = 200)
+df_sm <- data.frame(
+  age  = rep(age_seq, 3),
+  fit  = c(predict(fit_ss_16, age_seq)$y,
+           predict(fit_ss_gcv, age_seq)$y,
+           predict(fit_lo, data.frame(age = age_seq))),
+  type = rep(c("Smooth spline df=16",
+               paste0("Smooth spline GCV (df=",
+                      round(fit_ss_gcv$df, 1), ")"),
+               "LOESS span=0.2"),
+             each = 200)
+)
+ggplot(Wage, aes(age, wage)) +
+  geom_point(alpha = 0.15, size = 0.6) +
+  geom_line(data = df_sm, aes(y = fit, colour = type), linewidth = 1) +
+  labs(x = "Age", y = "Wage", colour = NULL)
+```
+#### Python
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+from pygam import LinearGAM, s as gam_s
+from statsmodels.nonparametric.smoothers_lowess import lowess
+
+# Smoothing spline via pyGAM
+gam_smooth = LinearGAM(gam_s(0, n_splines=25)).gridsearch(
+    Wage[["age"]].values, Wage["wage"].values)
+XX = gam_smooth.generate_X_grid(term=0, n=200)
+pdep, confi = gam_smooth.partial_dependence(term=0, X=XX, width=0.95)
+
+# LOESS
+lo_fit = lowess(Wage["wage"], Wage["age"], frac=0.2)
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+axes[0].scatter(Wage["age"], Wage["wage"], alpha=0.15, s=6)
+axes[0].plot(XX.ravel(), pdep, color="steelblue", linewidth=2, label="Smoothing spline (GCV)")
+axes[0].fill_between(XX.ravel(), confi[:,0], confi[:,1], alpha=0.3)
+axes[0].set_xlabel("Age"); axes[0].set_ylabel("Wage"); axes[0].legend()
+
+axes[1].scatter(Wage["age"], Wage["wage"], alpha=0.15, s=6)
+axes[1].plot(lo_fit[:,0], lo_fit[:,1], color="tomato", linewidth=2, label="LOESS span=0.2")
+axes[1].set_xlabel("Age"); axes[1].set_ylabel("Wage"); axes[1].legend()
+plt.tight_layout(); plt.show()
+```
+:::

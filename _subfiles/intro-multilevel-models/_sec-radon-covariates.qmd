@@ -7,7 +7,7 @@ For house $i$ in county $j$ with floor [indicator](https://morrison-lab.github.i
 $Y_{ij} = \beta_0 + \alpha_j + \beta_1 x_{ij} + \epsilon_{ij}$;
 - the **varying-intercept, varying-slope** model is
 $Y_{ij} = \beta_0 + \alpha_j + (\beta_1 + \gamma_j) x_{ij} + \epsilon_{ij}$,
-where each county's pair $(\alpha_j, \gamma_j)$ is [bivariate normal](https://morrison-lab.github.io/pds/distributions.html#def-mvn) with mean zero.
+where each county's pair $(\alpha_j, \gamma_j)$ is [bivariate normal](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) with mean zero.
 
 {{< slidebreak >}}
 
