@@ -175,6 +175,31 @@ especially for large $n$.
 
 {{< include _subfiles/predictor-selection/_exm-aic-lrt.qmd >}}
 
+## Grouped and ungrouped binary data {#sec-pred-sel-grouped}
+
+[Binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) can be stored in two formats,
+and software reports a different [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](Linear-models-overview.qmd#def-bic) for each.
+Compare models
+only if they were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-grouped-binomial-data.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-grouped-binomial-data.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-grouped-binomial-loglik.qmd >}}
+
+{{< include _subfiles/predictor-selection/_prf-grouped-binomial-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-grouped-binomial-loglik.qmd >}}
+
 ## Leave-one-out prediction error {#sec-pred-sel-press}
 
 [AIC](Linear-models-overview.qmd#def-aic) and [BIC](Linear-models-overview.qmd#def-bic) judge a model by its maximized [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), less a penalty for its size.

@@ -1,0 +1,24 @@
+::: proof
+Let $y_{ij}$ be [outcome](Intro-to-GLMs.qmd#def-outcome) $j$ with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $i$,
+so that $y_i = \sumto{j}{n_i} y_{ij}$ and $n_i - y_i = \sumto{j}{n_i} (1 - y_{ij})$.
+Each [count](https://morrison-lab.github.io/sds/data.html#def-count) $y_i$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), so:
+
+$$
+\ba
+\llik_{\text{grouped}}(\vec{\pi})
+&= \sumto{i}{G} \logf{\binomial{n_i}{y_i} \pi_i^{y_i} (1 - \pi_i)^{n_i - y_i}}
+\\
+&= \sumto{i}{G} \logf{\binomial{n_i}{y_i}} + \sumto{i}{G} \paren{y_i \logf{\pi_i} + (n_i - y_i) \logf{1 - \pi_i}}
+\\
+&= \sumto{i}{G} \logf{\binomial{n_i}{y_i}} + \sumto{i}{G} \sumto{j}{n_i} \paren{y_{ij} \logf{\pi_i} + (1 - y_{ij}) \logf{1 - \pi_i}}
+\\
+&= \sumto{i}{G} \logf{\binomial{n_i}{y_i}} + \llik_{\text{ungrouped}}(\vec{\pi})
+\ea
+$$ {#eq-prf-grouped-binomial-loglik}
+
+The first step adds the [logs](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the binomial [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+because the counts are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The second takes the log of each factor.
+The third writes the counts as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the single outcomes.
+The last step recognizes the sum of [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+:::
