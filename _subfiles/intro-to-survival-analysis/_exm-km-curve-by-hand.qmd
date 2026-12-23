@@ -80,7 +80,7 @@ Step 1: exits with the event, without it, and in all, at each exit time. <!-- ch
 {{< slidebreak >}}
 
 **Step 2: find who is left.**
-Let $n = 9$ be the number of subjects, and let:
+Let $n = 9$ be the number of subjects in @tbl-surv1, and let:
 
 - $E(y)$ be the number who exited before $y$, found by adding up the earlier values of $e$;
 - $\teal{r(y)} \eqdef n - E(y)$ be the [number at risk](#def-number-at-risk) at $y$.
@@ -149,7 +149,8 @@ Step 4: the value of $\est{\cs}(y)$, for the [conditional survival probability](
 {{< slidebreak >}}
 
 **Step 5: multiply the factors.**
-The [Kaplan-Meier estimate](#def-KM-estimator) starts at 1.
+The [Kaplan-Meier estimate](#def-KM-estimator) starts at 1:
+let $y_0 \eqdef 0$ and $\eskmf{y_0} \eqdef 1$.
 At each exit time $y_k$, multiply the previous value by the new factor:
 
 $$\eskmf{y_k} = \eskmf{y_{k-1}} \cdot \est{\cs}(y_k)$$ {#eq-km-steps-survival}
