@@ -12,7 +12,7 @@ Counterparts in the lab's other notes:
   of the [covariates](Intro-to-GLMs.qmd#def-predictors) given the score.
   The one here describes a balancing score by its use, removing [confounding](#def-confounding-obs).
   The two are not equivalent.
-  A score that balances the covariates removes confounding only if those covariates are enough to control it,
+  A score that balances the covariates removes confounding only if adjusting for those covariates is enough to remove it,
   and a score can remove confounding without balancing all of them.
 
 - [Inverse probability weighting](#def-ipw):

@@ -11,7 +11,7 @@ Counterparts in the lab's other notes:
   and [conditional exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-conditional-exchangeability).
   Both ask only that the treatment be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of each [potential outcome](#def-potential-outcomes) separately.
   The definition here asks that it be independent of the two jointly.
-  In cie and win, "exchangeability" without a qualifier means the unconditional version.
+  In cie and win, "exchangeability" without a qualifier is the unconditional version.
   In win, [ignorability](https://morrison-lab.github.io/win/chapters/03-observational-studies.html#def-ignorability) also requires [positivity](#def-positivity).
 
 - [Unconditional exchangeability](#def-unconditional-exchangeability):

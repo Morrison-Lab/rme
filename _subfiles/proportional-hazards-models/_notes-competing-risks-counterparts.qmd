@@ -18,7 +18,7 @@ Counterparts in the lab's other notes:
 - [Cumulative Incidence Function](#def-cumulative-incidence):
   [cumulative incidence in cie](https://morrison-lab.github.io/cie/competing-events.html#def-cumulative-incidence)
   and [cumulative incidence (risk) in win](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html#def-survival-risk-hazard-time).
-  The one in win is 1 minus the [survival](intro-to-survival-analysis.qmd#def-surv-fn) with no competing risks.
+  The one in win is 1 minus the [survival](intro-to-survival-analysis.qmd#def-surv-fn) with no [competing risks](#def-competing-risks).
   It matches the definition here only if a person who has a [competing event](#def-competing-risks) first gets an infinite survival time.
 
 :::
