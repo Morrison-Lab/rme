@@ -7,7 +7,7 @@ meaning that no one enters or leaves after the start of the time period
 [@me4, Chapter 4].
 The same name is also used for a different quantity:
 when several [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) types compete,
-the [cumulative incidence function](proportional-hazards-models.qmd#def-cumulative-incidence)
+the [cumulative incidence function](building-cox-models.qmd#def-cumulative-incidence)
 of one event type at time $t$
 is the probability that this type of event occurs by time $t$
 [@me4, Chapter 22].

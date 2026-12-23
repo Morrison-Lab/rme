@@ -1,10 +1,11 @@
 
 ### Fit the model
 
+{{< include _subfiles/proportional-hazards-models/_load-bmt.qmd >}}
+
 ```{r}
 #| label: fit-bmt
 
-library(survival)
 bmt.cox <- coxph(Surv(t2, d3) ~ group, data = bmt)
 summary(bmt.cox)
 ```
@@ -39,7 +40,7 @@ covariate is better than the one without
 
 -   `Likelihood ratio test` ([chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist))
 -   `Wald test` (also chi-squared), obtained by adding the squares of the z-scores
--   `Score` = [log-rank test](intro-to-survival-analysis.qmd#thm-logrank-two-group), as with comparison of [survival functions](intro-to-survival-analysis.qmd#def-surv-fn).
+-   `Score` = [log-rank test](nonparametric-survival-analysis.qmd#thm-logrank-two-group), as with comparison of [survival functions](intro-to-survival-analysis.qmd#def-surv-fn).
 
 The [likelihood ratio test](logistic-regression.qmd#def-lrt) is probably best in smaller samples, followed
 by the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
@@ -80,7 +81,7 @@ list(KM = km_fit, Cox = cox_fit) |>
 Survival Functions for Three Groups by KM and Cox Model
 :::
 
-When we use `survfit()` with a [Cox model](#def-ph-model),
+When we use `survfit()` with a [Cox model](proportional-hazards-models.qmd#def-ph-model),
 we have to specify the covariate levels we are interested in;
 the argument `newdata` should include a `data.frame` with the same named columns as the [predictors](Intro-to-GLMs.qmd#def-predictors) in the Cox model and one or more levels of each.
 
