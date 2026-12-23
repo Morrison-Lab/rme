@@ -1,0 +1,62 @@
+:::{#exm-rmst-five}
+#### Five people followed for 10 years
+
+```{r}
+#| label: rmst-five-data
+#| code-fold: true
+event_time <- c(2, 4, 7, 11, 15)
+horizon <- 10
+restricted <- pmin(event_time, horizon)
+```
+
+Suppose that a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has five people,
+who have [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at `r paste(head(event_time, -1), collapse = ", ")`, and `r tail(event_time, 1)` years.
+With a horizon of `r horizon` years,
+the last two people contribute `r horizon` years each.
+So the [restricted mean survival time](#def-rmst) is
+
+$$
+\mu(`r horizon`)
+= \frac{`r paste(restricted, collapse = " + ")`}{`r length(restricted)`}
+= `r mean(restricted)` \text{ years}
+$$ {#eq-rmst-five}
+
+@fig-rmst-five draws each person as a bar.
+Each bar is one fifth of a unit high,
+so the shaded area is also `r mean(restricted)`.
+The outline of the bars is the [survival function](intro-to-survival-analysis.qmd#def-surv-fn):
+at time $t$, its height is the share of people
+who have no event by time $t$.
+
+::::{#fig-rmst-five}
+
+```{r}
+#| label: rmst-five
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: "Five horizontal bars are stacked with the longest at the bottom. From bottom to top, they end at 10, 10, 7, 4, and 2 years. A black step curve follows the right-hand ends of the bars: it starts at 1 and falls by one fifth at 2, 4, and 7 years. A dashed vertical line marks the horizon at 10 years, and the curve continues beyond it to 15 years without shading."
+bars <- data.frame(
+  end = restricted,
+  top = rev(seq_along(event_time)) / length(event_time)
+)
+curve <- data.frame(
+  t = c(0, event_time),
+  surv = c(1, 1 - seq_along(event_time) / length(event_time))
+)
+ggplot() +
+  geom_rect(
+    aes(xmin = 0, xmax = end, ymin = top - 1 / length(event_time), ymax = top),
+    data = bars, fill = "steelblue", alpha = 0.4, colour = "white"
+  ) +
+  geom_step(aes(x = t, y = surv), data = curve, linewidth = 0.8) +
+  geom_vline(xintercept = horizon, linetype = "dashed") +
+  labs(x = "Years", y = "Survival probability") +
+  theme_bw()
+```
+
+Event-free time before 10 years for five hypothetical people, one bar per person.
+The step curve is their [survival function](intro-to-survival-analysis.qmd#def-surv-fn),
+and the dashed line is the horizon.
+
+::::
+:::

@@ -1,0 +1,30 @@
+:::{#sol-rmst-exponential}
+#### Restricted mean of an exponential survival time
+
+$$
+\ba
+\mu(\tau)
+&= \int_{t=0}^{\tau} \surv(t) \, dt
+&& \text{(area)}
+\\
+&= \int_{t=0}^{\tau} \ef{-\haz t} \, dt
+&& \text{(substitute)}
+\\
+&= \sb{-\frac{1}{\haz} \ef{-\haz t}}_{t=0}^{\tau}
+&& \text{(antiderivative)}
+\\
+&= -\frac{1}{\haz} \ef{-\haz \tau} - \paren{-\frac{1}{\haz} \ef{0}}
+&& \text{(endpoints)}
+\\
+&= -\frac{1}{\haz} \ef{-\haz \tau} + \frac{1}{\haz}
+&& (\ef{0} = 1)
+\\
+&= \frac{1 - \ef{-\haz \tau}}{\haz}
+&& \text{(combine)}
+\ea
+$$ {#eq-rmst-exponential}
+
+The first line is @thm-rmst-area.
+As the horizon $\tau$ grows, $\ef{-\haz \tau}$ approaches 0,
+and $\mu(\tau)$ approaches the unrestricted mean, $1/\haz$.
+:::
