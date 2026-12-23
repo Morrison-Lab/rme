@@ -1,0 +1,3 @@
+:::{#exr-analogy-pois-offset-binom}
+Where have we seen a relationship like $\mu = \lambda \cdot t$ before?
+:::

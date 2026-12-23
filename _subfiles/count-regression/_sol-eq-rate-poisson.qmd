@@ -1,0 +1,10 @@
+:::{#sol-eq-rate-poisson}
+$\lambda = \mu/t$,
+so $\lambda$ is an event rate per unit of exposure $t$.
+For example:
+
+- 3.1 cyclones *per year*,
+- 2.023 ER visits per 10 person-years,
+- 15.01 infections per 1000 person-years at risk.
+
+:::

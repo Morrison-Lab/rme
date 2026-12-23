@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Directed Acyclic Graphs (DAGs) {#sec-pred-sel-dag}
 
 A **Directed Acyclic Graph (DAG)** is a graphical model
@@ -21,16 +19,6 @@ when estimating the total causal effect.
 (adjusting for a collider opens a non-causal path).
 
 ## Key concepts from DAG theory {#sec-pred-sel-dag-concepts}
-
-:::{#def-confounder}
-#### Confounder
-
-A **confounder** of the relationship between an exposure $X$ and
-[outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ is a variable $C$
-that is a common cause of both $X$ and $Y$.
-:::
-
-{{< slidebreak >}}
 
 :::{#rem-confounder-vs-mediator}
 #### Confounders compared with mediators

@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 Name | Symbols | Definition
 :-------------- | ------ | ----------
 [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\f(t), \p(t)$ | $\p(T=t)$

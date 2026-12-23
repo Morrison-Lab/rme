@@ -43,10 +43,8 @@ format:
     number-sections: true
     number-depth: 3
     include-in-header:
-      text: |
-        \usepackage{needspace}
-        \usepackage{etoolbox}
-        \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
+      - file: pdf-koppa.tex
+      - file: pdf-tables.tex
 
 execute:
   warning: false

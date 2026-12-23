@@ -53,6 +53,8 @@ site_libs/
 *.aux
 *.log
 *.tex
+!/pdf-koppa.tex
+!/pdf-tables.tex
 *.toc
 *.rmarkdown
 *.idx

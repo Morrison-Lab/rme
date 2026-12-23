@@ -1,0 +1,16 @@
+::: {#tbl-regression-antonyms .smaller}
+
+$\vX$ | $Y$ | usual context
+----- | ------ | ----
+input | output |
+independent | dependent |
+predictor | predicted or response |
+explanatory | explained |
+exogenous | endogenous | econometrics
+manipulated | measured | randomized controlled experiments
+exposure | outcome | epidemiology
+feature | label or target | machine learning
+
+Common pairings of terms for variables $\vX$ and $Y$ in regression models $P(Y|\vX)$ ^[adapted from <https://en.wikipedia.org/wiki/Dependent_and_independent_variables#Synonyms>]
+
+:::
