@@ -9,7 +9,7 @@
   An additive hazards model stays additive.
   A [proportional hazards model](proportional-hazards-models.qmd#def-ph-model) can lose its [proportional hazards](proportional-hazards-models.qmd#def-pha)
   [@lu2022additive, Section 1].
-- The [Aalen estimator](#def-aalen-est) can give negative [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) hazards
+- The [Aalen estimator](#def-aalen-est) can give negative [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) hazards <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
   [@lu2022additive, Section 1].
   A Cox model cannot,
   because it multiplies the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) by an [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function).

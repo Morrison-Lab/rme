@@ -16,9 +16,9 @@ anderson_aareg_sex <- survival::aareg(
 
 @fig-aalen-est-sex shows the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative coefficient](#def-cumulative-coef) for men versus women.
 By @thm-aalen-est-binary,
-it is the men's Nelson-Aalen curve minus the women's.
+it is the men's [Nelson-Aalen](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) curve minus the women's.
 The curve rises until week 5,
-so the men's estimated [hazard](intro-to-survival-analysis.qmd#def-hazard) is higher in those weeks.
+so the men's estimated [hazard](intro-to-survival-analysis.qmd#def-hazard) is higher in those weeks. <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
 It falls after week 5,
 when the women's estimated hazard is higher,
 and it goes below 0 at week 12.
