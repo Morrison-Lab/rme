@@ -84,11 +84,16 @@ Before committing any `.qmd`, `.R`, or config file change:
 
 ### Cross-references
 - **Within-chapter** (`@id`): use Pandoc `@id` syntax for any element in the same rendered `.html` file --- includes the parent chapter and all its `{{< include >}}`d subfiles.
-- **Cross-chapter** (`other-chapter.qmd`): this is a Quarto `website` project (not `book`), so `@id` does **not** resolve across `.html` files. For elements in other chapters use an explicit relative link: `[text](other-chapter.qmd#id)`.
+- **Cross-chapter**: write `[text](#def-foo)`, or `@def-foo` for a reference with no text of its own.
+  Quarto alone resolves an id only within its own page,
+  so `cross-page-refs.lua` (from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx)) points the link at the chapter that defines the id.
+  The longer `[text](other-chapter.qmd#def-foo)` still works on the website, but it is a dead link in the PDF handouts.
+  Use the longer form when two published chapters define the id and the link must go to a particular one,
+  and for a figure or table that a chunk label makes, which the filter doesn't index.
 - **Other lab sites** (sds, pds, mds, mcs, ...): write `[text](@sds:def-estimate)`, not the full `https://morrison-lab.github.io/...` address.
-  `cross-site-xrefs.lua` (from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx)) looks up the page in that site's `anchor-index.json`,
+  `cross-site-xrefs.lua` (also from `qwx`) looks up the page in that site's `anchor-index.json`,
   so the link survives when the definition moves to another page.
-- Use the short form on lines that you write or edit.
+- Use the short forms on lines that you write or edit.
   Do not sweep the older links.
 - `_extensions/Morrison-Lab/qwx/` is vendored: update it with `quarto update Morrison-Lab/qwx`, and fix a filter in `qwx`, not here.
 
