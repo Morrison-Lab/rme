@@ -8,7 +8,8 @@ We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html
 one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age,
 and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation.
 The `gaulss()` family in `mgcv` fits the second model from a list.
-The first `formula` in the list is for the mean and the second is for the standard deviation.
+The first `formula` in the list is for the mean,
+and the second is for the standard deviation.
 
 ```{r}
 #| label: gam-sbp-distributional
