@@ -1,0 +1,6 @@
+:::{#def-descriptive-modeling}
+#### Descriptive modeling
+
+**Descriptive modeling** is modeling "aimed at summarizing or representing the data structure in a compact manner"
+[@shmueli2010explain, section 1.3].
+:::

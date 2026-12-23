@@ -1,0 +1,87 @@
+:::{#exm-omit-weak-covariate}
+#### In a small sample, leaving out age predicts blood pressure better
+
+```{r}
+#| label: omit-covariate-numbers
+#| code-fold: true
+sbp_sigma <- sigma(sbp_fit)
+age_slope <- coef(sbp_fit)[["age"]]
+age_sd <- sd(sbp_data$age)
+age_gap <- 10
+
+squared_errors <- function(n) {
+  shared <- sbp_sigma^2 * (1 + 1 / n)
+  spread <- (n - 1) * age_sd^2
+  tibble::tibble(
+    n = n,
+    with_age = shared + age_gap^2 * sbp_sigma^2 / spread,
+    without_age = shared + age_gap^2 * age_slope^2
+  )
+}
+
+crossing <- 1 + sbp_sigma^2 / (age_slope * age_sd)^2
+at_15 <- squared_errors(15)
+at_100 <- squared_errors(100)
+```
+
+In @exm-descriptive-modeling,
+the [slope of](Linear-models-overview.qmd#def-coef-interp-procedure) systolic blood pressure on age is `r round(age_slope, 2)` mmHg per year,
+the [residual](linear-model-diagnostics.qmd#def-resid-fitted) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is `r round(sbp_sigma, 1)` mmHg,
+and the standard deviation of age is `r round(age_sd, 1)` years.
+Suppose that these values are the true ones.
+We fit the model to a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $n$ women with the same spread of ages,
+and we [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the blood pressure of a new woman
+who is `r age_gap` years older than their mean age.
+
+@fig-omit-weak-covariate shows the two [expected squared prediction errors](https://morrison-lab.github.io/sds/model-validation.html#def-epe) from @thm-omit-weak-covariate.
+With 15 women,
+the [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) without age is better:
+its [expected squared error](https://morrison-lab.github.io/sds/model-validation.html#def-epe) is `r round(at_15$without_age)` mmHg²,
+compared with `r round(at_15$with_age)` mmHg² for the prediction with age.
+With 100 women,
+the order is reversed:
+the two values are `r round(at_100$without_age)` and `r round(at_100$with_age)` mmHg².
+Leaving out age is better in samples of up to `r floor(crossing)` women.
+
+The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) isn't zero at any sample size.
+A small sample [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) it so imprecisely
+that using the estimate adds more error than ignoring age does.
+A model for explaining how age affects blood pressure needs age at every sample size.
+
+:::{#fig-omit-weak-covariate}
+
+```{r}
+#| label: omit-covariate-plot
+#| code-fold: true
+#| fig-alt: "Two curves of expected squared prediction error against sample size, from 10 to 100 women. Both fall as the sample grows. The curve with age starts much higher, at about 480 mmHg squared, and falls faster. The curves cross near 37 women, and after that the curve with age is slightly lower."
+squared_errors(10:100) |>
+  tidyr::pivot_longer(
+    cols = c(with_age, without_age),
+    names_to = "model",
+    values_to = "squared_error"
+  ) |>
+  dplyr::mutate(
+    model = ifelse(
+      model == "with_age", "With age", "Without age"
+    )
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = n, y = squared_error,
+    colour = model, linetype = model
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Number of women in the sample",
+    y = "Expected squared error (mmHg²)",
+    colour = "Prediction",
+    linetype = "Prediction"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Expected squared error](https://morrison-lab.github.io/sds/model-validation.html#def-epe) for the blood pressure of a new woman 10 years older than the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)'s mean age,
+for the [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) with and without age.
+:::
+:::

@@ -1,0 +1,83 @@
+:::{#exm-glucose-treatment}
+#### Glucose treatment predicts higher glucose, although it lowers glucose
+
+```{r}
+#| label: explain-predict-glucose-fit
+#| code-fold: true
+diabetes_data <-
+  rmb::hers |>
+  haven::zap_labels() |>
+  dplyr::filter(
+    diabetes == 1,
+    !is.na(glucose), !is.na(insulin),
+    !is.na(dmpills), !is.na(BMI)
+  ) |>
+  dplyr::mutate(
+    treatment = ifelse(
+      insulin == 1 | dmpills == 1,
+      "Insulin or\ndiabetes pills",
+      "Neither"
+    ) |>
+      factor(levels = c("Neither", "Insulin or\ndiabetes pills"))
+  )
+
+glucose_without <- lm(glucose ~ age + BMI, data = diabetes_data)
+glucose_with <- update(glucose_without, . ~ . + treatment)
+
+glucose_means <- tapply(
+  diabetes_data$glucose, diabetes_data$treatment, mean
+)
+treatment_row <- summary(glucose_with)$coefficients[4, ]
+
+loo_rmse <- function(fit) {
+  sqrt(mean((resid(fit) / (1 - hatvalues(fit)))^2))
+}
+```
+
+Among the `r nrow(diabetes_data)` women in the HERS trial who had diabetes,
+@fig-glucose-treatment compares the women who took insulin or diabetes pills with the women who took neither.
+The treated women had the higher mean fasting glucose:
+`r round(glucose_means[[2]])` mg/dL,
+compared with `r round(glucose_means[[1]])` mg/dL.
+In a linear model that also includes age and body mass index,
+the coefficient of treatment is `r round(treatment_row[["Estimate"]], 1)` mg/dL
+([standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) `r round(treatment_row[["Std. Error"]], 1)`).
+
+For [predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model),
+treatment is a useful [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+Adding it to age and body mass index reduces the [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) of leave-one-out [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)
+from `r round(loo_rmse(glucose_without), 1)` to `r round(loo_rmse(glucose_with), 1)` mg/dL.
+
+For [explanatory modeling](#def-explanatory-modeling),
+the same coefficient is misleading.
+It seems to say that treatment raises glucose by about `r round(treatment_row[["Estimate"]])` mg/dL,
+but a randomized trial found the opposite:
+in the UK Prospective Diabetes Study,
+intensive treatment with insulin or a sulfonylurea lowered hemoglobin A1c,
+which reflects average blood glucose,
+to 7.0%, compared with 7.9% under conventional treatment [@ukpds1998intensive].
+A likely reason for the pattern in HERS is
+that women with more severe diabetes were more likely to be treated.
+The severity of their diabetes is then a [confounder](causal-inference.qmd#def-confounder).
+
+:::{#fig-glucose-treatment}
+
+```{r}
+#| label: explain-predict-glucose-plot
+#| code-fold: true
+#| fig-alt: "Two box plots of fasting glucose for women with diabetes in HERS. Women taking neither insulin nor diabetes pills have a median near 132 mg/dL and a few values up to about 300 mg/dL. Women taking insulin or diabetes pills have a higher median, near 157 mg/dL, and a much taller box and whiskers, reaching from about 30 to 300 mg/dL."
+diabetes_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = treatment, y = glucose) +
+  ggplot2::geom_boxplot() +
+  ggplot2::labs(
+    x = "Treatment for diabetes",
+    y = "Fasting glucose (mg/dL)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Fasting glucose at baseline by treatment for diabetes,
+for the women in the HERS trial who had diabetes.
+:::
+:::
