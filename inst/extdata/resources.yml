@@ -143,6 +143,16 @@ entries:
       for observational health data.
     chapters: []
 
+  - title: Mastering Statistical Process Control Charts in Healthcare
+    url: https://anhoej.github.io/spc4hc/
+    by: Jacob Anhøj and Mohammed Amin Mohammed
+    topic: epidemiology
+    about: >-
+      The online version of a book on plotting health care data over time
+      to detect unusual patterns.
+      It builds each kind of control chart in R.
+    chapters: []
+
   - title: Open Case Studies
     url: https://www.opencasestudies.org/
     by: Johns Hopkins Data Science Lab
@@ -167,6 +177,25 @@ entries:
     about: >-
       Explains why SAS, R and Python can give different results for the same analysis,
       one method at a time.
+    chapters: []
+
+  - title: "qicharts2: Quality Improvement Charts"
+    url: https://cran.r-project.org/package=qicharts2
+    by: Jacob Anhøj
+    topic: software
+    about: >-
+      An R package for run charts and control charts, built on `ggplot2`.
+      [A 2022 review](https://cdu-data-science-team.github.io/team-blog/posts/2022-06-24-statistical-process-control-r-packages/)
+      describes how one health service team uses it alongside other packages.
+    chapters: []
+
+  - title: "SixSigma: Six Sigma Tools for Quality Control and Improvement"
+    url: https://cran.r-project.org/package=SixSigma
+    by: Emilio L. Cano and colleagues
+    topic: software
+    about: >-
+      An R package with the data sets from the book
+      [*Six Sigma with R*](https://link.springer.com/book/10.1007/978-1-4614-3652-2) (2012).
     chapters: []
 
   - title: Intro to R for Epidemiologists
