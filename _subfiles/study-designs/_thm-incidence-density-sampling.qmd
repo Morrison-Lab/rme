@@ -1,5 +1,5 @@
 :::{#thm-incidence-density-sampling}
-#### Incidence-density sampling estimates the rate ratio
+#### Incidence-density sampling gives the rate ratio
 
 Suppose that a cohort has $d_1$ exposed cases and $d_0$ unexposed cases,
 and that its exposed and unexposed members spend $T_1$ and $T_0$ person-years at risk.

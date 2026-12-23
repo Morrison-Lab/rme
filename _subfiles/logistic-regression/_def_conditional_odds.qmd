@@ -1,3 +1,5 @@
+{{< include latex-macros/macros.qmd >}}
+
 ::: notes
 This course is about regression models, 
 which are [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) models ([regression models](Intro-to-GLMs.qmd#def-regression-model)).

@@ -11,9 +11,9 @@ but only some of the other people.
 
 Investigators can choose the controls in three ways:
 
-- from the people who never developed the disease (@def-case-noncase);
-- from everyone who was in the cohort at the start (@def-case-cohort);
-- from the person-time at risk (@def-incidence-density-sampling).
+- [from the people who never developed the disease](#def-case-noncase);
+- [from everyone who was in the cohort at the start](#def-case-cohort);
+- [from the person-time at risk](#def-incidence-density-sampling).
 
 Each way of choosing the controls estimates a different measure of association [@labrecque2021casecontrol].
 
@@ -21,7 +21,6 @@ In this section,
 $D$ is the event that a person develops the disease during the follow-up period,
 and $E$ is the event that a person is exposed.
 
-::: notes
 The examples use the Western Collaborative Group Study (WCGS) [@rosenman1975coronary],
 which followed `r fmt(sum(wcgs_counts$total)) |> gsub("[{}]", "", x = _)` men
 and recorded who developed coronary heart disease (CHD).
@@ -29,7 +28,6 @@ The exposure is Type A behavior,
 and the unexposed men have Type B behavior.
 @tbl-wcgs-cohort has the counts for the whole cohort,
 so we can check what each kind of case-control study would find in it.
-:::
 
 ::: {#tbl-wcgs-cohort}
 

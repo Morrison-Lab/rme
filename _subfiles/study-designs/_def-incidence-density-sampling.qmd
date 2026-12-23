@@ -9,9 +9,3 @@ each person's chance of selection is proportional to
 the time that they spent at risk of the disease
 [@labrecque2021casecontrol].
 :::
-
-::: notes
-One way to sample person-time is to choose controls whenever a case occurs,
-from the people who are still at risk at that time.
-A person can then be a control early in the study and a case later.
-:::

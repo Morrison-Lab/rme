@@ -1,3 +1,5 @@
+{{< include latex-macros/macros.qmd >}}
+
 ## Risk estimation and prediction
 
 ::: notes

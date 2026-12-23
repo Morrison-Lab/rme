@@ -1,7 +1,7 @@
 :::{#exm-incidence-density-sampling}
 #### Incidence-density sampling in the WCGS
 
-<!-- no-graph: the example computes one ratio from four numbers -->
+<!-- no-figure: the result is one ratio of four numbers, so there is nothing to plot -->
 
 Suppose that the controls are a sample of the person-time in @tbl-wcgs-cohort.
 On average, the controls have the same split between Type A and Type B
@@ -17,7 +17,7 @@ $$
 \\ &= `r round(wcgs_irr, 2)`
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-incidence-density-wcgs}
 
 By @thm-incidence-density-sampling,
 this ratio is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)

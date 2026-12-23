@@ -18,7 +18,7 @@ format:
 
 The way that a study chooses its participants determines
 which [measures of association](binary-outcome-associations.qmd) it can estimate.
-This chapter covers two designs whose results are easy to misread:
+Two designs give results that are often misread:
 [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study)
 and cross-sectional studies.
 
@@ -66,6 +66,10 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
 ## Controls from the person-time at risk
 
 {{< include _subfiles/study-designs/_def-incidence-density-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_rem-risk-set-sampling.qmd >}}
 
 {{< slidebreak >}}
 

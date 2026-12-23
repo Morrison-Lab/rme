@@ -1,7 +1,7 @@
 :::{#exm-case-cohort}
 #### Case-cohort sampling in the WCGS
 
-<!-- no-graph: the example computes one ratio from four counts -->
+<!-- no-figure: the result is one ratio of four counts, so there is nothing to plot -->
 
 Suppose instead that the controls are a random sample of all of the men in @tbl-wcgs-cohort.
 Some of these controls may also be cases.
@@ -18,7 +18,7 @@ $$
 \\ &= `r round(wcgs_rr, 2)`
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-case-cohort-wcgs}
 
 The [risk ratio](binary-outcome-associations.qmd#def-RR) in the whole cohort has the same value,
 as @thm-case-cohort says:
@@ -32,5 +32,5 @@ $$
 \\ &= `r round((type_a$cases / type_a$total) / (type_b$cases / type_b$total), 2)`
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-risk-ratio-wcgs}
 :::

@@ -1,7 +1,7 @@
 :::{#exm-case-noncase}
 #### Case-noncase sampling in the WCGS
 
-<!-- no-graph: the example computes one ratio from four counts -->
+<!-- no-figure: the result is one ratio of four counts, so there is nothing to plot -->
 
 Suppose that we study all of the men with CHD in @tbl-wcgs-cohort,
 together with a random sample of the men without CHD.
@@ -20,7 +20,7 @@ $$
 \\ &= `r round(wcgs_or, 2)`
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-case-noncase-wcgs}
 
 This ratio is an [exposure odds ratio](binary-outcome-associations.qmd#def-exposure-OR).
 Because [odds ratios are reversible](binary-outcome-associations.qmd#thm-or-swap),

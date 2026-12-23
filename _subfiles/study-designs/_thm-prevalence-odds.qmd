@@ -18,7 +18,8 @@ $$ {#eq-prevalence-odds}
 
 :::{.proof}
 
-The $N - M$ people without the disease produce $\lambda (N - M)$ new cases per year.
+In this population, $N - M$ people don't have the disease,
+and they produce $\lambda (N - M)$ new cases per year.
 The $M$ people with the disease leave that group at $M / m$ per year.
 Because $M$ is constant, these two numbers are equal:
 

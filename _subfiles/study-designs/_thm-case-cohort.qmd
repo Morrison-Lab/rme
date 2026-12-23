@@ -1,5 +1,5 @@
 :::{#thm-case-cohort}
-#### Case-cohort sampling estimates the risk ratio
+#### Case-cohort sampling gives the risk ratio
 
 The [odds](binary-outcome-associations.qmd#def-odds) of exposure in the cases,
 divided by the odds of exposure in the whole cohort,

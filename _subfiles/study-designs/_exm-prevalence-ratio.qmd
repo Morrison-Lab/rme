@@ -1,7 +1,7 @@
 :::{#exm-prevalence-ratio}
 #### Prevalence ratio from a survey
 
-<!-- no-graph: the example divides one proportion by another -->
+<!-- no-figure: the result is one ratio of two proportions, so there is nothing to plot -->
 
 ```{r}
 #| label: prevalence-ratio-survey
@@ -28,7 +28,7 @@ $$
 \\ &= `r prev_exposed / prev_unexposed`
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-prevalence-ratio-survey}
 
 Chronic bronchitis is `r prev_exposed / prev_unexposed` times as common in the smokers as in the nonsmokers.
 :::

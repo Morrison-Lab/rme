@@ -1,3 +1,5 @@
+{{< include latex-macros/macros.qmd >}}
+
 {{< include _subfiles/logistic-regression/_note_odds-lead.qmd >}}
 
 {{< slidebreak >}}

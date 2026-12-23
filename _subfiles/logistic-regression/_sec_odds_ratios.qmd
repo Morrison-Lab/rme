@@ -1,3 +1,5 @@
+{{< include latex-macros/macros.qmd >}}
+
 ::: notes
 
 Now that we have defined [odds](#def-odds), we can introduce another way of comparing event probabilities: [odds ratios](#def-OR).
@@ -47,14 +49,8 @@ IF and ONLY IF the probabilities are also equal between those patterns.
 
 {{< include _subfiles/logistic-regression/_sec_ORs-in-case-control_studies.qmd >}}
 
-Some case-control studies estimate a risk ratio or a rate ratio instead,
-depending on [how they choose their controls](study-designs.qmd#sec-control-sampling).
-
 {{< slidebreak >}}
 
-#### Odds Ratios in Cross-Sectional Studies {#sec-cross-sectional-ORs}
+#### Odds Ratios in Cross-Sectional Studies
 
 {{< include _subfiles/logistic-regression/_sec_ORs-in-cross-sectional-studies.qmd >}}
-
-A prevalence ratio is not the same as a risk ratio over a period of time;
-see [what a prevalence comparison says about risk](study-designs.qmd#sec-prevalence-vs-risk).

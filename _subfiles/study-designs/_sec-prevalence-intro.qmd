@@ -11,8 +11,7 @@ $S$ is the event that a person has the disease at the time of the survey,
 and $E$ is the event that a person is exposed.
 
 ::: notes
-The chapter on measures of association describes
-[which cross-sectional samples can estimate prevalence](binary-outcome-associations.qmd#sec-cross-sectional-ORs).
+Only [some cross-sectional samples](binary-outcome-associations.qmd#odds-ratios-in-cross-sectional-studies) can estimate prevalence.
 This section asks a different question:
 what a prevalence comparison says about risk.
 :::

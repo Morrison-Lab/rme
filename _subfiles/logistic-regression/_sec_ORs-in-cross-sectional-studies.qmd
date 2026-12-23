@@ -6,7 +6,7 @@ then we can estimate [prevalence](https://morrison-lab.github.io/sds/classificat
 using standard methods [@LEEJAMES1994ORoR],
 and we can thus also estimate 
 prevalence differences, 
-[prevalence ratios](#def-RR), 
+[prevalence ratios](study-designs.qmd#def-prevalence-ratio), 
 and prevalence [odds ratios](#def-OR) comparing sub-populations.
 
 * If the cross-sectional study is a stratified probability sample, 
