@@ -1,0 +1,20 @@
+:::{.proof}
+
+$$
+\ba
+\hr(t \given \vx : \vxs)
+&= \frac{\haz(t \given \vx)}{\haz(t \given \vxs)}
+\\ &\quad \text{(definition of the hazard ratio)}
+\\ &= \frac{\haz_0(t) \cdot \expf{\tp{\vx}\vb + \gamma \cdot x_j \cdot g(t)}}{\haz_0(t) \cdot \expf{\tp{(\vxs)}\vb + \gamma \cdot x^*_j \cdot g(t)}}
+\\ &\quad \text{(model with a time interaction)}
+\\ &= \frac{\expf{\tp{\vx}\vb + \gamma \cdot x_j \cdot g(t)}}{\expf{\tp{(\vxs)}\vb + \gamma \cdot x^*_j \cdot g(t)}}
+\\ &\quad \text{(cancel the baseline hazard)}
+\\ &= \expf{\tp{\vx}\vb - \tp{(\vxs)}\vb + \gamma \cdot x_j \cdot g(t) - \gamma \cdot x^*_j \cdot g(t)}
+\\ &\quad \text{(quotient of exponentials)}
+\\ &= \expf{\tp{(\vx - \vxs)}\vb + \gamma \cdot (x_j - x^*_j) \cdot g(t)}
+\\ &\quad \text{(factor out the coefficients)}
+\\ &= \expf{\beta_j + \gamma \cdot g(t)}
+\\ &\quad \text{(the patterns differ by 1, in the covariate } x_j \text{ only)}
+\ea
+$$ {#eq-ph-time-interaction-hr-steps}
+:::
