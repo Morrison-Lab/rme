@@ -1,23 +1,10 @@
-
 ## Why this course includes linear regression {.smaller}
 
-:::{.fragment .fade-in-then-semi-out}
-* This course is about [*generalized linear models*](Intro-to-GLMs.qmd#def-glm) (for non-Gaussian outcomes)
-:::
+{{< include _sec_linreg_overview_fragment.qmd >}}
 
-:::{.fragment .fade-in-then-semi-out}
-* UC Davis STA 108 ("Applied Statistical Methods: Regression Analysis") 
-is a prerequisite for this course, 
-so everyone here should have some understanding of linear regression already.
-:::
+{{< include _sec_linreg_overview_fragment-2.qmd >}}
 
-:::{.fragment .fade-in}
-
-* We will review linear regression to:
-- make sure everyone is caught up
-- provide an epidemiological perspective on model interpretation.
-
-:::
+{{< include _sec_linreg_overview_fragment-2.qmd >}}
 
 ## Chapter overview
 
@@ -28,5 +15,3 @@ so everyone here should have some understanding of linear regression already.
 * [Assessing model fit](linear-models-fit-and-selection.qmd#sec-assess-LMs): how to tell if your model is insufficiently complex
 
 * [Inference about Gaussian linear regression models](linear-models-inference.qmd#sec-infer-LMs): how to quantify uncertainty about our estimates and generate predictions
-
-

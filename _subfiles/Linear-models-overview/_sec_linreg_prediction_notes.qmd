@@ -1,0 +1,3 @@
+::: notes
+See @hoggtanis2015 §7.6 (p. 340).
+:::

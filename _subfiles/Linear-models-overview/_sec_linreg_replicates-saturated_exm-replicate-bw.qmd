@@ -1,0 +1,7 @@
+::: {#exm-replicate-bw}
+
+#### Replicates in the `birthweight` data
+
+In the `birthweight` dataset, there are 2 [replicates](#def-replicates) of the combination "female, age 36" (@tbl-bw-x-combos).
+
+:::

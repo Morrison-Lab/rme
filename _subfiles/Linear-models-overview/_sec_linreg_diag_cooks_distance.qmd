@@ -1,27 +1,11 @@
-:::{.callout-tip}
-This section is adapted from @dobson4e [§6.3].
-:::
+{{< include _sec_linreg_diag_cooks_distance_callout-tip.qmd >}}
 
 [Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation's influence on the model fit.
 [Cook's distance](#def-cooks-distance) [@cook1977detection] combines them into a single diagnostic.
 
 {{< slidebreak >}}
 
-:::{#def-cooks-distance}
-#### Cook's distance
-
-For [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with $p$ parameters,
-the **Cook's distance** for observation $i$ is
-
-$$
-D_i
-\eqdef \frac{\tp{(\evb_{(-i)} - \evb)}
-\tp{\mX}\mX
-(\evb_{(-i)} - \evb)}{p\,\es^2}
-$$ {#eq-cooks-distance-def}
-
-where $\evb_{(-i)}$ is the least-squares estimate obtained after deleting observation $i$.
-:::
+{{< include _sec_linreg_diag_cooks_distance_def-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -38,15 +22,7 @@ and $\leverage{ii}$ is the leverage (diagonal of the [hat matrix](#def-hat-matri
 
 {{< slidebreak >}}
 
-:::{#exm-cooks-distance}
-Consider a regression with $p = 2$ parameters.
-Suppose observation $i$ has standardized residual $\stdresid_i = 2$ and leverage $\leverage{ii} = 0.3$.
-Applying @eq-cooks-distance-formula,
-
-$$
-D_i = \frac{(2)^2}{2} \cdot \frac{0.3}{1 - 0.3} = 2 \cdot 0.43 \approx 0.86.
-$$
-:::
+{{< include _sec_linreg_diag_cooks_distance_exm-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -63,42 +39,17 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 
 #### Cook's distance plot
 
-::: notes
-We can visualize Cook's distances for all observations using `autoplot` with `which = 4` (@fig-bw-cooks-distance).
-:::
+{{< include _sec_linreg_diag_cooks_distance_notes.qmd >}}
 
-:::{#fig-bw-cooks-distance}
-
-```{r}
-#| code-fold: true
-autoplot(bw_lm2, which = 4, ncol = 1) |> print()
-```
-
-Cook's distance for `birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact)
-:::
+{{< include _sec_linreg_diag_cooks_distance_fig-bw-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-A commonly cited rule of thumb [@dobson4e, §6.3]
-flags observation $i$ as influential if
-
-$$D_i > 1$$
-
-A more conservative threshold is $D_i > 4/n$ [@bollen1990regression].
-
-Observations exceeding either threshold warrant closer inspection:
-check whether they represent genuine data or recording errors,
-and consider refitting the model with and without them to assess sensitivity.
-:::
+{{< include _sec_linreg_diag_cooks_distance_notes-2.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-The residuals-versus-leverage plot (@fig-bw_lm2_resid-vs-leverage)
-also displays Cook's distance contours as curved dashed lines.
-An observation lying near or beyond a contour line has substantial influence on the fit.
-:::
+{{< include _sec_linreg_diag_cooks_distance_notes-2.qmd >}}
 
 {{< slidebreak >}}
 
@@ -110,34 +61,8 @@ cooks.distance(bw_lm2)
 
 {{< slidebreak >}}
 
-:::{#exr-cooks-d-formula}
-Verify @eq-cooks-distance-formula for the observations in `bw_lm2`:
-compute $D_i$ using the [standardized residuals](#def-stred) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) values.
-:::
-
-:::{#sol-cooks-d-formula .solution}
-```{r}
-r_prime <- rstandard(bw_lm2)
-h <- hatvalues(bw_lm2)
-p <- length(coef(bw_lm2))
-
-D_manual <- (r_prime^2 / p) * (h / (1 - h))
-head(D_manual, 3)
-```
-:::
+{{< include _sec_linreg_diag_cooks_distance_exr-cooks-d-formula.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-cooks-d-check}
-In the setting of @exr-cooks-d-formula,
-check that your computed $D_i$ values match `cooks.distance(bw_lm2)`.
-:::
-
-:::{#sol-cooks-d-check .solution}
-
-Compare `D_manual` from @sol-cooks-d-formula with the built-in values:
-
-```{r}
-cbind(manual = D_manual, builtin = cooks.distance(bw_lm2)) |> head(3)
-```
-:::
+{{< include _sec_linreg_diag_cooks_distance_exr-cooks-d-check.qmd >}}

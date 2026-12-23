@@ -1,0 +1,20 @@
+:::{#tbl-bw-model-sat}
+
+```{r}
+#| code-fold: true
+lm_max <-
+  bw |>
+  mutate(age = factor(age)) |>
+  lm(
+    formula = weight ~ sex:age - 1,
+    data = _
+  )
+
+lm_max |>
+  parameters() |>
+  print_md()
+```
+
+Saturated model for the `birthweight` data
+
+:::

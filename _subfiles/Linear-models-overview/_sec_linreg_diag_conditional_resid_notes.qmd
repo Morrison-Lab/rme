@@ -1,0 +1,3 @@
+::: notes
+To look for these issues, we can plot the residuals $\resid_i$ against the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\hat y_i$ (@fig-bw_lm2-resid-vs-fitted).
+:::
