@@ -7,7 +7,8 @@ those two parts are the three components in the solution to @exr-glm-structure:
 an outcome distribution,
 a [linear predictor](#def-linear-predictor) $\eta \eqdef \reglincomb$,
 and a [link function](#def-link-function) $g(\cdot)$ with $g(\mu) = \eta$.
-We write a model as an [equation cascade](common-mistakes.qmd#def-equation-cascade),
+We state a model as an [equation cascade](common-mistakes.qmd#def-equation-cascade)
+(defined on the Common Mistakes page),
 with one line for each part.
 
 {{< slidebreak >}}

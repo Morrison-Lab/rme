@@ -12,7 +12,8 @@ $$ {#eq-loglik-one-line}
 
 That line is correct,
 but it writes $\vx_i \cdot \vb$ four times,
-and it doesn't show which part comes from which assumption.
+and it doesn't show
+which part comes from which assumption.
 Here is the same function as a cascade:
 
 $$
@@ -34,7 +35,9 @@ $$
 \ea
 $$ {#eq-loglik-cascade}
 
-Code can follow the same steps, with one short function for each equation, starting from the last one:
+Code can follow the same steps,
+with one short function for each equation,
+starting from the last one:
 
 ```{r}
 #| label: cascade-likelihood-code
@@ -46,10 +49,12 @@ loglik_i <- function(beta) log(lik_i(beta))
 loglik <- function(beta) sum(loglik_i(beta))
 ```
 
-At the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from @exm-cascade-model, `loglik()` returns `r round(loglik(coef(chd_fit)), 2)`,
+At the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from @exm-cascade-model,
+`loglik()` returns `r round(loglik(coef(chd_fit)), 2)`,
 and R's own `logLik()` returns `r round(as.numeric(logLik(chd_fit)), 2)`.
 If the two numbers had differed,
-we could have checked each short function separately to find the mistake.
+we could have checked each short function separately
+to find the mistake.
 
 @fig-cascade-loglik uses `loglik()` to draw the log-likelihood.
 

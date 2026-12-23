@@ -3,7 +3,7 @@
 
 Let $y_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) for person $i$,
 and let $t_i$ be that person's [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time.
-The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [Poisson regression model](https://morrison-lab.github.io/sds/count-regression.html#def-poisson-regression) for these [counts](https://morrison-lab.github.io/sds/data.html#def-count) is:
+The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [Poisson regression model](count-regression.qmd#def-poisson-reg) for these [counts](https://morrison-lab.github.io/sds/data.html#def-count) is:
 
 $$
 \llik(\vb) = \sumin \cb{

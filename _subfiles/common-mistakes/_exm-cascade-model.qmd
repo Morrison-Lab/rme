@@ -22,12 +22,14 @@ Y_i \given \vx_i &\simind \Ber(\pi_i)
 \ea
 $$ {#eq-cascade-model}
 
-Every symbol on the right-hand side of one line is explained by a later line,
+A later line explains each new quantity,
 until only the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $a_i$ and the parameters $\vb$ are left.
 
 Each line of @eq-cascade-model is one modeling choice,
-and we can change one line without rewriting the others.
-For a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](Intro-to-GLMs.qmd#def-outcome), we would change the first two lines.
+and we can change one line
+without rewriting the others.
+For a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](Intro-to-GLMs.qmd#def-outcome),
+we would change the first two lines.
 To add cholesterol to the model,
 we would add it to $\vx_i$ in the last line,
 and add its coefficient to $\vb$.

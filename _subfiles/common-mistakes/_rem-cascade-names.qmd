@@ -3,16 +3,21 @@
 
 @lee2019writing [p. 3] suggests two questions to ask about every mathematical [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition):
 "What does it mean?" and "Why is it true?"
-In an [equation cascade](#def-equation-cascade), the next lines answer the first question,
+In an [equation cascade](#def-equation-cascade),
+the next lines answer the first question,
 and the note beside each line answers the second.
 
 Lee also asks for the meaning of each symbol to be clear before its first use,
-"or at the very latest, within the same sentence in which it first appears."
+"or at the very latest,
+within the same sentence
+in which it first appears."
 We read a whole cascade as one sentence,
 which is why a line may use a symbol from the line after it.
 
 The reader also has to remember each new name.
-Name a quantity if it has its own interpretation, such as a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) or a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate),
+Name a quantity if it has its own interpretation,
+such as a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) or a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate),
 or if you will use it again.
-A short [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) that appears only once doesn't need a name.
+A short [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression)
+that appears only once doesn't need a name.
 :::
