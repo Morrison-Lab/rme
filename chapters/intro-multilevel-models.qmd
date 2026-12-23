@@ -153,6 +153,10 @@ such as how much an intervention would reduce the average [risk](binary-outcome-
 
 {{< slidebreak >}}
 
+{{< include _subfiles/gee/_exm-gee-row-order.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/gee/_rem-gee-packages.qmd >}}
 
 {{< include _subfiles/gee/_tbl-gee-packages.qmd >}}

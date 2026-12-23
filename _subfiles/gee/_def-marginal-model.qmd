@@ -1,5 +1,5 @@
 :::{#def-marginal-model}
-#### Marginal model (population-averaged model)
+#### Marginal model, population-averaged model
 
 Let $Y_{ij}$ be the [outcome](Intro-to-GLMs.qmd#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ in cluster $i$,
 let $\vx_{ij}$ be its [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector),
