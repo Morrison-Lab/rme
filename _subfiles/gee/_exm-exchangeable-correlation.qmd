@@ -3,10 +3,11 @@
 
 The cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) give [counts](https://morrison-lab.github.io/sds/data.html#def-count) of animals,
 so they do not say which animals were seen in more than one period.
-We therefore assume the same [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) for every pair of animals in a herd,
+We therefore assume the same [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)
+for every pair of animals in a herd,
 whether or not the two were observed in the same period.
-@fig-exchangeable-correlation shows the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for four animals with a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.03,
-which is close to the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in @exm-gee.
+@fig-exchangeable-correlation shows the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for four animals
+with a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.03.
 
 :::{#fig-exchangeable-correlation}
 
@@ -16,6 +17,7 @@ which is close to the [estimate](https://morrison-lab.github.io/sds/estimation.h
 #| fig-height: 3.5
 #| fig-width: 4
 #| fig-alt: "Four by four grid of correlations between animals 1 to 4. The diagonal cells are dark and hold 1. All other cells are light and hold 0.03."
+# correlation_layers comes from the figure in @exm-working-correlation
 tidyr::expand_grid(row = 1:4, column = 1:4) |>
   dplyr::mutate(correlation = ifelse(row == column, 1, 0.03)) |>
   ggplot2::ggplot() +

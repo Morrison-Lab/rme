@@ -1,7 +1,8 @@
 :::{#exm-gee}
 #### Period effects averaged over herds
 
-We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [@halekoh2006geepack].
+We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+with `geeglm()` from the `geepack` package [@halekoh2006geepack].
 The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is between animals,
 so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal.
 We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows.
@@ -33,10 +34,13 @@ summary(cbpp_gee)$coefficients
 cbpp_gee$geese$alpha
 ```
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two animals in the same herd is 0.030.
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two animals in the same herd is 0.030,
+the value that we used in @fig-exchangeable-correlation.
 Averaged over herds,
-the [odds](binary-outcome-associations.qmd#def-odds) of a new case in period 4 are $\expf{-1.489} = 0.23$ times the odds in period 1.
-Averaging the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from the [mixed model](#def-mixed-model) gave nearly the same [odds ratio](binary-outcome-associations.qmd#def-OR), 0.22 (@exm-marginal-model).
+the [odds](binary-outcome-associations.qmd#def-odds) of a new case in period 4
+are $\expf{-1.489} = 0.23$ times the odds in period 1.
+Averaging the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from the [mixed model](#def-mixed-model) in @exm-marginal-model
+gave nearly the same [odds ratio](binary-outcome-associations.qmd#def-OR), 0.22.
 For a given herd,
 the mixed model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) an odds ratio of 0.21.
 @fig-gee compares the two models for every period.

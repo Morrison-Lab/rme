@@ -5,7 +5,8 @@ Both packages treat each run of consecutive [rows](https://morrison-lab.github.i
 If the rows of a cluster are not together,
 the software [counts](https://morrison-lab.github.io/sds/data.html#def-count) too many clusters.
 For example,
-sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd makes `geeglm()` find 56 clusters instead of 15,
+sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd
+makes `geeglm()` find 56 clusters instead of 15,
 with no error or warning:
 
 ```{r}

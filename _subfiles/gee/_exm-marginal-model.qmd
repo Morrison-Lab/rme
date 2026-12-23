@@ -2,16 +2,21 @@
 #### A typical herd and the average herd
 
 The [mixed model](#def-mixed-model) in @exm-cbpp has a separate [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new case for each herd.
-In period 1, a typical herd, with $\alpha_j = 0$, has an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) probability of $\expitf{-1.399} = 0.198$.
+A typical herd has $\alpha_j = 0$.
+In period 1,
+its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) probability is $\expitf{-1.399} = 0.198$.
 Averaging the probability over the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the herd effects,
 $\ndist{0, 0.642^2}$,
 gives 0.216.
 The average is larger
 because the [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) [logit](binary-outcome-associations.qmd#def-logit-fn) is not linear:
-a herd with a large positive effect gains more probability than a herd with an equally negative effect loses.
+a herd with a large positive effect gains more probability
+than a herd with an equally negative effect loses.
 
-In period 4, the two probabilities are 0.048 and 0.057.
-The [odds ratio](binary-outcome-associations.qmd#def-OR) for period 4 versus period 1 is therefore 0.206 for a typical herd,
+In period 4,
+the two probabilities are 0.048 and 0.057.
+The [odds ratio](binary-outcome-associations.qmd#def-OR) for period 4 versus period 1
+is therefore 0.206 for a typical herd,
 and 0.220 for the population-averaged probabilities.
 @fig-marginal-model shows both sets of probabilities.
 
