@@ -1,0 +1,36 @@
+:::{#exm-case-cohort}
+#### Case-cohort sampling in the WCGS
+
+<!-- no-graph: the example computes one ratio from four counts -->
+
+Suppose instead that the controls are a random sample of all of the men in @tbl-wcgs-cohort.
+Some of these controls may also be cases.
+On average, the controls have the same split between Type A and Type B
+as the whole cohort,
+so the study estimates:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\frac{\odds(E \given D)}{\odds(E)}
+&= \frac{`r type_a$cases` / `r type_b$cases`}{`r type_a$total` / `r type_b$total`}
+&& \text{(counts from the table)}
+\\ &= `r round(wcgs_rr, 2)`
+&& \text{(divide)}
+\ea
+$$
+
+The [risk ratio](binary-outcome-associations.qmd#def-RR) in the whole cohort has the same value,
+as @thm-case-cohort says:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
+&= \frac{`r type_a$cases` / `r type_a$total`}{`r type_b$cases` / `r type_b$total`}
+&& \text{(counts from the table)}
+\\ &= `r round((type_a$cases / type_a$total) / (type_b$cases / type_b$total), 2)`
+&& \text{(divide)}
+\ea
+$$
+:::

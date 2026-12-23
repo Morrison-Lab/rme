@@ -1,0 +1,18 @@
+A cross-sectional study observes each person at one time.
+It records who has the disease at that time,
+but not who develops the disease later.
+So it can estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence),
+which is the probability of having the disease at a given time.
+[Risk](binary-outcome-associations.qmd#def-risk-epi) is a different quantity:
+it is the probability of developing the disease during a period.
+
+In this section,
+$S$ is the event that a person has the disease at the time of the survey,
+and $E$ is the event that a person is exposed.
+
+::: notes
+The chapter on measures of association describes
+[which cross-sectional samples can estimate prevalence](binary-outcome-associations.qmd#sec-cross-sectional-ORs).
+This section asks a different question:
+what a prevalence comparison says about risk.
+:::

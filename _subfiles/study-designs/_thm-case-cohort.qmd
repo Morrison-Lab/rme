@@ -1,0 +1,40 @@
+:::{#thm-case-cohort}
+#### Case-cohort sampling estimates the risk ratio
+
+The [odds](binary-outcome-associations.qmd#def-odds) of exposure in the cases,
+divided by the odds of exposure in the whole cohort,
+equals the [risk ratio](binary-outcome-associations.qmd#def-RR):
+
+$$
+\frac{\odds(E \given D)}{\odds(E)}
+= \frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
+$$ {#eq-case-cohort}
+:::
+
+:::{.proof}
+
+$$
+\ba
+\frac{\odds(E \given D)}{\odds(E)}
+&= \frac{\Prf{E \given D} / \Prf{\neg E \given D}}{\Prf{E} / \Prf{\neg E}}
+&& \text{(definition of odds)}
+\\ &= \frac{\Prf{E \given D}}{\Prf{\neg E \given D}} \cd \frac{\Prf{\neg E}}{\Prf{E}}
+&& \text{(invert and multiply)}
+\\ &= \frac{\Prf{E \given D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D}}
+&& \text{(regroup)}
+\\ &= \frac{\Prf{E \given D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D}} \cd \frac{\Prf{D}}{\Prf{D}}
+&& \text{(multiply by 1)}
+\\ &= \frac{\Prf{E \given D} \Prf{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D} \Prf{D}}
+&& \text{(regroup)}
+\\ &= \Prf{D \given E} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D} \Prf{D}}
+&& \text{(Bayes' theorem)}
+\\ &= \Prf{D \given E} \cd \frac{1}{\Prf{D \given \neg E}}
+&& \text{(Bayes' theorem)}
+\\ &= \frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
+&& \text{(multiply)}
+\ea
+$$
+
+The proof uses [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) twice,
+once for the exposed people and once for the unexposed people.
+:::

@@ -17,6 +17,7 @@ project:
     - chapters/linear-model-diagnostics.qmd
     - chapters/linear-models-inference.qmd
     - chapters/binary-outcome-associations.qmd
+    - chapters/study-designs.qmd
     - chapters/logistic-regression.qmd
     - chapters/count-regression.qmd
     - chapters/causal-inference.qmd
@@ -95,6 +96,8 @@ website:
             href: chapters/linear-models-inference.qmd
           - text: "Measures of Association for Binary Outcomes"
             href: chapters/binary-outcome-associations.qmd
+          - text: "Study Designs and Measures of Association"
+            href: chapters/study-designs.qmd
           - text: "Logistic Regression"
             href: chapters/logistic-regression.qmd
           - text: "Count Regression"
@@ -173,6 +176,7 @@ website:
           - chapters/linear-model-diagnostics.qmd
           - chapters/linear-models-inference.qmd
           - chapters/binary-outcome-associations.qmd
+          - chapters/study-designs.qmd
           - chapters/logistic-regression.qmd
           - chapters/count-regression.qmd
           - chapters/causal-inference.qmd

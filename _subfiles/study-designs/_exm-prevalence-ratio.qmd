@@ -1,0 +1,34 @@
+:::{#exm-prevalence-ratio}
+#### Prevalence ratio from a survey
+
+<!-- no-graph: the example divides one proportion by another -->
+
+```{r}
+#| label: prevalence-ratio-survey
+#| include: false
+survey_exposed <- c(sick = 60, total = 400)
+survey_unexposed <- c(sick = 60, total = 600)
+prev_exposed <- survey_exposed[["sick"]] / survey_exposed[["total"]]
+prev_unexposed <- survey_unexposed[["sick"]] / survey_unexposed[["total"]]
+```
+
+Suppose that a survey finds chronic bronchitis in
+`r survey_exposed[["sick"]]` of `r survey_exposed[["total"]]` smokers
+and in `r survey_unexposed[["sick"]]` of `r survey_unexposed[["total"]]` nonsmokers.
+The estimated [prevalence ratio](#def-prevalence-ratio) is:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\eprevratiof{E, \neg E}
+&= \frac{`r survey_exposed[["sick"]]` / `r survey_exposed[["total"]]`}{`r survey_unexposed[["sick"]]` / `r survey_unexposed[["total"]]`}
+&& \text{(sample proportions)}
+\\ &= \frac{`r prev_exposed`}{`r prev_unexposed`}
+&& \text{(divide within each group)}
+\\ &= `r prev_exposed / prev_unexposed`
+&& \text{(divide)}
+\ea
+$$
+
+Chronic bronchitis is `r prev_exposed / prev_unexposed` times as common in the smokers as in the nonsmokers.
+:::

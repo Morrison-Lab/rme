@@ -1,0 +1,3 @@
+:::{#sol-prevalence-odds}
+The time that each case lasts also matters, as @thm-prevalence-odds shows.
+:::

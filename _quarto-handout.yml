@@ -8,6 +8,7 @@ project:
     - "chapters/linear-model-diagnostics.qmd"
     - "chapters/linear-models-inference.qmd"
     - "chapters/binary-outcome-associations.qmd"
+    - "chapters/study-designs.qmd"
     - "chapters/logistic-regression.qmd"
     - "chapters/count-regression.qmd"
     - "chapters/intro-multilevel-models.qmd"

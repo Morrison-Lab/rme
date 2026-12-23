@@ -1,0 +1,80 @@
+:::::{#exm-three-ratios}
+#### The three measures move apart when the disease is common
+
+In the WCGS,
+the [odds ratio](binary-outcome-associations.qmd#def-OR) (`r round(wcgs_or, 2)`),
+[risk ratio](binary-outcome-associations.qmd#def-RR) (`r round(wcgs_rr, 2)`),
+and [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (`r round(wcgs_irr, 2)`)
+are close to each other,
+because only `r round(100 * sum(wcgs_counts$cases) / sum(wcgs_counts$total))`% of the men developed CHD.
+
+@fig-three-ratios shows what happens for a more common disease.
+Here the exposure always doubles the risk,
+each group has a constant event rate,
+and everyone is followed until they develop the disease or the period ends.
+
+```{r}
+#| label: three-ratios-data
+#| code-fold: true
+three_ratios <-
+  tibble(risk_0 = seq(0.01, 0.45, by = 0.01), risk_1 = 2 * risk_0) |>
+  mutate(
+    odds_ratio = (risk_1 / (1 - risk_1)) / (risk_0 / (1 - risk_0)),
+    rate_ratio = log(1 - risk_1) / log(1 - risk_0)
+  )
+ratios_at <- function(risk) {
+  three_ratios |> filter(dplyr::near(risk_0, risk))
+}
+```
+
+::::{#fig-three-ratios}
+
+```{r}
+#| label: three-ratios-plot
+#| code-fold: true
+#| fig-alt: "Three curves against the risk in the unexposed group, from 1% to 45%. All start near 2 on the left. The risk ratio stays flat at 2. The rate ratio rises slowly to about 4. The odds ratio rises fastest, passing 10 near the right edge."
+three_ratios |>
+  tidyr::pivot_longer(
+    c(odds_ratio, rate_ratio),
+    names_to = "measure",
+    values_to = "ratio"
+  ) |>
+  bind_rows(
+    three_ratios |> mutate(measure = "risk_ratio", ratio = 2)
+  ) |>
+  mutate(
+    measure = recode(
+      measure,
+      odds_ratio = "Odds ratio (case-noncase)",
+      rate_ratio = "Rate ratio (incidence-density)",
+      risk_ratio = "Risk ratio (case-cohort)"
+    )
+  ) |>
+  ggplot() +
+  aes(x = risk_0, y = ratio, colour = measure, linetype = measure) +
+  geom_line(linewidth = 0.9) +
+  scale_x_continuous(labels = scales::percent) +
+  labs(
+    x = "Risk in the unexposed group",
+    y = "Ratio, exposed to unexposed",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+The odds ratio, rate ratio, and risk ratio for an exposure that doubles the risk,
+by the risk in the unexposed group.
+The legend names the control sampling that estimates each measure.
+
+::::
+
+When the risk in the unexposed group is 1%,
+the odds ratio is `r round(ratios_at(0.01)$odds_ratio, 2)`
+and the rate ratio is `r round(ratios_at(0.01)$rate_ratio, 2)`.
+When that risk is 40%,
+the odds ratio is `r round(ratios_at(0.4)$odds_ratio, 1)`
+and the rate ratio is `r round(ratios_at(0.4)$rate_ratio, 1)`,
+although the risk ratio is still 2.
+:::::

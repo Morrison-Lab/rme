@@ -1,0 +1,3 @@
+:::{#sol-case-cohort}
+See @thm-case-cohort.
+:::

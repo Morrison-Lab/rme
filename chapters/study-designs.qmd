@@ -1,0 +1,141 @@
+---
+title: "Study Designs and Measures of Association"
+subtitle: "What case-control and cross-sectional studies can estimate"
+format:
+  html: default
+  revealjs:
+    output-file: study-designs-slides.html
+  pdf:
+    output-file: study-designs-handout.pdf
+  docx:
+    output-file: study-designs-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+{{< include _subfiles/study-designs/_setup-wcgs-cohort.qmd >}}
+
+The way that a study chooses its participants determines
+which [measures of association](binary-outcome-associations.qmd) it can estimate.
+This chapter covers two designs whose results are easy to misread:
+[case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study)
+and cross-sectional studies.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd) chapter:
+
+- [risks](binary-outcome-associations.qmd#def-risk-epi)
+  and [risk ratios](binary-outcome-associations.qmd#def-RR)
+- [odds](binary-outcome-associations.qmd#def-odds)
+  and [odds ratios](binary-outcome-associations.qmd#def-OR)
+:::
+
+# Case-control studies {#sec-control-sampling}
+
+{{< include _subfiles/study-designs/_sec-control-sampling-intro.qmd >}}
+
+## Controls without the outcome
+
+{{< include _subfiles/study-designs/_def-case-noncase.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-case-noncase.qmd >}}
+
+## Controls from the whole cohort
+
+{{< include _subfiles/study-designs/_def-case-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exr-case-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sol-case-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-case-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-case-cohort.qmd >}}
+
+## Controls from the person-time at risk
+
+{{< include _subfiles/study-designs/_def-incidence-density-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exr-incidence-density-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sol-incidence-density-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-incidence-density-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-incidence-density-sampling.qmd >}}
+
+## Reporting the right measure
+
+{{< include _subfiles/study-designs/_exm-three-ratios.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_rem-control-sampling-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exr-registry-controls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sol-registry-controls.qmd >}}
+
+# Cross-sectional studies {#sec-prevalence-vs-risk}
+
+{{< include _subfiles/study-designs/_sec-prevalence-intro.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-prevalence-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-prevalence-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exr-prevalence-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sol-prevalence-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-prevalence-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-prevalence-duration.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exr-prevalence-as-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sol-prevalence-as-risk.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,5 @@
+:::{#exr-case-cohort}
+With [case-cohort sampling](#def-case-cohort),
+which measure of association equals
+the exposure odds in the cases divided by the exposure odds in the controls?
+:::

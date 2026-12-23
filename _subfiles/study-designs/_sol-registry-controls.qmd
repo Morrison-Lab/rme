@@ -1,0 +1,9 @@
+:::{#sol-registry-controls}
+#### Which measure does this study estimate?
+
+The controls come from everyone who was in the cohort at the start,
+so this study uses [case-cohort sampling](#def-case-cohort).
+By @thm-case-cohort,
+it estimates the one-year [risk ratio](binary-outcome-associations.qmd#def-RR) for stroke,
+comparing members with and without high blood pressure.
+:::

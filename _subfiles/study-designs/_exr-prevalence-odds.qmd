@@ -1,0 +1,4 @@
+:::{#exr-prevalence-odds}
+Besides the rate of new cases,
+what else affects how many people have a disease at a given time?
+:::

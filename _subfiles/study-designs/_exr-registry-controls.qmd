@@ -1,0 +1,12 @@
+:::{#exr-registry-controls}
+#### Which measure does this study estimate?
+
+On January 1, a health plan had 200,000 members who had never had a stroke.
+Investigators find every one of these members who had a stroke during that year.
+As controls,
+they choose 1,000 people at random from the January 1 list of these members,
+without checking whether those people had a stroke later.
+They compare the odds of high blood pressure on January 1
+between the cases and the controls.
+Which measure of association does this comparison estimate?
+:::

@@ -1,0 +1,27 @@
+:::{#sol-prevalence-as-risk}
+#### Reading a prevalence ratio as a risk ratio
+
+In general, we can't.
+The random sample protects the estimate of the [prevalence ratio](#def-prevalence-ratio) from selection bias.
+It doesn't turn prevalence into risk.
+By @thm-prevalence-odds,
+an exposure can change the prevalence through the rate of new cases,
+the duration of the disease, or both.
+@exm-prevalence-duration has a prevalence ratio of `r round(prev_ratio, 2)` with a risk ratio of 1.
+
+The prevalence ratio is close to a [risk ratio](binary-outcome-associations.qmd#def-RR) only under extra assumptions:
+
+- *The conditions of @thm-prevalence-odds hold in each group.*
+  In particular, prevalence is stable over time.
+- *The mean duration is the same in both groups.*
+  The durations then cancel,
+  so the ratio of the prevalence odds equals
+  the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).
+- *The disease is rare in both groups.*
+  [Odds ratios are close to ratios of probabilities](binary-outcome-associations.qmd#thm-rare-disease-or-rr) for rare events.
+  @fig-three-ratios shows that rate ratios are also close to risk ratios
+  when the risks are small.
+- *The exposure came before the disease.*
+  In a cross-sectional study,
+  the disease may have changed the exposure instead.
+:::

@@ -1,0 +1,5 @@
+:::{#exr-incidence-density-sampling}
+With [incidence-density sampling](#def-incidence-density-sampling),
+which measure of association equals
+the exposure odds in the cases divided by the exposure odds in the controls?
+:::

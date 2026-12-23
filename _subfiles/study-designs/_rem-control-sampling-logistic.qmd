@@ -1,0 +1,17 @@
+:::{#rem-control-sampling-logistic}
+#### Logistic regression doesn't always give a disease odds ratio
+
+We can analyze any of these studies with [logistic regression](logistic-regression.qmd#def-logistic-regression),
+using case or control as the outcome.
+The exponentiated coefficient of the exposure is then
+the exposure odds in the cases divided by the exposure odds in the controls.
+What that number means depends on how the controls were chosen:
+for a [case-cohort sample](#def-case-cohort), it is a risk ratio and not a disease odds ratio
+[@labrecque2021casecontrol].
+
+Many published studies report the wrong measure.
+@labrecque2021casecontrol reviewed 20 highly cited case-control studies:
+19 of them reported an odds ratio,
+but only 4 used a design that estimates one,
+while 13 used a design that estimates a rate ratio.
+:::

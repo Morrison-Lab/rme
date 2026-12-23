@@ -1,0 +1,28 @@
+:::{#thm-incidence-density-sampling}
+#### Incidence-density sampling estimates the rate ratio
+
+Suppose that a cohort has $d_1$ exposed cases and $d_0$ unexposed cases,
+and that its exposed and unexposed members spend $T_1$ and $T_0$ person-years at risk.
+Then the exposure odds in the cases,
+divided by the ratio of exposed to unexposed person-time,
+equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
+
+$$
+\frac{d_1 / d_0}{T_1 / T_0} = \frac{d_1 / T_1}{d_0 / T_0}
+$$ {#eq-incidence-density}
+:::
+
+:::{.proof}
+
+$$
+\ba
+\frac{d_1 / d_0}{T_1 / T_0}
+&= \frac{d_1}{d_0} \cd \frac{T_0}{T_1}
+&& \text{(invert and multiply)}
+\\ &= \frac{d_1}{T_1} \cd \frac{T_0}{d_0}
+&& \text{(swap the denominators)}
+\\ &= \frac{d_1 / T_1}{d_0 / T_0}
+&& \text{(multiplying is dividing by the inverse)}
+\ea
+$$
+:::

@@ -1,0 +1,25 @@
+:::{#exm-incidence-density-sampling}
+#### Incidence-density sampling in the WCGS
+
+<!-- no-graph: the example computes one ratio from four numbers -->
+
+Suppose that the controls are a sample of the person-time in @tbl-wcgs-cohort.
+On average, the controls have the same split between Type A and Type B
+as the cohort's person-years,
+so the study estimates:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\frac{d_1 / d_0}{T_1 / T_0}
+&= \frac{`r type_a$cases` / `r type_b$cases`}{`r fmt(type_a$person_years)` / `r fmt(type_b$person_years)`}
+&& \text{(counts from the table)}
+\\ &= `r round(wcgs_irr, 2)`
+&& \text{(divide)}
+\ea
+$$
+
+By @thm-incidence-density-sampling,
+this ratio is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)
+for CHD, comparing Type A with Type B behavior.
+:::

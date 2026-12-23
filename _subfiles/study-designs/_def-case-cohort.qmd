@@ -1,0 +1,10 @@
+<!-- No slidebreak here: the heading shares its slide with the def-case-cohort div. -->
+
+:::{#def-case-cohort}
+#### Case-cohort sampling
+
+In **case-cohort sampling**,
+the controls are a random sample of everyone who was in the cohort at the start of follow-up,
+whether or not they later developed the disease
+[@labrecque2021casecontrol].
+:::
