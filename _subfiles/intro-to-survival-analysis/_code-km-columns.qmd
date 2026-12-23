@@ -1,4 +1,4 @@
-This code computes the quantities in the tables of this example:
+R code can compute every quantity that the steps of @exm-km-curve-by-hand define:
 
 ```{r}
 #| label: km-columns
