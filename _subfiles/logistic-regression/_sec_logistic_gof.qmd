@@ -10,11 +10,11 @@ We can compare the maximized [log-likelihood](https://morrison-lab.github.io/sds
 $\llik(\hat\beta; \mathbf x)$,
 versus the log-likelihood of the full
 model (aka saturated model aka maximal model;
-see [the saturated model definition](Linear-models-overview.qmd#def-saturated-model)),
+see [the saturated model definition](linear-models-fit-and-selection.qmd#def-saturated-model)),
 $\llik_{\text{full}}$,
 which has one parameter per covariate pattern.
 The **deviance** statistic
-(see [the deviance definition](Linear-models-overview.qmd#def-deviance))
+(see [the deviance definition](linear-models-fit-and-selection.qmd#def-deviance))
 is:
 
 $$D \eqdef 2(\llik_{\text{full}} - \llik(\hat\beta; \mathbf x))$$
@@ -328,7 +328,7 @@ when $\Lambda$ is large relative to that $\chi^2(p_1 - p_0)$ distribution.
 :::
 
 ::: notes
-See also [the likelihood ratio test for linear models](Linear-models-overview.qmd#sec-linreg-LRT).
+See also [the likelihood ratio test for linear models](linear-models-fit-and-selection.qmd#sec-linreg-LRT).
 :::
 
 {{< slidebreak >}}

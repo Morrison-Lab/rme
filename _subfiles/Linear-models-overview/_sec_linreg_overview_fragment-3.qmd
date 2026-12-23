@@ -1,0 +1,7 @@
+:::{.fragment .fade-in}
+
+* We will review linear regression to:
+- make sure everyone is caught up
+- provide an epidemiological perspective on model interpretation.
+
+:::

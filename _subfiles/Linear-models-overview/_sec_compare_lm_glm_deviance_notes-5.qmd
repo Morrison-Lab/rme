@@ -1,0 +1,4 @@
+::: notes
+The two values are equal, confirming that R uses $\llik_{\text{fp}} = 0$ as its reference
+when data are ungrouped.
+:::

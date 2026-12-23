@@ -406,7 +406,7 @@ $$
 
 ### Review: Residuals in Linear Regression
 
--   The usual [residual](Linear-models-overview.qmd#def-resid-fitted) is $r_i=y_i-\hat y_i$, the difference between the
+-   The usual [residual](linear-model-diagnostics.qmd#def-resid-fitted) is $r_i=y_i-\hat y_i$, the difference between the
     actual value of $y$ and a prediction of its mean.
 -   The residuals are also the quantities the sum of whose squares is
     being minimized by the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols)/[MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) estimation.
@@ -934,7 +934,7 @@ $$\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / \ese{\eb_k}$$
 ::: notes
 A useful rule of thumb is to examine the observations whose dfbeta values
 stand out from the rest --- those whose removal would shift a coefficient
-the most --- analogous to influence diagnostics such as [Cook's distance](Linear-models-overview.qmd#def-cooks-distance) in
+the most --- analogous to influence diagnostics such as [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) in
 linear regression.
 :::
 

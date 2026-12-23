@@ -21,7 +21,7 @@ $$\hat\beta_k \pm t_{n-p}(0.975) \cdot \widehat{SE}(\hat\beta_k)$$
 #### In R
 
 In R, `parameters()` from the `parameters` package automatically computes
-[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and confidence intervals for [linear regression model](#def-lm-general-form) coefficients:
+[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and confidence intervals for [linear regression model](Linear-models-overview.qmd#def-lm-general-form) coefficients:
 
 ```{r}
 #| label: tbl-bw-wald-tests
