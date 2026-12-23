@@ -29,7 +29,7 @@ $$
 $$ {#eq-aic-bic}
 
 where $\llik(\eth)$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the
-maximum-likelihood estimates $\eth$,
+[maximum-likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\eth$,
 $p$ is the number of estimated parameters
 (including $\hat\sigma^2$ for Gaussian models),
 and $n$ is the number of observations.
@@ -40,12 +40,12 @@ and $n$ is the number of observations.
 
 Each criterion has two components:
 
--   **Fit term** ($-2\llik(\eth)$):
+-   The fit term ($-2\llik(\eth)$):
     measures lack of fit --- lower is better.
     A model with more parameters will always achieve a higher (or equal)
     log-likelihood on the observed data.
 
--   **Penalty term** ($2 p$ for AIC; $p \log(n)$ for BIC):
+-   The penalty term ($2 p$ for AIC; $p \log(n)$ for BIC):
     penalizes model complexity to guard against [overfitting](predictor-selection.qmd#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
