@@ -4,7 +4,7 @@ Counterparts in the lab's other notes:
 
 - [Conditional risk difference](#def-cond-rd) and [conditional risk ratio](#def-cond-rrr):
   [conditional effect measures in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-conditional-marginal-effect-measure).
-  Those compare [potential outcomes](causal-inference.qmd#def-potential-outcomes) within a stratum.
+  Those definitions compare [potential outcomes](causal-inference.qmd#def-potential-outcomes) within a stratum.
   The definitions here compare the [risks](binary-outcome-associations.qmd#def-risk-epi) of people who had each exposure,
   so the two agree only under assumptions such as
   [consistency](causal-inference.qmd#def-consistency)
@@ -12,7 +12,7 @@ Counterparts in the lab's other notes:
 
 - [Observed marginal risk](#def-observed-marginal-risk):
   [risk among those who received a treatment value in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-conditional-risk).
-  The two are the same quantity.
+  The two definitions name the same quantity.
   The name here says that it does not condition on the [covariates](Intro-to-GLMs.qmd#def-predictors),
   and the one in win says that it conditions on the treatment.
 
@@ -42,12 +42,13 @@ Counterparts in the lab's other notes:
 
 - [Collapsibility](#def-collapsibility):
   [collapsible effect measure in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-collapsible-effect-measure).
-  Both ask that the value in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) be a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the values in the strata.
+  Both definitions ask that the value in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) be a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the values in the strata.
   Here, the average must follow the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the covariate over the strata.
-  In win, any [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) will do if they are nonnegative and add up to 1.
+  In win, any [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) will do
+  if they are nonnegative and add up to 1.
   So the causal [risk ratio](binary-outcome-associations.qmd#def-RR) is [collapsible](#def-collapsibility) in win
   over a covariate that the treatment does not affect,
   but it is not collapsible in general here.
-  Both call the [odds ratio](binary-outcome-associations.qmd#def-OR) noncollapsible in general.
+  Both pages call the [odds ratio](binary-outcome-associations.qmd#def-OR) noncollapsible in general.
 
 :::
