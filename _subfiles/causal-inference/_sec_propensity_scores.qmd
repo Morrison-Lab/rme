@@ -14,6 +14,12 @@ given the observed [covariates](Intro-to-GLMs.qmd#def-predictors):
 $$e(\vec{L}) \eqdef \Pf{A = 1 \mid \vec{L}}$$
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[propensity score in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-propensity-score)
+and [propensity score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-propensity-score).
+:::
+
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_exm-propensity-score.qmd >}}
@@ -38,6 +44,14 @@ $$A \perp\!\!\!\perp (Y(0), Y(1)) \mid e(\vec{L})$$
 In other words, the propensity score (@def-propensity-score) is a **balancing score**:
 conditioning on the propensity score is sufficient
 to remove confounding.
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[balancing score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-balancing-score).
+That definition requires the treatment to be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind)
+of the [covariates](Intro-to-GLMs.qmd#def-predictors) given the score.
+The one here describes a balancing score by its use, removing [confounding](#def-confounding-obs).
 :::
 
 ## Propensity score estimation {#sec-ps-estimation}
@@ -89,6 +103,16 @@ $$\Est{\E{Y(a)}}_{\text{IPW}} \eqdef
 \frac{\sum_{i: A_i = a} w_i Y_i}{\sum_{i: A_i = a} w_i}$$
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[inverse probability weight in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-ip-weights),
+[Hájek estimator in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-hajek),
+[IP weights in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weights),
+and [Horvitz-Thompson and Hajek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek).
+The estimator here is the one that cie and win call the Hájek estimator.
+Both sites define the weights with the true propensity score rather than an estimated one.
+:::
+
 {{< slidebreak >}}
 
 :::{#def-pseudo-population}
@@ -97,6 +121,14 @@ $$\Est{\E{Y(a)}}_{\text{IPW}} \eqdef
 Reweighting by the weights $w_i$ of @def-ipw creates a **pseudo-population**
 in which treatment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of covariates,
 effectively removing [confounding](#def-confounding-obs).
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[pseudo-population in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-pseudo-population)
+and [pseudo-population in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-pseudo-population-ch2).
+Both use the true propensity score in the weights.
+The weights here are estimated.
 :::
 
 {{< slidebreak >}}

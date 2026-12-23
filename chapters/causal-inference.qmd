@@ -71,9 +71,24 @@ see <https://d-morrison.github.io/cie/>.
 <!-- No slidebreak here: the heading shares its slide with the def-confounder div. -->
 {{< include _subfiles/causal-inference/_def-confounder.qmd >}}
 
+::: notes
+Counterparts in the lab's other notes:
+[confounder in cie](https://morrison-lab.github.io/cie/confounding.html#def-confounder), which has the same meaning,
+and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7), which does not.
+In win, a variable is a [confounder](#def-confounder)
+if the treatment groups are [exchangeable](#def-exchangeability) given that variable but not without it.
+A variable that is not a common cause can meet that definition,
+for example one that lies between the common cause and the treatment.
+:::
+
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_def-confounding-obs.qmd >}}
+
+::: notes
+Counterparts in the lab's other notes:
+[confounding in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounding).
+:::
 
 {{< slidebreak >}}
 

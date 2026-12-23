@@ -30,6 +30,15 @@ one of them is necessarily counterfactual
 
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[potential outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-potential-outcome),
+[counterfactual outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-counterfactual),
+and [counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome).
+In cie, a counterfactual outcome is only a potential outcome of an action that was not taken.
+Here, as in win, the two terms are synonyms.
+:::
+
 {{< slidebreak >}}
 
 :::{#def-observed-outcome}
@@ -38,6 +47,11 @@ one of them is necessarily counterfactual
 The **observed outcome** for unit $i$ is the potential outcome
 corresponding to the treatment actually received:
 $$Y_i \eqdef Y_i(A_i) = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)$$
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[factual outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-factual-outcome).
 :::
 
 {{< slidebreak >}}
@@ -58,6 +72,14 @@ equals the potential outcome under that treatment.
 The **individual causal effect** for unit $i$ is the difference
 between that unit's two potential outcomes:
 $$\tau_i \eqdef Y_i(1) - Y_i(0)$$
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[effect in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-effect)
+and [individual causal effect in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
+The definition in cie allows any two actions,
+and does not require the contrast to be a difference.
 :::
 
 {{< slidebreak >}}

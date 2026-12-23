@@ -2,7 +2,7 @@
 
 #### G-computation (g-formula, standardization)
 
-**G-computation** (also called the **g-formula** or **standardization**)
+**G-computation** (also called the **[g-formula](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula)** or **[standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)**)
 is a procedure for estimating the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$
 (@def-causal-marginal-risk) from observed data
 [@robins1986new; see also @hernan2020causal, Chapter 13]:

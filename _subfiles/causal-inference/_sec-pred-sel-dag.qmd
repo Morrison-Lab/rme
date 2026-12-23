@@ -41,6 +41,11 @@ from the exposure $X$ to the outcome $Y$:
 $$X \to M \to Y$$
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[mediator in win](https://morrison-lab.github.io/win/chapters/18-variable-selection-causal-inference.html#def-mediator).
+:::
+
 {{< slidebreak >}}
 
 :::{#rem-mediator-adjustment}
@@ -69,6 +74,12 @@ variables on a path:
 $$X \to L \leftarrow Y$$
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[collider in cie](https://morrison-lab.github.io/cie/causal-diagrams.html#def-collider)
+and [collider in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-collider).
+:::
+
 {{< slidebreak >}}
 
 :::{#rem-collider-adjustment}
@@ -87,6 +98,13 @@ Adjusting for a collider (@def-collider) introduces **collider bias**:
 the bias from the non-causal path that the adjustment opens between $X$ and $Y$.
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[collider bias in cie](https://morrison-lab.github.io/cie/collider-bias.html#def-collider-bias),
+which also covers selecting on a collider by design.
+Its closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias).
+:::
+
 {{< slidebreak >}}
 
 :::{#def-backdoor-criterion}
@@ -98,6 +116,12 @@ with respect to the ordered pair $(A, Y)$ in a DAG if:
 1. No variable in $\vec{L}$ is a descendant of $A$.
 2. $\vec{L}$ blocks every path between $A$ and $Y$
    that has an arrow into $A$ (a "backdoor" path).
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[backdoor criterion in cie](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-criterion)
+and [backdoor criterion in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-criterion-ch7).
 :::
 
 {{< slidebreak >}}

@@ -12,6 +12,13 @@ precluding observation of at least one of the other event types.
 
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[competing event in cie](https://morrison-lab.github.io/cie/competing-events.html#def-competing-event)
+and [competing event in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-competing-event).
+Both define the event rather than the kind of data.
+:::
+
 Competing risks are common in medical research.
 For example,
 in a study of bone fracture risk in elderly men,
@@ -91,6 +98,13 @@ the event of interest or a competing event prior to time $t$.
 
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[cause-specific hazard in cie](https://morrison-lab.github.io/cie/competing-events.html#def-cause-specific-hazard)
+and [cause-specific hazard in win](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html#def-cause-specific-hazard).
+Both are [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in discrete time, not rates.
+:::
+
 **Key properties:**
 
 - The numerator counts only events of type $k$
@@ -120,6 +134,11 @@ denoted $F_k(t)$,
 is the proportion of the population
 who have experienced the $k$-th event prior to time $t$.
 
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[cumulative incidence in cie](https://morrison-lab.github.io/cie/competing-events.html#def-cumulative-incidence).
 :::
 
 The cumulative incidence function:

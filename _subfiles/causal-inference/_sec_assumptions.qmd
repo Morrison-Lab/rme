@@ -14,6 +14,12 @@ and similarly for control:
 $$Y_i \eqdef Y_i(A_i)$$
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[consistency in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-consistency)
+and [consistency in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-consistency-ch1).
+:::
+
 {{< slidebreak >}}
 
 :::{#rem-consistency-well-defined-treatment}
@@ -40,6 +46,15 @@ treatment assignment is [independent](https://morrison-lab.github.io/pds/indepen
 $$A \perp\!\!\!\perp (Y(0), Y(1)) \mid \vec{L}$$
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[conditional exchangeability in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-cond-exch)
+and [conditional exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-conditional-exchangeability).
+Both ask only that the treatment be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of each [potential outcome](#def-potential-outcomes) separately.
+The definition here asks that it be independent of the two jointly.
+In cie and win, "exchangeability" without a qualifier means the unconditional version.
+:::
+
 {{< slidebreak >}}
 
 :::{#rem-exchangeability-interpretation}
@@ -61,6 +76,14 @@ holds in perfectly [randomized trials](#sec-causal-rct).
 Exchangeability conditional on $\vec{L}$ (@def-exchangeability) requires adjusting for $\vec{L}$.
 :::
 
+::: notes
+Counterparts in the lab's other notes:
+[full exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-full-exchangeability).
+The definitions of [exchangeability in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-exch)
+and [exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-exchangeability) ask for less:
+the treatment must be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each [potential outcome](#def-potential-outcomes) separately.
+:::
+
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_exm-exchangeability-strata.qmd >}}
@@ -77,6 +100,13 @@ each treatment level,
 at every covariate value $\vec{l}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $\vec{L}$:
 $$0 < \Pf{A = 1 \mid \vec{L} = \vec{l}} < 1
 \quad \text{for all } \vec{l} \text{ in the support of } \vec{L}$$
+:::
+
+::: notes
+Counterparts in the lab's other notes:
+[positivity in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-positivity)
+and [positivity in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-positivity-ch2),
+which also cover treatments with more than two levels.
 :::
 
 {{< slidebreak >}}
