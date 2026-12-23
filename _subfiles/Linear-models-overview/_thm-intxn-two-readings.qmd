@@ -2,7 +2,9 @@
 #### The interaction coefficient is a difference of slopes and a slope of differences
 
 In [Model @eq-BW-lm-interact],
-let $\delta(a) \eqdef \mu(1,a) - \mu(0,a)$ be the [difference](#def-coef-interp-procedure) in mean birthweight
+let $\mu(m,a) \eqdef \E{Y \given M=m, A=a}$ be the mean birthweight
+for sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($1$ for males and $0$ for females) and gestational age $a$.
+Let $\delta(a) \eqdef \mu(1,a) - \mu(0,a)$ be the [difference](#def-coef-interp-procedure) in mean birthweight
 between males and females with gestational age $a$.
 Then the [slope of](#def-coef-interp-procedure) $\delta$ is the difference between the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for males and the slope for females,
 and both are equal to $\b_{AM}$:

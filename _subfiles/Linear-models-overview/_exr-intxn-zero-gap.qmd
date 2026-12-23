@@ -4,5 +4,4 @@
 @tbl-bw-model-coefs-interact shows the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 At what gestational age does the fitted model give males and females the same mean birthweight?
-Is this result believable?
 :::
