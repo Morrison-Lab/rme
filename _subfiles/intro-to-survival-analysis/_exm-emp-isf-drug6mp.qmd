@@ -60,67 +60,26 @@ of the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) for the 6
 #| fig-alt: "Two decreasing step functions of time in remission in weeks, from 0 to 35. Both start at 1 and first drop at week 6. The Nelson-Aalen curve lies slightly above the Kaplan-Meier curve after that, and both fall below 0.5 at week 23."
 library(ggplot2)
 
-surv_steps <- rbind(
-  data.frame(
-    time = c(0, km_fit$time), surv = c(1, km_fit$surv),
-    estimator = "Kaplan-Meier"
-  ),
-  data.frame(
-    time = c(0, na_fit$time), surv = c(1, na_fit$surv),
-    estimator = "Nelson-Aalen"
-  )
-)
+curves <-
+  list("Kaplan-Meier" = km_fit, "Nelson-Aalen" = na_fit) |>
+  purrr::map(\(fit) {
+    tibble(
+      time = c(0, fit$time),
+      surv = c(1, fit$surv),
+      n_event = c(0, fit$n.event),
+      n_censor = c(0, fit$n.censor)
+    )
+  }) |>
+  bind_rows(.id = "estimator") |>
+  mutate(.by = estimator, surv_before = lag(surv))
+relapses <- curves |> dplyr::filter(n_event > 0)
+censored <- curves |> dplyr::filter(n_censor > 0)
 
-cens_marks <- rbind(
-  data.frame(
-    time = km_fit$time[km_fit$n.censor > 0],
-    surv = km_fit$surv[km_fit$n.censor > 0],
-    estimator = "Kaplan-Meier"
-  ),
-  data.frame(
-    time = na_fit$time[na_fit$n.censor > 0],
-    surv = na_fit$surv[na_fit$n.censor > 0],
-    estimator = "Nelson-Aalen"
-  )
-)
-
-ev_idx_km <- km_fit$n.event > 0
-s_after_km <- km_fit$surv[ev_idx_km]
-s_before_km <- c(1, head(s_after_km, -1))
-ev_idx_na <- na_fit$n.event > 0
-s_after_na <- na_fit$surv[ev_idx_na]
-s_before_na <- c(1, head(s_after_na, -1))
-
-open_surv <- rbind(
-  data.frame(
-    time = km_fit$time[ev_idx_km],
-    surv = s_before_km,
-    estimator = "Kaplan-Meier"
-  ),
-  data.frame(
-    time = na_fit$time[ev_idx_na],
-    surv = s_before_na,
-    estimator = "Nelson-Aalen"
-  )
-)
-closed_surv <- rbind(
-  data.frame(
-    time = km_fit$time[ev_idx_km],
-    surv = s_after_km,
-    estimator = "Kaplan-Meier"
-  ),
-  data.frame(
-    time = na_fit$time[ev_idx_na],
-    surv = s_after_na,
-    estimator = "Nelson-Aalen"
-  )
-)
-
-ggplot(surv_steps, aes(x = time, y = surv, color = estimator)) +
+ggplot(curves, aes(x = time, y = surv, color = estimator)) +
   geom_step() +
-  geom_point(data = cens_marks, shape = 3, size = 2, show.legend = FALSE) +
-  geom_point(data = open_surv, shape = 1, size = 2) +
-  geom_point(data = closed_surv, shape = 19, size = 2) +
+  geom_point(data = censored, shape = 3, size = 2, show.legend = FALSE) +
+  geom_point(aes(y = surv_before), data = relapses, shape = 1, size = 2) +
+  geom_point(data = relapses, shape = 19, size = 2) +
   scale_color_manual(
     values = c("Kaplan-Meier" = "steelblue", "Nelson-Aalen" = "darkorange")
   ) +
@@ -145,47 +104,19 @@ Nelson-Aalen estimators.
 #| code-fold: true
 #| fig-alt: "Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5."
 
-ev_km <- km_fit$n.event > 0
-t_ev_km <- km_fit$time[ev_km]
-s_ev_km <- km_fit$surv[ev_km]
+isf_points <- relapses |>
+  mutate(.by = estimator, next_time = lead(time))
+# extend each curve to p = 1 at its first relapse time:
+isf_steps <- isf_points |>
+  slice_min(time, by = estimator) |>
+  mutate(surv = 1) |>
+  bind_rows(isf_points)
+isf_jumps <- isf_points |> dplyr::filter(!is.na(next_time))
 
-ev_na <- na_fit$n.event > 0
-t_ev_na <- na_fit$time[ev_na]
-s_ev_na <- na_fit$surv[ev_na]
-
-isf_steps <- rbind(
-  data.frame(
-    p = c(1, s_ev_km), t = c(t_ev_km[1], t_ev_km),
-    estimator = "Kaplan-Meier"
-  ),
-  data.frame(
-    p = c(1, s_ev_na), t = c(t_ev_na[1], t_ev_na),
-    estimator = "Nelson-Aalen"
-  )
-)
-isf_steps <- isf_steps[order(isf_steps$estimator, isf_steps$p), ]
-
-open_isf <- rbind(
-  data.frame(
-    p = head(s_ev_km, -1),
-    t = tail(t_ev_km, -1),
-    estimator = "Kaplan-Meier"
-  ),
-  data.frame(
-    p = head(s_ev_na, -1),
-    t = tail(t_ev_na, -1),
-    estimator = "Nelson-Aalen"
-  )
-)
-closed_isf <- rbind(
-  data.frame(p = s_ev_km, t = t_ev_km, estimator = "Kaplan-Meier"),
-  data.frame(p = s_ev_na, t = t_ev_na, estimator = "Nelson-Aalen")
-)
-
-ggplot(isf_steps, aes(x = p, y = t, color = estimator)) +
+ggplot(isf_steps, aes(x = surv, y = time, color = estimator)) +
   geom_step() +
-  geom_point(data = open_isf, shape = 1, size = 2) +
-  geom_point(data = closed_isf, shape = 19, size = 2) +
+  geom_point(aes(y = next_time), data = isf_jumps, shape = 1, size = 2) +
+  geom_point(data = isf_points, shape = 19, size = 2) +
   scale_color_manual(
     values = c("Kaplan-Meier" = "steelblue", "Nelson-Aalen" = "darkorange")
   ) +
