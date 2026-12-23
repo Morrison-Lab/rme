@@ -1,5 +1,5 @@
 @dobson4e [§2.3.4] describes checking a fitted model's adequacy
-by examining [residuals](Linear-models-overview.qmd#def-resid-fitted):
+by examining [residuals](linear-model-diagnostics.qmd#def-resid-fitted):
 summaries of how far each observation falls from its [fitted value](Linear-models-overview.qmd#def-fitted-value).
 In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean,
 so raw differences $y_i - \est{\mu}_i$ are not on a common scale;

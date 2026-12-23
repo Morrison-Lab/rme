@@ -406,7 +406,7 @@ $$
 
 ### Review: Residuals in Linear Regression
 
--   The usual [residual](Linear-models-overview.qmd#def-resid-fitted) is $r_i=y_i-\hat y_i$, the difference between the
+-   The usual [residual](linear-model-diagnostics.qmd#def-resid-fitted) is $r_i=y_i-\hat y_i$, the difference between the
     actual value of $y$ and a prediction of its mean.
 -   The residuals are also the quantities the sum of whose squares is
     being minimized by the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols)/[MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) estimation.
@@ -823,7 +823,7 @@ hodg_cox1 |> drop1(test = "Chisq")
 hodg_cox2 |> drop1(test = "Chisq")
 ```
 
-The new model has better (lower) [AIC](Linear-models-overview.qmd#def-aic).
+The new model has better (lower) [AIC](linear-models-fit-and-selection.qmd#def-aic).
 
 ## Checking for Outliers and Influential Observations
 
@@ -934,7 +934,7 @@ $$\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / \ese{\eb_k}$$
 ::: notes
 A useful rule of thumb is to examine the observations whose dfbeta values
 stand out from the rest --- those whose removal would shift a coefficient
-the most --- analogous to influence diagnostics such as [Cook's distance](Linear-models-overview.qmd#def-cooks-distance) in
+the most --- analogous to influence diagnostics such as [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) in
 linear regression.
 :::
 
@@ -1261,7 +1261,7 @@ data.frame(
 ```
 
 ::: notes
-We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](Linear-models-overview.qmd#def-aic) from this comparison:
+We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](linear-models-fit-and-selection.qmd#def-aic) from this comparison:
 the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of the stratified model `hodg_cox3`
 is computed within disease-type strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,

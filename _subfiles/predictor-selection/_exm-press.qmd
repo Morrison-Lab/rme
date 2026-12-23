@@ -33,7 +33,7 @@ Fit of a line to the four [points](https://morrison-lab.github.io/lads/linear-al
 
 ::::
 
-The last [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) @tbl-press-points is the [residual](Linear-models-overview.qmd#def-resid-fitted) divided by one minus the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage).
+The last [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) @tbl-press-points is the [residual](linear-model-diagnostics.qmd#def-resid-fitted) divided by one minus the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage).
 Its [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to a [PRESS](#def-press) of `r round(sum(press_table$left_out_error^2), 2)`,
 larger than the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), `r round(sum(press_table$residual^2), 2)`,
 because every leverage is between 0 and 1.

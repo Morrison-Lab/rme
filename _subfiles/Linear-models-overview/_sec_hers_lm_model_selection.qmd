@@ -26,4 +26,4 @@ the age-BMI interaction does not fit the data meaningfully better
 than we would expect from adding one parameter by chance.
 So we prefer the simpler parallel-planes model
 (`hers_lm1`, @eq-hers-parallel) on parsimony grounds,
-consistent with the [AIC](#def-aic) and [BIC](#def-bic) comparison in @tbl-hers-aic-bic.
+consistent with the [AIC](linear-models-fit-and-selection.qmd#def-aic) and [BIC](linear-models-fit-and-selection.qmd#def-bic) comparison in @tbl-hers-aic-bic.

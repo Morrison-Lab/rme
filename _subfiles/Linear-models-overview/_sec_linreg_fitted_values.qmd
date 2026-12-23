@@ -54,7 +54,7 @@ but they answer different questions:
 Because each observation pulls the fitted line toward itself,
 fitted values tend to be closer to their observed outcomes
 than predicted values are to the outcomes of new observations.
-So the [residuals](#def-resid-fitted) $y_i - \hat y_i$
+So the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $y_i - \hat y_i$
 tend to understate how far off the model's predictions will be for new data.
 :::
 

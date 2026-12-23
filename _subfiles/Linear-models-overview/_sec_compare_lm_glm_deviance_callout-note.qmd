@@ -1,0 +1,7 @@
+::: callout-note
+R's `deviance()` applied to an `lm` object returns the **total fitted-model RSS**,
+not the deviance relative to the saturated model.
+To compute the deviance relative to the saturated model,
+subtract the saturated model's RSS:
+`deviance(lm_fit) - deviance(lm_saturated)`.
+:::
