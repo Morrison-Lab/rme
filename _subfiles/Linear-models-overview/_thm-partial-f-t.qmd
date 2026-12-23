@@ -16,7 +16,7 @@ $$ {#eq-partial-f-t}
 
 ::: proof
 Here $q = 1$.
-Let $s^2 \eqdef \text{RSS}_1 / (n - p_2)$.
+Let $s^2 \eqdef \RSS_1 / (n - p_2)$.
 The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\eb_j$ is $s \sqrt{v_j}$,
 where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of $\inv{\tp{\mX}\mX}$.
 Then:
@@ -24,13 +24,13 @@ Then:
 $$
 \ba
 F
-&= \frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 / (n - p_2)}
+&= \frac{(\RSS_0 - \RSS_1) / q}{\RSS_1 / (n - p_2)}
 && \text{(definition of } F\text{)}
 \\
-&= \frac{(\text{RSS}_0 - \text{RSS}_1) / q}{s^2}
+&= \frac{(\RSS_0 - \RSS_1) / q}{s^2}
 && \text{(definition of } s^2\text{)}
 \\
-&= \frac{\text{RSS}_0 - \text{RSS}_1}{s^2}
+&= \frac{\RSS_0 - \RSS_1}{s^2}
 && (q = 1)
 \\
 &= \frac{\eb_j^2 / v_j}{s^2}

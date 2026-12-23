@@ -9,8 +9,8 @@ the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-reg
 by the squared change in $\b_j$, divided by $v_j$:
 
 $$
-\min_{\vb:\, \b_j = c} \text{RSS}(\vb)
-= \text{RSS}_1 + \frac{(\eb_j - c)^2}{v_j}
+\min_{\vb:\, \b_j = c} \RSS(\vb)
+= \RSS_1 + \frac{(\eb_j - c)^2}{v_j}
 $$ {#eq-rss-one-coef}
 
 :::
@@ -26,22 +26,22 @@ First, we split the [residual sum of squares](https://morrison-lab.github.io/sds
 
 $$
 \ba
-\text{RSS}(\vb)
+\RSS(\vb)
 &= \tp{(\vy - \mX\vb)}(\vy - \mX\vb)
 && \text{(definition)}
 \\
 &= \tp{(\vy - \mX\evb - \mX\vec{d})}(\vy - \mX\evb - \mX\vec{d})
 && (\vb = \evb + \vec{d})
 \\
-&= \text{RSS}_1
+&= \RSS_1
 - 2\tp{\vec{d}}\tp{\mX}(\vy - \mX\evb)
 + \tp{\vec{d}}\tp{\mX}\mX\vec{d}
 && \text{(expand)}
 \\
-&= \text{RSS}_1 + \tp{\vec{d}}\tp{\mX}\mX\vec{d}
+&= \RSS_1 + \tp{\vec{d}}\tp{\mX}\mX\vec{d}
 && \text{(normal equations)}
 \\
-&= \text{RSS}_1 + \tp{\vec{d}}\mat{A}\vec{d}
+&= \RSS_1 + \tp{\vec{d}}\mat{A}\vec{d}
 && \text{(definition of } \mat{A}\text{)}
 \ea
 $$ {#eq-rss-split}
