@@ -18,7 +18,7 @@ $$
 \sqrt{\red{\Var{\edifflogodds}}}
 $${#eq-se-sqrt-var}
 
-By @lem-diff-logodds and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
+By [the formula for the difference in log-odds](logistic-regression.qmd#lem-diff-logodds) and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
 
 $$
 \ba

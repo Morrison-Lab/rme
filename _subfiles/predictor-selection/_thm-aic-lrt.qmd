@@ -6,7 +6,7 @@ with $M_1$ having $k$ more parameters than $M_0$,
 both fit by maximum likelihood to the same $n$ observations,
 and let
 $G^2 \eqdef 2\paren{\est{\llik}_1 - \est{\llik}_0}$
-be the [likelihood ratio test statistic](logistic-regression.qmd#def-lrt-statistic) comparing them.
+be the [likelihood ratio test statistic](multiple-logistic-regression.qmd#def-lrt-statistic) comparing them.
 Then
 
 $$

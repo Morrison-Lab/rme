@@ -1,0 +1,90 @@
+---
+title: "Fitting Logistic Regression Models"
+format:
+  html: default
+  revealjs:
+    output-file: fitting-logistic-regression-models-slides.html
+  pdf:
+    output-file: fitting-logistic-regression-models-handout.pdf
+    df-print: tibble
+  docx:
+    output-file: fitting-logistic-regression-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the estimation and inference sections of the logistic regression chapter and adds no topic -->
+
+```{r}
+options(digits = 6)
+```
+
+{{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
+
+- the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+  and how to interpret its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor)
+:::
+
+# Estimating logistic regression models
+
+::: {.callout-tip title="Video lecture"}
+David Rocke's Epi 204 lecture
+[*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4)
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf))
+covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](logistic-regression.qmd#def-logistic-regression),
+[deviance](linear-models-fit-and-selection.qmd#def-deviance),
+and comparing models with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [deviance tests](multiple-logistic-regression.qmd#def-deviance-test)
+[@rocke2021epi204].
+:::
+
+::: {.callout-tip title="Video tutorial"}
+Josh Starmer's StatQuest video
+[*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc)
+introduces the idea of maximum likelihood estimation
+[@starmer-statquest].
+:::
+
+::: {.callout-tip title="Video tutorial"}
+Josh Starmer's StatQuest video
+[*Logistic Regression Details Pt 2: Maximum Likelihood*](https://www.youtube.com/watch?v=BfKanl1aSG0)
+shows how maximum likelihood estimation fits a logistic regression curve
+[@starmer-statquest].
+:::
+
+{{< include _subfiles/logistic-regression/_sec_logistic-fitting.qmd >}}
+
+# Inference for logistic regression models
+
+::: {.callout-tip title="Video lecture"}
+David Rocke's Epi 204 lecture
+[*Inference for Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-06.mp4)
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-3%20Inference%20for%20Logistic%20Regression.pdf))
+covers [likelihood ratio tests](multiple-logistic-regression.qmd#def-lrt) for nested models,
+[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval),
+and [interaction terms](Intro-to-GLMs.qmd#def-interaction),
+using the Evans County heart disease data
+[@rocke2021epi204].
+:::
+
+## Inference for individual predictor coefficients
+
+### Wald tests and confidence intervals
+
+{{< include _subfiles/logistic-regression/_sec_logistic_wald.qmd >}}
+
+## Inference for predicted probabilities
+
+{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference.qmd >}}
+
+## Inference for odds ratios {#sec-or-inference}
+
+{{< include _subfiles/logistic-regression/_sec_OR_inference.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

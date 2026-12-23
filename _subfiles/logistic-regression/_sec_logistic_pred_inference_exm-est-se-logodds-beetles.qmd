@@ -1,11 +1,12 @@
 :::{#exm-est-se-logodds-beetles}
 
 #### Standard error and CI for a beetle log-odds
+<!-- no-figure: the example computes one log-odds and one interval, so there is no curve or data to plot -->
 
 ::: notes
 We instantiate @thm-est-se-logodds
-for the `beetles` [logistic regression model](#def-logistic-regression)
-(@tbl-beetles-model-ungrouped).
+for the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+([fitted here](logistic-regression.qmd#tbl-beetles-model-ungrouped)).
 :::
 
 Consider the covariate pattern $\vx = (1, 1.8)\'$,

@@ -9,7 +9,7 @@ $\logf{\ror(\vx,\vxs)}$
 
 :::{#sol-or-diff-logodds}
 
-From @cor-log-or, we know:
+From [the formula for the log odds ratio](logistic-regression.qmd#cor-log-or), we know:
 
 $$\logf{\ror(\vx,\vxs)} = \difflogodds$$
 

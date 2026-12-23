@@ -1,9 +1,9 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Log-likelihood component** ([lem](logistic-regression.qmd#lem-logistic-loglik-component))
+**Log-likelihood component** ([lem](fitting-logistic-regression-models.qmd#lem-logistic-loglik-component))
 $$\llik_i(\pi_i) = y_i \eta_i - \logf{1+\odds_i}$$
 
-**Score function as sum of components** ([lem](logistic-regression.qmd#lem-score-logistic), [thm](logistic-regression.qmd#thm-logistic-score-comp))
+**Score function as sum of components** ([lem](fitting-logistic-regression-models.qmd#lem-score-logistic), [thm](fitting-logistic-regression-models.qmd#thm-logistic-score-comp))
 $$\vec{\llik'}(\vb) = \sumin \vec{\llik'_i}(\vb),
 \qquad \llik_i'(\vb) = \vx_i \eps_i$$
 

@@ -1,0 +1,61 @@
+---
+title: "Alternatives to Reporting Odds Ratios"
+format:
+  html: default
+  revealjs:
+    output-file: odds-ratio-alternatives-slides.html
+  pdf:
+    output-file: odds-ratio-alternatives-handout.pdf
+    df-print: tibble
+  docx:
+    output-file: odds-ratio-alternatives-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the odds ratio alternatives section of the logistic regression chapter and adds no topic -->
+
+```{r}
+options(digits = 6)
+```
+
+{{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
+
+{{< include _subfiles/logistic-regression/_setup-wcgs-grouped-data.qmd >}}
+
+A [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+can give [risk differences](binary-outcome-associations.qmd#def-RD) and [risk ratios](binary-outcome-associations.qmd#def-RR),
+not only [odds ratios](binary-outcome-associations.qmd#def-OR).
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
+
+- the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+  and how to interpret its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor)
+:::
+
+# Objections to odds ratios
+
+{{< include _subfiles/logistic-regression/_sec_OR_objections.qmd >}}
+
+# Estimating risk ratios and risk differences
+
+## Deriving risk ratios and risk differences from logistic regression models
+
+{{< include _subfiles/logistic-regression/_sec-logistic-RR-RD.qmd >}}
+
+## Other link functions for Bernoulli outcomes
+
+### Estimating risk ratios with a log link
+
+{{< include _subfiles/logistic-regression/_sec-non-logistic-bernoulli-models.qmd >}}
+
+# Quasibinomial
+
+See [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to)
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

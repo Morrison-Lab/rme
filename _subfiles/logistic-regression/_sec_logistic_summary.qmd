@@ -47,23 +47,23 @@ and $\veps$ is the $n \times 1$ error vector with components $\eps_i \eqdef y_i 
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-7.qmd >}}
 
-**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](logistic-regression.qmd#thm-logistic-score-fn))
+**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](fitting-logistic-regression-models.qmd#thm-logistic-score-fn))
 $$\vec{\llik'}(\vb) = \sumin \vx_i\eps_i
 = \underbrace{\tp{\mX}}_{(p+1) \times n}\underbrace{\veps}_{n \times 1}$$
 
 ## Maximum likelihood estimation {.unnumbered}
 
-**Estimating equation** ([eq](logistic-regression.qmd#eq-score-logistic))
+**Estimating equation** ([eq](fitting-logistic-regression-models.qmd#eq-score-logistic))
 The [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\evb$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 $$\underbrace{\vec{\llik'}(\evb)}_{(p+1) \times 1} = \sumin \underbrace{\vx_i}_{(p+1) \times 1}\underbrace{\paren{y_i - \expitf{\tp{\vx_i}\evb}}}_{1 \times 1} = \mathbf{0}_{(p+1) \times 1}$$
 
 This estimating equation has no closed-form solution in general;
 $\evb$ must be computed by numerical iteration.
 
-**Hessian** ([eq](logistic-regression.qmd#eq-logistic-hess))
+**Hessian** ([eq](fitting-logistic-regression-models.qmd#eq-logistic-hess))
 $$\underbrace{\llik''(\vb)}_{(p+1) \times (p+1)} = -\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\matr{D}}_{n \times n} \underbrace{\mX}_{n \times (p+1)}, \qquad \matr{D} \eqdef \text{diag}(\Varf{Y_i|\vX_i=\vx_i}) = \text{diag}(\pi_i(1-\pi_i))$$
 
-**Concavity** ([rem](logistic-regression.qmd#rem-hessian-nsd)):
+**Concavity** ([rem](fitting-logistic-regression-models.qmd#rem-hessian-nsd)):
 the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is negative semi-definite for every $\vb$
 (negative definite when $\mX$ has full column rank),
 so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex)
@@ -84,15 +84,15 @@ $$\underbrace{\esttmp{\vb}}_{(p+1) \times 1} \leftarrow \underbrace{\esttmp{\vb}
 
 ## Inference for log-odds and odds ratios {.unnumbered}
 
-**Estimated SE of log-odds** ([thm](logistic-regression.qmd#thm-est-se-logodds))
+**Estimated SE of log-odds** ([thm](fitting-logistic-regression-models.qmd#thm-est-se-logodds))
 $$\eVar{\hat\logodds(\vx)} = \underbrace{\tp{\vx}}_{1 \times (p+1)}\underbrace{\eSigma}_{(p+1) \times (p+1)}\underbrace{\vx}_{(p+1) \times 1},
 \qquad \HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eSigma\vx}$$
 
-**Estimated SE of $\Delta\widehat{\logodds}$** ([thm](logistic-regression.qmd#thm-est-se-diff-logodds))
+**Estimated SE of $\Delta\widehat{\logodds}$** ([thm](fitting-logistic-regression-models.qmd#thm-est-se-diff-logodds))
 $$\eVar{\Delta{\hat\logodds}} = \underbrace{\tp{\diffvx}}_{1 \times (p+1)}\underbrace{\eSigma}_{(p+1) \times (p+1)}\underbrace{(\diffvx)}_{(p+1) \times 1},
 \qquad \HSE{\Delta{\hat\logodds}} = \sqrt{\tp{\diffvx}\eSigma(\diffvx)}$$
 
-**CI for an odds ratio** ([eq](logistic-regression.qmd#eq-ci-OR-exp); details in [sec](logistic-regression.qmd#sec-or-inference)):
+**CI for an odds ratio** ([eq](fitting-logistic-regression-models.qmd#eq-ci-OR-exp); details in [sec](fitting-logistic-regression-models.qmd#sec-or-inference)):
 exponentiate the endpoints of the CI for $\difflogodds$:
 $$\ror(\vx,\vxs) \in (e^L, e^R),
 \qquad (L, R) = \edifflogodds \mp 1.96 \cdot \HSE{\edifflogodds}$$
@@ -117,7 +117,7 @@ $$\eodds(Event|Exposed) = \frac{a}{b},
 
 ## Model fit and comparison {.unnumbered}
 
-Details in [sec](logistic-regression.qmd#sec-gof);
+Details in [sec](multiple-logistic-regression.qmd#sec-gof);
 here $q$ is the number of distinct covariate patterns,
 $p$ is the number of $\b$ parameters,
 and $\llik_{\text{full}}$ is the saturated-model log-likelihood.
@@ -127,11 +127,11 @@ and $\llik_{\text{full}}$ is the saturated-model log-likelihood.
 ## Residual-based diagnostics {.unnumbered}
 
 Residuals are computed per covariate pattern $k$ (grouped data);
-$h_k$ denotes the leverage of pattern $k$ ([def](logistic-regression.qmd#def-leverage-glm)).
+$h_k$ denotes the leverage of pattern $k$ ([def](multiple-logistic-regression.qmd#def-leverage-glm)).
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-12.qmd >}}
 
-**Leverage** ([def](logistic-regression.qmd#def-leverage-glm)):
+**Leverage** ([def](multiple-logistic-regression.qmd#def-leverage-glm)):
 $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix)
 (with $\mX$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns):
 $$\underbrace{\matr{H}}_{q \times q}
@@ -152,15 +152,15 @@ $$\underbrace{\matr{H}}_{q \times q}
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-14.qmd >}}
 
 **Bootstrap SE and CI for marginal contrasts**
-([def](logistic-regression.qmd#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](logistic-regression.qmd#exm-wcgs-marginal-rd)):
+([def](odds-ratio-alternatives.qmd#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](odds-ratio-alternatives.qmd#exm-wcgs-marginal-rd)):
 resample the data with replacement $B$ times;
 refit the logistic model and recompute the marginal contrast on each resample;
 the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates,
 and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
-**Collapsibility** ([def](logistic-regression.qmd#def-collapsibility)):
+**Collapsibility** ([def](odds-ratio-alternatives.qmd#def-collapsibility)):
 an estimand $\theta$ is collapsible with respect to $Z$ if
 $$\theta \eqdef \E{\theta(Z)}$$
 [Risk differences](binary-outcome-associations.qmd#def-RD) are collapsible;
 [risk ratios](binary-outcome-associations.qmd#def-RR) and [odds ratios](binary-outcome-associations.qmd#def-OR) are not collapsible in general
-([thm](logistic-regression.qmd#thm-collapsibility); counterexample in [exm](logistic-regression.qmd#exm-collapsibility)).
+([thm](odds-ratio-alternatives.qmd#thm-collapsibility); counterexample in [exm](odds-ratio-alternatives.qmd#exm-collapsibility)).
