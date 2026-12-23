@@ -9,7 +9,7 @@ Averaging the probability over the [distribution](https://morrison-lab.github.io
 $\ndist{0, 0.642^2}$,
 gives 0.216.
 The average is larger
-because the [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) [logit](binary-outcome-associations.qmd#def-logit-fn) function is not linear:
+because the [inverse logit function](binary-outcome-associations.qmd#def-expit) is not linear:
 a herd with a large positive effect gains more probability
 than a herd with an equally negative effect loses.
 
