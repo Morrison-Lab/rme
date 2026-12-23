@@ -73,6 +73,33 @@ for classifying outcomes with a fitted [logistic model](logistic-regression.qmd#
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary.qmd >}}
 
+## Choosing confounders from causal knowledge {#sec-pred-sel-causal-criterion}
+
+A causal diagram needs an arrow or a missing arrow between every pair of variables.
+When we do not know enough to draw one,
+we can still choose [confounders](causal-inference.qmd#def-confounder) with a rule that needs less knowledge:
+what causes the exposure, and what causes the [outcome](Intro-to-GLMs.qmd#def-outcome).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-instrumental-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-instrumental-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-modified-disjunctive-cause.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-modified-disjunctive-cause.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-confounders-from-data.qmd >}}
+
 # Identifying Multiple Important Predictors {#sec-pred-sel-multiple-chapter}
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-multiple.qmd >}}
@@ -457,6 +484,7 @@ The right approach depends on the **inferential goal**:
 **For evaluating a predictor of primary interest** (Goal 2):
 
 - Use a DAG to identify [confounders](causal-inference.qmd#def-confounder), [mediators](causal-inference.qmd#def-mediator), and [colliders](causal-inference.qmd#def-collider).
+- If you cannot draw a DAG, use the [modified disjunctive cause criterion](#def-modified-disjunctive-cause).
 - Include all well-established confounders for face validity.
 - Use backward selection with a liberal criterion ($p < 0.2$)
   to remove apparent non-confounders.
