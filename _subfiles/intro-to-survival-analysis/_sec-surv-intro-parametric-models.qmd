@@ -15,3 +15,38 @@ Gompertz, inverse Gaussian, and Pareto.
 -   Most of what we do going forward is non-parametric or
 semi-parametric, but sometimes these parametric distributions
 provide a useful approach.
+
+@exm-surv-dist-weibull, @exm-surv-dist-lognormal, @exm-surv-dist-loglogistic, and @exm-surv-dist-gamma
+work out the survival and [hazard functions](#def-hazard) of four of these distributions.
+They all have a [median](#def-median-survival) of 5 years,
+so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+
+{{< include _subfiles/intro-to-survival-analysis/_code-surv-dist-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-dist-weibull.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_def-lognormal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-dist-lognormal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_def-loglogistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-dist-loglogistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-dist-gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-dist-compare.qmd >}}

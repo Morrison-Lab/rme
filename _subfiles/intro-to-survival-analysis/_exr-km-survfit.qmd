@@ -1,0 +1,9 @@
+:::{#exr-km-survfit}
+Implement the [KM survival curve](#def-KM-estimator) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in R.
+:::
+
+:::{#sol-km-survfit .solution}
+
+See @tbl-km-curve in @exm-km-curve-by-hand for the manual implementation.
+
+:::
