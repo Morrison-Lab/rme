@@ -21,7 +21,8 @@
 \newsavebox{\boxedtable@table}
 \newif\ifboxedtable@
 % The foot goes where longtable would end the page: right after the last row.
-\def\boxedtable@end{\z@
+% longtable puts a minus sign in front, so -\@M gives a penalty of 10000: no break before the foot.
+\def\boxedtable@end{-\@M
   \ifvoid\LT@lastfoot
     \ifvoid\LT@foot\else\nobreak\copy\LT@foot\fi
   \else\nobreak\box\LT@lastfoot\fi}
