@@ -1,5 +1,5 @@
 :::{.callout-tip}
-The diagnostics for linear regression models are adapted from @dobson4e [§6.2-6.3] and
+Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-general-form) are adapted from @dobson4e [§6.2-6.3] and
 @dunn2018generalized [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
 :::
 
