@@ -4,7 +4,7 @@
 <!-- no-figure: the example is one division, on the data already plotted in the hazard example -->
 
 For the five people in @exm-mle-exp,
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [survival](#def-surv-fn) time is $\est{\mu} = 35/3 \approx 11.7$ years.
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [survival](#def-surv-fn) time is $\est{\mu} = `r exp_time`/`r exp_events` \approx `r signif(1 / exp_mle, 3)`$ years.
 Nobody was followed for more than 10 years,
 so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the assumption that the [hazard](#def-hazard) stays constant after year 10.
 
