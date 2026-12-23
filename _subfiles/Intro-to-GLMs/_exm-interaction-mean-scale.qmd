@@ -19,7 +19,7 @@ The difference in the mean per unit difference in $x$ is not the same for both v
 | 0 | $-2$ | $-1$ | $0.119$ | $0.269$ | $0.150$ |
 | 1 | $-1$ | $0$ | $0.269$ | $0.500$ | $0.231$ |
 
-The difference in the mean per unit of $x$ is $0.150$ when $z = 0$ and $0.231$ when $z = 1$.
+The difference in the mean per unit of $x$ is $0.150$ when $z = 0$ and $0.231$ when $z = 1$. <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
 On the scale of the mean, then, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
 the curves for $z = 0$ and $z = 1$ are not parallel,
 although the linear predictor has no interaction term.
