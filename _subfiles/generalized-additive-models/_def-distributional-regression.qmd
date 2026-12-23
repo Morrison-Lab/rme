@@ -4,7 +4,7 @@
 Let the [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$, given the [predictors](Intro-to-GLMs.qmd#def-predictors) $\vx$,
 have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $K$ parameters, $\theta_1, \ldots, \theta_K$.
 A **distributional regression model** gives each parameter $\theta_k$ its own [link function](Intro-to-GLMs.qmd#def-link-function) $g_k$,
-its own [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) term $\b_{0k}$,
+its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\b_{0k}$,
 and its own [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) $f_{jk}$ of each predictor $x_j$:
 
 $$g_k(\theta_k(\vx)) = \b_{0k} + \sumjp f_{jk}(x_j)$$ {#eq-distributional-regression}
