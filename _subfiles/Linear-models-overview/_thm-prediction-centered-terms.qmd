@@ -6,8 +6,11 @@ and we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimat
 then every [predicted value](Linear-models-overview.qmd#def-predicted-value) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcome](Intro-to-GLMs.qmd#def-outcome) plus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [centered terms](#def-centered-term):
 
 $$
-\hat{y} = \bar{y} + \sum_{j=1}^p c_j(x_j)
+\eoutvar = \outbar + \sumjp c_j(\predvar_j)
 $$ {#eq-prediction-centered-terms}
+
+Here $\eoutvar$ is the predicted value
+for [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $\predvar_1, \ldots, \predvar_p$.
 :::
 
 ::: proof
@@ -18,11 +21,14 @@ Dividing that sum by $n$ gives:
 $$
 \ba
 0
-&= \frac{1}{n} \sumin \paren{y_i - \hat{y}_i}
+&= \avgin \paren{\outvar_i - \eoutvar_i}
+&& \text{(normal equation)}
 \\
-&= \frac{1}{n} \sumin y_i - \frac{1}{n} \sumin \hat{y}_i
+&= \avgin \outvar_i - \avgin \eoutvar_i
+&& \text{(split the sum)}
 \\
-&= \bar{y} - \frac{1}{n} \sumin \hat{y}_i
+&= \outbar - \avgin \eoutvar_i
+&& \text{(sample mean)}
 \ea
 $$ {#eq-mean-residual-zero}
 
@@ -31,18 +37,32 @@ and then writing each fitted value as a sum of products gives:
 
 $$
 \ba
-\bar{y}
-&= \frac{1}{n} \sumin \hat{y}_i
+\outbar
+&= \avgin \eoutvar_i
 \\
-&= \frac{1}{n} \sumin \paren{\eb_0 + \sum_{j=1}^p \eb_j x_{ij}}
+&= \avgin \paren{\eb_0 + \sumjp \eb_j \predvar_{ij}}
+&& \text{(fitted value)}
 \\
-&= \frac{1}{n} \sumin \eb_0 + \frac{1}{n} \sumin \sum_{j=1}^p \eb_j x_{ij}
+&= \avgin \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
+&& \text{(split the sum)}
 \\
-&= \eb_0 + \frac{1}{n} \sumin \sum_{j=1}^p \eb_j x_{ij}
+&= \frac{1}{n} n \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
+&& \text{(add } n \text{ equal values)}
 \\
-&= \eb_0 + \sum_{j=1}^p \eb_j \frac{1}{n} \sumin x_{ij}
+&= \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
+&& \text{(cancel } n \text{)}
 \\
-&= \eb_0 + \sum_{j=1}^p \eb_j \bar{x}_j
+&= \eb_0 + \frac{1}{n} \sumjp \sumin \eb_j \predvar_{ij}
+&& \text{(swap the sums)}
+\\
+&= \eb_0 + \frac{1}{n} \sumjp \eb_j \sumin \predvar_{ij}
+&& \text{(factor out } \eb_j \text{)}
+\\
+&= \eb_0 + \sumjp \eb_j \avgin \predvar_{ij}
+&& \text{(move } 1/n \text{ inside)}
+\\
+&= \eb_0 + \sumjp \eb_j \samplemean{\predvar}{j}
+&& \text{(sample mean)}
 \ea
 $$ {#eq-mean-outcome-at-mean-covariates}
 
@@ -50,16 +70,20 @@ Subtract @eq-mean-outcome-at-mean-covariates from the [predicted value](Linear-m
 
 $$
 \ba
-\hat{y} - \bar{y}
-&= \paren{\eb_0 + \sum_{j=1}^p \eb_j x_j} - \paren{\eb_0 + \sum_{j=1}^p \eb_j \bar{x}_j}
+\eoutvar - \outbar
+&= \paren{\eb_0 + \sumjp \eb_j \predvar_j} - \paren{\eb_0 + \sumjp \eb_j \samplemean{\predvar}{j}}
 \\
-&= \sum_{j=1}^p \eb_j x_j - \sum_{j=1}^p \eb_j \bar{x}_j
+&= \sumjp \eb_j \predvar_j - \sumjp \eb_j \samplemean{\predvar}{j}
+&& \text{(cancel } \eb_0 \text{)}
 \\
-&= \sum_{j=1}^p \paren{\eb_j x_j - \eb_j \bar{x}_j}
+&= \sumjp \paren{\eb_j \predvar_j - \eb_j \samplemean{\predvar}{j}}
+&& \text{(combine the sums)}
 \\
-&= \sum_{j=1}^p \eb_j \paren{x_j - \bar{x}_j}
+&= \sumjp \eb_j \paren{\predvar_j - \samplemean{\predvar}{j}}
+&& \text{(factor out } \eb_j \text{)}
 \\
-&= \sum_{j=1}^p c_j(x_j)
+&= \sumjp c_j(\predvar_j)
+&& \text{(centered term)}
 \ea
 $$ {#eq-prediction-minus-mean}
 

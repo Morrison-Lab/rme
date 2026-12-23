@@ -59,6 +59,8 @@ Measuring each covariate from its mean avoids this problem.
 
 {{< include _subfiles/Linear-models-overview/_exr-centered-terms-remainder.qmd >}}
 
+@thm-prediction-centered-terms answers this question.
+
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_thm-prediction-centered-terms.qmd >}}
