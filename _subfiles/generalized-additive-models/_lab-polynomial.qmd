@@ -1,0 +1,71 @@
+:::{.panel-tabset}
+#### R
+```{r}
+#| label: lab-poly-r
+#| code-fold: true
+fit1 <- lm(wage ~ poly(age, 1), data = Wage)
+fit2 <- lm(wage ~ poly(age, 2), data = Wage)
+fit3 <- lm(wage ~ poly(age, 3), data = Wage)
+fit4 <- lm(wage ~ poly(age, 4), data = Wage)
+fit5 <- lm(wage ~ poly(age, 5), data = Wage)
+anova(fit1, fit2, fit3, fit4, fit5)
+```
+
+The ANOVA p-values suggest degree 3 or 4 is adequate.
+
+```{r}
+#| label: lab-poly-plot-r
+#| code-fold: true
+age_grid <- seq(min(Wage$age), max(Wage$age), length.out = 200)
+pred <- predict(fit4, newdata = data.frame(age = age_grid), se.fit = TRUE)
+df_pred <- data.frame(
+  age = age_grid,
+  fit = pred$fit,
+  lo  = pred$fit - 2 * pred$se.fit,
+  hi  = pred$fit + 2 * pred$se.fit
+)
+ggplot(Wage, aes(age, wage)) +
+  geom_point(alpha = 0.2, size = 0.8) +
+  geom_ribbon(data = df_pred, aes(y = fit, ymin = lo, ymax = hi),
+              alpha = 0.3, fill = "steelblue") +
+  geom_line(data = df_pred, aes(y = fit), colour = "steelblue", linewidth = 1) +
+  labs(title = "Degree-4 polynomial fit", x = "Age", y = "Wage")
+```
+#### Python
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+from scipy import stats
+results = {}
+for deg in range(1, 6):
+    X = np.column_stack([Wage["age"] ** k for k in range(1, deg + 1)])
+    X = sm.add_constant(X)
+    results[deg] = sm.OLS(Wage["wage"], X).fit()
+
+# F-tests between consecutive nested models. compare_f_test() is
+# called on the *unrestricted* (more flexible) model and given the
+# restricted model as the argument.
+for d in range(1, 5):
+    f, p, df_diff = results[d + 1].compare_f_test(results[d])
+    print(f"Degree {d} vs {d+1}: F={f:.3f}, p={p:.4f}")
+```
+
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+age_grid = np.linspace(Wage["age"].min(), Wage["age"].max(), 200)
+X_grid = sm.add_constant(np.column_stack([age_grid ** k for k in range(1, 5)]))
+pred4 = results[4].get_prediction(X_grid)
+pred_df = pred4.summary_frame(alpha=0.05)
+
+plt.figure(figsize=(7, 4))
+plt.scatter(Wage["age"], Wage["wage"], alpha=0.15, s=8)
+plt.plot(age_grid, pred_df["mean"], color="steelblue", linewidth=2)
+plt.fill_between(age_grid, pred_df["mean_ci_lower"], pred_df["mean_ci_upper"],
+                 alpha=0.3, color="steelblue")
+plt.title("Degree-4 polynomial fit"); plt.xlabel("Age"); plt.ylabel("Wage")
+plt.tight_layout(); plt.show()
+```
+:::
