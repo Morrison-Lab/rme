@@ -10,7 +10,7 @@ and the model can start to fit noise in the [training data](https://morrison-lab
 <!-- The anchor keeps links to #def-overfitting working; the definition is in sds (rme#1523). -->
 []{#def-overfitting}
 Including too many predictors
-relative to the effective sample size
+relative to the effective [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size
 causes [overfitting](https://morrison-lab.github.io/sds/model-validation.html#def-overfitting).
 
 A good prediction model minimizes the sum of bias and variance ---
@@ -115,9 +115,10 @@ not used to estimate the model.
 
 <!-- The anchor keeps links to #def-kfold working; the definition is in sds (rme#1523). -->
 []{#def-kfold}
-Here, cross-validation means
+Here, cross-validation means <!-- check-term-links: allow -->
 [$k$-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold),
-with the summary PE measure computed across all folds.
+with the summary PE measure computed across all [folds](https://morrison-lab.github.io/sds/model-validation.html#def-folds). <!-- check-term-links: allow -->
+
 
 {{< slidebreak >}}
 
