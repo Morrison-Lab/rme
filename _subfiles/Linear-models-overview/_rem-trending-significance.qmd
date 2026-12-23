@@ -1,0 +1,13 @@
+:::{#rem-trending-significance}
+#### Better ways to report a p-value slightly over 0.05
+
+One [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) has no direction,
+so it cannot be "trending" anywhere.
+With more [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) tends to get closer to the true slope.
+If the true slope is negligible,
+then the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is really trending toward a negligible effect.
+
+We can report the estimate and its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) instead,
+and say which slopes in it would matter in the scientific setting.
+:::
