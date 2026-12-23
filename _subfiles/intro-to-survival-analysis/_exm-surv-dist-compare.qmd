@@ -1,0 +1,84 @@
+:::{#exm-surv-dist-compare}
+#### Distributions with the same median can differ in their tails
+
+@fig-surv-dist-compare and @tbl-surv-dist-compare put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together.
+All of them have a [median](#def-median-survival) of 5 years,
+but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull)
+to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+All five chances are 50% at 5 years,
+so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years.
+That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull),
+whose hazard keeps rising,
+and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential),
+whose hazard stays at 0.139.
+
+::::{#fig-surv-dist-compare}
+
+```{r}
+#| label: surv-dist-compare-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly."
+dist_hazards <- list(
+  Exponential = \(t) rep(log(2) / 5, length(t)),
+  Weibull = \(t) 2 * weibull_rate * t,
+  "Log-normal" = lognormal_haz,
+  "Log-logistic" = \(t) 2 * t / (25 + t^2),
+  Gamma = \(t) gamma_rate^2 * t / (1 + gamma_rate * t)
+)
+time_grid <- seq(0.01, 15, by = 0.01)
+dist_hazards |>
+  purrr::map(
+    \(haz) tibble::tibble(time = time_grid, hazard = haz(time_grid))
+  ) |>
+  dplyr::bind_rows(.id = "dist") |>
+  dplyr::mutate(dist = factor(dist, names(dist_hazards))) |>
+  ggplot(aes(x = time, y = hazard, color = dist, linetype = dist)) +
+  geom_line() +
+  labs(
+    x = "Time, t (years)",
+    y = "Hazard (events per year)",
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
+
+::::
+
+::::{#tbl-surv-dist-compare}
+
+```{r}
+#| label: surv-dist-compare-table
+#| code-fold: true
+dist_survivals <- list(
+  Exponential = \(t) exp(-log(2) / 5 * t),
+  Weibull = \(t) exp(-weibull_rate * t^2),
+  "Log-normal" = lognormal_surv,
+  "Log-logistic" = \(t) 25 / (25 + t^2),
+  Gamma = \(t) (1 + gamma_rate * t) * exp(-gamma_rate * t)
+)
+tibble::tibble(
+  Distribution = names(dist_survivals),
+  "Hazard over time" = c(
+    "constant",
+    "rises along a line",
+    "rises, then falls",
+    "rises, then falls",
+    "rises, then levels off"
+  ),
+  "S(2)" = purrr::map_dbl(dist_survivals, \(surv) surv(2)),
+  "S(5)" = purrr::map_dbl(dist_survivals, \(surv) surv(5)),
+  "S(10)" = purrr::map_dbl(dist_survivals, \(surv) surv(10))
+) |>
+  knitr::kable(digits = 2)
+```
+
+Shape of the [hazard](#def-hazard), and chance of getting past 2, 5, and 10 years, for the same five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+
+::::
+
+:::

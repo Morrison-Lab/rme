@@ -215,7 +215,7 @@ the baseline cumulative hazard is estimated by the Breslow estimator:
 ::: notes
 This estimator reduces to the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) when there are no covariates;
 several other estimators have also been proposed.
-To derive it as a [profile likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-profile-loglik), substitute the proportional-hazards
+To derive it as a [profile likelihood](https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik), substitute the proportional-hazards
 decomposition into the full censored-data likelihood
 (@lem-censored-lik):
 :::

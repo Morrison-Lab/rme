@@ -1,0 +1,8 @@
+:::{#def-regression-model}
+#### Regression model
+<!-- def-lhs-ok: the display names the distribution being modeled, not an equation -->
+Regression models
+are conditional probability distribution models:
+
+$$\P(Y|\vX)$$
+:::

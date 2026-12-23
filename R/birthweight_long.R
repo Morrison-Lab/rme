@@ -27,11 +27,7 @@ birthweight_long <- function() {
     dplyr::rename(age = "gestational age") |>
     dplyr::mutate(
       id = dplyr::row_number(),
-      sex = dplyr::case_match(
-        .data$sex,
-        "boy" ~ "male",
-        "girl" ~ "female"
-      ),
+      sex = dplyr::if_else(.data$sex == "boy", "male", "female"),
       sex = factor(.data$sex, levels = c("female", "male")),
       male = .data$sex == "male",
       female = .data$sex == "female"

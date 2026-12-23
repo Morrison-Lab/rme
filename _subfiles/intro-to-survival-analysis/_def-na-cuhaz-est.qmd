@@ -1,0 +1,12 @@
+:::{#def-na-cuhaz-est}
+#### Nelson-Aalen Cumulative Hazard Estimator
+:::: notes
+The [discrete-time hazard](intro-to-survival-analysis.qmd#def-discrete-haz-risk) at [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $t_i$
+can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by $\ehaz_i \eqdef d_i/r_i$,
+the number of events at $t_i$ divided by the [number at risk](#def-number-at-risk) at $t_i$.
+This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) leads to the **Nelson-Aalen estimator of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz)**:
+::::
+
+{{< include _subfiles/intro-to-survival-analysis/_eq-NA-cuhaz-est.qmd >}}
+
+:::

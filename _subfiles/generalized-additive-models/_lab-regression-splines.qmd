@@ -1,0 +1,54 @@
+:::{.panel-tabset}
+#### R
+```{r}
+#| label: lab-splines-r
+#| code-fold: true
+# Redefine age_grid so the splines section runs in isolation
+# (it's also defined in the poly-plot chunk above).
+age_grid <- seq(min(Wage$age), max(Wage$age), length.out = 200)
+knots <- c(25, 40, 60)
+fit_bs <- lm(wage ~ bs(age, knots = knots), data = Wage)
+fit_ns <- lm(wage ~ ns(age, knots = knots), data = Wage)
+
+pred_bs <- predict(fit_bs, newdata = data.frame(age = age_grid), se.fit = TRUE)
+pred_ns <- predict(fit_ns, newdata = data.frame(age = age_grid), se.fit = TRUE)
+
+df_sp <- data.frame(
+  age = rep(age_grid, 2),
+  fit = c(pred_bs$fit, pred_ns$fit),
+  lo  = c(pred_bs$fit - 2*pred_bs$se.fit, pred_ns$fit - 2*pred_ns$se.fit),
+  hi  = c(pred_bs$fit + 2*pred_bs$se.fit, pred_ns$fit + 2*pred_ns$se.fit),
+  type = rep(c("B-spline", "Natural spline"), each = 200)
+)
+ggplot(Wage, aes(age, wage)) +
+  geom_point(alpha = 0.15, size = 0.6) +
+  geom_ribbon(data = df_sp, aes(y = fit, ymin = lo, ymax = hi, fill = type), alpha = 0.25) +
+  geom_line(data = df_sp, aes(y = fit, colour = type), linewidth = 1) +
+  labs(x = "Age", y = "Wage", colour = NULL, fill = NULL)
+```
+#### Python
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+bs_mat = dmatrix("bs(age, knots=(25,40,60), include_intercept=False)",
+                 {"age": Wage["age"]}, return_type="dataframe")
+ns_mat = dmatrix("cr(age, knots=(25,40,60))",
+                 {"age": Wage["age"]}, return_type="dataframe")
+
+fit_bs_py = sm.OLS(Wage["wage"], bs_mat).fit()
+fit_ns_py = sm.OLS(Wage["wage"], ns_mat).fit()
+
+bs_grid = dmatrix("bs(age, knots=(25,40,60), include_intercept=False)",
+                  {"age": age_grid}, return_type="dataframe")
+ns_grid = dmatrix("cr(age, knots=(25,40,60))",
+                  {"age": age_grid}, return_type="dataframe")
+
+plt.figure(figsize=(7, 4))
+plt.scatter(Wage["age"], Wage["wage"], alpha=0.15, s=6)
+plt.plot(age_grid, fit_bs_py.predict(bs_grid), label="B-spline", linewidth=2)
+plt.plot(age_grid, fit_ns_py.predict(ns_grid), label="Natural spline", linewidth=2)
+plt.legend(); plt.xlabel("Age"); plt.ylabel("Wage")
+plt.tight_layout(); plt.show()
+```
+:::
