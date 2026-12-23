@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 :::{#exr-logistic-coef-interp}
 
 For @eq-wcgs-model-1,
