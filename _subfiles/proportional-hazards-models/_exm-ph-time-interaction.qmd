@@ -32,13 +32,13 @@ coef(summary(anderson_cox_time))
 ```
 
 By @thm-ph-time-interaction-hr,
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for male versus female patients at week $t$ is
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for male versus female patients at week $t$ is <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
 
 $$
 \ehazratio(t) = \expf{4.31 - 2.01 \cdot \logf{t}}
 $$ {#eq-anderson-sex-hr}
 
-The hazard ratio is 18.5 at week 2 and 0.28 at week 16.
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is 18.5 at week 2 and 0.28 at week 16.
 It crosses 1 between weeks 8 and 9 (@fig-anderson-sex-hr).
 The [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wide,
 because only 30 patients relapsed.
