@@ -107,7 +107,7 @@ again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inf
 
 # Marginal models and generalized estimating equations {#sec-gee}
 
-The [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of a [mixed-effects](#def-mixed-model) [logistic model](logistic-regression.qmd#def-logistic-regression) compare [outcomes](Intro-to-GLMs.qmd#def-outcome) within one group.
+The [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) of a [mixed-effects](#def-mixed-model) [logistic model](logistic-regression.qmd#def-logistic-regression) compare [outcomes](Intro-to-GLMs.qmd#def-outcome) within one group.
 Some questions are about the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) instead,
 such as how much an intervention would reduce the average [risk](binary-outcome-associations.qmd#def-risk-epi) across all herds.
 

@@ -3,7 +3,7 @@
 
 Two long-standing R packages fit GEE models: [`geepack`](https://cran.r-project.org/package=geepack) and [`gee`](https://cran.r-project.org/package=gee).
 For the model in @exm-gee,
-their [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) differ by less than 0.002,
+their [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) differ by less than 0.002,
 and their robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) by less than 0.001.
 We use `geepack`
 because its output works with more of the tools in this book (@tbl-gee-packages).
