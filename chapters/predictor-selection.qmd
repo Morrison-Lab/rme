@@ -77,7 +77,8 @@ for classifying outcomes with a fitted [logistic model](logistic-regression.qmd#
 
 A causal diagram needs an arrow or a missing arrow between every pair of variables.
 When we do not know enough to draw one,
-we can still choose [confounders](causal-inference.qmd#def-confounder) with a rule that needs less knowledge:
+we can still choose [confounders](causal-inference.qmd#def-confounder) with a rule
+that needs less knowledge:
 what causes the exposure, and what causes the [outcome](Intro-to-GLMs.qmd#def-outcome).
 
 {{< slidebreak >}}

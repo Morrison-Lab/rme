@@ -19,7 +19,8 @@ Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-ca
 :::
 
 In the diagram, smoking is a [mediator](causal-inference.qmd#def-mediator).
-Adjusting for it would remove part of the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+Adjusting for it would remove part of the effect
+that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 @fig-wcgs-disjunctive compares three [logistic regression models](logistic-regression.qmd#def-logistic-regression)
 for the men with a cholesterol measurement.
@@ -42,6 +43,7 @@ type_a_or <- lapply(names(adjustment_sets), function(set) {
     as.formula(paste("I(chd69 == \"Yes\") ~", adjustment_sets[[set]])),
     data = wcgs_complete, family = binomial
   )
+  stopifnot(fit$converged)
   ci <- confint.default(fit)["dibpatType A", ]
   data.frame(
     set = set,
@@ -70,7 +72,8 @@ type_a_or |>
 
 :::
 
-Adjusting for the four [covariates](Intro-to-GLMs.qmd#def-predictors) that the criterion includes
+Adjusting for the four [covariates](Intro-to-GLMs.qmd#def-predictors)
+that the criterion includes
 moves the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](binary-outcome-associations.qmd#def-OR)
 from `r sprintf("%.2f", type_a_or$or[1])` to `r sprintf("%.2f", type_a_or$or[2])`.
 Also adjusting for smoking moves it to `r sprintf("%.2f", type_a_or$or[3])`.

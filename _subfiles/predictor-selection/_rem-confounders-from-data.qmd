@@ -10,7 +10,8 @@ while the criterion in @def-modified-disjunctive-cause includes four of them.
   and the data alone cannot tell them apart.
 - An estimate can change by 10% by chance.
 - [Odds ratios](binary-outcome-associations.qmd#def-OR) and [hazard ratios](proportional-hazards-models.qmd#def-hazard-ratio)
-  can change when we add a covariate that is not a confounder,
+  can change when we add a covariate
+  that is not a confounder,
   if the [outcome](Intro-to-GLMs.qmd#def-outcome) is common.
 - The usual [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are no longer valid
   after we use the same data to choose the covariates.

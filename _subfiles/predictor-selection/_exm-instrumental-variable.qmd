@@ -11,6 +11,7 @@ Assignment causes the exposure,
 because only the women in the hormone therapy group were given the hormones.
 Chance decided the assignment,
 and the placebo pills hid it from the women,
-so it should affect their heart disease only through the hormones that they took.
+so it should affect their heart disease
+only through the hormones that they took.
 Assignment is therefore an [instrumental variable](#def-instrumental-variable) for taking hormone therapy.
 :::
