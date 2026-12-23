@@ -34,6 +34,6 @@ ggplot2::ggplot(curves, ggplot2::aes(x = x, y = mu, color = z)) +
   ggplot2::labs(x = "Covariate x", y = "Mean of the outcome")
 ```
 
-Mean of the outcome against $x$ for each value of $z$
+Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
 :::
 :::
