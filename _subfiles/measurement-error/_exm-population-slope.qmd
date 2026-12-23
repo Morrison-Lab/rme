@@ -1,9 +1,6 @@
 :::{#exm-population-slope}
 #### Glucose and body mass index in HERS
 
-We treat the 2,030 women in HERS who did not have diabetes as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
-with fasting glucose (mg/dL) as the [outcome](Intro-to-GLMs.qmd#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](Intro-to-GLMs.qmd#def-predictors).
-
 ```{r}
 #| label: hers-measurement-error
 #| code-fold: true
@@ -11,10 +8,16 @@ hers_me <-
   rmb::hers |>
   haven::zap_labels() |>
   dplyr::filter(diabetes == 0, !is.na(BMI), !is.na(glucose))
+bmi_cov <- cov(hers_me$BMI, hers_me$glucose)
+bmi_var <- var(hers_me$BMI)
+bmi_slope <- bmi_cov / bmi_var
 ```
 
-The [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 12.89 and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is 26.43,
-so the [slope](#def-population-slope) is $12.89 / 26.43 = 0.488$ mg/dL per kg/m².
+We treat the `r format(nrow(hers_me), big.mark = ",")` women in HERS who did not have diabetes as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
+with fasting glucose (mg/dL) as the [outcome](Intro-to-GLMs.qmd#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](Intro-to-GLMs.qmd#def-predictors).
+
+The [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is `r sprintf("%.2f", bmi_cov)` and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is `r sprintf("%.2f", bmi_var)`,
+so the [slope](#def-population-slope) is $`r sprintf("%.2f", bmi_cov)` / `r sprintf("%.2f", bmi_var)` = `r sprintf("%.3f", bmi_slope)`$ mg/dL per kg/m².
 @fig-population-slope shows the line with that slope.
 
 :::{#fig-population-slope}

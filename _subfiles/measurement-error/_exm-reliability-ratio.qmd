@@ -1,10 +1,17 @@
 :::{#exm-reliability-ratio}
 #### Reliability of the noisy body mass index
 
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in @exm-classical-error is 48.86,
-so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$.
+```{r}
+#| label: reliability-ratio-values
+#| code-fold: true
+bmi_noisy_var <- var(hers_me$BMI_noisy)
+bmi_reliability <- bmi_var / bmi_noisy_var
+```
+
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is `r sprintf("%.2f", bmi_var)` and the variance of measured BMI in @exm-classical-error is `r sprintf("%.2f", bmi_noisy_var)`,
+so the [reliability ratio](#def-reliability-ratio) is $`r sprintf("%.2f", bmi_var)` / `r sprintf("%.2f", bmi_noisy_var)` = `r sprintf("%.3f", bmi_reliability)`$.
 @fig-reliability-ratio shows @eq-reliability-ratio-error for other sizes of error.
-Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514,
+Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is `r sprintf("%.3f", bmi_var / (bmi_var + 5^2))`,
 because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
 
 :::{#fig-reliability-ratio}
@@ -30,7 +37,7 @@ tibble::tibble(
 ```
 
 [Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error,
-when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43.
+when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is `r sprintf("%.2f", bmi_var)`.
 
 :::
 

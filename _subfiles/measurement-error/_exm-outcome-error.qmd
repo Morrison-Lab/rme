@@ -1,12 +1,21 @@
 :::{#exm-outcome-error}
 #### Noisy glucose measurements
 
+```{r}
+#| label: outcome-error-values
+#| code-fold: true
+glucose_fit <-
+  coef(summary(lm(glucose ~ BMI, data = hers_me)))["BMI", ]
+glucose_noisy_fit <-
+  coef(summary(lm(glucose_noisy ~ BMI, data = hers_me)))["BMI", ]
+```
+
 We now leave BMI alone,
 and add an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error with [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 10 mg/dL to each glucose value.
-The [slope of](#def-population-slope) measured glucose on BMI is 0.504,
-close to the slope of 0.488 for true glucose.
+The [slope of](#def-population-slope) measured glucose on BMI is `r sprintf("%.3f", glucose_noisy_fit[1])`,
+close to the slope of `r sprintf("%.3f", glucose_fit[1])` for true glucose.
 The errors make the [slope](#def-population-slope) less precise:
-its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is 0.059 instead of 0.041.
+its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is `r sprintf("%.3f", glucose_noisy_fit[2])` instead of `r sprintf("%.3f", glucose_fit[2])`.
 @fig-outcome-error shows that the errors spread the dots up and down,
 which leaves the steepness of the line almost unchanged.
 

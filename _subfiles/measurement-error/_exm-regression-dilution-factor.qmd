@@ -4,15 +4,15 @@
 By @rem-reliability-ratio, the [reliability ratio](#def-reliability-ratio) is at most 1,
 so classical error moves the [slope](#def-population-slope) toward 0.
 
-The reliability ratio of measured BMI is 0.541 (@exm-reliability-ratio),
-so @thm-regression-dilution gives a [slope of](#def-population-slope) $0.541 \times 0.488 = 0.264$ for measured BMI.
-The simulated [slope](#def-population-slope) is 0.260,
+The reliability ratio of measured BMI is `r sprintf("%.3f", bmi_reliability)` (@exm-reliability-ratio),
+so @thm-regression-dilution gives a [slope of](#def-population-slope) $`r sprintf("%.3f", bmi_reliability)` \times `r sprintf("%.3f", bmi_slope)` = `r sprintf("%.3f", bmi_reliability * bmi_slope)`$ for measured BMI.
+The simulated [slope](#def-population-slope) is `r sprintf("%.3f", noisy_slope)`,
 which differs slightly
 because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.
 
 A study that knew only the measured values and the reliability ratio could correct its slope by dividing:
-$0.260 / 0.541 = 0.481$,
-close to the slope of 0.488 for true BMI.
+$`r sprintf("%.3f", noisy_slope)` / `r sprintf("%.3f", bmi_reliability)` = `r sprintf("%.3f", noisy_slope / bmi_reliability)`$,
+close to the slope of `r sprintf("%.3f", bmi_slope)` for true BMI.
 @fig-regression-dilution-factor repeats the comparison with new simulated errors of different sizes.
 
 :::{#fig-regression-dilution-factor}
