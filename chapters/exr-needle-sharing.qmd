@@ -472,15 +472,12 @@ glm1 |>
 ---
 
 ```{r}
-#| fig-cap: "Fitted Poisson model: expected sharing by age and housing status"
-#| label: fig-needles-pois
+#| label: needles-pois-predictions
 #| code-fold: true
-library(ggplot2)
-
 # Predicted expected counts across age for the two homelessness groups,
 # holding the other covariates at their reference levels (hplsns at its
-# median). The model has no offset, so predict(type = "response") returns
-# the expected number of shared syringes directly.
+# median). The model has no offset, so exponentiating the linear
+# predictor gives the expected number of shared syringes directly.
 ref_lvl <- function(v) levels(glm1$model[[v]])[1]
 pred_grid <- expand.grid(
   age = seq(min(glm1$model$age), max(glm1$model$age), length.out = 100),
@@ -492,11 +489,27 @@ pred_grid <- expand.grid(
   sexabuse = ref_lvl("sexabuse"),
   hplsns = median(glm1$model$hplsns)
 )
-pred_grid$shared_syr <- predict(glm1, newdata = pred_grid, type = "response")
+pred_link <- predict(glm1, newdata = pred_grid, type = "link", se.fit = TRUE)
+pred_grid$shared_syr <- exp(pred_link$fit)
+# 95% intervals are computed on the log scale, then exponentiated:
+pred_grid$lower <- exp(pred_link$fit - 1.96 * pred_link$se.fit)
+pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
+```
 
+:::{#fig-needles-pois}
+
+```{r}
+#| code-fold: true
+library(ggplot2)
 ggplot(glm1$model) +
   aes(x = age, y = shared_syr, colour = homeless) +
   geom_point(alpha = 0.4) +
+  geom_ribbon(
+    data = pred_grid,
+    aes(ymin = lower, ymax = upper, fill = homeless),
+    alpha = 0.2,
+    colour = NA
+  ) +
   geom_line(data = pred_grid, linewidth = 1) +
   scale_y_continuous(
     transform = "pseudo_log",
@@ -504,11 +517,21 @@ ggplot(glm1$model) +
   ) +
   labs(
     y = "Number of shared syringes (30 days)",
-    colour = "Housing status"
+    colour = "Housing status",
+    fill = "Housing status"
   ) +
   theme_bw() +
   theme(legend.position = "bottom")
 ```
+
+[Fitted](Linear-models-overview.qmd#def-fitted-value) [Poisson model](#def-poisson-reg): [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) sharing by age and housing status.
+The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level),
+and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
+The shaded bands are pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+from the model-based [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
+The dots are the observed [counts](https://morrison-lab.github.io/sds/data.html#def-count).
+
+:::
 
 ## Interpreting the coefficients {.smaller}
 
@@ -590,7 +613,8 @@ adjusting for the other covariates.
 
 ::: {.callout-warning title="Overdispersion caveat"}
 These data are highly [overdispersed](#def-overdispersion) --- the variance far exceeds the mean ---
-so the model-based Poisson [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small.
+so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small,
+and the bands in @fig-needles-pois are too narrow.
 @vittinghoff2e [§8.3.1] recommends robust standard errors or a
 [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
 :::

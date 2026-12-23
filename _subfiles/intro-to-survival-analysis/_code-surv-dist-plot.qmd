@@ -1,0 +1,44 @@
+```{r}
+#| label: surv-dist-setup
+#| code-fold: true
+library(ggplot2)
+
+# survival and hazard of one distribution,
+# next to the exponential distribution with the same median (5 years)
+plot_surv_dist <- function(surv, haz, name) {
+  exp_rate <- log(2) / 5
+  curves <- tibble::tibble(time = seq(0.01, 15, by = 0.01))
+  exp_name <- "Exponential"
+  dplyr::bind_rows(
+    dplyr::mutate(curves, dist = name, "S(t)" = surv(time), "h(t)" = haz(time)),
+    dplyr::mutate(
+      curves,
+      dist = exp_name, "S(t)" = exp(-exp_rate * time), "h(t)" = exp_rate
+    )
+  ) |>
+    tidyr::pivot_longer(c("S(t)", "h(t)"), names_to = "fn") |>
+    dplyr::mutate(
+      dist = factor(.data$dist, c(name, exp_name)),
+      fn = factor(
+        .data$fn,
+        c("S(t)", "h(t)"),
+        c("Survival probability", "Hazard (events per year)")
+      )
+    ) |>
+    ggplot(
+      aes(
+        x = .data$time,
+        y = .data$value,
+        color = .data$dist,
+        linetype = .data$dist
+      )
+    ) +
+    geom_line() +
+    geom_vline(xintercept = 5, linetype = "dotted") +
+    facet_wrap(vars(.data$fn), scales = "free_y") +
+    expand_limits(y = 0) +
+    labs(x = "Time, t (years)", y = "Value", color = NULL, linetype = NULL) +
+    theme_bw() +
+    theme(legend.position = "bottom")
+}
+```

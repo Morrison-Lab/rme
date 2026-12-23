@@ -215,7 +215,7 @@ the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz)
 
 ::: notes
 Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) have also been proposed.
-To derive it as a [profile likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-profile-loglik), substitute the proportional-hazards
+To derive it as a [profile likelihood](https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik), substitute the proportional-hazards
 decomposition into the full censored-data likelihood
 (@lem-censored-lik):
 :::

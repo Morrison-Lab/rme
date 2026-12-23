@@ -1,0 +1,8 @@
+:::{#rem-press-loocv}
+#### PRESS is leave-one-out cross-validation
+
+Dividing [PRESS](#def-press) by $n$ gives the [leave-one-out cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-loocv) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [mean squared error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-mse):
+[$k$-fold cross-validation](#def-kfold) with $k = n$, so that each [fold](https://morrison-lab.github.io/sds/model-validation.html#def-folds) holds one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+Models [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same $n$ observations therefore have the same ranking by PRESS and by leave-one-out cross-validation.
+
+:::

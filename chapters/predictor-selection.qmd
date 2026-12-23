@@ -175,32 +175,82 @@ especially for large $n$.
 
 {{< include _subfiles/predictor-selection/_exm-aic-lrt.qmd >}}
 
+## Leave-one-out prediction error {#sec-pred-sel-press}
+
+[AIC](Linear-models-overview.qmd#def-aic) and [BIC](Linear-models-overview.qmd#def-bic) judge a model by its maximized [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), less a penalty for its size.
+[PRESS](#def-press) instead is based on how far the model's [predictions](Linear-models-overview.qmd#def-predicted-value) fall from [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that were not used to fit it.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-press.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-press-loocv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-press-shortcut.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-press.qmd >}}
+
+## Mallows's $C_p$ {#sec-pred-sel-cp}
+
+[Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by $n$,
+plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](Intro-to-GLMs.qmd#def-predictors).
+Here $\est{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration.
+A smaller value is better.
+If the residual variance is treated as known,
+it [ranks linear models in the same order as AIC](https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-mallows-cp-scales.qmd >}}
+
 ## Comparing models for LDL
 
-::: {#tbl-model-comparison}
+Every criterion in @tbl-model-comparison compares fits to the same [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome),
+so all five models use the participants whose body mass index was recorded.
 
 ```{r}
-
-library(tibble)
+#| label: fit-model-comparison
+#| code-fold: true
+hers_ldl_bmi <- hers_ldl |> dplyr::filter(!is.na(BMI))
 
 models_ldl <- list(
-  "HT only" = lm(LDL ~ HT, data = hers_ldl),
-  "HT + age" = lm(LDL ~ HT + age, data = hers_ldl),
-  "HT + statins" = lm(LDL ~ HT + statins, data = hers_ldl),
+  "HT only" = lm(LDL ~ HT, data = hers_ldl_bmi),
+  "HT + age" = lm(LDL ~ HT + age, data = hers_ldl_bmi),
+  "HT + statins" = lm(LDL ~ HT + statins, data = hers_ldl_bmi),
   "HT + age + BMI + diabetes + statins" = lm(
     LDL ~ HT + age + BMI + diabetes + statins,
-    data = hers_ldl
+    data = hers_ldl_bmi
   ),
   "Full model" = lm(
     LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
-    data = hers_ldl
+    data = hers_ldl_bmi
   )
 )
 
-tibble(
+press <- function(model) {
+  sum((resid(model) / (1 - hatvalues(model)))^2)
+}
+
+# residual variance of the largest model
+full_sigma2 <- sigma(models_ldl[["Full model"]])^2
+
+mallows_cp <- function(model) {
+  n_predictors <- length(coef(model)) - 1
+  (deviance(model) + 2 * n_predictors * full_sigma2) / nobs(model)
+}
+
+model_comparison <- tibble::tibble(
   Model = names(models_ldl),
   AIC = sapply(models_ldl, AIC),
   BIC = sapply(models_ldl, BIC),
+  PRESS = sapply(models_ldl, press),
+  Cp = sapply(models_ldl, mallows_cp),
   Adj_R2 = sapply(
     models_ldl,
     function(m) summary(m)$adj.r.squared
@@ -208,9 +258,34 @@ tibble(
 )
 ```
 
-Comparison of LDL models by AIC, BIC, and adjusted $R^2$.
+::: {#tbl-model-comparison}
+
+```{r}
+#| label: model-comparison
+#| code-fold: true
+knitr::kable(model_comparison, digits = c(0, 1, 1, 0, 1, 4))
+```
+
+Comparison of LDL models by [AIC](Linear-models-overview.qmd#def-aic), [BIC](Linear-models-overview.qmd#def-bic), [PRESS](#def-press), [Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp), and adjusted $R^2$,
+for the `r nobs(models_ldl[[1]])` participants with recorded body mass index.
 
 :::
+
+[AIC](Linear-models-overview.qmd#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+[BIC](Linear-models-overview.qmd#def-bic) charges more per predictor,
+and it favors the model with only hormone therapy and statins.
+
+## Other ways to validate a model {#sec-pred-sel-validation-methods}
+
+- A single [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) is the simplest check:
+  fit each model to one part of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compare their errors on the other part.
+  The answer depends on how the data happened to be split.
+- [$k$-fold cross-validation](#def-kfold) uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, at the cost of $k$ fits per model.
+  It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
+- [Nested cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-nested-cv) is for estimating the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of a model that was itself chosen by cross-validation.
+- The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement,
+  and compares its [predictions](Linear-models-overview.qmd#def-predicted-value) with the observations that each sample left out
+  [@hastie2009esl2e, section 7.11].
 
 # Penalized regression {#sec-pred-sel-lasso}
 
