@@ -17,7 +17,8 @@ $$
 $$ {#eq-linear-smoother-se}
 
 To find each $w_i(x)$,
-we refit the [spline](#def-spline) to an [outcome](Intro-to-GLMs.qmd#def-outcome) that is 1 at one age and 0 at every other age.
+we refit the [spline](#def-spline) to an [outcome](Intro-to-GLMs.qmd#def-outcome)
+that is 1 at one age and 0 at every other age.
 
 ```{r}
 #| label: lab-smooth-r
