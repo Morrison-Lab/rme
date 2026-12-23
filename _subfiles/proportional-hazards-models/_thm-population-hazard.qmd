@@ -1,0 +1,46 @@
+:::{#thm-population-hazard}
+#### The population hazard is a mean over the people still at risk
+
+Let $A$ be the treatment,
+and let $G$ be a [risk](binary-outcome-associations.qmd#def-risk-epi) group with values $g = 1, \ldots, K$.
+Let $\haz(t \given g, a)$ be the [hazard](intro-to-survival-analysis.qmd#def-hazard) in risk group $g$ under treatment $a$,
+for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time-to-event variable $T$.
+Then the hazard among everyone with treatment $a$ is the mean of the group hazards,
+weighted by the share of each group among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk):
+
+$$
+\haz(t \given a)
+= \sum_{g=1}^{K} \P(G = g \given T \ge t, A = a) \, \haz(t \given g, a)
+$$ {#eq-population-hazard}
+
+:::
+
+::: proof
+$$
+\ba
+\haz(t \given a)
+&= \frac{\dens(t \given a)}{\surv(t \given a)}
+&& \text{(hazard)}
+\\
+&= \frac{\sum_{g} \P(G = g \given a) \, \dens(t \given g, a)}{\surv(t \given a)}
+&& \text{(total prob.)}
+\\
+&= \frac{\sum_{g} \P(G = g \given a) \, \surv(t \given g, a) \, \haz(t \given g, a)}{\surv(t \given a)}
+&& (\dens = \surv \haz)
+\\
+&= \sum_{g} \frac{\P(G = g \given a) \, \surv(t \given g, a)}{\surv(t \given a)} \, \haz(t \given g, a)
+&& \text{(distribute)}
+\\
+&= \sum_{g} \frac{\P(G = g \given a) \, \P(T \ge t \given g, a)}{\P(T \ge t \given a)} \, \haz(t \given g, a)
+&& \text{(continuous)}
+\\
+&= \sum_{g} \P(G = g \given T \ge t, a) \, \haz(t \given g, a)
+&& \text{(Bayes)}
+\ea
+$$ {#eq-population-hazard-proof}
+
+The first and third lines use the relation between
+[the hazard, the density, and the survival function](intro-to-survival-analysis.qmd#thm-hazard-dens-surv).
+The second line uses the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob),
+and the last line uses [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
+:::
