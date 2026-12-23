@@ -12,6 +12,8 @@ format:
 
 ---
 
+<!-- check-sources-record: allow: this package's data folder holds only R datasets, and a sources.csv there stops R CMD INSTALL; the survey of open materials is in the pull request that added this page -->
+
 {{< include shared-config.qmd >}}
 
 {{< include _subfiles/study-designs/_setup-wcgs-cohort.qmd >}}
