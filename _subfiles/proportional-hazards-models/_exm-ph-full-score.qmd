@@ -3,24 +3,38 @@
 
 <!-- no-figure: a four-row table -->
 
+```{r}
+#| label: cox-four-expected-values
+#| code-fold: true
+cox_four_expected <- data.frame(
+  exposed = c(1, 0, 1, 0),
+  event = c(1, 1, 1, 0),
+  cuhaz = cox_four_cuhaz[c(1, 2, 3, 3)]
+) |>
+  dplyr::mutate(
+    expected = cuhaz * cox_four_hr^exposed,
+    residual = event - expected
+  )
+```
+
 @tbl-cox-four-expected evaluates the parts of @eq-ph-full-score for the subjects in @tbl-cox-four,
-at the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 2.56 and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz).
+at the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of `r sprintf("%.2f", cox_four_hr)` and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz).
 
 :::{#tbl-cox-four-expected}
 
 | Subject | $x_j$ | $D_j$ | $\ecuhaz_0(Y_j)$ | [Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Observed minus expected |
 |:-------:|:-----:|:-----:|:----------------:|:--------:|:-----------------------:|
-| A       | 1     | 1     | 0.140            | 0.36     | 0.64                    |
-| B       | 0     | 1     | 0.360            | 0.36     | 0.64                    |
-| C       | 1     | 1     | 0.640            | 1.64     | -0.64                   |
-| D       | 0     | 0     | 0.640            | 0.64     | -0.64                   |
+| A | 1 | 1 | `r sprintf("%.3f", cox_four_expected$cuhaz[1])` | `r sprintf("%.2f", cox_four_expected$expected[1])` | `r sprintf("%.2f", cox_four_expected$residual[1])` |
+| B | 0 | 1 | `r sprintf("%.3f", cox_four_expected$cuhaz[2])` | `r sprintf("%.2f", cox_four_expected$expected[2])` | `r sprintf("%.2f", cox_four_expected$residual[2])` |
+| C | 1 | 1 | `r sprintf("%.3f", cox_four_expected$cuhaz[3])` | `r sprintf("%.2f", cox_four_expected$expected[3])` | `r sprintf("%.2f", cox_four_expected$residual[3])` |
+| D | 0 | 0 | `r sprintf("%.3f", cox_four_expected$cuhaz[4])` | `r sprintf("%.2f", cox_four_expected$expected[4])` | `r sprintf("%.2f", cox_four_expected$residual[4])` |
 
 Observed and expected events at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 :::
 
 Only the exposed subjects, A and C, have a nonzero [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
-so the [full score](#thm-ph-full-score) is $0.64 - 0.64 = 0$.
+so the [full score](#thm-ph-full-score) is $`r sprintf("%.2f", cox_four_expected$residual[1])` + (`r sprintf("%.2f", cox_four_expected$residual[3])`) = 0$.
 The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) numbers of events add up to 3, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 which is the observed number of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 :::

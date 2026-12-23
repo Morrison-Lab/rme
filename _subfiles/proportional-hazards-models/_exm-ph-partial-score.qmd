@@ -1,6 +1,12 @@
 :::{#exm-ph-partial-score}
 #### Estimating a log hazard ratio from four subjects
 
+```{r}
+#| label: cox-four-hr
+#| code-fold: true
+cox_four_hr <- (1 + sqrt(17)) / 2
+```
+
 For the subjects in @tbl-cox-four, @thm-ph-partial-score and @exm-ph-risk-set-mean give
 
 $$
@@ -25,10 +31,10 @@ $$ {#eq-cox-four-quadratic}
 The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
 
 $$
-\ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx 2.56
+\ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx `r sprintf("%.2f", cox_four_hr)`
 $$ {#eq-cox-four-root}
 
-So the estimate of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 0.941.
+So the estimate of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is `r sprintf("%.3f", log(cox_four_hr))`.
 @fig-cox-four shows that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
 
 ::::{#fig-cox-four}
@@ -44,7 +50,7 @@ cox_four_loglik <- function(beta) {
 ggplot2::ggplot() +
   ggplot2::geom_function(fun = cox_four_loglik, xlim = c(-3, 5)) +
   ggplot2::geom_vline(
-    xintercept = log((1 + sqrt(17)) / 2),
+    xintercept = log(cox_four_hr),
     linetype = "dotted"
   ) +
   ggplot2::labs(
@@ -55,7 +61,7 @@ ggplot2::ggplot() +
 ```
 
 [Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for the four subjects in @tbl-cox-four.
-The dotted line is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 0.941.
+The dotted line is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), `r sprintf("%.3f", log(cox_four_hr))`.
 
 ::::
 
