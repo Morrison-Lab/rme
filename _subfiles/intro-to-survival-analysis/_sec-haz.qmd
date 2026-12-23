@@ -82,11 +82,3 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-hazard-ratio-us-sex.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_def-kappa.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_thm-kappa-complement.qmd >}}

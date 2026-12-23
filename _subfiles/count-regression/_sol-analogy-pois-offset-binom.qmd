@@ -1,0 +1,30 @@
+:::{#sol-analogy-pois-offset-binom}
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [count](https://morrison-lab.github.io/sds/data.html#def-count) has the same form,
+with $n$ trials and success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$:
+
+$$
+\mu = n \cdot \pi
+$$ {#eq-binom-mean-trials}
+
+Each trial is one chance for a success,
+so $n$ is an [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in the binomial model.
+@tbl-exposure-trials compares it with the exposure in a [Poisson model](#def-poisson-reg).
+
+The two models nearly agree when successes are rare.
+For example, 1000 trials with a success probability of 0.003 have a mean of 3 successes.
+The binomial probability of no successes is 0.0496,
+and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) probability with the same mean is 0.0498.
+
+:::{#tbl-exposure-trials}
+
+| Quantity | [Poisson](#def-poisson-reg) | [Binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) |
+|:---------|:-------:|:--------:|
+| [Exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) | time, $t$ | trials, $n$ |
+| Mean per unit of exposure | [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), $\lambda$ | [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi$ |
+| [Offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) with a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) link | $\logf{t}$ | $\logf{n}$ |
+| Largest possible value | none | $n$ |
+| [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | $\lambda \cdot t$ | $n \cdot \pi \cdot (1 - \pi)$ |
+
+Exposure in Poisson and binomial models
+:::
+:::

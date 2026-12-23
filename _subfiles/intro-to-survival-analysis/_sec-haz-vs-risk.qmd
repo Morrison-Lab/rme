@@ -1,3 +1,11 @@
 {{< include _subfiles/intro-to-survival-analysis/_sec-haz-vs-risk-before-def.qmd >}}
 {{< include _subfiles/intro-to-survival-analysis/_def-discrete-haz-risk.qmd >}}
 {{< include _subfiles/intro-to-survival-analysis/_sec-haz-vs-risk-after-def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_def-kappa.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-kappa-complement.qmd >}}
