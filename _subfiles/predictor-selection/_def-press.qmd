@@ -1,0 +1,14 @@
+:::{#def-press}
+#### Prediction sum of squares (predicted residual sum of squares, PRESS)
+
+Let $\fittedwo{i}{\vx_i}$ be the [predicted value](Linear-models-overview.qmd#def-predicted-value) of the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$
+from the model [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) without [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$.
+The **prediction sum of squares** (**PRESS**),
+also called the **predicted residual sum of squares**,
+is
+
+$$\text{PRESS} \eqdef \sumin \sqf{y_i - \fittedwo{i}{\vx_i}}.$$ {#eq-press}
+
+A smaller PRESS is better [@allen1974relationship].
+
+:::
