@@ -77,13 +77,17 @@ see <https://d-morrison.github.io/cie/>.
 
 ::: notes
 Counterparts in the lab's other notes:
-[confounder in cie](https://morrison-lab.github.io/cie/confounding.html#def-confounder), which has the same meaning,
-and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7), which does not.
+[confounder in cie](https://morrison-lab.github.io/cie/confounding.html#def-confounder),
+which has the same meaning,
+and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7),
+which does not.
 In win, a variable is a [confounder](#def-confounder)
-if treated and untreated people are [exchangeable](#def-exchangeability) given that variable but not without it.
+if treated and untreated people are [exchangeable](#def-exchangeability)
+given that variable but not without it.
 A variable that is not a common cause can meet that definition,
 for example one that lies between the common cause and the treatment.
-A common cause can also fail it, for example when another common cause is left out.
+A common cause can also fail it,
+for example when another common cause is left out.
 :::
 
 {{< slidebreak >}}

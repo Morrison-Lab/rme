@@ -14,7 +14,8 @@ Counterparts in the lab's other notes:
   which also covers selecting on a collider by design,
   and colliders that do not open a path between the exposure and the [outcome](Intro-to-GLMs.qmd#def-outcome).
   The closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias),
-  which covers design and analysis, and also conditioning on a descendant of a collider.
+  which covers design and analysis,
+  and also conditioning on a descendant of a collider.
 
 - [Backdoor criterion](#def-backdoor-criterion):
   [backdoor criterion in cie](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-criterion)

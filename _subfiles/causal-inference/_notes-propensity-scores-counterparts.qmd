@@ -12,7 +12,8 @@ Counterparts in the lab's other notes:
   of the [covariates](Intro-to-GLMs.qmd#def-predictors) given the score.
   The one here describes a balancing score by its use, removing [confounding](#def-confounding-obs).
   The two are not equivalent.
-  A score that balances the covariates removes confounding only if adjusting for those covariates is enough to remove it,
+  A score that balances the covariates removes confounding
+  only if adjusting for those covariates is enough to remove it,
   and a score can remove confounding without balancing all of them.
 
 - [Inverse probability weighting](#def-ipw):
@@ -23,7 +24,7 @@ Counterparts in the lab's other notes:
   [IP weighted mean in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weighted-mean),
   and [Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek).
   The estimator here is the Hájek estimator of cie, with [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [weights](#def-ipw).
-  The Hájek estimator in win is written with the true treatment [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+  The Hájek estimator in win is defined with the true treatment [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
   as are the separate definitions of the weights in cie and win.
   Inverse probability weighting in cie names the general method,
   and the IP weighted mean in win is a [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), not an estimator.

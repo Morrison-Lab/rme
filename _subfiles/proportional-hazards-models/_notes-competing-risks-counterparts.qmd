@@ -5,7 +5,8 @@ Counterparts in the lab's other notes:
 - [Competing Risks Data](#def-competing-risks):
   [competing event in cie](https://morrison-lab.github.io/cie/competing-events.html#def-competing-event)
   and [competing event in win](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-competing-event).
-  Both define the [competing event](#def-competing-risks) itself, and the definition here is of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that result.
+  Both define the [competing event](#def-competing-risks) itself,
+  and the definition here is of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that result.
 
 - [Cause-Specific Hazard Function](#def-cause-specific-hazard):
   [cause-specific hazard in cie](https://morrison-lab.github.io/cie/competing-events.html#def-cause-specific-hazard)
@@ -20,6 +21,7 @@ Counterparts in the lab's other notes:
   and [cumulative incidence (risk) in win](https://morrison-lab.github.io/win/chapters/17-causal-survival-analysis.html#def-survival-risk-hazard-time).
   The one in win is 1 minus the [survival](intro-to-survival-analysis.qmd#def-surv-fn),
   and its definition does not mention [competing risks](#def-competing-risks).
-  The two definitions match only if a person who has a [competing event](#def-competing-risks) first gets an infinite survival time.
+  The two definitions match
+  only if a person who has a [competing event](#def-competing-risks) first gets an infinite survival time.
 
 :::
