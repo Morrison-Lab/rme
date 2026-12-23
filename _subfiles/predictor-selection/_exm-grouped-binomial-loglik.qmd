@@ -99,7 +99,7 @@ tibble::tibble(
   ggplot2::theme_bw()
 ```
 
-[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the linear beetle model by [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), with the best [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) term for each slope.
+[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the linear beetle model by [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), with the best [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each slope.
 The panels have different vertical axes.
 
 :::
