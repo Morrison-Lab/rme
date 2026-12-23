@@ -1,0 +1,15 @@
+:::{#rem-intxn-two-readings}
+#### Choosing a reading
+
+@thm-intxn-two-readings gives two readings of one coefficient,
+and they answer different questions.
+The [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) compares the association between age and birthweight across the sexes.
+The [slope of differences](#def-coef-interp-procedure) describes
+how the [difference](#def-coef-interp-procedure) between the sexes depends on age.
+Choose the reading that matches the [covariate](Intro-to-GLMs.qmd#def-predictors) you are studying.
+
+The first equality in @eq-intxn-two-readings doesn't use the straight lines in the model.
+It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(m,a)$ that has a slope with respect to $a$.
+The straight lines are what make the common value a single number, $\b_{AM}$,
+instead of a function of $a$.
+:::

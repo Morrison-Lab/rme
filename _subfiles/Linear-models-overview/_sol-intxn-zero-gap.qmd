@@ -1,0 +1,35 @@
+:::{#sol-intxn-zero-gap}
+#### Finding the age with no estimated gap
+
+```{r}
+#| label: intxn-zero-gap-calc
+#| code-fold: true
+zero_age <- -b2[["sexmale"]] / b2[["sexmale:age"]]
+```
+
+By @eq-intxn-gap, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap is $\eb_M + \eb_{AM} a$.
+We set it to 0 and solve for $a$:
+
+$$
+\ba
+\eb_M + \eb_{AM} a &= 0
+\\
+\eb_{AM} a &= -\eb_M
+&& \text{(subtract } \eb_M\text{)}
+\\
+a &= -\frac{\eb_M}{\eb_{AM}}
+&& \text{(divide by } \eb_{AM}\text{)}
+\\
+&= -\frac{`r round(b2[["sexmale"]], 1)`}{`r round(b2[["sexmale:age"]], 2)`}
+&& \text{(estimates)}
+\\
+&= `r round(zero_age, 1)`
+\ea
+$$ {#eq-intxn-zero-gap}
+
+The [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) cross at `r round(zero_age, 1)` weeks.
+This result is not believable.
+The gestational ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from `r min(bw$age)` to `r max(bw$age)` weeks,
+so the crossing relies on both lines staying straight
+far beyond the ages that we observed.
+:::

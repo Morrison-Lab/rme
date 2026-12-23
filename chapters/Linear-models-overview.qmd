@@ -69,6 +69,10 @@ rather than the least-squares and [maximum likelihood estimation](https://morris
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding.qmd >}}
 
+# Two readings of an interaction coefficient {#sec-intxn-two-readings}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_intxn_two_readings.qmd >}}
+
 # Fitting linear models {#sec-est-LMs}
 
 ::: {.callout-tip title="Video tutorial"}
