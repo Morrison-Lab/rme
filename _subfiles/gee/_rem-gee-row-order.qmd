@@ -1,0 +1,21 @@
+:::{#rem-gee-row-order}
+#### Sort the rows by cluster first
+
+Both packages treat each run of consecutive [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with the same `id` as one cluster.
+If the rows of a cluster are not together,
+the software [counts](https://morrison-lab.github.io/sds/data.html#def-count) too many clusters.
+For example,
+sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd makes `geeglm()` find 56 clusters instead of 15,
+with no error or warning:
+
+```{r}
+#| label: cbpp-gee-unsorted
+#| code-fold: show
+cbpp_unsorted <- update(
+  cbpp_gee,
+  data = dplyr::arrange(cbpp_animals, period, herd)
+)
+length(cbpp_unsorted$geese$clusz)
+length(cbpp_gee$geese$clusz)
+```
+:::

@@ -82,7 +82,8 @@ Suggests:
     lintr,
     purrr,
     pkgdown,
-    cmprsk
+    cmprsk,
+    geepack
 RoxygenNote: 7.3.3
 License: MIT + file LICENSE
 Config/build/copy-method: link
