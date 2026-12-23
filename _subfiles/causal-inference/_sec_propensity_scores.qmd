@@ -52,6 +52,9 @@ Counterparts in the lab's other notes:
 That definition requires the treatment to be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind)
 of the [covariates](Intro-to-GLMs.qmd#def-predictors) given the score.
 The one here describes a balancing score by its use, removing [confounding](#def-confounding-obs).
+The two are not equivalent.
+A score that balances the covariates removes confounding only if those covariates are enough to control it,
+and a score can remove confounding without balancing all of them.
 :::
 
 ## Propensity score estimation {#sec-ps-estimation}
@@ -106,11 +109,14 @@ $$\Est{\E{Y(a)}}_{\text{IPW}} \eqdef
 ::: notes
 Counterparts in the lab's other notes:
 [inverse probability weight in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-ip-weights),
+[inverse probability weighting in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-ip-weighting),
 [Hájek estimator in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-hajek),
 [IP weights in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weights),
-and [Horvitz-Thompson and Hajek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek).
-The estimator here is the one that cie and win call the Hájek estimator.
-Both sites define the weights with the true propensity score rather than an estimated one.
+[IP weighted mean in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weighted-mean),
+and [Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek).
+The estimator here is the Hájek estimator of cie, with estimated weights.
+The Hájek estimator in win is written with the true treatment probabilities,
+as are the separate definitions of the weights in cie and win.
 :::
 
 {{< slidebreak >}}
@@ -127,7 +133,8 @@ effectively removing [confounding](#def-confounding-obs).
 Counterparts in the lab's other notes:
 [pseudo-population in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-pseudo-population)
 and [pseudo-population in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-pseudo-population-ch2).
-Both use the true propensity score in the weights.
+Chapter 12 of win also defines a [pseudo-population for any weights](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-pseudo-population).
+The first two use the true propensity score in the weights.
 The weights here are estimated.
 :::
 

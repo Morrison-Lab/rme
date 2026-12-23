@@ -102,7 +102,10 @@ the bias from the non-causal path that the adjustment opens between $X$ and $Y$.
 Counterparts in the lab's other notes:
 [collider bias in cie](https://morrison-lab.github.io/cie/collider-bias.html#def-collider-bias),
 which also covers selecting on a collider by design.
-Its closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias).
+The closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias),
+which covers design and analysis, and also conditioning on a descendant of a collider,
+but only when the collider is affected by the treatment or one of its causes,
+and by the outcome or one of its causes.
 :::
 
 {{< slidebreak >}}

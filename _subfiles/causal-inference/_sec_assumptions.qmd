@@ -53,6 +53,7 @@ and [conditional exchangeability in win](https://morrison-lab.github.io/win/chap
 Both ask only that the treatment be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of each [potential outcome](#def-potential-outcomes) separately.
 The definition here asks that it be independent of the two jointly.
 In cie and win, "exchangeability" without a qualifier means the unconditional version.
+In win, [ignorability](https://morrison-lab.github.io/win/chapters/03-observational-studies.html#def-ignorability) also requires [positivity](#def-positivity).
 :::
 
 {{< slidebreak >}}

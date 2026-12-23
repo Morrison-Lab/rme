@@ -79,6 +79,7 @@ In win, a variable is a [confounder](#def-confounder)
 if the treatment groups are [exchangeable](#def-exchangeability) given that variable but not without it.
 A variable that is not a common cause can meet that definition,
 for example one that lies between the common cause and the treatment.
+A common cause can also fail it, for example when another common cause is left out.
 :::
 
 {{< slidebreak >}}
