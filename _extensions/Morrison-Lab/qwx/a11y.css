@@ -1,0 +1,41 @@
+/* WCAG 2.1 AA fixes for Quarto's HTML output (Morrison-Lab/csci201#203).
+ * Found by axe-core on the lab's notes sites, 2026-12-17. */
+
+/* 1.4.1 Use of Color: a link inside running text needs a cue besides its
+ * colour, since the lab's link colours are 2.4:1 or less against body text
+ * (axe rule link-in-text-block). Citations count too. */
+main.content :is(p, li, td, dd, figcaption) a:not(.btn):not(.nav-link):not(.anchorjs-link) {
+  text-decoration: underline;
+}
+
+/* 1.4.3 Contrast: a link in a callout title sits on the callout's tinted
+ * header, where Bootstrap's default link blue is 3.2:1. Use the title's own
+ * colour, and underline it so it still reads as a link. */
+.callout-header .callout-title-container a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* 1.4.3 Contrast: Quarto paints the previous/next page labels and the
+ * breadcrumb links with Bootstrap's fixed #6c757d, which is 3.4-4.2:1 on the
+ * off-white, parchment and dark pages. Use the page's own text colour. */
+.nav-page .nav-page-text,
+.quarto-title-breadcrumbs .breadcrumb li.breadcrumb-item a {
+  color: var(--bs-body-color);
+}
+
+/* 1.4.3 Contrast: the active table-of-contents entry keeps the theme's
+ * primary blue (with !important), 4.4:1 on the parchment page.
+ * Use the page's text colour; the left border still marks the entry. */
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  color: var(--bs-body-color) !important;
+}
+
+/* 1.4.3 Contrast: axe measures the reference-list links (the DOI and URL
+ * after each entry) at 4.46:1 on the light page. Give them the page's text
+ * colour and an underline, as for links in running text. */
+div.csl-entry a {
+  color: var(--bs-body-color);
+  text-decoration: underline;
+}
