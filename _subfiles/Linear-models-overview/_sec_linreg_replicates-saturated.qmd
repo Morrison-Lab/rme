@@ -175,7 +175,7 @@ plot_PIs_and_CIs <- function(data, model = NULL) {
 ```{r}
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
-Model [-@eq-BW-lm-interact] (linear with age:sex [interaction](Intro-to-GLMs.qmd#def-interaction))
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](Intro-to-GLMs.qmd#def-interaction))
 :::
 
 :::{#fig-max-vs-intxn-fits-max}
@@ -186,7 +186,7 @@ plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 Saturated model
 :::
 
-Model [-@eq-BW-lm-interact] and saturated model for `birthweight` data,
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) and saturated model for `birthweight` data,
 with confidence and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)
 
 :::
@@ -266,10 +266,10 @@ Null model
 ```{r}
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
-Model [-@eq-BW-lm-interact] (linear with age:sex interaction)
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex interaction)
 :::
 
-Null model and model [-@eq-BW-lm-interact] for `birthweight` data,
+Null model and [model](Linear-models-overview.qmd#eq-BW-lm-interact) for `birthweight` data,
 with 95% confidence and prediction intervals.
 
 :::
@@ -327,7 +327,7 @@ No-interactions model (parallel slopes)
 ```{r}
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
-Model [-@eq-BW-lm-interact] (linear with age:sex interaction)
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex interaction)
 :::
 
 :::{#fig-fit-max}

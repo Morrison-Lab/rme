@@ -13,7 +13,7 @@ and the resulting test statistics have different null distributions.
 
 #### Gaussian linear regression deviance
 
-From @eq-linreg-loglik, the Gaussian log-likelihood is:
+From the [Gaussian log-likelihood](Linear-models-overview.qmd#eq-linreg-loglik), the Gaussian log-likelihood is:
 
 $$
 \llik(\hat\beta, \hat\sigma^2)

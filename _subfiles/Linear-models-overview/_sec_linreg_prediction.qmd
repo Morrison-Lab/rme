@@ -9,7 +9,7 @@ $$Y^* = \tp{(\vxs)}\vb + \eps^*$$
 where $\eps^* \sim \ndist{0, \sigma^2}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the training data
 (and therefore independent of $\eb$).
 
-The [predicted value](#def-predicted-value) of $Y^*$ is:
+The [predicted value](Linear-models-overview.qmd#def-predicted-value) of $Y^*$ is:
 
 $$\hat{Y}^* \eqdef \hat\mu(\vxs) = \tp{(\vxs)}\eb$$
 
@@ -151,7 +151,7 @@ See `?predict.lm` for more.
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
 
-Confidence and prediction intervals for `birthweight` model [-@eq-BW-lm-interact]
+Confidence and prediction intervals for `birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact)
 
 :::
 

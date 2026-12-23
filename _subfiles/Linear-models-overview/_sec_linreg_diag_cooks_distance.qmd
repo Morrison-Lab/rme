@@ -74,7 +74,7 @@ We can visualize Cook's distances for all observations using `autoplot` with `wh
 autoplot(bw_lm2, which = 4, ncol = 1) |> print()
 ```
 
-Cook's distance for `birthweight` model with interactions (@eq-BW-lm-interact)
+Cook's distance for `birthweight` model with interactions ([equation](Linear-models-overview.qmd#eq-BW-lm-interact))
 :::
 
 {{< slidebreak >}}

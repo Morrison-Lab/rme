@@ -83,7 +83,7 @@ for classifying outcomes with a fitted [logistic model](logistic-regression.qmd#
 David Rocke's Epi 204 lecture
 [*Variable Selection and Model Choice*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-08.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-4%20Variable%20Selection%20and%20Model%20Choice.pdf))
-covers comparing logistic models with `drop1()`, `add1()`, [AIC](Linear-models-overview.qmd#def-aic), and [BIC](Linear-models-overview.qmd#def-bic),
+covers comparing logistic models with `drop1()`, `add1()`, [AIC](linear-models-fit-and-selection.qmd#def-aic), and [BIC](linear-models-fit-and-selection.qmd#def-bic),
 stepwise selection with `step()`,
 and how heavy variable selection produces spurious findings and [overfitting](#def-overfitting)
 [@rocke2021epi204].
@@ -92,7 +92,7 @@ and how heavy variable selection produces spurious findings and [overfitting](#d
 ::: notes
 
 Testing-based selection methods use statistical tests
-(such as [F-tests](Linear-models-overview.qmd#sec-partial-F-test) or [likelihood ratio tests](logistic-regression.qmd#def-lrt))
+(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](logistic-regression.qmd#def-lrt))
 to decide which predictors to include in a model.
 
 :::
@@ -150,9 +150,9 @@ summary(step_model_ldl)
 When comparing non-nested models,
 we can use information criteria:
 
-- **AIC** ([Akaike Information Criterion](Linear-models-overview.qmd#def-aic)):
+- **AIC** ([Akaike Information Criterion](linear-models-fit-and-selection.qmd#def-aic)):
 $$\text{AIC} = -2\,\est{\llik} + 2p$$
-- **BIC** ([Bayesian Information Criterion](Linear-models-overview.qmd#def-bic)):
+- **BIC** ([Bayesian Information Criterion](linear-models-fit-and-selection.qmd#def-bic)):
 $$\text{BIC} = -2\,\est{\llik} + p\log n$$
 
 where $\est{\llik}$ is the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik),
@@ -177,7 +177,7 @@ especially for large $n$.
 
 ## Leave-one-out prediction error {#sec-pred-sel-press}
 
-[AIC](Linear-models-overview.qmd#def-aic) and [BIC](Linear-models-overview.qmd#def-bic) judge a model by its maximized [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), less a penalty for its size.
+[AIC](linear-models-fit-and-selection.qmd#def-aic) and [BIC](linear-models-fit-and-selection.qmd#def-bic) judge a model by its maximized [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), less a penalty for its size.
 [PRESS](#def-press) instead is based on how far the model's [predictions](Linear-models-overview.qmd#def-predicted-value) fall from [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that were not used to fit it.
 
 {{< slidebreak >}}
@@ -266,13 +266,13 @@ model_comparison <- tibble::tibble(
 knitr::kable(model_comparison, digits = c(0, 1, 1, 0, 1, 4))
 ```
 
-Comparison of LDL models by [AIC](Linear-models-overview.qmd#def-aic), [BIC](Linear-models-overview.qmd#def-bic), [PRESS](#def-press), [Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp), and adjusted $R^2$,
+Comparison of LDL models by [AIC](linear-models-fit-and-selection.qmd#def-aic), [BIC](linear-models-fit-and-selection.qmd#def-bic), [PRESS](#def-press), [Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp), and adjusted $R^2$,
 for the `r nobs(models_ldl[[1]])` participants with recorded body mass index.
 
 :::
 
-[AIC](Linear-models-overview.qmd#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
-[BIC](Linear-models-overview.qmd#def-bic) charges more per predictor,
+[AIC](linear-models-fit-and-selection.qmd#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+[BIC](linear-models-fit-and-selection.qmd#def-bic) charges more per predictor,
 and it favors the model with only hormone therapy and statins.
 
 ## Other ways to validate a model {#sec-pred-sel-validation-methods}

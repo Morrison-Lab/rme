@@ -1,7 +1,10 @@
 ---
 title: "Linear (Gaussian) Models"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-Linear-models-overview.html
+      - ../moved-anchors.html
   revealjs:
     output-file: Linear-models-overview-slides.html
   pdf:
@@ -78,22 +81,6 @@ and the $p$-value for $R^2$
 :::
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_est.qmd >}}
-
-# Assessing model fit {#sec-assess-LMs}
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_assess.qmd >}}
-
-# Inference about Gaussian Linear Regression Models {#sec-infer-LMs}
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_inference.qmd >}}
-
-# Multiple linear regression: the HERS study {#sec-multiple-lm-hers}
-
-{{< include _subfiles/Linear-models-overview/_sec_hers_worked_example.qmd >}}
-
-# End-of-chapter exercises
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises.qmd >}}
 
 # Exercises {.unnumbered}
 

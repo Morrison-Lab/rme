@@ -3,7 +3,7 @@
 
 For a linear model whose [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
 [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols),
-with [residuals](Linear-models-overview.qmd#def-resid-fitted) $\resid_i$
+with [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\resid_i$
 and [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $\leverage{ii} < 1$,
 each left-out error is the residual divided by one minus the leverage,
 and [PRESS](#def-press) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
@@ -26,7 +26,7 @@ and it makes the added term for observation $i$, $\sqf{u - u}$, equal to zero.
 So the [fitted value](Linear-models-overview.qmd#def-fitted-value) for observation $i$ in the modified data is $u$.
 
 Next, a least squares fitted value is a sum of the outcomes,
-each multiplied by $\leverage{ij}$ from [row $i$ of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [hat matrix](Linear-models-overview.qmd#def-hat-matrix).
+each multiplied by $\leverage{ij}$ from [row $i$ of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix).
 These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
 
 $$

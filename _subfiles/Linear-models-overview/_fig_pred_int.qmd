@@ -8,5 +8,5 @@ bw_lm2 |>
   theme(legend.position = "bottom")
 ```
 
-[Predicted values](#def-predicted-value) and confidence bands for the `birthweight` model with [interaction term](Intro-to-GLMs.qmd#def-interaction-term)
+[Predicted values](Linear-models-overview.qmd#def-predicted-value) and confidence bands for the `birthweight` model with [interaction term](Intro-to-GLMs.qmd#def-interaction-term)
 :::

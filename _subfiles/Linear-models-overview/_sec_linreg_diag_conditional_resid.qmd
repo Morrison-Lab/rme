@@ -1,5 +1,5 @@
 
-If our [Gaussian linear regression model](#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
+If our [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
 
 -   an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
 -   a mean of 0
@@ -22,7 +22,7 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 #### Residuals versus fitted values
 
 ::: notes
-To look for these issues, we can plot the residuals $\resid_i$ against the [fitted values](#def-fitted-value) $\hat y_i$ (@fig-bw_lm2-resid-vs-fitted).
+To look for these issues, we can plot the residuals $\resid_i$ against the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\hat y_i$ (@fig-bw_lm2-resid-vs-fitted).
 :::
 
 :::{#fig-bw_lm2-resid-vs-fitted}
@@ -31,7 +31,7 @@ To look for these issues, we can plot the residuals $\resid_i$ against the [fitt
 autoplot(bw_lm2, which = 1, ncol = 1) |> print()
 ```
 
-`birthweight` model  (@eq-BW-lm-interact): residuals versus fitted values
+`birthweight` model  ([equation](Linear-models-overview.qmd#eq-BW-lm-interact)): residuals versus fitted values
 :::
 
 ::: notes
@@ -72,7 +72,7 @@ Very unusual $x_i$ values can have extreme effects on the model fit, so we might
 autoplot(bw_lm2, which = 5, ncol = 1) |> print()
 ```
 
-`birthweight` model with interactions (@eq-BW-lm-interact): residuals versus leverage
+`birthweight` model with interactions ([equation](Linear-models-overview.qmd#eq-BW-lm-interact)): residuals versus leverage
 :::
 
 ::: notes

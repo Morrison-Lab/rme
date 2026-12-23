@@ -25,8 +25,8 @@ so everyone here should have some understanding of linear regression already.
 
 * @sec-est-LMs: how to estimate linear [regression models](Intro-to-GLMs.qmd#def-regression-model)
 
-* @sec-assess-LMs: how to tell if your model is insufficiently complex
+* [Assessing model fit](linear-models-fit-and-selection.qmd#sec-assess-LMs): how to tell if your model is insufficiently complex
 
-* @sec-infer-LMs: how to quantify uncertainty about our estimates and generate predictions
+* [Inference about Gaussian linear regression models](linear-models-inference.qmd#sec-infer-LMs): how to quantify uncertainty about our estimates and generate predictions
 
 

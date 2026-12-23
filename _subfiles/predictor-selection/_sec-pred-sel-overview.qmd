@@ -36,7 +36,7 @@ These methods have well-known problems and should be used with caution
 (see @sec-pred-sel-stepwise).
 
 3. **Criterion-based selection**:
-Compare models using information criteria such as [AIC](Linear-models-overview.qmd#def-aic) or [BIC](Linear-models-overview.qmd#def-bic).
+Compare models using information criteria such as [AIC](linear-models-fit-and-selection.qmd#def-aic) or [BIC](linear-models-fit-and-selection.qmd#def-bic).
 These criteria balance model fit against complexity
 (see @sec-pred-sel-aic-bic).
 

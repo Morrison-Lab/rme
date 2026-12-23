@@ -1,0 +1,52 @@
+---
+title: "Goodness of Fit and Model Selection for Linear Models"
+format:
+  html: default
+  revealjs:
+    output-file: linear-models-fit-and-selection-slides.html
+  pdf:
+    output-file: linear-models-fit-and-selection-handout.pdf
+  docx:
+    output-file: linear-models-fit-and-selection-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the goodness-of-fit and model selection sections of the linear models chapter and adds no topic -->
+
+```{r}
+include_reference_lines <- FALSE
+```
+
+{{< include _subfiles/Linear-models-overview/_setup-bw-models.qmd >}}
+
+This chapter measures how well a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+[Gaussian linear regression model](Linear-models-overview.qmd) describes the data,
+and compares competing models.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
+
+- the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+  and how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
+:::
+
+# Assessing model fit {#sec-assess-LMs}
+
+## Goodness of fit
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_gof.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_def-replicates.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated.qmd >}}
+
+## Model selection
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
