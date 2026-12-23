@@ -823,7 +823,7 @@ hodg_cox1 |> drop1(test = "Chisq")
 hodg_cox2 |> drop1(test = "Chisq")
 ```
 
-The new model has better (lower) [AIC](Linear-models-overview.qmd#def-aic).
+The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
 ## Checking for Outliers and Influential Observations
 
@@ -1261,7 +1261,7 @@ data.frame(
 ```
 
 ::: notes
-We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](Linear-models-overview.qmd#def-aic) from this comparison:
+We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison:
 the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of the stratified model `hodg_cox3`
 is computed within disease-type strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,

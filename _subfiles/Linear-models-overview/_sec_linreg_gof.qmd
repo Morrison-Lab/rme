@@ -9,33 +9,31 @@ When we use [likelihood ratio tests](logistic-regression.qmd#def-lrt), we are co
 
 Likelihood ratio tests require **nested** models: one must be a special case of the other.
 
-[AIC](#def-aic) and [BIC](#def-bic) can be used to compare both nested and non-nested models.
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can be used to compare both nested and non-nested models.
 
 ---
 
 ### Formulas
 
-:::{#def-aic}
-#### Akaike Information Criterion (AIC)
+[]{#def-aic}
+[]{#def-bic}
 
-$$\text{AIC} = -2 \llik(\hat\theta) + 2 p$$
+The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic) (AIC)
+and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) (BIC)
+are defined in sds:
+
+$$
+\begin{aligned}
+\text{AIC} &= -2 \llik(\hat\theta) + 2 p \\
+\text{BIC} &= -2 \llik(\hat\theta) + p \log(n),
+\end{aligned}
+$$
 
 where $\llik(\hat\theta)$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the
 maximum-likelihood estimates $\hat\theta$,
 $p$ is the number of estimated parameters
 (including $\hat\sigma^2$ for Gaussian models),
 and $n$ is the number of observations.
-:::
-
-{{< slidebreak >}}
-
-:::{#def-bic}
-#### Bayesian Information Criterion (BIC)
-
-$$\text{BIC} = -2 \llik(\hat\theta) + p \log(n)$$
-
-where $\llik(\hat\theta)$, $p$, and $n$ are defined as in @def-aic.
-:::
 
 ---
 
