@@ -69,3 +69,23 @@ To say which, we need the density's *natural parameter*.
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_exm-canonical-score.qmd >}}
+
+## Residuals under a canonical link
+
+<!-- No slidebreak here: the heading shares its slide with the cor-canonical-resid-sum div. -->
+
+{{< include _subfiles/Intro-to-GLMs/_cor-canonical-resid-sum.qmd >}}
+
+{{< include _subfiles/Intro-to-GLMs/_prf-canonical-resid-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-canonical-resid-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-noncanonical-resid-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-canonical-resid-sum.qmd >}}
