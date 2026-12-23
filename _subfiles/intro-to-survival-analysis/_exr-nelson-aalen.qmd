@@ -1,184 +1,21 @@
-:::{#exr-na-curve-by-hand}
-Compute the Nelson-Aalen (NA) estimated survival curve for the data in @tbl-surv1, by hand.
-:::
-
-::::{#sol-na-curve-by-hand .solution}
-
-Let:
-
-- $n$: total sample size
-- $y$: study exit time;
-- $d(y)$: number of events at $y$;
-- $c(y)$: number exiting without events ("censored") at $y$
-- $e(y) = d(y) + c(y)$: total exiting at $y$;
-- $E(y)$: cumulative exits prior to $y$;
-- $r(y) = n - E(y)$: [number at risk](#def-number-at-risk) at $y$;
-- $r^*(y) = r(y) - e(y)$: number at risk after $y$;
-- $\hat{\haz}(y) = \frac{d(y)}{r(y)}$: Nelson-Aalen hazard increment;
-- $\hat{\cs}(y) = \expf{-\hat{\haz}(y)}$: Nelson-Aalen conditional survival factor;
-- $\hat{\cuhaz}_{NA}(y) = \sum_{k:\, y_k \leq y} \hat{\haz}(y_k)$: Nelson-Aalen cumulative hazard estimate;
-  at each exit time $y_k$, update the previous estimate:
-  $\ecuhaz_{NA}(y_k) = \ecuhaz_{NA}(y_{k-1}) + \ehaz(y_k)$,
-  with $\ecuhaz_{NA}(y_0) \eqdef 0$;
-- $\esnaaf{y} = \expf{-\hat{\cuhaz}_{NA}(y)} = \prod_{k:\, y_k \leq y} \hat{\cs}(y_k)$: Nelson-Aalen survival estimate.
-
-:::{#tbl-na-curve}
-```{r}
-#| label: NA-fit-implement
-library(dplyr)
-na_curve <-
-  data1 |>
-  summarise(.by  = Y,
-            events = sum(D == 1),
-            censored = sum(D == 0)) |>
-  arrange(Y) |>
-  mutate(
-    study_size = nrow(data1),
-    exiting = events + censored,
-    exited = cumsum(exiting) |> dplyr::lag(default = 0),
-    at_risk = study_size - exited,
-    r_star = at_risk - exiting,
-    hazard = events / at_risk,
-    kappa = exp(-hazard),
-    cusum_hazard = cumsum(hazard),
-    na_surv_curve = exp(-cusum_hazard)
-  ) |>
-  select(-study_size)
-na_curve |>
-  mutate(
-    hazard_math = paste0("\\frac{", events, "}{", at_risk, "}"),
-    cusum_hazard_round = round(cusum_hazard, 4),
-    na_surv_curve = paste0(
-      "$\\expf{-", cusum_hazard_round, "}",
-      " = ",
-      round(na_surv_curve, 4),
-      "$"
-    ),
-    # update from the previous row's estimate,
-    # instead of re-adding every increment so far:
-    cusum_prev = dplyr::lag(cusum_hazard_round),
-    cusum_hazard = paste0(
-      "$",
-      dplyr::if_else(
-        is.na(cusum_prev),
-        hazard_math,
-        paste0(cusum_prev, " + ", hazard_math)
-      ),
-      " = ",
-      cusum_hazard_round,
-      "$"
-    ),
-    kappa = paste0(
-      "$\\expf{-", hazard_math, "} = ",
-      round(kappa, 4), "$"
-    ),
-    hazard = paste0(
-      "$", hazard_math, " = ",
-      round(hazard, 4), "$"
-    )
-  ) |>
-  select(-hazard_math, -cusum_hazard_round, -cusum_prev) |>
-  rename(
-    `$y$`                                  = Y,
-    `$d(y)$`                               = events,
-    `$c(y)$`                               = censored,
-    `$e(y)$`                               = exiting,
-    `$E(y)$`                               = exited,
-    `$r(y)$`                               = at_risk,
-    `$r^*(y)$`                             = r_star,
-    `$\\hat{\\haz}(y)$`                    = hazard,
-    `$\\hat{\\cs}(y)$`                     = kappa,
-    `$\\hat{\\cuhaz}_{NA}(y)$`             = cusum_hazard,
-    `$\\esnaaf{y}$`                     = na_surv_curve
-  ) |>
-  pander()
-```
-
-Nelson-Aalen survival curve calculations
-
-:::
-
-::::
-
-:::{#exr-na-survfit}
-Implement the NA [survival curve](intro-to-survival-analysis.qmd#def-surv-fn) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in R.
-:::
-
-:::{#sol-na-survfit .solution}
-
-See @tbl-na-curve in @sol-na-curve-by-hand for the manual implementation.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exr-na-curve-by-hand.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-na-survfit-check}
-In the setting of @exr-na-survfit,
-check the output of your implementation against the version in the `survival` package.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exr-na-survfit.qmd >}}
 
-:::{#sol-na-survfit-check .solution}
+{{< slidebreak >}}
 
-Compare @sol-na-survfit with the version from the `survival` package:
+{{< include _subfiles/intro-to-survival-analysis/_exr-na-survfit-check.qmd >}}
 
-```{r}
-#| label: NA-survfit
-NA_model <-
-  data1 |>
-  survfit(formula = surv ~ 1,
-          type = "fleming-harrington")
+{{< slidebreak >}}
 
-NA_model |> summary()
-```
+{{< include _subfiles/intro-to-survival-analysis/_exr-km-na-graph.qmd >}}
 
-:::
+{{< slidebreak >}}
 
-:::{#exr-km-na-graph}
-Add the NA estimated survival curve to the graph from @exr-km-graph-1.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exr-na-median.qmd >}}
 
-:::{#sol-km-na-graph .solution}
+{{< slidebreak >}}
 
-```{r}
-#| label: km-na-fig
-km_and_na <-
-  bind_rows(
-    .id = "model",
-    "Kaplan-Meier" = KM_model |> fortify(surv.connect = FALSE),
-    "Nelson-Aalen" = NA_model |> fortify(surv.connect = FALSE)
-  ) |>
-  as_tibble()
-
-km_and_na |>
-  ggplot(aes(x = time, y = surv, col = model)) +
-  geom_step() +
-  theme_bw() +
-  ylab("Survival probability, S(t) = P(T>t)") +
-  xlab("Survival time (t, days)") +
-  theme(legend.position = "bottom")
-```
-
-:::
-
-:::{#exr-na-median}
-Find the NA estimate of [median survival time](intro-to-survival-analysis.qmd#def-median-survival).
-:::
-
-:::{#sol-na-median .solution}
-
-```{r}
-#| label: na-median
-NA_model |> quantile(prob = 0.5) |> as_tibble()
-```
-
-:::
-
-:::{#exr-compare-km-na}
-Describe the similarities and differences between the graphs of the KM and NA survival function estimates.
-:::
-
-:::{#sol-compare-km-na .solution}
-
-The curves are very similar for this data set, with the KM curve returning slightly lower estimates of survival.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exr-compare-km-na.qmd >}}

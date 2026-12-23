@@ -1,0 +1,12 @@
+:::{#exr-na-median}
+Find the NA estimate of [median survival time](intro-to-survival-analysis.qmd#def-median-survival).
+:::
+
+:::{#sol-na-median .solution}
+
+```{r}
+#| label: na-median
+NA_model |> quantile(prob = 0.5) |> as_tibble()
+```
+
+:::

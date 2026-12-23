@@ -1,0 +1,20 @@
+:::{#exr-na-survfit-check}
+In the setting of @exr-na-survfit,
+check the output of your implementation against the version in the `survival` package.
+:::
+
+:::{#sol-na-survfit-check .solution}
+
+Compare @sol-na-survfit with the version from the `survival` package:
+
+```{r}
+#| label: NA-survfit
+NA_model <-
+  data1 |>
+  survfit(formula = surv ~ 1,
+          type = "fleming-harrington")
+
+NA_model |> summary()
+```
+
+:::

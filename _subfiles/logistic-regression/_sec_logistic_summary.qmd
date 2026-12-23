@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Odds and log-odds {.unnumbered}
 
 These association-measure results are covered in [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd).
@@ -174,7 +172,7 @@ the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessia
 so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex)
 and every solution of the score equation is a global maximum.
 
-**Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-newton-raphson))
+**Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson))
 $$\underbrace{\esttmp{\vb}}_{(p+1) \times 1} \leftarrow \underbrace{\esttmp{\vb}}_{(p+1) \times 1} - \underbrace{\inv{\hessf{\vec y; \esttmp{\vb}}}}_{(p+1) \times (p+1)} \underbrace{\scoref{\vec y; \esttmp{\vb}}}_{(p+1) \times 1}$$
 
 :::{style="column-count: 2; column-gap: 2em;"}

@@ -1,4 +1,4 @@
-The goal of **[prediction](https://morrison-lab.github.io/pds/expectation.html#def-prediction)** is to forecast an outcome $Y$ for new observations,
+The goal of **[prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)** is to forecast an outcome $Y$ for new observations,
 given observed predictor variables $X_1, \ldots, X_p$.
 In a prediction problem,
 the model is often treated as a "black box":

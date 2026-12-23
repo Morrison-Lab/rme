@@ -2,7 +2,6 @@
 #### Poisson regression model
 
 <!-- local-definition-ok: restates the sds Poisson regression model with the coefficient and exposure notation this chapter uses (rme#1523) -->
-<!-- def-equiv-ok: the displayed chain predates this link-only edit; restructuring it is rme#1543 -->
 
 Let $Y$ be a count outcome,
 $\vX$ a covariate vector,
@@ -12,21 +11,17 @@ over which the events in $Y$ are counted.
 A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that,
 given $\vX = \vx$ and $T = t$,
 $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
-
-$$Y \mid \vX = \vx, T = t \sim \Pois(\mu(\vx, t))$$
-
-whose mean is the event rate $\lambda(\vx)$ multiplied by the exposure,
-with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate equal to a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\vx)$ multiplied by the exposure $t$,
+where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
 [@wikipedia_poisson_regression;
 @wiktionary_model]:
 
 $$
-\ba
-\E{Y \mid \vX = \vx, T = t} &= \mu(\vx,t) \\
-\mu(\vx,t) &\eqdef \lambda(\vx)\cdot t \\
-\lambda(\vx) &\eqdef \exp{\eta(\vx)} \\
-\eta(\vx) &\eqdef \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
-\ea
-$${#eq-mean-poisson}
+\logf{\lambda(\vx)} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
+$$ {#eq-log-rate-poisson}
 
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-poisson-reg-mean.qmd >}}
