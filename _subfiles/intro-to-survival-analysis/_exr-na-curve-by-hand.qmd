@@ -4,7 +4,7 @@ Compute the Nelson-Aalen (NA) estimated survival curve for the data in @tbl-surv
 
 ::::{#sol-na-curve-by-hand .solution}
 
-The first three steps of @exm-km-curve-by-hand are the same,
+@exm-km-curve-by-hand has the same first three steps,
 so start from the values of $\ehaz(y)$ in @tbl-km-hazard.
 Steps 4 and 5 are different.
 
@@ -42,14 +42,16 @@ na_columns <-
 **Step 4: add up the values of $\ehaz(y)$.**
 Let $\ecuhaz_{NA}(y) \eqdef \sum_{\set{j:\ y_j \le y}} \ehaz(y_j)$
 be the [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est).
-It starts at 0: $\ecuhaz_{NA}(y_0) \eqdef 0$.
+It starts at 0:
+let $y_0 \eqdef 0$ and $\ecuhaz_{NA}(y_0) \eqdef 0$.
 At each exit time $y_k$, add the new value of $\ehaz$ to the previous result:
 
 $$\ecuhaz_{NA}(y_k) = \ecuhaz_{NA}(y_{k-1}) + \ehaz(y_k)$$ {#eq-na-steps-cuhaz}
 
 @tbl-na-cuhaz adds this quantity.
 The code keeps every digit and rounds only what it prints,
-so the last printed digit can be off by 1, as it is at $y = 10$.
+so the last printed digit can be off by 1,
+as it is at $y = 10$.
 
 :::{#tbl-na-cuhaz}
 
