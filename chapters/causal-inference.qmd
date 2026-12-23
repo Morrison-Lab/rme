@@ -96,7 +96,8 @@ for example when another common cause is left out.
 
 ::: notes
 Counterparts in the lab's other notes:
-[confounding in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounding).
+[confounding in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounding),
+which also names the [systematic bias](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-systematic-bias) that this structure produces.
 :::
 
 {{< slidebreak >}}
