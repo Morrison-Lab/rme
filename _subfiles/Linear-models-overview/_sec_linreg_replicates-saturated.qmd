@@ -105,8 +105,8 @@ plot_PIs_and_CIs <- function(data, model = NULL) {
 }
 ```
 
-@fig-max-vs-intxn-fits compares the interaction model (@fig-max-vs-intxn-fits-intxn)
-with the saturated model (@fig-max-vs-intxn-fits-max) for the `birthweight` data.
+@fig-max-vs-intxn-fits compares the [interaction](Intro-to-GLMs.qmd#def-interaction) model (@fig-max-vs-intxn-fits-intxn)
+with the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) (@fig-max-vs-intxn-fits-max) for the `birthweight` data.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_fig-max-vs-intxn-fits.qmd >}}
 
@@ -170,8 +170,8 @@ lm0 |>
 
 ---
 
-@fig-null-model compares the null model (@fig-fit-null-only)
-with the interaction model (@fig-fit-intxn-null-compare).
+@fig-null-model compares the [null model](linear-models-fit-and-selection.qmd#def-null-model) (@fig-fit-null-only)
+with the [interaction](Intro-to-GLMs.qmd#def-interaction) model (@fig-fit-intxn-null-compare).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_fig-null-model.qmd >}}
 
@@ -206,10 +206,10 @@ It tells us whether we have enough data to detect a difference between the null 
 ---
 
 @fig-four-panel-bw-fits shows four models for the `birthweight` data:
-the null model (@fig-fit-null),
-the no-interactions model (@fig-fit-nointxn),
-the interaction model (@fig-fit-intxn),
-and the saturated model (@fig-fit-max).
+the [null model](linear-models-fit-and-selection.qmd#def-null-model) (@fig-fit-null),
+the no-[interactions](Intro-to-GLMs.qmd#def-interaction) model (@fig-fit-nointxn),
+the [interaction](Intro-to-GLMs.qmd#def-interaction) model (@fig-fit-intxn),
+and the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) (@fig-fit-max).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_fig-four-panel-bw-fits.qmd >}}
 
