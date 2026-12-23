@@ -1,0 +1,27 @@
+:::{#exm-predict-terms-bw}
+#### The `terms` option of `predict()`
+
+<!-- no-figure: this example checks that three numbers add up to a fourth, and the output shows all four -->
+
+In R, `predict()` with `type = "terms"` returns the [centered terms](#def-centered-term).
+It stores the mean [outcome](Intro-to-GLMs.qmd#def-outcome) in an attribute named `constant`:
+
+```{r}
+#| label: predict-terms-bw
+#| code-fold: show
+boy_40 <- tibble(sex = "male", age = 40)
+boy_terms <- predict(bw_lm1, newdata = boy_40, type = "terms")
+boy_terms
+
+mean(bw$weight)
+```
+
+Adding the terms to the constant gives the [predicted value](Linear-models-overview.qmd#def-predicted-value):
+
+```{r}
+#| label: predict-terms-bw-sum
+#| code-fold: show
+attr(boy_terms, "constant") + sum(boy_terms)
+predict(bw_lm1, newdata = boy_40)
+```
+:::

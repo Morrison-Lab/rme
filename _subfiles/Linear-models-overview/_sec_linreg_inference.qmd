@@ -38,3 +38,35 @@ $P(|\hat\beta_{AM}| > |`r coef(bw_lm2)["sexmale:age"]`| \mid H_0)$ = ?
 ## Prediction {#sec-predict-LMs}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction.qmd >}}
+
+## Contributions of covariates to a predicted value {#sec-prediction-terms}
+
+A [predicted value](Linear-models-overview.qmd#def-predicted-value) is an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) plus one product for each [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+Each product depends on where that covariate has its zero,
+so it is hard to interpret
+when zero is far from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Measuring each covariate from its mean avoids this problem.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-centered-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-centered-terms-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exr-centered-terms-remainder.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-prediction-centered-terms.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-predict-terms-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-predict-terms-general.qmd >}}

@@ -1,0 +1,63 @@
+:::{#exm-centered-terms-bw}
+#### Centered terms for two babies
+
+```{r}
+#| label: centered-terms-bw-numbers
+#| code-fold: true
+term_babies <- tibble::tibble(
+  baby = c("Girl, 36 weeks", "Boy, 40 weeks"),
+  sex = factor(c("female", "male"), levels = levels(bw$sex)),
+  age = c(36, 40)
+)
+bw_terms <- predict(bw_lm1, newdata = term_babies, type = "terms")
+
+term_grams <- round(bw_terms)
+age_slope <- coef(bw_lm1)[["age"]]
+mean_age <- mean(bw$age)
+```
+
+The parallel-lines model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) uses sex and gestational age as [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+The mean age is `r round(mean_age, 2)` weeks,
+and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) age coefficient is `r round(age_slope, 1)` grams per week.
+For a boy born at 40 weeks,
+the [centered term](#def-centered-term) for age is:
+
+$$
+c_A(40) = `r round(age_slope, 1)` \cdot \paren{40 - `r round(mean_age, 2)`} \approx `r term_grams[2, "age"]` \text{ grams}
+$$ {#eq-centered-term-age-bw}
+
+The product without centering would be `r format(round(40 * age_slope), big.mark = ",")` grams,
+which compares this boy with a baby born at zero weeks.
+
+@fig-centered-terms-bw shows both centered terms for this boy
+and for a girl born at 36 weeks.
+
+:::{#fig-centered-terms-bw}
+
+```{r}
+#| label: centered-terms-bw-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "Bar chart in two panels, one for each baby, with grams on the horizontal axis. For the girl born at 36 weeks, both bars point left of zero, and the bar for age is about four times as long as the bar for sex. For the boy born at 40 weeks, both bars point right of zero, and the bar for age is about twice as long as the bar for sex."
+bw_terms |>
+  tibble::as_tibble() |>
+  dplyr::mutate(baby = term_babies$baby) |>
+  tidyr::pivot_longer(
+    cols = c(sex, age),
+    names_to = "term",
+    values_to = "grams"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = grams, y = term) +
+  ggplot2::geom_col(fill = "steelblue") +
+  ggplot2::geom_vline(xintercept = 0) +
+  ggplot2::facet_wrap(ggplot2::vars(baby)) +
+  ggplot2::labs(x = "Centered term (grams)", y = "Covariate") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(panel.spacing = grid::unit(2, "lines"))
+```
+
+Each [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) moves a baby's predicted birthweight up or down from the average.
+The bars are the [centered terms](#def-centered-term) from the parallel-lines model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+:::
+:::
