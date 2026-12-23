@@ -15,7 +15,7 @@ Five people are followed for up to 10 years.
 Three have the event, at 2, 5, and 8 years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 The other two are still event-free at 10 years.
 So $(y_i, d_i)$ is $(2, 1)$, $(5, 1)$, $(8, 1)$, $(10, 0)$, and $(10, 0)$.
-By @thm-mle-exp:
+By @thm-mle-exp: <!-- check-tautological-equations: allow --> <!-- the check blanks out the inline R in both fractions -->
 
 $$
 \ba
