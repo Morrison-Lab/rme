@@ -103,7 +103,7 @@ Step 2: [number at risk](#def-number-at-risk) at each exit time.
 
 **Step 3: divide $\red{d(y)}$ by $\teal{r(y)}$.**
 The [Kaplan-Meier hazard estimate](#def-KM-estimator) at $y$
-is the share of the $\teal{r(y)}$ subjects who are among the $\red{d(y)}$:
+is the share of the $\teal{r(y)}$ subjects who are counted in $\red{d(y)}$:
 
 $$\ehaz(y) \eqdef \ePr{T = y \given T \ge y} = \frac{\red{d(y)}}{\teal{r(y)}}$$ {#eq-km-steps-hazard}
 
@@ -128,7 +128,7 @@ Step 3: [estimated hazard](#def-KM-estimator) at each exit time.
 Let $\magenta{d^*(y)} \eqdef \teal{r(y)} - \red{d(y)}$
 be the number who are counted in $\teal{r(y)}$ but not in $\red{d(y)}$.
 The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [conditional survival probability](intro-to-survival-analysis.qmd#def-kappa) at $y$
-is the share of the $\teal{r(y)}$ subjects who are among the $\magenta{d^*(y)}$:
+is the share of the $\teal{r(y)}$ subjects who are counted in $\magenta{d^*(y)}$:
 
 $$\est{\cs}(y) \eqdef \frac{\magenta{d^*(y)}}{\teal{r(y)}} = 1 - \ehaz(y)$$ {#eq-km-steps-factor}
 

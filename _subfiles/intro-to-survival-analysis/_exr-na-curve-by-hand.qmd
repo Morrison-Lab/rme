@@ -47,6 +47,8 @@ At each exit time $y_k$, add the new value of $\ehaz$ to the previous result:
 $$\ecuhaz_{NA}(y_k) = \ecuhaz_{NA}(y_{k-1}) + \ehaz(y_k)$$ {#eq-na-steps-cuhaz}
 
 @tbl-na-cuhaz adds this quantity.
+The code keeps every digit and rounds only what it prints,
+so the last printed digit can differ by 1 from the sum shown, as it does at $y = 10$.
 
 :::{#tbl-na-cuhaz}
 
