@@ -45,9 +45,9 @@ three_ratios |>
   mutate(
     measure = recode(
       measure,
-      odds_ratio = "Odds ratio (case-noncase)",
-      rate_ratio = "Rate ratio (incidence-density)",
-      risk_ratio = "Risk ratio (case-cohort)"
+      odds_ratio = "Odds ratio\n(case-noncase)",
+      rate_ratio = "Rate ratio\n(incidence-density)",
+      risk_ratio = "Risk ratio\n(case-cohort)"
     )
   ) |>
   ggplot() +
