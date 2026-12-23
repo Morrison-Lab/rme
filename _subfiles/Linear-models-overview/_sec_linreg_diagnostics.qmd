@@ -50,7 +50,7 @@ or it can be the most interesting observation in the study.
 
 {{< include _subfiles/Linear-models-overview/_def-lm-outlier.qmd >}}
 
-A large [residual](#def-resid-fitted) can show that an observation is an outlier.
+A large [residual](#def-resid-fitted) can show that an observation is an [outlier](#def-lm-outlier).
 To say how large is unusual,
 we compare the residual with its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd).
 The [standardized residual](#def-stred) does so,

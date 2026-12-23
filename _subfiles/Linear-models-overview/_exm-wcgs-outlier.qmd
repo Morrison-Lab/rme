@@ -74,11 +74,11 @@ wcgs_chol |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Cholesterol and body mass index of the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Cholesterol rises slowly with body mass index among the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 The large red dot is the man with the highest cholesterol.
 :::
 
-This man is an outlier,
+This man is an [outlier](#def-lm-outlier),
 but he has little influence on the fit.
 His [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is `r round(h_ratio, 1)` times the mean leverage,
 but it is still only `r format(round(outlier_h, 4), scientific = FALSE)`.

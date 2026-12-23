@@ -7,7 +7,7 @@
 2. Ask why the value is so unusual.
    The answer can be more interesting than the rest of the analysis.
 3. If you leave the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) out of the model, say so in the report.
-   Don't exclude outliers automatically.
+   Don't exclude [outliers](#def-lm-outlier) automatically.
 
 It is also useful to report the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with and without the observation,
 as in @exm-wcgs-outlier.
