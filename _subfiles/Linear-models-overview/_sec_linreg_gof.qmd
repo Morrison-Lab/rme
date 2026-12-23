@@ -16,8 +16,8 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 []{#def-aic}
 []{#def-bic}
 
-The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic) ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic))
-and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) ([BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
+The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
+and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic)
 are defined in sds:
 
 $$
@@ -25,7 +25,7 @@ $$
 \text{AIC} &= -2 \llik(\hat\theta) + 2 p \\
 \text{BIC} &= -2 \llik(\hat\theta) + p \log(n),
 \end{aligned}
-$$
+$$ {#eq-aic-bic}
 
 where $\llik(\hat\theta)$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the
 maximum-likelihood estimates $\hat\theta$,
