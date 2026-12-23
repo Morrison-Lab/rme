@@ -1,0 +1,16 @@
+```{r}
+#| label: load-bmt
+library(KMsurv)
+library(survival)
+library(dplyr)
+data(bmt)
+
+bmt =
+  bmt |>
+  as_tibble() |>
+  mutate(
+    group =
+      group |>
+      factor(
+        labels = c("ALL","Low Risk AML","High Risk AML")))
+```

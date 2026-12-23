@@ -1,16 +1,26 @@
 :::{#exm-exp-haz}
 ##### exponential distribution
 
-The hazard function of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of models is:
+<!-- no-figure: @fig-exp-hazard, right after this example, plots these hazard functions -->
+
+Suppose $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\haz > 0$.
+For $t \ge 0$, its [hazard function](#def-hazard) is:
 
 $$
 \ba
-P(T=t|T \ge t)
-&= \frac{f(t)}{\surv(t)}\\
-&= \frac{\1{t \ge 0}\cdot \haz  \ef{-\haz t}}{\ef{-\haz t}}\\
-&=\1{t \ge 0}\cdot \haz
+\haz(t)
+&= \frac{f(t)}{\surv(t)}
+&& \text{(hazard equals density over survival)}\\
+&= \frac{\haz  \ef{-\haz t}}{\ef{-\haz t}}
+&& \text{(exponential density and survival function)}\\
+&= \haz
+&& \text{(cancel } \ef{-\haz t} \text{)}
 \ea
-$$
+$$ {#eq-exp-haz}
+
+The first step uses @thm-hazard-dens-surv.
+The [hazard](#def-hazard) is the same at every time $t \ge 0$.
 @fig-exp-hazard shows some examples of exponential hazard functions.
 
 :::

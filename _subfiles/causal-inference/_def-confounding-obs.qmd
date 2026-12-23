@@ -1,0 +1,7 @@
+:::{#def-confounding-obs}
+#### Confounding
+
+**Confounding** occurs when there is a common cause
+of both the treatment $A$ and the outcome $Y$.
+This common cause is called a **[confounder](#def-confounder)**.
+:::

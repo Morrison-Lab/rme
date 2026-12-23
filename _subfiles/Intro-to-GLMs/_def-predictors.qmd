@@ -1,0 +1,26 @@
+:::{#def-predictors}
+
+#### Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)
+
+The **predictor variables** in a regression model are the conditioning variables
+defining subpopulations among which the outcome distribution might vary.
+
+Predictors are also called
+**regressors**,
+**covariates**,
+**independent variables**,
+**explanatory variables**,
+**risk factors**,
+**exposure variables**,
+**input variables**,
+**exogenous variables**,
+**candidate variables** (@dunn2018generalized),
+**carriers** (@dunn2018generalized),
+**manipulated variables**,
+or
+**features**
+and are typically denoted $\vX$.
+^[The "~" ("tilde") symbol in the notation $\vX$ indicates that $\vX$ is a vector.
+See [the notation page of the lab's math notes](https://morrison-lab.github.io/mds/notation.html) for a table of notation used in these notes.]
+
+:::

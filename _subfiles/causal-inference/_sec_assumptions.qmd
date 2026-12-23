@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 Three key assumptions are required to identify causal effects
 from observed data [@hernan2020causal]:
 

@@ -16,7 +16,7 @@ allowing full customization using familiar ggplot2 syntax
   - Add [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) with `add_confidence_interval()`
   - Add risk tables with `add_risktable()`
   - Add quantile annotations with `add_quantile()`
-  - Support for [competing risks](proportional-hazards-models.qmd#def-competing-risks) with `ggcuminc()`
+  - Support for [competing risks](building-cox-models.qmd#def-competing-risks) with `ggcuminc()`
 - Produces publication-ready legends without showing raw variable names
 - All plot elements are native ggplot2 layers,
 making customization straightforward

@@ -1,0 +1,68 @@
+:::{#exm-surv-dist-weibull}
+#### A Weibull distribution has a hazard that rises steadily
+
+Suppose the time to an event, $T$ years, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape 2 and [median](#def-median-survival) 5.
+Its [survival function](#def-surv-fn) is $\surv(t) = \ef{-c t^2}$ for some $c > 0$.
+The definition's $\lambda$ is $c$ here,
+and its shape $\alpha$ is 2.
+The median gives $c$:
+
+$$
+\ba
+\surv(5) &= \frac{1}{2}
+\\ &\quad \text{(5 is the median)}
+\\ \ef{-25 c} &= \frac{1}{2}
+\\ &\quad \text{(substitute $t = 5$)}
+\\ 25 c &= \logf{2}
+\\ &\quad \text{(take logarithms, and change signs)}
+\\ c &= \frac{\logf{2}}{25}
+\\ &\quad \text{(divide by 25)}
+\\ &\approx 0.0277
+\ea
+$$ {#eq-surv-dist-weibull-rate}
+
+[The hazard follows from the survival function](#thm-h-logS):
+
+$$
+\ba
+\haz(t) &= \deriv{t} \cb{-\logf{\surv(t)}}
+\\ &= \deriv{t} \cb{c t^2}
+\\ &\quad \text{(the logarithm undoes the exponential)}
+\\ &= 2 c t
+\\ &\quad \text{(power rule)}
+\\ &\approx 0.0555 \, t
+\ea
+$$ {#eq-surv-dist-weibull-haz}
+
+The hazard is a straight line through 0, as @fig-surv-dist-weibull shows:
+the longer someone has gone without the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+the higher their hazard is.
+
+::: notes
+The [parametric survival chapter](parametric-survival-models.qmd) writes a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [survival function](#def-surv-fn) as $\ef{-(\lambda t)^p}$.
+In that form,
+this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has $p = 2$ and $\lambda = \sqrt{c} \approx 0.167$.
+:::
+
+::::{#fig-surv-dist-weibull}
+
+```{r}
+#| label: surv-dist-weibull-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139."
+weibull_rate <- log(2) / 25
+plot_surv_dist(
+  surv = \(t) exp(-weibull_rate * t^2),
+  haz = \(t) 2 * weibull_rate * t,
+  name = "Weibull, shape 2"
+)
+```
+
+[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in @exm-surv-dist-weibull, and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival).
+The dotted line is the median, 5 years.
+
+::::
+
+:::

@@ -1,0 +1,85 @@
+:::{#exm-press}
+#### PRESS for a line through four points
+
+```{r}
+#| label: press-four-points
+#| code-fold: true
+press_data <- tibble::tibble(x = 0:3, y = c(1, 3, 2, 6))
+press_fit <- lm(y ~ x, data = press_data)
+press_fit_first_three <- lm(y ~ x, data = press_data[-4, ])
+press_table <- tibble::tibble(
+  x = press_data$x,
+  y = press_data$y,
+  fitted = fitted(press_fit),
+  residual = resid(press_fit),
+  leverage = hatvalues(press_fit),
+  left_out_error = residual / (1 - leverage)
+)
+```
+
+::::{#tbl-press-points}
+
+```{r}
+#| label: press-points-table
+#| code-fold: true
+knitr::kable(
+  press_table,
+  digits = 2,
+  col.names = c("x", "y", "Fitted", "Residual", "Leverage", "Left-out error")
+)
+```
+
+Fit of a line to the four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of @exm-press, with the error for each point when it is left out of the fit.
+
+::::
+
+The last [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) @tbl-press-points is the [residual](Linear-models-overview.qmd#def-resid-fitted) divided by one minus the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage).
+Its [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to a [PRESS](#def-press) of `r round(sum(press_table$left_out_error^2), 2)`,
+larger than the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), `r round(sum(press_table$residual^2), 2)`,
+because every leverage is between 0 and 1.
+
+The fourth [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) can be checked directly.
+The line [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the first three [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is $1.5 + 0.5x$,
+which [predicts](Linear-models-overview.qmd#def-predicted-value) $1.5 + 0.5 \cdot 3 = 3$ at $x = 3$.
+The [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) there is 6, so the [prediction](Linear-models-overview.qmd#def-predicted-value) misses by 3,
+the same as $0.9 / (1 - 0.7)$ from the single fit to all four points.
+@fig-press shows that miss as a dotted line.
+The fourth point pulls the solid line toward itself, so its residual there is smaller than the miss.
+
+::::{#fig-press}
+
+```{r}
+#| label: press-four-points-plot
+#| code-fold: true
+#| fig-alt: "Four points with two fitted lines. The solid line, fitted to all four points, passes close to the fourth point at x = 3, y = 6. The dashed line, fitted without the fourth point, is flatter and passes 3 units below it."
+press_lines <- tibble::tibble(
+  fit = c("all four points", "without the fourth point"),
+  intercept = c(coef(press_fit)[1], coef(press_fit_first_three)[1]),
+  slope = c(coef(press_fit)[2], coef(press_fit_first_three)[2])
+)
+ggplot2::ggplot(press_data) +
+  ggplot2::geom_abline(
+    data = press_lines,
+    ggplot2::aes(
+      intercept = intercept, slope = slope, colour = fit, linetype = fit
+    )
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = 3, xend = 3, y = 3, yend = 6, linetype = "dotted"
+  ) +
+  ggplot2::geom_point(ggplot2::aes(x = x, y = y), size = 2) +
+  ggplot2::labs(
+    x = "Covariate, x", y = "Outcome, y", colour = "Fitted to",
+    linetype = "Fitted to"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines for the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in @exm-press: one [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to all four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), the other to the first three.
+The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
+
+::::
+
+:::
