@@ -6,6 +6,8 @@ Each [count](https://morrison-lab.github.io/sds/data.html#def-count) $y_i$ is [b
 $$
 \ba
 \llik_{\text{grouped}}(\vec{\pi})
+&= \logf{\prodto{i}{G} \binomial{n_i}{y_i} \pi_i^{y_i} (1 - \pi_i)^{n_i - y_i}}
+\\
 &= \sumto{i}{G} \logf{\binomial{n_i}{y_i} \pi_i^{y_i} (1 - \pi_i)^{n_i - y_i}}
 \\
 &= \sumto{i}{G} \logf{\binomial{n_i}{y_i}} + \sumto{i}{G} \paren{y_i \logf{\pi_i} + (n_i - y_i) \logf{1 - \pi_i}}
@@ -16,9 +18,11 @@ $$
 \ea
 $$ {#eq-prf-grouped-binomial-loglik}
 
-The first step adds the [logs](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the binomial [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
-because the counts are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
-The second takes the log of each factor.
-The third writes the counts as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the single outcomes.
-The last step recognizes the sum of [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+The counts are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so the first line multiplies their binomial [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The second line uses the rule that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of factors multiplied together is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their logs.
+The third line uses the same rule within each pattern,
+and it brings each [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) down as a factor.
+The fourth line writes the counts as sums over the single outcomes.
+The last line recognizes the sum of [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 :::

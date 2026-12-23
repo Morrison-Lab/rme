@@ -47,7 +47,9 @@ Criteria for two [logistic models](logistic-regression.qmd#def-logistic-regressi
   the [likelihood ratio statistic](logistic-regression.qmd#def-lrt-statistic) is 8.0,
   and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) model's [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller by 6.0.
   The constant cancels.
-- The [BIC](Linear-models-overview.qmd#def-bic) gap depends on the format: 6.0 for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and 1.9 for the ungrouped data.
+- The [BIC](Linear-models-overview.qmd#def-bic) gap depends on the format.
+  It is 6.0 for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+  and 1.9 for the ungrouped data.
   R uses the number of [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) as the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size in the BIC penalty,
   which is 8 in one format and 481 in the other.
 - Comparing across formats is not valid.
