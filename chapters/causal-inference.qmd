@@ -62,9 +62,13 @@ see <https://d-morrison.github.io/cie/>.
 
 {{< include _subfiles/causal-inference/_sec_potential_outcomes.qmd >}}
 
+{{< include _subfiles/causal-inference/_notes-potential-outcomes-counterparts.qmd >}}
+
 ## Causal Estimands {#sec-causal-estimands}
 
 {{< include _subfiles/causal-inference/_sec_causal_estimands.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-causal-estimands-counterparts.qmd >}}
 
 ## Confounding {#sec-causal-confounding}
 
@@ -76,7 +80,7 @@ Counterparts in the lab's other notes:
 [confounder in cie](https://morrison-lab.github.io/cie/confounding.html#def-confounder), which has the same meaning,
 and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7), which does not.
 In win, a variable is a [confounder](#def-confounder)
-if the treatment groups are [exchangeable](#def-exchangeability) given that variable but not without it.
+if treated and untreated people are [exchangeable](#def-exchangeability) given that variable but not without it.
 A variable that is not a common cause can meet that definition,
 for example one that lies between the common cause and the treatment.
 A common cause can also fail it, for example when another common cause is left out.
@@ -103,6 +107,8 @@ Counterparts in the lab's other notes:
 
 {{< include _subfiles/causal-inference/_sec_assumptions.qmd >}}
 
+{{< include _subfiles/causal-inference/_notes-causal-assumptions-counterparts.qmd >}}
+
 # Randomized Experiments {#sec-causal-rct}
 
 {{< include _subfiles/causal-inference/_sec_rct.qmd >}}
@@ -119,6 +125,8 @@ which uses [directed acyclic graphs (DAGs)](#sec-pred-sel-dag) to describe [conf
 :::
 
 {{< include _subfiles/causal-inference/_sec_observational.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-dag-counterparts.qmd >}}
 
 # Regression Adjustment {#sec-causal-regression}
 
@@ -137,6 +145,8 @@ and should not adjust for
 # Propensity Score Methods {#sec-causal-propensity}
 
 {{< include _subfiles/causal-inference/_sec_propensity_scores.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-propensity-scores-counterparts.qmd >}}
 
 # Summary {#sec-causal-summary}
 

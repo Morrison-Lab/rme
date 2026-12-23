@@ -1,0 +1,23 @@
+::: notes
+
+Counterparts in the lab's other notes:
+
+- [Mediator](#def-mediator):
+  [mediator in win](https://morrison-lab.github.io/win/chapters/18-variable-selection-causal-inference.html#def-mediator).
+
+- [Collider](#def-collider):
+  [collider in cie](https://morrison-lab.github.io/cie/causal-diagrams.html#def-collider)
+  and [collider in win](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-collider).
+
+- [Collider bias](#def-collider-bias):
+  [collider bias in cie](https://morrison-lab.github.io/cie/collider-bias.html#def-collider-bias),
+  which also covers selecting on a collider by design,
+  and colliders that do not open a path between the exposure and the [outcome](Intro-to-GLMs.qmd#def-outcome).
+  The closest match in win is [selection bias](https://morrison-lab.github.io/win/chapters/08-selection-bias.html#def-selection-bias),
+  which covers design and analysis, and also conditioning on a descendant of a collider.
+
+- [Backdoor criterion](#def-backdoor-criterion):
+  [backdoor criterion in cie](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-criterion)
+  and [backdoor criterion in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-backdoor-criterion-ch7).
+
+:::

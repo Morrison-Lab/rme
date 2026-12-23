@@ -12,13 +12,6 @@ in potential outcomes in the study population:
 $$\text{ATE} \eqdef \E{Y(1) - Y(0)} = \E{Y(1)} - \E{Y(0)}$$
 :::
 
-::: notes
-Counterparts in the lab's other notes:
-[average causal effect in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-ace),
-which compares any two exposure levels,
-and [average causal effect in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-average-causal-effect).
-:::
-
 {{< slidebreak >}}
 
 :::{#rem-ate-interpretation}
@@ -41,14 +34,6 @@ among units who actually received treatment:
 $$\text{ATT} \eqdef \E{Y(1) - Y(0) \mid A = 1} = \E{Y(1) \mid A = 1} - \E{Y(0) \mid A = 1}$$
 :::
 
-::: notes
-Counterparts in the lab's other notes:
-[average treatment effect on the treated in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-att)
-and [causal effect in the treated in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-in-treated),
-which is for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var)
-and also gives the [risk ratio](binary-outcome-associations.qmd#def-RR).
-:::
-
 {{< slidebreak >}}
 
 :::{#rem-att-interpretation}
@@ -67,14 +52,6 @@ The **Average Treatment Effect on the Untreated** is the expected
 difference in potential outcomes
 among units who did not receive treatment:
 $$\text{ATU} \eqdef \E{Y(1) - Y(0) \mid A = 0} = \E{Y(1) \mid A = 0} - \E{Y(0) \mid A = 0}$$
-:::
-
-::: notes
-Counterparts in the lab's other notes:
-[average treatment effect on the untreated in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-atu)
-and [causal effect in the untreated in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-in-treated),
-which is for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var)
-and also gives the [risk ratio](binary-outcome-associations.qmd#def-RR).
 :::
 
 {{< slidebreak >}}
