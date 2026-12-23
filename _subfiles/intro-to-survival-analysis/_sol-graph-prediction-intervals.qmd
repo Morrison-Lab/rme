@@ -1,0 +1,49 @@
+:::{#sol-graph-prediction-intervals}
+
+At each mean, the 0.025 and 0.975 [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) are the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval).
+
+:::{#fig-prediction-intervals-by-mean}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20."
+means <- seq(0.1, 19.9, by = 0.1)
+pred_int <- function(distribution, quantile_at) {
+  tibble::tibble(
+    distribution,
+    mean = means,
+    lower = quantile_at(0.025),
+    upper = quantile_at(0.975)
+  )
+}
+dplyr::bind_rows(
+  pred_int("Gaussian (SD 1)", \(p) qnorm(p, mean = means)),
+  pred_int("Binomial (20 trials)", \(p) qbinom(p, 20, prob = means / 20)),
+  pred_int("Poisson", \(p) qpois(p, lambda = means)),
+  pred_int("Exponential", \(p) qexp(p, rate = 1 / means))
+) |>
+  dplyr::mutate(distribution = forcats::fct_inorder(distribution)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = mean) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = lower, ymax = upper),
+    alpha = 0.3
+  ) +
+  ggplot2::geom_line(ggplot2::aes(y = mean)) +
+  ggplot2::facet_wrap(~distribution) +
+  ggplot2::labs(x = "Mean", y = "Outcome value")
+```
+
+The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large.
+Lines show the mean, and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function).
+
+:::
+
+@fig-prediction-intervals-by-mean shows the four [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on the same axes.
+The width of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is `r round(diff(qexp(c(0.025, 0.975))), 2)` times the mean,
+so doubling the mean doubles the width.
+At a mean of 10,
+that interval is `r round(10 * diff(qexp(c(0.025, 0.975))), 1)` units wide,
+and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) interval is `r diff(qpois(c(0.025, 0.975), 10))` units wide.
+
+:::
