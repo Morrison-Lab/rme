@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 Some scholars have raised objections to the use of [odds ratios](binary-outcome-associations.qmd#def-OR) as 
 an effect measurement [@sackett1996down; @norton2024requiem]. 
 
