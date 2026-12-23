@@ -1,0 +1,67 @@
+:::{#exm-surv-dist-loglogistic}
+#### A log-logistic distribution can have its highest hazard at the median
+
+Suppose the time $T$, in years, has a [log-logistic distribution](#def-loglogistic)
+with [median](#def-median-survival) $m = 5$ and shape $\alpha = 2$.
+Its [survival function](#def-surv-fn) is:
+
+$$
+\ba
+\surv(t) &= \frac{1}{1 + (t/5)^2}
+\\ &= \frac{25}{25 + t^2}
+\\ &\quad \text{(multiply the top and bottom by 25)}
+\ea
+$$ {#eq-surv-dist-loglogistic-surv}
+
+[The hazard follows from the survival function](#thm-h-logS):
+
+$$
+\ba
+\haz(t) &= \deriv{t} \cb{-\logf{\frac{25}{25 + t^2}}}
+\\ &= \deriv{t} \cb{-\paren{\logf{25} - \logf{25 + t^2}}}
+\\ &\quad \text{(logarithm of a ratio)}
+\\ &= \deriv{t} \cb{\logf{25 + t^2} - \logf{25}}
+\\ &\quad \text{(distribute the minus sign)}
+\\ &= \frac{2t}{25 + t^2}
+\\ &\quad \text{(chain rule)}
+\ea
+$$ {#eq-surv-dist-loglogistic-haz}
+
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) shows where the hazard peaks:
+
+$$
+\ba
+\deriv{t} \haz(t) &= \frac{2 (25 + t^2) - 2t \cdot 2t}{(25 + t^2)^2}
+\\ &\quad \text{(quotient rule)}
+\\ &= \frac{50 + 2t^2 - 4t^2}{(25 + t^2)^2}
+\\ &\quad \text{(multiply out)}
+\\ &= \frac{50 - 2t^2}{(25 + t^2)^2}
+\\ &\quad \text{(collect terms)}
+\ea
+$$ {#eq-surv-dist-loglogistic-peak}
+
+The derivative is positive before 5 years, zero at 5 years, and negative after 5 years.
+So the hazard peaks at 5 years,
+where $\haz(5) = 10/50 = 0.2$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+as @fig-surv-dist-loglogistic shows.
+
+::::{#fig-surv-dist-loglogistic}
+
+```{r}
+#| label: surv-dist-loglogistic-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139."
+plot_surv_dist(
+  surv = \(t) 25 / (25 + t^2),
+  haz = \(t) 2 * t / (25 + t^2),
+  name = "Log-logistic, shape 2"
+)
+```
+
+[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in @exm-surv-dist-loglogistic, and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival).
+The dotted line is the median, 5 years.
+
+::::
+
+:::

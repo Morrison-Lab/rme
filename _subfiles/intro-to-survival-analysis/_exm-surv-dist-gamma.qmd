@@ -1,0 +1,60 @@
+:::{#exm-surv-dist-gamma}
+#### A gamma distribution has a hazard that levels off
+
+Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, <!-- check-term-links: allow: the rate is this distribution's second parameter -->
+so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\pdf(t) = c^2 t \ef{-ct}$ for $t > 0$.
+Its [survival function](#def-surv-fn) is:
+
+$$
+\ba
+\surv(t) &= \int_t^{\infty} c^2 u \ef{-cu} \, du
+\\ &= \sb{-cu \ef{-cu}}_{u=t}^{\infty} + \int_t^{\infty} c \ef{-cu} \, du
+\\ &\quad \text{(integrate by parts)}
+\\ &= ct \ef{-ct} + \int_t^{\infty} c \ef{-cu} \, du
+\\ &\quad \text{(evaluate at both limits)}
+\\ &= ct \ef{-ct} + \ef{-ct}
+\\ &\quad \text{(integrate the exponential)}
+\\ &= (1 + ct) \ef{-ct}
+\\ &\quad \text{(factor out $\ef{-ct}$)}
+\ea
+$$ {#eq-surv-dist-gamma-surv}
+
+[The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
+
+$$
+\ba
+\haz(t) &= \frac{c^2 t \ef{-ct}}{(1 + ct) \ef{-ct}}
+\\ &= \frac{c^2 t}{1 + ct}
+\\ &\quad \text{(cancel the exponentials)}
+\ea
+$$ {#eq-surv-dist-gamma-haz}
+
+A [median](#def-median-survival) of 5 years needs $(1 + 5c) \ef{-5c} = 1/2$.
+This equation has no solution in closed form;
+R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$.
+As $t$ grows,
+the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less,
+and the hazard levels off at $c^2 t / (ct) = c$,
+as @fig-surv-dist-gamma shows.
+
+::::{#fig-surv-dist-gamma}
+
+```{r}
+#| label: surv-dist-gamma-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139."
+gamma_rate <- qgamma(0.5, shape = 2) / 5
+plot_surv_dist(
+  surv = \(t) (1 + gamma_rate * t) * exp(-gamma_rate * t),
+  haz = \(t) gamma_rate^2 * t / (1 + gamma_rate * t),
+  name = "Gamma, shape 2"
+)
+```
+
+[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in @exm-surv-dist-gamma, and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival).
+The dotted line is the median, 5 years.
+
+::::
+
+:::
