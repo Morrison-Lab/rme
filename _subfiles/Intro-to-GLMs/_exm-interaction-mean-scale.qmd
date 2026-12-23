@@ -12,7 +12,7 @@ where $\expitf{u} = 1/(1 + e^{-u})$ is the [inverse](#def-inverse-link) of the [
 
 The difference in $\eta$ per unit difference in $x$ is $1$ for both values of $z$, <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
 so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
-The difference in the mean per unit difference in $x$ is not the same for both values of $z$:
+The difference in the mean per unit difference in $x$ is not the same for both values of $z$: <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
 
 | $z$ | $\eta(0, z)$ | $\eta(1, z)$ | $\mu(0, z)$ | $\mu(1, z)$ | $\mu(1, z) - \mu(0, z)$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -20,7 +20,7 @@ The difference in the mean per unit difference in $x$ is not the same for both v
 | 1 | $-1$ | $0$ | $0.269$ | $0.500$ | $0.231$ |
 
 The difference in the mean per unit of $x$ is $0.150$ when $z = 0$ and $0.231$ when $z = 1$.
-On the scale of the mean, then,
+On the scale of the mean, then, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
 the curves for $z = 0$ and $z = 1$ are not parallel,
 although the linear predictor has no interaction term.
 :::
