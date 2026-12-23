@@ -22,9 +22,11 @@ $$
 \ea
 $$
 
+The unit of this rate is relapses per child-week of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
+
 {{< slidebreak >}}
 
--   For the 6-MP group, $\hat\haz = 9/359 = 0.025$
+-   For the 6-MP group, $\hat\haz = 9/359 = 0.025$ relapses per child-week:
 
 $$
 \ba

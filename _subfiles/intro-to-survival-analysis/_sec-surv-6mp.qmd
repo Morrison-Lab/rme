@@ -13,6 +13,8 @@ in `t1`)
 
 -   Followed until relapse or end of study.
 
+-   `t1` and `t2` are times in remission, in **weeks**.
+
 -   All of the placebo group relapsed, but some of the 6-MP group were
 censored (which means they were still in remission); indicated by
 `relapse` variable (`0` = censored, `1` = relapse).
@@ -21,19 +23,6 @@ censored (which means they were still in remission); indicated by
 ("antineoplastic" or "cytotoxic") chemotherapy drug used currently
 for Acute lymphoblastic leukemia (ALL). It is classified as an
 antimetabolite.
-
-##### Study design {.smaller}
-
-- Clinical trial in 1963 for 6-MP treatment vs. placebo for Acute Leukemia
-in 42 children.
-- Pairs of children:
-- matched by remission status at the time of treatment (`remstat`)
-- `remstat` = 1: partial
-- `remstat` = 2: complete
-- randomized to 6-MP (exit time: `t2`) or placebo (`t1`).
-- Followed until relapse or end of study.
-- All of the placebo group relapsed,
-- Some of the 6-MP group were censored.
 
 {{< slidebreak >}}
 
@@ -55,6 +44,12 @@ drug6mp
 library(KMsurv)
 ?drug6mp
 ```
+
+The help page gives the times in months,
+but they are in weeks.
+Other copies of the same 42 times say so:
+the `gehan` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `MASS` package [@venables2002modern]
+and the [`leuk2` data](https://search.r-project.org/CRAN/refmans/bpcp/html/leuk2.html) in the `bpcp` package.
 
 ##### Descriptive Statistics {.smaller}
 

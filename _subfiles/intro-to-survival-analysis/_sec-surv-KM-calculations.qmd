@@ -60,13 +60,13 @@ pander(km_table)
 
 ### Summary
 
-For the 6-MP patients at time 6 months, there are 21 patients [at risk](#def-number-at-risk).
+For the 6-MP patients at time 6 weeks, there are 21 patients [at risk](#def-number-at-risk).
 At $t=6$ there are 3 relapses and 1 censored observations.
 
 The Kaplan-Meier factor is $(21-3)/21 = 0.857$. The number at risk for
 the next time ($t=7$) is $21-3-1=17$.
 
-At time 7 months, there are 17 patients at risk. At $t=7$ there is 1
+At time 7 weeks, there are 17 patients at risk. At $t=7$ there is 1
 relapse and 0 censored observations. The Kaplan-Meier factor is
 $(17-1)/17 = 0.941$.
 The [Kaplan Meier estimate](#def-KM-estimator) is
@@ -75,10 +75,11 @@ is $17-1=16$.
 
 {{< slidebreak >}}
 
-Now, let's graph this estimated survival curve using `ggplot()`:
+Now, let's [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival curve](intro-to-survival-analysis.qmd#def-surv-fn) using `ggplot()` (@fig-km-by-hand):
 
 ```{r}
 #| label: fig-km-by-hand
+#| fig-alt: "A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 100%, first drops at week 6, and ends near 45% after week 23. Crosses mark the censoring times."
 #| fig-cap: "KM curve for 6MP patients, calculated by hand"
 library(ggplot2)
 conflicts_prefer(dplyr::filter)
@@ -87,7 +88,7 @@ km_table |>
   geom_step() +
   geom_point(data = km_table |> filter(Censored > 0), shape = 3) +
   expand_limits(y = c(0, 1), x = 0) +
-  xlab("Time since diagnosis (months)") +
+  xlab("Time in remission (weeks)") +
   ylab("KM Survival Curve") +
   scale_y_continuous(labels = scales::percent)
 ```
