@@ -1,7 +1,7 @@
 :::{#thm-case-cohort}
 #### Case-cohort sampling gives the risk ratio
 
-The [odds](binary-outcome-associations.qmd#def-odds) of exposure in the cases,
+The [odds](binary-outcome-associations.qmd#def-odds) of exposure in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case),
 divided by the odds of exposure in the whole cohort,
 equals the [risk ratio](binary-outcome-associations.qmd#def-RR):
 
@@ -33,7 +33,7 @@ $$
 \\ &= \frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-case-cohort-proof}
 
 The proof uses [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) twice,
 once for the exposed people and once for the unexposed people.

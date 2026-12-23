@@ -15,7 +15,7 @@ prev_unexposed <- survey_unexposed[["sick"]] / survey_unexposed[["total"]]
 Suppose that a survey finds chronic bronchitis in
 `r survey_exposed[["sick"]]` of `r survey_exposed[["total"]]` smokers
 and in `r survey_unexposed[["sick"]]` of `r survey_unexposed[["total"]]` nonsmokers.
-The estimated [prevalence ratio](#def-prevalence-ratio) is:
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [prevalence ratio](#def-prevalence-ratio) is:
 
 <!-- check-tautological-equations: allow -->
 $$

@@ -3,10 +3,10 @@
 
 <!-- no-figure: the result is one ratio of four numbers, so there is nothing to plot -->
 
-Suppose that the controls are a sample of the person-time in @tbl-wcgs-cohort.
+Suppose that the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in @tbl-wcgs-cohort.
 On average, the controls have the same split between Type A and Type B
-as the cohort's person-years,
-so the study estimates:
+as the cohort's [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years),
+so the study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 
 <!-- check-tautological-equations: allow -->
 $$
@@ -20,6 +20,6 @@ $$
 $$ {#eq-incidence-density-wcgs}
 
 By @thm-incidence-density-sampling,
-this ratio is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)
+this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)
 for CHD, comparing Type A with Type B behavior.
 :::

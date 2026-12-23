@@ -4,12 +4,12 @@
 <!-- no-figure: the result is one ratio of four counts, so there is nothing to plot -->
 
 Suppose that we study all of the men with CHD in @tbl-wcgs-cohort,
-together with a random sample of the men without CHD.
-On average, the controls have the same split between Type A and Type B
+together with a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the men without CHD.
+On average, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) have the same split between Type A and Type B
 as all of the men without CHD.
-So the [odds](binary-outcome-associations.qmd#def-odds) of Type A behavior in the cases,
+So the [odds](binary-outcome-associations.qmd#def-odds) of Type A behavior in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case),
 divided by the odds in the controls,
-estimates:
+[estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 
 <!-- check-tautological-equations: allow -->
 $$
@@ -22,7 +22,7 @@ $$
 \ea
 $$ {#eq-case-noncase-wcgs}
 
-This ratio is an [exposure odds ratio](binary-outcome-associations.qmd#def-exposure-OR).
+This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is an [exposure odds ratio](binary-outcome-associations.qmd#def-exposure-OR).
 Because [odds ratios are reversible](binary-outcome-associations.qmd#thm-or-swap),
 it equals the [disease odds ratio](binary-outcome-associations.qmd#def-disease-OR).
 :::

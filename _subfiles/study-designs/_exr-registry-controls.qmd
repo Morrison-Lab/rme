@@ -3,11 +3,11 @@
 
 On January 1, a health plan had 200,000 members who had never had a stroke.
 Investigators find every one of these members who had a stroke during that year.
-As controls,
-they choose 1,000 people at random from the January 1 list of these members,
+As [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control),
+they choose 1,000 people [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from the January 1 list of these members,
 without checking whether those people had a stroke later.
-They compare the odds of high blood pressure on January 1
-between the cases and the controls.
+They compare the [odds](binary-outcome-associations.qmd#def-odds) of high blood pressure on January 1
+between the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and the controls.
 
-Which measure of association does this comparison estimate?
+Which measure of association does this comparison estimate? <!-- check-term-links: allow: a measure of association, not a measure on a set -->
 :::

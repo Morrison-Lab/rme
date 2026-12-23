@@ -1,10 +1,10 @@
 :::{#thm-incidence-density-sampling}
 #### Incidence-density sampling gives the rate ratio
 
-Suppose that a cohort has $d_1$ exposed cases and $d_0$ unexposed cases,
-and that its exposed and unexposed members spend $T_1$ and $T_0$ person-years at risk.
-Then the exposure odds in the cases,
-divided by the ratio of exposed to unexposed person-time,
+Suppose that a cohort has $d_1$ exposed [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and $d_0$ unexposed cases,
+and that its exposed and unexposed members spend $T_1$ and $T_0$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](intro-to-survival-analysis.qmd#def-number-at-risk).
+Then the exposure [odds](binary-outcome-associations.qmd#def-odds) in the cases,
+divided by the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of exposed to unexposed [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years),
 equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
 
 $$
@@ -24,5 +24,5 @@ $$
 \\ &= \frac{d_1 / T_1}{d_0 / T_0}
 && \text{(multiplying is dividing by the inverse)}
 \ea
-$$
+$$ {#eq-incidence-density-proof}
 :::

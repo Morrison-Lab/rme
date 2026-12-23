@@ -1,15 +1,15 @@
 :::{#thm-prevalence-odds}
 #### Prevalence odds are the rate of new cases times the mean duration
 
-Suppose that a population has a constant size $N$,
+Suppose that a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has a constant size $N$,
 of whom a constant number $M$ have the disease.
-People without the disease develop it at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of $\lambda$ per person-year.
+People without the disease develop it at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of $\lambda$ per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
 People with the disease recover or die at a rate of $1/m$ per person-year,
 where $m$ is the mean duration of the disease in years,
 and a person without the disease replaces each person who dies.
 
 Then the [odds](binary-outcome-associations.qmd#def-odds) of having the disease equal
-the rate of new cases times the mean duration:
+the rate of new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) times the mean duration:
 
 $$
 \odds(S) = \lambda m
@@ -18,8 +18,8 @@ $$ {#eq-prevalence-odds}
 
 :::{.proof}
 
-In this population, $N - M$ people don't have the disease,
-and they produce $\lambda (N - M)$ new cases per year.
+In this [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), $N - M$ people don't have the disease,
+and they produce $\lambda (N - M)$ new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) per year.
 The $M$ people with the disease leave that group at $M / m$ per year.
 Because $M$ is constant, these two numbers are equal:
 
@@ -34,7 +34,7 @@ $$
 \ea
 $$ {#eq-prevalence-balance}
 
-The odds of having the disease are:
+The [odds](binary-outcome-associations.qmd#def-odds) of having the disease are:
 
 $$
 \ba
@@ -48,5 +48,5 @@ $$
 \\ &= \lambda m
 && \text{(by the balance equation)}
 \ea
-$$
+$$ {#eq-prevalence-odds-proof}
 :::

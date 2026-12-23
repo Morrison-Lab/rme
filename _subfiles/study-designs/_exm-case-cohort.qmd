@@ -3,11 +3,11 @@
 
 <!-- no-figure: the result is one ratio of four counts, so there is nothing to plot -->
 
-Suppose instead that the controls are a random sample of all of the men in @tbl-wcgs-cohort.
-Some of these controls may also be cases.
+Suppose instead that the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of all of the men in @tbl-wcgs-cohort.
+Some of these controls may also be [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case).
 On average, the controls have the same split between Type A and Type B
 as the whole cohort,
-so the study estimates:
+so the study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 
 <!-- check-tautological-equations: allow -->
 $$
