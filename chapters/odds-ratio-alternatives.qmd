@@ -45,6 +45,8 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 {{< include _subfiles/logistic-regression/_sec-logistic-RR-RD.qmd >}}
 
+{{< include _subfiles/logistic-regression/_notes-marginal-risk-counterparts.qmd >}}
+
 ## Other link functions for Bernoulli outcomes
 
 ### Estimating risk ratios with a log link
