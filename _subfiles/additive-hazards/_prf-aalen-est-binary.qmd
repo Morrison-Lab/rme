@@ -4,7 +4,7 @@ At event time $t_i$, <!-- check-term-links: allow: the event is the survival out
 let $r_{1i}$ and $r_{0i}$ be the numbers [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in groups 1 and 0,
 and let $d_{1i}$ and $d_{0i}$ be their numbers of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Then $r_i = r_{1i} + r_{0i}$,
-and we write $d_i \eqdef d_{1i} + d_{0i}$.
+and let $d_i$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $d_{1i} + d_{0i}$.
 The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has a [column of 1s](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) and a [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for $x$,
 so its cross-products are
 

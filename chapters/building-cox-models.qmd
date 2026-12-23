@@ -111,6 +111,10 @@ and it lets the difference change over time. <!-- check-term-links: allow: "diff
 
 {{< slidebreak >}}
 
+{{< include _subfiles/additive-hazards/_rem-aalen-est-rank.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/additive-hazards/_thm-aalen-est-binary.qmd >}}
 
 {{< include _subfiles/additive-hazards/_prf-aalen-est-binary.qmd >}}

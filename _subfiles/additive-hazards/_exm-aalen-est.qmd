@@ -17,7 +17,7 @@ lm(relapse_now ~ sex, data = anderson_week1) |>
   round(digits = 3)
 ```
 
-The coefficient for men is $2 / 20 = 0.1$,
+The [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for men is $2 / 20 = 0.1$,
 because 2 of the 20 men and none of the 22 women relapse in week 1.
 @fig-aalen-est-first-step shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 

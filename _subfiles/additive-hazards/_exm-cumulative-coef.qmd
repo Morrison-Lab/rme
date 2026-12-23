@@ -3,7 +3,7 @@
 
 At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$.
 In @exm-additive-haz,
-the coefficient of exposure is constant,
+the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of exposure is constant,
 and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
 
 $$
@@ -11,7 +11,7 @@ B_1(t) = \int_0^t 0.05 \, du = 0.05 \cdot t
 $$ {#eq-cumulative-coef-exm}
 
 @fig-cumulative-coef compares this line with the cumulative coefficient of a second exposure,
-which adds 0.05 to the [hazard](intro-to-survival-analysis.qmd#def-hazard) for two years and nothing after that.
+which adds 0.05 to the [hazard](intro-to-survival-analysis.qmd#def-hazard) for two years and adds nothing in later years.
 The second curve is horizontal after year 2.
 
 :::{#fig-cumulative-coef}

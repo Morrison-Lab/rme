@@ -52,7 +52,7 @@ aareg_curves <- function(fit) {
 #| label: aalen-est-sex-plot
 #| code-fold: true
 #| fig-height: 4
-#| fig-alt: "Step curve of the cumulative coefficient for men versus women against weeks since remission, with dashed confidence limits. It rises from 0 to 0.44 at week 5, falls to about 0 at week 11, and ends at minus 1.6 at week 22."
+#| fig-alt: "Step curve of the cumulative coefficient for men versus women against weeks since remission, with dashed confidence limits. It rises from 0 to 0.44 at week 5, falls to just over 0 at week 11, drops below 0 at week 12, and ends at minus 1.6 at week 22."
 aareg_curves(anderson_aareg_sex) |>
   dplyr::filter(term == "sexmale") |>
   ggplot2::ggplot() +
@@ -75,5 +75,6 @@ The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.git
 
 For sex, `aareg()` gives a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.51.
 The p-value comes from [an average of the coefficient over time](https://search.r-project.org/CRAN/refmans/survival/html/aareg.html),
-and here the early and late differences have opposite signs and partly cancel. <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+and here the early and late differences have opposite signs, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+which makes them partly cancel.
 :::

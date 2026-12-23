@@ -1,0 +1,11 @@
+:::{#rem-aalen-est-rank}
+#### Omitting a regression that has no unique solution
+
+The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) in @eq-aalen-est is defined only if the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mX_i$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent).
+When it is not defined,
+that term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is set to 0
+[@lu2022additive, Section 3].
+For example,
+only men are still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in week 23 of the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for that week cannot separate the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for sex from the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept).
+:::

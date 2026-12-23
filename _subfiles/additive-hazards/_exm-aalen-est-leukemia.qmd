@@ -17,8 +17,9 @@ so its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estima
 After that, the curve moves up and down.
 The curve for `logwbc` rises through most of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up),
 so patients with more white blood cells have a higher estimated hazard.
-The curve for sex rises until week 8 and then falls,
-as it does without the other two covariates (@fig-aalen-est-sex).
+The curve for sex rises until week 8 and then falls.
+Without the other two covariates,
+it peaks earlier, at week 5 (@fig-aalen-est-sex).
 
 :::{#fig-aalen-est-leukemia}
 
