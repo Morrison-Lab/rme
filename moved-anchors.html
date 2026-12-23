@@ -1,0 +1,32 @@
+<script>
+// Send an old link to an item that moved to another page there.
+// A page that lost items includes its own list first, then this file.
+// The list file sets window.movedAnchors to an object with two entries:
+//   pages:   the new page's file name, with the ids that moved to it
+//   renamed: an id that is gone, with the address that it opens now
+(function () {
+  var pages = window.movedAnchors.pages;
+  var renamed = window.movedAnchors.renamed;
+  function go() {
+    var id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch (e) {
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(renamed, id)) {
+      var target = renamed[id].split("#");
+      location.replace(target[0] + location.search + (target[1] ? "#" + target[1] : ""));
+      return;
+    }
+    for (var page in pages) {
+      if (pages[page].indexOf(id) >= 0) {
+        location.replace(page + location.search + location.hash);
+        return;
+      }
+    }
+  }
+  go();
+  window.addEventListener("hashchange", go);
+})();
+</script>

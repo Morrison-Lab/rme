@@ -24,6 +24,8 @@ project:
     - chapters/intro-to-survival-analysis.qmd
     - chapters/nonparametric-survival-analysis.qmd
     - chapters/proportional-hazards-models.qmd
+    - chapters/fitting-proportional-hazards-models.qmd
+    - chapters/building-cox-models.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
@@ -105,6 +107,10 @@ website:
             href: chapters/nonparametric-survival-analysis.qmd
           - text: "Proportional Hazards Models"
             href: chapters/proportional-hazards-models.qmd
+          - text: "Fitting Proportional Hazards Models"
+            href: chapters/fitting-proportional-hazards-models.qmd
+          - text: "Building Cox Models"
+            href: chapters/building-cox-models.qmd
           - text: "Parametric Survival Models"
             href: chapters/parametric-survival-models.qmd
           - text: "Midterm 2 Review Session"
@@ -165,6 +171,8 @@ website:
           - chapters/intro-to-survival-analysis.qmd
           - chapters/nonparametric-survival-analysis.qmd
           - chapters/proportional-hazards-models.qmd
+          - chapters/fitting-proportional-hazards-models.qmd
+          - chapters/building-cox-models.qmd
           - chapters/parametric-survival-models.qmd
           - chapters/midterm-2-review-session.qmd
           - chapters/top-ten-concepts.qmd
@@ -356,17 +364,17 @@ format:
     number-sections: true
     number-depth: 3
     include-in-header:
-      text: |
-        \newcounter{chapter}
-        \renewcommand{\thechapter}{\arabic{section}}
-        \usepackage{needspace}
-        \usepackage{etoolbox}
-        \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
-        \makeatletter
-        \AtBeginDocument{%
-          \let\quarto@cl@chapter\cl@chapter
-          \appto\cl@section{\quarto@cl@chapter}}
-        \makeatother
+      - file: pdf-koppa.tex
+      - file: pdf-tables.tex
+      - text: |
+          \newcounter{chapter}
+          \renewcommand{\thechapter}{\arabic{section}}
+          \usepackage{etoolbox}
+          \makeatletter
+          \AtBeginDocument{%
+            \let\quarto@cl@chapter\cl@chapter
+            \appto\cl@section{\quarto@cl@chapter}}
+          \makeatother
   docx:
     filters:
       - Morrison-Lab/callouty-theorem

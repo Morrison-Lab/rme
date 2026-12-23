@@ -1,0 +1,11 @@
+:::{#def-loglogistic}
+#### Log-logistic distribution
+
+A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$
+has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$
+if its [survival function](#def-surv-fn) is
+[@klein2003survival, Section 2.5]:
+
+$$\surv(t) \eqdef \frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0$$ {#eq-def-loglogistic}
+
+:::

@@ -1,11 +1,9 @@
-{{< include latex-macros/macros.qmd >}}
-
 :::{#def-cond-hazard}
 #### conditional hazard
 
 The **conditional hazard** of [outcome](Intro-to-GLMs.qmd#def-outcome) $T$ at value $t$,
 given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\vx$,
-is the [conditional density](https://morrison-lab.github.io/pds/expectation.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$,
+is the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$,
 given $T \ge t$ and $\vX = \vx$:
 
 {{< include _subfiles/proportional-hazards-models/_eq-def-cond-haz.qmd >}}
