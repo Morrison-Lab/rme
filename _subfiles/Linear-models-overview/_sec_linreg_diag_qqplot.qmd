@@ -1,4 +1,4 @@
-{{< include _sec_linreg_diag_qqplot_notes.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes.qmd >}}
 
 ```{r}
 library(ggfortify)
@@ -15,19 +15,19 @@ qqplot_lm2_auto <-
 print(qqplot_lm2_auto)
 ```
 
-{{< include _sec_linreg_diag_qqplot_notes-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes-2.qmd >}}
 
 ---
 
 #### QQ plot: typical patterns
 
-{{< include _sec_linreg_diag_qqplot_fig-qqplot-patterns.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_fig-qqplot-patterns.qmd >}}
 
 ---
 
 ### QQ plot - how it's built
 
-{{< include _sec_linreg_diag_qqplot_notes-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes-2.qmd >}}
 
 ```{r}
 bw <- bw |>
@@ -69,6 +69,6 @@ qqplot_lm2 <-
   geom_abline(slope = qq_slope, intercept = qq_intcpt)
 ```
 
-{{< include _sec_linreg_diag_qqplot_fig-qqplot-comparison.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_fig-qqplot-comparison.qmd >}}
 
 ---

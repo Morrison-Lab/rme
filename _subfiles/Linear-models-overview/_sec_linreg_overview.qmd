@@ -1,10 +1,10 @@
 ## Why this course includes linear regression {.smaller}
 
-{{< include _sec_linreg_overview_fragment.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_overview_fragment.qmd >}}
 
-{{< include _sec_linreg_overview_fragment-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_overview_fragment-2.qmd >}}
 
-{{< include _sec_linreg_overview_fragment-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_overview_fragment-2.qmd >}}
 
 ## Chapter overview
 

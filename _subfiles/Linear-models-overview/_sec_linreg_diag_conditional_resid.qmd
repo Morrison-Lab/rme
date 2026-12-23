@@ -20,11 +20,11 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 
 #### Residuals versus fitted values
 
-{{< include _sec_linreg_diag_conditional_resid_notes.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes.qmd >}}
 
-{{< include _sec_linreg_diag_conditional_resid_fig-bw_lm2-resid-vs-fitted.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_fig-bw_lm2-resid-vs-fitted.qmd >}}
 
-{{< include _sec_linreg_diag_conditional_resid_notes-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-2.qmd >}}
 
 ---
 
@@ -41,10 +41,10 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 
 #### Residuals versus leverage
 
-{{< include _sec_linreg_diag_conditional_resid_notes-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-2.qmd >}}
 
-{{< include _sec_linreg_diag_conditional_resid_fig-bw_lm2_resid-vs-leverage.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_fig-bw_lm2_resid-vs-leverage.qmd >}}
 
-{{< include _sec_linreg_diag_conditional_resid_notes-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-2.qmd >}}
 
 ---
