@@ -13,22 +13,23 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 
 ### Formulas
 
+<!-- These empty anchors keep external links to #def-aic and #def-bic resolving; the definitions live in the statistics notes. -->
 []{#def-aic}
 []{#def-bic}
 
 The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
 and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic)
-are defined in sds:
+are defined in the statistics notes:
 
 $$
 \begin{aligned}
-\text{AIC} &= -2 \llik(\hat\theta) + 2 p \\
-\text{BIC} &= -2 \llik(\hat\theta) + p \log(n),
+\text{AIC} &= -2 \llik(\eth) + 2 p \\
+\text{BIC} &= -2 \llik(\eth) + p \log(n),
 \end{aligned}
 $$ {#eq-aic-bic}
 
-where $\llik(\hat\theta)$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the
-maximum-likelihood estimates $\hat\theta$,
+where $\llik(\eth)$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the
+maximum-likelihood estimates $\eth$,
 $p$ is the number of estimated parameters
 (including $\hat\sigma^2$ for Gaussian models),
 and $n$ is the number of observations.
@@ -39,7 +40,7 @@ and $n$ is the number of observations.
 
 Each criterion has two components:
 
--   **Fit term** ($-2\llik(\hat\theta)$):
+-   **Fit term** ($-2\llik(\eth)$):
     measures lack of fit --- lower is better.
     A model with more parameters will always achieve a higher (or equal)
     log-likelihood on the observed data.
