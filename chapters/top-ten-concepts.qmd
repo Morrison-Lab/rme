@@ -66,7 +66,7 @@ denotes the Cox PH baseline log-hazard term.
 
 # We use (log) likelihood ratios to compare models
 
-Sometimes we adjust these comparisons for model size ([AIC](Linear-models-overview.qmd#def-aic), [BIC](Linear-models-overview.qmd#def-bic))
+Sometimes we adjust these comparisons for model size ([AIC](linear-models-fit-and-selection.qmd#def-aic), [BIC](linear-models-fit-and-selection.qmd#def-bic))
 
 # References {.unnumbered}
 

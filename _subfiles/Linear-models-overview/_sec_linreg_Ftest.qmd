@@ -6,7 +6,7 @@ See @vittinghoff2e [§4.3] and @dobson4e [§6.3] for further discussion.
 
 #### Setup {#sec-partial-F-test-setup}
 
-Suppose we have two **nested** [linear regression models](#def-lm-general-form):
+Suppose we have two **nested** [linear regression models](Linear-models-overview.qmd#def-lm-general-form):
 
 ::: {#def-nested-lm}
 #### Nested linear models

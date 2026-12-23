@@ -120,8 +120,8 @@ David Rocke's Epi 204 lecture
 [*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf))
 covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](#def-logistic-regression),
-[deviance](Linear-models-overview.qmd#def-deviance),
-and comparing models with [AIC](Linear-models-overview.qmd#def-aic) and [deviance tests](#def-deviance-test)
+[deviance](linear-models-fit-and-selection.qmd#def-deviance),
+and comparing models with [AIC](linear-models-fit-and-selection.qmd#def-aic) and [deviance tests](#def-deviance-test)
 [@rocke2021epi204].
 :::
 
@@ -186,7 +186,7 @@ and the [Hosmer-Lemeshow test](#def-hosmer-lemeshow)
 ::: {.callout-tip title="Video tutorial"}
 Josh Starmer's StatQuest video
 [*Saturated Models and Deviance*](https://www.youtube.com/watch?v=9T0wlKdew6I)
-explains [saturated models](Linear-models-overview.qmd#def-saturated-model), [null deviance](Linear-models-overview.qmd#def-null-deviance), and residual deviance
+explains [saturated models](linear-models-fit-and-selection.qmd#def-saturated-model), [null deviance](linear-models-fit-and-selection.qmd#def-null-deviance), and residual deviance
 [@starmer-statquest].
 :::
 

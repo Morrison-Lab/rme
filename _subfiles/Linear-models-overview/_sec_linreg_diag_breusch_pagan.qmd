@@ -12,7 +12,7 @@ which can be continuous
 #### Auxiliary regression
 
 Let $\resid_1, \ldots, \resid_n$ be the [residuals](#def-resid-fitted)
-from a fitted [linear regression model](#def-lm-general-form),
+from a fitted [linear regression model](Linear-models-overview.qmd#def-lm-general-form),
 and let $z_i$ be a vector of $q$ covariates for observation $i$
 (by default, the model's own predictors, without the intercept).
 

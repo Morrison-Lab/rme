@@ -1,5 +1,5 @@
 ::: proof
-In @sec-est-LMs,
+In the [fitting section](Linear-models-overview.qmd#sec-est-LMs),
 setting the score equal to zero showed that $\evb$ solves
 $\tp{\mX}\mX\evb = \tp{\mX}\vy$.
 Then:
