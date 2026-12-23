@@ -32,9 +32,7 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
   and how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
 :::
 
-# Assessing model fit {#sec-assess-LMs}
-
-## Goodness of fit
+# Goodness of fit {#sec-assess-LMs}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof.qmd >}}
 
@@ -42,7 +40,7 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated.qmd >}}
 
-## Model selection
+# Model selection
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection.qmd >}}
 

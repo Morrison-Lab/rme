@@ -31,10 +31,6 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
   and how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
 :::
 
-# Assessing model fit: diagnostics
-
-## Diagnostics {#sec-diagnose-LMs}
-
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diagnostics.qmd >}}
 
 # References {.unnumbered}
