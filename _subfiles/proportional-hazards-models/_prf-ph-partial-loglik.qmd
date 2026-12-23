@@ -1,0 +1,20 @@
+:::{.proof}
+
+$$
+\ba
+\llik^*(\vb)
+&\eqdef \logf{\Lik^*(\vb)}
+\\ &= \logf{\prod_{i=1}^K \frac{\red{\hazfactor(\vx_{(i)})}}{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(definitions of the partial likelihood and of } S_i \text{)}
+\\ &= \sum_{i=1}^K \logf{\frac{\red{\hazfactor(\vx_{(i)})}}{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(logarithm of a product)}
+\\ &= \sum_{i=1}^K \cb{\logf{\red{\hazfactor(\vx_{(i)})}} - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(logarithm of a ratio)}
+\\ &= \sum_{i=1}^K \cb{\logf{\red{\expf{\tp{\vx_{(i)}}\vb}}} - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(definition of the risk score)}
+\\ &= \sum_{i=1}^K \cb{\tp{\vx_{(i)}}\vb - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(the logarithm undoes the exponential)}
+\ea
+$$ {#eq-ph-partial-loglik-steps}
+
+:::

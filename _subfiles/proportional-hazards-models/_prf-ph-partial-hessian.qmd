@@ -1,0 +1,26 @@
+:::{.proof}
+
+The [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\vx_{(i)}$ in @eq-ph-partial-score do not depend on $\vb$, <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+so the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [risk-set covariate means](#def-ph-risk-set-mean).
+The derivative of the [risk score](proportional-hazards-models.qmd#def-risk-score) is found as in the proof of @thm-ph-partial-score:
+
+$$
+\ba
+\deriv{\tp{\vb}} \smean{\vx}_i
+&= \deriv{\tp{\vb}} \cb{\frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \vx_k}
+\\ &\quad \text{(definition of the mean)}
+\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \vx_k \deriv{\tp{\vb}} \red{\hazfactor(\vx_k)}
+ - \smean{\vx}_i \frac{1}{\red{S_i}} \deriv{\tp{\vb}} \red{S_i}
+\\ &\quad \text{(quotient rule)}
+\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \vx_k \tp{\vx_k}
+ - \smean{\vx}_i \tp{\smean{\vx}_i}
+\\ &\quad \text{(derivatives of the risk score and of } S_i \text{)}
+\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
+ \paren{\vx_k - \smean{\vx}_i} \tp{\paren{\vx_k - \smean{\vx}_i}}
+\\ &\quad \text{(mean outer product minus outer product of the mean)}
+\\ &= \mat{V}_i
+\\ &\quad \text{(definition of the covariance matrix)}
+\ea
+$$ {#eq-ph-deriv-mean}
+
+:::

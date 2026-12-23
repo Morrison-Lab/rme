@@ -1,0 +1,62 @@
+:::{#exm-ph-partial-score}
+#### Estimating a log hazard ratio from four subjects
+
+For the subjects in @tbl-cox-four, @thm-ph-partial-score and @exm-ph-risk-set-mean give
+
+$$
+\ba
+\score^*(\beta)
+&= \paren{1 - \frac{\ef{\beta}}{1 + \ef{\beta}}}
+ + \paren{0 - \frac{\ef{\beta}}{2 + \ef{\beta}}}
+ + \paren{1 - \frac{\ef{\beta}}{1 + \ef{\beta}}}
+\\ &= \frac{2}{1 + \ef{\beta}} - \frac{\ef{\beta}}{2 + \ef{\beta}}
+\ea
+$$ {#eq-cox-four-score}
+
+Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) equation in $\ef{\beta}$:
+
+$$
+\ba
+0 &= 2\paren{2 + \ef{\beta}} - \ef{\beta}\paren{1 + \ef{\beta}}
+\\ &= 4 + \ef{\beta} - \sqf{\ef{\beta}}
+\ea
+$$ {#eq-cox-four-quadratic}
+
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
+
+$$
+\ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx 2.56
+$$ {#eq-cox-four-root}
+
+So the estimated [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 0.941.
+@fig-cox-four shows that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
+
+::::{#fig-cox-four}
+
+```{r}
+#| label: cox-four-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Log partial likelihood against the log hazard ratio from -3 to 5. The curve is concave and peaks at a dotted line at 0.941."
+cox_four_loglik <- function(beta) {
+  2 * beta - log(2 + 2 * exp(beta)) - log(2 + exp(beta)) - log(1 + exp(beta))
+}
+ggplot2::ggplot() +
+  ggplot2::geom_function(fun = cox_four_loglik, xlim = c(-3, 5)) +
+  ggplot2::geom_vline(
+    xintercept = log((1 + sqrt(17)) / 2),
+    linetype = "dotted"
+  ) +
+  ggplot2::labs(
+    x = "Log hazard ratio (exposed vs. unexposed)",
+    y = "Log partial likelihood"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for the four subjects in @tbl-cox-four.
+The dotted line is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 0.941.
+
+::::
+
+:::

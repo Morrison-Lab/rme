@@ -1,0 +1,12 @@
+:::{#def-ph-risk-set-mean}
+#### Risk-set covariate mean
+
+The **risk-set covariate mean** at event time $t_i$ <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+is the average of the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of the subjects [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at $t_i$,
+weighted by their [risk scores](proportional-hazards-models.qmd#def-risk-score):
+
+$$
+\underbrace{\smean{\vx}_i}_{p \times 1} \eqdef
+\frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \underbrace{\vx_k}_{p \times 1}
+$$ {#eq-ph-risk-set-mean}
+:::

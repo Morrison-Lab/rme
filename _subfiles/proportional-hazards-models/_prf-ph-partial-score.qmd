@@ -1,0 +1,33 @@
+:::{.proof}
+
+First [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one [risk-set score total](#def-ph-risk-set-score):
+
+$$
+\ba
+\deriv{\vb} \logf{\red{S_i}}
+&= \frac{1}{\red{S_i}} \deriv{\vb} \red{S_i}
+\\ &\quad \text{(chain rule)}
+\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \deriv{\vb} \red{\expf{\tp{\vx_k}\vb}}
+\\ &\quad \text{(definitions of } S_i \text{ and of the risk score)}
+\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\expf{\tp{\vx_k}\vb}} \vx_k
+\\ &\quad \text{(chain rule)}
+\\ &= \smean{\vx}_i
+\\ &\quad \text{(definition of the risk-set covariate mean)}
+\ea
+$$ {#eq-ph-deriv-log-total}
+
+Then differentiate @eq-ph-partial-loglik term by term:
+
+$$
+\ba
+\score^*(\vb)
+&= \sum_{i=1}^K \cb{\deriv{\vb} \tp{\vx_{(i)}}\vb - \deriv{\vb} \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(derivative of a sum)}
+\\ &= \sum_{i=1}^K \cb{\vx_{(i)} - \deriv{\vb} \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(derivative of a linear function)}
+\\ &= \sum_{i=1}^K \paren{\vx_{(i)} - \smean{\vx}_i} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(derivative of the log total)}
+\ea
+$$ {#eq-ph-partial-score-steps}
+
+:::

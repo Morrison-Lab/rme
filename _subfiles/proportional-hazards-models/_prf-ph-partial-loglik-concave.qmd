@@ -1,0 +1,18 @@
+:::{.proof}
+
+$$
+\ba
+\tp{\va} \hess^*(\vb) \va
+&= -\sum_{i=1}^K \tp{\va} \mat{V}_i \va
+\\ &\quad \text{(partial Hessian)}
+\\ &= -\sum_{i=1}^K \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
+ \sqf{\tp{\va}\paren{\vx_k - \smean{\vx}_i}}
+\\ &\quad \text{(definition of the covariance matrix)}
+\\ &\le 0
+\\ &\quad \text{(risk scores are positive, and squares are at least 0)}
+\ea
+$$ {#eq-ph-partial-concave-steps}
+
+Therefore, every solution of the partial [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik).
+
+:::

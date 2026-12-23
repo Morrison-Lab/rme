@@ -1,0 +1,26 @@
+:::{#exm-ph-full-score}
+#### The full score is zero at the partial likelihood and Breslow estimates
+
+<!-- no-figure: a four-row table -->
+
+@tbl-cox-four-expected evaluates the parts of @eq-ph-full-score for the subjects in @tbl-cox-four,
+at the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of 2.56 and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz).
+
+:::{#tbl-cox-four-expected}
+
+| Subject | $x_j$ | $D_j$ | $\ecuhaz_0(Y_j)$ | [Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Observed minus expected |
+|:-------:|:-----:|:-----:|:----------------:|:--------:|:-----------------------:|
+| A       | 1     | 1     | 0.140            | 0.36     | 0.64                    |
+| B       | 0     | 1     | 0.360            | 0.36     | 0.64                    |
+| C       | 1     | 1     | 0.640            | 1.64     | -0.64                   |
+| D       | 0     | 0     | 0.640            | 0.64     | -0.64                   |
+
+Observed and expected events at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+:::
+
+Only the exposed subjects, A and C, have a nonzero [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
+so the [full score](#thm-ph-full-score) is $0.64 - 0.64 = 0$.
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) numbers of events add up to 3, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+which is the observed number of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+:::

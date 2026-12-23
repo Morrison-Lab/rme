@@ -1,0 +1,12 @@
+:::{#exm-ph-full-hessian}
+#### Treating the baseline hazard as known understates the standard error
+
+<!-- no-figure: a short calculation -->
+
+In @tbl-cox-four-expected, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) numbers of events for the exposed subjects are 0.36 and 1.64, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so minus the [full Hessian](#thm-ph-full-hessian) is $0.36 + 1.64 = 2$.
+If the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) were known,
+the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) would be $1/\sqrt{2} \approx 0.71$.
+The [partial likelihood](#def-ph-partial-lik) gives 1.24 (@exm-ph-partial-hessian),
+which is larger because the baseline hazard is also [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from these four subjects.
+:::

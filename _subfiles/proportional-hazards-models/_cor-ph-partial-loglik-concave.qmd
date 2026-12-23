@@ -1,0 +1,11 @@
+:::{#cor-ph-partial-loglik-concave}
+#### The log partial likelihood is concave
+
+Suppose there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the [Hessian of the log partial likelihood](#thm-ph-partial-hessian) is negative semidefinite at every value of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination),
+which makes the log partial likelihood [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave):
+
+$$
+\tp{\va} \hess^*(\vb) \va \le 0 \quad \text{for every } \va \in \reals^p
+$$ {#eq-ph-partial-concave}
+:::

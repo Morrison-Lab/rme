@@ -1,0 +1,12 @@
+:::{#thm-ph-partial-hessian}
+#### The partial Hessian is minus the sum of the risk-set covariance matrices
+
+Suppose there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of the [log partial likelihood](#thm-ph-partial-loglik)
+is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), over the event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+of the [risk-set covariate covariance matrices](#def-ph-risk-set-cov):
+
+$$
+\underbrace{\hess^*(\vb)}_{p \times p} = -\sum_{i=1}^K \underbrace{\mat{V}_i}_{p \times p}
+$$ {#eq-ph-partial-hessian}
+:::
