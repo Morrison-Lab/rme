@@ -1,7 +1,7 @@
 :::{#exm-breusch-pagan-bw}
 #### Breusch--Pagan test for the `birthweight` interaction model
 
-For the `birthweight` interaction [model](Linear-models-overview.qmd#eq-BW-lm-interact),
+For the `birthweight` [interaction](Intro-to-GLMs.qmd#def-interaction) [model](Linear-models-overview.qmd#eq-BW-lm-interact),
 $z_i$ holds sex, gestational age, and their interaction,
 so $q = 3$.
 We fit both auxiliary regressions by hand
