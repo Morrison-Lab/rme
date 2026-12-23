@@ -1,0 +1,6 @@
+::: notes
+@lem-d_logodds-d_vb is very similar to @lem-d_logodds-d_x, 
+but not quite the same;
+@lem-d_logodds-d_x differentiates by $\vx$,
+whereas @lem-d_logodds-d_vb differentiates by $\vb$.
+:::

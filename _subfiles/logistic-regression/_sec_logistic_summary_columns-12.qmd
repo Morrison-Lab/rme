@@ -1,0 +1,18 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Response residual** ([def](logistic-regression.qmd#def-response-residual-logistic))
+$$e_k \eqdef \bar y_k - \hat{\pi}(x_k)$$
+
+**Pearson residual (and standardized version)** ([def](logistic-regression.qmd#def-pearson-residual), [def](logistic-regression.qmd#def-standardized-pearson-residual))
+$$X_k \eqdef \frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}},
+\qquad r_{P_k} \eqdef \frac{X_k}{\sqrt{1-h_k}}$$
+
+**Deviance residual (and standardized version)** ([def](logistic-regression.qmd#def-deviance-residual-logistic))
+$$d_k \eqdef \signt(y_k - n_k \hat \pi_k)
+\set{\sqrt{2[\llik_{\text{full}}(x_k) - \llik(\eb; x_k)]}},
+\qquad r_{D_k} \eqdef \frac{d_k}{\sqrt{1-h_k}}$$
+
+**Cook's distance** ([def](logistic-regression.qmd#def-cooks-distance-glm))
+$$D_k \eqdef \frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
+
+:::

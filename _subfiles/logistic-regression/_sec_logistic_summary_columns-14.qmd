@@ -1,0 +1,40 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Conditional predicted risk** ([def](logistic-regression.qmd#def-cond-predicted-risk))
+$$\pi(a, z) \eqdef \Pr(Y = 1 \mid A = a, Z = z)$$
+
+**Conditional RD and RR** ([def](logistic-regression.qmd#def-cond-rd), [def](logistic-regression.qmd#def-cond-rrr))
+$$\text{RD}(z) \eqdef \pi(1, z) - \pi(0, z),
+\qquad \text{RR}(z) \eqdef \frac{\pi(1, z)}{\pi(0, z)}$$
+
+**Observed marginal risk** ([def](logistic-regression.qmd#def-observed-marginal-risk); standardization form by [thm](logistic-regression.qmd#thm-observed-marginal-risk))
+$$\pi(a) \eqdef \Pr(Y = 1 \mid A = a) = \E{\pi(a, Z) \mid A = a}$$
+
+**Potential mean and causal marginal risk** ([def](logistic-regression.qmd#def-potential-mean), [def](logistic-regression.qmd#def-causal-marginal-risk); identification form by [thm](logistic-regression.qmd#thm-causal-marginal-risk))
+$$\mu_a \eqdef \E{Y^a},
+\qquad \pi_a \eqdef \Pr(Y^a = 1) = \E{\pi(a, Z)}$$
+
+**No confounding: observed = causal** ([cor](logistic-regression.qmd#cor-observed-equals-causal);
+the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](logistic-regression.qmd#rem-observed-vs-causal-marginal-risk))
+$$Z \ind A \implies \pi(a) = \pi_a$$
+
+**G-computation estimator** ([def](logistic-regression.qmd#def-g-computation); consistent for $\pi_a$ by [thm](logistic-regression.qmd#thm-g-computation-consistency))
+$$\hat\pi_a \eqdef \frac{1}{n}\sumin \hat\pi_{a,i},
+\qquad \hat\pi_{a,i} \eqdef \hat\pi(a, z_i)$$
+
+**Predictive margins** ([def](logistic-regression.qmd#def-predictive-margins); full-sample form [def](logistic-regression.qmd#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](logistic-regression.qmd#cor-full-sample-pm))
+$$\widehat{\text{PM}}(a \mid S) \eqdef \frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
+\qquad \widehat{\text{PM}}(a) \eqdef \frac{1}{n}\sumin \hat\pi_{a,i} = \hat\pi_a$$
+
+**Exposed-subgroup predictive margin** ([def](logistic-regression.qmd#def-subgroup-predictive-margin); consistent for $\pi(a)$ by [thm](logistic-regression.qmd#thm-subgroup-pm); equals $\bar Y_a$ exactly by [lem](logistic-regression.qmd#lem-subgroup-pm-proportion))
+$$\hat\pi_a(a) \eqdef \frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
+
+**Observed marginal RD and RR** ([def](logistic-regression.qmd#def-observed-marginal-rd), [def](logistic-regression.qmd#def-observed-marginal-rr))
+$$\text{OMRD} \eqdef \pi(1) - \pi(0),
+\qquad \text{OMRR} \eqdef \frac{\pi(1)}{\pi(0)}$$
+
+**Causal marginal RD and RR** ([def](logistic-regression.qmd#def-causal-marginal-rd), [def](logistic-regression.qmd#def-causal-marginal-rr))
+$$\text{CMRD} \eqdef \pi_1 - \pi_0,
+\qquad \text{CMRR} \eqdef \frac{\pi_1}{\pi_0}$$
+
+:::

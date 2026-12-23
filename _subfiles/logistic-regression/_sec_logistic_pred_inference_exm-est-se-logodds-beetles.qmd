@@ -1,0 +1,68 @@
+:::{#exm-est-se-logodds-beetles}
+
+#### Standard error and CI for a beetle log-odds
+
+::: notes
+We instantiate @thm-est-se-logodds
+for the `beetles` [logistic regression model](#def-logistic-regression)
+(@tbl-beetles-model-ungrouped).
+:::
+
+Consider the covariate pattern $\vx = (1, 1.8)\'$,
+representing the intercept and a dose of 1.8.
+
+```{r}
+#| label: exm-se-logodds-beetles-setup
+#| code-fold: show
+x_vec <- c(1, 1.8)
+sigma_hat <- vcov(beetles_glm_ungrouped)
+logodds_hat <- as.numeric(x_vec %*% coef(beetles_glm_ungrouped))
+se_logodds <- sqrt(as.numeric(t(x_vec) %*% sigma_hat %*% x_vec))
+ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
+```
+
+By @eq-est-se-logodds,
+the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log-odds](binary-outcome-associations.qmd#def-logodds) is
+$\HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eS\vx} = `r se_logodds`$,
+while the estimated log-odds itself is
+$\hat\logodds(\vx) = \vx'\eb = `r logodds_hat`$.
+
+The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is
+$(`r ci_logodds[1]`, `r ci_logodds[2]`)$,
+and applying $\expit$ to its endpoints (@eq-ci-prob-exp)
+gives a 95% confidence interval for $\pi(\vx)$ of
+$(`r plogis(ci_logodds[1])`, `r plogis(ci_logodds[2])`)$.
+
+These values match the `dose = 1.8` row of @tbl-beetles-pred-logodds,
+which uses `predict()` with `type = "link"` and `se.fit = TRUE`
+to compute the estimated log-odds $\hat\logodds(\vx) = \vx'\eb$
+and its estimated standard error for each covariate pattern:
+
+```{r}
+#| label: tbl-beetles-pred-logodds
+#| tbl-cap: "Predicted log-odds and 95% CI for `beetles` logistic regression"
+library(dplyr)
+new_doses <- tibble(dose = c(1.7, 1.8, 1.9))
+
+pred_logodds <-
+  beetles_glm_ungrouped |>
+  predict(
+    newdata = new_doses,
+    type = "link",
+    se.fit = TRUE
+  )
+
+new_doses |>
+  mutate(
+    logodds_hat = pred_logodds$fit,
+    se = pred_logodds$se.fit,
+    ci_lower_logodds = logodds_hat - 1.96 * se,
+    ci_upper_logodds = logodds_hat + 1.96 * se,
+    pi_hat = plogis(logodds_hat),
+    ci_lower_prob = plogis(ci_lower_logodds),
+    ci_upper_prob = plogis(ci_upper_logodds)
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+:::

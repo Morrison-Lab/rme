@@ -1,0 +1,53 @@
+:::{#exr-se-diff-logodds}
+
+::: notes
+How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of
+$\edifflogodds$?
+:::
+
+$$\teal{\HSE{\edifflogodds}} = \teal{?}$$
+
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-se-diff-logodds}
+
+$$
+\green{\SE{\edifflogodds}} = 
+\sqrt{\red{\Var{\edifflogodds}}}
+$${#eq-se-sqrt-var}
+
+By @lem-diff-logodds and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
+
+$$
+\ba
+\red{\Var{\edifflogodds}}
+&= \Var{(\diffvx) \cdot \eb}
+\\
+&= \pt{\diffvx}\Cov{\eb}(\diffvx)
+\\
+&= \red{\pt{\diffvx}\Sigma(\diffvx)}
+\ea
+$${#eq-var-diff-logodds}
+
+where $\Sigma \eqdef \Covt(\eb)$.
+
+{{< slidebreak >}}
+
+::: notes
+Expanding @eq-var-diff-logodds out of matrix-vector notation, we have:
+:::
+
+$$
+\ba
+\red{\pt{\diffvx}\Sigma(\diffvx)}
+&= \sumip\sumjp (\diffvx)_i \Sigma_{ij} (\diffvx)_j
+\\
+&= \sumip\sumjp (\Delta x_i) \Sigma_{ij} (\Delta x_j)
+\\
+&= \red{\sumip\sumjp (x_i - x^*_i) \Covt(\eb_i,\eb_j) (x_j - x^*_j)}
+\ea
+$$
+
+:::
