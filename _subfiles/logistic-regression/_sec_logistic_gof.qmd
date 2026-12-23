@@ -279,11 +279,11 @@ using criteria that trade off fit against complexity:
 
 -   AIC = $-2 * \llik(\hat\theta) + 2 * p$ \[lower is better\]
     [@akaike1974new]
-    (see [the AIC definition](linear-models-fit-and-selection.qmd#def-aic))
+    (see [the AIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-aic))
 -   BIC = $-2 * \llik(\hat\theta) + p * \text{log}(n)$ \[lower is
 better\]
     [@schwarz1978estimating]
-    (see [the BIC definition](linear-models-fit-and-selection.qmd#def-bic))
+    (see [the BIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
 
 A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is not, by itself,
 evidence that one model is better than another:
@@ -403,7 +403,7 @@ performs the same test:
 lmtest::lrtest(chd_glm_contrasts, chd_glm_additive)
 ```
 
-[AIC](linear-models-fit-and-selection.qmd#def-aic) and [BIC](linear-models-fit-and-selection.qmd#def-bic) can also compare these two models:
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can also compare these two models:
 
 ```{r}
 #| label: aic-bic-wcgs

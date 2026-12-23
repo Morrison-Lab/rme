@@ -707,7 +707,7 @@ Best subset selection yields at most $p+1$ candidate models to compare across mo
 using criteria such as
 cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
 $C_p$,
-[AIC](#def-aic)/BIC,
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC,
 or adjusted $R^2$.
 In that sense,
 best subset selection is more exhaustive
