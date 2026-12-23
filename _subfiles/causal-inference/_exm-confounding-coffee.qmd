@@ -1,0 +1,100 @@
+:::{#exm-confounding-coffee}
+#### Confounding of coffee and lung cancer by smoking
+
+Consider a hypothetical cohort of 1000 adults,
+with coffee drinking $A$ ($A = 1$ for daily coffee),
+lung cancer $Y$ ($Y = 1$ for diagnosis during follow-up),
+and smoking $L$ ($L = 1$ for smokers).
+Suppose coffee has **no** effect on lung cancer,
+so that $Y_i(1) = Y_i(0)$ for every individual,
+but smokers are both more likely to drink coffee
+and more likely to develop lung cancer:
+
+| $L$ | coffee | no coffee | $\Pf{Y = 1 \mid A = 1, L}$ | $\Pf{Y = 1 \mid A = 0, L}$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 (nonsmokers) | 200 | 500 | 0.01 | 0.01 |
+| 1 (smokers) | 200 | 100 | 0.10 | 0.10 |
+
+Within each smoking stratum,
+the risk difference is $0$,
+matching the true (null) causal effect.
+Ignoring smoking:
+
+$$
+\ba
+\Pf{Y = 1 \mid A = 1}
+&= \frac{200 \cdot 0.01 + 200 \cdot 0.10}{400}
+&& \text{(average over all 400)} \\
+&= \frac{2 + 20}{400}
+&& \text{(multiply)} \\
+&= \frac{22}{400}
+&& \text{(add)} \\
+&= 0.055
+&& \text{(divide)} \\
+\Pf{Y = 1 \mid A = 0}
+&= \frac{500 \cdot 0.01 + 100 \cdot 0.10}{600}
+&& \text{(average over all 600)} \\
+&= \frac{5 + 10}{600}
+&& \text{(multiply)} \\
+&= \frac{15}{600}
+&& \text{(add)} \\
+&= 0.025
+&& \text{(divide)} \\
+\Pf{Y = 1 \mid A = 1} - \Pf{Y = 1 \mid A = 0}
+&= 0.055 - 0.025
+&& \text{(substitute)} \\
+&= 0.03
+&& \text{(subtract)}
+\ea
+$$
+
+The crude risk difference of $0.03$ suggests that coffee is harmful,
+even though coffee has no effect in this cohort.
+Because $Y_i(0) = Y_i(1) = Y_i$ for everyone here,
+the crude risks are also the mean [potential outcomes](#def-potential-outcomes) under no coffee in each group:
+$\E{Y(0) \mid A = 1} = 0.055 \neq 0.025 = \E{Y(0) \mid A = 0}$.
+So $A \not\ind Y(0)$,
+which is the dependence
+described in @rem-confounding-potential-outcomes.
+Smoking $L$ is a [confounder](#def-confounder):
+it is a common cause of $A$ and $Y$.
+
+@fig-confounding-coffee shows the risks within each smoking group and for everyone together.
+
+::::{#fig-confounding-coffee}
+
+```{r}
+#| label: confounding-coffee-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Bar chart of lung cancer risk for coffee drinkers and non-drinkers in three panels. The two bars are equal among nonsmokers, at 0.01, and among smokers, at 0.10. For everyone together, the bar for coffee drinkers is 0.055 and the bar for non-drinkers is 0.025."
+coffee_risks <- tibble::tribble(
+  ~group,       ~coffee,     ~people, ~cases,
+  "Nonsmokers", "Coffee",    200,     2,
+  "Nonsmokers", "No coffee", 500,     5,
+  "Smokers",    "Coffee",    200,     20,
+  "Smokers",    "No coffee", 100,     10,
+  "Everyone",   "Coffee",    400,     22,
+  "Everyone",   "No coffee", 600,     15
+) |>
+  dplyr::mutate(
+    risk = cases / people,
+    group = factor(group, c("Nonsmokers", "Smokers", "Everyone"))
+  )
+ggplot2::ggplot(coffee_risks) +
+  ggplot2::aes(x = coffee, y = risk) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
+  ggplot2::facet_wrap(ggplot2::vars(group)) +
+  ggplot2::expand_limits(y = 0.11) +
+  ggplot2::labs(x = NULL, y = "Risk of lung cancer") +
+  ggplot2::theme_bw()
+```
+
+[Risk](binary-outcome-associations.qmd#def-risk-epi) of lung cancer by coffee drinking in the cohort of @exm-confounding-coffee.
+Coffee drinkers and non-drinkers have the same risk within each smoking group,
+but not when the two groups are combined.
+
+::::
+
+:::
