@@ -1,0 +1,12 @@
+::: {#def-cause-specific-hazard}
+
+#### Cause-Specific Hazard Function
+
+The **cause-specific hazard function** for event type $k$,
+denoted $\haz_k(t)$,
+is the short-term rate at which participants experience
+the onset of the $k$-th event
+among those who have not yet experienced
+the event of interest or a competing event prior to time $t$.
+
+:::
