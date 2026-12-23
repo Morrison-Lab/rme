@@ -38,13 +38,18 @@ GLOBAL = (
 
 
 def render_list(root):
-    """The `render:` list of `_quarto-website.yml`, as publish.yml reads it."""
+    """The pages in the `render:` list of `_quarto-website.yml`, as publish.yml reads it.
+
+    An entry that starts with `!` tells Quarto to leave a file out, so it is not a page.
+    """
     pages, in_render = [], False
     for line in (root / "_quarto-website.yml").read_text(encoding="utf-8").splitlines():
         if re.match(r"^  render:", line):
             in_render = True
         elif in_render and (item := re.match(r"^    - (.*)$", line)):
-            pages.append(re.sub(r"[ \t]+#.*$", "", item.group(1)).strip())
+            entry = re.sub(r"[ \t]+#.*$", "", item.group(1)).strip().replace('"', "")
+            if not entry.startswith("!"):
+                pages.append(entry)
         elif in_render and not re.match(r"^[ \t]*(#.*)?$", line):
             in_render = False
     return pages

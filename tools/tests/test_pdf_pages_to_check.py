@@ -18,7 +18,9 @@ project:
   render:
     # the pages
     - chapters/a.qmd
-    - chapters/b.qmd # trailing comment
+    - "chapters/b.qmd" # trailing comment
+    # a file to leave out
+    - "!chapters/c.qmd"
 
   output-dir: _site
 """
