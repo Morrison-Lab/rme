@@ -1,11 +1,11 @@
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_callout-tip.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_callout-tip.qmd >}}
 
 [Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation's influence on the model fit.
 [Cook's distance](#def-cooks-distance) [@cook1977detection] combines them into a single diagnostic.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_def-cooks-distance.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_def-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -22,7 +22,7 @@ and $\leverage{ii}$ is the leverage (diagonal of the [hat matrix](#def-hat-matri
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_exm-cooks-distance.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_exm-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -39,17 +39,17 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 
 #### Cook's distance plot
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_notes.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_fig-bw-cooks-distance.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes-2.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_fig-bw-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes-2.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_notes-2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _sec_linreg_diag_cooks_distance_notes-2.qmd >}}
 
 {{< slidebreak >}}
 
@@ -61,8 +61,8 @@ cooks.distance(bw_lm2)
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_exr-cooks-d-formula.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_exr-cooks-d-formula.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_exr-cooks-d-check.qmd >}}
+{{< include _sec_linreg_diag_cooks_distance_exr-cooks-d-check.qmd >}}

@@ -59,7 +59,7 @@ deviance(bw_lm2)
 sum(residuals(bw_lm2)^2)
 ```
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_notes.qmd >}}
 
 The Gaussian linear regression model can equivalently be fit as a GLM
 with `family = gaussian`, which also returns RSS as the deviance:
@@ -76,7 +76,7 @@ deviance(bw_lm2)
 deviance(bw_glm2)
 ```
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-2.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_notes-2.qmd >}}
 
 #### Non-Gaussian GLM deviance
 
@@ -148,7 +148,7 @@ D
 = \frac{\text{RSS} - \text{RSS}_{\text{sat}}}{\hat\sigma^2}
 $$
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_callout-note.qmd >}}
 
 For the `birthweight` data, we can verify this directly using
 `bw_lm2` (the interaction model) and `lm_max` (the saturated model):
@@ -160,7 +160,7 @@ deviance(lm_max)                      # within-group (pure error) SS
 deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (deviance vs. saturated)
 ```
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-2.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_notes-2.qmd >}}
 
 ##### GLM deviance with replicates
 
@@ -178,7 +178,7 @@ D = 2\sum_{k=1}^q
 }
 $$
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-2.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_notes-2.qmd >}}
 
 When binomial data is **ungrouped** (individual Bernoulli observations, $n_i = 1$),
 R uses the **fully parametrized** model as its reference ---
@@ -202,9 +202,9 @@ deviance(fit_ug)                     # R's deviance
 -2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_fp = 0)
 ```
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-2.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_notes-2.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note-2.qmd >}}
+{{< include _sec_compare_lm_glm_deviance_callout-note-2.qmd >}}
 
 #### Summary
 

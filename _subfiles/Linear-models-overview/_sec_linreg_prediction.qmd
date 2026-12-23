@@ -57,7 +57,7 @@ $$
 \ea
 $${#eq-prediction-var}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
+{{< include _sec_linreg_prediction_notes.qmd >}}
 
 The variance (@eq-prediction-var) has two components:
 
@@ -144,6 +144,6 @@ See `?predict.lm` for more.
 
 ---
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_fig-pred-int-bw.qmd >}}
+{{< include _sec_linreg_prediction_fig-pred-int-bw.qmd >}}
 
 ---

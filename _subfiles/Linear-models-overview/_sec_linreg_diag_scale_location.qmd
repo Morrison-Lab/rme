@@ -1,10 +1,10 @@
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_def-scale-location-plot.qmd >}}
+{{< include _sec_linreg_diag_scale_location_def-scale-location-plot.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_notes.qmd >}}
+{{< include _sec_linreg_diag_scale_location_notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_exm-bw-scale-loc.qmd >}}
+{{< include _sec_linreg_diag_scale_location_exm-bw-scale-loc.qmd >}}
 
 {{< slidebreak >}}
 
@@ -31,4 +31,4 @@ can help [@james2021islr2e, Section 3.3.3].
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_exm-scale-loc-hetero.qmd >}}
+{{< include _sec_linreg_diag_scale_location_exm-scale-loc-hetero.qmd >}}
