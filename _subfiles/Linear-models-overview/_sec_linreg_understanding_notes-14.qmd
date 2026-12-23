@@ -1,0 +1,6 @@
+:::{.notes}
+Note that age now does show up in the difference: in other words, according to this model, the difference in mean birthweights between females and males with the same gestational age can vary by gestational age.
+
+That's how the lines in the graph ended up non-parallel.
+
+:::

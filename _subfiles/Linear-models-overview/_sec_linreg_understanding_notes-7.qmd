@@ -1,0 +1,3 @@
+::: notes
+To learn what this model is assuming, let's plug in a few values.
+:::

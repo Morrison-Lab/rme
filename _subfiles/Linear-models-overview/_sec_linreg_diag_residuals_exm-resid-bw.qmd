@@ -1,0 +1,27 @@
+:::{#exm-resid-bw}
+
+#### Residuals in `birthweight` data
+
+:::{#fig-bw-resids1}
+
+```{r}
+plot1_interact +
+  facet_wrap(~sex) +
+  geom_segment(
+    aes(
+      x = age,
+      y = predlm2,
+      xend = age,
+      yend = weight,
+      col = sex,
+      group = id
+    ),
+    linetype = "dotted"
+  )
+```
+
+[Fitted values](Linear-models-overview.qmd#def-fitted-value) and [residuals](#def-resid-fitted) for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
+
+:::
+
+:::

@@ -1,8 +1,5 @@
 
-::: notes
-The most direct way to examine the fit of a model is 
-to compare it to the raw observed data.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-1.qmd >}}
 
 ```{r}
 #| label: fig-bw-interaction2
@@ -21,11 +18,7 @@ plot1_interact <-
 print(plot1_interact)
 ```
 
-::: notes
-It's not easy to assess these assumptions from this model.
-If there are multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), 
-it becomes even harder to visualize the raw data.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-2.qmd >}}
 
 ---
 
@@ -35,26 +28,11 @@ Consider the `hers` data from @vittinghoff2e.
 
 {{< include _subfiles/shared/_sec_hers_intro.qmd >}}
 
-::: {.landscape}
-
-:::{#tbl-hers-data}
-
-```{r}
-hers <- rmb::hers |> haven::zap_labels()
-hers
-```
-
-`hers` data
-:::
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_tbl-hers-data.qmd >}}
 
 ---
 
-::: notes
-Suppose we consider models with and without intercept terms (i.e.,
-possibly forcing the intercept to go through 0):
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-3.qmd >}}
 
 ```{r}
 hers_lm_with_int <- lm(
@@ -78,86 +56,9 @@ equatiomatic::extract_eq(hers_lm_no_int)
 ```
 
 
-::: {.landscape}
-
-:::{#tbl-hers-maybe-int layout-ncol=2}
-
-:::{#tbl-hers-with-int}
-
-
-```{r}
-library(gtsummary)
-hers_lm_with_int |> 
-  tbl_regression(intercept = TRUE)
-```
-With intercept
-:::
-
-:::{#tbl-hers-no-int}
-
-```{r}
-hers_lm_no_int |> 
-  tbl_regression(intercept = TRUE)
-```
-
-No intercept
-:::
-
-`hers` data models with and without intercepts
-
-:::
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_tbl-hers-maybe-int.qmd >}}
 
 ---
 
-:::{#fig-hers-maybe-int layout-ncol=2}
-
-
-:::{#fig-hers-no-int}
-
-```{r}
-library(sjPlot)
-
-hers_plot1 <- hers_lm_no_int |>
-  sjPlot::plot_model(
-    type = "pred",
-    terms = c("age", "smoking"),
-    show.data = TRUE
-  ) +
-  facet_wrap(~group_col, ncol = 1) +
-  expand_limits(y = 0) +
-  theme(legend.position = "bottom")
-
-hers_plot1
-```
-
-No intercept
-
-:::
-
-:::{#fig-hers-with-intercept}
-
-```{r}
-library(sjPlot)
-
-hers_plot2 <- hers_lm_with_int |>
-  sjPlot::plot_model(
-    type = "pred",
-    terms = c("age", "smoking"),
-    show.data = TRUE
-  ) +
-  facet_wrap(~group_col, ncol = 1) +
-  expand_limits(y = 0) +
-  theme(legend.position = "bottom")
-
-hers_plot2
-```
-
-With intercept
-:::
-
-`hers` data models with and without intercepts
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_fig-hers-maybe-int.qmd >}}
 

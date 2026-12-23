@@ -1,0 +1,4 @@
+::: notes
+If the model contains multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var),
+how do we check for errors in the mean structure assumption?
+:::
