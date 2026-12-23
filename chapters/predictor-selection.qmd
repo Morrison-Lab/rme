@@ -178,7 +178,7 @@ especially for large $n$.
 ## Grouped and ungrouped binary data {#sec-pred-sel-grouped}
 
 [Binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) can be stored in two formats,
-and software reports a different [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](Linear-models-overview.qmd#def-bic) for each.
+and software reports a different [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) for each.
 Compare models
 only if they were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
 
