@@ -3,10 +3,13 @@
 
 <!-- no-figure: the results are six numbers, which the table lists. -->
 
-We start from the analysis in @exm-analysis-parts and change one part at a time.
+We start from the analysis in @exm-analysis-parts
+and change one part at a time.
 
 If the [link function](#def-link-function) is $g$,
-then the dose that kills a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) $p$ of the beetles is $10^x$ mg/L,
+then the dose
+that kills a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) $p$ of the beetles
+is $10^x$ mg/L,
 where $x$ solves $g(p) = \b_0 + \b_1 x$:
 
 ```{r}
@@ -23,7 +26,8 @@ for (step in 1:10) {
   p <- plogis(drop(x %*% b_cholesky))
   score <- crossprod(x, beetles$died - beetles$n * p)
   information <- crossprod(x, x * beetles$n * p * (1 - p))
-  b_cholesky <- b_cholesky + drop(chol2inv(chol(information)) %*% score)
+  newton_step <- drop(chol2inv(chol(information)) %*% score)
+  b_cholesky <- b_cholesky + newton_step
 }
 
 # Computation: a general-purpose optimizer
@@ -44,6 +48,15 @@ fit_ls <- nls(
 
 # Probability model: complementary log-log link
 fit_cloglog <- update(glm1, family = binomial(link = "cloglog"))
+
+# Stop if any of the fits did not converge
+stopifnot(
+  glm1$converged,
+  max(abs(newton_step)) < 1e-8,
+  fit_optim$convergence == 0,
+  fit_ls$convInfo$isConv,
+  fit_cloglog$converged
+)
 
 half_doses <- c(
   original = lethal_dose(coef(glm1)),

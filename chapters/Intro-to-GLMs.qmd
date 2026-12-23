@@ -369,7 +369,7 @@ The rest of this chapter is adapted from
 
 {{< include _subfiles/glms/_sec_inference.qmd >}}
 
-# The parts of an analysis {#sec-analysis-parts}
+## The parts of an analysis {#sec-analysis-parts}
 
 {{< include _subfiles/Intro-to-GLMs/_sec_analysis_parts.qmd >}}
 
