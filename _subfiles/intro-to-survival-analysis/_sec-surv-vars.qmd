@@ -12,7 +12,7 @@ but we don't know the actual event time,
 as when a patient is still alive at the end of the study.
 -   Observations can also be **[left-censored](#def-left-censor)**,
 meaning we know the event has already happened at time $t$,
-or **[interval-censored](#def-interval-censor)**,
+or **[interval-censored](nonparametric-survival-analysis.qmd#def-interval-censoring)**,
 meaning that we only know that the event happened between times $t_1$ and $t_2$.
 -   Analysis is difficult if censoring is associated with treatment.
 
@@ -61,12 +61,11 @@ occurred before the testing time $t$, so this observation is left censored.
 
 {{< slidebreak >}}
 
-:::{#def-interval-censor}
-
-#### Interval Censoring
-
-**Interval censoring** occurs when the event is known to have occurred within a specific time interval $(t_1, t_2]$, but the exact event time is unobserved.
-:::
+<!-- The anchor keeps old links to #def-interval-censor working; the definition now lives in the nonparametric survival analysis chapter (rme#1524). -->
+[]{#def-interval-censor}
+For the definition of interval censoring, see [interval censoring](nonparametric-survival-analysis.qmd#def-interval-censoring).
+In the notation of this chapter,
+the event is known to have occurred within an interval $(t_1, t_2]$.
 
 {{< slidebreak >}}
 
