@@ -1,0 +1,7 @@
+:::{#exm-interval-censor-hiv}
+#### Interval censoring in HIV testing
+
+-   If an individual has a negative HIV test at time $t_1$ and a
+positive HIV test at time $t_2$, then the infection event is
+interval censored.
+:::
