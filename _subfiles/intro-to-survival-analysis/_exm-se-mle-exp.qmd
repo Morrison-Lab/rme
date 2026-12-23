@@ -1,0 +1,21 @@
+:::{#exm-se-mle-exp}
+#### Watching longer without new events does not make the estimate relatively more precise
+
+<!-- no-figure: the example compares two pairs of numbers, which the text states -->
+
+For the five people in @exm-mle-exp,
+$\ese{\ehaz} = 0.0857 / \sqrt{3} \approx 0.0495$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+which is 58% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+Suppose the two event-free people had been followed for 20 years instead of 10,
+still without the event. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+The [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time would be $2 + 5 + 8 + 20 + 20 = 55$ years,
+and the estimate would fall to $3/55 \approx 0.0545$.
+Its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) would fall too, to $0.0545 / \sqrt{3} \approx 0.0315$,
+which is still 58% of the estimate.
+
+Relative to the estimate,
+the standard error is $1/\sqrt{\sum_{i=1}^n d_i}$,
+so only more events can make it smaller. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+:::

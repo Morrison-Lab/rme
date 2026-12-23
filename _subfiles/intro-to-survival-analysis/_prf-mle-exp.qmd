@@ -1,0 +1,68 @@
+::: proof
+
+With [non-informative censoring](#def-noninformative-censoring),
+the factors of the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) that involve $\haz$ are the ones derived in @sec-likelihood-with-censoring.
+For person $i$,
+the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\haz$ is, up to a constant:
+
+$$
+\ba
+\llik_i(\haz)
+&= \logf{\haz(y_i)^{d_i} \cd \surv(y_i)}
+\\ &= d_i \logf{\haz(y_i)} + \logf{\surv(y_i)}
+\\ &\quad \text{(logarithm of a product and of a power)}
+\\ &= d_i \logf{\haz} + \logf{\ef{-\haz y_i}}
+\\ &\quad \text{(hazard and survival function of the exponential)}
+\\ &= d_i \logf{\haz} - \haz y_i
+\\ &\quad \text{(the logarithm undoes the exponential)}
+\ea
+$$ {#eq-exp-loglik-i}
+
+The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so their log-likelihoods add up,
+and each person's part is @eq-exp-loglik-i:
+
+$$
+\ba
+\llik(\haz)
+&= \sum_{i=1}^n \llik_i(\haz)
+\\ &= \sum_{i=1}^n \paren{d_i \logf{\haz} - \haz y_i}
+\\ &\quad \text{(substitute each person's part)}
+\\ &= \sum_{i=1}^n d_i \logf{\haz} - \sum_{i=1}^n \haz y_i
+\\ &\quad \text{(split the sum)}
+\\ &= \logf{\haz} \sum_{i=1}^n d_i - \haz \sum_{i=1}^n y_i
+\\ &\quad \text{(factor out what does not depend on $i$)}
+\ea
+$$ {#eq-exp-loglik}
+
+The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $\haz$:
+
+$$
+\score(\haz) = \frac{1}{\haz} \sum_{i=1}^n d_i - \sum_{i=1}^n y_i
+$$ {#eq-exp-cens-score}
+
+Set the score to 0 and solve for $\ehaz$:
+
+$$
+\ba
+\frac{1}{\ehaz} \sum_{i=1}^n d_i - \sum_{i=1}^n y_i &= 0
+\\ \frac{1}{\ehaz} \sum_{i=1}^n d_i &= \sum_{i=1}^n y_i
+\\ &\quad \text{(add the follow-up time to both sides)}
+\\ \sum_{i=1}^n d_i &= \ehaz \sum_{i=1}^n y_i
+\\ &\quad \text{(multiply both sides by $\ehaz$)}
+\\ \ehaz &= \frac{\sum_{i=1}^n d_i}{\sum_{i=1}^n y_i}
+\\ &\quad \text{(divide both sides by the follow-up time)}
+\ea
+$$ {#eq-exp-cens-solve}
+
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every $\haz > 0$,
+because at least one $d_i$ is 1:
+
+$$
+\hess(\haz) = -\frac{1}{\haz^2} \sum_{i=1}^n d_i < 0
+$$ {#eq-exp-cens-hess}
+
+So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
+and $\ehaz$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+
+:::

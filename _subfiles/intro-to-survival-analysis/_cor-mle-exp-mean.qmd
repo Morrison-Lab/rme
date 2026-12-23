@@ -1,0 +1,12 @@
+:::{#cor-mle-exp-mean}
+#### The estimated mean survival time is follow-up time divided by events
+
+Under the conditions of @thm-mle-exp,
+the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the mean [survival](#def-surv-fn) time $\mu$
+is the follow-up time of all $n$ people together divided by the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+$$
+\est{\mu} = \frac{\sum_{i=1}^n y_i}{\sum_{i=1}^n d_i}
+$$ {#eq-mle-exp-mean}
+
+:::

@@ -1,0 +1,13 @@
+:::{#thm-se-mle-exp}
+#### The standard error of the estimated hazard is the estimate divided by the square root of the number of events
+
+Under the conditions of @thm-mle-exp,
+the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\ehaz$
+from the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#rem-observed-information-se)
+is the estimated hazard divided by the square root of the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+$$
+\ese{\ehaz} = \frac{\ehaz}{\sqrt{\sum_{i=1}^n d_i}}
+$$ {#eq-se-mle-exp}
+
+:::

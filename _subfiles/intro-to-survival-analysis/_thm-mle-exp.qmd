@@ -1,0 +1,15 @@
+:::{#thm-mle-exp}
+#### The estimated hazard of an exponential distribution is events divided by follow-up time
+
+Suppose $n$ people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [hazard](#def-hazard) $\haz$,
+that censoring is [non-informative](#def-noninformative-censoring),
+and that at least one event is observed. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\haz$
+is the number of observed events divided by the follow-up time of all $n$ people together: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+$$
+\ehaz = \frac{\sum_{i=1}^n d_i}{\sum_{i=1}^n y_i}
+$$ {#eq-mle-exp}
+
+:::
