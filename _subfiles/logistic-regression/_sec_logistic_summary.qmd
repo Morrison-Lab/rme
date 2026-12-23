@@ -280,8 +280,8 @@ $$X^2 \eqdef \sum_{c=1}^g \frac{(o_c - e_c)^2}{e_c} \dsim \chi^2(g-2)$$
 $$X^2 = \sum_{k=1}^q X_k^2 \dsim \chi^2(q-p)$$
 
 **AIC and BIC** [lower is better]
-([AIC](linear-models-fit-and-selection.qmd#def-aic) [@akaike1974new];
-[BIC](linear-models-fit-and-selection.qmd#def-bic) [@schwarz1978estimating])
+([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [@akaike1974new];
+[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [@schwarz1978estimating])
 $$\text{AIC} = -2 \llik(\eth) + 2p,
 \qquad \text{BIC} = -2 \llik(\eth) + p \logf{n}$$
 
