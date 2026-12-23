@@ -1,42 +1,10 @@
-:::{#def-scale-location-plot}
-#### Scale-location plot
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_def-scale-location-plot.qmd >}}
 
-A **scale-location plot** graphs
-$\sqrt{\abs{\stdresid_i}}$,
-the square root of the absolute value of each [standardized residual](#def-stred),
-against the corresponding [fitted value](Linear-models-overview.qmd#def-fitted-value) $\hat y_i$.
-:::
-
-::: notes
-Taking the absolute value folds the negative [residuals](#def-resid-fitted) onto the positive ones,
-so the height of the cloud of points tracks the spread of the residuals
-instead of their sign.
-Taking the square root then shrinks the large values of $\abs{\stdresid_i}$,
-which makes the cloud less skewed.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_notes.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-bw-scale-loc}
-#### Scale-location plot for the `birthweight` model
-
-@fig-bw-scale-loc shows the [scale-location plot](#def-scale-location-plot)
-for the `birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact).
-
-:::{#fig-bw-scale-loc}
-
-```{r}
-#| code-fold: true
-autoplot(bw_lm2, which = 3, ncol = 1) |> print()
-```
-
-Scale-location plot of `birthweight` data
-
-:::
-
-The blue trend line is roughly flat,
-so this plot shows no clear sign that the residual [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) changes with the fitted value.
-::::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_exm-bw-scale-loc.qmd >}}
 
 {{< slidebreak >}}
 
@@ -63,31 +31,4 @@ can help [@james2021islr2e, Section 3.3.3].
 
 {{< slidebreak >}}
 
-::::{#exm-scale-loc-hetero}
-#### Scale-location plot when the variance is not constant
-
-@fig-scale-loc-hetero shows a scale-location plot
-for simulated data
-whose residual [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows in proportion to the mean.
-The blue line slopes clearly upward,
-which is the pattern that signals non-constant variance.
-
-:::{#fig-scale-loc-hetero}
-
-```{r}
-#| code-fold: true
-set.seed(1)
-sim_hetero <- tibble::tibble(
-  x = runif(200, min = 1, max = 10),
-  y = rnorm(200, mean = 2 * x, sd = 0.5 * x)
-)
-lm(y ~ x, data = sim_hetero) |>
-  autoplot(which = 3, ncol = 1) |>
-  print()
-```
-
-Scale-location plot for simulated data with non-constant variance
-
-:::
-
-::::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location_exm-scale-loc-hetero.qmd >}}

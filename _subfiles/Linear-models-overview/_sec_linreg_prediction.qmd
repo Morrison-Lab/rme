@@ -57,9 +57,7 @@ $$
 \ea
 $${#eq-prediction-var}
 
-::: notes
-See @hoggtanis2015 §7.6 (p. 340).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
 
 The variance (@eq-prediction-var) has two components:
 
@@ -146,13 +144,6 @@ See `?predict.lm` for more.
 
 ---
 
-:::{#fig-pred-int-bw}
-```{r}
-plot_PIs_and_CIs(bw, bw_lm2)
-```
-
-Confidence and prediction intervals for `birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact)
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_fig-pred-int-bw.qmd >}}
 
 ---
