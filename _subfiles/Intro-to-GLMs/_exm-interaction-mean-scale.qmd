@@ -4,7 +4,7 @@
 Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate.
 Suppose a [logistic regression](logistic-regression.qmd#def-logistic-regression) has [linear predictor](#def-linear-predictor)
 
-$$\eta(x, z) = -2 + x + z,$$
+$$\eta(x, z) = -2 + x + z,$$ {#eq-interaction-mean-scale-eta}
 
 with no [interaction term](#def-interaction-term),
 so that the [outcome](#def-outcome) mean is $\mu(x, z) = \expitf{\eta(x, z)}$,
