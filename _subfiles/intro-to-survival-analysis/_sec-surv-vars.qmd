@@ -63,9 +63,9 @@ occurred before the testing time $t$, so this observation is left censored.
 
 <!-- The anchor keeps old links to #def-interval-censor working; the definition now lives in the nonparametric survival analysis chapter (rme#1524). -->
 []{#def-interval-censor}
-For the definition of interval censoring, see [interval censoring](nonparametric-survival-analysis.qmd#def-interval-censoring).
+For the definition of [interval censoring](nonparametric-survival-analysis.qmd#def-interval-censoring), see that chapter's interval censoring section.
 In the notation of this chapter,
-the event is known to have occurred within an interval $(t_1, t_2]$.
+the event is known to have occurred within an [interval](nonparametric-survival-analysis.qmd#def-interval-censoring) $(t_1, t_2]$.
 
 {{< slidebreak >}}
 
