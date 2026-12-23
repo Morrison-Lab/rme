@@ -67,7 +67,7 @@ plot1_interact +
   )
 ```
 
-[Fitted values](#def-fitted-value) and [residuals](#def-resid-fitted) for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
+[Fitted values](Linear-models-overview.qmd#def-fitted-value) and [residuals](#def-resid-fitted) for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
 
 :::
 
@@ -116,7 +116,7 @@ we use:
   even though it doesn't directly involve an estimate;
   cf., <https://en.wikipedia.org/wiki/Errors_and_residuals>;
 - **[estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)** for deviation of an estimate from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand);
-- **residual** for deviation of an observed value from a [fitted value](#def-fitted-value).
+- **residual** for deviation of an observed value from a [fitted value](Linear-models-overview.qmd#def-fitted-value).
 
 ---
 
@@ -131,7 +131,7 @@ the **hat matrix** is
 
 $$\hatmat = \mX(\tp{\mX}\mX)^{-1}\tp{\mX}$$
 
-so the [fitted values](#def-fitted-value) satisfy
+so the [fitted values](Linear-models-overview.qmd#def-fitted-value) satisfy
 
 $$\hat{\vY} = \hatmat\vY$$
 :::
@@ -219,7 +219,7 @@ $$
 :::{#thm-resid-gaussian}
 #### Conditional distribution of residuals in Gaussian models
 
-In a [Gaussian linear regression model](#def-lm-general-form),
+In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
 the [residuals](#def-resid-fitted) $\resid_i$,
 conditional on the design matrix $\mX$,
 are normally distributed:
@@ -320,7 +320,7 @@ plot1_interact +
   )
 ```
 
-[fitted values](#def-fitted-value)
+[fitted values](Linear-models-overview.qmd#def-fitted-value)
 
 :::
 

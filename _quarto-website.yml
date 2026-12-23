@@ -13,6 +13,9 @@ project:
     - chapters/schedule.qmd
     - chapters/Intro-to-GLMs.qmd
     - chapters/Linear-models-overview.qmd
+    - chapters/linear-models-fit-and-selection.qmd
+    - chapters/linear-model-diagnostics.qmd
+    - chapters/linear-models-inference.qmd
     - chapters/binary-outcome-associations.qmd
     - chapters/logistic-regression.qmd
     - chapters/count-regression.qmd
@@ -84,6 +87,12 @@ website:
           - text: "---"
           - text: "Linear Models Overview"
             href: chapters/Linear-models-overview.qmd
+          - text: "Goodness of Fit and Model Selection for Linear Models"
+            href: chapters/linear-models-fit-and-selection.qmd
+          - text: "Diagnostics for Linear Models"
+            href: chapters/linear-model-diagnostics.qmd
+          - text: "Inference about Linear Models"
+            href: chapters/linear-models-inference.qmd
           - text: "Measures of Association for Binary Outcomes"
             href: chapters/binary-outcome-associations.qmd
           - text: "Logistic Regression"
@@ -160,6 +169,9 @@ website:
         contents:
           - chapters/Intro-to-GLMs.qmd
           - chapters/Linear-models-overview.qmd
+          - chapters/linear-models-fit-and-selection.qmd
+          - chapters/linear-model-diagnostics.qmd
+          - chapters/linear-models-inference.qmd
           - chapters/binary-outcome-associations.qmd
           - chapters/logistic-regression.qmd
           - chapters/count-regression.qmd

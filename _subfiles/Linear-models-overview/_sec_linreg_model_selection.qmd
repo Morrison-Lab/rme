@@ -707,7 +707,7 @@ Best subset selection yields at most $p+1$ candidate models to compare across mo
 using criteria such as
 cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
 $C_p$,
-[AIC](#def-aic)/BIC,
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC,
 or adjusted $R^2$.
 In that sense,
 best subset selection is more exhaustive
@@ -786,7 +786,7 @@ In practice,
 $\lambda$ is usually chosen by [cross-validation](predictor-selection.qmd#sec-pred-sel-cv)
 to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error).
 
-For [Gaussian linear models](#def-lm-general-form),
+For [Gaussian linear models](Linear-models-overview.qmd#def-lm-general-form),
 the penalized least-squares forms are:
 
 $$

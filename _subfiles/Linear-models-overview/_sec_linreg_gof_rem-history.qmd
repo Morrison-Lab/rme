@@ -1,0 +1,6 @@
+::: notes
+The AIC was introduced by @akaike1974new and is grounded in
+information theory (specifically, the Kullback-Leibler divergence).
+The BIC was introduced by @schwarz1978estimating as an approximation
+to the Bayes factor for model comparison.
+:::

@@ -1,0 +1,39 @@
+---
+title: "Diagnostics for Linear Models"
+format:
+  html: default
+  revealjs:
+    output-file: linear-model-diagnostics-slides.html
+  pdf:
+    output-file: linear-model-diagnostics-handout.pdf
+  docx:
+    output-file: linear-model-diagnostics-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the diagnostics section of the linear models chapter and adds no topic -->
+
+```{r}
+include_reference_lines <- FALSE
+```
+
+{{< include _subfiles/Linear-models-overview/_setup-bw-models.qmd >}}
+
+This chapter checks the assumptions of a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+[Gaussian linear regression model](Linear-models-overview.qmd).
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
+
+- the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+  and how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
+:::
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diagnostics.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

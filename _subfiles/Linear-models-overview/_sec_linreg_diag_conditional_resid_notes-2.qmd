@@ -1,0 +1,9 @@
+::: notes
+If the model is correct, the blue line should stay flat and close to 0, and the cloud of dots should have the same vertical spread regardless of the fitted value.
+
+If not,
+we probably need to change the functional form
+of the linear component of the mean,
+$$\E{Y \mid X=x} = \b_0 + \b_1 x_1 + \cdots + \b_p x_p$$
+
+:::

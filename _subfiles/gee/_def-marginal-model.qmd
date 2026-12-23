@@ -1,0 +1,14 @@
+:::{#def-marginal-model}
+#### Marginal model, population-averaged model
+
+Let $Y_{ij}$ be the [outcome](Intro-to-GLMs.qmd#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ in cluster $i$,
+let $\vx_{ij}$ be its [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector),
+and let $g$ be a [link function](Intro-to-GLMs.qmd#def-link-function).
+A **marginal model** (or **[population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population)-averaged model**) is a [regression model](Intro-to-GLMs.qmd#def-regression-model)
+for the mean outcome averaged over the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of clusters,
+with no [random effects](#def-random-effect):
+
+$$g\paren{\condE{Y_{ij}}{\vx_{ij}}} = \tp{\vx_{ij}} \vb$${#eq-marginal-model}
+
+[@gallis2020xtgeebcv].
+:::
