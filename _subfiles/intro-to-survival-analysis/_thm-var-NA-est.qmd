@@ -1,0 +1,17 @@
+:::{#thm-var-NA-est}
+
+#### Variance of Nelson-Aalen estimator
+
+:::: notes
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is approximately:
+::::
+
+$$
+\begin{aligned}
+\hat{\text{Var}}\paren{\hat{\cuhaz}_{NA} (t)}
+&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\
+&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2}
+\end{aligned}
+$${#eq-var-NA-cuhaz-est}
+
+:::

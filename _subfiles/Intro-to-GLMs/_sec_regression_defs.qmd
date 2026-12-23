@@ -1,93 +1,21 @@
-:::{#exr-def-regression}
-What is a regression model?
-:::
+{{< include _subfiles/Intro-to-GLMs/_exr-def-regression.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-regression-model}
-#### Regression model
-Regression models
-are conditional probability distribution models:
-
-$$\P(Y|\vX)$$
-:::
+{{< include _subfiles/Intro-to-GLMs/_def-regression-model.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-name-regression-model-variables}
-
-What are some of the names used for the variables in a regression model $\P(Y|\vX)$?
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_exr-name-regression-model-variables.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-outcome}
-#### Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)
-The **outcome variable** in a regression model
-is the variable whose distribution is being described;
-in other words, the variable on the left-hand side of the "|" ("pipe") symbol.
-
-It is also called the
-**response variable**,
-**regressand**,
-**predicted variable**,
-**explained variable**,
-**experimental variable**,
-**output variable**,
-**dependent variable**,
-**endogenous variable**,
-**target**,
-or
-**label**.
-
-and is typically denoted $Y$.
-:::
+{{< include _subfiles/Intro-to-GLMs/_def-outcome.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-predictors}
-
-#### Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)
-
-The **predictor variables** in a regression model are the conditioning variables
-defining subpopulations among which the outcome distribution might vary.
-
-Predictors are also called
-**regressors**,
-**covariates**,
-**independent variables**,
-**explanatory variables**,
-**risk factors**,
-**exposure variables**,
-**input variables**,
-**exogenous variables**,
-**candidate variables** (@dunn2018generalized),
-**carriers** (@dunn2018generalized),
-**manipulated variables**,
-or
-**features**
-and are typically denoted $\vX$.
-^[The "~" ("tilde") symbol in the notation $\vX$ indicates that $\vX$ is a vector.
-See [the notation page of the lab's math notes](https://morrison-lab.github.io/mds/notation.html) for a table of notation used in these notes.]
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_def-predictors.qmd >}}
 
 ---
 
-::: {#tbl-regression-antonyms .smaller}
-
-$\vX$ | $Y$ | usual context
------ | ------ | ----
-input | output |
-independent | dependent |
-predictor | predicted or response |
-explanatory | explained |
-exogenous | endogenous | econometrics
-manipulated | measured | randomized controlled experiments
-exposure | outcome | epidemiology
-feature | label or target | machine learning
-
-Common pairings of terms for variables $\vX$ and $Y$ in regression models $P(Y|\vX)$ ^[adapted from <https://en.wikipedia.org/wiki/Dependent_and_independent_variables#Synonyms>]
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_tbl-regression-antonyms.qmd >}}

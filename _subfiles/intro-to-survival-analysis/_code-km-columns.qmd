@@ -1,0 +1,68 @@
+R code can compute every quantity that the steps of @exm-km-curve-by-hand define:
+
+```{r}
+#| label: km-columns
+#| code-fold: true
+library(dplyr)
+km_curve <-
+  data1 |>
+  summarise(
+    .by = Y,
+    events = sum(D == 1),
+    censored = sum(D == 0)
+  ) |>
+  arrange(Y) |>
+  mutate(
+    exiting = events + censored,
+    exited = cumsum(exiting) |> dplyr::lag(default = 0),
+    at_risk = nrow(data1) - exited,
+    event_free = at_risk - events,
+    hazard = events / at_risk,
+    km_factor = event_free / at_risk,
+    km_surv_curve = cumprod(km_factor)
+  )
+```
+
+This code formats those quantities, with each symbol in its own color:
+
+```{r}
+#| label: km-format-columns
+#| code-fold: true
+# write a number, or its ratio to the number at risk, in color
+in_color <- function(color, x) paste0("\\", color, "{", x, "}")
+over_at_risk <- function(top, color, at_risk) {
+  paste0(in_color(color, top), " / ", in_color("teal", at_risk))
+}
+# the inner braces keep each entry on one line
+as_math <- function(x) paste0("${", x, "}$")
+
+# the finished columns, as they are printed in the tables
+km_columns <-
+  km_curve |>
+  mutate(
+    hazard_text = over_at_risk(events, "red", at_risk),
+    factor_text = over_at_risk(event_free, "magenta", at_risk),
+    previous = dplyr::lag(round(km_surv_curve, 4)),
+    surv_product = dplyr::if_else(
+      is.na(previous),
+      factor_text,
+      paste0(previous, " \\times (", factor_text, ")")
+    )
+  ) |>
+  transmute(
+    `$y$` = as_math(Y),
+    `$\\red{d(y)}$` = as_math(in_color("red", events)),
+    `$\\orange{c(y)}$` = as_math(in_color("orange", censored)),
+    `$e(y)$` = as_math(exiting),
+    `$E(y)$` = as_math(exited),
+    `$\\teal{r(y)}$` = as_math(in_color("teal", at_risk)),
+    `$\\magenta{d^*(y)}$` = as_math(in_color("magenta", event_free)),
+    `$\\ehaz(y)$` = as_math(paste0(hazard_text, " = ", round(hazard, 4))),
+    `$\\est{\\cs}(y)$` = as_math(
+      paste0(factor_text, " = ", round(km_factor, 4))
+    ),
+    `$\\eskmf{y}$` = as_math(
+      paste0(surv_product, " = ", round(km_surv_curve, 4))
+    )
+  )
+```
