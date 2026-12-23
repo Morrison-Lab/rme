@@ -50,9 +50,13 @@
     \else
       \unvbox\boxedtable@table
     \fi
-    \global\setbox\@mpfootins\vbox{%
-      \unvbox\boxedtable@footnotes
-      \unvbox\@mpfootins}%
+    % put the footnotes back, and add none when there are none,
+    % because even an empty footnote box prints a rule
+    \ifvoid\boxedtable@footnotes\else
+      \global\setbox\@mpfootins\vbox{%
+        \unvbox\boxedtable@footnotes
+        \unvbox\@mpfootins}%
+    \fi
     \boxedtable@false
   \fi}
 \makeatother
