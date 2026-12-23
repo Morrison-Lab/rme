@@ -35,9 +35,9 @@ meaning that we only know that the event happened between times $t_1$ and $t_2$.
 
 <!-- The anchor keeps old links to #def-interval-censor working; the definition now lives in the nonparametric survival analysis chapter (rme#1524). -->
 []{#def-interval-censor}
-For the [definition of](nonparametric-survival-analysis.qmd#def-interval-censoring) [interval censoring](nonparametric-survival-analysis.qmd#def-interval-censoring), see that chapter's section on interval censoring.
+See the [definition of interval censoring](nonparametric-survival-analysis.qmd#def-interval-censoring) in the nonparametric survival analysis chapter.
 In the notation of this chapter,
-the event is known to have occurred within an [interval](nonparametric-survival-analysis.qmd#def-interval-censoring) $(t_1, t_2]$.
+the event is known to have occurred within an interval $(t_1, t_2]$. <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term -->
 
 {{< slidebreak >}}
 
