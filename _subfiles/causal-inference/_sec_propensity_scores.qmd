@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 **Propensity score methods** are an alternative approach
 to [confounding](#def-confounding-obs) adjustment in [observational studies](#sec-causal-observational).
 They replace adjustment for a high-dimensional [confounder](#def-confounder) set $\vec{L}$
