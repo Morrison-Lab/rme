@@ -166,6 +166,14 @@ resid(bw_lm2)
 
 ## Graphing the residuals
 
+::: notes
+@fig-resid-bw shows the same [residuals](#def-resid-fitted) in two ways.
+In @fig-bw-resids1-c2, they are the dotted segments between the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines.
+In @fig-resids-intxn-bw, the [fitted values](Linear-models-overview.qmd#def-fitted-value) have been subtracted,
+so both lines become horizontal at zero
+and the vertical axis shows the residuals themselves.
+:::
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resid-bw.qmd >}}
 
 ---
@@ -181,6 +189,8 @@ hers <- hers |>
       LDL - fitted(hers_lm_with_int)
   )
 ```
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-fig-resids-hers-1.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resids-hers-1.qmd >}}
 
@@ -208,7 +218,10 @@ hers_lm_no_int |>
 
 ---
 
-We can add a LOESS smooth to visualize where the residual mean is nonzero:
+We can add a LOESS smooth to visualize where the [residual](#def-resid-fitted) mean is nonzero.
+In @fig-resids-intxn-hers-smooth-no-int,
+the smooth (blue) declines steadily and crosses the zero line (red)
+near the middle of the [fitted values](Linear-models-overview.qmd#def-fitted-value):
 
 ```{r}
 #| label: fig-resids-intxn-hers-smooth-no-int
@@ -225,6 +238,8 @@ hers_lm_no_int |>
 ```
 
 ---
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-fig-resid-hers-compare.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resid-hers-compare.qmd >}}
 

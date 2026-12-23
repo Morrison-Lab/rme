@@ -2,6 +2,12 @@
 
 #### Residuals in `birthweight` data
 
+In @fig-bw-resids1,
+each dotted segment connects an observed birthweight
+to its [fitted value](Linear-models-overview.qmd#def-fitted-value) on the line.
+The signed length of the segment is the [residual](#def-resid-fitted):
+positive for [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) above the line and negative for observations below it.
+
 :::{#fig-bw-resids1}
 
 ```{r}

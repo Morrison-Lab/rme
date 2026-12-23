@@ -75,7 +75,14 @@ bw |>
 
 ---
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-2.qmd >}}
+::: notes
+
+Now let's build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram).
+In @fig-marg-dist-resid,
+one group of [residuals](#def-resid-fitted) lies below zero and another lies well above zero,
+with very few in between:
+
+:::
 
 ```{r}
 #| fig-cap: "Marginal distribution of (nonstandardized) residuals"
