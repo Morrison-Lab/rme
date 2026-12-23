@@ -1,5 +1,5 @@
 :::{.callout-tip}
-This section is adapted from @dobson4e [§6.2-6.3] and
+The diagnostics for linear regression models are adapted from @dobson4e [§6.2-6.3] and
 @dunn2018generalized [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
 :::
 
