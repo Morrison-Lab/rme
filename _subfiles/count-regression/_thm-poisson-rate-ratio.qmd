@@ -1,5 +1,6 @@
 :::{#thm-poisson-rate-ratio}
 #### Rate ratios in Poisson regression
+<!-- local-definition-ok: restates the sds theorem (https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio) with this chapter's linear predictor in place of the log rate (rme#1523) -->
 
 In a Poisson regression model (@def-poisson-reg),
 suppose covariate $x_j$ enters the linear predictor $\eta(\vx)$
@@ -12,8 +13,7 @@ Then
 $$\rateratio(\vx : \vxs) = \expf{\b_j (a - b)}$$ {#eq-poisson-rate-ratio}
 
 and for any common exposure magnitude $t > 0$,
-the ratio of expected counts equals the same rate ratio <!-- local-definition-ok: restates the sds theorem with this chapter's linear predictor in place of the log rate (rme#1523) -->
-(as in the [statistics notes](https://morrison-lab.github.io/sds/), which state the same [result](https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio)):
+the ratio of expected counts equals the same rate ratio:
 
 $$\frac{\mu(\vx, t)}{\mu(\vxs, t)} = \rateratio(\vx : \vxs)$$
 
