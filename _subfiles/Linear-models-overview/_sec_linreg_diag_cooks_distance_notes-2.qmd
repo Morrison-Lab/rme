@@ -1,5 +1,0 @@
-::: notes
-The residuals-versus-leverage plot (@fig-bw_lm2_resid-vs-leverage)
-also displays Cook's distance contours as curved dashed lines.
-An observation lying near or beyond a contour line has substantial influence on the fit.
-:::

@@ -1,8 +1,0 @@
-:::{#fig-bw_lm2-resid-vs-fitted}
-
-```{r}
-autoplot(bw_lm2, which = 1, ncol = 1) |> print()
-```
-
-`birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact): residuals versus fitted values
-:::

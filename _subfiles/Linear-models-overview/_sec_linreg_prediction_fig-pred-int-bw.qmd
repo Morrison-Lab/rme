@@ -1,8 +1,0 @@
-:::{#fig-pred-int-bw}
-```{r}
-plot_PIs_and_CIs(bw, bw_lm2)
-```
-
-Confidence and prediction intervals for `birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact)
-
-:::

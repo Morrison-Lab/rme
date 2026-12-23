@@ -1,3 +1,0 @@
-:::{.fragment .fade-in-then-semi-out}
-* This course is about [*generalized linear models*](Intro-to-GLMs.qmd#def-glm) (for non-Gaussian outcomes)
-:::

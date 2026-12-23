@@ -1,8 +1,0 @@
-:::{#def-scale-location-plot}
-#### Scale-location plot
-
-A **scale-location plot** graphs
-$\sqrt{\abs{\stdresid_i}}$,
-the square root of the absolute value of each [standardized residual](#def-stred),
-against the corresponding [fitted value](Linear-models-overview.qmd#def-fitted-value) $\hat y_i$.
-:::

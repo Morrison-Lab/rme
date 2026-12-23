@@ -1,3 +1,0 @@
-::: notes
-We can visualize Cook's distances for all observations using `autoplot` with `which = 4` (@fig-bw-cooks-distance).
-:::

@@ -1,3 +1,0 @@
-:::{.callout-tip}
-This section is adapted from @dobson4e [§6.3].
-:::

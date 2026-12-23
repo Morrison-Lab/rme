@@ -1,7 +1,0 @@
-::: notes
-Taking the absolute value folds the negative [residuals](#def-resid-fitted) onto the positive ones,
-so the height of the cloud of points tracks the spread of the residuals
-instead of their sign.
-Taking the square root then shrinks the large values of $\abs{\stdresid_i}$,
-which makes the cloud less skewed.
-:::
