@@ -1,0 +1,14 @@
+:::{#thm-grouped-binomial-loglik}
+#### Grouping binary data adds a constant to the log-likelihood
+
+Suppose that the [outcomes](Intro-to-GLMs.qmd#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and binary,
+and that the $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $i$ share the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of outcome 1, $\pi_i$,
+for patterns $i = 1, \ldots, G$.
+Let $y_i$ be the number of those observations with outcome 1.
+Let $\llik_{\text{grouped}}$ be the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_G$,
+and let $\llik_{\text{ungrouped}}$ be the log-likelihood of the single outcomes.
+The two log-likelihoods differ by a constant that does not depend on the probabilities $\vec{\pi}$:
+
+$$\llik_{\text{grouped}}(\vec{\pi}) = \llik_{\text{ungrouped}}(\vec{\pi}) + \sumto{i}{G} \logf{\binomial{n_i}{y_i}}$$ {#eq-grouped-binomial-loglik}
+
+:::
