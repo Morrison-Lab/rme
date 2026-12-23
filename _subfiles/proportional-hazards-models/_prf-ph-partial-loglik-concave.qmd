@@ -13,6 +13,6 @@ $$
 \ea
 $$ {#eq-ph-partial-concave-steps}
 
-Therefore, every solution of the partial [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik).
+Therefore, every solution of the partial [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is a global [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik).
 
 :::

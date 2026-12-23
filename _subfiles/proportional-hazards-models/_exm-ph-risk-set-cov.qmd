@@ -5,7 +5,8 @@
 
 In @exm-ph-risk-set-mean, the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is 0 or 1,
 and the exposed subjects' share of the [risk-set score total](#def-ph-risk-set-score) is $\smean{x}_i$.
-So the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has one element, which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable with mean $\smean{x}_i$:
+So the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has one element,
+which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable with mean $\smean{x}_i$:
 
 $$
 \ba

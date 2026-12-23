@@ -19,7 +19,8 @@ Follow-up of four subjects
 
 :::
 
-Exposed subjects have [risk score](proportional-hazards-models.qmd#def-risk-score) $\ef{\beta}$, and unexposed subjects have risk score 1.
+Exposed subjects have [risk score](proportional-hazards-models.qmd#def-risk-score) $\ef{\beta}$,
+and unexposed subjects have risk score 1.
 At year 2, all four subjects are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk);
 at year 4, B, C, and D are;
 and at year 5, C and D are.
