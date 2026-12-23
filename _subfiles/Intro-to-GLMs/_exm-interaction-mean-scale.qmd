@@ -22,12 +22,13 @@ although the linear predictor has no interaction term.
 ```{r}
 #| label: fig-interaction-mean-scale
 #| code-fold: true
+#| fig-alt: "Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x."
 #| fig-cap: "Mean of the outcome against $x$ for each value of $z$"
 curves <- expand.grid(x = seq(-4, 4, by = 0.05), z = c(0, 1))
 curves$mu <- plogis(-2 + curves$x + curves$z)
 curves$z <- factor(curves$z)
 ggplot2::ggplot(curves, ggplot2::aes(x = x, y = mu, color = z)) +
   ggplot2::geom_line() +
-  ggplot2::labs(x = "x", y = "mean of the outcome")
+  ggplot2::labs(x = "Covariate x", y = "Mean of the outcome")
 ```
 :::
