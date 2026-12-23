@@ -4,7 +4,7 @@
 # Each entry has:
 #   title, url: the link
 #   by:         authors (optional)
-#   topic:      regression, survival, epidemiology, software or theory;
+#   topic:      regression, survival, epidemiology, software, theory, or history;
 #               a new topic also needs a heading and a chunk on that page
 #   about:      one or two sentences in Markdown, checked against the source
 #   chapters:   file names (without .qmd) of the chapters that it supports
@@ -81,6 +81,41 @@ entries:
       An introductory textbook built around models with several variables,
       with lessons on covariates and on causal diagrams.
     chapters: [Linear-models-overview, causal-inference]
+
+  - title: Statistics Lectures
+    url: https://shklinkenberg.github.io/statistics-lectures/site/
+    by: Sharon Klinkenberg
+    topic: regression
+    about: >-
+      Handouts and slides from several statistics courses.
+      The lectures cover hypothesis testing, analysis of variance, regression, moderation, and mediation.
+    chapters: [Linear-models-overview]
+
+  - title: "The Statistical Sleuth: A Course in Methods of Data Analysis"
+    url: https://cran.r-project.org/package=Sleuth3
+    by: F. L. Ramsey and D. W. Schafer
+    topic: regression
+    about: >-
+      A textbook on data analysis (third edition, 2013).
+      The link goes to its R package, which has the book's data sets and vignettes.
+    chapters: [Linear-models-overview]
+
+  - title: "STAT2: Modeling with Regression and ANOVA"
+    url: https://www.macmillanlearning.com/college/us/product/STAT2/p/1319054072
+    topic: regression
+    about: >-
+      A textbook on regression and analysis of variance.
+      Its data sets are in the R package [`Stat2Data`](https://cran.r-project.org/package=Stat2Data).
+    chapters: [Linear-models-overview]
+
+  - title: Ecological Models and Data in R
+    url: https://press.princeton.edu/books/hardcover/9780691125220/ecological-models-and-data-in-r
+    by: Benjamin M. Bolker
+    topic: regression
+    about: >-
+      A textbook on maximum likelihood estimation and related topics for ecologists.
+      Its data sets are in the R package [`emdbook`](https://cran.r-project.org/package=emdbook).
+    chapters: [Intro-to-GLMs]
 
   - title: "eha: Event History Analysis"
     url: https://cran.r-project.org/web/packages/eha/
@@ -196,4 +231,13 @@ entries:
     by: Robert W. Keener
     topic: theory
     about: A concise and rigorous textbook for a sequence of advanced courses.
+    chapters: []
+
+  - title: "Strength in Numbers: The Rising of Academic Statistics Departments in the U. S."
+    url: https://link.springer.com/book/10.1007/978-1-4614-3649-2
+    by: Alan Agresti and Xiao-Li Meng (editors)
+    topic: history
+    about: >-
+      A set of memoirs, one for each statistics department
+      that existed in the United States by the mid-1960s.
     chapters: []
