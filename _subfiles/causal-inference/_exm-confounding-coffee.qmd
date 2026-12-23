@@ -46,7 +46,7 @@ $$
 &= 0.03
 && \text{(subtract)}
 \ea
-$$
+$$ {#eq-confounding-coffee-crude}
 
 The crude risk difference of $0.03$ suggests that coffee is harmful,
 even though coffee has no effect in this cohort.
