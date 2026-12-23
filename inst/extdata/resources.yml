@@ -177,6 +177,16 @@ entries:
       Online tutorials and homework that assume some epidemiology but no R.
     chapters: [intro-to-R]
 
+  - title: "Model to Meaning: How to Interpret Statistical Models in R and Python"
+    url: https://marginaleffects.com/
+    by: Vincent Arel-Bundock
+    topic: software
+    about: >-
+      A free online book and the documentation of the `marginaleffects` package,
+      which computes predictions, comparisons, and slopes from fitted models.
+      The book is also [published in print](https://www.routledge.com/Model-to-Meaning-How-to-Interpret-Statistical-Models-with-R-and-Python/Arel-Bundock/p/book/9781032908724).
+    chapters: [Linear-models-overview, logistic-regression, count-regression, causal-inference]
+
   - title: Basic R Guide for NSC Statistics
     url: https://bookdown.org/dli/rguide/
     by: Deanna Li
