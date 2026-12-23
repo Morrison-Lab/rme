@@ -115,9 +115,9 @@ not used to estimate the model.
 
 <!-- The anchor keeps links to #def-kfold working; the definition is in sds (rme#1523). -->
 []{#def-kfold}
-Here, cross-validation means <!-- check-term-links: allow -->
+Here, cross-validation means <!-- check-term-links: allow: "means" is the verb here, not the statistical mean -->
 [$k$-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold),
-with the summary PE measure computed across all [folds](https://morrison-lab.github.io/sds/model-validation.html#def-folds). <!-- check-term-links: allow -->
+with the summary PE measure computed across all [folds](https://morrison-lab.github.io/sds/model-validation.html#def-folds). <!-- check-term-links: allow: "measure" is an ordinary noun here, not the measure-theory term -->
 
 
 {{< slidebreak >}}
