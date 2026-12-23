@@ -71,7 +71,7 @@ curves <-
     )
   }) |>
   bind_rows(.id = "estimator") |>
-  mutate(.by = estimator, surv_before = lag(surv))
+  mutate(.by = estimator, surv_before = dplyr::lag(surv))
 relapses <- curves |> dplyr::filter(n_event > 0)
 censored <- curves |> dplyr::filter(n_censor > 0)
 
@@ -105,7 +105,7 @@ Nelson-Aalen estimators.
 #| fig-alt: "Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5."
 
 isf_points <- relapses |>
-  mutate(.by = estimator, next_time = lead(time))
+  mutate(.by = estimator, next_time = dplyr::lead(time))
 # extend each curve to p = 1 at its first relapse time:
 isf_steps <- isf_points |>
   slice_min(time, by = estimator) |>
