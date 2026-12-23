@@ -1,0 +1,18 @@
+:::{#exr-km-survfit-check}
+In the setting of @exr-km-survfit,
+check the output of your implementation against the version in the `survival` package.
+:::
+
+:::{#sol-km-survfit-check .solution}
+
+Compare @sol-km-survfit with the version from the `survival` package:
+
+```{r}
+#| label: survfit
+library(survival)
+data1 |>
+  survfit(Surv(time = Y, event = D) ~ 1, data = _) |>
+  summary()
+```
+
+:::
