@@ -274,7 +274,8 @@ temp <-
 ### Cumulative hazard (log-scale) curves
 
 Also known as "complementary log-log (clog-log) survival curves".
-@fig-cloglog-na shows that the curves for the four groups cross.
+In @fig-cloglog-na, the Hodgkins allogenic curve stays higher than the others,
+and the other three curves cross.
 
 ```{r}
 #| label: fig-cloglog-na
@@ -283,8 +284,9 @@ Also known as "complementary log-log (clog-log) survival curves".
 #|   (complementary log-log survival curves) - Nelson-Aalen estimates
 #| fig-alt: >
 #|   Four step curves of cumulative hazard against days since transplant,
-#|   both on log scales. The Hodgkins allogenic curve starts first,
-#|   and the other three start after day 28 and cross one another.
+#|   both on log scales. The Hodgkins allogenic curve starts on day 2
+#|   and stays the highest until it ends on day 79.
+#|   The other three start between days 28 and 42 and cross one another.
 
 # draw cumulative hazard against time, both on log-spaced axes,
 # so that the ticks are in days and in units of cumulative hazard
@@ -1425,7 +1427,7 @@ The curves for the two sexes cross in @fig-cuhaz-anderson:
 #| label: fig-cuhaz-anderson
 #| fig-alt: >
 #|   Step curves of cumulative hazard against weeks, both on log scales.
-#|   The male curve is higher until about week 11,
+#|   The male curve is higher until week 12,
 #|   and the female curve is higher after that.
 anderson_na_model <- survfit(
   formula = surv ~ sex,
