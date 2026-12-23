@@ -13,7 +13,8 @@ rss_full <- deviance(bw_lm2)
 rss_reduced <- deviance(bw_lm1)
 ```
 
-Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is `r round(b_j, 2)`, and $v_j$ is `r signif(v_j, 4)`.
+Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is `r round(b_j, 2)`,
+and $v_j$ is `r signif(v_j, 4)`.
 If we set the coefficient to 0,
 @lem-rss-one-coef says
 that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up

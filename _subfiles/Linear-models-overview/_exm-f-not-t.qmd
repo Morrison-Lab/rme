@@ -3,7 +3,9 @@
 
 R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`,
 which gives the dry mass of 30 plants (@fig-f-not-t).
-Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
+Ten plants had no treatment,
+ten had treatment 1,
+and ten had treatment 2.
 
 ```{r}
 #| label: f-not-t-calc
