@@ -1,0 +1,51 @@
+:::{#exm-additive-cuhaz}
+#### Computing survival from cumulative coefficients
+
+In @exm-additive-haz,
+the [cumulative coefficients](#def-cumulative-coef) at year 4 are $B_0(4) = 0.01 \cdot 4^2 = 0.16$ and $B_1(4) = 0.05 \cdot 4 = 0.20$.
+By @thm-additive-cuhaz,
+the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) at year 4 are
+
+$$
+\ba
+\cuhaz(4 \given x = 0) &= 0.16 + 0 \cdot 0.20 = 0.16
+\\ \cuhaz(4 \given x = 1) &= 0.16 + 1 \cdot 0.20 = 0.36
+\ea
+$$ {#eq-additive-cuhaz-exm}
+
+The [probabilities](intro-to-survival-analysis.qmd#def-surv-fn) of surviving to year 4 are $\expf{-0.16} \approx 0.85$ for unexposed people
+and $\expf{-0.36} \approx 0.70$ for exposed people (@fig-additive-cuhaz).
+
+:::{#fig-additive-cuhaz}
+
+```{r}
+#| label: additive-cuhaz-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two survival curves against years that both start at 1. The unexposed curve falls to 0.85 at year 4 and the exposed curve falls to 0.70 at year 4."
+expand.grid(year = seq(0, 5, by = 0.1), exposed = 0:1) |>
+  dplyr::mutate(
+    survival = exp(-(0.01 * year^2 + 0.05 * year * exposed)),
+    exposure = ifelse(exposed == 1, "Exposed", "Unexposed")
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = year, y = survival, colour = exposure, linetype = exposure
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Years",
+    y = "Probability of surviving",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Survival functions](intro-to-survival-analysis.qmd#def-surv-fn) for exposed and unexposed people in the [additive hazards model](#def-additive-haz) of @eq-additive-haz-exm.
+
+:::
+
+:::

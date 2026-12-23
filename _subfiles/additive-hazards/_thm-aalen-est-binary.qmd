@@ -1,0 +1,12 @@
+:::{#thm-aalen-est-binary}
+#### With one binary covariate, the Aalen estimator is a difference between two Nelson-Aalen estimates
+
+Suppose that the only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x$ for group 1 versus group 0,
+and that both groups have someone [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at every event time up to time $t$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Let $\ecuhaz_1(t)$ and $\ecuhaz_0(t)$ be the [Nelson-Aalen estimates](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) in the two groups.
+Then the [Aalen estimate](#def-aalen-est) for $x$ is their difference: <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+
+$$
+\est{B}_1(t) = \ecuhaz_1(t) - \ecuhaz_0(t)
+$$ {#eq-aalen-est-binary}
+:::

@@ -1,0 +1,11 @@
+:::{#def-cumulative-coef}
+#### Cumulative coefficient
+
+In an [additive hazards model](#def-additive-haz),
+the **cumulative coefficient** $B_j(t)$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the coefficient $\beta_j$ from time 0 to time $t$
+[@lu2022additive, Section 3]:
+
+$$
+B_j(t) \eqdef \int_0^t \beta_j(u) \, du
+$$ {#eq-cumulative-coef}
+:::

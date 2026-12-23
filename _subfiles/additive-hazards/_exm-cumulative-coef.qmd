@@ -1,0 +1,49 @@
+:::{#exm-cumulative-coef}
+#### Reading a cumulative coefficient from its slope
+
+At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$.
+In @exm-additive-haz,
+the coefficient of exposure is constant,
+and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
+
+$$
+B_1(t) = \int_0^t 0.05 \, du = 0.05 \cdot t
+$$ {#eq-cumulative-coef-exm}
+
+@fig-cumulative-coef compares this line with the cumulative coefficient of a second exposure,
+which adds 0.05 to the [hazard](intro-to-survival-analysis.qmd#def-hazard) for two years and nothing after that.
+The second curve is horizontal after year 2.
+
+:::{#fig-cumulative-coef}
+
+```{r}
+#| label: cumulative-coef-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Cumulative coefficient against years. The line for the constant coefficient rises steadily to 0.25 at year 5. The line for the coefficient that stops at year 2 rises with it to 0.10 and is flat after that."
+data.frame(
+  year = c(0, 5, 0, 2, 5),
+  cumulative = c(0, 0.25, 0, 0.10, 0.10),
+  effect = rep(c("Adds 0.05 at all times", "Adds 0.05 for 2 years"), c(2, 3))
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = year, y = cumulative, colour = effect, linetype = effect
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "Years",
+    y = "Cumulative coefficient",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Cumulative coefficients](#def-cumulative-coef) of two exposures.
+The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the amount that the exposure adds to the [hazard](intro-to-survival-analysis.qmd#def-hazard) at that time.
+
+:::
+
+:::

@@ -1,0 +1,24 @@
+:::{#def-aalen-est}
+#### Aalen estimator
+
+The **Aalen estimator** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [cumulative coefficients](#def-cumulative-coef) $B_0(t), B_1(t), \ldots, B_p(t)$ together.
+At each event time, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+it regresses event [indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and it adds up the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) from those regressions
+[@lu2022additive, Section 3]:
+
+$$
+\est{\vec{B}}(t) \eqdef \sum_{i:\, t_i \le t}
+\underbrace{\inv{\tp{\mX_i} \mX_i}}_{(p+1) \times (p+1)}
+\underbrace{\tp{\mX_i}}_{(p+1) \times r_i}
+\underbrace{\vec{d}_i}_{r_i \times 1}
+$$ {#eq-aalen-est}
+
+For the $i$-th distinct event time, $t_i$: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+- $r_i$ is the number of people [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+- $\mX_i$ is the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for those people.
+  It has a [column of 1s](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) and one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for each covariate.
+- $\vec{d}_i$ holds each person's event indicator, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  which is 1 for a person whose event is at $t_i$ and 0 for the others. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+:::

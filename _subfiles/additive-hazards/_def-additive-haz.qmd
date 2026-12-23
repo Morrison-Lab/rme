@@ -1,0 +1,17 @@
+:::{#def-additive-haz}
+#### Additive hazards model (Aalen's additive model)
+
+An **additive hazards model**,
+also called **Aalen's additive model**,
+is a model for the [hazard](intro-to-survival-analysis.qmd#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\vx$.
+It adds the covariates' contributions together,
+and each coefficient is a function of time
+[@lu2022additive, Section 2; @aalen1989linear]:
+
+$$
+\haz(t \given \vx) \eqdef \beta_0(t) + \underbrace{\tp{\vx}}_{1 \times p} \underbrace{\vb(t)}_{p \times 1}
+$$ {#eq-additive-haz}
+
+Here $\beta_0(t)$ is the hazard at time $t$ when every covariate is 0,
+and $\vb(t)$ is the vector of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) $\beta_1(t), \ldots, \beta_p(t)$.
+:::

@@ -1,0 +1,18 @@
+:::{.proof}
+
+$$
+\ba
+\haz(t \given \vx) - \haz(t \given \vxs)
+&= \paren{\beta_0(t) + \tp{\vx} \vb(t)} - \paren{\beta_0(t) + \tp{(\vxs)} \vb(t)}
+\\ &\quad \text{(additive hazards model)}
+\\ &= \beta_0(t) + \tp{\vx} \vb(t) - \beta_0(t) - \tp{(\vxs)} \vb(t)
+\\ &\quad \text{(distribute the minus sign)}
+\\ &= \tp{\vx} \vb(t) - \tp{(\vxs)} \vb(t)
+\\ &\quad \text{(cancel } \beta_0(t) \text{)}
+\\ &= \paren{\tp{\vx} - \tp{(\vxs)}} \vb(t)
+\\ &\quad \text{(factor out the coefficients)}
+\\ &= \tp{(\vx - \vxs)} \vb(t)
+\\ &\quad \text{(transpose of a difference)}
+\ea
+$$ {#eq-additive-haz-diff-steps}
+:::

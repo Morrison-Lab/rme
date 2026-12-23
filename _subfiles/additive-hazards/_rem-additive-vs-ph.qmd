@@ -1,0 +1,16 @@
+:::{#rem-additive-vs-ph}
+#### Choosing between additive and proportional hazards
+
+- An [additive hazards model](#def-additive-haz) gives a difference between [hazards](intro-to-survival-analysis.qmd#def-hazard), <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+  and that difference can change over time. <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+  A [Cox model](proportional-hazards-models.qmd#def-ph-model) gives a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
+  which is constant unless the model has a term that depends on time.
+- Suppose we drop a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) that is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+  An additive hazards model stays additive.
+  A [proportional hazards model](proportional-hazards-models.qmd#def-ph-model) can lose its [proportional hazards](proportional-hazards-models.qmd#def-pha)
+  [@lu2022additive, Section 1].
+- The [Aalen estimator](#def-aalen-est) can give negative [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) hazards
+  [@lu2022additive, Section 1].
+  A Cox model cannot,
+  because it multiplies the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) by an [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function).
+:::

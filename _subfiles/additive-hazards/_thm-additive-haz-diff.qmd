@@ -1,0 +1,11 @@
+:::{#thm-additive-haz-diff}
+#### The difference between two hazards is linear in the covariates
+
+Suppose an [additive hazards model](#def-additive-haz) holds,
+and let $\vx$ and $\vxs$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+Then the difference between their [hazards](intro-to-survival-analysis.qmd#def-hazard) does not depend on $\beta_0(t)$: <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+
+$$
+\haz(t \given \vx) - \haz(t \given \vxs) = \tp{(\vx - \vxs)} \vb(t)
+$$ {#eq-additive-haz-diff}
+:::

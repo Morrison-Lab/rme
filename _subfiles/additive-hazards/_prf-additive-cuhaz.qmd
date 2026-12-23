@@ -1,0 +1,18 @@
+:::{.proof}
+
+$$
+\ba
+\cuhaz(t \given \vx)
+&= \int_0^t \haz(u \given \vx) \, du
+\\ &\quad \text{(definition of the cumulative hazard)}
+\\ &= \int_0^t \paren{\beta_0(u) + \tp{\vx} \vb(u)} \, du
+\\ &\quad \text{(additive hazards model)}
+\\ &= \int_0^t \beta_0(u) \, du + \int_0^t \tp{\vx} \vb(u) \, du
+\\ &\quad \text{(integral of a sum)}
+\\ &= \int_0^t \beta_0(u) \, du + \tp{\vx} \int_0^t \vb(u) \, du
+\\ &\quad \text{(} \vx \text{ does not depend on } u \text{)}
+\\ &= B_0(t) + \tp{\vx} \vec{B}(t)
+\\ &\quad \text{(definition of the cumulative coefficients)}
+\ea
+$$ {#eq-additive-cuhaz-steps}
+:::
