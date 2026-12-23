@@ -18,7 +18,7 @@ the ratio of expected counts equals the same rate ratio:
 
 $$\frac{\mu(\vx, t)}{\mu(\vxs, t)} = \rateratio(\vx : \vxs)$$
 
-The statistics notes state the same [result](https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio)
+The [statistics notes](https://morrison-lab.github.io/sds/) state the same [result](https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio)
 with $\lnf{\lambda(\vx)}$ in place of $\eta(\vx)$.
 
 :::
