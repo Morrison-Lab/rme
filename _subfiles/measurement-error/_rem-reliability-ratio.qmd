@@ -7,6 +7,7 @@ so their [variances](https://morrison-lab.github.io/pds/variance-covariance.html
 
 $$\lambda = \frac{\Var{X}}{\Var{X} + \Var{U}}$${#eq-reliability-ratio-error}
 
-The [reliability ratio](#def-reliability-ratio) is therefore 1 when there is no error,
+The [reliability ratio](#def-reliability-ratio) is therefore 1
+when there is no error,
 and it gets closer to 0 as the variance of the error grows.
 :::

@@ -242,7 +242,8 @@ and [propensity score](#def-propensity-score) methods (matching, stratification,
 can recover causal estimates under these three core identification assumptions.
 
 **[Classical measurement error](#def-classical-error)** in a single [predictor](Intro-to-GLMs.qmd#def-predictors)
-moves its [slope](#def-population-slope) toward 0 when the error is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](Intro-to-GLMs.qmd#def-outcome).
+moves its [slope](#def-population-slope) toward 0
+when the error is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](Intro-to-GLMs.qmd#def-outcome).
 The same kind of error in the outcome does not change the slope.
 Repeated measurements can estimate the [reliability ratio](#def-reliability-ratio),
 which corrects the slope.
