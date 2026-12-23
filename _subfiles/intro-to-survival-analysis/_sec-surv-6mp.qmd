@@ -13,7 +13,7 @@ in `t1`)
 
 -   Followed until relapse or end of study.
 
--   `t1` and `t2` are times in remission, in **weeks**.
+-   `t1` and `t2` are times in remission, in weeks.
 
 -   All of the placebo group relapsed, but some of the 6-MP group were
 censored (which means they were still in remission); indicated by

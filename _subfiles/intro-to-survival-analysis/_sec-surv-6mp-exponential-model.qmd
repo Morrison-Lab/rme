@@ -22,7 +22,7 @@ $$
 \ea
 $$
 
-The unit of this rate is relapses per child-week of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
+The unit of this [hazard rate](intro-to-survival-analysis.qmd#def-hazard) is relapses per child-week of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
 
 {{< slidebreak >}}
 
