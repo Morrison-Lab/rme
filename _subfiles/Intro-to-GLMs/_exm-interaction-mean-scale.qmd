@@ -1,0 +1,26 @@
+:::{#exm-interaction-mean-scale}
+#### Differences in the mean without an interaction term
+
+Let $x$ be a numeric covariate and $z \in \{0, 1\}$ a binary covariate.
+Suppose a logistic regression has linear predictor
+
+$$\eta(x, z) = -2 + x + z,$$
+
+with no interaction term,
+so that the outcome mean is $\mu(x, z) = \expitf{\eta(x, z)}$,
+where $\expitf{u} = 1/(1 + e^{-u})$ is the [inverse](#def-inverse-link) of the logit link.
+
+The difference in $\eta$ per unit difference in $x$ is $1$ for both values of $z$,
+so this model has no interaction between $x$ and $z$ on the scale of $\eta$.
+The difference in the mean per unit difference in $x$ is not the same for both values of $z$:
+
+| $z$ | $\eta(0, z)$ | $\eta(1, z)$ | $\mu(0, z)$ | $\mu(1, z)$ | $\mu(1, z) - \mu(0, z)$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | $-2$ | $-1$ | $0.119$ | $0.269$ | $0.150$ |
+| 1 | $-1$ | $0$ | $0.269$ | $0.500$ | $0.231$ |
+
+The difference in the mean per unit of $x$ is $0.150$ when $z = 0$ and $0.231$ when $z = 1$.
+On the scale of the mean, then,
+the two lines are not parallel,
+although the linear predictor has no interaction term.
+:::
