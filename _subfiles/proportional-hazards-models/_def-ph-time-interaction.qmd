@@ -1,10 +1,11 @@
 :::{#def-ph-time-interaction}
 #### Covariate-by-time interaction in a Cox model
 
-A **covariate-by-time interaction** is a term in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) of a [Cox model](proportional-hazards-models.qmd#def-ph-model)
-that multiplies a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $x_j$, by a chosen function of time, $g(t)$,
+A **covariate-by-time interaction** is a term in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) of a [Cox model](proportional-hazards-models.qmd#def-ph-model).
+It multiplies a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $x_j$,
+by a chosen function of time, $g(t)$,
 and by its own coefficient, $\gamma$
-[@klein2003survival, Section 9.2]:
+[@therneau2026survival, Section 3.5.1]:
 
 $$
 \haz(t \given \vx) \eqdef \haz_0(t) \cdot \expf{\tp{\vx}\vb + \gamma \cdot x_j \cdot g(t)}
