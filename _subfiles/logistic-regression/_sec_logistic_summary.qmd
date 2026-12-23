@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Odds and log-odds {.unnumbered}
 
 These association-measure results are covered in [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd).

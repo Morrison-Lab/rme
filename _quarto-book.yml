@@ -110,12 +110,13 @@ format:
     number-depth: 3
     colorlinks: true
     include-in-header:
-      text: |
-        \usepackage{makeidx}
-        \usepackage{needspace}
-        \usepackage{etoolbox}
-        \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
-        \makeindex
+      - file: pdf-koppa.tex
+      - text: |
+          \usepackage{makeidx}
+          \usepackage{needspace}
+          \usepackage{etoolbox}
+          \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
+          \makeindex
     include-after-body:
       text: |
         \printindex

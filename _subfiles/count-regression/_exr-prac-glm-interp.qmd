@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-prac-glm-interp}
 #### Interpreting Poisson regression coefficients
 (adapted from @dunn2018generalized, Chapter 5, and @dobson4e, Chapter 9)
