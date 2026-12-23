@@ -1,0 +1,33 @@
+:::{#exm-analysis-parts}
+#### The parts of the beetle analysis
+
+<!-- no-figure: the example is a list of choices, not a result to plot. -->
+
+Here are the parts of the [logistic regression](logistic-regression.qmd#def-logistic-regression) analysis
+in @fig-beetles4b, which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from @bliss1935beetles:
+
+- **[Estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand)**:
+  the dose that kills half of the beetles.
+- **Study design**:
+  an experiment in which each of `r nrow(beetles)` groups of beetles
+  got one dose of carbon disulphide for five hours.
+- **Data structure**:
+  one record per group,
+  with the dose, the number of beetles, and the number that died.
+- **Causal model**:
+  the dose affects whether a beetle dies.
+  Nothing about the beetles affects their dose,
+  because the experimenter set it.
+- **[Probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model)**:
+  [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/distributions.html#def-bernoulli) [outcomes](#def-outcome),
+  with a [logit](binary-outcome-associations.qmd#def-logit-fn) link
+  and a [linear predictor](#def-linear-predictor) in `dose`, the base-10 [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the dose.
+- **[Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework**:
+  [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs).
+- **Computation**:
+  [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls),
+  which `glm()` uses.
+- **Numerical implementation**:
+  a [QR factorization](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) at each step,
+  which `glm()` stores in its result as `qr`.
+:::

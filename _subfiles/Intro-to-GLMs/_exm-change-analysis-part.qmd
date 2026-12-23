@@ -1,0 +1,79 @@
+:::{#exm-change-analysis-part}
+#### Changing one part of the beetle analysis at a time
+
+<!-- no-figure: the results are six numbers, which the table lists. -->
+
+We start from the analysis in @exm-analysis-parts and change one part at a time.
+
+If the [link function](#def-link-function) is $g$,
+then the dose that kills a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) $p$ of the beetles is $10^x$ mg/L,
+where $x$ solves $g(p) = \b_0 + \b_1 x$:
+
+```{r}
+#| label: beetles-change-part
+#| code-fold: true
+lethal_dose <- function(b, link = "logit", p = 0.5) {
+  10^((make.link(link)$linkfun(p) - b[[1]]) / b[[2]])
+}
+
+# Numerical implementation: Newton-Raphson steps with a Cholesky factorization
+x <- model.matrix(~dose, data = beetles)
+b_cholesky <- c(0, 0)
+for (step in 1:10) {
+  p <- plogis(drop(x %*% b_cholesky))
+  score <- crossprod(x, beetles$died - beetles$n * p)
+  information <- crossprod(x, x * beetles$n * p * (1 - p))
+  b_cholesky <- b_cholesky + drop(chol2inv(chol(information)) %*% score)
+}
+
+# Computation: a general-purpose optimizer
+neg_loglik <- function(b) {
+  p <- plogis(b[1] + b[2] * beetles$dose)
+  -sum(dbinom(beetles$died, beetles$n, p, log = TRUE))
+}
+fit_optim <- optim(
+  c(0, 0), neg_loglik,
+  method = "BFGS", control = list(maxit = 1000, reltol = 1e-14)
+)
+
+# Estimation framework: least squares on the observed proportions
+fit_ls <- nls(
+  pct ~ plogis(b0 + b1 * dose),
+  data = beetles, start = list(b0 = -60, b1 = 34)
+)
+
+# Probability model: complementary log-log link
+fit_cloglog <- update(glm1, family = binomial(link = "cloglog"))
+
+half_doses <- c(
+  original = lethal_dose(coef(glm1)),
+  cholesky = lethal_dose(b_cholesky),
+  optim = lethal_dose(fit_optim$par),
+  ls = lethal_dose(coef(fit_ls)),
+  cloglog = lethal_dose(coef(fit_cloglog), link = "cloglog"),
+  dose_90 = lethal_dose(coef(glm1), p = 0.9)
+)
+half_doses <- sprintf("%.2f", half_doses) |> setNames(names(half_doses))
+```
+
+::: {#tbl-change-analysis-part tbl-colwidths="[30,45,25]"}
+
+| Part that we change | New choice | [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) dose (mg/L) |
+|:--------------------|:-----------|----------------------:|
+| none | (the original analysis) | `r half_doses[["original"]]` |
+| numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | `r half_doses[["cholesky"]]` |
+| computation | general-purpose optimizer, `optim()` | `r half_doses[["optim"]]` |
+| [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | `r half_doses[["ls"]]` |
+| [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log link (@tbl-glm-links) | `r half_doses[["cloglog"]]` |
+| [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | `r half_doses[["dose_90"]]` |
+
+[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
+
+:::
+
+In @tbl-change-analysis-part,
+changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+does not change its first two decimal places.
+Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does.
+Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
+:::
