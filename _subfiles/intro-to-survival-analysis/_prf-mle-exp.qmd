@@ -38,7 +38,10 @@ $$ {#eq-exp-loglik}
 The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $\haz$:
 
 $$
-\score(\haz) = \frac{1}{\haz} \sum_{i=1}^n d_i - \sum_{i=1}^n y_i
+\ba
+\score(\haz) &= \frac{1}{\haz} \sum_{i=1}^n d_i - \sum_{i=1}^n y_i
+\\ &\quad \text{(the derivative of $\logf{\haz}$ is $1/\haz$)}
+\ea
 $$ {#eq-exp-cens-score}
 
 Set the score to 0 and solve for $\ehaz$:
@@ -59,7 +62,11 @@ The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.
 because at least one $d_i$ is 1:
 
 $$
-\hess(\haz) = -\frac{1}{\haz^2} \sum_{i=1}^n d_i < 0
+\ba
+\hess(\haz) &= -\frac{1}{\haz^2} \sum_{i=1}^n d_i
+\\ &\quad \text{(the derivative of $1/\haz$ is $-1/\haz^2$)}
+\\ &< 0
+\ea
 $$ {#eq-exp-cens-hess}
 
 So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
