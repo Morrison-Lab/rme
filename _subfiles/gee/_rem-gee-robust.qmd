@@ -2,7 +2,7 @@
 #### Robust standard errors need many clusters
 
 GEE software reports a robust ("sandwich") [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default,
-which uses the spread of the [residuals](Linear-models-overview.qmd#def-resid-fitted) in each cluster
+which uses the spread of the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) in each cluster
 instead of trusting the [working correlation](#def-working-correlation).
 If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other,
 the model for the mean is correct,
