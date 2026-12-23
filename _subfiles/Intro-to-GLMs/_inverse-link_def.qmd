@@ -5,7 +5,9 @@
 When $g$ is strictly monotone on the range of possible means,
 it has an inverse,
 the **inverse link** $g^{-1}(\cdot)$,
-which maps the linear predictor back to the mean:
+which maps the [linear predictor](#def-linear-predictor) back to the mean
+[@wiktionary_inverse;
+@wiktionary_link]:
 
 $$
 \mu(\vx) = g^{-1}\paren{\eta(\vx)}

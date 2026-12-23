@@ -1,0 +1,56 @@
+:::{#exm-surv-dist-lognormal}
+#### A log-normal distribution has a hazard that rises and then falls
+
+Suppose the time $T$, in years, has a [log-normal distribution](#def-lognormal)
+with $\mu = \logf{5}$ and $\sigma = 1$.
+Let $\normcdf$ be the [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+The [survival function](#def-surv-fn) is:
+
+$$
+\ba
+\surv(t) &= \Pr(T > t)
+\\ &= \Pr(\logf{T} > \logf{t})
+\\ &\quad \text{(the logarithm is an increasing function)}
+\\ &= \Pr\paren{\frac{\logf{T} - \mu}{\sigma} > \frac{\logf{t} - \mu}{\sigma}}
+\\ &\quad \text{(standardize both sides)}
+\\ &= 1 - \normcdf\paren{\frac{\logf{t} - \mu}{\sigma}}
+\\ &\quad \text{(the left side is standard Gaussian)}
+\\ &= 1 - \normcdf\paren{\logf{t} - \logf{5}}
+\\ &\quad \text{(substitute $\mu$ and $\sigma$)}
+\\ &= 1 - \normcdf\paren{\logf{t/5}}
+\\ &\quad \text{(difference of logarithms)}
+\ea
+$$ {#eq-surv-dist-lognormal-surv}
+
+The [median](#def-median-survival) is 5 years, because $\surv(5) = 1 - \normcdf(0) = 1/2$.
+[The hazard is the density divided by the survival function](#thm-hazard-dens-surv).
+That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here,
+but R can compute both parts.
+@fig-surv-dist-lognormal shows that the hazard starts at 0,
+peaks at about 3.1 years,
+and then falls:
+in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+those who get past the early years have a smaller and smaller hazard.
+
+::::{#fig-surv-dist-lognormal}
+
+```{r}
+#| label: surv-dist-lognormal-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139."
+lognormal_surv <- function(t) {
+  plnorm(t, meanlog = log(5), sdlog = 1, lower.tail = FALSE)
+}
+lognormal_haz <- function(t) {
+  dlnorm(t, meanlog = log(5), sdlog = 1) / lognormal_surv(t)
+}
+plot_surv_dist(lognormal_surv, lognormal_haz, name = "Log-normal")
+```
+
+[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in @exm-surv-dist-lognormal, and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival).
+The dotted line is the median, 5 years.
+
+::::
+
+:::

@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Evaluating a predictor of primary interest {#sec-pred-sel-eval-primary}
 
 ::: notes

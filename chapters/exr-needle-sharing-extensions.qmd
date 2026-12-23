@@ -28,7 +28,7 @@ and $\rho$ jointly.
 `MASS::glm.nb()` [@venables2002modern] instead alternates between
 [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients
 and a separate fit of $\rho$.
-On these data the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of alternating fits does not
+On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not
 [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence).
 `glm.nb()` warns "alternation limit reached", <!-- check-term-links: allow: "limit" here is part of a quoted R warning, not a mathematical limit -->
 and on some platforms it stops with an R error instead. <!-- check-term-links: allow: an R error message, not a statistical error -->
@@ -70,6 +70,10 @@ tibble(
 ) |>
   pander::pander()
 ```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_fig-needles-pois-nb.qmd >}}
 
 {{< slidebreak >}}
 

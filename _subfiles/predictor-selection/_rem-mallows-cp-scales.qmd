@@ -1,0 +1,18 @@
+:::{#rem-mallows-cp-scales}
+#### Two scales for Mallows's $C_p$
+
+Many books and programs report
+
+$$C_p^* \eqdef \frac{\text{RSS}}{\est{\sigma}^2} - n + 2(p + 1)$$ {#eq-mallows-cp-star}
+
+for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](Intro-to-GLMs.qmd#def-predictors),
+where RSS is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\est{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [@mallows1973some].
+The two versions are related by $C_p^* = n C_p / \est{\sigma}^2 - n + 2$.
+Since $n$ and $\est{\sigma}^2$ are the same for every candidate model,
+both versions put the models in the same order.
+
+If a model leaves out no predictor that affects the mean [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome),
+its residual sum of squares is $n - p - 1$ times the residual variance on average,
+so $C_p^*$ is close to $(n - p - 1) - n + 2(p + 1) = p + 1$.
+
+:::

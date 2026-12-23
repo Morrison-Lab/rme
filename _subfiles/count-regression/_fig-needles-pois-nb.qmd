@@ -1,0 +1,62 @@
+@fig-needles-pois-nb shows what the larger [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) mean for the [fitted](Linear-models-overview.qmd#def-fitted-value) curves.
+Both models use the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
+but the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) bands are much wider,
+because that model allows for the extra variation in the [counts](https://morrison-lab.github.io/sds/data.html#def-count).
+
+```{r}
+#| label: needles-pois-nb-predictions
+nb_link <- predict(
+  glm1_nb,
+  newdata = pred_grid,
+  type = "link",
+  se.fit = TRUE
+)
+
+bands_pois_nb <- dplyr::bind_rows(
+  "Poisson" = pred_grid,
+  "Negative binomial" = pred_grid |>
+    dplyr::mutate(
+      shared_syr = exp(nb_link$fit),
+      lower = exp(nb_link$fit - 1.96 * nb_link$se.fit),
+      upper = exp(nb_link$fit + 1.96 * nb_link$se.fit)
+    ),
+  .id = "model"
+) |>
+  dplyr::mutate(model = factor(model, c("Poisson", "Negative binomial")))
+```
+
+:::{#fig-needles-pois-nb}
+
+```{r}
+#| label: needles-pois-nb-bands
+ggplot(bands_pois_nb) +
+  aes(x = age, y = shared_syr) +
+  geom_ribbon(
+    aes(ymin = lower, ymax = upper, fill = homeless),
+    alpha = 0.2
+  ) +
+  geom_line(aes(colour = homeless), linewidth = 1) +
+  facet_wrap(~model) +
+  scale_y_continuous(
+    transform = "pseudo_log",
+    breaks = c(0, 1, 3, 10, 30, 100, 300, 1000)
+  ) +
+  labs(
+    x = "Age at first interview (years)",
+    y = "Expected shared syringes (30 days)",
+    colour = "Housing status",
+    fill = "Housing status"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) needle sharing by age and housing status
+in the [Poisson](#def-poisson-reg) and [negative binomial models](#def-nb-reg),
+with pointwise 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands.
+The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level),
+and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
+The vertical axis is close to a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale,
+because the tops of the bands go from under 1 to over 1,000.
+
+:::

@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-prac-glm-components}
 #### Identifying GLM components
 (adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 5)

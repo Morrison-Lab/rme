@@ -364,17 +364,17 @@ format:
     number-sections: true
     number-depth: 3
     include-in-header:
-      text: |
-        \newcounter{chapter}
-        \renewcommand{\thechapter}{\arabic{section}}
-        \usepackage{needspace}
-        \usepackage{etoolbox}
-        \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
-        \makeatletter
-        \AtBeginDocument{%
-          \let\quarto@cl@chapter\cl@chapter
-          \appto\cl@section{\quarto@cl@chapter}}
-        \makeatother
+      - file: pdf-koppa.tex
+      - file: pdf-tables.tex
+      - text: |
+          \newcounter{chapter}
+          \renewcommand{\thechapter}{\arabic{section}}
+          \usepackage{etoolbox}
+          \makeatletter
+          \AtBeginDocument{%
+            \let\quarto@cl@chapter\cl@chapter
+            \appto\cl@section{\quarto@cl@chapter}}
+          \makeatother
   docx:
     filters:
       - Morrison-Lab/callouty-theorem
