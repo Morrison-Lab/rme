@@ -22,7 +22,7 @@ gamlss2(sbp ~ s(age) | s(age), data = wcgs, family = Normal)
 ```
 
 As of December 2026,
-the package is not on CRAN;
-its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it.
+the package is not on CRAN.
+Its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it.
 @merder2026gamlss review the methods.
 ::::

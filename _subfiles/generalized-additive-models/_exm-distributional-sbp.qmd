@@ -9,7 +9,8 @@ one with the same [standard deviation](https://morrison-lab.github.io/pds/varian
 and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation.
 The `gaulss()` family in `mgcv` fits the second model from a list.
 The first `formula` in the list is for the mean,
-and the second is for the standard deviation.
+and the second is for the standard deviation,
+which `gaulss()` models on a log scale.
 
 ```{r}
 #| label: gam-sbp-distributional
