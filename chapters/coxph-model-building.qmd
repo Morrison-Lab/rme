@@ -274,12 +274,17 @@ temp <-
 ### Cumulative hazard (log-scale) curves
 
 Also known as "complementary log-log (clog-log) survival curves".
+@fig-cloglog-na shows that the curves for the four groups cross.
 
 ```{r}
 #| label: fig-cloglog-na
 #| fig-cap: >
 #|   Cumulative hazard curves, on log-spaced axes
 #|   (complementary log-log survival curves) - Nelson-Aalen estimates
+#| fig-alt: >
+#|   Four step curves of cumulative hazard against days since transplant,
+#|   both on log scales. The Hodgkins allogenic curve starts first,
+#|   and the other three start after day 28 and cross one another.
 
 # draw cumulative hazard against time, both on log-spaced axes,
 # so that the ticks are in days and in units of cumulative hazard
@@ -302,7 +307,7 @@ plot_cloglog <- function(curves, text_size = 9) {
     scale_y_continuous(
       trans = "log10",
       labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-      name = "Cumulative hazard H(t) (log scale)"
+      name = "Cumulative hazard (log scale)"
     ) +
     theme(legend.position = "bottom", legend.title = element_blank()) +
     guides(
@@ -342,13 +347,19 @@ cox_model |>
   plot_cloglog()
 ```
 
-Now let's overlay these [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves:
+Now let's overlay these [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves.
+In @fig-bmt-cumhaz, the two curves are closest in the non-Hodgkins autologous group:
 
 ```{r}
 #| label: fig-bmt-cumhaz
 #| fig-cap: >
-#|   Observed and expected cumulative hazard curves for `bmt` data
+#|   Observed and expected cumulative hazard curves for `hodg2` data
 #|   (cloglog format)
+#| fig-alt: >
+#|   Four panels, one for each disease and graft group, of cumulative hazard
+#|   against days, both on log scales. Each panel has a Cox model curve
+#|   and a Nelson-Aalen curve. They are farthest apart for Hodgkins allogenic
+#|   and nearly coincide for non-Hodgkins autologous.
 
 na_and_cph <-
   na_model |>
@@ -375,7 +386,7 @@ na_and_cph |>
   theme_bw() +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard, H(t) (log-scale)"
+    name = "Cumulative hazard (log scale)"
   ) +
   scale_x_continuous(
     trans = "log10",
@@ -1406,11 +1417,16 @@ proportionality assumption by sex.
 
 ### Graph the Nelson-Aalen cumulative hazard
 
-We can also look at the log-hazard ("cloglog survival") plots:
+We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale).
+The curves for the two sexes cross in @fig-cuhaz-anderson:
 
 ```{r}
 #| fig-cap: "Cumulative hazard (cloglog scale) for `anderson` data"
 #| label: fig-cuhaz-anderson
+#| fig-alt: >
+#|   Step curves of cumulative hazard against weeks, both on log scales.
+#|   The male curve is higher until about week 11,
+#|   and the female curve is higher after that.
 anderson_na_model <- survfit(
   formula = surv ~ sex,
   data = anderson,
@@ -1424,10 +1440,9 @@ anderson_na_model |>
   ) +
   theme_classic() +
   theme(legend.position = "bottom") +
-  ylab("log(Cumulative Hazard)") +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard (H(t), log scale)"
+    name = "Cumulative hazard (log scale)"
   ) +
   scale_x_continuous(
     breaks = c(1, 2, 5, 10, 20, 50),
@@ -1441,7 +1456,7 @@ alterations.
 ### The Stratified Cox Model
 
 -   In a stratified Cox model, each stratum, defined by one or more
-    factors, has its own [base survival function](proportional-hazards-models.qmd#def-baseline-surv) $\haz_0(t)$.
+    factors, has its own [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) $\haz_0(t)$.
 -   But the coefficients for each variable not used in the strata
     definitions are assumed to be the same across strata.
 -   To check if this assumption is reasonable one can include

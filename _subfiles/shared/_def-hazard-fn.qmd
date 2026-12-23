@@ -12,10 +12,13 @@ $\text{h}(t)$
 ^[for example in 
 @dobson4e, 
 @vittinghoff2e, 
-@klein2003survival, and 
-@kleinbaum2012survival]
+@klein2003survival, 
+@kleinbaum2012survival, and
+@wikipedia_survival_analysis]
 or $\lambda(t)$,
-^[for example, in @me4 and @kalbfleisch2011statistical]
+^[for example, in @me4;
+@kalbfleisch2011statistical;
+@wikipedia_proportional_hazards]
 is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, 
 <!-- check-literal-math-letters: allow -->
 given $T \ge t$
