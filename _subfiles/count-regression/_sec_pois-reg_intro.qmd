@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: notes
 This chapter presents models for
 [count data](https://morrison-lab.github.io/sds/data.html#sec-count-vars) outcomes.
@@ -22,91 +20,28 @@ and thus an $\exp{}$ inverse-link function.
 
 {{< slidebreak >}}
 
-:::{#exr-analogy-pois-offset-binom}
-Where have we seen a relationship like
-$$\mu = \lambda \cdot t$$
-before?
-:::
+{{< include _subfiles/count-regression/_exr-analogy-pois-offset-binom.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-analogy-pois-offset-binom}
-The relationship
-$$\mu = \lambda \cdot t$$
-in count regression models
-is analogous to the relationship
-$$\mu = n \pi$$
-in Binomial models.
-:::
-
----
-
-::: notes
-We can also express the exposure magnitude $t$
-directly as a component of the linear predictor:
-:::
-
-$$
-\ba
-\logf{\E{Y \mid \vX = \vx, T = t}}
-&= \logf{\mu(\vx, t)} \\
-&\quad \text{(definition of the conditional mean)} \\
-&= \logf{\lambda(\vx) \cdot t} \\
-&\quad \text{(substituting the rate relationship)} \\
-&= \logf{\lambda(\vx)} + \logf{t} \\
-&\quad \text{(logarithmic product rule)} \\
-&= \logf{\exp{\eta(\vx)}} + \logf{t} \\
-&\quad \text{(substituting the rate function)} \\
-&= \eta(\vx) + \logf{t} \\
-&\quad \text{(by inverse relationship of log and exp)} \\
-&= (\beta_0 + \beta_1 x_1 + \dots + \beta_p x_p) + \logf{t} \\
-&\quad \text{(expanding the linear predictor } \eta(\vx)\text{)}
-\ea
-$$
-
-::: notes
-In contrast with the other covariates (represented by $\vX$),
-$t$ enters this expression with a $\log{}$ transformation
-and without an estimated $\beta$ coefficient;
-in other words, $\logf{t}$ is an [offset term](https://morrison-lab.github.io/pds/distributions.html#def-offset).
-:::
+{{< include _subfiles/count-regression/_sol-analogy-pois-offset-binom.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-eq-mean-poisson}
-What are the units of $\mu$ in @eq-mean-poisson?
-:::
+{{< include _subfiles/count-regression/_sec-pois-offset.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-eq-mean-poisson}
-
-$\mu$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$.
-Because $Y$ represents a count of events,
-$\mu$ is expressed in units of event counts;
-for example:
-
-- 3.1 cyclones,
-- 10.23 ER visits,
-- 15.01 infections.
-
-:::
+{{< include _subfiles/count-regression/_exr-eq-mean-poisson.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-eq-rate-poisson}
-What are the units of $\lambda$ in @eq-mean-poisson?
-:::
+{{< include _subfiles/count-regression/_sol-eq-mean-poisson.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-eq-rate-poisson}
-$\lambda = \mu/t$,
-so $\lambda$ is an event rate per unit of exposure $t$.
-For example:
+{{< include _subfiles/count-regression/_exr-eq-rate-poisson.qmd >}}
 
-- 3.1 cyclones *per year*,
-- 2.023 ER visits per 10 person-years,
-- 15.01 infections per 1000 person-years at risk.
+{{< slidebreak >}}
 
-:::
+{{< include _subfiles/count-regression/_sol-eq-rate-poisson.qmd >}}

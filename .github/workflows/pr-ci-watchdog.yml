@@ -1,0 +1,34 @@
+---
+# Restarts PR CI that GitHub never started (Morrison-Lab/rme#1520).
+# When GitHub delivers no `pull_request` event for a push,
+# the head has no run of a required check,
+# and the only restart used to be a hand-made merge of main.
+# The reusable workflow dispatches the missing workflows on the PR's branch
+# once the head is `min-age-minutes` old.
+# Each workflow named below declares a `workflow_dispatch` input `pr_number`.
+# They are the three required checks of the main ruleset,
+# and none of them has a path filter.
+name: PR CI watchdog
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pr-ci-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    permissions:
+      actions: write
+      issues: write
+      checks: read
+      pull-requests: read
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/pr-ci-watchdog.yml@v3
+    with:
+      workflows: check-spelling.yaml,check-render-headers.yaml,lint-changed-files.yaml

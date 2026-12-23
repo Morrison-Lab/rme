@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 In a **randomized controlled trial** (RCT),
 treatment is assigned by the investigator using a random mechanism,
 [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of any characteristics of the participants.

@@ -1,0 +1,12 @@
+:::{#exr-km-median}
+Find the KM estimate of [median survival time](intro-to-survival-analysis.qmd#def-median-survival).
+:::
+
+:::{#sol-km-median .solution}
+
+```{r}
+#| label: km-median
+KM_model |> quantile(prob = 0.5) |> as_tibble()
+```
+
+:::

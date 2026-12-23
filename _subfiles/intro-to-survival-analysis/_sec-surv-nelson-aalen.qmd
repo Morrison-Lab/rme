@@ -1,33 +1,8 @@
-:::{#def-na-cuhaz-est}
-#### Nelson-Aalen Cumulative Hazard Estimator
-:::: notes
-The point [hazard](intro-to-survival-analysis.qmd#def-hazard) at time $t_i$ can be estimated by $d_i/r_i$, which
-leads to the **Nelson-Aalen estimator of the cumulative hazard**:
-::::
-
-{{< include _subfiles/intro-to-survival-analysis/_eq-NA-cuhaz-est.qmd >}}
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_def-na-cuhaz-est.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-var-NA-est}
-
-#### Variance of Nelson-Aalen estimator
-
-:::: notes
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is approximately:
-::::
-
-$$
-\begin{aligned}
-\hat{\text{Var}}\paren{\hat{\cuhaz}_{NA} (t)}
-&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\
-&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2}
-\end{aligned}
-$${#eq-var-NA-cuhaz-est}
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_thm-var-NA-est.qmd >}}
 
 ---
 

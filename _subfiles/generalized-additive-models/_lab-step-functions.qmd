@@ -1,0 +1,21 @@
+:::{.panel-tabset}
+#### R
+```{r}
+#| label: lab-step-r
+#| code-fold: true
+Wage$age_cut <- cut(Wage$age, 4)
+fit_step <- lm(wage ~ age_cut, data = Wage)
+summary(fit_step)$coef
+```
+#### Python
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+Wage["age_cut"] = pd.cut(Wage["age"], bins=4)
+step_dummies = pd.get_dummies(Wage["age_cut"], drop_first=True).astype(float)
+X_step = sm.add_constant(step_dummies)
+fit_step = sm.OLS(Wage["wage"], X_step).fit()
+print(fit_step.summary().tables[1])
+```
+:::
