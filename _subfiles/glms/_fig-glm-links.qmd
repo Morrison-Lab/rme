@@ -1,0 +1,80 @@
+```{r}
+#| label: glm-link-data
+#| code-fold: true
+# the inverse link: from the linear predictor eta to the mean mu
+link_curve <- function(link, panel, label_at, from = -4) {
+  eta <- c(seq(from, 4, by = 0.01), label_at)
+  data.frame(
+    link = link,
+    panel = panel,
+    eta = eta,
+    mu = make.link(link)$linkinv(eta),
+    label = c(rep(NA, length(eta) - 1), link)
+  )
+}
+panels <- c("Any mean", "Means between 0 and 1", "Positive means")
+glm_links <- rbind(
+  link_curve("identity", panels[1], label_at = 1.5),
+  link_curve("logit", panels[2], label_at = -2),
+  link_curve("probit", panels[2], label_at = 1.2),
+  link_curve("cloglog", panels[2], label_at = -0.5),
+  link_curve("log", panels[3], label_at = -0.5),
+  link_curve("inverse", panels[3], label_at = 0.4, from = 0.01),
+  link_curve("1/mu^2", panels[3], label_at = 3.2, from = 0.01),
+  link_curve("sqrt", panels[3], label_at = 1.9, from = 0.01)
+)
+glm_links$panel <- factor(glm_links$panel, levels = panels)
+cloglog_at_zero <- make.link("cloglog")$linkinv(0)
+stopifnot(
+  make.link("logit")$linkinv(0) == 0.5,
+  make.link("probit")$linkinv(0) == 0.5
+)
+```
+
+@fig-glm-links draws the [inverse link](#def-inverse-link) for each link in @tbl-glm-links.
+The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+
+- *Any mean.*
+  The `identity` link leaves the linear predictor unchanged,
+  so the mean can be negative.
+- *A mean between 0 and 1.*
+  All three curves stay between 0 and 1.
+  The `logit` and `probit` curves have the same shape on both sides of their middle,
+  where the linear predictor is 0 and the mean is 0.5.
+  The `cloglog` curve does not:
+  its mean at $\eta = 0$ is `r round(cloglog_at_zero, 2)`,
+  and it approaches 1 faster than it approaches 0.
+- *A positive mean.*
+  Only the `log` link gives a positive mean for every value of $\eta$.
+  The other three curves are drawn only for $\eta > 0$,
+  as @tbl-glm-links requires.
+  The `inverse` and `1/mu^2` curves fall as $\eta$ increases,
+  so a larger linear predictor gives a smaller mean.
+
+::: {#fig-glm-links}
+
+```{r}
+#| label: glm-links
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0."
+glm_links |>
+  dplyr::filter(panel != panels[3] | mu <= 4) |>
+  ggplot() +
+  aes(x = eta, y = mu, colour = link) +
+  geom_line(linewidth = 0.8) +
+  geom_label(aes(label = label), na.rm = TRUE, size = 3) +
+  facet_wrap(~panel, scales = "free_y") +
+  labs(
+    x = expression("Linear predictor, " * eta),
+    y = expression("Mean, " * mu)
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+The [inverse links](#def-inverse-link) available in R's `glm()`,
+grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
+
+:::

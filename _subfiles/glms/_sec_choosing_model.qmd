@@ -93,6 +93,10 @@ Link functions available in R's `glm()`, where $\eta \eqdef \reglincomb = g(\mu)
 
 {{< slidebreak >}}
 
+{{< include _subfiles/glms/_fig-glm-links.qmd >}}
+
+{{< slidebreak >}}
+
 ::: {#exm-choose-family}
 #### Matching outcomes to families and links
 
