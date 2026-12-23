@@ -1,0 +1,84 @@
+:::{#exm-qq-alternatives-hers}
+#### Three views of a long right tail
+
+```{r}
+#| label: qq-alternatives-hers-calc
+#| code-fold: true
+hers_resid <-
+  fs::path_package("rme", "extdata/hersdata.dta") |>
+  haven::read_dta() |>
+  lm(formula = LDL ~ BMI + age) |>
+  rstandard()
+n_hers <- length(hers_resid)
+n_tail <- sum(hers_resid > 3)
+fitted_cdf <- function(r) pnorm(r, mean(hers_resid), sd(hers_resid))
+expected_tail <- n_hers * (1 - fitted_cdf(3))
+sorted_resid <- sort(hers_resid)
+normal_cdf <- fitted_cdf(sorted_resid)
+max_gap <- max(
+  seq_len(n_hers) / n_hers - normal_cdf,
+  normal_cdf - (seq_len(n_hers) - 1) / n_hers
+)
+```
+
+In the [HERS data](linear-models-inference.qmd#sec-multiple-lm-hers),
+we regress LDL cholesterol on BMI and age.
+The fit uses `r format(n_hers, big.mark = ",")` women,
+so sampling variation is small,
+and any departure from the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve is easier to trust.
+
+@fig-qq-alternatives-hers shows the [residuals](#def-resid-fitted) in three ways:
+
+- The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) shows the shape directly:
+  the peak is left of the normal peak,
+  and the right tail is longer than the left tail.
+- The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is close to the normal [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) everywhere.
+  The largest vertical gap is `r round(max_gap, 3)`,
+  and the long tail is almost invisible.
+- The [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) shows the tail most clearly.
+  In this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), `r n_tail` [standardized residuals](#def-stred) are larger than 3,
+  and a [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) would give about `r round(expected_tail)`.
+
+::::{#fig-qq-alternatives-hers}
+
+```{r}
+#| label: qq-alternatives-hers
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Three panels. In the first, the empirical CDF of the residuals almost covers the normal CDF. In the second, the density of the residuals is higher than the normal density, peaks slightly left of 0, and has a thin right tail out to about 6.5. In the third, the points of the QQ plot follow the line between about -2 and 2 and rise far above it on the right, up to about 6.5 where the line is near 3.5."
+grid <- seq(-4, 7, by = 0.02)
+curve_panels <- both_curves(hers_resid, set = 0)
+normal_panels <- normal_curves(hers_resid)
+
+p <- ppoints(n_hers)
+qq_points <- data.frame(
+  r = qnorm(p),
+  height = sorted_resid,
+  panel = "QQ plot"
+)
+qq_line <- data.frame(
+  r = range(qnorm(p)),
+  height = mean(hers_resid) + sd(hers_resid) * range(qnorm(p)),
+  panel = "QQ plot"
+)
+
+ggplot(mapping = aes(x = r, y = height)) +
+  geom_line(aes(colour = "Residuals"), data = curve_panels) +
+  geom_point(aes(colour = "Residuals"), data = qq_points, size = 0.6) +
+  geom_line(aes(colour = "Normal"), data = rbind(normal_panels, qq_line)) +
+  facet_wrap(~panel, scales = "free") +
+  scale_colour_manual(values = c(Residuals = "black", Normal = "red3")) +
+  labs(
+    x = "Standardized residual (QQ plot: normal quantile)",
+    y = "",
+    colour = ""
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Standardized residuals](#def-stred) from a regression of LDL cholesterol on BMI and age in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), compared with a [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+
+::::
+:::

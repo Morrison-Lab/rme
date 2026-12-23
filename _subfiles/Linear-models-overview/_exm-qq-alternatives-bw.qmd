@@ -1,0 +1,96 @@
+:::{#exm-qq-alternatives-bw}
+#### Two alternatives for the birthweight residuals
+
+```{r}
+#| label: qq-alternatives-bw-calc
+#| code-fold: true
+grid <- seq(-4, 4, by = 0.02)
+panels <- c("Empirical CDF", "Kernel density")
+
+# empirical CDF and kernel density of one set of residuals, on a grid
+both_curves <- function(r, set) {
+  kde <- density(r, from = min(grid), to = max(grid), n = length(grid))
+  data.frame(
+    r = rep(grid, times = 2),
+    height = c(ecdf(r)(grid), kde$y),
+    panel = rep(panels, each = length(grid)),
+    set = set
+  )
+}
+
+# the normal CDF and density with the mean and SD of the residuals
+normal_curves <- function(r) {
+  data.frame(
+    r = rep(grid, times = 2),
+    height = c(pnorm(grid, mean(r), sd(r)), dnorm(grid, mean(r), sd(r))),
+    panel = rep(panels, each = length(grid))
+  )
+}
+
+set.seed(204)
+simulated_y <- simulate(bw_lm2, nsim = 40)
+simulated_curves <- lapply(seq_along(simulated_y), function(i) {
+  sim_data <- transform(bw, weight = simulated_y[[i]])
+  both_curves(rstandard(update(bw_lm2, data = sim_data)), set = i)
+}) |>
+  do.call(what = rbind)
+
+bw_resid <- rstandard(bw_lm2)
+bw_curves <- both_curves(bw_resid, set = 0)
+
+# the dip: the lowest point between the two peaks of the density
+bw_density <- subset(bw_curves, panel == "Kernel density")
+is_dip <- diff(sign(diff(bw_density$height))) == 2
+dip <- bw_density[which(is_dip) + 1, ]
+sim_density <- subset(simulated_curves, panel == "Kernel density")
+sim_at_dip <- subset(sim_density, abs(r - dip$r) < 1e-8)$height
+n_lower <- sum(sim_at_dip <= dip$height)
+n_peaks <- tapply(
+  sim_density$height,
+  sim_density$set,
+  function(h) sum(diff(sign(diff(h))) == -2)
+)
+stopifnot(nrow(dip) == 1, length(sim_at_dip) == 40, n_lower == 0)
+```
+
+@fig-qq-alternatives-bw shows both plots for the [interaction](Intro-to-GLMs.qmd#def-interaction) model of birthweight.
+With only `r nrow(bw)` babies,
+even [residuals](#def-resid-fitted) from a true [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model would not follow the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve exactly.
+To show how much variation to expect,
+we simulated 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model),
+refitted the model to each one,
+and drew their [standardized residuals](#def-stred) in gray.
+
+The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the birthweight residuals has two peaks,
+with a dip near `r round(dip$r, 1)`.
+The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is nearly level at the same place,
+because few residuals have those values.
+Two peaks alone are not surprising:
+`r sum(n_peaks >= 2)` of the 40 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) also have at least two.
+However, none of the simulated [densities](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) is as low as the birthweight density at the dip,
+so these plots cast some doubt on the Gaussian model.
+
+::::{#fig-qq-alternatives-bw}
+
+```{r}
+#| label: qq-alternatives-bw
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: "Two panels. In the left panel, the step curve of the birthweight residuals crosses the smooth normal CDF several times and has only one small step between about -0.1 and 0.9. In the right panel, the density of the birthweight residuals has a high peak near -0.6, a dip near 0.5, and a lower peak near 1.2, while the normal density has one peak at 0. Many gray curves from simulated samples surround the normal curves."
+ggplot(mapping = aes(x = r, y = height)) +
+  geom_step(aes(group = set), data = simulated_curves, colour = "gray80") +
+  geom_step(aes(colour = "Residuals"), data = bw_curves) +
+  geom_line(aes(colour = "Normal"), data = normal_curves(bw_resid)) +
+  facet_wrap(~panel, scales = "free_y") +
+  scale_colour_manual(values = c(Residuals = "black", Normal = "red3")) +
+  labs(x = "Standardized residual", y = "", colour = "") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Standardized residuals](#def-stred) of the birthweight [interaction](Intro-to-GLMs.qmd#def-interaction) model, compared with a [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+Gray curves show 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) simulated from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+
+::::
+:::
