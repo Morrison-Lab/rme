@@ -1,0 +1,29 @@
+::: proof
+$W_1$ and $W_2$ share only the true value $X$:
+
+$$
+\ba
+\Cov{W_1, W_2}
+&= \Cov{X + U_1, X + U_2} && \text{(classical error)}
+\\&= \Cov{X, X} + \Cov{X, U_2} && \text{(covariance of sums)}
+\\&\quad + \Cov{U_1, X} + \Cov{U_1, U_2}
+\\&= \Cov{X, X} + 0 + 0 + 0 && \text{(independence)}
+\\&= \Var{X} && \text{(covariance with itself)}
+\ea
+$${#eq-reliability-cov}
+
+The errors have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+so $W_1$ and $W_2$ also have the same variance,
+which we [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\Var{W}$:
+
+$$
+\ba
+\Cor{W_1, W_2}
+&= \frac{\Cov{W_1, W_2}}{\sqrt{\Var{W_1} \Var{W_2}}} && \text{(definition of correlation)}
+\\&= \frac{\Var{X}}{\sqrt{\Var{W_1} \Var{W_2}}} && \text{(shared true value)}
+\\&= \frac{\Var{X}}{\sqrt{\Var{W} \Var{W}}} && \text{(equal variances)}
+\\&= \frac{\Var{X}}{\Var{W}} && \text{(square root of a square)}
+\\&= \lambda && \text{(definition of $\lambda$)}
+\ea
+$${#eq-reliability-correlation-proof}
+:::

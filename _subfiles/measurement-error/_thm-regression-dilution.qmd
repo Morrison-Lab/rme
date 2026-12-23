@@ -1,0 +1,9 @@
+:::{#thm-regression-dilution}
+#### Classical error multiplies the slope by the reliability ratio
+
+Let $W$ be a measured value of $X$ with [classical measurement error](#def-classical-error) $U$ and [reliability ratio](#def-reliability-ratio) $\lambda$.
+If $U$ is also [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$,
+then the [population least squares slope](#def-population-slope) of $Y$ on $W$ is the reliability ratio times the [slope of](#def-population-slope) $Y$ on $X$:
+
+$$\beta_W = \lambda \beta_X$${#eq-regression-dilution-factor}
+:::

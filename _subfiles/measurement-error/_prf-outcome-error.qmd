@@ -1,0 +1,12 @@
+::: proof
+$$
+\ba
+\frac{\Cov{X, Y^*}}{\Var{X}}
+&= \frac{\Cov{X, Y + V}}{\Var{X}} && \text{(classical error)}
+\\&= \frac{\Cov{X, Y} + \Cov{X, V}}{\Var{X}} && \text{(covariance of a sum)}
+\\&= \frac{\Cov{X, Y} + 0}{\Var{X}} && \text{(independence)}
+\\&= \frac{\Cov{X, Y}}{\Var{X}} && \text{(adding 0)}
+\\&= \beta_X && \text{(definition of $\beta_X$)}
+\ea
+$${#eq-outcome-error-proof}
+:::

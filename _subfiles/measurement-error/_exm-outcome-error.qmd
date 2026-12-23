@@ -1,0 +1,44 @@
+:::{#exm-outcome-error}
+#### Noisy glucose measurements
+
+We now leave BMI alone,
+and add an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error with [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 10 mg/dL to each glucose value.
+The [slope of](#def-population-slope) measured glucose on BMI is 0.504,
+close to the slope of 0.488 for true glucose.
+The errors make the [slope](#def-population-slope) less precise:
+its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is 0.059 instead of 0.041.
+@fig-outcome-error shows that the errors spread the dots up and down,
+which leaves the steepness of the line almost unchanged.
+
+:::{#fig-outcome-error}
+
+```{r}
+#| label: outcome-error-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope."
+hers_me |>
+  dplyr::select(
+    BMI,
+    `True glucose` = glucose,
+    `Measured glucose` = glucose_noisy
+  ) |>
+  tidyr::pivot_longer(-BMI, names_to = "version", values_to = "value") |>
+  dplyr::mutate(
+    version = factor(version, levels = c("True glucose", "Measured glucose"))
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = BMI, y = value) +
+  ggplot2::geom_point(alpha = 0.15) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  ggplot2::facet_wrap(~version) +
+  ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
+  ggplot2::theme_bw()
+```
+
+True glucose and measured glucose against BMI,
+with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+
+:::
+
+:::

@@ -1,0 +1,9 @@
+:::{#thm-reliability-correlation}
+#### The correlation between repeated measurements equals the reliability ratio
+
+Let $W_1 = X + U_1$ and $W_2 = X + U_2$ be two measurements of the same variable $X$ with [classical measurement error](#def-classical-error).
+If $U_1$ and $U_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+then the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the two measurements is equal to the [reliability ratio](#def-reliability-ratio) of each one:
+
+$$\Cor{W_1, W_2} = \lambda$${#eq-reliability-correlation}
+:::

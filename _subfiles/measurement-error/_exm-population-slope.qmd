@@ -1,0 +1,41 @@
+:::{#exm-population-slope}
+#### Glucose and body mass index in HERS
+
+We treat the 2,030 women in HERS who did not have diabetes as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
+with fasting glucose (mg/dL) as the [outcome](Intro-to-GLMs.qmd#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](Intro-to-GLMs.qmd#def-predictors).
+
+```{r}
+#| label: hers-measurement-error
+#| code-fold: true
+hers_me <-
+  rmb::hers |>
+  haven::zap_labels() |>
+  dplyr::filter(diabetes == 0, !is.na(BMI), !is.na(glucose))
+```
+
+The [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 12.89 and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is 26.43,
+so the [slope](#def-population-slope) is $12.89 / 26.43 = 0.488$ mg/dL per kg/m².
+@fig-population-slope shows the line with that slope.
+
+:::{#fig-population-slope}
+
+```{r}
+#| label: population-slope-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI."
+hers_me |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = BMI, y = glucose) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
+  ggplot2::theme_bw()
+```
+
+Fasting glucose and BMI for the HERS women without diabetes,
+with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+
+:::
+
+:::

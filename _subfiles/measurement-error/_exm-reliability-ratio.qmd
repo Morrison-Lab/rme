@@ -1,0 +1,37 @@
+:::{#exm-reliability-ratio}
+#### Reliability of the noisy body mass index
+
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in @exm-classical-error is 48.86,
+so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$.
+@fig-reliability-ratio shows @eq-reliability-ratio-error for other sizes of error.
+Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514,
+because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
+
+:::{#fig-reliability-ratio}
+
+```{r}
+#| label: reliability-ratio-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15."
+tibble::tibble(
+  error_sd = seq(0, 15, by = 0.1),
+  reliability = var(hers_me$BMI) / (var(hers_me$BMI) + error_sd^2)
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = error_sd, y = reliability) +
+  ggplot2::geom_line() +
+  ggplot2::ylim(0, 1) +
+  ggplot2::labs(
+    x = "Standard deviation of the error (kg/m²)",
+    y = "Reliability ratio"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error,
+when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43.
+
+:::
+
+:::

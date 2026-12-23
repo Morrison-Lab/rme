@@ -1,0 +1,38 @@
+:::{#exm-regression-dilution}
+#### Glucose and noisy body mass index
+
+The [slope of](#def-population-slope) glucose on true BMI is 0.488 mg/dL per kg/m² (@exm-population-slope).
+The slope of glucose on the measured BMI from @exm-classical-error is 0.260,
+so the [regression dilution bias](#def-regression-dilution) is $0.260 - 0.488 = -0.228$.
+@fig-regression-dilution shows why the line becomes flatter:
+the errors spread the dots sideways,
+while each woman's glucose stays the same.
+
+:::{#fig-regression-dilution}
+
+```{r}
+#| label: regression-dilution-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep."
+hers_me |>
+  dplyr::select(glucose, `True BMI` = BMI, `Measured BMI` = BMI_noisy) |>
+  tidyr::pivot_longer(-glucose, names_to = "version", values_to = "value") |>
+  dplyr::mutate(
+    version = factor(version, levels = c("True BMI", "Measured BMI"))
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = value, y = glucose) +
+  ggplot2::geom_point(alpha = 0.15) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  ggplot2::facet_wrap(~version) +
+  ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
+  ggplot2::theme_bw()
+```
+
+Fasting glucose against true BMI and against measured BMI,
+with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+
+:::
+
+:::
