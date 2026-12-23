@@ -22,13 +22,13 @@ $$
 \ea
 $$ {#eq-cox-four-quadratic}
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
 
 $$
 \ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx 2.56
 $$ {#eq-cox-four-root}
 
-So the estimated [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 0.941.
+So the estimate of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 0.941.
 @fig-cox-four shows that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
 
 ::::{#fig-cox-four}

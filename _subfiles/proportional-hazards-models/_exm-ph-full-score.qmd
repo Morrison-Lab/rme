@@ -4,7 +4,7 @@
 <!-- no-figure: a four-row table -->
 
 @tbl-cox-four-expected evaluates the parts of @eq-ph-full-score for the subjects in @tbl-cox-four,
-at the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of 2.56 and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz).
+at the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 2.56 and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz).
 
 :::{#tbl-cox-four-expected}
 
