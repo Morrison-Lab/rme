@@ -1,7 +1,10 @@
 :::{#exm-regression-dilution-factor}
 #### Predicting and correcting the flatter slope
 
-The [reliability ratio](#def-reliability-ratio) of measured BMI is 0.541 (@exm-reliability-ratio),
+By @rem-reliability-ratio, the [reliability ratio](#def-reliability-ratio) is at most 1,
+so classical error moves the [slope](#def-population-slope) toward 0.
+
+The reliability ratio of measured BMI is 0.541 (@exm-reliability-ratio),
 so @thm-regression-dilution gives a [slope of](#def-population-slope) $0.541 \times 0.488 = 0.264$ for measured BMI.
 The simulated [slope](#def-population-slope) is 0.260,
 which differs slightly because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.

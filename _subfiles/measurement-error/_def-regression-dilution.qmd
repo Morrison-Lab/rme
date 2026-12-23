@@ -1,10 +1,9 @@
 :::{#def-regression-dilution}
 #### Regression dilution bias
 
-Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ on a [predictor](Intro-to-GLMs.qmd#def-predictors) $X$,
-and let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$.
-**Regression dilution bias** (also called **attenuation bias**) is the difference between the two slopes <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
-when [random](https://morrison-lab.github.io/pds/notation.html#def-random) error in $W$ makes $\beta_W$ closer to 0 than $\beta_X$:
+Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ on a [predictor](Intro-to-GLMs.qmd#def-predictors) $X$.
+Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$.
+The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value:
 
 $$\delta \eqdef \beta_W - \beta_X$${#eq-regression-dilution}
 
