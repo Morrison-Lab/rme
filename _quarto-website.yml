@@ -365,12 +365,11 @@ format:
     number-depth: 3
     include-in-header:
       - file: pdf-koppa.tex
+      - file: pdf-tables.tex
       - text: |
           \newcounter{chapter}
           \renewcommand{\thechapter}{\arabic{section}}
-          \usepackage{needspace}
           \usepackage{etoolbox}
-          \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
           \makeatletter
           \AtBeginDocument{%
             \let\quarto@cl@chapter\cl@chapter

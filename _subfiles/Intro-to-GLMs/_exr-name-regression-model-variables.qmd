@@ -1,0 +1,5 @@
+:::{#exr-name-regression-model-variables}
+
+What are some of the names used for the variables in a regression model $\P(Y|\vX)$?
+
+:::

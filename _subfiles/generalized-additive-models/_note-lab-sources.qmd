@@ -1,0 +1,3 @@
+::: notes
+Lab adapted from @james2021islr2e [§7.8] and @james2023islp [§7.8].
+:::
