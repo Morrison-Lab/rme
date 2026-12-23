@@ -2,7 +2,8 @@
 #### Restricted mean of an exponential survival time
 
 Let $T$ have an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz > 0$,
-so that $\surv(t) = \ef{-\haz t}$ for $t \ge 0$.
+so that $\surv(t) = \ef{-\haz t}$ for $t \ge 0$,
+and let $\tau > 0$ be a time horizon.
 
 Derive the [restricted mean survival time](#def-rmst) of $T$ up to $\tau$.
 :::
