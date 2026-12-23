@@ -1,20 +1,76 @@
-{{< include latex-macros/macros.qmd >}}
+---
+title: "Fitting Proportional Hazards Models"
+format:
+  html: default
+  revealjs:
+    output-file: fitting-proportional-hazards-models-slides.html
+  pdf:
+    output-file: fitting-proportional-hazards-models-handout.pdf
+  docx:
+    output-file: fitting-proportional-hazards-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the estimation sections of the proportional hazards chapter and adds no topic -->
+
+This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
+the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) and the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz)
+of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model).
+
+Like the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter, it colors the
+$\blue{\text{baseline hazard}}$ and the $\red{\text{covariate hazard ratio}}$.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
+
+- the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
+  its [baseline hazard](proportional-hazards-models.qmd#def-base-hazard),
+  and its [risk score](proportional-hazards-models.qmd#def-risk-score)
+- the [cumulative hazard factorization](proportional-hazards-models.qmd#thm-ph-cuhaz)
+
+From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
+
+- the [risk set](nonparametric-survival-analysis.qmd#def-risk-set)
+- the [interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob)
+- the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+
+From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter:
+
+- the [likelihood with censoring](intro-to-survival-analysis.qmd#sec-likelihood-with-censoring)
+:::
+
+# Estimating the coefficients and the baseline hazard
+
+::: {.callout-tip title="Video lecture"}
+David Rocke's Epi 204 lecture
+[*Survival Regression with the Cox Model II*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-06.mp4)
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture11SurvivalRegression.pdf))
+covers partial likelihood estimation,
+adjustment for ties,
+the `coxph()` function,
+inference for hazard ratios,
+and predicted survival curves,
+using the `bmt` data
+[@rocke2021epi204].
+:::
 
 {{< slidebreak >}}
 
 ::: notes
-Fitting a [proportional hazards model](#def-ph-model) means estimating two pieces:
+Fitting a [proportional hazards model](proportional-hazards-models.qmd#def-ph-model) means estimating two pieces:
 the coefficients $\vb = (\beta_1, \ldots, \beta_p)$ that govern the covariate effects,
-and the [baseline hazard](#def-base-hazard) $\haz_0(t)$.
+and the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) $\haz_0(t)$.
 We estimate them in two stages:
 
 1. estimate $\vb$ by maximizing a [*partial likelihood*](#def-ph-partial-lik) in which the unknown baseline $\haz_0(t)$ cancels out,
    so the covariate effects can be fit without committing to a shape for the baseline;
-2. then, with $\evb$ in hand, estimate the [baseline cumulative hazard](#def-base-cuhaz) $\cuhaz_0(t)$ by the [Breslow estimator](#def-breslow-baseline-cuhaz-est).
+2. then, with $\evb$ in hand, estimate the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz) $\cuhaz_0(t)$ by the [Breslow estimator](#def-breslow-baseline-cuhaz-est).
 
 Throughout, assume for simplicity that there are no tied event times;
 let $t_1 < t_2 < \cdots < t_K$ be the distinct event times for the whole data set,
-let $R(t_i)$ be the [risk set](intro-to-survival-analysis.qmd#def-risk-set) at time $t_i$,
+let $R(t_i)$ be the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at time $t_i$,
 and let $(i)$ denote the subject who fails at $t_i$ (unique under the no-ties assumption).
 Recall the model:
 :::
@@ -67,9 +123,10 @@ To prove that this partial likelihood is free of the baseline hazard,
 we first assemble a chain of general discretized-likelihood building blocks ---
 used only by this proof, so we develop them here rather than in the
 [Intro to Survival Analysis](intro-to-survival-analysis.qmd) chapter.
-One piece carries over from that chapter:
-the [interval failure probability](intro-to-survival-analysis.qmd#def-interval-fail-prob) $q_j(\tau)$
-(introduced ahead of that chapter's Kaplan-Meier section, since the
+One piece carries over from the
+[Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
+the [interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob) $q_j(\tau)$
+(introduced there ahead of the [Kaplan-Meier](nonparametric-survival-analysis.qmd#def-KM-estimator) section, since the
 Kaplan-Meier derivation also relies on it).
 From it we build its [first-order approximation](#def-first-order-interval-fail-prob),
 the [censored-data likelihood](#lem-censored-lik),
@@ -79,6 +136,10 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 :::
 
 {{< include _subfiles/proportional-hazards-models/_def-first-order-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-first-order-interval-fail-prob.qmd >}}
 
 {{< slidebreak >}}
 
@@ -100,10 +161,14 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 
 ::: notes
 Under the proportional-hazards model, the first-order interval failure probability
-splits into a shared baseline factor and a subject-specific [hazard ratio](#def-hr-vs-baseline):
+splits into a shared baseline factor and a subject-specific [hazard ratio](proportional-hazards-models.qmd#def-hr-vs-baseline):
 :::
 
 {{< include _subfiles/proportional-hazards-models/_def-ph-first-order-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-first-order-interval-fail-prob.qmd >}}
 
 ::: notes
 We then build up to the partial likelihood through a chain of proportional-hazards lemmas:
@@ -148,7 +213,7 @@ the baseline cumulative hazard is estimated by the Breslow estimator:
 {{< include _subfiles/proportional-hazards-models/_def-breslow-baseline-cuhaz-est.qmd >}}
 
 ::: notes
-This estimator reduces to the [Nelson-Aalen estimator](intro-to-survival-analysis.qmd#def-na-cuhaz-est) when there are no covariates;
+This estimator reduces to the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) when there are no covariates;
 several other estimators have also been proposed.
 To derive it as a [profile likelihood](https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik), substitute the proportional-hazards
 decomposition into the full censored-data likelihood
@@ -166,11 +231,11 @@ $$ {#eq-ph-breslow-full-lik}
 where $\delta_j$ is the event [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) and $\tilde{T}_j$ the observed time for subject $j$
 --- the same quantities denoted $D_j$ and $Y_j$ in the censored-data likelihood lemma,
 so $\tilde{T}_j = Y_j = \min(T_j, C_j)$ and $\delta_j = D_j$ ---
-using $\haz(t \mid \vx) = \blue{\haz_0(t)}\,\red{\hazfactor(\vx)}$ (@thm-ph-haz-decomp)
-and $\surv(t \mid \vx) = \expf{-\blue{\cuhaz_0(t)}\,\red{\hazfactor(\vx)}}$
-(by @thm-ph-cuhaz, using $\surv(t) = \expf{-\cuhaz(t)}$ from the
+using $\haz(t \given \vx) = \blue{\haz_0(t)}\,\red{\hazfactor(\vx)}$ (by the [hazard decomposition](proportional-hazards-models.qmd#thm-ph-haz-decomp))
+and $\surv(t \given \vx) = \expf{-\blue{\cuhaz_0(t)}\,\red{\hazfactor(\vx)}}$
+(by the [cumulative hazard factorization](proportional-hazards-models.qmd#thm-ph-cuhaz), using $\surv(t) = \expf{-\cuhaz(t)}$ from the
 [survival/cumulative hazard relationship](intro-to-survival-analysis.qmd#cor-surv-int-haz)).
-Take the coefficient vector $\vb$ as given and maximize over the [baseline hazard](#def-base-hazard) $\haz_0(\cdot)$.
+Take the coefficient vector $\vb$ as given and maximize over the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) $\haz_0(\cdot)$.
 We build up to the Breslow estimator's profile-likelihood justification through a chain of lemmas:
 the [point-mass form](#lem-ph-breslow-point-mass) of the maximizing hazard, the [resulting profile likelihood](#lem-ph-breslow-profile-lik),
 the [maximizer of each point mass](#lem-ph-breslow-mle), and the [assembly that recovers the partial likelihood](#lem-ph-breslow-closes-loop).
@@ -192,3 +257,16 @@ and shows the profile likelihood recovers the partial likelihood:
 :::
 
 {{< include _subfiles/proportional-hazards-models/_proof-breslow-baseline-cuhaz-est.qmd >}}
+
+# Example: Proportional hazards model for the `bmt` data
+
+{{< include _subfiles/proportional-hazards-models/_sec-exm-coxph-bmt.qmd >}}
+
+# Adjustment for Ties (optional)
+
+{{< include _subfiles/proportional-hazards-models/_sec_coxph-adjust_ties.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

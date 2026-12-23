@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 Since [individual causal effects](#def-individual-causal-effect) are not identified,
 causal inference focuses on **population-level causal [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand)**:
 averages of [potential outcomes](#def-potential-outcomes) over a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
