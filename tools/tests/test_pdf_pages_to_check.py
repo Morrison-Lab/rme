@@ -5,6 +5,8 @@ Run it with ``python3 tools/tests/test_pdf_pages_to_check.py``; no pytest.
 """
 from __future__ import annotations
 
+import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -19,8 +21,9 @@ project:
     # the pages
     - chapters/a.qmd
     - "chapters/b.qmd" # trailing comment
-    # a file to leave out
+    # files to leave out
     - "!chapters/c.qmd"
+    - '!chapters/d.qmd'
 
   output-dir: _site
 """
@@ -41,6 +44,17 @@ def build(root: Path) -> None:
     )
 
 
+def publish_render_list(root: Path) -> list[str]:
+    """The pages that publish.yml's own awk program reads from the site at `root`."""
+    repo = Path(__file__).resolve().parents[2]
+    workflow = (repo / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+    program = re.search(r"awk '(.*?)' _quarto-website\.yml", workflow, re.S).group(1)
+    return subprocess.run(
+        ["awk", program, "_quarto-website.yml"],
+        cwd=root, capture_output=True, text=True, check=True,
+    ).stdout.split()
+
+
 def check(label: str, got: list[str], want: list[str], failures: list[str]) -> None:
     if got != want:
         failures.append(f"{label}: got {got}, want {want}")
@@ -53,6 +67,7 @@ def main() -> int:
         build(root)
         both = ["chapters/a.qmd", "chapters/b.qmd"]
         check("render list", render_list(root), both, failures)
+        check("render list in publish.yml", publish_render_list(root), both, failures)
         check("changed page", pages_to_check(["chapters/b.qmd"], root),
               ["chapters/b.qmd"], failures)
         check("nested subfile",

@@ -133,7 +133,7 @@ jobs:
           set -euo pipefail
           mapfile -t pages < <(
             awk '/^  render:/ {in_render=1; next}
-                 in_render && /^    - / {sub(/^    - /, ""); sub(/[ \t]+#.*$/, ""); sub(/[ \t]+$/, ""); gsub(/"/, ""); if (!/^!/) print; next}
+                 in_render && /^    - / {sub(/^    - /, ""); sub(/[ \t]+#.*$/, ""); sub(/[ \t]+$/, ""); gsub(/["\047]/, ""); if (!/^!/) print; next}
                  in_render && !/^[ \t]*(#.*)?$/ {in_render=0}' _quarto-website.yml
           )
           echo "Rendering ${#pages[@]} pages per format, one per invocation"

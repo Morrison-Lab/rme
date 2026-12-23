@@ -47,7 +47,8 @@ def render_list(root):
         if re.match(r"^  render:", line):
             in_render = True
         elif in_render and (item := re.match(r"^    - (.*)$", line)):
-            entry = re.sub(r"[ \t]+#.*$", "", item.group(1)).strip().replace('"', "")
+            entry = re.sub(r"[ \t]+#.*$", "", item.group(1)).strip()
+            entry = re.sub(r"[\"']", "", entry)
             if not entry.startswith("!"):
                 pages.append(entry)
         elif in_render and not re.match(r"^[ \t]*(#.*)?$", line):
