@@ -45,7 +45,7 @@ Each criterion has two components:
     A model with more parameters will always achieve a higher (or equal)
     log-likelihood on the observed data.
 
--   The penalty term ($2 p$ for AIC; $p \log(n)$ for BIC):
+-   The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)):
     penalizes model complexity to guard against [overfitting](predictor-selection.qmd#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
