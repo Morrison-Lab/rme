@@ -1,0 +1,5 @@
+::: notes
+If we transform some of our covariates ($X$s) 
+and plot the resulting model on the original covariate scale, 
+we end up with curved regression lines:
+:::
