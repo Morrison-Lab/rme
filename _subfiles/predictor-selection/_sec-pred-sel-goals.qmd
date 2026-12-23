@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Three inferential goals {#sec-pred-sel-goals}
 
 The appropriate strategy for predictor selection depends on
