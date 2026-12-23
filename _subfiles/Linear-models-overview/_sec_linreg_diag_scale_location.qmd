@@ -21,7 +21,7 @@ which makes the cloud less skewed.
 #### Scale-location plot for the `birthweight` model
 
 @fig-bw-scale-loc shows the [scale-location plot](#def-scale-location-plot)
-for the `birthweight` model with interactions ([equation](Linear-models-overview.qmd#eq-BW-lm-interact)).
+for the `birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact).
 
 :::{#fig-bw-scale-loc}
 
