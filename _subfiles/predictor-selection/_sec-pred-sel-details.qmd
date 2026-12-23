@@ -126,7 +126,7 @@ The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors
   and selects the model minimizing a summary measure
-  (adjusted $R^2$, [AIC](linear-models-fit-and-selection.qmd#def-aic), or a cross-validated PE measure).
+  (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure).
   Computationally intensive for large sets of predictors.
 
 - **Forward selection**: starts with an empty model and adds

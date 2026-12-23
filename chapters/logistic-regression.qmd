@@ -121,7 +121,7 @@ David Rocke's Epi 204 lecture
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf))
 covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](#def-logistic-regression),
 [deviance](linear-models-fit-and-selection.qmd#def-deviance),
-and comparing models with [AIC](linear-models-fit-and-selection.qmd#def-aic) and [deviance tests](#def-deviance-test)
+and comparing models with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [deviance tests](#def-deviance-test)
 [@rocke2021epi204].
 :::
 
