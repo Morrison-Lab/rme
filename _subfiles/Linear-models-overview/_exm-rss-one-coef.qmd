@@ -1,0 +1,56 @@
+:::{#exm-rss-one-coef}
+#### Setting the interaction coefficient to 0 in the birthweight model
+
+The [full model](#def-nested-lm) in @exm-nested-lm-bw has a [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) for the [interaction term](Intro-to-GLMs.qmd#def-interaction-term), $\b_{AM}$.
+
+```{r}
+#| label: rss-one-coef-calc
+#| code-fold: true
+j <- length(coef(bw_lm2)) # the interaction is the last coefficient
+b_j <- coef(bw_lm2)[[j]]
+v_j <- summary(bw_lm2)$cov.unscaled[j, j]
+rss_full <- deviance(bw_lm2)
+rss_reduced <- deviance(bw_lm1)
+```
+
+Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is `r round(b_j, 2)`, and $v_j$ is `r signif(v_j, 4)`.
+If we set the coefficient to 0,
+@lem-rss-one-coef says
+that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up
+by `r format(round(b_j^2 / v_j), big.mark = ",")`.
+The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree:
+the [reduced model](#def-nested-lm) has a residual sum of squares of `r format(round(rss_reduced), big.mark = ",")`,
+and the full model has `r format(round(rss_full), big.mark = ",")`.
+@fig-rss-one-coef shows the residual sum of squares for other values of the coefficient.
+
+::::{#fig-rss-one-coef}
+
+```{r}
+#| label: rss-one-coef-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Residual sum of squares in thousands against the chosen value of the interaction coefficient, from -60 to 20 grams per week. The curve is a parabola with its lowest point at the estimate, about -18. A second point marks the value 0, where the curve is slightly higher."
+rss_curve <- data.frame(chosen_value = seq(-60, 20, by = 0.5))
+rss_curve$rss <- rss_full + (b_j - rss_curve$chosen_value)^2 / v_j
+rss_models <- data.frame(
+  chosen_value = c(b_j, 0),
+  rss = c(rss_full, rss_reduced),
+  model = c("Full model", "Reduced model")
+)
+ggplot(rss_curve) +
+  aes(x = chosen_value, y = rss / 1000) +
+  geom_line(linewidth = 1) +
+  geom_point(aes(color = model, shape = model), data = rss_models, size = 3) +
+  labs(
+    x = "Chosen value of the interaction coefficient (g/week)",
+    y = "RSS (thousands)", color = "", shape = ""
+  )
+```
+
+[Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-term) to a chosen value
+and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again.
+The line comes from @eq-rss-one-coef,
+and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+
+::::
+:::

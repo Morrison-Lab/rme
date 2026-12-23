@@ -1,0 +1,84 @@
+:::{#lem-rss-one-coef}
+#### Setting one coefficient to a chosen value raises the residual sum of squares
+
+Let $\evb$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm),
+and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of $\inv{\tp{\mX}\mX}$.
+If we set the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\b_j$ to a value $c$
+and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again,
+the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up
+by the squared change in $\b_j$, divided by $v_j$:
+
+$$
+\min_{\vb:\, \b_j = c} \text{RSS}(\vb)
+= \text{RSS}_1 + \frac{(\eb_j - c)^2}{v_j}
+$$ {#eq-rss-one-coef}
+
+:::
+
+::: proof
+Let $\mat{A} \eqdef \tp{\mX}\mX$,
+let $\vec{d} \eqdef \vb - \evb$,
+and let $\vec{e}_j$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with 1 in position $j$ and 0 elsewhere.
+Both $\vec{d}$ and $\vec{e}_j$ are $p_2 \times 1$,
+and $\mat{A}$ is $p_2 \times p_2$.
+
+First, we split the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) into two parts:
+
+$$
+\ba
+\text{RSS}(\vb)
+&= \tp{(\vy - \mX\vb)}(\vy - \mX\vb)
+&& \text{(definition)}
+\\
+&= \tp{(\vy - \mX\evb - \mX\vec{d})}(\vy - \mX\evb - \mX\vec{d})
+&& (\vb = \evb + \vec{d})
+\\
+&= \text{RSS}_1
+- 2\tp{\vec{d}}\tp{\mX}(\vy - \mX\evb)
++ \tp{\vec{d}}\tp{\mX}\mX\vec{d}
+&& \text{(expand)}
+\\
+&= \text{RSS}_1 + \tp{\vec{d}}\tp{\mX}\mX\vec{d}
+&& \text{(normal equations)}
+\\
+&= \text{RSS}_1 + \tp{\vec{d}}\mat{A}\vec{d}
+&& \text{(definition of } \mat{A}\text{)}
+\ea
+$$ {#eq-rss-split}
+
+The [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) say that $\tp{\mX}(\vy - \mX\evb) = \vec{0}_{p_2 \times 1}$.
+
+Next, we find the smallest possible value of $\tp{\vec{d}}\mat{A}\vec{d}$ when $\b_j = c$.
+Then the $j$th entry of $\vec{d}$ is $c - \eb_j$, and:
+
+$$
+\ba
+(c - \eb_j)^2
+&= \paren{\tp{\vec{e}_j}\vec{d}}^2
+&& \text{(entry } j \text{ of } \vec{d}\text{)}
+\\
+&= \paren{\tp{\vec{e}_j}\mat{A}^{-1}\mat{A}\vec{d}}^2
+&& \text{(insert } \mat{A}^{-1}\mat{A}\text{)}
+\\
+&\le \paren{\tp{\vec{e}_j}\mat{A}^{-1}\mat{A}\mat{A}^{-1}\vec{e}_j}
+\paren{\tp{\vec{d}}\mat{A}\vec{d}}
+&& \text{(Cauchy-Schwarz)}
+\\
+&= \paren{\tp{\vec{e}_j}\mat{A}^{-1}\vec{e}_j}
+\paren{\tp{\vec{d}}\mat{A}\vec{d}}
+&& \text{(cancel)}
+\\
+&= v_j \, \tp{\vec{d}}\mat{A}\vec{d}
+&& \text{(definition of } v_j\text{)}
+\ea
+$$ {#eq-rss-one-coef-bound}
+
+The third line uses the [Cauchy-Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz)
+for the [inner product induced by](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-matrix-induced-inner-product) $\mat{A}$.
+We apply it to $\mat{A}^{-1}\vec{e}_j$ and $\vec{d}$.
+The two sides are equal
+when $\vec{d}$ is a multiple of $\mat{A}^{-1}\vec{e}_j$,
+and one such multiple has $j$th entry $c - \eb_j$.
+The smallest value of $\tp{\vec{d}}\mat{A}\vec{d}$ is therefore $(c - \eb_j)^2 / v_j$.
+Substituting it into @eq-rss-split gives @eq-rss-one-coef.
+:::

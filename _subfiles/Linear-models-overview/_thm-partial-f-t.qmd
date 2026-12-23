@@ -1,0 +1,73 @@
+:::{#thm-partial-f-t}
+#### With one extra coefficient, the partial F-statistic is the squared t-statistic
+
+Suppose that the [full model](#def-nested-lm) has one more [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) than the [reduced model](#def-nested-lm),
+and call that coefficient $\b_j$.
+Let $T$ be the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) for $H_0: \b_j = 0$ in the full model.
+Then the [partial F-statistic](#def-partial-F-statistic) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $T$,
+and the F-test and the two-sided [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) have the same [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value)
+[@james2021islr2e, §3.2.2]:
+
+$$
+F = T^2
+$$ {#eq-partial-f-t}
+
+:::
+
+::: proof
+Here $q = 1$.
+Let $s^2 \eqdef \text{RSS}_1 / (n - p_2)$.
+The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\eb_j$ is $s \sqrt{v_j}$,
+where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of $\inv{\tp{\mX}\mX}$.
+Then:
+
+$$
+\ba
+F
+&= \frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 / (n - p_2)}
+&& \text{(definition of } F\text{)}
+\\
+&= \frac{(\text{RSS}_0 - \text{RSS}_1) / q}{s^2}
+&& \text{(definition of } s^2\text{)}
+\\
+&= \frac{\text{RSS}_0 - \text{RSS}_1}{s^2}
+&& (q = 1)
+\\
+&= \frac{\eb_j^2 / v_j}{s^2}
+&& \text{(lemma, with } c = 0\text{)}
+\\
+&= \frac{\eb_j^2}{s^2 v_j}
+&& \text{(combine fractions)}
+\\
+&= \paren{\frac{\eb_j}{s \sqrt{v_j}}}^2
+&& \text{(factor out the square)}
+\\
+&= T^2
+&& \text{(definition of } T\text{)}
+\ea
+$$ {#eq-partial-f-t-proof}
+
+The fourth line uses @lem-rss-one-coef.
+
+For the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value),
+let $T_\nu$ have the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $\nu = n - p_2$ df.
+Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with $1$ and $\nu$ df
+([sds example](https://morrison-lab.github.io/sds/inference.html#exm-f-dist)).
+Let $t$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $T$,
+and let $f \eqdef t^2$.
+Then:
+
+$$
+\ba
+\P(T_\nu^2 \ge f)
+&= \P(T_\nu^2 \ge t^2)
+&& (f = t^2)
+\\
+&= \P(\abs{T_\nu} \ge \abs{t})
+&& \text{(square roots)}
+\ea
+$$ {#eq-partial-f-t-pvalue}
+
+The left side is the p-value of the F-test,
+and the right side is the p-value of the two-sided [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test).
+:::

@@ -1,0 +1,57 @@
+:::{#exm-f-not-t}
+#### An F-test that no single t-test can replace
+
+R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`,
+which gives the dry mass of 30 plants (@fig-f-not-t).
+Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
+
+```{r}
+#| label: f-not-t-calc
+#| code-fold: true
+plant_lm <- lm(weight ~ group, data = PlantGrowth)
+plant_t <- summary(plant_lm)$coefficients
+plant_f <- anova(plant_lm)
+```
+
+The model has two [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) for the groups,
+and each one compares a treatment with no treatment.
+The [t-tests](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) of `r round(plant_t["grouptrt1", 4], 3)` for treatment 1
+and `r round(plant_t["grouptrt2", 4], 3)` for treatment 2.
+The F-test of both coefficients ($q = 2$) gives a p-value of `r round(plant_f[1, "Pr(>F)"], 3)`.
+
+The two treatments differ from each other the most,
+and neither t-test compares them.
+The F-test does,
+because it asks
+whether all three group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) are equal.
+
+::::{#fig-f-not-t}
+
+```{r}
+#| label: f-not-t-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Dot plot of dry plant mass in three groups, with group means marked. The mean of treatment 1 is about 4.7, below the mean without treatment, about 5.0, and the mean of treatment 2 is about 5.5, above it. The groups overlap."
+plants <- transform(
+  PlantGrowth,
+  group = factor(
+    group,
+    levels = c("trt1", "ctrl", "trt2"),
+    labels = c("Treatment 1", "No treatment", "Treatment 2")
+  )
+)
+ggplot(plants) +
+  aes(x = group, y = weight) +
+  geom_point(alpha = 0.5) +
+  stat_summary(
+    fun = mean, geom = "point",
+    shape = "diamond", size = 5, color = "steelblue"
+  ) +
+  labs(x = "", y = "Dry mass")
+```
+
+Dry mass in the `PlantGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Diamonds mark the group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+
+::::
+:::
