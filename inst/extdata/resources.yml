@@ -4,16 +4,10 @@
 # Each entry has:
 #   title, url: the link
 #   by:         authors (optional)
-#   topic:      one of the names under "topics"
+#   topic:      regression, survival, epidemiology, software or theory;
+#               a new topic also needs a heading and a chunk on that page
 #   about:      one or two sentences in Markdown, checked against the source
 #   chapters:   file names (without .qmd) of the chapters that it supports
-
-topics:
-  - regression
-  - survival
-  - epidemiology
-  - software
-  - theory
 
 entries:
   - title: Statistics and Population
@@ -145,7 +139,7 @@ entries:
     by: Observational Health Data Sciences and Informatics
     topic: epidemiology
     about: >-
-      The community's guide to its open standards and open-source software
+      A guide to OHDSI's open standards and open-source software
       for observational health data.
     chapters: []
 
