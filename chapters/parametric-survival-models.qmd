@@ -712,17 +712,28 @@ In the exponential model, $\eb_{\text{AFT}} = -\eb_{\text{PH}}$, so the AFT coef
 
 ### Diagnostic: complementary log-log survival plot
 
-To check whether a Weibull [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](nonparametric-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$:
+To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](nonparametric-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$,
+in @fig-weibull-cloglog-check:
 
 ```{r}
+#| label: fig-weibull-cloglog-check
+#| fig-alt: >
+#|   Two step curves of cumulative hazard against weeks, both on log scales.
+#|   The standard treatment curve rises
+#|   from 0.1 at week 1 to about 3 at week 22.
+#|   The new treatment curve stays lower,
+#|   from about 0.15 at week 6 to 0.8 after week 23.
+#|   The two curves are roughly parallel.
 #| fig-cap: >
 #|   Cumulative hazard curves by treatment group, on log-spaced axes
 #|   (complementary log-log survival curves)
-# plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,
+# plot the cumulative hazard (minus the log of the survival probability)
+# against time on log-spaced axes,
 # so that the ticks are in weeks and in units of cumulative hazard,
 # rather than in the logs of those quantities;
-# log10 is not finite at 0, so leave out the points where H(t) = 0
-# (before the first event) and where S(t) = 0 (so that H(t) is infinite):
+# log10 is not finite at 0, so leave out the points where it is 0
+# (before the first event) and where it is infinite
+# (after the survival probability reaches 0):
 survfit(
   formula = surv ~ rx,
   data = anderson
@@ -742,7 +753,7 @@ survfit(
   scale_y_continuous(
     trans = "log10",
     labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-    name = "Cumulative hazard H(t) (log scale)"
+    name = "Cumulative hazard (log scale)"
   ) +
   theme(legend.position = "bottom", legend.title = element_blank())
 ```
@@ -764,7 +775,7 @@ Standard software tools in R make distinct trade-offs between these two observat
 > [R-help, August 31, 2015](https://stat.ethz.ch/pipermail/r-help/2015-August/431733.html)
 
 In particular, `coxph()` constructs risk sets dynamically at each observed failure time $t_j$ using counting process format (`time1 = entry`, `time2 = exit`), enabling seamless handling of left-truncation.
-However, because [partial likelihood](proportional-hazards-models.qmd#def-ph-partial-lik) relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.
+However, because [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.
 
 Conversely, `survreg()` accommodates interval-censored outcomes via `Surv(time1 = L, time2 = R, type = "interval")` by maximizing the interval parametric [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\P(L_i < T_i \le R_i) = \cdf_0(R_i) - \cdf_0(L_i)$.
 However, standard `survreg()` assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time $L_{\text{entry}}$.
