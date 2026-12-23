@@ -22,11 +22,20 @@ options(digits = 6)
 
 {{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
 
+A [logistic regression model](logistic-regression.qmd#def-logistic-regression) can have several [covariates](Intro-to-GLMs.qmd#def-predictors).
+[Likelihood ratio tests](#def-lrt) compare such models,
+and [Pearson residuals](#def-pearson-residual) show where a model fits poorly.
+
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 - the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
   and how to interpret its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor)
+
+From the [Fitting Logistic Regression Models](fitting-logistic-regression-models.qmd) chapter:
+
+- [estimation](fitting-logistic-regression-models.qmd#estimating-logistic-regression-models)
+  and [inference](fitting-logistic-regression-models.qmd#inference-for-logistic-regression-models)
 :::
 
 # Multiple logistic regression

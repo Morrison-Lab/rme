@@ -22,11 +22,18 @@ options(digits = 6)
 
 {{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
 
+[Maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) gives [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
+of the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) of a [logistic regression model](logistic-regression.qmd#def-logistic-regression).
+Those estimates lead to [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+for the coefficients, the [risks](binary-outcome-associations.qmd#def-risk-epi), and the [odds ratios](binary-outcome-associations.qmd#def-OR).
+
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 - the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
   and how to interpret its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor)
+- [odds ratios in logistic regression models](logistic-regression.qmd#thm-logistic-OR)
+- [derivatives of logistic regression functions](logistic-regression.qmd#derivatives-of-logistic-regression-functions)
 :::
 
 # Estimating logistic regression models
