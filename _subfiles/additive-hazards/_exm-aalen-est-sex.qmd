@@ -73,7 +73,7 @@ The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.git
 
 :::
 
-For sex, `aareg()` gives a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.51.
+For sex, `aareg()` gives a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of `r sprintf("%.2f", summary(anderson_aareg_sex)$table["sexmale", "p"])`.
 The p-value comes from [an average of the coefficient over time](https://search.r-project.org/CRAN/refmans/survival/html/aareg.html),
 and here the early and late differences have opposite signs, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
 which makes them partly cancel.

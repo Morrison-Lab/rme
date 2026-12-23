@@ -2,7 +2,7 @@
 #### The first event time in the leukemia data
 
 In the `anderson` leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
-all 42 patients are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at week 1,
+all `r nrow(anderson)` patients are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at week 1,
 and two of them relapse in that week, both men.
 The `lm()` function computes the first term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in @eq-aalen-est for the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) sex:
 
@@ -17,8 +17,16 @@ lm(relapse_now ~ sex, data = anderson_week1) |>
   round(digits = 3)
 ```
 
-The [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for men is $2 / 20 = 0.1$,
-because 2 of the 20 men and none of the 22 women relapse in week 1.
+```{r}
+#| label: aalen-est-first-counts
+#| code-fold: true
+n_men <- sum(anderson_week1$sex == "male")
+n_women <- sum(anderson_week1$sex == "female")
+n_relapse <- sum(anderson_week1$relapse_now)
+```
+
+The [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for men is $`r n_relapse` / `r n_men` = `r sprintf("%.1f", n_relapse / n_men)`$,
+because `r n_relapse` of the `r n_men` men and none of the `r n_women` women relapse in week 1.
 @fig-aalen-est-first-step shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 
 :::{#fig-aalen-est-first-step}

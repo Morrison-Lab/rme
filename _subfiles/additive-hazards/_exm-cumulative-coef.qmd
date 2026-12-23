@@ -7,11 +7,11 @@ the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html
 and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
 
 $$
-B_1(t) = \int_0^t 0.05 \, du = 0.05 \cdot t
+B_1(t) = \int_0^t `r sprintf("%.2f", added_haz)` \, du = `r sprintf("%.2f", added_haz)` \cdot t
 $$ {#eq-cumulative-coef-exm}
 
 @fig-cumulative-coef compares this line with the cumulative coefficient of a second exposure,
-which adds 0.05 to the [hazard](intro-to-survival-analysis.qmd#def-hazard) for two years and adds nothing in later years.
+which adds `r sprintf("%.2f", added_haz)` to the [hazard](intro-to-survival-analysis.qmd#def-hazard) for two years and adds nothing in later years.
 The second curve is horizontal after year 2.
 
 :::{#fig-cumulative-coef}
@@ -23,7 +23,7 @@ The second curve is horizontal after year 2.
 #| fig-alt: "Cumulative coefficient against years. The line for the constant coefficient rises steadily to 0.25 at year 5. The line for the coefficient that stops at year 2 rises with it to 0.10 and is flat after that."
 data.frame(
   year = c(0, 5, 0, 2, 5),
-  cumulative = c(0, 0.25, 0, 0.10, 0.10),
+  cumulative = added_haz * c(0, 5, 0, 2, 2),
   effect = rep(c("Adds 0.05 at all times", "Adds 0.05 for 2 years"), c(2, 3))
 ) |>
   ggplot2::ggplot() +
