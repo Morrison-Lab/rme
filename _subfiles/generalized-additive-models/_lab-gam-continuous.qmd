@@ -1,0 +1,52 @@
+:::{.panel-tabset}
+#### R
+```{r}
+#| label: lab-gam-r
+#| code-fold: true
+gam1 <- gam(wage ~ s(year, k = 4) + s(age, k = 5) + education,
+            data = Wage)
+gam2 <- gam(wage ~ year + s(age, k = 5) + education,
+            data = Wage)
+gam3 <- gam(wage ~ s(year, k = 4) + poly(age, 4) + education,
+            data = Wage)
+
+AIC(gam1, gam2, gam3)
+
+# Book's question: does year belong, and does it need a smooth?
+gam0 <- gam(wage ~ s(age, k = 5) + education, data = Wage)
+anova(gam0, gam2, gam1, test = "F")
+
+par(mfrow = c(1, 3))
+plot(gam1, shade = TRUE, seWithMean = TRUE,
+     main = "GAM1: s(year) + s(age) + education")
+```
+#### Python
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+from pygam import LinearGAM, s as gam_s, f as gam_f
+
+edu_codes = Wage["education"].cat.codes.values
+X_gam = np.column_stack([Wage["year"].values,
+                         Wage["age"].values,
+                         edu_codes])
+y_gam = Wage["wage"].values
+
+gam_py = LinearGAM(
+    gam_s(0, n_splines=4) + gam_s(1, n_splines=5) + gam_f(2)
+).gridsearch(X_gam, y_gam)
+
+print("AIC:", gam_py.statistics_["AIC"])
+
+fig, axes = plt.subplots(1, 3, figsize=(14, 4))
+titles = ["year", "age", "education"]
+for i, ax in enumerate(axes):
+    XX = gam_py.generate_X_grid(term=i)
+    pdep, confi = gam_py.partial_dependence(term=i, X=XX, width=0.95)
+    ax.plot(XX[:, i], pdep, linewidth=2)
+    ax.fill_between(XX[:, i], confi[:,0], confi[:,1], alpha=0.3)
+    ax.set_xlabel(titles[i]); ax.set_ylabel("Partial effect")
+plt.tight_layout(); plt.show()
+```
+:::

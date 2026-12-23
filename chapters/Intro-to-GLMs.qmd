@@ -326,6 +326,14 @@ What is the general structure of a generalized linear model?
 
 {{< include _subfiles/Intro-to-GLMs/_exm-interaction.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_fig-interaction-slopes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-parallel-at-one-point.qmd >}}
+
 # Why link functions? {#sec-why-link}
 
 {{< include _subfiles/Intro-to-GLMs/_sec_link_motivation.qmd >}}
