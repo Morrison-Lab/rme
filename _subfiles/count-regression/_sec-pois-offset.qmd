@@ -1,0 +1,20 @@
+We can also express the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$ directly as a component of the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor):
+
+$$
+\ba
+\logf{\E{Y \mid \vX = \vx, T = t}}
+&= \logf{\mu(\vx, t)} \\ &\quad \text{(definition of the conditional mean)} \\
+&= \logf{\lambda(\vx) \cdot t} \\ &\quad \text{(substituting the rate relationship)} \\
+&= \logf{\lambda(\vx)} + \logf{t} \\ &\quad \text{(logarithmic product rule)} \\
+&= \logf{\exp{\eta(\vx)}} + \logf{t} \\ &\quad \text{(substituting the rate function)} \\
+&= \eta(\vx) + \logf{t} \\ &\quad \text{(by inverse relationship of log and exp)} \\
+&= (\beta_0 + \beta_1 x_1 + \dots + \beta_p x_p) + \logf{t} \\ &\quad \text{(expanding the linear predictor } \eta(\vx)\text{)}
+\ea
+$$ {#eq-pois-offset}
+
+::: notes
+In contrast with the other covariates (represented by $\vX$),
+$t$ enters this expression with a $\log{}$ transformation
+and without an estimated $\beta$ coefficient;
+in other words, $\logf{t}$ is an [offset term](https://morrison-lab.github.io/pds/distributions.html#def-offset).
+:::
