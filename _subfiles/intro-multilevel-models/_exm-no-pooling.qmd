@@ -10,8 +10,9 @@ The three counties with the largest [estimates](https://morrison-lab.github.io/s
 radon_ybar <- c(tapply(radon$log_radon, radon$county, mean))
 radon_top <- order(radon_ybar, decreasing = TRUE)[1:3]
 data.frame(
+  county = names(radon_ybar)[radon_top],
   houses = as.vector(radon_n)[radon_top],
-  no_pooling = round(radon_ybar[radon_top], 3)
+  no_pooling = round(unname(radon_ybar[radon_top]), 3)
 )
 ```
 

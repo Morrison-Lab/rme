@@ -14,10 +14,11 @@ names(radon_partial) <- levels(radon$county)
 
 radon_three <- c("LACQUIPARLE", "AITKIN", "HENNEPIN")
 data.frame(
+  county = radon_three,
   houses = as.vector(radon_n[radon_three]),
   complete = round(radon_complete, 3),
-  none = round(radon_ybar[radon_three], 3),
-  partial = round(radon_partial[radon_three], 3)
+  none = round(unname(radon_ybar[radon_three]), 3),
+  partial = round(unname(radon_partial[radon_three]), 3)
 )
 ```
 

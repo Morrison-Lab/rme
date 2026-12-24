@@ -57,6 +57,21 @@ max(abs(radon_pp - coef(radon_lmer0)$county[, 1]))
 
 @fig-radon-shrinkage shows the estimates of every county.
 
+```{r}
+#| label: radon-shrinkage-data
+#| code-fold: true
+radon_methods <- c("No pooling", "Partial pooling")
+radon_estimates <- data.frame(
+  houses = rep(as.vector(radon_n), times = 2),
+  log_radon = c(radon_ybar, radon_partial),
+  method = rep(radon_methods, each = length(radon_ybar))
+)
+radon_lines <- data.frame(
+  log_radon = c(radon_complete, fixef(radon_lmer0)[[1]]),
+  line = c("Complete pooling", "Overall mean in the mixed model")
+)
+```
+
 ::::{#fig-radon-shrinkage}
 
 ```{r}
@@ -69,15 +84,6 @@ max(abs(radon_pp - coef(radon_lmer0)$county[, 1]))
 #|   Their partial-pooling estimates lie close to the overall mean.
 #|   For counties with many houses, the two estimates nearly coincide.
 #|   The complete-pooling line is a little lower than the overall-mean line.
-radon_estimates <- data.frame(
-  houses = rep(as.vector(radon_n), times = 2),
-  log_radon = c(radon_ybar, radon_partial),
-  method = rep(c("No pooling", "Partial pooling"), each = nlevels(radon$county))
-)
-radon_lines <- data.frame(
-  log_radon = c(radon_complete, fixef(radon_lmer0)[[1]]),
-  line = c("Complete pooling", "Overall mean in the mixed model")
-)
 ggplot2::ggplot(radon_estimates) +
   ggplot2::aes(x = houses, y = exp(log_radon)) +
   ggplot2::geom_hline(
@@ -89,11 +95,11 @@ ggplot2::ggplot(radon_estimates) +
   ggplot2::scale_y_log10() +
   ggplot2::scale_color_manual(
     name = NULL,
-    values = c("No pooling" = "#D55E00", "Partial pooling" = "#0072B2")
+    values = c("#D55E00", "#0072B2")
   ) +
   ggplot2::scale_shape_manual(
     name = NULL,
-    values = c("No pooling" = 1, "Partial pooling" = 19)
+    values = c(1, 19)
   ) +
   ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "dotted")) +
   ggplot2::labs(
