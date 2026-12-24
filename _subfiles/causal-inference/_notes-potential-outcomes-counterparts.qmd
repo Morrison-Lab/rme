@@ -1,0 +1,23 @@
+::: notes
+
+Counterparts in the lab's other notes:
+
+- [Potential outcomes](#def-potential-outcomes):
+  [potential outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-potential-outcome),
+  [counterfactual outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-counterfactual),
+  and [counterfactual outcome in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-counterfactual-outcome).
+  In cie, a [counterfactual outcome](#def-potential-outcomes) is only a potential outcome of an action that was not taken.
+  Here, as in win, the two terms are synonyms.
+  The definitions in cie cover any action, not only a binary treatment,
+  and the one in win is for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) as well as a binary treatment.
+
+- [Observed outcome](#def-observed-outcome):
+  [factual outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-factual-outcome).
+
+- [Individual causal effect](#def-individual-causal-effect):
+  [effect in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-effect)
+  and [individual causal effect in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
+  The definition in cie allows any two actions,
+  and allows contrasts other than subtraction.
+
+:::

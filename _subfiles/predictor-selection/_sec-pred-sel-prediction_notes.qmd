@@ -1,0 +1,13 @@
+::: notes
+
+The two recommended values of $\lambda$ represent different
+points on the [bias--variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff):
+
+- `lambda.min` minimizes cross-validated sample mean squared error (sMSE),
+  yielding a model with good predictive accuracy.
+- `lambda.1se` uses a larger penalty
+  (farther from zero, more shrinkage),
+  resulting in a sparser, more conservative model
+  that is often preferred for interpretability.
+
+:::
