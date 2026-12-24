@@ -1,0 +1,38 @@
+:::{#thm-resid-unbiased}
+#### Mean and variance of residuals
+
+For an ordinary least squares linear model
+with fitted values $\hat y_i = \dprodf{\vx_i}{\vb}$
+(and fitted-value vector $\hat{\vY}$),
+if the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) is correctly specified so that:
+
+$$ \E{\vY \mid \mX} = \mX\b$$
+
+equivalently:
+
+$$ \E{\hat{\vY} \mid \mX} = \E{\vY \mid \mX}$$
+
+and if the errors are [homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked) so that
+$\Var{\vY \mid \mX} = \ss \idmat_n$ where $\idmat_n$ is the $n \times n$ [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix),
+then,
+treating $\mX$ as fixed in this derivation,
+the residual moments are:
+
+$$\E{\vec{\resid} \mid \mX} = 0$$ {#eq-mean-resid-unbiased}
+$$\Var{\resid_i \mid \mX} = \ss(1-\leverage{ii})$$ {#eq-var-resid-leverage}
+
+The conditional mean result (@eq-mean-resid-unbiased)
+uses unbiasedness of fitted values.
+The [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) result (@eq-var-resid-leverage)
+uses the homoskedasticity condition
+with the OLS hat-matrix representation.
+
+When [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is roughly uniform,
+$\leverage{ii} \approx k/n$,
+where $k = \mathrm{rank}(\mX)$
+(so $k = p + 1$ for a full-rank model
+with an intercept and $p$ [predictors](Intro-to-GLMs.qmd#def-predictors)),
+so $\Var{\resid_i} \approx \ss$
+as $n$ grows.
+
+:::

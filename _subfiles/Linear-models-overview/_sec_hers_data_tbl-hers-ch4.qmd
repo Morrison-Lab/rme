@@ -1,0 +1,10 @@
+:::{#tbl-hers-ch4}
+
+```{r}
+#| code-fold: true
+hers |> head()
+```
+
+`hers` data
+
+:::

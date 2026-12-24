@@ -1,0 +1,7 @@
+::: notes
+
+We don't have enough data to model the distribution of birth weight 
+separately for each combination of gestational age and sex, 
+so let's instead consider a (relatively) simple model for how that 
+distribution varies with gestational age and sex:
+:::
