@@ -5,7 +5,7 @@ We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fi
 Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
 standard treatment divided by new treatment.
 For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg),
-we compute it from the `survreg()` coefficient and @eq-weibull-aft-ph-coef.
+we compute it from the `survreg()` [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) and @eq-weibull-aft-ph-coef.
 
 ```{r}
 #| label: aft-ph-hr

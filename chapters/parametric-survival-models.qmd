@@ -719,7 +719,7 @@ summary(anderson_exp)
 ```
 
 In the [exponential model](#def-exp-reg), $\sigma = 1$,
-so the [AFT](#def-aft) coefficient is the negative of the same exponential model's [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
+so the [AFT](#def-aft) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is the negative of the same exponential model's [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
 
 {{< slidebreak >}}
 
