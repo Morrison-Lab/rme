@@ -144,6 +144,8 @@ See `?predict.lm` for more.
 
 ---
 
+@fig-pred-int-bw shows [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for the `birthweight` model.
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_fig-pred-int-bw.qmd >}}
 
 ---
