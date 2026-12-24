@@ -6,7 +6,8 @@
 In the setting of @thm-population-hazard,
 suppose that the two arms of a study have the same mix of [risk](binary-outcome-associations.qmd#def-risk-epi) groups at baseline.
 **Depletion of susceptibles** has occurred by time $t$
-if the arms no longer have the same mix among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) [@wiktionary_depletion; @wiktionary_susceptibles]:
+if the arms no longer have the same mix among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk)
+[@wiktionary_depletion; @wiktionary_susceptibles]:
 
 $$
 \P(G = g \given T \ge t, A = 1) \ne \P(G = g \given T \ge t, A = 0)
