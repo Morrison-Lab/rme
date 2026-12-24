@@ -1,0 +1,10 @@
+:::{#rem-measurement-error-several}
+#### Several predictors with error
+
+@thm-regression-dilution is about a model with one [predictor](Intro-to-GLMs.qmd#def-predictors).
+In a model with several predictors,
+classical error does not always move a [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) toward 0:
+"attenuation is not generally guaranteed in multivariable models -- even with only [random](https://morrison-lab.github.io/pds/notation.html#def-random) error" [@shaw2018epidemiologic].
+Dividing a coefficient from such a model by a [reliability ratio](#def-reliability-ratio) can therefore give the wrong answer.
+@frost2000correcting compare methods for correcting the [slope](#def-population-slope) when there is one predictor.
+:::
