@@ -3,6 +3,11 @@ project:
   output-dir: _site
   # Writes chapters/dependency-graph.json for chapters/dependency-graph.js (#1388).
   pre-render: python3 tools/build_dependency_graph.py --site rme --out chapters/dependency-graph.json
+  # Writes _site/anchor-index.json, which page holds each id, so that other
+  # notes repositories' link checks can read rme (rme#1616).
+  # anchor-index.py is a copy of the script in Morrison-Lab/qwt.
+  post-render:
+    - anchor-index.py
   resources:
     - chapters/dependency-graph.js
     - chapters/dependency-graph.json
