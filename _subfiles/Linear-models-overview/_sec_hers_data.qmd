@@ -41,11 +41,20 @@ hers_lm_data <- hers
 
 ### Data as graph
 
+{{< include _subfiles/Linear-models-overview/_sec_hers_data_notes-fig-hers-scatter.qmd >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_hers_data_fig-hers-scatter.qmd >}}
 
 {{< slidebreak >}}
 
 ### Key variables
+
+::: notes
+@fig-hers-key-vars plots each pair of key variables, colored by statin use.
+LDL tends to be lower among patients taking statins, <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
+and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups.
+LDL is only weakly [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) with BMI and with age.
+:::
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_data_fig-hers-key-vars.qmd >}}
 

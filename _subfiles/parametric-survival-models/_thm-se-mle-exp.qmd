@@ -1,0 +1,16 @@
+:::{#thm-se-mle-exp}
+#### The standard error of the estimated hazard is the estimate divided by the square root of the number of events
+
+Suppose we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz$ of an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+by [the number of events divided by the follow-up time](intro-to-survival-analysis.qmd#thm-mle-exp),
+under the conditions given there.
+Let $d_i$ be 1 if we observe the event of person $i$ and 0 otherwise.
+Then the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\ehaz$
+from the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#rem-observed-information-se)
+is the estimated hazard divided by the square root of the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+$$
+\ese{\ehaz} = \frac{\ehaz}{\sqrt{\sumin d_i}}
+$$ {#eq-se-mle-exp}
+
+:::

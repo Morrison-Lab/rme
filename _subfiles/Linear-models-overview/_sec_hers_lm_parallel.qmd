@@ -12,6 +12,8 @@ $$ {#eq-hers-parallel}
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_parallel_panel-tabset-1.qmd >}}
 
 The coefficient estimates in @tbl-hers-lm1 quantify the shape of these surfaces.
-Both tabs display the same fitted flat plane: the parallel-planes model constrains the age and BMI slopes to be the same regardless of statin use.
+@fig-hers-parallel-fit-no and @fig-hers-parallel-fit-yes display the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+flat plane: <!-- check-term-links: allow: "flat" here describes the shape of a line or surface, not a flat prior -->
+the parallel-planes model constrains the age and BMI [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) to be the same regardless of statin use.
 The statins-yes tab reveals that patients taking statins tend to have lower LDL values on average ---
 a shift the parallel-planes model cannot capture, because it does not include statin use as a predictor.

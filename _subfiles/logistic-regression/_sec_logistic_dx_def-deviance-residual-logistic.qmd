@@ -1,0 +1,15 @@
+:::{#def-deviance-residual-logistic}
+
+#### Deviance residual
+
+Here $\llik_{\text{full}}(x_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s log-likelihood contribution
+from covariate pattern $k$,
+so that summing over the covariate patterns gives the full [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+
+$$\llik_{\text{full}} \eqdef \sum_{k} \llik_{\text{full}}(x_k)$$
+
+The **deviance residual** for covariate pattern $k$ is
+
+$$d_k \eqdef \signt(y_k - n_k \hat \pi_k)
+\set{\sqrt{2[\llik_{\text{full}}(x_k) - \llik(\hat\beta; x_k)]}}$$
+:::

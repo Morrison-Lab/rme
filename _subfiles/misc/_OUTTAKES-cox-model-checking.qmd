@@ -1,0 +1,132 @@
+<!-- Unused material from chapters/coxph-model-building.qmd. No page includes this file. -->
+
+Ways to check PH assumption:
+
+-   cloglog
+-   schoenfeld residuals
+-   interaction with time
+
+### Martingale and deviance residuals
+
+For martingale and deviance residuals, the returned object is a vector
+with one element for each subject (without collapse). Even censored
+observations have a martingale residual and a deviance residual. Each
+subject's value for the martingale residual and the deviance residual is
+a single value.
+
+### Score residuals
+
+Each observation also has a score residual, though this score residual is a vector, not
+a scalar.
+
+For score residuals the returned object is a matrix with one row per
+subject and one column per variable. The row order will match the input
+data for the original fit.
+
+The score residuals are each individual's contribution to the score
+vector: $\score(\beta;y_i)$
+
+-   For Schoenfeld residuals, the returned object is a matrix with one
+    row for each event and one column per variable.
+
+-   The rows are ordered by time within strata, and an attribute
+    **strata** is attached that contains the number of observations in
+    each stratum.
+
+-   The scaled Schoenfeld residuals are used in the `cox.zph()`
+    function.
+
+-   Only subjects with an observed event time have a Schoenfeld
+    residual, which like the score residual is a vector.
+
+```{r}
+# these are some old-style R plots inherited from Prof. Rocke's notes;
+# they should be updated to ggplot2-style plots eventually:
+
+par(mfrow = c(2, 2), mai = rep(0.5, 4)) # set up a multipanel panel
+plot(km_model[1],
+  xlim = c(0, 600), col = 1:4, lwd = 2, conf.int = FALSE,
+  main = "NHL Allogeneic", lty = 1
+)
+lines(cox_model[1], lwd = 2, lty = 2, col = 2, conf.int = FALSE)
+legend("bottomleft", c("K-M", "Cox PH"), col = 1:2, lwd = 1:2)
+plot(km_model[2],
+  xlim = c(0, 600), col = 1:4, lwd = 2, conf.int = FALSE,
+  main = "NHL Autologous", lty = 1
+)
+lines(cox_model[2], lwd = 2, lty = 2, col = 2, conf.int = FALSE)
+plot(km_model[3],
+  xlim = c(0, 600), col = 1:4, lwd = 2, conf.int = FALSE,
+  main = "HL Allogeneic", lty = 1
+)
+lines(cox_model[3], lwd = 2, lty = 2, col = 2, conf.int = FALSE)
+
+plot(
+  km_model[4],
+  xlim = c(0, 600),
+  col = 1:4,
+  lwd = 2,
+  conf.int = FALSE,
+  main = "HL Autologous",
+  lty = 1
+)
+
+lines(
+  cox_model[4],
+  lwd = 2,
+  lty = 2,
+  col = 2,
+  conf.int = FALSE
+)
+par(mfrow = c(1, 1)) # reset the paneling
+```
+
+```{r}
+#| label: survminer-1
+temp1 <-
+  km_model |>
+  survminer::ggsurvplot(
+    legend = "bottom",
+    legend.title = "",
+    combine = TRUE,
+    fun = "pct",
+    size = .5,
+    ggtheme = theme_bw(),
+    conf.int = FALSE,
+    censor = FALSE
+  ) |>
+  # ggsurvplot() throws some warnings that aren't too worrying
+  suppressWarnings()
+
+temp2 <-
+  cox_model |>
+  survminer::ggsurvplot(
+    legend = "bottom",
+    legend.title = "",
+    combine = TRUE,
+    fun = "pct",
+    size = .5,
+    ggtheme = theme_bw(),
+    conf.int = FALSE,
+    censor = FALSE
+  ) |>
+  suppressWarnings()
+
+temp <-
+  list(
+    KM = km_model,
+    Cox = cox_model
+  ) |>
+  survminer::ggsurvplot(
+    legend = "bottom",
+    legend.title = "",
+    combine = TRUE,
+    fun = "pct",
+    size = .5,
+    ggtheme = theme_bw(),
+    conf.int = FALSE,
+    censor = FALSE
+  ) |>
+  # ggsurvplot() throws some warnings that aren't too worrying
+  suppressWarnings()
+```

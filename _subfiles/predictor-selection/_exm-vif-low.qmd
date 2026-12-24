@@ -1,0 +1,26 @@
+:::{#exm-vif-low}
+#### Seven predictors with little collinearity
+
+<!-- no-figure: seven nearly equal values are easier to read in the table -->
+In the section on [stepwise regression](#stepwise-regression), we fit a model for LDL cholesterol
+with seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+@tbl-vif-low lists their [variance inflation factors](#def-vif).
+
+:::{#tbl-vif-low}
+
+```{r}
+#| label: vif-ldl-hers
+#| code-fold: true
+
+ldl_vifs <- car::vif(full_model_ldl)
+tibble::enframe(ldl_vifs, name = "Predictor", value = "VIF") |>
+  dplyr::arrange(dplyr::desc(VIF)) |>
+  knitr::kable(digits = 2)
+```
+
+All seven [variance inflation factors](#def-vif) are close to 1.
+:::
+
+The largest is `r round(max(ldl_vifs), 2)`.
+None of these predictors can be predicted well from the other six.
+:::

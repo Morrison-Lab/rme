@@ -1,0 +1,8 @@
+:::{#def-collinearity}
+#### Collinearity
+
+**Collinearity** refers to high [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between predictors,
+sufficient to substantially degrade the precision of
+one or more regression coefficient estimates.
+
+:::

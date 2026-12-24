@@ -1,0 +1,21 @@
+:::{#exm-noncanonical-resid-sum}
+#### With another link, the residuals need not add up to zero (counterexample)
+
+<!-- no-figure: the result is one total for the whole data set, which the code prints. -->
+
+The probit [link](Intro-to-GLMs.qmd#def-link-function) is not canonical for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (@exm-canonical-links),
+so @cor-canonical-resid-sum does not apply to a probit model:
+
+```{r}
+#| label: beetles-probit-resid-sum
+#| code-fold: show
+beetles_probit <- update(beetles_logit, family = binomial(link = "probit"))
+c(
+  observed = sum(beetles_long$outcome),
+  fitted = sum(fitted(beetles_probit))
+)
+```
+
+The model expects `r sprintf("%.1f", sum(fitted(beetles_probit)))` deaths,
+but `r sum(beetles_long$outcome)` beetles died.
+:::

@@ -1,0 +1,15 @@
+:::{#def-glmm}
+#### Generalized linear mixed model, GLMM
+
+<!-- def-prose-ok: a class of models; @eq-glmm shows one member -->
+<!-- check-example-placement: allow: @eq-glmm and @exm-cbpp follow -->
+
+A **generalized linear mixed model** (**GLMM**)
+is a [generalized linear model](Intro-to-GLMs.qmd#def-glm)
+with [random effects](#def-random-effect) added to its [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+[@dobson4e, Chapter 11;
+@gelman2006data, Chapter 14;
+@wikipedia_generalized_linear_mixed_model;
+@wikipedia_glmm].
+
+:::
