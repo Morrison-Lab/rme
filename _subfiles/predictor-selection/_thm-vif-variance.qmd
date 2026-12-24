@@ -1,0 +1,89 @@
+:::{#thm-vif-variance}
+#### Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor
+
+Fit a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+Suppose its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank).
+Let $S_j \eqdef \sumin (\predvar_{ij} - \samplemean{\predvar}{j})^2$.
+Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of [predictor](Intro-to-GLMs.qmd#def-predictors) $j$
+is the variance that it would have if $R_j^2$ were 0,
+multiplied by the [variance inflation factor](#def-vif):
+
+$$
+\condVar{\eb_j}{\mX} = \frac{\ss}{S_j} \cdot \text{VIF}_j
+$$ {#eq-vif-variance}
+
+[@vittinghoff2e, Section 4.2.2, p. 74]
+:::
+
+:::{.proof}
+Regress [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ on the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+Let $\est{\predvar}_{ij}$ be the [fitted values](Linear-models-overview.qmd#def-fitted-value),
+and let $u_{ij} \eqdef \predvar_{ij} - \est{\predvar}_{ij}$ be the [residuals](linear-model-diagnostics.qmd#def-resid-fitted).
+Residuals are [orthogonal to the covariates in their model](linear-model-diagnostics.qmd#thm-ols-resid-orthogonal).
+So for every other predictor $k$:
+
+$$
+\sumin u_{ij} = 0,
+\qquad
+\sumin u_{ij} \predvar_{ik} = 0,
+\qquad
+\sumin u_{ij} \est{\predvar}_{ij} = 0
+$$ {#eq-vif-orthogonal}
+
+We use the third equation to simplify the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of products with predictor $j$ itself:
+
+$$
+\ba
+\sumin u_{ij} \predvar_{ij}
+&= \sumin u_{ij} (\est{\predvar}_{ij} + u_{ij}) && \text{(definition of $u_{ij}$)}
+\\
+&= \sumin u_{ij} \est{\predvar}_{ij} + \sumin u_{ij}^2 && \text{(distribute)}
+\\
+&= \sumin u_{ij}^2 && \text{(third equation)}
+\ea
+$$ {#eq-vif-own-product}
+
+Now let $\resid_i \eqdef \outvar_i - \eoutvar_i$ be the residuals of the [outcome](Intro-to-GLMs.qmd#def-outcome) model.
+They are orthogonal to all of the [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) in $\mX$.
+The $u_{ij}$ are a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of those columns, so:
+
+$$
+\sumin u_{ij} \resid_i = 0
+$$ {#eq-vif-orthogonal-outcome}
+
+Next, we multiply the outcomes by the $u_{ij}$ and add them up:
+
+$$
+\ba
+\sumin u_{ij} \outvar_i
+&= \sumin u_{ij} \paren{\eb_0 + \sum_k \eb_k \predvar_{ik} + \resid_i} && \text{(fitted model)}
+\\
+&= \eb_0 \sumin u_{ij} + \sum_k \eb_k \sumin u_{ij} \predvar_{ik} + \sumin u_{ij} \resid_i && \text{(distribute)}
+\\
+&= \eb_j \sumin u_{ij} \predvar_{ij} && \text{(zero sums)}
+\\
+&= \eb_j \sumin u_{ij}^2 && \text{(first result)}
+\ea
+$$ {#eq-vif-coef}
+
+Divide both sides by $\sumin u_{ij}^2$ to solve for $\eb_j$.
+The $u_{ij}$ depend only on $\mX$,
+and the outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\ss$, so:
+
+$$
+\ba
+\condVar{\eb_j}{\mX}
+&= \Varf{\frac{\sumin u_{ij} \Outvar_i}{\sumin u_{ij}^2} \given \mX} && \text{(solve for $\eb_j$)}
+\\
+&= \frac{\sumin u_{ij}^2 \condVar{\Outvar_i}{\mX}}{\paren{\sumin u_{ij}^2}^2} && \text{(independence)}
+\\
+&= \frac{\ss \sumin u_{ij}^2}{\paren{\sumin u_{ij}^2}^2} && \text{(constant variance)}
+\\
+&= \frac{\ss}{\sumin u_{ij}^2} && \text{(cancel)}
+\\
+&= \frac{\ss}{S_j (1 - R_j^2)} && \text{(definition of $R_j^2$)}
+\\
+&= \frac{\ss}{S_j} \cdot \text{VIF}_j && \text{(definition of VIF)}
+\ea
+$$ {#eq-vif-variance-proof}
+:::
