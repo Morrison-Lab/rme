@@ -1,0 +1,46 @@
+:::{#fig-variance-functions}
+
+```{r}
+#| label: variance-functions-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Three panels, one per family,
+#|   each with the variance function on the vertical axis
+#|   and the mean on the horizontal axis.
+#|   The Gaussian panel is a flat line at 1 for means from -3 to 3.
+#|   The Poisson panel is a straight line from (0, 0) to (10, 10).
+#|   The Bernoulli panel is an arch over means from 0 to 1,
+#|   with its peak of 0.25 at a mean of 0.5.
+library(ggplot2)
+grid_length <- 201
+variance_functions <- dplyr::bind_rows(
+  Gaussian = tibble::tibble(
+    mu = seq(-3, 3, length.out = grid_length),
+    v = 1
+  ),
+  Poisson = tibble::tibble(
+    mu = seq(0, 10, length.out = grid_length),
+    v = mu
+  ),
+  Bernoulli = tibble::tibble(
+    mu = seq(0, 1, length.out = grid_length),
+    v = mu * (1 - mu)
+  ),
+  .id = "family"
+) |>
+  dplyr::mutate(family = forcats::fct_inorder(family))
+
+variance_functions |>
+  ggplot(aes(x = mu, y = v)) +
+  geom_line() +
+  facet_wrap(vars(family), scales = "free") +
+  expand_limits(y = 0) +
+  labs(x = expression("Mean " * mu), y = expression("Variance function " * V(mu))) +
+  theme_bw()
+```
+
+[Variance functions](#def-variance-function) of the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) families.
+Each panel has its own axes.
+
+:::
