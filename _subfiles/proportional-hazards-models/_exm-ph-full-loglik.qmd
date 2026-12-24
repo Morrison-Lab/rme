@@ -1,0 +1,18 @@
+:::{#exm-ph-full-loglik}
+#### Full log-likelihood terms for a failure and a censored subject
+
+<!-- no-figure: two terms read from a table -->
+
+In @tbl-cox-four, A is exposed and fails at year 2,
+and D is unexposed and is [censored](intro-to-survival-analysis.qmd#def-right-censor) at year 7.
+By @thm-ph-full-loglik, their terms are
+
+$$
+\ba
+\text{A:} &\quad \blue{\logf{\haz_0(2)}} + \regcoef - \blue{\cuhaz_0(2)} \red{\ef{\regcoef}}
+\\
+\text{D:} &\quad -\blue{\cuhaz_0(7)}
+\ea
+$$ {#eq-cox-four-full-terms}
+
+:::

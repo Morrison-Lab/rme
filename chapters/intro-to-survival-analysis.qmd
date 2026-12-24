@@ -18,18 +18,6 @@ format:
 
 <!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
 
-<!-- Ids that moved to the nonparametric chapter and that other chapters still link to here; the script in moved-anchors-intro-to-survival-analysis.html forwards each one. -->
-<a id="def-KM-estimator" hidden></a>
-<a id="def-interval-censoring" hidden></a>
-<a id="def-interval-fail-prob" hidden></a>
-<a id="def-left-truncation" hidden></a>
-<a id="def-logrank-test" hidden></a>
-<a id="def-na-cuhaz-est" hidden></a>
-<a id="def-number-at-risk" hidden></a>
-<a id="def-risk-set" hidden></a>
-<a id="exm-interval-fail-prob" hidden></a>
-<a id="thm-logrank-two-group" hidden></a>
-
 # Overview
 
 ::: {.callout-tip title="Video lecture"}

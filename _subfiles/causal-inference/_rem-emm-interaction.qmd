@@ -1,0 +1,21 @@
+:::{#rem-emm-interaction}
+#### Effect modification, interaction, and interaction terms
+
+<!-- one-point-remark-ok: all three paragraphs keep apart the terms in the title -->
+
+A claim such as "age modifies the effect of smoking" is incomplete
+until it names the effect measure. <!-- check-term-links: allow: an effect measure is a contrast of outcomes, not a measure on a set -->
+In @exm-emm-wcgs,
+smoking adds more [risk](binary-outcome-associations.qmd#def-risk-epi) in the older men,
+yet it multiplies their risk by less.
+
+@knol2012recommendations separate two questions.
+*[Effect modification](#def-effect-measure-modification)* asks how the causal effect of one exposure varies across strata of another factor.
+*[Interaction](Intro-to-GLMs.qmd#def-interaction)* asks about the causal effect of intervening on two exposures.
+For either question,
+they recommend reporting both additive comparisons, such as [risk differences](binary-outcome-associations.qmd#def-RD),
+and multiplicative comparisons, such as [risk ratios](binary-outcome-associations.qmd#def-RR).
+
+Neither question is the same as asking for an [interaction term](Intro-to-GLMs.qmd#def-interaction-term),
+which is a product of [covariates](Intro-to-GLMs.qmd#def-predictors) in a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor).
+:::
