@@ -1,0 +1,8 @@
+:::{#exr-omit-weak-covariate}
+#### Leaving out a covariate that matters
+
+Suppose that the mean of an [outcome](Intro-to-GLMs.qmd#def-outcome) truly changes with a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
+so the [slope of](Linear-models-overview.qmd#def-coef-interp-procedure) that covariate isn't zero.
+
+When does leaving the covariate out of the model make its [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) more accurate?
+:::

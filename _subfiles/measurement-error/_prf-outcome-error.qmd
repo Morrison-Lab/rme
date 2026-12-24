@@ -1,0 +1,12 @@
+::: proof
+$$
+\ba
+\frac{\Cov{\Predvar, \Outvar^*}}{\Var{\Predvar}}
+&= \frac{\Cov{\Predvar, \Outvar + V}}{\Var{\Predvar}} && \text{(classical error)}
+\\&= \frac{\Cov{\Predvar, \Outvar} + \Cov{\Predvar, V}}{\Var{\Predvar}} && \text{(covariance of a sum)}
+\\&= \frac{\Cov{\Predvar, \Outvar} + 0}{\Var{\Predvar}} && \text{(independence)}
+\\&= \frac{\Cov{\Predvar, \Outvar}}{\Var{\Predvar}} && \text{(adding 0)}
+\\&= \regcoef_\Predvar && \text{(definition of $\regcoef_\Predvar$)}
+\ea
+$${#eq-outcome-error-proof}
+:::

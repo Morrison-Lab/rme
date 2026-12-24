@@ -1,0 +1,9 @@
+:::{#rem-canonical-resid-sum}
+#### The same result in later chapters
+
+Two later chapters prove this result for one kind of model each:
+[linear regression](linear-model-diagnostics.qmd#thm-ols-resid-orthogonal) <!-- check-forward-crossrefs: allow: the remark says where the result comes back -->
+and [Poisson regression](count-regression.qmd#thm-pois-fitted-totals). <!-- check-forward-crossrefs: allow: the remark says where the result comes back -->
+Each of them also has an example in which the model has no [intercept term](Intro-to-GLMs.qmd#def-linear-predictor)
+and the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) do not add up to zero. <!-- check-forward-crossrefs: allow: the remark says where the result comes back -->
+:::

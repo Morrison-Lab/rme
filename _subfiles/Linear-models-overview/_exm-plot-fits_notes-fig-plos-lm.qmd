@@ -1,0 +1,8 @@
+::: notes
+In @fig-plos-lm,
+the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line rises at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate),
+but the smooth curve through the [residuals](#def-resid-fitted) is arched:
+it is below zero at the smallest and largest [fitted values](Linear-models-overview.qmd#def-fitted-value)
+and above zero in between.
+This arch suggests that mean title length is not a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of the number of authors.
+:::

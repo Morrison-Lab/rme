@@ -1,0 +1,47 @@
+:::{#exm-ph-partial-loglik}
+#### Log partial likelihood for four subjects
+
+<!-- no-figure: the figure of this function is in exm-ph-partial-score, beside the estimate it determines -->
+
+@tbl-cox-four lists four subjects and one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
+which is 1 for exposed subjects and 0 for unexposed subjects.
+
+:::{#tbl-cox-four}
+
+| Subject | Years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) | Failed? | Exposed? |
+|:-------:|:------------------:|:-------:|:--------:|
+| A       | 2                  | yes    | 1        |
+| B       | 4                  | yes    | 0        |
+| C       | 5                  | yes    | 1        |
+| D       | 7                  | no     | 0        |
+
+Follow-up of four subjects
+
+:::
+
+Exposed subjects have [risk score](proportional-hazards-models.qmd#def-risk-score) $\ef{\regcoef}$,
+and unexposed subjects have risk score 1.
+At year 2, all four subjects are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+At year 4, B, C, and D are still at risk.
+At year 5, only C and D are.
+So the [risk-set score totals](#def-ph-risk-set-score) are
+
+$$
+\red{S_1} = 2 + 2\ef{\regcoef},
+\quad \red{S_2} = 2 + \ef{\regcoef},
+\quad \red{S_3} = 1 + \ef{\regcoef}
+$$ {#eq-cox-four-totals}
+
+A and C are exposed and B is not.
+By @thm-ph-partial-loglik:
+
+$$
+\ba
+\llik^*(\regcoef)
+&= \cb{\regcoef - \logf{2 + 2\ef{\regcoef}}}
+\\ &\quad + \cb{0 - \logf{2 + \ef{\regcoef}}}
+\\ &\quad + \cb{\regcoef - \logf{1 + \ef{\regcoef}}}
+\ea
+$$ {#eq-cox-four-loglik}
+
+:::

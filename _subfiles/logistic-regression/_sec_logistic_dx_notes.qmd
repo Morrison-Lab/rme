@@ -1,0 +1,8 @@
+::: notes
+
+Residuals only work if there is more than one observation for most
+covariate patterns.
+
+Here we will create the grouped-data version of our CHD model from the
+WCGS study:
+:::

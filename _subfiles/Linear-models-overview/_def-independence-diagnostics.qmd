@@ -1,0 +1,24 @@
+:::{#def-independence-diagnostics}
+#### Common diagnostics for independence
+
+<!-- def-prose-ok: a list of plots and tests -->
+
+1. [Residuals](linear-model-diagnostics.qmd#def-resid-fitted) versus observation order (or time) plots:
+patterns, runs, or drifts can indicate dependence
+[@kutner2005applied, Chapter 12].
+
+2. Correlograms:
+plot the sample autocorrelation function (ACF),
+and often the partial autocorrelation function (PACF),
+to look for serial structure
+[@venables2002modern].
+
+3. [Durbin-Watson test](#def-durbin-watson-diagnostic):
+tests for first-order serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) in regression residuals
+[@chatterjee2015regression, Chapter 8; @kutner2005applied, Chapter 12].
+
+4. [Breusch-Godfrey test](#def-breusch-godfrey-diagnostic):
+tests for higher-order serial correlation,
+and is more flexible than Durbin-Watson in many regression settings
+[@breusch1978testing; @godfrey1978testing].
+:::

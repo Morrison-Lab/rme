@@ -3,7 +3,7 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof_rem-source.qmd >}}
 
-When we use [likelihood ratio tests](logistic-regression.qmd#def-lrt), we are comparing how well different models fit the data.
+When we use [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles), we are comparing how well different models fit the data.
 
 Likelihood ratio tests require **nested** models: one must be a special case of the other.
 
@@ -112,7 +112,7 @@ Let $q$ be the number of distinct covariate combinations in a data set.
 ```{r}
 bw_X_unique <-
   bw |>
-  count(sex, age)
+  count(sex, age, sort = TRUE)
 
 n_unique_bw <- nrow(bw_X_unique)
 ```

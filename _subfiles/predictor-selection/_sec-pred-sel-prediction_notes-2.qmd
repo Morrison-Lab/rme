@@ -1,0 +1,10 @@
+::: notes
+
+When a single data set must be split,
+a common allocation is two-thirds to development
+and one-third to validation.
+External validation using a completely independent sample
+(from a different time period or study site)
+provides the most rigorous assessment of generalizability.
+
+:::

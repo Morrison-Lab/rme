@@ -1,0 +1,24 @@
+:::{#thm-gaussian-resid-deviation}
+#### Deviations in Gaussian models
+
+If $Y$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), 
+then $\devn(Y)$ also has a Gaussian distribution, and vice versa.
+:::
+
+:::{.proof}
+
+By @def-deviation-subpop-mean, $\devn(Y \mid X = x) = Y - \E{Y \mid X = x}$.
+Let $\mu(x) = \E{Y \mid X = x}$.
+Since $\devn(Y \mid X = x) = Y - \mu(x)$ is an affine function of $Y$,
+and Gaussian distributions are closed under affine transformations,
+if $Y \mid X = x \sim \Normal(\mu(x), \ss)$, then:
+
+$$
+\devn(Y \mid X = x) = Y - \mu(x) \sim \Normal(\mu(x) - \mu(x), \ss) = \Normal(0, \ss)
+$$
+
+Conversely, since $Y = \E{Y \mid X = x} + \devn(Y \mid X = x) = \mu(x) + \devn(Y \mid X = x)$,
+if $\devn(Y \mid X = x) \sim \Normal(0, \ss)$,
+then $Y \mid X = x = \mu(x) + \devn(Y \mid X = x) \sim \Normal(\mu(x), \ss)$.
+
+:::

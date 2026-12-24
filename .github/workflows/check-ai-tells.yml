@@ -3,12 +3,11 @@
 # Most prose PRs here are AI-authored, so a density check on what a PR adds is
 # a useful second pair of eyes on top of review.
 #
-# Warn-only on purpose. The tell list includes `robust`, which is a
-# domain-legitimate term in this book ("cluster-robust standard errors"), and
-# density is measured per 1,000 words -- so one such word in a short prose
-# diff clears a threshold of 10 on arithmetic alone. There is no per-tell
-# ignore input yet (Morrison-Lab/gha#619); flip `fail` to true once there is,
-# or once the observed noise profile says it is safe.
+# Warn-only here, because the annotation gate (annotation-gate.yml) already
+# fails a pull request on any warning. Density is measured per 1,000 words, so
+# one tell in a short prose diff clears a threshold of 10. `ignore-tells` skips
+# `robust` ("cluster-robust standard errors") and `leverage` (the diagonal of
+# the hat matrix), which are ordinary terms in this book.
 #
 # Measured on `main` 2026-08-24: 92 tells across 215,112 prose words
 # (density 0.4), and 0 tells on each of two recent prose-PR diffs.
@@ -50,8 +49,13 @@ jobs:
       # Scan only the lines this PR adds, rather than the whole corpus. The
       # upstream default is a whole-repo scan; the reusable workflow does not
       # wire this itself, unlike its check-new-line-breaks sibling.
-      base-ref: ${{ github.event.pull_request.base.sha }}
+      # HEAD is GitHub's merge commit and HEAD^1 is the tip of `main` it was
+      # built on. The payload's `base.sha` can be older than that tip, and then
+      # the check blames this PR for lines another PR added (2026-12-24).
+      base-ref: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
       paths-ignore: '_extensions/*,latex-macros/*'
+      # Both words are statistical terms in this book.
+      ignore-tells: 'robust, leverage'
       fail: false
 
   bypass:

@@ -1,0 +1,8 @@
+:::{#rem-weighted-hat-matrix-glm-analog}
+
+#### The weighted hat matrix as the GLM analog of the linear-model hat matrix
+
+This weighted hat matrix is the GLM analog
+of [the linear-model hat matrix](linear-model-diagnostics.qmd#def-hat-matrix);
+the weight matrix $\matr{W}$ reduces to the identity in the ordinary-least-squares case.
+:::

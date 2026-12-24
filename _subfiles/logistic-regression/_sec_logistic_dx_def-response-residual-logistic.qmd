@@ -1,0 +1,12 @@
+:::{#def-response-residual-logistic}
+<!-- No slidebreak here: the heading shares its slide with this div. -->
+#### Response residual
+
+The **response residual** for covariate pattern $k$ is
+
+$$e_k \eqdef \bar y_k - \hat{\pi}(x_k)$$
+
+where $k$ indexes the covariate patterns,
+$\bar y_k$ is the observed proportion of events in pattern $k$,
+and $\hat\pi(x_k)$ is the fitted probability for pattern $k$.
+:::

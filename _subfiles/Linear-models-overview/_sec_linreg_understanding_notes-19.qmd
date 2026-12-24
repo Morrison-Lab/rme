@@ -1,0 +1,3 @@
+::: notes
+@fig-penguins-log-x displays an example with a slightly more obvious curve.
+:::
