@@ -28,7 +28,7 @@ so these large estimates may be due to chance.
 #| fig-alt: >
 #|   Scatterplot of each county's average log radon
 #|   against its number of houses.
-#|   The averages of counties with few houses range widely, from about 0 to 2.6.
+#|   The averages of counties with few houses range widely, from about 0.4 to 2.6.
 #|   The averages of the counties with the most houses are close together.
 radon_counties <- data.frame(
   houses = as.vector(radon_n),
@@ -45,8 +45,8 @@ ggplot2::ggplot(radon_counties) +
   ggplot2::theme_bw()
 ```
 
-No-pooling [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) vary the most among counties with few houses.
-Each point is one county.
+[No-pooling](#def-no-pooling) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) vary the most among counties with few houses.
+Each dot is one county.
 
 ::::
 

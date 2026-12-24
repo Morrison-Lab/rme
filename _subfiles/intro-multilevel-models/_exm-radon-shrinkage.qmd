@@ -106,7 +106,7 @@ ggplot2::ggplot(radon_estimates) +
 
 [Partial pooling](#def-partial-pooling) moves the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of counties with few houses
 toward the overall mean.
-Each point is one county's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) geometric-mean radon level,
+Each dot is one county's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) geometric-mean radon level,
 which is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its estimated mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level.
 
 ::::

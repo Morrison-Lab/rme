@@ -12,7 +12,7 @@ stopifnot(is.null(radon_lmer0@optinfo$conv$lme4$code))
 radon_partial <- coef(radon_lmer0)$county[, 1]
 names(radon_partial) <- levels(radon$county)
 
-radon_three <- c("LAC QUI PARLE", "AITKIN", "HENNEPIN")
+radon_three <- c("LACQUIPARLE", "AITKIN", "HENNEPIN")
 data.frame(
   houses = as.vector(radon_n[radon_three]),
   complete = round(radon_complete, 3),
