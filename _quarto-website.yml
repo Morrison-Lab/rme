@@ -33,6 +33,7 @@ project:
     - chapters/proportional-hazards-models.qmd
     - chapters/fitting-proportional-hazards-models.qmd
     - chapters/building-cox-models.qmd
+    - chapters/additive-hazards-models.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
@@ -132,6 +133,8 @@ website:
             href: chapters/fitting-proportional-hazards-models.qmd
           - text: "Building Cox Models"
             href: chapters/building-cox-models.qmd
+          - text: "Additive Hazards Models"
+            href: chapters/additive-hazards-models.qmd
           - text: "Parametric Survival Models"
             href: chapters/parametric-survival-models.qmd
           - text: "Midterm 2 Review Session"
@@ -201,6 +204,7 @@ website:
           - chapters/proportional-hazards-models.qmd
           - chapters/fitting-proportional-hazards-models.qmd
           - chapters/building-cox-models.qmd
+          - chapters/additive-hazards-models.qmd
           - chapters/parametric-survival-models.qmd
           - chapters/midterm-2-review-session.qmd
           - chapters/top-ten-concepts.qmd
