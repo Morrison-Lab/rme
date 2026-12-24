@@ -9,7 +9,7 @@ $$ {#eq-exm-interaction-coefficient}
 the [interaction term](#def-interaction-term) is $0.25 \predvar_j \predvar_k$,
 so the [interaction coefficient](#def-interaction-coefficient) is $\b_{jk} = 0.25$.
 Collecting the terms in $\predvar_k$ gives $\eta(\vx) = 2 + 0.5 \predvar_j + (1 + 0.25 \predvar_j) \predvar_k$,
-so the [slope of](@mds:def-slope) $\predvar_k$ is $1 + 0.25 \predvar_j$:
+so the $\predvar_k$ [slope](@mds:def-slope) is $1 + 0.25 \predvar_j$:
 it grows by $0.25$ for each one-unit increase in $\predvar_j$.
 
 :::
