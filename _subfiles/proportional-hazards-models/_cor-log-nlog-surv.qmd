@@ -1,0 +1,27 @@
+:::{#cor-log-nlog-surv}
+#### Linear model for log-negative-log survival
+$$
+\logf{-\logf{\surv(t|\vx)}} = 
+\logf{-\logf{\surv_0(t)}}  + \reglincomb
+$$
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+This derivation uses @thm-log-cuhaz-parallel.
+
+$$
+\ba
+\logf{-\logf{\surv(t|\vx)}}
+&= \logf{-\logf{\expf{-\cuhaz(t|\vx)}}} && \text{(substituting } \surv(t|\vx) = \expf{-\cuhaz(t|\vx)}\text{)} \\
+&= \logf{-(-\cuhaz(t|\vx))} && \text{(logarithm inverts the exponential)} \\
+&= \logf{\cuhaz(t|\vx)} && \text{(double negation)} \\
+&= \logf{\cuhaz_0(t)} + \reglincomb && \text{(applying the parallel log-cumulative-hazard theorem)} \\
+&= \logf{-\logf{\surv_0(t)}} + \reglincomb && \text{(substituting baseline cumulative hazard } \cuhaz_0(t) = -\log \surv_0(t)\text{)}
+\ea
+$$ {#eq-linear-model-for-log-negative-1}
+
+:::

@@ -1,0 +1,27 @@
+Alternatively, we could define $\regcoef_0(t) \eqdef \logf{\haz_0(t)}$, and then: <!-- check-informal-definitions: allow: local notation for one equation -->
+
+$$
+\loghaz(t|\vx) = \regcoef_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
+$$ {#eq-ph-time-varying-intercept}
+
+{{< slidebreak >}}
+
+For two different individuals
+with covariate patterns $\vx_1$ and $\vx_2$,
+the ratio of the hazard functions
+(a.k.a. **hazard ratio**, a.k.a. **relative hazard**) is:
+
+$$
+\ba
+\frac{\haz(t|\vx_1)}{\haz(t|\vx_2)}
+&=\frac{\haz_0(t)\hazfactor(\vx_1)}{\haz_0(t)\hazfactor(\vx_2)} && \text{(hazard decomposition)} \\
+&=\frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)} && \text{(cancel } \haz_0(t)\text{)}
+\ea
+$$ {#eq-ph-hazard-ratio-two-patterns}
+
+::: notes
+Under the proportional hazards model,
+this ratio (a.k.a. proportion) does not depend on $t$.
+This property is a structural limitation of the model;
+it is called the [**proportional hazards assumption**](#def-pha).
+:::

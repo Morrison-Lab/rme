@@ -1,0 +1,23 @@
+:::{#thm-ph-surv}
+#### Survival functions are exponential multiples of $\surv_0(t)$
+
+$$\surv(t|\vx) = \sb{\surv_0(t)}^{\hazfactor(\vx)}$$
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+This derivation uses @thm-ph-cuhaz.
+
+$$
+\ba
+\surv(t|\vx)
+&= \expf{-\cuhaz(t|\vx)} && \text{(survival function in terms of cumulative hazard)} \\
+&= \expf{-\hazfactor(\vx)\cdot \cuhaz_0(t)} && \text{(applying the PH cumulative-hazard theorem)} \\
+&= \paren{\expf{- \cuhaz_0(t)}}^{\hazfactor(\vx)} && \text{(power rule for exponents } e^{ab} = (e^a)^b\text{)} \\
+&= \sb{\surv_0(t)}^{\hazfactor(\vx)} && \text{(survival in terms of cumulative hazard at } \vx = \vzero\text{: } \surv_0(t) = \expf{-\cuhaz_0(t)}\text{)}
+\ea
+$$ {#eq-survival-functions-are-exponential-multiples-1}
+
+:::

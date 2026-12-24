@@ -1,0 +1,33 @@
+:::{#thm-diff-loghaz-lincom}
+
+#### The log hazard ratio is a linear combination of the covariate differences
+
+If $\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$,
+then the [logarithm](@mds:def-natural-log) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is a [linear combination](@lads:def-linear-combination) of the elements of $\vx - \vxs$:
+
+$$
+\logf{\frac{\haz(t|\vx)}{\haz(t|\vxs)}} = \dprod{(\vx - \vxs)}{\vb}
+$$ {#eq-log-hazard-ratio-lincom}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+This proof uses @lem-diffloghaz-ph.
+
+$$
+\ba
+\logf{\frac{\haz(t|\vx)}{\haz(t|\vxs)}}
+&= \logf{\haz(t|\vx)} - \logf{\haz(t|\vxs)} && \text{(logarithm of a quotient)}
+\\
+&= \loghaz(t|\vx) - \loghaz(t|\vxs) && \text{(definition of log-hazard)}
+\\
+&= \diffloghaz(t|\vx : \vxs) && \text{(definition of log-hazard difference)}
+\\
+&= \dprod{(\vx - \vxs)}{\vb} && \text{(log-hazard difference lemma)}
+\ea
+$$ {#eq-difference-of-log-hazards-is-1}
+
+:::

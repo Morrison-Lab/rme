@@ -1,0 +1,3 @@
+::: notes
+Cox's proportional hazards model has this property, with $\hr(\vx_1,\vx_2) = \frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)}$.
+:::
