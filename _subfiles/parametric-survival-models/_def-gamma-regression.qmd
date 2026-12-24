@@ -14,7 +14,6 @@ $$\Outvar \given \vX = \vx \sim \dGamf{\alpha, \frac{\alpha}{\mean(\vx)}}$$ {#eq
 The shape $\alpha$ is the same for every covariate pattern.
 The model can use any [link function](Intro-to-GLMs.qmd#def-link-function) for the mean. <!-- check-prose-symbols: allow: the sentence that defines the model gives the symbol -->
 A common choice is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
-the model then sets $\logf{\mean(\vx)} = \reglincomb$
-[@vittinghoff2e, Section 8.2, pp. 314--316].
+the model then sets $\logf{\mean(\vx)} = \reglincomb$.
 
 :::
