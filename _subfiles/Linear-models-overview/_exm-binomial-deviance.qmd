@@ -2,8 +2,8 @@
 #### Binomial deviance for the beetle mortality data
 
 In an experiment on flour beetles,
-groups of beetles were exposed to different doses of carbon disulphide
-([the beetle mortality example](Intro-to-GLMs.qmd#fig-beetles_1a)).
+groups of beetles were exposed to different doses of carbon disulphide.
+The number that died in each group is in the [beetle mortality data](Intro-to-GLMs.qmd#fig-beetles_1a).
 @fig-binomial-deviance shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion)
 and a [logistic regression model](logistic-regression.qmd#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them.
 We compute the [deviance](#def-deviance) from @eq-binomial-deviance,
