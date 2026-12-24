@@ -1,7 +1,7 @@
 :::{#thm-vif-variance}
 #### Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor
 
-Fit a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) with an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+Fit a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 Suppose its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank).
 Let $S_j \eqdef \sumin (\predvar_{ij} - \samplemean{\predvar}{j})^2$.
 Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient of [predictor](Intro-to-GLMs.qmd#def-predictors) $j$
@@ -9,14 +9,14 @@ is the variance that it would have if $R_j^2$ were 0,
 multiplied by the [variance inflation factor](#def-vif):
 
 $$
-\Var{\eb_j \given \mX} = \frac{\ss}{S_j} \cdot \text{VIF}_j
+\condVar{\eb_j}{\mX} = \frac{\ss}{S_j} \cdot \text{VIF}_j
 $$ {#eq-vif-variance}
 
 [@vittinghoff2e, Section 4.2.2, p. 74]
 :::
 
 :::{.proof}
-Regress [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ on the other predictors, with an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+Regress [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ on the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
 Let $\est{\predvar}_{ij}$ be the [fitted values](Linear-models-overview.qmd#def-fitted-value),
 and let $u_{ij} \eqdef \predvar_{ij} - \est{\predvar}_{ij}$ be the [residuals](linear-model-diagnostics.qmd#def-resid-fitted).
 Residuals are [orthogonal to the covariates in their model](linear-model-diagnostics.qmd#thm-ols-resid-orthogonal).
@@ -72,10 +72,10 @@ and the outcomes are [independent](https://morrison-lab.github.io/pds/independen
 
 $$
 \ba
-\Var{\eb_j \given \mX}
-&= \Varf{\frac{\sumin u_{ij} Y_i}{\sumin u_{ij}^2} \given \mX} && \text{(solve for $\eb_j$)}
+\condVar{\eb_j}{\mX}
+&= \Varf{\frac{\sumin u_{ij} \Outvar_i}{\sumin u_{ij}^2} \given \mX} && \text{(solve for $\eb_j$)}
 \\
-&= \frac{\sumin u_{ij}^2 \Var{Y_i \given \mX}}{\paren{\sumin u_{ij}^2}^2} && \text{(independence)}
+&= \frac{\sumin u_{ij}^2 \condVar{\Outvar_i}{\mX}}{\paren{\sumin u_{ij}^2}^2} && \text{(independence)}
 \\
 &= \frac{\ss \sumin u_{ij}^2}{\paren{\sumin u_{ij}^2}^2} && \text{(constant variance)}
 \\
