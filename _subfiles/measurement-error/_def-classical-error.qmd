@@ -8,5 +8,7 @@ such that:
 
 $$W = \Predvar + U$${#eq-classical-error}
 
-[@berglund2012regression; @wiktionary_classical; @wiktionary_measurement_error].
+[@berglund2012regression;
+@wiktionary_classical;
+@wiktionary_measurement_error].
 :::

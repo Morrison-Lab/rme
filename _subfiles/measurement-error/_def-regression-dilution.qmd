@@ -3,7 +3,8 @@
 
 Let $\regcoef_\Predvar$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar$ on a [predictor](Intro-to-GLMs.qmd#def-predictors) $\Predvar$.
 Let $\regcoef_W$ denote the [slope of](#def-population-slope) $\Outvar$ on a measured value $W$ of $\Predvar$.
-The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [@wikipedia_regression_dilution; @wiktionary_bias]:
+The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value
+[@wikipedia_regression_dilution; @wiktionary_bias]:
 
 $$\delta \eqdef \regcoef_W - \regcoef_\Predvar$${#eq-regression-dilution}
 
