@@ -1,0 +1,15 @@
+:::{#sol-vif}
+#### Variance inflation factor from $R^2$
+
+$$
+\ba
+\text{VIF}_1 &= \frac{1}{1 - R_1^2} && \text{(definition)}
+\\
+&= \frac{1}{1 - 0.75} && \text{(substitute)}
+\\
+&= \frac{1}{0.25} && \text{(subtract)}
+\\
+&= 4 && \text{(divide)}
+\ea
+$$ {#eq-sol-vif}
+:::

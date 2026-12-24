@@ -1,0 +1,12 @@
+:::{#cor-breslow-nelson-aalen}
+#### Without covariates, the Breslow estimator is the Nelson-Aalen estimator
+
+Suppose the model has no [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). <!-- check-corollary-sources: allow: it follows directly from the two definitions that it links -->
+Then the [Breslow estimator](#def-breslow-baseline-cuhaz-est) <!-- check-prose-symbols: allow: the display equation shows it -->
+is the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est):
+at each event time, it adds the number of events divided by the [number at risk](nonparametric-survival-analysis.qmd#def-number-at-risk), $r_i$: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+$$
+\ecuhaz_0(t) = \sum_{t_i \le t} \frac{d_i}{r_i}
+$$ {#eq-breslow-nelson-aalen}
+:::

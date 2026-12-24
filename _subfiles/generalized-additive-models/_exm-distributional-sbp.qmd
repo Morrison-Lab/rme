@@ -22,7 +22,21 @@ AIC(sbp_constant, sbp_spread)
 ```
 
 The second model has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
-Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) standard deviation rises from 11.9 mm Hg at age 39 to 17.5 mm Hg at age 59 (@fig-gam-sbp-distributional).
+
+```{r}
+#| label: gam-sbp-spread-by-age
+#| code-fold: true
+ages <- data.frame(age = 39:59)
+sbp_spread_fit <- predict(sbp_spread, ages, type = "response")
+# gaulss() predicts the reciprocal of the standard deviation
+sbp_spread_sd <- 1 / sbp_spread_fit[, 2]
+oldest <- nrow(ages)
+prob_high_sbp <- function(mean, sd) {
+  pnorm(160, mean = mean, sd = sd, lower.tail = FALSE)
+}
+```
+
+Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) standard deviation rises from `r sprintf("%.1f", sbp_spread_sd[1])` mm Hg at age `r min(ages$age)` to `r sprintf("%.1f", sbp_spread_sd[oldest])` mm Hg at age `r max(ages$age)` (@fig-gam-sbp-distributional).
 
 :::{#fig-gam-sbp-distributional}
 
@@ -31,7 +45,6 @@ Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
 #| code-fold: true
 #| fig-height: 4
 #| fig-alt: "Two panels against age from 39 to 59 years. In the left panel, the mean systolic blood pressure rises from about 125 to 134 mm Hg, and the curves of the two models nearly coincide. In the right panel, the standard deviation in the second model rises from about 12 to 17.5 mm Hg, through the middle of the scattered sample values, while the first model is flat at 14.8 mm Hg. In the left panel, the confidence bands of the two models overlap at every age. In the right panel, the bands overlap only near age 45."
-ages <- data.frame(age = 39:59)
 constant_fit <- predict(sbp_constant, ages, se.fit = TRUE)
 constant_df <- df.residual(sbp_constant)
 spread_fit <- predict(sbp_spread, ages, se.fit = TRUE)
@@ -109,7 +122,7 @@ The shaded bands are 95% [confidence](https://morrison-lab.github.io/sds/inferen
 
 The two models give nearly the same mean at every age,
 but they disagree about high blood pressures.
-At age 59,
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a blood pressure over 160 mm Hg is 0.039 with a constant [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
-and 0.069 with a standard deviation that varies with age.
+At age `r max(ages$age)`,
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a blood pressure over 160 mm Hg is `r sprintf("%.3f", prob_high_sbp(predict(sbp_constant, ages)[oldest], sqrt(sbp_constant$sig2)))` with a constant [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
+and `r sprintf("%.3f", prob_high_sbp(sbp_spread_fit[oldest, 1], sbp_spread_sd[oldest]))` with a standard deviation that varies with age.
 ::::

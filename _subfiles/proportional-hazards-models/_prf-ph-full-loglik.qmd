@@ -1,0 +1,28 @@
+:::{.proof}
+
+Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [censored-data likelihood](#lem-censored-lik):
+
+$$
+\ba
+\llikf{\vb, \blue{\haz_0}}
+&\eqdef \logf{\prodto{j}{\nobs} \surv(\Outvar_j \given \vx_j) \haz(\Outvar_j \given \vx_j)^{D_j}}
+\\ &= \sumjn \cb{\logf{\surv(\Outvar_j \given \vx_j)} + D_j \logf{\haz(\Outvar_j \given \vx_j)}}
+\\ &\quad \text{(logarithms of a product and of a power)}
+\\ &= \sumjn \cb{D_j \logf{\haz(\Outvar_j \given \vx_j)} - \cuhaz(\Outvar_j \given \vx_j)}
+\\ &\quad \text{(log survival is minus the cumulative hazard)}
+\\ &= \sumjn \cb{
+D_j \logf{\blue{\haz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
+\\ &\quad \text{(proportional hazards)}
+\\ &= \sumjn \cb{
+D_j \paren{\blue{\logf{\haz_0(\Outvar_j)}} + \logf{\red{\hazfactor(\vx_j)}}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
+\\ &\quad \text{(logarithm of a product)}
+\\ &= \sumjn \cb{
+D_j \paren{\blue{\logf{\haz_0(\Outvar_j)}} + \tprod{\vx_j}{\vb}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
+\\ &\quad \text{(definition of the risk score)}
+\ea
+$$ {#eq-ph-full-loglik-steps}
+
+:::
