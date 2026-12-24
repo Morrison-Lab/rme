@@ -46,10 +46,12 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
 - New book pages must be wired into each render profile that should include them --- the profiles keep independent page lists, so a page added to only one is missing from the others:
   - `_quarto-website.yml` --- the default profile (`profile.default: website` in `_quarto.yml`):
     add to the `render:` list, and to the navbar if it's a primary/navigable chapter (supplemental pages like appendices can stay in `render:` without a navbar entry).
+    Put a content page under the topic heading it belongs to in the "Chapters" menu, such as "Linear Models".
     Add every navbar page to `website.sidebar` too, in the same position,
     because the sidebar order sets the previous/next page links.
     Home stays out of the sidebar unless the opt-in `page-navigation.html` include is on (see the comments in `_quarto-website.yml`).
   - `_quarto-book.yml` --- the book/PDF TOC: add to `book.chapters:` (directly or inside a `part:` grouping)
+    The sidebar sections and the book's parts use the same topics as the "Chapters" menu, so add the page to the matching one.
   - `_quarto-handout.yml` --- a curated PDF-handout subset with its own `render:` list;
     add the page here too if it belongs in the handouts
 - Word (`docx`) handouts are rendered only on request (`publish.yml`'s `word` dispatch input, or the repository variable `RME_RENDER_WORD=true`);

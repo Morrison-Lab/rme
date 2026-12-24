@@ -181,3 +181,14 @@ body.quarto-dark .pagedtable-index-separator-right {
     max-width: min(24em, calc(100vw - 6rem));
   }
 }
+
+/* Keep a long navbar dropdown, such as Chapters, inside the window: cap it at
+ * the height below the fixed navbar and let it scroll, so the last entries
+ * stay reachable. Only where the navbar is expanded (Quarto collapses it
+ * below lg); the collapsed menu scrolls with the page. Same rule as in lds. */
+@media (min-width: 992px) {
+  .navbar .dropdown-menu {
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+}
