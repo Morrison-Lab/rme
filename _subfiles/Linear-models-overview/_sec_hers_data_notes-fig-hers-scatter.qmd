@@ -1,0 +1,5 @@
+::: notes
+In @fig-hers-scatter, each point is one patient. <!-- check-term-links: allow: "point" here is a mark on the plot, in its everyday sense -->
+The two groups cover similar [ranges](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) of age and BMI,
+and neither shows an obvious trend in LDL.
+:::

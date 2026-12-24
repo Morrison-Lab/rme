@@ -1,0 +1,24 @@
+::: {.column width=40%}
+
+::: {#tbl-lm-parallel}
+
+```{r}
+bw_lm1 <- lm(
+  formula = weight ~ sex + age,
+  data = bw
+)
+
+library(parameters)
+bw_lm1 |>
+  parameters::parameters() |>
+  parameters::print_md(
+    include_reference = include_reference_lines,
+    select = "{estimate}"
+  )
+```
+
+Regression parameter estimates for [Model @eq-lm-parallel] of `birthweight` data
+
+:::
+
+:::

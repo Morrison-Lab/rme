@@ -289,7 +289,7 @@ With a single binary observation per covariate pattern,
 the residuals have no meaningful reference distribution
 to assess the model fit against;
 this lack of a reference distribution is why
-[logistic regression](#def-logistic-regression) residuals only work for grouped data,
+[logistic regression](logistic-regression.qmd#def-logistic-regression) residuals only work for grouped data,
 with multiple observations per covariate pattern.
 
 #### Residuals plot by hand

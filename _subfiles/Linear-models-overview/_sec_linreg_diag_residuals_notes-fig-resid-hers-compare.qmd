@@ -1,0 +1,8 @@
+::: notes
+@fig-resid-hers-compare compares the two models.
+Without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) (@fig-resids-intxn-hers-smooth-no-int-2),
+the smooth declines from well above zero to well below it.
+With an intercept term (@fig-resids-intxn-hers-smooth-with-int),
+the smooth stays much closer to zero,
+dipping below it at both ends, where there are few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+:::
