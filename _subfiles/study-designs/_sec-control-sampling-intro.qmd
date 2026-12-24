@@ -1,9 +1,9 @@
-In a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study),
-investigators find people who developed a disease (the *[cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case)*)
-and choose a comparison group (the *[controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control)*).
+In a [case-control study](@sds:def-case-control-study),
+investigators find people who developed a disease (the *[cases](@sds:def-case)*)
+and choose a comparison group (the *[controls](@sds:def-control)*).
 They then compare the [odds](binary-outcome-associations.qmd#def-odds) of a past exposure in the two groups.
 
-We can think of the study as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a cohort:
+We can think of the study as a [sample](@sds:def-sample) from a cohort:
 a group of people who were all [at risk](intro-to-survival-analysis.qmd#def-number-at-risk) of the disease, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 and who were followed over some period.
 The investigators have the cases from this cohort,
@@ -18,7 +18,7 @@ Investigators can choose the controls in three ways:
 Each way of choosing the controls estimates a different measure of association [@labrecque2021casecontrol]. <!-- check-term-links: allow: a measure of association, not a measure on a set -->
 
 In this section,
-$D$ is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a person develops the disease during the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) period,
+$D$ is the [event](@pds:def-event) that a person develops the disease during the [follow-up](@mds:def-follow-up) period,
 and $E$ is the event that a person is exposed.
 
 The examples use the Western Collaborative Group Study (WCGS) [@rosenman1975coronary],
@@ -26,7 +26,7 @@ which followed `r fmt(sum(wcgs_counts$total)) |> gsub("[{}]", "", x = _)` men
 and recorded who developed coronary heart disease (CHD).
 The exposure is Type A behavior,
 and the unexposed men have Type B behavior.
-@tbl-wcgs-cohort has the [counts](https://morrison-lab.github.io/sds/data.html#def-count) for the whole cohort,
+@tbl-wcgs-cohort has the [counts](@sds:def-count) for the whole cohort,
 so we can check what each kind of case-control study would find in it.
 
 ::: {#tbl-wcgs-cohort}
@@ -45,7 +45,7 @@ wcgs_counts |>
   )
 ```
 
-CHD [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event), men, and [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) in the WCGS cohort,
+CHD [events](@pds:def-event), men, and [person-years](@mds:def-person-years) of [follow-up](@mds:def-follow-up) in the WCGS cohort,
 by behavior type.
 
 :::

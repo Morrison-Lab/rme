@@ -19,9 +19,9 @@ format:
 {{< include _subfiles/study-designs/_setup-wcgs-cohort.qmd >}}
 
 The way that a study chooses its participants determines
-which [measures of association](binary-outcome-associations.qmd) it can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+which [measures of association](binary-outcome-associations.qmd) it can [estimate](@sds:def-estimate).
 Two designs are often misread:
-[case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study)
+[case-control studies](@sds:def-case-control-study)
 and cross-sectional studies.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}

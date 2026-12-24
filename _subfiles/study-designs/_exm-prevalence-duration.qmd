@@ -13,7 +13,7 @@ prev_ratio <- prev[["exposed"]] / prev[["unexposed"]]
 ```
 
 Suppose that exposed and unexposed people both develop a disease
-at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of `r new_case_rate` per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
+at a [rate](@mds:def-rate) of `r new_case_rate` per [person-year](@mds:def-person-years).
 The exposure doesn't change the [risk](binary-outcome-associations.qmd#def-risk-epi) of getting the disease.
 But the disease lasts `r duration[["unexposed"]]` years on average in unexposed people,
 and `r duration[["exposed"]]` years on average in exposed people,
@@ -30,7 +30,7 @@ $$
 $$ {#eq-prevalence-duration-odds}
 
 We use the [inverse odds function](binary-outcome-associations.qmd#def-inv-odds)
-to turn these odds into [prevalences](https://morrison-lab.github.io/sds/classification.html#def-prevalence):
+to turn these odds into [prevalences](@sds:def-prevalence):
 
 $$
 \ba
@@ -72,8 +72,8 @@ ggplot(prevalence_curve) +
   theme_bw()
 ```
 
-[Prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) by the mean duration of a disease,
-when new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) at the same [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in everyone.
+[Prevalence](@sds:def-prevalence) by the mean duration of a disease,
+when new [cases](@sds:def-case) [occur](@pds:def-occurs) at the same [rate](@mds:def-rate) in everyone.
 
 ::::
 :::::

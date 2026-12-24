@@ -1,6 +1,6 @@
 :::{#exr-prevalence-odds}
 #### Naming what affects the number of existing cases
 
-Besides the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case),
+Besides the [rate](@mds:def-rate) of new [cases](@sds:def-case),
 what else affects how many people have a disease at a given time?
 :::
