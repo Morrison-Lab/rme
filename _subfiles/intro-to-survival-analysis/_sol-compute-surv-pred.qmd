@@ -6,7 +6,7 @@ The [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-int
 of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with that hazard:
 
 - The 0.025 quantile is ``qexp(p = 0.025, rate = 1/`r mu`)`` = `r round(qexp(0.025, rate = 1 / mu), 2)` years.
-- The 0.975 quantile is ``qexp(p = 0.975, rate = 1/`r mu`)`` = `r round(qexp(0.975, rate = 1 / mu), 1)` years.
+- The 0.975 quantile is ``qexp(p = 0.975, rate = 1/`r mu`)`` = `r round(qexp(0.975, rate = 1 / mu), 1)` years. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
 
 The 95% prediction interval therefore runs
 from `r round(qexp(0.025, rate = 1 / mu), 2)` to `r round(qexp(0.975, rate = 1 / mu), 1)` years.

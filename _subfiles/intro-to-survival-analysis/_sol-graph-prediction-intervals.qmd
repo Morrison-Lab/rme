@@ -1,6 +1,6 @@
 :::{#sol-graph-prediction-intervals}
 
-At each mean, the 0.025 and 0.975 [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) are the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval).
+At each mean, the 0.025 and 0.975 [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) are the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval). <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
 
 :::{#fig-prediction-intervals-by-mean}
 
@@ -36,7 +36,7 @@ dplyr::bind_rows(
 
 The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large.
 Lines show the mean,
-and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function).
+and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function). <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
 
 :::
 
