@@ -4,5 +4,5 @@
 autoplot(bw_lm2, which = 1, ncol = 1) |> print()
 ```
 
-`birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact): residuals versus fitted values
+`birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact): [residuals](linear-model-diagnostics.qmd#def-resid-fitted) versus [fitted values](Linear-models-overview.qmd#def-fitted-value)
 :::

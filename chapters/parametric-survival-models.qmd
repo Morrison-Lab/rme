@@ -68,6 +68,16 @@ $$
 
 {{< include _subfiles/parametric-survival-models/_exm-exp-memoryless.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-se-mle-exp.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-se-mle-exp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-se-mle-exp.qmd >}}
+
 ## Weibull Distribution
 
 The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) generalizes the exponential distribution by introducing a shape parameter $p > 0$ alongside the scale parameter $\lambda > 0$ [@kalbfleisch2011statistical].
@@ -749,6 +759,63 @@ survfit(
 
 If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.
 
+## Changing the Unit of Time {#sec-time-unit}
+
+The leukemia trial recorded time in weeks,
+but another study might report the same [hazard](intro-to-survival-analysis.qmd#def-hazard) per year.
+
+```{r}
+#| label: time-unit-setup
+#| code-fold: true
+weeks_per_year <- 365.25 / 7
+haz_week <- anderson |>
+  summarize(
+    .by = rx,
+    rate = sum(status == "relapse") / sum(survt)
+  ) |>
+  pull(rate, name = rx)
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-time-unit-hazard.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_cor-time-unit-hr.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_rem-hazard-range.qmd >}}
+
 # Combining left-truncation and interval-censoring
 
 In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](nonparametric-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](nonparametric-survival-analysis.qmd#def-interval-censoring)**.
@@ -786,3 +853,38 @@ and are the usual starting points, not because they solve the truncation half:
   It is nonparametric throughout,
   so it supports neither regression nor truncation.
 
+# Gamma Regression {#sec-gamma-regression}
+
+The other models on this page describe times,
+which may be [censored](intro-to-survival-analysis.qmd#def-right-censor).
+Other positive [outcomes](Intro-to-GLMs.qmd#def-outcome) are fully observed,
+such as medical costs and laboratory measurements.
+[Gamma regression](#def-gamma-regression) is a model for those outcomes.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_def-gamma-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-gamma-regression-fit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-gamma-vs-log-outcome.qmd >}}

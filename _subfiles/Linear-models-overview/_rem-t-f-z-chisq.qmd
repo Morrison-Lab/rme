@@ -1,0 +1,29 @@
+:::{#rem-t-f-z-chisq}
+#### The same pattern in large samples
+
+<!-- one-point-remark-ok: the second paragraph shows why the pattern holds in large samples -->
+
+The z-test and the [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) have the same relationship (@tbl-t-f-z-chisq).
+We use them when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is known,
+or in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+
+::::{#tbl-t-f-z-chisq}
+
+| [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | One [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) | $q$ coefficients | Link when $q = 1$ |
+|:--|:--|:--|:--|
+| [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors | [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test), $\nu$ df | F-test, $q$ and $\nu$ df | $F = T^2$ |
+| Known, or large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | z-test | [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), $q$ df | $\chi^2 = Z^2$ |
+
+Methods for one [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) or several.
+
+::::
+
+As $\nu$ grows,
+the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) approaches the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
+and the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $q$ times the F-statistic approaches the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $q$ df.
+With $q = 1$, the 5% critical value of the F-test is `r round(qf(0.95, 1, 10), 2)` for $\nu = 10$,
+`r round(qf(0.95, 1, 100), 2)` for $\nu = 100$,
+and `r round(qf(0.95, 1, 10000), 2)` for $\nu = 10{,}000$.
+The [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) critical value is `r round(qchisq(0.95, 1), 2)`,
+which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the z critical value, `r round(qnorm(0.975), 2)`.
+:::

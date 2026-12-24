@@ -1,21 +1,21 @@
 :::{#cor-canonical-resid-sum}
 #### With a canonical link and an intercept term, the residuals add up to zero
 
-Fit a [GLM](#def-glm) that satisfies the conditions of @thm-canonical-score,
+Fit a [GLM](Intro-to-GLMs.qmd#def-glm) that satisfies the conditions of @thm-canonical-score,
 and suppose that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\evb$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation).
 Let $\emu_i$ be the [fitted mean](Linear-models-overview.qmd#def-fitted-value) of $\Outvar_i$, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 and let $\predvar_{ij}$ be entry $j$ of $\vx_i$.
-Then every [covariate](#def-predictors) is
+Then every [covariate](Intro-to-GLMs.qmd#def-predictors) is
 [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\outvar_i - \emu_i$: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 
 $$
 \sumin \predvar_{ij} (\outvar_i - \emu_i) = 0
 $$ {#eq-canonical-resid-orthogonal}
 
-If the model also has an [intercept term](#def-linear-predictor),
+If the model also has an [intercept term](Intro-to-GLMs.qmd#def-linear-predictor),
 then the residuals add up to zero:
 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
-of the [outcomes](#def-outcome) equals the sum of the fitted means.
+of the [outcomes](Intro-to-GLMs.qmd#def-outcome) equals the sum of the fitted means.
 
 $$
 \sumin \outvar_i = \sumin \emu_i

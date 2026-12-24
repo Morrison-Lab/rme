@@ -1,0 +1,49 @@
+:::{#exm-descriptive-modeling}
+#### Summarizing how blood pressure varies with age
+
+```{r}
+#| label: explain-predict-sbp-fit
+#| code-fold: true
+sbp_data <-
+  rmb::hers |>
+  haven::zap_labels() |>
+  dplyr::filter(!is.na(SBP), !is.na(age))
+
+sbp_fit <- lm(SBP ~ age, data = sbp_data)
+sbp_slope <- coef(sbp_fit)[["age"]]
+```
+
+In the HERS trial,
+the mean systolic blood pressure at baseline was higher in older women,
+by about `r round(10 * sbp_slope, 1)` mmHg for each 10 years of age.
+@fig-descriptive-modeling shows the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line.
+This line is [descriptive modeling](#def-descriptive-modeling),
+because it summarizes the values for `r format(nrow(sbp_data), big.mark = ",")` women in two numbers,
+and it makes no claim about the reason for the pattern.
+
+:::{#fig-descriptive-modeling}
+
+```{r}
+#| label: explain-predict-sbp-plot
+#| code-fold: true
+#| fig-alt: "Scatterplot of systolic blood pressure against age for the women in HERS. The points spread widely, mostly from 100 to 180 mmHg at every age. A straight fitted line rises slowly from about 125 mmHg at the youngest ages to about 141 mmHg at the oldest."
+sbp_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = SBP) +
+  ggplot2::geom_point(alpha = 0.15) +
+  ggplot2::geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Systolic blood pressure at baseline and age, for the women in the HERS trial.
+The line is the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit.
+:::
+:::

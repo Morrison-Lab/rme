@@ -1,0 +1,20 @@
+:::: {#rem-saturated-model-names}
+#### Other names for the two models
+
+Books disagree about which model to call "saturated".
+Our [saturated model](#def-saturated-model) follows @dobson4e [Section 5.5, p. 86].
+@kleinbaum2010logistic [Chapter 9, pp. 306--311] use different names,
+which @tbl-saturated-model-names compares with ours.
+
+::: {#tbl-saturated-model-names}
+
+| Mean parameters | These notes | Kleinbaum and Klein |
+|-----------------|-------------|---------------------|
+| One for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) | [Saturated model](#def-saturated-model) | Fully parameterized model |
+| One for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | [Subject-specific saturated model](#def-subject-specific-saturated-model) | Saturated model |
+
+Kleinbaum and Klein use the name "saturated model" for the model with one mean per observation.
+
+:::
+
+::::

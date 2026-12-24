@@ -1,8 +1,38 @@
-The [link functions](#def-link-function) listed in the structure of a [GLM](#def-glm) are not all on the same footing.
+---
+title: "Canonical Links"
+subtitle: "The link that each outcome distribution singles out"
+format:
+  html: default
+  revealjs:
+    output-file: canonical-links-slides.html
+  pdf:
+    output-file: canonical-links-handout.pdf
+  docx:
+    output-file: canonical-links-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the canonical links section of the introduction to GLMs and adds no topic; the introduction records the sources -->
+
+The [link functions](Intro-to-GLMs.qmd#def-link-function) listed in the structure of a [GLM](Intro-to-GLMs.qmd#def-glm) are not all on the same footing.
 For each outcome distribution, the form of its density singles out one link.
 To say which, we need the density's *natural parameter*.
 
-{{< slidebreak >}}
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
+
+- the parts of a [generalized linear model](Intro-to-GLMs.qmd#def-glm):
+  the [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution), the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor),
+  and the [link function](Intro-to-GLMs.qmd#def-link-function)
+:::
+
+{{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
+
+# Exponential dispersion families {#sec-exp-dispersion-family}
+
+<!-- No slidebreak here: the heading shares its slide with the def-exponential-dispersion-family div. -->
 
 {{< include _subfiles/Intro-to-GLMs/_def-exponential-dispersion-family.qmd >}}
 
@@ -42,9 +72,17 @@ To say which, we need the density's *natural parameter*.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Intro-to-GLMs/_rem-variance-function-variance.qmd >}}
+@fig-variance-functions draws the three [variance functions](#def-variance-function).
+
+{{< include _subfiles/Intro-to-GLMs/_fig-variance-functions.qmd >}}
 
 {{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-variance-function-variance.qmd >}}
+
+# Canonical links {#sec-canonical-link}
+
+<!-- No slidebreak here: the heading shares its slide with the def-canonical-link div. -->
 
 {{< include _subfiles/Intro-to-GLMs/_def-canonical-link.qmd >}}
 
@@ -58,7 +96,7 @@ To say which, we need the density's *natural parameter*.
 
 {{< include _subfiles/Intro-to-GLMs/_exm-canonical-links.qmd >}}
 
-## The score function under a canonical link
+# The score function under a canonical link
 
 <!-- No slidebreak here: the heading shares its slide with the thm-canonical-score div. -->
 
@@ -70,7 +108,7 @@ To say which, we need the density's *natural parameter*.
 
 {{< include _subfiles/Intro-to-GLMs/_exm-canonical-score.qmd >}}
 
-## Residuals under a canonical link
+# Residuals under a canonical link
 
 <!-- No slidebreak here: the heading shares its slide with the cor-canonical-resid-sum div. -->
 
@@ -89,3 +127,12 @@ To say which, we need the density's *natural parameter*.
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_rem-canonical-resid-sum.qmd >}}
+
+# Exercises {.unnumbered}
+
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
