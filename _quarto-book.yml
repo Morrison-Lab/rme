@@ -32,10 +32,12 @@ book:
        - chapters/schedule.qmd
     - part: chapters/Intro-to-GLMs.qmd
       chapters:
+       - chapters/canonical-links.qmd
        - chapters/Linear-models-overview.qmd
        - chapters/linear-models-fit-and-selection.qmd
        - chapters/linear-model-diagnostics.qmd
        - chapters/linear-models-inference.qmd
+       - chapters/hers-linear-models.qmd
        - chapters/binary-outcome-associations.qmd
        - chapters/logistic-regression.qmd
        - chapters/fitting-logistic-regression-models.qmd
@@ -53,6 +55,7 @@ book:
        - chapters/proportional-hazards-models.qmd
        - chapters/fitting-proportional-hazards-models.qmd
        - chapters/building-cox-models.qmd
+       - chapters/additive-hazards-models.qmd
        - chapters/parametric-survival-models.qmd
        - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd

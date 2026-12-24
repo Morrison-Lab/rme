@@ -1,4 +1,22 @@
-The `birthweight` example carried a single [continuous predictor](https://morrison-lab.github.io/sds/data.html#def-continuous-var) (gestational age)
+---
+title: "Linear Models for the HERS Study"
+subtitle: "A worked example with several continuous predictors"
+format:
+  html: default
+  revealjs:
+    output-file: hers-linear-models-slides.html
+  pdf:
+    output-file: hers-linear-models-handout.pdf
+  docx:
+    output-file: hers-linear-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the HERS example of the linear models chapter and adds no topic -->
+
+The `birthweight` example in the [previous chapters](Linear-models-overview.qmd) carried a single [continuous predictor](https://morrison-lab.github.io/sds/data.html#def-continuous-var) (gestational age)
 alongside a binary group (sex),
 so every fitted model was a line --- or a pair of lines --- in a plane.
 
@@ -15,6 +33,16 @@ the figures in the following subsections are interactive plots you can rotate.
 We then assess and compare these models
 with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd) and [Diagnostics](linear-model-diagnostics.qmd) chapters.
 :::
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+- the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter,
+  for the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+- the [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd) chapter
+- the [Diagnostics](linear-model-diagnostics.qmd) chapter
+- the [Inference about Linear Models](linear-models-inference.qmd) chapter
+:::
+
+# Data and models {#sec-multiple-lm-hers}
 
 ## The `hers` data {.smaller}
 
@@ -43,6 +71,8 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
 
+# Comparing and checking the models
+
 ## Goodness of fit {.smaller}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_gof.qmd >}}
@@ -60,3 +90,8 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 ## Model selection {.smaller}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_model_selection.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,9 @@
+::: notes
+If the model is adequate and the fitted means are not too small,
+$X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom,
+where $p$ is the number of regression coefficients,
+so $X^2 / (n - p)$ should be close to 1;
+a ratio well above 1 suggests [overdispersion](count-regression.qmd#def-overdispersion)
+[@dunn2018generalized, Chapter 7].
+The [count regression chapter](count-regression.qmd) returns to overdispersion.
+:::
