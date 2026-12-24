@@ -4,13 +4,13 @@
 Suppose censoring is [noninformative](intro-to-survival-analysis.qmd#def-noninformative-censoring).
 Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model)
 has one term per subject:
-the [log hazard](proportional-hazards-models.qmd#def-loghaz) at the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $Y_j$, if the subject failed then ($D_j = 1$),
-minus the subject's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at $Y_j$:
+the [log hazard](proportional-hazards-models.qmd#def-loghaz) at the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $\Outvar_j$, if the subject failed then ($D_j = 1$),
+minus the subject's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at $\Outvar_j$:
 
 $$
-\llikf{\vb, \blue{\haz_0}} = \sum_{j=1}^n \cb{
-D_j \paren{\blue{\logf{\haz_0(Y_j)}} + \tp{\vx_j}\vb}
-- \blue{\cuhaz_0(Y_j)} \red{\hazfactor(\vx_j)}
+\llikf{\vb, \blue{\haz_0}} = \sumjn \cb{
+D_j \paren{\blue{\logf{\haz_0(\Outvar_j)}} + \tprod{\vx_j}{\vb}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}
 }
 $$ {#eq-ph-full-loglik}
 :::

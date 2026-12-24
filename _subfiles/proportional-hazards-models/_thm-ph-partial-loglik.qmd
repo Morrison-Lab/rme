@@ -2,11 +2,11 @@
 #### The log partial likelihood is a sum over the event times
 
 Suppose there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [Cox partial likelihood](#def-ph-partial-lik) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one term per event time: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [Cox partial likelihood](#def-ph-partial-lik) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one term per event time: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the display equation shows it -->
 the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) of the subject who fails,
 minus the logarithm of the [risk-set score total](#def-ph-risk-set-score):
 
 $$
-\llik^*(\vb) = \sum_{i=1}^K \cb{\tp{\vx_{(i)}}\vb - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\llik^*(\vb) = \sumto{i}{K} \cb{\tprod{\vx_{(i)}}{\vb} - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 $$ {#eq-ph-partial-loglik}
 :::

@@ -6,17 +6,17 @@ The derivative of the [risk score](proportional-hazards-models.qmd#def-risk-scor
 
 $$
 \ba
-\deriv{\tp{\vb}} \smean{\vx}_i
+\deriv{\tp{\vb}} \samplemean{\vx}{i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 &= \deriv{\tp{\vb}} \cb{\frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \vx_k}
 \\ &\quad \text{(definition of the mean)}
-\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \vx_k \deriv{\tp{\vb}} \red{\hazfactor(\vx_k)}
- - \smean{\vx}_i \frac{1}{\red{S_i}} \deriv{\tp{\vb}} \red{S_i}
+\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \vx_k \deriv{\tp{\vb}} \red{\hazfactor(\vx_k)} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+ - \samplemean{\vx}{i} \frac{1}{\red{S_i}} \deriv{\tp{\vb}} \red{S_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(quotient rule)}
 \\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \vx_k \tp{\vx_k}
- - \smean{\vx}_i \tp{\smean{\vx}_i}
+ - \soprod{\samplemean{\vx}{i}}
 \\ &\quad \text{(derivatives of the risk score and of } S_i \text{)}
 \\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
- \paren{\vx_k - \smean{\vx}_i} \tp{\paren{\vx_k - \smean{\vx}_i}}
+ \soprod{\devof{\vx_k}{\samplemean{\vx}{i}}}
 \\ &\quad \text{(mean outer product minus outer product of the mean)}
 \\ &= \mat{V}_i
 \\ &\quad \text{(definition of the covariance matrix)}

@@ -2,13 +2,13 @@
 #### The partial score is a sum of observed minus expected covariates
 
 Suppose there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Then the gradient of the [log partial likelihood](#thm-ph-partial-loglik)
+Then the gradient of the [log partial likelihood](#thm-ph-partial-loglik) <!-- check-prose-symbols: allow: the display equation shows it -->
 is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), over the event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 of the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of the subject who fails
-minus the [risk-set covariate mean](#def-ph-risk-set-mean):
+minus the [risk-set covariate mean](#def-ph-risk-set-mean): <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
 \underbrace{\score^*(\vb)}_{p \times 1}
-= \sum_{i=1}^K \paren{\underbrace{\vx_{(i)}}_{p \times 1} - \underbrace{\smean{\vx}_i}_{p \times 1}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+= \sumtof{i}{K}{\dims{\vx_{(i)}}{p \times 1} - \dims{\samplemean{\vx}{i}}{p \times 1}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 $$ {#eq-ph-partial-score}
 :::

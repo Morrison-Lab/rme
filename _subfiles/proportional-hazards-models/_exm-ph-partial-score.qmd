@@ -11,20 +11,20 @@ For the subjects in @tbl-cox-four, @thm-ph-partial-score and @exm-ph-risk-set-me
 
 $$
 \ba
-\score^*(\beta)
-&= \paren{1 - \frac{\ef{\beta}}{1 + \ef{\beta}}}
- + \paren{0 - \frac{\ef{\beta}}{2 + \ef{\beta}}}
- + \paren{1 - \frac{\ef{\beta}}{1 + \ef{\beta}}}
-\\ &= \frac{2}{1 + \ef{\beta}} - \frac{\ef{\beta}}{2 + \ef{\beta}}
+\score^*(\regcoef)
+&= \devof{1}{\frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+ + \devof{0}{\frac{\ef{\regcoef}}{2 + \ef{\regcoef}}}
+ + \devof{1}{\frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+\\ &= \frac{2}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
 \ea
 $$ {#eq-cox-four-score}
 
-Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) equation in $\ef{\beta}$:
+Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) equation in $\ef{\regcoef}$:
 
 $$
 \ba
-0 &= 2\paren{2 + \ef{\beta}} - \ef{\beta}\paren{1 + \ef{\beta}}
-\\ &= 4 + \ef{\beta} - \sqf{\ef{\beta}}
+0 &= 2\paren{2 + \ef{\regcoef}} - \ef{\regcoef}\paren{1 + \ef{\regcoef}}
+\\ &= 4 + \ef{\regcoef} - \sqf{\ef{\regcoef}}
 \ea
 $$ {#eq-cox-four-quadratic}
 

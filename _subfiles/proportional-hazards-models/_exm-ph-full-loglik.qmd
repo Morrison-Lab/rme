@@ -9,7 +9,7 @@ By @thm-ph-full-loglik, their terms are
 
 $$
 \ba
-\text{A:} &\quad \blue{\logf{\haz_0(2)}} + \beta - \blue{\cuhaz_0(2)} \red{\ef{\beta}}
+\text{A:} &\quad \blue{\logf{\haz_0(2)}} + \regcoef - \blue{\cuhaz_0(2)} \red{\ef{\regcoef}}
 \\
 \text{D:} &\quad -\blue{\cuhaz_0(7)}
 \ea

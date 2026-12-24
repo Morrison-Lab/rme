@@ -1,14 +1,16 @@
 :::{#def-ph-risk-set-cov}
 #### Risk-set covariate covariance matrix
 
+<!-- wiktionary-link: no-entry: risk-set -->
+
 The **risk-set covariate covariance matrix** at event time $t_i$ <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 is the average, weighted by the [risk scores](proportional-hazards-models.qmd#def-risk-score),
-of the [outer products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of the [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) from their [risk-set mean](#def-ph-risk-set-mean):
+of the [outer products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of the [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) from their [risk-set mean](#def-ph-risk-set-mean) [@wiktionary_covariate; @wikipedia_covariance_matrix]: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
 \underbrace{\mat{V}_i}_{p \times p} \eqdef
 \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
-\underbrace{\paren{\vx_k - \smean{\vx}_i}}_{p \times 1}
-\underbrace{\tp{\paren{\vx_k - \smean{\vx}_i}}}_{1 \times p}
+\dims{\devof{\vx_k}{\samplemean{\vx}{i}}}{p \times 1}
+\dims{\tp{\devof{\vx_k}{\samplemean{\vx}{i}}}}{1 \times p}
 $$ {#eq-ph-risk-set-cov}
 :::

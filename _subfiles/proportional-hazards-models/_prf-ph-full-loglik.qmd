@@ -5,22 +5,22 @@ Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.htm
 $$
 \ba
 \llikf{\vb, \blue{\haz_0}}
-&\eqdef \logf{\prod_{j=1}^n \surv(Y_j \given \vx_j) \haz(Y_j \given \vx_j)^{D_j}}
-\\ &= \sum_{j=1}^n \cb{\logf{\surv(Y_j \given \vx_j)} + D_j \logf{\haz(Y_j \given \vx_j)}}
+&\eqdef \logf{\prodto{j}{\nobs} \surv(\Outvar_j \given \vx_j) \haz(\Outvar_j \given \vx_j)^{D_j}}
+\\ &= \sumjn \cb{\logf{\surv(\Outvar_j \given \vx_j)} + D_j \logf{\haz(\Outvar_j \given \vx_j)}}
 \\ &\quad \text{(logarithms of a product and of a power)}
-\\ &= \sum_{j=1}^n \cb{D_j \logf{\haz(Y_j \given \vx_j)} - \cuhaz(Y_j \given \vx_j)}
+\\ &= \sumjn \cb{D_j \logf{\haz(\Outvar_j \given \vx_j)} - \cuhaz(\Outvar_j \given \vx_j)}
 \\ &\quad \text{(log survival is minus the cumulative hazard)}
-\\ &= \sum_{j=1}^n \cb{
-D_j \logf{\blue{\haz_0(Y_j)} \red{\hazfactor(\vx_j)}}
-- \blue{\cuhaz_0(Y_j)} \red{\hazfactor(\vx_j)}}
+\\ &= \sumjn \cb{
+D_j \logf{\blue{\haz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
 \\ &\quad \text{(proportional hazards)}
-\\ &= \sum_{j=1}^n \cb{
-D_j \paren{\blue{\logf{\haz_0(Y_j)}} + \logf{\red{\hazfactor(\vx_j)}}}
-- \blue{\cuhaz_0(Y_j)} \red{\hazfactor(\vx_j)}}
+\\ &= \sumjn \cb{
+D_j \paren{\blue{\logf{\haz_0(\Outvar_j)}} + \logf{\red{\hazfactor(\vx_j)}}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
 \\ &\quad \text{(logarithm of a product)}
-\\ &= \sum_{j=1}^n \cb{
-D_j \paren{\blue{\logf{\haz_0(Y_j)}} + \tp{\vx_j}\vb}
-- \blue{\cuhaz_0(Y_j)} \red{\hazfactor(\vx_j)}}
+\\ &= \sumjn \cb{
+D_j \paren{\blue{\logf{\haz_0(\Outvar_j)}} + \tprod{\vx_j}{\vb}}
+- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}
 \\ &\quad \text{(definition of the risk score)}
 \ea
 $$ {#eq-ph-full-loglik-steps}

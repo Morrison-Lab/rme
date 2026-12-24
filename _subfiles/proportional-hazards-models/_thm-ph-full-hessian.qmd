@@ -2,14 +2,14 @@
 #### The full Hessian for the coefficients is minus a weighted sum of outer products
 
 Take the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) as given.
-Then the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of the [full log-likelihood](#thm-ph-full-loglik) with respect to the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination)
+Then the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of the [full log-likelihood](#thm-ph-full-loglik) with respect to the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\vb$
 is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the subjects of the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) with itself,
 weighted by the subject's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time:
 
 $$
-\underbrace{\deriv{\vb}\deriv{\tp{\vb}} \llikf{\vb, \blue{\haz_0}}}_{p \times p}
-= -\sum_{j=1}^n
-\underbrace{\blue{\cuhaz_0(Y_j)} \red{\hazfactor(\vx_j)}}_{1 \times 1}
-\underbrace{\vx_j}_{p \times 1} \underbrace{\tp{\vx_j}}_{1 \times p}
+\underbrace{\deriv{\vb}\deriv{\tp{\vb}} \llikf{\vb, \blue{\haz_0}}}_{p \times p} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+= -\sumjn
+\underbrace{\blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}_{1 \times 1}
+\dims{\vx_j}{p \times 1} \dims{\tp{\vx_j}}{1 \times p}
 $$ {#eq-ph-full-hessian}
 :::

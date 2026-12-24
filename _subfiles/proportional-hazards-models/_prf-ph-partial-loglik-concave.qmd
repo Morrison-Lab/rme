@@ -2,11 +2,11 @@
 
 $$
 \ba
-\tp{\va} \hess^*(\vb) \va
-&= -\sum_{i=1}^K \tp{\va} \mat{V}_i \va
+\qform{\hess^*(\vb)}{\va}
+&= -\sumto{i}{K} \qform{\mat{V}_i}{\va}
 \\ &\quad \text{(partial Hessian)}
-\\ &= -\sum_{i=1}^K \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
- \sqf{\tp{\va}\paren{\vx_k - \smean{\vx}_i}}
+\\ &= -\sumto{i}{K} \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
+ \sqf{\tprod{\va}{\devof{\vx_k}{\samplemean{\vx}{i}}}}
 \\ &\quad \text{(definition of the covariance matrix)}
 \\ &\le 0
 \\ &\quad \text{(risk scores are positive, and squares are at least 0)}

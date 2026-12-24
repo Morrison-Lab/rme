@@ -22,7 +22,7 @@ at the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate
 
 :::{#tbl-cox-four-expected}
 
-| Subject | $x_j$ | $D_j$ | $\ecuhaz_0(Y_j)$ | [Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Observed minus expected |
+| Subject | $\predvar_j$ | $D_j$ | $\ecuhaz_0(\Outvar_j)$ | [Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Observed minus expected |
 |:-------:|:-----:|:-----:|:----------------:|:--------:|:-----------------------:|
 | A | 1 | 1 | `r sprintf("%.3f", cox_four_expected$cuhaz[1])` | `r sprintf("%.2f", cox_four_expected$expected[1])` | `r sprintf("%.2f", cox_four_expected$residual[1])` |
 | B | 0 | 1 | `r sprintf("%.3f", cox_four_expected$cuhaz[2])` | `r sprintf("%.2f", cox_four_expected$expected[2])` | `r sprintf("%.2f", cox_four_expected$residual[2])` |

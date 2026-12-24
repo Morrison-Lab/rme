@@ -19,17 +19,17 @@ Follow-up of four subjects
 
 :::
 
-Exposed subjects have [risk score](proportional-hazards-models.qmd#def-risk-score) $\ef{\beta}$,
+Exposed subjects have [risk score](proportional-hazards-models.qmd#def-risk-score) $\ef{\regcoef}$,
 and unexposed subjects have risk score 1.
-At year 2, all four subjects are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk);
-at year 4, B, C, and D are;
-and at year 5, C and D are.
+At year 2, all four subjects are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+At year 4, B, C, and D are still at risk.
+At year 5, only C and D are.
 So the [risk-set score totals](#def-ph-risk-set-score) are
 
 $$
-\red{S_1} = 2 + 2\ef{\beta},
-\quad \red{S_2} = 2 + \ef{\beta},
-\quad \red{S_3} = 1 + \ef{\beta}
+\red{S_1} = 2 + 2\ef{\regcoef},
+\quad \red{S_2} = 2 + \ef{\regcoef},
+\quad \red{S_3} = 1 + \ef{\regcoef}
 $$ {#eq-cox-four-totals}
 
 A and C are exposed and B is not.
@@ -37,10 +37,10 @@ By @thm-ph-partial-loglik:
 
 $$
 \ba
-\llik^*(\beta)
-&= \cb{\beta - \logf{2 + 2\ef{\beta}}}
-\\ &\quad + \cb{0 - \logf{2 + \ef{\beta}}}
-\\ &\quad + \cb{\beta - \logf{1 + \ef{\beta}}}
+\llik^*(\regcoef)
+&= \cb{\regcoef - \logf{2 + 2\ef{\regcoef}}}
+\\ &\quad + \cb{0 - \logf{2 + \ef{\regcoef}}}
+\\ &\quad + \cb{\regcoef - \logf{1 + \ef{\regcoef}}}
 \ea
 $$ {#eq-cox-four-loglik}
 
