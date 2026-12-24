@@ -759,6 +759,63 @@ survfit(
 
 If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.
 
+## Changing the Unit of Time {#sec-time-unit}
+
+The leukemia trial recorded time in weeks,
+but another study might report the same [hazard](intro-to-survival-analysis.qmd#def-hazard) per year.
+
+```{r}
+#| label: time-unit-setup
+#| code-fold: true
+weeks_per_year <- 365.25 / 7
+haz_week <- anderson |>
+  summarize(
+    .by = rx,
+    rate = sum(status == "relapse") / sum(survt)
+  ) |>
+  pull(rate, name = rx)
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-time-unit-hazard.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-time-unit-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_cor-time-unit-hr.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-time-unit-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_rem-hazard-range.qmd >}}
+
 # Combining left-truncation and interval-censoring
 
 In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](nonparametric-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](nonparametric-survival-analysis.qmd#def-interval-censoring)**.
