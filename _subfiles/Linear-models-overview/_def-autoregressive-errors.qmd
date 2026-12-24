@@ -1,12 +1,14 @@
 :::{#def-autoregressive-errors}
 #### Autoregressive errors
 
-Let $\eps_t$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean)
+<!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
+
+Let $\eps_t$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
 of the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) at position $t$ of the ordered [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 in a [linear regression model](Linear-models-overview.qmd#def-lm-general-form).
 
 The errors are **autoregressive of order $p$**,
-written **AR($p$)**,
+also called **AR($p$)**,
 if each error is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the $p$ errors before it,
 plus new [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise):
 

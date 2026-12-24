@@ -1,7 +1,9 @@
 :::{#thm-breusch-godfrey-null}
 #### The Breusch-Godfrey statistic is approximately chi-squared when the errors are independent
 
-Suppose the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [autoregressive of order](#def-autoregressive-errors) $p$.
+<!-- check-example-placement: allow: @exm-breusch-godfrey-nile, at the end of this section, uses all three ideas -->
+
+Suppose the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [autoregressive of order](#def-autoregressive-errors) $p$. <!-- check-prose-symbols: allow: the linked definition gives the symbol -->
 Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that $\rho_1, \ldots, \rho_p$ are all zero,
 the [Breusch-Godfrey statistic](#def-breusch-godfrey-diagnostic) has approximately a [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
 with $p$ degrees of freedom in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) <!-- check-term-links: allow: "degrees" here is part of "degrees of freedom", not the degree of a polynomial -->

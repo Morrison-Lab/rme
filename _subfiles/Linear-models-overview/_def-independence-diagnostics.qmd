@@ -1,6 +1,8 @@
 :::{#def-independence-diagnostics}
 #### Common diagnostics for independence
 
+<!-- def-prose-ok: a list of plots and tests -->
+
 1. [Residuals](linear-model-diagnostics.qmd#def-resid-fitted) versus observation order (or time) plots:
 patterns, runs, or drifts can indicate dependence
 [@kutner2005applied, Chapter 12].

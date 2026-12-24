@@ -1,12 +1,14 @@
 :::{#def-breusch-godfrey-diagnostic}
 #### Breusch-Godfrey statistic
 
-Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared)
+<!-- check-example-placement: allow: @exm-breusch-godfrey-nile, at the end of this section, uses all three ideas -->
+
+Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
 of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$.
 The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this coefficient
-[@breusch1978testing; @godfrey1978testing]:
+[@breusch1978testing; @godfrey1978testing; @wikipedia_breusch-godfrey; @wiktionary_statistic]:
 
 $$
-\text{BG} \eqdef n R^2_{\text{BG}}
+\text{BG} \eqdef \nobs R^2_{\text{BG}}
 $$ {#eq-breusch-godfrey}
 :::

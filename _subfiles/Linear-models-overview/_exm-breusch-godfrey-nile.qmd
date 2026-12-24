@@ -25,7 +25,7 @@ lmtest::bgtest(nile_trend, order = 4)
 $$
 \ba
 \text{BG}
-&\eqdef n R^2_{\text{BG}}
+&\eqdef \nobs R^2_{\text{BG}}
 && \text{(definition)}
 \\
 &= `r nobs(nile_bg_fit)` \times `r round(nile_bg_r2, 5)`

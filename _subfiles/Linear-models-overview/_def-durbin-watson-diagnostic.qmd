@@ -4,9 +4,9 @@
 The **Durbin-Watson statistic** is
 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of squared changes between successive [residuals](linear-model-diagnostics.qmd#def-resid-fitted),
 divided by the sum of squared residuals
-[@kutner2005applied, Chapter 12; @chatterjee2015regression, Chapter 8]:
+[@kutner2005applied, Chapter 12; @chatterjee2015regression, Chapter 8; @wikipedia_durbin-watson_statistic]:
 
 $$
-d \eqdef \frac{\sum_{t=2}^{n} \paren{\resid_t - \resid_{t-1}}^2}{\sum_{t=1}^{n} \resid_t^2}
+d \eqdef \frac{\sum_{t=2}^{\nobs} \devof{\resid_t}{\resid_{t-1}}^2}{\sumn{t} \resid_t^2}
 $$ {#eq-durbin-watson}
 :::

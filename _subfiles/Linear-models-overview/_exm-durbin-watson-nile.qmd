@@ -57,7 +57,7 @@ the [Durbin-Watson statistic](#def-durbin-watson-diagnostic) is:
 $$
 \ba
 d
-&= 2(1 - r_1) - \frac{\resid_1^2 + \resid_n^2}{\sum_{t=1}^n \resid_t^2}
+&= 2(1 - r_1) - \frac{\resid_1^2 + \resid_\nobs^2}{\sumn{t} \resid_t^2}
 && \text{(theorem)}
 \\
 &\approx 2(1 - `r round(nile_r1, 4)`) - `r round(nile_ends, 4)`
