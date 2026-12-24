@@ -15,12 +15,16 @@
 -   `delta`: study exit reason (death/relapse vs [censored](intro-to-survival-analysis.qmd#def-right-censor))
 -   `wtime`: waiting time to transplant (in months)
 -   `score`: Karnofsky score:
-   -   80--100: Able to carry on normal activity and to work; no special
+   -   80--100: Able to carry on normal activity and to work.
+    No special
     care needed.
-   -   50--70: Unable to work; able to live at home and care for most
-    personal needs; varying amount of assistance needed.
-   -   0--40: Unable to care for self; requires equivalent of
-    institutional or hospital care; disease may be progressing rapidly.
+   -   50--70: Unable to work.
+    Able to live at home and care for most
+    personal needs, with a varying amount of assistance needed.
+   -   0--40: Unable to care for self.
+    Requires equivalent of
+    institutional or hospital care.
+    Disease may be progressing rapidly.
 
 ### Data
 
@@ -855,7 +859,7 @@ way to [linear regression](Linear-models-overview.qmd#def-lm-general-form), [log
 <!-- local-definition-ok: this one is built from martingale residuals, and the logistic regression one from the binomial likelihood -->
 
 The **deviance residual** for subject $i$ is defined as
-[@klein2003survival, §11.5]:
+[@klein2003survival, §11.5; @wiktionary_deviance; @wiktionary_residual]:
 
 $$
 \ba
@@ -923,6 +927,10 @@ Worth examining.
 
 #### dfbeta
 
+<!-- wiktionary-link: no-entry: dfbeta -->
+
+<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
+
 The **dfbeta** for observation $i$ is the approximate change in the
 coefficient vector $\evb$ if subject $i$ were removed from the data:
 $$\text{dfbeta}_i \approx \evb - \evb_{(-i)}$$
@@ -935,8 +943,6 @@ computed via a one-step [Newton](https://morrison-lab.github.io/sds/mle-data-exa
 :::{#def-dfbetas}
 
 #### dfbetas
-
-<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
 
 The **dfbetas** for observation $i$ standardizes the dfbeta (@def-dfbeta) by the estimated [standard
 error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of each coefficient:
@@ -1683,8 +1689,9 @@ results of adding or removing variables.
 -   We form a variable `precovery` which is = 0 before platelet recovery
     and is = 1 after platelet recovery, if it occurs.
 -   For each subject where platelet recovery occurs, we set up multiple
-    records (lines in the data frame); for example one from t = 0 to the
-    time of platelet recovery, and one from that time to relapse,
+    records (lines in the data frame).
+    For example, one goes from t = 0 to the
+    time of platelet recovery, and one goes from that time to relapse,
     death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
 -   We do the same for acute GVHD and chronic GVHD.
 -   For each record, the covariates are constant.
