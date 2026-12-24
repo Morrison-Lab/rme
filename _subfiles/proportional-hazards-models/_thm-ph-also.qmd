@@ -6,7 +6,7 @@ If $\haz(t|\vx) = \haz_0(t)\hazfactor(\vx)$ and $\hazfactor(\vx) = \expf{\reglin
 then the [log-hazard](#def-loghaz) is the [baseline log-hazard](#def-base-loghaz) plus a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [covariates](Intro-to-GLMs.qmd#def-predictors):
 
 $$
-\loghaz(t|\vx) = \loghaz_0(t) + \beta_1x_1+\cdots+\beta_px_p
+\loghaz(t|\vx) = \loghaz_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
 $$ {#eq-ph-also}
 
 :::
@@ -24,7 +24,7 @@ $$
 &= \loghaz_0(t) + \logf{\hazfactor(\vx)} && \text{(definition of } \loghaz_0(t)\text{)} \\
 &= \loghaz_0(t) + \logf{\expf{\reglincomb}} && \text{(second hypothesis)} \\
 &= \loghaz_0(t) + \reglincomb && \text{(log inverts exp)} \\
-&= \loghaz_0(t) + \beta_1x_1+\cdots+\beta_px_p && \text{(definition of dot product)}
+&= \loghaz_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p && \text{(definition of dot product)}
 \ea
 $$ {#eq-prf-ph-also}
 

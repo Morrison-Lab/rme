@@ -4,7 +4,7 @@
 
 In the [6-MP leukemia trial](nonparametric-survival-analysis.qmd#exm-6mp-leukemia),
 suppose that the time to relapse has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) in each arm.
-Let $x = 1$ for 6-MP and $x = 0$ for placebo.
+Let $\predvar = 1$ for 6-MP and $\predvar = 0$ for placebo.
 Each arm's [hazard](intro-to-survival-analysis.qmd#def-hazard) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by its number of relapses divided by its person-weeks of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
 
 ```{r}
