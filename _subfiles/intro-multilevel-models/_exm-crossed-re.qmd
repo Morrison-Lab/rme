@@ -1,0 +1,58 @@
+:::{#exm-crossed-re}
+#### Variance components of the penicillin assay
+
+We fit the crossed model to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-crossed-effects.
+The [outcome](Intro-to-GLMs.qmd#def-outcome) is the diameter, in millimeters,
+of the zone around the penicillin
+where the bacteria did not grow:
+
+```{r}
+#| label: penicillin-lmer
+#| code-fold: show
+penicillin_lmer <- lmer(
+  diameter ~ 1 + (1 | plate) + (1 | sample),
+  data = Penicillin
+)
+stopifnot(is.null(penicillin_lmer@optinfo$conv$lme4$code))
+penicillin_vc <- as.data.frame(VarCorr(penicillin_lmer))
+penicillin_var <- setNames(penicillin_vc$vcov, penicillin_vc$grp)
+round(penicillin_var, 3)
+```
+
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between samples,
+`r round(penicillin_var[["sample"]], 3)`,
+is `r round(penicillin_var[["sample"]] / penicillin_var[["plate"]], 1)` times
+the estimated variance between plates,
+`r round(penicillin_var[["plate"]], 3)`.
+@fig-crossed-re shows both kinds of variation.
+
+::::{#fig-crossed-re}
+
+```{r}
+#| label: crossed-re-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Line graph of zone diameter against plate,
+#|   with one line for each of six penicillin samples.
+#|   The lines rise and fall together from plate to plate.
+#|   They stay in nearly the same order,
+#|   with the highest about 6 millimeters above the lowest.
+ggplot2::ggplot(Penicillin) +
+  ggplot2::aes(
+    x = plate, y = diameter,
+    color = sample, linetype = sample, group = sample
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "Plate", y = "Zone diameter (mm)",
+    color = "Sample", linetype = "Sample"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The diameters differ between samples more than between plates.
+Each line is one penicillin sample.
+
+::::
+:::

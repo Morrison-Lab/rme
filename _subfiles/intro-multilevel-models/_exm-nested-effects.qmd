@@ -1,0 +1,36 @@
+:::{#exm-nested-effects}
+#### Casks of paste within deliveries
+
+The `Pastes` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `lme4` package [@bates2015lme4]
+record the strength of a chemical paste
+that arrived in 10 deliveries.
+Three casks from each delivery were tested, twice each.
+Each cask came in exactly one delivery,
+so casks are [nested](#def-nested-effects) within deliveries,
+as @fig-nested-effects shows.
+
+::::{#fig-nested-effects}
+
+```{r}
+#| label: nested-effects-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Grid with three deliveries as rows and nine casks as columns.
+#|   Each column has one filled cell.
+#|   The filled cells form three blocks of three, one block per delivery.
+pastes_cells <- subset(Pastes, batch %in% c("A", "B", "C"))
+pastes_cells <- unique(pastes_cells[c("batch", "sample")])
+ggplot2::ggplot(pastes_cells) +
+  ggplot2::aes(x = sample, y = batch) +
+  ggplot2::geom_tile(fill = "#0072B2", color = "white") +
+  ggplot2::labs(x = "Cask", y = "Delivery") +
+  ggplot2::theme_bw()
+```
+
+Each cask belongs to one delivery.
+A filled cell [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that the cask in that [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column)
+came in the delivery in that row.
+The first three deliveries are shown.
+
+::::
+:::

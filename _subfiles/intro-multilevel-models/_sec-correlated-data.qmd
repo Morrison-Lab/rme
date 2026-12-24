@@ -37,12 +37,27 @@ and we want conclusions that apply to patients beyond these 20,
 so patient is a random effect.
 :::
 
-Random effects can be **nested** or **crossed**.
-Effects are nested when each lower-level group belongs to exactly one higher-level group,
-such as batches within laboratories.
-Effects are crossed when every level of one factor can appear with every level of the other,
-such as patients and raters when every rater scores every patient
-[@rocke2021epi204].
+Two [random effects](#def-random-effect) in one model can be related in different ways.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-nested-effects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-nested-effects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-crossed-effects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-crossed-effects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_rem-nested-or-crossed.qmd >}}
 
 {{< slidebreak >}}
 

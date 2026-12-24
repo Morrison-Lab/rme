@@ -1,0 +1,21 @@
+:::{#thm-crossed-re-cov}
+#### Measurements in the crossed model covary through the effects they share
+
+In the two-way crossed random-effects model (@def-crossed-re),
+the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of two measurements is
+the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
+
+$$
+\Cov{Y_{ij}, Y_{i'j'}} =
+\begin{cases}
+\sigma_P^2 + \sigma_S^2 + \sigma^2 & \text{if } i' = i,\ j' = j
+\\
+\sigma_P^2 & \text{if } i' = i,\ j' \ne j
+\\
+\sigma_S^2 & \text{if } i' \ne i,\ j' = j
+\\
+0 & \text{if } i' \ne i,\ j' \ne j
+\end{cases}
+$$ {#eq-crossed-re-cov}
+
+:::

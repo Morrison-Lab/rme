@@ -1,0 +1,24 @@
+:::{#sol-crossed-re-cov}
+#### Two samples on the same plate
+
+$$
+\ba
+\Cov{Y_{11}, Y_{12}}
+&= \Cov{\mu + P_1 + S_1 + \epsilon_{11},\ \mu + P_1 + S_2 + \epsilon_{12}}
+&& \text{(model)}
+\\
+&= \Cov{P_1 + S_1 + \epsilon_{11},\ P_1 + S_2 + \epsilon_{12}}
+&& \text{(drop } \mu \text{)}
+\\
+&= \Cov{P_1, P_1}
+&& \text{(other pairs independent)}
+\\
+&= \sigma_P^2
+&& \text{(variance of } P_1 \text{)}
+\ea
+$$ {#eq-sol-crossed-re-cov}
+
+The two measurements share only the plate effect,
+so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the plate effect.
+
+:::

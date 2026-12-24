@@ -1,0 +1,19 @@
+:::{#def-crossed-re}
+#### Two-way crossed random-effects model
+
+Suppose that each of $a$ plates is used to test each of $b$ samples once.
+Let $Y_{ij}$ be the measurement of sample $j$ on plate $i$.
+The **two-way crossed random-effects model** is
+
+$$
+Y_{ij} \eqdef \mu + P_i + S_j + \epsilon_{ij}
+$$ {#eq-crossed-re}
+
+where:
+
+- $P_i \siid \ndist{0, \sigma_P^2}$ is the [random effect](#def-random-effect) of plate $i$;
+- $S_j \siid \ndist{0, \sigma_S^2}$ is the random effect of sample $j$;
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the measurement error;
+- all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+:::
