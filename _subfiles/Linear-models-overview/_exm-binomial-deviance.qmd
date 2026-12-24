@@ -51,7 +51,7 @@ Both calculations give $D = `r round(deviance(beetle_fit), 2)`$.
 #|   to 1 at the highest dose.
 #|   The points lie close to the curve.
 #|   The third and fourth points lie below the curve,
-#|   and the last four lie on or above it.
+#|   and the last four lie on or very near it.
 beetle_grid <- data.frame(
   dose = seq(
     min(BeetleMortality$dose),

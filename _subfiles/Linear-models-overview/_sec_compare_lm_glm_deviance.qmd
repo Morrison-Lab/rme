@@ -122,7 +122,7 @@ $$D_1 - D_2 \;\dot \sim\; \chi^2_{p_2 - p_1}$$
 
 This asymptotic result replaces the exact F-test used for Gaussian models.
 
-#### Saturated vs. fully parametrized models with replicates {#sec-sat-vs-full}
+#### Two kinds of saturated model for data with replicates {#sec-sat-vs-full}
 
 When some covariate patterns appear more than once (i.e., when there are **replicates**),
 it is important to distinguish between two special models:
@@ -130,17 +130,17 @@ it is important to distinguish between two special models:
 - The [saturated model](#def-saturated-model) has one free mean parameter
   per distinct covariate pattern
   ($q$ parameters, where $q \leq n$ is the number of unique patterns).
-- The [fully parametrized model](#def-fully-parametrized-model)
+- The [subject-specific saturated model](#def-subject-specific-saturated-model)
   has one free mean parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
   ($n$ parameters).
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_def-fully-parametrized-model.qmd >}}
+{{< include _subfiles/Linear-models-overview/_def-subject-specific-saturated-model.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_exm-fully-parametrized-model.qmd >}}
+{{< include _subfiles/Linear-models-overview/_exm-subject-specific-saturated-model.qmd >}}
 
 {{< slidebreak >}}
 
@@ -148,10 +148,13 @@ When there are no replicates ($q = n$), these two coincide.
 When there are replicates ($q < n$), the saturated model constrains all
 observations sharing a covariate pattern to have the same mean,
 but places no constraint on means across different patterns.
-See @kleinbaum2010logistic for further discussion of this distinction.
 
 Deviance is always measured relative to the **saturated model**,
-not the fully parametrized model.
+not the subject-specific saturated model.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-saturated-model-names.qmd >}}
 
 ##### Gaussian deviance with replicates
 
@@ -207,11 +210,11 @@ $$
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-4.qmd >}}
 
 When binomial data is **ungrouped** (individual Bernoulli observations, $n_i = 1$),
-R uses the [fully parametrized model](#def-fully-parametrized-model) as its reference ---
+R uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as its reference ---
 assigning $\hat\pi_i = y_i \in \{0, 1\}$ to each individual observation.
 Since each predicted probability is exactly 0 or 1,
 every Bernoulli likelihood contribution equals 1,
-and hence $\llik_{\text{fp}} = 0$.
+and hence $\llik_{\text{ss}} = 0$.
 Thus R's `deviance()` returns $-2\llik(\hat\beta)$.
 
 We can verify this directly:
@@ -225,7 +228,7 @@ x_ug <- rep(0:1, each = 3)
 y_ug <- c(0L, 1L, 0L, 1L, 1L, 0L)
 fit_ug <- glm(y_ug ~ x_ug, family = binomial)
 deviance(fit_ug)                     # R's deviance
--2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_fp = 0)
+-2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_ss = 0)
 ```
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-5.qmd >}}

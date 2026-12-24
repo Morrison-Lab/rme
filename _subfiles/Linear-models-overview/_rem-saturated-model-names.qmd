@@ -1,0 +1,13 @@
+::: {#rem-saturated-model-names}
+#### Other names for the two models
+
+Books disagree about which model to call "saturated".
+Our [saturated model](#def-saturated-model) follows @dobson4e [Section 5.5, p. 86].
+@kleinbaum2010logistic [Chapter 9, pp. 306--311] use different names:
+
+| Mean parameters | Name in these notes | Name in Kleinbaum and Klein |
+|-----------------|---------------------|-----------------------------|
+| One for each covariate pattern | Saturated model | Fully parameterized model |
+| One for each observation | Subject-specific saturated model | Saturated model |
+
+:::
