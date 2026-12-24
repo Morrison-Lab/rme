@@ -4,8 +4,7 @@
 <!-- no-figure: the example is about a count of clusters, which the code prints. -->
 
 Sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd
-makes `geeglm()` find 56 clusters instead of 15,
-with no error or warning:
+changes how many clusters `geeglm()` finds:
 
 ```{r}
 #| label: cbpp-gee-unsorted
@@ -17,4 +16,7 @@ cbpp_unsorted <- update(
 length(cbpp_unsorted$geese$clusz)
 length(cbpp_gee$geese$clusz)
 ```
+
+It finds `r length(cbpp_unsorted$geese$clusz)` clusters instead of `r length(cbpp_gee$geese$clusz)`,
+with no error or warning.
 :::

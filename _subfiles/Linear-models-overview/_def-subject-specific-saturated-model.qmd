@@ -14,5 +14,5 @@ $$
 \quad i = 1, \ldots, \nobs
 $$ {#eq-subject-specific-saturated-model}
 
-Any [dispersion parameter](Intro-to-GLMs.qmd#def-dispersion-parameter) of the family is shared by all observations.
+Any [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) of the family is shared by all observations.
 :::

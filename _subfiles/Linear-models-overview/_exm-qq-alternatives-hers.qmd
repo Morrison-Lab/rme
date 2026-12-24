@@ -21,7 +21,7 @@ max_gap <- max(
 )
 ```
 
-In the [HERS data](linear-models-inference.qmd#sec-multiple-lm-hers), <!-- check-forward-crossrefs: allow: names the data set, which this example does not need explained -->
+In the [HERS data](hers-linear-models.qmd#sec-multiple-lm-hers), <!-- check-forward-crossrefs: allow: names the data set, which this example does not need explained -->
 we regress LDL cholesterol on BMI and age.
 The fit uses `r format(n_hers, big.mark = ",")` women,
 so sampling variation is small,
