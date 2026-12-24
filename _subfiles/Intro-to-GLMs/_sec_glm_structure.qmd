@@ -31,7 +31,7 @@ to the linear component, typically through the mean:
 * inverse: $\invf{\mu(y)} = \eta(\vx)$
 * clog-log: $\logf{-\logf{1-\mu(y)}} = \eta(\vx)$
 
-@fig-glm-links draws the inverses of these links and of three others.
+@fig-glm-links draws the inverses of these links and of three others. <!-- check-forward-crossrefs: allow: points ahead to the graphs, which this answer does not rely on -->
 
 Components 2 and 3 together are sometimes called
 the **systematic component** of the model
