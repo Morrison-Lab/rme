@@ -117,7 +117,7 @@ Recall from calculus:
 
 -   $\Gamma(t) \eqdef \int_{u=0}^{\infty}u^{t-1}\ef{-u}du$
 
--   $\Gamma(t) = (t-1)!$ for integers $t \in \mathbb Z$
+-   $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$
 
 -   It is implemented by the `gamma()` function in R.
 
@@ -580,8 +580,20 @@ $$
 
 {{< slidebreak >}}
 
+Let $\vb_{\text{PH}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\eta_i$.
 By @eq-weibull-log-linear,
-the estimated AFT regression coefficients $\eb_{\text{AFT}}$ produced by R's `survreg()` function relate directly to the PH regression coefficients $\eb_{\text{PH}}$ produced by `coxph()` via the identity $\eb_{\text{AFT}} = -\sigma \eb_{\text{PH}}$.
+the coefficients in the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time are:
+
+$$
+\vb_{\text{AFT}} = -\sigma \vb_{\text{PH}}
+$$ {#eq-weibull-aft-ph-coef}
+
+R's `survreg()` function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\vb_{\text{AFT}}$ and $\sigma$.
+Both sides of @eq-weibull-aft-ph-coef belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model.
+The `coxph()` function fits a different model,
+which does not assume a Weibull [baseline hazard](proportional-hazards-models.qmd#def-base-hazard),
+so its estimates do not satisfy @eq-weibull-aft-ph-coef exactly.
+@exm-aft-ph-hr compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 The exponential and Weibull distributions are the only continuous distributions that are simultaneously proportional hazards models and accelerated failure time models.
 Other parametric families commonly used for survival data
@@ -699,7 +711,9 @@ summary(anderson_weib)
 
 In `survreg()`, regression parameters are reported on the log-time scale ($Y = \log T = \alpha + \vb_{\text{AFT}} \vx + \sigma W$).
 The estimated coefficient $\eb_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse).
-The scale estimate $\es$ corresponds to $1 / p$, and satisfies $\eb_{\text{AFT}} = -\es \eb_{\text{PH}}$.
+The scale [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\es$ corresponds to $1 / p$.
+By @eq-weibull-aft-ph-coef,
+this Weibull model's estimated [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is $\eb_{\text{PH}} = -\eb_{\text{AFT}} / \es$.
 
 ### Exponential parametric model
 
@@ -714,11 +728,22 @@ anderson_exp <- survreg(
 summary(anderson_exp)
 ```
 
-In the exponential model, $\eb_{\text{AFT}} = -\eb_{\text{PH}}$, so the AFT coefficient is equal in magnitude and opposite in sign to the Cox proportional hazards coefficient.
+In the [exponential model](#def-exp-reg), $\sigma = 1$,
+so @eq-weibull-aft-ph-coef becomes:
+
+$$
+\vb_{\text{AFT}} = -\vb_{\text{PH}}
+$$ {#eq-exp-aft-ph-coef}
+
+The [AFT](#def-aft) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is the negative of the same exponential model's [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
 
 {{< slidebreak >}}
 
 {{< include _subfiles/parametric-survival-models/_exm-anderson-exp-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-aft-ph-hr.qmd >}}
 
 ### Diagnostic: complementary log-log survival plot
 
