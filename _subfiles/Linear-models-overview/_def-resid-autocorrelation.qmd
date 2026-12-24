@@ -1,0 +1,17 @@
+:::{#def-resid-autocorrelation}
+#### Lag-1 residual autocorrelation
+
+<!-- wiktionary-link: no-entry: lag-1 -->
+
+<!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
+
+Let $\resid_t$ be the [residual](linear-model-diagnostics.qmd#def-resid-fitted) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $t$
+in a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+The **lag-1 residual autocorrelation** describes
+how strongly each residual resembles the one before it
+[@wiktionary_residual; @wiktionary_autocorrelation]:
+
+$$
+r_1 \eqdef \frac{\sum_{t=2}^\nobs \resid_t \resid_{t-1}}{\sumn{t} \resid_t^2}
+$$ {#eq-resid-autocorrelation}
+:::

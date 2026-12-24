@@ -1,0 +1,46 @@
+:::{#exm-breusch-godfrey-nile}
+#### Breusch-Godfrey test for the Nile river flow
+
+<!-- no-figure: the example is a single test statistic and p-value, checked against software output -->
+
+We fit the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order 4 to the Nile [residuals](linear-model-diagnostics.qmd#def-resid-fitted) from @exm-durbin-watson-nile,
+and compare the result with `lmtest::bgtest()`:
+
+```{r}
+#| label: exm-breusch-godfrey-nile-fit
+#| code-fold: show
+nile_lags <- sapply(1:4, function(lag) {
+  c(rep(0, lag), head(nile_resid, -lag))
+})
+nile_bg_fit <- lm(
+  nile_resid ~ as.numeric(time(Nile)) + nile_lags
+)
+nile_bg_r2 <- summary(nile_bg_fit)$r.squared
+nile_bg <- nobs(nile_bg_fit) * nile_bg_r2
+nile_bg_p <- pchisq(nile_bg, df = 4, lower.tail = FALSE)
+
+lmtest::bgtest(nile_trend, order = 4)
+```
+
+$$
+\ba
+\text{BG}
+&\eqdef \nobs R^2_{\text{BG}}
+&& \text{(definition)}
+\\
+&= `r nobs(nile_bg_fit)` \times `r round(nile_bg_r2, 5)`
+&& \text{(substitute)}
+\\
+&\approx `r round(nile_bg, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-breusch-godfrey-nile}
+
+By @thm-breusch-godfrey-null,
+we compare this value with a [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+with 4 degrees of freedom. <!-- check-term-links: allow: "degrees" here is part of "degrees of freedom", not the degree of a polynomial -->
+The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is `r signif(nile_bg_p, 2)`,
+which matches the output of `bgtest()`.
+This small value suggests
+that the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+:::

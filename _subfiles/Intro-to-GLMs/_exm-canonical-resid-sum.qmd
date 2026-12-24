@@ -1,0 +1,25 @@
+:::{#exm-canonical-resid-sum}
+#### Expected and observed deaths in the logistic beetle model
+
+<!-- no-figure: the result is one total for the whole data set, which the code prints. -->
+
+The [logistic model](logistic-regression.qmd#def-logistic-regression) for the [beetles](Intro-to-GLMs.qmd#fig-beetles4b) <!-- check-forward-crossrefs: allow: the introduction already shows this model -->
+has an [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
+The [logit function](binary-outcome-associations.qmd#def-logit-fn) is the [canonical link](#def-canonical-link) <!-- check-forward-crossrefs: allow: @exm-canonical-links already covers this link -->
+for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (@exm-canonical-links).
+We refit the model to the individual beetles,
+so that each [residual](linear-model-diagnostics.qmd#def-resid-fitted) is for one beetle: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+
+```{r}
+#| label: beetles-logit-resid-sum
+#| code-fold: show
+beetles_logit <- glm(outcome ~ dose, family = binomial, data = beetles_long)
+c(
+  observed = sum(beetles_long$outcome),
+  fitted = sum(fitted(beetles_logit))
+)
+```
+
+The model expects `r round(sum(fitted(beetles_logit)))` deaths,
+the same as the number of beetles that died.
+:::
