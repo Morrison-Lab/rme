@@ -45,7 +45,7 @@ The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https:
   its mean at $\eta = 0$ is `r round(cloglog_at_zero, 2)`,
   and it approaches 1 faster than it approaches 0.
 - *A positive mean.*
-  Only the `log` link gives a positive mean for every value of $\eta$.
+  The `log` link allows every value of $\eta$, including negative ones.
   The other three curves are drawn only for $\eta > 0$,
   as @tbl-glm-links requires.
   The `inverse` and `1/mu^2` curves fall as $\eta$ increases,
