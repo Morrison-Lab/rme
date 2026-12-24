@@ -1,0 +1,50 @@
+:::{#exm-reliability-correlation}
+#### Repeated HDL cholesterol measurements in HERS
+
+```{r}
+#| label: hers-hdl-repeats
+#| code-fold: true
+hers_hdl <-
+  rmb::hers |>
+  haven::zap_labels() |>
+  dplyr::filter(HT == 0, !is.na(HDL), !is.na(HDL1))
+hdl_cor <- cor(hers_hdl$HDL, hers_hdl$HDL1)
+```
+
+HERS measured HDL cholesterol at baseline and again after one year.
+We use the `r format(nrow(hers_hdl), big.mark = ",")` women in the placebo group who had both measurements,
+because hormone therapy could have changed HDL in the other group.
+
+The [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at the two visits are almost equal (`r sprintf("%.1f", sd(hers_hdl$HDL))` and `r sprintf("%.1f", sd(hers_hdl$HDL1))` mg/dL),
+as @thm-reliability-correlation requires.
+The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the visits is `r sprintf("%.2f", hdl_cor)` (@fig-reliability-correlation),
+so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is `r sprintf("%.2f", hdl_cor)`.
+This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) assumes that each woman's usual HDL did not change during the year,
+and that the errors at the two visits are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+By @thm-regression-dilution,
+if the errors are also independent of an [outcome](Intro-to-GLMs.qmd#def-outcome),
+then the [slope of](#def-population-slope) that outcome on a single HDL measurement would be about three quarters of the [slope](#def-population-slope) on usual HDL.
+Dividing by `r sprintf("%.2f", hdl_cor)` would correct it.
+
+:::{#fig-reliability-correlation}
+
+```{r}
+#| label: reliability-correlation-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more."
+hers_hdl |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = HDL, y = HDL1) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::geom_abline(slope = 1, intercept = 0, colour = "blue") +
+  ggplot2::labs(x = "HDL at baseline (mg/dL)", y = "HDL at year 1 (mg/dL)") +
+  ggplot2::theme_bw()
+```
+
+HDL cholesterol at baseline and after one year in the HERS placebo group.
+On the line, the two measurements are equal.
+
+:::
+
+:::

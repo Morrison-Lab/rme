@@ -1,0 +1,19 @@
+::: proof
+
+The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log-likelihood](intro-to-survival-analysis.qmd#eq-exp-cens-hess),
+and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is its [inverse](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) at $\haz = \ehaz$:
+
+$$
+\ba
+\ese{\ehaz}
+&= \sqrt{\inv{-\hess(\ehaz)}}
+\\ &= \sqrt{\inv{\frac{1}{\ehaz^2} \sumin d_i}}
+\\ &\quad \text{(substitute the second derivative)}
+\\ &= \sqrt{\frac{\ehaz^2}{\sumin d_i}}
+\\ &\quad \text{(invert the product)}
+\\ &= \frac{\ehaz}{\sqrt{\sumin d_i}}
+\\ &\quad \text{(square root of a ratio, and $\ehaz > 0$)}
+\ea
+$$ {#eq-prf-se-mle-exp}
+
+:::

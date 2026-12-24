@@ -19,6 +19,8 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals.qmd >}}
 
+# Distributions of the residuals {#sec-resid-distributions}
+
 ## Marginal distributions of residuals
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid.qmd >}}
@@ -26,6 +28,10 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 ## QQ plot of standardized residuals
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot.qmd >}}
+
+## Alternatives to the QQ plot {#sec-qq-alternatives}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qq_alternatives.qmd >}}
 
 ## Formal diagnostic tests for linear regression assumptions
 

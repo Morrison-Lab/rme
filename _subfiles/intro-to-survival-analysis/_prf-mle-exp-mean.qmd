@@ -1,0 +1,15 @@
+::: proof
+
+The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mean = 1/\haz$.
+Each $\haz > 0$ has its own $\mean$,
+so the value of $\mean$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\ehaz$ in @eq-mle-exp:
+
+$$
+\ba
+\emean &= \frac{1}{\ehaz}
+\\ &= \frac{\sumin \outvar_i}{\sumin d_i}
+\\ &\quad \text{(invert the ratio)}
+\ea
+$$ {#eq-prf-mle-exp-mean}
+
+:::

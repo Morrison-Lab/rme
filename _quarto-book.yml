@@ -39,6 +39,9 @@ book:
        - chapters/linear-models-inference.qmd
        - chapters/binary-outcome-associations.qmd
        - chapters/logistic-regression.qmd
+       - chapters/fitting-logistic-regression-models.qmd
+       - chapters/multiple-logistic-regression.qmd
+       - chapters/odds-ratio-alternatives.qmd
        - chapters/count-regression.qmd
        - chapters/causal-inference.qmd
        - chapters/predictor-selection.qmd

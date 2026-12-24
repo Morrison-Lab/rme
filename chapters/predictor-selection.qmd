@@ -24,6 +24,75 @@ This content is adapted from:
 
 # Inferential Goals {#sec-pred-sel-goals-chapter}
 
+## Explaining, predicting, and describing {#sec-explain-predict}
+
+A [regression model](Intro-to-GLMs.qmd#def-regression-model) can be built to explain, to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), or to describe,
+and the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can need a different model for each purpose [@shmueli2010explain].
+[An earlier chapter](Intro-to-GLMs.qmd#sec-pred-inf-causal) introduces [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), [statistical inference](https://morrison-lab.github.io/sds/inference.html#def-inference), and causal inference.
+Here we look at what the purpose changes when we choose [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-explanatory-modeling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-explanatory-modeling.qmd >}}
+
+[Predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model) has a different purpose:
+"[predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) new or future [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)" [@shmueli2010explain, section 1.2].
+A third kind of modeling does neither.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-descriptive-modeling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-descriptive-modeling.qmd >}}
+
+### One coefficient, two purposes {#sec-one-coefficient-two-purposes}
+
+A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can be helpful for [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) and misleading as an explanation.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-glucose-treatment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-change-the-system.qmd >}}
+
+### The purpose changes each modeling step {#sec-purpose-changes-steps}
+
+@tbl-explain-predict-steps compares the steps of explanatory and [predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model).
+
+{{< include _subfiles/predictor-selection/_tbl-explain-predict-steps.qmd >}}
+
+For example,
+length of stay in the hospital may be strongly associated with readmission,
+but a model that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) readmission on the day of admission can't use it,
+because nobody knows it yet.
+
+### The true model isn't always the best predictor {#sec-true-model-not-best}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exr-omit-weak-covariate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-omit-weak-covariate.qmd >}}
+
+::: notes
+@shmueli2010explain [Appendix] compares models with and without a second [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the same way,
+and cites a version for several omitted covariates.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-omit-weak-covariate.qmd >}}
+
 {{< include _subfiles/predictor-selection/_sec-pred-sel-goals.qmd >}}
 
 # Causal Thinking and DAGs {#sec-pred-sel-causal}
@@ -92,7 +161,7 @@ and how heavy variable selection produces spurious findings and [overfitting](#d
 ::: notes
 
 Testing-based selection methods use statistical tests
-(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](logistic-regression.qmd#def-lrt))
+(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](multiple-logistic-regression.qmd#def-lrt))
 to decide which predictors to include in a model.
 
 :::

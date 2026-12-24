@@ -1,0 +1,15 @@
+::: proof
+
+Apply @thm-time-unit-hazard to each group:
+
+$$
+\ba
+\frac{\haz_{U_1}(u)}{\haz_{U_0}(u)}
+&= \frac{c \, \haz_{T_1}(cu)}{c \, \haz_{T_0}(cu)}
+&& \text{(new unit)} \\
+&= \frac{\haz_{T_1}(cu)}{\haz_{T_0}(cu)}
+&& \text{(cancel } c \text{)}
+\ea
+$$ {#eq-time-unit-hr-proof}
+
+:::

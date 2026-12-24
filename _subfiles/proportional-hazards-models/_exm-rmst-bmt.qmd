@@ -1,0 +1,89 @@
+:::{#exm-rmst-bmt}
+#### Disease-free time after a bone marrow transplant
+
+```{r}
+#| label: rmst-bmt-fit
+#| code-fold: show
+bmt_horizon <- 730
+bmt_aml <- bmt |>
+  filter(group != "ALL") |>
+  mutate(group = droplevels(group))
+bmt_km <- survfit(Surv(t2, d3) ~ group, data = bmt_aml)
+bmt_rmst <- summary(bmt_km, rmean = bmt_horizon)$table
+bmt_rmst[, c("records", "events", "rmean", "se(rmean)")]
+```
+
+```{r}
+#| label: rmst-bmt-calc
+#| code-fold: true
+rmst_low <- round(bmt_rmst["group=Low Risk AML", "rmean"])
+rmst_high <- round(bmt_rmst["group=High Risk AML", "rmean"])
+rmst_diff <- rmst_low - rmst_high
+rmst_se <- sqrt(sum(bmt_rmst[, "se(rmean)"]^2))
+rmst_ci <- round(
+  -diff(bmt_rmst[, "rmean"]) + c(-1, 1) * qnorm(0.975) * rmst_se
+)
+# the largest observed time in each group must reach the horizon
+stopifnot(tapply(bmt_aml$t2, bmt_aml$group, max) >= bmt_horizon)
+```
+
+In the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+`t2` is the disease-free time in days after the transplant,
+and `d3` marks a relapse or a death.
+We compare the two acute myeloid leukemia (AML) groups
+with a horizon of `r bmt_horizon` days, or two years.
+
+By @thm-rmst-area, we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each [restricted mean survival time](#def-rmst)
+as the area under the [Kaplan-Meier curve](nonparametric-survival-analysis.qmd#def-KM-estimator) up to the horizon.
+The `survfit()` summary reports this area as `rmean`.
+@fig-rmst-bmt shows the two areas.
+
+- *Low-risk group:*
+  an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of `r rmst_low` disease-free days
+  out of the first `r bmt_horizon`.
+- *High-risk group:*
+  an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of `r rmst_high` disease-free days
+  out of the first `r bmt_horizon`.
+- *Comparison:*
+  $`r rmst_low` - `r rmst_high` = `r rmst_diff`$ days.
+
+The groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) of the difference <!-- check-term-links: allow: a plain subtraction of two means -->
+is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared standard errors,
+`r round(rmst_se)` days.
+The 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) runs from `r rmst_ci[1]` to `r rmst_ci[2]` days.
+
+::::{#fig-rmst-bmt}
+
+```{r}
+#| label: rmst-bmt
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: "Two panels show Kaplan-Meier step curves over the first 730 days, with the area under each curve shaded. In the low-risk group, the curve falls slowly from 1 to about 0.6. In the high-risk group, it falls quickly to about 0.5 by day 200 and then to about 0.25, so its shaded area is much smaller."
+km_steps <- data.frame(
+  t = bmt_km$time,
+  surv = bmt_km$surv,
+  group = rep(levels(bmt_aml$group), bmt_km$strata)
+) |>
+  filter(t < bmt_horizon) |>
+  bind_rows(data.frame(t = 0, surv = 1, group = levels(bmt_aml$group))) |>
+  arrange(group, t, desc(surv)) |>
+  mutate(end = lead(t, default = bmt_horizon), .by = group) |>
+  mutate(group = factor(group, levels = levels(bmt_aml$group)))
+ggplot(km_steps) +
+  geom_rect(
+    aes(xmin = t, xmax = end, ymin = 0, ymax = surv),
+    fill = "steelblue", alpha = 0.4
+  ) +
+  geom_segment(aes(x = t, xend = end, y = surv, yend = surv)) +
+  facet_wrap(~group) +
+  expand_limits(y = 0) +
+  labs(x = "Days since transplant", y = "Disease-free survival") +
+  theme_bw()
+```
+
+[Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator) for disease-free [survival](intro-to-survival-analysis.qmd#def-surv-fn) in the two AML groups of the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Each shaded area is the group's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [restricted mean survival time](#def-rmst) up to `r bmt_horizon` days.
+
+::::
+:::

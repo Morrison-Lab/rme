@@ -1,0 +1,18 @@
+::: {#def-subject-specific-saturated-model}
+#### Subject-specific saturated model
+
+<!-- wiktionary-link: no-entry: subject-specific -->
+
+Consider a dataset with $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+and an [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution) family.
+The **subject-specific saturated model** for that dataset and family
+gives each observation its own free mean parameter
+[@kleinbaum2010logistic, Chapter 9, p. 311; @wikipedia_saturated_model]:
+
+$$
+\E{\Outvar_i} \eqdef \mean_i,
+\quad i = 1, \ldots, \nobs
+$$ {#eq-subject-specific-saturated-model}
+
+Any [dispersion parameter](Intro-to-GLMs.qmd#def-dispersion-parameter) of the family is shared by all observations.
+:::

@@ -1,0 +1,9 @@
+:::{#thm-reliability-correlation}
+#### The correlation between repeated measurements equals the reliability ratio
+
+Let $W_1 = \Predvar + U_1$ and $W_2 = \Predvar + U_2$ be two measurements of the same variable $\Predvar$ with [classical measurement error](#def-classical-error).
+If $U_1$ and $U_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), <!-- check-prose-symbols: allow: the proof writes it out -->
+then the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the two measurements is equal to the [reliability ratio](#def-reliability-ratio) of each one: <!-- check-prose-symbols: allow: the display equation shows it -->
+
+$$\Cor{W_1, W_2} = \lambda$${#eq-reliability-correlation}
+:::
