@@ -6,7 +6,7 @@ then the [standard deviation](https://morrison-lab.github.io/pds/variance-covari
 
 $$\SD{\Outvar \given \vX = \vx} = \frac{\mean(\vx)}{\sqrt{\alpha}}$$ {#eq-gamma-regression-sd}
 
-It is proportional to the mean: $\SD{\Outvar \given \vX = \vx} \propto \mean(\vx)$. <!-- check-prose-symbols: allow: the same line gives the symbol -->
+It is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the mean: $\SD{\Outvar \given \vX = \vx} \propto \mean(\vx)$. <!-- check-prose-symbols: allow: the same line gives the symbol -->
 
 :::
 

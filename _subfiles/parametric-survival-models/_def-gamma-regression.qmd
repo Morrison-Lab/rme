@@ -4,7 +4,8 @@
 Let $\Outvar$ be a positive [outcome](Intro-to-GLMs.qmd#def-outcome), and let $\vx$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
 The **gamma regression model** is the [generalized linear model](Intro-to-GLMs.qmd#def-glm)
 in which $\Outvar$ has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma)
-with shape $\alpha$ and mean $\mean(\vx)$ [@wiktionary_gamma; @wikipedia_regression_model]:
+with shape $\alpha$ and mean $\mean(\vx)$
+[@wiktionary_gamma; @wikipedia_regression_model]:
 
 $$\Outvar \given \vX = \vx \sim \dGamf{\alpha, \frac{\alpha}{\mean(\vx)}}$$ {#eq-gamma-regression}
 
