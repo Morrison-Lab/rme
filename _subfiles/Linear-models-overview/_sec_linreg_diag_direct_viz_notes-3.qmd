@@ -1,0 +1,4 @@
+::: notes
+Suppose we consider models with and without intercept terms (i.e.,
+possibly forcing the intercept to go through 0):
+:::

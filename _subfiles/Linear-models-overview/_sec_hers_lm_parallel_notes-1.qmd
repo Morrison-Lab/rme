@@ -1,0 +1,10 @@
+::: notes
+Just as the birthweight parallel-lines model assumes that sex shifts the intercept
+but not the age slope (parallel lines in 2D),
+the parallel-planes model for the HERS data assumes a flat regression surface
+over the age-BMI space: the slope of mean LDL with respect to BMI
+is the same at every age, and the slope with respect to age is the same at every BMI.
+
+We use age ($A$) and BMI ($B$) as predictors---not hormone therapy ($H$)---because
+LDL is measured at **baseline**, before treatment was administered.
+:::

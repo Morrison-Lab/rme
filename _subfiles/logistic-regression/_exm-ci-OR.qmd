@@ -2,7 +2,7 @@
 
 #### Confidence interval for a beetle odds ratio
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+For the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression) (`beetles_glm_ungrouped`),
 let $\vx = (1, 1.8)\'$ and $\vxs = (1, 1.7)\'$.
 The code below computes a 95% confidence interval for $\logf{\ror(\vx,\vxs)}$
 and exponentiates its endpoints as in @thm-ci-OR:
