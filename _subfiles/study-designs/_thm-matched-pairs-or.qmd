@@ -1,0 +1,62 @@
+:::{#thm-matched-pairs-or}
+#### The conditional odds ratio for matched pairs is a ratio of discordant pairs
+
+Suppose that every [matched set](#def-matched-set) has one case and one [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control),
+and that the only [covariate](Intro-to-GLMs.qmd#def-predictors) is a binary exposure.
+Let $a$ be the number of pairs in which only the case is exposed, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+and let $b$ be the number in which only the control is exposed.
+If both numbers are positive,
+the [conditional logistic regression](#def-conditional-logistic) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [odds ratio](binary-outcome-associations.qmd#def-OR) is their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+
+$$
+\expf{\eb} = \frac{a}{b}
+$$ {#eq-matched-pairs-or}
+
+:::
+
+::: proof
+By @thm-matched-set-prob,
+a pair contributes $\expf{\beta} / (\expf{\beta} + 1)$ if only the case is exposed,
+and $1 / (\expf{\beta} + 1)$ if only the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) is exposed.
+A pair whose two members have the same exposure contributes $1/2$,
+which doesn't depend on $\beta$.
+So for some constant $c$,
+the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional likelihood](#def-matched-conditional-lik) is:
+
+$$
+\ba
+\llik(\beta)
+&= a \logf{\frac{\expf{\beta}}{\expf{\beta} + 1}} + b \logf{\frac{1}{\expf{\beta} + 1}} + c && \text{(sum over pairs)}
+\\
+&= a \beta - a \logf{\expf{\beta} + 1} - b \logf{\expf{\beta} + 1} + c && \text{(log of a quotient)}
+\\
+&= a \beta - (a + b) \logf{\expf{\beta} + 1} + c && \text{(collect terms)}
+\ea
+$$ {#eq-matched-pairs-llik}
+
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
+
+$$
+\llik'(\beta) = a - (a + b) \frac{\expf{\beta}}{\expf{\beta} + 1}
+$$ {#eq-matched-pairs-score}
+
+Setting the derivative to 0 gives:
+
+$$
+\ba
+(a + b) \frac{\expf{\eb}}{\expf{\eb} + 1} &= a && \text{(add to both sides)}
+\\
+(a + b) \expf{\eb} &= a (\expf{\eb} + 1) && \text{(multiply)}
+\\
+a \expf{\eb} + b \expf{\eb} &= a \expf{\eb} + a && \text{(distribute)}
+\\
+b \expf{\eb} &= a && \text{(subtract } a \expf{\eb} \text{)}
+\\
+\expf{\eb} &= \frac{a}{b} && \text{(divide by } b \text{)}
+\ea
+$$ {#eq-matched-pairs-solve}
+
+In @eq-matched-pairs-score, $\expf{\beta} / (\expf{\beta} + 1)$ increases with $\beta$,
+so the derivative decreases with $\beta$,
+and the solution is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+:::

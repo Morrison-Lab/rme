@@ -1,0 +1,16 @@
+:::{#def-set-logistic}
+#### Logistic model for matched sets
+
+Let $Y_{sj}$ be 1 if person $j$ in [matched set](#def-matched-set) $s$ is a case, and 0 otherwise.
+Let $\vx_{sj}$ be that person's [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector),
+and let $\risk_{sj} \eqdef \Prf{Y_{sj} = 1 \given \vx_{sj}}$.
+
+The **logistic model for matched sets** gives each set its own [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\alpha_s$,
+and uses the same [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$ in every set:
+
+$$
+\logitf{\risk_{sj}} = \alpha_s + \vx_{sj} \cdot \vb
+$$ {#eq-set-logistic}
+
+The [outcomes](Intro-to-GLMs.qmd#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), given the [covariates](Intro-to-GLMs.qmd#def-predictors).
+:::

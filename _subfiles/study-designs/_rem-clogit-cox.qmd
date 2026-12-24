@@ -1,0 +1,13 @@
+:::{#rem-clogit-cox}
+#### Links to the Cox model, and limits of matching
+
+The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik):
+a [matched set](#def-matched-set) plays the role of a [risk set](intro-to-survival-analysis.qmd#def-risk-set),
+and its case plays the role of the person who fails.
+The `clogit()` function uses this fact.
+It fits a stratified [Cox model](proportional-hazards-models.qmd#def-ph-model) in which each set is a stratum [@therneau2024survival].
+
+A matching variable has the same value for everyone in a set,
+so its term cancels in @eq-matched-set-prob just as the [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) does.
+A matched study therefore can't [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the association between a matching variable and the [outcome](Intro-to-GLMs.qmd#def-outcome).
+:::

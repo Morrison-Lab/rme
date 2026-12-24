@@ -1,0 +1,6 @@
+:::{#def-conditional-logistic}
+#### Conditional logistic regression
+
+**Conditional logistic regression** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\vb$ in the [logistic model for matched sets](#def-set-logistic)
+by the value that maximizes the [conditional likelihood](#def-matched-conditional-lik).
+:::

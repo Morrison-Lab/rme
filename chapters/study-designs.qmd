@@ -105,6 +105,66 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
 
 {{< include _subfiles/study-designs/_sol-registry-controls.qmd >}}
 
+## Individually matched controls {#sec-matched-sets}
+
+{{< include _subfiles/study-designs/_sec-matching-intro.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-matched-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-matched-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-set-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_rem-set-intercepts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exr-matched-pair-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sol-matched-pair-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-matched-set-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-matched-set-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-matched-conditional-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-conditional-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-conditional-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-matched-pairs-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-matched-pairs-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_rem-clogit-cox.qmd >}}
+
 # Cross-sectional studies {#sec-prevalence-vs-risk}
 
 {{< include _subfiles/study-designs/_sec-prevalence-intro.qmd >}}

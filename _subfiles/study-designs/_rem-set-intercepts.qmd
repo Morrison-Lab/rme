@@ -1,0 +1,9 @@
+:::{#rem-set-intercepts}
+#### The set intercepts are a problem for maximum likelihood
+
+An [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each set would mean `r n_distinct(infert$stratum)` intercepts for only `r nrow(infert)` women in @exm-matched-set.
+A larger study would have more women,
+but each new set would also bring a new intercept.
+We don't want to know the intercepts themselves.
+[Conditional logistic regression](#def-conditional-logistic) removes them from the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik).
+:::

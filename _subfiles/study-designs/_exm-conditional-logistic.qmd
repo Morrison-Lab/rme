@@ -1,0 +1,85 @@
+:::{#exm-conditional-logistic}
+#### Two ways to fit the infertility study
+
+We fit the infertility [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-matched-set in two ways:
+by [conditional logistic regression](#def-conditional-logistic) with `survival::clogit()`,
+and by ordinary [logistic regression](logistic-regression.qmd#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set.
+
+```{r}
+#| label: clogit-infert
+#| code-fold: show
+library(survival)
+clogit_fit <- clogit(
+  case ~ spontaneous + induced + strata(stratum),
+  data = infert
+)
+set_glm <- glm(
+  case ~ spontaneous + induced + factor(stratum),
+  family = binomial,
+  data = infert
+)
+stopifnot(set_glm$converged)
+```
+
+```{r}
+#| label: clogit-infert-compare
+#| code-fold: true
+abortion_terms <- c("spontaneous", "induced")
+infert_ors <- list(
+  "Conditional" = clogit_fit,
+  "Set indicators" = set_glm
+) |>
+  lapply(\(fit) {
+    est <- coef(fit)[abortion_terms]
+    se <- sqrt(diag(vcov(fit)))[abortion_terms]
+    tibble(
+      exposure = abortion_terms,
+      or = exp(est),
+      lower = exp(est - qnorm(0.975) * se),
+      upper = exp(est + qnorm(0.975) * se)
+    )
+  }) |>
+  bind_rows(.id = "method")
+or_for <- function(m, x) {
+  with(infert_ors, or[method == m & exposure == x])
+}
+```
+
+In conditional logistic regression,
+each additional spontaneous abortion, up to two, multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](binary-outcome-associations.qmd#def-odds) of secondary infertility by `r round(or_for("Conditional", "spontaneous"), 1)`,
+and each additional induced abortion multiplies them by `r round(or_for("Conditional", "induced"), 1)`.
+The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are much larger in the model with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable):
+`r round(or_for("Set indicators", "spontaneous"), 1)` and `r round(or_for("Set indicators", "induced"), 1)`.
+@fig-conditional-logistic compares the two methods.
+
+::::{#fig-conditional-logistic}
+
+```{r}
+#| label: clogit-infert-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "Estimated odds ratios with 95% confidence intervals on a log scale, for spontaneous and induced abortions. Conditional logistic regression gives about 7 and 4. Logistic regression with set indicators gives about 25 and 9."
+ggplot(infert_ors) +
+  aes(
+    x = or, y = exposure, xmin = lower, xmax = upper,
+    color = method, shape = method
+  ) +
+  geom_pointrange(position = position_dodge(width = 0.5)) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  scale_x_log10() +
+  labs(
+    x = "Odds ratio per additional abortion (log scale)",
+    y = "",
+    color = "",
+    shape = ""
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Logistic regression](logistic-regression.qmd#def-logistic-regression) with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) gives larger [odds ratios](binary-outcome-associations.qmd#def-OR) than [conditional logistic regression](#def-conditional-logistic) in the infertility study.
+Lines show 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+::::
+
+:::
