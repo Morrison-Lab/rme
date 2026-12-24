@@ -1,0 +1,23 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**General OR formula** ([lem](logistic-regression.qmd#lem-logistic-OR))
+$$\ror(\vx,\vxs) = \expf{\logodds(\vx) - \logodds(\vxs)}$$
+
+**Difference in log-odds; OR in terms of $\difflogodds$** ([def](logistic-regression.qmd#def-difflogodds), [cor](logistic-regression.qmd#cor-logistic-OR))
+$$\difflogodds \eqdef \logodds(\vx) - \logodds(\vxs),
+\qquad \ror(\vx,\vxs) = \expf{\difflogodds}$$
+
+**$\difflogodds$ from covariates** ([lem](logistic-regression.qmd#lem-diff-logodds))
+$$\difflogodds = (\vx - \vxs)\cdot\vb$$
+
+**Difference in covariate patterns; $\difflogodds$ from $\diffvx$** ([def](logistic-regression.qmd#def-diff-covs), [cor](logistic-regression.qmd#cor-diff-logodds))
+$$\diffvx \eqdef \vx - \vxs,
+\qquad \difflogodds = \diffvx \cdot \vb$$
+
+**OR in terms of $\diffvx$** ([thm](logistic-regression.qmd#thm-logistic-OR))
+$$\ror(\vx,\vxs) = \expf{(\diffvx) \cdot \vb}$$
+
+**Log OR equals $\difflogodds$** ([cor](logistic-regression.qmd#cor-log-or))
+$$\logf{\ror(\vx,\vxs)} = \difflogodds$$
+
+:::

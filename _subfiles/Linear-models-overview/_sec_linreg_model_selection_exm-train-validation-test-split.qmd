@@ -1,0 +1,350 @@
+:::{#exm-train-validation-test-split}
+#### Numerical example
+
+The following example (@exm-train-validation-test-split)
+uses R's built-in `mtcars` dataset
+($n=32$ cars)
+to predict fuel efficiency (`mpg`)
+from vehicle weight (`wt`).
+It uses one random split
+to compare linear,
+quadratic,
+cubic,
+and quartic models
+(`mpg ~ wt`,
+`mpg ~ wt + I(wt^2)`,
+`mpg ~ wt + I(wt^2) + I(wt^3)`,
+and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`)
+on a validation set,
+then reports the chosen model's test [sRMSE](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse)
+on untouched test data
+[@james2021islr2e, p. 213].
+
+```{r}
+#| code-fold: false
+set.seed(108)
+n <- nrow(mtcars)
+
+n_train <- floor(0.6 * n)
+n_valid <- floor(0.2 * n)
+
+idx_train <- sample.int(n, size = n_train)
+idx_remaining <- setdiff(seq_len(n), idx_train)
+idx_valid <- sample(idx_remaining, size = n_valid)
+idx_test <- setdiff(idx_remaining, idx_valid)
+
+split_sizes <- tibble::tibble(
+  split = c("training", "validation", "test"),
+  n = c(length(idx_train), length(idx_valid), length(idx_test))
+)
+```
+
+:::{#tbl-train-validation-test-split-sizes}
+```{r}
+split_sizes
+```
+
+Sizes of the training,
+validation,
+and test splits
+:::
+
+```{r}
+train_dat <- mtcars[idx_train, ]
+valid_dat <- mtcars[idx_valid, ]
+test_dat <- mtcars[idx_test, ]
+
+model_linear <- lm(mpg ~ wt, data = train_dat)
+model_quadratic <- lm(mpg ~ wt + I(wt^2), data = train_dat)
+model_cubic <- lm(mpg ~ wt + I(wt^2) + I(wt^3), data = train_dat)
+model_quartic <- lm(
+  mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4),
+  data = train_dat
+)
+
+compute_rmse <- function(model, data) {
+  sqrt(mean((data$mpg - predict(model, newdata = data))^2))
+}
+
+candidate_models <- list(
+  linear = model_linear,
+  quadratic = model_quadratic,
+  cubic = model_cubic,
+  quartic = model_quartic
+)
+
+validation_results <- tibble::tibble(
+  model = names(candidate_models)
+) |>
+  dplyr::mutate(
+    training_sRMSE = purrr::map_dbl(
+      model,
+      \(model_name) compute_rmse(candidate_models[[model_name]], train_dat)
+    ),
+    validation_sRMSE = purrr::map_dbl(
+      model,
+      \(model_name) compute_rmse(candidate_models[[model_name]], valid_dat)
+    )
+  )
+
+model_labels <- c(
+  linear = "linear model",
+  quadratic = "quadratic model",
+  cubic = "cubic model",
+  quartic = "quartic model"
+)
+
+chosen_model_name <-
+  validation_results |>
+  dplyr::arrange(validation_sRMSE) |>
+  dplyr::slice(1) |>
+  dplyr::pull(model)
+
+chosen_model_label <- model_labels[[chosen_model_name]]
+
+chosen_model <- candidate_models[[chosen_model_name]]
+chosen_model_validation_rmse <- compute_rmse(chosen_model, valid_dat)
+
+performance_comparison <- tibble::tibble(
+  split = c("validation", "test"),
+  model = chosen_model_name,
+  sRMSE = c(
+    chosen_model_validation_rmse,
+    compute_rmse(chosen_model, test_dat)
+  )
+)
+```
+
+```{r}
+#| label: setup-model-fit-figure-partitions
+partition_colors <- c(
+  training = "#1b9e77",
+  validation = "#d95f02",
+  test = "#7570b3"
+)
+partition_shapes <- c(
+  training = 16,
+  validation = 17,
+  test = 15
+)
+wt_range <- range(c(train_dat$wt, valid_dat$wt, test_dat$wt))
+mpg_range <- range(c(train_dat$mpg, valid_dat$mpg, test_dat$mpg))
+wt_grid <- seq(wt_range[1], wt_range[2], length.out = 200)
+```
+
+The next four figures draw each candidate model,
+fit to the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) only,
+over all three [partitions](https://morrison-lab.github.io/sds/model-validation.html#def-data-splits).
+The linear fit (@fig-linear-model-superimposed) falls at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate)
+and passes below the heaviest cars.
+The [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit (@fig-quadratic-model-superimposed) levels off for heavy cars.
+The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) fit (@fig-cubic-model-superimposed) and the quartic fit (@fig-quartic-model-superimposed)
+are similar to each other,
+and both turn slightly upward at the largest weights.
+
+```{r}
+#| label: fig-linear-model-superimposed
+#| fig-cap: Linear model fit superimposed on data partitions
+#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
+#|   Points are colored and shaped by training,
+#|   validation,
+#|   and test partitions.
+#|   The fitted linear regression line is superimposed.
+#| code-fold: true
+plot(
+  train_dat$wt,
+  train_dat$mpg,
+  xlab = "wt",
+  ylab = "mpg",
+  pch = partition_shapes[["training"]],
+  xlim = wt_range,
+  ylim = mpg_range,
+  col = partition_colors[["training"]]
+)
+points(
+  valid_dat$wt,
+  valid_dat$mpg,
+  pch = partition_shapes[["validation"]],
+  col = partition_colors[["validation"]]
+)
+points(
+  test_dat$wt,
+  test_dat$mpg,
+  pch = partition_shapes[["test"]],
+  col = partition_colors[["test"]]
+)
+abline(model_linear, col = "blue", lwd = 2)
+legend(
+  "topright",
+  legend = c("training", "validation", "test", "linear fit"),
+  col = c(unname(partition_colors), "blue"),
+  pch = c(unname(partition_shapes), NA),
+  lty = c(NA, NA, NA, 1),
+  lwd = c(NA, NA, NA, 2),
+  bty = "n"
+)
+```
+
+```{r}
+#| label: fig-quadratic-model-superimposed
+#| fig-cap: Quadratic model fit superimposed on data partitions
+#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
+#|   Points are colored and shaped by training,
+#|   validation,
+#|   and test partitions.
+#|   The fitted quadratic curve is superimposed.
+#| code-fold: true
+plot(
+  train_dat$wt,
+  train_dat$mpg,
+  xlab = "wt",
+  ylab = "mpg",
+  pch = partition_shapes[["training"]],
+  xlim = wt_range,
+  ylim = mpg_range,
+  col = partition_colors[["training"]]
+)
+points(
+  valid_dat$wt,
+  valid_dat$mpg,
+  pch = partition_shapes[["validation"]],
+  col = partition_colors[["validation"]]
+)
+points(
+  test_dat$wt,
+  test_dat$mpg,
+  pch = partition_shapes[["test"]],
+  col = partition_colors[["test"]]
+)
+quadratic_pred <- predict(
+  model_quadratic,
+  newdata = data.frame(wt = wt_grid)
+)
+lines(wt_grid, quadratic_pred, col = "blue", lwd = 2)
+legend(
+  "topright",
+  legend = c("training", "validation", "test", "quadratic fit"),
+  col = c(unname(partition_colors), "blue"),
+  pch = c(unname(partition_shapes), NA),
+  lty = c(NA, NA, NA, 1),
+  lwd = c(NA, NA, NA, 2),
+  bty = "n"
+)
+```
+
+```{r}
+#| label: fig-cubic-model-superimposed
+#| fig-cap: Cubic model fit superimposed on data partitions
+#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
+#|   Points are colored and shaped by training,
+#|   validation,
+#|   and test partitions.
+#|   The fitted cubic curve is superimposed.
+#| code-fold: true
+plot(
+  train_dat$wt,
+  train_dat$mpg,
+  xlab = "wt",
+  ylab = "mpg",
+  pch = partition_shapes[["training"]],
+  xlim = wt_range,
+  ylim = mpg_range,
+  col = partition_colors[["training"]]
+)
+points(
+  valid_dat$wt,
+  valid_dat$mpg,
+  pch = partition_shapes[["validation"]],
+  col = partition_colors[["validation"]]
+)
+points(
+  test_dat$wt,
+  test_dat$mpg,
+  pch = partition_shapes[["test"]],
+  col = partition_colors[["test"]]
+)
+cubic_pred <- predict(
+  model_cubic,
+  newdata = data.frame(wt = wt_grid)
+)
+lines(wt_grid, cubic_pred, col = "blue", lwd = 2)
+legend(
+  "topright",
+  legend = c("training", "validation", "test", "cubic fit"),
+  col = c(unname(partition_colors), "blue"),
+  pch = c(unname(partition_shapes), NA),
+  lty = c(NA, NA, NA, 1),
+  lwd = c(NA, NA, NA, 2),
+  bty = "n"
+)
+```
+
+```{r}
+#| label: fig-quartic-model-superimposed
+#| fig-cap: Quartic model fit superimposed on data partitions
+#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
+#|   Points are colored and shaped by training,
+#|   validation,
+#|   and test partitions.
+#|   The fitted quartic curve is superimposed.
+#| code-fold: true
+plot(
+  train_dat$wt,
+  train_dat$mpg,
+  xlab = "wt",
+  ylab = "mpg",
+  pch = partition_shapes[["training"]],
+  xlim = wt_range,
+  ylim = mpg_range,
+  col = partition_colors[["training"]]
+)
+points(
+  valid_dat$wt,
+  valid_dat$mpg,
+  pch = partition_shapes[["validation"]],
+  col = partition_colors[["validation"]]
+)
+points(
+  test_dat$wt,
+  test_dat$mpg,
+  pch = partition_shapes[["test"]],
+  col = partition_colors[["test"]]
+)
+quartic_pred <- predict(
+  model_quartic,
+  newdata = data.frame(wt = wt_grid)
+)
+lines(wt_grid, quartic_pred, col = "blue", lwd = 2)
+legend(
+  "topright",
+  legend = c("training", "validation", "test", "quartic fit"),
+  col = c(unname(partition_colors), "blue"),
+  pch = c(unname(partition_shapes), NA),
+  lty = c(NA, NA, NA, 1),
+  lwd = c(NA, NA, NA, 2),
+  bty = "n"
+)
+```
+
+:::{#tbl-train-validation-results}
+```{r}
+validation_results
+```
+
+Training and validation sRMSE for candidate models
+:::
+
+The chosen model is
+the `r chosen_model_label`,
+because it has the lower validation sRMSE.
+
+:::{#tbl-train-validation-test-rmse}
+```{r}
+performance_comparison
+```
+
+Validation and test sRMSE
+for the chosen model
+:::
+
+:::
