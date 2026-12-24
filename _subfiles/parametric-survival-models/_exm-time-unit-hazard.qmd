@@ -1,7 +1,7 @@
 :::{#exm-time-unit-hazard}
 #### The leukemia relapse hazard in weeks and in years
 
-@fig-time-unit-hazard shows the Weibull model's estimated relapse hazard
+@fig-time-unit-hazard shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](intro-to-survival-analysis.qmd#def-hazard)
 for the standard treatment,
 with time in weeks and with time in years.
 
@@ -41,13 +41,13 @@ ggplot(time_unit_curves) +
   theme_bw()
 ```
 
-The estimated hazard has the same shape in both units of time.
+The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time.
 Each value per year is `r round(weeks_per_year, 2)` times the value per week.
 
 ::::
 
 At 10 weeks,
-the estimated hazard is
+the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is
 `r round(haz_weib_week[weeks == 10], 3)` relapses per week.
 By @thm-time-unit-hazard,
 with $c = `r round(weeks_per_year, 2)`$ weeks per year,

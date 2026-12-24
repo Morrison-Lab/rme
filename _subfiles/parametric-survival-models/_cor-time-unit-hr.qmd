@@ -1,12 +1,12 @@
 :::{#cor-time-unit-hr}
 #### The hazard ratio does not depend on the unit of time
 
-Let $T_1$ and $T_0$ be the continuous event times of two groups,
-with hazard functions $\haz_{T_1}$ and $\haz_{T_0}$.
+Let $T_1$ and $T_0$ be the [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) survival times of two groups,
+with [hazard functions](intro-to-survival-analysis.qmd#def-hazard) $\haz_{T_1}$ and $\haz_{T_0}$.
 Let $U_1 \eqdef T_1 / c$ and $U_0 \eqdef T_0 / c$
-be the same event times in a new unit equal to $c > 0$ old units.
-At every moment when group 0's hazard is positive,
-the ratio of the two hazards is the same in both units:
+be the same survival times in a new unit equal to $c > 0$ old units.
+At every moment when group 0's [hazard](intro-to-survival-analysis.qmd#def-hazard) is positive,
+the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards is the same in both units:
 
 $$
 \frac{\haz_{U_1}(u)}{\haz_{U_0}(u)} = \frac{\haz_{T_1}(cu)}{\haz_{T_0}(cu)}

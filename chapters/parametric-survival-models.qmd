@@ -752,7 +752,7 @@ If the complementary log-log curves are approximately linear and parallel across
 ## Changing the Unit of Time {#sec-time-unit}
 
 The leukemia trial recorded time in weeks,
-but another study might report the same hazard per year.
+but another study might report the same [hazard](intro-to-survival-analysis.qmd#def-hazard) per year.
 
 ```{r}
 #| label: time-unit-setup

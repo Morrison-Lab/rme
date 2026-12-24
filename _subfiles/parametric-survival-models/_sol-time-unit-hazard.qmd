@@ -1,8 +1,8 @@
 :::{#sol-time-unit-hazard}
 #### A hazard per week and per year
 
-A year holds `r round(weeks_per_year, 2)` times as much follow-up time as a week does,
-so the hazard per year is that many times as large:
+A year holds `r round(weeks_per_year, 2)` times as much [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time as a week does,
+so the [hazard](intro-to-survival-analysis.qmd#def-hazard) per year is that many times as large:
 
 $$
 \ba

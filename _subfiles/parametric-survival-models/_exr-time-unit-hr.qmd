@@ -1,11 +1,12 @@
 :::{#exr-time-unit-hr}
 #### A hazard ratio with time in years
 
-The exponential model's estimated hazards in the leukemia trial are
+In the leukemia trial,
+an [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) gives [estimated hazards](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of
 `r round(haz_week[["standard"]], 4)` relapses per week for the standard treatment
 and `r round(haz_week[["new"]], 4)` for the new treatment.
-Their ratio is `r round(haz_week[["standard"]] / haz_week[["new"]], 2)`.
+Their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is `r round(haz_week[["standard"]] / haz_week[["new"]], 2)`.
 
-Find the hazard ratio when time is in years.
+Find the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) when time is in years.
 
 :::
