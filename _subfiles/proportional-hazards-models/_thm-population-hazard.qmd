@@ -1,6 +1,8 @@
 :::{#thm-population-hazard}
 #### The population hazard is a mean over the people still at risk
 
+<!-- check-example-placement: allow: @exm-depletion-susceptibles, after the definition and the theorem, uses both -->
+
 Let $A$ be the treatment,
 and let $G$ be a [risk](binary-outcome-associations.qmd#def-risk-epi) group with values $g = 1, \ldots, K$.
 Let $\haz(t \given g, a)$ be the [hazard](intro-to-survival-analysis.qmd#def-hazard) in risk group $g$ under treatment $a$,
@@ -10,7 +12,7 @@ weighted by the share of each group among the people still [at risk](nonparametr
 
 $$
 \haz(t \given a)
-= \sum_{g=1}^{K} \P(G = g \given T \ge t, A = a) \, \haz(t \given g, a)
+= \sumto{g}{K} \P(G = g \given T \ge t, A = a) \, \haz(t \given g, a)
 $$ {#eq-population-hazard}
 
 :::
