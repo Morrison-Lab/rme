@@ -27,7 +27,9 @@ serial_dep_exm_lm <- lm(y ~ x, data = serial_dep_exm)
 summary(serial_dep_exm_lm)
 ```
 
-[Residuals](#def-resid-fitted) versus order:
+@fig-independence-resid-order plots the [residuals](#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order.
+They tend to stay on one side of zero for several observations in succession
+instead of switching sides often:
 
 ```{r}
 #| label: fig-independence-resid-order
@@ -44,7 +46,10 @@ serial_dep_exm |>
   )
 ```
 
-Correlogram diagnostics:
+@fig-independence-correlogram shows the correlogram diagnostics.
+The autocorrelations are positive at short lags and shrink gradually,
+while the partial autocorrelation is large at lag 1 and small at later lags,
+the pattern of an AR(1) process:
 
 ```{r}
 #| label: fig-independence-correlogram

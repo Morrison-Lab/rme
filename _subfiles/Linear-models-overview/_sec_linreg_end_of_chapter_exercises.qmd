@@ -59,7 +59,8 @@ that dose effect is the same
 for
 `OJ`
 and
-`VC`.
+`VC`,
+so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in @fig-eoc-lm-main-effects are parallel.
 
 $\b_Z$
 is the mean tooth-length difference
@@ -68,6 +69,9 @@ between
 and
 `OJ`
 at the same dose.
+In @fig-eoc-lm-main-effects,
+the `VC` line is lower than the `OJ` line, <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
+so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_Z$ is negative.
 The interpretations that depend on
 `OJ`
 as the reference level are
@@ -126,6 +130,9 @@ between
 `VC`
 and
 `OJ`.
+In @fig-eoc-lm-interaction,
+the `VC` line is steeper than the `OJ` line,
+so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_{XZ}$ is positive.
 :::
 
 {{< slidebreak >}}
@@ -210,6 +217,8 @@ $$
 
 Centering shifts the intercept,
 but does not change the slope.
+The two parameterizations give the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line,
+so their lines coincide in @fig-eoc-lm-centering.
 :::
 
 {{< slidebreak >}}

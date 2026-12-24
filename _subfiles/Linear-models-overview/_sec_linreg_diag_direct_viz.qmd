@@ -1,6 +1,12 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-1.qmd >}}
 
+::: notes
+@fig-bw-interaction2 draws the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from the [interaction](Intro-to-GLMs.qmd#def-interaction) model
+over the observed birthweights.
+For each sex, the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) scatter on both sides of the line.
+:::
+
 ```{r}
 #| label: fig-bw-interaction2
 #| fig-cap: "Birthweight model with interaction term"
@@ -59,6 +65,8 @@ equatiomatic::extract_eq(hers_lm_no_int)
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_tbl-hers-maybe-int.qmd >}}
 
 ---
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-fig-hers-maybe-int.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_fig-hers-maybe-int.qmd >}}
 

@@ -24,4 +24,7 @@ $$
 
 Unlike the flat parallel-planes surface, the interaction model produces a twisted regression surface.
 The BMI slope changes with age: at any given age, the BMI slope equals the base BMI coefficient plus the interaction coefficient times that age.
-Both tabs plot the same interaction-model surface; statin use is used only to partition the observed data points for visual clarity.
+@fig-hers-interact-fit-no and @fig-hers-interact-fit-yes plot the same interaction-model surface.
+Statin use is used only to partition <!-- check-term-links: allow: "partition" here means dividing the patients into two groups, not the partition of an event -->
+the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+points for visual clarity. <!-- check-term-links: allow: "points" here are marks on the plot, in their everyday sense -->

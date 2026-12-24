@@ -60,6 +60,8 @@ bw
 
 ### Data as graph
 
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-fig-plot-birthweight1.qmd >}}
+
 ```{r}
 #| label: fig-plot-birthweight1
 #| fig-cap: "`birthweight` data (@dobson4e Example 2.2.2)"
@@ -429,11 +431,15 @@ $$
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-18.qmd >}}
 
+::: notes
+@fig-birthweight-log-x fits one such curve to both sexes combined.
+Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+so the curve looks almost straight.
+:::
+
 ```{r}
 #| label: fig-birthweight-log-x
 #| fig-cap: "`birthweight` model with `age` entering on log scale"
-bw_lm3 <- lm(weight ~ sex:log(age) - 1, data = bw)
-
 ggbw <-
   bw |>
   ggplot(

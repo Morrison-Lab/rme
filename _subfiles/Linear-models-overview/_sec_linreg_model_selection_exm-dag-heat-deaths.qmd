@@ -5,7 +5,7 @@
 Suppose the research question is:
 "What is the effect of high temperatures on deaths?"
 
-A plausible DAG includes:
+A plausible DAG (@fig-dag-heat-deaths) includes:
 high temperatures $\rightarrow$ deaths,
 high temperatures $\rightarrow$ blackouts,
 high temperatures $\rightarrow$ forest fires,

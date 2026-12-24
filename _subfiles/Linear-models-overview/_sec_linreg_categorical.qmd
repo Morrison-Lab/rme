@@ -96,6 +96,8 @@ iris_plot1 <- iris |>
 print(iris_plot1)
 ```
 
+In @fig-iris-numeric-species-model, the line passes above most of the "setosa" ($X=1$) and "versicolor" ($X=3$) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+and below most of the "virginica" ($X=2$) observations.
 We have forced the model to use a straight line for the three estimated means. Maybe not a good idea?
 
 ### Let's see what R does with categorical variables by default:
@@ -122,6 +124,14 @@ iris_lm2_no_int |>
 ```
 
 ### Let's see what these new models look like:
+
+In @fig-iris-no-intcpt,
+the red line connects the three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation)
+from the model with `Species` as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var).
+It rises from "setosa" ($X=1$) to "virginica" ($X=2$) and then falls to "versicolor" ($X=3$),
+which the black line from the numeric coding cannot do.
+Removing the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) changes the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) but not these estimated means,
+so one red line represents both versions of the model.
 
 ```{r}
 #| label: fig-iris-no-intcpt
