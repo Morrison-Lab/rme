@@ -727,13 +727,11 @@ in @fig-weibull-cloglog-check:
 #| fig-cap: >
 #|   Cumulative hazard curves by treatment group, on log-spaced axes
 #|   (complementary log-log survival curves)
-# plot the cumulative hazard (minus the log of the survival probability)
-# against time on log-spaced axes,
+# plot the cumulative hazard Λ(t) = -log(S(t)) against time on log-spaced axes,
 # so that the ticks are in weeks and in units of cumulative hazard,
 # rather than in the logs of those quantities;
-# log10 is not finite at 0, so leave out the points where it is 0
-# (before the first event) and where it is infinite
-# (after the survival probability reaches 0):
+# log10 is not finite at 0, so leave out the points where Λ(t) = 0
+# (before the first event) and where S(t) = 0 (so that Λ(t) is infinite):
 survfit(
   formula = surv ~ rx,
   data = anderson
