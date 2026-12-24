@@ -572,7 +572,7 @@ $$
 
 Let $\vb_{\text{PH}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\eta_i$.
 By @eq-weibull-log-linear,
-the coefficients in the model for log time are:
+the coefficients in the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time are:
 
 $$
 \vb_{\text{AFT}} = -\sigma \vb_{\text{PH}}
@@ -703,7 +703,7 @@ In `survreg()`, regression parameters are reported on the log-time scale ($Y = \
 The estimated coefficient $\eb_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse).
 The scale [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\es$ corresponds to $1 / p$.
 By @eq-weibull-aft-ph-coef,
-this Weibull model's estimated [log hazard](#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is $\eb_{\text{PH}} = -\eb_{\text{AFT}} / \es$.
+this Weibull model's estimated [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is $\eb_{\text{PH}} = -\eb_{\text{AFT}} / \es$.
 
 ### Exponential parametric model
 
@@ -719,7 +719,7 @@ summary(anderson_exp)
 ```
 
 In the [exponential model](#def-exp-reg), $\sigma = 1$,
-so the [AFT](#def-aft) coefficient is the negative of the same exponential model's [log hazard](#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio).
+so the [AFT](#def-aft) coefficient is the negative of the same exponential model's [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
 
 {{< slidebreak >}}
 
