@@ -123,10 +123,6 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
 
 {{< slidebreak >}}
 
-{{< include _subfiles/study-designs/_rem-set-intercepts.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/study-designs/_exr-matched-pair-prob.qmd >}}
 
 {{< slidebreak >}}
@@ -148,6 +144,10 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
 {{< slidebreak >}}
 
 {{< include _subfiles/study-designs/_def-conditional-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_rem-set-intercepts.qmd >}}
 
 {{< slidebreak >}}
 

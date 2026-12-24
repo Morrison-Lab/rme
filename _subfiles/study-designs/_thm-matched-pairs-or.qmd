@@ -25,7 +25,7 @@ the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def
 
 $$
 \ba
-\llik(\beta)
+\llikf{\beta}
 &= a \logf{\frac{\expf{\beta}}{\expf{\beta} + 1}} + b \logf{\frac{1}{\expf{\beta} + 1}} + c && \text{(sum over pairs)}
 \\
 &= a \beta - a \logf{\expf{\beta} + 1} - b \logf{\expf{\beta} + 1} + c && \text{(log of a quotient)}
@@ -57,6 +57,7 @@ b \expf{\eb} &= a && \text{(subtract } a \expf{\eb} \text{)}
 $$ {#eq-matched-pairs-solve}
 
 In @eq-matched-pairs-score, $\expf{\beta} / (\expf{\beta} + 1)$ increases with $\beta$,
-so the derivative decreases with $\beta$,
-and the solution is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+so the derivative decreases with $\beta$.
+The log-likelihood is therefore concave,
+and the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 :::
