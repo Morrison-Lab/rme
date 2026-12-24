@@ -1,6 +1,7 @@
 ::: {#def-pearson-residual-glm}
 #### Pearson residual
 
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
 <!-- local-definition-ok: this one covers one observation in any generalized linear model; the logistic regression chapter's covers a covariate pattern -->
 
 For [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm)
@@ -10,7 +11,7 @@ the **Pearson residual** is
 
 $$
 r_i \eqdef \frac{\outvar_i - \emean_i}{\sqrt{V(\emean_i)}}.
-$$
+$$ {#eq-pearson-residual-glm}
 
 [@dunn2018generalized, Chapters 7 and 8]
 :::
