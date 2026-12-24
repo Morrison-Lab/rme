@@ -1,0 +1,20 @@
+:::{#sol-explain-surv-pred}
+
+Let $\mean$ be the mean.
+The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) (SD) depends on $\mean$ in a different way for each of these [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution):
+
+- In the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential),
+  the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\mean^2$,
+  and the SD is $\mean$.
+- In the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson),
+  the variance is $\mean$,
+  and the SD is $\sqrt{\mean}$.
+- In the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli),
+  the variance is $\mean - \mean^2$,
+  and the SD is smaller than $\sqrt{\mean}$.
+
+The [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) SD always equals the mean.
+The [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) SD divided by the mean is $1 / \sqrt{\mean}$,
+which shrinks as $\mean$ grows.
+
+:::

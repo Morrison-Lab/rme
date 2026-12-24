@@ -1,0 +1,37 @@
+:::{#sol-hr-at-baseline}
+#### The hazard ratio at baseline
+
+<!-- restated-ok: an answer for the setting of this exercise only -->
+
+Everyone is still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at time 0,
+so conditioning on $T \ge 0$ changes nothing.
+Randomization gives both arms the same mix of [risk](binary-outcome-associations.qmd#def-risk-epi) groups,
+so $\P(G = g \given T \ge 0, A = a) = \P(G = g)$.
+Then:
+
+$$
+\ba
+\haz(0 \given 1)
+&= \sum_{g} \P(G = g \given T \ge 0, A = 1) \, \haz(0 \given g, 1)
+&& \text{(theorem)}
+\\
+&= \sum_{g} \P(G = g) \, \haz(0 \given g, 1)
+&& \text{(same mix)}
+\\
+&= \sum_{g} \P(G = g) \, \param \, \haz(0 \given g, 0)
+&& \text{(effect)}
+\\
+&= \param \sum_{g} \P(G = g) \, \haz(0 \given g, 0)
+&& \text{(factor out } \param\text{)}
+\\
+&= \param \sum_{g} \P(G = g \given T \ge 0, A = 0) \, \haz(0 \given g, 0)
+&& \text{(same mix)}
+\\
+&= \param \, \haz(0 \given 0)
+&& \text{(theorem)}
+\ea
+$$ {#eq-hr-at-baseline}
+
+Dividing both sides by $\haz(0 \given 0)$ gives a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of $\param$.
+The first and last lines use @thm-population-hazard.
+:::

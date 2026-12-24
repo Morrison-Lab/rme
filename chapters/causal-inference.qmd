@@ -196,6 +196,90 @@ and should not adjust for
 
 {{< include _subfiles/causal-inference/_sec_regression_adjustment.qmd >}}
 
+## Measurement error {#sec-causal-measurement-error}
+
+Regression adjustment treats the recorded values of the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), and the [confounders](#def-confounder) as the true values.
+Many epidemiologic variables are recorded with error,
+such as a person's usual blood pressure, cholesterol, or diet.
+
+### Error in a predictor {#sec-causal-predictor-error}
+
+<!-- No slidebreak here: the heading shares its slide with the def-population-slope div. -->
+
+{{< include _subfiles/measurement-error/_def-population-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-population-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_def-classical-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-classical-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_def-regression-dilution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-regression-dilution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_def-reliability-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_lem-reliability-ratio.qmd >}}
+
+{{< include _subfiles/measurement-error/_prf-reliability-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-reliability-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_thm-regression-dilution.qmd >}}
+
+{{< include _subfiles/measurement-error/_prf-regression-dilution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-regression-dilution-factor.qmd >}}
+
+### Error in the outcome {#sec-causal-outcome-error}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-outcome-error div. -->
+
+{{< include _subfiles/measurement-error/_thm-outcome-error.qmd >}}
+
+{{< include _subfiles/measurement-error/_prf-outcome-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-outcome-error.qmd >}}
+
+### Repeated measurements {#sec-causal-repeated-measurements}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-reliability-correlation div. -->
+
+{{< include _subfiles/measurement-error/_thm-reliability-correlation.qmd >}}
+
+{{< include _subfiles/measurement-error/_prf-reliability-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_exm-reliability-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/measurement-error/_rem-measurement-error-several.qmd >}}
+
 # Propensity Score Methods {#sec-causal-propensity}
 
 {{< include _subfiles/causal-inference/_sec_propensity_scores.qmd >}}
@@ -239,6 +323,13 @@ sufficient adjustment sets.
 and [propensity score](#def-propensity-score) methods (matching, stratification, [IPW](#def-ipw)) ---
 can recover causal estimates under these three core identification assumptions.
 
+**[Classical measurement error](#def-classical-error)** in a single [predictor](Intro-to-GLMs.qmd#def-predictors)
+moves its [slope](#def-population-slope) toward 0
+when the error is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](Intro-to-GLMs.qmd#def-outcome).
+The same kind of error in the outcome does not change the slope.
+Repeated measurements can estimate the [reliability ratio](#def-reliability-ratio),
+which corrects the slope.
+
 # Learning Objectives {#sec-causal-objectives .unnumbered}
 
 After completing this chapter, students should be able to:
@@ -261,6 +352,9 @@ After completing this chapter, students should be able to:
 8. **Contrast causal inference from randomized trials
    with causal inference from observational studies**,
    and articulate the additional assumptions required in each setting.
+
+9. **Calculate and correct [regression dilution bias](#def-regression-dilution)**
+   in a [slope](#def-population-slope), using a [reliability ratio](#def-reliability-ratio).
 
 # References {.unnumbered}
 

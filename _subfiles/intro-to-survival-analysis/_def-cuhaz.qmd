@@ -5,7 +5,7 @@
 <!-- local-definition-ok: rme defines the cumulative hazard of a nonnegative event time, integrating from 0; pds's definition integrates from minus infinity and derives the from-0 form as cor-cuhaz-nonneg -->
 
 The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**,
-often denoted $\Lambda(t)$ or $\text{H}(t)$,
+often denoted $\Lambda(t)$ or $\text{H}(t)$,^[@wikipedia_survival_analysis gives both symbols.]
 is defined as
 [@wiktionary_cumulative;
 @wiktionary_hazard]:

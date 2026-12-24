@@ -1,0 +1,13 @@
+:::{#tbl-explain-predict-steps}
+
+| Step | [Explanatory modeling](#def-explanatory-modeling) | [Predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model) |
+|:-----------|:-----------------|:-----------------|
+| Choose [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) | By causal role: include [confounders](causal-inference.qmd#def-confounder), and leave out [mediators](causal-inference.qmd#def-mediator) and [colliders](causal-inference.qmd#def-collider) | By association with the [outcome](Intro-to-GLMs.qmd#def-outcome), among the covariates known when we [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) |
+| Handle [collinear](#def-collinearity) covariates | A problem: they widen the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the effect | A smaller problem: the [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) can still be accurate |
+| Choose the error to reduce | [Bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) in the effect | [Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error), which combines bias and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) |
+| Evaluate the model | Compare it with the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and with the causal assumptions | [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its prediction error in data that weren't used to fit it |
+
+The purpose of a model changes each step of building it.
+Adapted from section 2 of @shmueli2010explain.
+
+:::
