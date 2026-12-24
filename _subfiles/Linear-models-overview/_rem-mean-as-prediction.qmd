@@ -13,8 +13,7 @@ The predicted value is our [estimate](https://morrison-lab.github.io/sds/estimat
 A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number,
 as @exm-mean-as-prediction shows.
 For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
-the density is symmetric around the mean,
-so the mean is also the median.
-[The density is also highest at the mean](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max),
-so the mean, the median, and the mode give the same prediction.
+half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean,
+and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max).
+So the mean, the middle value, and the most likely value give the same prediction.
 :::
