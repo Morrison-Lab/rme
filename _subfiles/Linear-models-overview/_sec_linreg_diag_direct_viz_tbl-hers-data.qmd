@@ -1,0 +1,13 @@
+::: {.landscape}
+
+:::{#tbl-hers-data}
+
+```{r}
+hers <- rmb::hers |> haven::zap_labels()
+hers
+```
+
+`hers` data
+:::
+
+:::

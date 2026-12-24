@@ -1,0 +1,22 @@
+:::{.column width=50%}
+
+:::{#fig-parallel-fit1}
+
+```{r}
+bw <-
+  bw |>
+  mutate(`E[Y|X=x]` = fitted(bw_lm1)) |>
+  arrange(sex, age)
+
+plot2 <-
+  plot1 %+% bw +
+  geom_line(aes(y = `E[Y|X=x]`))
+
+print(plot2)
+```
+
+Graph of [Model @eq-lm-parallel] for `birthweight` data
+
+:::
+
+:::

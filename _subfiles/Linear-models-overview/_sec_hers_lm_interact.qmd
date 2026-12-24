@@ -1,9 +1,4 @@
-::: notes
-In the parallel-planes model, the BMI slope is the same regardless of age.
-Just as we added a sex-age [interaction](Intro-to-GLMs.qmd#def-interaction) to the birthweight model to allow
-the age slope to differ between males and females,
-we now add an age-BMI interaction to allow the BMI slope to vary with age.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_notes-1.qmd >}}
 
 $$
 \ba
@@ -21,103 +16,15 @@ $$
 \ea
 $$
 
-::: notes
-So the slope of LDL with respect to BMI changes by $\beta_{AB}$ for each one-year increase in age.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_notes-2.qmd >}}
 
-::: {#tbl-hers-lm2}
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_tbl-hers-lm2.qmd >}}
 
-```{r}
-#| code-fold: true
-hers_lm2 <- lm(
-  LDL ~ age + BMI + age:BMI,
-  data = hers,
-  na.action = na.exclude
-)
-
-hers_lm2 |>
-  parameters::parameters() |>
-  parameters::print_md(
-    select = "{estimate}"
-  )
-```
-
-Regression parameter estimates for [Model @eq-hers-interact]
-
-:::
-
-::::: {.panel-tabset}
-
-### Statins: No
-
-:::{#fig-hers-interact-fit-no}
-
-```{r}
-#| code-fold: true
-plotly::plot_ly(
-  x = hers_no[["age"]],
-  y = hers_no[["BMI"]],
-  z = hers_no[["LDL"]],
-  type = "scatter3d",
-  mode = "markers",
-  name = "No statins",
-  marker = list(size = 3, opacity = 0.3, color = "steelblue")
-) |>
-  regress3d::add_3d_surface(
-    model = hers_lm2,
-    data = hers_plot_data,
-    showlegend = TRUE
-  ) |>
-  plotly::layout(
-    scene = list(
-      xaxis = list(title = "Age (yr)"),
-      yaxis = list(title = "BMI (kg/m\u00b2)"),
-      zaxis = list(title = "LDL (mg/dL)")
-    )
-  )
-```
-
-Fitted regression surface from [Model @eq-hers-interact]
-(patients not taking statins)
-
-:::
-
-### Statins: Yes
-
-:::{#fig-hers-interact-fit-yes}
-
-```{r}
-#| code-fold: true
-plotly::plot_ly(
-  x = hers_yes[["age"]],
-  y = hers_yes[["BMI"]],
-  z = hers_yes[["LDL"]],
-  type = "scatter3d",
-  mode = "markers",
-  name = "Yes statins",
-  marker = list(size = 3, opacity = 0.3, color = "darkorange")
-) |>
-  regress3d::add_3d_surface(
-    model = hers_lm2,
-    data = hers_plot_data,
-    showlegend = TRUE
-  ) |>
-  plotly::layout(
-    scene = list(
-      xaxis = list(title = "Age (yr)"),
-      yaxis = list(title = "BMI (kg/m\u00b2)"),
-      zaxis = list(title = "LDL (mg/dL)")
-    )
-  )
-```
-
-Fitted regression surface from [Model @eq-hers-interact]
-(patients taking statins)
-
-:::
-
-:::::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_panel-tabset-1.qmd >}}
 
 Unlike the flat parallel-planes surface, the interaction model produces a twisted regression surface.
 The BMI slope changes with age: at any given age, the BMI slope equals the base BMI coefficient plus the interaction coefficient times that age.
-Both tabs plot the same interaction-model surface; statin use is used only to partition the observed data points for visual clarity.
+@fig-hers-interact-fit-no and @fig-hers-interact-fit-yes plot the same interaction-model surface.
+Statin use is used only to partition <!-- check-term-links: allow: "partition" here means dividing the patients into two groups, not the partition of an event -->
+the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+points for visual clarity. <!-- check-term-links: allow: "points" here are marks on the plot, in their everyday sense -->

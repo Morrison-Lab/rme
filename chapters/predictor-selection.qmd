@@ -161,7 +161,7 @@ and how heavy variable selection produces spurious findings and [overfitting](#d
 ::: notes
 
 Testing-based selection methods use statistical tests
-(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](logistic-regression.qmd#def-lrt))
+(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](multiple-logistic-regression.qmd#def-lrt))
 to decide which predictors to include in a model.
 
 :::
