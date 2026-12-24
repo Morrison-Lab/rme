@@ -18,7 +18,7 @@ exp_mle_longer <- exp_events / exp_time_longer
 Three of the [five people in the earlier example](intro-to-survival-analysis.qmd#exm-mle-exp) have the event, at 2, 5, and 8 years, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and the other two are still event-free at 10 years.
 The estimated hazard is `r signif(exp_mle, 3)` events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Its estimated standard error is
+Its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is
 $\ese{\ehaz} = `r signif(exp_mle, 3)` / \sqrt{`r exp_events`} \approx `r signif(exp_mle / sqrt(exp_events), 3)`$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 which is `r round(100 / sqrt(exp_events))`% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 

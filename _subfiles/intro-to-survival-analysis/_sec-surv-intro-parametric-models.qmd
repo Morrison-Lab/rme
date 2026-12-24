@@ -31,8 +31,8 @@
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-mle-exp-mean.qmd >}}
 
-The [Parametric Survival Models](parametric-survival-models.qmd#thm-se-mle-exp) chapter
-gives the standard error of $\ehaz$.
+Later, the [Parametric Survival Models](parametric-survival-models.qmd#thm-se-mle-exp) chapter <!-- check-forward-crossrefs: allow: tells the reader where to find the standard error, which this section does not use -->
+gives the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\ehaz$.
 
 ---
 
