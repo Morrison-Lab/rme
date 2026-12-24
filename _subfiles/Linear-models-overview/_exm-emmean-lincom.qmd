@@ -3,7 +3,8 @@
 
 <!-- no-figure: the result is one estimate and its standard error. -->
 
-@thm-emmean-lincom lets us use @thm-est-se-mean
+@thm-emmean-lincom lets us use the
+[standard error of an estimated mean](linear-models-inference.qmd#thm-est-se-mean)
 to find the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of an [estimated marginal mean](#def-emmean).
 For the placebo group in HERS:
 
