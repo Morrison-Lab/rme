@@ -6,7 +6,7 @@
 Stata's `lincom` command does the calculation in @exm-hers-lincom.
 In R, [`marginaleffects::hypotheses()`](https://marginaleffects.com/bonus/hypothesis.html)
 takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) as text,
-where `b2` is the second coefficient and `b4` is the fourth:
+where `b2` is the second [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) and `b4` is the fourth:
 
 ```{r}
 #| eval: false
