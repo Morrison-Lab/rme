@@ -59,6 +59,10 @@ to the Cox proportional hazards model and its partial likelihood
 
 {{< include _subfiles/proportional-hazards-models/_sec-test-ph-assumption.qmd >}}
 
+# Hazard ratios and the people still at risk {#sec-hr-selection}
+
+{{< include _subfiles/proportional-hazards-models/_sec-hr-selection.qmd >}}
+
 # Fitting and building these models
 
 - The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter

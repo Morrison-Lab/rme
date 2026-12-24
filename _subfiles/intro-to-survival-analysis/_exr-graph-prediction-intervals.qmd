@@ -1,0 +1,9 @@
+:::{#exr-graph-prediction-intervals}
+
+#### Plot the prediction interval against the mean
+
+Plot the 95% [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) against the mean,
+for the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) ($\sigma = 1$), [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) (20 trials),
+[Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+
+:::

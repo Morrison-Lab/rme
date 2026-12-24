@@ -1,0 +1,21 @@
+:::{#rem-hr-reporting}
+#### Reporting more than a hazard ratio
+
+[Depletion of susceptibles](#def-depletion-susceptibles) is one possible explanation for the pattern in @fig-whi-period-hr.
+The trial [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can't show how much of the pattern it explains,
+because nobody measured each woman's susceptibility.
+The size of the change depends on how many people have [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event):
+if events are rare in every [risk](binary-outcome-associations.qmd#def-risk-epi) group,
+the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) stay much like the people who started.
+
+@hernan2010hazards doesn't advise against [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio),
+but recommends reporting more than one average hazard ratio:
+
+- Report [survival curves](intro-to-survival-analysis.qmd#def-surv-fn),
+  adjusted for [confounders](causal-inference.qmd#def-confounder) in an observational study.
+  A survival curve describes everyone who started,
+  so it doesn't select survivors.
+- If you report hazard ratios,
+  report average hazard ratios over several lengths of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
+- Don't read a period-specific hazard ratio as the effect of treatment during that period.
+:::
