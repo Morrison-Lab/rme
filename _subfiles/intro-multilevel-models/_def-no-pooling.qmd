@@ -1,12 +1,12 @@
 :::{#def-no-pooling}
 #### No pooling
 
-Suppose that group $j$ has $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $y_{1j}, \ldots, y_{n_j j}$.
+Suppose that group $j$ has $\nobs_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$.
 **No pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group's mean
-by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$ of that group's own outcomes:
+by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{\outvar}_j$ of that group's own outcomes [@wiktionary_no; @wiktionary_pooling]:
 
 $$
-\est\mu_j^{\text{none}} \eqdef \bar{y}_j
+\emean_j^{\text{none}} \eqdef \bar{\outvar}_j
 $$ {#eq-no-pooling}
 
 :::

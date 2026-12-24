@@ -24,7 +24,7 @@ data.frame(
 
 In each county,
 the [partial-pooling](#def-partial-pooling) estimate is between the no-pooling estimate
-and the model's estimate of the overall mean $\mu$,
+and the model's estimate of the overall mean $\mean$,
 which is `r round(fixef(radon_lmer0)[[1]], 3)`.
 In Hennepin County, which has the most houses of the three,
 partial pooling barely changes the no-pooling estimate.

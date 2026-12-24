@@ -1,13 +1,13 @@
 :::{#def-complete-pooling}
 #### Complete pooling
 
-Suppose that group $j$ has $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $y_{1j}, \ldots, y_{n_j j}$,
-and that all the groups together have $n$.
+Suppose that group $j$ has $\nobs_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$,
+and that all the groups together have $\nobs$.
 **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group's mean
-by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes:
+by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $\nobs$ outcomes [@wiktionary_complete; @wiktionary_pooling]:
 
 $$
-\est\mu_j^{\text{complete}} \eqdef \frac{1}{n} \sum_j \sum_{i=1}^{n_j} y_{ij}
+\emean_j^{\text{complete}} \eqdef \frac{1}{\nobs} \sum_j \sumto{i}{\nobs_j} \outvar_{ij}
 $$ {#eq-complete-pooling}
 
 :::
