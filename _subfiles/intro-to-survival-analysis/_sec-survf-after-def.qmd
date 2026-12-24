@@ -24,10 +24,10 @@ distribution family of models is:
 $$
 P(T> t) =
 \begin{cases}
-\ef{-\haz t}, & t \ge 0 \\
+\ef{-\rate t}, & t \ge 0 \\
 1, & t \le 0
 \end{cases}
-$$ where $\haz > 0$.
+$$ where $\rate > 0$.
 
 @fig-exp-survfuns shows some examples of exponential survival functions.
 

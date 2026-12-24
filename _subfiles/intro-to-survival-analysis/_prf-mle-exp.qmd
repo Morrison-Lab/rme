@@ -1,19 +1,19 @@
 ::: proof
 
 With [non-informative censoring](#def-noninformative-censoring),
-the factors of the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) that involve $\haz$ are the ones derived in @sec-likelihood-with-censoring.
+the factors of the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) that involve $\rate$ are the ones derived in @sec-likelihood-with-censoring.
 For person $i$,
-the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\haz$ is, up to a constant:
+the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\rate$ is, up to a constant:
 
 $$
 \ba
-\llik_i(\haz)
+\llik_i(\rate)
 &= \logf{\haz(\outvar_i)^{d_i} \cd \surv(\outvar_i)}
 \\ &= d_i \logf{\haz(\outvar_i)} + \logf{\surv(\outvar_i)}
 \\ &\quad \text{(logarithm of a product and of a power)}
-\\ &= d_i \logf{\haz} + \logf{\ef{-\haz \outvar_i}}
+\\ &= d_i \logf{\rate} + \logf{\ef{-\rate \outvar_i}}
 \\ &\quad \text{(hazard and survival function of the exponential)}
-\\ &= d_i \logf{\haz} - \haz \outvar_i
+\\ &= d_i \logf{\rate} - \rate \outvar_i
 \\ &\quad \text{(the logarithm undoes the exponential)}
 \ea
 $$ {#eq-exp-loglik-i}
@@ -24,52 +24,52 @@ and each person's part is @eq-exp-loglik-i:
 
 $$
 \ba
-\llik(\haz)
-&= \sumin \llik_i(\haz)
-\\ &= \sumin \paren{d_i \logf{\haz} - \haz \outvar_i}
+\llik(\rate)
+&= \sumin \llik_i(\rate)
+\\ &= \sumin \paren{d_i \logf{\rate} - \rate \outvar_i}
 \\ &\quad \text{(substitute each person's part)}
-\\ &= \sumin d_i \logf{\haz} - \sumin \haz \outvar_i
+\\ &= \sumin d_i \logf{\rate} - \sumin \rate \outvar_i
 \\ &\quad \text{(split the sum)}
-\\ &= \logf{\haz} \sumin d_i - \haz \sumin \outvar_i
+\\ &= \logf{\rate} \sumin d_i - \rate \sumin \outvar_i
 \\ &\quad \text{(factor out what does not depend on $i$)}
 \ea
 $$ {#eq-exp-loglik}
 
-The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $\haz$:
+The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $\rate$:
 
 $$
 \ba
-\score(\haz) &= \frac{1}{\haz} \sumin d_i - \sumin \outvar_i
-\\ &\quad \text{(the derivative of $\logf{\haz}$ is $1/\haz$)}
+\score(\rate) &= \frac{1}{\rate} \sumin d_i - \sumin \outvar_i
+\\ &\quad \text{(the derivative of $\logf{\rate}$ is $1/\rate$)}
 \ea
 $$ {#eq-exp-cens-score}
 
-Set the score to 0 and solve for $\ehaz$:
+Set the score to 0 and solve for $\erate$:
 
 $$
 \ba
-\frac{1}{\ehaz} \sumin d_i - \sumin \outvar_i &= 0
-\\ \frac{1}{\ehaz} \sumin d_i &= \sumin \outvar_i
+\frac{1}{\erate} \sumin d_i - \sumin \outvar_i &= 0
+\\ \frac{1}{\erate} \sumin d_i &= \sumin \outvar_i
 \\ &\quad \text{(add the follow-up time to both sides)}
-\\ \sumin d_i &= \ehaz \sumin \outvar_i
-\\ &\quad \text{(multiply both sides by $\ehaz$)}
-\\ \ehaz &= \frac{\sumin d_i}{\sumin \outvar_i}
+\\ \sumin d_i &= \erate \sumin \outvar_i
+\\ &\quad \text{(multiply both sides by $\erate$)}
+\\ \erate &= \frac{\sumin d_i}{\sumin \outvar_i}
 \\ &\quad \text{(divide both sides by the follow-up time)}
 \ea
 $$ {#eq-exp-cens-solve}
 
-The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every $\haz > 0$,
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every $\rate > 0$,
 because at least one $d_i$ is 1:
 
 $$
 \ba
-\hess(\haz) &= -\frac{1}{\haz^2} \sumin d_i
-\\ &\quad \text{(the derivative of $1/\haz$ is $-1/\haz^2$)}
+\hess(\rate) &= -\frac{1}{\rate^2} \sumin d_i
+\\ &\quad \text{(the derivative of $1/\rate$ is $-1/\rate^2$)}
 \\ &< 0
 \ea
 $$ {#eq-exp-cens-hess}
 
 So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
-and $\ehaz$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+and $\erate$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
 :::

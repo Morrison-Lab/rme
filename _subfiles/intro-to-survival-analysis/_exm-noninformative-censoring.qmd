@@ -10,7 +10,7 @@ so $T \ind C$;
 the censoring parameters $\theta_C = (2, 4)$ are unrelated to the event-time parameters,
 so censoring is non-informative (@def-noninformative-censoring).
 
-Suppose $T \sim \text{Exponential}(\haz)$ with $\haz = 0.2$ per year,
+Suppose $T \sim \text{Exponential}(\rate)$ with $\rate = 0.2$ per year,
 and a patient enrolled 3 years before the end of the study is still event-free at the end,
 so $(y, d) = (3, 0)$.
 The patient's likelihood contribution is
@@ -44,8 +44,8 @@ $$
 \ea
 $$
 
-The factor $\pdf_C(3) = 0.5$ does not involve $\haz$,
-so it does not affect which value of $\haz$ maximizes the likelihood.
+The factor $\pdf_C(3) = 0.5$ does not involve $\rate$,
+so it does not affect which value of $\rate$ maximizes the likelihood.
 :::
 
 {{< slidebreak >}}

@@ -16,9 +16,9 @@ In other words, the [support](https://morrison-lab.github.io/mds/indicator-funct
 Recall from Epi 202: the pdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of
 models is:
 
-$$p(T=t) = \1{t \ge 0} \cdot \haz \ef{-\haz t}$$
+$$p(T=t) = \1{t \ge 0} \cdot \rate \ef{-\rate t}$$
 
-where $\haz > 0$.
+where $\rate > 0$.
 
 ---
 

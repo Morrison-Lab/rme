@@ -21,7 +21,7 @@ By @thm-mle-exp:
 <!-- check-tautological-equations: allow -->
 $$
 \ba
-\ehaz &= \frac{\sumto{i}{5} d_i}{\sumto{i}{5} \outvar_i}
+\erate &= \frac{\sumto{i}{5} d_i}{\sumto{i}{5} \outvar_i}
 \\ &= \frac{`r paste(exp_mle_data$d, collapse = " + ")`}{`r paste(exp_mle_data$y, collapse = " + ")`}
 \\ &= \frac{`r exp_events`}{`r exp_time`}
 \\ &\approx `r signif(exp_mle, 3)`

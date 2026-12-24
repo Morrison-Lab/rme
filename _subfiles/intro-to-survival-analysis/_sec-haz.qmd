@@ -29,6 +29,10 @@ which we can use to derive the hazard function for a given probability distribut
 ```{r, echo = FALSE}
 #| fig-cap: "Examples of hazard functions for exponential distributions"
 #| label: fig-exp-hazard
+#| fig-alt: >
+#|   Four horizontal lines of the hazard h(t) against time t from 0 to 2.5,
+#|   one for each rate 0.5, 1, 1.5 and 5.
+#|   The height of each line equals its rate.
 library(ggplot2)
 ggplot() +
   geom_hline(
@@ -44,7 +48,7 @@ ggplot() +
     aes(col = "5", yintercept = 5)
   ) +
   theme_bw() +
-  ylab(expr(lambda)) +
+  ylab(expr(h(t))) +
   ylim(0, 5) +
   guides(col = guide_legend(title = expr(lambda))) +
   xlab("Time (t)") +

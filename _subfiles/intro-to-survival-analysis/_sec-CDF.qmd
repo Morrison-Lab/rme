@@ -15,8 +15,8 @@ Recall from Epi 202: the cdf of the [exponential distribution](https://morrison-
 models is:
 
 $$
-P(T\le t) = \1{t \ge 0} \cdot (1- \ef{-\haz t})
-$$ where $\haz > 0$.
+P(T\le t) = \1{t \ge 0} \cdot (1- \ef{-\rate t})
+$$ where $\rate > 0$.
 
 :::
 

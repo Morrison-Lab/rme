@@ -6,13 +6,13 @@ its [maximum likelihood estimate](intro-to-survival-analysis.qmd#eq-mle-exp) is 
 divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the exit times.
 :::
 
-$$\hat\haz = \frac{\sumin D_i}{\sumin Y_i}$$
+$$\erate = \frac{\sumin D_i}{\sumin Y_i}$$
 
 -   For the placebo group, the estimated hazard is just the reciprocal of the sample mean time:
 
 $$
 \ba
-\hat \haz_{\text{placebo}}
+\erate_{\text{placebo}}
 &= \frac{\sumin D_i}{\sumin Y_i}
 \\ &= \frac{\sumin 1}{\sumin Y_i}
 \\ &= \frac{n}{\sumin Y_i}
@@ -26,11 +26,11 @@ The unit of this [hazard rate](intro-to-survival-analysis.qmd#def-hazard) is rel
 
 {{< slidebreak >}}
 
--   For the 6-MP group, $\hat\haz = 9/359 = 0.025$ relapses per child-week:
+-   For the 6-MP group, $\erate = 9/359 = 0.025$ relapses per child-week:
 
 $$
 \ba
-\hat \haz_{\text{6-MP}}
+\erate_{\text{6-MP}}
 &= \frac{\sumin D_i}{\sumin Y_i}
 \\ &= \frac{9}{359}
 \\ &= `r 9/359`

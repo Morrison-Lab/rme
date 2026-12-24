@@ -2,7 +2,7 @@
 #### Median survival time of an exponential distribution
 
 Suppose patients in a clinical trial have exponentially distributed
-survival times with rate $\haz = 2$ events per year.
+survival times with rate $\rate = 2$ events per year.
 What is the median survival time (@def-median-survival)?
 
 Using the exponential inverse survival function from @exm-inv-surv-exp:
@@ -14,7 +14,7 @@ t_{\text{med}}
 && \text{(definition of median survival time)}
 \\
 &= \frac{-\logf{0.5}}{2}
-&& \text{(exponential inverse survival function with $\haz = 2$)}
+&& \text{(exponential inverse survival function with $\rate = 2$)}
 \\
 &= \frac{\logf{2}}{2}
 && \text{($-\logf{1/2} = \logf{2}$)}
@@ -95,7 +95,7 @@ ggplot(
 Inverse survival function $\surv^{-1}(p)$.
 :::
 
-For $\haz = 2$, the survival function $\surv(t)$ (@fig-isf-surv-exp-median) and
+For $\rate = 2$, the survival function $\surv(t)$ (@fig-isf-surv-exp-median) and
 inverse survival function $\surv^{-1}(p)$ (@fig-isf-isf-exp-median),
 with the median survival time $\surv^{-1}(0.5) \approx 0.347$ years
 shown as a red point.

@@ -1,5 +1,6 @@
 Suppose $\nobs$ people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [hazard](#def-hazard) $\haz$,
+all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate $\rate$,
+so that their [hazard](#def-hazard) is $\haz(t) = \rate$ at every time $t$,
 and that censoring is [non-informative](#def-noninformative-censoring).
 For person $i$, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are two numbers:
 

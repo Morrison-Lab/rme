@@ -2,7 +2,7 @@
 #### A survival function with no finite median (counterexample)
 
 Suppose 60% of patients are cured and never experience the event,
-while the other 40% have exponentially distributed event times with rate $\haz = 1$ per year,
+while the other 40% have exponentially distributed event times with rate $\rate = 1$ per year,
 so that
 $\surv(t) = 0.6 + 0.4\,\ef{-t}$.
 To find $t_{\text{med}}$ (@def-median-survival),
