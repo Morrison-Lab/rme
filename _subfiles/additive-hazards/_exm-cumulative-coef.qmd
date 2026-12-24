@@ -1,7 +1,7 @@
 :::{#exm-cumulative-coef}
 #### Reading a cumulative coefficient from its slope
 
-At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$.
+At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\regcoef_j(t)$.
 In @exm-additive-haz,
 the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of exposure is constant,
 and its [cumulative coefficient](#def-cumulative-coef) is a straight line:

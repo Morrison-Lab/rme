@@ -6,6 +6,6 @@ and let $\vec{B}(t)$ be the [vector](https://morrison-lab.github.io/lads/linear-
 Then the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) adds the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate)' cumulative contributions together:
 
 $$
-\cuhaz(t \given \vx) = B_0(t) + \tp{\vx} \vec{B}(t)
+\cuhaz(t \given \vx) = B_0(t) + \tprod{\vx}{\vec{B}}(t)
 $$ {#eq-additive-cuhaz}
 :::

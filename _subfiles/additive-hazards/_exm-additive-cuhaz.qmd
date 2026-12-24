@@ -15,8 +15,8 @@ the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) at year 4 are
 
 $$
 \ba
-\cuhaz(4 \given x = 0) &= `r sprintf("%.2f", cum_base)` + 0 \cdot `r sprintf("%.2f", cum_added)` = `r sprintf("%.2f", cum_base)`
-\\ \cuhaz(4 \given x = 1) &= `r sprintf("%.2f", cum_base)` + 1 \cdot `r sprintf("%.2f", cum_added)` = `r sprintf("%.2f", cum_base + cum_added)`
+\cuhaz(4 \given \predvar = 0) &= `r sprintf("%.2f", cum_base)` + 0 \cdot `r sprintf("%.2f", cum_added)` = `r sprintf("%.2f", cum_base)`
+\\ \cuhaz(4 \given \predvar = 1) &= `r sprintf("%.2f", cum_base)` + 1 \cdot `r sprintf("%.2f", cum_added)` = `r sprintf("%.2f", cum_base + cum_added)`
 \ea
 $$ {#eq-additive-cuhaz-exm}
 

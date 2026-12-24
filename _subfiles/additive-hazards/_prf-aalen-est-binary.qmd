@@ -5,16 +5,16 @@ let $r_{1i}$ and $r_{0i}$ be the numbers [at risk](nonparametric-survival-analys
 and let $d_{1i}$ and $d_{0i}$ be their numbers of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Then $r_i = r_{1i} + r_{0i}$,
 and let $d_i$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $d_{1i} + d_{0i}$.
-The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has a [column of 1s](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) and a [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for $x$,
+The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has a [column of 1s](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) and a [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for $\predvar$,
 so its cross-products are
 
 $$
-\underbrace{\tp{\mX_i} \mX_i}_{2 \times 2} = \begin{pmatrix} r_i & r_{1i} \\ r_{1i} & r_{1i} \end{pmatrix},
+\underbrace{\stprod{\mX_i}}_{2 \times 2} = \begin{pmatrix} r_i & r_{1i} \\ r_{1i} & r_{1i} \end{pmatrix},
 \qquad
-\underbrace{\tp{\mX_i} \vec{d}_i}_{2 \times 1} = \begin{pmatrix} d_i \\ d_{1i} \end{pmatrix}
+\underbrace{\tprod{\mX_i}{\vec{d}_i}}_{2 \times 1} = \begin{pmatrix} d_i \\ d_{1i} \end{pmatrix}
 $$ {#eq-aalen-binary-crossproducts}
 
-The [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of $\tp{\mX_i} \mX_i$ is
+The [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of $\stprod{\mX_i}$ is
 
 $$
 \ba
@@ -31,10 +31,10 @@ because both groups have someone at risk.
 The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is therefore
 
 $$
-\underbrace{\inv{\tp{\mX_i} \mX_i}}_{2 \times 2} = \frac{1}{r_{1i} r_{0i}} \begin{pmatrix} r_{1i} & -r_{1i} \\ -r_{1i} & r_i \end{pmatrix}
+\underbrace{\inv{\stprod{\mX_i}}}_{2 \times 2} = \frac{1}{r_{1i} r_{0i}} \begin{pmatrix} r_{1i} & -r_{1i} \\ -r_{1i} & r_i \end{pmatrix}
 $$ {#eq-aalen-binary-inverse}
 
-The second entry of the $i$-th term in @eq-aalen-est is the second [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) this inverse times $\tp{\mX_i} \vec{d}_i$:
+The second entry of the $i$-th term in @eq-aalen-est is the second [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) this inverse times $\tprod{\mX_i}{\vec{d}_i}$:
 
 $$
 \ba

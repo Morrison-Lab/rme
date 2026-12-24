@@ -8,14 +8,14 @@ base_haz_slope <- 0.02
 added_haz <- 0.05
 ```
 
-Let $x = 1$ for exposed people and $x = 0$ for unexposed people,
+Let $\predvar = 1$ for exposed people and $\predvar = 0$ for unexposed people,
 with time $t$ in years.
-Suppose that the unexposed [hazard](intro-to-survival-analysis.qmd#def-hazard) is $\beta_0(t) = `r sprintf("%.2f", base_haz_slope)` \cdot t$ events per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Suppose that the unexposed [hazard](intro-to-survival-analysis.qmd#def-hazard) is $\regcoef_0(t) = `r sprintf("%.2f", base_haz_slope)` \cdot t$ events per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and that exposure adds $\beta_1(t) = `r sprintf("%.2f", added_haz)`$ at every time.
 The [additive hazards model](#def-additive-haz) is then
 
 $$
-\haz(t \given x) = `r sprintf("%.2f", base_haz_slope)` \cdot t + `r sprintf("%.2f", added_haz)` \cdot x
+\haz(t \given \predvar) = `r sprintf("%.2f", base_haz_slope)` \cdot t + `r sprintf("%.2f", added_haz)` \cdot \predvar
 $$ {#eq-additive-haz-exm}
 
 In the left panel of @fig-additive-vs-ph,
