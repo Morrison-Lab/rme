@@ -6,8 +6,10 @@ Consider the additive model of
 
 Which of the interpretations of
 $\b_0$,
-$\b_X$, <!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow -->
+$\b_X$,
 and
+<!-- check-literal-math-letters: allow -->
 $\b_Z$
 depend on the reference level
 `OJ`?
