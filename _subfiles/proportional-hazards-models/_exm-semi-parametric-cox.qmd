@@ -22,7 +22,10 @@ relapse_data <- data.frame(
   relapse = c(rep(1, nrow(drug6mp)), drug6mp$relapse),
   placebo = rep(c(1, 0), each = nrow(drug6mp))
 )
-relapse_cox <- coxph(Surv(time, relapse) ~ placebo, data = relapse_data)
+relapse_cox <- coxph(
+  Surv(time, relapse) ~ placebo,
+  data = relapse_data
+)
 stopifnot(relapse_cox$iter < coxph.control()$iter.max)
 relapse_base <- basehaz(relapse_cox, centered = FALSE)
 ```

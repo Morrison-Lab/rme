@@ -43,9 +43,8 @@ is the straight line $\est{\lambda}_0 t$.
 #|   The line lies slightly above the steps for most of the first 21 weeks
 #|   and ends slightly above them at week 35.
 cox_step_plot +
-  geom_abline(
-    intercept = 0,
-    slope = exp_estimates[["base_hazard"]],
+  geom_line(
+    aes(y = exp_estimates[["base_hazard"]] * time),
     color = "#D55E00"
   )
 ```
