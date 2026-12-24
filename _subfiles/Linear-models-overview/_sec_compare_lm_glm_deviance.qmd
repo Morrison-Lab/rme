@@ -92,19 +92,19 @@ D = 2\sumin
 $$
 
 **Binomial:**
-Let $y_i$ be the number of successes among the $n_i$ trials in group $i$,
+Let $\outvar_i$ be the number of successes among the $\nobs_i$ trials in group $i$,
 and let $\est{\pi}_i$ be the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 The fitted mean is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of successes:
 
-$$\est{\mu}_i \eqdef n_i \est{\pi}_i$$ {#eq-binomial-fitted-mean}
+$$\emean_i \eqdef \nobs_i \est{\pi}_i$$ {#eq-binomial-fitted-mean} <!-- check-informal-definitions: allow: local notation for this section -->
 
 The deviance compares the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) of successes,
 and the observed and expected counts of failures:
 
 $$
 D = 2\sumin
-\sb{y_i \logf{\frac{y_i}{\est{\mu}_i}}
-+ (n_i - y_i)\logf{\frac{n_i - y_i}{n_i - \est{\mu}_i}}}
+\sb{\outvar_i \logf{\frac{\outvar_i}{\emean_i}}
++ (\nobs_i - \outvar_i)\logf{\frac{\nobs_i - \outvar_i}{\nobs_i - \emean_i}}}
 $$ {#eq-binomial-deviance}
 
 {{< slidebreak >}}

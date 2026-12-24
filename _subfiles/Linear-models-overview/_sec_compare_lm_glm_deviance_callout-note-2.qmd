@@ -8,7 +8,7 @@ giving $\llik_{\text{sat}} < 0$.
 `deviance()` for ungrouped data **cannot** be used as a goodness-of-fit test
 against the $\chi^2$ distribution when $q < n$.
 The correct GOF statistic is $2(\llik_{\text{sat}} - \llik(\hat\beta))$,
-but R's `deviance()` for ungrouped data returns $-2\llik(\hat\beta)$ (using $\llik_{\text{ss}} = 0$).
+but R's `deviance()` for ungrouped data returns $-2\llik(\hat\regcoef)$ (using $\llik_{\text{ss}} = 0$).
 These two quantities differ by $-2\llik_{\text{sat}} > 0$ whenever $q < n$.
 Even if each covariate pattern has many replicates (large $n_k$),
 R's ungrouped deviance is the wrong statistic to compare against $\chi^2(q - p)$.

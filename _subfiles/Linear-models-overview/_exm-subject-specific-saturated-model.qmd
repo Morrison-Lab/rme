@@ -2,14 +2,14 @@
 #### Subject-specific saturated model for a small dataset
 
 @fig-subject-specific-saturated-model compares two models
-for the $n = 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in @exm-saturated-model.
+for the $\nobs = 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in @exm-saturated-model.
 The [saturated model](#def-saturated-model) has 3 mean parameters,
 one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
 The [subject-specific saturated model](#def-subject-specific-saturated-model) has 6 mean parameters,
 one for each observation.
 The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](Intro-to-GLMs.qmd#def-outcome) of that observation:
 
-$$\est{\mu}_i = y_i$$ {#eq-subject-specific-saturated-mle}
+$$\emean_i = \outvar_i$$ {#eq-subject-specific-saturated-mle}
 
 The two models differ here
 because each covariate pattern has two [replicates](#def-replicates).
