@@ -62,7 +62,7 @@ Values well under 2 suggest positive autocorrelation,
 and values well over 2 suggest negative autocorrelation.
 
 The [Durbin-Watson test](#def-durbin-watson-diagnostic) assumes [AR(1) errors](#def-autoregressive-errors),
-with coefficient $\rho_1$.
+with [coefficient](#def-autoregressive-errors) $\rho_1$.
 Its [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that $\rho_1$ is zero,
 and the alternative can be one-sided or two-sided,
 depending on whether we suspect positive,

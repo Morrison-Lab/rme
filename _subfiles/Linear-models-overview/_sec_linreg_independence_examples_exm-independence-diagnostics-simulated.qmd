@@ -3,7 +3,7 @@
 
 The following simulation generates ordered data with positively autocorrelated errors.
 This serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail.
-We generate [AR(1) errors](#def-autoregressive-errors) with coefficient 0.7.
+We generate [AR(1) errors](#def-autoregressive-errors) with [coefficient](#def-autoregressive-errors) 0.7.
 
 ```{r}
 #| label: exm-independence-sim-data
