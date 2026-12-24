@@ -6,7 +6,8 @@
 
 An **additive hazards model**,
 also called **Aalen's additive model**,
-is a model for the [hazard](intro-to-survival-analysis.qmd#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\vx$ [@wiktionary_additive; @wiktionary_hazards; @wiktionary_model].
+is a model for the [hazard](intro-to-survival-analysis.qmd#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\vx$
+[@wiktionary_additive; @wiktionary_hazards; @wiktionary_model].
 It adds the covariates' contributions together,
 and each [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) is a function of time
 [@lu2022additive, Section 2; @aalen1989linear]:
