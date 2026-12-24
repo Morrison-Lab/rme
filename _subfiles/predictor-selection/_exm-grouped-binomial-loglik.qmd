@@ -44,7 +44,7 @@ Criteria for two [logistic models](logistic-regression.qmd#def-logistic-regressi
   that the whole curve shifts by this constant,
   so the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are the same.
 - Within either format,
-  the [likelihood ratio statistic](logistic-regression.qmd#def-lrt-statistic) is 8.0,
+  the [likelihood ratio statistic](multiple-logistic-regression.qmd#def-lrt-statistic) is 8.0,
   and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) model's [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller by 6.0.
   The constant cancels.
 - The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) gap depends on the format.

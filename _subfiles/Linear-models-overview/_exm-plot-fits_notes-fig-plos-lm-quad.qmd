@@ -1,0 +1,4 @@
+::: notes
+@fig-plos-lm-quad adds the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit.
+The quadratic curve rises, peaks, and then declines at the largest numbers of authors.
+:::

@@ -1,0 +1,31 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Odds** ([def](binary-outcome-associations.qmd#def-odds))
+$$\odds \eqdef \frac{\Pr(A)}{\Pr(\neg A)}$$
+
+**Conditional odds** ([def](binary-outcome-associations.qmd#def-c-odds))
+$$\odds(A|B) \eqdef \frac{\Pr(A|B)}{\Pr(\neg A|B)}$$
+
+**Odds function** ([def](binary-outcome-associations.qmd#def-odds-fn))
+$$\oddsf{\pi} \eqdef \frac{\pi}{1-\pi}$$
+
+**Probability to odds** ([thm](binary-outcome-associations.qmd#thm-prob-to-odds), [cor](binary-outcome-associations.qmd#cor-oddsf-to-odds))
+$$\odds = \frac{\prob}{1-\prob} = \oddsf{\prob}$$
+
+**Simplified odds expressions; odds of a non-event** ([thm](binary-outcome-associations.qmd#thm-odds-simplified), [cor](binary-outcome-associations.qmd#cor-odds-neg))
+$$\oddsf{\pi} = \frac{1}{\pi^{-1}-1} = \invf{\pi^{-1}-1},
+\qquad \odds(\neg A) = \frac{1-\pi}{\pi} = \pi^{-1}-1$$
+
+**Odds ratio** ([def](binary-outcome-associations.qmd#def-OR))
+$$\ratio(\odds_1, \odds_2) \eqdef \frac{\odds_1}{\odds_2}$$
+
+**OR as ratio of probability ratios** ([thm](binary-outcome-associations.qmd#thm-or-ratio-ratio))
+$$\ratio(\odds_1, \odds_2)
+= \frac{\odds_1}{\odds_2}
+= \frac{\paren{\frac{\pi_1}{1-\pi_1}}}{\paren{\frac{\pi_2}{1-\pi_2}}}$$
+
+**Odds ratios are reversible, marginally and conditionally** ([thm](binary-outcome-associations.qmd#thm-or-swap), [thm](binary-outcome-associations.qmd#thm-conditional-OR-swap))
+$$\ror(A|B) = \ror(B|A),
+\qquad \ror(A|B,C) = \ror(B|A,C)$$
+
+:::

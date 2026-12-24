@@ -1,0 +1,15 @@
+::: notes
+Female is the **[reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)** for the [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $S$ 
+(chromosomal sex) and corresponding indicator variable $M$ . 
+The choice of a reference level is arbitrary and does not limit what 
+we can do with the resulting model; 
+it only makes it more computationally convenient to make inferences 
+about comparisons involving that reference group.
+
+$M$ and $F$ are called **[dummy variables](https://morrison-lab.github.io/sds/data.html#def-dummy-variable)**; 
+together, they are a numeric representation of the categorical variable $S$.
+Dummy variables with values 0 and 1 are also called **indicator variables**.
+There are other ways to construct dummy variables, 
+such as using the values -1 and 1
+(see @dobson4e §2.4 for details).
+:::
