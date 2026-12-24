@@ -6,7 +6,7 @@ whose coefficient you are interested in.
 In this case, 
 the association between
 $A$ (age) varies between males and females (that is, by sex $S$).
-^[some call this kind of variation "interaction" or "effect modification", <!-- check-forward-crossrefs: allow: names the usual terms only to say why we avoid them -->
+^[some call this kind of variation "interaction" or "[effect modification](causal-inference.qmd#def-effect-measure-modification)", <!-- check-forward-crossrefs: allow: names the usual terms only to say why we avoid them -->
 but "act", "effect", "modify", and "by" all suggest causality, 
 which we are not prepared to assess here;
 let's try to avoid using causal terms, 

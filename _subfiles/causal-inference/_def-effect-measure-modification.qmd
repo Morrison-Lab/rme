@@ -11,7 +11,11 @@ when it compares $A = 1$ with $A = 0$ among people with $Z = z$.
 
 **Effect measure modification**,
 also called **effect modification**,
-by $Z$ is present when two values $z$ and $z'$ of the covariate have different values of $\param$ [@wikipedia_effect_modification; @wiktionary_effect; @wiktionary_measure; @wiktionary_modification]:
+by $Z$ is present when two values $z$ and $z'$ of the covariate have different values of $\param$
+[@wikipedia_effect_modification;
+@wiktionary_effect;
+@wiktionary_measure;
+@wiktionary_modification]:
 
 $$
 \param(z) \ne \param(z')
