@@ -1,0 +1,4 @@
+::: notes
+Maybe we can transform the data and model in some way 
+to make it easier to inspect.
+:::

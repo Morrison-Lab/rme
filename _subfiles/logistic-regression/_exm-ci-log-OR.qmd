@@ -2,7 +2,7 @@
 
 #### Confidence interval for a beetle log odds ratio
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+For the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression) (`beetles_glm_ungrouped`),
 let $\vx = (1, 1.8)\'$ and $\vxs = (1, 1.7)\'$.
 The code below applies @thm-ci-log-OR,
 and compares the interval with the one obtained by scaling the confidence interval for the dose coefficient by $0.1$,
