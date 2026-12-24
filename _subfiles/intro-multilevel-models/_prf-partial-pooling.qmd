@@ -2,81 +2,81 @@
 In the [random-intercept model](#def-one-way-re),
 different groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
 and the parameters are known.
-Only the $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) of group $j$,
-$y_{1j}, \ldots, y_{n_j j}$,
-depend on its mean $\mu_j$.
-Given $\mu_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\ndist{\mu_j, \sigma^2}$,
-and $\mu_j$ itself has distribution $\ndist{\mu, \sigma_\alpha^2}$.
+Only the $\nobs_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) of group $j$,
+$\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$,
+depend on its mean $\mean_j$.
+Given $\mean_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\ndist{\mean_j, \sigma^2}$,
+and $\mean_j$ itself has distribution $\ndist{\mean, \sigma_\alpha^2}$.
 
-Let $a \eqdef n_j / \sigma^2$ and $b \eqdef 1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision),
-and let $k_1, k_2, k_3$ be terms that do not depend on $\mu_j$.
+Let $a \eqdef \nobs_j / \sigma^2$ and $b \eqdef 1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision),
+and let $k_1, k_2, k_3$ be terms that do not depend on $\mean_j$.
 By [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes),
-the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $\mu_j$ is:
+the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $\mean_j$ is:
 
 $$
 \ba
-&\log\p(\mu_j \given \text{data})
+&\log\p(\mean_j \given \text{data})
 \\
-&= k_1 - \frac{1}{2\sigma^2}\sum_{i=1}^{n_j}\paren{y_{ij} - \mu_j}^2
-- \frac{b}{2}\paren{\mu_j - \mu}^2
+&= k_1 - \frac{1}{2\sigma^2}\sumto{i}{\nobs_j}\devof{\outvar_{ij}}{\mean_j}^2
+- \frac{b}{2}\devof{\mean_j}{\mean}^2
 && \text{(densities)}
 \\
-&= k_1 - \frac{1}{2\sigma^2}\sum_{i=1}^{n_j}\paren{y_{ij}^2 - 2 y_{ij}\mu_j + \mu_j^2}
-- \frac{b}{2}\paren{\mu_j^2 - 2\mu_j\mu + \mu^2}
+&= k_1 - \frac{1}{2\sigma^2}\sumtof{i}{\nobs_j}{\outvar_{ij}^2 - 2 \outvar_{ij}\mean_j + \mean_j^2}
+- \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean + \mean^2} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 && \text{(expand)}
 \\
-&= k_2 - \frac{1}{2\sigma^2}\sum_{i=1}^{n_j}\paren{\mu_j^2 - 2 y_{ij}\mu_j}
-- \frac{b}{2}\paren{\mu_j^2 - 2\mu_j\mu}
+&= k_2 - \frac{1}{2\sigma^2}\sumtof{i}{\nobs_j}{\mean_j^2 - 2 \outvar_{ij}\mean_j}
+- \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 && \text{(constants)}
 \\
-&= k_2 - \frac{1}{2\sigma^2}\paren{n_j\mu_j^2 - 2 n_j\bar{y}_j\mu_j}
-- \frac{b}{2}\paren{\mu_j^2 - 2\mu_j\mu}
+&= k_2 - \frac{1}{2\sigma^2}\paren{\nobs_j\mean_j^2 - 2 \nobs_j\bar{\outvar}_j\mean_j} % <!-- check-macro-expansions: allow: a fraction times a sum, not a variance function -->
+- \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 && \text{(sum)}
 \\
-&= k_2 - \frac{a}{2}\paren{\mu_j^2 - 2\bar{y}_j\mu_j}
-- \frac{b}{2}\paren{\mu_j^2 - 2\mu_j\mu}
+&= k_2 - \frac{a}{2}\paren{\mean_j^2 - 2\bar{\outvar}_j\mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+- \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 && \text{(use } a\text{)}
 \\
-&= k_2 - \frac{1}{2}\paren{(a + b)\mu_j^2 - 2(a\bar{y}_j + b\mu)\mu_j}
+&= k_2 - \frac{1}{2}\paren{(a + b)\mean_j^2 - 2(a\bar{\outvar}_j + b\mean)\mean_j}
 && \text{(collect)}
 \ea
 $$ {#eq-prf-partial-pooling-log-density}
 
 {{< slidebreak >}}
 
-Let $m \eqdef \frac{a\bar{y}_j + b\mu}{a + b}$.
-Completing the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) in $\mu_j$:
+Let $m \eqdef \frac{a\bar{\outvar}_j + b\mean}{a + b}$.
+Completing the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) in $\mean_j$:
 
 $$
 \ba
-\log\p(\mu_j \given \text{data})
-&= k_2 - \frac{a + b}{2}\paren{\mu_j^2 - 2 m \mu_j}
+\log\p(\mean_j \given \text{data})
+&= k_2 - \frac{a + b}{2}\paren{\mean_j^2 - 2 m \mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 && \text{(factor)}
 \\
-&= k_2 - \frac{a + b}{2}\paren{\paren{\mu_j - m}^2 - m^2}
+&= k_2 - \frac{a + b}{2}\devof{\devof{\mean_j}{m}^2}{m^2}
 && \text{(complete the square)}
 \\
-&= k_3 - \frac{a + b}{2}\paren{\mu_j - m}^2
+&= k_3 - \frac{a + b}{2}\devof{\mean_j}{m}^2
 && \text{(constants)}
 \ea
 $$ {#eq-prf-partial-pooling-square}
 
-This function of $\mu_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$,
-so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of $\mu_j$:
+This function of $\mean_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$,
+so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of $\mean_j$:
 
 $$
 \ba
-\E{\mu_j \given \text{data}}
-&= \frac{a\bar{y}_j + b\mu}{a + b}
+\E{\mean_j \given \text{data}}
+&= \frac{a\bar{\outvar}_j + b\mean}{a + b}
 && \text{(definition of } m\text{)}
 \\
-&= \frac{a}{a + b}\bar{y}_j + \frac{b}{a + b}\mu
+&= \frac{a}{a + b}\bar{\outvar}_j + \frac{b}{a + b}\mean
 && \text{(split the fraction)}
 \\
-&= w_j\bar{y}_j + \frac{b}{a + b}\mu
+&= w_j\bar{\outvar}_j + \frac{b}{a + b}\mean
 && \text{(definition of } w_j\text{)}
 \\
-&= w_j\bar{y}_j + (1 - w_j)\mu
+&= w_j\bar{\outvar}_j + (1 - w_j)\mean
 && \text{(} w_j + \tfrac{b}{a + b} = 1\text{)}
 \ea
 $$ {#eq-prf-partial-pooling-mean}
