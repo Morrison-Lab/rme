@@ -756,7 +756,7 @@ and $r_i^M$ is the [martingale residual](#def-martingale-residual).
 
 :::
 
-The definition of the [martingale residual](#def-martingale-residual) is $r_i^M \eqdef \delta_i - r_i^{CS}$,
+By definition, the [martingale residual](#def-martingale-residual) is $r_i^M \eqdef \delta_i - r_i^{CS}$,
 where $r_i^{CS}$ is the [Cox-Snell residual](#def-CS-resid).
 So $\delta_i - r_i^M = r_i^{CS}$,
 and the [deviance residual](#def-deviance-residual) is also:
