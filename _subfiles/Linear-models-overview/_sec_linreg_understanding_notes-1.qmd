@@ -1,0 +1,26 @@
+::: notes
+For the systematic part of the model,
+here $\vb \eqdef (\beta_0,\beta_1,\ldots,\beta_p)$
+is the coefficient vector.
+
+Here $p$ is the number of [covariates](Intro-to-GLMs.qmd#def-predictors)
+excluding the intercept.
+The vector $\vx_i$ includes an intercept entry equal to 1,
+so $\vx_i$ has length $p+1$.
+
+Terminology varies across texts.
+[@dobson4e, p. 36] uses this two-part formulation explicitly
+(probability distribution
++
+mean/link equation/linear component).
+[@vittinghoff2e, pp. 72-73]
+uses the labels
+**systematic part**
+and
+**random part**.
+[@dunn2018generalized, p. 11]
+uses the labels
+**random component**
+and
+**systematic component**.
+:::

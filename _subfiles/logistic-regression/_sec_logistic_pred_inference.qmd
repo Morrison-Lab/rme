@@ -1,45 +1,4 @@
-{{< include latex-macros/macros.qmd >}}
-
-:::{#exr-ci-prob}
-
-Given
-a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\eb$
-and
-a corresponding estimated [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x)
-$\eS \eqdef \widehat{\Covt}(\eb)$,
-calculate a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the predicted probability
-$\pi(\vx) = \Pr(Y = 1 | \vX = \vx)$.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-ci-prob}
-
-::: notes
-
-By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle),
-a 95% confidence interval for $\pi(\vx)$
-can be constructed as:
-
-$$\hat\pi(\vx) \pm 1.96 * \HSE{\hat\pi(\vx)}$$
-
-However, $\HSE{\hat\pi(\vx)}$ seems difficult to compute;
-doing so would require using the
-[delta method](https://en.wikipedia.org/wiki/Delta_method).
-
-Instead, using the invariance property of MLEs,
-we can first calculate a confidence interval for the [log-odds](binary-outcome-associations.qmd#def-logodds),
-
-$$\logodds(\vx) = \vx'\vb \in (L, R)$$
-
-and then apply $\expit$ to the endpoints of that log-odds-scale confidence interval:
-
-:::
-
-$$\pi(\vx) \in (\expit(L), \expit(R))$${#eq-ci-prob-exp}
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference_exr-ci-prob.qmd >}}
 
 {{< slidebreak >}}
 
@@ -51,25 +10,7 @@ $$\pi(\vx) \in (\expit(L), \expit(R))$${#eq-ci-prob-exp}
 
 {{< slidebreak >}}
 
-:::{#exr-logodds-ci}
-
-Find a 95% confidence interval for the log-odds $\logodds(\vx) = \vx'\vb$.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-logodds-ci}
-
-By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle),
-a 95% confidence interval for $\logodds(\vx)$
-can be constructed as:
-
-$$\hat\logodds(\vx) \pm 1.96 * \teal{\HSE{\hat\logodds(\vx)}}$$
-
-where $\hat\logodds(\vx) = \vx'\eb$.
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference_exr-logodds-ci.qmd >}}
 
 {{< slidebreak >}}
 
@@ -81,62 +22,7 @@ where $\hat\logodds(\vx) = \vx'\eb$.
 
 {{< slidebreak >}}
 
-:::{#exr-se-logodds}
-
-::: notes
-
-How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of
-$\hat\logodds(\vx)$?
-
-:::
-
-$$\teal{\HSE{\hat\logodds(\vx)}} = \teal{?}$$
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-se-logodds}
-
-$$
-\green{\SE{\hat\logodds(\vx)}} =
-\sqrt{\red{\Var{\hat\logodds(\vx)}}}
-$${#eq-se-sqrt-var-logodds}
-
-By the definition $\hat\logodds(\vx) = \vx'\eb$
-and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
-
-$$
-\ba
-\red{\Var{\hat\logodds(\vx)}}
-&= \Var{\tp{\vx}\eb}
-\\
-&= \tp{\vx}\Cov{\eb}\vx
-\\
-&= \red{\tp{\vx}\Sigma\vx}
-\ea
-$${#eq-var-logodds}
-
-where $\Sigma \eqdef \Covt(\eb)$.
-
-{{< slidebreak >}}
-
-::: notes
-
-Expanding @eq-var-logodds out of matrix-vector notation, we have:
-
-:::
-
-$$
-\ba
-\red{\tp{\vx}\Sigma\vx}
-&= \sumip\sumjp x_i \Sigma_{ij} x_j
-\\
-&= \red{\sumip\sumjp x_i \Covt(\eb_i,\eb_j) x_j}
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference_exr-se-logodds.qmd >}}
 
 {{< slidebreak >}}
 
@@ -151,97 +37,8 @@ $$
 Combining @eq-var-logodds with the invariance property of MLEs
 gives an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) for the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) and standard error:
 
-:::{#thm-est-se-logodds}
-
-#### Estimated variance and standard error of log-odds
-
-$$
-\orange{\eVar{\hat\logodds(\vx)}} = \orange{\tp{\vx}\eS\vx}
-$${#eq-est-var-logodds}
-
-$$
-\teal{\HSE{\hat\logodds(\vx)}} =
-\teal{\sqrt{\tp{\vx}\eS\vx}}
-$${#eq-est-se-logodds}
-
-:::
-
-::: proof
-By @thm-var-logodds,
-$\Var{\hat\logodds(\vx)} = \tp{\vx}\Sigma\vx$ (@eq-var-logodds).
-By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
-we estimate $\Sigma$ with $\eS \eqdef \widehat{\Covt}(\eb)$,
-which yields @eq-est-var-logodds;
-taking the square root gives @eq-est-se-logodds.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference_thm-est-se-logodds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-est-se-logodds-beetles}
-
-#### Standard error and CI for a beetle log-odds
-
-::: notes
-We instantiate @thm-est-se-logodds
-for the `beetles` [logistic regression model](#def-logistic-regression)
-(@tbl-beetles-model-ungrouped).
-:::
-
-Consider the covariate pattern $\vx = (1, 1.8)\'$,
-representing the intercept and a dose of 1.8.
-
-```{r}
-#| label: exm-se-logodds-beetles-setup
-#| code-fold: show
-x_vec <- c(1, 1.8)
-sigma_hat <- vcov(beetles_glm_ungrouped)
-logodds_hat <- as.numeric(x_vec %*% coef(beetles_glm_ungrouped))
-se_logodds <- sqrt(as.numeric(t(x_vec) %*% sigma_hat %*% x_vec))
-ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
-```
-
-By @eq-est-se-logodds,
-the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log-odds](binary-outcome-associations.qmd#def-logodds) is
-$\HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eS\vx} = `r se_logodds`$,
-while the estimated log-odds itself is
-$\hat\logodds(\vx) = \vx'\eb = `r logodds_hat`$.
-
-The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is
-$(`r ci_logodds[1]`, `r ci_logodds[2]`)$,
-and applying $\expit$ to its endpoints (@eq-ci-prob-exp)
-gives a 95% confidence interval for $\pi(\vx)$ of
-$(`r plogis(ci_logodds[1])`, `r plogis(ci_logodds[2])`)$.
-
-These values match the `dose = 1.8` row of @tbl-beetles-pred-logodds,
-which uses `predict()` with `type = "link"` and `se.fit = TRUE`
-to compute the estimated log-odds $\hat\logodds(\vx) = \vx'\eb$
-and its estimated standard error for each covariate pattern:
-
-```{r}
-#| label: tbl-beetles-pred-logodds
-#| tbl-cap: "Predicted log-odds and 95% CI for `beetles` logistic regression"
-library(dplyr)
-new_doses <- tibble(dose = c(1.7, 1.8, 1.9))
-
-pred_logodds <-
-  beetles_glm_ungrouped |>
-  predict(
-    newdata = new_doses,
-    type = "link",
-    se.fit = TRUE
-  )
-
-new_doses |>
-  mutate(
-    logodds_hat = pred_logodds$fit,
-    se = pred_logodds$se.fit,
-    ci_lower_logodds = logodds_hat - 1.96 * se,
-    ci_upper_logodds = logodds_hat + 1.96 * se,
-    pi_hat = plogis(logodds_hat),
-    ci_lower_prob = plogis(ci_lower_logodds),
-    ci_upper_prob = plogis(ci_upper_logodds)
-  ) |>
-  knitr::kable(digits = 3)
-```
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference_exm-est-se-logodds-beetles.qmd >}}

@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-male-coef-intxn-model}
 What is the interpretation of $\beta_{M}$ in [Model @eq-BW-lm-interact]?
 :::

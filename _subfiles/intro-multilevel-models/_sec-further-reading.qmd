@@ -52,10 +52,16 @@ https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
   - @zuur2009
   - @DigglePeter2013AoLD
   - @fitzmaurice2012
+     - The [book's website](https://content.sph.harvard.edu/fitzmaur/ala2e/) has the datasets, lecture slides,
+     and example programs in SAS, Stata, and R.
   - @fitzmaurice2009
   - @galecki2013
   - @congdon2020
   - @molenberghs2005
   - @VerbekeGeert2000LMMf
+  - @alday_embrace_uncertainty
+     - This free online book fits [mixed models](#def-mixed-model) in Julia,
+     with the `MixedModels.jl` package.
+     One of its authors, Douglas Bates, is also an author of `lme4`.
   - @jewell2016analysis
       - by UC Berkeley professors

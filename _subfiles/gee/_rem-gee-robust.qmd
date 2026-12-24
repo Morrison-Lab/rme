@@ -1,0 +1,19 @@
+:::{#rem-gee-robust}
+#### Robust standard errors need many clusters
+
+GEE software reports a robust ("sandwich") [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default,
+which uses the spread of the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) in each cluster
+instead of trusting the [working correlation](#def-working-correlation).
+If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other,
+the model for the mean is correct,
+and there are many clusters,
+then the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and the robust standard errors remain valid
+even if the [working correlation](#def-working-correlation) is wrong [@gallis2020xtgeebcv].
+With fewer than 30 to 40 clusters,
+the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small,
+so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis)
+are rejected too often [@gallis2020xtgeebcv].
+The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds,
+so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in @fig-gee
+are probably too narrow.
+:::

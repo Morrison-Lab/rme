@@ -71,7 +71,7 @@ the fitted counts are balanced against observed counts,
 weighted by $x_i$.
 
 More generally,
-these score equations say that the **[residuals](Linear-models-overview.qmd#def-resid-fitted) $(y_i - \emu_i)$
+these score equations say that the **[residuals](linear-model-diagnostics.qmd#def-resid-fitted) $(y_i - \emu_i)$
 are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors)
 to each predictor column**:
 for each predictor $j$, the residual vector $(\vy - \est{\vec{\mu}})$ satisfies

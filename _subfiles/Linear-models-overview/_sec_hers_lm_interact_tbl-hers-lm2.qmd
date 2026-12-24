@@ -1,0 +1,20 @@
+::: {#tbl-hers-lm2}
+
+```{r}
+#| code-fold: true
+hers_lm2 <- lm(
+  LDL ~ age + BMI + age:BMI,
+  data = hers,
+  na.action = na.exclude
+)
+
+hers_lm2 |>
+  parameters::parameters() |>
+  parameters::print_md(
+    select = "{estimate}"
+  )
+```
+
+Regression parameter estimates for [Model @eq-hers-interact]
+
+:::

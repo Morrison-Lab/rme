@@ -2,7 +2,7 @@
 -   For the 6-MP patients, we cannot ignore the [censored](intro-to-survival-analysis.qmd#def-right-censor) data because we
 know that the time to relapse is greater than the censoring time.
 
--   For any time $t$ in months, we know that 6-MP patients with times
+-   For any time $t$ in weeks, we know that 6-MP patients with times
 greater than $t$ have not relapsed, and those with relapse time less
 than $t$ have relapsed, but we don't know if patients with censored
 time less than $t$ have relapsed or not.

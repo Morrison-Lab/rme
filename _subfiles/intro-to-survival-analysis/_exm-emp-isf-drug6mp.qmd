@@ -1,0 +1,171 @@
+:::{#exm-emp-isf-drug6mp}
+##### Empirical ISF for 6-MP patients
+
+Using the `drug6mp` dataset,
+we compute the empirical ISF for the 6-MP patients.
+@tbl-emp-surv-drug6mp gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](intro-to-survival-analysis.qmd#def-surv-fn)
+at each relapse time.
+@fig-emp-surv-drug6mp plots both curves,
+and @fig-emp-isf-drug6mp plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
+
+:::{#tbl-emp-surv-drug6mp}
+
+```{r}
+#| code-fold: true
+library(KMsurv)
+library(dplyr)
+library(survival)
+data(drug6mp)
+
+km_fit <- drug6mp |>
+  mutate(surv = Surv(t2, relapse)) |>
+  survfit(formula = surv ~ 1, data = _)
+
+na_fit <- drug6mp |>
+  mutate(surv = Surv(t2, relapse)) |>
+  survfit(formula = surv ~ 1, type = "fleming-harrington", data = _)
+
+tbl <- tibble(
+  time = km_fit$time,
+  n.risk = km_fit$n.risk,
+  n.event = km_fit$n.event,
+  surv_km = km_fit$surv,
+  surv_na = na_fit$surv
+) |>
+  filter(n.event > 0)
+
+library(knitr)
+kable(
+  tbl,
+  digits = 3,
+  col.names = c(
+    "Time (weeks)",
+    "At risk $r_i$",
+    "Events $d_i$",
+    "$\\eskmf{t}$",
+    "$\\esnaaf{t}$"
+  )
+)
+```
+
+[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est)
+of the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) for the 6-MP patients.
+
+:::
+
+:::{#fig-emp-surv-drug6mp}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two decreasing step functions of time in remission in weeks, from 0 to 35. Both start at 1 and first drop at week 6. The Nelson-Aalen curve lies slightly above the Kaplan-Meier curve after that, and both fall below 0.5 at week 23."
+library(ggplot2)
+
+curves <-
+  list("Kaplan-Meier" = km_fit, "Nelson-Aalen" = na_fit) |>
+  purrr::map(\(fit) {
+    tibble(
+      time = c(0, fit$time),
+      surv = c(1, fit$surv),
+      n_event = c(0, fit$n.event),
+      n_censor = c(0, fit$n.censor)
+    )
+  }) |>
+  bind_rows(.id = "estimator") |>
+  mutate(.by = estimator, surv_before = dplyr::lag(surv))
+relapses <- curves |> dplyr::filter(n_event > 0)
+censored <- curves |> dplyr::filter(n_censor > 0)
+
+ggplot(curves, aes(x = time, y = surv, color = estimator)) +
+  geom_step() +
+  geom_point(data = censored, shape = 3, size = 2, show.legend = FALSE) +
+  geom_point(aes(y = surv_before), data = relapses, shape = 1, size = 2) +
+  geom_point(data = relapses, shape = 19, size = 2) +
+  scale_color_manual(
+    values = c("Kaplan-Meier" = "steelblue", "Nelson-Aalen" = "darkorange")
+  ) +
+  coord_cartesian(ylim = c(0, 1.05)) +
+  labs(
+    x = "Time in remission (weeks)",
+    y = expression("Survival probability, " * widehat(S)(t)),
+    color = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "top")
+```
+
+Estimated survival functions for 6-MP patients from the KM and
+Nelson-Aalen estimators.
+
+:::
+
+:::{#fig-emp-isf-drug6mp}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5."
+
+isf_points <- relapses |>
+  mutate(.by = estimator, next_time = dplyr::lead(time))
+# extend each curve to p = 1 at its first relapse time:
+isf_steps <- isf_points |>
+  slice_min(time, by = estimator) |>
+  mutate(surv = 1) |>
+  bind_rows(isf_points)
+isf_jumps <- isf_points |> dplyr::filter(!is.na(next_time))
+
+ggplot(isf_steps, aes(x = surv, y = time, color = estimator)) +
+  geom_step() +
+  geom_point(aes(y = next_time), data = isf_jumps, shape = 1, size = 2) +
+  geom_point(data = isf_points, shape = 19, size = 2) +
+  scale_color_manual(
+    values = c("Kaplan-Meier" = "steelblue", "Nelson-Aalen" = "darkorange")
+  ) +
+  coord_cartesian(xlim = c(0, 1)) +
+  labs(
+    x = "Probability, p",
+    y = expression("Time in remission (weeks), " * widehat(S)^{-1} * (p)),
+    color = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "top")
+```
+
+Empirical inverse survival function $\esurv^{-1}(p)$ for 6-MP patients
+from the KM and Nelson-Aalen estimators.
+
+:::
+
+The rightmost step is drawn out to $p = 1$ for visual continuity only.
+The [inverse survival function](intro-to-survival-analysis.qmd#def-inv-surv-fn) is defined for $0 < p < 1$;
+at the boundary, $\esurv^{-1}(1) = \inf\cb{t \ge 0 : \esurv(t) \le 1} = 0$,
+since $\esurv(0) = 1$.
+
+The empirical [median survival time](intro-to-survival-analysis.qmd#def-median-survival) is the smallest event time $t$
+at which the estimated survival probability falls to or below 0.5.
+
+From @tbl-emp-surv-drug6mp:
+
+- $\eskmf{22} \approx 0.538 > 0.5$
+  and $\eskmf{23} \approx 0.448 \le 0.5$,
+  so $\eskm^{-1}(0.5) = 23$ weeks.
+
+- $\esnaaf{22} \approx 0.557 > 0.5$
+  and $\esnaaf{23} \approx 0.471 \le 0.5$,
+  so $\esnaa^{-1}(0.5) = 23$ weeks.
+
+In R:
+
+```{r}
+#| code-fold: show
+quantile(km_fit, probs = 0.5)
+```
+
+```{r}
+#| code-fold: show
+quantile(na_fit, probs = 0.5)
+```
+
+Both the KM and Nelson-Aalen estimators give an estimated median
+time in remission of **23 weeks** for the 6-MP patients.
+
+:::

@@ -1,0 +1,3 @@
+:::{#exr-diff-gender-interact}
+What's the difference in mean birthweights between males born at 36 weeks and females born at 36 weeks?
+:::

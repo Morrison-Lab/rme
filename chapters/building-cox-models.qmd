@@ -135,6 +135,8 @@ and it lets the difference change over time. <!-- check-term-links: allow: "diff
 
 {{< include _subfiles/proportional-hazards-models/_sec-competing-risks.qmd >}}
 
+{{< include _subfiles/proportional-hazards-models/_notes-competing-risks-counterparts.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
