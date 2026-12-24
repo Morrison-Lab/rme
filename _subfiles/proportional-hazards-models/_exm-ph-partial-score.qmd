@@ -19,7 +19,7 @@ $$
 \ea
 $$ {#eq-cox-four-score}
 
-Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) equation in $\ef{\regcoef}$:
+Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic equation](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-equation) in $\ef{\regcoef}$:
 
 $$
 \ba
