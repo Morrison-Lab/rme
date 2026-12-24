@@ -6,7 +6,7 @@
 
 {{< slidebreak >}}
 
-For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with [random](#def-random-effect) [intercepts](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept),
+For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with [random intercepts](#def-one-way-re),
 the [GLMM](#def-glmm) is
 
 $$

@@ -52,8 +52,11 @@ There are three ways to estimate it
 
 The weight $w_j$ increases with the group size $n_j$:
 large groups keep estimates close to their own sample means,
-and small groups are pulled, or **shrunk**, toward the overall mean,
-as @fig-radon-shrinkage shows.
+and small groups are pulled toward the overall mean.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-shrinkage.qmd >}}
 
 {{< slidebreak >}}
 
