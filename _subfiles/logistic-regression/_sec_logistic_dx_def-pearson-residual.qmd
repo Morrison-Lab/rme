@@ -1,0 +1,20 @@
+:::{#def-pearson-residual}
+
+#### Pearson residual
+
+The Pearson (chi-squared) residual for covariate pattern $k$ is: $$
+\begin{aligned}
+X_k &\eqdef \frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}}
+\end{aligned}
+$$
+
+where $$
+\begin{aligned}
+\hat\pi_k
+&\eqdef \hat\pi(x_k)\\
+&\eqdef \hat P(Y=1|X=x_k)\\
+&\eqdef \expit(x_i'\hat \beta)\\
+&\eqdef \expit(\hat \beta_0 + \sum_{j=1}^p \hat \beta_j x_{ij})
+\end{aligned}
+$$
+:::

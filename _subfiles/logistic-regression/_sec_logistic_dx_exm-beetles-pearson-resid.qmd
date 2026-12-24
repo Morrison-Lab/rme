@@ -1,0 +1,31 @@
+:::{#exm-beetles-pearson-resid}
+
+#### Counterexample: Pearson residuals for the beetles model
+
+If we create the same plot for the `beetles` model, we see some strong
+evidence of a lack of fit;
+this plot is a **counterexample** to a well-fitting model:
+
+```{r}
+library(glmx)
+library(dplyr)
+data(BeetleMortality)
+beetles <- BeetleMortality |>
+  mutate(
+    pct = died / n,
+    survived = n - died,
+    dose_c = dose - mean(dose)
+  )
+beetles_glm_grouped <- beetles |>
+  glm(
+    formula = cbind(died, survived) ~ dose,
+    family = "binomial"
+  )
+autoplot(beetles_glm_grouped, which = 1, ncol = 1) |> print()
+```
+
+The clear pattern in the residuals
+signals that the straight-line [logit](binary-outcome-associations.qmd#def-logit-fn) model
+does not fit the beetle-mortality data well.
+
+:::
