@@ -31,7 +31,7 @@ Before committing any `.qmd`, `.R`, or config file change:
 
 **CI is not the test. Never rely on CI to catch rendering, lint, or spelling errors.**
 
-**A CI annotation of any level fails the pull request**, a warning or notice on a green job included
+**A CI annotation of any level fails the pull request**, even a warning on a green job
 (`.github/workflows/annotation-gate.yml`, which calls the shared gate in `Morrison-Lab/gha`).
 When you run a content check locally, read its warnings, not only its errors.
 Fix each finding, or mark a false alarm with the check's own `allow` comment and a reason.
