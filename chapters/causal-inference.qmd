@@ -73,7 +73,7 @@ see <https://d-morrison.github.io/cie/>.
 ## Effect Measure Modification {#sec-causal-emm}
 
 A treatment can have a larger effect in some groups of people than in others.
-Whether it does depends on the scale we use to compare them.
+Whether it does depends on how we compare the groups.
 
 ::: notes
 The examples in this section compare observed [risks](binary-outcome-associations.qmd#def-risk-epi).

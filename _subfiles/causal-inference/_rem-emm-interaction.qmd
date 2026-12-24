@@ -11,9 +11,8 @@ yet it multiplies their risk by less.
 *[Effect modification](#def-effect-measure-modification)* asks how the causal effect of one exposure varies across strata of another factor.
 *[Interaction](Intro-to-GLMs.qmd#def-interaction)* asks about the causal effect of intervening on two exposures.
 For either question,
-they recommend reporting results on two scales:
-additive, which [risk differences](binary-outcome-associations.qmd#def-RD) use,
-and multiplicative, which [risk ratios](binary-outcome-associations.qmd#def-RR) use.
+they recommend reporting both additive comparisons, such as [risk differences](binary-outcome-associations.qmd#def-RD),
+and multiplicative comparisons, such as [risk ratios](binary-outcome-associations.qmd#def-RR).
 
 Neither question is the same as asking for an [interaction term](Intro-to-GLMs.qmd#def-interaction-term),
 which is a product of [covariates](Intro-to-GLMs.qmd#def-predictors) in a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor).
