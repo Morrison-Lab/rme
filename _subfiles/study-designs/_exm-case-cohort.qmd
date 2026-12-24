@@ -26,7 +26,7 @@ as @thm-case-cohort says:
 <!-- check-tautological-equations: allow -->
 $$
 \ba
-\frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
+\frac{\condPr{D}{E}}{\condPr{D}{\neg E}}
 &= \frac{`r type_a$cases` / `r type_a$total`}{`r type_b$cases` / `r type_b$total`}
 && \text{(counts from the table)}
 \\ &= `r round((type_a$cases / type_a$total) / (type_b$cases / type_b$total), 2)`

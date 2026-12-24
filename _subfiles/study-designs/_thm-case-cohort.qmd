@@ -7,7 +7,7 @@ equals the [risk ratio](binary-outcome-associations.qmd#def-RR):
 
 $$
 \frac{\odds(E \given D)}{\odds(E)}
-= \frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
+= \frac{\condPr{D}{E}}{\condPr{D}{\neg E}}
 $$ {#eq-case-cohort}
 :::
 
@@ -16,21 +16,21 @@ $$ {#eq-case-cohort}
 $$
 \ba
 \frac{\odds(E \given D)}{\odds(E)}
-&= \frac{\Prf{E \given D} / \Prf{\neg E \given D}}{\Prf{E} / \Prf{\neg E}}
+&= \frac{\condPr{E}{D} / \condPr{\neg E}{D}}{\Prf{E} / \Prf{\neg E}}
 && \text{(definition of odds)}
-\\ &= \frac{\Prf{E \given D}}{\Prf{\neg E \given D}} \cd \frac{\Prf{\neg E}}{\Prf{E}}
+\\ &= \frac{\condPr{E}{D}}{\condPr{\neg E}{D}} \cd \frac{\Prf{\neg E}}{\Prf{E}}
 && \text{(invert and multiply)}
-\\ &= \frac{\Prf{E \given D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D}}
+\\ &= \frac{\condPr{E}{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D}}
 && \text{(regroup)}
-\\ &= \frac{\Prf{E \given D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D}} \cd \frac{\Prf{D}}{\Prf{D}}
+\\ &= \frac{\condPr{E}{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D}} \cd \frac{\Prf{D}}{\Prf{D}}
 && \text{(multiply by 1)}
-\\ &= \frac{\Prf{E \given D} \Prf{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D} \Prf{D}}
+\\ &= \frac{\condPr{E}{D} \Prf{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D} \Prf{D}}
 && \text{(regroup)}
-\\ &= \Prf{D \given E} \cd \frac{\Prf{\neg E}}{\Prf{\neg E \given D} \Prf{D}}
+\\ &= \condPr{D}{E} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D} \Prf{D}}
 && \text{(Bayes' theorem)}
-\\ &= \Prf{D \given E} \cd \frac{1}{\Prf{D \given \neg E}}
+\\ &= \condPr{D}{E} \cd \frac{1}{\condPr{D}{\neg E}}
 && \text{(Bayes' theorem)}
-\\ &= \frac{\Prf{D \given E}}{\Prf{D \given \neg E}}
+\\ &= \frac{\condPr{D}{E}}{\condPr{D}{\neg E}}
 && \text{(multiply)}
 \ea
 $$ {#eq-case-cohort-proof}

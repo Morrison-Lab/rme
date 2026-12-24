@@ -2,9 +2,9 @@
 #### Prevalence ratio
 
 The **prevalence ratio** compares the [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) of a disease
-in the exposed and unexposed groups:
+in the exposed and unexposed groups [@wiktionary_prevalence; @wiktionary_ratio]:
 
 $$
-\prevratiof{E, \neg E} \eqdef \frac{\Prf{S \given E}}{\Prf{S \given \neg E}}
+\prevratiof{E, \neg E} \eqdef \frac{\condPr{S}{E}}{\condPr{S}{\neg E}}
 $$ {#eq-prevalence-ratio}
 :::

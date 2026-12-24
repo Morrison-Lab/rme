@@ -1,3 +1,3 @@
 :::{#sol-case-cohort}
-See @thm-case-cohort.
+See @thm-case-cohort. <!-- check-forward-crossrefs: allow: the theorem after this exercise is the full answer -->
 :::

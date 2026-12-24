@@ -3,8 +3,12 @@
 :::{#def-case-noncase}
 #### Case-noncase sampling
 
+<!-- wiktionary-link: no-entry: case-noncase -->
+
+<!-- def-prose-ok: a procedure for choosing controls -->
+
 In **case-noncase sampling**,
 the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the cohort members who did not develop the disease
 by the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up)
-[@labrecque2021casecontrol].
+[@labrecque2021casecontrol; @wiktionary_sampling].
 :::
