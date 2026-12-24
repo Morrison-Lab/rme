@@ -1,5 +1,5 @@
 ::: notes
-This model is **semi-parametric**,
+This model is [semi-parametric](#def-semi-parametric-model),
 because the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) depends on estimated
 parameters but the [base hazard function](#def-base-hazard) is unspecified.
 There is no constant term in $\diffloghaz(\vx)$,

@@ -1,0 +1,10 @@
+::: {#def-semi-parametric-model}
+#### Semi-parametric model
+
+A **semi-parametric model** is a family of [probability distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+whose description has two parts:
+
+- a fixed number of parameters
+- an unknown function, whose shape the model leaves unspecified
+
+:::

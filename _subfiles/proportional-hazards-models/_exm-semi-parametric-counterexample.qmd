@@ -1,0 +1,60 @@
+::: {#exm-semi-parametric-counterexample}
+#### An exponential model is not semi-parametric (counterexample)
+
+Suppose that the [baseline hazard](#def-base-hazard) in @eq-semi-parametric-cox
+is a constant, $\lambda_0$:
+
+$$\haz(t|x) = \lambda_0 \expf{\beta x}$$ {#eq-exponential-ph-relapse}
+
+The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\lambda_0$ and $\beta$.
+It leaves no function unspecified,
+so it is a [parametric model](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model).
+
+```{r}
+#| label: exponential-ph-fit
+#| code-fold: show
+relapse_exp <- survreg(
+  Surv(time, relapse) ~ placebo,
+  data = relapse_data,
+  dist = "exponential"
+)
+stopifnot(relapse_exp$iter < survreg.control()$maxiter)
+# survreg() models log(time), so both signs change
+exp_estimates <- c(
+  base_hazard = exp(-coef(relapse_exp)[["(Intercept)"]]),
+  beta = -coef(relapse_exp)[["placebo"]]
+)
+```
+
+The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are
+$\est{\lambda}_0 = `r round(exp_estimates[["base_hazard"]], 3)`$ relapses per week
+and $\eb = `r round(exp_estimates[["beta"]], 2)`$.
+In @fig-semi-parametric-counterexample,
+the exponential model's [baseline cumulative hazard](#def-base-cuhaz)
+is the straight line $\est{\lambda}_0 t$.
+
+:::: {#fig-semi-parametric-counterexample}
+
+```{r}
+#| fig-alt: >-
+#|   The step function from the Cox model,
+#|   with the straight line from the exponential model added in orange.
+#|   Both start at 0 and stay close together.
+#|   The line lies slightly above the steps for most of the first 21 weeks
+#|   and ends slightly above them at week 35.
+cox_step_plot +
+  geom_abline(
+    intercept = 0,
+    slope = exp_estimates[["base_hazard"]],
+    color = "#D55E00"
+  )
+```
+
+The [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) forces the [baseline cumulative hazard](#def-base-cuhaz) to be a line,
+and the [Cox model](#def-ph-model) does not.
+The line is the exponential model,
+and the step function is the Cox model.
+
+::::
+
+:::

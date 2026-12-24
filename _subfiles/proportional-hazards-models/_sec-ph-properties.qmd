@@ -8,6 +8,18 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_def-semi-parametric-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-semi-parametric-cox.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-semi-parametric-counterexample.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_sec-ph-hazard-ratio.qmd >}}
 
 {{< slidebreak >}}
