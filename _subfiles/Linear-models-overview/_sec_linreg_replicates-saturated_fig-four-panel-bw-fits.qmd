@@ -21,7 +21,7 @@ No-interactions model (parallel slopes)
 ```{r}
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
-[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex interaction)
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](Intro-to-GLMs.qmd#def-interaction))
 :::
 
 :::{#fig-fit-max}

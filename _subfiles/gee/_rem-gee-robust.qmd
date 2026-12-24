@@ -13,7 +13,7 @@ With fewer than 30 to 40 clusters,
 the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small,
 so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis)
 are rejected too often [@gallis2020xtgeebcv].
-The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds,
+The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only `r nlevels(cbpp$herd)` herds,
 so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in @fig-gee
 are probably too narrow.
 :::

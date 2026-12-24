@@ -1,0 +1,47 @@
+:::{#exm-whi-period-hr}
+#### Hazard ratios by year in the Women's Health Initiative trial
+
+```{r}
+#| label: whi-period-hr-data
+#| code-fold: true
+whi <- data.frame(
+  year = c("1", "2", "3", "4", "5", "6+"),
+  hr = c(1.81, 1.34, 1.27, 1.25, 1.45, 0.70)
+)
+whi_average <- 1.24
+```
+
+The Women's Health Initiative randomized more than 16,000 women
+to hormone therapy (estrogen plus progestin) or placebo,
+and compared their [risks](binary-outcome-associations.qmd#def-risk-epi) of coronary heart disease.
+The abstract reported one [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio), `r whi_average`.
+The paper also reported a hazard ratio for each year,
+from `r max(whi$hr)` in year 1 to `r format(min(whi$hr), nsmall = 2)` after year 5
+(@fig-whi-period-hr) [@hernan2010hazards].
+
+The hazard ratio after year 5 is less than 1.
+Did hormone therapy start to protect women after five years?
+Not necessarily:
+a harmful treatment can produce the same pattern (@exm-depletion-susceptibles). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on -->
+
+::::{#fig-whi-period-hr}
+
+```{r}
+#| label: whi-period-hr
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Six points show the hazard ratio in each year of follow-up: 1.81, 1.34, 1.27, 1.25, 1.45, and, for year 6 and later, 0.70. A solid horizontal line marks 1, and a dashed horizontal line marks the average, 1.24. Only the last point is lower than 1."
+ggplot(whi) +
+  aes(x = year, y = hr) +
+  geom_hline(yintercept = 1) +
+  geom_hline(yintercept = whi_average, linetype = "dashed") +
+  geom_point(size = 3) +
+  labs(x = "Year of follow-up", y = "Hazard ratio") +
+  theme_bw()
+```
+
+[Hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) for coronary heart disease by year of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), hormone therapy versus placebo, as quoted by @hernan2010hazards.
+The dashed line marks the average hazard ratio.
+
+::::
+:::

@@ -1,0 +1,39 @@
+:::{#fig-mros-cif-vs-naive}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two step curves for hip fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6."
+# Naive KM estimate for fracture (treating death as censored)
+naive_df <- survfit(Surv(years, status == 1) ~ 1, data = mros_data) |>
+  broom::tidy() |>
+  mutate(
+    method = "Naive KM",
+    # risk is 1 - survival; the two confidence limits trade places
+    across(c(estimate, conf.low, conf.high), \(x) 1 - x)
+  )
+proper_df <- cif_df |>
+  filter(state == "1") |>
+  mutate(method = "Proper CIF")
+
+ggplot(bind_rows(naive_df, proper_df)) +
+  aes(x = time, y = estimate, color = method, fill = method) +
+  geom_ribbon(
+    aes(ymin = conf.high, ymax = conf.low),
+    alpha = 0.2,
+    color = NA
+  ) +
+  geom_step() +
+  coord_cartesian(xlim = c(0, 6), ylim = c(0, 0.15)) +
+  labs(
+    x = "Years of follow-up",
+    y = "Estimated probability of fracture",
+    color = "Method", fill = "Method"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+The naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of fracture [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence).
+Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::

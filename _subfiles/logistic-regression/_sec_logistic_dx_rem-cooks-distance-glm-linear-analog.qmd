@@ -1,0 +1,7 @@
+:::{#rem-cooks-distance-glm-linear-analog}
+#### Relation to Cook's distance for linear models
+
+This diagnostic is the GLM analog
+of [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) for linear models,
+and shares its closed-form structure.
+:::

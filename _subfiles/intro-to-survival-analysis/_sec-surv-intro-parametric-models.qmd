@@ -1,7 +1,40 @@
 
 ## Exponential Distribution
 
+### Properties of the exponential distribution {.smaller}
+
 {{< include _subfiles/intro-to-survival-analysis/_sec-exp-dist.qmd >}}
+
+---
+
+### Estimating $\haz$ {.smaller}
+
+{{< include _subfiles/intro-to-survival-analysis/_sec-exp-mle-setup.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-mle-exp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_prf-mle-exp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-mle-exp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_cor-mle-exp-mean.qmd >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_prf-mle-exp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-mle-exp-mean.qmd >}}
+
+Later, the [Parametric Survival Models](parametric-survival-models.qmd#thm-se-mle-exp) chapter <!-- check-forward-crossrefs: allow: tells the reader where to find the standard error, which this section does not use -->
+gives the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\ehaz$.
 
 ---
 

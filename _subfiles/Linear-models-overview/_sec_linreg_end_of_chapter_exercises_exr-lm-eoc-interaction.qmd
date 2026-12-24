@@ -33,6 +33,8 @@ $$
 = \b_0 + \b_X x + \b_Z z + \b_{XZ}(x\cdot z).
 $$
 
+@fig-eoc-lm-interaction plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
+
 Using the plot,
 write the slope with respect to
 $X$

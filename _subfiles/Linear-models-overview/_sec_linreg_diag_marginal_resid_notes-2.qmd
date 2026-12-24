@@ -1,5 +1,0 @@
-::: notes
-
-Now let's build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram):
-
-:::

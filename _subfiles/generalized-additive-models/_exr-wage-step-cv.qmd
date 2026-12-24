@@ -30,12 +30,35 @@ best_K <- which.min(cv_step)
 cat("CV-selected number of cut-points:", best_K, "\n")
 
 fit_step <- lm(wage ~ cut(age, best_K + 1), data = Wage)
-step_df <- cbind(age_grid, fit = predict(fit_step, age_grid))
+step_df <- cbind(
+  age_grid,
+  predict(fit_step, age_grid, interval = "confidence")
+)
+```
+
+@fig-wage-step-cv shows the chosen fit.
+
+:::::{#fig-wage-step-cv}
+
+```{r}
+#| label: wage-step-cv-plot
+#| code-fold: true
+#| fig-alt: "Scatterplot of wage against age from 18 to 80 years, with the step-function fit. The fitted wage rises from about 75 thousand dollars before age 25 to about 120 thousand dollars between ages 35 and 64, then falls to about 90 thousand dollars after age 72. The confidence band is narrow up to age 64 and much wider in the last two steps."
 ggplot(Wage, aes(age, wage)) +
   geom_point(alpha = 0.15) +
+  geom_ribbon(
+    data = step_df, aes(y = fit, ymin = lwr, ymax = upr),
+    fill = "tomato", alpha = 0.4
+  ) +
   geom_line(data = step_df, aes(y = fit), colour = "tomato", linewidth = 1) +
-  labs(x = "Age", y = "Wage")
+  labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 ```
+
+Step-function fit of wage on age,
+with the number of cut-points chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold)
+and a 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) band.
+
+:::::
 
 #### Python
 

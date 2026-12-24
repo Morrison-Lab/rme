@@ -1,0 +1,22 @@
+:::{#exm-wcgs-pearson-resid}
+
+#### Pearson residuals for the WCGS CHD model
+
+Let's take a look at the Pearson residuals (@def-pearson-residual)
+for our CHD model from the
+WCGS data (graphed against the [fitted values](Linear-models-overview.qmd#def-fitted-value) on the [logit](binary-outcome-associations.qmd#def-logit-fn) scale):
+
+```{r}
+library(ggfortify)
+```
+
+
+```{r}
+#| fig-height: 6
+autoplot(chd_glm_contrasts_grouped, which = 1, ncol = 1) |> print()
+```
+
+The fan-shape is gone, and these residuals don't show any obvious signs
+of model fit issues.
+
+:::

@@ -1,0 +1,20 @@
+:::{#sol-time-unit-hr}
+#### A hazard ratio with time in years
+
+Changing from weeks to years multiplies both [hazards](intro-to-survival-analysis.qmd#def-hazard)
+by $c = `r round(weeks_per_year, 2)`$, as @thm-time-unit-hazard shows.
+That factor cancels:
+
+$$
+\ba
+\frac{c \cdot `r round(haz_week[["standard"]], 4)`}{c \cdot `r round(haz_week[["new"]], 4)`}
+&= \frac{`r round(haz_week[["standard"]], 4)`}{`r round(haz_week[["new"]], 4)`}
+&& \text{(cancel } c \text{)} \\
+&\approx `r round(haz_week[["standard"]] / haz_week[["new"]], 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-time-unit-hr}
+
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is the same as it was with time in weeks.
+
+:::

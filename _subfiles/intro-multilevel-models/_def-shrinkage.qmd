@@ -1,0 +1,12 @@
+:::{#def-shrinkage}
+#### Shrinkage, shrunk estimate
+
+<!-- def-prose-ok: a comparison of two estimates, with no formula of its own -->
+
+A group's [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is **shrunk** <!-- check-prose-symbols: allow: any estimate, not one with a symbol -->
+when a method moves it from the group's own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean)
+toward a value shared by all the groups.
+This movement is called **shrinkage**
+[@rocke2021epi204; @wiktionary_shrinkage].
+
+:::

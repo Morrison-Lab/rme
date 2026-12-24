@@ -1,0 +1,32 @@
+A [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) compares [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile),
+which can be hard to picture.
+Two other plots make the same comparison with more familiar axes:
+
+- the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) of the [standardized residuals](#def-stred),
+  drawn over a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf)
+- a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the standardized residuals,
+  drawn over a [normal density](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
+
+In both plots, the normal curve has the same mean and the same [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) as the standardized residuals.
+With mean $\bar r$ and standard deviation $s_r$,
+the normal CDF is:
+
+$$
+\normcdf\paren{\frac{r - \bar r}{s_r}}
+$$ {#eq-qq-alt-normal-cdf}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-qq-alternatives-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-qq-alternatives-hers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-qq-alternatives.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-qq-ks-test.qmd >}}
