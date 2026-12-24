@@ -17,13 +17,13 @@ F(t) &= 1-\ef{-\haz t}\\
 \logf{\surv(t)}&=-\haz t\\
 \haz(t) &= \frac{f(t)}{\surv(t)} = \frac{\haz \ef{-\haz t}}{\ef{-\haz t}}=\haz
 \\
-\Expf{t} &= \haz^{-1}
+\Expf{t} &= \invn{\haz}
 \\
 \Varf{t} &= \haz^{-2}
 \\
 \logf{f(t)} &= \logf{\haz} - \haz t
 \\
-\deriv{\haz} \logf{f(t)} &= \haz^{-1} - t
+\deriv{\haz} \logf{f(t)} &= \invn{\haz} - t
 \\
 &= \Expf{t} - t
 \\
@@ -31,7 +31,7 @@ F(t) &= 1-\ef{-\haz t}\\
 && \text{(factoring out } -1 \text{)}
 \\
 &= -\eps
-&& \text{(defining } \eps \eqdef t - \Expf{t} \text{)}
+&& \text{(where } \eps = t - \Expf{t} \text{)}
 \ea
 $$ {#eq-exp-dist-details}
 
