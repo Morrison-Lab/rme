@@ -1,7 +1,7 @@
 ::: {#sol-gamma-regression-sd}
 #### Standard deviation of a gamma outcome
 
-By @eq-gamma-regression, the rate is $4/10 = 0.4$.
+By @eq-gamma-regression, the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is $4/10 = 0.4$.
 The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is
 [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
 

@@ -788,7 +788,7 @@ and are the usual starting points, not because they solve the truncation half:
 
 # Gamma Regression {#sec-gamma-regression}
 
-The other models on this page describe times, which may be [censored](nonparametric-survival-analysis.qmd#def-right-censor).
+The other models on this page describe times, which may be [censored](intro-to-survival-analysis.qmd#def-right-censor).
 Other positive [outcomes](Intro-to-GLMs.qmd#def-outcome) are fully observed,
 such as medical costs and laboratory measurements.
 [Gamma regression](#def-gamma-regression) is a model for those outcomes.

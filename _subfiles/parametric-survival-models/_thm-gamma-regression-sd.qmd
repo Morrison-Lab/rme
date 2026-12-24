@@ -10,7 +10,7 @@ $$\SD{Y \given \vX = \vx} = \frac{\mu(\vx)}{\sqrt{\alpha}}$$ {#eq-gamma-regressi
 
 ::: proof
 
-Let $\lambda \eqdef \alpha / \mu(\vx)$ be the rate in @eq-gamma-regression.
+Let $\lambda \eqdef \alpha / \mu(\vx)$ be the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in @eq-gamma-regression.
 The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is
 [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
 
