@@ -98,7 +98,7 @@ and cites a version for several omitted covariates.
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-goals.qmd >}}
 
-# Causal Thinking and DAGs {#sec-pred-sel-causal}
+## Causal thinking and DAGs {#sec-pred-sel-causal}
 
 DAG material for this course is covered in the
 [causal inference chapter](causal-inference.qmd#sec-pred-sel-dag).
