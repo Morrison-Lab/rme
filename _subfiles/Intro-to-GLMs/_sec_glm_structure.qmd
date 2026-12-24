@@ -31,7 +31,7 @@ to the linear component, typically through the mean:
 * inverse: $\invf{\mu(y)} = \eta(\vx)$
 * clog-log: $\logf{-\logf{1-\mu(y)}} = \eta(\vx)$
 
-Later in this chapter, @fig-glm-links draws the inverses of these links <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section -->
+Later in this chapter, @fig-glm-links draws the inverses of these [links](#def-link-function) <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section -->
 and of the `probit`, `sqrt`, and `1/mu^2` links.
 
 Components 2 and 3 together are sometimes called

@@ -31,7 +31,7 @@ stopifnot(
 )
 ```
 
-@fig-glm-links draws the [inverse link](#def-inverse-link) for each link in @tbl-glm-links.
+@fig-glm-links draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in @tbl-glm-links.
 The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
 - *Any mean.*
