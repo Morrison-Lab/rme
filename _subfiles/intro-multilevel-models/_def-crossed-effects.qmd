@@ -2,7 +2,7 @@
 #### Crossed random effects
 
 Two [random effects](#def-random-effect) are **crossed**
-when every group of one occurs together with every group of the other
+when every group of one appears together with every group of the other
 [@rocke2021epi204].
 
 :::
