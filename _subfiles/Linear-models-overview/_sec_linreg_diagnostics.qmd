@@ -19,6 +19,8 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals.qmd >}}
 
+# Distributions of the residuals {#sec-resid-distributions}
+
 ## Marginal distributions of residuals
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid.qmd >}}
