@@ -23,3 +23,9 @@ checks:
   check-result-titles: false
   check-self-credits: false
   check-term-links: false
+  check-literal-math-letters:
+    # Annotations fail a pull request here (annotation-gate.yml), so flag only
+    # a letter whose macro is known, such as `y`, `n` or `\mu`.
+    # The default also flags letters with no macro to use instead, such as the
+    # index letters `i` and `j` (Morrison-Lab/macros#520).
+    mode: known
