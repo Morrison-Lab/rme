@@ -19,7 +19,7 @@ P(T\le t) = \1{t \ge 0} \cdot (1- \ef{-\rate t})
 $$ {#eq-exp-cdf}
 
 where $\rate > 0$.
-@fig-exp-cdfs shows some examples of exponential cdfs.
+@fig-exp-cdfs shows some examples of [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) cdfs.
 
 ::::{#fig-exp-cdfs}
 
@@ -68,7 +68,7 @@ ggplot() +
   )
 ```
 
-Cumulative distribution functions of exponential distributions with four rates.
+[Cumulative distribution functions](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with four [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
 
 ::::
 

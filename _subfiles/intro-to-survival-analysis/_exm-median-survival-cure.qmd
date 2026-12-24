@@ -2,7 +2,7 @@
 #### A survival function with no finite median (counterexample)
 
 Suppose 60% of patients are cured and never experience the event,
-while the other 40% have exponentially distributed event times with rate $\rate = 1$ per year,
+while the other 40% have exponentially distributed event times with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\rate = 1$ per year,
 so that
 $\surv(t) = 0.6 + 0.4\,\ef{-t}$.
 To find $t_{\text{med}}$ (@def-median-survival),
@@ -50,8 +50,9 @@ ggplot2::ggplot() +
   ggplot2::theme_bw()
 ```
 
-Survival function of the population in @exm-median-survival-cure, where 60% of patients are cured.
-The dashed line marks a survival probability of 0.5.
+[Survival function](#def-surv-fn) of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) in @exm-median-survival-cure,
+where 60% of patients are cured.
+The dashed line marks a [survival probability](#def-surv-fn) of 0.5.
 
 ::::
 

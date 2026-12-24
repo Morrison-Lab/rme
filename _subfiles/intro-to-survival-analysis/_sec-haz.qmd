@@ -26,7 +26,8 @@ which we can use to derive the hazard function for a given probability distribut
 
 ---
 
-In @fig-exp-hazard, each line is flat, because the hazard is the same at every time.
+In @fig-exp-hazard, each line is horizontal,
+because the [hazard](#def-hazard) is the same at every time.
 
 ```{r, echo = FALSE}
 #| fig-cap: "Examples of hazard functions for exponential distributions"

@@ -2,7 +2,7 @@
 #### Median survival time of an exponential distribution
 
 Suppose patients in a clinical trial have exponentially distributed
-survival times with rate $\rate = 2$ events per year.
+[survival](#def-surv-fn) times with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\rate = 2$ events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 What is the median survival time (@def-median-survival)?
 
 Using the exponential inverse survival function from @exm-inv-surv-exp:
@@ -96,7 +96,7 @@ ggplot(
 Inverse survival function $\surv^{-1}(p)$.
 :::
 
-For $\rate = 2$, the survival function $\surv(t)$ (@fig-isf-surv-exp-median) and
+For $\rate = 2$, the [survival function](#def-surv-fn) $\surv(t)$ (@fig-isf-surv-exp-median) and
 inverse survival function $\surv^{-1}(p)$ (@fig-isf-isf-exp-median),
 with the median survival time $\surv^{-1}(0.5) \approx 0.347$ years
 shown as a red point.

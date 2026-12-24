@@ -1,7 +1,7 @@
 
 -   The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the base distribution for survival
     analysis.
--   The distribution has a constant [hazard](#def-hazard), equal to its rate: $\haz(t) = \rate$
+-   The distribution has a constant [hazard](#def-hazard), equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate): $\haz(t) = \rate$
 -   The [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) survival time is $\invn{\rate}$
 
 ---

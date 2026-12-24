@@ -10,7 +10,7 @@ of the estimated cumulative hazard.
 :::{#exm-exp-cumhaz}
 
 The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
-with rate parameter $\rate$ is:
+with [rate parameter](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\rate$ is:
 
 $$
 \cuhaz(t) = \indic{t \ge 0}\cdot \rate t
@@ -22,7 +22,7 @@ $$ {#eq-exp-cuhaz}
 
 ---
 
-In @fig-cuhaz-exp, the slope of each line equals its rate.
+In @fig-cuhaz-exp, the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) each line equals its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
 
 ```{r, echo = FALSE}
 #| fig-cap: "Examples of exponential cumulative hazard functions"

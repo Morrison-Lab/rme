@@ -165,7 +165,7 @@ $$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{n_j}},
 \qquad
 \eskmf{10} = 1 - \tfrac{1}{7} = 0.857$$
 
-The two estimators are close but **not** identical.
+The two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) are close but **not** the same.
 For every $t$, $\esnaaf{t} \ge \eskmf{t}$.
 Reporting the same numbers for both,
 or reporting $\ecuhaz$ where $\esnaa$ was asked for, loses credit.
@@ -308,7 +308,7 @@ Several patterns lost the most points here:
   writing the math without naming the assumption.
 - Adding a spurious **"[baseline hazard](proportional-hazards-models.qmd#def-base-hazard) is exponential"** assumption.
   The Cox
-  model leaves the baseline hazard $\haz_0(t)$ **unspecified**.
+  model leaves the baseline hazard $\haz_0(t)$ **unspecified**. <!-- check-term-links: allow: the bold is emphasis, not a new term -->
   Assuming a parametric form is wrong.
 - Omitting one or more of the standalone distribution functions ([survival](intro-to-survival-analysis.qmd#def-surv-fn),
   [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [hazard](intro-to-survival-analysis.qmd#def-hazard), [log-hazard](proportional-hazards-models.qmd#def-loghaz), [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz)).
@@ -352,7 +352,7 @@ that depends only on time and a factor that depends only on covariates):
 <!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
 $$\haz(t \given \tilde x) = \haz_0(t)\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
 
-where $\haz_0(t)$ is the **unspecified** baseline hazard.
+where $\haz_0(t)$ is the **unspecified** [baseline hazard](proportional-hazards-models.qmd#def-base-hazard). <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 
 ***Logarithmic-[link](Intro-to-GLMs.qmd#sec-why-link) assumption*** (used to make the covariate factor a function
 of a linear predictor):
@@ -557,7 +557,7 @@ hypothesis test agree.
 | # | Exam Q | Topic | The fix |
 |:-:|:------:|:------|:--------|
 | 1 | 1.1 | Risk set after censoring (@sec-risk-set) | Remove **everyone** who has an event *or* is censored from later risk sets. |
-| 2 | 1.1 | Nelson-Aalen (@sec-na-exp) | Sum hazards $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
+| 2 | 1.1 | [Nelson-Aalen](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) (@sec-na-exp) | [Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [hazards](intro-to-survival-analysis.qmd#def-hazard) $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
 | 3 | 1.3 | Reading $\hat S(t)$ (@sec-step-function) | Step function: use the most recent event time $\le t$; give the number. |
 | 4 | 1.4 | Median survival (@sec-median) | First $t$ with $\hat S(t) \le 0.5$ --- not a mean, not an exponential fit. |
 | 5 | 1.5 | Role of censoring (@sec-censoring-role) | Denominator until censoring; never the event numerator. |

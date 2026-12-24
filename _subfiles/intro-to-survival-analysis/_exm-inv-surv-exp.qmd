@@ -1,8 +1,8 @@
 :::{#exm-inv-surv-exp}
 ##### Exponential distribution
 
-For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate $\rate > 0$,
-the survival function is $\surv(t) = \ef{-\rate t}$.
+For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\rate > 0$,
+the [survival function](#def-surv-fn) is $\surv(t) = \ef{-\rate t}$.
 
 Setting $\surv(t) = p$ and solving for $t$:
 
@@ -53,8 +53,8 @@ ggplot(df_isf, aes(x = p, y = isf, color = lambda)) +
 ```
 
 <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
-Exponential inverse survival function $\surv^{-1}(p) = -\log(p)/\rate$
-for various rate parameters $\rate$.
+[Exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [inverse survival function](#def-inv-surv-fn) $\surv^{-1}(p) = -\log(p)/\rate$
+for various [rate parameters](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\rate$.
 
 :::
 
