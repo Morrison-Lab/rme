@@ -1,7 +1,7 @@
 :::{#exm-crossed-re}
 #### Variance components of the penicillin assay
 
-We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-crossed-effects.
+We fit the [crossed model](#def-crossed-re) to the [data](@sds:def-data-set) of @exm-crossed-effects.
 The [outcome](Intro-to-GLMs.qmd#def-outcome) is the diameter, in millimeters,
 of the zone around the penicillin
 where the bacteria did not grow:
@@ -19,7 +19,7 @@ penicillin_var <- setNames(penicillin_vc$vcov, penicillin_vc$grp)
 round(penicillin_var, 3)
 ```
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between solutions, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
+The [estimated](@sds:def-estimate) [variance](@pds:def-variance) between solutions, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
 `r round(penicillin_var[["sample"]], 3)`,
 is `r round(penicillin_var[["sample"]] / penicillin_var[["plate"]], 1)` times
 the estimated variance between plates,

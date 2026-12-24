@@ -1,8 +1,8 @@
 ::: proof
 
-Any two different [random effects](#def-random-effect) or [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean)
-are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
-so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 0:
+Any two different [random effects](#def-random-effect) or [errors](@pds:def-deviation-pop-mean)
+are [independent](@pds:def-indpt),
+so their [covariance](@pds:def-cov) is 0:
 
 $$
 \ba
@@ -18,8 +18,8 @@ $$
 \ea
 $$ {#eq-crossed-re-cov-proof}
 
-Each of these three covariances is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)
-if its two terms are the same [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
+Each of these three covariances is a [variance](@pds:def-variance)
+if its two terms are the same [random variable](@pds:def-random-variable),
 and 0 otherwise:
 
 - $\Cov{P_i, P_{i'}}$ is $\sigma_P^2$ if $i' = i$, and 0 otherwise;

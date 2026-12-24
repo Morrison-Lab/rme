@@ -19,6 +19,6 @@ $$
 $$ {#eq-sol-crossed-re-cov}
 
 The two measurements share only the plate effect,
-so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the plate effect.
+so their [covariance](@pds:def-cov) is the [variance](@pds:def-variance) of the plate effect.
 
 :::

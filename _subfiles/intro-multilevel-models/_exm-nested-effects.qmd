@@ -1,7 +1,7 @@
 :::{#exm-nested-effects}
 #### Casks of paste within deliveries
 
-The `Pastes` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `lme4` package [@bates2015lme4]
+The `Pastes` [data](@sds:def-data-set) in the `lme4` package [@bates2015lme4]
 record the strength of a chemical paste
 that arrived in 10 deliveries.
 Three casks from each delivery were tested, twice each.

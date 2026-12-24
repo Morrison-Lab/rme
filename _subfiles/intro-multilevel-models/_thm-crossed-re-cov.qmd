@@ -2,8 +2,8 @@
 #### The covariance in the crossed model depends on which effects two measurements share
 
 In the [two-way crossed random-effects model](#def-crossed-re),
-the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of two measurements is <!-- check-prose-symbols: allow: the display equation shows it -->
-the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share: <!-- check-prose-symbols: allow: the display equation shows it -->
+the [covariance](@pds:def-cov) of two measurements is <!-- check-prose-symbols: allow: the display equation shows it -->
+the [sum](@mds:def-summation) of the [variances](@pds:def-variance) of the terms that they share: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
 \Cov{\Outvar_{ij}, \Outvar_{i'j'}} =

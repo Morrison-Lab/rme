@@ -16,7 +16,7 @@ where:
 
 - $P_i \siid \ndist{0, \sigma_P^2}$ is the [random effect](#def-random-effect) of plate $i$;
 - $S_j \siid \ndist{0, \sigma_S^2}$ is the random effect of solution $j$;
-- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the measurement [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean);
-- all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the measurement [error](@pds:def-deviation-pop-mean);
+- all three sets of [random variables](@pds:def-random-variable) are [mutually independent](@pds:def-indpt).
 
 :::

@@ -4,8 +4,8 @@
 <!-- no-figure: the example divides two estimated variances by their total, which gives two numbers -->
 
 By @thm-crossed-re-cov,
-the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components).
-With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from @exm-crossed-re, this sum is:
+the [variance](@pds:def-variance) of one measurement is the [sum](@mds:def-summation) of the three [variance components](#def-variance-components).
+With the [estimates](@sds:def-estimate) from @exm-crossed-re, this sum is:
 
 $$
 \ba
