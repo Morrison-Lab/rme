@@ -245,26 +245,19 @@ After completing this chapter, students should be able to:
 
 1. **Define [potential outcomes](#def-potential-outcomes)** and the fundamental problem
    of causal inference.
-
 2. **Distinguish** the [ATE](#def-ate), [ATT](#def-att), and [ATU](#def-atu),
    and explain when they agree and when they differ.
-
 3. **State and interpret** the three core causal assumptions:
    [consistency](#def-consistency), [exchangeability](#def-exchangeability), and [positivity](#def-positivity).
-
 4. **Explain why randomization** achieves unconditional exchangeability
    and allows unbiased causal effect estimation.
-
 5. **Use a DAG** to identify [confounders](#def-confounder), [mediators](#def-mediator), and [colliders](#def-collider),
    and apply the [backdoor criterion](#def-backdoor-criterion) to select sufficient adjustment sets.
-
 6. **Describe the [G-computation estimator](#sec-causal-g-computation)**
    and explain how it relates to regression adjustment.
-
 7. **Describe propensity score methods**
    (matching, stratification, IPW)
    and explain how they use the [propensity score](#def-propensity-score) to remove confounding.
-
 8. **Contrast causal inference from randomized trials
    with causal inference from observational studies**,
    and articulate the additional assumptions required in each setting.
