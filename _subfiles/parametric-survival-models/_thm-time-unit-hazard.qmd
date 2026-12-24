@@ -1,0 +1,13 @@
+:::{#thm-time-unit-hazard}
+#### Changing the unit of time multiplies the hazard by the size of the new unit
+
+Let $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [hazard function](intro-to-survival-analysis.qmd#def-hazard) $\haz_T$.
+Let one new unit of time equal $c > 0$ old units,
+so that the same time in new units is $U \eqdef T / c$.
+Then the [hazard](intro-to-survival-analysis.qmd#def-hazard) of $U$ is $c$ times the hazard of $T$ at the same moment:
+
+$$
+\haz_U(u) = c \, \haz_T(cu)
+$$ {#eq-time-unit-hazard}
+
+:::

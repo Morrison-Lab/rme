@@ -1,4 +1,5 @@
 ::: notes
-The two values are equal, confirming that R uses $\llik_{\text{fp}} = 0$ as its reference
+R's `deviance()` equals $-2\llik(\hat\regcoef)$,
+so R uses $\llik_{\text{ss}} = 0$ as its reference
 when data are ungrouped.
 :::

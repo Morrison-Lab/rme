@@ -57,6 +57,10 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 See [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to)
 
+# Summary of definitions and results {.unnumbered}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_alternatives.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

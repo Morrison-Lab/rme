@@ -1,0 +1,80 @@
+:::{#exm-aalen-est-sex}
+#### Sex and leukemia relapse
+
+In the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+the [cumulative hazard curves](#fig-cuhaz-anderson) for the two sexes cross,
+and a [Cox model](proportional-hazards-models.qmd#def-ph-model) cannot describe that pattern with one [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
+The `aareg()` function in the `survival` package fits an [additive hazards model](#def-additive-haz):
+
+```{r}
+#| label: anderson-aareg-sex
+anderson_aareg_sex <- survival::aareg(
+  Surv(survt, status == "relapse") ~ sex,
+  data = anderson
+)
+```
+
+@fig-aalen-est-sex shows the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative coefficient](#def-cumulative-coef) for men versus women.
+By @thm-aalen-est-binary,
+it is the men's [Nelson-Aalen](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) curve minus the women's.
+The curve rises until week 5,
+so the men's estimated [hazard](intro-to-survival-analysis.qmd#def-hazard) is higher in those weeks. <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
+It falls after week 5,
+when the women's estimated hazard is higher,
+and it goes below 0 at week 12.
+
+```{r}
+#| label: aareg-curve-function
+#| code-fold: true
+# cumulative coefficients with pointwise 95% confidence limits,
+# computed as in the plot method for `aareg` objects
+aareg_curves <- function(fit) {
+  terms <- colnames(fit$coefficient)
+  rows <- !duplicated(fit$times, fromLast = TRUE)
+  estimate <- apply(fit$coefficient, 2, cumsum)[rows, ]
+  se <- sqrt(apply(fit$coefficient^2, 2, cumsum))[rows, ]
+  data.frame(
+    week = rep(c(0, fit$times[rows]), times = length(terms)),
+    term = rep(terms, each = sum(rows) + 1),
+    estimate = c(rbind(0, estimate)),
+    se = c(rbind(0, se))
+  ) |>
+    dplyr::mutate(
+      lower = estimate - qnorm(0.975) * se,
+      upper = estimate + qnorm(0.975) * se
+    )
+}
+```
+
+:::{#fig-aalen-est-sex}
+
+```{r}
+#| label: aalen-est-sex-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Step curve of the cumulative coefficient for men versus women against weeks since remission, with dashed confidence limits. It rises from 0 to 0.44 at week 5, falls to just over 0 at week 11, drops below 0 at week 12, and ends at minus 1.6 at week 22."
+aareg_curves(anderson_aareg_sex) |>
+  dplyr::filter(term == "sexmale") |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = week) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_step(ggplot2::aes(y = estimate)) +
+  ggplot2::geom_step(ggplot2::aes(y = lower), linetype = "dashed") +
+  ggplot2::geom_step(ggplot2::aes(y = upper), linetype = "dashed") +
+  ggplot2::labs(
+    x = "Weeks since remission",
+    y = "Cumulative coefficient, men vs. women"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Aalen estimate](#def-aalen-est) of the [cumulative coefficient](#def-cumulative-coef) for men versus women in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::
+
+For sex, `aareg()` gives a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of `r sprintf("%.2f", summary(anderson_aareg_sex)$table["sexmale", "p"])`.
+The p-value comes from [an average of the coefficient over time](https://search.r-project.org/CRAN/refmans/survival/html/aareg.html),
+and here the early and late differences have opposite signs, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+which makes them partly cancel.
+:::
