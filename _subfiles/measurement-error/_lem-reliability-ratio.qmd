@@ -1,0 +1,12 @@
+:::{#lem-reliability-ratio}
+#### The reliability ratio is at most 1
+
+Suppose that a measured value $W = \Predvar + U$ has [classical measurement error](#def-classical-error).
+Then its [reliability ratio](#def-reliability-ratio) is:
+
+$$\lambda = \frac{\Var{\Predvar}}{\Var{\Predvar} + \Var{U}}$${#eq-reliability-ratio-error}
+
+This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is at most 1.
+It equals 1 when there is no error,
+and it gets closer to 0 as the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the error, $\Var{U}$, grows.
+:::

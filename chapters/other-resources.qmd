@@ -267,6 +267,15 @@ list_resources(resources, "software")
 list_resources(resources, "theory")
 ```
 
+### History of statistics {.unnumbered}
+
+```{r}
+#| label: resources-history
+#| echo: false
+#| output: asis
+list_resources(resources, "history")
+```
+
 ### Machine Learning {.unnumbered}
 
 {{< include _subfiles/other-resources/_sec-machine-learning.qmd >}}

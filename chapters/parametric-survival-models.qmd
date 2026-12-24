@@ -796,3 +796,38 @@ and are the usual starting points, not because they solve the truncation half:
   It is nonparametric throughout,
   so it supports neither regression nor truncation.
 
+# Gamma Regression {#sec-gamma-regression}
+
+The other models on this page describe times,
+which may be [censored](intro-to-survival-analysis.qmd#def-right-censor).
+Other positive [outcomes](Intro-to-GLMs.qmd#def-outcome) are fully observed,
+such as medical costs and laboratory measurements.
+[Gamma regression](#def-gamma-regression) is a model for those outcomes.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_def-gamma-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-gamma-regression-fit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-gamma-regression-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-gamma-vs-log-outcome.qmd >}}
