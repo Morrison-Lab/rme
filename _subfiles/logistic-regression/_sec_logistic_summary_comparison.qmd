@@ -1,0 +1,27 @@
+## Model fit and comparison {.unnumbered}
+
+Details in [sec](multiple-logistic-regression.qmd#sec-gof);
+here $q$ is the number of distinct covariate patterns,
+$p$ is the number of $\b$ parameters,
+and $\llik_{\text{full}}$ is the saturated-model log-likelihood.
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-11.qmd >}}
+
+## Residual-based diagnostics {.unnumbered}
+
+Residuals are computed per covariate pattern $k$ (grouped data);
+$h_k$ denotes the leverage of pattern $k$ ([def](multiple-logistic-regression.qmd#def-leverage-glm)).
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-12.qmd >}}
+
+**Leverage** ([def](multiple-logistic-regression.qmd#def-leverage-glm)):
+$h_k$ is the $k$-th diagonal element of the weighted [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix)
+(with $\mX$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns):
+$$\underbrace{\matr{H}}_{q \times q}
+\eqdef
+\underbrace{\matr{W}^{1/2}}_{q \times q}
+\underbrace{\mX}_{q \times p}
+\paren{\underbrace{\tp{\mX}\,\matr{W}\,\mX}_{p \times p}}^{-1}
+\underbrace{\tp{\mX}}_{p \times q}
+\underbrace{\matr{W}^{1/2}}_{q \times q},
+\qquad \underbrace{\matr{W}}_{q \times q} \eqdef \text{diag}\paren{n_k \, \hat\pi_k \, (1 - \hat\pi_k)}$$

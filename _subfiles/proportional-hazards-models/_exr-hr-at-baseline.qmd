@@ -1,0 +1,8 @@
+:::{#exr-hr-at-baseline}
+#### The hazard ratio at baseline
+
+In a [randomized experiment](causal-inference.qmd#sec-causal-rct), treatment multiplies the [hazard](intro-to-survival-analysis.qmd#def-hazard) in every [risk](binary-outcome-associations.qmd#def-risk-epi) group by $\param$ at every time:
+$\haz(t \given g, 1) = \param \, \haz(t \given g, 0)$.
+
+Show that the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) at time 0 is $\param$.
+:::

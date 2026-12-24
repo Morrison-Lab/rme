@@ -1,0 +1,9 @@
+:::{#exr-emm-ratio}
+#### A constant risk ratio
+
+A treatment doubles the [risk](binary-outcome-associations.qmd#def-risk-epi) of an [outcome](Intro-to-GLMs.qmd#def-outcome) in two groups,
+so its [risk ratio](binary-outcome-associations.qmd#def-RR) is 2 in both.
+The untreated risks are 0.1 in the first group and 0.2 in the second group.
+
+Find the [risk difference](binary-outcome-associations.qmd#def-RD) in each group.
+:::

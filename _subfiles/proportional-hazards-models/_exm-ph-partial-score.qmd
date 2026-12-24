@@ -1,0 +1,68 @@
+:::{#exm-ph-partial-score}
+#### Estimating a log hazard ratio from four subjects
+
+```{r}
+#| label: cox-four-hr
+#| code-fold: true
+cox_four_hr <- (1 + sqrt(17)) / 2
+```
+
+For the subjects in @tbl-cox-four, @thm-ph-partial-score and @exm-ph-risk-set-mean give
+
+$$
+\ba
+\score^*(\regcoef)
+&= \devof{1}{\frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+ + \devof{0}{\frac{\ef{\regcoef}}{2 + \ef{\regcoef}}}
+ + \devof{1}{\frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+\\ &= \frac{2}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\ea
+$$ {#eq-cox-four-score}
+
+Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic equation](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-equation) in $\ef{\regcoef}$:
+
+$$
+\ba
+0 &= 2\paren{2 + \ef{\regcoef}} - \ef{\regcoef}\paren{1 + \ef{\regcoef}}
+\\ &= 4 + \ef{\regcoef} - \sqf{\ef{\regcoef}}
+\ea
+$$ {#eq-cox-four-quadratic}
+
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
+
+$$
+\ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx `r sprintf("%.2f", cox_four_hr)`
+$$ {#eq-cox-four-root}
+
+So the estimate of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is `r sprintf("%.3f", log(cox_four_hr))`.
+@fig-cox-four shows that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
+
+::::{#fig-cox-four}
+
+```{r}
+#| label: cox-four-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Log partial likelihood against the log hazard ratio from -3 to 5. The curve is concave and peaks at a dotted line at 0.941."
+cox_four_loglik <- function(beta) {
+  2 * beta - log(2 + 2 * exp(beta)) - log(2 + exp(beta)) - log(1 + exp(beta))
+}
+ggplot2::ggplot() +
+  ggplot2::geom_function(fun = cox_four_loglik, xlim = c(-3, 5)) +
+  ggplot2::geom_vline(
+    xintercept = log(cox_four_hr),
+    linetype = "dotted"
+  ) +
+  ggplot2::labs(
+    x = "Log hazard ratio (exposed vs. unexposed)",
+    y = "Log partial likelihood"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for the four subjects in @tbl-cox-four.
+The dotted line is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), `r sprintf("%.3f", log(cox_four_hr))`.
+
+::::
+
+:::
