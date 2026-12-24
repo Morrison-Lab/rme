@@ -1,0 +1,22 @@
+:::{#def-crossed-re}
+#### Two-way crossed random-effects model
+
+<!-- wiktionary-link: no-entry: random-effects -->
+
+Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
+Let $\Outvar_{ij}$ be the measurement of solution $j$ on plate $i$.
+The **two-way [crossed random-effects](#def-crossed-effects) model** is
+[@wiktionary_two-way; @wiktionary_crossed; @wiktionary_model]:
+
+$$
+\Outvar_{ij} \eqdef \mean + P_i + S_j + \epsilon_{ij}
+$$ {#eq-crossed-re}
+
+where:
+
+- $P_i \siid \ndist{0, \sigma_P^2}$ is the [random effect](#def-random-effect) of plate $i$;
+- $S_j \siid \ndist{0, \sigma_S^2}$ is the random effect of solution $j$;
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the measurement [error](@pds:def-deviation-pop-mean);
+- all three sets of [random variables](@pds:def-random-variable) are [mutually independent](@pds:def-indpt).
+
+:::
