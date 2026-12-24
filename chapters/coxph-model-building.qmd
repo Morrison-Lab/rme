@@ -864,17 +864,22 @@ The **deviance residual** for subject $i$ is defined as
 $$
 \ba
 r_i^D &\eqdef \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{\delta_i-r_i^M}}}
-\\ &= \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
 \ea
 $$ {#eq-deviance-residual}
 
-where $\signf{\cdot}$ is the sign function,
-$r_i^M$ is the [martingale residual](#def-martingale-residual),
-and $r_i^{CS}$ is the [Cox-Snell residual](#def-CS-resid).
-The second line holds because $r_i^M \eqdef \delta_i - r_i^{CS}$,
-so $\delta_i - r_i^M = r_i^{CS}$.
+where $\signf{\cdot}$ is the sign function
+and $r_i^M$ is the [martingale residual](#def-martingale-residual).
 
 :::
+
+The definition of the [martingale residual](#def-martingale-residual) is $r_i^M \eqdef \delta_i - r_i^{CS}$,
+where $r_i^{CS}$ is the [Cox-Snell residual](#def-CS-resid).
+So $\delta_i - r_i^M = r_i^{CS}$,
+and the [deviance residual](#def-deviance-residual) is also:
+
+$$
+r_i^D = \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
+$$ {#eq-deviance-residual-cox-snell}
 
 ::: notes
 Deviance residuals are roughly centered on 0 with approximate [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1.
