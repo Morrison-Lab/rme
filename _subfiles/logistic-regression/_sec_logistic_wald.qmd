@@ -38,10 +38,10 @@ holding all other covariates fixed).
 For the intercept ($k = 0$), $e^{\beta_0}$ is the baseline odds
 (the odds when all covariates equal zero), not an odds ratio.
 
-#### In R
+### Wald tests and confidence intervals in R
 
 In R, `parameters()` from the `parameters` package automatically computes
-[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for [logistic regression model](#def-logistic-regression) coefficients:
+[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for [logistic regression model](logistic-regression.qmd#def-logistic-regression) coefficients:
 
 ```{r}
 #| label: tbl-beetles-wald-tests

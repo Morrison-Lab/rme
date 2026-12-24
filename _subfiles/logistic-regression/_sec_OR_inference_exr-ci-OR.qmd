@@ -1,0 +1,35 @@
+:::{#exr-ci-OR}
+Given
+a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\eb$
+and
+a corresponding estimated [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) 
+$\eS \eqdef \widehat{\Covt}(\eb)$, 
+calculate a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [odds ratio](binary-outcome-associations.qmd#def-OR) 
+comparing covariate patterns $\vx$ and $\vxs$, $\ror(\vx,\vxs)$.
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-ci-OR}
+
+::: notes
+By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle),
+a 95% confidence interval for $\ror(\vx,\vxs)$
+can be constructed as:
+
+$$\eror \pm 1.96 * \HSE{\eror}$${#eq-ci-OR-direct}
+However, $\HSE{\eror}$ seems difficult to compute;
+doing so would require using the 
+[delta method](https://en.wikipedia.org/wiki/Delta_method).
+
+Instead, using the invariance property of MLEs,
+we can first calculate a confidence interval for the logarithm of the odds ratio,
+
+$$\logf{\ror(\vx,\vxs)} \in (L,R)$${#eq-or-diff-logodds}
+
+and then exponentiate the endpoints of that log-odds-scale confidence interval:
+:::
+
+$$\ror(\vx,\vxs) \in (e^L, e^R)$${#eq-ci-OR-exp}
+
+:::

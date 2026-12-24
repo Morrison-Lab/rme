@@ -18,6 +18,9 @@ project:
     - chapters/linear-models-inference.qmd
     - chapters/binary-outcome-associations.qmd
     - chapters/logistic-regression.qmd
+    - chapters/fitting-logistic-regression-models.qmd
+    - chapters/multiple-logistic-regression.qmd
+    - chapters/odds-ratio-alternatives.qmd
     - chapters/count-regression.qmd
     - chapters/causal-inference.qmd
     - chapters/predictor-selection.qmd
@@ -97,6 +100,12 @@ website:
             href: chapters/binary-outcome-associations.qmd
           - text: "Logistic Regression"
             href: chapters/logistic-regression.qmd
+          - text: "Fitting Logistic Regression Models"
+            href: chapters/fitting-logistic-regression-models.qmd
+          - text: "Multiple Logistic Regression"
+            href: chapters/multiple-logistic-regression.qmd
+          - text: "Alternatives to Reporting Odds Ratios"
+            href: chapters/odds-ratio-alternatives.qmd
           - text: "Count Regression"
             href: chapters/count-regression.qmd
           - text: "Causal Inference"
@@ -174,6 +183,9 @@ website:
           - chapters/linear-models-inference.qmd
           - chapters/binary-outcome-associations.qmd
           - chapters/logistic-regression.qmd
+          - chapters/fitting-logistic-regression-models.qmd
+          - chapters/multiple-logistic-regression.qmd
+          - chapters/odds-ratio-alternatives.qmd
           - chapters/count-regression.qmd
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd

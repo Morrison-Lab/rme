@@ -1,0 +1,9 @@
+::: notes
+@fig-plos-multifit extends all four fits past the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+which stop at `r max(PLOS$authors)` authors.
+Beyond that number, the fits disagree sharply:
+the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curve climbs steeply,
+and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) curve falls below zero,
+which is impossible for a title length.
+The linear and logarithmic fits change much more gradually.
+:::

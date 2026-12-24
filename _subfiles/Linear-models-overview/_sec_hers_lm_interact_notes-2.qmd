@@ -1,0 +1,3 @@
+::: notes
+So the slope of LDL with respect to BMI changes by $\beta_{AB}$ for each one-year increase in age.
+:::

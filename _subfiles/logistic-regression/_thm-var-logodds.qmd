@@ -2,7 +2,7 @@
 
 #### Variance of the estimated log-odds
 
-In a [logistic regression model](#def-logistic-regression),
+In a [logistic regression model](logistic-regression.qmd#def-logistic-regression),
 let $\eb$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\vb$,
 let $\Sigma \eqdef \Covt(\eb)$ be its covariance matrix,
 and let $\hat\logodds(\vx) = \dprodf{\vx}{\eb}$ be the estimated log-odds at covariate pattern $\vx$.

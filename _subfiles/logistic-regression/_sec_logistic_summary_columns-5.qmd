@@ -1,0 +1,6 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Derivative of expit** ([cor](logistic-regression.qmd#cor-deriv-expit))
+$$\dexpitf{\logodds} = \expitf{\logodds}(1 - \expitf{\logodds})$$
+
+:::

@@ -1,0 +1,8 @@
+::: notes
+In @fig-plos-log,
+the logarithmic curve rises quickly at first and then more and more slowly.
+Unlike the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) and [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curves,
+it never changes direction.
+The smooth curve through its [residuals](#def-resid-fitted) is close to zero,
+falling slightly below zero at both ends.
+:::
