@@ -2,6 +2,8 @@
 
 (Adapted from @dobson4e, §6.7.1)
 
+{{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos.qmd >}}
+
 ```{r}
 #| fig-cap: "Number of authors versus title length in *PLOS Medicine* articles"
 #| label: fig-plos
@@ -29,6 +31,8 @@ lm_PLOS_linear = lm(
   formula = nchar ~ authors, 
   data = PLOS)
 ```
+
+{{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm.qmd >}}
 
 ```{r}
 #| fig-cap: "Number of authors versus title length in *PLOS Medicine*, with linear model fit"
@@ -59,6 +63,8 @@ lm_PLOS_quad = lm(
   data = PLOS)
 ```
 
+{{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm-quad.qmd >}}
+
 ```{r}
 #| fig-cap: "Number of authors versus title length in *PLOS Medicine*, with quadratic model fit"
 #| label: fig-plos-lm-quad
@@ -83,6 +89,8 @@ autoplot(lm_PLOS_quad, which = 1, ncol = 1)
 
 ##### Linear versus quadratic fits
 
+{{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm-resid2.qmd >}}
+
 ```{r}
 #| fig-cap: "Residuals versus fitted plot for linear and quadratic fits to `PLOS` data"
 #| label: fig-plos-lm-resid2
@@ -105,6 +113,14 @@ lm_PLOS_cub = lm(
   formula = nchar ~ authors + I(authors^2) + I(authors^3), 
   data = PLOS)
 ```
+
+::: notes
+In @fig-plos-lm-cubic,
+the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curve rises,
+stays nearly flat, <!-- check-term-links: allow: "flat" here describes the shape of a line or surface, not a flat prior -->
+and then turns upward at the largest numbers of authors.
+The smooth curve through its [residuals](#def-resid-fitted) stays close to zero.
+:::
 
 ```{r}
 #| fig-cap: "Number of authors versus title length in *PLOS Medicine*, with cubic model fit"
@@ -134,6 +150,8 @@ autoplot(lm_PLOS_cub, which = 1, ncol = 1)
 ```{r}
 lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
 ```
+
+{{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-log.qmd >}}
 
 ```{r}
 #| layout-ncol: 2
@@ -199,6 +217,8 @@ BIC(lm_PLOS_log)
 ---
 
 ##### Extrapolation is dangerous
+
+{{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-multifit.qmd >}}
 
 ```{r}
 #| fig-cap: "Number of authors versus title length in *PLOS Medicine*"

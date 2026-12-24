@@ -1,0 +1,11 @@
+:::{#exr-calc-resids}
+Check R's output by computing the residuals directly.
+:::
+
+:::{.solution}
+```{r}
+bw$weight - fitted(bw_lm2)
+```
+
+This manually calculated vector matches R's output!
+:::
