@@ -24,7 +24,7 @@ To say which, we need the density's *natural parameter*.
 From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 
 - the parts of a [generalized linear model](Intro-to-GLMs.qmd#def-glm):
-  the outcome distribution, the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor),
+  the [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution), the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor),
   and the [link function](Intro-to-GLMs.qmd#def-link-function)
 :::
 
@@ -67,6 +67,12 @@ From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_exm-variance-function.qmd >}}
+
+{{< slidebreak >}}
+
+@fig-variance-functions draws the three variance functions.
+
+{{< include _subfiles/Intro-to-GLMs/_fig-variance-functions.qmd >}}
 
 {{< slidebreak >}}
 

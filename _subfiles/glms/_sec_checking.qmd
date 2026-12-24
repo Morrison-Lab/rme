@@ -10,9 +10,10 @@ dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds
 ::: {#def-pearson-residual-glm}
 #### Pearson residual
 
-For a generalized linear model with [variance function](canonical-links.qmd#def-variance-function) $V(\mu)$
-and dispersion parameter $\phi = 1$,
-the **Pearson residual** for observation $i$ is
+Suppose the outcome variance in a generalized linear model is a function $V$ of the mean $\mu$ alone,
+as in a Poisson model, where $V(\mu) = \mu$,
+or a Bernoulli model, where $V(\mu) = \mu(1 - \mu)$.
+The **Pearson residual** for observation $i$ is
 
 $$
 r_i \eqdef \frac{y_i - \est{\mu}_i}{\sqrt{V(\est{\mu}_i)}}.

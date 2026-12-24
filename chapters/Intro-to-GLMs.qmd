@@ -351,8 +351,8 @@ What is the general structure of a generalized linear model?
 
 {{< slidebreak >}}
 
-Each outcome distribution also singles out one link function.
-[Canonical Links](canonical-links.qmd) shows which one, and why.
+Each [outcome distribution](#def-outcome-distribution) also singles out one [link function](#def-link-function).
+The [Canonical Links](canonical-links.qmd) chapter shows which one, and why.
 
 # The model fitting process {#sec-glm-fitting}
 
