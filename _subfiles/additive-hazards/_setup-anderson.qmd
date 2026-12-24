@@ -1,0 +1,36 @@
+```{r}
+#| include: false
+# The leukemia data, coded as on the Building Cox Models page
+# (chapters/coxph-model-building.qmd).
+library(survival)
+anderson <-
+  fs::path_package(
+    "rme", "extdata/anderson.dta"
+  ) |>
+  haven::read_dta() |>
+  dplyr::mutate(
+    status = status |>
+      dplyr::case_match(
+        1 ~ "relapse",
+        0 ~ "censored"
+      ),
+    sex = sex |>
+      dplyr::case_match(
+        0 ~ "female",
+        1 ~ "male"
+      ) |>
+      factor() |>
+      relevel(ref = "female"),
+    rx = rx |>
+      dplyr::case_match(
+        0 ~ "new",
+        1 ~ "standard"
+      ) |>
+      factor() |>
+      relevel(ref = "standard"),
+    surv = survival::Surv(
+      time = survt,
+      event = (status == "relapse")
+    )
+  )
+```
