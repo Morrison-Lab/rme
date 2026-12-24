@@ -1,0 +1,62 @@
+:::{#exm-emm-logistic}
+#### A logistic model without an interaction term
+
+We fit a [logistic regression model](logistic-regression.qmd#def-logistic-regression) for CHD in the WCGS,
+with smoking and age as [covariates](Intro-to-GLMs.qmd#def-predictors) and no [interaction term](Intro-to-GLMs.qmd#def-interaction-term):
+
+```{r}
+#| label: emm-wcgs-logistic
+#| code-fold: show
+emm_fit <- glm(chd ~ smoker + age, data = emm_wcgs, family = binomial)
+stopifnot(emm_fit$converged)
+emm_grid <- expand.grid(
+  smoker = c("Nonsmokers", "Smokers"),
+  age = 39:59
+)
+emm_grid$risk <- predict(emm_fit, emm_grid, type = "response")
+```
+
+```{r}
+#| label: emm-wcgs-contrasts
+#| include: false
+emm_ends <- emm_grid |>
+  dplyr::filter(age %in% range(age)) |>
+  tidyr::pivot_wider(names_from = smoker, values_from = risk) |>
+  dplyr::mutate(
+    rd = round(Smokers - Nonsmokers, 3),
+    rr = Smokers / Nonsmokers
+  )
+```
+
+In this model,
+smoking multiplies the [odds](binary-outcome-associations.qmd#def-odds) of CHD by the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor at every age,
+`r sprintf("%.2f", exp(coef(emm_fit)[["smokerSmokers"]]))`.
+So age does not modify the [odds ratio](binary-outcome-associations.qmd#def-OR).
+The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](binary-outcome-associations.qmd#def-risk-epi) behave differently.
+Between ages `r min(emm_grid$age)` and `r max(emm_grid$age)`,
+the [risk difference](binary-outcome-associations.qmd#def-RD) rises from `r emm_ends$rd[1]` to `r emm_ends$rd[2]`,
+and the [risk ratio](binary-outcome-associations.qmd#def-RR) falls from `r sprintf("%.2f", emm_ends$rr[1])` to `r sprintf("%.2f", emm_ends$rr[2])`.
+@fig-emm-logistic shows the widening gap.
+
+::::{#fig-emm-logistic}
+
+```{r}
+#| label: emm-logistic-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59."
+ggplot2::ggplot(emm_grid) +
+  ggplot2::aes(x = age, y = risk, color = smoker) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "Age (years)", y = "Fitted risk of CHD", color = "") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](binary-outcome-associations.qmd#def-risk-epi) for smokers and nonsmokers move apart as age increases,
+although the [logistic model](logistic-regression.qmd#def-logistic-regression) has no [interaction term](Intro-to-GLMs.qmd#def-interaction-term).
+
+::::
+
+:::
