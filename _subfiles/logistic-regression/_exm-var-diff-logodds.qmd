@@ -2,7 +2,7 @@
 
 #### Variance of an estimated difference in beetle log-odds
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+For the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression) (`beetles_glm_ungrouped`),
 let $\vx = (1, 1.8)\'$ and $\vxs = (1, 1.7)\'$,
 so that $\diffvx = (0, 0.1)\'$.
 The code below applies @thm-var-diff-logodds,

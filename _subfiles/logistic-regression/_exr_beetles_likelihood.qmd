@@ -52,7 +52,7 @@ beetles_glm |>
   parameters::print_md()
 ```
 
-Fitted [logistic regression model](#def-logistic-regression) for `beetles` data
+Fitted [logistic regression model](logistic-regression.qmd#def-logistic-regression) for `beetles` data
 
 :::
 
