@@ -49,7 +49,7 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 
 ## Outliers {#sec-lm-outliers}
 
-A single unusual [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can come from an error in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+A single unusual [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can come from a mistake in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
 or it can be the most interesting observation in the study.
 
 {{< slidebreak >}}

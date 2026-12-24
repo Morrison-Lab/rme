@@ -3,7 +3,7 @@
 
 @faraway2002practical [section 7.3] gives this advice:
 
-1. Check for a [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) entry error.
+1. Check for a [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) entry mistake.
 2. Ask why the value is so unusual.
    The answer can be more interesting than the rest of the analysis.
 3. If you leave the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) out of the model, say so in the report.
