@@ -53,6 +53,7 @@ book:
       chapters:
        - chapters/causal-inference.qmd
        - chapters/predictor-selection.qmd
+       - chapters/automated-predictor-selection.qmd
        - chapters/intro-multilevel-models.qmd
        - chapters/generalized-additive-models.qmd
     - part: chapters/time-to-event-models.qmd

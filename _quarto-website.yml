@@ -32,6 +32,7 @@ project:
     - chapters/count-regression.qmd
     - chapters/causal-inference.qmd
     - chapters/predictor-selection.qmd
+    - chapters/automated-predictor-selection.qmd
     - chapters/intro-multilevel-models.qmd
     - chapters/generalized-additive-models.qmd
     - chapters/time-to-event-models.qmd
@@ -133,6 +134,8 @@ website:
             href: chapters/causal-inference.qmd
           - text: "Predictor Selection"
             href: chapters/predictor-selection.qmd
+          - text: "Automated Predictor Selection"
+            href: chapters/automated-predictor-selection.qmd
           - text: "Multilevel Models"
             href: chapters/intro-multilevel-models.qmd
           - text: "Generalized Additive Models"
@@ -223,6 +226,7 @@ website:
         contents:
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd
+          - chapters/automated-predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
           - chapters/generalized-additive-models.qmd
       - section: "Survival Analysis"

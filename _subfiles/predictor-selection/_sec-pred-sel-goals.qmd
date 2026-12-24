@@ -21,7 +21,7 @@ to choose among candidate models.
 [Overfitting](#def-overfitting) --- the tendency of flexible models to fit noise --- is
 the central concern.
 Strategies such as [cross-validation](#def-kfold) and penalized regression
-(see @sec-pred-sel-prediction and @sec-pred-sel-lasso)
+(see @sec-pred-sel-prediction and [the LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso))
 protect against overfitting.
 
 ### Goal 2: Evaluating a predictor of primary interest {#sec-pred-sel-goal-eval}

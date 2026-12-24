@@ -1,0 +1,403 @@
+---
+title: "Automated Predictor Selection"
+subtitle: "Stepwise, criterion-based, and penalized methods"
+format:
+  html: default
+  revealjs:
+    output-file: automated-predictor-selection-slides.html
+  pdf:
+    output-file: automated-predictor-selection-handout.pdf
+---
+
+<!-- check-sources-record: allow: this page holds the automated selection sections of the predictor selection chapter and adds no topic -->
+
+{{< include shared-config.qmd >}}
+
+# Acknowledgements {.unnumbered}
+
+This content is adapted from:
+
+-   [@vittinghoff2e, Chapter 10]
+-   [@heinze2018variable]
+
+# Introduction {#sec-auto-sel-intro}
+
+This chapter covers three ways to let the data choose the predictors:
+statistical tests, criteria such as AIC and BIC, and penalized regression.
+The [predictor selection](predictor-selection.qmd) chapter comes first,
+because the purpose of the model decides whether any of the three is a good idea.
+
+{{< include _subfiles/predictor-selection/_hers-data-setup.qmd >}}
+
+# Testing-based selection {#sec-pred-sel-stepwise}
+
+::: {.callout-tip title="Video lecture"}
+David Rocke's Epi 204 lecture
+[*Variable Selection and Model Choice*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-08.mp4)
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-4%20Variable%20Selection%20and%20Model%20Choice.pdf))
+covers comparing logistic models with `drop1()`, `add1()`, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic),
+stepwise selection with `step()`,
+and how heavy variable selection produces spurious findings and [overfitting](predictor-selection.qmd#def-overfitting)
+[@rocke2021epi204].
+:::
+
+::: notes
+
+Testing-based selection methods use statistical tests
+(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](multiple-logistic-regression.qmd#def-lrt))
+to decide which predictors to include in a model.
+
+:::
+
+## Stepwise regression {#stepwise-regression}
+
+::: {.callout-warning}
+## Caution about stepwise selection
+
+Stepwise regression has well-known problems:
+
+- It tends to select too many variables ([overfitting](predictor-selection.qmd#def-overfitting)).
+- [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) after selection.
+- It ignores model uncertainty.
+- Results can be unstable across different samples.
+
+Consider using subject-matter knowledge ([DAGs](causal-inference.qmd#sec-pred-sel-dag)),
+[cross-validation](predictor-selection.qmd#def-kfold), or penalized methods (such as [LASSO](#sec-pred-sel-lasso)) instead.
+See @heinze2018variable for a thorough review.
+:::
+
+The basic idea of stepwise selection:
+
+- **Forward selection**: Start with no predictors;
+add the predictor that most improves model fit at each step.
+- **Backward elimination**: Start with all predictors;
+remove the predictor that least worsens model fit at each step.
+- **Bidirectional stepwise**: Combine forward and backward steps.
+
+## Example: stepwise selection for LDL
+
+```{r}
+#| label: stepwise-ldl
+
+# Full model with all candidate predictors
+full_model_ldl <- lm(
+  LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
+  data = hers_ldl
+)
+
+# Backward elimination using AIC
+step_model_ldl <- step(
+  full_model_ldl,
+  direction = "backward",
+  trace = 0
+)
+
+summary(step_model_ldl)
+```
+
+# Criterion-based selection {#sec-pred-sel-aic-bic}
+
+## AIC and BIC
+
+When comparing non-nested models,
+we can use information criteria:
+
+- **AIC** ([Akaike Information Criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic)):
+$$\text{AIC} = -2\,\est{\llik} + 2p$$
+- **BIC** ([Bayesian Information Criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic)):
+$$\text{BIC} = -2\,\est{\llik} + p\log n$$
+
+where $\est{\llik}$ is the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik),
+$p$ is the number of model parameters,
+and $n$ is the sample size.
+
+Lower values of AIC or BIC indicate a better model.
+BIC applies a larger penalty for model complexity,
+especially for large $n$.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-aic-bic-compare.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-aic-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-aic-lrt.qmd >}}
+
+## Grouped and ungrouped binary data {#sec-pred-sel-grouped}
+
+[Binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) can be stored in two formats,
+and software reports a different [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) for each.
+Compare models
+only if they were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-grouped-binomial-data.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-grouped-binomial-data.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-grouped-binomial-loglik.qmd >}}
+
+{{< include _subfiles/predictor-selection/_prf-grouped-binomial-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-grouped-binomial-loglik.qmd >}}
+
+## Leave-one-out prediction error {#sec-pred-sel-press}
+
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) judge a model by its maximized [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), less a penalty for its size.
+[PRESS](#def-press) instead is based on how far the model's [predictions](Linear-models-overview.qmd#def-predicted-value) fall from [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that were not used to fit it.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-press.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-press-loocv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-press-shortcut.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-press.qmd >}}
+
+## Mallows's $C_p$ {#sec-pred-sel-cp}
+
+[Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by $n$,
+plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](Intro-to-GLMs.qmd#def-predictors).
+Here $\est{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration.
+A smaller value is better.
+If the residual variance is treated as known,
+it [ranks linear models in the same order as AIC](https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-mallows-cp-scales.qmd >}}
+
+## Comparing models for LDL
+
+Every criterion in @tbl-model-comparison compares fits to the same [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome),
+so all five models use the participants whose body mass index was recorded.
+
+```{r}
+#| label: fit-model-comparison
+#| code-fold: true
+hers_ldl_bmi <- hers_ldl |> dplyr::filter(!is.na(BMI))
+
+models_ldl <- list(
+  "HT only" = lm(LDL ~ HT, data = hers_ldl_bmi),
+  "HT + age" = lm(LDL ~ HT + age, data = hers_ldl_bmi),
+  "HT + statins" = lm(LDL ~ HT + statins, data = hers_ldl_bmi),
+  "HT + age + BMI + diabetes + statins" = lm(
+    LDL ~ HT + age + BMI + diabetes + statins,
+    data = hers_ldl_bmi
+  ),
+  "Full model" = lm(
+    LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
+    data = hers_ldl_bmi
+  )
+)
+
+press <- function(model) {
+  sum((resid(model) / (1 - hatvalues(model)))^2)
+}
+
+# residual variance of the largest model
+full_sigma2 <- sigma(models_ldl[["Full model"]])^2
+
+mallows_cp <- function(model) {
+  n_predictors <- length(coef(model)) - 1
+  (deviance(model) + 2 * n_predictors * full_sigma2) / nobs(model)
+}
+
+model_comparison <- tibble::tibble(
+  Model = names(models_ldl),
+  AIC = sapply(models_ldl, AIC),
+  BIC = sapply(models_ldl, BIC),
+  PRESS = sapply(models_ldl, press),
+  Cp = sapply(models_ldl, mallows_cp),
+  Adj_R2 = sapply(
+    models_ldl,
+    function(m) summary(m)$adj.r.squared
+  )
+)
+```
+
+::: {#tbl-model-comparison}
+
+```{r}
+#| label: model-comparison
+#| code-fold: true
+knitr::kable(model_comparison, digits = c(0, 1, 1, 0, 1, 4))
+```
+
+Comparison of LDL models by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), [PRESS](#def-press), [Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp), and adjusted $R^2$,
+for the `r nobs(models_ldl[[1]])` participants with recorded body mass index.
+
+:::
+
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) charges more per predictor,
+and it favors the model with only hormone therapy and statins.
+
+## Other ways to validate a model {#sec-pred-sel-validation-methods}
+
+- A single [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) is the simplest check:
+  fit each model to one part of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compare their errors on the other part.
+  The answer depends on how the data happened to be split.
+- [$k$-fold cross-validation](predictor-selection.qmd#def-kfold) uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, at the cost of $k$ fits per model.
+  It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
+- [Nested cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-nested-cv) is for estimating the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of a model that was itself chosen by cross-validation.
+- The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement,
+  and compares its [predictions](Linear-models-overview.qmd#def-predicted-value) with the observations that each sample left out
+  [@hastie2009esl2e, section 7.11].
+
+# Penalized regression {#sec-pred-sel-lasso}
+
+::: notes
+
+When there are many candidate predictors,
+penalized regression methods simultaneously
+estimate model coefficients and perform variable selection
+by shrinking small coefficients toward zero.
+
+:::
+
+## The LASSO
+
+<!-- No slidebreak here: the heading shares its slide with the def-lasso div. -->
+
+{{< include _subfiles/predictor-selection/_def-lasso.qmd >}}
+
+The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ controls the strength of the penalty:
+
+- $\lambda = 0$: no penalty, so $\evb_0$ is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+  ([ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) for a Gaussian linear model).
+- $\lambda \to \infty$: all coefficients shrink to zero.
+
+For intermediate values of $\lambda$,
+some coefficients are exactly zero (excluded),
+while others are shrunk but non-zero.
+
+The optimal $\lambda$ is usually chosen by [cross-validation](predictor-selection.qmd#def-kfold).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-lasso-soft-threshold.qmd >}}
+
+{{< include _subfiles/predictor-selection/_prf-lasso-soft-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-lasso-soft-threshold.qmd >}}
+
+## Example: LASSO for LDL
+
+::: {#fig-lasso-ldl}
+
+```{r}
+
+library(glmnet)
+library(ggfortify)
+
+hers_ldl_complete <-
+  hers_ldl |>
+  dplyr::select(LDL, HT, age, BMI, diabetes, smoking, statins, SBP) |>
+  tidyr::drop_na()
+
+y_ldl <- hers_ldl_complete$LDL
+x_ldl <-
+  hers_ldl_complete |>
+  dplyr::select(-LDL) |>
+  mutate(
+    HT = as.integer(HT == "HT"),
+    statins = as.integer(statins == "Yes"),
+    diabetes = as.integer(diabetes == "Yes"),
+    smoking = as.integer(smoking == "Yes")
+  ) |>
+  as.matrix()
+
+lasso_fit <- glmnet(x_ldl, y_ldl)
+autoplot(lasso_fit, xvar = "lambda") +
+  theme_bw()
+```
+
+LASSO coefficient paths for LDL predictors in HERS.
+Each line traces one predictor's coefficient as $\lambda$ increases.
+Coefficients shrink toward zero as the penalty grows;
+some reach exactly zero (variables excluded from the model).
+
+:::
+
+{{< slidebreak >}}
+
+::: {#fig-lasso-cv}
+
+```{r}
+
+cv_lasso <- cv.glmnet(x_ldl, y_ldl)
+plot(cv_lasso)
+```
+
+Cross-validated LASSO for LDL: mean squared error vs. $\log(\lambda)$.
+The left dashed line marks `lambda.min` (minimum CV error);
+the right dashed line marks `lambda.1se` (largest $\lambda$ within 1 SE of the minimum).
+
+:::
+
+{{< slidebreak >}}
+
+::: {#tbl-lasso-coefs}
+
+```{r}
+
+data.frame(
+  lambda.min = as.vector(coef(cv_lasso, s = "lambda.min")),
+  lambda.1se = as.vector(coef(cv_lasso, s = "lambda.1se")),
+  row.names = rownames(coef(cv_lasso))
+)
+```
+
+LASSO coefficients at two values of the regularization parameter.
+`lambda.min` minimizes cross-validation error;
+`lambda.1se` uses a more conservative (larger) $\lambda$,
+within one standard error of the minimum,
+producing a sparser model.
+
+:::
+
+::: notes
+
+The LASSO identifies `statins` and `HT` as the strongest predictors
+of LDL cholesterol in the HERS data,
+consistent with the biological knowledge encoded in the DAG
+in [the HERS DAG](causal-inference.qmd#fig-hers-dag).
+
+:::
+
+# Learning Objectives {#sec-auto-sel-objectives .unnumbered}
+
+After completing this chapter, students should be able to:
+
+1. **Use AIC and BIC** to compare alternative models.
+2. **Apply and interpret the LASSO**,
+   including cross-validated selection of $\lambda$.
+3. **Explain why stepwise selection is problematic**
+   and describe its known pitfalls.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
