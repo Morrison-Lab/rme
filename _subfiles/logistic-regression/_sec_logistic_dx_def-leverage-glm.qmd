@@ -1,8 +1,8 @@
 :::{#def-leverage-glm}
 
-<!-- local-definition-ok: specializes the sds leverage of a linear model (https://morrison-lab.github.io/sds/model-validation.html#def-leverage) to the weighted hat matrix of a GLM (rme#1523) -->
-
 #### Leverage for a GLM
+
+<!-- local-definition-ok: specializes the sds leverage of a linear model (https://morrison-lab.github.io/sds/model-validation.html#def-leverage) to the weighted hat matrix of a GLM (rme#1523) -->
 
 Let $\matr{H}$ be the weighted hat matrix (@def-weighted-hat-matrix-glm).
 The **leverage** $h_k$ of covariate pattern $k$
