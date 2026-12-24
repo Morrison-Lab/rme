@@ -215,7 +215,7 @@ The right approach depends on the **inferential goal**:
 - Pre-specify well-motivated candidate predictors.
 - Use [cross-validation](#def-kfold) of a target PE measure
   to select among models without [overfitting](#def-overfitting).
-- Shrinkage methods ([LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso), ridge) are effective <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+- [Shrinkage](@lds:def-regularization) methods ([LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso), ridge) are effective <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
   when there are many candidates.
 
 **For evaluating a predictor of primary interest** (Goal 2):

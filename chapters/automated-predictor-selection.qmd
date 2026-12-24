@@ -24,7 +24,7 @@ This content is adapted from:
 
 The [data](@sds:def-data-set) can choose the [predictors](Intro-to-GLMs.qmd#def-predictors) in three ways:
 
-- by statistical [tests](@sds:def-hypothesis-test)
+- by [test statistics](@sds:def-test-statistic)
 - by criteria such as [AIC](@sds:def-aic) and [BIC](@sds:def-bic)
 - by penalized regression
 

@@ -8,7 +8,7 @@
 - It ignores model uncertainty
 - Results can be unstable across different samples
 
-Consider using [cross-validation](predictor-selection.qmd#sec-pred-sel-cv), [penalized methods](automated-predictor-selection.qmd#sec-pred-sel-lasso) (like Lasso),  <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+Consider using [cross-validation](predictor-selection.qmd#sec-pred-sel-cv), [penalized methods](automated-predictor-selection.qmd#sec-pred-sel-lasso) (like [Lasso](automated-predictor-selection.qmd#def-lasso)), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 or subject-matter knowledge instead.
 See @rms2e and @heinze2018variable for more discussion.
 :::
