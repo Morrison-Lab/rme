@@ -30,7 +30,7 @@ stopifnot(relapse_cox$iter < coxph.control()$iter.max)
 relapse_base <- basehaz(relapse_cox, centered = FALSE)
 ```
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient is $\eb = `r round(coef(relapse_cox), 2)`$.
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is $\eb = `r round(coef(relapse_cox), 2)`$.
 @fig-semi-parametric-cox shows the estimated [baseline cumulative hazard](#def-base-cuhaz).
 The model leaves the shape of this curve unspecified,
 so the shape comes from the data.

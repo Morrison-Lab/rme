@@ -2,11 +2,11 @@
 #### An exponential model is not semi-parametric (counterexample)
 
 Suppose that the [baseline hazard](#def-base-hazard) in @eq-semi-parametric-cox
-is a constant, $\lambda_0$:
+is a constant, $\rate_0$:
 
-$$\haz(t|\predvar) = \lambda_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-relapse}
+$$\haz(t|\predvar) = \rate_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-relapse}
 
-The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\lambda_0$ and $\regcoef$.
+The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\rate_0$ and $\regcoef$.
 The model leaves no function unspecified,
 so it is a [parametric model](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model).
 
@@ -27,11 +27,11 @@ exp_estimates <- c(
 ```
 
 The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are
-$\est{\lambda}_0 = `r round(exp_estimates[["base_hazard"]], 3)`$ relapses per week
+$\erate_0 = `r round(exp_estimates[["base_hazard"]], 3)`$ relapses per week
 and $\eb = `r round(exp_estimates[["beta"]], 2)`$.
 In @fig-semi-parametric-counterexample,
 the exponential model's [baseline cumulative hazard](#def-base-cuhaz)
-is the straight line $\est{\lambda}_0 t$.
+is the straight line $\erate_0 t$.
 
 :::: {#fig-semi-parametric-counterexample}
 
