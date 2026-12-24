@@ -131,7 +131,7 @@ Two versions of this error were common:
 
 1. Computing a running sum of arbitrary quantities (e.g. summing survival
    probabilities, or summing $1 - \ehaz_j$) instead of summing the
-   [hazards](intro-to-survival-analysis.qmd#def-hazard) $\ehaz_j = d_j / n_j$. <!-- check-literal-math-letters: allow: n_j is the number at risk, not the sample size -->
+   [hazards](intro-to-survival-analysis.qmd#def-hazard) $\ehaz_j = d_j / \nobs_j$.
 
 2. Computing the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) correctly but then forgetting the final <!-- hybrid-ok: the formula names the forgotten step -->
    step, $\esnaaf{t} = \exp{-\ecuhaz(t)}$, and reporting the
@@ -144,7 +144,7 @@ The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-es
 instantaneous hazard contributions at each event time:
 
 $$
-\ecuhaz(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j} % <!-- check-literal-math-letters: allow: n_j is the number at risk, not the sample size --> <!-- check-macro-expansions: allow: d_j is a count of events, not a matrix entry -->
+\ecuhaz(t) = \sum_{j: t_j \le t} \frac{d_j}{\nobs_j} % <!-- check-macro-expansions: allow: d_j is a count of events, not a matrix entry -->
 $$ {#eq-midterm-2-na-cuhaz}
 
 and then converts it to a survival estimate using
@@ -557,7 +557,7 @@ hypothesis test agree.
 | # | Exam Q | Topic | The fix |
 |:-:|:------:|:------|:--------|
 | 1 | 1.1 | Risk set after censoring (@sec-risk-set) | Remove **everyone** who has an event *or* is censored from later risk sets. |
-| 2 | 1.1 | Nelson-Aalen (@sec-na-exp) | Sum hazards $d_j/n_j$, then $\esnaa = \exp{-\ecuhaz}$. <!-- check-literal-math-letters: allow: n_j is the number at risk, not the sample size --> |
+| 2 | 1.1 | Nelson-Aalen (@sec-na-exp) | Sum hazards $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
 | 3 | 1.3 | Reading $\hat S(t)$ (@sec-step-function) | Step function: use the most recent event time $\le t$; give the number. |
 | 4 | 1.4 | Median survival (@sec-median) | First $t$ with $\hat S(t) \le 0.5$ --- not a mean, not an exponential fit. |
 | 5 | 1.5 | Role of censoring (@sec-censoring-role) | Denominator until censoring; never the event numerator. |

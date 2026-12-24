@@ -1,82 +1,8 @@
-:::{#def-inv-surv-fn}
-
-#### Inverse survival function (survival quantile function)
-
-Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ with
-survival function $\surv(t)$ (@def-surv-fn),
-the **inverse survival function** (ISF),
-also called the **survival quantile function** (SQF),
-$\surv^{-1}(p)$
-is the earliest time $t$ at which the survival probability
-has fallen to or below $p$:
-
-$$\surv^{-1}(p) \eqdef \inf\cb{t \ge 0 : \surv(t) \le p}, \quad 0 < p < 1.$$
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_def-inv-surv-fn.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-inv-surv-exp}
-##### Exponential distribution
-
-For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate $\rate > 0$,
-the survival function is $\surv(t) = \ef{-\rate t}$.
-
-Setting $\surv(t) = p$ and solving for $t$:
-
-$$
-\ba
-\ef{-\rate t} &= p\\
--\rate t &= \logf{p}\\
-t &= \frac{-\logf{p}}{\rate},
-\ea
-$$ {#eq-exp-inv-surv-steps}
-
-so the inverse survival function of the exponential distribution is:
-
-<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
-$$\surv^{-1}(p) = \frac{-\logf{p}}{\rate}.$$ {#eq-exp-inv-surv}
-
-@fig-isf-exp-rates plots this function for four rates.
-A larger rate gives an earlier time at every $p$.
-
-:::{#fig-isf-exp-rates}
-
-```{r}
-#| code-fold: true
-library(ggplot2)
-
-p_seq <- seq(0.001, 0.999, length.out = 500)
-rates <- c(0.5, 1, 2, 4)
-
-df_isf <- do.call(rbind, lapply(rates, function(lam) {
-  data.frame(
-    p = p_seq,
-    isf = -log(p_seq) / lam,
-    lambda = factor(
-      paste0("λ = ", lam),
-      levels = paste0("λ = ", rates)
-    )
-  )
-}))
-
-ggplot(df_isf, aes(x = p, y = isf, color = lambda)) +
-  geom_line() +
-  labs(
-    x = expression("Probability, " * p),
-    y = expression("Survival time, " * S^{-1}*(p)),
-    color = NULL
-  ) +
-  theme_bw()
-```
-
-<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
-Exponential inverse survival function $\surv^{-1}(p) = -\log(p)/\rate$
-for various rate parameters $\rate$.
-
-:::
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exm-inv-surv-exp.qmd >}}
 
 {{< slidebreak >}}
 
