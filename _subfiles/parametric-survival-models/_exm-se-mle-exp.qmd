@@ -19,7 +19,7 @@ Three of the [five people in the earlier example](intro-to-survival-analysis.qmd
 and the other two are still event-free at 10 years.
 The estimated hazard is `r signif(exp_mle, 3)` events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is
-$\ese{\ehaz} = `r signif(exp_mle, 3)` / \sqrt{`r exp_events`} \approx `r signif(exp_mle / sqrt(exp_events), 3)`$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+$\ese{\erate} = `r signif(exp_mle, 3)` / \sqrt{`r exp_events`} \approx `r signif(exp_mle / sqrt(exp_events), 3)`$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 which is `r round(100 / sqrt(exp_events))`% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 Suppose the two event-free people had been followed for 20 years instead of 10,

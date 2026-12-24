@@ -1,0 +1,58 @@
+:::{#exm-crossed-re}
+#### Variance components of the penicillin assay
+
+We fit the [crossed model](#def-crossed-re) to the [data](@sds:def-data-set) of @exm-crossed-effects.
+The [outcome](Intro-to-GLMs.qmd#def-outcome) is the diameter, in millimeters,
+of the zone around the penicillin
+where the bacteria did not grow:
+
+```{r}
+#| label: penicillin-lmer
+#| code-fold: show
+penicillin_lmer <- lmer(
+  diameter ~ 1 + (1 | plate) + (1 | sample),
+  data = Penicillin
+)
+stopifnot(is.null(penicillin_lmer@optinfo$conv$lme4$code))
+penicillin_vc <- as.data.frame(VarCorr(penicillin_lmer))
+penicillin_var <- setNames(penicillin_vc$vcov, penicillin_vc$grp)
+round(penicillin_var, 3)
+```
+
+The [estimated](@sds:def-estimate) [variance](@pds:def-variance) between solutions, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
+`r round(penicillin_var[["sample"]], 3)`,
+is `r round(penicillin_var[["sample"]] / penicillin_var[["plate"]], 1)` times
+the estimated variance between plates,
+`r round(penicillin_var[["plate"]], 3)`.
+@fig-crossed-re shows both kinds of variation.
+
+::::{#fig-crossed-re}
+
+```{r}
+#| label: crossed-re-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Line graph of zone diameter against plate,
+#|   with one line for each of six penicillin solutions.
+#|   The lines rise and fall together from plate to plate.
+#|   They stay in nearly the same order,
+#|   with the highest about 5 millimeters above the lowest.
+ggplot2::ggplot(Penicillin) +
+  ggplot2::aes(
+    x = plate, y = diameter,
+    color = sample, linetype = sample, group = sample
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "Plate", y = "Zone diameter (mm)",
+    color = "Solution", linetype = "Solution"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The diameters differ between solutions more than between plates. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
+Each line is one penicillin solution.
+
+::::
+:::

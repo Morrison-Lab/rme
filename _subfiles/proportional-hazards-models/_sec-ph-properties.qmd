@@ -1,0 +1,64 @@
+{{< include _subfiles/proportional-hazards-models/_thm-ph-also.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-also.qmd >}}
+
+{{< include _subfiles/proportional-hazards-models/_notes-coxph-semiparametric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_sec-ph-hazard-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_def-pha.qmd >}}
+
+{{< include _subfiles/proportional-hazards-models/_notes-pha-cox.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-haz-ratio-notations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_sec-ph-ratio-properties.qmd >}}
+
+{{< slidebreak >}}
+
+Hence on the log scale, we have:
+
+{{< include _subfiles/proportional-hazards-models/_thm-diff-loghaz-lincom.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-diff-loghaz-lincom.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_sec-ph-coef-interp.qmd >}}
+
+### Additional properties of the proportional hazards model
+
+<!-- No slidebreak here: the heading shares its slide with the thm-ph-cuhaz div. -->
+{{< include _subfiles/proportional-hazards-models/_thm-ph-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-log-cuhaz-parallel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_cor-log-nlog-surv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-surv.qmd >}}
+
+### Summary of proportional hazards model structure and assumptions
+
+{{< include _subfiles/proportional-hazards-models/_coxph-model-structure.qmd >}}

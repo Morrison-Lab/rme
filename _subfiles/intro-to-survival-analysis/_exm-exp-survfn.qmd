@@ -1,0 +1,19 @@
+:::{#exm-exp-survfn}
+##### exponential distribution
+
+Since $\surv(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+distribution family of models is:
+
+$$
+P(T> t) =
+\begin{cases}
+\ef{-\rate t}, & t \ge 0 \\
+1, & t \le 0
+\end{cases}
+$$ {#eq-exp-survfn}
+
+where $\rate > 0$.
+
+@fig-exp-survfuns shows some examples of exponential survival functions.
+
+:::

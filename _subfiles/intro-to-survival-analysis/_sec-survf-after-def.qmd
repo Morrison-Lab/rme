@@ -1,37 +1,11 @@
 
 {{< slidebreak >}}
 
-:::{#thm-survival-expressions-1}
-#### Equivalent expressions for the survival function
-
-$$
-\begin{aligned}
-\surv(t) &\eqdef \Pr(T > t)\\
-&=\int_{u=t}^\infty p(u) du\\
-&=1-F(t)\\
-\end{aligned}
-$$
-:::
+{{< include _subfiles/intro-to-survival-analysis/_thm-survival-expressions-1.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-exp-survfn}
-##### exponential distribution
-
-Since $\surv(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
-distribution family of models is:
-
-$$
-P(T> t) =
-\begin{cases}
-\ef{-\haz t}, & t \ge 0 \\
-1, & t \le 0
-\end{cases}
-$$ where $\haz > 0$.
-
-@fig-exp-survfuns shows some examples of exponential survival functions.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exm-exp-survfn.qmd >}}
 
 ---
 
@@ -84,14 +58,7 @@ ggplot() +
 
 {{< slidebreak >}}
 
-:::{#thm-surv-fn-as-mean-status}
-#### Survival function as expected survival status
-
-If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive at time $t$ and $A_t = 0$ denoting deceased at time $t$, then:
-
-$$\surv(t) = \P(A_t=1) = \E{A_t}$$
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_thm-surv-fn-as-mean-status.qmd >}}
 
 {{< slidebreak >}}
 

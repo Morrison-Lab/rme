@@ -11,6 +11,7 @@ project:
     - "chapters/linear-models-inference.qmd"
     - "chapters/hers-linear-models.qmd"
     - "chapters/binary-outcome-associations.qmd"
+    - "chapters/study-designs.qmd"
     - "chapters/logistic-regression.qmd"
     - "chapters/fitting-logistic-regression-models.qmd"
     - "chapters/multiple-logistic-regression.qmd"

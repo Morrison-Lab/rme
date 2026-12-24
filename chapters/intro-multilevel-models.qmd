@@ -54,6 +54,33 @@ and [nested random effects](#def-nested-re)
 
 {{< include _subfiles/intro-multilevel-models/_sec-nested.qmd >}}
 
+## Crossed random effects {#sec-crossed-re}
+
+<!-- No slidebreak here: the heading shares its slide with the def-crossed-re div. -->
+{{< include _subfiles/intro-multilevel-models/_def-crossed-re.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-crossed-re.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exr-crossed-re-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_sol-crossed-re-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-crossed-re-cov.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-crossed-re-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-crossed-re-cov.qmd >}}
+
 # Multilevel models: complete, no, and partial pooling
 
 ::: {.callout-tip title="Video lecture"}
