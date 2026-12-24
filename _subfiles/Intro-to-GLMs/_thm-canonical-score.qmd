@@ -1,7 +1,7 @@
 :::{#thm-canonical-score}
 #### Score function of a GLM with a canonical link
 
-Consider a GLM (@def-glm) for independent outcomes $Y_1, \ldots, Y_n$
+Consider a [GLM](Intro-to-GLMs.qmd#def-glm) for independent outcomes $Y_1, \ldots, Y_n$
 with covariate vectors $\vx_1, \ldots, \vx_n$,
 whose outcome distribution is an exponential dispersion family
 (@def-exponential-dispersion-family)

@@ -10,8 +10,7 @@ dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds
 ::: {#def-pearson-residual-glm}
 #### Pearson residual
 
-For a generalized linear model with variance function $V(\mu)$
-(@def-variance-function)
+For a generalized linear model with [variance function](canonical-links.qmd#def-variance-function) $V(\mu)$
 and dispersion parameter $\phi = 1$,
 the **Pearson residual** for observation $i$ is
 
