@@ -3,7 +3,7 @@
 #### The log hazard ratio is a linear combination of the covariate differences
 
 If $\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$,
-then the [logarithm](@mds:def-natural-log) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is a [linear combination](@mds:def-linear-combination) of the elements of $\vx - \vxs$:
+then the [logarithm](@mds:def-natural-log) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is a [linear combination](@lads:def-linear-combination) of the elements of $\vx - \vxs$:
 
 $$
 \logf{\frac{\haz(t|\vx)}{\haz(t|\vxs)}} = \dprod{(\vx - \vxs)}{\vb}
