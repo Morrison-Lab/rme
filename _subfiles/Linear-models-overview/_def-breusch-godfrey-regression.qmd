@@ -14,5 +14,5 @@ $$
 $$ {#eq-breusch-godfrey-regression}
 
 Here $\vec{\gamma}$ and $\rho_1, \ldots, \rho_p$ are the coefficients of this regression,
-and $v_t$ is its error.
+and $v_t$ is its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean).
 :::
