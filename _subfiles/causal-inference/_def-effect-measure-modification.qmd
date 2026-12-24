@@ -1,20 +1,20 @@
 :::{#def-effect-measure-modification}
-#### Effect measure modification (effect modification)
+#### Effect measure modification, effect modification
 
 Let $A$ be a binary treatment,
-$Y$ an [outcome](Intro-to-GLMs.qmd#def-outcome),
+$\Outvar$ an [outcome](Intro-to-GLMs.qmd#def-outcome),
 and $Z$ a [covariate](Intro-to-GLMs.qmd#def-predictors).
 Choose an effect measure, <!-- check-term-links: allow: an effect measure is a contrast of outcomes, not a measure on a set -->
 such as the [risk difference](binary-outcome-associations.qmd#def-RD) or the [risk ratio](binary-outcome-associations.qmd#def-RR).
-Let $\theta(z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its value
+Let $\param(z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its value
 when it compares $A = 1$ with $A = 0$ among people with $Z = z$.
 
 **Effect measure modification**,
 also called **effect modification**,
-by $Z$ is present when two values $z$ and $z'$ of the covariate have different values of $\theta$:
+by $Z$ is present when two values $z$ and $z'$ of the covariate have different values of $\param$ [@wikipedia_effect_modification; @wiktionary_effect; @wiktionary_measure; @wiktionary_modification]:
 
 $$
-\theta(z) \ne \theta(z')
+\param(z) \ne \param(z')
 $$ {#eq-effect-measure-modification}
 
 :::

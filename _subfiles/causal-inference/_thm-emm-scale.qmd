@@ -1,7 +1,7 @@
 :::{#thm-emm-scale}
 #### A constant nonzero risk difference implies that the risk ratio varies with the baseline risk
 
-Let $\risk(a, z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [risk](binary-outcome-associations.qmd#def-risk-epi) of the [outcome](Intro-to-GLMs.qmd#def-outcome) among people with $A = a$ and $Z = z$.
+Let $\risk(a, z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [risk](binary-outcome-associations.qmd#def-risk-epi) of the [outcome](Intro-to-GLMs.qmd#def-outcome) among people with $A = a$ and $Z = z$. <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
 Suppose that the untreated risks $\risk(0, z)$ and $\risk(0, z')$ are positive and different,
 and that both groups have the same nonzero [risk difference](binary-outcome-associations.qmd#def-RD) $d$.
 Then the two groups have different [risk ratios](binary-outcome-associations.qmd#def-RR):

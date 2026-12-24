@@ -1,6 +1,8 @@
 :::{#rem-emm-interaction}
 #### Effect modification, interaction, and interaction terms
 
+<!-- one-point-remark-ok: all three paragraphs keep apart the terms in the title -->
+
 A claim such as "age modifies the effect of smoking" is incomplete
 until it names the effect measure. <!-- check-term-links: allow: an effect measure is a contrast of outcomes, not a measure on a set -->
 In @exm-emm-wcgs,

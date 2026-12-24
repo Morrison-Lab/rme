@@ -2,6 +2,8 @@
 
 #### Collapsibility: numerical illustration
 
+<!-- no-figure: the example compares six numbers, and the table lets a reader check them to four decimal places -->
+
 Continuing the WCGS example with `dibpat` as the exposure,
 `chd69` as the outcome, and age 50 or older as $Z$
 (@exm-observed-marginal-risk):
@@ -61,7 +63,7 @@ because the [conditional risk ratios](#def-cond-rrr) happen to be nearly homogen
 across the two age strata
 ($`r sprintf("%.3f", strata$RR[1])`$ vs. $`r sprintf("%.3f", strata$RR[2])`$).
 
-Non-collapsibility is distinct from effect-measure modification.
+Non-collapsibility is distinct from effect-measure modification. <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on -->
 The [conditional odds ratios](binary-outcome-associations.qmd#def-OR) vary more across strata
 ($`r sprintf("%.3f", strata$OR[1])`$ vs. $`r sprintf("%.3f", strata$OR[2])`$),
 and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here:
