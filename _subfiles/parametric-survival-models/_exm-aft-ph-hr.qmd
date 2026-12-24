@@ -46,7 +46,7 @@ The `survreg()` coefficient is $`r round(coef(anderson_weib)[["rxstandard"]], 3)
 The models differ in what they assume about the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard).
 The exponential model assumes that it is constant.
 The Weibull model lets it increase or decrease.
-The Cox model makes no assumption about its shape.
+The [Cox model](proportional-hazards-models.qmd#def-ph-model) makes no assumption about its shape.
 @fig-aft-ph-hr compares the two parametric models with the [Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator).
 
 :::{#fig-aft-ph-hr}

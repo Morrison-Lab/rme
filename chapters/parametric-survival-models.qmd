@@ -107,7 +107,7 @@ Recall from calculus:
 
 -   $\Gamma(t) \eqdef \int_{u=0}^{\infty}u^{t-1}\ef{-u}du$
 
--   $\Gamma(t) = (t-1)!$ for positive integers $t$
+-   $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$
 
 -   It is implemented by the `gamma()` function in R.
 
@@ -570,9 +570,9 @@ $$
 
 {{< slidebreak >}}
 
-Let $\vb_{\text{PH}}$ denote the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\eta_i$.
+Let $\vb_{\text{PH}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\eta_i$.
 By @eq-weibull-log-linear,
-the coefficients on the log-time scale are:
+the coefficients in the model for log time are:
 
 $$
 \vb_{\text{AFT}} = -\sigma \vb_{\text{PH}}
@@ -719,7 +719,7 @@ summary(anderson_exp)
 ```
 
 In the [exponential model](#def-exp-reg), $\sigma = 1$,
-so the AFT coefficient is the negative of the same exponential model's [log hazard](#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio).
+so the [AFT](#def-aft) coefficient is the negative of the same exponential model's [log hazard](#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio).
 
 {{< slidebreak >}}
 
