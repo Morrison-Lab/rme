@@ -31,19 +31,8 @@
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-mle-exp-mean.qmd >}}
 
----
-
-### Fisher Information and Standard Error
-
-<!-- No slidebreak here: the heading shares its slide with the thm-se-mle-exp div. -->
-
-{{< include _subfiles/intro-to-survival-analysis/_thm-se-mle-exp.qmd >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_prf-se-mle-exp.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_exm-se-mle-exp.qmd >}}
+The [Parametric Survival Models](parametric-survival-models.qmd#thm-se-mle-exp) chapter
+gives the standard error of $\ehaz$.
 
 ---
 
