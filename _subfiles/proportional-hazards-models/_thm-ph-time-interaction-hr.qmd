@@ -1,12 +1,12 @@
 :::{#thm-ph-time-interaction-hr}
 #### A covariate-by-time interaction makes the hazard ratio depend on time
 
-Suppose a [Cox model](proportional-hazards-models.qmd#def-ph-model) has an [interaction](#def-ph-time-interaction) between the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ and a function of time, $g(t)$.
-Let $\vx$ and $\vxs$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) that differ only in $x_j$,
-with $x_j = x^*_j + 1$.
+Suppose a [Cox model](proportional-hazards-models.qmd#def-ph-model) has an [interaction](#def-ph-time-interaction) between the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $\predvar_j$ and a function of time, $g(t)$.
+Let $\vx$ and $\vxs$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) that differ only in $\predvar_j$,
+with $\predvar_j = \predvar^*_j + 1$.
 Then the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) between them depends on time through $g(t)$:
 
 $$
-\hr(t \given \vx : \vxs) = \expf{\beta_j + \gamma \cdot g(t)}
+\hr(t \given \vx : \vxs) = \expf{\regcoef_j + \gamma \cdot g(t)}
 $$ {#eq-ph-time-interaction-hr}
 :::
