@@ -1,0 +1,23 @@
+:::{#thm-est-se-logodds}
+
+#### Estimated variance and standard error of log-odds
+
+$$
+\orange{\eVar{\hat\logodds(\vx)}} = \orange{\tp{\vx}\eS\vx}
+$${#eq-est-var-logodds}
+
+$$
+\teal{\HSE{\hat\logodds(\vx)}} =
+\teal{\sqrt{\tp{\vx}\eS\vx}}
+$${#eq-est-se-logodds}
+
+:::
+
+::: proof
+By @thm-var-logodds,
+$\Var{\hat\logodds(\vx)} = \tp{\vx}\Sigma\vx$ (@eq-var-logodds).
+By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+we estimate $\Sigma$ with $\eS \eqdef \widehat{\Covt}(\eb)$,
+which yields @eq-est-var-logodds;
+taking the square root gives @eq-est-se-logodds.
+:::

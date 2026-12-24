@@ -1,0 +1,6 @@
+:::{#def-left-censor}
+
+#### Left Censoring
+
+**Left censoring** occurs when the event is known to have already happened before the first observation time --- we know only that the event time is less than some observed time $t$.
+:::

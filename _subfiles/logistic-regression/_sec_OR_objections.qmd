@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 Some scholars have raised objections to the use of [odds ratios](binary-outcome-associations.qmd#def-OR) as 
 an effect measurement [@sackett1996down; @norton2024requiem]. 
 
@@ -14,7 +12,7 @@ that ultimately matters for policy decisions.
 
 Another objection is that odds ratios (and [risk ratios](binary-outcome-associations.qmd#def-RR), and risk differences) 
 depend on the set of covariates
-in a [logistic regression model](#def-logistic-regression),
+in a [logistic regression model](logistic-regression.qmd#def-logistic-regression),
 even when those covariates are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the exposure of interest
 and do not interact with that exposure.
 For example, consider the following model:

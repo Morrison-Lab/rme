@@ -1,0 +1,3 @@
+:::{#exr-pred-fem-interact}
+According to this model, what's the mean birthweight for a female born at 36 weeks?
+:::

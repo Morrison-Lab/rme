@@ -1,8 +1,5 @@
 
-::: notes
-Maybe we can transform the data and model in some way 
-to make it easier to inspect.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-1.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_def-residual-deviation.qmd >}}
 
@@ -10,68 +7,15 @@ to make it easier to inspect.
 
 {{< slidebreak >}}
 
-:::{#thm-gaussian-resid-deviation}
-#### Deviations in Gaussian models
-
-If $Y$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), 
-then $\devn(Y)$ also has a Gaussian distribution, and vice versa.
-:::
-
-:::{.proof}
-
-By @def-deviation-subpop-mean, $\devn(Y \mid X = x) = Y - \E{Y \mid X = x}$.
-Let $\mu(x) = \E{Y \mid X = x}$.
-Since $\devn(Y \mid X = x) = Y - \mu(x)$ is an affine function of $Y$,
-and Gaussian distributions are closed under affine transformations,
-if $Y \mid X = x \sim \Normal(\mu(x), \ss)$, then:
-
-$$
-\devn(Y \mid X = x) = Y - \mu(x) \sim \Normal(\mu(x) - \mu(x), \ss) = \Normal(0, \ss)
-$$
-
-Conversely, since $Y = \E{Y \mid X = x} + \devn(Y \mid X = x) = \mu(x) + \devn(Y \mid X = x)$,
-if $\devn(Y \mid X = x) \sim \Normal(0, \ss)$,
-then $Y \mid X = x = \mu(x) + \devn(Y \mid X = x) \sim \Normal(\mu(x), \ss)$.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-gaussian-resid-deviation.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-resid-fitted}
-#### Residuals
-
-{{< include _subfiles/shared/_def-residual-observed-minus-fitted.qmd >}}
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-resid-fitted.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-resid-bw}
-
-#### Residuals in `birthweight` data
-
-:::{#fig-bw-resids1}
-
-```{r}
-plot1_interact +
-  facet_wrap(~sex) +
-  geom_segment(
-    aes(
-      x = age,
-      y = predlm2,
-      xend = age,
-      yend = weight,
-      col = sex,
-      group = id
-    ),
-    linetype = "dotted"
-  )
-```
-
-[Fitted values](Linear-models-overview.qmd#def-fitted-value) and [residuals](#def-resid-fitted) for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
-
-:::
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_exm-resid-bw.qmd >}}
 
 {{< slidebreak >}}
 
@@ -122,58 +66,9 @@ we use:
 
 ## General characteristics of residuals
 
-:::{#def-hat-matrix}
-##### Hat matrix
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-hat-matrix.qmd >}}
 
-For an [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) linear model
-with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mX$,
-the **hat matrix** is
-
-$$\hatmat = \mX(\tp{\mX}\mX)^{-1}\tp{\mX}$$
-
-so the [fitted values](Linear-models-overview.qmd#def-fitted-value) satisfy
-
-$$\hat{\vY} = \hatmat\vY$$
-:::
-
-:::{#thm-resid-unbiased}
-#### Mean and variance of residuals
-
-For an ordinary least squares linear model
-with fitted values $\hat y_i = \dprodf{\vx_i}{\vb}$
-(and fitted-value vector $\hat{\vY}$),
-if the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) is correctly specified so that:
-
-$$ \E{\vY \mid \mX} = \mX\b$$
-
-equivalently:
-
-$$ \E{\hat{\vY} \mid \mX} = \E{\vY \mid \mX}$$
-
-and if the errors are [homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked) so that
-$\Var{\vY \mid \mX} = \ss \idmat_n$ where $\idmat_n$ is the $n \times n$ [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix),
-then,
-treating $\mX$ as fixed in this derivation,
-the residual moments are:
-
-$$\E{\vec{\resid} \mid \mX} = 0$$ {#eq-mean-resid-unbiased}
-$$\Var{\resid_i \mid \mX} = \ss(1-\leverage{ii})$$ {#eq-var-resid-leverage}
-
-The conditional mean result (@eq-mean-resid-unbiased)
-uses unbiasedness of fitted values.
-The [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) result (@eq-var-resid-leverage)
-uses the homoskedasticity condition
-with the OLS hat-matrix representation.
-
-When [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is roughly uniform,
-$\leverage{ii} \approx k/n$,
-where $k = \mathrm{rank}(\mX)$
-(so $k = p + 1$ for a full-rank model
-with an intercept and $p$ [predictors](Intro-to-GLMs.qmd#def-predictors)),
-so $\Var{\resid_i} \approx \ss$
-as $n$ grows.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-resid-unbiased.qmd >}}
 
 ---
 
@@ -216,26 +111,7 @@ $$
 
 {{< slidebreak >}}
 
-:::{#thm-resid-gaussian}
-#### Conditional distribution of residuals in Gaussian models
-
-In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
-the [residuals](#def-resid-fitted) $\resid_i$,
-conditional on the design matrix $\mX$,
-are normally distributed:
-
-$$
-\resid_i \mid \mX \sim \Normal\paren{0,\; \ss(1 - \leverage{ii})}
-$$ {#eq-resid-dist-exact}
-
-where $\leverage{ii}$ is the $i$-th diagonal element of the hat matrix (@def-hat-matrix).
-When leverage is roughly uniform,
-$\ss(1-\leverage{ii}) \approx \ss$ for large $n$;
-replacing the unknown $\ss$ with its estimate $\es^2$ gives:
-
-$$\resid_i \approx \Normal(0, \es^2)$$ {#eq-resid-dist-approx}
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-resid-gaussian.qmd >}}
 
 ---
 
@@ -284,88 +160,21 @@ resid(bw_lm2)
 
 {{< slidebreak >}}
 
-:::{#exr-calc-resids}
-Check R's output by computing the residuals directly.
-:::
-
-:::{.solution}
-```{r}
-bw$weight - fitted(bw_lm2)
-```
-
-This manually calculated vector matches R's output!
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_exr-calc-resids.qmd >}}
 
 ---
 
 ## Graphing the residuals
 
-:::{#fig-resid-bw layout-ncol=2}
-
-:::{#fig-bw-resids1-c2}
-
-```{r}
-plot1_interact +
-  facet_wrap(~sex) +
-  geom_segment(
-    aes(
-      x = age,
-      y = predlm2,
-      xend = age,
-      yend = weight,
-      col = sex,
-      group = id
-    ),
-    linetype = "dotted"
-  )
-```
-
-[fitted values](Linear-models-overview.qmd#def-fitted-value)
-
+::: notes
+@fig-resid-bw shows the same [residuals](#def-resid-fitted) in two ways.
+In @fig-bw-resids1-c2, they are the dotted segments between the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines.
+In @fig-resids-intxn-bw, the [fitted values](Linear-models-overview.qmd#def-fitted-value) have been subtracted,
+so both lines become horizontal at zero
+and the vertical axis shows the residuals themselves.
 :::
 
-:::{#fig-resids-intxn-bw}
-```{r}
-
-bw <- bw |>
-  mutate(
-    resids_intxn =
-      weight - fitted(bw_lm2)
-  )
-
-plot_bw_resid <-
-  bw |>
-  ggplot(aes(
-    x = age,
-    y = resids_intxn,
-    linetype = sex,
-    shape = sex,
-    col = sex
-  )) +
-  theme_bw() +
-  xlab("Gestational age (weeks)") +
-  ylab("residuals (grams)") +
-  theme(legend.position = "bottom") +
-  geom_hline(aes(
-    yintercept = 0,
-    col = sex
-  )) +
-  geom_segment(
-    aes(yend = 0),
-    linetype = "dotted"
-  ) +
-  geom_point(alpha = .7)
-# expand_limits(y = 0, x = 0)
-print(plot_bw_resid + facet_wrap(~sex))
-```
-
-[Residuals](#def-resid-fitted)
-
-:::
-
-Fitted values and residuals for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resid-bw.qmd >}}
 
 ---
 
@@ -381,55 +190,15 @@ hers <- hers |>
   )
 ```
 
-:::{#fig-resids-hers-1 layout-ncol=2}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-fig-resids-hers-1.qmd >}}
 
-:::{#fig-resid-hers-pred-no-intcpt} 
-
-```{r}
-hers |>
-  arrange(age) |>
-  ggplot() +
-  aes(x = age, y = resids_no_intcpt, col = factor(smoking)) +
-  geom_point() +
-  geom_hline(aes(yintercept = 0, col = factor(smoking))) +
-  facet_wrap(~smoking, labeller = "label_both") +
-  theme(legend.position = "bottom") +
-  geom_smooth(col = "blue")
-```
-
-no intercept
-:::
-
-:::{#fig-resid-hers-pred-with-intcpt}
-
-```{r}
-hers |>
-  arrange(age) |>
-  ggplot() +
-  aes(x = age, y = resids_with_intcpt, col = factor(smoking)) +
-  geom_point() +
-  geom_hline(aes(yintercept = 0, col = factor(smoking))) +
-  facet_wrap(~smoking, labeller = "label_both") +
-  theme(legend.position = "bottom") +
-  geom_smooth(col = "blue")
-```
-
-
-with intercept
-:::
-
-[Residuals](#def-resid-fitted) of `hers` data vs [predictors](Intro-to-GLMs.qmd#def-predictors)
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resids-hers-1.qmd >}}
 
 ---
 
 ## Residuals versus fitted values
 
-::: notes
-If the model contains multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var),
-how do we check for errors in the mean structure assumption?
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-2.qmd >}}
 
 
 ```{r}
@@ -449,7 +218,10 @@ hers_lm_no_int |>
 
 ---
 
-We can add a LOESS smooth to visualize where the residual mean is nonzero:
+We can add a LOESS smooth to visualize where the [residual](#def-resid-fitted) mean is nonzero.
+In @fig-resids-intxn-hers-smooth-no-int,
+the smooth (blue) declines steadily and crosses the zero line (red)
+near the middle of the [fitted values](Linear-models-overview.qmd#def-fitted-value):
 
 ```{r}
 #| label: fig-resids-intxn-hers-smooth-no-int
@@ -467,65 +239,13 @@ hers_lm_no_int |>
 
 ---
 
-:::{#fig-resid-hers-compare layout-ncol=2}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-fig-resid-hers-compare.qmd >}}
 
-:::{#fig-resids-intxn-hers-smooth-no-int-2}
-
-```{r}
-library(ggfortify)
-hers_lm_no_int |>
-  update(na.action = na.omit) |>
-  autoplot(
-    which = 1,
-    ncol = 1
-  ) +
-  geom_hline(yintercept = 0, col = "red")
-```
-
-no intercept term
-
-:::
-
-:::{#fig-resids-intxn-hers-smooth-with-int}
-
-```{r}
-hers_lm_with_int |>
-  update(na.action = na.omit) |>
-  autoplot(
-    which = 1,
-    ncol = 1
-  ) +
-  geom_hline(yintercept = 0, col = "red")
-```
-
-with intercept term
-
-:::
-
-[Residuals](#def-resid-fitted) of [interaction](Intro-to-GLMs.qmd#def-interaction) model for `hers` data, with and without intercept term
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resid-hers-compare.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-stred}
-
-#### Standardized residuals
-
-For an ordinary linear model,
-the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $i$th residual is
-
-$$
-\eSD{\resid_i} = \hat{\sigma}\sqrt{1-\leverage{ii}}
-$$
-
-so the standardized residual is
-
-$$
-\stdresid_i = \frac{\resid_i}{\eSD{\resid_i}}
-= \frac{\resid_i}{\hat{\sigma}\sqrt{1-\leverage{ii}}}
-$$
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-stred.qmd >}}
 
 Hence, with enough data and a correct model,
 each [standardized residual](#def-stred) has an approximately [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) **marginal** distribution;
