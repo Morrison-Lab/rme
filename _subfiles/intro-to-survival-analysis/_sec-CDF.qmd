@@ -25,7 +25,8 @@ where $\rate > 0$.
 
 ```{r, echo = FALSE}
 #| fig-alt: >
-#|   Four increasing curves of cumulative probability against time t from 0 to 2.5,
+#|   Four increasing curves of cumulative probability
+#|   against time t from 0 to 2.5,
 #|   one for each rate 0.5, 1, 1.5, and 5.
 #|   All start at 0, and the curves with larger rates approach 1 sooner.
 library(ggplot2)

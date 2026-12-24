@@ -1,7 +1,7 @@
 :::{#sol-compute-surv-pred}
 
 If the mean is `r mu` years until death,
-then the [hazard](#def-hazard) is $\haz(t) = \rate = 1/`r mu`$ deaths per year.
+then the [hazard](#def-hazard) is $\haz = 1/`r mu`$ deaths per year.
 The [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) are two [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
 of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with that hazard:
 
