@@ -1,0 +1,62 @@
+:::{#exm-vif-se-hers}
+#### Standard error of the BMI coefficient, with and without waist circumference
+
+We continue @exm-vif-hers.
+We fit the model for LDL cholesterol again, without waist circumference.
+Then we compute the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the BMI coefficient in each model
+from @thm-vif-variance.
+
+```{r}
+#| label: vif-se-hers
+#| code-fold: show
+
+ldl_no_waist <- lm(LDL ~ BMI + age, data = hers_waist)
+bmi_ss <- sum((hers_waist$BMI - mean(hers_waist$BMI))^2)
+bmi_se <- function(model) {
+  sigma(model) / sqrt(bmi_ss) * sqrt(car::vif(model)[["BMI"]])
+}
+se_no_waist <- bmi_se(ldl_no_waist)
+se_waist <- bmi_se(ldl_waist)
+stopifnot(all.equal(se_waist, sqrt(vcov(ldl_waist)["BMI", "BMI"])))
+```
+
+Both standard errors match those from `lm()`.
+Without waist circumference, the standard error is `r round(se_no_waist, 3)`.
+With it, the standard error is `r round(se_waist, 3)`,
+which is `r round(se_waist / se_no_waist, 2)` times as large.
+@fig-vif-se-hers shows the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::{#fig-vif-se-hers}
+
+```{r}
+#| label: vif-se-hers-intervals
+#| code-fold: true
+#| fig-alt: >
+#|   Estimates and 95 percent confidence intervals for the BMI coefficient.
+#|   Without waist circumference, the estimate is about 0.35
+#|   and the interval runs from about 0.1 to 0.6.
+#|   With waist circumference, the estimate is about 0.59
+#|   and the interval runs from about 0.1 to 1.1.
+
+bmi_intervals <- dplyr::bind_rows(
+  "BMI and age" = broom::tidy(ldl_no_waist, conf.int = TRUE),
+  "BMI, age, and waist" = broom::tidy(ldl_waist, conf.int = TRUE),
+  .id = "model"
+) |>
+  dplyr::filter(term == "BMI")
+ggplot2::ggplot(bmi_intervals) +
+  ggplot2::aes(x = estimate, y = model) +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(xmin = conf.low, xmax = conf.high)
+  ) +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::labs(
+    x = "BMI coefficient (mg/dL per kg per square meter)",
+    y = "Predictors in the model"
+  ) +
+  ggplot2::theme_bw()
+```
+
+The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI coefficient is wider when waist circumference is in the model.
+:::
+:::

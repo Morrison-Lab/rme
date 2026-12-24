@@ -438,6 +438,76 @@ in [the HERS DAG](causal-inference.qmd#fig-hers-dag).
 
 # Some Details {#sec-pred-sel-details}
 
+## Collinearity {#sec-pred-sel-collinearity}
+
+{{< include _subfiles/predictor-selection/_def-collinearity.qmd >}}
+
+When two predictors are highly correlated,
+each appears unimportant in the model adjusting for the other,
+even if both are [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in simpler models.
+The joint [F-test](linear-models-fit-and-selection.qmd#sec-partial-F-test) for both predictors may be highly significant,
+while the individual t-tests are not.
+
+How we handle collinearity depends on the inferential goal:
+
+- **Prediction**: If including both collinear predictors reduces PE,
+  include both.
+  [Cross-validation](#def-kfold) determines whether each contributes.
+
+- **Evaluating a primary predictor**: If the primary predictor
+  remains statistically significant after adjusting for a collinear [confounder](causal-inference.qmd#def-confounder),
+  the evidence for an independent effect is convincing.
+  If collinearity with a *required* confounder inflates the primary
+  predictor's [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE),
+  we may need to accept reduced precision or
+  present sensitivity analyses.
+
+- **Collinearity among confounders**: Does not affect
+  the precision of the primary predictor's estimate.
+  Both variables can be retained if needed for confounding control.
+
+- **Identifying multiple predictors**: Choose among collinear variables
+  on substantive grounds (causal plausibility, measurement quality,
+  fewer missing values).
+
+## Variance inflation factor {#sec-pred-sel-vif}
+
+{{< include _subfiles/predictor-selection/_def-vif.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-vif-hers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-vif-low.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-vif-cutoff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exr-vif.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_sol-vif.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-vif-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-vif-toy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-vif-se-hers.qmd >}}
+
+## Number of predictors {#sec-pred-sel-epv}
+
 {{< include _subfiles/predictor-selection/_sec-pred-sel-details.qmd >}}
 
 # Summary {#sec-pred-sel-summary}
