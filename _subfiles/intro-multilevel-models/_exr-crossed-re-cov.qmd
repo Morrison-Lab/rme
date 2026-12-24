@@ -2,7 +2,7 @@
 #### Two solutions on the same plate
 
 In the [crossed model](#def-crossed-re) for the penicillin assay,
-let $\Outvar_{11}$ and $\Outvar_{12}$ be the measurements of solutions 1 and 2 on plate 1.
+let $\Outvar_{11}$ and $\Outvar_{12}$ be the measurements of solutions 1 and 2 on plate 1. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
 
 Find the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of $\Outvar_{11}$ and $\Outvar_{12}$.
 

@@ -1,6 +1,6 @@
 ::: proof
 
-Any two different [random effects](#def-random-effect) or errors
+Any two different [random effects](#def-random-effect) or [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean)
 are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
 so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 0:
 

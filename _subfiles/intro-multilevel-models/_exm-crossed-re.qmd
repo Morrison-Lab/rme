@@ -19,7 +19,7 @@ penicillin_var <- setNames(penicillin_vc$vcov, penicillin_vc$grp)
 round(penicillin_var, 3)
 ```
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between solutions,
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between solutions, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
 `r round(penicillin_var[["sample"]], 3)`,
 is `r round(penicillin_var[["sample"]] / penicillin_var[["plate"]], 1)` times
 the estimated variance between plates,
@@ -51,7 +51,7 @@ ggplot2::ggplot(Penicillin) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The diameters differ between solutions more than between plates.
+The diameters differ between solutions more than between plates. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
 Each line is one penicillin solution.
 
 ::::

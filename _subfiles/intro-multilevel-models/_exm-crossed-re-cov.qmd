@@ -23,7 +23,7 @@ $$ {#eq-penicillin-var}
 
 Dividing each covariance by this variance gives the correlations:
 
-- two solutions on the same plate:
+- two solutions on the same plate: <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
   $`r round(penicillin_var[["plate"]], 3)` / `r sum(round(penicillin_var, 3))` \approx `r round(penicillin_var[["plate"]] / sum(penicillin_var), 2)`$;
 - the same solution on two plates:
   $`r round(penicillin_var[["sample"]], 3)` / `r sum(round(penicillin_var, 3))` \approx `r round(penicillin_var[["sample"]] / sum(penicillin_var), 2)`$;
