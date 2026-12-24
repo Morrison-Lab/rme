@@ -4,11 +4,11 @@
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-also.qmd >}}
 
-{{< include _subfiles/proportional-hazards-models/_notes-coxph-semiparametric.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_def-semi-parametric-model.qmd >}}
+
+{{< include _subfiles/proportional-hazards-models/_notes-coxph-semiparametric.qmd >}}
 
 {{< slidebreak >}}
 

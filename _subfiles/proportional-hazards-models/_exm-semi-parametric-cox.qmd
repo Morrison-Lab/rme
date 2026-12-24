@@ -4,7 +4,7 @@
 In a clinical trial, 42 children with leukemia
 received either 6-MP or a placebo [@freireich1963effect].
 The [outcome](Intro-to-GLMs.qmd#def-outcome) is the time to relapse.
-Let $x = 1$ for the placebo group and $x = 0$ for the 6-MP group.
+Let $x = 1$ for the 6-MP group and $x = 0$ for the placebo group.
 The [Cox proportional hazards model](#def-ph-model) for these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is:
 
 $$\haz(t|x) = \haz_0(t) \expf{\beta x}$$ {#eq-semi-parametric-cox}
@@ -20,10 +20,10 @@ data(drug6mp, package = "KMsurv")
 relapse_data <- data.frame(
   time = c(drug6mp$t1, drug6mp$t2),
   relapse = c(rep(1, nrow(drug6mp)), drug6mp$relapse),
-  placebo = rep(c(1, 0), each = nrow(drug6mp))
+  on_6mp = rep(c(0, 1), each = nrow(drug6mp))
 )
 relapse_cox <- coxph(
-  Surv(time, relapse) ~ placebo,
+  Surv(time, relapse) ~ on_6mp,
   data = relapse_data
 )
 stopifnot(relapse_cox$iter < coxph.control()$iter.max)
@@ -41,8 +41,8 @@ so the shape comes from the data.
 #| fig-alt: >-
 #|   Step function of the estimated baseline cumulative hazard
 #|   against weeks since the start of treatment.
-#|   It rises from 0 to about 0.8 in steps of unequal height and width.
-#|   Its longest flat stretches are from week 16 to week 22
+#|   It rises from 0 to about 3.9 in steps of unequal height and width.
+#|   Its longest flat stretches are from week 17 to week 22
 #|   and from week 23 to week 35.
 library(ggplot2)
 cox_step <- rbind(data.frame(hazard = 0, time = 0), relapse_base)

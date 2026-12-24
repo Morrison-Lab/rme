@@ -7,14 +7,14 @@ is a constant, $\lambda_0$:
 $$\haz(t|x) = \lambda_0 \expf{\beta x}$$ {#eq-exponential-ph-relapse}
 
 The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\lambda_0$ and $\beta$.
-It leaves no function unspecified,
+The model leaves no function unspecified,
 so it is a [parametric model](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model).
 
 ```{r}
 #| label: exponential-ph-fit
 #| code-fold: show
 relapse_exp <- survreg(
-  Surv(time, relapse) ~ placebo,
+  Surv(time, relapse) ~ on_6mp,
   data = relapse_data,
   dist = "exponential"
 )
@@ -22,7 +22,7 @@ stopifnot(relapse_exp$iter < survreg.control()$maxiter)
 # survreg() models log(time), so both signs change
 exp_estimates <- c(
   base_hazard = exp(-coef(relapse_exp)[["(Intercept)"]]),
-  beta = -coef(relapse_exp)[["placebo"]]
+  beta = -coef(relapse_exp)[["on_6mp"]]
 )
 ```
 
@@ -39,9 +39,10 @@ is the straight line $\est{\lambda}_0 t$.
 #| fig-alt: >-
 #|   The step function from the Cox model,
 #|   with the straight line from the exponential model added in orange.
-#|   Both start at 0 and stay close together.
-#|   The line lies slightly above the steps for most of the first 21 weeks
-#|   and ends slightly above them at week 35.
+#|   The line lies slightly above the steps for the first 8 weeks
+#|   and crosses them several times after that.
+#|   The largest gap is at week 23,
+#|   where the steps reach 3.9 and the line is at 2.7.
 cox_step_plot +
   geom_line(
     aes(y = exp_estimates[["base_hazard"]] * time),
