@@ -5,7 +5,8 @@
 
 Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates.
 Let $\Outvar_{ij}$ be the measurement of solution $j$ on plate $i$.
-The **two-way [crossed random-effects](#def-crossed-effects) model** is [@wiktionary_two-way; @wiktionary_crossed; @wiktionary_model]:
+The **two-way [crossed random-effects](#def-crossed-effects) model** is
+[@wiktionary_two-way; @wiktionary_crossed; @wiktionary_model]:
 
 $$
 \Outvar_{ij} \eqdef \mean + P_i + S_j + \epsilon_{ij}
