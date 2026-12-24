@@ -27,7 +27,8 @@ t_{\text{med}}
 \ea
 $$ {#eq-median-survival-exp}
 
-@fig-isf-exp-median shows the survival
+@fig-isf-exp-median puts two plots side by side.
+@fig-isf-surv-exp-median and @fig-isf-isf-exp-median show the survival
 function $\surv(t) = \ef{-2t}$ and the inverse survival function
 $\surv^{-1}(p) = -\log(p)/2$, each with the median survival point
 highlighted.
