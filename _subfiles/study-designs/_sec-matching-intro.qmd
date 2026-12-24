@@ -6,6 +6,6 @@ covers this topic
 [@rocke2021epi204].
 :::
 
-Investigators often choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who resemble a particular case,
+Investigators often choose [controls](@sds:def-control) who resemble a particular case,
 for example in age or in the hospital that treated them.
 The analysis has to take that choice into account.

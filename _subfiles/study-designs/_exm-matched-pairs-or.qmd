@@ -1,7 +1,7 @@
 :::{#exm-matched-pairs-or}
 #### Pairs from the infertility study
 
-We keep each case and the first of her [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control),
+We keep each case and the first of her [controls](@sds:def-control),
 and compare women who had any spontaneous abortion with women who had none:
 
 ```{r}
@@ -40,12 +40,12 @@ stopifnot(
 Only the case was exposed in `r only_case` pairs, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
 and only the control was exposed in `r only_control` others.
 By @thm-matched-pairs-or,
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](binary-outcome-associations.qmd#def-OR) is `r only_case`/`r only_control` = `r only_case / only_control`,
+the [estimated](@sds:def-estimate) [odds ratio](binary-outcome-associations.qmd#def-OR) is `r only_case`/`r only_control` = `r only_case / only_control`,
 and `clogit()` returns the same value.
-The other `r nrow(pair_exposure) - only_case - only_control` sets don't affect the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+The other `r nrow(pair_exposure) - only_case - only_control` sets don't affect the [estimate](@sds:def-estimate).
 
-Ordinary [logistic regression](logistic-regression.qmd#def-logistic-regression) with an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set gives an odds ratio of `r round(pairs_glm_or, 1)`, <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
-which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the estimate from `clogit()`.
+Ordinary [logistic regression](logistic-regression.qmd#def-logistic-regression) with an [indicator variable](@sds:def-indicator-variable) for each set gives an odds ratio of `r round(pairs_glm_or, 1)`, <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
+which is the [square](@mds:def-square) of the estimate from `clogit()`.
 
 <!-- no-figure: the example divides one count by another -->
 

@@ -1,12 +1,12 @@
 :::{#thm-matched-pairs-or}
 #### The conditional odds ratio for matched pairs is a ratio of discordant pairs
 
-Suppose that every [matched set](#def-matched-set) has one case and one [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control),
+Suppose that every [matched set](#def-matched-set) has one case and one [control](@sds:def-control),
 and that the only [covariate](Intro-to-GLMs.qmd#def-predictors) is a binary exposure.
 Let $a$ be the number of pairs in which only the case is exposed, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
 and let $b$ be the number in which only the control is exposed.
 If both numbers are positive,
-the [conditional logistic regression](#def-conditional-logistic) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [odds ratio](binary-outcome-associations.qmd#def-OR) is their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+the [conditional logistic regression](#def-conditional-logistic) [estimate](@sds:def-estimate) of the [odds ratio](binary-outcome-associations.qmd#def-OR) is their [ratio](@mds:def-ratio):
 
 $$
 \expf{\eb} = \frac{a}{b}
@@ -17,11 +17,11 @@ $$ {#eq-matched-pairs-or}
 ::: proof
 By @thm-matched-set-prob,
 a pair contributes $\expf{\regcoef} / (\expf{\regcoef} + 1)$ if only the case is exposed,
-and $1 / (\expf{\regcoef} + 1)$ if only the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) is exposed.
+and $1 / (\expf{\regcoef} + 1)$ if only the [control](@sds:def-control) is exposed.
 A pair whose two members have the same exposure contributes $1/2$,
 which doesn't depend on $\regcoef$.
 So for some constant $c$,
-the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional likelihood](#def-matched-conditional-lik) is:
+the [logarithm](@mds:def-natural-log) of the [conditional likelihood](#def-matched-conditional-lik) is:
 
 $$
 \ba
@@ -34,7 +34,7 @@ $$
 \ea
 $$ {#eq-matched-pairs-llik}
 
-Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
+Its [derivative](@mds:def-derivative) is:
 
 $$
 \llik'(\regcoef) = a - (a + b) \frac{\expf{\regcoef}}{\expf{\regcoef} + 1}
@@ -58,6 +58,6 @@ $$ {#eq-matched-pairs-solve}
 
 In @eq-matched-pairs-score, $\expf{\regcoef} / (\expf{\regcoef} + 1)$ increases with $\regcoef$,
 so the derivative decreases with $\regcoef$.
-The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
-and the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+The [log-likelihood](@sds:def-loglik) is therefore [concave](@mds:def-concave),
+and the solution is its [maximum](@mds:def-maximum).
 :::

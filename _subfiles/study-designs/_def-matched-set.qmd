@@ -4,7 +4,7 @@
 <!-- def-prose-ok: a group of people -->
 
 A **matched set** is a case
-together with the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who were chosen for that case
+together with the [controls](@sds:def-control) who were chosen for that case
 because they have the same values of some variables
 [@wiktionary_matched; @wiktionary_set].
 :::

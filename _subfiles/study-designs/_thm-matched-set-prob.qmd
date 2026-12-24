@@ -4,7 +4,7 @@
 Suppose that the [logistic model for matched sets](#def-set-logistic) holds
 and that set $s$ has $m$ people.
 Given that exactly one of them is a case,
-the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the case depends on $\vb$ but not on $\alpha_s$: <!-- check-prose-symbols: allow: the display equation shows it -->
+the [probability](@pds:def-probability) that person $k$ is the case depends on $\vb$ but not on $\alpha_s$: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
 \Prf{\Outvar_{sk} = 1 \given \sumto{j}{m} \Outvar_{sj} = 1}
@@ -17,7 +17,7 @@ $$ {#eq-matched-set-prob}
 Let $\odds_j \eqdef \risk_{sj} / (1 - \risk_{sj})$ be the [odds](binary-outcome-associations.qmd#def-odds) that person $j$ is a case,
 so that $\risk_{sj} = \odds_j (1 - \risk_{sj})$.
 Let $C \eqdef \prodto{j}{m} (1 - \risk_{sj})$.
-The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the only case is:
+The [probability](@pds:def-probability) that person $k$ is the only case is:
 
 $$
 \ba
@@ -31,7 +31,7 @@ $$
 $$ {#eq-matched-set-only-case}
 
 Exactly one person is a case with probability $\sumto{j}{m} \odds_j C$,
-the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these probabilities over the people in the set.
+the [sum](@mds:def-summation) of these probabilities over the people in the set.
 So:
 
 $$

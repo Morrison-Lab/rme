@@ -3,7 +3,7 @@
 
 @trichopoulos1976induced studied women in Athens with secondary infertility.
 For each case,
-the investigators looked for two healthy [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) from the same hospital
+the investigators looked for two healthy [controls](@sds:def-control) from the same hospital
 with the same age, parity, and level of education.
 The R dataset `infert` has the [matched sets](#def-matched-set).
 @tbl-matched-sets shows the first two of them.
