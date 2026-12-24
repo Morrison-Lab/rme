@@ -155,6 +155,11 @@ At each exit time $y_k$, multiply the previous value by the new factor:
 
 $$\eskmf{y_k} = \eskmf{y_{k-1}} \cdot \est{\cs}(y_k)$$ {#eq-km-steps-survival}
 
+Repeating that step from $\outvar_0$ gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as one product,
+over all the exit times up to $\outvar$:
+
+$$\eskmf{\outvar} = \prod_{\set{k:\ \outvar_k \le \outvar}} \est{\cs}(\outvar_k)$$ {#eq-km-steps-product}
+
 @tbl-km-curve adds the result.
 
 ::::{#tbl-km-curve}

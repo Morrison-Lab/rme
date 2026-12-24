@@ -90,6 +90,12 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
 ### Cross-references
 - **Within-chapter** (`@id`): use Pandoc `@id` syntax for any element in the same rendered `.html` file --- includes the parent chapter and all its `{{< include >}}`d subfiles.
 - **Cross-chapter** (`other-chapter.qmd`): this is a Quarto `website` project (not `book`), so `@id` does **not** resolve across `.html` files. For elements in other chapters use an explicit relative link: `[text](other-chapter.qmd#id)`.
+- **Other lab sites** (sds, pds, mds, mcs, ...): write `[text](@sds:def-estimate)`, not the full `https://morrison-lab.github.io/...` address.
+  `cross-site-xrefs.lua` (from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx)) looks up the page in that site's `anchor-index.json`,
+  so the link survives when the definition moves to another page.
+- Use the short form on lines that you write or edit.
+  Do not sweep the older links.
+- `_extensions/Morrison-Lab/qwx/` is vendored: update it with `quarto update Morrison-Lab/qwx`, and fix a filter in `qwx`, not here.
 
 ### Math Notation
 - Use custom macros from `latex-macros/macros.qmd` instead of raw LaTeX

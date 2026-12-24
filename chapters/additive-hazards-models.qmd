@@ -1,0 +1,114 @@
+---
+title: "Additive Hazards Models"
+subtitle: "Comparing hazards by their difference"
+format:
+  html: default
+  revealjs:
+    output-file: additive-hazards-models-slides.html
+  pdf:
+    output-file: additive-hazards-models-handout.pdf
+  docx:
+    output-file: additive-hazards-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the additive hazards section of the Building Cox Models page and adds no topic; that page's sources cover it -->
+
+A [Cox model](proportional-hazards-models.qmd#def-ph-model) compares [hazards](intro-to-survival-analysis.qmd#def-hazard) by their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio),
+and it assumes that the ratio is constant over time.
+An [additive hazards model](#def-additive-haz) compares hazards by their difference, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+and it lets the difference change over time. <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
+
+- the [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model)
+  and the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha)
+
+From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
+
+- the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+:::
+
+{{< include _subfiles/additive-hazards/_setup-anderson.qmd >}}
+
+The examples with [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) use the [`anderson` leukemia study](building-cox-models.qmd#revisiting-the-leukemia-dataset-anderson),
+which follows 42 patients,
+half on a new treatment and half on the standard treatment,
+until relapse.
+
+# The model {#sec-additive-hazards}
+<!-- No slidebreak here: the heading shares its slide with the def-additive-haz div. -->
+
+{{< include _subfiles/additive-hazards/_def-additive-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-additive-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_thm-additive-haz-diff.qmd >}}
+
+{{< include _subfiles/additive-hazards/_prf-additive-haz-diff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-additive-haz-diff.qmd >}}
+
+# Cumulative coefficients
+<!-- No slidebreak here: the heading shares its slide with the def-cumulative-coef div. -->
+
+{{< include _subfiles/additive-hazards/_def-cumulative-coef.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-cumulative-coef.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_thm-additive-cuhaz.qmd >}}
+
+{{< include _subfiles/additive-hazards/_prf-additive-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-additive-cuhaz.qmd >}}
+
+# Estimating the cumulative coefficients
+<!-- No slidebreak here: the heading shares its slide with the def-aalen-est div. -->
+
+{{< include _subfiles/additive-hazards/_def-aalen-est.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-aalen-est.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_rem-aalen-est-rank.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_thm-aalen-est-binary.qmd >}}
+
+{{< include _subfiles/additive-hazards/_prf-aalen-est-binary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-aalen-est-sex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-aalen-est-leukemia.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_rem-additive-vs-ph.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

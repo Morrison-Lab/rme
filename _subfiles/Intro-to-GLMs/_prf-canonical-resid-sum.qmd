@@ -1,0 +1,31 @@
+::: proof
+Set the score in @eq-canonical-score to zero at $\vb = \evb$:
+
+$$
+\ba
+\frac{1}{\phi} \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{(\outvar_i - \emu_i)}_{1 \times 1}
+&= \ub{\vzero}_{(p+1) \times 1}
+&& \text{(score equation)}
+\\ \sumin \vx_i (\outvar_i - \emu_i)
+&= \vzero
+&& \text{(multiply by } \phi\text{)}
+\ea
+$$ {#eq-canonical-score-zero}
+
+Entry $j$ of @eq-canonical-score-zero is @eq-canonical-resid-orthogonal.
+An [intercept term](Intro-to-GLMs.qmd#def-linear-predictor) has $\predvar_{i0} = 1$ for every $i$,
+so entry $j = 0$ gives:
+
+$$
+\ba
+\sumin 1 \cdot (\outvar_i - \emu_i) &= 0
+&& \text{(substitute } \predvar_{i0} = 1\text{)}
+\\ \sumin (\outvar_i - \emu_i) &= 0
+&& \text{(multiply by 1)}
+\\ \sumin \outvar_i - \sumin \emu_i &= 0
+&& \text{(split the sum)}
+\\ \sumin \outvar_i &= \sumin \emu_i
+&& \text{(add } \textstyle\sumin \emu_i\text{)}
+\ea
+$$ {#eq-canonical-fitted-total-steps}
+:::

@@ -1,0 +1,16 @@
+::: {#tbl-analysis-parts tbl-colwidths="[22,36,42]"}
+
+| Part | Question that it answers | Examples |
+|:-----|:-------------------------|:---------|
+| [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | What do we want to know? | [average treatment effect](causal-inference.qmd#def-ate) <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
+| study design | How do we get the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)? | [randomized trial](causal-inference.qmd#sec-causal-rct), [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
+| data structure | What does each record describe? | one person, or one visit |
+| causal model | Which variables affect which? | [causal diagram](causal-inference.qmd#sec-pred-sel-dag) <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
+| [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | How does the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [outcome](#def-outcome) depend on the [covariates](#def-predictors)? | [generalized linear model](#def-glm) |
+| [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | How do we turn the data into an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate)? | [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), [GEE](intro-multilevel-models.qmd#def-gee), [Bayesian](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
+| computation | Which steps produce the estimate? | [Newton-Raphson](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson), [Gibbs sampler](https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler) |
+| numerical implementation | How does the computer do each step? | [QR](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) or [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization |
+
+The parts of a statistical analysis
+
+:::

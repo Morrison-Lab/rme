@@ -1,5 +1,5 @@
 <script>
-// Part of this chapter moved to three other pages (rme#1581).
+// Part of this chapter moved to five other pages (rme#1581, rme#1389).
 // moved-anchors.html, included after this file, sends an old link to the page that has the item now.
 // The lists hold the ids that moved: the ids written in the source and the ids that headings get.
 window.movedAnchors = {
@@ -73,12 +73,14 @@ window.movedAnchors = {
       "eq-cooks-distance-formula", "exm-cooks-distance", "cooks-distance-plot", "fig-bw-cooks-distance",
       "exr-cooks-d-formula", "sol-cooks-d-formula", "exr-cooks-d-check", "sol-cooks-d-check",
       "diagnostics-constructed-by-hand", "residuals-vs-fitted", "standardized-residuals-vs-fitted", "standardized-residuals-vs-gestational-age",
-      "sqrtabsstd_resid-vs-fitted", "diagnostics-for-the-independence-assumption", "def-independence-diagnostics", "common-diagnostics-for-independence",
-      "mathematical-details-for-durbin-watson-and-breusch-godfrey", "def-durbin-watson-diagnostic", "durbin-watson-diagnostic", "def-breusch-godfrey-diagnostic",
-      "breusch-godfrey-diagnostic", "exm-independence-diagnostics-simulated", "simulated-example-for-independence-diagnostics", "exm-independence-sim-data",
-      "fig-independence-resid-order", "fig-independence-correlogram", "exm-independence-formal-tests", "exm-independence-diagnostics-real-data",
-      "real-data-examples-for-independence-diagnostics", "nile-annual-river-flow", "exm-independence-real-nile", "fig-independence-real-nile-resid-order",
-      "mauna-loa-atmospheric-carbon-dioxide-co2", "exm-independence-real-co2"
+      "sqrtabsstd_resid-vs-fitted", "diagnostics-for-the-independence-assumption"
+    ],
+    "independence-diagnostics.html": [
+      "def-independence-diagnostics", "common-diagnostics-for-independence", "def-durbin-watson-diagnostic",
+      "durbin-watson-diagnostic", "def-breusch-godfrey-diagnostic", "breusch-godfrey-diagnostic", "exm-independence-diagnostics-simulated",
+      "simulated-example-for-independence-diagnostics", "exm-independence-sim-data", "fig-independence-resid-order", "fig-independence-correlogram",
+      "exm-independence-formal-tests", "exm-independence-diagnostics-real-data", "real-data-examples-for-independence-diagnostics", "nile-annual-river-flow",
+      "exm-independence-real-nile", "fig-independence-real-nile-resid-order", "mauna-loa-atmospheric-carbon-dioxide-co2", "exm-independence-real-co2"
     ],
     "linear-models-inference.html": [
       "sec-infer-LMs", "motivating-example-birthweight-data", "inference-for-individual-predictor-coefficients", "sec-linreg-sampling-dist",
@@ -101,21 +103,26 @@ window.movedAnchors = {
       "exm-diff-means-lincom-calc", "exr-se-diff-means", "sol-se-diff-means", "eq-se-sqrt-var-diff-means",
       "eq-var-diff-means", "thm-est-se-diff-means", "estimated-variance-and-standard-error-of-difference-in-means", "eq-est-var-diff-means",
       "eq-est-se-diff-means", "tbl-bw-diff-means", "sec-predict-LMs", "eq-prediction-var",
-      "eq-prediction-se", "eq-prediction-interval", "fig-pred-int-bw", "sec-multiple-lm-hers",
-      "the-hers-data", "tbl-hers-ch4", "fig-hers-scatter", "key-variables",
-      "fig-hers-key-vars", "parallel-planes-model", "eq-hers-parallel", "tbl-hers-lm1",
-      "statins-no", "fig-hers-parallel-fit-no", "statins-yes", "fig-hers-parallel-fit-yes",
-      "interaction-model", "eq-hers-interact", "tbl-hers-lm2", "fig-hers-interact-fit-no",
-      "fig-hers-interact-fit-yes", "stratified-model", "eq-hers-strat", "eq-hers-strat-interact",
-      "tbl-hers-lm-strat", "tbl-hers-lm-statin-interact", "goodness-of-fit", "aic-and-bic-for-hers-models",
-      "tbl-hers-aic-bic", "deviance-for-hers-models", "tbl-hers-deviance", "diagnostics",
-      "residuals-vs-fitted-for-hers_lm1", "fig-hers-resid-fitted", "qq-plot-for-hers_lm1", "fig-hers-qq",
-      "residuals-vs-fitted-for-hers_lm2", "fig-hers-resid-fitted-lm2", "qq-plot-for-hers_lm2", "fig-hers-qq-lm2",
-      "model-selection", "comparing-hers-models-using-lrt", "tbl-hers-lrt", "end-of-chapter-exercises",
+      "eq-prediction-se", "eq-prediction-interval", "fig-pred-int-bw",
+      "end-of-chapter-exercises",
       "exr-lm-eoc-main-effects", "fig-eoc-lm-main-effects", "exr-lm-eoc-interaction", "fig-eoc-lm-interaction",
       "exr-lm-eoc-centering", "fig-eoc-lm-centering", "exr-lm-eoc-diagnostics", "fig-eoc-lm-diagnostics"
+    ],
+    "hers-linear-models.html": [
+      "sec-multiple-lm-hers", "the-hers-data", "tbl-hers-ch4", "fig-hers-scatter",
+      "key-variables", "fig-hers-key-vars", "parallel-planes-model", "eq-hers-parallel",
+      "tbl-hers-lm1", "statins-no", "fig-hers-parallel-fit-no", "statins-yes",
+      "fig-hers-parallel-fit-yes", "interaction-model", "eq-hers-interact", "tbl-hers-lm2",
+      "fig-hers-interact-fit-no", "fig-hers-interact-fit-yes", "stratified-model", "eq-hers-strat",
+      "eq-hers-strat-interact", "tbl-hers-lm-strat", "tbl-hers-lm-statin-interact", "goodness-of-fit",
+      "aic-and-bic-for-hers-models", "tbl-hers-aic-bic", "deviance-for-hers-models", "tbl-hers-deviance",
+      "diagnostics", "residuals-vs-fitted-for-hers_lm1", "fig-hers-resid-fitted", "qq-plot-for-hers_lm1",
+      "fig-hers-qq", "residuals-vs-fitted-for-hers_lm2", "fig-hers-resid-fitted-lm2", "qq-plot-for-hers_lm2",
+      "fig-hers-qq-lm2", "model-selection", "comparing-hers-models-using-lrt", "tbl-hers-lrt"
     ]
   },
-  renamed: {}
+  renamed: {
+    "mathematical-details-for-durbin-watson-and-breusch-godfrey": "independence-diagnostics.html#sec-durbin-watson"
+  }
 };
 </script>

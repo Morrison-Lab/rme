@@ -1,0 +1,16 @@
+:::{#rem-predict-terms-general}
+#### Terms in other models
+
+<!-- one-point-remark-ok: two ways that terms in other models differ from the ones defined here -->
+
+A term in an R model can use several [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) in the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix).
+For example, a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) with four levels uses three columns. <!-- check-inline-examples: allow: one clause that says what "several columns" means -->
+R centers each column at its mean
+and then adds up the products for the columns that belong to the same term.
+
+For a [generalized linear model](Intro-to-GLMs.qmd#def-glm),
+the constant and the terms add up to the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+instead of the mean.
+The constant is then the linear predictor at the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean),
+which is usually not the mean [outcome](Intro-to-GLMs.qmd#def-outcome).
+:::

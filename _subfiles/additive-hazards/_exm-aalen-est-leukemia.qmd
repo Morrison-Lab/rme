@@ -1,7 +1,8 @@
 :::{#exm-aalen-est-leukemia}
 #### Treatment, sex, and white blood cell count
 
-We now fit an [additive hazards model](#def-additive-haz) with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) as `anderson_cox1`:
+We now fit an [additive hazards model](#def-additive-haz) with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate)
+as the [Cox model](proportional-hazards-models.qmd#def-ph-model) `anderson_cox1` in the [Building Cox Models](building-cox-models.qmd) chapter:
 
 ```{r}
 #| label: anderson-aareg
