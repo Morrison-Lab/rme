@@ -27,11 +27,10 @@ t_{\text{med}}
 \ea
 $$ {#eq-median-survival-exp}
 
-@fig-isf-exp-median shows the survival
-function $\surv(t) = \ef{-2t}$ (@fig-isf-surv-exp-median)
-and the inverse survival function
-$\surv^{-1}(p) = -\log(p)/2$ (@fig-isf-isf-exp-median),
-each with the median survival point
+@fig-isf-exp-median has two panels.
+@fig-isf-surv-exp-median and @fig-isf-isf-exp-median show the survival
+function $\surv(t) = \ef{-2t}$ and the inverse survival function
+$\surv^{-1}(p) = -\log(p)/2$, each with the median survival point
 highlighted.
 
 ::::{#fig-isf-exp-median layout-ncol=2}
