@@ -17,6 +17,7 @@ project:
     - chapters/linear-models-fit-and-selection.qmd
     - chapters/linear-model-diagnostics.qmd
     - chapters/linear-models-inference.qmd
+    - chapters/hers-linear-models.qmd
     - chapters/binary-outcome-associations.qmd
     - chapters/logistic-regression.qmd
     - chapters/fitting-logistic-regression-models.qmd
@@ -100,6 +101,8 @@ website:
             href: chapters/linear-model-diagnostics.qmd
           - text: "Inference about Linear Models"
             href: chapters/linear-models-inference.qmd
+          - text: "Linear Models for the HERS Study"
+            href: chapters/hers-linear-models.qmd
           - text: "Measures of Association for Binary Outcomes"
             href: chapters/binary-outcome-associations.qmd
           - text: "Logistic Regression"
@@ -188,6 +191,7 @@ website:
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
           - chapters/linear-models-inference.qmd
+          - chapters/hers-linear-models.qmd
           - chapters/binary-outcome-associations.qmd
           - chapters/logistic-regression.qmd
           - chapters/fitting-logistic-regression-models.qmd

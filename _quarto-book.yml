@@ -37,6 +37,7 @@ book:
        - chapters/linear-models-fit-and-selection.qmd
        - chapters/linear-model-diagnostics.qmd
        - chapters/linear-models-inference.qmd
+       - chapters/hers-linear-models.qmd
        - chapters/binary-outcome-associations.qmd
        - chapters/logistic-regression.qmd
        - chapters/fitting-logistic-regression-models.qmd
