@@ -1,0 +1,13 @@
+:::{#thm-time-unit-hazard}
+#### A longer unit of time makes the hazard proportionally larger
+
+Let $T$ be a continuous event time with hazard function $\haz_T$.
+Let one new unit of time equal $c > 0$ old units,
+so that the event time in new units is $U \eqdef T / c$.
+Then the hazard of $U$ is $c$ times the hazard of $T$ at the same moment:
+
+$$
+\haz_U(u) = c \, \haz_T(cu)
+$$ {#eq-time-unit-hazard}
+
+:::

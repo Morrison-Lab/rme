@@ -1,0 +1,12 @@
+:::{#exr-time-unit-hazard}
+#### A hazard per week and per year
+
+In the leukemia trial,
+the exponential model's estimated hazard
+for the standard treatment is
+`r round(haz_week[["standard"]], 4)` relapses per week (@exm-anderson-exp-mle).
+A year has about `r round(weeks_per_year, 2)` weeks.
+
+Find this estimated hazard in relapses per year.
+
+:::

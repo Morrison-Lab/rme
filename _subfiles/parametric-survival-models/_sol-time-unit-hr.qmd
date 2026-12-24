@@ -1,0 +1,20 @@
+:::{#sol-time-unit-hr}
+#### A hazard ratio with time in years
+
+Changing from weeks to years multiplies both hazards
+by $c = `r round(weeks_per_year, 2)`$ (@thm-time-unit-hazard),
+and that factor cancels:
+
+$$
+\ba
+\frac{c \cdot `r round(haz_week[["standard"]], 4)`}{c \cdot `r round(haz_week[["new"]], 4)`}
+&= \frac{`r round(haz_week[["standard"]], 4)`}{`r round(haz_week[["new"]], 4)`}
+&& \text{(cancel } c \text{)} \\
+&\approx `r round(haz_week[["standard"]] / haz_week[["new"]], 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-time-unit-hr}
+
+The hazard ratio is the same as it was with time in weeks.
+
+:::

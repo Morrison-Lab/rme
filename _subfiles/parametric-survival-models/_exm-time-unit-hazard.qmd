@@ -1,0 +1,57 @@
+:::{#exm-time-unit-hazard}
+#### The leukemia relapse hazard in weeks and in years
+
+@fig-time-unit-hazard shows the Weibull model's estimated relapse hazard
+for the standard treatment,
+with time in weeks and with time in years.
+
+::::{#fig-time-unit-hazard}
+
+```{r}
+#| label: time-unit-hazard-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Two panels, each with one rising curve of the same shape.
+#|   In the panel for weeks, the hazard rises
+#|   from 0 to about 0.18 over 26 weeks.
+#|   In the panel for years, it rises
+#|   from 0 to about 9.5 over half a year.
+stopifnot(anderson_weib$iter[1] < survreg.control()$iter.max)
+weib_shape <- 1 / anderson_weib$scale
+weib_rate <- exp(-sum(coef(anderson_weib)))
+weeks <- seq(0, 26, by = 0.1)
+haz_weib_week <-
+  weib_shape * weib_rate * (weib_rate * weeks)^(weib_shape - 1)
+
+units <- c("Weeks", "Years")
+time_unit_curves <- tibble(
+  unit = rep(units, each = length(weeks)),
+  time = c(weeks, weeks / weeks_per_year),
+  hazard = c(haz_weib_week, haz_weib_week * weeks_per_year)
+)
+ggplot(time_unit_curves) +
+  aes(x = time, y = hazard) +
+  geom_line(linewidth = 0.9, color = "#0072B2") +
+  facet_wrap(vars(unit), scales = "free") +
+  expand_limits(y = 0) +
+  labs(
+    x = "Time since the start of follow-up (weeks or years)",
+    y = "Estimated hazard\n(relapses per week or per year)"
+  ) +
+  theme_bw()
+```
+
+The estimated hazard has the same shape in both units of time.
+Each value per year is `r round(weeks_per_year, 2)` times the value per week.
+
+::::
+
+At 10 weeks,
+the estimated hazard is
+`r round(haz_weib_week[weeks == 10], 3)` relapses per week.
+By @thm-time-unit-hazard,
+with $c = `r round(weeks_per_year, 2)`$ weeks per year,
+the same hazard is
+`r round(haz_weib_week[weeks == 10] * weeks_per_year, 2)` relapses per year.
+
+:::

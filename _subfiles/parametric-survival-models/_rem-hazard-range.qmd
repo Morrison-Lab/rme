@@ -1,0 +1,23 @@
+:::{#rem-hazard-range}
+#### Hazards have a lower limit of 0 and no upper limit
+
+[A hazard is never negative](https://morrison-lab.github.io/pds/random-variables.html#thm-hazard-nonnegative),
+but it can be arbitrarily large.
+By @thm-time-unit-hazard,
+any positive hazard is larger than 1
+when the unit of time is long enough.
+
+For the standard treatment in the leukemia trial,
+the exponential model's estimated hazard is
+`r round(haz_week[["standard"]], 4)` relapses per week.
+This hazard is larger than 1
+in every unit of time longer than
+$1 / `r round(haz_week[["standard"]], 4)` \approx `r round(1 / haz_week[["standard"]], 1)`$ weeks.
+
+So a hazard has no meaning without its unit of time.
+
+Densities also have no upper limit:
+[the maximum of a Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max)
+increases without limit as the standard deviation decreases to 0.
+
+:::

@@ -1,0 +1,30 @@
+:::{#exm-time-unit-hr}
+#### The leukemia hazard ratio with time in weeks and in years
+
+<!-- no-figure: the example compares two estimated numbers that are equal, which the printed output shows directly -->
+
+We fit the Cox model for treatment twice,
+first with time in weeks and then with time in years:
+
+```{r}
+#| label: time-unit-cox
+#| code-fold: show
+anderson_cox_years <- coxph(
+  Surv(survt / weeks_per_year, status == "relapse") \ rx,
+  data = anderson
+)
+stopifnot(
+  anderson_cox0$iter < coxph.control()$iter.max,
+  anderson_cox_years$iter < coxph.control()$iter.max
+)
+c(
+  weeks = exp(coef(anderson_cox0)[["rxstandard"]]),
+  years = exp(coef(anderson_cox_years)[["rxstandard"]])
+)
+```
+
+Both fits estimate that the relapse hazard on the standard treatment is
+`r round(exp(coef(anderson_cox0)[["rxstandard"]]), 2)` times
+the hazard on the new treatment.
+
+:::
