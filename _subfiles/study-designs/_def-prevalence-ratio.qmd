@@ -1,7 +1,7 @@
 :::{#def-prevalence-ratio}
 #### Prevalence ratio
 
-The **prevalence ratio** compares the [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) of a disease
+The **prevalence ratio** compares the [prevalence](@sds:def-prevalence) of a disease
 in the exposed and unexposed groups
 [@wiktionary_prevalence; @wiktionary_ratio]:
 

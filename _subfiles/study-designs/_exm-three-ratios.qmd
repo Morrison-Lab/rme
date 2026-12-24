@@ -4,13 +4,13 @@
 In the WCGS,
 the [odds ratio](binary-outcome-associations.qmd#def-OR) (`r round(wcgs_or, 2)`),
 [risk ratio](binary-outcome-associations.qmd#def-RR) (`r round(wcgs_rr, 2)`),
-and [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (`r round(wcgs_irr, 2)`)
+and [rate ratio](@sds:def-rate-ratio) (`r round(wcgs_irr, 2)`)
 are close to each other,
 because only `r round(100 * sum(wcgs_counts$cases) / sum(wcgs_counts$total))`% of the men developed CHD.
 
 @fig-three-ratios shows what happens for a more common disease.
 Here the exposure always doubles the [risk](binary-outcome-associations.qmd#def-risk-epi),
-each group has a constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate),
+each group has a constant [event rate](@pds:def-event-rate),
 and everyone is followed until they develop the disease or the period ends.
 
 ```{r}
@@ -64,9 +64,9 @@ three_ratios |>
   theme(legend.position = "bottom")
 ```
 
-The [odds ratio](binary-outcome-associations.qmd#def-OR), [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio), and [risk ratio](binary-outcome-associations.qmd#def-RR) for an exposure that doubles the [risk](binary-outcome-associations.qmd#def-risk-epi),
+The [odds ratio](binary-outcome-associations.qmd#def-OR), [rate ratio](@sds:def-rate-ratio), and [risk ratio](binary-outcome-associations.qmd#def-RR) for an exposure that doubles the [risk](binary-outcome-associations.qmd#def-risk-epi),
 by the risk in the unexposed group.
-The legend names the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) sampling that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each measure. <!-- check-term-links: allow: a measure of association, not a measure on a set -->
+The legend names the [control](@sds:def-control) sampling that [estimates](@sds:def-estimate) each measure. <!-- check-term-links: allow: a measure of association, not a measure on a set -->
 
 ::::
 

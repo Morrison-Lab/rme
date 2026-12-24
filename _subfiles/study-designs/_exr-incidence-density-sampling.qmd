@@ -3,5 +3,5 @@
 
 With [incidence-density sampling](#def-incidence-density-sampling),
 which measure of association equals <!-- check-term-links: allow: a measure of association, not a measure on a set -->
-the exposure [odds](binary-outcome-associations.qmd#def-odds) in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) divided by the exposure odds in the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control)?
+the exposure [odds](binary-outcome-associations.qmd#def-odds) in the [cases](@sds:def-case) divided by the exposure odds in the [controls](@sds:def-control)?
 :::

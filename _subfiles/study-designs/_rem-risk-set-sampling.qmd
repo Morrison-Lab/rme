@@ -2,7 +2,7 @@
 #### Sampling controls when each case occurs
 
 One way to do [incidence-density sampling](#def-incidence-density-sampling)
-is to choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) whenever a case [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs),
+is to choose [controls](@sds:def-control) whenever a case [occurs](@pds:def-occurs),
 from the people who are still [at risk](intro-to-survival-analysis.qmd#def-number-at-risk) at that time. <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 A person can then be a control early in the study and a case later.
 :::

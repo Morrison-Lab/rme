@@ -8,7 +8,7 @@
 <!-- def-prose-ok: a procedure for choosing controls -->
 
 In **case-cohort sampling**,
-the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of everyone who was in the cohort at the start of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up),
+the [controls](@sds:def-control) are a [random sample](@sds:def-random-sample) of everyone who was in the cohort at the start of [follow-up](@mds:def-follow-up),
 whether or not they later developed the disease
 [@labrecque2021casecontrol; @wiktionary_sampling].
 :::
