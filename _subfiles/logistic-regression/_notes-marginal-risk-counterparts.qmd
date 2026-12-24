@@ -4,11 +4,11 @@ Counterparts in the lab's other notes:
 
 - [Conditional risk difference](#def-cond-rd) and [conditional risk ratio](#def-cond-rrr):
   [conditional effect measures in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-conditional-marginal-effect-measure).
-  Those definitions compare [potential outcomes](causal-inference.qmd#def-potential-outcomes) within a stratum.
+  Those definitions compare [potential outcomes](causal-inference.qmd#def-potential-outcomes) within a stratum. <!-- check-forward-crossrefs: allow: a pointer to the causal inference chapter -->
   The definitions here compare the [risks](binary-outcome-associations.qmd#def-risk-epi) of people who had each exposure,
   so the two agree only under assumptions such as
-  [consistency](causal-inference.qmd#def-consistency)
-  and [exchangeability](causal-inference.qmd#def-exchangeability).
+  [consistency](causal-inference.qmd#def-consistency) <!-- check-forward-crossrefs: allow: a pointer to the causal inference chapter -->
+  and [exchangeability](causal-inference.qmd#def-exchangeability). <!-- check-forward-crossrefs: allow: a pointer to the causal inference chapter -->
 
 - [Observed marginal risk](#def-observed-marginal-risk):
   [risk among those who received a treatment value in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-conditional-risk).

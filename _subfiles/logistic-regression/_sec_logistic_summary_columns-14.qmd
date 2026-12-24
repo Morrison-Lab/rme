@@ -30,7 +30,7 @@ $$\widehat{\text{PM}}(a \mid S) \eqdef \frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i
 
 **[Exposed-subgroup predictive margin](odds-ratio-alternatives.qmd#def-subgroup-predictive-margin)**
 (consistent for $\pi(a)$ by [thm](odds-ratio-alternatives.qmd#thm-subgroup-pm);
-exactly $\bar Y_a$ by [lem](odds-ratio-alternatives.qmd#lem-subgroup-pm-proportion))
+exactly $\bar{\Outvar}_a$ by [lem](odds-ratio-alternatives.qmd#lem-subgroup-pm-proportion))
 $$\hat\pi_a(a) \eqdef \frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
 
 **Observed marginal RD and RR** ([def](odds-ratio-alternatives.qmd#def-observed-marginal-rd), [def](odds-ratio-alternatives.qmd#def-observed-marginal-rr))
