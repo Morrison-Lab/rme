@@ -112,7 +112,7 @@ Let $q$ be the number of distinct covariate combinations in a data set.
 ```{r}
 bw_X_unique <-
   bw |>
-  count(sex, age)
+  count(sex, age, sort = TRUE)
 
 n_unique_bw <- nrow(bw_X_unique)
 ```

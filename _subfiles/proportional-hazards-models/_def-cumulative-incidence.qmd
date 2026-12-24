@@ -1,0 +1,10 @@
+::: {#def-cumulative-incidence}
+
+#### Cumulative Incidence Function
+
+The **cumulative incidence function** (CIF) for cause type $k$ at time $t$,
+denoted $F_k(t)$,
+is the proportion of the population
+who have experienced the $k$-th event prior to time $t$.
+
+:::

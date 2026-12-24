@@ -1,0 +1,103 @@
+:::{#exm-trending-significance}
+#### A p-value of 0.08 after doubling the sample size
+
+```{r}
+#| label: trending-significance-setup
+#| code-fold: true
+p_first <- 0.08
+z_first <- qnorm(1 - p_first / 2)
+
+prob_p_below <- function(cutoff, slope_z) {
+  z_cut <- qnorm(1 - cutoff / 2)
+  pnorm(z_cut, mean = (z_first + slope_z) / sqrt(2), sd = sqrt(1 / 2),
+        lower.tail = FALSE) +
+    pnorm(-z_cut, mean = (z_first + slope_z) / sqrt(2), sd = sqrt(1 / 2))
+}
+trend_probs <- tibble::tibble(
+  truth = c("True slope is\nzero", "True slope equals\nthe estimate"),
+  slope_z = c(0, z_first),
+  significant = prob_p_below(0.05, slope_z),
+  larger = 1 - prob_p_below(p_first, slope_z),
+  between = 1 - significant - larger
+)
+pct <- function(x) paste0(round(100 * x), "%")
+```
+
+Suppose a large study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) a [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of `r p_first`.
+We then take a second [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the same size and design,
+and estimate the slope from both samples together.
+
+Call the two separate estimates $\eb_{(1)}$ and $\eb_{(2)}$.
+With large samples of the same design,
+they have about the same [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) $s$,
+so their [z-statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) are $z_1 \eqdef \eb_{(1)} / s$ and $z_2 \eqdef \eb_{(2)} / s$.
+The combined estimate is the average of the two,
+and its standard error is $s / \sqrt{2}$.
+Its z-statistic is:
+
+$$
+\ba
+z
+&\eqdef \frac{\paren{\eb_{(1)} + \eb_{(2)}} / 2}{s / \sqrt{2}}
+\\
+&= \frac{\sqrt{2}}{2} \cdot \frac{\eb_{(1)} + \eb_{(2)}}{s}
+&& \text{(rearrange)}
+\\
+&= \frac{1}{\sqrt{2}} \cdot \frac{\eb_{(1)} + \eb_{(2)}}{s}
+&& \text{(cancel } \sqrt{2} \text{)}
+\\
+&= \frac{1}{\sqrt{2}} \cdot \paren{\frac{\eb_{(1)}}{s} + \frac{\eb_{(2)}}{s}}
+&& \text{(split the fraction)}
+\\
+&= \frac{z_1 + z_2}{\sqrt{2}}
+&& \text{(definitions)}
+\ea
+$$ {#eq-combined-z}
+
+The first p-value gives $z_1 = `r round(z_first, 2)`$.
+The second z-statistic is approximately [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1,
+and its mean is the true slope divided by $s$.
+
+@fig-trending-significance shows where the new p-value can land.
+If the true slope is zero,
+the p-value gets larger `r pct(trend_probs$larger[1])` of the time,
+and it falls below 0.05 only `r pct(trend_probs$significant[1])` of the time.
+Even if the first estimate was exactly right,
+the new p-value is still at least 0.05 in `r pct(1 - trend_probs$significant[2])` of samples.
+
+:::{#fig-trending-significance}
+
+```{r}
+#| label: trending-significance-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "Two stacked horizontal bars that show the chance of each result for the new p-value. If the true slope is zero, about three quarters of the bar is a larger p-value than 0.08, and about one sixth is a p-value below 0.05. If the true slope equals the estimate, about three quarters of the bar is a p-value below 0.05, and about one sixth is a larger p-value than 0.08. A thin segment between them is a p-value from 0.05 to 0.08."
+trend_probs |>
+  tidyr::pivot_longer(
+    cols = c(significant, between, larger),
+    names_to = "result",
+    values_to = "chance"
+  ) |>
+  dplyr::mutate(
+    result = factor(
+      result,
+      levels = c("larger", "between", "significant"),
+      labels = c("Above 0.08", "0.05 to 0.08", "Below 0.05")
+    )
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = chance, y = truth, fill = result) +
+  ggplot2::geom_col() +
+  ggplot2::scale_x_continuous(labels = scales::label_percent()) +
+  ggplot2::scale_fill_viridis_d(
+    guide = ggplot2::guide_legend(reverse = TRUE)
+  ) +
+  ggplot2::labs(x = "Chance", y = NULL, fill = "New p-value") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+More [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can move a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.08 in either direction.
+Each bar shows the chances for the p-value after doubling the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+:::
+:::
