@@ -28,11 +28,7 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact.qmd >}}
 
-## Stratified model {.smaller}
-
-{{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
-
-## Inference for a sum of coefficients {.smaller}
+### Inference for a sum of coefficients {.smaller}
 
 <!-- No slidebreak here: the heading shares its slide with the exm-hers-lincom div. -->
 {{< include _subfiles/Linear-models-overview/_exm-hers-lincom.qmd >}}
@@ -40,6 +36,10 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_rem-hers-lincom-packages.qmd >}}
+
+## Stratified model {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
 
 ## Goodness of fit {.smaller}
 
