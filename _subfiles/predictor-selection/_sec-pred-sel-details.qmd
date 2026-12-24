@@ -114,7 +114,7 @@ Conversely, adding a single collinear covariate can degrade it severely.
 The rule is best used as a **warning flag**:
 if the EPV falls below 10,
 check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large,
-and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](logistic-regression.qmd#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
+and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
 give consistent results.
 If problems are detected, tighten the backward selection criterion
 (e.g., to $p < 0.15$ or $p < 0.10$)

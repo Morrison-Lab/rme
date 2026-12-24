@@ -1,0 +1,47 @@
+::: {#exr-lm-eoc-interaction}
+Interaction interpretation.
+
+Adapted from
+the interaction-slope interpretation example in
+[@dobson4e, §6.7.1].
+
+Use
+`ToothGrowth`
+as introduced in
+[Exercise @exr-lm-eoc-main-effects].
+Variable definitions:
+
+- $Y$:
+  tooth length (`len`)
+- $X$:
+  dose (`dose`)
+- $Z$:
+  supplement indicator (`supp`)
+  with
+  $Z=1$
+  for
+  `VC`
+  and
+  $Z=0$
+  for
+  `OJ`
+
+Consider the interaction model
+
+$$
+\E{Y|X=x,Z=z}
+= \b_0 + \b_X x + \b_Z z + \b_{XZ}(x\cdot z).
+$$
+
+@fig-eoc-lm-interaction plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
+
+Using the plot,
+write the slope with respect to
+$X$
+for
+`OJ`
+and for
+`VC`.
+Then interpret
+$\b_{XZ}$.
+:::

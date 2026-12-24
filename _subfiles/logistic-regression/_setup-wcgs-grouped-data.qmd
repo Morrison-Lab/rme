@@ -1,0 +1,19 @@
+```{r}
+#| include: false
+# The odds ratio alternatives page reuses the grouped WCGS data.
+# This chunk rebuilds them, with the same code as _sec_exm_wcgs.qmd.
+library(dplyr)
+library(haven)
+load(fs::path(here::here(), "Data/wcgs.rda"))
+chd_grouped_data <- wcgs |>
+  mutate(
+    across(where(is.labelled), haven::as_factor),
+    dibpat = dibpat |> relevel(ref = "Type B")
+  ) |>
+  summarize(
+    .by = c(age, dibpat),
+    n = sum(chd69 %in% c("Yes", "No")),
+    x = sum(chd69 == "Yes")
+  ) |>
+  mutate(`n - x` = n - x)
+```

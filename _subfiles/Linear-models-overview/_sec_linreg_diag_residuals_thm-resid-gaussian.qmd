@@ -1,0 +1,20 @@
+:::{#thm-resid-gaussian}
+#### Conditional distribution of residuals in Gaussian models
+
+In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
+the [residuals](#def-resid-fitted) $\resid_i$,
+conditional on the design matrix $\mX$,
+are normally distributed:
+
+$$
+\resid_i \mid \mX \sim \Normal\paren{0,\; \ss(1 - \leverage{ii})}
+$$ {#eq-resid-dist-exact}
+
+where $\leverage{ii}$ is the $i$-th diagonal element of the hat matrix (@def-hat-matrix).
+When leverage is roughly uniform,
+$\ss(1-\leverage{ii}) \approx \ss$ for large $n$;
+replacing the unknown $\ss$ with its estimate $\es^2$ gives:
+
+$$\resid_i \approx \Normal(0, \es^2)$$ {#eq-resid-dist-approx}
+
+:::
