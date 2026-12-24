@@ -3,12 +3,12 @@
 #### Cumulative hazards of relapse with and without 6-MP
 
 In @exm-ph-also, the baseline (placebo) [hazard](intro-to-survival-analysis.qmd#def-hazard) is constant,
-so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 months is
+so the [estimated](@sds:def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 months is
 $10 \cdot `r round(haz_placebo, 3)` = `r 10 * round(haz_placebo, 3)`$.
-The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor for 6-MP is $\expf{`r round(beta_6mp, 2)`} = `r round(exp(beta_6mp), 3)`$.
+The [estimated hazard](@sds:def-estimate) factor for 6-MP is $\expf{`r round(beta_6mp, 2)`} = `r round(exp(beta_6mp), 3)`$.
 By @thm-ph-cuhaz, the estimated [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at 10 months on 6-MP is
 $`r round(exp(beta_6mp), 3)` \cdot `r 10 * round(haz_placebo, 3)` = `r round(round(exp(beta_6mp), 3) * 10 * round(haz_placebo, 3), 2)`$.
-In @fig-ph-cuhaz, the height of the 6-MP line is the same [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the placebo line at every time.
+In @fig-ph-cuhaz, the height of the 6-MP line is the same [fraction](@mds:def-fraction) of the placebo line at every time.
 
 ::::{#fig-ph-cuhaz}
 
@@ -50,7 +50,7 @@ ggplot2::ggplot(relapse_lines) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) of relapse on 6-MP is a constant [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the cumulative hazard on placebo in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+The [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) of relapse on 6-MP is a constant [fraction](@mds:def-fraction) of the cumulative hazard on placebo in the [exponential model](@pds:def-exponential).
 Solid lines show that model,
 and dashed steps show [Nelson-Aalen estimates](nonparametric-survival-analysis.qmd#def-na-cuhaz-est).
 

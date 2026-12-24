@@ -3,9 +3,9 @@
 #### Log-hazards of relapse with and without 6-MP
 
 In the [6-MP leukemia trial](nonparametric-survival-analysis.qmd#exm-6mp-leukemia),
-suppose that the time to relapse has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) in each arm.
+suppose that the time to relapse has an [exponential distribution](@pds:def-exponential) in each arm.
 Let $\predvar = 1$ for 6-MP and $\predvar = 0$ for placebo.
-Each arm's [hazard](intro-to-survival-analysis.qmd#def-hazard) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by its number of relapses divided by its person-months of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
+Each arm's [hazard](intro-to-survival-analysis.qmd#def-hazard) is [estimated](@sds:def-estimate) by its number of relapses divided by its person-months of [follow-up](@mds:def-follow-up):
 
 ```{r}
 #| label: ph-6mp-rates
@@ -16,12 +16,12 @@ haz_6mp <- sum(drug6mp$relapse) / sum(drug6mp$t2)
 beta_6mp <- log(haz_6mp / haz_placebo)
 ```
 
-These [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are `r round(haz_placebo, 3)` relapses per month on placebo
+These [estimates](@sds:def-estimate) are `r round(haz_placebo, 3)` relapses per month on placebo
 and `r round(haz_6mp, 3)` on 6-MP.
 The [baseline log-hazard](#def-base-loghaz) is $\logf{`r round(haz_placebo, 3)`} = `r round(log(haz_placebo), 2)`$,
 and the estimated [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is $\eb = `r round(beta_6mp, 2)`$.
-By @thm-ph-also, the [log-hazard](#def-loghaz) on 6-MP is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), $`r round(log(haz_placebo), 2) + round(beta_6mp, 2)`$,
-which is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of `r round(haz_6mp, 3)`.
+By @thm-ph-also, the [log-hazard](#def-loghaz) on 6-MP is their [sum](@mds:def-summation), $`r round(log(haz_placebo), 2) + round(beta_6mp, 2)`$,
+which is the [logarithm](@mds:def-natural-log) of `r round(haz_6mp, 3)`.
 
 <!-- no-figure: each arm has one constant hazard, so a plot would show two flat lines; the cumulative hazards of the same trial are plotted in exm-ph-cuhaz -->
 
