@@ -14,7 +14,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: this page holds the canonical links section of the introduction to GLMs and adds no topic -->
+<!-- check-sources-record: allow: this page holds the canonical links section of the introduction to GLMs and adds no topic; the introduction records the sources -->
 
 The [link functions](Intro-to-GLMs.qmd#def-link-function) listed in the structure of a [GLM](Intro-to-GLMs.qmd#def-glm) are not all on the same footing.
 For each outcome distribution, the form of its density singles out one link.

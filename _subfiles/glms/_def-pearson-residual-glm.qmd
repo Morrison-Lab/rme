@@ -1,0 +1,16 @@
+::: {#def-pearson-residual-glm}
+#### Pearson residual
+
+<!-- local-definition-ok: this one covers one observation in any generalized linear model; the logistic regression chapter's covers a covariate pattern -->
+
+For [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm)
+with [variance function](canonical-links.qmd#def-variance-function) $V(\mean)$ <!-- check-forward-crossrefs: allow: the text before this definition gives the two variance functions that this page uses -->
+and [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) $\phi = 1$, <!-- check-forward-crossrefs: allow: the condition holds for the Poisson and Bernoulli models on this page -->
+the **Pearson residual** is
+
+$$
+r_i \eqdef \frac{\outvar_i - \emean_i}{\sqrt{V(\emean_i)}}.
+$$
+
+[@dunn2018generalized, Chapters 7 and 8]
+:::

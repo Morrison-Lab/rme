@@ -377,6 +377,20 @@ The rest of this chapter is adapted from
 
 {{< include _subfiles/glms/_sec_checking.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_def-pearson-residual-glm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_def-pearson-chisq-glm.qmd >}}
+
+{{< include _subfiles/glms/_notes-pearson-chisq-glm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_exm-chronic-pearson.qmd >}}
+
 ## Step 4: Inference
 
 {{< include _subfiles/glms/_sec_inference.qmd >}}
