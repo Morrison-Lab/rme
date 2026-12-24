@@ -1,29 +1,96 @@
 :::{.panel-tabset}
 #### R
+`smooth.spline()` doesn't return [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE),
+but we can compute them.
+If the penalty stays the same,
+each [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the wages:
+
+$$
+\est{g}(\predvar) = \sumin w_i(\predvar) \, \outvar_i
+$$ {#eq-linear-smoother}
+
+If the wages are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\s^2$,
+then the standard error of the fitted value is:
+
+$$
+\sef{\est{g}(\predvar)} = \s \sqrt{\sumin w_i(\predvar)^2}
+$$ {#eq-linear-smoother-se}
+
+To find each $w_i(\predvar)$,
+we refit the [spline](#def-spline) to an [outcome](Intro-to-GLMs.qmd#def-outcome)
+that is 1 at one age and 0 at every other age.
+
 ```{r}
 #| label: lab-smooth-r
 #| code-fold: true
 fit_ss_16 <- smooth.spline(Wage$age, Wage$wage, df = 16)
 fit_ss_gcv <- smooth.spline(Wage$age, Wage$wage, cv = FALSE)  # GCV
-fit_lo    <- loess(wage ~ age, data = Wage, span = 0.2)
+fit_lo <- loess(wage ~ age, data = Wage, span = 0.2)
 
 age_seq <- seq(min(Wage$age), max(Wage$age), length.out = 200)
-df_sm <- data.frame(
-  age  = rep(age_seq, 3),
-  fit  = c(predict(fit_ss_16, age_seq)$y,
-           predict(fit_ss_gcv, age_seq)$y,
-           predict(fit_lo, data.frame(age = age_seq))),
-  type = rep(c("Smooth spline df=16",
-               paste0("Smooth spline GCV (df=",
-                      round(fit_ss_gcv$df, 1), ")"),
-               "LOESS span=0.2"),
-             each = 200)
+n_by_age <- table(Wage$age)
+
+spline_se <- function(fit) {
+  # Column j: the total weight of all the wages at the j-th age
+  total_weights <- vapply(
+    as.numeric(names(n_by_age)),
+    function(a) {
+      at_a <- as.numeric(Wage$age == a)
+      predict(smooth.spline(Wage$age, at_a, lambda = fit$lambda), age_seq)$y
+    },
+    numeric(length(age_seq))
+  )
+  # People of the same age have equal weights
+  sum_sq_weights <- drop(total_weights^2 %*% (1 / as.numeric(n_by_age)))
+  residuals <- Wage$wage - predict(fit, Wage$age)$y
+  sigma2 <- sum(residuals^2) / (nrow(Wage) - fit$df)
+  sqrt(sigma2 * sum_sq_weights)
+}
+
+pred_lo <- predict(fit_lo, data.frame(age = age_seq), se = TRUE)
+smoothers <- c(
+  "Spline, df = 16",
+  paste0("Spline, GCV (df = ", round(fit_ss_gcv$df, 1), ")"),
+  "LOESS, span = 0.2"
 )
-ggplot(Wage, aes(age, wage)) +
-  geom_point(alpha = 0.15, size = 0.6) +
-  geom_line(data = df_sm, aes(y = fit, colour = type), linewidth = 1) +
-  labs(x = "Age", y = "Wage", colour = NULL)
+df_sm <- data.frame(
+  age = rep(age_seq, 3),
+  fit = c(
+    predict(fit_ss_16, age_seq)$y,
+    predict(fit_ss_gcv, age_seq)$y,
+    pred_lo$fit
+  ),
+  se = c(spline_se(fit_ss_16), spline_se(fit_ss_gcv), pred_lo$se.fit),
+  type = rep(factor(smoothers, levels = smoothers), each = length(age_seq))
+)
 ```
+
+@fig-lab-smoothers shows the three curves.
+
+::::{#fig-lab-smoothers}
+
+```{r}
+#| label: lab-smooth-plot-r
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Three panels of estimated mean wage against age from 18 to 80 years, one for each smoother. Each curve rises from about 60 thousand dollars at age 18 to about 120 thousand dollars in middle age, then falls to about 85 to 90 thousand dollars at age 80. The spline chosen by GCV is the smoothest and has the narrowest band. The spline with 16 degrees of freedom and the LOESS curve have small bumps in middle age. All three bands are widest at the oldest ages."
+ggplot(df_sm) +
+  aes(x = age, y = fit) +
+  geom_ribbon(
+    aes(ymin = fit - 2 * se, ymax = fit + 2 * se),
+    alpha = 0.3, fill = "steelblue"
+  ) +
+  geom_line(color = "steelblue", linewidth = 0.8) +
+  facet_wrap(~type) +
+  labs(x = "Age (years)", y = "Wage (thousands of dollars)")
+```
+
+[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean wage by age from three smoothers,
+with bands of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
+The bands treat the amount of smoothing as known in advance.
+
+::::
+
 #### Python
 ```{python}
 #| eval: false

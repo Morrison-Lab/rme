@@ -1,0 +1,28 @@
+A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) checks one [coefficient](Intro-to-GLMs.qmd#def-linear-predictor).
+The [partial F-test](#sec-partial-F-test) checks $q$ coefficients at once.
+When $q = 1$,
+they agree.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_lem-rss-one-coef.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-rss-one-coef.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-partial-f-t.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-f-t.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-f-not-t.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-t-f-z-chisq.qmd >}}

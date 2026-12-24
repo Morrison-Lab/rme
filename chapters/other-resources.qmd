@@ -289,3 +289,15 @@ Other similar courses at UC Davis:
   - emphasizes methods for analyzing categorical outcomes and predictors (i.e. contingency tables).
 - [STA 207](https://catalog.ucdavis.edu/search/?q=STA+207) 
 "Statistical Methods for Research II"
+
+These UC Davis courses cover related topics:
+
+- [PBG 231/ECL 231](https://catalog.ucdavis.edu/search/?P=PBG%20231)
+"Mathematical Methods in Population Biology" <!-- check-term-links: allow: part of a course title -->
+  - covers difference equation <!-- check-term-links: allow: a recurrence relation, not a difference of coefficients -->
+  and differential equation models.
+- [HDE 117/ENT 117](https://catalog.ucdavis.edu/search/?P=HDE%20117)
+"Longevity"
+  - includes basic demographic techniques, such as life tables,
+  which are related to [survival analysis](intro-to-survival-analysis.qmd).
+  - The catalog says that the course is no longer offered starting in Spring 2027.
