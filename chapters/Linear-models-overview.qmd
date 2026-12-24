@@ -102,10 +102,6 @@ and the $p$-value for $R^2$
 
 {{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp.qmd >}}
 
----
-
-{{< include _subfiles/Linear-models-overview/_exr-prac-r2.qmd >}}
-
 # References {.unnumbered}
 
 ::: {#refs}
