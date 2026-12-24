@@ -1,4 +1,4 @@
-A **multilevel model** is a [regression model](Intro-to-GLMs.qmd#def-regression-model)
+A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](Intro-to-GLMs.qmd#def-regression-model)
 whose coefficients are allowed to vary by group,
 with the group-level coefficients themselves given a model
 [@gelman2006data, Chapter 12].
@@ -7,68 +7,56 @@ are the simplest multilevel models.
 
 {{< slidebreak >}}
 
-:::{#exm-radon-data}
-#### Radon in Minnesota homes
+{{< include _subfiles/intro-multilevel-models/_exm-radon-data.qmd >}}
 
-@gelman2006data [Chapter 12] analyze measurements of indoor radon,
-a radioactive gas that can cause lung cancer,
-from 919 houses in 85 Minnesota counties.
-We use the copy of these data distributed with the `rstanarm` R package
-[@goodrich2024rstanarm]:
+{{< slidebreak >}}
 
-- `log_radon`: [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the radon measurement in the house;
-- `floor`: `0` if the measurement was taken in the basement, `1` if on the first floor;
-- `county`: the county the house is in;
-- `log_uranium`: natural log of the county-level soil uranium measurement.
-
-```{r}
-#| label: radon-data
-#| code-fold: show
-load(here::here("inst/extdata/radon.rda"))
-radon_n <- table(radon$county)
-summary(as.vector(radon_n))
-```
-
-The number of houses per county varies from 1 to 116.
-:::
+{{< include _subfiles/intro-multilevel-models/_exm-multilevel-model.qmd >}}
 
 Let $\mu_j \eqdef \mu + \alpha_j$ denote the true mean log radon level in county $j$.
 There are three ways to estimate it
 [@gelman2006data, Chapter 12]:
-
-- **Complete pooling** ignores the counties
-and estimates every county's mean by the overall mean.
-- **No pooling** estimates each county's mean by its own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$,
-which is very noisy for counties with only one or two houses.
-- **Partial pooling** fits the random-intercept model
-$Y_{ij} = \mu + \alpha_j + \epsilon_{ij}$ for house $i$ in county $j$
-(@def-one-way-re, with the roles of the indices swapped and unequal group sizes $n_j$)
-and estimates each county's mean as a compromise between $\bar{y}_j$ and $\mu$.
+[complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
 
 {{< slidebreak >}}
 
-:::{#thm-partial-pooling}
-#### Partial-pooling estimate of a group mean
+{{< include _subfiles/intro-multilevel-models/_def-complete-pooling.qmd >}}
 
-In the random-intercept model with known $\mu$, $\sigma_\alpha^2$, and $\sigma^2$,
-the predicted mean of group $j$, $\E{\mu + \alpha_j \mid \text{data}}$, is
+{{< slidebreak >}}
 
-$$
-\est\mu_j = w_j\bar{y}_j + (1 - w_j)\mu,
-\qquad
-w_j \eqdef \frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2},
-$$ {#eq-partial-pooling}
+{{< include _subfiles/intro-multilevel-models/_exm-complete-pooling.qmd >}}
 
-a weighted average of the group's sample mean and the overall mean,
-with weights proportional to their [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision)
-[@gelman2006data, Chapter 12].
-:::
+{{< slidebreak >}}
 
-The proof of @thm-partial-pooling uses the conditional distribution of one [normal variable](https://morrison-lab.github.io/pds/random-variables.html#def-normal) given another,
-which is beyond the scope of this chapter.
+{{< include _subfiles/intro-multilevel-models/_def-no-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-no-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-partial-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-partial-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-partial-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-partial-pooling.qmd >}}
+
 The weight $w_j$ increases with the group size $n_j$:
 large groups keep estimates close to their own sample means,
-and small groups are pulled, or **shrunk**, toward the overall mean.
+and small groups are pulled toward the overall mean.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-shrinkage.qmd >}}
 
 {{< slidebreak >}}
 

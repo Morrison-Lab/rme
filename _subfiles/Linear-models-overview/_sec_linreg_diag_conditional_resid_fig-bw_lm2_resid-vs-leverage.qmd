@@ -4,5 +4,5 @@
 autoplot(bw_lm2, which = 5, ncol = 1) |> print()
 ```
 
-`birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact): residuals versus leverage
+`birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact): [residuals](linear-model-diagnostics.qmd#def-resid-fitted) versus [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage)
 :::

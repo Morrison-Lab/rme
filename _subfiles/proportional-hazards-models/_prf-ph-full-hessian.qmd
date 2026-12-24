@@ -1,0 +1,17 @@
+:::{.proof}
+
+[Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) @eq-ph-full-score with respect to $\tp{\vb}$:
+
+$$
+\ba
+\deriv{\vb}\deriv{\tp{\vb}} \llikf{\vb, \blue{\haz_0}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&= \sumjn \vx_j \deriv{\tp{\vb}} \paren{D_j - \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(derivative of a sum)}
+\\ &= -\sumjn \blue{\cuhaz_0(\Outvar_j)} \vx_j \deriv{\tp{\vb}} \red{\hazfactor(\vx_j)} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(only the risk score depends on } \vb \text{)}
+\\ &= -\sumjn \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)} \vx_j \tp{\vx_j}
+\\ &\quad \text{(derivative of the risk score)}
+\ea
+$$ {#eq-ph-full-hessian-steps}
+
+:::

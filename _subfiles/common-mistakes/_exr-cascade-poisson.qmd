@@ -1,0 +1,21 @@
+:::{#exr-cascade-poisson}
+#### Rewrite a Poisson log-likelihood as a cascade
+
+Let $\outvar_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) for person $i$,
+and let $t_i$ be that person's [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time.
+The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [Poisson regression model](count-regression.qmd#def-poisson-reg) for these [counts](https://morrison-lab.github.io/sds/data.html#def-count) is:
+
+$$
+\llik(\vb) = \sumin \cb{
+\outvar_i \paren{\logf{t_i} + \vx_i \cdot \vb}
+- t_i \expf{\vx_i \cdot \vb}
+- \logf{\outvar_i!}
+}
+$$ {#eq-poisson-loglik-one-line}
+
+Rewrite @eq-poisson-loglik-one-line as an [equation cascade](#def-equation-cascade)
+that names the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of one person,
+the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate),
+and the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor).
+:::

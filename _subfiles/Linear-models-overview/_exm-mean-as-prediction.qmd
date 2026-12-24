@@ -1,0 +1,82 @@
+:::{#exm-mean-as-prediction}
+#### Predicting triglycerides with one number
+
+```{r}
+#| label: mean-as-prediction-errors
+#| code-fold: true
+triglycerides <- rmb::hers |>
+  haven::zap_labels() |>
+  dplyr::pull(TG) |>
+  na.omit()
+
+average_errors <- function(guess) {
+  tibble::tibble(
+    guess = guess,
+    squared = mean((triglycerides - guess)^2),
+    absolute = mean(abs(triglycerides - guess))
+  )
+}
+
+guesses <- 100:230
+guess_errors <- lapply(guesses, average_errors) |>
+  dplyr::bind_rows()
+
+best_squared <- with(guess_errors, guess[which.min(squared)])
+best_absolute <- with(guess_errors, guess[which.min(absolute)])
+stopifnot(
+  best_squared == round(mean(triglycerides)),
+  best_absolute == round(median(triglycerides))
+)
+```
+
+The Heart and Estrogen/Progestin Replacement Study (HERS) was a clinical trial of hormone therapy
+in post-menopausal women with coronary heart disease [@HulleyStephen1998RToE].
+Its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) include the baseline triglycerides of `r format(length(triglycerides), big.mark = ",")` women.
+Their [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is skewed to the right,
+so the mean, `r round(mean(triglycerides))` mg/dL,
+is higher than the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median), `r round(median(triglycerides))` mg/dL.
+
+Suppose that we use the same number to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman's value.
+@fig-mean-as-prediction shows the average error for each number that we could choose.
+The average [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) is smallest at `r best_squared` mg/dL, the mean.
+The average absolute error is smallest at `r best_absolute` mg/dL, the median.
+
+:::{#fig-mean-as-prediction}
+
+```{r}
+#| label: mean-as-prediction-plot
+#| code-fold: true
+#| fig-alt: !expr sprintf("Two U-shaped curves of average error against the predicted number, from 100 to 230 mg/dL. The average squared error is lowest at the mean, %d mg/dL. The average absolute error is lowest at the median, %d mg/dL. A vertical dashed line marks the lowest point of each curve.", best_squared, best_absolute)
+guess_errors |>
+  tidyr::pivot_longer(
+    cols = c(squared, absolute),
+    names_to = "measure",
+    values_to = "error"
+  ) |>
+  dplyr::mutate(
+    best = ifelse(measure == "squared", best_squared, best_absolute),
+    measure = ifelse(
+      measure == "squared",
+      "Average squared error (mg²/dL²)",
+      "Average absolute error (mg/dL)"
+    )
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = guess, y = error) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    ggplot2::aes(xintercept = best),
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(measure), scales = "free_y") +
+  ggplot2::labs(
+    x = "Predicted number for every woman (mg/dL)",
+    y = "Average error"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Average error from [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman's triglycerides with the same number, for two [loss functions](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+The dashed lines mark the number with the smallest average error.
+:::
+:::

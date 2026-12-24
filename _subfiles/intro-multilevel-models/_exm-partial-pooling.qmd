@@ -1,0 +1,76 @@
+:::{#exm-partial-pooling}
+#### Three estimates for three counties
+
+We fit the [random-intercept model](#def-one-way-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-radon-data,
+then compare its county [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with [complete pooling](#def-complete-pooling) and [no pooling](#def-no-pooling):
+
+```{r}
+#| label: radon-three-estimates
+#| code-fold: show
+radon_lmer0 <- lmer(log_radon ~ 1 + (1 | county), data = radon)
+stopifnot(is.null(radon_lmer0@optinfo$conv$lme4$code))
+radon_partial <- coef(radon_lmer0)$county[, 1]
+names(radon_partial) <- levels(radon$county)
+
+radon_three <- c("LACQUIPARLE", "AITKIN", "HENNEPIN")
+data.frame(
+  county = radon_three,
+  houses = as.vector(radon_n[radon_three]),
+  complete = round(radon_complete, 3),
+  none = round(unname(radon_ybar[radon_three]), 3),
+  partial = round(unname(radon_partial[radon_three]), 3)
+)
+```
+
+In each county,
+the [partial-pooling](#def-partial-pooling) estimate is between the no-pooling estimate
+and the model's estimate of the overall mean $\mean$,
+which is `r round(fixef(radon_lmer0)[[1]], 3)`.
+In Hennepin County, which has the most houses of the three,
+partial pooling barely changes the no-pooling estimate.
+In Lac Qui Parle County, which has the fewest,
+it changes the estimate the most.
+@fig-partial-pooling shows the three estimates.
+
+::::{#fig-partial-pooling}
+
+```{r}
+#| label: radon-three-estimates-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Dot plot with one row for each of three counties.
+#|   In each row the partial-pooling dot is between the other two dots
+#|   or close to them.
+#|   It is far from the no-pooling dot for Lac Qui Parle,
+#|   and almost on top of it for Hennepin.
+radon_three_long <- data.frame(
+  county = rep(radon_three, times = 3),
+  method = rep(
+    c("Complete pooling", "No pooling", "Partial pooling"),
+    each = 3
+  ),
+  log_radon = c(
+    rep(radon_complete, 3),
+    radon_ybar[radon_three],
+    radon_partial[radon_three]
+  )
+)
+ggplot2::ggplot(radon_three_long) +
+  ggplot2::aes(x = log_radon, y = county, color = method, shape = method) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = c("black", "#D55E00", "#0072B2")
+  ) +
+  ggplot2::scale_shape_manual(name = NULL, values = c(4, 1, 19)) +
+  ggplot2::labs(x = "Estimated mean log radon level", y = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Partial pooling](#def-partial-pooling) moves the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a county with few houses
+much more than the estimate of a county with many houses.
+
+::::
+
+:::

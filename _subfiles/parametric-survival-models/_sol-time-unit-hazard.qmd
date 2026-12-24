@@ -1,0 +1,16 @@
+:::{#sol-time-unit-hazard}
+#### A hazard per week and per year
+
+A year holds `r round(weeks_per_year, 2)` times as much [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time as a week does,
+so the [hazard](intro-to-survival-analysis.qmd#def-hazard) per year is that many times as large:
+
+$$
+\ba
+`r round(haz_week[["standard"]], 4)` \ \frac{\text{relapses}}{\text{week}}
+\times `r round(weeks_per_year, 2)` \ \frac{\text{weeks}}{\text{year}}
+&\approx `r round(haz_week[["standard"]] * weeks_per_year, 2)` \ \frac{\text{relapses}}{\text{year}}
+&& \text{(cancel weeks)}
+\ea
+$$ {#eq-sol-time-unit-hazard}
+
+:::

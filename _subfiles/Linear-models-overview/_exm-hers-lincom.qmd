@@ -1,0 +1,95 @@
+:::{#exm-hers-lincom}
+#### Effect of hormone therapy among statin users
+
+HERS randomly assigned participants to hormone therapy or placebo.
+We model LDL cholesterol after one year ($\Outvar$)
+as a function of hormone therapy ($H$) and statin use at baseline ($V$):
+
+$$
+\mean(h, v) \eqdef \condE{\Outvar}{H=h, V=v} = \regcoef_0 + \regcoef_H h + \regcoef_V v + \regcoef_{HV} (h \cdot v)
+$$ {#eq-hers-ht-statins}
+
+Among statin users,
+the difference in mean LDL cholesterol between hormone therapy and placebo is: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
+
+$$
+\ba
+\Delta \mean
+&\eqdef \mean(1, 1) - \mean(0, 1)
+&& \text{(definition)}
+\\
+&= (\regcoef_0 + \regcoef_H + \regcoef_V + \regcoef_{HV}) - (\regcoef_0 + \regcoef_V)
+&& \text{(use the model)}
+\\
+&= \regcoef_H + \regcoef_{HV}
+&& \text{(cancel)}
+\ea
+$$ {#eq-hers-lincom}
+
+This effect is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+so no single line of the regression table shows its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE).
+We compute the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by @thm-ci-diff-means,
+with $\diffvx = (0, 1, 0, 1)$:
+
+```{r}
+#| label: exm-hers-lincom-calc
+#| code-fold: show
+hers_ht <- lm(LDL1 ~ HT * statins, data = hers)
+
+ht_diff_x <- c(0, 1, 0, 1)
+ht_est <- sum(ht_diff_x * coef(hers_ht))
+ht_se <- sqrt(drop(
+  t(ht_diff_x) %*% vcov(hers_ht) %*% ht_diff_x
+))
+ht_df <- df.residual(hers_ht)
+ht_ci <- ht_est + c(-1, 1) * qt(0.975, ht_df) * ht_se
+```
+
+Hormone therapy reduces mean LDL cholesterol among statin users
+by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) `r round(-ht_est, 1)` mg/dL
+(95% confidence interval `r round(-ht_ci[2], 1)` to `r round(-ht_ci[1], 1)`).
+
+As a check,
+we make statin users the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) and refit the model.
+The hormone therapy coefficient is then the effect among statin users,
+and it has the same confidence interval:
+
+```{r}
+#| label: exm-hers-lincom-refit
+#| code-fold: show
+hers_ht_users <- lm(
+  LDL1 ~ HT * relevel(statins, ref = "yes"),
+  data = hers
+)
+confint(hers_ht_users)[2, ]
+```
+
+@fig-hers-lincom shows the estimates for both groups.
+
+:::{#fig-hers-lincom}
+
+```{r}
+#| label: hers-lincom-plot
+#| fig-alt: "Two point estimates with confidence interval bars, both below a dashed line at zero. The estimate for participants who do not use statins is farther below zero than the estimate for statin users, and its interval is narrower."
+dplyr::bind_rows(
+  "No statins" = c(coef(hers_ht)[2], confint(hers_ht)[2, ]) |>
+    setNames(c("est", "lower", "upper")),
+  "Statins" = c(est = ht_est, lower = ht_ci[1], upper = ht_ci[2]),
+  .id = "group"
+) |>
+  ggplot(aes(x = group, y = est, ymin = lower, ymax = upper)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_pointrange() +
+  labs(
+    x = "Statin use at baseline",
+    y = "Difference in mean LDL (mg/dL)"
+  )
+```
+
+Hormone therapy reduces mean LDL cholesterol more among participants who do not use statins.
+Each dot is the mean year 1 LDL cholesterol on hormone therapy minus the mean on placebo.
+Bars are 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::
+
+:::

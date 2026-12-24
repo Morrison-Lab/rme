@@ -1,0 +1,5 @@
+:::{#exr-cascade-poisson-check}
+#### Recover the one-line log-likelihood
+
+Derive @eq-poisson-loglik-one-line by substituting the lines of @eq-poisson-cascade into each other.
+:::

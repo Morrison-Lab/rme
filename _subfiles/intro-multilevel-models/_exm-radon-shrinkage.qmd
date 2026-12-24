@@ -1,12 +1,12 @@
 :::{#exm-radon-shrinkage}
 #### Shrinkage of county mean radon levels
 
-We fit the random-intercept model to the radon data from @exm-radon-data:
+@exm-partial-pooling fits the [random-intercept model](#def-one-way-re) to the radon [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters are:
 
 ```{r}
 #| label: radon-lmer0
 #| code-fold: show
-radon_lmer0 <- lmer(log_radon ~ 1 + (1 | county), data = radon)
 VarCorr(radon_lmer0) |> as.data.frame()
 fixef(radon_lmer0)
 ```
@@ -51,41 +51,70 @@ reproduces the estimates that `lme4` reports:
 radon_vc <- as.data.frame(VarCorr(radon_lmer0))$vcov
 radon_w <- (radon_n / radon_vc[2]) /
   (radon_n / radon_vc[2] + 1 / radon_vc[1])
-radon_ybar <- tapply(radon$log_radon, radon$county, mean)
 radon_pp <- radon_w * radon_ybar + (1 - radon_w) * fixef(radon_lmer0)
 max(abs(radon_pp - coef(radon_lmer0)$county[, 1]))
 ```
-:::
 
-{{< slidebreak >}}
+@fig-radon-shrinkage shows the estimates of every county.
 
-:::{#fig-radon-shrinkage}
+```{r}
+#| label: radon-shrinkage-data
+#| code-fold: true
+radon_methods <- c("No pooling", "Partial pooling")
+radon_estimates <- data.frame(
+  houses = rep(as.vector(radon_n), times = 2),
+  log_radon = c(radon_ybar, radon_partial),
+  method = rep(radon_methods, each = length(radon_ybar))
+)
+radon_lines <- data.frame(
+  log_radon = c(radon_complete, fixef(radon_lmer0)[[1]]),
+  line = c("Complete pooling", "Overall mean in the mixed model")
+)
+```
+
+::::{#fig-radon-shrinkage}
 
 ```{r}
 #| label: radon-shrinkage-plot
 #| code-fold: true
-# the fit works with log radon;
-# the y-axis ticks sit at the logs of round radon values, labelled in pCi/L
-radon_ticks <- c(0.5, 1, 1.5, 2, 3, 4, 6, 8, 12)
-plot(
-  as.vector(radon_n), radon_ybar,
-  log = "x", pch = 1, yaxt = "n",
-  xlab = "Houses sampled in county (log scale)",
-  ylab = "County geometric-mean radon (pCi/L)"
-)
-axis(2, at = log(radon_ticks), labels = radon_ticks)
-points(as.vector(radon_n), radon_pp, pch = 19)
-abline(h = fixef(radon_lmer0), lty = 2)
-legend(
-  "topright",
-  legend = c("No pooling", "Partial pooling"),
-  pch = c(1, 19)
-)
+#| fig-alt: >
+#|   Scatterplot of estimated county radon level
+#|   against the number of houses sampled.
+#|   The no-pooling estimates of counties with few houses are widely spread.
+#|   Their partial-pooling estimates lie close to the overall mean.
+#|   For counties with many houses, the two estimates nearly coincide.
+#|   The complete-pooling line is a little lower than the overall-mean line.
+ggplot2::ggplot(radon_estimates) +
+  ggplot2::aes(x = houses, y = exp(log_radon)) +
+  ggplot2::geom_hline(
+    data = radon_lines,
+    ggplot2::aes(yintercept = exp(log_radon), linetype = line)
+  ) +
+  ggplot2::geom_point(ggplot2::aes(color = method, shape = method), size = 2) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = c("#D55E00", "#0072B2")
+  ) +
+  ggplot2::scale_shape_manual(
+    name = NULL,
+    values = c(1, 19)
+  ) +
+  ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "dotted")) +
+  ggplot2::labs(
+    x = "Houses sampled in the county (log scale)",
+    y = "Geometric mean radon\n(pCi/L, log scale)"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
 ```
 
-No-pooling and partial-pooling estimates of the county geometric-mean radon levels
-(the exponentials of the estimated county means of log radon);
-the dashed line is the complete-pooling estimate.
-The model is fit to log radon,
-so the radon axis is spaced logarithmically.
+[Partial pooling](#def-partial-pooling) moves the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of counties with few houses
+toward the overall mean.
+Each dot is one county's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) geometric-mean radon level,
+which is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its estimated mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level.
+
+::::
+
 :::

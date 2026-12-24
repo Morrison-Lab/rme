@@ -1,0 +1,42 @@
+:::{#exm-ph-partial-hessian}
+#### Standard error of a log hazard ratio from four subjects
+
+<!-- no-figure: a short calculation, checked against software -->
+
+```{r}
+#| label: cox-four-information
+#| code-fold: true
+cox_four_means <- cox_four_hr / (c(1, 2, 1) + cox_four_hr)
+cox_four_info <- sum(cox_four_means * (1 - cox_four_means))
+```
+
+At the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in @exm-ph-partial-score,
+the [risk-set covariate means](#def-ph-risk-set-mean) are `r sprintf("%.3f", cox_four_means[1])`, `r sprintf("%.3f", cox_four_means[2])`, and `r sprintf("%.3f", cox_four_means[3])`.
+By @thm-ph-partial-hessian and @exm-ph-risk-set-cov:
+
+$$
+\ba
+-\hess^*(\eb)
+&= `r sprintf("%.3f", cox_four_means[1])` (1 - `r sprintf("%.3f", cox_four_means[1])`) + `r sprintf("%.3f", cox_four_means[2])` (1 - `r sprintf("%.3f", cox_four_means[2])`)
+\\ &\quad + `r sprintf("%.3f", cox_four_means[3])` (1 - `r sprintf("%.3f", cox_four_means[3])`)
+\\ &\approx `r sprintf("%.3f", cox_four_info)`
+\ea
+$$ {#eq-cox-four-hessian}
+
+The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [inverse](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) of this number:
+$1/\sqrt{`r sprintf("%.3f", cox_four_info)`} \approx `r sprintf("%.2f", 1 / sqrt(cox_four_info))`$.
+The `coxph()` function finds the same estimate and [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
+
+```{r}
+#| label: cox-four-fit
+cox_four <- data.frame(
+  years = c(2, 4, 5, 7),
+  event = c(1, 1, 1, 0),
+  exposed = c(1, 0, 1, 0)
+)
+survival::coxph(survival::Surv(years, event) ~ exposed, data = cox_four) |>
+  summary() |>
+  coef()
+```
+
+:::

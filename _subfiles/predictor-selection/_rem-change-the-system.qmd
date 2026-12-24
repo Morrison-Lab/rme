@@ -1,0 +1,18 @@
+:::{#rem-change-the-system}
+#### Prediction assumes that the system stays the same
+
+<!-- one-point-remark-ok: all three paragraphs compare what a predictive and a causal model can tell us -->
+
+A [predictive model](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model) describes what will happen if we leave the system as it is.
+A causal model describes what will happen if we change the system.
+
+In @exm-glucose-treatment,
+the predictive model can tell us which women are likely to have high glucose,
+as long as doctors keep choosing treatments in the same way.
+It can't tell us what would happen to a woman's glucose if she started insulin,
+because starting insulin changes the process that produced the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+The two kinds of model can work together:
+a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) can show who needs help,
+and a causal effect can show which treatment would help them.
+:::

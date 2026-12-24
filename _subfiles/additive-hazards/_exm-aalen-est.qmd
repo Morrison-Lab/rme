@@ -1,0 +1,57 @@
+:::{#exm-aalen-est}
+#### The first event time in the leukemia data
+
+In the `anderson` leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+all `r nrow(anderson)` patients are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at week 1,
+and two of them relapse in that week, both men.
+The `lm()` function computes the first term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in @eq-aalen-est for the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) sex:
+
+```{r}
+#| label: aalen-est-first-step
+anderson_week1 <- anderson |>
+  dplyr::filter(survt >= 1) |>
+  dplyr::mutate(relapse_now = survt == 1 & status == "relapse")
+
+lm(relapse_now ~ sex, data = anderson_week1) |>
+  coef() |>
+  round(digits = 3)
+```
+
+```{r}
+#| label: aalen-est-first-counts
+#| code-fold: true
+n_men <- sum(anderson_week1$sex == "male")
+n_women <- sum(anderson_week1$sex == "female")
+n_relapse <- sum(anderson_week1$relapse_now)
+```
+
+The [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for men is $`r n_relapse` / `r n_men` = `r sprintf("%.1f", n_relapse / n_men)`$,
+because `r n_relapse` of the `r n_men` men and none of the `r n_women` women relapse in week 1.
+@fig-aalen-est-first-step shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+
+:::{#fig-aalen-est-first-step}
+
+```{r}
+#| label: aalen-est-first-step-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Relapse indicators for 22 women and 20 men at week 1. All the women and 18 of the men are at 0, and two men are at 1. The line through the group averages rises from 0 for women to 0.1 for men."
+ggplot2::ggplot(anderson_week1) +
+  ggplot2::aes(x = as.integer(sex) - 1, y = as.integer(relapse_now)) +
+  ggplot2::geom_point(
+    position = ggplot2::position_jitter(width = 0.1, height = 0, seed = 1),
+    alpha = 0.5
+  ) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  ggplot2::scale_x_continuous(breaks = 0:1, labels = c("Women", "Men")) +
+  ggplot2::scale_y_continuous(breaks = c(0, 0.1, 1)) +
+  ggplot2::labs(x = NULL, y = "Relapse in week 1 (1 = yes)") +
+  ggplot2::theme_bw()
+```
+
+Relapse in week 1 by sex in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+The dots are spread sideways so that they do not overlap.
+
+:::
+
+:::
