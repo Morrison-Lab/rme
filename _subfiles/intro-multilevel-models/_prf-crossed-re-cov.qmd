@@ -1,6 +1,7 @@
 ::: proof
 
-Any two different [random effects](#def-random-effect) or errors are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+Any two different [random effects](#def-random-effect) or errors
+are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
 so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 0:
 
 $$

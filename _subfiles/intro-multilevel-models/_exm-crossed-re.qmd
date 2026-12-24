@@ -36,7 +36,7 @@ the estimated variance between plates,
 #|   with one line for each of six penicillin solutions.
 #|   The lines rise and fall together from plate to plate.
 #|   They stay in nearly the same order,
-#|   with the highest about 6 millimeters above the lowest.
+#|   with the highest about 5 millimeters above the lowest.
 ggplot2::ggplot(Penicillin) +
   ggplot2::aes(
     x = plate, y = diameter,

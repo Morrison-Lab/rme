@@ -1,7 +1,7 @@
 :::{#def-nested-effects}
 #### Nested random effects
 
-Two [random effects](#def-random-effect) are **[nested](#def-nested-effects)**
+Two [random effects](#def-random-effect) are **nested**
 when each group of one belongs to exactly one group of the other
 [@rocke2021epi204].
 
