@@ -1,0 +1,9 @@
+:::{#def-population-slope}
+#### Population least squares slope
+
+Let $\Predvar$ be a [predictor](Intro-to-GLMs.qmd#def-predictors) and let $\Outvar$ be an [outcome](Intro-to-GLMs.qmd#def-outcome).
+The **population least squares slope** of $\Outvar$ on $\Predvar$ is the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of $\Predvar$ and $\Outvar$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\Predvar$
+[@wiktionary_population; @wiktionary_least_squares; @wiktionary_slope]:
+
+$$\regcoef_\Predvar \eqdef \frac{\Cov{\Predvar, \Outvar}}{\Var{\Predvar}}$${#eq-population-slope}
+:::

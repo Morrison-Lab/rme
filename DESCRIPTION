@@ -84,7 +84,8 @@ Suggests:
     purrr,
     pkgdown,
     cmprsk,
-    geepack
+    geepack,
+    emmeans
 RoxygenNote: 7.3.3
 License: MIT + file LICENSE
 Config/build/copy-method: link

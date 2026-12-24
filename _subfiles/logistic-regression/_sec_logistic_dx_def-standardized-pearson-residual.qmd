@@ -1,0 +1,13 @@
+:::{#def-standardized-pearson-residual}
+
+#### Standardized Pearson residual
+
+Especially for small data sets, we might want to adjust our residuals
+for [leverage](#def-leverage-glm) (since outliers in $X$ add extra [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) to the
+residuals):
+
+$$r_{P_k} \eqdef \frac{X_k}{\sqrt{1-h_k}}$$
+
+where $X_k$ is the Pearson residual (@def-pearson-residual)
+and $h_k$ is the leverage of covariate pattern $k$ (@def-leverage-glm).
+:::

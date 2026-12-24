@@ -1,0 +1,14 @@
+::: proof
+$$
+\ba
+\lambda
+&= \frac{\Var{\Predvar}}{\Var{W}} && \text{(definition)}
+\\&= \frac{\Var{\Predvar}}{\Var{\Predvar + U}} && \text{(classical error)}
+\\&= \frac{\Var{\Predvar}}{\Var{\Predvar} + \Var{U}} && \text{(independence)}
+\ea
+$${#eq-reliability-ratio-proof}
+
+The last step uses the fact that $\Predvar$ and $U$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+A [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is never negative,
+so the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is at least as large as the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator).
+:::

@@ -1,0 +1,9 @@
+:::{#rem-vif-cutoff}
+#### Cutoffs for the variance inflation factor
+
+The smallest possible [variance inflation factor](#def-vif) is 1.
+Textbooks give different rules of thumb for a value that is too large.
+One suggests concern when the factor exceeds 5 [@dobson4e, Section 6.3.4, p. 119].
+Another says that a value over 5 or 10 indicates
+a problematic amount of [collinearity](#def-collinearity) [@james2021islr2e, Section 3.3.3, p. 102].
+:::

@@ -1,0 +1,43 @@
+::: {#exr-lm-eoc-main-effects}
+Main-effects model interpretation.
+
+Adapted from
+the main-effects interpretation exercise in
+[@vittinghoff2e, Chapter 4].
+
+Dataset summary:
+The
+`ToothGrowth`
+dataset contains one row per guinea pig.
+Variable definitions:
+
+- $Y$:
+  tooth length (`len`)
+- $X$:
+  dose (`dose`)
+- $Z$:
+  supplement indicator (`supp`)
+  with
+  $Z=1$
+  for
+  `VC`
+  and
+  $Z=0$
+  for
+  `OJ`
+
+Consider the additive model
+
+$$
+\E{Y|X=x,Z=z}
+= \b_0 + \b_X x + \b_Z z.
+$$
+
+State the interpretation of
+$\b_0$,
+$\b_X$,
+and
+$\b_Z$.
+Which interpretations depend on the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)
+`OJ`?
+:::

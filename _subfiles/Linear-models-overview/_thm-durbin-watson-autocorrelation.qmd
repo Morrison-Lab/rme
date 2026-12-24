@@ -1,0 +1,49 @@
+:::{#thm-durbin-watson-autocorrelation}
+#### The Durbin-Watson statistic is about twice one minus the lag-1 autocorrelation
+
+<!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
+
+The [Durbin-Watson statistic](#def-durbin-watson-diagnostic) equals
+twice one minus the [lag-1 residual autocorrelation](#def-resid-autocorrelation),
+less the share of the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)
+that comes from the first and last [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
+
+$$
+d = 2(1 - r_1) - \frac{\resid_1^2 + \resid_\nobs^2}{\sumn{t} \resid_t^2}
+$$ {#eq-durbin-watson-autocorrelation}
+
+With many observations that share is usually small.
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $S \eqdef \sumn{t} \resid_t^2$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
+The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) of $d$ is:
+
+$$
+\ba
+\sum_{t=2}^{\nobs} \devof{\resid_t}{\resid_{t-1}}^2
+&= \sum_{t=2}^{\nobs} \paren{\resid_t^2 - 2 \resid_t \resid_{t-1} + \resid_{t-1}^2} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+&& \text{(expand)}
+\\
+&= \sum_{t=2}^{\nobs} \resid_t^2 - 2 \sum_{t=2}^{\nobs} \resid_t \resid_{t-1} + \sum_{t=2}^{\nobs} \resid_{t-1}^2
+&& \text{(split the sum)}
+\\
+&= \sum_{t=2}^{\nobs} \resid_t^2 - 2 \sum_{t=2}^{\nobs} \resid_t \resid_{t-1} + \sumto{t}{\nobs-1} \resid_t^2
+&& \text{(reindex)}
+\\
+&= \paren{S - \resid_1^2} - 2 \sum_{t=2}^{\nobs} \resid_t \resid_{t-1} + \paren{S - \resid_\nobs^2} % <!-- check-macro-expansions: allow: a partial sum, not a deviation -->
+&& \text{(use } S\text{)}
+\\
+&= \paren{S - \resid_1^2} - 2 r_1 S + \paren{S - \resid_\nobs^2} % <!-- check-macro-expansions: allow: a partial sum, not a deviation -->
+&& \text{(use } r_1\text{)}
+\\
+&= 2(1 - r_1) S - \paren{\resid_1^2 + \resid_\nobs^2} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+&& \text{(collect terms)}
+\ea
+$$ {#eq-prf-durbin-watson-numerator}
+
+Dividing by $S$ gives @eq-durbin-watson-autocorrelation.
+:::

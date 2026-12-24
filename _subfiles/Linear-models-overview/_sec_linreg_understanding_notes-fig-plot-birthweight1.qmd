@@ -1,0 +1,4 @@
+::: notes
+In @fig-plot-birthweight1,
+birthweight tends to increase with gestational age for both females and males.
+:::

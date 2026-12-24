@@ -37,46 +37,47 @@ jobs:
       - uses: dorny/paths-filter@v4
         id: filter
         with:
+          # Render unless every changed file is on this list of files that no
+          # page uses. A list of files that do need a render kept missing some,
+          # and each miss left a PR with no render (rme#1075, rme#1692), the
+          # second time behind a green `build / build`. A new kind of file now
+          # renders by default; add it here only when it cannot change a page.
+          #
+          # An excluded file cannot be included back, so the .github patterns
+          # leave this workflow out rather than listing it again.
+          predicate-quantifier: some-with-excludes
           filters: |
             render:
-              - 'man/**'
-              - 'pkgdown/**'
-              - 'vignettes/**'
-              - '_extensions/**'
-              - '_quarto*.yml'
-              - '.github/workflows/preview.yml'
-              - '*.qmd'
-              - 'chapters/**/*.qmd'
-              - '_subfiles/**'
-              - '*.scss'
-              - 'latex-macros'
-              - 'references.bib'
-              # Dependency changes are the changes most likely to alter rendered
-              # output, yet without these two entries a version-only PR got no
-              # render at all: this is the only workflow that runs quarto render,
-              # and it has no workflow_dispatch. The first render against new
-              # package versions therefore happened post-merge on main, where a
-              # failure breaks the published site instead of a PR check (rme#1075).
-              #
-              # Caveat worth knowing when reading a green build on such a PR: the
-              # freeze cache does NOT isolate dependency changes. gha's preview
-              # composite restores _freeze through a restore-keys chain whose last
-              # entry, `quarto-freezer-<os>-`, omits the renv.lock hash entirely,
-              # so a version-only PR restores a freeze computed under the OLD
-              # versions and may serve those cached results instead of re-running
-              # anything. Add the `clear freezer` label to a dependency PR when the
-              # point is to exercise the new versions -- the composite skips the
-              # restore when it is present.
-              - 'renv.lock'
-              - 'DESCRIPTION'
-              # The reusable workflow installs this package before rendering,
-              # so a broken R source breaks the render even though no .qmd
-              # calls into R/ today. Under the old trigger-level `paths:`
-              # filter an R-only PR got no render at all and stalled, which
-              # was at least visible; routing it to `bypass` instead would
-              # report a green `build / build` over an unbuilt package.
-              - 'R/**'
-              - 'NAMESPACE'
+              - '**'
+              - '!.github/*'
+              - '!.github/!(workflows)/**'
+              - '!.github/workflows/!(preview.yml)'
+              - '!.claude/**'
+              - '!tests/**'
+              - '!tools/tests/**'
+              - '!tools/pdf_pages_to_check.py'
+              - '!data-raw/**'
+              - '!outtakes/**'
+              - '!inst/WORDLIST'
+              - '!README.{md,Rmd}'
+              - '!{AGENTS,CLAUDE,CODE_OF_CONDUCT,LICENSE,SUBMODULE_SETUP}.md'
+              - '!LICENSE'
+              - '!lychee.toml'
+              - '!.lintr.R'
+              - '!.luarc.json'
+              - '!.gitattributes'
+              - '!.gitignore'
+              - '!.Rbuildignore'
+              - '!*.Rproj'
+          # Caveat worth knowing when reading a green build on a PR that changes
+          # only package versions: the freeze cache does NOT isolate dependency
+          # changes. gha's preview composite restores _freeze through a
+          # restore-keys chain whose last entry, `quarto-freezer-<os>-`, omits the
+          # renv.lock hash entirely, so such a PR restores a freeze computed under
+          # the OLD versions and may serve those cached results instead of
+          # re-running anything. Add the `clear freezer` label to a dependency PR
+          # when the point is to exercise the new versions -- the composite skips
+          # the restore when it is present.
 
   render:
     name: build

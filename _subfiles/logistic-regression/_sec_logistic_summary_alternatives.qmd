@@ -1,0 +1,21 @@
+## Comparing probabilities {.unnumbered}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-13.qmd >}}
+
+## Marginal risks from logistic regression {.unnumbered}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-14.qmd >}}
+
+**Bootstrap SE and CI for marginal contrasts**
+([def](odds-ratio-alternatives.qmd#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](odds-ratio-alternatives.qmd#exm-wcgs-marginal-rd)):
+resample the data with replacement $B$ times;
+refit the logistic model and recompute the marginal contrast on each resample;
+the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates,
+and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
+
+**Collapsibility** ([def](odds-ratio-alternatives.qmd#def-collapsibility)):
+an estimand $\theta$ is collapsible with respect to $Z$ if
+$$\theta \eqdef \E{\theta(Z)}$$
+[Risk differences](binary-outcome-associations.qmd#def-RD) are collapsible;
+[risk ratios](binary-outcome-associations.qmd#def-RR) and [odds ratios](binary-outcome-associations.qmd#def-OR) are not collapsible in general
+([thm](odds-ratio-alternatives.qmd#thm-collapsibility); counterexample in [exm](odds-ratio-alternatives.qmd#exm-collapsibility)).

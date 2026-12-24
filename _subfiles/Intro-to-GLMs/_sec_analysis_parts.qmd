@@ -1,0 +1,27 @@
+Every statistical analysis combines several separate choices.
+@tbl-analysis-parts lists the main ones,
+from the scientific question down to the arithmetic.
+
+{{< include _subfiles/Intro-to-GLMs/_tbl-analysis-parts.qmd >}}
+
+The two choices that are easiest to confuse
+are the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) and the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework.
+The model says
+how the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) depend on the parameters.
+The estimation framework says
+how we use the data to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) those parameters.
+We can fit one model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs)
+or with [Bayesian](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) methods,
+and we can use either framework for many models.
+
+When two analyses of the same data disagree,
+comparing them part by part shows
+where they differ.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-analysis-parts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-change-analysis-part.qmd >}}

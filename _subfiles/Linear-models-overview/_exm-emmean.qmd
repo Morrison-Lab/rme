@@ -1,0 +1,31 @@
+:::{#exm-emmean}
+#### Mean LDL by hormone therapy group in HERS
+
+<!-- no-figure: the result is one mean for each of two groups. -->
+
+```{r}
+#| label: hers-emm-values
+#| include: false
+hers_emm <- tapply(hers_grid$fitted, hers_grid$HT, mean)
+placebo_fits <- hers_grid$fitted[hers_grid$HT == "placebo"]
+```
+
+In @tbl-hers-reference-grid, the placebo group appears in two patterns:
+with and without statins.
+Its [estimated marginal mean](#def-emmean) is:
+
+$$
+\frac{`r sprintf("%.2f", placebo_fits[1])` + `r sprintf("%.2f", placebo_fits[2])`}{2}
+\approx `r sprintf("%.2f", mean(round(placebo_fits, 2)))` \text{ mg/dL}
+$$ {#eq-exm-emmean}
+
+The `emmeans()` function in the [`emmeans` package](https://rvlenth.github.io/emmeans/)
+does this calculation for every group:
+
+```{r}
+#| label: hers-emmeans
+#| code-fold: show
+#| message: false
+emmeans::emmeans(hers_ht_lm, specs = "HT")
+```
+:::

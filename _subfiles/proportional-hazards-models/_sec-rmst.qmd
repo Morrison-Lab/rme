@@ -1,0 +1,40 @@
+A [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [hazards](intro-to-survival-analysis.qmd#def-hazard),
+so it doesn't say how much more time people live without the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event).
+It also needs [proportional hazards](#def-ph-model):
+if the hazard ratio changes over time,
+its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the length of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up)
+[@royston2013restricted].
+Comparing mean [survival](intro-to-survival-analysis.qmd#def-surv-fn) times gives an answer in units of time,
+with or without proportional hazards.
+
+The mean of all the survival times is hard to estimate,
+because some people are still event-free when the study ends.
+The mean up to a chosen time is easier.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_def-rmst.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-rmst-five.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-rmst-area.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-rmst-bmt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exr-rmst-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_sol-rmst-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-rmst-horizon.qmd >}}
