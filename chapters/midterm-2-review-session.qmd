@@ -350,7 +350,7 @@ $$\loghaz(t \mid \tilde x) \eqdef \log\haz(t \mid \tilde x)$$
 that depends only on time and a factor that depends only on covariates):
 
 <!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
-$$\haz(t \given \tilde x) = \haz_0(t)\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
+$$\condhaz{t}{\tilde x} = \haz_0(t)\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
 
 where $\haz_0(t)$ is the **unspecified** [baseline hazard](proportional-hazards-models.qmd#def-base-hazard). <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 
