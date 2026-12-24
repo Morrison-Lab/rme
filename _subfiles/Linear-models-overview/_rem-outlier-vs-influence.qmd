@@ -1,6 +1,8 @@
 :::{#rem-outlier-vs-influence}
 #### Outliers and influential observations are different
 
+<!-- one-point-remark-ok: the second paragraph says which residual shows the hidden kind -->
+
 An [outlier](#def-lm-outlier) is far from the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line.
 An influential [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) changes the fitted line
 when we leave it out.

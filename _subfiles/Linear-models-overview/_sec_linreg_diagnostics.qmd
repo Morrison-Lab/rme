@@ -63,10 +63,10 @@ The next definition avoids this problem.
 {{< include _subfiles/Linear-models-overview/_def-external-stred.qmd >}}
 
 If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) linear model is correct and has $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
-then $t_i$ has a t distribution with $n - p - 1$ degrees of freedom <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
+then $t_i$ has a t distribution with $\nobs - p - 1$ degrees of freedom <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
 [@faraway2002practical, section 7.3].
-We usually look at the largest of the $n$ residuals,
-so each [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) needs a correction for making $n$ comparisons.
+We usually look at the largest of the $\nobs$ residuals,
+so each [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) needs a correction for making $\nobs$ comparisons.
 
 {{< slidebreak >}}
 
