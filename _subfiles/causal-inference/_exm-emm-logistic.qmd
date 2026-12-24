@@ -21,9 +21,11 @@ emm_grid$risk <- predict(emm_fit, emm_grid, type = "response")
 #| include: false
 emm_ends <- emm_grid |>
   dplyr::filter(age %in% range(age)) |>
-  dplyr::mutate(risk = round(risk, 3)) |>
   tidyr::pivot_wider(names_from = smoker, values_from = risk) |>
-  dplyr::mutate(rd = Smokers - Nonsmokers, rr = Smokers / Nonsmokers)
+  dplyr::mutate(
+    rd = round(Smokers - Nonsmokers, 3),
+    rr = Smokers / Nonsmokers
+  )
 ```
 
 In this model,

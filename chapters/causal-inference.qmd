@@ -85,6 +85,12 @@ under the [assumptions](#sec-causal-assumptions) that this chapter covers next.
 
 {{< include _subfiles/causal-inference/_def-effect-measure-modification.qmd >}}
 
+::: notes
+Counterpart in the lab's other notes:
+[effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification),
+which compares average causal effects instead of [observed outcomes](#def-observed-outcome).
+:::
+
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_exm-emm-wcgs.qmd >}}

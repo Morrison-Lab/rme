@@ -18,12 +18,13 @@ emm_wcgs <- wcgs |>
     smoker = ifelse(smoke == "Yes", "Smokers", "Nonsmokers")
   )
 emm_risks <- emm_wcgs |>
-  dplyr::summarize(risk = round(mean(chd), 3), .by = c(age_group, smoker)) |>
+  dplyr::summarize(risk = mean(chd), .by = c(age_group, smoker)) |>
   tidyr::pivot_wider(names_from = smoker, values_from = risk) |>
   dplyr::arrange(age_group) |>
   dplyr::mutate(
-    rd = Smokers - Nonsmokers,
-    rr = Smokers / Nonsmokers
+    rr = Smokers / Nonsmokers,
+    dplyr::across(c(Smokers, Nonsmokers), \(x) round(x, 3)),
+    rd = Smokers - Nonsmokers
   )
 ```
 
