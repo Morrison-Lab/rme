@@ -44,6 +44,10 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection.qmd >}}
 
+### F-tests and t-tests {#sec-f-and-t}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_f_and_t.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

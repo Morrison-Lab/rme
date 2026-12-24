@@ -1,0 +1,55 @@
+:::{#exm-partial-f-t}
+#### The two tests of the birthweight interaction
+
+```{r}
+#| label: partial-f-t-calc
+#| code-fold: true
+t_test <- summary(bw_lm2)$coefficients[j, ]
+f_test <- anova(bw_lm1, bw_lm2)[2, ]
+nu <- df.residual(bw_lm2)
+```
+
+For the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-term) in @exm-rss-one-coef,
+the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is `r round(t_test[["t value"]], 3)` with `r nu` df.
+Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is `r round(t_test[["t value"]]^2, 3)`,
+and the [partial F-statistic](#def-partial-F-statistic) is `r round(f_test[["F"]], 3)`.
+The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are `r round(t_test[["Pr(>|t|)"]], 4)` from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test)
+and `r round(f_test[["Pr(>F)"]], 4)` from the F-test.
+
+@fig-partial-f-t shows the two p-values as areas.
+
+::::{#fig-partial-f-t}
+
+```{r}
+#| label: partial-f-t-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two density curves with shaded areas. In the left panel, the t density is a symmetric bell curve, and both tails beyond plus and minus 0.44 are shaded. In the right panel, the F density falls steeply from its highest values near 0, and the right tail beyond 0.19 is shaded."
+t_obs <- abs(t_test[["t value"]])
+panel_names <- c("t-test: two tails", "F-test: one tail")
+densities <- rbind(
+  data.frame(x = seq(-4, 4, by = 0.01), panel = panel_names[1]),
+  data.frame(x = seq(0.05, 8, by = 0.01), panel = panel_names[2])
+)
+is_t <- densities$panel == panel_names[1]
+densities$panel <- factor(densities$panel, levels = panel_names)
+densities$density <- ifelse(
+  is_t,
+  dt(densities$x, df = nu),
+  df(pmax(densities$x, 0.05), df1 = 1, df2 = nu)
+)
+tails <- subset(densities, ifelse(is_t, abs(x) >= t_obs, x >= t_obs^2))
+tails$side <- tails$x > 0
+ggplot(densities) +
+  aes(x = x, y = density) +
+  geom_area(aes(group = side), data = tails, fill = "steelblue", alpha = 0.5) +
+  geom_line() +
+  facet_wrap(~panel, scales = "free") +
+  labs(x = "Value of the test statistic", y = "Density")
+```
+
+Null [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and the F-statistic.
+In each panel, the shaded area is the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
+
+::::
+:::
