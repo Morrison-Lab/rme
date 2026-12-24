@@ -1,9 +1,11 @@
 :::{#sol-rmst-exponential}
 #### Restricted mean of an exponential survival time
 
+<!-- restated-ok: a calculation for one distribution, not a general result -->
+
 $$
 \ba
-\mu(\tau)
+\mean(\tau)
 &= \int_{t=0}^{\tau} \surv(t) \, dt
 && \text{(area)}
 \\
@@ -26,5 +28,5 @@ $$ {#eq-rmst-exponential}
 
 The first line is @thm-rmst-area.
 As the horizon $\tau$ grows, $\ef{-\haz \tau}$ approaches 0,
-and $\mu(\tau)$ approaches the unrestricted mean, $1/\haz$.
+and $\mean(\tau)$ approaches the unrestricted mean, $1/\haz$.
 :::

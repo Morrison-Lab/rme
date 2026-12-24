@@ -16,7 +16,7 @@ the last two people contribute `r horizon` years each.
 So the [restricted mean survival time](#def-rmst) is
 
 $$
-\mu(`r horizon`)
+\mean(`r horizon`)
 = \frac{`r paste(restricted, collapse = " + ")`}{`r length(restricted)`}
 = `r mean(restricted)` \text{ years}
 $$ {#eq-rmst-five}
