@@ -1,23 +1,23 @@
 :::{#cor-canonical-resid-sum}
-#### With a canonical link and an intercept, the residuals add up to zero
+#### With a canonical link and an intercept term, the residuals add up to zero
 
 Fit a [GLM](#def-glm) that satisfies the conditions of @thm-canonical-score,
 and suppose that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\evb$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation).
-Let $\emu_i$ be the [fitted mean](Linear-models-overview.qmd#def-fitted-value) of $Y_i$,
-and let $x_{ij}$ be entry $j$ of $\vx_i$.
+Let $\emu_i$ be the [fitted mean](Linear-models-overview.qmd#def-fitted-value) of $\Outvar_i$, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+and let $\predvar_{ij}$ be entry $j$ of $\vx_i$.
 Then every [covariate](#def-predictors) is
-[orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $y_i - \emu_i$:
+[orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\outvar_i - \emu_i$: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 
 $$
-\sumin x_{ij} (y_i - \emu_i) = 0
+\sumin \predvar_{ij} (\outvar_i - \emu_i) = 0
 $$ {#eq-canonical-resid-orthogonal}
 
-If the model also has an [intercept](#def-linear-predictor),
+If the model also has an [intercept term](#def-linear-predictor),
 then the residuals add up to zero:
 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
 of the [outcomes](#def-outcome) equals the sum of the fitted means.
 
 $$
-\sumin y_i = \sumin \emu_i
+\sumin \outvar_i = \sumin \emu_i
 $$ {#eq-canonical-fitted-total}
 :::
