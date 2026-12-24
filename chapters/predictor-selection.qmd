@@ -166,7 +166,7 @@ to decide which predictors to include in a model.
 
 :::
 
-## Stepwise regression
+## Stepwise regression {#stepwise-regression}
 
 ::: {.callout-warning}
 ## Caution about stepwise selection
@@ -536,6 +536,7 @@ How we handle collinearity depends on the inferential goal:
   fewer missing values).
 
 ## Variance inflation factor {#sec-pred-sel-vif}
+<!-- No slidebreak here: the heading shares its slide with the def-vif div. -->
 
 {{< include _subfiles/predictor-selection/_def-vif.qmd >}}
 

@@ -5,7 +5,8 @@
 <!-- wiktionary-link: no-entry: VIF -->
 
 Let $R_j^2$ be the [$R^2$](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) from a [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
-of [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ on all of the other predictors.
+of [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ on all of the other predictors,
+with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
 The **variance inflation factor** (**VIF**) of predictor $j$ is [@wikipedia_variance_inflation_factor]:
 
 $$
