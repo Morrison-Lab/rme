@@ -177,109 +177,22 @@ km_and_cph |>
   theme(legend.position = "bottom")
 ```
 
-::: content-hidden
-```{r}
-# these are some old-style R plots inherited from Prof. Rocke's notes;
-# they should be updated to ggplot2-style plots eventually:
-
-par(mfrow = c(2, 2), mai = rep(0.5, 4)) # set up a multipanel panel
-plot(km_model[1],
-  xlim = c(0, 600), col = 1:4, lwd = 2, conf.int = FALSE,
-  main = "NHL Allogeneic", lty = 1
-)
-lines(cox_model[1], lwd = 2, lty = 2, col = 2, conf.int = FALSE)
-legend("bottomleft", c("K-M", "Cox PH"), col = 1:2, lwd = 1:2)
-plot(km_model[2],
-  xlim = c(0, 600), col = 1:4, lwd = 2, conf.int = FALSE,
-  main = "NHL Autologous", lty = 1
-)
-lines(cox_model[2], lwd = 2, lty = 2, col = 2, conf.int = FALSE)
-plot(km_model[3],
-  xlim = c(0, 600), col = 1:4, lwd = 2, conf.int = FALSE,
-  main = "HL Allogeneic", lty = 1
-)
-lines(cox_model[3], lwd = 2, lty = 2, col = 2, conf.int = FALSE)
-
-plot(
-  km_model[4],
-  xlim = c(0, 600),
-  col = 1:4,
-  lwd = 2,
-  conf.int = FALSE,
-  main = "HL Autologous",
-  lty = 1
-)
-
-lines(
-  cox_model[4],
-  lwd = 2,
-  lty = 2,
-  col = 2,
-  conf.int = FALSE
-)
-par(mfrow = c(1, 1)) # reset the paneling
-```
-
-```{r}
-#| label: survminer-1
-temp1 <-
-  km_model |>
-  survminer::ggsurvplot(
-    legend = "bottom",
-    legend.title = "",
-    combine = TRUE,
-    fun = "pct",
-    size = .5,
-    ggtheme = theme_bw(),
-    conf.int = FALSE,
-    censor = FALSE
-  ) |>
-  # ggsurvplot() throws some warnings that aren't too worrying
-  suppressWarnings()
-
-temp2 <-
-  cox_model |>
-  survminer::ggsurvplot(
-    legend = "bottom",
-    legend.title = "",
-    combine = TRUE,
-    fun = "pct",
-    size = .5,
-    ggtheme = theme_bw(),
-    conf.int = FALSE,
-    censor = FALSE
-  ) |>
-  suppressWarnings()
-
-temp <-
-  list(
-    KM = km_model,
-    Cox = cox_model
-  ) |>
-  survminer::ggsurvplot(
-    legend = "bottom",
-    legend.title = "",
-    combine = TRUE,
-    fun = "pct",
-    size = .5,
-    ggtheme = theme_bw(),
-    conf.int = FALSE,
-    censor = FALSE
-  ) |>
-  # ggsurvplot() throws some warnings that aren't too worrying
-  suppressWarnings()
-```
-:::
-
 ### Cumulative hazard (log-scale) curves
 
 Also known as "complementary log-log (clog-log) survival curves".
+In @fig-cloglog-na, the Hodgkins allogenic curve stays higher than the others,
+and the other three curves cross.
 
 ```{r}
 #| label: fig-cloglog-na
 #| fig-cap: >
 #|   Cumulative hazard curves, on log-spaced axes
 #|   (complementary log-log survival curves) - Nelson-Aalen estimates
+#| fig-alt: >
+#|   Four step curves of cumulative hazard against days since transplant,
+#|   both on log scales. The Hodgkins allogenic curve starts on day 2
+#|   and stays the highest until it ends on day 79.
+#|   The other three start between days 28 and 42 and cross one another.
 
 # draw cumulative hazard against time, both on log-spaced axes,
 # so that the ticks are in days and in units of cumulative hazard
@@ -302,7 +215,7 @@ plot_cloglog <- function(curves, text_size = 9) {
     scale_y_continuous(
       trans = "log10",
       labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-      name = "Cumulative hazard H(t) (log scale)"
+      name = "Cumulative hazard (log scale)"
     ) +
     theme(legend.position = "bottom", legend.title = element_blank()) +
     guides(
@@ -342,13 +255,19 @@ cox_model |>
   plot_cloglog()
 ```
 
-Now let's overlay these [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves:
+Now let's overlay these [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves.
+In @fig-bmt-cumhaz, the two curves are closest in the non-Hodgkins autologous group:
 
 ```{r}
 #| label: fig-bmt-cumhaz
 #| fig-cap: >
-#|   Observed and expected cumulative hazard curves for `bmt` data
+#|   Observed and expected cumulative hazard curves for `hodg2` data
 #|   (cloglog format)
+#| fig-alt: >
+#|   Four panels, one for each disease and graft group, of cumulative hazard
+#|   against days, both on log scales. Each panel has a Cox model curve
+#|   and a Nelson-Aalen curve. They are farthest apart for Hodgkins allogenic
+#|   and nearly coincide for non-Hodgkins autologous.
 
 na_and_cph <-
   na_model |>
@@ -375,7 +294,7 @@ na_and_cph |>
   theme_bw() +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard, H(t) (log-scale)"
+    name = "Cumulative hazard (log scale)"
   ) +
   scale_x_continuous(
     trans = "log10",
@@ -453,41 +372,6 @@ intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-int
     -   **[Cox-Snell residuals](#def-CS-resid)** for goodness of fit (@sec-cox-snell)
     -   **[martingale residuals](#def-martingale-residual)** for non-linearity
     -   **[dfbeta](#def-dfbeta)** for influence.
-
-::: content-hidden
-### Martingale and deviance residuals
-
-For martingale and deviance residuals, the returned object is a vector
-with one element for each subject (without collapse). Even censored
-observations have a martingale residual and a deviance residual. Each
-subject's value for the martingale residual and the deviance residual is
-a single value.
-
-### Score residuals
-
-Each observation also has a score residual, though this score residual is a vector, not
-a scalar.
-
-For score residuals the returned object is a matrix with one row per
-subject and one column per variable. The row order will match the input
-data for the original fit.
-
-The score residuals are each individual's contribution to the score
-vector: $\score(\beta;y_i)$
-
--   For Schoenfeld residuals, the returned object is a matrix with one
-    row for each event and one column per variable.
-
--   The rows are ordered by time within strata, and an attribute
-    **strata** is attached that contains the number of observations in
-    each stratum.
-
--   The scaled Schoenfeld residuals are used in the `cox.zph()`
-    function.
-
--   Only subjects with an observed event time have a Schoenfeld
-    residual, which like the score residual is a vector.
-:::
 
 {{< include _subfiles/proportional-hazards-models/_def-estimated-risk-score.qmd >}}
 
@@ -1406,11 +1290,16 @@ proportionality assumption by sex.
 
 ### Graph the Nelson-Aalen cumulative hazard
 
-We can also look at the log-hazard ("cloglog survival") plots:
+We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
+The curves for the two sexes cross in @fig-cuhaz-anderson:
 
 ```{r}
 #| fig-cap: "Cumulative hazard (cloglog scale) for `anderson` data"
 #| label: fig-cuhaz-anderson
+#| fig-alt: >
+#|   Step curves of cumulative hazard against weeks, both on log scales.
+#|   The male curve is higher until week 12,
+#|   and the female curve is higher after that.
 anderson_na_model <- survfit(
   formula = surv ~ sex,
   data = anderson,
@@ -1424,10 +1313,9 @@ anderson_na_model |>
   ) +
   theme_classic() +
   theme(legend.position = "bottom") +
-  ylab("log(Cumulative Hazard)") +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard (H(t), log scale)"
+    name = "Cumulative hazard (log scale)"
   ) +
   scale_x_continuous(
     breaks = c(1, 2, 5, 10, 20, 50),
@@ -1441,7 +1329,7 @@ alterations.
 ### The Stratified Cox Model
 
 -   In a stratified Cox model, each stratum, defined by one or more
-    factors, has its own [base survival function](proportional-hazards-models.qmd#def-baseline-surv) $\haz_0(t)$.
+    factors, has its own [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) $\haz_0(t)$.
 -   But the coefficients for each variable not used in the strata
     definitions are assumed to be the same across strata.
 -   To check if this assumption is reasonable one can include
@@ -2047,14 +1935,6 @@ We might try dropping the non-significant `size` variable:
 bladder_cox3 <- bladder_cox2 |> update(. ~ . - size)
 summary(bladder_cox3)
 ```
-
-::: {.content-hidden}
-Ways to check PH assumption:
-
--   cloglog
--   schoenfeld residuals
--   interaction with time
-:::
 
 ## Age as the time scale
 

@@ -39,6 +39,44 @@ Really, we should use $\mu$ instead of $\text{E}$.
 
 {{< include _subfiles/common-mistakes/_sec_regression_mistakes.qmd >}}
 
+# Models and likelihoods {#sec-equation-cascade}
+
+A single long equation for a model or a [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is hard to read and hard to check.
+Instead, write several short equations.
+[Lee's guide](https://sites.math.washington.edu/~lee/Writing/writing-proofs.pdf) gives more advice about mathematical writing [@lee2019writing].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_def-equation-cascade.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_exm-cascade-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_exm-cascade-likelihood.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_rem-cascade-names.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_exr-cascade-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_sol-cascade-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_exr-cascade-poisson-check.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/common-mistakes/_sol-cascade-poisson-check.qmd >}}
+
 # R
 
 ## Don't copy-paste code
@@ -76,3 +114,8 @@ See <https://github.com/yihui/printr/issues/41>
 
 Double superscript issues: <https://www.overleaf.com/learn/latex/Errors/Double_superscript>
 
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,48 @@
+:::{#exm-classical-error}
+#### A noisy measurement of body mass index
+
+Suppose that the BMI values in HERS are the true values,
+and that a study records BMI with an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error
+that has mean 0 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 5 kg/m².
+We simulate the measured values:
+
+```{r}
+#| label: hers-noisy-bmi
+#| code-fold: true
+set.seed(391)
+hers_me <-
+  hers_me |>
+  dplyr::mutate(
+    BMI_noisy = BMI + rnorm(dplyr::n(), sd = 5),
+    glucose_noisy = glucose + rnorm(dplyr::n(), sd = 10)
+  )
+first_bmi <- round(hers_me$BMI[1], 1)
+first_bmi_noisy <- round(hers_me$BMI_noisy[1], 1)
+```
+
+The first woman has a true BMI of `r sprintf("%.1f", first_bmi)` and a measured BMI of `r sprintf("%.1f", first_bmi_noisy)`,
+so her error is $`r sprintf("%.1f", first_bmi_noisy)` - `r sprintf("%.1f", first_bmi)` = `r sprintf("%.1f", first_bmi_noisy - first_bmi)`$.
+@fig-classical-error shows that the errors are centered at 0 for every true BMI.
+
+:::{#fig-classical-error}
+
+```{r}
+#| label: classical-error-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI."
+hers_me |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = BMI, y = BMI_noisy) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::geom_abline(slope = 1, intercept = 0, colour = "blue") +
+  ggplot2::labs(x = "True BMI (kg/m²)", y = "Measured BMI (kg/m²)") +
+  ggplot2::theme_bw()
+```
+
+Measured BMI against true BMI, with simulated [classical measurement error](#def-classical-error).
+On the line, the measured value and the true value are the same.
+
+:::
+
+:::
