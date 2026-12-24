@@ -6,7 +6,7 @@ come from a study that tested 6 penicillin solutions <!-- check-term-links: allo
 on each of 24 plates of bacteria.
 The variable `sample` is the letter of the solution.
 Every solution was tested on every plate,
-so solutions and plates are crossed,
+so solutions and plates are crossed, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
 as @fig-crossed-effects shows.
 
 ::::{#fig-crossed-effects}

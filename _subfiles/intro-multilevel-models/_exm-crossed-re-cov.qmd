@@ -27,6 +27,6 @@ Dividing each covariance by this variance gives the correlations:
   $`r round(penicillin_var[["plate"]], 3)` / `r sum(round(penicillin_var, 3))` \approx `r round(penicillin_var[["plate"]] / sum(penicillin_var), 2)`$;
 - the same solution on two plates:
   $`r round(penicillin_var[["sample"]], 3)` / `r sum(round(penicillin_var, 3))` \approx `r round(penicillin_var[["sample"]] / sum(penicillin_var), 2)`$;
-- different solutions on different plates: $0$.
+- different solutions on different plates: $0$. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
 
 :::
