@@ -1,0 +1,106 @@
+:::{#exm-intxn-two-readings}
+#### Two readings of the birthweight interaction
+
+```{r}
+#| label: intxn-two-readings-calc
+#| code-fold: true
+b2 <- coef(bw_lm2)
+slope_f <- round(b2[["age"]], 1)
+slope_m <- round(b2[["age"]] + b2[["sexmale:age"]], 1)
+gap_at <- function(age) b2[["sexmale"]] + b2[["sexmale:age"]] * age
+gap_36 <- round(gap_at(36), 1)
+gap_40 <- round(gap_at(40), 1)
+ci <- round(confint(bw_lm2)["sexmale:age", ])
+```
+
+@fig-intxn-two-readings shows both readings of $\eb_{AM}$ in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) (@tbl-bw-model-coefs-interact).
+
+*[Difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)* (left panel):
+mean birthweight rises by `r slope_m` grams per week among males
+and by `r slope_f` grams per week among females.
+The [difference](#def-coef-interp-procedure) is
+
+$$
+\eb_{AM} = `r slope_m` - `r slope_f` = `r round(slope_m - slope_f, 1)`
+\text{ grams per week.}
+$$ {#eq-bw-diff-of-slopes}
+
+*[Slope of differences](#def-coef-interp-procedure)* (right panel):
+the gap between the lines is `r gap_36` grams at 36 weeks
+and `r gap_40` grams at 40 weeks.
+The gap changes at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of
+
+$$
+\eb_{AM} = \frac{`r gap_40` - `r gap_36`}{40 - 36} = `r round((gap_40 - gap_36) / 4, 1)`
+\text{ grams per week.}
+$$ {#eq-bw-slope-of-diffs}
+
+In this model, males are heavier than females on average at both ages,
+and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap narrows by about `r abs(round(b2[["sexmale:age"]]))` grams with each extra week.
+The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don't settle the direction of this change:
+the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\b_{AM}$ runs from `r ci[1]` to `r ci[2]` grams per week,
+which includes 0 (parallel lines).
+
+::::{#fig-intxn-two-readings}
+
+```{r}
+#| label: intxn-two-readings-plot
+#| code-fold: true
+#| fig-height: 4.5
+#| fig-alt: "Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages."
+panels <- c("Mean birthweight", "Gap: male minus female")
+ages <- seq(min(bw$age), max(bw$age), by = 0.1)
+lines_df <- expand.grid(age = ages, sex = c("female", "male"))
+lines_df$grams <- predict(bw_lm2, newdata = lines_df)
+lines_df$panel <- factor(panels[1], levels = panels)
+
+gap_rows <- cbind(0, 1, 0, ages)
+colnames(gap_rows) <- names(b2)
+gap_se <- sqrt(rowSums((gap_rows %*% vcov(bw_lm2)) * gap_rows))
+t_crit <- qt(0.975, df = df.residual(bw_lm2))
+gap_df <- data.frame(
+  age = ages,
+  grams = gap_at(ages),
+  lower = gap_at(ages) - t_crit * gap_se,
+  upper = gap_at(ages) + t_crit * gap_se,
+  panel = factor(panels[2], levels = panels)
+)
+
+marks <- data.frame(age = c(36, 38, 40))
+marks$gap <- gap_at(marks$age)
+marks$female <- predict(bw_lm2, newdata = data.frame(marks, sex = "female"))
+marks_left <- cbind(marks, panel = factor(panels[1], levels = panels))
+marks_right <- cbind(marks, panel = factor(panels[2], levels = panels))
+
+ggplot() +
+  geom_ribbon(
+    aes(x = age, ymin = lower, ymax = upper),
+    data = gap_df,
+    alpha = 0.2
+  ) +
+  geom_line(aes(x = age, y = grams), data = gap_df) +
+  geom_segment(
+    aes(x = age, xend = age, y = 0, yend = gap),
+    data = marks_right,
+    linetype = "dashed"
+  ) +
+  geom_point(aes(x = age, y = gap), data = marks_right) +
+  geom_line(aes(x = age, y = grams, colour = sex), data = lines_df) +
+  geom_segment(
+    aes(x = age, xend = age, y = female, yend = female + gap),
+    data = marks_left,
+    linetype = "dashed"
+  ) +
+  facet_wrap(~panel, scales = "free_y") +
+  labs(x = "Gestational age (weeks)", y = "Grams", colour = "Sex") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](Intro-to-GLMs.qmd#def-interaction) model.
+Left: the two lines from [Model @eq-BW-lm-interact].
+Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks.
+Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+::::
+:::

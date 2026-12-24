@@ -1,0 +1,59 @@
+:::{#exm-additive-cuhaz}
+#### Computing survival from cumulative coefficients
+
+```{r}
+#| label: additive-cuhaz-values
+#| code-fold: true
+cum_base <- base_haz_slope / 2 * 4^2
+cum_added <- added_haz * 4
+```
+
+In @exm-additive-haz,
+the [cumulative coefficients](#def-cumulative-coef) at year 4 are $B_0(4) = `r sprintf("%.2f", base_haz_slope / 2)` \cdot 4^2 = `r sprintf("%.2f", cum_base)`$ and $B_1(4) = `r sprintf("%.2f", added_haz)` \cdot 4 = `r sprintf("%.2f", cum_added)`$.
+By @thm-additive-cuhaz,
+the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) at year 4 are
+
+$$
+\ba
+\cuhaz(4 \given \predvar = 0) &= `r sprintf("%.2f", cum_base)` + 0 \cdot `r sprintf("%.2f", cum_added)` = `r sprintf("%.2f", cum_base)`
+\\ \cuhaz(4 \given \predvar = 1) &= `r sprintf("%.2f", cum_base)` + 1 \cdot `r sprintf("%.2f", cum_added)` = `r sprintf("%.2f", cum_base + cum_added)`
+\ea
+$$ {#eq-additive-cuhaz-exm}
+
+The [probabilities](intro-to-survival-analysis.qmd#def-surv-fn) of surviving to year 4 are $\expf{-`r sprintf("%.2f", cum_base)`} \approx `r sprintf("%.2f", exp(-cum_base))`$ for unexposed people
+and $\expf{-`r sprintf("%.2f", cum_base + cum_added)`} \approx `r sprintf("%.2f", exp(-cum_base - cum_added))`$ for exposed people (@fig-additive-cuhaz).
+
+:::{#fig-additive-cuhaz}
+
+```{r}
+#| label: additive-cuhaz-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two survival curves against years that both start at 1. The unexposed curve falls to 0.85 at year 4 and the exposed curve falls to 0.70 at year 4."
+expand.grid(year = seq(0, 5, by = 0.1), exposed = 0:1) |>
+  dplyr::mutate(
+    cuhaz = base_haz_slope / 2 * year^2 + added_haz * year * exposed,
+    survival = exp(-cuhaz),
+    exposure = ifelse(exposed == 1, "Exposed", "Unexposed")
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = year, y = survival, colour = exposure, linetype = exposure
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Years",
+    y = "Probability of surviving",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Survival functions](intro-to-survival-analysis.qmd#def-surv-fn) for exposed and unexposed people in the [additive hazards model](#def-additive-haz) of @eq-additive-haz-exm.
+
+:::
+
+:::

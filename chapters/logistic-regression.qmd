@@ -126,7 +126,7 @@ for both continuous and [categorical predictors](https://morrison-lab.github.io/
 
 # Summary of definitions and results {.unnumbered}
 
-{{< include _subfiles/logistic-regression/_sec_logistic_summary.qmd >}}
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_models.qmd >}}
 
 # References {.unnumbered}
 
