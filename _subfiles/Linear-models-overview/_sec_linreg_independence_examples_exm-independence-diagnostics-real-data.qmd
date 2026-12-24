@@ -20,6 +20,11 @@ lmtest::dwtest(nile_lm, alternative = "two.sided")
 lmtest::bgtest(nile_lm, order = 4)
 ```
 
+In @fig-independence-real-nile-resid-order,
+the [residuals](#def-resid-fitted) are mostly positive in the late 1800s,
+mostly negative in the early 1900s,
+and mostly positive again in the most recent years:
+
 ```{r}
 #| label: fig-independence-real-nile-resid-order
 #| fig-cap: "Residuals versus year for Nile flow model"

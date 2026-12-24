@@ -60,6 +60,8 @@ bw
 
 ### Data as graph
 
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-fig-plot-birthweight1.qmd >}}
+
 ```{r}
 #| label: fig-plot-birthweight1
 #| fig-cap: "`birthweight` data (@dobson4e Example 2.2.2)"
@@ -428,6 +430,12 @@ $$
 ## Curved-line regression
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-18.qmd >}}
+
+::: notes
+@fig-birthweight-log-x fits one such curve to both sexes combined.
+Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+so the curve looks almost straight.
+:::
 
 ```{r}
 #| label: fig-birthweight-log-x
