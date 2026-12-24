@@ -1,0 +1,36 @@
+:::{#exm-se-mle-exp}
+#### Watching longer without new events does not make the estimate relatively more precise
+
+<!-- no-figure: the example compares two pairs of numbers, which the text states -->
+
+```{r}
+#| label: se-mle-exp-data
+#| code-fold: true
+exp_mle_data <- tibble::tibble(y = c(2, 5, 8, 10, 10), d = c(1, 1, 1, 0, 0))
+exp_events <- sum(exp_mle_data$d)
+exp_time <- sum(exp_mle_data$y)
+exp_time_events <- sum(exp_mle_data$y[exp_mle_data$d == 1])
+exp_mle <- exp_events / exp_time
+exp_time_longer <- exp_time + 2 * (20 - 10)
+exp_mle_longer <- exp_events / exp_time_longer
+```
+
+Three of the [five people in the earlier example](intro-to-survival-analysis.qmd#exm-mle-exp) have the event, at 2, 5, and 8 years, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and the other two are still event-free at 10 years.
+The estimated hazard is `r signif(exp_mle, 3)` events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is
+$\ese{\ehaz} = `r signif(exp_mle, 3)` / \sqrt{`r exp_events`} \approx `r signif(exp_mle / sqrt(exp_events), 3)`$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+which is `r round(100 / sqrt(exp_events))`% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+Suppose the two event-free people had been followed for 20 years instead of 10,
+still without the event. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+The [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time would be $`r exp_time_events` + 20 + 20 = `r exp_time_longer`$ years,
+and the estimate would fall to $`r exp_events`/`r exp_time_longer` \approx `r signif(exp_mle_longer, 3)`$.
+Its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) would fall too, to $`r signif(exp_mle_longer, 3)` / \sqrt{`r exp_events`} \approx `r signif(exp_mle_longer / sqrt(exp_events), 3)`$,
+which is still `r round(100 / sqrt(exp_events))`% of the estimate.
+
+Relative to the estimate,
+the standard error is $1/\sqrt{\sumin d_i}$,
+so only more events can make it smaller. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+:::
