@@ -24,8 +24,8 @@ stopifnot(copper_gamma$converged)
 ```
 
 The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean,
-and stage 1 is the reference level.
-So if $\eb_j$ is the coefficient of the indicator for stage $j$,
+and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
+So if $\eb_j$ is the coefficient of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$,
 then $\expf{\eb_j}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
 stage $j$ divided by stage 1
 [@vittinghoff2e, Section 8.2.3, p. 316].
