@@ -1,7 +1,13 @@
 [Random effects](#def-random-effect) can be added to any generalized linear model.
-A **generalized linear mixed model** (GLMM)
-adds random effects to the linear predictor,
-so for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with random intercepts,
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-glmm.qmd >}}
+
+{{< slidebreak >}}
+
+For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with random intercepts,
+the GLMM is
 
 $$
 \logf{\frac{\pi_{ij}}{1 - \pi_{ij}}} = \tp{\vx_{ij}}\vb + \alpha_j,

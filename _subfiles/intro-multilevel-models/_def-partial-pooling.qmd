@@ -1,0 +1,14 @@
+:::{#def-partial-pooling}
+#### Partial pooling
+
+Suppose that the [outcomes](Intro-to-GLMs.qmd#def-outcome) of all the groups follow a random-intercept model,
+in which group $j$ has mean $\mu_j \eqdef \mu + \alpha_j$
+(@def-one-way-re).
+**Partial pooling** estimates each group's mean
+by its expected value in the fitted model, given all the data:
+
+$$
+\est\mu_j^{\text{partial}} \eqdef \E{\mu + \alpha_j \given \text{data}}
+$$ {#eq-def-partial-pooling}
+
+:::

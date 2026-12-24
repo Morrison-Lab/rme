@@ -1,0 +1,13 @@
+:::{#def-complete-pooling}
+#### Complete pooling
+
+Suppose that group $j$ has $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $y_{1j}, \ldots, y_{n_j j}$,
+and that all the groups together have $n$.
+**Complete pooling** estimates every group's mean
+by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes:
+
+$$
+\est\mu_j^{\text{complete}} \eqdef \frac{1}{n} \sum_j \sum_{i=1}^{n_j} y_{ij}
+$$ {#eq-complete-pooling}
+
+:::

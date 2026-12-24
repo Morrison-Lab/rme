@@ -1,0 +1,20 @@
+:::{#exm-complete-pooling}
+#### Complete pooling of the county radon levels
+
+<!-- no-figure: complete pooling gives one number for every county, and fig-radon-shrinkage draws it with the other two estimates -->
+
+Complete pooling averages all `r nrow(radon)` houses in @exm-radon-data:
+
+```{r}
+#| label: radon-complete-pooling
+#| code-fold: show
+radon_complete <- mean(radon$log_radon)
+radon_complete
+```
+
+Every county gets this estimate, `r round(radon_complete, 3)`.
+Hennepin County gets it with `r radon_n[["HENNEPIN"]]` houses,
+and so does Aitkin County with `r radon_n[["AITKIN"]]`.
+So complete pooling can't show any difference between counties.
+
+:::

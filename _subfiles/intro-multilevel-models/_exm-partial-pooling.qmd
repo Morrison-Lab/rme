@@ -1,0 +1,35 @@
+:::{#exm-partial-pooling}
+#### Three estimates for three counties
+
+<!-- no-figure: fig-radon-shrinkage draws the same estimates for all 85 counties -->
+
+We fit the random-intercept model to the data of @exm-radon-data,
+then compare its county estimates with complete pooling and no pooling:
+
+```{r}
+#| label: radon-three-estimates
+#| code-fold: show
+radon_lmer0 <- lmer(log_radon ~ 1 + (1 | county), data = radon)
+stopifnot(is.null(radon_lmer0@optinfo$conv$lme4$code))
+radon_partial <- coef(radon_lmer0)$county[, 1]
+names(radon_partial) <- levels(radon$county)
+
+radon_three <- c("LAC QUI PARLE", "AITKIN", "HENNEPIN")
+data.frame(
+  houses = as.vector(radon_n[radon_three]),
+  complete = round(radon_complete, 3),
+  none = round(radon_ybar[radon_three], 3),
+  partial = round(radon_partial[radon_three], 3)
+)
+```
+
+In each county,
+the partial-pooling estimate is between the no-pooling estimate
+and the model's estimate of the overall mean $\mu$,
+which is `r round(fixef(radon_lmer0)[[1]], 3)`.
+In Hennepin County, which has the most houses of the three,
+partial pooling barely changes the no-pooling estimate.
+In Lac Qui Parle County, which has the fewest,
+it changes the estimate the most.
+
+:::

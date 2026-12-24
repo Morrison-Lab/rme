@@ -1,0 +1,23 @@
+:::{#exm-multilevel-model}
+#### A multilevel model for county radon levels
+
+<!-- no-figure: the example states the two equations of a model, before any data are fit -->
+
+Let $Y_{ij}$ be the log radon level in house $i$ of county $j$,
+in the data of @exm-radon-data.
+A multilevel model has one equation for each level of the data:
+
+$$
+\ba
+Y_{ij} &= \mu_j + \epsilon_{ij}, & \epsilon_{ij} &\siid \ndist{0, \sigma^2} && \text{(houses)}
+\\
+\mu_j &= \mu + \alpha_j, & \alpha_j &\siid \ndist{0, \sigma_\alpha^2} && \text{(counties)}
+\ea
+$$ {#eq-multilevel-radon}
+
+The second equation gives the county means $\mu_j$ a distribution,
+which is what makes this model multilevel.
+Without the second equation,
+the 85 county means would be 85 unrelated parameters.
+
+:::

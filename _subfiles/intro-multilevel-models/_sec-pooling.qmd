@@ -1,4 +1,4 @@
-A **multilevel model** is a [regression model](Intro-to-GLMs.qmd#def-regression-model)
+A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](Intro-to-GLMs.qmd#def-regression-model)
 whose coefficients are allowed to vary by group,
 with the group-level coefficients themselves given a model
 [@gelman2006data, Chapter 12].
@@ -9,18 +9,38 @@ are the simplest multilevel models.
 
 {{< include _subfiles/intro-multilevel-models/_exm-radon-data.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-multilevel-model.qmd >}}
+
 Let $\mu_j \eqdef \mu + \alpha_j$ denote the true mean log radon level in county $j$.
 There are three ways to estimate it
 [@gelman2006data, Chapter 12]:
+complete pooling, no pooling, and partial pooling.
 
-- **Complete pooling** ignores the counties
-and estimates every county's mean by the overall mean.
-- **No pooling** estimates each county's mean by its own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$,
-which is very noisy for counties with only one or two houses.
-- **Partial pooling** fits the random-intercept model
-$Y_{ij} = \mu + \alpha_j + \epsilon_{ij}$ for house $i$ in county $j$
-(@def-one-way-re, with the roles of the indices swapped and unequal group sizes $n_j$)
-and estimates each county's mean as a compromise between $\bar{y}_j$ and $\mu$.
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-complete-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-complete-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-no-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-no-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-partial-pooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-partial-pooling.qmd >}}
 
 {{< slidebreak >}}
 
@@ -32,11 +52,16 @@ and estimates each county's mean as a compromise between $\bar{y}_j$ and $\mu$.
 
 The weight $w_j$ increases with the group size $n_j$:
 large groups keep estimates close to their own sample means,
-and small groups are pulled, or **shrunk**, toward the overall mean.
+and small groups are pulled, or **shrunk**, toward the overall mean,
+as @fig-radon-shrinkage shows.
 
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-multilevel-models/_exm-radon-shrinkage.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_fig-radon-shrinkage.qmd >}}
 
 The weight $w_j$ is not arbitrary:
 even without the normality assumptions,

@@ -1,0 +1,24 @@
+:::{#exm-no-pooling}
+#### No pooling of the county radon levels
+
+<!-- no-figure: the example reads three estimates from a table, and fig-radon-shrinkage draws the estimates of every county -->
+
+No pooling averages the houses of each county in @exm-radon-data separately.
+The three counties with the largest estimates are:
+
+```{r}
+#| label: radon-no-pooling
+#| code-fold: show
+radon_ybar <- tapply(radon$log_radon, radon$county, mean)
+radon_top <- order(radon_ybar, decreasing = TRUE)[1:3]
+data.frame(
+  houses = as.vector(radon_n)[radon_top],
+  no_pooling = round(radon_ybar[radon_top], 3)
+)
+```
+
+All three have very few houses.
+An average of so few outcomes varies a lot from sample to sample,
+so these large estimates may be due to chance.
+
+:::
