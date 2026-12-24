@@ -1,6 +1,8 @@
 :::{#rem-hazard-range}
 #### A hazard can be any number from 0 upward
 
+<!-- one-point-remark-ok: the example, the conclusion and the comparison with densities all support the title -->
+
 [A hazard is never negative](https://morrison-lab.github.io/pds/random-variables.html#thm-hazard-nonnegative),
 but it can be arbitrarily large.
 By @thm-time-unit-hazard,

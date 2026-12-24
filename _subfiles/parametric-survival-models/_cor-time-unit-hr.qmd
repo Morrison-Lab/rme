@@ -5,7 +5,8 @@ Let $T_1$ and $T_0$ be [continuous random variables](https://morrison-lab.github
 with [hazard functions](intro-to-survival-analysis.qmd#def-hazard) $\haz_{T_1}$ and $\haz_{T_0}$.
 Let $U_1 \eqdef T_1 / c$ and $U_0 \eqdef T_0 / c$
 be the same times in a new unit equal to $c > 0$ old units.
-At every moment when group 0's [hazard](intro-to-survival-analysis.qmd#def-hazard) is positive,
+By @thm-time-unit-hazard,
+at every moment when group 0's [hazard](intro-to-survival-analysis.qmd#def-hazard) is positive,
 the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards is the same in both units:
 
 $$
