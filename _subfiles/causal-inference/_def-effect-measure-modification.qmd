@@ -1,6 +1,8 @@
 :::{#def-effect-measure-modification}
 #### Effect measure modification, effect modification
 
+<!-- wiktionary-link: wrong-sense: effect modification -->
+
 Let $A$ be a binary treatment,
 $\Outvar$ an [outcome](Intro-to-GLMs.qmd#def-outcome),
 and $Z$ a [covariate](Intro-to-GLMs.qmd#def-predictors).
@@ -12,8 +14,7 @@ when it compares $A = 1$ with $A = 0$ among people with $Z = z$.
 **Effect measure modification**,
 also called **effect modification**,
 by $Z$ is present when two values $z$ and $z'$ of the covariate have different values of $\param$
-[@wikipedia_effect_modification;
-@wiktionary_effect;
+[@wiktionary_effect;
 @wiktionary_measure;
 @wiktionary_modification]:
 
