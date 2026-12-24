@@ -1,0 +1,76 @@
+::: {#exm-binomial-deviance}
+#### Binomial deviance for the beetle mortality data
+
+In an experiment on flour beetles,
+groups of beetles were exposed to different doses of carbon disulphide.
+The number that died in each group is in the [beetle mortality data](Intro-to-GLMs.qmd#fig-beetles_1a).
+@fig-binomial-deviance shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion)
+and a [logistic regression model](logistic-regression.qmd#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve -->
+We compute the [deviance](#def-deviance) from @eq-binomial-deviance,
+and compare it with the deviance that R reports:
+
+```{r}
+#| label: binomial-deviance-by-hand
+#| code-fold: show
+data(BeetleMortality, package = "glmx")
+beetle_fit <- glm(
+  cbind(died, n - died) ~ dose,
+  family = binomial,
+  data = BeetleMortality
+)
+stopifnot(beetle_fit$converged)
+
+# a term with a zero count contributes zero
+dev_term <- function(observed, expected) {
+  ifelse(observed == 0, 0, observed * log(observed / expected))
+}
+beetle_dev <- BeetleMortality |>
+  dplyr::mutate(
+    survived = n - died,
+    expected_died = n * fitted(beetle_fit),
+    expected_survived = n - expected_died,
+    term = 2 * (
+      dev_term(died, expected_died) +
+        dev_term(survived, expected_survived)
+    )
+  )
+
+sum(beetle_dev$term)
+deviance(beetle_fit)
+```
+
+Both calculations give $D = `r round(deviance(beetle_fit), 2)`$.
+
+:::: {#fig-binomial-deviance}
+
+```{r}
+#| fig-alt: >-
+#|   Scatter plot of the proportion of beetles that died against dose,
+#|   for eight dose groups, with an S-shaped fitted curve.
+#|   The proportion rises from about 0.1 at the lowest dose
+#|   to 1 at the highest dose.
+#|   The points lie close to the curve.
+#|   The third and fourth points lie below the curve,
+#|   and the last four lie on or very near it.
+beetle_grid <- data.frame(
+  dose = seq(
+    min(BeetleMortality$dose),
+    max(BeetleMortality$dose),
+    length.out = 200
+  )
+)
+beetle_grid$p_hat <- predict(beetle_fit, beetle_grid, type = "response")
+ggplot(BeetleMortality) +
+  aes(x = dose) +
+  geom_line(aes(y = p_hat), data = beetle_grid, color = "#D55E00") +
+  geom_point(aes(y = died / n)) +
+  labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died") +
+  theme_bw()
+```
+
+The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](logistic-regression.qmd#def-logistic-regression) curve follows <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve -->
+the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died.
+
+::::
+
+:::

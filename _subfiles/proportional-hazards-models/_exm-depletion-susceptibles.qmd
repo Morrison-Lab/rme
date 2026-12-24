@@ -1,0 +1,105 @@
+:::{#exm-depletion-susceptibles}
+#### A harmful treatment with a hazard ratio less than 1
+
+```{r}
+#| label: depletion-calc
+#| code-fold: true
+theta <- 2
+haz_low <- 0.02
+haz_high <- 0.40
+share_high <- 0.5
+
+# survival, population hazard, and high-risk share among those still at risk
+population <- function(t, a) {
+  s_low <- exp(-haz_low * theta^a * t)
+  s_high <- exp(-haz_high * theta^a * t)
+  surv <- (1 - share_high) * s_low + share_high * s_high
+  high <- share_high * s_high / surv
+  data.frame(
+    t = t,
+    arm = ifelse(a == 1, "Treated", "Control"),
+    surv = surv,
+    high = high,
+    haz = theta^a * ((1 - high) * haz_low + high * haz_high)
+  )
+}
+year5 <- rbind(population(5, 1), population(5, 0))
+hr5 <- year5$haz[1] / year5$haz[2]
+stopifnot(hr5 < 1, all(population(1:10, 1)$surv < population(1:10, 0)$surv))
+pct <- function(x) paste0(round(100 * x), "%")
+```
+
+In a large randomized trial,
+half of the people have a low constant [hazard](intro-to-survival-analysis.qmd#def-hazard), `r haz_low` [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per year without treatment.
+The other half have a high constant hazard, `r format(haz_high, nsmall = 2)` events per year without treatment.
+The treatment multiplies everyone's hazard by `r theta`, at every time.
+So the treatment harms every person throughout the trial,
+and [proportional hazards](#def-ph-model) hold within each [risk](binary-outcome-associations.qmd#def-risk-epi) group.
+
+@fig-depletion-susceptibles shows what happens in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+
+- *High-risk share.*
+  High-risk people have events first, and they have them faster under treatment.
+  At 5 years, they are `r pct(year5$high[1])` of the treated people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk)
+  and `r pct(year5$high[2])` of the untreated people still at risk.
+- *[Hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).*
+  By @thm-population-hazard, the treated hazard is now a mean over mostly low-risk people.
+  The population hazard ratio starts at `r theta`,
+  and it is `r round(hr5, 2)` at 5 years,
+  although the treatment helps nobody.
+- *[Survival](intro-to-survival-analysis.qmd#def-surv-fn).*
+  Survival is worse under treatment at every time after baseline:
+  `r pct(year5$surv[1])` of the treated group and `r pct(year5$surv[2])` of the untreated group
+  have no event by 5 years.
+
+::::{#fig-depletion-susceptibles}
+
+```{r}
+#| label: depletion-susceptibles
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Three panels over 10 years. In the first, the high-risk share among people still at risk falls from 50 percent in both arms, and it falls faster in the treated arm. In the second, the population hazard ratio falls from 2 to about 0.8 near year 5, then rises to about 1.4 at year 10, with a dashed line at 1. In the third, survival falls from 1 in both arms, and the treated curve is lower at every time after baseline."
+times <- seq(0, 10, by = 0.05)
+treated <- population(times, 1)
+control <- population(times, 0)
+arms <- rbind(treated, control)
+panels <- c("High-risk share", "Hazard ratio", "Survival")
+curves <- rbind(
+  data.frame(t = arms$t, value = arms$high, arm = arms$arm, panel = panels[1]),
+  data.frame(
+    t = times,
+    value = treated$haz / control$haz,
+    arm = "Treated vs. control",
+    panel = panels[2]
+  ),
+  data.frame(t = arms$t, value = arms$surv, arm = arms$arm, panel = panels[3])
+)
+curves$panel <- factor(curves$panel, levels = panels)
+reference <- data.frame(value = 1, panel = factor(panels[2], levels = panels))
+ggplot(curves) +
+  aes(x = t, y = value, colour = arm) +
+  geom_hline(aes(yintercept = value), data = reference, linetype = "dashed") +
+  geom_line(linewidth = 0.8) +
+  facet_wrap(~panel, scales = "free_y") +
+  expand_limits(y = 0) +
+  scale_colour_manual(
+    values = c(
+      Control = "steelblue",
+      Treated = "darkorange",
+      "Treated vs. control" = "black"
+    )
+  ) +
+  labs(x = "Years since randomization", y = "", colour = "") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Depletion of susceptibles](#def-depletion-susceptibles) in a hypothetical trial, where treatment doubles every person's [hazard](intro-to-survival-analysis.qmd#def-hazard).
+
+::::
+
+If we could observe the risk group and adjust for it,
+the hazard ratio would be `r theta` at every time.
+In practice, we rarely know every cause of the event.
+:::
