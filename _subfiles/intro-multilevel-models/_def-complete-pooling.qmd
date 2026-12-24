@@ -4,7 +4,8 @@
 Suppose that group $j$ has $\nobs_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$,
 and that all the groups together have $\nobs$.
 **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group's mean
-by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $\nobs$ outcomes [@wiktionary_complete; @wiktionary_pooling]:
+by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $\nobs$ outcomes
+[@wiktionary_complete; @wiktionary_pooling]:
 
 $$
 \emean_j^{\text{complete}} \eqdef \frac{1}{\nobs} \sum_j \sumto{i}{\nobs_j} \outvar_{ij}
