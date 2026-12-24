@@ -9,7 +9,8 @@ with shape $\alpha$ and mean $\mu(\vx)$:
 $$Y \given \vX = \vx \sim \dGamf{\alpha, \frac{\alpha}{\mu(\vx)}}$$ {#eq-gamma-regression}
 
 The shape $\alpha$ is the same for every covariate pattern.
-A common [link function](Intro-to-GLMs.qmd#def-link-function) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
+The model can use any [link function](Intro-to-GLMs.qmd#def-link-function) for the mean.
+A common choice is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
 the model then sets $\logf{\mu(\vx)} = \reglincomb$
 [@vittinghoff2e, Section 8.2, pp. 314--316].
 
