@@ -1,0 +1,19 @@
+:::{#exm-ph-risk-set-cov}
+#### Risk-set covariance with one binary covariate
+
+<!-- no-figure: one short calculation -->
+
+In @exm-ph-risk-set-mean, the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is 0 or 1,
+and the exposed subjects' share of the [risk-set score total](#def-ph-risk-set-score) is $\samplemean{\predvar}{i}$.
+So the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has one element,
+which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable with mean $\samplemean{\predvar}{i}$:
+
+$$
+\ba
+V_i &= \samplemean{\predvar}{i} \sqf{1 - \samplemean{\predvar}{i}} + \paren{1 - \samplemean{\predvar}{i}} \sqf{0 - \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &= \samplemean{\predvar}{i} \paren{1 - \samplemean{\predvar}{i}} \cb{\paren{1 - \samplemean{\predvar}{i}} + \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &= \samplemean{\predvar}{i} \paren{1 - \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\ea
+$$ {#eq-cox-four-cov}
+
+:::

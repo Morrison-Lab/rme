@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-prac-r2}
 #### Coefficient of determination
 (adapted from @kleinbaum2014applied, Chapter 7)
@@ -51,7 +49,7 @@ For example:
 - The true relationship may be nonlinear,
   and a high $R^2$ can still be achieved with a linear model over a limited range.
 - Important [confounders](causal-inference.qmd#def-confounder) or interaction terms may be omitted.
-- The [residuals](Linear-models-overview.qmd#def-resid-fitted) may violate the model assumptions
+- The [residuals](linear-model-diagnostics.qmd#def-resid-fitted) may violate the model assumptions
   (non-normality, [heteroscedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked), dependence),
   which would invalidate inference even with high $R^2$.
 

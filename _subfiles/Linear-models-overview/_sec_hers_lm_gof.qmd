@@ -1,7 +1,7 @@
 ::: notes
 We compare the parallel-planes model (`hers_lm1`: `LDL ~ age + BMI`)
 and the [interaction](Intro-to-GLMs.qmd#def-interaction) model (`hers_lm2`: `LDL ~ age + BMI + age:BMI`)
-using [AIC](#def-aic), [BIC](#def-bic), and [deviance](#def-deviance).
+using [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), and [deviance](linear-models-fit-and-selection.qmd#def-deviance).
 Lower AIC and BIC values indicate a better trade-off between fit and complexity;
 lower deviance indicates a better-fitting model
 (but adding parameters lowers deviance, whether or not they help).
@@ -57,7 +57,7 @@ Deviance for the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`
 The interaction model has marginally lower deviance (@tbl-hers-deviance) ---
 as it must, since adding a parameter can only reduce the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) ---
 but the reduction is tiny relative to the total.
-The [likelihood ratio test](logistic-regression.qmd#def-lrt) in @tbl-hers-lrt formally tests
+The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) in @tbl-hers-lrt formally tests
 whether that improvement is larger than we would expect by chance from one extra parameter.
 :::
 

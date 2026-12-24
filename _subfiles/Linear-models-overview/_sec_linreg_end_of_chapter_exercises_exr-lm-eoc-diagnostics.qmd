@@ -1,0 +1,33 @@
+::: {#exr-lm-eoc-diagnostics}
+Diagnostics from observed residual patterns.
+
+Adapted from
+the residual-diagnostics example in
+[@dunn2018generalized, Chapter 3].
+
+Dataset summary:
+The
+`mtcars`
+dataset contains one row per car model.
+Variable definitions:
+
+- $Y$:
+  fuel economy (`mpg`)
+- $X$:
+  vehicle weight (`wt`)
+- $H$:
+  horsepower (`hp`)
+
+Consider the model
+
+$$
+\E{Y|X=x,H=h}
+= \b_0 + \b_Xx + \b_Hh.
+$$
+
+Based on the residual-vs-fitted
+and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot)
+in @fig-eoc-lm-diagnostics,
+which assumptions look most questionable?
+State one practical follow-up step.
+:::

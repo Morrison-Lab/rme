@@ -32,10 +32,25 @@ book:
        - chapters/schedule.qmd
     - part: chapters/Intro-to-GLMs.qmd
       chapters:
+       - chapters/canonical-links.qmd
+    - part: "Linear Models"
+      chapters:
        - chapters/Linear-models-overview.qmd
+       - chapters/linear-models-fit-and-selection.qmd
+       - chapters/linear-model-diagnostics.qmd
+       - chapters/independence-diagnostics.qmd
+       - chapters/linear-models-inference.qmd
+       - chapters/hers-linear-models.qmd
+    - part: "Binary and Count Outcomes"
+      chapters:
        - chapters/binary-outcome-associations.qmd
        - chapters/logistic-regression.qmd
+       - chapters/fitting-logistic-regression-models.qmd
+       - chapters/multiple-logistic-regression.qmd
+       - chapters/odds-ratio-alternatives.qmd
        - chapters/count-regression.qmd
+    - part: "Model Building and Extensions"
+      chapters:
        - chapters/causal-inference.qmd
        - chapters/predictor-selection.qmd
        - chapters/intro-multilevel-models.qmd
@@ -47,17 +62,20 @@ book:
        - chapters/proportional-hazards-models.qmd
        - chapters/fitting-proportional-hazards-models.qmd
        - chapters/building-cox-models.qmd
+       - chapters/additive-hazards-models.qmd
        - chapters/parametric-survival-models.qmd
+    - part: "Review"
+      chapters:
        - chapters/midterm-2-review-session.qmd
-    - chapters/top-ten-concepts.qmd
+       - chapters/top-ten-concepts.qmd
+       - chapters/exam-formula-sheet.qmd
+       - chapters/common-mistakes.qmd
   references: chapters/references.qmd
   appendices:
     - chapters/appendices-are-prereqs.qmd
-    - chapters/common-mistakes.qmd
     - chapters/package-versions.qmd
     - chapters/intro-to-R.qmd
     - chapters/CONTRIBUTING.qmd
-    - chapters/exam-formula-sheet.qmd
     - chapters/practice-exam-mle-linreg.qmd
     - chapters/concept-map.qmd
   back-to-top-navigation: true

@@ -1,0 +1,66 @@
+:::{#exm-regression-dilution-factor}
+#### Predicting and correcting the flatter slope
+
+By @lem-reliability-ratio, the [reliability ratio](#def-reliability-ratio) is at most 1,
+so classical error moves the [slope](#def-population-slope) toward 0.
+
+The reliability ratio of measured BMI is `r sprintf("%.3f", bmi_reliability)` (@exm-reliability-ratio),
+so @thm-regression-dilution gives a [slope of](#def-population-slope) $`r sprintf("%.3f", bmi_reliability)` \times `r sprintf("%.3f", bmi_slope)` = `r sprintf("%.3f", bmi_reliability * bmi_slope)`$ for measured BMI.
+The simulated [slope](#def-population-slope) is `r sprintf("%.3f", noisy_slope)`,
+which differs slightly
+because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.
+
+A study that knew only the measured values and the reliability ratio could correct its slope by dividing:
+$`r sprintf("%.3f", noisy_slope)` / `r sprintf("%.3f", bmi_reliability)` = `r sprintf("%.3f", noisy_slope / bmi_reliability)`$,
+close to the slope of `r sprintf("%.3f", bmi_slope)` for true BMI.
+@fig-regression-dilution-factor repeats the comparison with new simulated errors of different sizes.
+
+:::{#fig-regression-dilution-factor}
+
+```{r}
+#| label: regression-dilution-factor-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it."
+set.seed(391)
+dilution_slope <- function(error_sd, x, y) {
+  noisy_x <- x + rnorm(length(x), sd = error_sd)
+  cov(noisy_x, y) / var(noisy_x)
+}
+dilution_curve <- function(error_sd, x, y) {
+  cov(x, y) / (var(x) + error_sd^2)
+}
+bmi_glucose <- list(x = hers_me$BMI, y = hers_me$glucose)
+tibble::tibble(
+  error_sd = 0:15,
+  slope = vapply(
+    error_sd,
+    dilution_slope,
+    numeric(1),
+    x = bmi_glucose$x,
+    y = bmi_glucose$y
+  )
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = error_sd, y = slope) +
+  ggplot2::geom_function(
+    fun = dilution_curve,
+    args = bmi_glucose,
+    colour = "blue"
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Standard deviation of the error (kg/m²)",
+    y = "Slope (mg/dL per kg/m²)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Slope of](#def-population-slope) glucose on measured BMI for errors of different sizes.
+Dots are simulated [slopes](#def-population-slope), one for each size of error.
+The curve is the slope from @thm-regression-dilution.
+
+:::
+
+:::

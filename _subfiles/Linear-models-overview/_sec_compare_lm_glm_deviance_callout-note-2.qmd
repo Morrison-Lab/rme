@@ -1,0 +1,21 @@
+::: callout-note
+This reference model is the [subject-specific saturated model](#def-subject-specific-saturated-model) (one parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)),
+not the **saturated** model (one parameter per distinct covariate pattern).
+They coincide only when there are no repeated covariate patterns ($q = n$).
+When patterns do repeat ($q < n$), the saturated model sets $\hat\pi_k = y_k/n_k$ per pattern,
+giving $\llik_{\text{sat}} < 0$.
+
+`deviance()` for ungrouped data **cannot** be used as a goodness-of-fit test
+against the $\chi^2$ distribution when $q < n$.
+The correct GOF statistic is $2(\llik_{\text{sat}} - \llik(\hat\beta))$,
+but R's `deviance()` for ungrouped data returns $-2\llik(\hat\regcoef)$ (using $\llik_{\text{ss}} = 0$).
+These two quantities differ by $-2\llik_{\text{sat}} > 0$ whenever $q < n$.
+Even if each covariate pattern has many replicates (large $n_k$),
+R's ungrouped deviance is the wrong statistic to compare against $\chi^2(q - p)$.
+To obtain a valid GOF test when patterns repeat,
+fit the model using **grouped** data (one row per pattern with $y_k$ and $n_k$),
+so that R uses the saturated model as its reference.
+
+For further discussion, see @dunn2018generalized [Chapter 9] and
+[this Stats Stack Exchange thread](https://stats.stackexchange.com/questions/626597/is-there-a-justification-for-the-bernoulli-deviance-in-the-r-stats-package).
+:::

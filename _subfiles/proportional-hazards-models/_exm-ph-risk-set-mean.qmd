@@ -1,0 +1,18 @@
+:::{#exm-ph-risk-set-mean}
+#### Risk-set covariate means for four subjects
+
+<!-- no-figure: three fractions -->
+
+In @exm-ph-partial-loglik, only the exposed subjects [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) add to the weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
+so the [risk-set covariate mean](#def-ph-risk-set-mean) is the exposed subjects' share of the [risk-set score total](#def-ph-risk-set-score):
+
+$$
+\samplemean{\predvar}{1} = \frac{2\ef{\regcoef}}{2 + 2\ef{\regcoef}} = \frac{\ef{\regcoef}}{1 + \ef{\regcoef}},
+\quad \samplemean{\predvar}{2} = \frac{\ef{\regcoef}}{2 + \ef{\regcoef}},
+\quad \samplemean{\predvar}{3} = \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}
+$$ {#eq-cox-four-means}
+
+If exposure has no effect ($\regcoef = 0$), the first mean is $1/2$,
+the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the four subjects who are exposed.
+If exposure doubles the [hazard](intro-to-survival-analysis.qmd#def-hazard), it is $2/3$.
+:::

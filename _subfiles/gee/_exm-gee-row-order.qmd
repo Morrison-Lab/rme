@@ -1,0 +1,22 @@
+:::{#exm-gee-row-order}
+#### The cattle data sorted by period
+
+<!-- no-figure: the example is about a count of clusters, which the code prints. -->
+
+Sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd
+changes how many clusters `geeglm()` finds:
+
+```{r}
+#| label: cbpp-gee-unsorted
+#| code-fold: show
+cbpp_unsorted <- update(
+  cbpp_gee,
+  data = dplyr::arrange(cbpp_animals, period, herd)
+)
+length(cbpp_unsorted$geese$clusz)
+length(cbpp_gee$geese$clusz)
+```
+
+It finds `r length(cbpp_unsorted$geese$clusz)` clusters instead of `r length(cbpp_gee$geese$clusz)`,
+with no error or warning.
+:::

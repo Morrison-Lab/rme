@@ -1,0 +1,51 @@
+---
+title: "Inference about Linear Models"
+format:
+  html:
+    include-in-header:
+      - ../moved-anchors-linear-models-inference.html
+      - ../moved-anchors.html
+  revealjs:
+    output-file: linear-models-inference-slides.html
+  pdf:
+    output-file: linear-models-inference-handout.pdf
+  docx:
+    output-file: linear-models-inference-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the inference and exercise sections of the linear models chapter and adds no topic -->
+
+```{r}
+include_reference_lines <- FALSE
+```
+
+{{< include _subfiles/Linear-models-overview/_setup-bw-models.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_setup-plot-pis-and-cis.qmd >}}
+
+This chapter draws inferences from a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+[Gaussian linear regression model](Linear-models-overview.qmd).
+The [Linear Models for the HERS Study](hers-linear-models.qmd) chapter applies these methods to a larger [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
+
+- the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+  and how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
+:::
+
+# Inference about Gaussian Linear Regression Models {#sec-infer-LMs}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_inference.qmd >}}
+
+# End-of-chapter exercises
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

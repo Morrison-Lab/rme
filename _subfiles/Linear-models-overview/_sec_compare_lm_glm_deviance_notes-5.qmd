@@ -1,0 +1,5 @@
+::: notes
+R's `deviance()` equals $-2\llik(\hat\regcoef)$,
+so R uses $\llik_{\text{ss}} = 0$ as its reference
+when data are ungrouped.
+:::

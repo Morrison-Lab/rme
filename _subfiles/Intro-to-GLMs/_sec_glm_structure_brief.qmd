@@ -1,6 +1,7 @@
 Generalized linear models have three components:
 
-1.   The **outcome distribution** family: $\p(Y|\mu(\vx))$
+1.   The **[outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution)** family, [conditional on](https://morrison-lab.github.io/pds/random-variables.html#def-cond-distribution) the [covariates](Intro-to-GLMs.qmd#def-predictors): <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
+$\p(\outvar \given \vX = \vx)$, with mean $\mean(\vx) \eqdef \condE{\Outvar}{\vX = \vx}$ <!-- check-informal-definitions: allow: local notation for the list -->
 
 2.  The **link function**: $g(\mu(\vx)) = \eta(\vx)$
 

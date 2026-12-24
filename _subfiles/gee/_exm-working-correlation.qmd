@@ -1,0 +1,51 @@
+:::{#exm-working-correlation}
+#### Two working correlations for four repeated measurements
+
+Suppose that each person is measured four times.
+An [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) [working correlation](#def-working-correlation) assumes that the four measurements are [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated).
+A first-order autoregressive working correlation assumes that measurements closer in time are more alike.
+In @fig-working-correlation,
+neighboring measurements have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.5,
+and each further step in time multiplies the correlation by 0.5 again.
+
+:::{#fig-working-correlation}
+
+```{r}
+#| label: working-correlation-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two four by four grids of correlations between measurements 1 to 4. In the independence grid the diagonal cells hold 1 and all others hold 0. In the autoregressive grid the diagonal cells hold 1 and the others hold 0.5 one step from the diagonal, 0.25 two steps away, and 0.125 three steps away."
+correlation_layers <- list(
+  ggplot2::aes(x = column, y = row, fill = correlation),
+  ggplot2::geom_tile(colour = "white"),
+  ggplot2::geom_text(
+    ggplot2::aes(label = correlation, colour = correlation > 0.6)
+  ),
+  ggplot2::scale_fill_gradient(low = "grey90", high = "steelblue4"),
+  ggplot2::scale_colour_manual(values = c("FALSE" = "black", "TRUE" = "white")),
+  ggplot2::scale_y_reverse(),
+  ggplot2::coord_equal(),
+  ggplot2::theme_minimal(),
+  ggplot2::theme(legend.position = "none")
+)
+tidyr::expand_grid(
+  version = c("Independence", "Autoregressive"),
+  row = 1:4,
+  column = 1:4
+) |>
+  dplyr::mutate(
+    base = ifelse(version == "Independence", 0, 0.5),
+    correlation = base^abs(row - column),
+    version = factor(version, levels = c("Independence", "Autoregressive"))
+  ) |>
+  ggplot2::ggplot() +
+  correlation_layers +
+  ggplot2::facet_wrap(~version) +
+  ggplot2::labs(x = "Measurement", y = "Measurement")
+```
+
+[Independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) and first-order autoregressive [working correlations](#def-working-correlation) for four measurements of one person.
+
+:::
+
+:::

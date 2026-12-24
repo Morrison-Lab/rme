@@ -1,0 +1,47 @@
+:::{#sol-cascade-poisson-check}
+#### Recover the one-line log-likelihood
+
+<!-- restated-ok: it recovers the formula that the exercise starts from -->
+
+Start with the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of one person:
+
+$$
+\ba
+\llik_i(\vb)
+&= \logf{\Lik_i(\vb)}
+&& \text{(line 2)}
+\\
+&= \logf{\frac{\mean_i^{\outvar_i} \expf{-\mean_i}}{\outvar_i!}}
+&& \text{(line 3)}
+\\
+&= \logf{\mean_i^{\outvar_i} \expf{-\mean_i}} - \logf{\outvar_i!}
+&& \text{(log of ratio)}
+\\
+&= \logf{\mean_i^{\outvar_i}} + \logf{\expf{-\mean_i}} - \logf{\outvar_i!}
+&& \text{(log of product)}
+\\
+&= \outvar_i \logf{\mean_i} + \logf{\expf{-\mean_i}} - \logf{\outvar_i!}
+&& \text{(log of power)}
+\\
+&= \outvar_i \logf{\mean_i} - \mean_i - \logf{\outvar_i!}
+&& \text{(log and exp cancel)}
+\\
+&= \outvar_i \logf{t_i \lambda_i} - t_i \lambda_i - \logf{\outvar_i!}
+&& \text{(line 4)}
+\\
+&= \outvar_i \paren{\logf{t_i} + \logf{\lambda_i}} - t_i \lambda_i - \logf{\outvar_i!}
+&& \text{(log of product)}
+\\
+&= \outvar_i \paren{\logf{t_i} + \logf{\expf{\lincomp_i}}} - t_i \expf{\lincomp_i} - \logf{\outvar_i!}
+&& \text{(line 5)}
+\\
+&= \outvar_i \paren{\logf{t_i} + \lincomp_i} - t_i \expf{\lincomp_i} - \logf{\outvar_i!}
+&& \text{(log and exp cancel)}
+\\
+&= \outvar_i \paren{\logf{t_i} + \vx_i \cdot \vb} - t_i \expf{\vx_i \cdot \vb} - \logf{\outvar_i!}
+&& \text{(line 6)}
+\ea
+$$ {#eq-poisson-cascade-check}
+
+Adding up the $\nobs$ people, by line 1, gives @eq-poisson-loglik-one-line.
+:::

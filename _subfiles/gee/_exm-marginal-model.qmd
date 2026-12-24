@@ -1,0 +1,78 @@
+:::{#exm-marginal-model}
+#### A typical herd and the average herd
+
+The [mixed model](#def-mixed-model) in @exm-cbpp has a separate [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new case for each herd.
+A typical herd has $\alpha_j = 0$.
+
+```{r}
+#| label: marginal-model-probabilities
+#| code-fold: true
+cbpp_eta <- fixef(cbpp_glmer)[1] + c(0, fixef(cbpp_glmer)[-1])
+cbpp_sd <- attr(VarCorr(cbpp_glmer)$herd, "stddev")
+average_prob <- function(eta, herd_sd) {
+  integrand <- function(a) plogis(eta + a) * dnorm(a, sd = herd_sd)
+  integrate(integrand, -Inf, Inf)$value
+}
+cbpp_typical <- plogis(cbpp_eta)
+cbpp_average <- vapply(cbpp_eta, average_prob, numeric(1), herd_sd = cbpp_sd)
+odds_ratio <- function(prob, reference) {
+  exp(qlogis(prob) - qlogis(reference))
+}
+cbpp_average_or <- odds_ratio(cbpp_average[4], cbpp_average[1])
+```
+
+In period 1,
+its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) probability is $\expitf{`r sprintf("%.3f", cbpp_eta[1])`} = `r sprintf("%.3f", cbpp_typical[1])`$.
+Averaging the probability over the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the herd effects,
+$\ndist{0, `r sprintf("%.3f", cbpp_sd)`^2}$,
+gives `r sprintf("%.3f", cbpp_average[1])`.
+The average is larger
+because the [inverse logit function](binary-outcome-associations.qmd#def-expit) is not linear:
+a herd with a large positive effect gains more probability
+than a herd with an equally negative effect loses.
+
+In period 4,
+the two probabilities are `r sprintf("%.3f", cbpp_typical[4])` and `r sprintf("%.3f", cbpp_average[4])`.
+The [odds ratio](binary-outcome-associations.qmd#def-OR) for period 4 versus period 1
+is therefore `r sprintf("%.3f", odds_ratio(cbpp_typical[4], cbpp_typical[1]))` for a typical herd,
+and `r sprintf("%.3f", cbpp_average_or)` for the population-averaged probabilities.
+@fig-marginal-model shows both sets of probabilities.
+
+:::{#fig-marginal-model}
+
+```{r}
+#| label: marginal-model-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Probability of a new case against period, 1 to 4. Fifteen thin gray lines, one per herd, start between 0.11 and 0.39 in period 1 and fall to between 0.02 and 0.12 in period 4. A solid line for a typical herd falls from 0.20 to 0.05, and a dashed line for the population average lies just above it, from 0.22 to 0.06."
+cbpp_probs <- tibble::tibble(
+  period = rep(1:4, times = 2),
+  version = rep(c("Typical herd", "Population average"), each = 4),
+  prob = c(cbpp_typical, cbpp_average)
+)
+cbpp_herds <- tidyr::expand_grid(herd = 1:15, period = 1:4) |>
+  dplyr::mutate(
+    prob = plogis(cbpp_eta[period] + ranef(cbpp_glmer)$herd[herd, 1])
+  )
+ggplot2::ggplot(cbpp_probs) +
+  ggplot2::aes(x = period, y = prob) +
+  ggplot2::geom_line(
+    data = cbpp_herds,
+    ggplot2::aes(group = herd),
+    colour = "grey75"
+  ) +
+  ggplot2::geom_line(ggplot2::aes(linetype = version), linewidth = 1) +
+  ggplot2::scale_linetype_manual(
+    values = c("Typical herd" = "solid", "Population average" = "dashed")
+  ) +
+  ggplot2::labs(x = "Period", y = "Probability of a new case", linetype = "") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new case by period.
+Each thin line is one herd.
+
+:::
+
+:::

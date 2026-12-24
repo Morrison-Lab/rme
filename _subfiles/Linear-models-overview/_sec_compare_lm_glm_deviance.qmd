@@ -13,7 +13,7 @@ and the resulting test statistics have different null distributions.
 
 #### Gaussian linear regression deviance
 
-From @eq-linreg-loglik, the Gaussian log-likelihood is:
+From the [Gaussian log-likelihood](Linear-models-overview.qmd#eq-linreg-loglik), the Gaussian log-likelihood is:
 
 $$
 \llik(\hat\beta, \hat\sigma^2)
@@ -59,9 +59,7 @@ deviance(bw_lm2)
 sum(residuals(bw_lm2)^2)
 ```
 
-::: notes
-The two expressions return the same value.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes.qmd >}}
 
 The Gaussian linear regression model can equivalently be fit as a GLM
 with `family = gaussian`, which also returns RSS as the deviance:
@@ -78,11 +76,7 @@ deviance(bw_lm2)
 deviance(bw_glm2)
 ```
 
-::: notes
-`deviance(bw_lm2)` and `deviance(bw_glm2)` return the same value,
-confirming that Gaussian linear regression is a special case of the GLM framework
-where the deviance equals RSS.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-2.qmd >}}
 
 #### Non-Gaussian GLM deviance
 
@@ -98,12 +92,26 @@ D = 2\sumin
 $$
 
 **Binomial:**
+Let $\outvar_i$ be the number of successes among the $\nobs_i$ trials in group $i$,
+and let $\est{\pi}_i$ be the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The fitted mean is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of successes:
+
+$$\emean_i \eqdef \nobs_i \est{\pi}_i$$ {#eq-binomial-fitted-mean} <!-- check-informal-definitions: allow: local notation for this section -->
+
+The deviance compares the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) of successes,
+and the observed and expected counts of failures:
 
 $$
 D = 2\sumin
-\sb{y_i \log\!\paren{\frac{y_i}{\hat\pi_i}}
-+ (n_i - y_i)\log\!\paren{\frac{n_i - y_i}{n_i - \hat\pi_i}}}
-$$
+\sb{\outvar_i \logf{\frac{\outvar_i}{\emean_i}}
++ (\nobs_i - \outvar_i)\logf{\frac{\nobs_i - \outvar_i}{\nobs_i - \emean_i}}}
+$$ {#eq-binomial-deviance}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-binomial-deviance.qmd >}}
+
+{{< slidebreak >}}
 
 For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed**
 rather than estimated.
@@ -114,24 +122,39 @@ $$D_1 - D_2 \;\dot \sim\; \chi^2_{p_2 - p_1}$$
 
 This asymptotic result replaces the exact F-test used for Gaussian models.
 
-#### Saturated vs. fully parametrized models with replicates {#sec-sat-vs-full}
+#### Two kinds of saturated model for data with replicates {#sec-sat-vs-full}
 
 When some covariate patterns appear more than once (i.e., when there are **replicates**),
 it is important to distinguish between two special models:
 
-- The **saturated model** has one free mean parameter per **distinct covariate pattern**
+- The [saturated model](#def-saturated-model) has one free mean parameter
+  per distinct covariate pattern
   ($q$ parameters, where $q \leq n$ is the number of unique patterns).
-- The **fully parametrized model** has one free mean parameter per **observation**
+- The [subject-specific saturated model](#def-subject-specific-saturated-model)
+  has one free mean parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
   ($n$ parameters).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-subject-specific-saturated-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-subject-specific-saturated-model.qmd >}}
+
+{{< slidebreak >}}
 
 When there are no replicates ($q = n$), these two coincide.
 When there are replicates ($q < n$), the saturated model constrains all
 observations sharing a covariate pattern to have the same mean,
 but places no constraint on means across different patterns.
-See @kleinbaum2010logistic for further discussion of this distinction.
 
 Deviance is always measured relative to the **saturated model**,
-not the fully parametrized model.
+not the subject-specific saturated model.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-saturated-model-names.qmd >}}
 
 ##### Gaussian deviance with replicates
 
@@ -154,13 +177,7 @@ D
 = \frac{\text{RSS} - \text{RSS}_{\text{sat}}}{\hat\sigma^2}
 $$
 
-::: callout-note
-R's `deviance()` applied to an `lm` object returns the **total fitted-model RSS**,
-not the deviance relative to the saturated model.
-To compute the deviance relative to the saturated model,
-subtract the saturated model's RSS:
-`deviance(lm_fit) - deviance(lm_saturated)`.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note.qmd >}}
 
 For the `birthweight` data, we can verify this directly using
 `bw_lm2` (the interaction model) and `lm_max` (the saturated model):
@@ -172,11 +189,7 @@ deviance(lm_max)                      # within-group (pure error) SS
 deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (deviance vs. saturated)
 ```
 
-::: notes
-The lack-of-fit SS (`deviance(bw_lm2) - deviance(lm_max)`) measures
-how much additional unexplained variation remains after accounting for
-pure measurement error within covariate patterns.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-3.qmd >}}
 
 ##### GLM deviance with replicates
 
@@ -194,17 +207,14 @@ D = 2\sum_{k=1}^q
 }
 $$
 
-::: notes
-By convention, terms with $y_k = 0$ or $y_k = n_k$ contribute zero to the sum,
-since $0\log(0) = 0$ in the limit.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-4.qmd >}}
 
 When binomial data is **ungrouped** (individual Bernoulli observations, $n_i = 1$),
-R uses the **fully parametrized** model as its reference ---
+R uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as its reference ---
 assigning $\hat\pi_i = y_i \in \{0, 1\}$ to each individual observation.
 Since each predicted probability is exactly 0 or 1,
 every Bernoulli likelihood contribution equals 1,
-and hence $\llik_{\text{fp}} = 0$.
+and hence $\llik_{\text{ss}} = 0$.
 Thus R's `deviance()` returns $-2\llik(\hat\beta)$.
 
 We can verify this directly:
@@ -218,35 +228,12 @@ x_ug <- rep(0:1, each = 3)
 y_ug <- c(0L, 1L, 0L, 1L, 1L, 0L)
 fit_ug <- glm(y_ug ~ x_ug, family = binomial)
 deviance(fit_ug)                     # R's deviance
--2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_fp = 0)
+-2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_ss = 0)
 ```
 
-::: notes
-The two values are equal, confirming that R uses $\llik_{\text{fp}} = 0$ as its reference
-when data are ungrouped.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-5.qmd >}}
 
-::: callout-note
-This reference model is the **fully parametrized** model (one parameter per observation),
-not the **saturated** model (one parameter per distinct covariate pattern).
-They coincide only when there are no repeated covariate patterns ($q = n$).
-When patterns do repeat ($q < n$), the saturated model sets $\hat\pi_k = y_k/n_k$ per pattern,
-giving $\llik_{\text{sat}} < 0$.
-
-`deviance()` for ungrouped data **cannot** be used as a goodness-of-fit test
-against the $\chi^2$ distribution when $q < n$.
-The correct GOF statistic is $2(\llik_{\text{sat}} - \llik(\hat\beta))$,
-but R's `deviance()` for ungrouped data returns $-2\llik(\hat\beta)$ (using $\llik_{\text{fp}} = 0$).
-These two quantities differ by $-2\llik_{\text{sat}} > 0$ whenever $q < n$.
-Even if each covariate pattern has many replicates (large $n_k$),
-R's ungrouped deviance is the wrong statistic to compare against $\chi^2(q - p)$.
-To obtain a valid GOF test when patterns repeat,
-fit the model using **grouped** data (one row per pattern with $y_k$ and $n_k$),
-so that R uses the saturated model as its reference.
-
-For further discussion, see @dunn2018generalized [Chapter 9] and
-[this Stats Stack Exchange thread](https://stats.stackexchange.com/questions/626597/is-there-a-justification-for-the-bernoulli-deviance-in-the-r-stats-package).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note-2.qmd >}}
 
 #### Summary
 

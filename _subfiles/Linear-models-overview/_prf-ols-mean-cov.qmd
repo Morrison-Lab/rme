@@ -2,7 +2,7 @@
 Write $\mathbf{A} \eqdef \inv{\tp{\mX}\mX}\tp{\mX}$,
 a $(p+1) \times n$ matrix that is fixed once we condition on $\mX$,
 so that $\evb = \mathbf{A}\vY$.
-Under @def-lm-general-form,
+Under the [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
 $\E{\vY \mid \mX} = \mX\vb$,
 and because the $Y_i$ are independent with common variance $\ss$,
 $\Cov{\vY \mid \mX} = \ss \bfI_n$.

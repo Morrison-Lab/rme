@@ -1,46 +1,96 @@
-
 :::{.callout-tip}
-This section is adapted from @dobson4e [§6.2-6.3] and 
+Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-general-form) are adapted from @dobson4e [§6.2-6.3] and
 @dunn2018generalized [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
 :::
 
-### Assumptions in linear regression models {.smaller .scrollable}
+# Assumptions and direct visualization {#sec-diagnose-LMs}
+
+## Assumptions in linear regression models {.smaller .scrollable}
 
 {{< include _subfiles/Linear-models-overview/_sec-linreg-assumptions.qmd >}}
 
-### Direct visualization
+## Direct visualization
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz.qmd >}}
 
-### Residuals {#sec-lm-residuals}
+# Checking the residuals
+
+## Residuals {#sec-lm-residuals}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals.qmd >}}
 
-### Marginal distributions of residuals
+# Distributions of the residuals {#sec-resid-distributions}
+
+## Marginal distributions of residuals
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid.qmd >}}
 
-### QQ plot of standardized residuals
+## QQ plot of standardized residuals
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot.qmd >}}
 
-### Formal diagnostic tests for linear regression assumptions
+## Alternatives to the QQ plot {#sec-qq-alternatives}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qq_alternatives.qmd >}}
+
+## Formal diagnostic tests for linear regression assumptions
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_formal_tests.qmd >}}
 
-### Conditional distributions of residuals
+## Conditional distributions of residuals
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid.qmd >}}
 
-### Cook's distance {#sec-cooks-distance}
+# Influence, hand-built diagnostics and independence
+
+## Cook's distance {#sec-cooks-distance}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance.qmd >}}
 
+## Outliers {#sec-lm-outliers}
 
-### Diagnostics constructed by hand
+A single unusual [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can come from a mistake in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+or it can be the most interesting observation in the study.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-lm-outlier.qmd >}}
+
+A large [residual](#def-resid-fitted) can show that an observation is an [outlier](#def-lm-outlier).
+To say how large is unusual,
+we compare the residual with its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd).
+The [standardized residual](#def-stred) does so,
+but an extreme observation also makes $\es$ larger,
+which makes its own standardized residual smaller.
+The next definition avoids this problem.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-external-stred.qmd >}}
+
+If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) linear model is correct and has $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+then $t_i$ has a t distribution with $\nobs - p - 1$ degrees of freedom <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
+[@faraway2002practical, section 7.3].
+We usually look at the largest of the $\nobs$ residuals,
+so each [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) needs a correction for making $\nobs$ comparisons.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-wcgs-outlier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-outlier-vs-influence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-outlier-actions.qmd >}}
+
+## Diagnostics constructed by hand
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_by_hand.qmd >}}
 
-### Diagnostics for the independence assumption
+## Diagnostics for the independence assumption
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_independence.qmd >}}
+The [Diagnostics for Independent Errors](independence-diagnostics.qmd) chapter
+covers how to check this assumption.

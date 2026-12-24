@@ -29,7 +29,7 @@ LOESS uses a local polynomial fit [@james2021islr2e, §7.5--7.6].
 
 ## GAMs: continuous outcome {.unnumbered}
 
-Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](Linear-models-overview.qmd#def-aic).
+Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 The book's lab [@james2021islr2e, §7.8.3] uses the `gam` package,
 with [smoothing splines](#def-smoothing-spline) `s(year, 4)` and `s(age, 5)` of 4 and 5 degrees of freedom.
 It compares, using `anova()`, a model without `year`, a model with `year` entering as a straight line,

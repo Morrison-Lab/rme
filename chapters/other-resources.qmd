@@ -186,7 +186,97 @@ confidence intervals, and P-values,
 and its documentation includes worked examples
 from epidemiology, causal inference, missing data, and survival analysis.
 
-### Machine Learning
+```{r}
+#| label: resource-list-setup
+#| include: false
+# The entries are in inst/extdata/resources.yml; add new ones there.
+resources <- yaml::read_yaml(
+  here::here("inst/extdata/resources.yml")
+)$entries
+
+chapter_link <- function(chapter) {
+  file <- paste0(chapter, ".qmd")
+  header <- rmarkdown::yaml_front_matter(here::here("chapters", file))
+  sprintf("[%s](%s)", header$title, file)
+}
+
+format_resource <- function(entry) {
+  chapters <- vapply(entry$chapters, chapter_link, character(1))
+  paste0(
+    "- [", entry$title, "](", entry$url, ")",
+    if (!is.null(entry$by)) paste0(", by ", entry$by),
+    ".\n  ", entry$about,
+    if (length(chapters) > 0) {
+      paste0("\n  Related chapters: ", paste(chapters, collapse = ", "), ".")
+    },
+    "\n"
+  )
+}
+
+list_resources <- function(entries, topic) {
+  in_topic <- vapply(entries, function(entry) entry$topic == topic, logical(1))
+  cat(
+    vapply(entries[in_topic], format_resource, character(1)),
+    sep = "\n"
+  )
+}
+```
+
+### Regression {.unnumbered}
+
+```{r}
+#| label: resources-regression
+#| echo: false
+#| output: asis
+list_resources(resources, "regression")
+```
+
+### Survival analysis {.unnumbered}
+
+```{r}
+#| label: resources-survival
+#| echo: false
+#| output: asis
+list_resources(resources, "survival")
+```
+
+### Epidemiology {.unnumbered}
+
+```{r}
+#| label: resources-epidemiology
+#| echo: false
+#| output: asis
+list_resources(resources, "epidemiology")
+```
+
+### Software and programming {.unnumbered}
+
+```{r}
+#| label: resources-software
+#| echo: false
+#| output: asis
+list_resources(resources, "software")
+```
+
+### Statistical theory {.unnumbered}
+
+```{r}
+#| label: resources-theory
+#| echo: false
+#| output: asis
+list_resources(resources, "theory")
+```
+
+### History of statistics {.unnumbered}
+
+```{r}
+#| label: resources-history
+#| echo: false
+#| output: asis
+list_resources(resources, "history")
+```
+
+### Machine Learning {.unnumbered}
 
 {{< include _subfiles/other-resources/_sec-machine-learning.qmd >}}
 
@@ -208,3 +298,15 @@ Other similar courses at UC Davis:
   - emphasizes methods for analyzing categorical outcomes and predictors (i.e. contingency tables).
 - [STA 207](https://catalog.ucdavis.edu/search/?q=STA+207) 
 "Statistical Methods for Research II"
+
+These UC Davis courses cover related topics:
+
+- [PBG 231/ECL 231](https://catalog.ucdavis.edu/search/?P=PBG%20231)
+"Mathematical Methods in Population Biology" <!-- check-term-links: allow: part of a course title -->
+  - covers difference equation <!-- check-term-links: allow: a recurrence relation, not a difference of coefficients -->
+  and differential equation models.
+- [HDE 117/ENT 117](https://catalog.ucdavis.edu/search/?P=HDE%20117)
+"Longevity"
+  - includes basic demographic techniques, such as life tables,
+  which are related to [survival analysis](intro-to-survival-analysis.qmd).
+  - The catalog says that the course is no longer offered starting in Spring 2027.

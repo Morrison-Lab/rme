@@ -1,0 +1,38 @@
+:::{#fig-resid-hers-compare layout-ncol=2}
+
+:::{#fig-resids-intxn-hers-smooth-no-int-2}
+
+```{r}
+library(ggfortify)
+hers_lm_no_int |>
+  update(na.action = na.omit) |>
+  autoplot(
+    which = 1,
+    ncol = 1
+  ) +
+  geom_hline(yintercept = 0, col = "red")
+```
+
+no intercept term
+
+:::
+
+:::{#fig-resids-intxn-hers-smooth-with-int}
+
+```{r}
+hers_lm_with_int |>
+  update(na.action = na.omit) |>
+  autoplot(
+    which = 1,
+    ncol = 1
+  ) +
+  geom_hline(yintercept = 0, col = "red")
+```
+
+with intercept term
+
+:::
+
+[Residuals](#def-resid-fitted) of [interaction](Intro-to-GLMs.qmd#def-interaction) model for `hers` data, with and without intercept term
+
+:::

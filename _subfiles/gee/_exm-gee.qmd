@@ -1,0 +1,93 @@
+:::{#exm-gee}
+#### Period effects averaged over herds
+
+We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+with `geeglm()` from the `geepack` package [@halekoh2006geepack].
+The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is between animals,
+so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal.
+We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into `r sum(cbpp$size)` rows.
+Each row is one animal in one period.
+
+```{r}
+#| label: cbpp-gee
+#| code-fold: show
+cbpp_animals <-
+  cbpp |>
+  dplyr::mutate(healthy = size - incidence) |>
+  tidyr::pivot_longer(
+    c(incidence, healthy),
+    names_to = "status",
+    values_to = "animals"
+  ) |>
+  tidyr::uncount(animals) |>
+  dplyr::mutate(case = as.numeric(status == "incidence")) |>
+  dplyr::arrange(herd, period)
+
+cbpp_gee <- geepack::geeglm(
+  case ~ period,
+  id = herd,
+  data = cbpp_animals,
+  family = binomial,
+  corstr = "exchangeable"
+)
+summary(cbpp_gee)$coefficients
+cbpp_gee$geese$alpha
+```
+
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two animals in the same herd is `r sprintf("%.3f", cbpp_gee$geese$alpha)`,
+the value that we used in @fig-exchangeable-correlation.
+Averaged over herds,
+the [odds](binary-outcome-associations.qmd#def-odds) of a new case in period 4
+are $\expf{`r sprintf("%.3f", coef(cbpp_gee)[["period4"]])`} = `r sprintf("%.2f", exp(coef(cbpp_gee)[["period4"]]))`$ times the odds in period 1.
+Averaging the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from the [mixed model](#def-mixed-model) in @exm-marginal-model
+gave nearly the same [odds ratio](binary-outcome-associations.qmd#def-OR), `r sprintf("%.2f", cbpp_average_or)`.
+For a given herd,
+the mixed model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) an odds ratio of `r sprintf("%.2f", exp(fixef(cbpp_glmer)[["period4"]]))`.
+@fig-gee compares the two models for every period.
+
+:::{#fig-gee}
+
+```{r}
+#| label: cbpp-gee-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Odds ratios with 95% confidence intervals for periods 2, 3 and 4 versus period 1, on a log scale from about 0.09 to 0.81. In each period the marginal estimate, 0.38, 0.34 and 0.23, is slightly larger than the mixed model estimate, 0.37, 0.32 and 0.21."
+wald_or <- function(estimate, se, model) {
+  tibble::tibble(
+    period = 2:4,
+    model = model,
+    or = exp(estimate),
+    lower = exp(estimate - qnorm(0.975) * se),
+    upper = exp(estimate + qnorm(0.975) * se)
+  )
+}
+cbpp_glmer_coef <- summary(cbpp_glmer)$coefficients[-1, ]
+cbpp_gee_coef <- summary(cbpp_gee)$coefficients[-1, ]
+dplyr::bind_rows(
+  wald_or(cbpp_glmer_coef[, 1], cbpp_glmer_coef[, 2], "Mixed model"),
+  wald_or(cbpp_gee_coef[, 1], cbpp_gee_coef[, 2], "Marginal model (GEE)")
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = or, y = factor(period), colour = model, shape = model) +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(xmin = lower, xmax = upper),
+    position = ggplot2::position_dodge(width = 0.5)
+  ) +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(
+    x = "Odds ratio versus period 1 (log scale)",
+    y = "Period",
+    colour = "",
+    shape = ""
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Odds ratios](binary-outcome-associations.qmd#def-OR) for a new case versus period 1,
+from the [mixed model](#def-mixed-model) and the [marginal model](#def-marginal-model),
+with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::
+
+:::

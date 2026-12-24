@@ -22,7 +22,9 @@ Collapsibility
 Confounder
 DAGs
 De
+ECL
 EDA
+ENT
 EPV
 Ef
 Epi
@@ -34,6 +36,7 @@ GOF
 GitHub
 Grodstein
 Harrell
+HDE
 HDL
 HERS
 HSE
@@ -74,6 +77,7 @@ ORCID
 Orwoll
 Osteoporotic
 PBC
+PBG
 pds
 Pois
 Positivity
@@ -125,6 +129,7 @@ anticonservative
 antiderivative
 antiderivatives
 arg
+associational
 ba
 bidirected
 binom
@@ -135,6 +140,7 @@ bv
 callout
 cdot
 cdots
+cie
 cmprsk
 coef
 collapsibility
@@ -227,6 +233,7 @@ multipredictor
 multivariable
 ndist
 neq
+noncollapsible
 nonnegativity
 np
 nw
@@ -315,5 +322,8 @@ roadmap
 Zivich
 delicatessen
 Dobson
+Horvitz
+Hájek
 birthweight
+cie
 tibble

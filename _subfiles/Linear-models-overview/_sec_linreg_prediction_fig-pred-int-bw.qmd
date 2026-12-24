@@ -1,0 +1,8 @@
+:::{#fig-pred-int-bw}
+```{r}
+plot_PIs_and_CIs(bw, bw_lm2)
+```
+
+[Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for `birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact)
+
+:::

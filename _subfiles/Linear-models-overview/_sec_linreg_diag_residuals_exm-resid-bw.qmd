@@ -1,0 +1,33 @@
+:::{#exm-resid-bw}
+
+#### Residuals in `birthweight` data
+
+In @fig-bw-resids1,
+each dotted segment connects an observed birthweight
+to its [fitted value](Linear-models-overview.qmd#def-fitted-value) on the line.
+The signed length of the segment is the [residual](#def-resid-fitted):
+positive for [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) above the line and negative for observations below it.
+
+:::{#fig-bw-resids1}
+
+```{r}
+plot1_interact +
+  facet_wrap(~sex) +
+  geom_segment(
+    aes(
+      x = age,
+      y = predlm2,
+      xend = age,
+      yend = weight,
+      col = sex,
+      group = id
+    ),
+    linetype = "dotted"
+  )
+```
+
+[Fitted values](Linear-models-overview.qmd#def-fitted-value) and [residuals](#def-resid-fitted) for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
+
+:::
+
+:::

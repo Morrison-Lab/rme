@@ -1,0 +1,253 @@
+# Online courses, books, articles and software related to these notes.
+# chapters/other-resources.qmd builds its topic lists from this file.
+#
+# Each entry has:
+#   title, url: the link
+#   by:         authors (optional)
+#   topic:      regression, survival, epidemiology, software, theory, or history;
+#               a new topic also needs a heading and a chunk on that page
+#   about:      one or two sentences in Markdown, checked against the source
+#   chapters:   file names (without .qmd) of the chapters that it supports
+
+entries:
+  - title: Statistics and Population
+    url: https://grodri.github.io/
+    by: Germán Rodríguez
+    topic: regression
+    about: >-
+      Notes, handouts and computing logs for Princeton University courses on GLMs,
+      multilevel models, survival analysis and demographic methods.
+    chapters: [Intro-to-GLMs, count-regression, intro-multilevel-models, intro-to-survival-analysis]
+
+  - title: PHP 1511/2511, Applied Regression in R
+    url: https://php-1511-2511.github.io/
+    topic: regression
+    about: >-
+      A course that surveys regression for the continuous, binary, count and survival
+      outcomes common in public health data.
+    chapters: [Linear-models-overview, logistic-regression, count-regression, intro-to-survival-analysis]
+
+  - title: Lecture notes for 36-707, Regression Analysis
+    url: https://www.refsmmat.com/courses/707/lecture-notes/
+    by: Alex Reinhart
+    topic: regression
+    about: Course notes from Carnegie Mellon University.
+    chapters: [Linear-models-overview]
+
+  - title: "Applied Statistical Methods: Regression Analysis"
+    url: https://chenshizhe.github.io/STA108_UCD/
+    by: Shizhe Chen
+    topic: regression
+    about: >-
+      R code for linear regression from UC Davis's STA 108,
+      including simulation, diagnostics and model selection.
+    chapters: [Linear-models-overview, predictor-selection]
+
+  - title: Course Notes for 431
+    url: https://thomaselove.github.io/431-notes/
+    by: Thomas E. Love
+    topic: regression
+    about: >-
+      The first half of a two-semester applied statistics course at Case Western Reserve University.
+      One chapter builds prediction models for the `wcgs` data, which these notes also use.
+    chapters: [Linear-models-overview, predictor-selection]
+
+  - title: Linear Regression in Stata and R
+    url: https://bookdown.org/sarahwerth2024/RegressionLabsBook/
+    by: Rose Werth
+    topic: regression
+    about: Lessons and labs on coding linear regression in either language.
+    chapters: [Linear-models-overview]
+
+  - title: Handbook of Regression Modeling in People Analytics
+    url: https://www.routledge.com/Handbook-of-Regression-Modeling-in-People-Analytics-With-Examples-in-R-and-Python/McNulty/p/book/9781032046631
+    by: Keith McNulty
+    topic: regression
+    about: A regression textbook with examples in R and Python, using data about people and workplaces.
+    chapters: [Intro-to-GLMs]
+
+  - title: Regression Analysis of Count Data
+    url: https://doi.org/10.1017/CBO9781139013567
+    by: A. Colin Cameron and Pravin K. Trivedi
+    topic: regression
+    about: A book-length treatment of regression for counts of events (second edition, 2013).
+    chapters: [count-regression]
+
+  - title: Lessons in Statistical Thinking
+    url: https://dtkaplan.github.io/Lessons-in-statistical-thinking/
+    by: Daniel Kaplan
+    topic: regression
+    about: >-
+      An introductory textbook built around models with several variables,
+      with lessons on covariates and on causal diagrams.
+    chapters: [Linear-models-overview, causal-inference]
+
+  - title: Statistics Lectures
+    url: https://shklinkenberg.github.io/statistics-lectures/site/
+    by: Sharon Klinkenberg
+    topic: regression
+    about: >-
+      Handouts and slides from several statistics courses.
+      The lectures cover hypothesis testing, analysis of variance, regression, moderation, and mediation.
+    chapters: [Linear-models-overview]
+
+  - title: "The Statistical Sleuth: A Course in Methods of Data Analysis"
+    url: https://cran.r-project.org/package=Sleuth3
+    by: F. L. Ramsey and D. W. Schafer
+    topic: regression
+    about: >-
+      A textbook on data analysis (third edition, 2013).
+      The link goes to its R package, which has the book's data sets and vignettes.
+    chapters: [Linear-models-overview]
+
+  - title: "STAT2: Modeling with Regression and ANOVA"
+    url: https://www.macmillanlearning.com/college/us/product/STAT2/p/1319054072
+    topic: regression
+    about: >-
+      A textbook on regression and analysis of variance.
+      Its data sets are in the R package [`Stat2Data`](https://cran.r-project.org/package=Stat2Data).
+    chapters: [Linear-models-overview]
+
+  - title: Ecological Models and Data in R
+    url: https://press.princeton.edu/books/hardcover/9780691125220/ecological-models-and-data-in-r
+    by: Benjamin M. Bolker
+    topic: regression
+    about: >-
+      A textbook on maximum likelihood estimation and related topics for ecologists.
+      Its data sets are in the R package [`emdbook`](https://cran.r-project.org/package=emdbook).
+    chapters: [Intro-to-GLMs]
+
+  - title: "eha: Event History Analysis"
+    url: https://cran.r-project.org/web/packages/eha/
+    by: Göran Broström
+    topic: survival
+    about: >-
+      An R package that fits parametric proportional hazards and accelerated failure time models,
+      including for left-truncated data.
+    chapters: [parametric-survival-models, proportional-hazards-models]
+
+  - title: "Statistical Approaches for Epidemiology: From Concept to Application"
+    url: https://link.springer.com/book/10.1007/978-3-031-41784-9
+    by: Amal K. Mitra (editor)
+    topic: epidemiology
+    about: A textbook that introduces epidemiology together with the statistical tools it uses.
+    chapters: []
+
+  - title: "Statistics for Health Data Science: An Organic Approach"
+    url: https://link.springer.com/book/10.1007/978-3-030-59889-1
+    by: Ruth Etzioni, Micha Mandel, and Roman Gulati
+    topic: epidemiology
+    about: >-
+      A textbook for health care researchers that draws on statistics,
+      health econometrics and data science.
+    chapters: []
+
+  - title: Odds Ratio or Prevalence Ratio?
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5686058/
+    by: Brayan Alexander Fonseca Martinez and colleagues
+    topic: epidemiology
+    about: >-
+      A review of 56 cross-sectional studies in veterinary science that checks
+      how each one interpreted its measure of association.
+      It also compares four models that estimate the prevalence ratio directly.
+    chapters: [binary-outcome-associations, logistic-regression]
+
+  - title: Hypothetical Estimands in Clinical Trials
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10228513/
+    by: Camila Olarte Parra, Rhian M. Daniel, and Jonathan W. Bartlett
+    topic: epidemiology
+    about: >-
+      An article on events that happen after treatment starts and affect the outcome.
+      It shows that certain causal inference estimators are identical to certain missing data estimators.
+    chapters: [causal-inference]
+
+  - title: The STROBE Statement
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2020495/
+    topic: epidemiology
+    about: >-
+      A 22-item checklist for reporting
+      cohort, case-control and cross-sectional studies.
+    chapters: []
+
+  - title: The Book of OHDSI
+    url: https://ohdsi.github.io/TheBookOfOhdsi/
+    by: Observational Health Data Sciences and Informatics
+    topic: epidemiology
+    about: >-
+      A guide to OHDSI's open standards and open-source software
+      for observational health data.
+    chapters: []
+
+  - title: Open Case Studies
+    url: https://www.opencasestudies.org/
+    by: Johns Hopkins Data Science Lab
+    topic: epidemiology
+    about: >-
+      Free guides that each work through a complete data analysis in R.
+      [An article](https://arxiv.org/abs/2301.05298) describes the project.
+    chapters: [intro-to-R]
+
+  - title: Exploring Complex Survey Data Analysis Using R
+    url: https://tidy-survey-r.github.io/tidy-survey-book/
+    by: Stephanie A. Zimmer, Rebecca J. Powell, and Isabella C. Velásquez
+    topic: software
+    about: >-
+      The online version of a book on the `srvyr` and `survey` packages.
+      Its modeling chapter covers linear and logistic regression for survey data.
+    chapters: [Linear-models-overview, logistic-regression]
+
+  - title: Comparing Analysis Method Implementations in Software (CAMIS)
+    url: https://psiaims.github.io/CAMIS/
+    topic: software
+    about: >-
+      Explains why SAS, R and Python can give different results for the same analysis,
+      one method at a time.
+    chapters: []
+
+  - title: Intro to R for Epidemiologists
+    url: https://ucb-epi-r.github.io/
+    by: Jade Benjamin-Chung
+    topic: software
+    about: >-
+      Online tutorials and homework that assume some epidemiology but no R.
+    chapters: [intro-to-R]
+
+  - title: "Model to Meaning: How to Interpret Statistical Models in R and Python"
+    url: https://marginaleffects.com/
+    by: Vincent Arel-Bundock
+    topic: software
+    about: >-
+      A free online book and the documentation of the `marginaleffects` package,
+      which computes predictions, comparisons, and slopes from fitted models.
+      The book is also [published in print](https://www.routledge.com/Model-to-Meaning-How-to-Interpret-Statistical-Models-with-R-and-Python/Arel-Bundock/p/book/9781032908724).
+    chapters: [Linear-models-overview, logistic-regression, count-regression, causal-inference]
+
+  - title: Basic R Guide for NSC Statistics
+    url: https://bookdown.org/dli/rguide/
+    by: Deanna Li
+    topic: software
+    about: A guide to base R for an introductory statistics course.
+    chapters: [intro-to-R]
+
+  - title: "Statistics 210A: Theoretical Statistics"
+    url: https://www.stat.berkeley.edu/~wfithian/courses/stat210a/
+    by: Will Fithian
+    topic: theory
+    about: Course page for UC Berkeley's introductory PhD-level course in theoretical statistics.
+    chapters: []
+
+  - title: "Theoretical Statistics: Topics for a Core Course"
+    url: https://link.springer.com/book/10.1007/978-0-387-93839-4
+    by: Robert W. Keener
+    topic: theory
+    about: A concise and rigorous textbook for a sequence of advanced courses.
+    chapters: []
+
+  - title: "Strength in Numbers: The Rising of Academic Statistics Departments in the U. S."
+    url: https://link.springer.com/book/10.1007/978-1-4614-3649-2
+    by: Alan Agresti and Xiao-Li Meng (editors)
+    topic: history
+    about: >-
+      A set of memoirs, one for each statistics department
+      that existed in the United States by the mid-1960s.
+    chapters: []

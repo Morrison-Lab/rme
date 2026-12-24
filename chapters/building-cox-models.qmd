@@ -1,7 +1,10 @@
 ---
 title: "Building Cox Models"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-building-cox-models.html
+      - ../moved-anchors.html
   revealjs:
     output-file: building-cox-models-slides.html
   pdf:
@@ -13,11 +16,12 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: this page holds the model building and competing risks sections of the proportional hazards chapter and adds no topic -->
+<!-- check-sources-record: allow: this page holds the model building and competing risks sections of the proportional hazards chapter -->
 
 This chapter checks and modifies a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
 [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
 and introduces [competing risks](#def-competing-risks).
+The [Additive Hazards Models](additive-hazards-models.qmd) chapter gives an alternative to the [Cox model](proportional-hazards-models.qmd#def-ph-model).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
@@ -57,6 +61,8 @@ and stratification
 # Competing Risks
 
 {{< include _subfiles/proportional-hazards-models/_sec-competing-risks.qmd >}}
+
+{{< include _subfiles/proportional-hazards-models/_notes-competing-risks-counterparts.qmd >}}
 
 # References {.unnumbered}
 
