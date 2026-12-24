@@ -6,7 +6,7 @@ See @vittinghoff2e [§4.3] and @dobson4e [§6.3] for further discussion.
 
 #### Setup {#sec-partial-F-test-setup}
 
-Suppose we have two **nested** [linear regression models](#def-lm-general-form):
+Suppose we have two **nested** [linear regression models](Linear-models-overview.qmd#def-lm-general-form):
 
 ::: {#def-nested-lm}
 #### Nested linear models
@@ -139,7 +139,7 @@ is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased
 
 #### Connection to the likelihood ratio test {#sec-F-test-LRT}
 
-The **approximate [likelihood ratio test](logistic-regression.qmd#def-lrt)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+The **approximate [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
 (see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests)
 and @sec-compare-lm-glm-deviance) uses the statistic:
 

@@ -12,7 +12,7 @@ one or more regression coefficient estimates.
 When two predictors are highly correlated,
 each appears unimportant in the model adjusting for the other,
 even if both are [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in simpler models.
-The joint [F-test](Linear-models-overview.qmd#sec-partial-F-test) for both predictors may be highly significant,
+The joint [F-test](linear-models-fit-and-selection.qmd#sec-partial-F-test) for both predictors may be highly significant,
 while the individual t-tests are not.
 
 How we handle collinearity depends on the inferential goal:
@@ -114,7 +114,7 @@ Conversely, adding a single collinear covariate can degrade it severely.
 The rule is best used as a **warning flag**:
 if the EPV falls below 10,
 check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large,
-and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](logistic-regression.qmd#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
+and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
 give consistent results.
 If problems are detected, tighten the backward selection criterion
 (e.g., to $p < 0.15$ or $p < 0.10$)
@@ -126,7 +126,7 @@ The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors
   and selects the model minimizing a summary measure
-  (adjusted $R^2$, [AIC](Linear-models-overview.qmd#def-aic), or a cross-validated PE measure).
+  (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure).
   Computationally intensive for large sets of predictors.
 
 - **Forward selection**: starts with an empty model and adds

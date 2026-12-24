@@ -1,0 +1,6 @@
+:::{.notes}
+
+@tbl-lm-parallel shows the parameter estimates from R.
+@fig-parallel-fit1 shows the estimated model, superimposed on the data.
+
+:::

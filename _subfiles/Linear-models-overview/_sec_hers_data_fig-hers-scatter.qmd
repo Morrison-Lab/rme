@@ -1,0 +1,57 @@
+:::{#fig-hers-scatter}
+
+```{r}
+#| code-fold: true
+hers_scatter_data <- hers |>
+  dplyr::filter(!is.na(age), !is.na(BMI), !is.na(LDL), !is.na(statins))
+hers_scatter_no <- hers_scatter_data |> dplyr::filter(statins == "no")
+hers_scatter_yes <- hers_scatter_data |> dplyr::filter(statins == "yes")
+
+hers_scatter_axes <- list(
+  xaxis = list(title = "Age (yr)"),
+  yaxis = list(title = "BMI (kg/m²)"),
+  zaxis = list(title = "LDL (mg/dL)")
+)
+
+plotly::plot_ly() |>
+  plotly::add_trace(
+    data = hers_scatter_no,
+    x = ~age, y = ~BMI, z = ~LDL,
+    type = "scatter3d", mode = "markers",
+    name = "No statins", scene = "scene",
+    marker = list(size = 3, opacity = 0.5, color = "steelblue")
+  ) |>
+  plotly::add_trace(
+    data = hers_scatter_yes,
+    x = ~age, y = ~BMI, z = ~LDL,
+    type = "scatter3d", mode = "markers",
+    name = "Yes statins", scene = "scene2",
+    marker = list(size = 3, opacity = 0.5, color = "darkorange")
+  ) |>
+  plotly::layout(
+    annotations = list(
+      list(
+        text = "No statins", x = 0.22, y = 0.95,
+        xref = "paper", yref = "paper", showarrow = FALSE
+      ),
+      list(
+        text = "Yes statins", x = 0.78, y = 0.95,
+        xref = "paper", yref = "paper", showarrow = FALSE
+      )
+    ),
+    scene = c(
+      hers_scatter_axes,
+      list(domain = list(x = c(0, 0.48), y = c(0, 1)))
+    ),
+    scene2 = c(
+      hers_scatter_axes,
+      list(domain = list(x = c(0.52, 1), y = c(0, 1)))
+    )
+  )
+```
+
+`hers` data (@vittinghoff2e):
+age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL),
+split by statin use (left: no statins; right: statins).
+
+:::

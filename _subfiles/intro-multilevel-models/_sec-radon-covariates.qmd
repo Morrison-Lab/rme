@@ -29,7 +29,7 @@ a ratio of $\exp(-0.66) \approx 0.52$.
 The varying-slope model lets that difference vary by county.
 
 To compare the two models, `anova()` refits both by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
-and computes a [likelihood ratio test](logistic-regression.qmd#def-lrt):
+and computes a [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt):
 
 ```{r}
 #| label: radon-floor-lrt
@@ -43,7 +43,7 @@ and the likelihood ratio test gives $p \approx 0.26$.
 Because the null value of the slope variance, zero, is on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space),
 this [$p$-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is conservative
 [@rocke2021epi204];
-[AIC](Linear-models-overview.qmd#def-aic) and [BIC](Linear-models-overview.qmd#def-bic) also favor the simpler model.
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) also favor the simpler model.
 :::
 
 {{< slidebreak >}}

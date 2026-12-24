@@ -1,0 +1,28 @@
+::::{#rem-gamlss2}
+#### More distributions with `gamlss2`
+
+A [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model has a mean and a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
+but no parameter for skewness.
+In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+blood pressures among men of the same age are skewed to the right,
+so a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with a skewness parameter could fit them better.
+
+The [`gamlss2`](https://gamlss-dev.github.io/gamlss2/) package fits [distributional regression models](#def-distributional-regression) with many families,
+and it accepts every smooth term from `mgcv`.
+In a model `formula`,
+`|` separates the parameters.
+The model in @exm-distributional-sbp becomes:
+
+```{r}
+#| label: gam-gamlss2-syntax
+#| eval: false
+library(gamlss2)
+library(distributions3)
+gamlss2(sbp ~ s(age) | s(age), data = wcgs, family = Normal)
+```
+
+As of December 2026,
+the package is not on CRAN.
+Its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it.
+@merder2026gamlss review the methods.
+::::

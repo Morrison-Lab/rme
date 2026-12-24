@@ -1,0 +1,62 @@
+```{r}
+#| include: false
+library(rlang) # defines the `.data` pronoun
+plot_PIs_and_CIs <- function(data, model = NULL) {
+  if (is.null(model)) {
+    rlang::abort("`model` must be supplied to `plot_PIs_and_CIs()`.")
+  }
+
+  if (!is.data.frame(data) && is.data.frame(model)) {
+    rlang::warn(
+      paste0(
+        "`plot_PIs_and_CIs()` received `model` as the first argument ",
+        "and `data` as the second. ",
+        "Please update the call to use `data` first and `model` second."
+      )
+    )
+    tmp <- data
+    data <- model
+    model <- tmp
+  }
+
+  cis <- model |>
+    predict(newdata = data, interval = "confidence") |>
+    suppressWarnings() |>
+    tibble::as_tibble()
+  names(cis) <- paste("ci", names(cis), sep = "_")
+
+  preds <- model |>
+    predict(newdata = data, interval = "predict") |>
+    suppressWarnings() |>
+    tibble::as_tibble()
+  names(preds) <- paste("pred", names(preds), sep = "_")
+  dplyr::bind_cols(data, cis, preds) |>
+    ggplot2::ggplot() +
+    ggplot2::aes(
+      x = .data$age,
+      y = .data$weight,
+      col = .data$sex
+    ) +
+    ggplot2::geom_point() +
+    ggplot2::theme(legend.position = "bottom") +
+    ggplot2::geom_line(ggplot2::aes(y = .data$ci_fit, group = .data$sex)) +
+    ggplot2::geom_ribbon(
+      ggplot2::aes(
+        ymin = .data$pred_lwr,
+        ymax = .data$pred_upr,
+        group = .data$sex
+      ),
+      alpha = 0.2
+    ) +
+    ggplot2::geom_ribbon(
+      ggplot2::aes(
+        ymin = .data$ci_lwr,
+        ymax = .data$ci_upr,
+        group = .data$sex
+      ),
+      alpha = 0.5
+    ) +
+    ggplot2::facet_wrap(~sex)
+}
+```
+
