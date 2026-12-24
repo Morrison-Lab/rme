@@ -58,17 +58,61 @@ see <https://d-morrison.github.io/cie/>.
 
 {{< include _subfiles/causal-inference/_sec_descriptive_vs_causal.qmd >}}
 
-# Potential Outcomes {#sec-causal-potential-outcomes}
+## Potential Outcomes {#sec-causal-potential-outcomes}
 
 {{< include _subfiles/causal-inference/_sec_potential_outcomes.qmd >}}
 
-# Causal Estimands {#sec-causal-estimands}
+{{< include _subfiles/causal-inference/_notes-potential-outcomes-counterparts.qmd >}}
+
+## Causal Estimands {#sec-causal-estimands}
 
 {{< include _subfiles/causal-inference/_sec_causal_estimands.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-causal-estimands-counterparts.qmd >}}
+
+## Confounding {#sec-causal-confounding}
+
+<!-- No slidebreak here: the heading shares its slide with the def-confounder div. -->
+{{< include _subfiles/causal-inference/_def-confounder.qmd >}}
+
+::: notes
+Counterparts in the lab's other notes:
+[confounder in cie](https://morrison-lab.github.io/cie/confounding.html#def-confounder),
+which has the same meaning,
+and [confounder in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7),
+which does not.
+In win, a variable is a [confounder](#def-confounder)
+if treated and untreated people are [exchangeable](#def-exchangeability)
+given that variable but not without it.
+A variable that is not a common cause can meet that definition,
+for example one that lies between the common cause and the treatment.
+A common cause can also fail it,
+for example when another common cause is left out.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_def-confounding-obs.qmd >}}
+
+::: notes
+Counterparts in the lab's other notes:
+[confounding in win](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounding),
+which also names the [systematic bias](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-systematic-bias) that this structure produces.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-confounding-potential-outcomes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-confounding-coffee.qmd >}}
 
 # Causal Assumptions {#sec-causal-assumptions}
 
 {{< include _subfiles/causal-inference/_sec_assumptions.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-causal-assumptions-counterparts.qmd >}}
 
 # Randomized Experiments {#sec-causal-rct}
 
@@ -87,6 +131,8 @@ which uses [directed acyclic graphs (DAGs)](#sec-pred-sel-dag) to describe [conf
 
 {{< include _subfiles/causal-inference/_sec_observational.qmd >}}
 
+{{< include _subfiles/causal-inference/_notes-dag-counterparts.qmd >}}
+
 # Regression Adjustment {#sec-causal-regression}
 
 ::: {.callout-tip title="Video lecture"}
@@ -104,6 +150,8 @@ and should not adjust for
 # Propensity Score Methods {#sec-causal-propensity}
 
 {{< include _subfiles/causal-inference/_sec_propensity_scores.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-propensity-scores-counterparts.qmd >}}
 
 # Summary {#sec-causal-summary}
 

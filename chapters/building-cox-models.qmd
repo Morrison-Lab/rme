@@ -1,0 +1,66 @@
+---
+title: "Building Cox Models"
+format:
+  html: default
+  revealjs:
+    output-file: building-cox-models-slides.html
+  pdf:
+    output-file: building-cox-models-handout.pdf
+  docx:
+    output-file: building-cox-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the model building and competing risks sections of the proportional hazards chapter and adds no topic -->
+
+This chapter checks and modifies a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+[Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
+and introduces [competing risks](#def-competing-risks).
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
+
+- the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha)
+- the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard)
+  and the [risk score](proportional-hazards-models.qmd#def-risk-score)
+
+From the [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter:
+
+- the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)
+
+From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
+
+- the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator)
+  and the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+:::
+
+# Checking and modifying a Cox model
+
+::: {.callout-tip title="Video lectures"}
+David Rocke's two Epi 204 lectures on
+*Model Building and Checking for Cox Models*
+([part 1](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-11.mp4),
+[part 2](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-13.mp4);
+[slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture12SurvivalAnalysisModelBuilding.pdf))
+use the `hodg` lymphoma data to cover
+Schoenfeld residuals and `cox.zph()`,
+Cox-Snell and martingale residuals,
+influence diagnostics,
+and stratification
+[@rocke2021epi204].
+:::
+
+{{< include coxph-model-building.qmd >}}
+
+# Competing Risks
+
+{{< include _subfiles/proportional-hazards-models/_sec-competing-risks.qmd >}}
+
+{{< include _subfiles/proportional-hazards-models/_notes-competing-risks-counterparts.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

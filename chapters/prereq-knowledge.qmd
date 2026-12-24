@@ -50,7 +50,7 @@ If you haven't passed one of these courses, talk to me ASAP.
         - Mann--Whitney/Kruskal-Wallis rank sum test 
         for $\geq 2$ independent samples
         - [Fisher's exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for [contingency tables](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-contingency-table)
-        - Cochran--Mantel--Haenszel-Cox [log-rank test](intro-to-survival-analysis.qmd#def-logrank-test)
+        - Cochran--Mantel--Haenszel-Cox [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test)
 
 ---
 
@@ -68,7 +68,7 @@ you should know how **both**:
 * building models for Gaussian outcomes
     + multiple predictors
     + interactions
-* [regression diagnostics](Linear-models-overview.qmd#sec-diagnose-LMs)
+* [regression diagnostics](linear-model-diagnostics.qmd#sec-diagnose-LMs)
 * fundamentals of R programming; e.g.:     
     + @r4ds
     + @dalgaardintroductory

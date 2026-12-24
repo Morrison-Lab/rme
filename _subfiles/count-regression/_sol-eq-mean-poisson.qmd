@@ -1,0 +1,11 @@
+:::{#sol-eq-mean-poisson}
+$\mu$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$.
+Because $Y$ represents a count of events,
+$\mu$ is expressed in units of event counts;
+for example:
+
+- 3.1 cyclones,
+- 10.23 ER visits,
+- 15.01 infections.
+
+:::

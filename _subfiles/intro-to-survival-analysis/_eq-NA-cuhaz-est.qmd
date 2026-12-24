@@ -1,1 +1,1 @@
-$$\hat{\cuhaz}_{NA}(t) \eqdef \sum_{\set{i:\ t_i \le t}}\hat{\haz}_i$$
+$$\ecuhaz_{NA}(t) \eqdef \sum_{\set{i:\ t_i \le t}}\ehaz_i$$ {#eq-NA-cuhaz-est}

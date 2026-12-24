@@ -1,0 +1,3 @@
+::: notes
+This section is adapted from @vittinghoff2e [§4.5] and @kleinbaum2014applied [§15].
+:::

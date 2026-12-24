@@ -1,0 +1,28 @@
+::::{#exm-scale-loc-hetero}
+#### Scale-location plot when the variance is not constant
+
+@fig-scale-loc-hetero shows a scale-location plot
+for simulated data
+whose residual [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows in proportion to the mean.
+The blue line slopes clearly upward,
+which is the pattern that signals non-constant variance.
+
+:::{#fig-scale-loc-hetero}
+
+```{r}
+#| code-fold: true
+set.seed(1)
+sim_hetero <- tibble::tibble(
+  x = runif(200, min = 1, max = 10),
+  y = rnorm(200, mean = 2 * x, sd = 0.5 * x)
+)
+lm(y ~ x, data = sim_hetero) |>
+  autoplot(which = 3, ncol = 1) |>
+  print()
+```
+
+Scale-location plot for simulated data with non-constant variance
+
+:::
+
+::::

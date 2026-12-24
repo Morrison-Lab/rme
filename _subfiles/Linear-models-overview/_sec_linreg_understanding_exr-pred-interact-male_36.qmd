@@ -1,0 +1,15 @@
+:::{#exr-pred-interact-male_36}
+What's the mean birthweight for a male born at 36 weeks?
+
+```{r}
+#| code-fold: false
+#| echo: false
+bw_lm2 |>
+  parameters() |>
+  print_md(
+    include_reference = include_reference_lines,
+    select = "{estimate}"
+  )
+```
+
+:::

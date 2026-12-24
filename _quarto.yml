@@ -26,6 +26,7 @@ filters:
   - d-morrison/div-anchors
   - d-morrison/equation-anchors
   - d-morrison/code-language-labels
+  - filters/pdf-breakable-code.lua
   - latex-macros/citations/numeric-citations.lua
 
 # Numbered citations: `[@key]` prints `[n]`, in-text `@key` prints `Author [n]`.

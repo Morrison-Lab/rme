@@ -47,11 +47,14 @@ site_libs/
 !deck-theme.html
 # Source HTML partial (404 redirects for the moved appendices), likewise.
 !appendix-redirects.html
+!moved-anchors*.html
 *.pdf
 *-handout.docx
 *.aux
 *.log
 *.tex
+!/pdf-koppa.tex
+!/pdf-tables.tex
 *.toc
 *.rmarkdown
 *.idx

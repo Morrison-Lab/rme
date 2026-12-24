@@ -1,0 +1,4 @@
+::: notes
+The most direct way to examine the fit of a model is 
+to compare it to the raw observed data.
+:::

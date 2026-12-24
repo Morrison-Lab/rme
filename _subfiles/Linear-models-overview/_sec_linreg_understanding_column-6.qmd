@@ -1,0 +1,20 @@
+:::{.column width=55%}
+
+```{r}
+#| label: fig-bw-interaction
+#| fig-cap: "Birthweight model with interaction term"
+bw <-
+  bw |>
+  mutate(
+    predlm2 = predict(bw_lm2)
+  ) |>
+  arrange(sex, age)
+
+plot1_interact <-
+  plot1 %+% bw +
+  geom_line(aes(y = predlm2))
+
+print(plot1_interact)
+```
+
+:::

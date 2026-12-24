@@ -2,7 +2,7 @@
 
 #### Estimated Risk Score
 
-The risk score $\hazfactorf{\vx}$ (@def-risk-score)
+The [risk score](proportional-hazards-models.qmd#def-risk-score) $\hazfactorf{\vx}$
 depends on the true, unknown coefficient vector $\vb$.
 After fitting the model,
 we estimate it by the **estimated risk score**,

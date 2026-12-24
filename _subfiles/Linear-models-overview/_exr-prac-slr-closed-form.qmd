@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-prac-slr-closed-form}
 #### Closed-form OLS estimators (adapted from @vittinghoff2e, Chapter 4)
 

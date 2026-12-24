@@ -1,0 +1,5 @@
+::: notes
+
+In the stratified model, the intercept term $\beta_0$ has been relabeled as $\beta_F$.
+
+:::

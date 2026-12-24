@@ -1,0 +1,6 @@
+::: notes
+For a full algorithmic treatment,
+including validation and criterion-based comparison across model size,
+see the ISLR treatment of best subset selection
+[@james2013introduction].
+:::

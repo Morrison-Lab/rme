@@ -7,7 +7,7 @@ For house $i$ in county $j$ with floor [indicator](https://morrison-lab.github.i
 $Y_{ij} = \beta_0 + \alpha_j + \beta_1 x_{ij} + \epsilon_{ij}$;
 - the **varying-intercept, varying-slope** model is
 $Y_{ij} = \beta_0 + \alpha_j + (\beta_1 + \gamma_j) x_{ij} + \epsilon_{ij}$,
-where each county's pair $(\alpha_j, \gamma_j)$ is [bivariate normal](https://morrison-lab.github.io/pds/distributions.html#def-mvn) with mean zero.
+where each county's pair $(\alpha_j, \gamma_j)$ is [bivariate normal](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) with mean zero.
 
 {{< slidebreak >}}
 
@@ -43,7 +43,7 @@ and the likelihood ratio test gives $p \approx 0.26$.
 Because the null value of the slope variance, zero, is on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space),
 this [$p$-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is conservative
 [@rocke2021epi204];
-[AIC](Linear-models-overview.qmd#def-aic) and [BIC](Linear-models-overview.qmd#def-bic) also favor the simpler model.
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) also favor the simpler model.
 :::
 
 {{< slidebreak >}}

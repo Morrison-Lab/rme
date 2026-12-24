@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Collinearity {#sec-pred-sel-collinearity}
 
 :::{#def-collinearity}
@@ -14,7 +12,7 @@ one or more regression coefficient estimates.
 When two predictors are highly correlated,
 each appears unimportant in the model adjusting for the other,
 even if both are [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in simpler models.
-The joint [F-test](Linear-models-overview.qmd#sec-partial-F-test) for both predictors may be highly significant,
+The joint [F-test](linear-models-fit-and-selection.qmd#sec-partial-F-test) for both predictors may be highly significant,
 while the individual t-tests are not.
 
 How we handle collinearity depends on the inferential goal:
@@ -128,7 +126,7 @@ The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors
   and selects the model minimizing a summary measure
-  (adjusted $R^2$, [AIC](Linear-models-overview.qmd#def-aic), or a cross-validated PE measure).
+  (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure).
   Computationally intensive for large sets of predictors.
 
 - **Forward selection**: starts with an empty model and adds

@@ -2,7 +2,9 @@
 title: "Introduction to Survival Analysis"
 format:
   html:
-    include-in-header: ../moved-anchors-intro-to-survival-analysis.html
+    include-in-header:
+      - ../moved-anchors-intro-to-survival-analysis.html
+      - ../moved-anchors.html
   revealjs:
     output-file: intro-to-survival-analysis-slides.html
   pdf:

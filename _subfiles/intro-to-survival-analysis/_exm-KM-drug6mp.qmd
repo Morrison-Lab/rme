@@ -2,13 +2,14 @@
 :::::{#exm-KM-drug6mp}
 #### Kaplan-Meier curve for `drug6mp` data
 
-Here is the [Kaplan-Meier](#def-KM-estimator) estimated survival curve for the patients who
-received 6-MP in the `drug6mp` dataset (we will see code to produce
-figures like this one shortly):
+@fig-KM-mp6 shows the [Kaplan-Meier estimate](#def-KM-estimator) of the [survival curve](intro-to-survival-analysis.qmd#def-surv-fn)
+for the patients who received 6-MP in the `drug6mp` dataset
+(we will see code to produce figures like this one shortly):
 
 :::{#fig-KM-mp6}
 ```{r}
 #| code-fold: true
+#| fig-alt: "A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 1, first drops at week 6, and ends near 0.45 after week 23. Crosses mark the censoring times."
 
 library(KMsurv)
 data(drug6mp)
@@ -27,7 +28,7 @@ km_model1 |>
     conf.int = FALSE
   ) +
   expand_limits(y = 0) +
-  xlab("Time since diagnosis (months)") +
+  xlab("Time in remission (weeks)") +
   ylab("KM Survival Curve")
 ```
 

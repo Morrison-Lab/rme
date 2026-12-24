@@ -14,7 +14,7 @@ where $y_i \logf{y_i / \ey_i}$ is taken to be $0$ when $y_i = 0$.
 :::
 
 ::: proof
-The [saturated model](Linear-models-overview.qmd#def-saturated-model) fits each observation's mean exactly,
+The [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) fits each observation's mean exactly,
 so its fitted mean for observation $i$ is $y_i$,
 while the fitted Poisson regression model has fitted mean $\ey_i$.
 A Poisson observation with mean $\mu$ contributes the log-likelihood term

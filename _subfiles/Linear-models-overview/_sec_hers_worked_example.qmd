@@ -13,7 +13,7 @@ but now with two continuous predictors (age and BMI),
 so the fitted models are surfaces in three dimensions rather than lines in a plane;
 the figures in the following subsections are interactive plots you can rotate.
 We then assess and compare these models
-with the goodness-of-fit, diagnostic, and model-selection tools from @sec-assess-LMs.
+with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd) and [Diagnostics](linear-model-diagnostics.qmd) chapters.
 :::
 
 ## The `hers` data {.smaller}

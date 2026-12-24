@@ -29,7 +29,8 @@ PAGE_SUFFIXES = {".qmd", ".rmd", ".ipynb", ".md"}
 # Paths that can alter every page's LaTeX (keep in step with check-pdf.yml's
 # `paths:`). A trailing `/` matches a directory prefix, others match exactly.
 GLOBAL = (
-    "_quarto.yml", "_quarto-website.yml", "_extensions/", "filters/",
+    "_quarto.yml", "_quarto-website.yml", "pdf-koppa.tex",
+    "_extensions/", "filters/",
     "latex-macros", "latex-macros/", "references.bib", "renv.lock",
     "DESCRIPTION", "NAMESPACE", "R/",
     ".github/workflows/check-pdf.yml", "tools/pdf_pages_to_check.py",

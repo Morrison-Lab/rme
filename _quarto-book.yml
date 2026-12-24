@@ -33,6 +33,9 @@ book:
     - part: chapters/Intro-to-GLMs.qmd
       chapters:
        - chapters/Linear-models-overview.qmd
+       - chapters/linear-models-fit-and-selection.qmd
+       - chapters/linear-model-diagnostics.qmd
+       - chapters/linear-models-inference.qmd
        - chapters/binary-outcome-associations.qmd
        - chapters/logistic-regression.qmd
        - chapters/count-regression.qmd
@@ -45,6 +48,8 @@ book:
        - chapters/intro-to-survival-analysis.qmd
        - chapters/nonparametric-survival-analysis.qmd
        - chapters/proportional-hazards-models.qmd
+       - chapters/fitting-proportional-hazards-models.qmd
+       - chapters/building-cox-models.qmd
        - chapters/parametric-survival-models.qmd
        - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
@@ -108,12 +113,11 @@ format:
     number-depth: 3
     colorlinks: true
     include-in-header:
-      text: |
-        \usepackage{makeidx}
-        \usepackage{needspace}
-        \usepackage{etoolbox}
-        \AtBeginEnvironment{longtable}{\Needspace{10\baselineskip}}
-        \makeindex
+      - file: pdf-koppa.tex
+      - file: pdf-tables.tex
+      - text: |
+          \usepackage{makeidx}
+          \makeindex
     include-after-body:
       text: |
         \printindex
