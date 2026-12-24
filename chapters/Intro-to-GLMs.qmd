@@ -3,7 +3,10 @@ title: "Introduction to GLMs"
 aliases:
   - glms.html
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-Intro-to-GLMs.html
+      - ../moved-anchors.html
   revealjs:
     output-file: Intro-to-GLMs-slides.html
   pdf:
@@ -346,9 +349,10 @@ What is the general structure of a generalized linear model?
 
 {{< include _subfiles/Intro-to-GLMs/_sec_link_motivation.qmd >}}
 
-# Canonical links {#sec-canonical-link}
+{{< slidebreak >}}
 
-{{< include _subfiles/Intro-to-GLMs/_sec_canonical_link.qmd >}}
+Each [outcome distribution](#def-outcome-distribution) also singles out one [link function](#def-link-function).
+The [Canonical Links](canonical-links.qmd) chapter shows which one, and why.
 
 # The model fitting process {#sec-glm-fitting}
 
@@ -373,6 +377,20 @@ The rest of this chapter is adapted from
 
 {{< include _subfiles/glms/_sec_checking.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_def-pearson-residual-glm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_def-pearson-chisq-glm.qmd >}}
+
+{{< include _subfiles/glms/_notes-pearson-chisq-glm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_exm-chronic-pearson.qmd >}}
+
 ## Step 4: Inference
 
 {{< include _subfiles/glms/_sec_inference.qmd >}}
@@ -386,10 +404,6 @@ The rest of this chapter is adapted from
 # Exercises {.unnumbered}
 
 {{< include _subfiles/Intro-to-GLMs/_exr-prac-glm-components.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link.qmd >}}
 
 # References {.unnumbered}
 
