@@ -11,7 +11,8 @@ hers |>
   geom_hline(aes(yintercept = 0, col = factor(smoking))) +
   facet_wrap(~smoking, labeller = "label_both") +
   theme(legend.position = "bottom") +
-  geom_smooth(col = "blue")
+  geom_smooth(col = "blue") +
+  ylab("Residual LDL cholesterol (mg/dL)")
 ```
 
 no intercept
@@ -28,7 +29,8 @@ hers |>
   geom_hline(aes(yintercept = 0, col = factor(smoking))) +
   facet_wrap(~smoking, labeller = "label_both") +
   theme(legend.position = "bottom") +
-  geom_smooth(col = "blue")
+  geom_smooth(col = "blue") +
+  ylab("Residual LDL cholesterol (mg/dL)")
 ```
 
 
