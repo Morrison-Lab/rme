@@ -19,7 +19,7 @@ penicillin_var <- setNames(penicillin_vc$vcov, penicillin_vc$grp)
 round(penicillin_var, 3)
 ```
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between samples,
+The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between solutions,
 `r round(penicillin_var[["sample"]], 3)`,
 is `r round(penicillin_var[["sample"]] / penicillin_var[["plate"]], 1)` times
 the estimated variance between plates,
@@ -33,7 +33,7 @@ the estimated variance between plates,
 #| code-fold: true
 #| fig-alt: >
 #|   Line graph of zone diameter against plate,
-#|   with one line for each of six penicillin samples.
+#|   with one line for each of six penicillin solutions.
 #|   The lines rise and fall together from plate to plate.
 #|   They stay in nearly the same order,
 #|   with the highest about 6 millimeters above the lowest.
@@ -45,14 +45,14 @@ ggplot2::ggplot(Penicillin) +
   ggplot2::geom_line() +
   ggplot2::labs(
     x = "Plate", y = "Zone diameter (mm)",
-    color = "Sample", linetype = "Sample"
+    color = "Solution", linetype = "Solution"
   ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The diameters differ between samples more than between plates.
-Each line is one penicillin sample.
+The diameters differ between solutions more than between plates.
+Each line is one penicillin solution.
 
 ::::
 :::

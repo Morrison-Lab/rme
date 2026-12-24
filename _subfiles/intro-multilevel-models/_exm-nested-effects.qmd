@@ -28,8 +28,7 @@ ggplot2::ggplot(pastes_cells) +
 ```
 
 Each cask belongs to one delivery.
-A filled cell [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that the cask in that [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column)
-came in the delivery in that row.
+Filled cells mark the casks that came in each delivery.
 The first three deliveries are shown.
 
 ::::

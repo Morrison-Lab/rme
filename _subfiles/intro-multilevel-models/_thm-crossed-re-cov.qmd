@@ -1,7 +1,7 @@
 :::{#thm-crossed-re-cov}
-#### Measurements in the crossed model covary through the effects they share
+#### The covariance in the crossed model depends on which effects two measurements share
 
-In the two-way crossed random-effects model (@def-crossed-re),
+In the [two-way crossed random-effects model](#def-crossed-re),
 the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of two measurements is
 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
 

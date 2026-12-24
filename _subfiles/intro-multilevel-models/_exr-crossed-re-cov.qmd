@@ -1,8 +1,8 @@
 :::{#exr-crossed-re-cov}
-#### Two samples on the same plate
+#### Two solutions on the same plate
 
-In the crossed model for the penicillin assay (@def-crossed-re),
-let $Y_{11}$ and $Y_{12}$ be the measurements of samples 1 and 2 on plate 1.
+In the [crossed model](#def-crossed-re) for the penicillin assay,
+let $Y_{11}$ and $Y_{12}$ be the measurements of solutions 1 and 2 on plate 1.
 
 Find the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of $Y_{11}$ and $Y_{12}$.
 

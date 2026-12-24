@@ -1,5 +1,5 @@
 :::{#sol-crossed-re-cov}
-#### Two samples on the same plate
+#### Two solutions on the same plate
 
 $$
 \ba

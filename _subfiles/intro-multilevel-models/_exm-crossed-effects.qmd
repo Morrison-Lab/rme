@@ -1,11 +1,12 @@
 :::{#exm-crossed-effects}
-#### Penicillin samples on assay plates
+#### Penicillin solutions on assay plates
 
 The `Penicillin` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `lme4` package [@bates2015lme4]
-come from a study that tested 6 samples of penicillin
+come from a study that tested 6 penicillin solutions
 on each of 24 plates of bacteria.
-Every sample was tested on every plate,
-so samples and plates are crossed,
+The variable `sample` identifies the solution.
+Every solution was tested on every plate,
+so solutions and plates are crossed,
 as @fig-crossed-effects shows.
 
 ::::{#fig-crossed-effects}
@@ -14,19 +15,18 @@ as @fig-crossed-effects shows.
 #| label: crossed-effects-plot
 #| code-fold: true
 #| fig-alt: >
-#|   Grid with six penicillin samples as rows and six plates as columns.
+#|   Grid with six penicillin solutions as rows and six plates as columns.
 #|   Every cell is filled.
 penicillin_cells <- subset(Penicillin, plate %in% letters[1:6])
 ggplot2::ggplot(penicillin_cells) +
   ggplot2::aes(x = plate, y = sample) +
   ggplot2::geom_tile(fill = "#0072B2", color = "white") +
-  ggplot2::labs(x = "Plate", y = "Penicillin sample") +
+  ggplot2::labs(x = "Plate", y = "Penicillin solution") +
   ggplot2::theme_bw()
 ```
 
-Every penicillin [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) was tested on every plate.
-A filled cell [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that the sample in that row
-was tested on the plate in that [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+Every penicillin solution was tested on every plate.
+Filled cells mark the plates on which each solution was tested.
 The first six plates are shown.
 
 ::::

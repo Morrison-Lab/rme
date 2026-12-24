@@ -6,6 +6,6 @@ but no patient sees all of them.
 Patients are not [nested](#def-nested-effects) within doctors,
 because one patient belongs to several doctors.
 Patients and doctors are not crossed,
-because some pairs of a patient and a doctor never meet.
+because some patients never meet some of the doctors.
 
 :::
