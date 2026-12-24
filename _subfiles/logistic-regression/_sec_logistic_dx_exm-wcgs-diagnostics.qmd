@@ -1,0 +1,27 @@
+:::{#exm-wcgs-diagnostics}
+
+#### Diagnostics for the WCGS CHD model
+
+Let's take a look at the full set of `autoplot()` diagnostics now for
+our `CHD` model:
+
+```{r}
+#| fig-height: 6
+#| fig-cap: "Diagnostics for CHD model"
+#| label: fig-chd-model-diagnostics
+
+chd_glm_contrasts_grouped |>
+  autoplot(which = 1:6) |>
+  print()
+```
+
+::: notes
+
+Things look pretty good here.
+The QQ plot is still usable:
+when the number of observations at each covariate pattern is large,
+the grouped residuals should be approximately Gaussian.
+
+:::
+
+:::

@@ -117,4 +117,7 @@ tibble::tibble(
 )
 ```
 
+@fig-pred-int-centered-comparison shows the same result graphically:
+the lines and bands are the same in both panels.
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_fig-pred-int-centered-comparison.qmd >}}

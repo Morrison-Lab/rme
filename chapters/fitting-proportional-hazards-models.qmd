@@ -207,14 +207,14 @@ Crucially, the baseline hazard never enters, so we obtain $\evb$ without estimat
 **Stage 2: estimating the baseline hazard.**
 Once we have the coefficient estimates $\evb = (\hat\beta_1, \ldots, \hat\beta_p)$ ---
 and hence $\hat\diffloghaz(\vx)$ and $\hat\hazfactor(\vx)$ ---
-the baseline cumulative hazard is estimated by the Breslow estimator:
+the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by the [Breslow estimator](#def-breslow-baseline-cuhaz-est)
+[@breslow1975analysis]:
 :::
 
 {{< include _subfiles/proportional-hazards-models/_def-breslow-baseline-cuhaz-est.qmd >}}
 
 ::: notes
-This estimator reduces to the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) when there are no covariates;
-several other estimators have also been proposed.
+Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) have also been proposed.
 To derive it as a [profile likelihood](https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik), substitute the proportional-hazards
 decomposition into the full censored-data likelihood
 (@lem-censored-lik):
@@ -257,6 +257,134 @@ and shows the profile likelihood recovers the partial likelihood:
 :::
 
 {{< include _subfiles/proportional-hazards-models/_proof-breslow-baseline-cuhaz-est.qmd >}}
+
+# Maximizing the partial likelihood
+
+::: notes
+The [partial likelihood](#def-ph-partial-lik) has no closed-form [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) in general.
+Software maximizes its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) with [Newton's method](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson),
+which needs the gradient (the partial score) and the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian).
+Both [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) are [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the event times of summaries of the [risk set](nonparametric-survival-analysis.qmd#def-risk-set). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+:::
+
+## The log partial likelihood
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-partial-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-partial-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-loglik.qmd >}}
+
+## The partial score
+
+{{< include _subfiles/proportional-hazards-models/_def-ph-risk-set-mean.qmd >}}
+
+::: notes
+In @eq-ph-risk-set-mean, each [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) is multiplied by its subject's [which-subject-fails probability](#lem-ph-which-subject).
+So the [risk-set covariate mean](#def-ph-risk-set-mean) is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) covariate vector of the subject who fails,
+given that one of the subjects [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) fails at that time.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-risk-set-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-partial-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-partial-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-score.qmd >}}
+
+## The partial Hessian
+
+{{< include _subfiles/proportional-hazards-models/_def-ph-risk-set-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-risk-set-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-partial-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-partial-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_cor-ph-partial-loglik-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-partial-loglik-concave.qmd >}}
+
+## The Breslow estimator without covariates
+
+{{< include _subfiles/proportional-hazards-models/_cor-breslow-nelson-aalen.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-breslow-nelson-aalen.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-breslow-nelson-aalen.qmd >}}
+
+## The full log-likelihood
+
+::: notes
+The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard).
+The [full log-likelihood](#thm-ph-full-loglik) keeps it.
+:::
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-full-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-full-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-full-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-full-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-full-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-full-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-full-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-full-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-full-hessian.qmd >}}
 
 # Example: Proportional hazards model for the `bmt` data
 

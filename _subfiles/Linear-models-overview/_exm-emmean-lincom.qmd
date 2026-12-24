@@ -1,0 +1,29 @@
+:::{#exm-emmean-lincom}
+#### Standard error of an estimated marginal mean
+
+<!-- no-figure: the result is one estimate and its standard error. -->
+
+@thm-emmean-lincom lets us use the
+[standard error of an estimated mean](linear-models-inference.qmd#thm-est-se-mean)
+to find the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of an [estimated marginal mean](#def-emmean).
+For the placebo group in HERS:
+
+```{r}
+#| label: hers-emm-by-hand
+#| code-fold: show
+placebo_patterns <- model.matrix(
+  ~ HT * statins + age,
+  data = subset(hers_grid, HT == "placebo"),
+  xlev = hers_ht_lm$xlevels
+)
+x_bar <- colMeans(placebo_patterns)
+x_bar
+c(
+  estimate = sum(x_bar * coef(hers_ht_lm)),
+  se = sqrt(drop(x_bar %*% vcov(hers_ht_lm) %*% x_bar))
+)
+```
+
+The average pattern has a statin [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of `r x_bar[["statinsyes"]]`.
+The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its standard error match the `emmeans()` output in @exm-emmean.
+:::

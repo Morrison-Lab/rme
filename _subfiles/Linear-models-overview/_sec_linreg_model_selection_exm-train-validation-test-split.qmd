@@ -132,6 +132,16 @@ mpg_range <- range(c(train_dat$mpg, valid_dat$mpg, test_dat$mpg))
 wt_grid <- seq(wt_range[1], wt_range[2], length.out = 200)
 ```
 
+The next four figures draw each candidate model,
+fit to the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) only,
+over all three [partitions](https://morrison-lab.github.io/sds/model-validation.html#def-data-splits).
+The linear fit (@fig-linear-model-superimposed) falls at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate)
+and passes below the heaviest cars.
+The [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit (@fig-quadratic-model-superimposed) levels off for heavy cars.
+The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) fit (@fig-cubic-model-superimposed) and the quartic fit (@fig-quartic-model-superimposed)
+are similar to each other,
+and both turn slightly upward at the largest weights.
+
 ```{r}
 #| label: fig-linear-model-superimposed
 #| fig-cap: Linear model fit superimposed on data partitions

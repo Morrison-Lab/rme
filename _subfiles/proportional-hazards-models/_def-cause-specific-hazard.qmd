@@ -1,0 +1,21 @@
+::: {#def-cause-specific-hazard}
+
+#### Cause-Specific Hazard Function
+
+<!-- no-graph: the definition covers every event type, and no one formula fits them all -->
+
+<!-- wiktionary-link: no-entry: cause-specific -->
+
+Let $T$ be the time of a participant's first event of any type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes -->
+The **cause-specific hazard function** for event type $k$,
+denoted $\haz_k(t)$,
+is the part of the [hazard](intro-to-survival-analysis.qmd#def-hazard) at time $t$ that comes from events of type $k$ [@wikipedia_hazard_function]:
+
+$$\haz_k(t) \eqdef \p(T = t, \text{ the event has type } k \given T \ge t)$$ {#eq-cause-specific-hazard}
+
+It is the short-term [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) at which participants experience
+the onset of the $k$-th event
+among those who have not yet experienced
+the event of interest or a competing event prior to time $t$.
+
+:::

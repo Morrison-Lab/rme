@@ -1,4 +1,9 @@
 ::: notes
 If the model contains multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var),
 how do we check for errors in the mean structure assumption?
+
+One way is to plot the [residuals](#def-resid-fitted) against the [fitted values](Linear-models-overview.qmd#def-fitted-value).
+@fig-resids-intxn-hers does so for the `hers` model without an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept):
+the residuals are mostly positive at the smallest fitted values
+and mostly negative at the largest.
 :::

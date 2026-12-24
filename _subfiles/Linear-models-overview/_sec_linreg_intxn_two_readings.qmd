@@ -1,0 +1,25 @@
+The solution to @exr-interaction-coef reads the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-term) as a [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope):
+how much steeper is one line than the other?
+We can also read it as a [slope of differences](#def-coef-interp-procedure):
+how fast does the gap between the lines change?
+@thm-intxn-two-readings shows that both readings give the same number.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-intxn-two-readings.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-intxn-two-readings.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-intxn-two-readings.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exr-intxn-zero-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_sol-intxn-zero-gap.qmd >}}

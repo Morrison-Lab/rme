@@ -336,6 +336,13 @@ fit <- glmnet(x, y)
 
 ---
 
+::: notes
+@fig-carbs-lasso shows how the lasso [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change
+as $\lambda$ increases from left to right.
+All three coefficients shrink to zero:
+`age` gets there first, then `weight`, and finally `protein`.
+:::
+
 ```{r}
 #| fig-cap: "Lasso selection"
 #| label: fig-carbs-lasso
@@ -362,7 +369,7 @@ coef(cvfit, s = "lambda.1se")
 For a general MLE-focused discussion of likelihood-ratio tests,
 see [Likelihood ratio tests for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
 
-A **[likelihood ratio test](logistic-regression.qmd#def-lrt) (LRT)** compares two [nested models](#def-nested-lm)
+A **[likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) (LRT)** compares two [nested models](#def-nested-lm)
 by computing twice the difference in their [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
 
 $$2(\llik_1 - \llik_0) \dot \sim \chi^2_q \quad \text{(asymptotically under } H_0 \text{)}$$
@@ -383,6 +390,8 @@ x_max <- 1
 ```
 
 ---
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-fig-chisq-plot.qmd >}}
 
 ```{r}
 #| label: fig-chisq-plot

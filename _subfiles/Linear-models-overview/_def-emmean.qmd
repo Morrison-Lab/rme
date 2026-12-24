@@ -1,0 +1,19 @@
+:::{#def-emmean}
+#### Estimated marginal mean, least-squares mean
+
+Suppose that level $a$ of a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) appears in $K$ patterns
+of the [reference grid](#def-reference-grid): $\vx_1(a), \ldots, \vx_K(a)$.
+The **estimated marginal mean** for level $a$,
+also called the **least-squares mean**,
+is the average of the [fitted means](Linear-models-overview.qmd#def-fitted-value) for those patterns
+[@searle1980population;
+@emmeans;
+@wikipedia_least-squares;
+@wiktionary_mean;
+@wiktionary_estimated;
+@wiktionary_marginal]:
+
+$$
+\bar{\emu}(a) \eqdef \avgto{k}{K} \emuf{\vx_k(a)}
+$$ {#eq-emmean}
+:::

@@ -3,7 +3,7 @@
 #### salmonellosis and weather
 
 For daily salmonellosis counts,
-a plausible DAG has temperature and rainfall
+a plausible DAG (@fig-dag-salmonellosis-weather) has temperature and rainfall
 as direct causes of risk,
 with both variables also affecting humidity.
 If humidity has no direct arrow to salmonellosis,

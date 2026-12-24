@@ -1,0 +1,51 @@
+::: proof
+
+First find the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) of $U$:
+
+$$
+\ba
+\surv_U(u)
+&= \Prf{U > u}
+&& \text{(survival function)} \\
+&= \Prf{T / c > u}
+&& \text{(definition of } U \text{)} \\
+&= \Prf{T > cu}
+&& \text{(multiply by } c > 0 \text{)} \\
+&= \surv_T(cu)
+&& \text{(survival function)}
+\ea
+$$ {#eq-time-unit-surv}
+
+Next find the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz):
+
+$$
+\ba
+\cuhaz_U(u)
+&= -\logf{\surv_U(u)}
+&& \text{(cumulative hazard)} \\
+&= -\logf{\surv_T(cu)}
+&& \text{(substitute)} \\
+&= \cuhaz_T(cu)
+&& \text{(cumulative hazard)}
+\ea
+$$ {#eq-time-unit-cuhaz}
+
+Then [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) to find the [hazard](intro-to-survival-analysis.qmd#def-hazard):
+
+$$
+\ba
+\haz_U(u)
+&= \deriv{u} \cuhaz_U(u)
+&& \text{(hazard)} \\
+&= \deriv{u} \cuhaz_T(cu)
+&& \text{(substitute)} \\
+&= \haz_T(cu) \cdot \deriv{u} (cu)
+&& \text{(chain rule)} \\
+&= \haz_T(cu) \cdot c
+&& \text{(differentiate)} \\
+&= c \, \haz_T(cu)
+&& \text{(reorder)}
+\ea
+$$ {#eq-time-unit-hazard-proof}
+
+:::
