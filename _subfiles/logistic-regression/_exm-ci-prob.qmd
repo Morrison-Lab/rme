@@ -2,7 +2,7 @@
 
 #### Confidence interval for a beetle mortality probability
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+For the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression) (`beetles_glm_ungrouped`),
 the code below first computes a 95% confidence interval for the log-odds at dose 1.8,
 then applies $\expit$ to its endpoints as in @thm-ci-prob:
 

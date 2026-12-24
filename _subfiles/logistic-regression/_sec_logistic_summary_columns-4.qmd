@@ -1,0 +1,13 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Odds minus probability** ([thm](binary-outcome-associations.qmd#thm-odds-minus-probs))
+$$\odds - \pi = \frac{\pi^2}{1-\pi}, \quad \text{where } \odds = \frac{\pi}{1-\pi}$$
+
+**OR as RR times a correction factor** ([thm](binary-outcome-associations.qmd#thm-rare-disease-or-rr))
+$$\ratio(\odds_1, \odds_2)
+= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1}$$
+When $\pi_1$ and $\pi_2$ are both small,
+the correction factor is close to 1,
+so the [odds ratio](binary-outcome-associations.qmd#def-OR) is close to the [risk ratio](binary-outcome-associations.qmd#def-RR).
+
+:::

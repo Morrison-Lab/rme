@@ -1,0 +1,5 @@
+:::{#rem-kfold-choice-of-k}
+#### Typical values of $k$
+
+Values of $k = 5$ or $k = 10$ are typical.
+:::
