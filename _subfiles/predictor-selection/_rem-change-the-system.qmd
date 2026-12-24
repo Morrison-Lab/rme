@@ -1,6 +1,8 @@
 :::{#rem-change-the-system}
 #### Prediction assumes that the system stays the same
 
+<!-- one-point-remark-ok: all three paragraphs compare what a predictive and a causal model can tell us -->
+
 A [predictive model](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model) describes what will happen if we leave the system as it is.
 A causal model describes what will happen if we change the system.
 

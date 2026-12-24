@@ -29,7 +29,7 @@ the [slope of](Linear-models-overview.qmd#def-coef-interp-procedure) systolic bl
 the [residual](linear-model-diagnostics.qmd#def-resid-fitted) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is `r round(sbp_sigma, 1)` mmHg,
 and the standard deviation of age is `r round(age_sd, 1)` years.
 Suppose that these values are the true ones.
-We fit the model to a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $n$ women with the same spread of ages,
+We fit the model to a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $\nobs$ women with the same spread of ages,
 and we [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the blood pressure of a new woman
 who is `r age_gap` years older than their mean age.
 
