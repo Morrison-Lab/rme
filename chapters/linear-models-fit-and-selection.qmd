@@ -48,6 +48,10 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_f_and_t.qmd >}}
 
+# Exercises {.unnumbered}
+
+{{< include _subfiles/Linear-models-overview/_exr-prac-r2.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
