@@ -12,6 +12,7 @@ project:
     - chapters/syllabus.qmd
     - chapters/schedule.qmd
     - chapters/Intro-to-GLMs.qmd
+    - chapters/canonical-links.qmd
     - chapters/Linear-models-overview.qmd
     - chapters/linear-models-fit-and-selection.qmd
     - chapters/linear-model-diagnostics.qmd
@@ -33,6 +34,7 @@ project:
     - chapters/proportional-hazards-models.qmd
     - chapters/fitting-proportional-hazards-models.qmd
     - chapters/building-cox-models.qmd
+    - chapters/additive-hazards-models.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
@@ -88,6 +90,8 @@ website:
         menu:
           - text: "Introduction to GLMs"
             href: chapters/Intro-to-GLMs.qmd
+          - text: "Canonical Links"
+            href: chapters/canonical-links.qmd
           - text: "---"
           - text: "Linear Models Overview"
             href: chapters/Linear-models-overview.qmd
@@ -132,6 +136,8 @@ website:
             href: chapters/fitting-proportional-hazards-models.qmd
           - text: "Building Cox Models"
             href: chapters/building-cox-models.qmd
+          - text: "Additive Hazards Models"
+            href: chapters/additive-hazards-models.qmd
           - text: "Parametric Survival Models"
             href: chapters/parametric-survival-models.qmd
           - text: "Midterm 2 Review Session"
@@ -180,6 +186,7 @@ website:
       - section: "Chapters"
         contents:
           - chapters/Intro-to-GLMs.qmd
+          - chapters/canonical-links.qmd
           - chapters/Linear-models-overview.qmd
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
@@ -201,6 +208,7 @@ website:
           - chapters/proportional-hazards-models.qmd
           - chapters/fitting-proportional-hazards-models.qmd
           - chapters/building-cox-models.qmd
+          - chapters/additive-hazards-models.qmd
           - chapters/parametric-survival-models.qmd
           - chapters/midterm-2-review-session.qmd
           - chapters/top-ten-concepts.qmd

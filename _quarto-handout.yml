@@ -3,6 +3,7 @@ project:
   render:
     - "chapters/index.qmd"
     - "chapters/Intro-to-GLMs.qmd"
+    - "chapters/canonical-links.qmd"
     - "chapters/Linear-models-overview.qmd"
     - "chapters/linear-models-fit-and-selection.qmd"
     - "chapters/linear-model-diagnostics.qmd"
@@ -21,6 +22,7 @@ project:
     - "chapters/proportional-hazards-models.qmd"
     - "chapters/fitting-proportional-hazards-models.qmd"
     - "chapters/building-cox-models.qmd"
+    - "chapters/additive-hazards-models.qmd"
     - "chapters/parametric-survival-models.qmd"
     - "chapters/top-ten-concepts.qmd"
     - "chapters/appendices-are-prereqs.qmd"

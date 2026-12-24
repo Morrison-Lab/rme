@@ -1,0 +1,7 @@
+:::{#exr-vif}
+#### Variance inflation factor from $R^2$
+
+A [linear regression](Linear-models-overview.qmd#def-lm-general-form) of [predictor](Intro-to-GLMs.qmd#def-predictors) 1 on the other predictors has $R_1^2 = 0.75$.
+
+Find the [variance inflation factor](#def-vif) of predictor 1.
+:::

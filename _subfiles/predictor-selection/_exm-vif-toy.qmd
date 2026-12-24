@@ -1,0 +1,54 @@
+:::{#exm-vif-toy}
+#### Variance inflation and standard error inflation
+
+Suppose a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) has two [predictors](Intro-to-GLMs.qmd#def-predictors), $\predvar_1$ and $\predvar_2$,
+with [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r = 0.95$.
+Regressing $\predvar_1$ on $\predvar_2$ gives $R_1^2 = r^2 = 0.95^2 = 0.9025$.
+The [variance inflation factor](#def-vif) of $\predvar_1$ is:
+
+$$
+\ba
+\text{VIF}_1
+&= \frac{1}{1 - R_1^2} && \text{(definition)}
+\\ &= \frac{1}{1 - 0.9025} && \text{(substitute)}
+\\ &= \frac{1}{0.0975} && \text{(subtract)}
+\\ &\approx `r round(1 / (1 - 0.9025), 2)` && \text{(divide)}
+\ea
+$$ {#eq-vif-toy}
+
+By @thm-vif-variance, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\eb_1$ is `r round(1 / (1 - 0.9025), 2)` times
+what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated),
+so that $R_1^2 = 0$.
+The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\eb_1$ is $\sqrt{`r round(1 / (1 - 0.9025), 2)`} \approx `r sprintf("%.2f", sqrt(1 / (1 - 0.9025)))`$ times as large.
+@fig-vif-curve shows that the standard error increases slowly at first,
+and steeply when the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is near 1.
+
+:::{#fig-vif-curve}
+
+```{r}
+#| label: vif-curve
+#| code-fold: true
+#| fig-alt: >
+#|   Curve of the standard error multiplier against the correlation.
+#|   It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9,
+#|   and 3.2 at 0.95, where a dot marks the example.
+se_multiplier <- function(r) sqrt(1 / (1 - r^2))
+ggplot2::ggplot() +
+  ggplot2::geom_function(fun = se_multiplier, xlim = c(0, 0.97)) +
+  ggplot2::annotate(
+    "point",
+    x = 0.95, y = se_multiplier(0.95),
+    color = "#D55E00", size = 3
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Correlation between the two predictors",
+    y = "Standard error multiplier"
+  ) +
+  ggplot2::theme_bw()
+```
+
+The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two [predictors](Intro-to-GLMs.qmd#def-predictors).
+The dot marks a correlation of 0.95.
+:::
+:::

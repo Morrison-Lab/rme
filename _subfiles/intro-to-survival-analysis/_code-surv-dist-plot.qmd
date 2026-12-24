@@ -10,18 +10,21 @@ plot_surv_dist <- function(surv, haz, name) {
   curves <- tibble::tibble(time = seq(0.01, 15, by = 0.01))
   exp_name <- "Exponential"
   dplyr::bind_rows(
-    dplyr::mutate(curves, dist = name, "S(t)" = surv(time), "h(t)" = haz(time)),
     dplyr::mutate(
       curves,
-      dist = exp_name, "S(t)" = exp(-exp_rate * time), "h(t)" = exp_rate
+      dist = name, survival = surv(time), hazard = haz(time)
+    ),
+    dplyr::mutate(
+      curves,
+      dist = exp_name, survival = exp(-exp_rate * time), hazard = exp_rate
     )
   ) |>
-    tidyr::pivot_longer(c("S(t)", "h(t)"), names_to = "fn") |>
+    tidyr::pivot_longer(c("survival", "hazard"), names_to = "fn") |>
     dplyr::mutate(
       dist = factor(.data$dist, c(name, exp_name)),
       fn = factor(
         .data$fn,
-        c("S(t)", "h(t)"),
+        c("survival", "hazard"),
         c("Survival probability", "Hazard (events per year)")
       )
     ) |>

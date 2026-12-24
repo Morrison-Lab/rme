@@ -6,7 +6,7 @@ The *canonical link* for a distribution in the exponential family
 is the link $g(\cdot)$ such that
 $g(\mu) = \theta$,
 where $\theta$ is the natural parameter
-(see [Canonical links](Intro-to-GLMs.qmd#sec-canonical-link)).
+(see [Canonical links](canonical-links.qmd#sec-canonical-link)).
 
 For each listed distribution,
 state the canonical link function
