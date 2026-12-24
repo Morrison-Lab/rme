@@ -1,0 +1,5 @@
+::: notes
+The lack-of-fit SS (`deviance(bw_lm2) - deviance(lm_max)`) measures
+how much additional unexplained variation remains after accounting for
+pure measurement error within covariate patterns.
+:::

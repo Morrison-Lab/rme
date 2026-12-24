@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-link-function-choice}
 #### Choosing a link function for binary outcomes
 (adapted from @dunn2018generalized, Chapter 3)

@@ -58,6 +58,8 @@ and stratification
 
 {{< include _subfiles/proportional-hazards-models/_sec-competing-risks.qmd >}}
 
+{{< include _subfiles/proportional-hazards-models/_notes-competing-risks-counterparts.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

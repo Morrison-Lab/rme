@@ -370,7 +370,7 @@ summary(back_model)
 ::: notes
 
 The backward selection procedure retains the predictors that
-most improve model fit according to [AIC](Linear-models-overview.qmd#def-aic).
+most improve model fit according to [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 In this setting, since HT was randomized,
 we interpret the selected set as prognostic covariates
 that improve precision of the HT estimate,

@@ -1,0 +1,5 @@
+:::{.fragment .fade-in-then-semi-out}
+* UC Davis STA 108 ("Applied Statistical Methods: Regression Analysis") 
+is a prerequisite for this course, 
+so everyone here should have some understanding of linear regression already.
+:::

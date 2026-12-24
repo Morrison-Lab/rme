@@ -1,0 +1,8 @@
+:::{#def-grouped-binomial-data}
+#### Grouped binomial data
+
+**Grouped binomial data** have one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+Row $i$ holds the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with pattern $i$, $n_i$,
+and the number of those with [outcome](Intro-to-GLMs.qmd#def-outcome) 1, $y_i$.
+
+:::

@@ -10,11 +10,11 @@ We can compare the maximized [log-likelihood](https://morrison-lab.github.io/sds
 $\llik(\hat\beta; \mathbf x)$,
 versus the log-likelihood of the full
 model (aka saturated model aka maximal model;
-see [the saturated model definition](Linear-models-overview.qmd#def-saturated-model)),
+see [the saturated model definition](linear-models-fit-and-selection.qmd#def-saturated-model)),
 $\llik_{\text{full}}$,
 which has one parameter per covariate pattern.
 The **deviance** statistic
-(see [the deviance definition](Linear-models-overview.qmd#def-deviance))
+(see [the deviance definition](linear-models-fit-and-selection.qmd#def-deviance))
 is:
 
 $$D \eqdef 2(\llik_{\text{full}} - \llik(\hat\beta; \mathbf x))$$
@@ -279,11 +279,11 @@ using criteria that trade off fit against complexity:
 
 -   AIC = $-2 * \llik(\hat\theta) + 2 * p$ \[lower is better\]
     [@akaike1974new]
-    (see [the AIC definition](Linear-models-overview.qmd#def-aic))
+    (see [the AIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-aic))
 -   BIC = $-2 * \llik(\hat\theta) + p * \text{log}(n)$ \[lower is
 better\]
     [@schwarz1978estimating]
-    (see [the BIC definition](Linear-models-overview.qmd#def-bic))
+    (see [the BIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
 
 A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is not, by itself,
 evidence that one model is better than another:
@@ -328,7 +328,7 @@ when $\Lambda$ is large relative to that $\chi^2(p_1 - p_0)$ distribution.
 :::
 
 ::: notes
-See also [the likelihood ratio test for linear models](Linear-models-overview.qmd#sec-linreg-LRT).
+See also [the likelihood ratio test for linear models](linear-models-fit-and-selection.qmd#sec-linreg-LRT).
 :::
 
 {{< slidebreak >}}
@@ -403,7 +403,7 @@ performs the same test:
 lmtest::lrtest(chd_glm_contrasts, chd_glm_additive)
 ```
 
-[AIC](Linear-models-overview.qmd#def-aic) and [BIC](Linear-models-overview.qmd#def-bic) can also compare these two models:
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can also compare these two models:
 
 ```{r}
 #| label: aic-bic-wcgs

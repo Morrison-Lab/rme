@@ -1,0 +1,23 @@
+::: notes
+If the Gaussian model were correct, the points should fall approximately on the reference line.
+
+The **reference line** passes through the pairs of theoretical and empirical quantiles
+at probabilities 0.25 and 0.75:
+it connects $(\Phi^{-1}(0.25),\, \hat{Q}_{0.25})$ and $(\Phi^{-1}(0.75),\, \hat{Q}_{0.75})$,
+where $\Phi^{-1}$ is the standard normal [quantile function](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
+and $\hat{Q}_p$ is the $p$-th sample quantile of the standardized residuals.
+If the standardized residuals are approximately $N(0,1)$,
+this line should be close to the identity line $y = x$,
+and the points should fall roughly along a straight line.
+
+Systematic deviations from the line suggest departures from normality:
+
+- **S-shaped curves**: heavier or lighter tails than the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
+- **Concave or convex curves**: skewness
+- **Individual points far from the line**: potential outliers
+
+Fig 2.4 panel (c) in @dobson4e is a little different; they didn't specify how they produced it, but other statistical analysis systems do things differently from R.
+
+See also @dunn2018generalized [§3.5.4](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3#Sec14:~:text=3.5.4%20Q%E2%80%93Q%20Plots%20and%20Normality).
+
+:::

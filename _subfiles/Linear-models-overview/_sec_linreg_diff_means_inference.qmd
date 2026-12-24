@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 {{< include _subfiles/Linear-models-overview/_exr_ci_diff_means.qmd >}}
 
 {{< slidebreak >}}

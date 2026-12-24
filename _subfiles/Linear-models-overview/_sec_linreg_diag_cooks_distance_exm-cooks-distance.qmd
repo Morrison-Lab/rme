@@ -1,0 +1,9 @@
+:::{#exm-cooks-distance}
+Consider a regression with $p = 2$ parameters.
+Suppose observation $i$ has standardized residual $\stdresid_i = 2$ and leverage $\leverage{ii} = 0.3$.
+Applying @eq-cooks-distance-formula,
+
+$$
+D_i = \frac{(2)^2}{2} \cdot \frac{0.3}{1 - 0.3} = 2 \cdot 0.43 \approx 0.86.
+$$
+:::

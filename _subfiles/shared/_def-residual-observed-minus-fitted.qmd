@@ -1,6 +1,6 @@
 A **residual** is the difference
 between an observed value
-and its corresponding [fitted value](#def-fitted-value), $\hat y$:
+and its corresponding [fitted value](Linear-models-overview.qmd#def-fitted-value), $\hat y$:
 $$
 \ba
 \resid &\eqdef y - \hat y

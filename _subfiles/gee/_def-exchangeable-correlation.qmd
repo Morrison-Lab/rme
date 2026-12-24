@@ -1,0 +1,11 @@
+:::{#def-exchangeable-correlation}
+#### Exchangeable working correlation
+
+An **[exchangeable](https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable) working [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)** is a [working correlation](#def-working-correlation)
+that gives every pair of [outcomes](Intro-to-GLMs.qmd#def-outcome) in a cluster the same [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) $\rho$.
+For [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ and $k$ of cluster $i$, with $j \ne k$:
+
+$$\Cor{Y_{ij}, Y_{ik}} \eqdef \rho$${#eq-exchangeable-correlation}
+
+[@gallis2020xtgeebcv].
+:::

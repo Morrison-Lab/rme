@@ -1,0 +1,4 @@
+::: notes
+By convention, terms with $y_k = 0$ or $y_k = n_k$ contribute zero to the sum,
+since $0\log(0) = 0$ in the limit.
+:::

@@ -1,0 +1,4 @@
+::: notes
+Hard to tell with this small amount of data, but I'm a bit concerned that the histogram doesn't show a bell-curve shape.
+
+:::

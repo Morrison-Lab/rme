@@ -1,0 +1,3 @@
+::: {.notes}
+Now we can see that the lines aren't parallel.
+:::
