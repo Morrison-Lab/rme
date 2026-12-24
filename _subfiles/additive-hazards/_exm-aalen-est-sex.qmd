@@ -2,7 +2,7 @@
 #### Sex and leukemia relapse
 
 In the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
-the [cumulative hazard curves](#fig-cuhaz-anderson) for the two sexes cross,
+the [cumulative hazard curves](building-cox-models.qmd#fig-cuhaz-anderson) for the two sexes cross,
 and a [Cox model](proportional-hazards-models.qmd#def-ph-model) cannot describe that pattern with one [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
 The `aareg()` function in the `survival` package fits an [additive hazards model](#def-additive-haz):
 
