@@ -7,11 +7,11 @@ $$
 \ba
 \ese{\ehaz}
 &= \sqrt{\inv{-\hess(\ehaz)}}
-\\ &= \sqrt{\inv{\frac{1}{\ehaz^2} \sum_{i=1}^n d_i}}
+\\ &= \sqrt{\inv{\frac{1}{\ehaz^2} \sumin d_i}}
 \\ &\quad \text{(substitute the second derivative)}
-\\ &= \sqrt{\frac{\ehaz^2}{\sum_{i=1}^n d_i}}
+\\ &= \sqrt{\frac{\ehaz^2}{\sumin d_i}}
 \\ &\quad \text{(invert the product)}
-\\ &= \frac{\ehaz}{\sqrt{\sum_{i=1}^n d_i}}
+\\ &= \frac{\ehaz}{\sqrt{\sumin d_i}}
 \\ &\quad \text{(square root of a ratio, and $\ehaz > 0$)}
 \ea
 $$ {#eq-prf-se-mle-exp}

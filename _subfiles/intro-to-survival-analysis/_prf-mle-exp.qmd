@@ -8,12 +8,12 @@ the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-logl
 $$
 \ba
 \llik_i(\haz)
-&= \logf{\haz(y_i)^{d_i} \cd \surv(y_i)}
-\\ &= d_i \logf{\haz(y_i)} + \logf{\surv(y_i)}
+&= \logf{\haz(\outvar_i)^{d_i} \cd \surv(\outvar_i)}
+\\ &= d_i \logf{\haz(\outvar_i)} + \logf{\surv(\outvar_i)}
 \\ &\quad \text{(logarithm of a product and of a power)}
-\\ &= d_i \logf{\haz} + \logf{\ef{-\haz y_i}}
+\\ &= d_i \logf{\haz} + \logf{\ef{-\haz \outvar_i}}
 \\ &\quad \text{(hazard and survival function of the exponential)}
-\\ &= d_i \logf{\haz} - \haz y_i
+\\ &= d_i \logf{\haz} - \haz \outvar_i
 \\ &\quad \text{(the logarithm undoes the exponential)}
 \ea
 $$ {#eq-exp-loglik-i}
@@ -25,12 +25,12 @@ and each person's part is @eq-exp-loglik-i:
 $$
 \ba
 \llik(\haz)
-&= \sum_{i=1}^n \llik_i(\haz)
-\\ &= \sum_{i=1}^n \paren{d_i \logf{\haz} - \haz y_i}
+&= \sumin \llik_i(\haz)
+\\ &= \sumin \paren{d_i \logf{\haz} - \haz \outvar_i}
 \\ &\quad \text{(substitute each person's part)}
-\\ &= \sum_{i=1}^n d_i \logf{\haz} - \sum_{i=1}^n \haz y_i
+\\ &= \sumin d_i \logf{\haz} - \sumin \haz \outvar_i
 \\ &\quad \text{(split the sum)}
-\\ &= \logf{\haz} \sum_{i=1}^n d_i - \haz \sum_{i=1}^n y_i
+\\ &= \logf{\haz} \sumin d_i - \haz \sumin \outvar_i
 \\ &\quad \text{(factor out what does not depend on $i$)}
 \ea
 $$ {#eq-exp-loglik}
@@ -39,7 +39,7 @@ The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-scor
 
 $$
 \ba
-\score(\haz) &= \frac{1}{\haz} \sum_{i=1}^n d_i - \sum_{i=1}^n y_i
+\score(\haz) &= \frac{1}{\haz} \sumin d_i - \sumin \outvar_i
 \\ &\quad \text{(the derivative of $\logf{\haz}$ is $1/\haz$)}
 \ea
 $$ {#eq-exp-cens-score}
@@ -48,12 +48,12 @@ Set the score to 0 and solve for $\ehaz$:
 
 $$
 \ba
-\frac{1}{\ehaz} \sum_{i=1}^n d_i - \sum_{i=1}^n y_i &= 0
-\\ \frac{1}{\ehaz} \sum_{i=1}^n d_i &= \sum_{i=1}^n y_i
+\frac{1}{\ehaz} \sumin d_i - \sumin \outvar_i &= 0
+\\ \frac{1}{\ehaz} \sumin d_i &= \sumin \outvar_i
 \\ &\quad \text{(add the follow-up time to both sides)}
-\\ \sum_{i=1}^n d_i &= \ehaz \sum_{i=1}^n y_i
+\\ \sumin d_i &= \ehaz \sumin \outvar_i
 \\ &\quad \text{(multiply both sides by $\ehaz$)}
-\\ \ehaz &= \frac{\sum_{i=1}^n d_i}{\sum_{i=1}^n y_i}
+\\ \ehaz &= \frac{\sumin d_i}{\sumin \outvar_i}
 \\ &\quad \text{(divide both sides by the follow-up time)}
 \ea
 $$ {#eq-exp-cens-solve}
@@ -63,7 +63,7 @@ because at least one $d_i$ is 1:
 
 $$
 \ba
-\hess(\haz) &= -\frac{1}{\haz^2} \sum_{i=1}^n d_i
+\hess(\haz) &= -\frac{1}{\haz^2} \sumin d_i
 \\ &\quad \text{(the derivative of $1/\haz$ is $-1/\haz^2$)}
 \\ &< 0
 \ea

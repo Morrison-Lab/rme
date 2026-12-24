@@ -22,7 +22,7 @@ Its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) 
 which is still `r round(100 / sqrt(exp_events))`% of the estimate.
 
 Relative to the estimate,
-the standard error is $1/\sqrt{\sum_{i=1}^n d_i}$,
+the standard error is $1/\sqrt{\sumin d_i}$,
 so only more events can make it smaller. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 :::

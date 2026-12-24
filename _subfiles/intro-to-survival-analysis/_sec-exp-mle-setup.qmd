@@ -1,13 +1,13 @@
-Suppose $n$ people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Suppose $\nobs$ people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [hazard](#def-hazard) $\haz$,
 and that censoring is [non-informative](#def-noninformative-censoring).
 For person $i$, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are two numbers:
 
-- $y_i$, the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time: how long person $i$ was watched;
+- $\outvar_i$, the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time: how long person $i$ was watched;
 - $d_i$, the event indicator: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-  $d_i = 1$ if the event happened at time $y_i$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-  and $d_i = 0$ if person $i$ was [right-censored](#def-right-censor) at time $y_i$.
+  $d_i = 1$ if the event happened at time $\outvar_i$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  and $d_i = 0$ if person $i$ was [right-censored](#def-right-censor) at time $\outvar_i$.
 
-For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 10, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-and $(y_i, d_i) = (10, 0)$ says that person $i$ had not had the event by time 10, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+For example, $(\outvar_i, d_i) = (10, 1)$ says that person $i$ had the event at time 10, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and $(\outvar_i, d_i) = (10, 0)$ says that person $i$ had not had the event by time 10, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and was not followed any longer.

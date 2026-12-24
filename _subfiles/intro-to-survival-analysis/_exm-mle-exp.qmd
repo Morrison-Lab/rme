@@ -14,14 +14,14 @@ exp_mle <- exp_events / exp_time
 Five people are followed for up to 10 years.
 Three have the event, at 2, 5, and 8 years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 The other two are still event-free at 10 years.
-So $(y_i, d_i)$ is $(2, 1)$, $(5, 1)$, $(8, 1)$, $(10, 0)$, and $(10, 0)$.
+So $(\outvar_i, d_i)$ is $(2, 1)$, $(5, 1)$, $(8, 1)$, $(10, 0)$, and $(10, 0)$.
 By @thm-mle-exp:
 
 <!-- The next check blanks out the inline R, so both fractions look the same to it. -->
 <!-- check-tautological-equations: allow -->
 $$
 \ba
-\ehaz &= \frac{\sum_{i=1}^5 d_i}{\sum_{i=1}^5 y_i}
+\ehaz &= \frac{\sumto{i}{5} d_i}{\sumto{i}{5} \outvar_i}
 \\ &= \frac{`r paste(exp_mle_data$d, collapse = " + ")`}{`r paste(exp_mle_data$y, collapse = " + ")`}
 \\ &= \frac{`r exp_events`}{`r exp_time`}
 \\ &\approx `r signif(exp_mle, 3)`
