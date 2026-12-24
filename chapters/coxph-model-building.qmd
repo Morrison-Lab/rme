@@ -1359,13 +1359,13 @@ anderson <-
         0 ~ "female",
         1 ~ "male"
       ) |>
-      factor() |> relevel(ref = "female"),
+      factor(levels = c("female", "male")),
     rx = rx |>
       case_match(
         0 ~ "new",
         1 ~ "standard"
       ) |>
-      factor() |> relevel(ref = "standard"),
+      factor(levels = c("standard", "new")),
     surv = Surv(time = survt, event = (status == "relapse"))
   )
 
