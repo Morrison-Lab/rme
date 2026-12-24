@@ -1,11 +1,11 @@
 :::{#def-partial-pooling}
 #### Partial pooling
 
-Suppose that the [outcomes](Intro-to-GLMs.qmd#def-outcome) of all the groups follow a random-intercept model,
+Suppose that the [outcomes](Intro-to-GLMs.qmd#def-outcome) of all the groups follow a [random-intercept model](#def-one-way-re),
 in which group $j$ has mean $\mu_j \eqdef \mu + \alpha_j$
 (@def-one-way-re).
-**Partial pooling** estimates each group's mean
-by its expected value in the fitted model, given all the data:
+**Partial pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group's mean
+by its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), given all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
 
 $$
 \est\mu_j^{\text{partial}} \eqdef \E{\mu + \alpha_j \given \text{data}}

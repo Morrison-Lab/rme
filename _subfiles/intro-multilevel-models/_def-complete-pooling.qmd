@@ -3,7 +3,7 @@
 
 Suppose that group $j$ has $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $y_{1j}, \ldots, y_{n_j j}$,
 and that all the groups together have $n$.
-**Complete pooling** estimates every group's mean
+**Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group's mean
 by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes:
 
 $$

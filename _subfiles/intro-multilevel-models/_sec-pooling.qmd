@@ -16,7 +16,7 @@ are the simplest multilevel models.
 Let $\mu_j \eqdef \mu + \alpha_j$ denote the true mean log radon level in county $j$.
 There are three ways to estimate it
 [@gelman2006data, Chapter 12]:
-complete pooling, no pooling, and partial pooling.
+[complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
 
 {{< slidebreak >}}
 
@@ -58,10 +58,6 @@ as @fig-radon-shrinkage shows.
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-multilevel-models/_exm-radon-shrinkage.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-multilevel-models/_fig-radon-shrinkage.qmd >}}
 
 The weight $w_j$ is not arbitrary:
 even without the normality assumptions,

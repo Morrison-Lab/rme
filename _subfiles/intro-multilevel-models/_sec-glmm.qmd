@@ -6,8 +6,8 @@
 
 {{< slidebreak >}}
 
-For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with random intercepts,
-the GLMM is
+For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with [random](#def-random-effect) [intercepts](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept),
+the [GLMM](#def-glmm) is
 
 $$
 \logf{\frac{\pi_{ij}}{1 - \pi_{ij}}} = \tp{\vx_{ij}}\vb + \alpha_j,

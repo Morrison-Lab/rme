@@ -3,9 +3,9 @@
 
 <!-- no-figure: the example states the two equations of a model, before any data are fit -->
 
-Let $Y_{ij}$ be the log radon level in house $i$ of county $j$,
-in the data of @exm-radon-data.
-A multilevel model has one equation for each level of the data:
+Let $Y_{ij}$ be the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level in house $i$ of county $j$,
+in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-radon-data.
+A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) has one equation for each level of the data:
 
 $$
 \ba
@@ -15,7 +15,7 @@ Y_{ij} &= \mu_j + \epsilon_{ij}, & \epsilon_{ij} &\siid \ndist{0, \sigma^2} && \
 \ea
 $$ {#eq-multilevel-radon}
 
-The second equation gives the county means $\mu_j$ a distribution,
+The second equation gives the county [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
 which is what makes this model multilevel.
 Without the second equation,
 the 85 county means would be 85 unrelated parameters.

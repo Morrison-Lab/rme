@@ -1,8 +1,8 @@
 :::{#exm-radon-shrinkage}
 #### Shrinkage of county mean radon levels
 
-@exm-partial-pooling fits the random-intercept model to the radon data.
-Its estimated parameters are:
+@exm-partial-pooling fits the [random-intercept model](#def-one-way-re) to the radon [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters are:
 
 ```{r}
 #| label: radon-lmer0
@@ -54,4 +54,61 @@ radon_w <- (radon_n / radon_vc[2]) /
 radon_pp <- radon_w * radon_ybar + (1 - radon_w) * fixef(radon_lmer0)
 max(abs(radon_pp - coef(radon_lmer0)$county[, 1]))
 ```
+
+@fig-radon-shrinkage shows the estimates of every county.
+
+::::{#fig-radon-shrinkage}
+
+```{r}
+#| label: radon-shrinkage-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Scatterplot of estimated county radon level
+#|   against the number of houses sampled.
+#|   The no-pooling estimates of counties with few houses are widely spread.
+#|   Their partial-pooling estimates lie close to the overall mean.
+#|   For counties with many houses, the two estimates nearly coincide.
+#|   The complete-pooling line is a little lower than the overall-mean line.
+radon_estimates <- data.frame(
+  houses = rep(as.vector(radon_n), times = 2),
+  log_radon = c(radon_ybar, radon_partial),
+  method = rep(c("No pooling", "Partial pooling"), each = nlevels(radon$county))
+)
+radon_lines <- data.frame(
+  log_radon = c(radon_complete, fixef(radon_lmer0)[[1]]),
+  line = c("Complete pooling", "Overall mean in the mixed model")
+)
+ggplot2::ggplot(radon_estimates) +
+  ggplot2::aes(x = houses, y = exp(log_radon)) +
+  ggplot2::geom_hline(
+    data = radon_lines,
+    ggplot2::aes(yintercept = exp(log_radon), linetype = line)
+  ) +
+  ggplot2::geom_point(ggplot2::aes(color = method, shape = method), size = 2) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = c("No pooling" = "#D55E00", "Partial pooling" = "#0072B2")
+  ) +
+  ggplot2::scale_shape_manual(
+    name = NULL,
+    values = c("No pooling" = 1, "Partial pooling" = 19)
+  ) +
+  ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "dotted")) +
+  ggplot2::labs(
+    x = "Houses sampled in the county (log scale)",
+    y = "County geometric-mean radon\n(pCi/L, log scale)"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+[Partial pooling](#def-partial-pooling) moves the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of counties with few houses
+toward the overall mean.
+Each point is one county's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) geometric-mean radon level,
+which is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its estimated mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level.
+
+::::
+
 :::
