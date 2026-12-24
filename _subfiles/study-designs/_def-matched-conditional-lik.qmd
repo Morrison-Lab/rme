@@ -1,12 +1,12 @@
 :::{#def-matched-conditional-lik}
 #### Conditional likelihood for matched sets
 
-Suppose that there are $n$ [matched sets](#def-matched-set),
+Suppose that there are $\nobs$ [matched sets](#def-matched-set),
 and let $k_s$ be the case in set $s$.
 The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from @thm-matched-set-prob:
 
 $$
-\Likf{\vb} \eqdef \prod_{s=1}^n \frac{\expf{\vx_{s k_s} \cdot \vb}}{\sum_{j} \expf{\vx_{sj} \cdot \vb}}
+\Likf{\vb} \eqdef \prodto{s}{\nobs} \frac{\expf{\vx_{s k_s} \cdot \vb}}{\sum_{j} \expf{\vx_{sj} \cdot \vb}}
 $$ {#eq-matched-conditional-lik}
 
 Each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is over the people in set $s$.

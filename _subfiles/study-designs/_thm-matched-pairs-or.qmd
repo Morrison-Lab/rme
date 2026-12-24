@@ -16,28 +16,28 @@ $$ {#eq-matched-pairs-or}
 
 ::: proof
 By @thm-matched-set-prob,
-a pair contributes $\expf{\beta} / (\expf{\beta} + 1)$ if only the case is exposed,
-and $1 / (\expf{\beta} + 1)$ if only the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) is exposed.
+a pair contributes $\expf{\regcoef} / (\expf{\regcoef} + 1)$ if only the case is exposed,
+and $1 / (\expf{\regcoef} + 1)$ if only the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) is exposed.
 A pair whose two members have the same exposure contributes $1/2$,
-which doesn't depend on $\beta$.
+which doesn't depend on $\regcoef$.
 So for some constant $c$,
 the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional likelihood](#def-matched-conditional-lik) is:
 
 $$
 \ba
-\llikf{\beta}
-&= a \logf{\frac{\expf{\beta}}{\expf{\beta} + 1}} + b \logf{\frac{1}{\expf{\beta} + 1}} + c && \text{(sum over pairs)}
+\llikf{\regcoef}
+&= a \logf{\frac{\expf{\regcoef}}{\expf{\regcoef} + 1}} + b \logf{\frac{1}{\expf{\regcoef} + 1}} + c && \text{(sum over pairs)}
 \\
-&= a \beta - a \logf{\expf{\beta} + 1} - b \logf{\expf{\beta} + 1} + c && \text{(log of a quotient)}
+&= a \regcoef - a \logf{\expf{\regcoef} + 1} - b \logf{\expf{\regcoef} + 1} + c && \text{(log of a quotient)}
 \\
-&= a \beta - (a + b) \logf{\expf{\beta} + 1} + c && \text{(collect terms)}
+&= a \regcoef - (a + b) \logf{\expf{\regcoef} + 1} + c && \text{(collect terms)}
 \ea
 $$ {#eq-matched-pairs-llik}
 
 Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
 
 $$
-\llik'(\beta) = a - (a + b) \frac{\expf{\beta}}{\expf{\beta} + 1}
+\llik'(\regcoef) = a - (a + b) \frac{\expf{\regcoef}}{\expf{\regcoef} + 1}
 $$ {#eq-matched-pairs-score}
 
 Setting the derivative to 0 gives:
@@ -56,8 +56,8 @@ b \expf{\eb} &= a && \text{(subtract } a \expf{\eb} \text{)}
 \ea
 $$ {#eq-matched-pairs-solve}
 
-In @eq-matched-pairs-score, $\expf{\beta} / (\expf{\beta} + 1)$ increases with $\beta$,
-so the derivative decreases with $\beta$.
+In @eq-matched-pairs-score, $\expf{\regcoef} / (\expf{\regcoef} + 1)$ increases with $\regcoef$,
+so the derivative decreases with $\regcoef$.
 The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
 and the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 :::

@@ -1,14 +1,14 @@
 :::{#thm-matched-set-prob}
-#### Given one case per set, the case probabilities don't depend on the set intercept
+#### Given one case per set, the case probabilities don't depend on the set intercept term
 
 Suppose that the [logistic model for matched sets](#def-set-logistic) holds
 and that set $s$ has $m$ people.
 Given that exactly one of them is a case,
-the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the case depends on $\vb$ but not on $\alpha_s$:
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the case depends on $\vb$ but not on $\alpha_s$: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
-\Prf{Y_{sk} = 1 \given \sum_{j=1}^m Y_{sj} = 1}
-= \frac{\expf{\vx_{sk} \cdot \vb}}{\sum_{j=1}^m \expf{\vx_{sj} \cdot \vb}}
+\Prf{\Outvar_{sk} = 1 \given \sumto{j}{m} \Outvar_{sj} = 1}
+= \frac{\expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\vx_{sj} \cdot \vb}}
 $$ {#eq-matched-set-prob}
 
 :::
@@ -16,7 +16,7 @@ $$ {#eq-matched-set-prob}
 ::: proof
 Let $\odds_j \eqdef \risk_{sj} / (1 - \risk_{sj})$ be the [odds](binary-outcome-associations.qmd#def-odds) that person $j$ is a case,
 so that $\risk_{sj} = \odds_j (1 - \risk_{sj})$.
-Let $C \eqdef \prod_{j=1}^m (1 - \risk_{sj})$.
+Let $C \eqdef \prodto{j}{m} (1 - \risk_{sj})$.
 The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the only case is:
 
 $$
@@ -24,30 +24,30 @@ $$
 \risk_{sk} \prod_{j \ne k} (1 - \risk_{sj})
 &= \odds_k (1 - \risk_{sk}) \prod_{j \ne k} (1 - \risk_{sj}) && \text{(use the odds)}
 \\
-&= \odds_k \prod_{j=1}^m (1 - \risk_{sj}) && \text{(combine)}
+&= \odds_k \prodto{j}{m} (1 - \risk_{sj}) && \text{(combine)}
 \\
 &= \odds_k C && \text{(definition of } C \text{)}
 \ea
 $$ {#eq-matched-set-only-case}
 
-Exactly one person is a case with probability $\sum_{j=1}^m \odds_j C$,
+Exactly one person is a case with probability $\sumto{j}{m} \odds_j C$,
 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these probabilities over the people in the set.
 So:
 
 $$
 \ba
-\Prf{Y_{sk} = 1 \given \sum_{j=1}^m Y_{sj} = 1}
-&= \frac{\odds_k C}{\sum_{j=1}^m \odds_j C} && \text{(conditional probability)}
+\Prf{\Outvar_{sk} = 1 \given \sumto{j}{m} \Outvar_{sj} = 1}
+&= \frac{\odds_k C}{\sumto{j}{m} \odds_j C} && \text{(conditional probability)}
 \\
-&= \frac{\odds_k}{\sum_{j=1}^m \odds_j} && \text{(cancel } C \text{)}
+&= \frac{\odds_k}{\sumto{j}{m} \odds_j} && \text{(cancel } C \text{)}
 \\
-&= \frac{\expf{\alpha_s + \vx_{sk} \cdot \vb}}{\sum_{j=1}^m \expf{\alpha_s + \vx_{sj} \cdot \vb}} && \text{(logistic model)}
+&= \frac{\expf{\alpha_s + \vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s + \vx_{sj} \cdot \vb}} && \text{(logistic model)}
 \\
-&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\sum_{j=1}^m \expf{\alpha_s} \expf{\vx_{sj} \cdot \vb}} && \text{(split the exponentials)}
+&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s} \expf{\vx_{sj} \cdot \vb}} && \text{(split the exponentials)}
 \\
-&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\expf{\alpha_s} \sum_{j=1}^m \expf{\vx_{sj} \cdot \vb}} && \text{(factor)}
+&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\expf{\alpha_s} \sumto{j}{m} \expf{\vx_{sj} \cdot \vb}} && \text{(factor)}
 \\
-&= \frac{\expf{\vx_{sk} \cdot \vb}}{\sum_{j=1}^m \expf{\vx_{sj} \cdot \vb}} && \text{(cancel } \expf{\alpha_s} \text{)}
+&= \frac{\expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\vx_{sj} \cdot \vb}} && \text{(cancel } \expf{\alpha_s} \text{)}
 \ea
 $$ {#eq-matched-set-prob-proof}
 :::

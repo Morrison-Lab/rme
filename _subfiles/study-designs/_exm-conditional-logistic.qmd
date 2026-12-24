@@ -3,7 +3,7 @@
 
 We fit the infertility [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-matched-set in two ways:
 by [conditional logistic regression](#def-conditional-logistic) with `survival::clogit()`,
-and by ordinary [logistic regression](logistic-regression.qmd#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set.
+and by ordinary [logistic regression](logistic-regression.qmd#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set. <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
 
 ```{r}
 #| label: clogit-infert
@@ -48,7 +48,7 @@ or_for <- function(m, x) {
 In conditional logistic regression,
 each additional spontaneous abortion, up to two, multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](binary-outcome-associations.qmd#def-odds) of secondary infertility by `r round(or_for("Conditional", "spontaneous"), 1)`,
 and each additional induced abortion multiplies them by `r round(or_for("Conditional", "induced"), 1)`.
-The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are much larger in the model with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable):
+The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are much larger in the model with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable): <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
 `r round(or_for("Set indicators", "spontaneous"), 1)` and `r round(or_for("Set indicators", "induced"), 1)`.
 @fig-conditional-logistic compares the two methods.
 
@@ -77,7 +77,7 @@ ggplot(infert_ors) +
   theme(legend.position = "bottom")
 ```
 
-[Logistic regression](logistic-regression.qmd#def-logistic-regression) with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) gives larger [odds ratios](binary-outcome-associations.qmd#def-OR) than [conditional logistic regression](#def-conditional-logistic) in the infertility study.
+[Logistic regression](logistic-regression.qmd#def-logistic-regression) with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) gives larger [odds ratios](binary-outcome-associations.qmd#def-OR) than [conditional logistic regression](#def-conditional-logistic) in the infertility study. <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
 Lines show 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ::::
