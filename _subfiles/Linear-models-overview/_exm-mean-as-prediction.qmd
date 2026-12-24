@@ -29,7 +29,9 @@ stopifnot(
 )
 ```
 
-The HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) include the baseline triglycerides of `r format(length(triglycerides), big.mark = ",")` women.
+The Heart and Estrogen/Progestin Replacement Study (HERS) was a clinical trial of hormone therapy
+in post-menopausal women with coronary heart disease [@HulleyStephen1998RToE].
+Its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) include the baseline triglycerides of `r format(length(triglycerides), big.mark = ",")` women.
 Their [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is skewed to the right,
 so the mean, `r round(mean(triglycerides))` mg/dL,
 is higher than the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median), `r round(median(triglycerides))` mg/dL.
@@ -44,7 +46,7 @@ The average absolute error is smallest at `r best_absolute` mg/dL, the median.
 ```{r}
 #| label: mean-as-prediction-plot
 #| code-fold: true
-#| fig-alt: "Two U-shaped curves of average error against the predicted number, from 100 to 230 mg/dL. The average squared error is lowest at the mean, 166 mg/dL. The average absolute error is lowest at the median, 157 mg/dL. A vertical dashed line marks the lowest point of each curve."
+#| fig-alt: !expr sprintf("Two U-shaped curves of average error against the predicted number, from 100 to 230 mg/dL. The average squared error is lowest at the mean, %d mg/dL. The average absolute error is lowest at the median, %d mg/dL. A vertical dashed line marks the lowest point of each curve.", best_squared, best_absolute)
 guess_errors |>
   tidyr::pivot_longer(
     cols = c(squared, absolute),

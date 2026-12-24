@@ -5,7 +5,7 @@
 
 A [linear regression model](Linear-models-overview.qmd) describes a whole [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [outcomes](Intro-to-GLMs.qmd#def-outcome) at each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern),
 but a [predicted value](Linear-models-overview.qmd#def-predicted-value) is one number.
-We use the mean of that distribution because we usually judge [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) by their [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss).
+We use the mean of that distribution when we judge [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) by their [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss).
 Among all the ways to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an outcome from the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
 [the conditional mean has the smallest expected squared error](https://morrison-lab.github.io/pds/loss-risk.html#thm-best-predictor).
 The predicted value is our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of that conditional mean.
@@ -13,6 +13,8 @@ The predicted value is our [estimate](https://morrison-lab.github.io/sds/estimat
 A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number,
 as @exm-mean-as-prediction shows.
 For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
-the mean is also the middle of the distribution and its most likely value,
-so these three choices give the same prediction.
+the density is symmetric around the mean,
+so the mean is also the median.
+[The density is also highest at the mean](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max),
+so the mean, the median, and the mode give the same prediction.
 :::
