@@ -5,7 +5,7 @@ Suppose a [linear regression model](Linear-models-overview.qmd#def-lm-general-fo
 Regressing one on the other gives $R_1^2 = 0.95^2 = 0.9025$.
 Its [variance inflation factor](#def-vif) is $1 / (1 - 0.9025) \approx `r round(1 / (1 - 0.9025), 2)`$.
 
-By @thm-vif-variance, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient is `r round(1 / (1 - 0.9025), 2)` times
+By @thm-vif-variance, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is `r round(1 / (1 - 0.9025), 2)` times
 what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated).
 The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is $\sqrt{`r round(1 / (1 - 0.9025), 2)`} \approx `r sprintf("%.2f", sqrt(1 / (1 - 0.9025)))`$ times as large.
 @fig-vif-curve shows that the standard error increases slowly at first,
