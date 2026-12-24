@@ -2,13 +2,13 @@
 #### A logistic regression model as a cascade
 
 In the Western Collaborative Group Study (WCGS),
-let $Y_i$ indicate whether man $i$ developed coronary heart disease (CHD),
+let $\Outvar_i$ indicate whether man $i$ developed coronary heart disease (CHD),
 and let $a_i$ be his age in years.
 Here is a [logistic regression model](logistic-regression.qmd#def-logistic-regression) for CHD by age:
 
 $$
 \ba
-Y_i \given \vx_i &\simind \Ber(\pi_i)
+\Outvar_i \given \vx_i &\simind \Ber(\pi_i)
 && \text{(outcome distribution)}
 \\
 \pi_i &= \expitf{\lincomp_i}

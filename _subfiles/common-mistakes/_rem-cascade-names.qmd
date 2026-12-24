@@ -1,6 +1,8 @@
 :::{#rem-cascade-names}
 #### Choosing which quantities to name
 
+<!-- one-point-remark-ok: every paragraph helps the writer choose which quantities to name -->
+
 @lee2019writing [p. 3] suggests two questions to ask about every mathematical [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition):
 "What does it mean?" and "Why is it true?"
 In an [equation cascade](#def-equation-cascade),

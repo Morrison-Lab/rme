@@ -5,8 +5,8 @@ The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-logl
 
 $$
 \llik(\vb) = \sumin \cb{
-y_i \logf{\frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
-+ (1 - y_i) \logf{1 - \frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
+\outvar_i \logf{\frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
++ (1 - \outvar_i) \logf{1 - \frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
 }
 $$ {#eq-loglik-one-line}
 
@@ -24,7 +24,7 @@ $$
 \llik_i(\vb) &= \logf{\Lik_i(\vb)}
 && \text{(definition)}
 \\
-\Lik_i(\vb) &= \pi_i^{y_i} (1 - \pi_i)^{1 - y_i}
+\Lik_i(\vb) &= \pi_i^{\outvar_i} (1 - \pi_i)^{1 - \outvar_i}
 && \text{(Bernoulli outcome)}
 \\
 \pi_i &= \expitf{\lincomp_i}
