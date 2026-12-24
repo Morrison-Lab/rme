@@ -5,6 +5,6 @@ A group's [estimate](https://morrison-lab.github.io/sds/estimation.html#def-esti
 when a method moves it from the group's own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean)
 toward a value shared by all the groups.
 This movement is called **shrinkage**
-[@gelman2006data, Chapter 12].
+[@rocke2021epi204].
 
 :::
