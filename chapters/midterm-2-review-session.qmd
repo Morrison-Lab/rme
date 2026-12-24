@@ -130,11 +130,11 @@ from all later risk sets.
 Two versions of this error were common:
 
 1. Computing a running sum of arbitrary quantities (e.g. summing survival
-   probabilities, or summing $1 - \hat\lambda_j$) instead of summing the
-   [hazards](intro-to-survival-analysis.qmd#def-hazard) $\hat\lambda_j = d_j / n_j$.
+   probabilities, or summing $1 - \ehaz_j$) instead of summing the
+   [hazards](intro-to-survival-analysis.qmd#def-hazard) $\ehaz_j = d_j / \nobs_j$.
 
-2. Computing the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) correctly but then forgetting the final
-   step, $\esnaaf{t} = \exp{-\hat\Lambda(t)}$, and reporting the
+2. Computing the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) correctly but then forgetting the final <!-- hybrid-ok: the formula names the forgotten step -->
+   step, $\esnaaf{t} = \exp{-\ecuhaz(t)}$, and reporting the
    cumulative hazard itself (or the KM product) as the Nelson-Aalen survival
    estimate.
 :::
@@ -143,18 +143,20 @@ Two versions of this error were common:
 The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) builds the **cumulative hazard** by adding up the
 instantaneous hazard contributions at each event time:
 
-$$\hat\Lambda(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j}$$
+$$
+\ecuhaz(t) = \sum_{j: t_j \le t} \frac{d_j}{\nobs_j} % <!-- check-macro-expansions: allow: d_j is a count of events, not a matrix entry -->
+$$ {#eq-midterm-2-na-cuhaz}
 
 and then converts it to a survival estimate using
 $\surv(t) = \exp{-\cumhaz(t)}$:
 
-$$\esnaaf{t} = \exp{-\hat\Lambda(t)}$$
+$$\esnaaf{t} = \exp{-\ecuhaz(t)}$$ {#eq-midterm-2-na-surv}
 
 For example, at $t = 10$:
 
-$$\hat\Lambda(10) = \frac{1}{7} = 0.143,
+$$\ecuhaz(10) = \frac{1}{7} = 0.143,
 \qquad
-\esnaaf{10} = \exp{-0.143} = 0.867$$
+\esnaaf{10} = \exp{-0.143} = 0.867$$ {#eq-midterm-2-na-10}
 
 Contrast this with [Kaplan-Meier](nonparametric-survival-analysis.qmd#def-KM-estimator), which multiplies [conditional survival
 probabilities](intro-to-survival-analysis.qmd#def-kappa):
@@ -163,10 +165,10 @@ $$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{n_j}},
 \qquad
 \eskmf{10} = 1 - \tfrac{1}{7} = 0.857$$
 
-The two estimators are close but **not** identical, and
-$\esnaaf{t} \ge \eskmf{t}$ always.
+The two [estimators](@sds:def-estimator) are close but **not** the same.
+For every $t$, $\esnaaf{t} \ge \eskmf{t}$.
 Reporting the same numbers for both,
-or reporting $\hat\Lambda$ where $\esnaa$ was asked for, loses credit.
+or reporting $\ecuhaz$ where $\esnaa$ was asked for, loses credit.
 :::
 
 ## Survival estimates are *step functions*: use the most recent event time {#sec-step-function}
@@ -306,8 +308,8 @@ Several patterns lost the most points here:
   writing the math without naming the assumption.
 - Adding a spurious **"[baseline hazard](proportional-hazards-models.qmd#def-base-hazard) is exponential"** assumption.
   The Cox
-  model leaves the baseline hazard $\lambda_0(t)$ **unspecified**; assuming a
-  parametric form is wrong.
+  model leaves the baseline hazard $\haz_0(t)$ **unspecified**. <!-- check-term-links: allow: the bold is emphasis, not a new term -->
+  Assuming a parametric form is wrong.
 - Omitting one or more of the standalone distribution functions ([survival](intro-to-survival-analysis.qmd#def-surv-fn),
   [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [hazard](intro-to-survival-analysis.qmd#def-hazard), [log-hazard](proportional-hazards-models.qmd#def-loghaz), [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz)).
 :::
@@ -346,8 +348,11 @@ $$\loghaz(t \mid \tilde x) \eqdef \log\haz(t \mid \tilde x)$$
 
 ***[Proportional-hazards](proportional-hazards-models.qmd#def-pha) assumption*** (used to split the hazard into a baseline
 that depends only on time and a factor that depends only on covariates):
-$$\haz(t \mid \tilde x) = \lambda_0(t)\cdot\theta(\tilde x)$$
-where $\lambda_0(t)$ is the **unspecified** baseline hazard.
+
+<!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
+$$\condhaz{t}{\tilde x} = \haz_0(t)\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
+
+where $\haz_0(t)$ is the **unspecified** [baseline hazard](proportional-hazards-models.qmd#def-base-hazard). <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 
 ***Logarithmic-[link](Intro-to-GLMs.qmd#sec-why-link) assumption*** (used to make the covariate factor a function
 of a linear predictor):
@@ -360,7 +365,7 @@ $$\loghaz(t \mid \tilde x) = \loghaz_0(t) + \Delta\loghaz(\tilde x),
 $$\Delta\loghaz(\tilde x) = \tilde x \cdot \tilde\beta
 = \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c$$
 
-Notice that the baseline hazard $\lambda_0(t)$ is carried along symbolically the
+Notice that the baseline hazard $\haz_0(t)$ is carried along symbolically the
 whole time --- we never assume a shape for it.
 :::
 
@@ -545,10 +550,14 @@ hypothesis test agree.
 
 # Summary of the most common errors
 
+@tbl-midterm-2-errors lists each mistake with its fix.
+
+::: {#tbl-midterm-2-errors}
+
 | # | Exam Q | Topic | The fix |
 |:-:|:------:|:------|:--------|
 | 1 | 1.1 | Risk set after censoring (@sec-risk-set) | Remove **everyone** who has an event *or* is censored from later risk sets. |
-| 2 | 1.1 | Nelson-Aalen (@sec-na-exp) | Sum hazards $d_j/n_j$, then $\esnaa = \exp{-\hat\Lambda}$. |
+| 2 | 1.1 | [Nelson-Aalen](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) (@sec-na-exp) | [Sum](@mds:def-summation) [hazards](intro-to-survival-analysis.qmd#def-hazard) $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
 | 3 | 1.3 | Reading $\hat S(t)$ (@sec-step-function) | Step function: use the most recent event time $\le t$; give the number. |
 | 4 | 1.4 | Median survival (@sec-median) | First $t$ with $\hat S(t) \le 0.5$ --- not a mean, not an exponential fit. |
 | 5 | 1.5 | Role of censoring (@sec-censoring-role) | Denominator until censoring; never the event numerator. |
@@ -557,3 +566,7 @@ hypothesis test agree.
 | 8 | 2.3 | HR for a non-unit change (@sec-hr-multiunit) | $HR^{\,c} = \exp{c\beta}$ --- exponentiate, don't multiply. |
 | 9 | 2.4 | Comparing two coefficients (@sec-wald) | $\V(\hat\beta_H - \hat\beta_L) = \V_H + \V_L - 2\,\Covt$. |
 | 10 | 2.5 | CI for an HR (@sec-ci-hr) | Build on the log scale, then exponentiate the endpoints. |
+
+The most common mistakes on the exam, with the question each one came from.
+
+:::

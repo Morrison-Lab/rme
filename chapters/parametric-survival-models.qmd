@@ -320,6 +320,11 @@ with $\lambda = 1$ and $p$ varying:
 ```{r}
 #| label: fig-exm-weibull-hazards
 #| fig-cap: "Hazard functions for Weibull distribution"
+#| fig-alt: >
+#|   Five curves of the hazard h(t) against time t from 0 to 2.5,
+#|   one for each shape p.
+#|   The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1,
+#|   and the curves for p = 1.5 and 2 rise from 0.
 library(ggplot2)
 library(eha)
 lambda <- 1
@@ -347,7 +352,7 @@ ggplot() +
   ) +
   theme_bw() +
   xlim(0, 2.5) +
-  ylab(expr(lambda)) +
+  ylab(expr(h(t))) +
   theme(axis.title.y = element_text(angle = 0)) +
   theme(legend.position = "bottom") +
   guides(
@@ -430,7 +435,7 @@ $$
 \ea
 $$
 
-When there are no additional [predictors](Intro-to-GLMs.qmd#def-predictors) ($\vx = \vzero$), the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) is constant: $\lambda = \expf{\beta_0}$.
+When there are no additional [predictors](Intro-to-GLMs.qmd#def-predictors) ($\vx = \vzero$), the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) is constant: $\haz_0(t) = \expf{\regcoef_0}$.
 This model uses a log link as in a [generalized linear model](Intro-to-GLMs.qmd#def-glm) for [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) or rate outcomes.
 Because the hazard rate does not depend on time $t$, the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) comparing two covariate vectors $\vx$ and $\vxs$ is constant over time:
 

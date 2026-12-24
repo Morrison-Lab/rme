@@ -1,0 +1,8 @@
+:::{#thm-surv-fn-as-mean-status}
+#### Survival function as expected survival status
+
+If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive at time $t$ and $A_t = 0$ denoting deceased at time $t$, then:
+
+$$\surv(t) = \P(A_t=1) = \E{A_t}$$
+
+:::

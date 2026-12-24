@@ -4,7 +4,7 @@
 <!-- no-figure: @fig-exp-hazard, right after this example, plots these hazard functions -->
 
 Suppose $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
-with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\haz > 0$.
+with [rate](@mds:def-rate) $\rate > 0$.
 For $t \ge 0$, its [hazard function](#def-hazard) is:
 
 $$
@@ -12,10 +12,10 @@ $$
 \haz(t)
 &= \frac{f(t)}{\surv(t)}
 && \text{(hazard equals density over survival)}\\
-&= \frac{\haz  \ef{-\haz t}}{\ef{-\haz t}}
+&= \frac{\rate  \ef{-\rate t}}{\ef{-\rate t}}
 && \text{(exponential density and survival function)}\\
-&= \haz
-&& \text{(cancel } \ef{-\haz t} \text{)}
+&= \rate
+&& \text{(cancel } \ef{-\rate t} \text{)}
 \ea
 $$ {#eq-exp-haz}
 

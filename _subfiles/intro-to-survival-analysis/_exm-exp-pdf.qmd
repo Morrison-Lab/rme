@@ -1,0 +1,66 @@
+:::{#exm-exp-pdf}
+#### exponential distribution
+
+Recall from Epi 202: the pdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of
+models is:
+
+$$p(T=t) = \1{t \ge 0} \cdot \rate \ef{-\rate t}$$ {#eq-exp-pdf}
+
+where $\rate > 0$.
+
+---
+
+@fig-exp-pdfs shows some examples of [exponential](@pds:def-exponential) pdfs.
+
+::::{#fig-exp-pdfs}
+
+```{r, echo = FALSE}
+#| fig-alt: >
+#|   Four decreasing curves of density against time t from 0 to 2.5,
+#|   one for each rate 0.5, 1, 1.5, and 5.
+#|   Each curve starts at its rate and falls toward 0,
+#|   and the curves with larger rates fall faster.
+library(ggplot2)
+ggplot() +
+  geom_function(
+    aes(col = "0.5"),
+    fun = \(x) dexp(x, rate = 0.5)
+  ) +
+  geom_function(
+    aes(col = "1"),
+    fun = \(x) dexp(x, rate = 1)
+  ) +
+  geom_function(
+    aes(col = "1.5"),
+    fun = \(x) dexp(x, rate = 1.5)
+  ) +
+  geom_function(
+    aes(col = "5"),
+    fun = \(x) dexp(x, rate = 5)
+  ) +
+  theme_bw() +
+  ylab("Density,\np(T=t)") +
+  guides(col = guide_legend(title = expr(lambda))) +
+  xlab("Time (t)") +
+  xlim(0, 2.5) +
+  theme(
+    axis.title.x =
+      element_text(
+        angle = 0,
+        vjust = 1,
+        hjust = 1
+      ),
+    axis.title.y =
+      element_text(
+        angle = 0,
+        vjust = 1,
+        hjust = 1
+      )
+  )
+```
+
+[Density functions](@pds:def-pdf) of [exponential distributions](@pds:def-exponential) with four [rates](@mds:def-rate).
+
+::::
+
+:::
