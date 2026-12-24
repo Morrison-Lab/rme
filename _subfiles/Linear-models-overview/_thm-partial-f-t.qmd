@@ -16,15 +16,15 @@ $$ {#eq-partial-f-t}
 
 ::: proof
 Here $q = 1$.
-Let $s^2 \eqdef \RSS_1 / (n - p_2)$.
+Let $s^2 \eqdef \RSS_1 / (\nobs - p_2)$.
 The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\eb_j$ is $s \sqrt{v_j}$,
-where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of $\inv{\tp{\mX}\mX}$.
+where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of $\inv{\stprod{\mX}}$.
 Then:
 
 $$
 \ba
 F
-&= \frac{(\RSS_0 - \RSS_1) / q}{\RSS_1 / (n - p_2)}
+&= \frac{(\RSS_0 - \RSS_1) / q}{\RSS_1 / (\nobs - p_2)}
 && \text{(definition of } F\text{)}
 \\
 &= \frac{(\RSS_0 - \RSS_1) / q}{s^2}
@@ -50,7 +50,7 @@ $$ {#eq-partial-f-t-proof}
 The fourth line uses @lem-rss-one-coef.
 
 For the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value),
-let $T_\nu$ have the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $\nu = n - p_2$ df.
+let $T_\nu$ have the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $\nu = \nobs - p_2$ df.
 Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with $1$ and $\nu$ df
 ([sds example](https://morrison-lab.github.io/sds/inference.html#exm-f-dist)).
 Let $t$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $T$,
