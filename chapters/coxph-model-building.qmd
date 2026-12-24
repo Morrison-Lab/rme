@@ -15,7 +15,7 @@
 -   `delta`: study exit reason (death/relapse vs [censored](intro-to-survival-analysis.qmd#def-right-censor))
 -   `wtime`: waiting time to transplant (in months)
 -   `score`: Karnofsky score:
-   -   80--100: Able to carry on normal activity and to work.
+   -   80--100: Able to carry on normal activity and to work. <!-- check-term-links: allow: "normal" here means usual, not Gaussian -->
     No special
     care needed.
    -   50--70: Unable to work.
