@@ -1,0 +1,9 @@
+::: {#exr-lm-eoc-interaction-coefficient}
+Interaction coefficient.
+
+Consider the interaction model of
+[Exercise @exr-lm-eoc-interaction].
+Using @fig-eoc-lm-interaction,
+interpret
+$\b_{XZ}$.
+:::

@@ -1,0 +1,13 @@
+::: {#exr-lm-eoc-main-effects-reference}
+Reference-level dependence.
+
+Consider the additive model of
+[Exercise @exr-lm-eoc-main-effects].
+Which of the interpretations of
+$\b_0$,
+$\b_X$,
+and
+$\b_Z$
+depend on the [reference level](@sds:def-reference-level)
+`OJ`?
+:::

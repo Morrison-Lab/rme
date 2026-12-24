@@ -42,6 +42,4 @@ for
 `OJ`
 and for
 `VC`.
-Then interpret
-$\b_{XZ}$.
 :::

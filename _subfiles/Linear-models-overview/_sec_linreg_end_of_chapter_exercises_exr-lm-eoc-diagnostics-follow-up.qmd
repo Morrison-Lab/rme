@@ -1,0 +1,7 @@
+::: {#exr-lm-eoc-diagnostics-follow-up}
+Follow-up to the diagnostics.
+
+For the model and plots of
+[Exercise @exr-lm-eoc-diagnostics],
+state one practical follow-up step.
+:::

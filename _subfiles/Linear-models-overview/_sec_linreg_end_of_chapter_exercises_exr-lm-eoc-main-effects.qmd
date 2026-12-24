@@ -38,6 +38,4 @@ $\b_0$,
 $\b_X$,
 and
 $\b_Z$.
-Which interpretations depend on the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)
-`OJ`?
 :::
