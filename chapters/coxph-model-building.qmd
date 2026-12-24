@@ -215,7 +215,7 @@ plot_cloglog <- function(curves, text_size = 9) {
     scale_y_continuous(
       trans = "log10",
       labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-      name = "Cumulative hazard (log scale)"
+      name = "Cumulative hazard H(t) (log scale)"
     ) +
     theme(legend.position = "bottom", legend.title = element_blank()) +
     guides(
@@ -294,7 +294,7 @@ na_and_cph |>
   theme_bw() +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard (log scale)"
+    name = "Cumulative hazard H(t) (log scale)"
   ) +
   scale_x_continuous(
     trans = "log10",
@@ -1315,7 +1315,7 @@ anderson_na_model |>
   theme(legend.position = "bottom") +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard (log scale)"
+    name = "Cumulative hazard H(t) (log scale)"
   ) +
   scale_x_continuous(
     breaks = c(1, 2, 5, 10, 20, 50),

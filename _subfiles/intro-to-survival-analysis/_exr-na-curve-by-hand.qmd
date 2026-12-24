@@ -70,6 +70,11 @@ The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morriso
 
 $$\esnaaf{y} = \expf{-\ecuhaz_{NA}(y)}$$ {#eq-na-steps-survival}
 
+The exponential of a sum is the product of the exponentials,
+so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is also a product over the exit times up to $y$:
+
+$$\esnaaf{y} = \prod_{\set{j:\ y_j \le y}} \expf{-\ehaz(y_j)}$$ {#eq-na-steps-product}
+
 @tbl-na-curve adds this quantity, and leaves out $\red{d(y)}$ and $\teal{r(y)}$.
 
 :::{#tbl-na-curve}
