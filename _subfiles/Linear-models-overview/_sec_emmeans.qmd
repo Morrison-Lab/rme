@@ -1,0 +1,34 @@
+A model with several [covariates](Intro-to-GLMs.qmd#def-predictors) gives a separate [fitted mean](Linear-models-overview.qmd#def-fitted-value) for every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+Often we want one number per group instead,
+such as one mean for each treatment.
+[Estimated marginal means](#def-emmean) are one way to get it.
+
+{{< include _subfiles/Linear-models-overview/_def-reference-grid.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-reference-grid.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-emmean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-emmean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-emmean-lincom.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-emmean-lincom.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-emmean-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-emmean-choice.qmd >}}
