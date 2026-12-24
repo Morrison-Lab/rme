@@ -1,0 +1,6 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Logistic regression** ([def](logistic-regression.qmd#def-logistic-regression))
+$$Y_i|\vX_i \simind \Ber(\pi(\vX_i)), \qquad \logitf{\pi(\vx)} = \tp{\vx}\vb$$
+
+:::
