@@ -1,0 +1,22 @@
+:::{#exr-or-diff-logodds}
+
+Find a 95% confidence interval for the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds ratio,
+$\logf{\ror(\vx,\vxs)}$
+
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-or-diff-logodds}
+
+From [the formula for the log odds ratio](logistic-regression.qmd#cor-log-or), we know:
+
+$$\logf{\ror(\vx,\vxs)} = \difflogodds$$
+
+By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle),
+a 95% confidence interval for $\difflogodds$
+can be constructed as:
+
+$$\edifflogodds \pm 1.96 * \teal{\HSE{\edifflogodds}}$$
+
+:::

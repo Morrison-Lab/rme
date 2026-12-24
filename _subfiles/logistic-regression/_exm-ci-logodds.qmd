@@ -2,7 +2,7 @@
 
 #### Confidence interval for a beetle log-odds
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+For the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression) (`beetles_glm_ungrouped`),
 the code below applies @thm-ci-logodds at dose 1.8,
 using the standard error from `predict()` and, as a check,
 the standard error from the estimated covariance matrix:

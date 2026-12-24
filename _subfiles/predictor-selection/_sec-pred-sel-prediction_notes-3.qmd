@@ -1,0 +1,8 @@
+::: notes
+
+If the validation sRMSE is much larger than the training sRMSE,
+this discrepancy is a sign of overfitting.
+In well-specified models with adequate sample sizes,
+the two values are typically close.
+
+:::
