@@ -6,9 +6,9 @@ is a constant, $\rate_0$:
 
 $$\haz(t|\predvar) = \rate_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-relapse}
 
-The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\rate_0$ and $\regcoef$.
+The two parameters of this [exponential model](@pds:def-exponential) are $\rate_0$ and $\regcoef$.
 The model leaves no function unspecified,
-so it is a [parametric model](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model).
+so it is a [parametric model](@lds:def-parametric-model).
 
 ```{r}
 #| label: exponential-ph-fit
@@ -26,7 +26,7 @@ exp_estimates <- c(
 )
 ```
 
-The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are
+The [estimates](@sds:def-estimate) are
 $\erate_0 = `r round(exp_estimates[["base_hazard"]], 3)`$ relapses per week
 and $\eb = `r round(exp_estimates[["beta"]], 2)`$.
 In @fig-semi-parametric-counterexample,
@@ -50,7 +50,7 @@ cox_step_plot +
   )
 ```
 
-The [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) forces the [baseline cumulative hazard](#def-base-cuhaz) to be a line,
+The [exponential model](@pds:def-exponential) forces the [baseline cumulative hazard](#def-base-cuhaz) to be a line,
 and the [Cox model](#def-ph-model) does not.
 The line is the exponential model,
 and the step function is the Cox model.
