@@ -756,8 +756,8 @@ and $r_i^M$ is the [martingale residual](#def-martingale-residual).
 
 :::
 
-The [martingale residual](#def-martingale-residual) $r_i^M$ subtracts the [Cox-Snell residual](#def-CS-resid) $r_i^{CS}$ from the event indicator $\delta_i$,
-so subtracting it from $\delta_i$ gives the Cox-Snell residual back:
+The [martingale residual](#def-martingale-residual) $r_i^M$ subtracts the [Cox-Snell residual](#def-CS-resid) $r_i^{CS}$ from $\delta_i$,
+so subtracting $r_i^M$ from $\delta_i$ gives the Cox-Snell residual back:
 
 $$
 \delta_i - r_i^M = r_i^{CS}
