@@ -33,7 +33,7 @@ $$
 &= 1,
 && \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-informative-censoring-bias}
 
 which overstates the true value $0.5$.
 :::
