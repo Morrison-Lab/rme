@@ -3,9 +3,9 @@
 
 <!-- def-prose-ok: a purpose for modeling, quoted from the source -->
 
-**Explanatory modeling** is "the use of statistical models for testing causal explanations"
-[@shmueli2010explain, section 1.1;
-@wiktionary_explanatory;
-@wiktionary_modeling].
-A [regression model](Intro-to-GLMs.qmd#def-regression-model) is the most common example.
+**Explanatory modeling** [@wiktionary_explanatory; @wiktionary_modeling]
+is "the use of statistical models for testing causal explanations"
+[@shmueli2010explain, section 1.1].
+A [regression model](Intro-to-GLMs.qmd#def-regression-model) is explanatory
+when its coefficients are used to test a causal explanation.
 :::
