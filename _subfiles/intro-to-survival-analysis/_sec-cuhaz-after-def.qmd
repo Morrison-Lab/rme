@@ -22,7 +22,7 @@ $$ {#eq-exp-cuhaz}
 
 ---
 
-In @fig-cuhaz-exp, the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) each line equals its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+In @fig-cuhaz-exp, each line has a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
 
 ```{r, echo = FALSE}
 #| fig-cap: "Examples of exponential cumulative hazard functions"

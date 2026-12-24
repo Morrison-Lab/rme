@@ -27,7 +27,7 @@ Var(t) &= \rate^{-2}
 \\
 &= \Expf{t} - t
 \\
-&= -(\Expf{t} - t)
+&= -(t - \Expf{t})
 \\
 &= -\eps
 \ea
