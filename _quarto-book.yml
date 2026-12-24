@@ -32,6 +32,7 @@ book:
        - chapters/schedule.qmd
     - part: chapters/Intro-to-GLMs.qmd
       chapters:
+       - chapters/canonical-links.qmd
        - chapters/Linear-models-overview.qmd
        - chapters/linear-models-fit-and-selection.qmd
        - chapters/linear-model-diagnostics.qmd
