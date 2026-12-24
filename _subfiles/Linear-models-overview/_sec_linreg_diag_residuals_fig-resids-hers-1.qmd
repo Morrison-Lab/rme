@@ -1,0 +1,40 @@
+:::{#fig-resids-hers-1 layout-ncol=2}
+
+:::{#fig-resid-hers-pred-no-intcpt} 
+
+```{r}
+hers |>
+  arrange(age) |>
+  ggplot() +
+  aes(x = age, y = resids_no_intcpt, col = factor(smoking)) +
+  geom_point() +
+  geom_hline(aes(yintercept = 0, col = factor(smoking))) +
+  facet_wrap(~smoking, labeller = "label_both") +
+  theme(legend.position = "bottom") +
+  geom_smooth(col = "blue")
+```
+
+no intercept
+:::
+
+:::{#fig-resid-hers-pred-with-intcpt}
+
+```{r}
+hers |>
+  arrange(age) |>
+  ggplot() +
+  aes(x = age, y = resids_with_intcpt, col = factor(smoking)) +
+  geom_point() +
+  geom_hline(aes(yintercept = 0, col = factor(smoking))) +
+  facet_wrap(~smoking, labeller = "label_both") +
+  theme(legend.position = "bottom") +
+  geom_smooth(col = "blue")
+```
+
+
+with intercept
+:::
+
+[Residuals](#def-resid-fitted) of `hers` data vs [predictors](Intro-to-GLMs.qmd#def-predictors)
+
+:::

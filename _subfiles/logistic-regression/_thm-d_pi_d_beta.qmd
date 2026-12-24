@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 :::{#thm-d_pi_d_beta}
 
 #### Gradient of fitted probability w.r.t. coefficients

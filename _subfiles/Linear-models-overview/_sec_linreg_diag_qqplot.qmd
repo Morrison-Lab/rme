@@ -21,6 +21,8 @@ print(qqplot_lm2_auto)
 
 #### QQ plot: typical patterns
 
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes-fig-qqplot-patterns.qmd >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_fig-qqplot-patterns.qmd >}}
 
 ---
@@ -68,6 +70,15 @@ qqplot_lm2 <-
   qqplot_lm2 +
   geom_abline(slope = qq_slope, intercept = qq_intcpt)
 ```
+
+::: notes
+@fig-qqplot-comparison shows the same [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) built by hand with `ggplot2` (@fig-qqplot-manual),
+with base R (@fig-qqplot-baser), <!-- check-term-links: allow: "base R" is the software, not the base of a power -->
+and with `ggfortify::autoplot()` (@fig-qqplot-autoplot).
+In every version,
+the smallest [standardized residuals](#def-stred) lie above the reference line and the largest lie below it,
+which is the pattern of tails lighter than [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+:::
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_fig-qqplot-comparison.qmd >}}
 

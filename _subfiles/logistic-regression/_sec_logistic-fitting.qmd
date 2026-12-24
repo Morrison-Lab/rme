@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Model
 
 We estimate the coefficients $\vb$ of the [logistic regression model](#def-logistic-regression), which has three parts:
