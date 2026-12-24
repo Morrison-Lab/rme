@@ -53,6 +53,10 @@ to the Cox proportional hazards model and its partial likelihood
 
 {{< include _subfiles/proportional-hazards-models/_sec-understand-coxph.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_sec-ph-properties.qmd >}}
+
 # Testing the proportional hazards assumption
 
 {{< include _subfiles/proportional-hazards-models/_load-bmt.qmd >}}
