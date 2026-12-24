@@ -12,6 +12,7 @@ project:
     - chapters/syllabus.qmd
     - chapters/schedule.qmd
     - chapters/Intro-to-GLMs.qmd
+    - chapters/canonical-links.qmd
     - chapters/Linear-models-overview.qmd
     - chapters/linear-models-fit-and-selection.qmd
     - chapters/linear-model-diagnostics.qmd
@@ -87,6 +88,8 @@ website:
         menu:
           - text: "Introduction to GLMs"
             href: chapters/Intro-to-GLMs.qmd
+          - text: "Canonical Links"
+            href: chapters/canonical-links.qmd
           - text: "---"
           - text: "Linear Models Overview"
             href: chapters/Linear-models-overview.qmd
@@ -177,6 +180,7 @@ website:
       - section: "Chapters"
         contents:
           - chapters/Intro-to-GLMs.qmd
+          - chapters/canonical-links.qmd
           - chapters/Linear-models-overview.qmd
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
