@@ -1,0 +1,49 @@
+:::{#exm-vif-hers}
+#### Body mass index and waist circumference
+
+Suppose we model LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+using body mass index (BMI), waist circumference, and age.
+In @fig-vif-hers, women with a larger waist circumference tend to have a higher BMI.
+
+```{r}
+#| label: vif-hers
+#| code-fold: show
+
+hers_waist <- hers_ldl |>
+  dplyr::filter(!is.na(BMI), !is.na(waist))
+bmi_on_others <- lm(BMI ~ waist + age, data = hers_waist)
+bmi_r2 <- summary(bmi_on_others)$r.squared
+bmi_vif <- 1 / (1 - bmi_r2)
+
+ldl_waist <- lm(LDL ~ BMI + waist + age, data = hers_waist)
+stopifnot(all.equal(car::vif(ldl_waist)[["BMI"]], bmi_vif))
+```
+
+The regression of BMI on the other two [predictors](Intro-to-GLMs.qmd#def-predictors) has $R^2 = `r round(bmi_r2, 4)`$.
+By @eq-vif, the [variance inflation factor](#def-vif) of BMI is
+$1 / (1 - `r round(bmi_r2, 4)`) = `r round(bmi_vif, 2)`$.
+The `car::vif()` function computes the same number.
+
+:::{#fig-vif-hers}
+
+```{r}
+#| label: vif-hers-scatter
+#| code-fold: true
+#| fig-alt: >
+#|   Scatterplot of body mass index against waist circumference.
+#|   The cloud rises steadily from about 22 kilograms per square meter
+#|   at 75 centimeters to about 38 at 120 centimeters.
+
+ggplot2::ggplot(hers_waist) +
+  ggplot2::aes(x = waist, y = BMI) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::labs(
+    x = "Waist circumference (cm)",
+    y = "Body mass index (kg per square meter)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Body mass index increases with waist circumference in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+:::
+:::

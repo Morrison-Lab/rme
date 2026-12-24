@@ -1,0 +1,41 @@
+:::{#exm-complete-pooling}
+#### Complete pooling of the county radon levels
+
+[Complete pooling](#def-complete-pooling) [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) all `r nrow(radon)` houses in @exm-radon-data:
+
+```{r}
+#| label: radon-complete-pooling
+#| code-fold: show
+radon_complete <- mean(radon$log_radon)
+radon_complete
+```
+
+Every county gets this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), `r round(radon_complete, 3)`.
+Hennepin County gets it with `r radon_n[["HENNEPIN"]]` houses,
+and so does Aitkin County with `r radon_n[["AITKIN"]]`.
+
+@fig-complete-pooling shows this estimate with the measurements.
+
+::::{#fig-complete-pooling}
+
+```{r}
+#| label: radon-complete-pooling-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Density curve of log radon for all houses, with one peak near 1.3.
+#|   A vertical line marks the average, close to the peak.
+ggplot2::ggplot(radon) +
+  ggplot2::aes(x = log_radon) +
+  ggplot2::geom_density(fill = "gray80") +
+  ggplot2::geom_vline(xintercept = radon_complete, linewidth = 0.9) +
+  ggplot2::labs(x = "Log radon level", y = "Density") +
+  ggplot2::theme_bw()
+```
+
+[Complete pooling](#def-complete-pooling) treats all the houses as one group.
+The vertical line is the average of all the measurements,
+which is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for every county.
+
+::::
+
+:::

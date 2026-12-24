@@ -1,0 +1,17 @@
+:::{.proof}
+
+Without [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), every subject has [risk score](proportional-hazards-models.qmd#def-risk-score) 1:
+
+$$
+\ba
+\ecuhaz_0(t)
+&= \sum_{t_i \le t} \frac{d_i}{\sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}}
+\\ &\quad \text{(definition of the Breslow estimator)}
+\\ &= \sum_{t_i \le t} \frac{d_i}{\sum_{k \in R(t_i)} 1}
+\\ &\quad \text{(every risk score is 1)}
+\\ &= \sum_{t_i \le t} \frac{d_i}{r_i}
+\\ &\quad \text{(the sum counts the subjects at risk)}
+\ea
+$$ {#eq-breslow-nelson-aalen-steps}
+
+:::

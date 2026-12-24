@@ -15,12 +15,16 @@
 -   `delta`: study exit reason (death/relapse vs [censored](intro-to-survival-analysis.qmd#def-right-censor))
 -   `wtime`: waiting time to transplant (in months)
 -   `score`: Karnofsky score:
-   -   80--100: Able to carry on normal activity and to work; no special
+   -   80--100: Able to carry on normal activity and to work. <!-- check-term-links: allow: "normal" here means usual, not Gaussian -->
+    No special
     care needed.
-   -   50--70: Unable to work; able to live at home and care for most
-    personal needs; varying amount of assistance needed.
-   -   10--60: Unable to care for self; requires equivalent of
-    institutional or hospital care; disease may be progressing rapidly.
+   -   50--70: Unable to work.
+    Able to live at home and care for most
+    personal needs, with a varying amount of assistance needed.
+   -   0--40: Unable to care for self.
+    Requires equivalent of
+    institutional or hospital care.
+    Disease may be progressing rapidly.
 
 ### Data
 
@@ -80,6 +84,7 @@ summary(hodg_cox1)
     graft type.
 -   **observed (nonparametric) vs. expected (semiparametric) survival**
     functions.
+    @fig-km-cph-hodg shows these curves.
 -   **complementary log-log survival** for the four groups.
 
 ### Kaplan-Meier survival functions
@@ -166,13 +171,20 @@ km_and_cph <-
 ```
 
 ```{r}
-#| fig-cap: "Observed and expected survival curves for `hodg2` data"
+#| label: fig-km-cph-hodg
+#| fig-cap: >
+#|   The Cox model curves follow the Kaplan-Meier curves
+#|   in some `hodg2` groups better than in others.
+#| fig-alt: >
+#|   Four panels of survival probability against days, each with a Cox model
+#|   and a Kaplan-Meier step curve. In the Hodgkins allogenic panel both
+#|   drop to 0 within 100 days. In the others they level off 0.06 to 0.13 apart.
 km_and_cph |>
   ggplot(aes(x = time, y = surv, col = model)) +
   geom_step() +
   facet_wrap(~strata) +
   theme_bw() +
-  ylab("Survival probability, S(t) = P(T>=t)") +
+  ylab("Survival probability, S(t) = P(T > t)") +
   xlab("Survival time (t, days)") +
   theme(legend.position = "bottom")
 ```
@@ -215,7 +227,7 @@ plot_cloglog <- function(curves, text_size = 9) {
     scale_y_continuous(
       trans = "log10",
       labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-      name = "Cumulative hazard (log scale)"
+      name = "Cumulative hazard H(t) (log scale)"
     ) +
     theme(legend.position = "bottom", legend.title = element_blank()) +
     guides(
@@ -294,7 +306,7 @@ na_and_cph |>
   theme_bw() +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard (log scale)"
+    name = "Cumulative hazard H(t) (log scale)"
   ) +
   scale_x_continuous(
     trans = "log10",
@@ -452,14 +464,14 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 
 #### Conclusions
 
--   From the correlation test, the Karnofsky score and the interaction
-    with graft type disease type induce modest but [statistically
+-   By `cox.zph()`, the Karnofsky score and the [interaction](Intro-to-GLMs.qmd#def-interaction)
+    of graft type with disease type show modest but [statistically
     significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) non-proportionality.
 -   The sample size here is relatively small (26 events in 43 subjects).
     If the sample size is large, very small amounts of
     non-proportionality can induce a significant result.
--   As time goes on, autologous grafts are over-represented at their own
-    event times, but those from HOD patients become less represented.
+-   As time goes on, the [residuals](#def-schoenfeld-residual) trend upward for autologous grafts,
+    and downward for the interaction of autologous graft with Hodgkin's disease.
 -   Both the statistical tests and the plots are useful.
 
 ## Goodness of Fit using the Cox-Snell Residuals {#sec-cox-snell}
@@ -619,7 +631,7 @@ numeric variable.
     be discretized.
 
 Let's use this to examine the `score` and `wtime` variables in the
-`wtime` data set.
+`hodg2` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 #### Karnofsky score {.unnumbered}
 
@@ -673,7 +685,8 @@ look at the largest waiting times and the associated martingale
 residual.
 
 The martingale residuals are all negative for `wtime` \>83 and positive
-for the next smallest value. A reasonable cut-point is 80 days.
+for the next smallest value.
+A reasonable cut-point is 80 months.
 
 #### Updating the model {.unnumbered}
 
@@ -727,21 +740,34 @@ way to [linear regression](Linear-models-overview.qmd#def-lm-general-form), [log
 
 #### Deviance Residual
 
+<!-- local-definition-ok: this one is built from martingale residuals, and the logistic regression one from the binomial likelihood -->
+
 The **deviance residual** for subject $i$ is defined as
-[@klein2003survival, §11.3]:
+[@klein2003survival, §11.5; @wiktionary_deviance; @wiktionary_residual]:
 
 $$
 \ba
-r_i^D &= \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{\delta_i-r_i^M}}}\\
-      &= \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
+r_i^D &\eqdef \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{\delta_i-r_i^M}}}
 \ea
-$$
+$$ {#eq-deviance-residual}
 
-where $\signf{\cdot}$ is the sign function,
-$r_i^M$ is the martingale residual (@def-martingale-residual),
-and $r_i^{CS}$ is the Cox-Snell residual (@def-CS-resid).
+where $\signf{\cdot}$ is the sign function
+and $r_i^M$ is the [martingale residual](#def-martingale-residual).
 
 :::
+
+The [martingale residual](#def-martingale-residual) $r_i^M$ subtracts the [Cox-Snell residual](#def-CS-resid) $r_i^{CS}$ from $\delta_i$,
+so subtracting $r_i^M$ from $\delta_i$ gives the Cox-Snell residual back:
+
+$$
+\delta_i - r_i^M = r_i^{CS}
+$$ {#eq-martingale-cox-snell}
+
+Substituting @eq-martingale-cox-snell into @eq-deviance-residual writes the [deviance residual](#def-deviance-residual) with the Cox-Snell residual:
+
+$$
+r_i^D = \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
+$$ {#eq-deviance-residual-cox-snell}
 
 ::: notes
 Deviance residuals are roughly centered on 0 with approximate [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1.
@@ -773,7 +799,7 @@ data.frame(lp = hodg_preds, martingale = hodg_mart) |>
   ylab("Martingale Residual")
 ```
 
-The smallest three martingale residuals in order are observations 1, 29, and 18.
+The largest three [martingale residuals](#def-martingale-residual) in order are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1, 29, and 18.
 
 ```{r}
 #| label: fig-deviance-lp
@@ -797,11 +823,15 @@ Worth examining.
 
 #### dfbeta
 
+<!-- wiktionary-link: no-entry: dfbeta -->
+
+<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
+
 The **dfbeta** for observation $i$ is the approximate change in the
 coefficient vector $\evb$ if subject $i$ were removed from the data:
 $$\text{dfbeta}_i \approx \evb - \evb_{(-i)}$$
 computed via a one-step [Newton](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) approximation rather than a full refit
-[@klein2003survival, §11.4].
+[@klein2003survival, §11.6].
 :::
 
 {{< slidebreak >}}
@@ -880,6 +910,9 @@ The smallest value is observation 2.
 ```{r}
 #| label: fig-dfbeta-wt2
 #| fig-cap: "dfbeta Values by Observation Order for Waiting Time (dichotomized)"
+#| fig-alt: >
+#|   Points of dfbeta against observation index. Observation 15 is near 0.48
+#|   and observation 16 is near 0.20. All others are between -0.21 and 0.09.
 #| code-fold: true
 data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 4]) |>
   ggplot(aes(x = obs, y = dfbeta)) +
@@ -887,10 +920,11 @@ data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 4]) |>
   geom_hline(yintercept = 0, linetype = "dashed") +
   theme_bw() +
   xlab("Observation Index") +
-  ylab("dfbeta for Waiting Time < 80")
+  ylab("dfbeta for Waiting Time > 80 months")
 ```
 
 The two large values of dfbeta for dichotomized waiting time are observations 15 and 16.
+They stand out in @fig-dfbeta-wt2.
 This behavior may have to do with the discretization of waiting time.
 
 #### Interaction: graft type and disease type
@@ -993,8 +1027,9 @@ hodg_cox2 |>
   pander()
 ```
 
-For Non-Hodgkin's, the allogenic graft is better. For Hodgkin's, the
-autologous graft is much better.
+For non-Hodgkin's, the allogenic graft has the smaller [estimated hazard](intro-to-survival-analysis.qmd#def-hazard),
+but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
+For Hodgkin's, the autologous graft has a much smaller estimated hazard.
 
 ## Addressing Diagnostic Issues Through Model Modification
 
@@ -1006,8 +1041,8 @@ The diagnostic tests and plots reveal two key concerns:
 2. **Influential observations** (from the `hodg_cox2` dfbeta diagnostics):
    subjects 1, 15, 16, 18, and 29 have large dfbeta values for specific coefficients.
 
-This section illustrates how to address the non-proportionality finding
-and verifies that the revision actually helps.
+This section tries two ways to address the non-proportionality finding,
+and checks whether each one helps.
 :::
 
 
@@ -1051,7 +1086,7 @@ hodg_cox3 <- coxph(
 summary(hodg_cox3)
 ```
 
-### Verifying the fix: `cox.zph` on the stratified model
+### Checking the stratified model: `cox.zph`
 
 ```{r}
 #| label: zph-hodg-cox3-print
@@ -1067,12 +1102,15 @@ ggcoxzph(hodg_cox3_zph)
 ```
 
 ::: notes
-Stratifying by disease type removes the between-disease baseline difference
-from the proportional-hazards stratum,
-so the remaining terms should satisfy PH more closely.
+Stratifying by disease type does not fix the problem.
+`cox.zph()` still rejects [proportional hazards](proportional-hazards-models.qmd#def-pha) for graft type
+($p =$ `r round(hodg_cox3_zph$table["gtype", "p"], 3)`)
+and for the whole model ($p =$ `r round(hodg_cox3_zph$table["GLOBAL", "p"], 3)`).
+This model also leaves out the [interaction](Intro-to-GLMs.qmd#def-interaction) of graft type with disease type,
+so it assumes the same graft-type [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for both diseases.
 :::
 
-### Verifying the fix: residual diagnostics
+### Checking the stratified model: residual diagnostics
 
 ```{r}
 #| label: compute-hodg3-resid
@@ -1124,39 +1162,53 @@ so stratifying by disease type did not neutralize their leverage on the
 terms that remain in the model.
 Subject 16, by contrast, is no longer prominent:
 its earlier influence acted largely through the graft-by-disease-type
-interaction, which the stratified model absorbs into the
-disease-specific baseline hazards.
+[interaction](Intro-to-GLMs.qmd#def-interaction), which the stratified model leaves out.
 :::
+
+### Strategy: stratify by disease type and graft type
+
+A second remedy gives each of the four groups its own [baseline hazard](proportional-hazards-models.qmd#def-base-hazard):
+
+```{r}
+#| label: zph-hodg-cox4-print
+hodg_cox4 <- coxph(
+  formula = surv ~ score + wt2 + strata(dtype, gtype),
+  data = hodg2
+)
+hodg_cox4_zph <- cox.zph(hodg_cox4)
+print(hodg_cox4_zph)
+```
 
 ### Comparing models
 
 ```{r}
 #| label: tbl-model-compare
-#| tbl-cap: "Comparison of unstratified and stratified Cox PH models"
+#| tbl-cap: >
+#|   The global test rejects proportional hazards for every model
+#|   except the one with four strata.
 #| code-fold: true
-data.frame(
-  Model = c(
-    "hodg_cox2: gtype*dtype + score + wt2",
-    "hodg_cox3: gtype + score + wt2 + strata(dtype)"
-  ),
-  Parameters = c(length(coef(hodg_cox2)), length(coef(hodg_cox3)))
+list(
+  "hodg_cox2: gtype*dtype + score + wt2" = hodg_cox2_zph,
+  "hodg_cox3: gtype + score + wt2 + strata(dtype)" = hodg_cox3_zph,
+  "hodg_cox4: score + wt2 + strata(dtype, gtype)" = hodg_cox4_zph
 ) |>
-  knitr::kable(digits = 2)
+  sapply(function(zph) zph$table["GLOBAL", "p"]) |>
+  tibble::enframe("Model", "Global test p-value") |>
+  knitr::kable(digits = 3)
 ```
 
 ::: notes
 We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison:
-the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of the stratified model `hodg_cox3`
-is computed within disease-type strata and excludes the between-stratum
+the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of a stratified model
+is computed within strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,
-so the two are not on a common scale and their AIC values are not comparable.
+so the AIC values of these models are not comparable.
 
-The stratified model resolves the PH violation
-by allowing disease-specific baseline hazards.
-The trade-off: we can no longer directly estimate a disease-type hazard ratio,
-as that effect is absorbed into the baseline functions.
-The graft-type coefficient remains interpretable as the
-within-stratum hazard ratio comparing autologous to allogeneic grafts.
+In @tbl-model-compare, `cox.zph()` rejects [proportional hazards](proportional-hazards-models.qmd#def-pha) for every model except `hodg_cox4`.
+The trade-off is that `hodg_cox4` gives no [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for disease type or graft type,
+because their effects are absorbed into the four [baseline hazards](proportional-hazards-models.qmd#def-base-hazard).
+It also has only 26 deaths or relapses in four strata,
+so `cox.zph()` has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
 :::
 
 ## Stratified survival models
@@ -1182,49 +1234,22 @@ other variables and without the pairing.
 This version comes from @kleinbaum2012survival (e.g., p281):
 
 
-```{r,include = FALSE}
-anderson <-
-  fs::path_package(
-    "rme", "extdata/anderson.dta"
-  ) |>
-  haven::read_dta() |>
-  mutate(
-    status = status |>
-      case_match(
-        1 ~ "relapse",
-        0 ~ "censored"
-      ),
-    sex = sex |>
-      case_match(
-        0 ~ "female",
-        1 ~ "male"
-      ) |>
-      factor() |>
-      relevel(ref = "female"),
-    rx = rx |>
-      case_match(
-        0 ~ "new",
-        1 ~ "standard"
-      ) |>
-      factor() |>
-      relevel(ref = "standard"),
-    surv = Surv(
-      time = survt,
-      event = (status == "relapse")
-    )
-  )
-
-print(anderson)
+```{r, eval = FALSE}
+anderson_raw <- haven::read_dta(paste0(
+  "http://web1.sph.emory.edu/dkleinb/allDatasets/",
+  "surv2datasets/anderson.dta"
+))
 ```
 
+```{r, include = FALSE}
+anderson_raw <-
+  fs::path_package("rme", "extdata/anderson.dta") |>
+  haven::read_dta()
+```
 
-```{r, eval = FALSE}
+```{r}
 anderson <-
-  paste0(
-    "http://web1.sph.emory.edu/dkleinb/allDatasets/",
-    "surv2datasets/anderson.dta"
-  ) |>
-  haven::read_dta() |>
+  anderson_raw |>
   dplyr::mutate(
     status = status |>
       case_match(
@@ -1236,19 +1261,14 @@ anderson <-
         0 ~ "female",
         1 ~ "male"
       ) |>
-      factor() |>
-      relevel(ref = "female"),
+      factor(levels = c("female", "male")),
     rx = rx |>
       case_match(
         0 ~ "new",
         1 ~ "standard"
       ) |>
-      factor() |>
-      relevel(ref = "standard"),
-    surv = Surv(
-      time = survt,
-      event = (status == "relapse")
-    )
+      factor(levels = c("standard", "new")),
+    surv = Surv(time = survt, event = (status == "relapse"))
   )
 
 print(anderson)
@@ -1315,7 +1335,7 @@ anderson_na_model |>
   theme(legend.position = "bottom") +
   scale_y_continuous(
     trans = "log10",
-    name = "Cumulative hazard (log scale)"
+    name = "Cumulative hazard H(t) (log scale)"
   ) +
   scale_x_continuous(
     breaks = c(1, 2, 5, 10, 20, 50),
@@ -1489,8 +1509,8 @@ acute lymphoblastic leukemia (ALL).
 
 #### Possible intermediate events
 
--   graft vs. host disease (**GVHD**), an immunological rejection
-    response to the transplant (bad)
+-   graft vs. host disease (**GVHD**), <!-- check-term-links: allow: a clinical abbreviation; the link on the next line gives its definition -->
+    in which [the transplanted cells attack the patient's healthy tissues](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/graft-versus-host-disease) (bad)
 -   acute (**AGVHD**)
 -   chronic (**CGVHD**)
 -   platelet recovery, a return of platelet count to normal levels
@@ -1559,7 +1579,7 @@ bmt1 <-
     hospital = z9 |> # `z9` is hospital
       case_match(
         1 ~ "Ohio State University",
-        2 ~ "Alferd",
+        2 ~ "Alfred",
         3 ~ "St. Vincent",
         4 ~ "Hahnemann"
       ) |>
@@ -1594,9 +1614,10 @@ results of adding or removing variables.
 -   We form a variable `precovery` which is = 0 before platelet recovery
     and is = 1 after platelet recovery, if it occurs.
 -   For each subject where platelet recovery occurs, we set up multiple
-    records (lines in the data frame); for example one from t = 0 to the
-    time of platelet recovery, and one from that time to relapse,
-    recovery, or death.
+    records (lines in the data frame).
+    For example, one goes from t = 0 to the
+    time of platelet recovery, and one goes from that time to relapse,
+    death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
 -   We do the same for acute GVHD and chronic GVHD.
 -   For each record, the covariates are constant.
 
@@ -1672,8 +1693,8 @@ with P or not-P occurs in this data set.
 -   Thus there are ten event sequences in the data set: None, A, C, P,
     AC, AP, PA, PC, APC, and PAC.
 -   In general, there could be as many as $1+3+(3)(2)+6=16$ sequences,
-    but our domain knowledge tells us that some are missing: CA, CP,
-    CAP, CPA, PCA, PC, PAC
+    but six of them do not occur in this data set: CA, CP,
+    ACP, CAP, CPA, and PCA
 -   Different subjects could have 1, 2, 3, or 4 intervals, depending on
     which of acute GVHD, chronic GVHD, and/or platelet recovery
     occurred.

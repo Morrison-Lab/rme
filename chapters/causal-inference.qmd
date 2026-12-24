@@ -70,6 +70,55 @@ see <https://d-morrison.github.io/cie/>.
 
 {{< include _subfiles/causal-inference/_notes-causal-estimands-counterparts.qmd >}}
 
+## Effect Measure Modification {#sec-causal-emm}
+
+A treatment can have a larger effect in some groups of people than in others.
+Whether it does depends on how we compare the groups.
+
+::: notes
+The examples in this section compare observed [risks](binary-outcome-associations.qmd#def-risk-epi).
+Such comparisons [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) causal effects only
+under the [assumptions](#sec-causal-assumptions) that this chapter covers next.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_def-effect-measure-modification.qmd >}}
+
+::: notes
+Counterpart in the lab's other notes:
+[effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification),
+which compares average causal effects instead of [observed outcomes](#def-observed-outcome).
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-emm-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-emm-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exr-emm-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_sol-emm-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_thm-emm-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-emm-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-emm-logistic.qmd >}}
+
 ## Confounding {#sec-causal-confounding}
 
 <!-- No slidebreak here: the heading shares its slide with the def-confounder div. -->
@@ -287,26 +336,19 @@ After completing this chapter, students should be able to:
 
 1. **Define [potential outcomes](#def-potential-outcomes)** and the fundamental problem
    of causal inference.
-
 2. **Distinguish** the [ATE](#def-ate), [ATT](#def-att), and [ATU](#def-atu),
    and explain when they agree and when they differ.
-
 3. **State and interpret** the three core causal assumptions:
    [consistency](#def-consistency), [exchangeability](#def-exchangeability), and [positivity](#def-positivity).
-
 4. **Explain why randomization** achieves unconditional exchangeability
    and allows unbiased causal effect estimation.
-
 5. **Use a DAG** to identify [confounders](#def-confounder), [mediators](#def-mediator), and [colliders](#def-collider),
    and apply the [backdoor criterion](#def-backdoor-criterion) to select sufficient adjustment sets.
-
 6. **Describe the [G-computation estimator](#sec-causal-g-computation)**
    and explain how it relates to regression adjustment.
-
 7. **Describe propensity score methods**
    (matching, stratification, IPW)
    and explain how they use the [propensity score](#def-propensity-score) to remove confounding.
-
 8. **Contrast causal inference from randomized trials
    with causal inference from observational studies**,
    and articulate the additional assumptions required in each setting.

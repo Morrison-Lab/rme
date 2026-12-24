@@ -19,9 +19,10 @@ with one line for each part.
 The outcome in @exm-chronic-eda is a count with no fixed upper limit,
 so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice.
 Since a Poisson mean must be positive,
-we pair the Poisson distribution with the log link
-(which is also its canonical link;
-see @sec-canonical-link):
+we pair the Poisson distribution with the log [link](#def-link-function)
+(which is also its [canonical link](canonical-links.qmd#def-canonical-link)): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page -->
+
+<!-- no-figure: this example only writes down the model, before anything is estimated -->
 
 $$
 \ba
