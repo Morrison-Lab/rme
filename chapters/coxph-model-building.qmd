@@ -1447,6 +1447,31 @@ anderson_coxph_intxn |> summary()
 cox.zph(anderson_coxph_intxn)
 ```
 
+### Letting a hazard ratio change over time
+
+::: notes
+A third approach keeps sex in the model,
+and lets its [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) change over time.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_def-ph-time-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-time-interaction-hr.qmd >}}
+
+{{< include _subfiles/proportional-hazards-models/_prf-ph-time-interaction-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-time-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-time-interaction-choice.qmd >}}
+
 ## Time-varying covariates
 
 ::: {.callout-tip title="Video lecture"}
