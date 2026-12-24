@@ -48,7 +48,7 @@ ggplot(rss_curve) +
   )
 ```
 
-[Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-term) to a chosen value
+[Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) to a chosen value
 and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again.
 The line comes from @eq-rss-one-coef,
 and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).

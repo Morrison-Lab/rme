@@ -1,0 +1,14 @@
+:::{#exm-interaction-coefficient}
+#### An interaction coefficient of 0.25
+
+In the linear predictor
+$$
+\eta(\vx) = 2 + 0.5 x_j + 1 x_k + 0.25 x_j x_k,
+$$ {#eq-exm-interaction-coefficient}
+the interaction term is $0.25 x_j x_k$,
+so the interaction coefficient (@def-interaction-coefficient) is $\b_{jk} = 0.25$.
+Collecting the terms in $x_k$ gives $\eta(\vx) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k$,
+so the slope of $x_k$ is $1 + 0.25 x_j$:
+it grows by $0.25$ for each one-unit increase in $x_j$.
+
+:::

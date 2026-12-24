@@ -9,7 +9,7 @@ f_test <- anova(bw_lm1, bw_lm2)[2, ]
 nu <- df.residual(bw_lm2)
 ```
 
-For the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-term) in @exm-rss-one-coef,
+For the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) in @exm-rss-one-coef,
 the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is `r round(t_test[["t value"]], 3)` with `r nu` df.
 Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is `r round(t_test[["t value"]]^2, 3)`,
 and the [partial F-statistic](#def-partial-F-statistic) is `r round(f_test[["F"]], 3)`.
