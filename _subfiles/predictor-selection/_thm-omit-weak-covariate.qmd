@@ -1,0 +1,177 @@
+:::{#thm-omit-weak-covariate}
+#### Leaving out a covariate with a small slope improves prediction
+
+Suppose that for $i = 1, \ldots, \nobs$,
+
+$$
+\Outvar_i = \a + \b \predvar_i + \eps_i,
+$$ {#eq-omit-model}
+
+where the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $\predvar_i$ are constants that aren't all equal,
+and the errors $\eps_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$.
+Let $\eb$ be the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b$, and define:
+
+$$
+S \eqdef \sumin \sqf{\predvar_i - \xbar}
+$$ {#eq-omit-spread}
+
+A new person's covariate value differs from the mean $\xbar$ by a nonzero amount $d$,
+and their [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar_0$ follows the same model, independently of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+We can [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\Outvar_0$ with the covariate or without it:
+
+$$
+\ba
+P_1 &\eqdef \smean{\Outvar} + \eb d
+&& \text{(with the covariate)}
+\\ P_0 &\eqdef \smean{\Outvar}
+&& \text{(without it)}
+\ea
+$$ {#eq-omit-predictions}
+
+Then the two [expected squared prediction errors](https://morrison-lab.github.io/sds/model-validation.html#def-epe) differ by:
+
+$$
+\E{\sqf{\Outvar_0 - P_1}} - \E{\sqf{\Outvar_0 - P_0}}
+= d^2 \paren{\frac{\sigma^2}{S} - \b^2}
+$$ {#eq-omit-difference}
+
+The [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) without the covariate has the smaller [expected squared error](https://morrison-lab.github.io/sds/model-validation.html#def-epe)
+exactly when the squared [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\b^2$ is less than the variance $\sigma^2 / S$ of its estimate.
+:::
+
+:::{.proof}
+
+**The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).**
+The [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) $\predvar_i - \xbar$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0, so:
+
+$$
+\ba
+\eb
+&= \frac{1}{S} \sumin (\predvar_i - \xbar) \Outvar_i
+&& \text{(least squares)}
+\\ &= \frac{1}{S} \sumin (\predvar_i - \xbar) (\a + \b \predvar_i + \eps_i)
+&& \text{(the model)}
+\\ &= \frac{\b}{S} \sumin (\predvar_i - \xbar) \predvar_i
++ \frac{1}{S} \sumin (\predvar_i - \xbar) \eps_i
+&& \text{(} \a \text{ term is 0)}
+\\ &= \b + \frac{1}{S} \sumin (\predvar_i - \xbar) \eps_i
+&& \text{(first sum is } S \text{)}
+\ea
+$$ {#eq-omit-slope}
+
+Define the error of the slope estimate:
+
+$$
+V \eqdef \eb - \b
+$$ {#eq-omit-v}
+
+By @eq-omit-slope, $V$ is a weighted sum of the errors $\eps_i$, so $\E{V} = 0$, and:
+
+$$
+\ba
+\E{V^2}
+&= \frac{1}{S^2} \sumin \sqf{\predvar_i - \xbar} \sigma^2
+&& \text{(independent errors)}
+\\ &= \frac{\sigma^2}{S}
+&& \text{(the sum is } S \text{)}
+\ea
+$$ {#eq-omit-slope-variance}
+
+**The error in the mean.**
+Averaging @eq-omit-model over $i$ gives:
+
+$$
+\smean{\Outvar} = \a + \b \xbar + \smean{\eps}
+$$ {#eq-omit-mean}
+
+Define:
+
+$$
+U \eqdef \eps_0 - \smean{\eps}
+$$ {#eq-omit-u}
+
+Then $\E{U} = 0$.
+The new error $\eps_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$, so:
+
+$$
+\ba
+\E{U V}
+&= \E{\eps_0 V} - \E{\smean{\eps} V}
+&& \text{(linearity)}
+\\ &= - \E{\smean{\eps} V}
+&& \text{(} \eps_0 \text{ is independent)}
+\\ &= - \frac{1}{\nobs S} \sumin (\predvar_i - \xbar) \sigma^2
+&& \text{(independent errors)}
+\\ &= 0
+&& \text{(deviations sum to 0)}
+\ea
+$$ {#eq-omit-uv}
+
+**The two [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error).**
+Without the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):
+
+$$
+\ba
+\Outvar_0 - P_0
+&= \a + \b (\xbar + d) + \eps_0 - \smean{\Outvar}
+&& \text{(the model)}
+\\ &= \b d + \eps_0 - \smean{\eps}
+&& \text{(substitute } \smean{\Outvar} \text{)}
+\\ &= \b d + U
+&& \text{(definition of } U \text{)}
+\ea
+$$ {#eq-omit-error-without}
+
+With the covariate:
+
+$$
+\ba
+\Outvar_0 - P_1
+&= \Outvar_0 - P_0 - \eb d
+&& \text{(definition of } P_1 \text{)}
+\\ &= \b d + U - \eb d
+&& \text{(previous result)}
+\\ &= U - d V
+&& \text{(definition of } V \text{)}
+\ea
+$$ {#eq-omit-error-with}
+
+**Their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).**
+
+$$
+\ba
+&\E{\sqf{\Outvar_0 - P_0}}
+\\ &= \b^2 d^2 + 2 \b d \E{U} + \E{U^2}
+&& \text{(expand)}
+\\ &= \b^2 d^2 + \E{U^2}
+&& \text{(} \E{U} = 0 \text{)}
+\ea
+$$ {#eq-omit-mse-without}
+
+$$
+\ba
+&\E{\sqf{\Outvar_0 - P_1}}
+\\ &= \E{U^2} - 2 d \E{U V} + d^2 \E{V^2}
+&& \text{(expand)}
+\\ &= \E{U^2} + d^2 \E{V^2}
+&& \text{(} \E{U V} = 0 \text{)}
+\\ &= \E{U^2} + d^2 \frac{\sigma^2}{S}
+&& \text{(}\E{V^2}\text{)}
+\ea
+$$ {#eq-omit-mse-with}
+
+Subtracting @eq-omit-mse-without from @eq-omit-mse-with gives @eq-omit-difference:
+
+$$
+\ba
+&\E{\sqf{\Outvar_0 - P_1}} - \E{\sqf{\Outvar_0 - P_0}}
+\\ &= d^2 \frac{\sigma^2}{S} - \b^2 d^2
+&& \text{(} \E{U^2} \text{ cancels)}
+\\ &= d^2 \paren{\frac{\sigma^2}{S} - \b^2}
+&& \text{(factor)}
+\ea
+$$ {#eq-omit-difference-proof}
+
+The right side is positive exactly when the squared slope is less than $\sigma^2 / S$,
+which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\eb$ by @eq-omit-slope-variance.
+:::

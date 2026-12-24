@@ -1,0 +1,27 @@
+:::{#fig-mros-cif}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for hip fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher."
+ggplot(cif_df) +
+  aes(x = time, y = estimate, color = event, fill = event) +
+  geom_ribbon(
+    aes(ymin = conf.low, ymax = conf.high),
+    alpha = 0.2,
+    color = NA
+  ) +
+  geom_step() +
+  coord_cartesian(xlim = c(0, 6), ylim = c(0, 0.15)) +
+  labs(
+    x = "Years of follow-up",
+    y = "Cumulative incidence",
+    color = "Event type", fill = "Event type"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Both [cumulative incidences](#def-cumulative-incidence) in the MrOS study rise steadily over six years.
+Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::
