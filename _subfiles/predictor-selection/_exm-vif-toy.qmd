@@ -32,16 +32,13 @@ and steeply when the [correlation](https://morrison-lab.github.io/pds/variance-c
 #|   Curve of the standard error multiplier against the correlation.
 #|   It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9,
 #|   and 3.2 at 0.95, where a dot marks the example.
-
 se_multiplier <- function(r) sqrt(1 / (1 - r^2))
 ggplot2::ggplot() +
   ggplot2::geom_function(fun = se_multiplier, xlim = c(0, 0.97)) +
   ggplot2::annotate(
     "point",
-    x = 0.95,
-    y = se_multiplier(0.95),
-    color = "#D55E00",
-    size = 3
+    x = 0.95, y = se_multiplier(0.95),
+    color = "#D55E00", size = 3
   ) +
   ggplot2::expand_limits(y = 0) +
   ggplot2::labs(
