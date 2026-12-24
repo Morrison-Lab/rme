@@ -3,7 +3,7 @@
 
 We can analyze any of these studies with [logistic regression](logistic-regression.qmd#def-logistic-regression), <!-- check-forward-crossrefs: allow: an aside for readers who already know the method -->
 using case or [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) as the [outcome](Intro-to-GLMs.qmd#def-outcome).
-The exponentiated coefficient of the exposure is then
+The exponentiated [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of the exposure is then
 the exposure [odds](binary-outcome-associations.qmd#def-odds) in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) divided by the exposure odds in the controls.
 Its interpretation depends on how the controls were chosen:
 for a [case-cohort sample](#def-case-cohort), it is a [risk ratio](binary-outcome-associations.qmd#def-RR) and not a [disease odds ratio](binary-outcome-associations.qmd#def-disease-OR)
