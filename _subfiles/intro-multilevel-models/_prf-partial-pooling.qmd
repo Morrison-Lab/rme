@@ -45,7 +45,7 @@ $$ {#eq-prf-partial-pooling-log-density}
 {{< slidebreak >}}
 
 Let $m \eqdef \frac{a\bar{\outvar}_j + b\mean}{a + b}$.
-Completing the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) in $\mean_j$:
+[Completing the square](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square) in $\mean_j$:
 
 $$
 \ba
