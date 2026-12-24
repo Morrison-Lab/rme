@@ -1,8 +1,10 @@
 :::{#rem-predict-terms-general}
 #### Terms in other models
 
+<!-- one-point-remark-ok: two ways that terms in other models differ from the ones defined here -->
+
 A term in an R model can use several [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) in the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix).
-For example, a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) with four levels uses three columns.
+For example, a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) with four levels uses three columns. <!-- check-inline-examples: allow: one clause that says what "several columns" means -->
 R centers each column at its mean
 and then adds up the products for the columns that belong to the same term.
 

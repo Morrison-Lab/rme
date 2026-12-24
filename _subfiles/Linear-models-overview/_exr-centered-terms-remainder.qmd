@@ -1,6 +1,6 @@
 :::{#exr-centered-terms-remainder}
 #### Remainder after subtracting the centered terms
 
-Fit a linear model with an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
+Fit a linear model with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
 What remains after subtracting every [centered term](#def-centered-term) from a [predicted value](Linear-models-overview.qmd#def-predicted-value)?
 :::

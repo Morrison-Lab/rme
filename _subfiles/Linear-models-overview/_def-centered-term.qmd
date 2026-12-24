@@ -1,12 +1,12 @@
 :::{#def-centered-term}
 #### Centered term
 
-The **centered term** of [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $\predvar_j$ in a [predicted value](Linear-models-overview.qmd#def-predicted-value)
+The **centered term** of [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $\predvar_j$ in a [predicted value](Linear-models-overview.qmd#def-predicted-value) <!-- check-prose-symbols: allow: the definition does not use the predicted value -->
 is the covariate minus its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean),
-multiplied by the covariate's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient:
+multiplied by the covariate's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient [@wiktionary_centered; @wiktionary_term]: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
-c_j(\predvar_j) \eqdef \eb_j \paren{\predvar_j - \samplemean{\predvar}{j}}
+c_j(\predvar_j) \eqdef \eb_j \devof{\predvar_j}{\samplemean{\predvar}{j}}
 $$ {#eq-centered-term}
 
 Here $\samplemean{\predvar}{j}$ is the sample mean of the covariate in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) used to fit the model.

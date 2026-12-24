@@ -1,9 +1,9 @@
 :::{#thm-prediction-centered-terms}
 #### A predicted value is the mean outcome plus the centered terms
 
-If a linear model has an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept)
-and we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols),
-then every [predicted value](Linear-models-overview.qmd#def-predicted-value) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcome](Intro-to-GLMs.qmd#def-outcome) plus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [centered terms](#def-centered-term):
+If a linear model has an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept)
+and we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), <!-- check-prose-symbols: allow: the statement does not use the coefficients by symbol -->
+then every [predicted value](Linear-models-overview.qmd#def-predicted-value) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcome](Intro-to-GLMs.qmd#def-outcome) plus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [centered terms](#def-centered-term): <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
 \eoutvar = \outbar + \sumjp c_j(\predvar_j)
@@ -14,14 +14,14 @@ for [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-cov
 :::
 
 ::: proof
-The [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) for the [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) says
+The [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) says
 that the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to zero.
-Dividing that sum by $n$ gives:
+Dividing that sum by $\nobs$ gives:
 
 $$
 \ba
 0
-&= \avgin \paren{\outvar_i - \eoutvar_i}
+&= \avgin \devof{\outvar_i}{\eoutvar_i}
 && \text{(normal equation)}
 \\
 &= \avgin \outvar_i - \avgin \eoutvar_i
@@ -46,20 +46,20 @@ $$
 &= \avgin \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
 && \text{(split the sum)}
 \\
-&= \frac{1}{n} n \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
-&& \text{(add } n \text{ equal values)}
+&= \frac{1}{\nobs} \nobs \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
+&& \text{(add } \nobs \text{ equal values)}
 \\
 &= \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
-&& \text{(cancel } n \text{)}
+&& \text{(cancel } \nobs \text{)}
 \\
-&= \eb_0 + \frac{1}{n} \sumjp \sumin \eb_j \predvar_{ij}
+&= \eb_0 + \frac{1}{\nobs} \sumjp \sumin \eb_j \predvar_{ij}
 && \text{(swap the sums)}
 \\
-&= \eb_0 + \frac{1}{n} \sumjp \eb_j \sumin \predvar_{ij}
+&= \eb_0 + \frac{1}{\nobs} \sumjp \eb_j \sumin \predvar_{ij}
 && \text{(factor out } \eb_j \text{)}
 \\
 &= \eb_0 + \sumjp \eb_j \avgin \predvar_{ij}
-&& \text{(move } 1/n \text{ inside)}
+&& \text{(move } 1/\nobs \text{ inside)}
 \\
 &= \eb_0 + \sumjp \eb_j \samplemean{\predvar}{j}
 && \text{(sample mean)}
@@ -79,7 +79,7 @@ $$
 &= \sumjp \paren{\eb_j \predvar_j - \eb_j \samplemean{\predvar}{j}}
 && \text{(combine the sums)}
 \\
-&= \sumjp \eb_j \paren{\predvar_j - \samplemean{\predvar}{j}}
+&= \sumjp \eb_j \devof{\predvar_j}{\samplemean{\predvar}{j}}
 && \text{(factor out } \eb_j \text{)}
 \\
 &= \sumjp c_j(\predvar_j)
