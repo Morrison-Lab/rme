@@ -9,7 +9,7 @@ With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-esti
 
 $$
 \ba
-\Var{Y_{ij}}
+\Var{\Outvar_{ij}}
 &= \sigma_P^2 + \sigma_S^2 + \sigma^2
 && \text{(first case)}
 \\

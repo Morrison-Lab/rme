@@ -6,12 +6,12 @@ so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.htm
 
 $$
 \ba
-\Cov{Y_{ij}, Y_{i'j'}}
-&= \Cov{\mu + P_i + S_j + \epsilon_{ij},\ \mu + P_{i'} + S_{j'} + \epsilon_{i'j'}}
+\Cov{\Outvar_{ij}, \Outvar_{i'j'}}
+&= \Cov{\mean + P_i + S_j + \epsilon_{ij},\ \mean + P_{i'} + S_{j'} + \epsilon_{i'j'}}
 && \text{(model)}
 \\
 &= \Cov{P_i + S_j + \epsilon_{ij},\ P_{i'} + S_{j'} + \epsilon_{i'j'}}
-&& \text{(drop } \mu \text{)}
+&& \text{(drop } \mean \text{)}
 \\
 &= \Cov{P_i, P_{i'}} + \Cov{S_j, S_{j'}} + \Cov{\epsilon_{ij}, \epsilon_{i'j'}}
 && \text{(cross terms are 0)}

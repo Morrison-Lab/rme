@@ -1,12 +1,14 @@
 :::{#def-crossed-re}
 #### Two-way crossed random-effects model
 
+<!-- wiktionary-link: no-entry: random-effects -->
+
 Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates.
-Let $Y_{ij}$ be the measurement of solution $j$ on plate $i$.
-The **two-way [crossed random-effects](#def-crossed-effects) model** is
+Let $\Outvar_{ij}$ be the measurement of solution $j$ on plate $i$.
+The **two-way [crossed random-effects](#def-crossed-effects) model** is [@wiktionary_two-way; @wiktionary_crossed; @wiktionary_model]:
 
 $$
-Y_{ij} \eqdef \mu + P_i + S_j + \epsilon_{ij}
+\Outvar_{ij} \eqdef \mean + P_i + S_j + \epsilon_{ij}
 $$ {#eq-crossed-re}
 
 where:

@@ -1,6 +1,8 @@
 :::{#def-nested-effects}
 #### Nested random effects
 
+<!-- def-prose-ok: a pattern of which groups appear together -->
+
 Two [random effects](#def-random-effect) are **nested**
 when each group of one belongs to exactly one group of the other
 [@rocke2021epi204].

@@ -1,6 +1,8 @@
 :::{#def-crossed-effects}
 #### Crossed random effects
 
+<!-- def-prose-ok: a pattern of which groups appear together -->
+
 Two [random effects](#def-random-effect) are **crossed**
 when every group of one appears together with every group of the other
 [@rocke2021epi204].
