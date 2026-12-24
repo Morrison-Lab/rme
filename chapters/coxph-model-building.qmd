@@ -168,10 +168,12 @@ km_and_cph <-
 
 ```{r}
 #| label: fig-km-cph-hodg
-#| fig-cap: "The Cox model curves follow the Kaplan-Meier curves in some `hodg2` groups better than in others."
+#| fig-cap: >
+#|   The Cox model curves follow the Kaplan-Meier curves
+#|   in some `hodg2` groups better than in others.
 #| fig-alt: >
-#|   Four panels of survival probability against days, each with a Cox model step
-#|   curve and a Kaplan-Meier step curve. In the Hodgkins allogenic panel both
+#|   Four panels of survival probability against days, each with a Cox model
+#|   and a Kaplan-Meier step curve. In the Hodgkins allogenic panel both
 #|   drop to 0 within 100 days. In the others they level off 0.06 to 0.13 apart.
 km_and_cph |>
   ggplot(aes(x = time, y = surv, col = model)) +
@@ -850,6 +852,8 @@ way to [linear regression](Linear-models-overview.qmd#def-lm-general-form), [log
 
 #### Deviance Residual
 
+<!-- local-definition-ok: this one is built from martingale residuals, and the logistic regression one from the binomial likelihood -->
+
 The **deviance residual** for subject $i$ is defined as
 [@klein2003survival, §11.5]:
 
@@ -931,6 +935,8 @@ computed via a one-step [Newton](https://morrison-lab.github.io/sds/mle-data-exa
 :::{#def-dfbetas}
 
 #### dfbetas
+
+<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
 
 The **dfbetas** for observation $i$ standardizes the dfbeta (@def-dfbeta) by the estimated [standard
 error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of each coefficient:
@@ -1275,7 +1281,9 @@ print(hodg_cox4_zph)
 
 ```{r}
 #| label: tbl-model-compare
-#| tbl-cap: "The global test rejects proportional hazards for every model except the one with four strata."
+#| tbl-cap: >
+#|   The global test rejects proportional hazards for every model
+#|   except the one with four strata.
 #| code-fold: true
 list(
   "hodg_cox2: gtype*dtype + score + wt2" = hodg_cox2_zph,
