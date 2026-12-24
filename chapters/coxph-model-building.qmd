@@ -574,7 +574,7 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 
 #### Conclusions
 
--   From the `cox.zph()` results, the Karnofsky score and the [interaction](Intro-to-GLMs.qmd#def-interaction)
+-   By `cox.zph()`, the Karnofsky score and the [interaction](Intro-to-GLMs.qmd#def-interaction)
     of graft type with disease type show modest but [statistically
     significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) non-proportionality.
 -   The sample size here is relatively small (26 events in 43 subjects).
@@ -860,7 +860,7 @@ $$
 
 where $\signf{\cdot}$ is the sign function
 and $r_i^M$ is the martingale residual (@def-martingale-residual).
-By that definition, $\delta_i - r_i^M$ is the Cox-Snell [residual](linear-model-diagnostics.qmd#def-resid-fitted) (@def-CS-resid).
+By that definition, $\delta_i - r_i^M$ is the [Cox-Snell residual](#def-CS-resid).
 
 :::
 
