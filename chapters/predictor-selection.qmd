@@ -389,7 +389,6 @@ some reach exactly zero (variables excluded from the model).
 
 :::
 
-
 ---
 
 ::: {#fig-lasso-cv}
@@ -453,7 +452,6 @@ How we handle collinearity depends on the inferential goal:
 - **Prediction**: If including both collinear predictors reduces PE,
   include both.
   [Cross-validation](#def-kfold) determines whether each contributes.
-
 - **Evaluating a primary predictor**: If the primary predictor
   remains statistically significant after adjusting for a collinear [confounder](causal-inference.qmd#def-confounder),
   the evidence for an independent effect is convincing.
@@ -461,11 +459,9 @@ How we handle collinearity depends on the inferential goal:
   predictor's [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE),
   we may need to accept reduced precision or
   present sensitivity analyses.
-
 - **Collinearity among confounders**: Does not affect
   the precision of the primary predictor's estimate.
   Both variables can be retained if needed for confounding control.
-
 - **Identifying multiple predictors**: Choose among collinear variables
   on substantive grounds (causal plausibility, measurement quality,
   fewer missing values).
@@ -561,33 +557,23 @@ After completing this chapter, students should be able to:
    (prediction, evaluating a primary predictor,
    or identifying multiple important predictors)
    and choose an appropriate strategy.
-
 2. **Use a DAG** to identify confounders, mediators, and colliders,
    and determine which covariates to include or exclude.
-
 3. **Apply backward selection with a liberal criterion**
    to select confounders in observational studies.
-
 4. **Use AIC and BIC** to compare alternative models.
-
 5. **Apply and interpret the LASSO**,
    including cross-validated selection of $\lambda$.
-
 6. **Explain why stepwise selection is problematic**
    and describe its known pitfalls.
-
 7. **Describe the bias--variance trade-off** and explain
    why cross-validation provides a less optimistic estimate of PE
    than naive within-sample measures.
-
 8. **Identify and handle collinearity**,
    including using the VIF and understanding its implications
    for different inferential goals.
-
 9. **Articulate how model selection complicates inference**
    and describe best practices for reporting in each inferential context.
-
-
 
 # References {.unnumbered}
 
