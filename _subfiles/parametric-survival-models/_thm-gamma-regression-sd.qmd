@@ -1,27 +1,29 @@
 ::: {#thm-gamma-regression-sd}
 #### The standard deviation is proportional to the mean in gamma regression
 
-If $Y$ follows the [gamma regression model](#def-gamma-regression) with shape $\alpha$,
-then the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $Y$ is the mean divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the shape:
+If $\Outvar$ follows the [gamma regression model](#def-gamma-regression) with shape $\alpha$,
+then the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $\Outvar$ is the mean divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the shape:
 
-$$\SD{Y \given \vX = \vx} = \frac{\mu(\vx)}{\sqrt{\alpha}}$$ {#eq-gamma-regression-sd}
+$$\SD{\Outvar \given \vX = \vx} = \frac{\mean(\vx)}{\sqrt{\alpha}}$$ {#eq-gamma-regression-sd}
+
+It is proportional to the mean: $\SD{\Outvar \given \vX = \vx} \propto \mean(\vx)$. <!-- check-prose-symbols: allow: the same line gives the symbol -->
 
 :::
 
 ::: proof
 
-Let $\lambda \eqdef \alpha / \mu(\vx)$ be the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in @eq-gamma-regression.
+Let $\lambda \eqdef \alpha / \mean(\vx)$ be the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in @eq-gamma-regression.
 The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is
 [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
 
 $$
 \ba
-\SD{Y \given \vX = \vx}
-&= \sqrt{\Var{Y \given \vX = \vx}} && \text{(definition of SD)} \\
+\SD{\Outvar \given \vX = \vx}
+&= \sqrt{\condVar{\Outvar}{\vX = \vx}} && \text{(definition of SD)} \\
 &= \sqrt{\frac{\alpha}{\lambda^2}} && \text{(gamma variance)} \\
 &= \frac{\sqrt{\alpha}}{\lambda} && \text{(root of a quotient)} \\
-&= \sqrt{\alpha} \cdot \frac{\mu(\vx)}{\alpha} && \text{(substitute } \lambda \text{)} \\
-&= \frac{\mu(\vx)}{\sqrt{\alpha}} && \text{(cancel } \sqrt{\alpha} \text{)}
+&= \sqrt{\alpha} \cdot \frac{\mean(\vx)}{\alpha} && \text{(substitute } \lambda \text{)} \\
+&= \frac{\mean(\vx)}{\sqrt{\alpha}} && \text{(cancel } \sqrt{\alpha} \text{)}
 \ea
 $$ {#eq-prf-gamma-regression-sd}
 

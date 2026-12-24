@@ -7,8 +7,8 @@ The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-v
 
 $$
 \ba
-\SD{Y \given \vX = \vx}
-&= \sqrt{\Var{Y \given \vX = \vx}} && \text{(definition of SD)} \\
+\SD{\Outvar \given \vX = \vx}
+&= \sqrt{\condVar{\Outvar}{\vX = \vx}} && \text{(definition of SD)} \\
 &= \sqrt{\frac{4}{0.4^2}} && \text{(gamma variance)} \\
 &= \frac{\sqrt{4}}{0.4} && \text{(root of a quotient)} \\
 &= \frac{2}{0.4} && \text{(square root)} \\

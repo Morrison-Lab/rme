@@ -1,10 +1,10 @@
 ::: {#exr-gamma-regression-sd}
 #### Standard deviation of a gamma outcome
 
-Suppose that $Y$ follows the [gamma regression model](#def-gamma-regression)
+Suppose that $\Outvar$ follows the [gamma regression model](#def-gamma-regression)
 with shape $\alpha = 4$,
-and that the mean [outcome](Intro-to-GLMs.qmd#def-outcome) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\vx$ is $\mu(\vx) = 10$.
+and that the mean [outcome](Intro-to-GLMs.qmd#def-outcome) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\vx$ is $\mean(\vx) = 10$.
 
-Find the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $Y$ given $\vX = \vx$.
+Find the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $\Outvar$ given $\vX = \vx$.
 
 :::
