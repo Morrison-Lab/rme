@@ -1,0 +1,79 @@
+:::::{#exm-prevalence-duration}
+#### An exposure that prolongs a disease without causing it
+
+```{r}
+#| label: prevalence-duration-numbers
+#| include: false
+new_case_rate <- 0.02
+duration <- c(unexposed = 5, exposed = 10)
+prev_odds <- new_case_rate * duration
+prev_from_odds <- function(odds) odds / (1 + odds)
+prev <- prev_from_odds(prev_odds)
+prev_ratio <- prev[["exposed"]] / prev[["unexposed"]]
+```
+
+Suppose that exposed and unexposed people both develop a disease
+at a [rate](@mds:def-rate) of `r new_case_rate` per [person-year](@mds:def-person-years).
+The exposure doesn't change the [risk](binary-outcome-associations.qmd#def-risk-epi) of getting the disease.
+But the disease lasts `r duration[["unexposed"]]` years on average in unexposed people,
+and `r duration[["exposed"]]` years on average in exposed people,
+perhaps because the exposure helps patients to live longer.
+
+By @thm-prevalence-odds,
+the [odds](binary-outcome-associations.qmd#def-odds) of having the disease are:
+
+$$
+\ba
+\odds(S \given \neg E) &= `r new_case_rate` \cd `r duration[["unexposed"]]` = `r prev_odds[["unexposed"]]`
+\\ \odds(S \given E) &= `r new_case_rate` \cd `r duration[["exposed"]]` = `r prev_odds[["exposed"]]`
+\ea
+$$ {#eq-prevalence-duration-odds}
+
+We use the [inverse odds function](binary-outcome-associations.qmd#def-inv-odds)
+to turn these odds into [prevalences](@sds:def-prevalence):
+
+$$
+\ba
+\condPr{S}{\neg E} &= \frac{`r prev_odds[["unexposed"]]`}{1 + `r prev_odds[["unexposed"]]`} = `r round(prev[["unexposed"]], 3)`
+\\ \condPr{S}{E} &= \frac{`r prev_odds[["exposed"]]`}{1 + `r prev_odds[["exposed"]]`} = `r round(prev[["exposed"]], 3)`
+\ea
+$$ {#eq-prevalence-duration-prev}
+
+The [prevalence ratio](#def-prevalence-ratio) is `r round(prev_ratio, 2)`,
+although the [risk ratio](binary-outcome-associations.qmd#def-RR) is 1.
+@fig-prevalence-duration shows both groups on the same curve.
+
+::::{#fig-prevalence-duration}
+
+```{r}
+#| label: prevalence-duration-plot
+#| code-fold: true
+#| fig-alt: "Prevalence against the mean duration of the disease, from 0 to 20 years. The curve starts at 0 and rises to about 0.29, bending slightly downward. One point marks the unexposed group at 5 years and a prevalence of 0.09, and another marks the exposed group at 10 years and a prevalence of 0.17."
+prevalence_curve <-
+  tibble(years = seq(0, 20, by = 0.1)) |>
+  mutate(prevalence = prev_from_odds(new_case_rate * years))
+prevalence_groups <- tibble(
+  years = duration,
+  prevalence = prev,
+  group = c("Unexposed", "Exposed")
+)
+ggplot(prevalence_curve) +
+  aes(x = years, y = prevalence) +
+  geom_line() +
+  geom_point(data = prevalence_groups, size = 3) +
+  geom_text(
+    data = prevalence_groups,
+    aes(label = group),
+    hjust = 0,
+    nudge_x = 0.5,
+    nudge_y = -0.008
+  ) +
+  labs(x = "Mean duration of the disease (years)", y = "Prevalence") +
+  theme_bw()
+```
+
+[Prevalence](@sds:def-prevalence) by the mean duration of a disease,
+when new [cases](@sds:def-case) [occur](@pds:def-occurs) at the same [rate](@mds:def-rate) in everyone.
+
+::::
+:::::

@@ -1,0 +1,8 @@
+:::{#exr-prevalence-as-risk}
+#### Reading a prevalence ratio as a risk ratio
+
+A cross-sectional study takes a [random sample](@sds:def-random-sample) of a [population](@sds:def-population)
+and [estimates](@sds:def-estimate) a [prevalence ratio](#def-prevalence-ratio).
+
+Can we interpret this estimate as a [risk ratio](binary-outcome-associations.qmd#def-RR)?
+:::

@@ -1,0 +1,25 @@
+:::{#exm-incidence-density-sampling}
+#### Incidence-density sampling in the WCGS
+
+<!-- no-figure: the result is one ratio of four numbers, so there is nothing to plot -->
+
+Suppose that the [controls](@sds:def-control) are a [sample](@sds:def-sample) of the [person-time](@mds:def-person-years) in @tbl-wcgs-cohort.
+On average, the controls have the same split between Type A and Type B
+as the cohort's [person-years](@mds:def-person-years),
+so the study [estimates](@sds:def-estimate):
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\frac{d_1 / d_0}{T_1 / T_0}
+&= \frac{`r type_a$cases` / `r type_b$cases`}{`r fmt(type_a$person_years)` / `r fmt(type_b$person_years)`}
+&& \text{(counts from the table)}
+\\ &= `r round(wcgs_irr, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-incidence-density-wcgs}
+
+By @thm-incidence-density-sampling,
+this [ratio](@mds:def-ratio) is the [rate ratio](@sds:def-rate-ratio)
+for CHD, comparing Type A with Type B behavior.
+:::

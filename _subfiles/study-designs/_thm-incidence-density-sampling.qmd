@@ -1,0 +1,28 @@
+:::{#thm-incidence-density-sampling}
+#### Incidence-density sampling gives the rate ratio
+
+Suppose that a cohort has $d_1$ exposed [cases](@sds:def-case) and $d_0$ unexposed cases,
+and that its exposed and unexposed members spend $T_1$ and $T_0$ [person-years](@mds:def-person-years) [at risk](intro-to-survival-analysis.qmd#def-number-at-risk). <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+Then the exposure [odds](binary-outcome-associations.qmd#def-odds) in the cases,
+divided by the [ratio](@mds:def-ratio) of exposed to unexposed [person-time](@mds:def-person-years),
+equals the [rate ratio](@sds:def-rate-ratio):
+
+$$
+\frac{d_1 / d_0}{T_1 / T_0} = \frac{d_1 / T_1}{d_0 / T_0}
+$$ {#eq-incidence-density}
+:::
+
+:::{.proof}
+
+$$
+\ba
+\frac{d_1 / d_0}{T_1 / T_0}
+&= \frac{d_1}{d_0} \cd \frac{T_0}{T_1}
+&& \text{(invert and multiply)}
+\\ &= \frac{d_1}{T_1} \cd \frac{T_0}{d_0}
+&& \text{(swap the denominators)}
+\\ &= \frac{d_1 / T_1}{d_0 / T_0}
+&& \text{(multiplying is dividing by the inverse)}
+\ea
+$$ {#eq-incidence-density-proof}
+:::

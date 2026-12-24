@@ -1,0 +1,14 @@
+<!-- No slidebreak here: the heading shares its slide with the def-case-noncase div. -->
+
+:::{#def-case-noncase}
+#### Case-noncase sampling
+
+<!-- wiktionary-link: no-entry: case-noncase -->
+
+<!-- def-prose-ok: a procedure for choosing controls -->
+
+In **case-noncase sampling**,
+the [controls](@sds:def-control) are a [random sample](@sds:def-random-sample) of the cohort members who did not develop the disease
+by the end of [follow-up](@mds:def-follow-up)
+[@labrecque2021casecontrol; @wiktionary_sampling].
+:::
