@@ -4,7 +4,12 @@
 <!-- def-prose-ok: a procedure for choosing covariates -->
 
 The **modified disjunctive cause criterion** chooses the [covariates](Intro-to-GLMs.qmd#def-predictors) to adjust for
-from what we know about causes, in three steps [@vanderweele2019principles; @wiktionary_modified; @wiktionary_disjunctive; @wiktionary_cause; @wiktionary_criterion]:
+from what we know about causes, in three steps
+[@vanderweele2019principles;
+@wiktionary_modified;
+@wiktionary_disjunctive;
+@wiktionary_cause;
+@wiktionary_criterion]:
 
 1. Include each covariate
    that causes the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), or both.
