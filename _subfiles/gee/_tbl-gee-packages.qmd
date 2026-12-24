@@ -1,0 +1,16 @@
+:::{#tbl-gee-packages}
+
+| Comparison | `geepack` | `gee` |
+|---|---|---|
+| Function | `geeglm()` | `gee()` |
+| [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) in `summary()` | yes | no, only [z statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) |
+| `anova()` | yes | no |
+| Jackknife [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) | yes | no |
+| Criterion for comparing [correlations](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) | `QIC()` | none |
+| Autoregressive correlation | order 1 | any order |
+| `tbl_regression()` | works | cannot list the variables |
+
+Comparison of `geepack` 1.3.13 and `gee` 4.13-31.
+The `tbl_regression()` function is from the `gtsummary` package.
+
+:::

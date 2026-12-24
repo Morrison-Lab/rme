@@ -33,6 +33,9 @@ book:
     - part: chapters/Intro-to-GLMs.qmd
       chapters:
        - chapters/Linear-models-overview.qmd
+       - chapters/linear-models-fit-and-selection.qmd
+       - chapters/linear-model-diagnostics.qmd
+       - chapters/linear-models-inference.qmd
        - chapters/binary-outcome-associations.qmd
        - chapters/logistic-regression.qmd
        - chapters/count-regression.qmd

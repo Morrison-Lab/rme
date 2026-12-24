@@ -29,7 +29,9 @@ May 25 -- June 1 lectures from the
 
 {{< include _subfiles/intro-multilevel-models/_sec-correlated-data.qmd >}}
 
-# One-way random-effects models
+# Random-effects models {#sec-random-effects-models}
+
+## One-way random-effects models
 
 ::: {.callout-tip title="Video lecture"}
 David Rocke's Epi 204 lecture
@@ -44,11 +46,11 @@ and [nested random effects](#def-nested-re)
 
 {{< include _subfiles/intro-multilevel-models/_sec-one-way-re.qmd >}}
 
-# Variance components
+## Variance components
 
 {{< include _subfiles/intro-multilevel-models/_sec-variance-components.qmd >}}
 
-# Nested random effects
+## Nested random effects
 
 {{< include _subfiles/intro-multilevel-models/_sec-nested.qmd >}}
 
@@ -102,6 +104,62 @@ again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inf
 # Multilevel logistic regression
 
 {{< include _subfiles/intro-multilevel-models/_sec-glmm.qmd >}}
+
+# Marginal models and generalized estimating equations {#sec-gee}
+
+The [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) of a [mixed-effects](#def-mixed-model) [logistic model](logistic-regression.qmd#def-logistic-regression) compare [outcomes](Intro-to-GLMs.qmd#def-outcome) within one group.
+Some questions are about the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) instead,
+such as how much an intervention would reduce the average [risk](binary-outcome-associations.qmd#def-risk-epi) across all herds.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-marginal-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-marginal-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-working-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-working-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-exchangeable-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-exchangeable-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-gee.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_rem-gee-robust.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_rem-gee-row-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee-row-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_rem-gee-packages.qmd >}}
+
+{{< include _subfiles/gee/_tbl-gee-packages.qmd >}}
 
 # Further reading
 

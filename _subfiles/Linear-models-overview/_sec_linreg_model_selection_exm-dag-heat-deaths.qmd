@@ -1,0 +1,64 @@
+:::{#exm-dag-heat-deaths}
+
+#### high temperatures and mortality
+
+Suppose the research question is:
+"What is the effect of high temperatures on deaths?"
+
+A plausible DAG (@fig-dag-heat-deaths) includes:
+high temperatures $\rightarrow$ deaths,
+high temperatures $\rightarrow$ blackouts,
+high temperatures $\rightarrow$ forest fires,
+blackouts $\rightarrow$ deaths,
+forest fires $\rightarrow$ air pollution,
+and both forest fires and air pollution $\rightarrow$ deaths
+[@dobson4e, §6.3.3].
+
+```{r}
+#| label: fig-dag-heat-deaths
+#| fig-cap: DAG for the high temperatures and mortality example.
+#| fig-alt: DAG showing high temperatures pointing to deaths,
+#|   blackouts, and forest fires; blackouts pointing to deaths;
+#|   forest fires pointing to air pollution and deaths; and air
+#|   pollution pointing to deaths.
+#| code-fold: true
+dag_heat_deaths <- ggdag::dagify(
+  D ~ T + B + F + P,
+  B ~ T,
+  F ~ T,
+  P ~ F,
+  exposure = "T",
+  outcome = "D",
+  labels = c(
+    T = "High temperatures",
+    D = "Deaths",
+    B = "Blackouts",
+    F = "Forest fires",
+    P = "Air pollution"
+  )
+)
+
+dag_heat_deaths |>
+  ggdag::ggdag(use_labels = "label") +
+  ggdag::theme_dag()
+```
+
+If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect
+of high temperatures on deaths,
+then blackouts,
+forest fires,
+and air pollution are mediators on downstream pathways.
+Adjusting for them
+would remove part of the effect
+we are trying to estimate.
+
+But if the estimand changes
+to the effect of blackouts on deaths,
+then high temperatures become a confounder
+because they are a common cause
+of both blackouts and deaths.
+So the same variable
+can be "adjust for" or "do not adjust for"
+depending on the causal question.
+
+:::

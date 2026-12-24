@@ -1,68 +1,9 @@
 
 ## General form of a Gaussian linear regression model {.smaller}
 
-:::{#def-lm-general-form}
-#### General form of a Gaussian linear regression model
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_def-lm-general-form.qmd >}}
 
-A Gaussian linear [regression model](Intro-to-GLMs.qmd#def-regression-model) has two components:
-
-1. The **random part**
-
-    (the **outcome distribution model**):
-
-    $$
-    Y_i|\vx_i \simind \Normal(\mu_i,\ss)
-    $$
-
-    Here $\vx_i$ is the observed covariate vector for unit $i$.
-    Here $\simind$ means independently distributed.
-    Conditional on $\vx_1,\ldots,\vx_n$,
-    the responses are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) across units,
-    and each $Y_i|\vx_i$ follows the same conditional distributional form
-    with common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\ss$
-    while allowing $\mu_i$ to vary by observation.
-
-2. The **systematic part**
-
-    (the **[linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) component**):
-
-    $$
-    \ba
-    \mu_i
-    &= \dprod{\vb}{\vx_i}
-    \\
-    &= \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}
-    \ea
-    $$
-
-:::
-
-::: notes
-For the systematic part of the model,
-here $\vb \eqdef (\beta_0,\beta_1,\ldots,\beta_p)$
-is the coefficient vector.
-
-Here $p$ is the number of [covariates](Intro-to-GLMs.qmd#def-predictors)
-excluding the intercept.
-The vector $\vx_i$ includes an intercept entry equal to 1,
-so $\vx_i$ has length $p+1$.
-
-Terminology varies across texts.
-[@dobson4e, p. 36] uses this two-part formulation explicitly
-(probability distribution
-+
-mean/link equation/linear component).
-[@vittinghoff2e, pp. 72-73]
-uses the labels
-**systematic part**
-and
-**random part**.
-[@dunn2018generalized, p. 11]
-uses the labels
-**random component**
-and
-**systematic component**.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-1.qmd >}}
 
 ---
 
@@ -119,6 +60,8 @@ bw
 
 ### Data as graph
 
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-fig-plot-birthweight1.qmd >}}
+
 ```{r}
 #| label: fig-plot-birthweight1
 #| fig-cap: "`birthweight` data (@dobson4e Example 2.2.2)"
@@ -144,9 +87,7 @@ print(plot1 + facet_wrap(~sex))
 
 ### Data notation {.smaller}
 
-::: notes
-Let's define some notation to represent this data:
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-2.qmd >}}
 
 -   $Y$: birthweight (measured in grams)
 -   $S$: chromosomal sex: "male" (XY) or "female" (XX)
@@ -158,36 +99,13 @@ Let's define some notation to represent this data:
     -   $F = 0$ if $S$ = "male"
 -   $A$: estimated gestational age at birth (measured in weeks).
 
-::: notes
-Female is the **[reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)** for the [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $S$ 
-(chromosomal sex) and corresponding indicator variable $M$ . 
-The choice of a reference level is arbitrary and does not limit what 
-we can do with the resulting model; 
-it only makes it more computationally convenient to make inferences 
-about comparisons involving that reference group.
-
-$M$ and $F$ are called **[dummy variables](https://morrison-lab.github.io/sds/data.html#def-dummy-variable)**; 
-together, they are a numeric representation of the categorical variable $S$.
-Dummy variables with values 0 and 1 are also called **indicator variables**.
-There are other ways to construct dummy variables, 
-such as using the values -1 and 1
-(see @dobson4e §2.4 for details).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-3.qmd >}}
 
 ## Parallel lines regression {.smaller}
 
-::: notes
-c.f. @dunn2018generalized 
-[§2.10.3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_2#Sec31).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-4.qmd >}}
 
-::: notes
-
-We don't have enough data to model the distribution of birth weight 
-separately for each combination of gestational age and sex, 
-so let's instead consider a (relatively) simple model for how that 
-distribution varies with gestational age and sex:
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-5.qmd >}}
 
 
 $$
@@ -197,90 +115,23 @@ Y|M,A &\sciid N(\mu(M,A), \sigma^2)\\
 \ea
 $$ {#eq-lm-parallel}
 
-:::{.notes}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-6.qmd >}}
 
-@tbl-lm-parallel shows the parameter estimates from R.
-@fig-parallel-fit1 shows the estimated model, superimposed on the data.
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-1.qmd >}}
 
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-2.qmd >}}
 
-::: {.column width=40%}
-
-::: {#tbl-lm-parallel}
-
-```{r}
-bw_lm1 <- lm(
-  formula = weight ~ sex + age,
-  data = bw
-)
-
-library(parameters)
-bw_lm1 |>
-  parameters::parameters() |>
-  parameters::print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
-Regression parameter estimates for [Model @eq-lm-parallel] of `birthweight` data
-
-:::
-
-:::
-
-:::{.column width=10%}
-:::
-
-:::{.column width=50%}
-
-:::{#fig-parallel-fit1}
-
-```{r}
-bw <-
-  bw |>
-  mutate(`E[Y|X=x]` = fitted(bw_lm1)) |>
-  arrange(sex, age)
-
-plot2 <-
-  plot1 %+% bw +
-  geom_line(aes(y = `E[Y|X=x]`))
-
-print(plot2)
-```
-
-Graph of [Model @eq-lm-parallel] for `birthweight` data
-
-:::
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-3.qmd >}}
 
 ---
 
 ### Model assumptions and predictions
 
-::: notes
-To learn what this model is assuming, let's plug in a few values.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-7.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#exr-pred-fem-parallel}
-
-What's the mean birthweight for a female born at 36 weeks?
-
-```{r}
-#| tbl-cap: "Estimated coefficients for [model @eq-lm-parallel]"
-#| code-fold: false
-#| echo: false
-bw_lm1 |>
-  parameters::parameters() |>
-  parameters::print_md(
-    select = "{estimate}"
-  )
-```
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-fem-parallel.qmd >}}
 
 ---
 
@@ -317,22 +168,7 @@ $$
 
 {{< slidebreak >}}
 
-:::{#exr-pred-male-parallel}
-
-What's the mean birthweight for a male born at 36 weeks?
-
-```{r}
-#| tbl-cap: "Estimated coefficients for [model @eq-lm-parallel]"
-#| code-fold: false
-#| echo: false
-bw_lm1 |>
-  parameters::parameters() |>
-  parameters::print_md(
-    select = "{estimate}"
-  )
-```
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-male-parallel.qmd >}}
 
 ---
 
@@ -369,9 +205,7 @@ $$
 
 {{< slidebreak >}}
 
-:::{#exr-diff-sex-parallel-1}
-What's the difference in mean birthweights between males born at 36 weeks and females born at 36 weeks?
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-diff-sex-parallel-1.qmd >}}
 
 ```{r}
 coef(bw_lm1)
@@ -405,20 +239,7 @@ $$
 
 :::
 
-:::{.notes}
-
-Age cancels out in this difference.
-In other words, 
-according to this model, 
-the difference between females and males with the same gestational age 
-is the same for every age.
-
-This characteristic is an assumption of the model
-specified by @eq-lm-parallel.
-It's hardwired into the parametric model structure, 
-even before we estimated values for those parameters.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-8.qmd >}}
 
 ---
 
@@ -428,66 +249,19 @@ even before we estimated values for those parameters.
 
 ## Interactions {.smaller}
 
-::: notes
-What if we don't like that parallel lines assumption?
-
-Then we need to allow an "interaction"
-([definition](Intro-to-GLMs.qmd#def-interaction))
-between age $A$ and sex $S$:
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-9.qmd >}}
 
 $$E[Y|S=s,A=a] = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m)$$ {#eq-BW-lm-interact}
 
-::: notes
-Now, the slope of mean birthweight $E[Y|A,S]$ 
-with respect to gestational age $A$ 
-depends on the value of sex $S$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-10.qmd >}}
 
-::: {.column width=40% .smaller}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-4.qmd >}}
 
-```{r}
-#| label: tbl-bw-model-coefs-interact
-#| tbl-cap: "Birthweight model with interaction term"
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-5.qmd >}}
 
-bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
-bw_lm2 |>
-  parameters() |>
-  parameters::print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-6.qmd >}}
 
-:::
-
-:::{.column width=5%}
-:::
-
-:::{.column width=55%}
-
-```{r}
-#| label: fig-bw-interaction
-#| fig-cap: "Birthweight model with interaction term"
-bw <-
-  bw |>
-  mutate(
-    predlm2 = predict(bw_lm2)
-  ) |>
-  arrange(sex, age)
-
-plot1_interact <-
-  plot1 %+% bw +
-  geom_line(aes(y = predlm2))
-
-print(plot1_interact)
-```
-
-:::
-
-::: {.notes}
-Now we can see that the lines aren't parallel.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-11.qmd >}}
 
 ---
 
@@ -497,73 +271,17 @@ $$
 E[Y|M,A] = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 $$
 
-::: notes
-If you want to understand a coefficient in a model with interactions, 
-collect terms for the corresponding variable, 
-and you will see which other covariates interact with the variable 
-whose coefficient you are interested in.
-In this case, 
-the association between
-$A$ (age) varies between males and females (that is, by sex $S$).
-^[some call this kind of variation "interaction" or "effect modification",
-but "act", "effect", "modify", and "by" all suggest causality, 
-which we are not prepared to assess here;
-let's try to avoid using causal terms, 
-unless we are constructing a causal model.]
-So the slope of $Y$ with respect to $A$ depends on the value of $M$.
-According to this model, there is no such thing as 
-"*the* slope of birthweight with respect to age". 
-There are two slopes, one for each sex.
-We can only talk about 
-"the slope of birthweight with respect to age among males" 
-and "the slope of birthweight with respect to age among females".
-Then: 
-each non-interaction slope coefficient is the difference in means 
-per unit difference in its corresponding variable, 
-when all interacting variables are set to 0.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-12.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#rem-interaction-restrictions}
-#### Interactions and the number of subgroups
-
-If every subgroup has its own line,
-then each line is estimated from less data:
-the more subgroups we compare, the fewer observations each one has.
-When there are too many subgroups, we restrict how they may differ.
-The parallel-lines model without an interaction (@eq-BW-lm-interact with $\beta_{AM} = 0$)
-is one such restriction:
-the subgroups share one slope, and only their intercepts differ.
-Adding the interaction term relaxes the restriction,
-so that the slopes can also differ.
-
-This relaxation is symmetric.
-If the slope of birthweight with respect to age differs by sex,
-then the difference in mean birthweight between the sexes differs by age,
-which is visible in @fig-bw-interaction as vertical gaps
-that are narrower at some ages than at others.
-
-The same idea applies to two numeric covariates.
-The slope of the outcome with respect to one numeric covariate $A$
-may depend on the value of another numeric covariate $Z$.
-Then each value of $Z$ defines its own subgroup and its own slope,
-so there are as many subgroups as there are distinct values of $Z$,
-and most of them contain no observations at all.
-To make progress, we have to assume a restrictive shape for how the slope changes with $Z$;
-a product term $\beta_{AZ}\, a \cdot z$ assumes that
-the slope changes linearly with $Z$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_rem-interaction-restrictions.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-To learn what this model is assuming, let's plug in a few values.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-13.qmd >}}
 
-:::{#exr-pred-fem-interact}
-According to this model, what's the mean birthweight for a female born at 36 weeks?
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-fem-interact.qmd >}}
 
 ```{r}
 #| code-fold: false
@@ -607,21 +325,7 @@ $$
 
 {{< slidebreak >}}
 
-:::{#exr-pred-interact-male_36}
-What's the mean birthweight for a male born at 36 weeks?
-
-```{r}
-#| code-fold: false
-#| echo: false
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-interact-male_36.qmd >}}
 
 ---
 
@@ -659,9 +363,7 @@ $$
 
 {{< slidebreak >}}
 
-:::{#exr-diff-gender-interact}
-What's the difference in mean birthweights between males born at 36 weeks and females born at 36 weeks?
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-diff-gender-interact.qmd >}}
 
 ---
 
@@ -678,12 +380,7 @@ $$
 $$
 :::
 
-:::{.notes}
-Note that age now does show up in the difference: in other words, according to this model, the difference in mean birthweights between females and males with the same gestational age can vary by gestational age.
-
-That's how the lines in the graph ended up non-parallel.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-14.qmd >}}
 
 ---
 
@@ -695,23 +392,9 @@ That's how the lines in the graph ended up non-parallel.
 
 ### Compare coefficient interpretations
 
-:::{#tbl-compare-coef-interps}
-  $\mu(m,a)$    | $\beta_0 + \beta_M m + \beta_A a$  | $\beta_0 + \beta_M m + \beta_A a + \red{\beta_{AM} ma}$
-----------------|------------------------------------|---------------------------------------------------
-  $\beta_0$     | $\mu(0,0)$                         | $\mu(0,0)$ 
-  $\beta_A$     | $\deriv{a}\mu(\blue{m},a)$         | $\deriv{a}\mu(\red{0},a)$
-  $\beta_M$     | $\mu(1, \blue{a}) - \mu(0, \blue{a})$            | $\mu(1, \red{0}) - \mu(0,\red{0})$
-  $\beta_{AM}$  |                                    | $\deriv{a}\mu(1,a) - \deriv{a}\mu(0,a)$
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_tbl-compare-coef-interps.qmd >}}
 
-Coefficient interpretations, by model structure
-
-:::
-
-::: notes
-In the model with an interaction term multiplying $A\times M$, 
-the interpretation of $\b_A$ involves the reference level of $M$, 
-and interpretation of $\beta_M$ involves the reference level of $A$ (@tbl-compare-coef-interps).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-15.qmd >}}
 
 {{< slidebreak >}}
 
@@ -721,9 +404,7 @@ and interpretation of $\beta_M$ involves the reference level of $A$ (@tbl-compar
 
 ## Stratified regression {.smaller}
 
-:::{.notes}
-We could re-write the [interaction](Intro-to-GLMs.qmd#def-interaction) model as a stratified model, with a slope and intercept for each sex:
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-16.qmd >}}
 
 $$
 \E{Y|A=a, S=s} = 
@@ -738,59 +419,22 @@ $$
 \beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
 $$
 
-::: notes
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-17.qmd >}}
 
-In the stratified model, the intercept term $\beta_0$ has been relabeled as $\beta_F$.
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-7.qmd >}}
 
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-8.qmd >}}
 
-::: {.column width=45%}
-```{r}
-#| label: tbl-bw-model-coefs-interact2
-#| tbl-cap: "Birthweight model with interaction term"
-
-bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
-:::
-
-:::{.column width=10%}
-:::
-
-:::{.column width=45%}
-
-```{r}
-#| label: tbl-bw-model-coefs-strat
-#| tbl-cap: "Birthweight model - stratified betas"
-
-bw_lm_strat <-
-  bw |>
-  lm(
-    formula = weight ~ sex + sex:age - 1,
-    data = _
-  )
-
-bw_lm_strat |>
-  parameters() |>
-  print_md(
-    select = "{estimate}"
-  )
-```
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-9.qmd >}}
 
 ## Curved-line regression
 
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-18.qmd >}}
+
 ::: notes
-If we transform some of our covariates ($X$s) 
-and plot the resulting model on the original covariate scale, 
-we end up with curved regression lines:
+@fig-birthweight-log-x fits one such curve to both sexes combined.
+Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+so the curve looks almost straight.
 :::
 
 ```{r}
@@ -822,9 +466,7 @@ ggbw2 |> print()
 
 ---
 
-::: notes
-@fig-penguins-log-x displays an example with a slightly more obvious curve.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-19.qmd >}}
 
 ```{r}
 #| label: fig-penguins-log-x

@@ -1,0 +1,7 @@
+:::{#def-working-correlation}
+#### Working correlation
+
+A **working [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](Intro-to-GLMs.qmd#def-outcome) in one cluster.
+The analyst chooses its form before fitting the model,
+and the form may be wrong [@gallis2020xtgeebcv].
+:::

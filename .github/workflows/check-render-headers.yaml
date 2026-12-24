@@ -13,6 +13,14 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: >-
+          Pull request whose head this run checks.
+          Set by the PR CI watchdog when GitHub delivered no pull_request event.
+        required: false
+        type: string
 
 permissions: read-all
 

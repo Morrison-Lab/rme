@@ -1,0 +1,3 @@
+::: notes
+Let's define some notation to represent this data:
+:::

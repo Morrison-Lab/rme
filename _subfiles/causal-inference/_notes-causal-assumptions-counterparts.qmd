@@ -1,0 +1,28 @@
+::: notes
+
+Counterparts in the lab's other notes:
+
+- [Consistency](#def-consistency):
+  [consistency in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-consistency)
+  and [consistency in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-consistency-ch1).
+
+- [Exchangeability](#def-exchangeability):
+  [conditional exchangeability in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-cond-exch)
+  and [conditional exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-conditional-exchangeability).
+  Both ask only that the treatment be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of each [potential outcome](#def-potential-outcomes) separately.
+  The definition here asks that it be independent of the two jointly.
+  In cie and win, "exchangeability" without a qualifier is the unconditional version.
+  In win, [ignorability](https://morrison-lab.github.io/win/chapters/03-observational-studies.html#def-ignorability) also requires [positivity](#def-positivity).
+
+- [Unconditional exchangeability](#def-unconditional-exchangeability):
+  [full exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-full-exchangeability).
+  The definitions of [exchangeability in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-exch)
+  and [exchangeability in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-exchangeability) ask for less:
+  the treatment must be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each [potential outcome](#def-potential-outcomes) separately.
+
+- [Positivity](#def-positivity):
+  [positivity in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-positivity)
+  and [positivity in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-positivity-ch2),
+  which also cover treatments with more than two levels.
+
+:::
