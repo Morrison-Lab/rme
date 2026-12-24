@@ -17,7 +17,10 @@ bmi_se <- function(model) {
 }
 se_no_waist <- bmi_se(ldl_no_waist)
 se_waist <- bmi_se(ldl_waist)
-stopifnot(all.equal(se_waist, sqrt(vcov(ldl_waist)["BMI", "BMI"])))
+stopifnot(
+  all.equal(se_no_waist, sqrt(vcov(ldl_no_waist)["BMI", "BMI"])),
+  all.equal(se_waist, sqrt(vcov(ldl_waist)["BMI", "BMI"]))
+)
 ```
 
 Both standard errors match those from `lm()`.

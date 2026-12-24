@@ -19,7 +19,7 @@ $$ {#eq-vif-variance}
 Regress [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ on the other predictors, with an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
 Let $\est{\predvar}_{ij}$ be the [fitted values](Linear-models-overview.qmd#def-fitted-value),
 and let $u_{ij} \eqdef \predvar_{ij} - \est{\predvar}_{ij}$ be the [residuals](linear-model-diagnostics.qmd#def-resid-fitted).
-Apply the [Residuals are orthogonal to the covariates](linear-model-diagnostics.qmd#thm-ols-resid-orthogonal) theorem
+Apply the [Residuals are orthogonal to the covariates](linear-model-diagnostics.qmd#thm-ols-resid-orthogonal) [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem)
 to this regression.
 For every other predictor $k$:
 
@@ -45,7 +45,7 @@ $$
 $$ {#eq-vif-own-product}
 
 Now let $\resid_i \eqdef \outvar_i - \eoutvar_i$ be the residuals of the [outcome](Intro-to-GLMs.qmd#def-outcome) model.
-By the same theorem, they are orthogonal to every [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mX$.
+By the same theorem, they are orthogonal to every [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $\mX$.
 The $u_{ij}$ are a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of those [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), so:
 
 $$

@@ -2,7 +2,7 @@
 #### Seven predictors with little collinearity
 
 <!-- no-figure: seven nearly equal values are easier to read in the table -->
-In the section on stepwise regression, we fit a model for LDL cholesterol
+In the section on [stepwise regression](#stepwise-regression), we fit a model for LDL cholesterol
 with seven [predictors](Intro-to-GLMs.qmd#def-predictors).
 @tbl-vif-low lists their [variance inflation factors](#def-vif).
 
