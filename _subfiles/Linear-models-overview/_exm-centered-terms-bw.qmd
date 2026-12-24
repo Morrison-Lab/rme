@@ -18,7 +18,7 @@ mean_age <- mean(bw$age)
 
 The parallel-lines model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) uses sex and gestational age as [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 The mean age is `r round(mean_age, 2)` weeks,
-and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) age coefficient is `r round(age_slope, 1)` grams per week.
+and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) age [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is `r round(age_slope, 1)` grams per week.
 For a boy born at 40 weeks,
 the [centered term](#def-centered-term) for age is:
 

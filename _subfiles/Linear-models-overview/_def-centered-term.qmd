@@ -3,7 +3,7 @@
 
 The **centered term** of [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $\predvar_j$ in a [predicted value](Linear-models-overview.qmd#def-predicted-value) <!-- check-prose-symbols: allow: the definition does not use the predicted value -->
 is the covariate minus its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean),
-multiplied by the covariate's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient <!-- check-prose-symbols: allow: the display equation shows it -->
+multiplied by the covariate's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) <!-- check-prose-symbols: allow: the display equation shows it -->
 [@wiktionary_centered;
 @wiktionary_term]:
 
