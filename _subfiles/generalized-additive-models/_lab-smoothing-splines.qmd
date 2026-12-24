@@ -6,17 +6,17 @@ If the penalty stays the same,
 each [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the wages:
 
 $$
-\est{g}(x) = \sumin w_i(x) \, y_i
+\est{g}(\predvar) = \sumin w_i(\predvar) \, \outvar_i
 $$ {#eq-linear-smoother}
 
 If the wages are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\s^2$,
 then the standard error of the fitted value is:
 
 $$
-\sef{\est{g}(x)} = \s \sqrt{\sumin w_i(x)^2}
+\sef{\est{g}(\predvar)} = \s \sqrt{\sumin w_i(\predvar)^2}
 $$ {#eq-linear-smoother-se}
 
-To find each $w_i(x)$,
+To find each $w_i(\predvar)$,
 we refit the [spline](#def-spline) to an [outcome](Intro-to-GLMs.qmd#def-outcome)
 that is 1 at one age and 0 at every other age.
 
