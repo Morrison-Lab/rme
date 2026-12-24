@@ -1419,7 +1419,7 @@ proportionality assumption by sex.
 
 ### Graph the Nelson-Aalen cumulative hazard
 
-We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale).
+We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
 The curves for the two sexes cross in @fig-cuhaz-anderson:
 
 ```{r}
