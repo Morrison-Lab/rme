@@ -1,0 +1,17 @@
+:::{#rem-interaction-vs-term}
+#### An interaction is not the same as an interaction term
+
+An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor):
+a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient. <!-- check-term-links: allow: "product" means ordinary multiplication here -->
+
+An [interaction](#def-interaction), as defined here, is a property of how $\eta(\vx)$ changes:
+it is present
+when the change in $\eta(\vx)$ per unit change in $x_j$ depends on $x_k$.
+With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\vx)$, <!-- check-term-links: allow: "equals" is the ordinary verb here -->
+so the two ideas coincide.
+With any other [link function](#def-link-function),
+the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\vx)$,
+and the change in that mean per unit change in $x_j$
+can depend on $x_k$ even when the linear predictor has no interaction term
+(see @exm-interaction-mean-scale).
+:::
