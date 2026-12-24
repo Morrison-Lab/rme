@@ -1,0 +1,42 @@
+:::{#exm-est-se-diff-logodds-beetles}
+
+#### Standard error and CI for a beetle odds ratio
+<!-- no-figure: the example computes one odds ratio and one interval, so there is no curve or data to plot -->
+
+::: notes
+We instantiate @thm-est-se-diff-logodds
+for the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+([fitted here](logistic-regression.qmd#tbl-beetles-model-ungrouped)).
+:::
+
+Compare two covariate patterns,
+a dose of 1.8 versus a dose of 1.7:
+$\vx = (1, 1.8)\'$
+and
+$\vxs = (1, 1.7)\'$,
+so that $\diffvx = \vx - \vxs = (0, 0.1)\'$.
+
+```{r}
+#| label: exm-se-diff-logodds-beetles-setup
+#| code-fold: show
+delta_x <- c(0, 0.1)
+sigma_hat <- vcov(beetles_glm_ungrouped)
+diff_logodds_hat <- as.numeric(delta_x %*% coef(beetles_glm_ungrouped))
+se_diff <- sqrt(as.numeric(t(delta_x) %*% sigma_hat %*% delta_x))
+ci_diff <- diff_logodds_hat + c(-1, 1) * 1.96 * se_diff
+```
+
+By @eq-est-se-diff-logodds,
+the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [difference in log-odds](logistic-regression.qmd#def-difflogodds) is
+$\HSE{\Delta\hat\logodds} = \sqrt{\tp{\diffvx}\eS(\diffvx)} = `r se_diff`$,
+and the estimated difference in log-odds is
+$\Delta\hat\logodds = (\diffvx)\cdot\eb = `r diff_logodds_hat`$.
+
+The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\difflogodds$ is
+$(`r ci_diff[1]`, `r ci_diff[2]`)$,
+so by @eq-ci-OR-exp
+the estimated [odds ratio](binary-outcome-associations.qmd#def-OR) and its 95% confidence interval are
+$\eror(\vx,\vxs) = e^{`r diff_logodds_hat`} = `r exp(diff_logodds_hat)`$,
+with CI $(`r exp(ci_diff[1])`, `r exp(ci_diff[2])`)$.
+
+:::

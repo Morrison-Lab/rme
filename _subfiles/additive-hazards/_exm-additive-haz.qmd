@@ -1,0 +1,67 @@
+:::{#exm-additive-haz}
+#### One exposure, two models
+
+```{r}
+#| label: additive-haz-values
+#| code-fold: true
+base_haz_slope <- 0.02
+added_haz <- 0.05
+```
+
+Let $\predvar = 1$ for exposed people and $\predvar = 0$ for unexposed people,
+with time $t$ in years.
+Suppose that the unexposed [hazard](intro-to-survival-analysis.qmd#def-hazard) is $\regcoef_0(t) = `r sprintf("%.2f", base_haz_slope)` \cdot t$ events per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and that exposure adds $\beta_1(t) = `r sprintf("%.2f", added_haz)`$ at every time.
+The [additive hazards model](#def-additive-haz) is then
+
+$$
+\haz(t \given \predvar) = `r sprintf("%.2f", base_haz_slope)` \cdot t + `r sprintf("%.2f", added_haz)` \cdot \predvar
+$$ {#eq-additive-haz-exm}
+
+In the left panel of @fig-additive-vs-ph,
+the two lines are parallel, `r sprintf("%.2f", added_haz)` apart.
+In the right panel,
+a [Cox model](proportional-hazards-models.qmd#def-ph-model) with [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) 2 has the same unexposed hazard,
+but its two lines move apart as time passes.
+
+:::{#fig-additive-vs-ph}
+
+```{r}
+#| label: additive-vs-ph-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels of hazard against years, each with a line for exposed and a line for unexposed people. In the additive panel the lines are parallel, 0.05 apart. In the proportional panel both lines start at 0 and the gap between them grows."
+additive_vs_ph <- expand.grid(
+  year = c(0, 5),
+  exposure = c("Unexposed", "Exposed"),
+  model = c("Additive hazards", "Proportional hazards")
+) |>
+  dplyr::mutate(
+    hazard = base_haz_slope * year,
+    hazard = dplyr::case_when(
+      exposure == "Unexposed" ~ hazard,
+      model == "Additive hazards" ~ hazard + added_haz,
+      TRUE ~ 2 * hazard
+    )
+  )
+
+ggplot2::ggplot(additive_vs_ph) +
+  ggplot2::aes(x = year, y = hazard, colour = exposure, linetype = exposure) +
+  ggplot2::geom_line() +
+  ggplot2::facet_wrap(ggplot2::vars(model)) +
+  ggplot2::labs(
+    x = "Years",
+    y = "Hazard (events per person-year)",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Hazards](intro-to-survival-analysis.qmd#def-hazard) for exposed and unexposed people in an [additive hazards model](#def-additive-haz) and in a [proportional hazards model](proportional-hazards-models.qmd#def-ph-model).
+The unexposed hazard is the same in both.
+
+:::
+
+:::

@@ -1,0 +1,82 @@
+:::{#exm-aalen-est-leukemia}
+#### Treatment, sex, and white blood cell count
+
+We now fit an [additive hazards model](#def-additive-haz) with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate)
+as the [Cox model](proportional-hazards-models.qmd#def-ph-model) `anderson_cox1` in the [Building Cox Models](building-cox-models.qmd) chapter:
+
+```{r}
+#| label: anderson-aareg
+anderson_aareg <- survival::aareg(
+  Surv(survt, status == "relapse") ~ rx + sex + logwbc,
+  data = anderson
+)
+```
+
+In @fig-aalen-est-leukemia,
+the curve for the new treatment falls for the first 5 weeks,
+so its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](intro-to-survival-analysis.qmd#def-hazard) is less than the standard treatment\'s in those weeks. <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
+After that, the curve moves up and down.
+The curve for `logwbc` rises through most of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up),
+so patients with more white blood cells have a higher estimated hazard.
+The curve for sex rises until week 8 and then falls.
+Without the other two covariates,
+it peaks earlier, at week 5 (@fig-aalen-est-sex).
+
+:::{#fig-aalen-est-leukemia}
+
+```{r}
+#| label: aalen-est-leukemia-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Three panels of step curves with dashed confidence limits, against weeks since remission. New versus standard treatment falls to about minus 0.5 at week 5 and ends near minus 0.8. Men versus women rises to 0.6 at week 8 and falls below 0 by week 22. Log WBC rises to 1.6 at week 22."
+aareg_curves(anderson_aareg) |>
+  dplyr::filter(term != "Intercept") |>
+  dplyr::mutate(
+    term = factor(
+      term,
+      levels = c("rxnew", "sexmale", "logwbc"),
+      labels = c("New vs. standard", "Men vs. women", "Log WBC")
+    )
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = week) +
+  ggplot2::facet_wrap(ggplot2::vars(term)) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_step(ggplot2::aes(y = estimate)) +
+  ggplot2::geom_step(ggplot2::aes(y = lower), linetype = "dashed") +
+  ggplot2::geom_step(ggplot2::aes(y = upper), linetype = "dashed") +
+  ggplot2::labs(
+    x = "Weeks since remission",
+    y = "Cumulative coefficient"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Aalen estimates](#def-aalen-est) of the [cumulative coefficients](#def-cumulative-coef) for treatment, sex, and `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement.
+The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+:::
+
+@tbl-aalen-est-leukemia gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from `aareg()`.
+The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`:
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](intro-to-survival-analysis.qmd#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
+
+:::{#tbl-aalen-est-leukemia}
+
+```{r}
+#| label: anderson-aareg-table
+#| code-fold: true
+aareg_tests <- summary(anderson_aareg)$table[-1, ]
+data.frame(
+  Covariate = c("New vs. standard", "Men vs. women", "Log WBC"),
+  z = unname(aareg_tests[, "z"]),
+  p = unname(aareg_tests[, "p"])
+) |>
+  knitr::kable(digits = c(0, 2, 3))
+```
+
+[Test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from `aareg()` for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+:::
+
+:::

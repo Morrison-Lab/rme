@@ -2,15 +2,7 @@ This section is adapted from [@vittinghoff2e, Chapter 6].
 
 ### What Are Competing Risks?
 <!-- No slidebreak here: the heading shares its slide with the def-competing-risks div. -->
-::: {#def-competing-risks}
-
-#### Competing Risks Data
-
-**Competing risks data** arise when multiple events can occur,
-and follow-up can end due to occurrence of one or more of those types of events,
-precluding observation of at least one of the other event types.
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-competing-risks.qmd >}}
 
 Competing risks are common in medical research.
 For example,
@@ -78,18 +70,7 @@ would have $Y = 18$ months and $\delta = 2$.
 
 #### Cause-Specific Hazard Functions
 <!-- No slidebreak here: the heading shares its slide with the def-cause-specific-hazard div. -->
-::: {#def-cause-specific-hazard}
-
-#### Cause-Specific Hazard Function
-
-The **cause-specific hazard function** for event type $k$,
-denoted $h_k(t)$,
-is the short-term rate at which participants experience
-the onset of the $k$-th event
-among those who have not yet experienced
-the event of interest or a competing event prior to time $t$.
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-cause-specific-hazard.qmd >}}
 
 **Key properties:**
 
@@ -111,16 +92,7 @@ using standard [Cox proportional hazards models](proportional-hazards-models.qmd
 
 #### Cumulative Incidence Functions
 <!-- No slidebreak here: the heading shares its slide with the def-cumulative-incidence div. -->
-::: {#def-cumulative-incidence}
-
-#### Cumulative Incidence Function
-
-The **cumulative incidence function** (CIF) for cause type $k$ at time $t$,
-denoted $F_k(t)$,
-is the proportion of the population
-who have experienced the $k$-th event prior to time $t$.
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-cumulative-incidence.qmd >}}
 
 The cumulative incidence function:
 
@@ -132,44 +104,32 @@ The cumulative incidence function:
 #| label: mros-cif-setup
 #| include: false
 library(rmb)
-library(cmprsk)
 library(survival)
 library(ggplot2)
 library(dplyr)
 
 mros_data <- mros
 
-# Compute cumulative incidence functions (CIF) for each event type
-# (no group argument, so there is exactly one group)
-mros_cif <- cuminc(
-  ftime   = mros_data$years,
-  fstatus = mros_data$status
-)
-
-# Extract CIF by cause code using endsWith() for robustness
-cif_names <- names(mros_cif)[names(mros_cif) != "Tests"]
-fracture_name <- cif_names[endsWith(cif_names, " 1")]  # cause 1 = fracture
-death_name    <- cif_names[endsWith(cif_names, " 2")]  # cause 2 = death
-
-fracture_cif <- tibble(
-  time  = mros_cif[[fracture_name]]$time,
-  cif   = mros_cif[[fracture_name]]$est,
-  event = "Hip fracture"
-)
-
-death_cif <- tibble(
-  time  = mros_cif[[death_name]]$time,
-  cif   = mros_cif[[death_name]]$est,
-  event = "Death without fracture"
-)
-
-cif_df <- bind_rows(fracture_cif, death_cif)
+# With a factor as the event status, survfit() estimates
+# the cumulative incidence of each event type
+cif_df <- survfit(Surv(years, factor(status)) ~ 1, data = mros_data) |>
+  broom::tidy() |>
+  filter(state != "(s0)") |>
+  mutate(event = if_else(state == "1", "Hip fracture", "Death without fracture"))
 
 # 5-year CIF: last time point <= 5 (right-continuous step function)
-fracture_cif_five_yr <-
-  tail(fracture_cif$cif[fracture_cif$time <= 5], 1)
-death_cif_five_yr <-
-  tail(death_cif$cif[death_cif$time <= 5], 1)
+cif_five_yr <- cif_df |>
+  filter(time <= 5) |>
+  slice_max(time, by = event)
+fracture_cif_five_yr <- cif_five_yr$estimate[cif_five_yr$state == "1"]
+death_cif_five_yr <- cif_five_yr$estimate[cif_five_yr$state == "2"]
+
+# "estimate% (95% CI: low%, high%)" at 5 years, for the text
+cif_five_yr_ci <- function(k) {
+  x <- cif_five_yr[cif_five_yr$state == k, ]
+  pct <- sprintf("%.1f%%", 100 * c(x$estimate, x$conf.low, x$conf.high))
+  paste0(pct[1], " (95% CI: ", pct[2], ", ", pct[3], ")")
+}
 ```
 
 **Interpretation (MrOS study):**
@@ -222,27 +182,12 @@ The outcome variable is coded as:
 - 1: hip fracture (event of interest)
 - 2: death without fracture (competing event)
 
-```{r}
-#| label: fig-mros-cif
-#| code-fold: true
-ggplot(cif_df) +
-  aes(x = time, y = cif, color = event) +
-  geom_step() +
-  labs(
-    x       = "Years of follow-up",
-    y       = "Cumulative incidence",
-    color   = "Event type",
-    caption = "Data: rmb::mros (MrOS study, Orwoll et al. 2005)"
-  ) +
-  scale_y_continuous(limits = c(0, 0.20)) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
+{{< include _subfiles/proportional-hazards-models/_fig-mros-cif.qmd >}}
 
-At approximately 5 years of follow-up:
+In @fig-mros-cif, the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at 5 years of follow-up are:
 
-- About `r round(fracture_cif_five_yr * 100, 1)`% of men had experienced a hip fracture
-- About `r round(death_cif_five_yr * 100, 1)`% had died without a fracture
+- `r cif_five_yr_ci("1")` for hip fracture
+- `r cif_five_yr_ci("2")` for death without fracture
 
 These two cumulative incidences sum to less than the overall
 event probability because many men are still event-free at 5 years.
@@ -257,41 +202,9 @@ because it assumes censored individuals
 (including those who died)
 have the same risk as those still event-free.
 
-```{r}
-#| label: fig-mros-cif-vs-naive
-#| code-fold: true
-# Naive KM estimate for fracture (treating death as censored)
-km_naive <- survfit(
-  Surv(years, status == 1) ~ 1,
-  data = mros_data
-)
+{{< include _subfiles/proportional-hazards-models/_fig-mros-cif-vs-naive.qmd >}}
 
-naive_df <- tibble(
-  time  = km_naive$time,
-  cif   = 1 - km_naive$surv,
-  method = "Naive KM (1 - S(t))"
-)
-
-proper_df <- fracture_cif |>
-  mutate(method = "Proper CIF")
-
-comparison_df <- bind_rows(naive_df, proper_df)
-
-ggplot(comparison_df) +
-  aes(x = time, y = cif, color = method) +
-  geom_step() +
-  labs(
-    x     = "Years of follow-up",
-    y     = "Estimated probability of fracture",
-    color = "Method",
-    caption = "Data: rmb::mros (MrOS study)"
-  ) +
-  scale_y_continuous(limits = c(0, 0.15)) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
-
-The naive KM curve overestimates the probability of fracture
+In @fig-mros-cif-vs-naive, the naive KM curve overestimates the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of fracture
 because it imagines a hypothetical world without competing mortality.
 The proper CIF curve represents the actual clinical probability
 of experiencing a fracture.

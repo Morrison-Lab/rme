@@ -1,0 +1,3 @@
+::: notes
+Compare @thm-est-se-diff-logodds with [confidence intervals](linear-models-inference.qmd#sec-se-fitted).
+:::
