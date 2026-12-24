@@ -1,0 +1,101 @@
+---
+title: "Linear Models for the HERS Study"
+subtitle: "A worked example with several continuous predictors"
+format:
+  html: default
+  revealjs:
+    output-file: hers-linear-models-slides.html
+  pdf:
+    output-file: hers-linear-models-handout.pdf
+  docx:
+    output-file: hers-linear-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the HERS example of the linear models chapter and adds no topic -->
+
+The `birthweight` example in the [previous chapters](Linear-models-overview.qmd) carried a single [continuous predictor](https://morrison-lab.github.io/sds/data.html#def-continuous-var) (gestational age)
+alongside a binary group (sex),
+so every fitted model was a line --- or a pair of lines --- in a plane.
+
+To see how the same ideas extend to **several continuous [predictors](Intro-to-GLMs.qmd#def-predictors) at once**,
+we now work through a larger example:
+data from the Heart and Estrogen/Progestin Replacement Study (HERS).
+
+::: notes
+We reuse the sequence of ideas developed on `birthweight` ---
+parallel slopes, [interactions](Intro-to-GLMs.qmd#def-interaction), and stratification ---
+but now with two continuous predictors (age and BMI),
+so the fitted models are surfaces in three dimensions rather than lines in a plane;
+the figures in the following subsections are interactive plots you can rotate.
+We then assess and compare these models
+with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd) and [Diagnostics](linear-model-diagnostics.qmd) chapters.
+:::
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+- the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter,
+  for the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+- the [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd) chapter
+- the [Diagnostics](linear-model-diagnostics.qmd) chapter
+- the [Inference about Linear Models](linear-models-inference.qmd) chapter
+:::
+
+# Data and models {#sec-multiple-lm-hers}
+
+## The `hers` data {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_data.qmd >}}
+
+## Parallel-planes model {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_parallel.qmd >}}
+
+## Interaction model {.smaller}
+
+### Model and fitted surface {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact.qmd >}}
+
+### Inference for a sum of coefficients {.smaller}
+
+<!-- No slidebreak here: the heading shares its slide with the exm-hers-lincom div. -->
+{{< include _subfiles/Linear-models-overview/_exm-hers-lincom.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-hers-lincom-packages.qmd >}}
+
+## Stratified model {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
+
+# Comparing and checking the models
+
+## Goodness of fit {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_gof.qmd >}}
+
+## Diagnostics {.smaller}
+
+### Parallel-planes model
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics.qmd >}}
+
+### Interaction model
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics_lm2.qmd >}}
+
+## Model selection {.smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_model_selection.qmd >}}
+
+# Estimated marginal means {#sec-emmeans}
+
+{{< include _subfiles/Linear-models-overview/_sec_emmeans.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

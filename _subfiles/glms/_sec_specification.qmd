@@ -7,6 +7,9 @@ those two parts are the three components in the solution to @exr-glm-structure:
 an outcome distribution,
 a [linear predictor](#def-linear-predictor) $\eta \eqdef \reglincomb$,
 and a [link function](#def-link-function) $g(\cdot)$ with $g(\mu) = \eta$.
+We state a model as an [equation cascade](common-mistakes.qmd#def-equation-cascade) <!-- check-forward-crossrefs: allow: the next line says where the definition is -->
+(defined on the Common Mistakes page),
+with one line for each part.
 
 {{< slidebreak >}}
 
@@ -16,9 +19,10 @@ and a [link function](#def-link-function) $g(\cdot)$ with $g(\mu) = \eta$.
 The outcome in @exm-chronic-eda is a count with no fixed upper limit,
 so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice.
 Since a Poisson mean must be positive,
-we pair the Poisson distribution with the log link
-(which is also its canonical link;
-see @sec-canonical-link):
+we pair the Poisson distribution with the log [link](#def-link-function)
+(which is also its [canonical link](canonical-links.qmd#def-canonical-link)): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page -->
+
+<!-- no-figure: this example only writes down the model, before anything is estimated -->
 
 $$
 \ba

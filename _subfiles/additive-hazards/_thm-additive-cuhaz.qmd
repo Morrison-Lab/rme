@@ -1,0 +1,11 @@
+:::{#thm-additive-cuhaz}
+#### The cumulative hazard is linear in the covariates
+
+Suppose an [additive hazards model](#def-additive-haz) holds,
+and let $\vec{B}(t)$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [cumulative coefficients](#def-cumulative-coef) $B_1(t), \ldots, B_p(t)$.
+Then the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) adds the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate)' cumulative contributions together:
+
+$$
+\cuhaz(t \given \vx) = B_0(t) + \tprod{\vx}{\vec{B}}(t)
+$$ {#eq-additive-cuhaz}
+:::

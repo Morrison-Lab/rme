@@ -27,6 +27,19 @@ $P(|\hat\beta_{AM}| > |`r coef(bw_lm2)["sexmale:age"]`| \mid H_0)$ = ?
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_signif_vs_size.qmd >}}
 
+### Results described as "trending toward significance" {#sec-trending-significance}
+
+Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) slightly over 0.05 is "trending toward significance".
+This phrase suggests that more [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) would push the p-value under 0.05.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-trending-significance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-trending-significance.qmd >}}
+
 ## Inference for predicted means {#sec-se-fitted}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_pred_inference.qmd >}}
@@ -37,4 +50,50 @@ $P(|\hat\beta_{AM}| > |`r coef(bw_lm2)["sexmale:age"]`| \mid H_0)$ = ?
 
 ## Prediction {#sec-predict-LMs}
 
+### The mean as the predicted value {#sec-mean-as-prediction}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-mean-as-prediction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-mean-as-prediction.qmd >}}
+
+### Prediction intervals {#sec-prediction-intervals-LMs}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction.qmd >}}
+
+## Contributions of covariates to a predicted value {#sec-prediction-terms}
+
+A [predicted value](Linear-models-overview.qmd#def-predicted-value) is an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) plus one product for each [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+Each product depends on where that covariate has its zero,
+so it is hard to interpret
+when zero is far from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Measuring each covariate from its mean avoids this problem.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-centered-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-centered-terms-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exr-centered-terms-remainder.qmd >}}
+
+@thm-prediction-centered-terms answers this question.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-prediction-centered-terms.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-predict-terms-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-predict-terms-general.qmd >}}

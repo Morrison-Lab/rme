@@ -1,0 +1,62 @@
+:::{#exm-response-resid-wcgs}
+
+#### Response residuals for the WCGS CHD model
+
+We can graph these residuals $e_k$ (@def-response-residual-logistic)
+against the [fitted values](Linear-models-overview.qmd#def-fitted-value)
+$\hat\pi(x_k)$:
+
+```{r}
+#| code-fold: show
+odds <- function(pi) pi/(1-pi)
+logit <- function(pi) log(odds(pi))
+wcgs_grouped <-
+  wcgs_grouped |>
+  mutate(
+    fitted = chd_glm_contrasts_grouped |> fitted(),
+    fitted_logit = fitted |> logit(),
+    response_resids = chd_glm_contrasts_grouped |> resid(type = "response")
+  )
+
+wcgs_response_resid_plot <-
+  wcgs_grouped |>
+  ggplot(
+    mapping = aes(
+      x = fitted,
+      y = response_resids
+    )
+  ) +
+  geom_point(
+    aes(col = dibpat)
+  ) +
+  geom_hline(yintercept = 0) +
+  geom_smooth( #<1>
+    se = TRUE, #<1>
+    method.args = list( #<1>
+      span = 2 / 3, #<1>
+      degree = 1, #<1>
+      family = "symmetric", #<1>
+      iterations = 3
+    ), #<1>
+    method = stats::loess
+  ) #<1>
+```
+
+1.  Don't worry about these options for now; I chose them to match
+`autoplot()` as closely as I can. `plot.glm` and `autoplot` use
+`stats::lowess` instead of `stats::loess`; `stats::lowess` is older,
+hard to use with `geom_smooth`, and hard to match exactly with
+`stats::loess`; see https://support.bioconductor.org/p/2323/.\]
+
+```{r}
+#| fig-height: 6
+#| label: fig-wcgs-resid-manual
+#| fig-cap: "residuals plot for `wcgs` model"
+wcgs_response_resid_plot |> print()
+```
+
+We can see a slight fan-shape here: observations on the right have
+larger [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is
+maximized when $\pi = 0.5$).
+
+:::

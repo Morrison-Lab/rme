@@ -51,7 +51,16 @@ exclude = [
   "https://www.routledge.com/Generalized-Linear-Mixed-Models-.*",
   "https://regression.ucsf.edu/sites/g/files.*",
   "https://danieldsjoberg.com/ggsurvfit/",
+  # CI runners do not trust this host's certificate, so every pull request
+  # got a warning about a link it did not change (2026-12-24).
+  "^https://content\\.sph\\.harvard\\.edu/fitzmaur/ala2e/",
   # YouTube refuses CI runners' requests with an HTTP/2 protocol error on some runs
   # (rme#1517 on 2026-12-02; mds and pds made the same exclusion); the links work in a browser.
   "^https?://(www\\.)?youtube\\.com/",
+  # The companion site of Fitzmaurice, Laird and Ware's Applied Longitudinal Analysis
+  # serves a certificate that the CI runners do not trust ("SSL certificate not trusted"),
+  # so lychee reports a warning and the annotation gate fails every PR (rme#1677).
+  # The page loads when the certificate check is skipped, and no other address serves it.
+  # This pattern excludes only that one address.
+  "^https://content\\.sph\\.harvard\\.edu/fitzmaur/ala2e/$",
 ]

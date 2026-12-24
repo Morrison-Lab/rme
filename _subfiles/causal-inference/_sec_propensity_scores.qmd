@@ -59,17 +59,14 @@ There are four main ways to use the propensity score:
 1. **Matching**: Match each treated individual to one or more
    untreated individuals with similar propensity scores.
    The matched dataset is then analyzed as a simple comparison.
-
 2. **Stratification (subclassification)**: Divide individuals
    into strata based on propensity score [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile).
    Estimate the causal effect within each stratum,
    then combine across strata.
-
 3. **Inverse probability weighting (IPW)**:
    Weight each individual by the inverse of their probability
    of receiving the treatment they actually received.
    See @def-ipw.
-
 4. **Covariate adjustment using the propensity score**:
    Include the estimated propensity score as a [covariate](Intro-to-GLMs.qmd#def-predictors)
    in a [regression model](Intro-to-GLMs.qmd#def-regression-model) for the [outcome](Intro-to-GLMs.qmd#def-outcome).

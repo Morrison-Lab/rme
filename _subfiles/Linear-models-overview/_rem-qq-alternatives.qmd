@@ -1,0 +1,20 @@
+:::{#rem-qq-alternatives}
+#### Choosing among the three plots
+
+@tbl-qq-alternatives lists what each plot shows well.
+The plots don't replace each other,
+so we suggest a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) to see the shape
+and a [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) to check the tails.
+
+::::{#tbl-qq-alternatives tbl-colwidths="[24,38,38]"}
+
+| Plot | Strength | Weakness |
+|:-----|:---------|:---------|
+| [Kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) over [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) | Shows skewness and separate peaks directly | The curve depends on how much we smooth |
+| [Empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) over [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | Uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with no smoothing | Hides the tails, where both curves are close to 0 or 1 |
+| [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) | Shows the tails clearly | Takes practice to read |
+
+Strengths and weaknesses of three plots for comparing [residuals](#def-resid-fitted) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+
+::::
+:::

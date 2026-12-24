@@ -1,0 +1,41 @@
+:::{#exm-additive-haz-diff}
+#### A constant difference is not a constant ratio
+
+In @exm-additive-haz,
+@thm-additive-haz-diff gives $(1 - 0) \cdot `r sprintf("%.2f", added_haz)` = `r sprintf("%.2f", added_haz)`$ as the difference between the exposed and unexposed [hazards](intro-to-survival-analysis.qmd#def-hazard). <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is not constant.
+It is $`r sprintf("%.2f", base_haz_slope * 1 + added_haz)` / `r sprintf("%.2f", base_haz_slope * 1)` = `r sprintf("%.1f", 1 + added_haz / (base_haz_slope * 1))`$ at year 1 and $`r sprintf("%.2f", base_haz_slope * 4 + added_haz)` / `r sprintf("%.2f", base_haz_slope * 4)` \approx `r sprintf("%.1f", 1 + added_haz / (base_haz_slope * 4))`$ at year 4 (@fig-additive-haz-diff).
+
+:::{#fig-additive-haz-diff}
+
+```{r}
+#| label: additive-haz-diff-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Two panels against years. The difference between the hazards is a horizontal line at 0.05. The hazard ratio falls from 6 at half a year to 1.5 at year 5."
+year <- seq(0.5, 5, by = 0.1)
+unexposed <- base_haz_slope * year
+exposed <- unexposed + added_haz
+comparisons <- c("Exposed minus unexposed", "Exposed / unexposed")
+data.frame(
+  year = rep(year, times = 2),
+  value = c(exposed - unexposed, exposed / unexposed),
+  comparison = factor(
+    rep(comparisons, each = length(year)),
+    levels = comparisons
+  )
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = year, y = value) +
+  ggplot2::geom_line() +
+  ggplot2::facet_wrap(ggplot2::vars(comparison), scales = "free_y") +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "Years", y = "Comparison of the two hazards") +
+  ggplot2::theme_bw()
+```
+
+Two ways to compare the [hazards](intro-to-survival-analysis.qmd#def-hazard) in @eq-additive-haz-exm: by subtraction and by division.
+
+:::
+
+:::

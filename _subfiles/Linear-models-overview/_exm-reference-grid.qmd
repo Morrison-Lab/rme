@@ -1,0 +1,39 @@
+:::{#exm-reference-grid}
+#### Reference grid for hormone therapy and statins in HERS
+
+<!-- no-figure: the reference grid is a table of four rows. -->
+
+We model LDL cholesterol in the HERS [data](#tbl-hers-ch4),
+with an [interaction](Intro-to-GLMs.qmd#def-interaction) between hormone therapy and statin use:
+
+```{r}
+#| label: hers-emm-fit
+#| code-fold: show
+hers_ht_lm <- lm(LDL ~ HT * statins + age, data = hers_lm_data)
+```
+
+@tbl-hers-reference-grid shows the [reference grid](#def-reference-grid),
+with the [fitted mean](Linear-models-overview.qmd#def-fitted-value) for each pattern.
+
+::: {#tbl-hers-reference-grid}
+
+```{r}
+#| label: hers-reference-grid
+#| code-fold: true
+hers_grid <- expand.grid(
+  HT = levels(hers_lm_data$HT),
+  statins = levels(hers_lm_data$statins),
+  age = mean(model.frame(hers_ht_lm)$age)
+)
+hers_grid$fitted <- predict(hers_ht_lm, newdata = hers_grid)
+knitr::kable(
+  hers_grid,
+  digits = 1,
+  col.names = c("Hormone therapy", "Statins", "Age", "Fitted LDL (mg/dL)")
+)
+```
+
+[Reference grid](#def-reference-grid) for the HERS model
+
+:::
+:::

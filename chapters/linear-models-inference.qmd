@@ -1,7 +1,10 @@
 ---
 title: "Inference about Linear Models"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-linear-models-inference.html
+      - ../moved-anchors.html
   revealjs:
     output-file: linear-models-inference-slides.html
   pdf:
@@ -13,7 +16,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: this page holds the inference, HERS example and exercise sections of the linear models chapter and adds no topic -->
+<!-- check-sources-record: allow: this page holds the inference and exercise sections of the linear models chapter and adds no topic -->
 
 ```{r}
 include_reference_lines <- FALSE
@@ -25,6 +28,7 @@ include_reference_lines <- FALSE
 
 This chapter draws inferences from a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
 [Gaussian linear regression model](Linear-models-overview.qmd).
+The [Linear Models for the HERS Study](hers-linear-models.qmd) chapter applies these methods to a larger [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
@@ -36,10 +40,6 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 # Inference about Gaussian Linear Regression Models {#sec-infer-LMs}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_inference.qmd >}}
-
-# Multiple linear regression: the HERS study {#sec-multiple-lm-hers}
-
-{{< include _subfiles/Linear-models-overview/_sec_hers_worked_example.qmd >}}
 
 # End-of-chapter exercises
 

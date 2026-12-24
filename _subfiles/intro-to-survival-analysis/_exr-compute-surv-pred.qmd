@@ -1,0 +1,17 @@
+:::{#exr-compute-surv-pred}
+
+#### Construct a prediction interval
+
+```{r}
+#| include: false
+mu <- 7
+```
+
+Suppose a cancer patient is predicted to have an [expected (mean)](https://morrison-lab.github.io/pds/expectation.html#def-expectation) lifetime of
+`r mu` years after diagnosis, and suppose the distribution is [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+
+*(Hint: use the [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of that distribution.)*
+
+Construct a 95% [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for survival.
+
+:::

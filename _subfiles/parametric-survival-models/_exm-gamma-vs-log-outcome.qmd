@@ -1,0 +1,87 @@
+::: {#exm-gamma-vs-log-outcome}
+#### Gamma regression compared with a model for log copper
+
+Another way to analyze a skewed positive [outcome](Intro-to-GLMs.qmd#def-outcome)
+is to fit a linear model to its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+Exponentiating that model's [fitted values](Linear-models-overview.qmd#def-fitted-value) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome.
+If the logarithm of the outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
+then the result estimates the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median)
+[@vittinghoff2e, Section 8.2, p. 314].
+
+```{r}
+#| label: gamma-copper-log-model
+#| code-fold: show
+copper_log <- lm(log(copper) ~ stage, data = copper_data)
+copper_compare <- copper_data |>
+  dplyr::summarize(
+    mean = mean(copper),
+    median = median(copper),
+    .by = stage
+  ) |>
+  dplyr::arrange(stage)
+copper_compare$gamma <- predict(
+  copper_gamma,
+  newdata = copper_compare,
+  type = "response"
+)
+copper_compare$log <- exp(
+  predict(copper_log, newdata = copper_compare)
+)
+copper_4 <- round(copper_compare[4, -1], 1)
+```
+
+In stage 4, the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is `r copper_4$mean`
+and the [sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) is `r copper_4$median`.
+[Gamma regression](#def-gamma-regression) fits `r copper_4$gamma`,
+and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper gives `r copper_4$log`.
+@fig-gamma-vs-log-outcome shows all four stages.
+
+:::: {#fig-gamma-vs-log-outcome}
+
+```{r}
+#| fig-alt: >-
+#|   Urinary copper by disease stage, with four symbols for each stage.
+#|   The gamma regression fit lies exactly on the sample mean in every stage.
+#|   The exponentiated fit from the model for log copper
+#|   lies well under the mean in every stage.
+#|   It is close to the sample median in stages 2, 3 and 4,
+#|   and under the median in stage 1.
+copper_long <- copper_compare |>
+  tidyr::pivot_longer(-stage, names_to = "quantity") |>
+  dplyr::mutate(
+    quantity = factor(
+      quantity,
+      levels = c("mean", "gamma", "median", "log"),
+      labels = c(
+        "Sample mean", "Gamma regression",
+        "Sample median", "Model for log copper"
+      )
+    )
+  )
+ggplot2::ggplot(copper_long) +
+  ggplot2::aes(x = stage, y = value, color = quantity, shape = quantity) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::scale_shape_manual(values = c(1, 4, 2, 3)) +
+  ggplot2::scale_color_manual(
+    values = c("black", "#D55E00", "black", "#0072B2")
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Disease stage",
+    y = "Urinary copper (micrograms/day)",
+    color = NULL, shape = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::guides(
+    color = ggplot2::guide_legend(nrow = 2),
+    shape = ggplot2::guide_legend(nrow = 2)
+  )
+```
+
+[Gamma regression](#def-gamma-regression) describes the mean of urinary copper,
+and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
+
+::::
+
+:::

@@ -1,0 +1,8 @@
+:::{#exr-durbin-watson-autocorrelation}
+#### Durbin-Watson statistic and residual autocorrelation
+
+Let $d$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [Durbin-Watson statistic](#def-durbin-watson-diagnostic),
+and let $r_1$ denote the [lag-1 residual autocorrelation](#def-resid-autocorrelation).
+
+Find an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) for $d$ in terms of $r_1$ and the [residuals](linear-model-diagnostics.qmd#def-resid-fitted).
+:::

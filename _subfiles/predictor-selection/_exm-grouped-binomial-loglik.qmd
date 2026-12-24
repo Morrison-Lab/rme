@@ -39,22 +39,31 @@ Criteria for two [logistic models](logistic-regression.qmd#def-logistic-regressi
 
 :::
 
-- The [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of each model differ by $\sumto{i}{8} \logf{\binomial{n_i}{y_i}} = 167.5$ between formats.
+```{r}
+#| label: grouped-binomial-gaps
+#| code-fold: true
+beetle_loglik <- sapply(beetle_fits, logLik)
+beetle_aic <- sapply(beetle_fits, AIC)
+beetle_bic <- sapply(beetle_fits, BIC)
+log_choose_total <- sum(lchoose(beetles_grouped$n, beetles_grouped$died))
+```
+
+- The [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of each model differ by $\sumto{i}{8} \logf{\binomial{n_i}{y_i}} = `r sprintf("%.1f", log_choose_total)`$ between formats.
   @fig-grouped-binomial-loglik shows
   that the whole curve shifts by this constant,
   so the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are the same.
 - Within either format,
-  the [likelihood ratio statistic](logistic-regression.qmd#def-lrt-statistic) is 8.0,
-  and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) model's [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller by 6.0.
+  the [likelihood ratio statistic](multiple-logistic-regression.qmd#def-lrt-statistic) is `r sprintf("%.1f", 2 * (beetle_loglik[2] - beetle_loglik[1]))`,
+  and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) model's [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller by `r sprintf("%.1f", beetle_aic[1] - beetle_aic[2])`.
   The constant cancels.
 - The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) gap depends on the format.
-  It is 6.0 for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
-  and 1.9 for the ungrouped data.
+  It is `r sprintf("%.1f", beetle_bic[1] - beetle_bic[2])` for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+  and `r sprintf("%.1f", beetle_bic[3] - beetle_bic[4])` for the ungrouped data.
   R uses the number of [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) as the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size in the BIC penalty,
-  which is 8 in one format and 481 in the other.
+  which is `r nrow(beetles_grouped)` in one format and `r nrow(beetles_ungrouped)` in the other.
 - Comparing across formats is not valid.
-  The linear model on the grouped data has an AIC of 41.4,
-  and the quadratic model on the ungrouped data has an AIC of 370.4,
+  The linear model on the grouped data has an AIC of `r sprintf("%.1f", beetle_aic[1])`,
+  and the quadratic model on the ungrouped data has an AIC of `r sprintf("%.1f", beetle_aic[4])`,
   but the quadratic model fits better
   if both models use the same format.
 

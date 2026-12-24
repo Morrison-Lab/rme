@@ -1,0 +1,9 @@
+::: {#def-competing-risks}
+
+#### Competing Risks Data
+
+**Competing risks data** arise when multiple events can occur,
+and follow-up can end due to occurrence of one or more of those types of events,
+precluding observation of at least one of the other event types.
+
+:::

@@ -1,0 +1,134 @@
+:::{#exm-ph-time-interaction}
+#### Sex and leukemia relapse
+
+```{r}
+#| label: anderson-zph-before
+#| code-fold: true
+zph_before <- survival::cox.zph(anderson_cox1)$table
+```
+
+For the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+`cox.zph(anderson_cox1)` flagged sex ($p = `r sprintf("%.2f", zph_before["sex", "p"])`$).
+The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of time.
+In @eq-ph-time-interaction, this choice is $g(t) = \logf{t}$.
+
+The logarithm of time changes during [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up),
+so we first split each patient's follow-up at every relapse time.
+In the split data,
+`survt` is the end of a follow-up period,
+not the patient's own relapse time:
+
+```{r}
+#| label: anderson-time-interaction
+anderson_split <- anderson |>
+  dplyr::mutate(relapse = status == "relapse") |>
+  dplyr::select(survt, relapse, rx, sex, logwbc) |>
+  as.data.frame() |>
+  survival::survSplit(
+    formula = Surv(survt, relapse) ~ .,
+    cut = with(anderson, unique(survt[status == "relapse"]))
+  ) |>
+  dplyr::mutate(male_log_week = (sex == "male") * log(survt))
+
+anderson_cox_time <- survival::coxph(
+  formula = Surv(tstart, survt, relapse) ~ rx + sex + logwbc + male_log_week,
+  data = anderson_split
+)
+coef(summary(anderson_cox_time))
+```
+
+```{r}
+#| label: anderson-time-values
+#| code-fold: true
+sex_coef <- unname(coef(anderson_cox_time)[c("sexmale", "male_log_week")])
+zph_after <- survival::cox.zph(anderson_cox_time)$table
+time_lrt <- 2 * as.numeric(logLik(anderson_cox_time) - logLik(anderson_cox1))
+time_lrt_p <- pchisq(time_lrt, df = 1, lower.tail = FALSE)
+```
+
+By @thm-ph-time-interaction-hr,
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for male versus female patients at week $t$ is <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
+
+$$
+\ehazratio(t) = \expf{`r sprintf("%.2f", sex_coef[1])` - `r sprintf("%.2f", -sex_coef[2])` \cdot \logf{t}}
+$$ {#eq-anderson-sex-hr}
+
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is about `r sprintf("%.0f", exp(sex_coef[1] + sex_coef[2] * log(2)))` at week 2 and `r sprintf("%.2f", exp(sex_coef[1] + sex_coef[2] * log(16)))` at week 16.
+It crosses 1 between weeks 8 and 9 (@fig-anderson-sex-hr).
+The [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wide,
+because only `r sum(anderson$status == "relapse")` patients relapsed.
+
+```{r}
+#| label: anderson-sex-hr-data
+#| code-fold: true
+sex_terms <- c("sexmale", "male_log_week")
+sex_design <- cbind(1, log(seq(1, 23, by = 0.1)))
+sex_log_hr <- drop(sex_design %*% coef(anderson_cox_time)[sex_terms])
+sex_vcov <- vcov(anderson_cox_time)[sex_terms, sex_terms]
+sex_se <- sqrt(rowSums((sex_design %*% sex_vcov) * sex_design))
+sex_hr <- data.frame(
+  week = seq(1, 23, by = 0.1),
+  hr = exp(sex_log_hr),
+  lower = exp(sex_log_hr - qnorm(0.975) * sex_se),
+  upper = exp(sex_log_hr + qnorm(0.975) * sex_se)
+)
+```
+
+:::{#fig-anderson-sex-hr}
+
+```{r}
+#| label: anderson-sex-hr-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Estimated hazard ratio, on a log scale, against weeks since remission. The curve falls from about 74 at week 1, crosses 1 between weeks 8 and 9, and ends near 0.14 at week 23, inside a wide confidence band."
+ggplot2::ggplot(sex_hr) +
+  ggplot2::aes(x = week, y = hr) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = lower, ymax = upper),
+    alpha = 0.2
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::scale_y_log10(
+    breaks = 10^(-2:3),
+    labels = c("0.01", "0.1", "1", "10", "100", "1000")
+  ) +
+  ggplot2::labs(
+    x = "Weeks since remission",
+    y = "Relapse hazard ratio, male vs. female"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for male versus female leukemia patients by week since remission.
+The band shows pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+The model adjusts for treatment and for `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement.
+
+:::
+
+@tbl-anderson-zph repeats the `cox.zph()` check for both models.
+After the change, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for sex is `r sprintf("%.2f", zph_after["sex", "p"])`.
+The new model also fits better:
+the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for the added term is `r sprintf("%.1f", time_lrt)` ($p = `r sprintf("%.2f", time_lrt_p)`$).
+
+:::{#tbl-anderson-zph}
+
+```{r}
+#| label: anderson-zph-table
+#| code-fold: true
+zph_rows <- c("rx", "sex", "logwbc", "male_log_week", "GLOBAL")
+data.frame(
+  Term = c("Treatment", "Sex", "Log WBC", "Male x log(week)", "All terms"),
+  Before = unname(zph_before[match(zph_rows, rownames(zph_before)), "p"]),
+  After = unname(zph_after[zph_rows, "p"])
+) |>
+  knitr::kable(digits = 2, row.names = FALSE)
+```
+
+[P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from `cox.zph()` for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+before and after adding the [interaction](#def-ph-time-interaction) between sex and time.
+Small p-values suggest nonproportional [hazards](intro-to-survival-analysis.qmd#def-hazard).
+
+:::
+
+:::

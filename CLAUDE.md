@@ -31,6 +31,11 @@ Before committing any `.qmd`, `.R`, or config file change:
 
 **CI is not the test. Never rely on CI to catch rendering, lint, or spelling errors.**
 
+**A CI annotation of any level fails the pull request**, even a warning on a green job
+(`.github/workflows/annotation-gate.yml`, which calls the shared gate in `Morrison-Lab/gha`).
+When you run a content check locally, read its warnings, not only its errors.
+Fix each finding, or mark a false alarm with the check's own `allow` comment and a reason.
+
 ## Key Conventions
 
 ### File Structure
@@ -41,10 +46,12 @@ Before committing any `.qmd`, `.R`, or config file change:
 - New book pages must be wired into each render profile that should include them --- the profiles keep independent page lists, so a page added to only one is missing from the others:
   - `_quarto-website.yml` --- the default profile (`profile.default: website` in `_quarto.yml`):
     add to the `render:` list, and to the navbar if it's a primary/navigable chapter (supplemental pages like appendices can stay in `render:` without a navbar entry).
+    Put a content page under the topic heading it belongs to in the "Chapters" menu, such as "Linear Models".
     Add every navbar page to `website.sidebar` too, in the same position,
     because the sidebar order sets the previous/next page links.
     Home stays out of the sidebar unless the opt-in `page-navigation.html` include is on (see the comments in `_quarto-website.yml`).
   - `_quarto-book.yml` --- the book/PDF TOC: add to `book.chapters:` (directly or inside a `part:` grouping)
+    The sidebar sections and the book's parts use the same topics as the "Chapters" menu, so add the page to the matching one.
   - `_quarto-handout.yml` --- a curated PDF-handout subset with its own `render:` list;
     add the page here too if it belongs in the handouts
 - Word (`docx`) handouts are rendered only on request (`publish.yml`'s `word` dispatch input, or the repository variable `RME_RENDER_WORD=true`);
@@ -85,6 +92,12 @@ Before committing any `.qmd`, `.R`, or config file change:
 ### Cross-references
 - **Within-chapter** (`@id`): use Pandoc `@id` syntax for any element in the same rendered `.html` file --- includes the parent chapter and all its `{{< include >}}`d subfiles.
 - **Cross-chapter** (`other-chapter.qmd`): this is a Quarto `website` project (not `book`), so `@id` does **not** resolve across `.html` files. For elements in other chapters use an explicit relative link: `[text](other-chapter.qmd#id)`.
+- **Other lab sites** (sds, pds, mds, mcs, ...): write `[text](@sds:def-estimate)`, not the full `https://morrison-lab.github.io/...` address.
+  `cross-site-xrefs.lua` (from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx)) looks up the page in that site's `anchor-index.json`,
+  so the link survives when the definition moves to another page.
+- Use the short form on lines that you write or edit.
+  Do not sweep the older links.
+- `_extensions/Morrison-Lab/qwx/` is vendored: update it with `quarto update Morrison-Lab/qwx`, and fix a filter in `qwx`, not here.
 
 ### Math Notation
 - Use custom macros from `latex-macros/macros.qmd` instead of raw LaTeX
