@@ -756,10 +756,14 @@ and $r_i^M$ is the [martingale residual](#def-martingale-residual).
 
 :::
 
-By definition, the [martingale residual](#def-martingale-residual) is $r_i^M \eqdef \delta_i - r_i^{CS}$,
-where $r_i^{CS}$ is the [Cox-Snell residual](#def-CS-resid).
-So $\delta_i - r_i^M = r_i^{CS}$,
-and the [deviance residual](#def-deviance-residual) is also:
+The [martingale residual](#def-martingale-residual) $r_i^M$ subtracts the [Cox-Snell residual](#def-CS-resid) $r_i^{CS}$ from the event indicator $\delta_i$,
+so subtracting it from $\delta_i$ gives the Cox-Snell residual back:
+
+$$
+\delta_i - r_i^M = r_i^{CS}
+$$ {#eq-martingale-cox-snell}
+
+Substituting @eq-martingale-cox-snell into @eq-deviance-residual writes the [deviance residual](#def-deviance-residual) with the Cox-Snell residual:
 
 $$
 r_i^D = \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
