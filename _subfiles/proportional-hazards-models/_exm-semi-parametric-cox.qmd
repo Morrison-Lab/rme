@@ -4,12 +4,12 @@
 In a clinical trial, 42 children with leukemia
 received either 6-MP or a placebo [@freireich1963effect].
 The [outcome](Intro-to-GLMs.qmd#def-outcome) is the time to relapse.
-Let $x = 1$ for the 6-MP group and $x = 0$ for the placebo group.
+Let $\predvar = 1$ for the 6-MP group and $\predvar = 0$ for the placebo group.
 The [Cox proportional hazards model](#def-ph-model) for these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is:
 
-$$\haz(t|x) = \haz_0(t) \expf{\beta x}$$ {#eq-semi-parametric-cox}
+$$\haz(t|\predvar) = \haz_0(t) \expf{\regcoef \predvar}$$ {#eq-semi-parametric-cox}
 
-It has one parameter, $\beta$.
+It has one parameter, $\regcoef$.
 Its unspecified function is the [baseline hazard](#def-base-hazard) $\haz_0(t)$.
 
 ```{r}

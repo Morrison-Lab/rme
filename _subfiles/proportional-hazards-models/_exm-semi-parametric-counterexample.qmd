@@ -4,9 +4,9 @@
 Suppose that the [baseline hazard](#def-base-hazard) in @eq-semi-parametric-cox
 is a constant, $\lambda_0$:
 
-$$\haz(t|x) = \lambda_0 \expf{\beta x}$$ {#eq-exponential-ph-relapse}
+$$\haz(t|\predvar) = \lambda_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-relapse}
 
-The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\lambda_0$ and $\beta$.
+The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are $\lambda_0$ and $\regcoef$.
 The model leaves no function unspecified,
 so it is a [parametric model](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model).
 
