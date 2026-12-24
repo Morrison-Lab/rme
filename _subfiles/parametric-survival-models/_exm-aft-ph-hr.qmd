@@ -4,7 +4,7 @@
 We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) three models to the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
 standard treatment divided by new treatment.
-For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and exponential models,
+For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg),
 we compute it from the `survreg()` coefficient and @eq-weibull-aft-ph-coef.
 
 ```{r}
@@ -38,7 +38,7 @@ tibble::tibble(
 The three models give different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
 :::
 
-In @tbl-aft-ph-hr, the Weibull estimate is not equal to the Cox estimate.
+In @tbl-aft-ph-hr, the Weibull estimate is not equal to the [Cox](proportional-hazards-models.qmd#def-ph-model) estimate.
 If we put the Cox estimate into @eq-weibull-aft-ph-coef,
 we get $-`r round(anderson_weib$scale, 3)` \times `r round(log_hr[["Cox"]], 3)` \approx `r round(-anderson_weib$scale * log_hr[["Cox"]], 3)`$.
 The `survreg()` coefficient is $`r round(coef(anderson_weib)[["rxstandard"]], 3)`$.
@@ -46,7 +46,7 @@ The `survreg()` coefficient is $`r round(coef(anderson_weib)[["rxstandard"]], 3)
 The models differ in what they assume about the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard).
 The exponential model assumes that it is constant.
 The Weibull model lets it increase or decrease.
-The [Cox model](proportional-hazards-models.qmd#def-ph-model) makes no assumption about its shape.
+The Cox model makes no assumption about its shape.
 @fig-aft-ph-hr compares the two parametric models with the [Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator).
 
 :::{#fig-aft-ph-hr}
@@ -111,7 +111,7 @@ ggplot2::ggplot() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and exponential models give different survival curves for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 The gray steps are the [Kaplan-Meier estimates](nonparametric-survival-analysis.qmd#def-KM-estimator).
 :::
 :::
