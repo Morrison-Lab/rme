@@ -30,18 +30,42 @@ Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
 #| label: gam-sbp-mean-sd
 #| code-fold: true
 #| fig-height: 4
-#| fig-alt: "Two panels against age from 39 to 59 years. In the left panel, the mean systolic blood pressure rises from about 125 to 134 mm Hg, and the curves of the two models nearly coincide. In the right panel, the standard deviation in the second model rises from about 12 to 17.5 mm Hg, through the middle of the scattered sample values, while the first model is flat at 14.8 mm Hg."
+#| fig-alt: "Two panels against age from 39 to 59 years. In the left panel, the mean systolic blood pressure rises from about 125 to 134 mm Hg, and the curves of the two models nearly coincide. In the right panel, the standard deviation in the second model rises from about 12 to 17.5 mm Hg, through the middle of the scattered sample values, while the first model is flat at 14.8 mm Hg. In the left panel, the confidence bands of the two models overlap at every age. In the right panel, the bands overlap only near age 45."
 ages <- data.frame(age = 39:59)
-sbp_spread_fit <- predict(sbp_spread, ages, type = "response")
+constant_fit <- predict(sbp_constant, ages, se.fit = TRUE)
+constant_df <- df.residual(sbp_constant)
+spread_fit <- predict(sbp_spread, ages, se.fit = TRUE)
+# gaulss() models log(standard deviation - 0.01)
+spread_sd <- function(z) {
+  exp(spread_fit$fit[, 2] + z * spread_fit$se.fit[, 2]) + 0.01
+}
+z <- qnorm(0.975)
 sbp_quantities <- c("Mean", "Standard deviation")
 sbp_curves <- data.frame(
   age = rep(ages$age, 4),
   value = c(
-    predict(sbp_constant, ages),
+    constant_fit$fit,
     rep(sqrt(sbp_constant$sig2), nrow(ages)),
-    sbp_spread_fit[, 1],
-    # gaulss() predicts the reciprocal of the standard deviation
-    1 / sbp_spread_fit[, 2]
+    spread_fit$fit[, 1],
+    spread_sd(0)
+  ),
+  lower = c(
+    constant_fit$fit - z * constant_fit$se.fit,
+    rep(
+      sqrt(sbp_constant$sig2 * constant_df / qchisq(0.975, constant_df)),
+      nrow(ages)
+    ),
+    spread_fit$fit[, 1] - z * spread_fit$se.fit[, 1],
+    spread_sd(-z)
+  ),
+  upper = c(
+    constant_fit$fit + z * constant_fit$se.fit,
+    rep(
+      sqrt(sbp_constant$sig2 * constant_df / qchisq(0.025, constant_df)),
+      nrow(ages)
+    ),
+    spread_fit$fit[, 1] + z * spread_fit$se.fit[, 1],
+    spread_sd(z)
   ),
   quantity = rep(rep(sbp_quantities, each = nrow(ages)), 2),
   model = rep(
@@ -60,12 +84,17 @@ sbp_by_age <- data.frame(
 ggplot(sbp_curves) +
   aes(x = age, y = value) +
   geom_point(data = sbp_by_age, color = "gray50") +
+  geom_ribbon(
+    aes(ymin = lower, ymax = upper, fill = model),
+    alpha = 0.25
+  ) +
   geom_line(aes(color = model, linetype = model), linewidth = 1) +
   facet_wrap(~quantity, scales = "free_y") +
   labs(
     x = "Age (years)",
     y = "Systolic blood pressure (mm Hg)",
     color = "",
+    fill = "",
     linetype = ""
   ) +
   theme_bw() +
@@ -74,6 +103,7 @@ ggplot(sbp_curves) +
 
 Mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of systolic blood pressure by age, in two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models.
 Each dot is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) value for one year of age.
+The shaded bands are 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands.
 
 :::
 

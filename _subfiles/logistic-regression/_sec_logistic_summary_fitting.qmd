@@ -1,0 +1,54 @@
+## Log-likelihood and score function {.unnumbered}
+
+Throughout this summary,
+$\vb = (\b_0, \b_1, \ldots, \b_p)$ is the $(p+1) \times 1$ coefficient vector (including the intercept),
+$\mX$ is the $n \times (p+1)$ design matrix whose $i^{\text{th}}$ row is $\tp{\vx_i}$,
+and $\veps$ is the $n \times 1$ error vector with components $\eps_i \eqdef y_i - \pi_i$.
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-7.qmd >}}
+
+**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](fitting-logistic-regression-models.qmd#thm-logistic-score-fn))
+$$\vec{\llik'}(\vb) = \sumin \vx_i\eps_i
+= \underbrace{\tp{\mX}}_{(p+1) \times n}\underbrace{\veps}_{n \times 1}$$
+
+## Maximum likelihood estimation {.unnumbered}
+
+**Estimating equation** ([eq](fitting-logistic-regression-models.qmd#eq-score-logistic))
+The [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\evb$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
+$$\underbrace{\vec{\llik'}(\evb)}_{(p+1) \times 1} = \sumin \underbrace{\vx_i}_{(p+1) \times 1}\underbrace{\paren{y_i - \expitf{\tp{\vx_i}\evb}}}_{1 \times 1} = \mathbf{0}_{(p+1) \times 1}$$
+
+This estimating equation has no closed-form solution in general;
+$\evb$ must be computed by numerical iteration.
+
+**Hessian** ([eq](fitting-logistic-regression-models.qmd#eq-logistic-hess))
+$$\underbrace{\llik''(\vb)}_{(p+1) \times (p+1)} = -\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\matr{D}}_{n \times n} \underbrace{\mX}_{n \times (p+1)}, \qquad \matr{D} \eqdef \text{diag}(\Varf{Y_i|\vX_i=\vx_i}) = \text{diag}(\pi_i(1-\pi_i))$$
+
+**Concavity** ([rem](fitting-logistic-regression-models.qmd#rem-hessian-nsd)):
+the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is negative semi-definite for every $\vb$
+(negative definite when $\mX$ has full column rank),
+so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex)
+and every solution of the score equation is a global maximum.
+
+**Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson))
+$$\underbrace{\esttmp{\vb}}_{(p+1) \times 1} \leftarrow \underbrace{\esttmp{\vb}}_{(p+1) \times 1} - \underbrace{\inv{\hessf{\vec y; \esttmp{\vb}}}}_{(p+1) \times (p+1)} \underbrace{\scoref{\vec y; \esttmp{\vb}}}_{(p+1) \times 1}$$
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-8.qmd >}}
+
+## Wald tests and confidence intervals for coefficients {.unnumbered}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-9.qmd >}}
+
+## Inference for log-odds and odds ratios {.unnumbered}
+
+**Estimated SE of log-odds** ([thm](fitting-logistic-regression-models.qmd#thm-est-se-logodds))
+$$\eVar{\hat\logodds(\vx)} = \underbrace{\tp{\vx}}_{1 \times (p+1)}\underbrace{\eSigma}_{(p+1) \times (p+1)}\underbrace{\vx}_{(p+1) \times 1},
+\qquad \HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eSigma\vx}$$
+
+**Estimated SE of $\Delta\widehat{\logodds}$** ([thm](fitting-logistic-regression-models.qmd#thm-est-se-diff-logodds))
+$$\eVar{\Delta{\hat\logodds}} = \underbrace{\tp{\diffvx}}_{1 \times (p+1)}\underbrace{\eSigma}_{(p+1) \times (p+1)}\underbrace{(\diffvx)}_{(p+1) \times 1},
+\qquad \HSE{\Delta{\hat\logodds}} = \sqrt{\tp{\diffvx}\eSigma(\diffvx)}$$
+
+**CI for an odds ratio** ([eq](fitting-logistic-regression-models.qmd#eq-ci-OR-exp); details in [sec](fitting-logistic-regression-models.qmd#sec-or-inference)):
+exponentiate the endpoints of the CI for $\difflogodds$:
+$$\ror(\vx,\vxs) \in (e^L, e^R),
+\qquad (L, R) = \edifflogodds \mp 1.96 \cdot \HSE{\edifflogodds}$$
