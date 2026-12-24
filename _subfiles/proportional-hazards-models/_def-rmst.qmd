@@ -1,0 +1,14 @@
+:::{#def-rmst}
+#### Restricted mean survival time
+
+Let $T$ be a time-to-event variable,
+and let $\tau > 0$ be a time horizon.
+The **restricted mean survival time** up to $\tau$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the event-free time up to $\tau$
+[@wiktionary_restricted; @wiktionary_mean_survival_time]:
+
+$$
+\mean(\tau) \eqdef \E{\minf{T, \tau}}
+$$ {#eq-def-rmst}
+
+[@royston2013restricted]
+:::
