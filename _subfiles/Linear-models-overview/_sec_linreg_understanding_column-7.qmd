@@ -1,0 +1,15 @@
+::: {.column width=45%}
+```{r}
+#| label: tbl-bw-model-coefs-interact2
+#| tbl-cap: "Birthweight model with interaction term"
+
+bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
+bw_lm2 |>
+  parameters() |>
+  print_md(
+    include_reference = include_reference_lines,
+    select = "{estimate}"
+  )
+```
+
+:::

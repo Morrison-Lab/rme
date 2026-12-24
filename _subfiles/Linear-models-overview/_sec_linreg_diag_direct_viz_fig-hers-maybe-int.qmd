@@ -1,0 +1,49 @@
+:::{#fig-hers-maybe-int layout-ncol=2}
+
+
+:::{#fig-hers-no-int}
+
+```{r}
+library(sjPlot)
+
+hers_plot1 <- hers_lm_no_int |>
+  sjPlot::plot_model(
+    type = "pred",
+    terms = c("age", "smoking"),
+    show.data = TRUE
+  ) +
+  facet_wrap(~group_col, ncol = 1) +
+  expand_limits(y = 0) +
+  theme(legend.position = "bottom")
+
+hers_plot1
+```
+
+No intercept
+
+:::
+
+:::{#fig-hers-with-intercept}
+
+```{r}
+library(sjPlot)
+
+hers_plot2 <- hers_lm_with_int |>
+  sjPlot::plot_model(
+    type = "pred",
+    terms = c("age", "smoking"),
+    show.data = TRUE
+  ) +
+  facet_wrap(~group_col, ncol = 1) +
+  expand_limits(y = 0) +
+  theme(legend.position = "bottom")
+
+hers_plot2
+```
+
+With intercept
+:::
+
+`hers` data models with and without intercepts
+
+:::

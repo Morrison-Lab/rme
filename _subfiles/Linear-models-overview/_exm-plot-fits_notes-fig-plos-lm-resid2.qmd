@@ -1,0 +1,5 @@
+::: notes
+@fig-plos-lm-resid2 puts the two [residual](#def-resid-fitted) plots side by side.
+The arch in the linear model's smooth curve is much flatter for the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) model,
+although that curve still falls below zero at both ends.
+:::

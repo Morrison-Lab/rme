@@ -1,22 +1,10 @@
 ## Rescaling
 
-::: notes
-Centering [covariates](Intro-to-GLMs.qmd#def-predictors) (subtracting a constant from them) 
-can make coefficient interpretations more meaningful, 
-particularly for the intercept and main effect terms in models with [interactions](Intro-to-GLMs.qmd#def-interaction).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_notes-1.qmd >}}
 
 ### Rescale age {.smaller}
 
-::: notes
-For example, 
-the intercept $\beta_0$ in our interaction model represents 
-the mean birthweight for females at age = 0 weeks, 
-which is not a biologically plausible scenario.
-If we center age at 36 weeks instead, 
-$\beta_0$ will represent the mean birthweight for females at 36 weeks, 
-which is more interpretable.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_notes-2.qmd >}}
 
 ---
 
@@ -24,12 +12,7 @@ which is more interpretable.
 
 {{< slidebreak >}}
 
-:::{#exr-rescaling-in-r}
-Using R, fit the rescaled interaction model with $A^* = A - 36$ weeks
-in place of $A$ in [Model @eq-BW-lm-interact].
-Compare the coefficient estimates with those from the original model.
-Which coefficients change, and which remain the same?
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_exr-rescaling-in-r.qmd >}}
 
 ---
 
@@ -134,112 +117,7 @@ tibble::tibble(
 )
 ```
 
-:::{#fig-pred-int-centered-comparison}
-```{r}
-comparison_plot_data <-
-  dplyr::bind_rows(
-    bw_centered |>
-      dplyr::bind_cols(
-        pred_uncentered_ci |>
-          dplyr::transmute(
-            fit,
-            ci_lwr = lwr,
-            ci_upr = upr
-          ),
-        pred_uncentered_pi |>
-          dplyr::transmute(
-            pred_lwr = lwr,
-            pred_upr = upr
-          )
-      ) |>
-      dplyr::transmute(
-        age,
-        weight,
-        sex,
-        model = "Without centering age",
-        fit,
-        ci_lwr,
-        ci_upr,
-        pred_lwr,
-        pred_upr
-      ),
-    bw_centered |>
-      dplyr::bind_cols(
-        pred_centered_ci |>
-          dplyr::transmute(
-            fit,
-            ci_lwr = lwr,
-            ci_upr = upr
-          ),
-        pred_centered_pi |>
-          dplyr::transmute(
-            pred_lwr = lwr,
-            pred_upr = upr
-          )
-      ) |>
-      dplyr::transmute(
-        age,
-        weight,
-        sex,
-        model = "With centered age",
-        fit,
-        ci_lwr,
-        ci_upr,
-        pred_lwr,
-        pred_upr
-      )
-  ) |>
-  dplyr::mutate(
-    model = factor(
-      model,
-      levels = c("Without centering age", "With centered age")
-    )
-  )
+@fig-pred-int-centered-comparison shows the same result graphically:
+the lines and bands are the same in both panels.
 
-comparison_plot_data |>
-  ggplot2::ggplot(
-    ggplot2::aes(
-      x = age,
-      y = weight,
-      col = sex,
-      fill = sex,
-      group = sex
-    )
-  ) +
-  ggplot2::geom_point(alpha = 0.5) +
-  ggplot2::geom_ribbon(
-    ggplot2::aes(
-      ymin = pred_lwr,
-      ymax = pred_upr
-    ),
-    alpha = 0.15,
-    col = NA
-  ) +
-  ggplot2::geom_ribbon(
-    ggplot2::aes(
-      ymin = ci_lwr,
-      ymax = ci_upr
-    ),
-    alpha = 0.3,
-    col = NA
-  ) +
-  ggplot2::geom_line(
-    ggplot2::aes(y = fit)
-  ) +
-  ggplot2::facet_wrap(~model) +
-  ggplot2::theme_bw() +
-  ggplot2::theme(legend.position = "bottom") +
-  ggplot2::labs(
-    x = "Gestational age (weeks)",
-    y = "Birthweight (grams)",
-    col = "Sex",
-    fill = "Sex"
-  )
-```
-
-Two-panel comparison of the fitted `birthweight` model `bw_lm2`
-with and without centering gestational age,
-showing identical fitted values,
-confidence bands,
-and prediction bands in both panels.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_fig-pred-int-centered-comparison.qmd >}}

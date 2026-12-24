@@ -1,0 +1,12 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Risk difference** ([def](binary-outcome-associations.qmd#def-RD))
+$$\delta(\pi_1,\pi_2) \eqdef \pi_1 - \pi_2$$
+
+**Risk ratio** ([def](binary-outcome-associations.qmd#def-RR))
+$$\rho(\pi_1,\pi_2) \eqdef \frac{\pi_1}{\pi_2}$$
+
+**Relative risk difference** ([def](binary-outcome-associations.qmd#def-RRD); equals RR minus 1 by [thm](binary-outcome-associations.qmd#thm-rrd-vs-rr))
+$$\xi(\pi_1,\pi_2) \eqdef \frac{\delta(\pi_1,\pi_2)}{\pi_2} = \rho(\pi_1,\pi_2) - 1$$
+
+:::
