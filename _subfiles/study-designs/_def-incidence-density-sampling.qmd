@@ -3,9 +3,13 @@
 :::{#def-incidence-density-sampling}
 #### Incidence-density sampling
 
+<!-- wiktionary-link: no-entry: incidence-density -->
+
+<!-- def-prose-ok: a procedure for choosing controls -->
+
 In **incidence-density sampling**,
-the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the cohort's [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](intro-to-survival-analysis.qmd#def-number-at-risk):
+the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the cohort's [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](intro-to-survival-analysis.qmd#def-number-at-risk): <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 each person's chance of selection is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to
 the time that they spent at risk of the disease
-[@labrecque2021casecontrol].
+[@labrecque2021casecontrol; @wiktionary_sampling].
 :::

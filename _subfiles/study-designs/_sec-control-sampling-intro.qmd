@@ -4,7 +4,7 @@ and choose a comparison group (the *[controls](https://morrison-lab.github.io/sd
 They then compare the [odds](binary-outcome-associations.qmd#def-odds) of a past exposure in the two groups.
 
 We can think of the study as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a cohort:
-a group of people who were all [at risk](intro-to-survival-analysis.qmd#def-number-at-risk) of the disease,
+a group of people who were all [at risk](intro-to-survival-analysis.qmd#def-number-at-risk) of the disease, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 and who were followed over some period.
 The investigators have the cases from this cohort,
 but only some of the other people.

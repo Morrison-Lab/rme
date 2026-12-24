@@ -34,8 +34,8 @@ to turn these odds into [prevalences](https://morrison-lab.github.io/sds/classif
 
 $$
 \ba
-\Prf{S \given \neg E} &= \frac{`r prev_odds[["unexposed"]]`}{1 + `r prev_odds[["unexposed"]]`} = `r round(prev[["unexposed"]], 3)`
-\\ \Prf{S \given E} &= \frac{`r prev_odds[["exposed"]]`}{1 + `r prev_odds[["exposed"]]`} = `r round(prev[["exposed"]], 3)`
+\condPr{S}{\neg E} &= \frac{`r prev_odds[["unexposed"]]`}{1 + `r prev_odds[["unexposed"]]`} = `r round(prev[["unexposed"]], 3)`
+\\ \condPr{S}{E} &= \frac{`r prev_odds[["exposed"]]`}{1 + `r prev_odds[["exposed"]]`} = `r round(prev[["exposed"]], 3)`
 \ea
 $$ {#eq-prevalence-duration-prev}
 
