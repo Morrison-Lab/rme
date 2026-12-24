@@ -91,6 +91,10 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_model_selection.qmd >}}
 
+# Estimated marginal means {#sec-emmeans}
+
+{{< include _subfiles/Linear-models-overview/_sec_emmeans.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

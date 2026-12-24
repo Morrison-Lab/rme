@@ -30,17 +30,9 @@ library(ggfortify)
 chd_glm_contrasts |> autoplot()
 ```
 
-
 {{< slidebreak >}}
 
-::: notes
-
-Residuals only work if there is more than one observation for most
-covariate patterns.
-
-Here we will create the grouped-data version of our CHD model from the
-WCGS study:
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_notes.qmd >}}
 
 ```{r}
 #| results: asis
@@ -82,92 +74,18 @@ chd_glm_contrasts_grouped |>
              aes(x = age, y = p_chd))
 ```
 
-
 ```{r}
 library(ggfortify)
 chd_glm_contrasts_grouped |> autoplot()
 ```
 
-
 ### (Response) residuals
 
-:::{#def-response-residual-logistic}
-<!-- No slidebreak here: the heading shares its slide with this div. -->
-#### Response residual
-
-The **response residual** for covariate pattern $k$ is
-
-$$e_k \eqdef \bar y_k - \hat{\pi}(x_k)$$
-
-where $k$ indexes the covariate patterns,
-$\bar y_k$ is the observed proportion of events in pattern $k$,
-and $\hat\pi(x_k)$ is the fitted probability for pattern $k$.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-response-residual-logistic.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-response-resid-wcgs}
-
-#### Response residuals for the WCGS CHD model
-
-We can graph these residuals $e_k$ (@def-response-residual-logistic)
-against the [fitted values](Linear-models-overview.qmd#def-fitted-value)
-$\hat\pi(x_k)$:
-
-```{r}
-#| code-fold: show
-odds <- function(pi) pi/(1-pi)
-logit <- function(pi) log(odds(pi))
-wcgs_grouped <-
-  wcgs_grouped |>
-  mutate(
-    fitted = chd_glm_contrasts_grouped |> fitted(),
-    fitted_logit = fitted |> logit(),
-    response_resids = chd_glm_contrasts_grouped |> resid(type = "response")
-  )
-
-wcgs_response_resid_plot <-
-  wcgs_grouped |>
-  ggplot(
-    mapping = aes(
-      x = fitted,
-      y = response_resids
-    )
-  ) +
-  geom_point(
-    aes(col = dibpat)
-  ) +
-  geom_hline(yintercept = 0) +
-  geom_smooth( #<1>
-    se = TRUE, #<1>
-    method.args = list( #<1>
-      span = 2 / 3, #<1>
-      degree = 1, #<1>
-      family = "symmetric", #<1>
-      iterations = 3
-    ), #<1>
-    method = stats::loess
-  ) #<1>
-```
-
-1.  Don't worry about these options for now; I chose them to match
-`autoplot()` as closely as I can. `plot.glm` and `autoplot` use
-`stats::lowess` instead of `stats::loess`; `stats::lowess` is older,
-hard to use with `geom_smooth`, and hard to match exactly with
-`stats::loess`; see https://support.bioconductor.org/p/2323/.\]
-
-```{r}
-#| fig-height: 6
-#| label: fig-wcgs-resid-manual
-#| fig-cap: "residuals plot for `wcgs` model"
-wcgs_response_resid_plot |> print()
-```
-
-We can see a slight fan-shape here: observations on the right have
-larger [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is
-maximized when $\pi = 0.5$).
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-response-resid-wcgs.qmd >}}
 
 ### Pearson residuals
 
@@ -180,85 +98,15 @@ the graph easier to interpret. Here's one way to do that:
 
 {{< slidebreak >}}
 
-:::{#def-pearson-residual}
-
-#### Pearson residual
-
-The Pearson (chi-squared) residual for covariate pattern $k$ is: $$
-\begin{aligned}
-X_k &\eqdef \frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}}
-\end{aligned}
-$$
-
-where $$
-\begin{aligned}
-\hat\pi_k
-&\eqdef \hat\pi(x_k)\\
-&\eqdef \hat P(Y=1|X=x_k)\\
-&\eqdef \expit(x_i'\hat \beta)\\
-&\eqdef \expit(\hat \beta_0 + \sum_{j=1}^p \hat \beta_j x_{ij})
-\end{aligned}
-$$
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-pearson-residual.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-wcgs-pearson-resid}
-
-#### Pearson residuals for the WCGS CHD model
-
-Let's take a look at the Pearson residuals (@def-pearson-residual)
-for our CHD model from the
-WCGS data (graphed against the [fitted values](Linear-models-overview.qmd#def-fitted-value) on the [logit](binary-outcome-associations.qmd#def-logit-fn) scale):
-
-```{r}
-library(ggfortify)
-```
-
-
-```{r}
-#| fig-height: 6
-autoplot(chd_glm_contrasts_grouped, which = 1, ncol = 1) |> print()
-```
-
-The fan-shape is gone, and these residuals don't show any obvious signs
-of model fit issues.
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-wcgs-pearson-resid.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-beetles-pearson-resid}
-
-#### Counterexample: Pearson residuals for the beetles model
-
-If we create the same plot for the `beetles` model, we see some strong
-evidence of a lack of fit;
-this plot is a **counterexample** to a well-fitting model:
-
-```{r}
-library(glmx)
-library(dplyr)
-data(BeetleMortality)
-beetles <- BeetleMortality |>
-  mutate(
-    pct = died / n,
-    survived = n - died,
-    dose_c = dose - mean(dose)
-  )
-beetles_glm_grouped <- beetles |>
-  glm(
-    formula = cbind(died, survived) ~ dose,
-    family = "binomial"
-  )
-autoplot(beetles_glm_grouped, which = 1, ncol = 1) |> print()
-```
-
-The clear pattern in the residuals
-signals that the straight-line [logit](binary-outcome-associations.qmd#def-logit-fn) model
-does not fit the beetle-mortality data well.
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-beetles-pearson-resid.qmd >}}
 
 #### Pearson residuals with individual (ungrouped) data
 
@@ -339,7 +187,6 @@ wcgs_resid_plot1 <-
 wcgs_resid_plot1 |> print()
 ```
 
-
 #### Pearson chi-squared goodness of fit test
 
 The Pearson chi-squared goodness of fit statistic is:
@@ -367,75 +214,23 @@ evidence of a lack of fit at the 0.05 level.
 
 {{< slidebreak >}}
 
-:::{#def-weighted-hat-matrix-glm}
-
-#### Weighted hat matrix for a GLM
-
-For a logistic (or other) generalized linear model
-fit to $q$ covariate patterns with $p$ parameters,
-the **weighted hat matrix** is
-
-$$
-\underbrace{\matr{H}}_{q \times q}
-\eqdef
-\underbrace{\matr{W}^{1/2}}_{q \times q}
-\underbrace{\mX}_{q \times p}
-\paren{\underbrace{\tp{\mX}\,\matr{W}\,\mX}_{p \times p}}^{-1}
-\underbrace{\tp{\mX}}_{p \times q}
-\underbrace{\matr{W}^{1/2}}_{q \times q}
-$$
-
-where
-$\underbrace{\matr{W}}_{q \times q} \eqdef \text{diag}\paren{n_k \, \hat\pi_k \, (1 - \hat\pi_k)}$
-is the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) of binomial weights.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-weighted-hat-matrix-glm.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-leverage-glm}
-
-#### Leverage for a GLM
-
-Let $\matr{H}$ be the weighted hat matrix (@def-weighted-hat-matrix-glm).
-The **leverage** $h_k$ of covariate pattern $k$
-is the $k$-th diagonal element of $\matr{H}$.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-leverage-glm.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-weighted-hat-matrix-glm-analog}
-
-#### The weighted hat matrix as the GLM analog of the linear-model hat matrix
-
-This weighted hat matrix is the GLM analog
-of [the linear-model hat matrix](linear-model-diagnostics.qmd#def-hat-matrix);
-the weight matrix $\matr{W}$ reduces to the identity in the ordinary-least-squares case.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-weighted-hat-matrix-glm-analog.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-standardized-pearson-residual}
-
-#### Standardized Pearson residual
-
-Especially for small data sets, we might want to adjust our residuals
-for [leverage](#def-leverage-glm) (since outliers in $X$ add extra [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) to the
-residuals):
-
-$$r_{P_k} \eqdef \frac{X_k}{\sqrt{1-h_k}}$$
-
-where $X_k$ is the Pearson residual (@def-pearson-residual)
-and $h_k$ is the leverage of covariate pattern $k$ (@def-leverage-glm).
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-standardized-pearson-residual.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-standardized-pearson-residual-plots}
-#### Standardized Pearson residuals in R diagnostic plots
-
-The functions `autoplot()` and
-`plot.lm()` use these for some of their graphs.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-standardized-pearson-residual-plots.qmd >}}
 
 ### Deviance residuals
 
@@ -446,21 +241,7 @@ from covariate patterns with small sample sizes can be unreliable (high
 
 {{< slidebreak >}}
 
-:::{#def-deviance-residual-logistic}
-
-#### Deviance residual
-
-Here $\llik_{\text{full}}(x_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s log-likelihood contribution
-from covariate pattern $k$,
-so that summing over the covariate patterns gives the full [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
-
-$$\llik_{\text{full}} \eqdef \sum_{k} \llik_{\text{full}}(x_k)$$
-
-The **deviance residual** for covariate pattern $k$ is
-
-$$d_k \eqdef \signt(y_k - n_k \hat \pi_k)
-\set{\sqrt{2[\llik_{\text{full}}(x_k) - \llik(\hat\beta; x_k)]}}$$
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-deviance-residual-logistic.qmd >}}
 
 {{< slidebreak >}}
 
@@ -475,81 +256,16 @@ where $h_k$ is the leverage of covariate pattern $k$ (@def-leverage-glm).
 
 ### Diagnostic plots
 
-:::{#def-cooks-distance-glm}
-<!-- No slidebreak here: the heading shares its slide with this div. -->
-#### Cook's distance for a GLM
-
-Some of the `autoplot()` diagnostic panels display **Cook's distance**,
-which measures how influential each covariate pattern is on the fit.
-For a generalized linear model,
-the Cook's distance for covariate pattern $k$
-combines the standardized Pearson residual (@def-standardized-pearson-residual)
-and the leverage (@def-leverage-glm):
-
-$$D_k \eqdef \frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
-
-where $p$ is the number of parameters.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-cooks-distance-glm.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-cooks-distance-glm-linear-analog}
-#### Relation to Cook's distance for linear models
-
-This diagnostic is the GLM analog
-of [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) for linear models,
-and shares its closed-form structure.
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-cooks-distance-glm-linear-analog.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-wcgs-diagnostics}
-
-#### Diagnostics for the WCGS CHD model
-
-Let's take a look at the full set of `autoplot()` diagnostics now for
-our `CHD` model:
-
-```{r}
-#| fig-height: 6
-#| fig-cap: "Diagnostics for CHD model"
-#| label: fig-chd-model-diagnostics
-
-chd_glm_contrasts_grouped |>
-  autoplot(which = 1:6) |>
-  print()
-```
-
-::: notes
-
-Things look pretty good here.
-The QQ plot is still usable:
-when the number of observations at each covariate pattern is large,
-the grouped residuals should be approximately Gaussian.
-
-:::
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-wcgs-diagnostics.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-beetles-diagnostics}
-
-#### Diagnostics for the beetles model
-
-Let's look at the beetles model diagnostic plots for comparison:
-
-```{r}
-#| fig-height: 6
-#| label: fig-beetles-glm-diag
-#| fig-cap: "Diagnostics for logistic model of `BeetleMortality` data"
-beetles_glm_grouped |>
-  autoplot(which = 1:6) |>
-  print()
-```
-
-
-Hard to tell much from so little data, but there might be some issues
-here.
-
-:::
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-beetles-diagnostics.qmd >}}

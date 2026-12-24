@@ -17,19 +17,23 @@ F(t) &= 1-\ef{-\rate t}\\
 \logf{\surv(t)}&=-\rate t\\
 \haz(t) &= \frac{f(t)}{\surv(t)} = \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}=\rate
 \\
-E(t) &= \invn{\rate}
+\Expf{t} &= \invn{\rate}
 \\
-Var(t) &= \rate^{-2}
+\Varf{t} &= \rate^{-2}
 \\
 \logf{f(t)} &= \logf{\rate} - \rate t
+\\
+\deriv{\haz} \logf{f(t)} &= \invn{\haz} - t
 \\
 \deriv{\rate} \logf{f(t)} &= \invn{\rate} - t
 \\
 &= \Expf{t} - t
 \\
 &= -(t - \Expf{t})
+&& \text{(factoring out } -1 \text{)}
 \\
 &= -\eps
+&& \text{(where } \eps = t - \Expf{t} \text{)}
 \ea
 $$ {#eq-exp-dist-details}
 

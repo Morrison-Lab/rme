@@ -1,0 +1,69 @@
+:::{#exm-emmean-weights}
+#### Equal weights and sample weights give different means
+
+```{r}
+#| label: hers-emm-weights
+#| include: false
+emm_summary <- function(weights) {
+  hers_ht_lm |>
+    emmeans::emmeans(specs = "HT", weights = weights) |>
+    suppressMessages() |>
+    as.data.frame()
+}
+hers_emm_weights <- rbind(
+  data.frame(weights = "Equal", emm_summary("equal")),
+  data.frame(weights = "Proportional", emm_summary("proportional"))
+)
+hers_statin_share <- mean(model.frame(hers_ht_lm)$statins == "yes")
+hers_placebo_mean <- with(
+  model.frame(hers_ht_lm),
+  mean(LDL[HT == "placebo"])
+)
+```
+
+An [estimated marginal mean](#def-emmean) gives equal weight to women with and without statins, <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+but only `r sprintf("%.0f%%", 100 * hers_statin_share)` of the women in the model were taking statins.
+We can average the two patterns using those [sample proportions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) instead:
+
+```{r}
+#| label: hers-emmeans-proportional
+#| code-fold: show
+#| message: false
+emmeans::emmeans(hers_ht_lm, specs = "HT", weights = "proportional")
+```
+
+@fig-hers-emm-weights compares the two sets of [estimated marginal means](#def-emmean).
+
+::: {#fig-hers-emm-weights}
+
+```{r}
+#| label: hers-emm-weights-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "Estimated mean LDL for the hormone therapy and placebo groups, each with two points and 95% confidence intervals. In both groups the mean with proportional weights is about 145, which is about 2 mg/dL higher than the mean with equal weights, about 143. Within each weighting, the two groups have nearly the same mean."
+hers_emm_weights |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = emmean, xmin = lower.CL, xmax = upper.CL,
+    y = HT, colour = weights, shape = weights
+  ) +
+  ggplot2::geom_pointrange(position = ggplot2::position_dodge(width = 0.4)) +
+  ggplot2::labs(
+    x = "Estimated mean LDL (mg/dL), with 95% CI",
+    y = "", colour = "Weights", shape = "Weights"
+  )
+```
+
+[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean LDL by hormone therapy group in HERS,
+with equal weights <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+and with weights [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+
+:::
+
+Women who took statins had less LDL on average,
+so giving them more weight reduces the mean. <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+With [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) weights, the placebo mean <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+(`r sprintf("%.1f", hers_emm_weights$emmean[3])` mg/dL)
+is close to the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the placebo group
+(`r sprintf("%.1f", hers_placebo_mean)` mg/dL).
+:::
