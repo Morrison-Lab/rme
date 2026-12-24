@@ -1,0 +1,31 @@
+::: proof
+
+Any two different [random effects](#def-random-effect) or [errors](@pds:def-deviation-pop-mean)
+are [independent](@pds:def-indpt),
+so their [covariance](@pds:def-cov) is 0:
+
+$$
+\ba
+\Cov{\Outvar_{ij}, \Outvar_{i'j'}}
+&= \Cov{\mean + P_i + S_j + \epsilon_{ij},\ \mean + P_{i'} + S_{j'} + \epsilon_{i'j'}}
+&& \text{(model)}
+\\
+&= \Cov{P_i + S_j + \epsilon_{ij},\ P_{i'} + S_{j'} + \epsilon_{i'j'}}
+&& \text{(drop } \mean \text{)}
+\\
+&= \Cov{P_i, P_{i'}} + \Cov{S_j, S_{j'}} + \Cov{\epsilon_{ij}, \epsilon_{i'j'}}
+&& \text{(cross terms are 0)}
+\ea
+$$ {#eq-crossed-re-cov-proof}
+
+Each of these three covariances is a [variance](@pds:def-variance)
+if its two terms are the same [random variable](@pds:def-random-variable),
+and 0 otherwise:
+
+- $\Cov{P_i, P_{i'}}$ is $\sigma_P^2$ if $i' = i$, and 0 otherwise;
+- $\Cov{S_j, S_{j'}}$ is $\sigma_S^2$ if $j' = j$, and 0 otherwise;
+- $\Cov{\epsilon_{ij}, \epsilon_{i'j'}}$ is $\sigma^2$ if $i' = i$ and $j' = j$, and 0 otherwise.
+
+Adding the three covariances in each case gives @eq-crossed-re-cov.
+
+:::

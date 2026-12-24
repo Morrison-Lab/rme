@@ -1,0 +1,27 @@
+:::{#thm-log-cuhaz-parallel}
+
+#### The logarithms of cumulative hazard should be parallel
+
+$$
+\logf{\cuhaz(t|\vx)} =\logf{\cuhaz_0(t)}  + \reglincomb
+$$
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+This derivation uses @thm-ph-cuhaz
+and @thm-hazard-ratio-vs-baseline-ph.
+
+$$
+\ba
+\logf{\cuhaz(t|\vx)}
+&= \logf{\hazfactor(\vx)\cuhaz_0(t)} && \text{(applying the PH cumulative-hazard theorem)} \\
+&= \logf{\cuhaz_0(t)} + \logf{\hazfactor(\vx)} && \text{(logarithm of product rule)} \\
+&= \logf{\cuhaz_0(t)} + \logf{\expf{\reglincomb}} && \text{(hazard factor under proportional hazards)} \\
+&= \logf{\cuhaz_0(t)} + \reglincomb && \text{(simplifying } \log(\exp(\cdot))\text{)}
+\ea
+$$ {#eq-the-logarithms-of-cumulative-hazard-1}
+
+:::

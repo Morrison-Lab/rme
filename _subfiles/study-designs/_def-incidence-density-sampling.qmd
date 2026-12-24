@@ -1,0 +1,15 @@
+<!-- No slidebreak here: the heading shares its slide with the def-incidence-density-sampling div. -->
+
+:::{#def-incidence-density-sampling}
+#### Incidence-density sampling
+
+<!-- wiktionary-link: no-entry: incidence-density -->
+
+<!-- def-prose-ok: a procedure for choosing controls -->
+
+In **incidence-density sampling**,
+the [controls](@sds:def-control) are a [sample](@sds:def-sample) of the cohort's [person-time](@mds:def-person-years) [at risk](intro-to-survival-analysis.qmd#def-number-at-risk): <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+each person's chance of selection is [proportional](@mds:def-proportional) to
+the time that they spent at risk of the disease
+[@labrecque2021casecontrol; @wiktionary_sampling].
+:::

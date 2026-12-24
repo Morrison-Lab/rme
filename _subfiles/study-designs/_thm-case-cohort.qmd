@@ -1,0 +1,40 @@
+:::{#thm-case-cohort}
+#### Case-cohort sampling gives the risk ratio
+
+The [odds](binary-outcome-associations.qmd#def-odds) of exposure in the [cases](@sds:def-case),
+divided by the odds of exposure in the whole cohort,
+equals the [risk ratio](binary-outcome-associations.qmd#def-RR):
+
+$$
+\frac{\odds(E \given D)}{\odds(E)}
+= \frac{\condPr{D}{E}}{\condPr{D}{\neg E}}
+$$ {#eq-case-cohort}
+:::
+
+:::{.proof}
+
+$$
+\ba
+\frac{\odds(E \given D)}{\odds(E)}
+&= \frac{\condPr{E}{D} / \condPr{\neg E}{D}}{\Prf{E} / \Prf{\neg E}}
+&& \text{(definition of odds)}
+\\ &= \frac{\condPr{E}{D}}{\condPr{\neg E}{D}} \cd \frac{\Prf{\neg E}}{\Prf{E}}
+&& \text{(invert and multiply)}
+\\ &= \frac{\condPr{E}{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D}}
+&& \text{(regroup)}
+\\ &= \frac{\condPr{E}{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D}} \cd \frac{\Prf{D}}{\Prf{D}}
+&& \text{(multiply by 1)}
+\\ &= \frac{\condPr{E}{D} \Prf{D}}{\Prf{E}} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D} \Prf{D}}
+&& \text{(regroup)}
+\\ &= \condPr{D}{E} \cd \frac{\Prf{\neg E}}{\condPr{\neg E}{D} \Prf{D}}
+&& \text{(Bayes' theorem)}
+\\ &= \condPr{D}{E} \cd \frac{1}{\condPr{D}{\neg E}}
+&& \text{(Bayes' theorem)}
+\\ &= \frac{\condPr{D}{E}}{\condPr{D}{\neg E}}
+&& \text{(multiply)}
+\ea
+$$ {#eq-case-cohort-proof}
+
+The proof uses [Bayes' theorem](@pds:thm-bayes) twice,
+once for the exposed people and once for the unexposed people.
+:::

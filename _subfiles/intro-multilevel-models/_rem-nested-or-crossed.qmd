@@ -1,0 +1,13 @@
+:::{#rem-nested-or-crossed}
+#### Two random effects can be neither nested nor crossed
+
+Suppose that each patient sees several doctors,
+but no patient sees all of them.
+Patients are not [nested](#def-nested-effects) within doctors,
+because one patient has several doctors.
+If each doctor also sees several patients,
+doctors are not nested within patients either.
+Patients and doctors are not crossed,
+because some patients never meet some of the doctors.
+
+:::

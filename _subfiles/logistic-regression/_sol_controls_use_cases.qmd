@@ -1,4 +1,4 @@
 :::{#sol-controls-use-cases}
-[Controls](#def-controls) lack the [outcome](Intro-to-GLMs.qmd#def-outcome) in retrospective case-control studies (@def-cases-retrospective),
+[Controls](#def-controls) lack the [outcome](Intro-to-GLMs.qmd#def-outcome) in retrospective [case-control studies](study-designs.qmd#sec-control-sampling) (@def-cases-retrospective), <!-- check-forward-crossrefs: allow: points ahead to the definitions of the two designs --> <!-- check-avoided-words: allow: existing wording, whose only change is one link -->
 and lack the exposure or treatment in prospective studies (@def-cases-prospective).
 :::

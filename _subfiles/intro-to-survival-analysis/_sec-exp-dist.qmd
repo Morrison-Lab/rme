@@ -1,8 +1,8 @@
 
 -   The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the base distribution for survival
     analysis.
--   The distribution has a constant [hazard](#def-hazard) $\haz$
--   The [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) survival time is $\haz^{-1}$
+-   The distribution has a constant [hazard](#def-hazard), equal to its [rate](@mds:def-rate): $\haz(t) = \rate$
+-   The [population mean](@pds:def-expectation) survival time is $\invn{\rate}$
 
 ---
 
@@ -10,20 +10,20 @@
 
 $$
 \ba
-f(t) &= \haz \ef{-\haz t}
+f(t) &= \rate \ef{-\rate t}
 \\
-F(t) &= 1-\ef{-\haz t}\\
-\surv(t)&= \ef{-\haz t}\\
-\logf{\surv(t)}&=-\haz t\\
-\haz(t) &= \frac{f(t)}{\surv(t)} = \frac{\haz \ef{-\haz t}}{\ef{-\haz t}}=\haz
+F(t) &= 1-\ef{-\rate t}\\
+\surv(t)&= \ef{-\rate t}\\
+\logf{\surv(t)}&=-\rate t\\
+\haz(t) &= \frac{f(t)}{\surv(t)} = \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}=\rate
 \\
-\Expf{t} &= \invn{\haz}
+\Expf{t} &= \invn{\rate}
 \\
-\Varf{t} &= \haz^{-2}
+\Varf{t} &= \rate^{-2}
 \\
-\logf{f(t)} &= \logf{\haz} - \haz t
+\logf{f(t)} &= \logf{\rate} - \rate t
 \\
-\deriv{\haz} \logf{f(t)} &= \invn{\haz} - t
+\deriv{\rate} \logf{f(t)} &= \invn{\rate} - t
 \\
 &= \Expf{t} - t
 \\

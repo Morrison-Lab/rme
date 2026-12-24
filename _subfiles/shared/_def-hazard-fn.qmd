@@ -8,7 +8,7 @@
 The **[hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-hazard)**, **hazard rate**,  **hazard rate function**, 
 for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$,
 typically denoted as 
-$\text{h}(t)$
+$\haz(t)$
 ^[for example in 
 @dobson4e, 
 @vittinghoff2e, 

@@ -116,7 +116,11 @@ def main() -> int:
 
     project_format = config.get("format", {})
     render_list = config.get("project", {}).get("render", []) or []
-    qmd_entries = [entry for entry in render_list if str(entry).endswith(".qmd")]
+    # An entry that starts with `!` tells Quarto to leave a file out, so it is not a page.
+    qmd_entries = [
+        entry for entry in render_list
+        if str(entry).endswith(".qmd") and not str(entry).startswith("!")
+    ]
 
     offenders: list[tuple[str, str]] = []
     for entry in qmd_entries:

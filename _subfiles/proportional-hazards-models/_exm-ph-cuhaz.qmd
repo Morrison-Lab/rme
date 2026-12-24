@@ -1,0 +1,59 @@
+:::{#exm-ph-cuhaz}
+
+#### Cumulative hazards of relapse with and without 6-MP
+
+In @exm-ph-also, the baseline (placebo) [hazard](intro-to-survival-analysis.qmd#def-hazard) is constant,
+so the [estimated](@sds:def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 months is
+$10 \cdot `r round(haz_placebo, 3)` = `r 10 * round(haz_placebo, 3)`$.
+The [estimated hazard](@sds:def-estimate) factor for 6-MP is $\expf{`r round(beta_6mp, 2)`} = `r round(exp(beta_6mp), 3)`$.
+By @thm-ph-cuhaz, the estimated [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at 10 months on 6-MP is
+$`r round(exp(beta_6mp), 3)` \cdot `r 10 * round(haz_placebo, 3)` = `r round(round(exp(beta_6mp), 3) * 10 * round(haz_placebo, 3), 2)`$.
+In @fig-ph-cuhaz, the height of the 6-MP line is the same [fraction](@mds:def-fraction) of the placebo line at every time.
+
+::::{#fig-ph-cuhaz}
+
+```{r}
+#| label: ph-6mp-cuhaz-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Cumulative hazard of relapse against months since randomization, from 0 to 35. The straight line for placebo rises from 0 to 2.7 at 23 months, and its step curve runs a little below it until a last jump to 3.5. The straight line for 6-MP rises from 0 to 0.9 at 35 months, with its step curve close to it."
+arms <- c("Placebo", "6-MP")
+relapse_times <- tibble::tibble(
+  time = c(drug6mp$t1, drug6mp$t2),
+  relapse = c(rep(1, nrow(drug6mp)), drug6mp$relapse),
+  arm = factor(rep(arms, each = nrow(drug6mp)), levels = arms)
+)
+relapse_na <- survival::survfit(
+  survival::Surv(time, relapse) ~ arm,
+  data = relapse_times
+)
+relapse_cuhaz <- tibble::tibble(
+  time = relapse_na$time,
+  cuhaz = relapse_na$cumhaz,
+  arm = factor(rep(arms, relapse_na$strata), levels = arms)
+)
+relapse_lines <- tibble::tibble(
+  time = c(0, max(drug6mp$t1), 0, max(drug6mp$t2)),
+  arm = factor(rep(arms, each = 2), levels = arms),
+  cuhaz = time * rep(c(haz_placebo, haz_6mp), each = 2)
+)
+ggplot2::ggplot(relapse_lines) +
+  ggplot2::aes(x = time, y = cuhaz, color = arm) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_step(data = relapse_cuhaz, linetype = "dashed") +
+  ggplot2::labs(
+    x = "Months since randomization",
+    y = "Cumulative hazard of relapse",
+    color = ""
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) of relapse on 6-MP is a constant [fraction](@mds:def-fraction) of the cumulative hazard on placebo in the [exponential model](@pds:def-exponential).
+Solid lines show that model,
+and dashed steps show [Nelson-Aalen estimates](nonparametric-survival-analysis.qmd#def-na-cuhaz-est).
+
+::::
+
+:::
