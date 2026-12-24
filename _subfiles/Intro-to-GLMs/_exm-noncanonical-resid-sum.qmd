@@ -3,7 +3,7 @@
 
 <!-- no-figure: the result is one total for the whole data set, which the code prints. -->
 
-The probit link is not canonical for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (@exm-canonical-links),
+The probit [link](Intro-to-GLMs.qmd#def-link-function) is not canonical for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (@exm-canonical-links),
 so @cor-canonical-resid-sum does not apply to a probit model:
 
 ```{r}
