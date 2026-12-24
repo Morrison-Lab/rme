@@ -9,7 +9,7 @@ whose outcome distribution is an exponential dispersion family
 satisfying the conditions of @thm-edf-mean-variance,
 with natural parameters $\theta_i$ and a common dispersion parameter $\phi$,
 and whose link is the canonical link (@def-canonical-link).
-Denote the conditional mean $\E{\Outvar_i | \vX_i = \vx_i}$ by $\mean_i$.
+Let $\mean_i \eqdef \E{\Outvar_i | \vX_i = \vx_i}$.
 Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)
 for $\vb$ is
 
