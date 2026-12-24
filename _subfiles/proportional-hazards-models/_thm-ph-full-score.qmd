@@ -1,0 +1,16 @@
+:::{#thm-ph-full-score}
+#### The full score is a sum of covariate vectors times observed minus expected events
+
+Take the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) as given.
+Then the gradient of the [full log-likelihood](#thm-ph-full-loglik) with respect to the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\vb$ <!-- check-prose-symbols: allow: the display equation shows it -->
+is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the subjects of the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector),
+multiplied by the observed number of events, $D_j$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+minus the subject's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time:
+
+$$
+\underbrace{\deriv{\vb} \llikf{\vb, \blue{\haz_0}}}_{p \times 1}
+= \sumjn
+\underbrace{\devof{D_j}{\blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}}_{1 \times 1}
+\dims{\vx_j}{p \times 1}
+$$ {#eq-ph-full-score}
+:::

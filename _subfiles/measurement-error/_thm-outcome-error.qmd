@@ -1,0 +1,10 @@
+:::{#thm-outcome-error}
+#### The slope does not change when the outcome has classical error
+
+Let $\Predvar$ be a [predictor](Intro-to-GLMs.qmd#def-predictors), let $\Outvar$ be an [outcome](Intro-to-GLMs.qmd#def-outcome),
+and let $\Outvar^* = \Outvar + V$ be a measured value of $\Outvar$ with [classical measurement error](#def-classical-error) $V$.
+If $V$ is also [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\Predvar$,
+then the [population least squares slope](#def-population-slope) of $\Outvar^*$ on $\Predvar$ is equal to the [slope of](#def-population-slope) $\Outvar$ on $\Predvar$:
+
+$$\frac{\Cov{\Predvar, \Outvar^*}}{\Var{\Predvar}} = \regcoef_\Predvar$${#eq-outcome-error}
+:::
