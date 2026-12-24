@@ -1,0 +1,66 @@
+::: {#tbl-overfit-example}
+
+```{r}
+#| label: overfit-example
+
+set.seed(204)
+n_noise_predictors <- 20
+
+hers_base <-
+  hers_ldl |>
+  dplyr::select(LDL, HT, age, statins) |>
+  tidyr::drop_na()
+
+n_overfit <- nrow(hers_base)
+idx_overfit <- sample(seq_len(n_overfit), size = floor(0.7 * n_overfit))
+
+train_overfit <- hers_base[idx_overfit, ]
+valid_overfit <- hers_base[-idx_overfit, ]
+
+for (j in seq_len(n_noise_predictors)) {
+  zname <- paste0("z", j)
+  train_overfit[[zname]] <- rnorm(nrow(train_overfit))
+  valid_overfit[[zname]] <- rnorm(nrow(valid_overfit))
+}
+
+model_parsimonious <- lm(LDL ~ HT + age + statins, data = train_overfit)
+noise_terms <- paste0("z", seq_len(n_noise_predictors))
+overfit_formula <- reformulate(c("HT", "age", "statins", noise_terms), "LDL")
+model_overfit <- lm(
+  overfit_formula,
+  data = train_overfit
+)
+
+rmse <- function(y, yhat) {
+  sqrt(mean((y - yhat)^2))
+}
+
+tibble::tibble(
+  Model = c(
+    "Parsimonious model",
+    paste0("Overfit model (+", n_noise_predictors, " noise predictors)")
+  ),
+  Training_sRMSE = c(
+    rmse(
+      train_overfit$LDL,
+      predict(model_parsimonious, newdata = train_overfit)
+    ),
+    rmse(train_overfit$LDL, predict(model_overfit, newdata = train_overfit))
+  ),
+  Validation_sRMSE = c(
+    rmse(
+      valid_overfit$LDL,
+      predict(model_parsimonious, newdata = valid_overfit)
+    ),
+    rmse(valid_overfit$LDL, predict(model_overfit, newdata = valid_overfit))
+  )
+) |>
+  dplyr::mutate(
+    dplyr::across(c(Training_sRMSE, Validation_sRMSE), ~ round(.x, 2))
+  )
+```
+
+Numerical example showing overfitting:
+lower training error but worse validation error.
+
+:::

@@ -1,0 +1,84 @@
+:::{#exm-independence-diagnostics-simulated}
+#### Simulated example for independence diagnostics
+
+The following simulation generates ordered data with positively autocorrelated errors.
+This serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail.
+We generate the error term from an AR(1) process with coefficient 0.7,
+matching the notation in the mathematical details section.
+
+```{r}
+#| label: exm-independence-sim-data
+#| code-fold: false
+set.seed(204)
+
+n_obs <- 120
+x <- seq(-1, 1, length.out = n_obs)
+ar_errors <- as.numeric(arima.sim(model = list(ar = 0.7), n = n_obs, sd = 1))
+y <- 2 + 1.5 * x + ar_errors
+
+serial_dep_exm <- tibble::tibble(
+  time_index = seq_len(n_obs),
+  x = x,
+  y = y
+)
+
+serial_dep_exm_lm <- lm(y ~ x, data = serial_dep_exm)
+
+summary(serial_dep_exm_lm)
+```
+
+@fig-independence-resid-order plots the [residuals](#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order.
+They tend to stay on one side of zero for several observations in succession
+instead of switching sides often:
+
+```{r}
+#| label: fig-independence-resid-order
+#| fig-cap: "Residuals versus observation order for simulated data"
+serial_dep_exm |>
+  dplyr::mutate(resid = resid(serial_dep_exm_lm)) |>
+  ggplot(aes(x = time_index, y = resid)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_line(color = "steelblue") +
+  theme_classic() +
+  labs(
+    x = "Observation order",
+    y = "Residual"
+  )
+```
+
+@fig-independence-correlogram shows the correlogram diagnostics.
+The autocorrelations are positive at short lags and shrink gradually,
+while the partial autocorrelation is large at lag 1 and small at later lags,
+the pattern of an AR(1) process:
+
+```{r}
+#| label: fig-independence-correlogram
+#| fig-cap: "Residual ACF and PACF for simulated data"
+local({
+  op <- par(no.readonly = TRUE)
+  on.exit(par(op), add = TRUE)
+  par(mfrow = c(1, 2))
+  acf(
+    resid(serial_dep_exm_lm),
+    main = "Residual ACF"
+  )
+  pacf(
+    resid(serial_dep_exm_lm),
+    main = "Residual PACF"
+  )
+})
+```
+
+[Durbin-Watson](#def-durbin-watson-diagnostic) and [Breusch-Godfrey](#def-breusch-godfrey-diagnostic) tests:
+
+```{r}
+#| label: exm-independence-formal-tests
+#| code-fold: false
+lmtest::dwtest(serial_dep_exm_lm, alternative = "two.sided")
+lmtest::bgtest(serial_dep_exm_lm, order = 4)
+```
+
+In this example,
+the residual-order plot and correlogram suggest serial dependence,
+and both formal tests reject independence.
+:::
