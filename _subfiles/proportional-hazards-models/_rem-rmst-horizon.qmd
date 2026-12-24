@@ -1,0 +1,22 @@
+:::{#rem-rmst-horizon}
+#### Choosing and reporting the horizon
+
+- *Choose the horizon before the analysis.*
+  The [restricted mean survival time](#def-rmst) depends on $\tau$,
+  so an analyst could pick the horizon
+  that gives the most [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) result
+  [@royston2013restricted].
+- *Keep the horizon within the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time.*
+  Beyond the last observed time, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don't show the [survival curve](intro-to-survival-analysis.qmd#def-surv-fn).
+- *Report the horizon with the result.*
+  In @exm-rmst-bmt, the comparison is in disease-free days during the first two years,
+  not over a lifetime.
+
+A [restricted mean survival time](#def-rmst) describes everyone who started,
+so it doesn't select survivors the way that a [hazard ratio after baseline](#sec-hr-selection) does.
+But one number can't show how two groups diverge over time,
+so show the survival curves too.
+
+@royston2013restricted prefer to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the area from a smooth parametric survival curve,
+because they consider the area under a [Kaplan-Meier curve](nonparametric-survival-analysis.qmd#def-KM-estimator) potentially unreliable.
+:::

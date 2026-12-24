@@ -1,0 +1,117 @@
+:::{#exm-aft-ph-hr}
+#### Three estimates of the treatment hazard ratio
+
+We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) three models to the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
+standard treatment divided by new treatment.
+For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg),
+we compute it from the `survreg()` [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) and @eq-weibull-aft-ph-coef.
+
+```{r}
+#| label: aft-ph-hr
+#| code-fold: show
+
+aft_to_ph <- function(fit) {
+  -coef(fit)[["rxstandard"]] / fit$scale
+}
+log_hr <- c(
+  Cox = coef(anderson_cox0)[["rxstandard"]],
+  Weibull = aft_to_ph(anderson_weib),
+  Exponential = aft_to_ph(anderson_exp)
+)
+```
+
+:::{#tbl-aft-ph-hr}
+
+```{r}
+#| label: aft-ph-hr-table
+#| code-fold: true
+
+tibble::tibble(
+  Model = names(log_hr),
+  `Log hazard ratio` = log_hr,
+  `Hazard ratio` = exp(log_hr)
+) |>
+  knitr::kable(digits = 2)
+```
+
+The three models give different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).
+:::
+
+In @tbl-aft-ph-hr, the Weibull estimate is not equal to the [Cox](proportional-hazards-models.qmd#def-ph-model) estimate.
+If we put the Cox estimate into @eq-weibull-aft-ph-coef,
+we get $-`r round(anderson_weib$scale, 3)` \times `r round(log_hr[["Cox"]], 3)` \approx `r round(-anderson_weib$scale * log_hr[["Cox"]], 3)`$.
+The `survreg()` coefficient is $`r round(coef(anderson_weib)[["rxstandard"]], 3)`$.
+
+The models differ in what they assume about the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard).
+The exponential model assumes that it is constant.
+The Weibull model lets it increase or decrease.
+The [Cox model](proportional-hazards-models.qmd#def-ph-model) makes no assumption about its shape.
+@fig-aft-ph-hr compares the two parametric models with the [Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator).
+
+:::{#fig-aft-ph-hr}
+
+```{r}
+#| label: aft-ph-hr-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Kaplan-Meier curves for remission in the two treatment groups,
+#|   with smooth curves from the Weibull and exponential models.
+#|   In the new treatment group, the exponential curve starts below
+#|   the Weibull curve and crosses it near week 20, at about 0.6.
+#|   In the standard treatment group, the curves cross near week 12,
+#|   at about 0.25. Both curves stay close to the Kaplan-Meier steps.
+
+fitted_curves <- expand.grid(
+  time = seq(0, 35, by = 0.25),
+  rx = c("new", "standard")
+) |>
+  dplyr::mutate(
+    Weibull = 1 - psurvreg(
+      time,
+      mean = predict(anderson_weib, data.frame(rx = rx), type = "lp"),
+      scale = anderson_weib$scale
+    ),
+    Exponential = 1 - psurvreg(
+      time,
+      mean = predict(anderson_exp, data.frame(rx = rx), type = "lp"),
+      distribution = "exponential"
+    )
+  ) |>
+  tidyr::pivot_longer(
+    c(Weibull, Exponential),
+    names_to = "Model",
+    values_to = "survival"
+  )
+km_curves <- survfit(surv ~ rx, data = anderson) |>
+  survfit0() |>
+  broom::tidy() |>
+  dplyr::mutate(rx = sub("rx=", "", strata))
+ggplot2::ggplot() +
+  ggplot2::geom_step(
+    data = km_curves,
+    ggplot2::aes(x = time, y = estimate, group = rx),
+    color = "gray50"
+  ) +
+  ggplot2::geom_line(
+    data = fitted_curves,
+    ggplot2::aes(x = time, y = survival, color = Model, linetype = Model)
+  ) +
+  ggplot2::facet_wrap(
+    ggplot2::vars(rx),
+    labeller = ggplot2::as_labeller(
+      c(new = "New treatment", standard = "Standard treatment")
+    )
+  ) +
+  ggplot2::scale_color_manual(
+    values = c(Weibull = "#0072B2", Exponential = "#D55E00")
+  ) +
+  ggplot2::labs(x = "Time (weeks)", y = "Probability of remission") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+The gray steps are the [Kaplan-Meier estimates](nonparametric-survival-analysis.qmd#def-KM-estimator).
+:::
+:::
