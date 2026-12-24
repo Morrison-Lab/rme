@@ -1,0 +1,8 @@
+::: notes
+This standardized residual histogram looks similar,
+although the scale of the x-axis got narrower,
+because we divided by $\hat\sigma$ (roughly speaking).
+
+Still hard to tell if the distribution is Gaussian.
+
+:::

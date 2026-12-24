@@ -1,0 +1,17 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Odds to probability** ([thm](binary-outcome-associations.qmd#thm-odds-to-prob))
+$$\pi = \frac{\odds}{1+\odds}$$
+
+**Inverse-odds function** ([def](binary-outcome-associations.qmd#def-inv-odds); recovers probability by [cor](binary-outcome-associations.qmd#cor-invodds-pi))
+$$\invoddsf{\odds} \eqdef \frac{\odds}{1 + \odds},
+\qquad \prob = \invoddsf{\odds}$$
+
+**Simplified inverse-odds** ([lem](binary-outcome-associations.qmd#lem-invodds-simplified))
+$$\invoddsf{\odds} = \frac{1}{1+\odds^{-1}} = (1+\odds^{-1})^{-1}$$
+
+**One minus inverse-odds, and its complement** ([lem](binary-outcome-associations.qmd#lem-one-minus-odds-inv), [cor](binary-outcome-associations.qmd#cor-inverse-odds-nonevent))
+$$1 - \prob = \frac{1}{1+\odds},
+\qquad 1+\odds = \frac{1}{1-\prob}$$
+
+:::

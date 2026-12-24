@@ -2,7 +2,7 @@
 
 #### Variance of an estimated beetle log-odds
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+For the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression) (`beetles_glm_ungrouped`),
 the code below applies @thm-var-logodds at $\vx = (1, 1.8)\'$,
 using the estimated covariance matrix of the coefficients in place of $\Sigma$,
 and compares the result with the squared standard error from `predict()`:

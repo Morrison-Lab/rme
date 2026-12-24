@@ -1,0 +1,35 @@
+:::{#def-lm-general-form}
+#### General form of a Gaussian linear regression model
+
+A Gaussian linear [regression model](Intro-to-GLMs.qmd#def-regression-model) has two components:
+
+1. The **random part**
+
+    (the **outcome distribution model**):
+
+    $$
+    Y_i|\vx_i \simind \Normal(\mu_i,\ss)
+    $$
+
+    Here $\vx_i$ is the observed covariate vector for unit $i$.
+    Here $\simind$ means independently distributed.
+    Conditional on $\vx_1,\ldots,\vx_n$,
+    the responses are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) across units,
+    and each $Y_i|\vx_i$ follows the same conditional distributional form
+    with common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\ss$
+    while allowing $\mu_i$ to vary by observation.
+
+2. The **systematic part**
+
+    (the **[linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) component**):
+
+    $$
+    \ba
+    \mu_i
+    &= \dprod{\vb}{\vx_i}
+    \\
+    &= \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}
+    \ea
+    $$
+
+:::
