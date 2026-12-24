@@ -1,7 +1,7 @@
 :::{#rem-intxn-two-readings}
 #### Choosing a reading
 
-@thm-intxn-two-readings gives two readings of one coefficient,
+@thm-intxn-two-readings gives two readings of one [coefficient](Intro-to-GLMs.qmd#def-linear-predictor),
 and they answer different questions.
 The [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) compares the association between age and birthweight across the sexes.
 The [slope of differences](#def-coef-interp-procedure) describes
