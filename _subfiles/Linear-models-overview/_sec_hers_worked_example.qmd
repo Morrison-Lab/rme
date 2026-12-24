@@ -26,6 +26,8 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 ## Interaction model {.smaller}
 
+### Model and fitted surface {.smaller}
+
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact.qmd >}}
 
 ### Inference for a sum of coefficients {.smaller}
