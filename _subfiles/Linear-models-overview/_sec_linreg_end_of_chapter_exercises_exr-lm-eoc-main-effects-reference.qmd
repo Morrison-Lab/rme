@@ -3,9 +3,10 @@
 
 Consider the additive model of
 [Exercise @exr-lm-eoc-main-effects].
+
 Which of the interpretations of
 $\b_0$,
-$\b_X$,
+$\b_X$, <!-- check-literal-math-letters: allow -->
 and
 $\b_Z$
 depend on the reference level

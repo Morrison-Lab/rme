@@ -141,11 +141,11 @@ $\b_X + \b_{XZ}$.
 \
 
 The dose [slope](@sds:def-slr-slope) is
-$\b_X$
+$\b_X$ <!-- check-literal-math-letters: allow -->
 for
 `OJ`
 and
-$\b_X + \b_{XZ}$
+$\b_X + \b_{XZ}$ <!-- check-literal-math-letters: allow -->
 for
 `VC`,
 so
