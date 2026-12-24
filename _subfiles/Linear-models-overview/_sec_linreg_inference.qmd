@@ -50,4 +50,16 @@ This phrase suggests that more [data](https://morrison-lab.github.io/sds/model-v
 
 ## Prediction {#sec-predict-LMs}
 
+### The mean as the predicted value {#sec-mean-as-prediction}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-mean-as-prediction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-mean-as-prediction.qmd >}}
+
+### Prediction intervals {#sec-prediction-intervals-LMs}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction.qmd >}}
