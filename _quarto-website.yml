@@ -94,11 +94,13 @@ website:
             href: chapters/schedule.qmd
       - text: "Chapters"
         menu:
+          - text: "Generalized Linear Models"
           - text: "Introduction to GLMs"
             href: chapters/Intro-to-GLMs.qmd
           - text: "Canonical Links"
             href: chapters/canonical-links.qmd
           - text: "---"
+          - text: "Linear Models"
           - text: "Linear Models Overview"
             href: chapters/Linear-models-overview.qmd
           - text: "Goodness of Fit and Model Selection for Linear Models"
@@ -111,6 +113,8 @@ website:
             href: chapters/linear-models-inference.qmd
           - text: "Linear Models for the HERS Study"
             href: chapters/hers-linear-models.qmd
+          - text: "---"
+          - text: "Binary and Count Outcomes"
           - text: "Measures of Association for Binary Outcomes"
             href: chapters/binary-outcome-associations.qmd
           - text: "Logistic Regression"
@@ -123,6 +127,8 @@ website:
             href: chapters/odds-ratio-alternatives.qmd
           - text: "Count Regression"
             href: chapters/count-regression.qmd
+          - text: "---"
+          - text: "Model Building and Extensions"
           - text: "Causal Inference"
             href: chapters/causal-inference.qmd
           - text: "Predictor Selection"
@@ -132,6 +138,7 @@ website:
           - text: "Generalized Additive Models"
             href: chapters/generalized-additive-models.qmd
           - text: "---"
+          - text: "Survival Analysis"
           - text: "Time to Event Models"
             href: chapters/time-to-event-models.qmd
           - text: "Introduction to Survival Analysis"
@@ -148,11 +155,16 @@ website:
             href: chapters/additive-hazards-models.qmd
           - text: "Parametric Survival Models"
             href: chapters/parametric-survival-models.qmd
+          - text: "---"
+          - text: "Review"
           - text: "Midterm 2 Review Session"
             href: chapters/midterm-2-review-session.qmd
-          - text: "---"
           - text: "Top Ten Concepts"
             href: chapters/top-ten-concepts.qmd
+          - text: "Exam Formula Sheet"
+            href: chapters/exam-formula-sheet.qmd
+          - text: "Common Mistakes"
+            href: chapters/common-mistakes.qmd
       - text: "Appendices"
         menu:
           - text: "Overview of Appendices"
@@ -164,12 +176,8 @@ website:
           - text: "Statistics for Data Science (sds)"
             href: https://morrison-lab.github.io/sds/
           - text: "---"
-          - text: "Common Mistakes"
-            href: chapters/common-mistakes.qmd
           - text: "Introduction to R"
             href: chapters/intro-to-R.qmd
-          - text: "Exam Formula Sheet"
-            href: chapters/exam-formula-sheet.qmd
           - text: "Package Versions"
             href: chapters/package-versions.qmd
           - text: "Concept Map"
@@ -191,26 +199,34 @@ website:
         contents:
           - chapters/syllabus.qmd
           - chapters/schedule.qmd
-      - section: "Chapters"
+      - section: "Generalized Linear Models"
         contents:
           - chapters/Intro-to-GLMs.qmd
           - chapters/canonical-links.qmd
+      - section: "Linear Models"
+        contents:
           - chapters/Linear-models-overview.qmd
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
           - chapters/independence-diagnostics.qmd
           - chapters/linear-models-inference.qmd
           - chapters/hers-linear-models.qmd
+      - section: "Binary and Count Outcomes"
+        contents:
           - chapters/binary-outcome-associations.qmd
           - chapters/logistic-regression.qmd
           - chapters/fitting-logistic-regression-models.qmd
           - chapters/multiple-logistic-regression.qmd
           - chapters/odds-ratio-alternatives.qmd
           - chapters/count-regression.qmd
+      - section: "Model Building and Extensions"
+        contents:
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
           - chapters/generalized-additive-models.qmd
+      - section: "Survival Analysis"
+        contents:
           - chapters/time-to-event-models.qmd
           - chapters/intro-to-survival-analysis.qmd
           - chapters/nonparametric-survival-analysis.qmd
@@ -219,14 +235,16 @@ website:
           - chapters/building-cox-models.qmd
           - chapters/additive-hazards-models.qmd
           - chapters/parametric-survival-models.qmd
+      - section: "Review"
+        contents:
           - chapters/midterm-2-review-session.qmd
           - chapters/top-ten-concepts.qmd
+          - chapters/exam-formula-sheet.qmd
+          - chapters/common-mistakes.qmd
       - section: "Appendices"
         contents:
           - chapters/appendices-are-prereqs.qmd
-          - chapters/common-mistakes.qmd
           - chapters/intro-to-R.qmd
-          - chapters/exam-formula-sheet.qmd
           - chapters/package-versions.qmd
           - chapters/concept-map.qmd
 
