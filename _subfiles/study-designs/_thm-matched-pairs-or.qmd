@@ -58,6 +58,6 @@ $$ {#eq-matched-pairs-solve}
 
 In @eq-matched-pairs-score, $\expf{\beta} / (\expf{\beta} + 1)$ increases with $\beta$,
 so the derivative decreases with $\beta$.
-The log-likelihood is therefore concave,
+The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
 and the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 :::
