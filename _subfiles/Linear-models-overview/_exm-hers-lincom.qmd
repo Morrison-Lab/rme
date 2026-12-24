@@ -28,7 +28,8 @@ $$ {#eq-hers-lincom}
 
 This effect is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
 so no single line of the regression table shows its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE).
-We compute the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by @thm-ci-diff-means,
+We compute the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by the
+[formula for a difference in means](linear-models-inference.qmd#thm-ci-diff-means), <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 with $\diffvx = (0, 1, 0, 1)$:
 
 ```{r}
