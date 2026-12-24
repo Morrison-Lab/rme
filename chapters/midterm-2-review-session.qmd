@@ -98,7 +98,7 @@ instead of $4$.
 :::
 
 ::: {.solution}
-The number at risk $n_j$ is the number of subjects still under observation
+The number at risk $\nobs_j$ is the number of subjects still under observation
 *just before* time $t_j$ --- that is, everyone who has neither had the event nor
 been censored yet.
 
@@ -161,7 +161,7 @@ $$\ecuhaz(10) = \frac{1}{7} = 0.143,
 Contrast this with [Kaplan-Meier](nonparametric-survival-analysis.qmd#def-KM-estimator), which multiplies [conditional survival
 probabilities](intro-to-survival-analysis.qmd#def-kappa):
 
-$$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{n_j}},
+$$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{\nobs_j}},
 \qquad
 \eskmf{10} = 1 - \tfrac{1}{7} = 0.857$$
 
@@ -250,7 +250,7 @@ from the analysis entirely.
 :::
 
 ::: {.solution}
-A censored subject contributes to the **[risk-set](nonparametric-survival-analysis.qmd#def-risk-set) denominators** ($n_j$) for
+A censored subject contributes to the **[risk-set](nonparametric-survival-analysis.qmd#def-risk-set) denominators** ($\nobs_j$) for
 every event time up to and including their censoring time, because we know they
 survived event-free until then. They **never** contribute to an event
 **numerator** ($d_j$), because no event was observed for them.
