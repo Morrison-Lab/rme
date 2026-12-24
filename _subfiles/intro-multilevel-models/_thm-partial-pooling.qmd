@@ -2,7 +2,8 @@
 #### The partial-pooling estimate of a group mean is a weighted average
 
 In the random-intercept model with known $\mu$, $\sigma_\alpha^2$, and $\sigma^2$,
-the predicted mean of group $j$, $\E{\mu + \alpha_j \given \text{data}}$, is
+let $\bar{y}_j$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) in group $j$.
+Then the predicted mean of group $j$, $\E{\mu + \alpha_j \given \text{data}}$, is
 
 $$
 \est\mu_j = w_j\bar{y}_j + (1 - w_j)\mu,

@@ -2,7 +2,9 @@
 In the [random-intercept model](#def-one-way-re),
 different groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
 and the parameters are known.
-Only the [outcomes](Intro-to-GLMs.qmd#def-outcome) $y_{1j}, \ldots, y_{n_j j}$ of group $j$ therefore depend on its mean $\mu_j$.
+Only the $n_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) of group $j$,
+$y_{1j}, \ldots, y_{n_j j}$,
+depend on its mean $\mu_j$.
 Given $\mu_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\ndist{\mu_j, \sigma^2}$,
 and $\mu_j$ itself has distribution $\ndist{\mu, \sigma_\alpha^2}$.
 
