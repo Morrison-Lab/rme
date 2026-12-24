@@ -10,7 +10,7 @@ where $\rate > 0$.
 
 ---
 
-@fig-exp-pdfs shows some examples of [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) pdfs.
+@fig-exp-pdfs shows some examples of [exponential](@pds:def-exponential) pdfs.
 
 ::::{#fig-exp-pdfs}
 
@@ -59,7 +59,7 @@ ggplot() +
   )
 ```
 
-[Density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with four [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+[Density functions](@pds:def-pdf) of [exponential distributions](@pds:def-exponential) with four [rates](@mds:def-rate).
 
 ::::
 

@@ -2,7 +2,7 @@
 #### Median survival time of an exponential distribution
 
 Suppose patients in a clinical trial have exponentially distributed
-[survival](#def-surv-fn) times with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $\rate = 2$ events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+[survival](#def-surv-fn) times with [rate](@mds:def-rate) $\rate = 2$ events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 What is the median survival time (@def-median-survival)?
 
 Using the exponential inverse survival function from @exm-inv-surv-exp:

@@ -1,9 +1,9 @@
 ::: proof
 
 With [non-informative censoring](#def-noninformative-censoring),
-the factors of the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) that involve $\rate$ are the ones derived in @sec-likelihood-with-censoring.
+the factors of the [likelihood](@sds:def-lik) that involve $\rate$ are the ones derived in @sec-likelihood-with-censoring.
 For person $i$,
-the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\rate$ is, up to a constant:
+the [log-likelihood](@sds:def-loglik) of $\rate$ is, up to a constant:
 
 $$
 \ba
@@ -35,7 +35,7 @@ $$
 \ea
 $$ {#eq-exp-loglik}
 
-The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $\rate$:
+The [score function](@sds:def-score) is the [derivative](@mds:def-derivative) with respect to $\rate$:
 
 $$
 \ba
@@ -58,7 +58,7 @@ $$
 \ea
 $$ {#eq-exp-cens-solve}
 
-The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every $\rate > 0$,
+The [second derivative](@mds:def-second-derivative) is negative for every $\rate > 0$,
 because at least one $d_i$ is 1:
 
 $$
@@ -70,6 +70,6 @@ $$
 $$ {#eq-exp-cens-hess}
 
 So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
-and $\erate$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+and $\erate$ is its only [maximum](@mds:def-maximum).
 
 :::

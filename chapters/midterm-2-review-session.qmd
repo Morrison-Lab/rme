@@ -165,7 +165,7 @@ $$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{n_j}},
 \qquad
 \eskmf{10} = 1 - \tfrac{1}{7} = 0.857$$
 
-The two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) are close but **not** the same.
+The two [estimators](@sds:def-estimator) are close but **not** the same.
 For every $t$, $\esnaaf{t} \ge \eskmf{t}$.
 Reporting the same numbers for both,
 or reporting $\ecuhaz$ where $\esnaa$ was asked for, loses credit.
@@ -550,14 +550,14 @@ hypothesis test agree.
 
 # Summary of the most common errors
 
-@tbl-midterm-2-errors lists each error with its fix.
+@tbl-midterm-2-errors lists each mistake with its fix.
 
 ::: {#tbl-midterm-2-errors}
 
 | # | Exam Q | Topic | The fix |
 |:-:|:------:|:------|:--------|
 | 1 | 1.1 | Risk set after censoring (@sec-risk-set) | Remove **everyone** who has an event *or* is censored from later risk sets. |
-| 2 | 1.1 | [Nelson-Aalen](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) (@sec-na-exp) | [Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [hazards](intro-to-survival-analysis.qmd#def-hazard) $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
+| 2 | 1.1 | [Nelson-Aalen](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) (@sec-na-exp) | [Sum](@mds:def-summation) [hazards](intro-to-survival-analysis.qmd#def-hazard) $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
 | 3 | 1.3 | Reading $\hat S(t)$ (@sec-step-function) | Step function: use the most recent event time $\le t$; give the number. |
 | 4 | 1.4 | Median survival (@sec-median) | First $t$ with $\hat S(t) \le 0.5$ --- not a mean, not an exponential fit. |
 | 5 | 1.5 | Role of censoring (@sec-censoring-role) | Denominator until censoring; never the event numerator. |
@@ -567,6 +567,6 @@ hypothesis test agree.
 | 9 | 2.4 | Comparing two coefficients (@sec-wald) | $\V(\hat\beta_H - \hat\beta_L) = \V_H + \V_L - 2\,\Covt$. |
 | 10 | 2.5 | CI for an HR (@sec-ci-hr) | Build on the log scale, then exponentiate the endpoints. |
 
-The most common errors on the exam, with the question each one came from.
+The most common mistakes on the exam, with the question each one came from.
 
 :::

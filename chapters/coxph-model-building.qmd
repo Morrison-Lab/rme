@@ -535,7 +535,7 @@ $$
 
 ::: notes
 If the estimate $\hat S_i$ is accurate, $r^{CS}_i$
-should have an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t)=1$, 
+should have an [exponential distribution](@pds:def-exponential) with constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t)=1$, 
 which means that these values
 should look like a censored sample from this exponential distribution.
 :::

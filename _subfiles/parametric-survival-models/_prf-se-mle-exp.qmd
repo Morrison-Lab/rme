@@ -1,7 +1,7 @@
 ::: proof
 
 The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log-likelihood](intro-to-survival-analysis.qmd#eq-exp-cens-hess),
-and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is its [inverse](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) at $\rate = \erate$:
+and the [estimated](@sds:def-estimate) [variance](@pds:def-variance) is its [inverse](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) at $\rate = \erate$:
 
 $$
 \ba

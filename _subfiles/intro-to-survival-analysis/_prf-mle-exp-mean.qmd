@@ -1,8 +1,8 @@
 ::: proof
 
-The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mean = 1/\rate$.
+The mean of the [exponential distribution](@pds:def-exponential) is $\mean = 1/\rate$.
 Each $\rate > 0$ has its own $\mean$,
-so the value of $\mean$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\erate$ in @eq-mle-exp:
+so the value of $\mean$ that maximizes the [likelihood](@sds:def-lik) is the one that belongs to $\erate$ in @eq-mle-exp:
 
 $$
 \ba
