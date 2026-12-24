@@ -1,0 +1,6 @@
+::: notes
+@lem-d_logodds-d_vb resembles [the formula for the derivative of log-odds with respect to a covariate pattern](logistic-regression.qmd#lem-d_logodds-d_x),
+but the two are not the same.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) here is with respect to $\vb$,
+and the derivative in that formula is with respect to $\vx$.
+:::

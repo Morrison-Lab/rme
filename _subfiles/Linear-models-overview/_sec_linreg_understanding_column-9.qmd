@@ -1,0 +1,21 @@
+:::{.column width=45%}
+
+```{r}
+#| label: tbl-bw-model-coefs-strat
+#| tbl-cap: "Birthweight model - stratified betas"
+
+bw_lm_strat <-
+  bw |>
+  lm(
+    formula = weight ~ sex + sex:age - 1,
+    data = _
+  )
+
+bw_lm_strat |>
+  parameters() |>
+  print_md(
+    select = "{estimate}"
+  )
+```
+
+:::

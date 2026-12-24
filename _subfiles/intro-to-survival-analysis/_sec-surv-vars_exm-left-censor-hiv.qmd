@@ -1,0 +1,7 @@
+:::{#exm-left-censor-hiv}
+#### Left censoring in HIV testing
+
+-   An individual tests positive for HIV.
+-   If the event is infection with HIV, then we only know that it has
+occurred before the testing time $t$, so this observation is left censored.
+:::

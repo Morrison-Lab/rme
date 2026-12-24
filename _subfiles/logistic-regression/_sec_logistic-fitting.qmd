@@ -1,8 +1,6 @@
-{{< include latex-macros/macros.qmd >}}
-
 ## Model
 
-We estimate the coefficients $\vb$ of the [logistic regression model](#def-logistic-regression), which has three parts:
+We estimate the coefficients $\vb$ of the [logistic regression model](logistic-regression.qmd#def-logistic-regression), which has three parts:
 
 - $Y_i|\vX_i \simind \Ber(\pi(\vX_i))$
 - $\pi(\vx) = \expitf{\eta(\vx)}$

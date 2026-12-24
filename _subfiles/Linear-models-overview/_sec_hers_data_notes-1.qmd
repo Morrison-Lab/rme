@@ -1,0 +1,5 @@
+::: notes
+
+{{< include _subfiles/shared/_sec_hers_intro.qmd >}}
+
+:::

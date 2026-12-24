@@ -1,0 +1,18 @@
+:::{#def-stred}
+
+#### Standardized residuals
+
+For an ordinary linear model,
+the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $i$th residual is
+
+$$
+\eSD{\resid_i} = \hat{\sigma}\sqrt{1-\leverage{ii}}
+$$
+
+so the standardized residual is
+
+$$
+\stdresid_i = \frac{\resid_i}{\eSD{\resid_i}}
+= \frac{\resid_i}{\hat{\sigma}\sqrt{1-\leverage{ii}}}
+$$
+:::
