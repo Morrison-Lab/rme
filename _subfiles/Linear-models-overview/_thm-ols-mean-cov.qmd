@@ -1,7 +1,7 @@
 :::{#thm-ols-mean-cov}
 #### Exact mean and covariance of $\evb$
 
-Under the Gaussian linear regression model (@def-lm-general-form),
+Under the [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
 let $\mX$ be the $n \times (p+1)$ design matrix whose rows are $\tp{\vx_i}$,
 and suppose $\mX$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank).
 Then, conditional on $\mX$,

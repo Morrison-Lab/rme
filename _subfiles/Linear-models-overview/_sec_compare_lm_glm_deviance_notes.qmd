@@ -1,0 +1,3 @@
+::: notes
+The two expressions return the same value.
+:::

@@ -1,0 +1,5 @@
+:::{#def-resid-fitted}
+#### Residuals
+
+{{< include _subfiles/shared/_def-residual-observed-minus-fitted.qmd >}}
+:::

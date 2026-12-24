@@ -1,0 +1,66 @@
+:::{#fig-resid-bw layout-ncol=2}
+
+:::{#fig-bw-resids1-c2}
+
+```{r}
+plot1_interact +
+  facet_wrap(~sex) +
+  geom_segment(
+    aes(
+      x = age,
+      y = predlm2,
+      xend = age,
+      yend = weight,
+      col = sex,
+      group = id
+    ),
+    linetype = "dotted"
+  )
+```
+
+[fitted values](Linear-models-overview.qmd#def-fitted-value)
+
+:::
+
+:::{#fig-resids-intxn-bw}
+```{r}
+
+bw <- bw |>
+  mutate(
+    resids_intxn =
+      weight - fitted(bw_lm2)
+  )
+
+plot_bw_resid <-
+  bw |>
+  ggplot(aes(
+    x = age,
+    y = resids_intxn,
+    linetype = sex,
+    shape = sex,
+    col = sex
+  )) +
+  theme_bw() +
+  xlab("Gestational age (weeks)") +
+  ylab("residuals (grams)") +
+  theme(legend.position = "bottom") +
+  geom_hline(aes(
+    yintercept = 0,
+    col = sex
+  )) +
+  geom_segment(
+    aes(yend = 0),
+    linetype = "dotted"
+  ) +
+  geom_point(alpha = .7)
+# expand_limits(y = 0, x = 0)
+print(plot_bw_resid + facet_wrap(~sex))
+```
+
+[Residuals](#def-resid-fitted)
+
+:::
+
+Fitted values and residuals for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
+
+:::

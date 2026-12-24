@@ -289,7 +289,7 @@ With a single binary observation per covariate pattern,
 the residuals have no meaningful reference distribution
 to assess the model fit against;
 this lack of a reference distribution is why
-[logistic regression](#def-logistic-regression) residuals only work for grouped data,
+[logistic regression](logistic-regression.qmd#def-logistic-regression) residuals only work for grouped data,
 with multiple observations per covariate pattern.
 
 #### Residuals plot by hand
@@ -408,7 +408,7 @@ is the $k$-th diagonal element of $\matr{H}$.
 #### The weighted hat matrix as the GLM analog of the linear-model hat matrix
 
 This weighted hat matrix is the GLM analog
-of [the linear-model hat matrix](Linear-models-overview.qmd#def-hat-matrix);
+of [the linear-model hat matrix](linear-model-diagnostics.qmd#def-hat-matrix);
 the weight matrix $\matr{W}$ reduces to the identity in the ordinary-least-squares case.
 :::
 
@@ -450,7 +450,7 @@ from covariate patterns with small sample sizes can be unreliable (high
 
 #### Deviance residual
 
-Here $\llik_{\text{full}}(x_k)$ is the [saturated model](Linear-models-overview.qmd#def-saturated-model)'s log-likelihood contribution
+Here $\llik_{\text{full}}(x_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s log-likelihood contribution
 from covariate pattern $k$,
 so that summing over the covariate patterns gives the full [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
 
@@ -497,7 +497,7 @@ where $p$ is the number of parameters.
 #### Relation to Cook's distance for linear models
 
 This diagnostic is the GLM analog
-of [Cook's distance](Linear-models-overview.qmd#def-cooks-distance) for linear models,
+of [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) for linear models,
 and shares its closed-form structure.
 :::
 

@@ -1,5 +1,4 @@
-
-If our [Gaussian linear regression model](#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
+If our [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
 
 -   an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
 -   a mean of 0
@@ -21,28 +20,11 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 
 #### Residuals versus fitted values
 
-::: notes
-To look for these issues, we can plot the residuals $\resid_i$ against the [fitted values](#def-fitted-value) $\hat y_i$ (@fig-bw_lm2-resid-vs-fitted).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes.qmd >}}
 
-:::{#fig-bw_lm2-resid-vs-fitted}
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_fig-bw_lm2-resid-vs-fitted.qmd >}}
 
-```{r}
-autoplot(bw_lm2, which = 1, ncol = 1) |> print()
-```
-
-`birthweight` model  (@eq-BW-lm-interact): residuals versus fitted values
-:::
-
-::: notes
-If the model is correct, the blue line should stay flat and close to 0, and the cloud of dots should have the same vertical spread regardless of the fitted value.
-
-If not,
-we probably need to change the functional form
-of the linear component of the mean,
-$$\E{Y \mid X=x} = \b_0 + \b_1 x_1 + \cdots + \b_p x_p$$
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-2.qmd >}}
 
 ---
 
@@ -59,28 +41,10 @@ $$\E{Y \mid X=x} = \b_0 + \b_1 x_1 + \cdots + \b_p x_p$$
 
 #### Residuals versus leverage
 
-::: notes
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-3.qmd >}}
 
-We can also plot our standardized residuals against "[leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage)", which roughly speaking is a measure of how unusual each $x_i$ value is.
-Very unusual $x_i$ values can have extreme effects on the model fit, so we might want to remove those observations as outliers, particularly if they have large residuals.
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_fig-bw_lm2_resid-vs-leverage.qmd >}}
 
-:::
-
-::: {#fig-bw_lm2_resid-vs-leverage}
-
-```{r}
-autoplot(bw_lm2, which = 5, ncol = 1) |> print()
-```
-
-`birthweight` model with interactions (@eq-BW-lm-interact): residuals versus leverage
-:::
-
-::: notes
-The blue line should be relatively flat and close to 0 here.
-The curved dashed contour lines show where [Cook's distance](#def-cooks-distance) equals 0.5 and 1;
-observations near or beyond those contours have substantial influence on the fit
-(see @sec-cooks-distance).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-4.qmd >}}
 
 ---
-

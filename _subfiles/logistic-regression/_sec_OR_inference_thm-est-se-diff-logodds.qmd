@@ -1,0 +1,23 @@
+:::{#thm-est-se-diff-logodds}
+
+#### Estimated variance and standard error of difference in log-odds
+
+$$
+\orange{\eVar{\Delta{\hat\logodds}}} = \orange{\tp{\diffvx}\eS(\diffvx)}
+$${#eq-est-var-difflogodds}
+
+$$
+\teal{\HSE{\Delta{\hat\logodds}}} =
+\teal{\sqrt{\tp{\diffvx}\eS(\diffvx)}}
+$${#eq-est-se-diff-logodds}
+
+:::
+
+::: proof
+By @thm-var-diff-logodds,
+$\Var{\edifflogodds} = \tp{\diffvx}\Sigma(\diffvx)$ (@eq-var-diff-logodds).
+By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+we estimate $\Sigma$ with $\eS \eqdef \widehat{\Covt}(\eb)$,
+which yields @eq-est-var-difflogodds;
+taking the square root gives @eq-est-se-diff-logodds.
+:::

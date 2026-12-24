@@ -1,0 +1,33 @@
+:::{#exm-grouped-binomial-data}
+#### The beetle data in two formats
+
+<!-- no-figure: the example is about the layout of the rows, which the table shows. -->
+
+Bliss exposed 481 beetles to one of eight doses of a poison and recorded which beetles died.
+The grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have eight [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), one for each dose (@tbl-grouped-binomial-data).
+The same data in ungrouped form have 481 rows, one for each beetle.
+
+:::{#tbl-grouped-binomial-data}
+
+```{r}
+#| label: grouped-binomial-data
+#| code-fold: true
+data(BeetleMortality, package = "glmx")
+beetles_grouped <- BeetleMortality
+beetles_ungrouped <- beetles_grouped |>
+  dplyr::mutate(alive = n - died) |>
+  tidyr::pivot_longer(
+    c(died, alive),
+    names_to = "outcome",
+    values_to = "beetles"
+  ) |>
+  tidyr::uncount(beetles) |>
+  dplyr::mutate(dead = as.numeric(outcome == "died"))
+knitr::kable(beetles_grouped)
+```
+
+Grouped beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set): [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) dose, number that died, and number exposed.
+
+:::
+
+:::

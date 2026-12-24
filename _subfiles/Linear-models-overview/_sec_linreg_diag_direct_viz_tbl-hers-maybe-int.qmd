@@ -1,0 +1,30 @@
+::: {.landscape}
+
+:::{#tbl-hers-maybe-int layout-ncol=2}
+
+:::{#tbl-hers-with-int}
+
+
+```{r}
+library(gtsummary)
+hers_lm_with_int |> 
+  tbl_regression(intercept = TRUE)
+```
+With intercept
+:::
+
+:::{#tbl-hers-no-int}
+
+```{r}
+hers_lm_no_int |> 
+  tbl_regression(intercept = TRUE)
+```
+
+No intercept
+:::
+
+`hers` data models with and without intercepts
+
+:::
+
+:::

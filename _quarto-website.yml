@@ -13,8 +13,14 @@ project:
     - chapters/schedule.qmd
     - chapters/Intro-to-GLMs.qmd
     - chapters/Linear-models-overview.qmd
+    - chapters/linear-models-fit-and-selection.qmd
+    - chapters/linear-model-diagnostics.qmd
+    - chapters/linear-models-inference.qmd
     - chapters/binary-outcome-associations.qmd
     - chapters/logistic-regression.qmd
+    - chapters/fitting-logistic-regression-models.qmd
+    - chapters/multiple-logistic-regression.qmd
+    - chapters/odds-ratio-alternatives.qmd
     - chapters/count-regression.qmd
     - chapters/causal-inference.qmd
     - chapters/predictor-selection.qmd
@@ -84,10 +90,22 @@ website:
           - text: "---"
           - text: "Linear Models Overview"
             href: chapters/Linear-models-overview.qmd
+          - text: "Goodness of Fit and Model Selection for Linear Models"
+            href: chapters/linear-models-fit-and-selection.qmd
+          - text: "Diagnostics for Linear Models"
+            href: chapters/linear-model-diagnostics.qmd
+          - text: "Inference about Linear Models"
+            href: chapters/linear-models-inference.qmd
           - text: "Measures of Association for Binary Outcomes"
             href: chapters/binary-outcome-associations.qmd
           - text: "Logistic Regression"
             href: chapters/logistic-regression.qmd
+          - text: "Fitting Logistic Regression Models"
+            href: chapters/fitting-logistic-regression-models.qmd
+          - text: "Multiple Logistic Regression"
+            href: chapters/multiple-logistic-regression.qmd
+          - text: "Alternatives to Reporting Odds Ratios"
+            href: chapters/odds-ratio-alternatives.qmd
           - text: "Count Regression"
             href: chapters/count-regression.qmd
           - text: "Causal Inference"
@@ -160,8 +178,14 @@ website:
         contents:
           - chapters/Intro-to-GLMs.qmd
           - chapters/Linear-models-overview.qmd
+          - chapters/linear-models-fit-and-selection.qmd
+          - chapters/linear-model-diagnostics.qmd
+          - chapters/linear-models-inference.qmd
           - chapters/binary-outcome-associations.qmd
           - chapters/logistic-regression.qmd
+          - chapters/fitting-logistic-regression-models.qmd
+          - chapters/multiple-logistic-regression.qmd
+          - chapters/odds-ratio-alternatives.qmd
           - chapters/count-regression.qmd
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd

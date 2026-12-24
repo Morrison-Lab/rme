@@ -1,0 +1,3 @@
+:::{.notes}
+We could re-write the [interaction](Intro-to-GLMs.qmd#def-interaction) model as a stratified model, with a slope and intercept for each sex:
+:::

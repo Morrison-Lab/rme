@@ -62,6 +62,25 @@ wcgs$chd <- as.integer(wcgs$chd69 == "Yes")
 
 {{< include _subfiles/generalized-additive-models/_sec_gams.qmd >}}
 
+{{< slidebreak >}}
+
+## Modeling more than the mean {#sec-gam-distributional}
+
+A GAM describes how the mean of the [outcome](Intro-to-GLMs.qmd#def-outcome) depends on the [predictors](Intro-to-GLMs.qmd#def-predictors).
+The spread of the outcome can depend on them too.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_def-distributional-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-distributional-sbp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_rem-gamlss2.qmd >}}
+
 # Fitting GAMs in R {#sec-gam-fitting}
 
 {{< include _subfiles/generalized-additive-models/_sec_gam_fitting.qmd >}}
