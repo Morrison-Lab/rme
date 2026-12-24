@@ -795,7 +795,8 @@ look at the largest waiting times and the associated martingale
 residual.
 
 The martingale residuals are all negative for `wtime` \>83 and positive
-for the next smallest value. A reasonable cut-point is 80 months.
+for the next smallest value.
+A reasonable cut-point is 80 months.
 
 #### Updating the model {.unnumbered}
 
