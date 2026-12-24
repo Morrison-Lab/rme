@@ -1,0 +1,28 @@
+:::{#fig-hers-key-vars}
+
+```{r}
+#| code-fold: true
+#| fig-height: 7
+#| fig-width: 8
+library(GGally)
+hers |>
+  dplyr::select(LDL, HT, BMI, statins, age) |>
+  ggpairs(
+    mapping = aes(col = statins),
+    lower = list(continuous = GGally::wrap("points", alpha = 0.3)),
+    columnLabels = c(
+      "LDL (mg/dL)",
+      "HT",
+      "BMI (kg/m²)",
+      "Statins",
+      "Age (yr)"
+    )
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Key variables in `hers` data: outcome (LDL),
+treatment (HT), and [covariates](Intro-to-GLMs.qmd#def-predictors) (BMI, statins, age)
+
+:::

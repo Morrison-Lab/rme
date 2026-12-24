@@ -2,49 +2,7 @@ These paper-and-pencil exercises
 use actual datasets.
 No numerical computation is required.
 
-::: {#exr-lm-eoc-main-effects}
-Main-effects model interpretation.
-
-Adapted from
-the main-effects interpretation exercise in
-[@vittinghoff2e, Chapter 4].
-
-Dataset summary:
-The
-`ToothGrowth`
-dataset contains one row per guinea pig.
-Variable definitions:
-
-- $Y$:
-  tooth length (`len`)
-- $X$:
-  dose (`dose`)
-- $Z$:
-  supplement indicator (`supp`)
-  with
-  $Z=1$
-  for
-  `VC`
-  and
-  $Z=0$
-  for
-  `OJ`
-
-Consider the additive model
-
-$$
-\E{Y|X=x,Z=z}
-= \b_0 + \b_X x + \b_Z z.
-$$
-
-State the interpretation of
-$\b_0$,
-$\b_X$,
-and
-$\b_Z$.
-Which interpretations depend on the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)
-`OJ`?
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-main-effects.qmd >}}
 
 ```{r}
 eoc_tg <-
@@ -101,7 +59,8 @@ that dose effect is the same
 for
 `OJ`
 and
-`VC`.
+`VC`,
+so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in @fig-eoc-lm-main-effects are parallel.
 
 $\b_Z$
 is the mean tooth-length difference
@@ -110,6 +69,9 @@ between
 and
 `OJ`
 at the same dose.
+In @fig-eoc-lm-main-effects,
+the `VC` line is lower than the `OJ` line, <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
+so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_Z$ is negative.
 The interpretations that depend on
 `OJ`
 as the reference level are
@@ -120,51 +82,7 @@ $\b_Z$.
 
 {{< slidebreak >}}
 
-::: {#exr-lm-eoc-interaction}
-Interaction interpretation.
-
-Adapted from
-the interaction-slope interpretation example in
-[@dobson4e, §6.7.1].
-
-Use
-`ToothGrowth`
-as introduced in
-[Exercise @exr-lm-eoc-main-effects].
-Variable definitions:
-
-- $Y$:
-  tooth length (`len`)
-- $X$:
-  dose (`dose`)
-- $Z$:
-  supplement indicator (`supp`)
-  with
-  $Z=1$
-  for
-  `VC`
-  and
-  $Z=0$
-  for
-  `OJ`
-
-Consider the interaction model
-
-$$
-\E{Y|X=x,Z=z}
-= \b_0 + \b_X x + \b_Z z + \b_{XZ}(x\cdot z).
-$$
-
-Using the plot,
-write the slope with respect to
-$X$
-for
-`OJ`
-and for
-`VC`.
-Then interpret
-$\b_{XZ}$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-interaction.qmd >}}
 
 ```{r}
 #| label: fig-eoc-lm-interaction
@@ -212,51 +130,14 @@ between
 `VC`
 and
 `OJ`.
+In @fig-eoc-lm-interaction,
+the `VC` line is steeper than the `OJ` line,
+so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_{XZ}$ is positive.
 :::
 
 {{< slidebreak >}}
 
-::: {#exr-lm-eoc-centering}
-Centering and coefficient changes.
-
-Adapted from
-the centering/reparameterization exercise in
-[@kleinbaum2014applied, Chapter 14].
-
-Dataset summary:
-The
-`PLOS`
-dataset contains one row per paper.
-Variable definitions:
-
-- $Y$:
-  title length (`nchar`)
-- $X$:
-  number of authors (`authors`)
-- $X^*$:
-  centered author count (`authors_centered`),
-  constructed from `authors`,
-  defined as
-  $X^* = X - 10$
-
-Start from
-
-$$
-\E{Y|X=x}
-= \b_0 + \b_Xx.
-$$
-
-Rewrite the model in terms of
-$X^*$.
-Express
-$\g_0$
-and
-$\g_X$
-in terms of
-$\b_0$
-and
-$\b_X$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-centering.qmd >}}
 
 ```{r}
 data(PLOS, package = "dobson")
@@ -336,42 +217,13 @@ $$
 
 Centering shifts the intercept,
 but does not change the slope.
+The two parameterizations give the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line,
+so their lines coincide in @fig-eoc-lm-centering.
 :::
 
 {{< slidebreak >}}
 
-::: {#exr-lm-eoc-diagnostics}
-Diagnostics from observed residual patterns.
-
-Adapted from
-the residual-diagnostics example in
-[@dunn2018generalized, Chapter 3].
-
-Dataset summary:
-The
-`mtcars`
-dataset contains one row per car model.
-Variable definitions:
-
-- $Y$:
-  fuel economy (`mpg`)
-- $X$:
-  vehicle weight (`wt`)
-- $H$:
-  horsepower (`hp`)
-
-Consider the model
-
-$$
-\E{Y|X=x,H=h}
-= \b_0 + \b_Xx + \b_Hh.
-$$
-
-Based on the residual-vs-fitted
-and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot),
-which assumptions look most questionable?
-State one practical follow-up step.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-diagnostics.qmd >}}
 
 ```{r}
 eoc_mtcars <-

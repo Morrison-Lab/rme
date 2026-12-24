@@ -1,0 +1,16 @@
+::: {#exr-pred-fem-parallel}
+
+What's the mean birthweight for a female born at 36 weeks?
+
+```{r}
+#| tbl-cap: "Estimated coefficients for [model @eq-lm-parallel]"
+#| code-fold: false
+#| echo: false
+bw_lm1 |>
+  parameters::parameters() |>
+  parameters::print_md(
+    select = "{estimate}"
+  )
+```
+
+:::
