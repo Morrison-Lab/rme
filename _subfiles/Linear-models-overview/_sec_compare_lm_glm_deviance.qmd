@@ -92,12 +92,26 @@ D = 2\sumin
 $$
 
 **Binomial:**
+Let $y_i$ be the number of successes among the $n_i$ trials in group $i$,
+and let $\est{\pi}_i$ be the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The fitted mean is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of successes:
+
+$$\est{\mu}_i \eqdef n_i \est{\pi}_i$$ {#eq-binomial-fitted-mean}
+
+The deviance compares the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) of successes,
+and the observed and expected counts of failures:
 
 $$
 D = 2\sumin
-\sb{y_i \log\!\paren{\frac{y_i}{\hat\pi_i}}
-+ (n_i - y_i)\log\!\paren{\frac{n_i - y_i}{n_i - \hat\pi_i}}}
-$$
+\sb{y_i \logf{\frac{y_i}{\est{\mu}_i}}
++ (n_i - y_i)\logf{\frac{n_i - y_i}{n_i - \est{\mu}_i}}}
+$$ {#eq-binomial-deviance}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-binomial-deviance.qmd >}}
+
+{{< slidebreak >}}
 
 For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed**
 rather than estimated.
@@ -113,10 +127,22 @@ This asymptotic result replaces the exact F-test used for Gaussian models.
 When some covariate patterns appear more than once (i.e., when there are **replicates**),
 it is important to distinguish between two special models:
 
-- The **saturated model** has one free mean parameter per **distinct covariate pattern**
+- The [saturated model](#def-saturated-model) has one free mean parameter
+  per distinct covariate pattern
   ($q$ parameters, where $q \leq n$ is the number of unique patterns).
-- The **fully parametrized model** has one free mean parameter per **observation**
+- The [fully parametrized model](#def-fully-parametrized-model)
+  has one free mean parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
   ($n$ parameters).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-fully-parametrized-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-fully-parametrized-model.qmd >}}
+
+{{< slidebreak >}}
 
 When there are no replicates ($q = n$), these two coincide.
 When there are replicates ($q < n$), the saturated model constrains all
@@ -181,7 +207,7 @@ $$
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-4.qmd >}}
 
 When binomial data is **ungrouped** (individual Bernoulli observations, $n_i = 1$),
-R uses the **fully parametrized** model as its reference ---
+R uses the [fully parametrized model](#def-fully-parametrized-model) as its reference ---
 assigning $\hat\pi_i = y_i \in \{0, 1\}$ to each individual observation.
 Since each predicted probability is exactly 0 or 1,
 every Bernoulli likelihood contribution equals 1,

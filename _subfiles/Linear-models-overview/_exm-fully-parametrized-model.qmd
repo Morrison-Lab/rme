@@ -1,0 +1,57 @@
+::: {#exm-fully-parametrized-model}
+#### Fully parametrized model for a small dataset
+
+@fig-fully-parametrized-model compares two models
+for the $n = 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in @exm-saturated-model.
+The [saturated model](#def-saturated-model) has 3 mean parameters,
+one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+The [fully parametrized model](#def-fully-parametrized-model) has 6 mean parameters,
+one for each observation.
+The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](Intro-to-GLMs.qmd#def-outcome) of that observation:
+
+$$\est{\mu}_i = y_i$$ {#eq-fully-parametrized-mle}
+
+The two models differ here
+because each covariate pattern has two [replicates](#def-replicates).
+
+:::: {#fig-fully-parametrized-model}
+
+```{r}
+#| fig-alt: >-
+#|   Two panels plotting y against x at x equal to 0, 1 and 2.
+#|   Both panels show the same six observations as black dots,
+#|   two at each value of x.
+#|   In the left panel, a single orange cross at each value of x
+#|   lies halfway between its two dots.
+#|   In the right panel, an orange cross lies on every dot.
+library(ggplot2)
+small_data <- data.frame(
+  x = c(0, 0, 1, 1, 2, 2),
+  y = c(1, 3, 5, 7, 6, 8)
+)
+model_names <- c("Saturated", "Fully parametrized")
+small_fits <- rbind(
+  transform(small_data, model = model_names[1], fit = ave(y, x)),
+  transform(small_data, model = model_names[2], fit = y)
+)
+small_fits$model <- factor(small_fits$model, levels = model_names)
+ggplot(small_fits) +
+  aes(x = x) +
+  geom_point(aes(y = y, shape = "Observed", color = "Observed"), size = 2) +
+  geom_point(aes(y = fit, shape = "Fitted", color = "Fitted"), size = 5) +
+  facet_wrap(~model) +
+  scale_shape_manual(values = c(Observed = 16, Fitted = 4)) +
+  scale_color_manual(values = c(Observed = "black", Fitted = "#D55E00")) +
+  scale_x_continuous(breaks = 0:2) +
+  labs(x = "Covariate, x", y = "Outcome, y", shape = NULL, color = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern),
+and the [fully parametrized model](#def-fully-parametrized-model) fits every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exactly.
+The horizontal axis is marked only at the three covariate patterns.
+
+::::
+
+:::
