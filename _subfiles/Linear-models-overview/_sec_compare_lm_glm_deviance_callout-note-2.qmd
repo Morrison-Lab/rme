@@ -1,5 +1,5 @@
 ::: callout-note
-This reference model is the [subject-specific saturated model](#def-subject-specific-saturated-model) (one parameter per observation),
+This reference model is the [subject-specific saturated model](#def-subject-specific-saturated-model) (one parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)),
 not the **saturated** model (one parameter per distinct covariate pattern).
 They coincide only when there are no repeated covariate patterns ($q = n$).
 When patterns do repeat ($q < n$), the saturated model sets $\hat\pi_k = y_k/n_k$ per pattern,
