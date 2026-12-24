@@ -104,7 +104,7 @@ ggplot2::ggplot(radon_estimates) +
   ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "dotted")) +
   ggplot2::labs(
     x = "Houses sampled in the county (log scale)",
-    y = "County geometric-mean radon\n(pCi/L, log scale)"
+    y = "Geometric mean radon\n(pCi/L, log scale)"
   ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
