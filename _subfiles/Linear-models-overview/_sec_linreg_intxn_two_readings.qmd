@@ -1,4 +1,4 @@
-The solution to @exr-interaction-coef reads the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) as a [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope):
+The solution to @exr-interaction-coef reads the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) as a [difference of](#def-coef-interp-procedure) [slopes](@mds:def-slope):
 how much steeper is one line than the other?
 We can also read it as a [slope of differences](#def-coef-interp-procedure):
 how fast does the gap between the lines change?

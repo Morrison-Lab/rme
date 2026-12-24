@@ -1,0 +1,19 @@
+::: notes
+This procedure gives the interpretation on the **linear predictor scale**.
+For Gaussian linear regression (identity link),
+$\eta(\vx) = \E{Y|\vx}$,
+so the resulting interpretation is directly on the mean outcome scale.
+For other [GLMs](Intro-to-GLMs.qmd#def-glm) and for proportional hazards models,
+the linear predictor is a transformed version of the mean
+(e.g., the log-odds for logistic regression,
+the log-rate for Poisson regression,
+or the log-hazard for Cox models),
+so an additional step --- applying the inverse link or exponentiating ---
+translates the interpretation to the scale of the outcome.
+
+The reference covariate pattern used in step 3 is not arbitrary:
+setting remaining covariates to $0$ is correct when $0$ is
+their reference level (as coded in the model).
+If the reference level for some covariate is not $0$,
+substitute the actual reference value instead.
+:::

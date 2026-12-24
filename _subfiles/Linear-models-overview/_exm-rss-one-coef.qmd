@@ -17,7 +17,7 @@ Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) 
 and $v_j$ is `r signif(v_j, 4)`.
 If we set the coefficient to 0,
 @lem-rss-one-coef says
-that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up
+that the [residual sum of squares](@sds:def-rss) goes up
 by `r format(round(b_j^2 / v_j), big.mark = ",")`.
 The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree:
 the [reduced model](#def-nested-lm) has a residual sum of squares of `r format(round(rss_reduced), big.mark = ",")`,
@@ -48,7 +48,7 @@ ggplot(rss_curve) +
   )
 ```
 
-[Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) to a chosen value
+[Residual sum of squares](@sds:def-rss) after setting the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) to a chosen value
 and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again.
 The line comes from @eq-rss-one-coef,
 and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).

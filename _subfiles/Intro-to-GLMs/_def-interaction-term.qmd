@@ -4,7 +4,7 @@
 
 An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in the [linear predictor](#def-linear-predictor)
 formed by multiplying two (or more) covariates together,
-such as $\b_{jk} x_j x_k$.
+such as $\b_{jk} \predvar_j \predvar_k$.
 A linear predictor with two covariates and their interaction term has the form:
 
 $$

@@ -2,8 +2,9 @@
 #### Interaction coefficient
 <!-- def-prose-ok: the defining relation is stated in words and the linear predictor it refers to is displayed in the interaction-term definition -->
 
-The **interaction coefficient** of an [interaction term](#def-interaction-term) $\b_{jk} x_j x_k$
+The **interaction coefficient** of an [interaction term](#def-interaction-term) $\b_{jk} \predvar_j \predvar_k$
 is its [coefficient](#def-linear-predictor) $\b_{jk}$,
-the number multiplied by the product $x_j x_k$.
+the number multiplied by the product $\predvar_j \predvar_k$
+[@wiktionary_interaction; @wiktionary_coefficient].
 
 :::

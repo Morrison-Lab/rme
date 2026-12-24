@@ -1,0 +1,45 @@
+:::{#def-coef-interp-procedure}
+
+#### General procedure for interpreting a regression coefficient
+
+To derive the interpretation of coefficient $\b_j$
+in a model with [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+$\eta(\vx) = \eta(x_1, \ldots, x_p)$:
+
+1. **Write down the linear predictor** $\eta(x_1, \ldots, x_p)$.
+
+2. **Differentiate or difference** $\eta$ with respect to $x_j$:
+
+   a. If $x_j$ is **continuous**:
+      compute the [partial derivative](https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative) $\deriv{x_j}\eta(\vx)$.
+
+   b. If $x_j$ is **discrete**:
+      compute the one-unit difference
+      $\evalAt{\eta(\vx)}{x_j = a+1} - \evalAt{\eta(\vx)}{x_j = a}$.
+
+   For an [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) $\b_{jk}$
+   (multiplying the product $x_j \cdot x_k$),
+   apply this step twice in sequence:
+   first differentiate or difference $\eta$ with respect to $x_j$
+   to obtain the **slope of $x_j$** as a function of $x_k$;
+   then differentiate or difference that slope with respect to $x_k$
+   (choosing continuous/discrete as appropriate for $x_k$)
+   to obtain the **change in slopes**, which equals $\b_{jk}$.
+
+3. **If any covariates remain, set them to their reference levels**.
+   If [covariates](Intro-to-GLMs.qmd#def-predictors) other than the one(s) used in step 2
+   still appear in the resulting expression,
+   substitute each covariate's [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) for it.
+   This substitution eliminates the corresponding interaction terms
+   and isolates $\b_j$ alone on the right-hand side.
+
+4. **Identify $\b_j$**: the expression from the previous steps equals $\b_j$;
+   write $\b_j = \cdots$ to state the interpretation explicitly.
+
+**Special case --- intercept ($\b_0$):**
+If the coefficient of interest is the intercept $\b_0$,
+skip step 2.
+Apply step 3 directly by setting all covariates to their reference levels:
+$\b_0 = \eta(\text{reference pattern})$.
+
+:::
