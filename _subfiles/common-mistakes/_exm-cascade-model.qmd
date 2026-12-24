@@ -32,7 +32,7 @@ For a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](
 we would change the first two lines.
 To add cholesterol to the model,
 we would add it to $\vx_i$ in the last line,
-and add its coefficient to $\vb$.
+and add its [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) to $\vb$.
 
 @fig-cascade-model shows two lines of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 

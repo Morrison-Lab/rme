@@ -79,7 +79,7 @@ ggplot2::ggplot(loglik_curve) +
   ggplot2::labs(x = "Coefficient of age", y = "Log-likelihood")
 ```
 
-[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the coefficient of age in the WCGS model,
+[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of age in the WCGS model,
 with the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 The dashed line marks the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
