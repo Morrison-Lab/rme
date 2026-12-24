@@ -1520,7 +1520,7 @@ models.
 -   We chose to use a stratified model because of the apparent
     non-proportionality of the hazard for the sex variable.
 -   When we fit interactions with the strata variable, we did not get an
-    improved model (via the [likelihood ratio test](logistic-regression.qmd#def-lrt)).
+    improved model (via the [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt)).
 -   So we use the stratifed model with coefficients that are the same
     across strata.
 
@@ -1988,7 +1988,7 @@ summary(bladder_cox1)
 ```
 
 ::: callout-note
-The [likelihood ratio](logistic-regression.qmd#def-lrt) and score tests assume [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of observations
+The [likelihood ratio](multiple-logistic-regression.qmd#def-lrt) and score tests assume [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of observations
 within a cluster.
 The [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and robust score tests do not.
 :::
