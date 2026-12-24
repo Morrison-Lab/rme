@@ -22,7 +22,7 @@ from `r max(whi$hr)` in year 1 to `r format(min(whi$hr), nsmall = 2)` after year
 The hazard ratio after year 5 is less than 1.
 Did hormone therapy start to protect women after five years?
 Not necessarily:
-a harmful treatment can produce the same pattern (@exm-depletion-susceptibles).
+a harmful treatment can produce the same pattern (@exm-depletion-susceptibles). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on -->
 
 ::::{#fig-whi-period-hr}
 
