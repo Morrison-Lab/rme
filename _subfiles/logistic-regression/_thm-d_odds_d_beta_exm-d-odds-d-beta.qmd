@@ -1,0 +1,26 @@
+:::{#exm-d-odds-d-beta}
+
+#### Evaluating gradient of odds w.r.t. coefficients
+
+Consider a subject with covariate vector $\vx = (1, 2)'$
+and [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\eta = \vx'\vb = 0$,
+so $\odds = \expf{0} = 1$.
+
+By @thm-d_odds_d_beta:
+
+$$
+\ba
+\derivf{\odds}{\vb}
+&= \vx \cdot \odds
+&& \text{(gradient of odds w.r.t. coefficients)}
+\\
+&= \ub{\pmat{1 \\ 2}}_{2 \times 1} \cdot 1
+&& \text{(substitute } \vx = (1,2)' \text{ and } \odds = 1 \text{)}
+\\
+&= \ub{\pmat{1 \\ 2}}_{2 \times 1}
+&& \text{(scalar multiplication)}
+\ea
+$$ {#eq-d-odds-d-beta-example}
+
+The gradient vector indicates that increasing $\beta_0$ or $\beta_1$ increases the [odds](binary-outcome-associations.qmd#def-odds) at rates 1 and 2, respectively.
+:::

@@ -1,0 +1,41 @@
+::: {#exr-lm-eoc-centering}
+Centering and coefficient changes.
+
+Adapted from
+the centering/reparameterization exercise in
+[@kleinbaum2014applied, Chapter 14].
+
+Dataset summary:
+The
+`PLOS`
+dataset contains one row per paper.
+Variable definitions:
+
+- $Y$:
+  title length (`nchar`)
+- $X$:
+  number of authors (`authors`)
+- $X^*$:
+  centered author count (`authors_centered`),
+  constructed from `authors`,
+  defined as
+  $X^* = X - 10$
+
+Start from
+
+$$
+\E{Y|X=x}
+= \b_0 + \b_Xx.
+$$
+
+Rewrite the model in terms of
+$X^*$.
+Express
+$\g_0$
+and
+$\g_X$
+in terms of
+$\b_0$
+and
+$\b_X$.
+:::

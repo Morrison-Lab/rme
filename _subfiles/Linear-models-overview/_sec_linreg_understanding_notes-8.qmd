@@ -1,0 +1,14 @@
+:::{.notes}
+
+Age cancels out in this difference.
+In other words, 
+according to this model, 
+the difference between females and males with the same gestational age 
+is the same for every age.
+
+This characteristic is an assumption of the model
+specified by @eq-lm-parallel.
+It's hardwired into the parametric model structure, 
+even before we estimated values for those parameters.
+
+:::

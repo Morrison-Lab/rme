@@ -1,0 +1,5 @@
+::: notes
+In @fig-plos, articles with more authors tend to have longer titles,
+and the increase levels off as the number of authors grows.
+Title lengths vary widely among articles with the same number of authors.
+:::
