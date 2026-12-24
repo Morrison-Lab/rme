@@ -751,7 +751,7 @@ survfit(
   scale_y_continuous(
     trans = "log10",
     labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-    name = "Cumulative hazard (log scale)"
+    name = expression("Cumulative hazard " * Lambda(t) * " (log scale)")
   ) +
   theme(legend.position = "bottom", legend.title = element_blank())
 ```
