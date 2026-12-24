@@ -2,7 +2,10 @@
 title: "Models for Binary Outcomes"
 subtitle: "Logistic regression and variations"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-logistic-regression.html
+      - ../moved-anchors.html
   revealjs:
     output-file: logistic-regression-slides.html
   pdf:
@@ -112,118 +115,6 @@ for both continuous and [categorical predictors](https://morrison-lab.github.io/
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_rem-odds-multiplier-name.qmd >}}
-
-# Estimating logistic regression models
-
-::: {.callout-tip title="Video lecture"}
-David Rocke's Epi 204 lecture
-[*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4)
-([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf))
-covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](#def-logistic-regression),
-[deviance](linear-models-fit-and-selection.qmd#def-deviance),
-and comparing models with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [deviance tests](#def-deviance-test)
-[@rocke2021epi204].
-:::
-
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc)
-introduces the idea of maximum likelihood estimation
-[@starmer-statquest].
-:::
-
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Logistic Regression Details Pt 2: Maximum Likelihood*](https://www.youtube.com/watch?v=BfKanl1aSG0)
-shows how maximum likelihood estimation fits a logistic regression curve
-[@starmer-statquest].
-:::
-
-{{< include _subfiles/logistic-regression/_sec_logistic-fitting.qmd >}}
-
-# Inference for logistic regression models
-
-::: {.callout-tip title="Video lecture"}
-David Rocke's Epi 204 lecture
-[*Inference for Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-06.mp4)
-([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-3%20Inference%20for%20Logistic%20Regression.pdf))
-covers [likelihood ratio tests](#def-lrt) for nested models,
-[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval),
-and [interaction terms](Intro-to-GLMs.qmd#def-interaction),
-using the Evans County heart disease data
-[@rocke2021epi204].
-:::
-
-## Inference for individual predictor coefficients
-
-### Wald tests and confidence intervals
-
-{{< include _subfiles/logistic-regression/_sec_logistic_wald.qmd >}}
-
-## Inference for predicted probabilities
-
-{{< include _subfiles/logistic-regression/_sec_logistic_pred_inference.qmd >}}
-
-## Inference for odds ratios {#sec-or-inference}
-
-{{< include _subfiles/logistic-regression/_sec_OR_inference.qmd >}}
-
-# Multiple logistic regression
-
-{{< include _subfiles/logistic-regression/_sec_exm_wcgs.qmd >}}
-
-# Model comparisons for logistic models {#sec-gof}
-
-::: {.callout-tip title="Video lecture"}
-David Rocke's Epi 204 lecture
-[*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4)
-([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf))
-covers the [deviance goodness-of-fit test](#def-deviance-test)
-and the [Hosmer-Lemeshow test](#def-hosmer-lemeshow)
-[@rocke2021epi204].
-:::
-
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Saturated Models and Deviance*](https://www.youtube.com/watch?v=9T0wlKdew6I)
-explains [saturated models](linear-models-fit-and-selection.qmd#def-saturated-model), [null deviance](linear-models-fit-and-selection.qmd#def-null-deviance), and residual deviance
-[@starmer-statquest].
-:::
-
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Logistic Regression Details Pt 3: R-squared and p-value*](https://www.youtube.com/watch?v=xxFYro8QuXA)
-explains a likelihood-based pseudo-$R^2$ for [logistic regression](#def-logistic-regression)
-and the [likelihood ratio test](#def-lrt) of the fitted model against the intercept-only model
-[@starmer-statquest].
-:::
-
-{{< include _subfiles/logistic-regression/_sec_logistic_gof.qmd >}}
-
-# Residual-based diagnostics
-
-::: {.callout-tip title="Video lecture"}
-David Rocke's Epi 204 lecture
-[*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4)
-([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf))
-covers residuals, [leverage](#def-leverage-glm), and influence diagnostics
-for grouped and ungrouped logistic models,
-and [overdispersion](count-regression.qmd#def-overdispersion)
-[@rocke2021epi204].
-:::
-
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Deviance Residuals*](https://www.youtube.com/watch?v=JC56jS2gVUE)
-explains how [deviance residuals](#def-deviance-residual-logistic) are computed and used
-[@starmer-statquest].
-:::
-
-{{< include _subfiles/logistic-regression/_sec_logistic_dx.qmd >}}
-
-# Alternatives to reporting odds ratios
-
-{{< include _subfiles/logistic-regression/_sec-OR-alternatives.qmd >}}
 
 # Further reading
 
