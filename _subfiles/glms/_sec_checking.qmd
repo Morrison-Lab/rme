@@ -15,9 +15,9 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 ::: {#def-pearson-residual-glm}
 #### Pearson residual
 
-The **Pearson residual** for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm)
-is the gap between the [outcome](#def-outcome) and its [fitted value](Linear-models-overview.qmd#def-fitted-value),
-divided by the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the outcome:
+The **Pearson residual** $r_i$ for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm)
+is the gap between the [outcome](#def-outcome) $y_i$ and its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean $\est{\mu}_i$,
+divided by $\sqrt{V(\est{\mu}_i)}$, the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the outcome:
 
 $$
 r_i \eqdef \frac{y_i - \est{\mu}_i}{\sqrt{V(\est{\mu}_i)}}.
