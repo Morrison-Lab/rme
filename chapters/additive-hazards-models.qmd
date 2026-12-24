@@ -34,6 +34,11 @@ From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) 
 
 {{< include _subfiles/additive-hazards/_setup-anderson.qmd >}}
 
+The examples with [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) use the [`anderson` leukemia study](building-cox-models.qmd#revisiting-the-leukemia-dataset-anderson),
+which follows 42 patients,
+half on a new treatment and half on the standard treatment,
+until relapse.
+
 # The model {#sec-additive-hazards}
 <!-- No slidebreak here: the heading shares its slide with the def-additive-haz div. -->
 
