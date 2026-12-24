@@ -49,11 +49,26 @@ jobs:
               - 'chapters/**/*.qmd'
               - '_subfiles/**'
               - '*.scss'
+              # Files that the Quarto settings or a page's own header use, such as
+              # _mobile-toc.html: a PR that changed only that file got a green
+              # `build / build` with no render behind it (rme#1692).
+              - '*.html'
+              - '*.tex'
+              - 'filters/**'
+              - 'chapters/*.js'
+              - 'tools/build_dependency_graph.py'
+              # Images and data that the chapters read.
+              - 'images/**'
+              - 'Data/**'
+              - 'inst/extdata/**'
+              # R startup files, which set up the session the chapters run in.
+              - '.Rprofile'
+              - 'renv/**'
               - 'latex-macros'
               - 'references.bib'
               # Dependency changes are the changes most likely to alter rendered
               # output, yet without these two entries a version-only PR got no
-              # render at all: this is the only workflow that runs quarto render,
+              # render at all: this was the only workflow that ran quarto render,
               # and it has no workflow_dispatch. The first render against new
               # package versions therefore happened post-merge on main, where a
               # failure breaks the published site instead of a PR check (rme#1075).
