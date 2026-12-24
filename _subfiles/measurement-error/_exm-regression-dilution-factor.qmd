@@ -1,7 +1,7 @@
 :::{#exm-regression-dilution-factor}
 #### Predicting and correcting the flatter slope
 
-By @rem-reliability-ratio, the [reliability ratio](#def-reliability-ratio) is at most 1,
+By @lem-reliability-ratio, the [reliability ratio](#def-reliability-ratio) is at most 1,
 so classical error moves the [slope](#def-population-slope) toward 0.
 
 The reliability ratio of measured BMI is `r sprintf("%.3f", bmi_reliability)` (@exm-reliability-ratio),

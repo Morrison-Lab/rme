@@ -156,7 +156,9 @@ such as a person's usual blood pressure, cholesterol, or diet.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/measurement-error/_rem-reliability-ratio.qmd >}}
+{{< include _subfiles/measurement-error/_lem-reliability-ratio.qmd >}}
+
+{{< include _subfiles/measurement-error/_prf-reliability-ratio.qmd >}}
 
 {{< slidebreak >}}
 

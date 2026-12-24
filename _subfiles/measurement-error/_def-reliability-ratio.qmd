@@ -1,10 +1,12 @@
 :::{#def-reliability-ratio}
 #### Reliability ratio
 
-Let $W$ be a measured value of a variable $X$.
-The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value:
+<!-- check-example-placement: allow: @exm-reliability-ratio, after the lemma, uses both -->
 
-$$\lambda \eqdef \frac{\Var{X}}{\Var{W}}$${#eq-reliability-ratio}
+Let $W$ be a measured value of a variable $\Predvar$.
+The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [@wiktionary_reliability; @wiktionary_ratio]:
+
+$$\lambda \eqdef \frac{\Var{\Predvar}}{\Var{W}}$${#eq-reliability-ratio}
 
 [@berglund2012regression].
 :::

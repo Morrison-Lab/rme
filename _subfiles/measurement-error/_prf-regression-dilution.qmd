@@ -1,27 +1,27 @@
 ::: proof
-Adding $U$ to $X$ does not change the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) with $Y$:
+Adding $U$ to $\Predvar$ does not change the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) with $\Outvar$:
 
 $$
 \ba
-\Cov{W, Y}
-&= \Cov{X + U, Y} && \text{(classical error)}
-\\&= \Cov{X, Y} + \Cov{U, Y} && \text{(covariance of a sum)}
-\\&= \Cov{X, Y} + 0 && \text{(independence)}
-\\&= \Cov{X, Y} && \text{(adding 0)}
+\Cov{W, \Outvar}
+&= \Cov{\Predvar + U, \Outvar} && \text{(classical error)}
+\\&= \Cov{\Predvar, \Outvar} + \Cov{U, \Outvar} && \text{(covariance of a sum)}
+\\&= \Cov{\Predvar, \Outvar} + 0 && \text{(independence)}
+\\&= \Cov{\Predvar, \Outvar} && \text{(adding 0)}
 \ea
 $${#eq-regression-dilution-cov}
 
-Adding $U$ to $X$ does change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+Adding $U$ to $\Predvar$ does change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
 which is the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [slope](#def-population-slope):
 
 $$
 \ba
-\beta_W
-&= \frac{\Cov{W, Y}}{\Var{W}} && \text{(definition of the slope)}
-\\&= \frac{\Cov{X, Y}}{\Var{W}} && \text{(covariance unchanged)}
-\\&= \frac{\Var{X}}{\Var{W}} \cdot \frac{\Cov{X, Y}}{\Var{X}} && \text{(times $\Var{X} / \Var{X}$)}
-\\&= \lambda \cdot \frac{\Cov{X, Y}}{\Var{X}} && \text{(definition of $\lambda$)}
-\\&= \lambda \beta_X && \text{(definition of $\beta_X$)}
+\regcoef_W
+&= \frac{\Cov{W, \Outvar}}{\Var{W}} && \text{(definition of the slope)}
+\\&= \frac{\Cov{\Predvar, \Outvar}}{\Var{W}} && \text{(covariance unchanged)}
+\\&= \frac{\Var{\Predvar}}{\Var{W}} \cdot \frac{\Cov{\Predvar, \Outvar}}{\Var{\Predvar}} && \text{(times $\Var{\Predvar} / \Var{\Predvar}$)}
+\\&= \lambda \cdot \frac{\Cov{\Predvar, \Outvar}}{\Var{\Predvar}} && \text{(definition of $\lambda$)}
+\\&= \lambda \regcoef_\Predvar && \text{(definition of $\regcoef_\Predvar$)}
 \ea
 $${#eq-regression-dilution-proof}
 :::

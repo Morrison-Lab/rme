@@ -1,14 +1,14 @@
 ::: proof
-$W_1$ and $W_2$ share only the true value $X$:
+$W_1$ and $W_2$ share only the true value $\Predvar$:
 
 $$
 \ba
 \Cov{W_1, W_2}
-&= \Cov{X + U_1, X + U_2} && \text{(classical error)}
-\\&= \Cov{X, X} + \Cov{X, U_2} && \text{(covariance of sums)}
-\\&\quad + \Cov{U_1, X} + \Cov{U_1, U_2}
-\\&= \Cov{X, X} + 0 + 0 + 0 && \text{(independence)}
-\\&= \Var{X} && \text{(covariance with itself)}
+&= \Cov{\Predvar + U_1, \Predvar + U_2} && \text{(classical error)}
+\\&= \Cov{\Predvar, \Predvar} + \Cov{\Predvar, U_2} && \text{(covariance of sums)}
+\\&\quad + \Cov{U_1, \Predvar} + \Cov{U_1, U_2}
+\\&= \Cov{\Predvar, \Predvar} + 0 + 0 + 0 && \text{(independence)}
+\\&= \Var{\Predvar} && \text{(covariance with itself)}
 \ea
 $${#eq-reliability-cov}
 
@@ -20,9 +20,9 @@ $$
 \ba
 \Cor{W_1, W_2}
 &= \frac{\Cov{W_1, W_2}}{\sqrt{\Var{W_1} \Var{W_2}}} && \text{(definition of correlation)}
-\\&= \frac{\Var{X}}{\sqrt{\Var{W_1} \Var{W_2}}} && \text{(shared true value)}
-\\&= \frac{\Var{X}}{\sqrt{\Var{W} \Var{W}}} && \text{(equal variances)}
-\\&= \frac{\Var{X}}{\Var{W}} && \text{(square root of a square)}
+\\&= \frac{\Var{\Predvar}}{\sqrt{\Var{W_1} \Var{W_2}}} && \text{(shared true value)}
+\\&= \frac{\Var{\Predvar}}{\sqrt{\Var{W} \Var{W}}} && \text{(equal variances)}
+\\&= \frac{\Var{\Predvar}}{\Var{W}} && \text{(square root of a square)}
 \\&= \lambda && \text{(definition of $\lambda$)}
 \ea
 $${#eq-reliability-correlation-proof}
