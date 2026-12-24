@@ -1,0 +1,19 @@
+:::{#exr-logodds-ci}
+
+Find a 95% confidence interval for the log-odds $\logodds(\vx) = \vx'\vb$.
+
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-logodds-ci}
+
+By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle),
+a 95% confidence interval for $\logodds(\vx)$
+can be constructed as:
+
+$$\hat\logodds(\vx) \pm 1.96 * \teal{\HSE{\hat\logodds(\vx)}}$$
+
+where $\hat\logodds(\vx) = \vx'\eb$.
+
+:::

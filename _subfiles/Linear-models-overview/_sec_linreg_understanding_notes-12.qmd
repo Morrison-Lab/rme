@@ -1,0 +1,25 @@
+::: notes
+If you want to understand a coefficient in a model with interactions, 
+collect terms for the corresponding variable, 
+and you will see which other covariates interact with the variable 
+whose coefficient you are interested in.
+In this case, 
+the association between
+$A$ (age) varies between males and females (that is, by sex $S$).
+^[some call this kind of variation "interaction" or "effect modification",
+but "act", "effect", "modify", and "by" all suggest causality, 
+which we are not prepared to assess here;
+let's try to avoid using causal terms, 
+unless we are constructing a causal model.]
+So the slope of $Y$ with respect to $A$ depends on the value of $M$.
+According to this model, there is no such thing as 
+"*the* slope of birthweight with respect to age". 
+There are two slopes, one for each sex.
+We can only talk about 
+"the slope of birthweight with respect to age among males" 
+and "the slope of birthweight with respect to age among females".
+Then: 
+each non-interaction slope coefficient is the difference in means 
+per unit difference in its corresponding variable, 
+when all interacting variables are set to 0.
+:::

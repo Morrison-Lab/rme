@@ -1,0 +1,5 @@
+::: notes
+If we have a lot of [covariates](Intro-to-GLMs.qmd#def-predictors) in our dataset, we might want to choose a small subset to use in our model.
+
+There are a few possible metrics to consider for choosing a "best" model.
+:::

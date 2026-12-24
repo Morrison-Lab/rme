@@ -17,11 +17,7 @@ manual_std_resid
 rstandard(bw_lm2)
 ```
 
-::: notes
-These residual vectors are nearly identical.
-Any differences are from numerical rounding.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-1.qmd >}}
 
 ---
 
@@ -81,7 +77,10 @@ bw |>
 
 ::: notes
 
-Now let's build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram):
+Now let's build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram).
+In @fig-marg-dist-resid,
+one group of [residuals](#def-resid-fitted) lies below zero and another lies well above zero,
+with very few in between:
 
 :::
 
@@ -96,10 +95,7 @@ resid_marginal_hist <-
 print(resid_marginal_hist)
 ```
 
-::: notes
-Hard to tell with this small amount of data, but I'm a bit concerned that the histogram doesn't show a bell-curve shape.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-3.qmd >}}
 
 ---
 
@@ -115,14 +111,7 @@ std_resid_marginal_hist <-
 print(std_resid_marginal_hist)
 ```
 
-::: notes
-This standardized residual histogram looks similar,
-although the scale of the x-axis got narrower,
-because we divided by $\hat\sigma$ (roughly speaking).
-
-Still hard to tell if the distribution is Gaussian.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-4.qmd >}}
 
 ---
 

@@ -1,0 +1,39 @@
+:::{#exm-interaction-mean-scale}
+#### Differences in the mean without an interaction term
+
+Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate.
+Suppose a [logistic regression](logistic-regression.qmd#def-logistic-regression) has [linear predictor](#def-linear-predictor)
+
+$$\eta(x, z) = -2 + x + z,$$ {#eq-interaction-mean-scale-eta}
+
+with no [interaction term](#def-interaction-term),
+so that the [outcome](#def-outcome) mean is $\mu(x, z) = \expitf{\eta(x, z)}$,
+the [inverse](#def-inverse-link) of the [logit](logistic-regression.qmd#def-logodds) link applied to $\eta(x, z)$.
+
+The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
+so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+The difference in the mean per unit difference in $x$ is not the same for both values of $z$: <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
+it is 0.150
+when $z = 0$ (from 0.119 to 0.269)
+and 0.231
+when $z = 1$ (from 0.269 to 0.500).
+On the scale of the mean, then, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+the curves for $z = 0$ and $z = 1$ in @fig-interaction-mean-scale are not parallel,
+although the linear predictor has no interaction term.
+
+:::{#fig-interaction-mean-scale}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x."
+curves <- expand.grid(x = seq(-4, 4, by = 0.05), z = c(0, 1))
+curves$mu <- plogis(-2 + curves$x + curves$z)
+curves$z <- factor(curves$z)
+ggplot2::ggplot(curves, ggplot2::aes(x = x, y = mu, color = z)) +
+  ggplot2::geom_line() +
+  ggplot2::labs(x = "Covariate x", y = "Mean of the outcome")
+```
+
+Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
+:::
+:::

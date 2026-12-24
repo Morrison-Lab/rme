@@ -1,0 +1,25 @@
+:::{#cor-d_odds_d_beta}
+
+#### Gradient of odds w.r.t. coefficients in terms of probability
+
+$$
+\ub{\derivf{\odds}{\vb}}_{(p+1) \times 1}
+= \ub{\vx}_{(p+1) \times 1} \cdot \frac{\pi}{1-\pi}
+$$ {#eq-d-odds-d-beta-prob}
+
+:::
+
+::: proof
+By @thm-d_odds_d_beta and the definition of [odds](binary-outcome-associations.qmd#def-odds) in terms of probability $\pi$:
+
+$$
+\ba
+\derivf{\odds}{\vb}
+&= \red{\vx} \teal{\odds}
+&& \text{(gradient of odds w.r.t. coefficients)}
+\\
+&= \red{\vx} \frac{\pi}{1-\pi}
+&& \text{(odds in terms of probability: } \odds = \frac{\pi}{1-\pi} \text{)}
+\ea
+$$ {#eq-d-odds-d-beta-prob-proof}
+:::

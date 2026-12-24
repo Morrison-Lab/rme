@@ -28,6 +28,6 @@ beetles_glm_grouped_centered |>
   parameters::print_md()
 ```
 
-Fitted [logistic regression model](#def-logistic-regression) for `beetles` data, with `dose` centered
+Fitted [logistic regression model](logistic-regression.qmd#def-logistic-regression) for `beetles` data, with `dose` centered
 
 :::
