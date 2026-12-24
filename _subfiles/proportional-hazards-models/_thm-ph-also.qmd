@@ -3,7 +3,7 @@
 #### The log-hazard is the baseline log-hazard plus a linear combination of the covariates
 
 If $\haz(t|\vx) = \haz_0(t)\hazfactor(\vx)$ and $\hazfactor(\vx) = \expf{\reglincomb}$,
-then the [log-hazard](#def-loghaz) is the [baseline log-hazard](#def-base-loghaz) plus a [linear combination](@mds:def-linear-combination) of the [covariates](Intro-to-GLMs.qmd#def-predictors):
+then the [log-hazard](#def-loghaz) is the [baseline log-hazard](#def-base-loghaz) plus a [linear combination](@lads:def-linear-combination) of the [covariates](Intro-to-GLMs.qmd#def-predictors):
 
 $$
 \loghaz(t|\vx) = \loghaz_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
