@@ -1,7 +1,7 @@
-Alternatively, we could define $\beta_0(t) \eqdef \logf{\haz_0(t)}$, and then:
+Alternatively, we could define $\regcoef_0(t) \eqdef \logf{\haz_0(t)}$, and then: <!-- check-informal-definitions: allow: local notation for one equation -->
 
 $$
-\loghaz(t|\vx) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p
+\loghaz(t|\vx) = \regcoef_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
 $$ {#eq-ph-time-varying-intercept}
 
 {{< slidebreak >}}
