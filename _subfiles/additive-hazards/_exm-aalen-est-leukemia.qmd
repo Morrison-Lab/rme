@@ -58,7 +58,7 @@ The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.git
 
 @tbl-aalen-est-leukemia gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from `aareg()`.
 The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`:
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](intro-to-survival-analysis.qmd#def-hazard) is less with the new treatment and greater with a larger `logwbc`. <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](intro-to-survival-analysis.qmd#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
 
 :::{#tbl-aalen-est-leukemia}
 

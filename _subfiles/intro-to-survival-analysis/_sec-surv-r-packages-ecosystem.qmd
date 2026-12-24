@@ -53,7 +53,7 @@ Advanced regression modeling including survival models with tools for model vali
 - **[`cmprsk`](https://cran.r-project.org/web/packages/cmprsk/index.html)**: Competing risks regression using the Fine-Gray model
 - **[`mstate`](https://cran.r-project.org/web/packages/mstate/index.html)**: Multi-state survival models for complex event histories
 - **[`timereg`](https://cran.r-project.org/web/packages/timereg/index.html)**: Flexible regression models for survival data,
-including additive hazards models <!-- check-forward-crossrefs: allow: a list of what a package does -->
+including [additive hazards models](building-cox-models.qmd#def-additive-haz) <!-- check-forward-crossrefs: allow: a list of what a package does -->
 - **[`frailtypack`](https://cran.r-project.org/web/packages/frailtypack/index.html)**: Frailty models for clustered or recurrent event data
 - **[`riskRegression`](https://cran.r-project.org/web/packages/riskRegression/index.html)**: Risk prediction models and performance evaluation
 - **[`pec`](https://cran.r-project.org/web/packages/pec/index.html)**: Prediction error curves for survival model validation
