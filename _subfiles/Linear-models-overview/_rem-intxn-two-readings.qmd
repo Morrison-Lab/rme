@@ -10,7 +10,7 @@ Choose the reading that matches the [covariate](Intro-to-GLMs.qmd#def-predictors
 
 The first equality in @eq-intxn-two-readings doesn't use the straight lines in the model,
 as @eq-intxn-swap shows.
-It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(m,a)$ that has a slope with respect to $a$.
+It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mean(m,a)$ that has a slope with respect to $a$.
 The straight lines are what make the common value a single number, $\b_{AM}$,
 instead of a function of $a$.
 :::

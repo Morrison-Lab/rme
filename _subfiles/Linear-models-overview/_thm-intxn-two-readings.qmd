@@ -2,16 +2,16 @@
 #### The interaction coefficient is a difference of slopes and a slope of differences
 
 In [Model @eq-BW-lm-interact],
-let $\mu(m,a) \eqdef \E{Y \given M=m, A=a}$ be the mean birthweight
+let $\mean(m,a) \eqdef \condE{\Outvar}{M=m, A=a}$ be the mean birthweight
 for sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($1$ for males and $0$ for females) and gestational age $a$.
-Let $\delta(a) \eqdef \mu(1,a) - \mu(0,a)$ be the [difference](#def-coef-interp-procedure) in mean birthweight
+Let $\delta(a) \eqdef \mean(1,a) - \mean(0,a)$ be the [difference](#def-coef-interp-procedure) in mean birthweight
 between males and females with gestational age $a$.
 Then the [slope of](#def-coef-interp-procedure) $\delta$ is the difference between the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for males and the slope for females,
 and both are equal to $\b_{AM}$:
 
 $$
 \deriv{a}\delta(a)
-= \deriv{a}\mu(1,a) - \deriv{a}\mu(0,a)
+= \deriv{a}\mean(1,a) - \deriv{a}\mean(0,a)
 = \b_{AM}
 $$ {#eq-intxn-two-readings}
 
@@ -24,10 +24,10 @@ which gives the first equality in @eq-intxn-two-readings:
 $$
 \ba
 \deriv{a}\delta(a)
-&= \deriv{a}\paren{\mu(1,a) - \mu(0,a)}
+&= \deriv{a}\paren{\mean(1,a) - \mean(0,a)}
 && \text{(definition of } \delta\text{)}
 \\
-&= \deriv{a}\mu(1,a) - \deriv{a}\mu(0,a)
+&= \deriv{a}\mean(1,a) - \deriv{a}\mean(0,a)
 && \text{(linearity)}
 \ea
 $$ {#eq-intxn-swap}
@@ -37,7 +37,7 @@ To show the second equality, we first simplify $\delta(a)$:
 $$
 \ba
 \delta(a)
-&= \mu(1,a) - \mu(0,a)
+&= \mean(1,a) - \mean(0,a)
 \\
 &= \paren{\b_0 + \b_A a + \b_M \cdot 1 + \b_{AM} (a \cdot 1)}
 \\
