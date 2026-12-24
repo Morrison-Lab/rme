@@ -1,0 +1,19 @@
+:::{#def-autoregressive-errors}
+#### Autoregressive errors
+
+Let $\eps_t$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean)
+of the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) at position $t$ of the ordered [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+in a [linear regression model](Linear-models-overview.qmd#def-lm-general-form).
+
+The errors are **autoregressive of order $p$**,
+written **AR($p$)**,
+if each error is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the $p$ errors before it,
+plus new [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise):
+
+$$
+\eps_t = \rho_1 \eps_{t-1} + \cdots + \rho_p \eps_{t-p} + u_t
+$$ {#eq-autoregressive-errors}
+
+Here $\rho_1, \ldots, \rho_p$ are constants,
+and the noise terms $u_t$ are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) with mean zero.
+:::

@@ -1,0 +1,118 @@
+---
+title: "Diagnostics for Independent Errors"
+subtitle: "Autocorrelated residuals in ordered data"
+format:
+  html: default
+  revealjs:
+    output-file: independence-diagnostics-slides.html
+  pdf:
+    output-file: independence-diagnostics-handout.pdf
+  docx:
+    output-file: independence-diagnostics-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the independence section of the linear model diagnostics chapter and adds no topic -->
+
+The [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) assumption means that the model errors are independent,
+or at least [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated),
+across observations after conditioning on the [predictors](Intro-to-GLMs.qmd#def-predictors) in the model.
+Because those errors are unobserved,
+we usually assess this assumption using residual-based plots and formal tests.
+
+For data with a natural ordering
+(for example, time, spatial location, or clinic visit sequence),
+we usually assess independence with both plots and formal tests
+[@kutner2005applied, Chapter 12; @chatterjee2015regression, Chapter 8].
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Diagnostics for Linear Models](linear-model-diagnostics.qmd) chapter:
+
+- the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of a [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+:::
+
+# Correlated errors {#sec-correlated-errors}
+
+<!-- No slidebreak here: the heading shares its slide with the def-autoregressive-errors div. -->
+{{< include _subfiles/Linear-models-overview/_def-autoregressive-errors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-resid-autocorrelation.qmd >}}
+
+# The Durbin-Watson test {#sec-durbin-watson}
+
+<!-- No slidebreak here: the heading shares its slide with the def-durbin-watson-diagnostic div. -->
+{{< include _subfiles/Linear-models-overview/_def-durbin-watson-diagnostic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exr-durbin-watson-autocorrelation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-durbin-watson-autocorrelation.qmd >}}
+
+{{< slidebreak >}}
+
+A [Durbin-Watson statistic](#def-durbin-watson-diagnostic) near 2 suggests little first-order autocorrelation.
+Values well under 2 suggest positive autocorrelation,
+and values well over 2 suggest negative autocorrelation.
+
+The [Durbin-Watson test](#def-durbin-watson-diagnostic) assumes [AR(1) errors](#def-autoregressive-errors),
+with coefficient $\rho_1$.
+Its [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that $\rho_1$ is zero,
+and the alternative can be one-sided or two-sided,
+depending on whether we suspect positive,
+negative,
+or any serial correlation
+[@kutner2005applied, Chapter 12].
+It is less straightforward in models with lagged [outcomes](Intro-to-GLMs.qmd#def-outcome)
+[@kutner2005applied, Chapter 12].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-durbin-watson-nile.qmd >}}
+
+# The Breusch-Godfrey test {#sec-breusch-godfrey}
+
+<!-- No slidebreak here: the heading shares its slide with the def-breusch-godfrey-regression div. -->
+{{< include _subfiles/Linear-models-overview/_def-breusch-godfrey-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-breusch-godfrey-diagnostic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-breusch-godfrey-null.qmd >}}
+
+The proof uses large-sample theory that is beyond the scope of these notes.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-breusch-godfrey-nile.qmd >}}
+
+# Choosing diagnostics {#sec-choose-independence-diagnostics}
+
+<!-- No slidebreak here: the heading shares its slide with the def-independence-diagnostics div. -->
+{{< include _subfiles/Linear-models-overview/_def-independence-diagnostics.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_independence_examples.qmd >}}
+
+{{< slidebreak >}}
+
+No single diagnostic is definitive.
+In practice,
+we combine visual and formal diagnostics,
+and interpret them in the context of study design
+[@kutner2005applied, Chapter 12; @draper2014applied, Chapter 7].
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

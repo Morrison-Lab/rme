@@ -1,0 +1,12 @@
+:::{#def-resid-autocorrelation}
+#### Lag-1 residual autocorrelation
+
+Let $\resid_t$ be the [residual](linear-model-diagnostics.qmd#def-resid-fitted) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $t$
+in a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) with an [intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+The **lag-1 residual autocorrelation** describes
+how strongly each residual resembles the one before it:
+
+$$
+r_1 \eqdef \frac{\sum_{t=2}^n \resid_t \resid_{t-1}}{\sum_{t=1}^n \resid_t^2}
+$$ {#eq-resid-autocorrelation}
+:::

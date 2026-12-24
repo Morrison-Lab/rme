@@ -15,6 +15,7 @@ project:
     - chapters/Linear-models-overview.qmd
     - chapters/linear-models-fit-and-selection.qmd
     - chapters/linear-model-diagnostics.qmd
+    - chapters/independence-diagnostics.qmd
     - chapters/linear-models-inference.qmd
     - chapters/binary-outcome-associations.qmd
     - chapters/logistic-regression.qmd
@@ -91,6 +92,8 @@ website:
             href: chapters/linear-models-fit-and-selection.qmd
           - text: "Diagnostics for Linear Models"
             href: chapters/linear-model-diagnostics.qmd
+          - text: "Diagnostics for Independent Errors"
+            href: chapters/independence-diagnostics.qmd
           - text: "Inference about Linear Models"
             href: chapters/linear-models-inference.qmd
           - text: "Measures of Association for Binary Outcomes"
@@ -171,6 +174,7 @@ website:
           - chapters/Linear-models-overview.qmd
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
+          - chapters/independence-diagnostics.qmd
           - chapters/linear-models-inference.qmd
           - chapters/binary-outcome-associations.qmd
           - chapters/logistic-regression.qmd

@@ -1,0 +1,9 @@
+:::{#def-breusch-godfrey-regression}
+#### Breusch-Godfrey regression
+
+The **Breusch-Godfrey regression** of order $p$
+is the [ordinary least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) regression
+of the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\resid_t$ on the model's original [predictors](Intro-to-GLMs.qmd#def-predictors)
+and the $p$ previous residuals $\resid_{t-1}, \ldots, \resid_{t-p}$.
+Residuals from before the first [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are set to zero.
+:::

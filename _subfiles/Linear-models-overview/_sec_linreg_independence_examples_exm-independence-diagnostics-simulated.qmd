@@ -3,8 +3,7 @@
 
 The following simulation generates ordered data with positively autocorrelated errors.
 This serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail.
-We generate the error term from an AR(1) process with coefficient 0.7,
-matching the notation in the mathematical details section.
+We generate [AR(1) errors](#def-autoregressive-errors) with coefficient 0.7.
 
 ```{r}
 #| label: exm-independence-sim-data
@@ -27,7 +26,7 @@ serial_dep_exm_lm <- lm(y ~ x, data = serial_dep_exm)
 summary(serial_dep_exm_lm)
 ```
 
-@fig-independence-resid-order plots the [residuals](#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order.
+@fig-independence-resid-order plots the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order.
 They tend to stay on one side of zero for several observations in succession
 instead of switching sides often:
 
