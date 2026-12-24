@@ -70,9 +70,9 @@ and shrinkage
 Richard McElreath's
 [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q)
 (Statistical Rethinking 2026, Lecture B01)
-introduces multilevel models and partial pooling.
-The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm);
-the same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+introduces multilevel models and [partial pooling](#def-partial-pooling). <!-- check-forward-crossrefs: allow: describes what a reading covers -->
+The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm).
+The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
 as this chapter does with `lmer()`
 [@mcelreath2026rethinking].
 :::

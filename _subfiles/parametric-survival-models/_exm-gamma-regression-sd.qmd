@@ -1,0 +1,64 @@
+::: {#exm-gamma-regression-sd}
+#### Spread of urinary copper by stage
+
+By @thm-gamma-regression-sd,
+the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) to the mean
+should be about the same in every disease stage.
+@fig-gamma-copper-sd compares the two quantities by stage.
+
+```{r}
+#| label: gamma-copper-sd
+#| code-fold: show
+copper_spread <- copper_data |>
+  dplyr::summarize(
+    mean = mean(copper),
+    sd = sd(copper),
+    .by = stage
+  ) |>
+  dplyr::arrange(stage) |>
+  dplyr::mutate(ratio = sd / mean)
+# the dispersion that glm() reports estimates 1 / shape
+copper_slope <- sqrt(summary(copper_gamma)$dispersion)
+```
+
+The four ratios are
+`r paste(round(copper_spread$ratio, 2), collapse = ", ")`.
+The model's single [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the ratio, $1/\sqrt{\est{\alpha}}$,
+is `r round(copper_slope, 2)`.
+
+:::: {#fig-gamma-copper-sd}
+
+```{r}
+#| fig-alt: >-
+#|   Standard deviation of urinary copper plotted against its mean,
+#|   with one labeled point for each of the four disease stages.
+#|   The points rise from a mean of 63 and standard deviation of 47
+#|   to a mean of 127 and standard deviation of 106.
+#|   They lie close to a straight line through the origin.
+ggplot2::ggplot(copper_spread) +
+  ggplot2::aes(x = mean, y = sd) +
+  ggplot2::geom_abline(
+    intercept = 0,
+    slope = copper_slope,
+    color = "#D55E00"
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = paste("Stage", stage)),
+    hjust = -0.1,
+    vjust = 1.6
+  ) +
+  ggplot2::expand_limits(x = c(0, 150), y = 0) +
+  ggplot2::labs(
+    x = "Mean urinary copper (micrograms/day)",
+    y = "Standard deviation (micrograms/day)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean.
+The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
+
+::::
+
+:::

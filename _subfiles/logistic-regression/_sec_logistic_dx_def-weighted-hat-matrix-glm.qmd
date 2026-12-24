@@ -1,0 +1,22 @@
+:::{#def-weighted-hat-matrix-glm}
+
+#### Weighted hat matrix for a GLM
+
+For a logistic (or other) generalized linear model
+fit to $q$ covariate patterns with $p$ parameters,
+the **weighted hat matrix** is
+
+$$
+\underbrace{\matr{H}}_{q \times q}
+\eqdef
+\underbrace{\matr{W}^{1/2}}_{q \times q}
+\underbrace{\mX}_{q \times p}
+\paren{\underbrace{\tp{\mX}\,\matr{W}\,\mX}_{p \times p}}^{-1}
+\underbrace{\tp{\mX}}_{p \times q}
+\underbrace{\matr{W}^{1/2}}_{q \times q}
+$$
+
+where
+$\underbrace{\matr{W}}_{q \times q} \eqdef \text{diag}\paren{n_k \, \hat\pi_k \, (1 - \hat\pi_k)}$
+is the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) of binomial weights.
+:::

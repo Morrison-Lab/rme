@@ -29,7 +29,7 @@ a ratio of $\exp(-0.66) \approx 0.52$.
 The varying-slope model lets that difference vary by county.
 
 To compare the two models, `anova()` refits both by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
-and computes a [likelihood ratio test](logistic-regression.qmd#def-lrt):
+and computes a [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt):
 
 ```{r}
 #| label: radon-floor-lrt

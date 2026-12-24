@@ -172,6 +172,11 @@ jobs:
         with:
           folder: _site
           clean-exclude: pr-preview/
+          # Preview deploys push to gh-pages too, outside this workflow's
+          # concurrency group. With the default `force: true`, a preview pushed
+          # during this step makes GitHub refuse the push, and the whole run's
+          # render is lost. With false, the action fetches, rebases and retries.
+          force: false
 
   # `publish.yml` runs only on push to `main`, so a failed deploy shows up
   # nowhere except the Actions tab -- no PR carries its result, and the

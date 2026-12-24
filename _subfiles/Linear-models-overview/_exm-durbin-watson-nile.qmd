@@ -1,0 +1,74 @@
+:::{#exm-durbin-watson-nile}
+#### Durbin-Watson statistic for the Nile river flow
+
+R's `datasets::Nile` holds the annual flow of the Nile river at Aswan
+from 1871 to 1970.
+We regress flow on year,
+and pair each [residual](linear-model-diagnostics.qmd#def-resid-fitted) with the residual of the year before:
+
+```{r}
+#| label: exm-durbin-watson-nile-fit
+#| code-fold: show
+nile_trend <- lm(
+  as.numeric(Nile) ~ as.numeric(time(Nile))
+)
+nile_resid <- unname(resid(nile_trend))
+nile_pairs <- tibble::tibble(
+  previous = head(nile_resid, -1),
+  current = tail(nile_resid, -1)
+)
+nile_ss <- sum(nile_resid^2)
+nile_r1 <- with(nile_pairs, sum(current * previous)) / nile_ss
+nile_dw <- with(nile_pairs, sum((current - previous)^2)) / nile_ss
+nile_ends <- sum(nile_resid[c(1, 100)]^2) / nile_ss
+nile_same_sign <- with(nile_pairs, sum(current * previous > 0))
+```
+
+@fig-durbin-watson-nile plots the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair).
+In `r nile_same_sign` of the `r nrow(nile_pairs)` pairs,
+the two residuals have the same sign.
+
+:::{#fig-durbin-watson-nile}
+
+```{r}
+#| label: durbin-watson-nile-plot
+#| fig-alt: "Scatter plot of each year's residual against the residual of the year before. The points spread widely around an upward-sloping line through the origin."
+ggplot(nile_pairs, aes(x = previous, y = current)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_point() +
+  geom_abline(slope = nile_r1, color = "steelblue") +
+  theme_classic() +
+  labs(
+    x = "Residual, previous year",
+    y = "Residual, current year"
+  )
+```
+
+[Residuals](linear-model-diagnostics.qmd#def-resid-fitted) from consecutive years of Nile flow tend to have the same sign.
+The solid line passes through the origin,
+and its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the [lag-1 residual autocorrelation](#def-resid-autocorrelation).
+
+:::
+
+By @thm-durbin-watson-autocorrelation,
+the [Durbin-Watson statistic](#def-durbin-watson-diagnostic) is:
+
+$$
+\ba
+d
+&= 2(1 - r_1) - \frac{\resid_1^2 + \resid_\nobs^2}{\sumn{t} \resid_t^2}
+&& \text{(theorem)}
+\\
+&\approx 2(1 - `r round(nile_r1, 4)`) - `r round(nile_ends, 4)`
+&& \text{(substitute)}
+\\
+&\approx `r round(nile_dw, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-durbin-watson-nile}
+
+This value is well under 2,
+the value for [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) residuals,
+because consecutive residuals are positively [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation).
+:::

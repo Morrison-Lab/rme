@@ -2,9 +2,10 @@
 
 #### Gradient of fitted probability w.r.t. coefficients
 
-Using
-@lem-d_logodds-d_vb and 
-@thm-d_prob-d_logodds:
+By @lem-d_logodds-d_vb and
+[the derivative $\derivf{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](logistic-regression.qmd#thm-d_prob-d_logodds),
+the gradient of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) probability with respect to the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$
+is the [covariate vector](Intro-to-GLMs.qmd#def-predictors) $\vx$ times $\prob (1-\prob)$:
 
 $$
 \ba

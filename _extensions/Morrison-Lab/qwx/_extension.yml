@@ -1,0 +1,9 @@
+title: qwx
+author: Morrison Lab
+version: 0.5.1
+quarto-required: ">=1.4.0"
+contributes:
+  filters:
+    - cross-site-xrefs.lua
+    - cross-page-refs.lua
+    - a11y.lua

@@ -1,0 +1,54 @@
+:::{#exm-no-pooling}
+#### No pooling of the county radon levels
+
+[No pooling](#def-no-pooling) [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) the houses of each county in @exm-radon-data separately.
+The three counties with the largest [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are:
+
+```{r}
+#| label: radon-no-pooling
+#| code-fold: show
+radon_ybar <- c(tapply(radon$log_radon, radon$county, mean))
+radon_top <- order(radon_ybar, decreasing = TRUE)[1:3]
+data.frame(
+  county = names(radon_ybar)[radon_top],
+  houses = as.vector(radon_n)[radon_top],
+  no_pooling = round(unname(radon_ybar[radon_top]), 3)
+)
+```
+
+All three have very few houses.
+An average of so few [outcomes](Intro-to-GLMs.qmd#def-outcome) varies a lot from [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) to sample,
+so these large estimates may be due to chance.
+@fig-no-pooling shows the estimates of all the counties.
+
+::::{#fig-no-pooling}
+
+```{r}
+#| label: radon-no-pooling-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Scatterplot of each county's average log radon
+#|   against its number of houses.
+#|   The averages of counties with few houses range widely, from about 0.4 to 2.6.
+#|   The averages of the counties with the most houses are close together.
+radon_counties <- data.frame(
+  houses = as.vector(radon_n),
+  no_pooling = radon_ybar
+)
+ggplot2::ggplot(radon_counties) +
+  ggplot2::aes(x = houses, y = no_pooling) +
+  ggplot2::geom_point(color = "#D55E00") +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(
+    x = "Houses sampled in the county (log scale)",
+    y = "No-pooling estimate\n(average log radon level)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[No-pooling](#def-no-pooling) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) vary the most among counties with few houses.
+Each dot is one county.
+
+::::
+
+:::

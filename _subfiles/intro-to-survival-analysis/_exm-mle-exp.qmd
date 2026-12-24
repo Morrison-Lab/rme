@@ -1,0 +1,60 @@
+:::{#exm-mle-exp}
+#### Three events in 35 years of follow-up
+
+```{r}
+#| label: mle-exp-data
+#| code-fold: true
+exp_mle_data <- tibble::tibble(y = c(2, 5, 8, 10, 10), d = c(1, 1, 1, 0, 0))
+exp_events <- sum(exp_mle_data$d)
+exp_time <- sum(exp_mle_data$y)
+exp_time_events <- sum(exp_mle_data$y[exp_mle_data$d == 1])
+exp_mle <- exp_events / exp_time
+```
+
+Five people are followed for up to 10 years.
+Three have the event, at 2, 5, and 8 years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+The other two are still event-free at 10 years.
+So $(\outvar_i, d_i)$ is $(2, 1)$, $(5, 1)$, $(8, 1)$, $(10, 0)$, and $(10, 0)$.
+By @thm-mle-exp:
+
+<!-- The next check blanks out the inline R, so both fractions look the same to it. -->
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\ehaz &= \frac{\sumto{i}{5} d_i}{\sumto{i}{5} \outvar_i}
+\\ &= \frac{`r paste(exp_mle_data$d, collapse = " + ")`}{`r paste(exp_mle_data$y, collapse = " + ")`}
+\\ &= \frac{`r exp_events`}{`r exp_time`}
+\\ &\approx `r signif(exp_mle, 3)`
+\ea
+$$ {#eq-exm-mle-exp}
+
+The estimated hazard is `r signif(exp_mle, 3)` events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+or about `r signif(100 * exp_mle, 2)` events per 100 person-years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+@fig-mle-exp shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
+
+The two [censored](#def-right-censor) people add nothing to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator),
+but their `r exp_time - exp_time_events` years without the event add to the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Leaving them out would give $`r exp_events`/`r exp_time_events` = `r exp_events / exp_time_events`$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+which is more than twice as high.
+
+::::{#fig-mle-exp}
+
+```{r}
+#| label: mle-exp-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly."
+exp_loglik <- function(haz) log(haz) * exp_events - haz * exp_time
+ggplot2::ggplot() +
+  ggplot2::geom_function(fun = exp_loglik, xlim = c(0.01, 0.3)) +
+  ggplot2::geom_vline(xintercept = exp_mle, linetype = "dotted") +
+  ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood") +
+  ggplot2::theme_bw()
+```
+
+[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in @exm-mle-exp.
+The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), `r signif(exp_mle, 3)`.
+
+::::
+
+:::
