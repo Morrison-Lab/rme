@@ -16,7 +16,7 @@ $\text{h}(t)$
 @kleinbaum2012survival, and
 @wikipedia_survival_analysis]
 or $\lambda(t)$,
-^[for example, in @me4;
+^[for example, in @me4; <!-- check-inline-examples: allow: a list of sources, not an example -->
 @kalbfleisch2011statistical;
 @wikipedia_proportional_hazards]
 is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, 
