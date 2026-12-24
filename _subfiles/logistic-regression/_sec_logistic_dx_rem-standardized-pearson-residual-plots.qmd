@@ -1,0 +1,6 @@
+:::{#rem-standardized-pearson-residual-plots}
+#### Standardized Pearson residuals in R diagnostic plots
+
+The functions `autoplot()` and
+`plot.lm()` use these for some of their graphs.
+:::
