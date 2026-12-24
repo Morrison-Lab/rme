@@ -1,0 +1,34 @@
+Applying the [general procedure for interpreting a regression coefficient](Linear-models-overview.qmd#def-coef-interp-procedure) to the log-hazard linear predictor $\diffloghaz(\vx) = \reglincomb$ (differentiating or differencing with respect to $x_j$, depending on whether $x_j$ is continuous or discrete, with all other covariates held fixed) yields the following interpretation of $\b_j$:
+
+If only one covariate $x_j$ is changing, then:
+
+$$
+\ba
+\logf{\frac{\haz(t|\vx_1)}{\haz(t|\vx_2)}}
+&=  (x_{1j} - x_{2j}) \cdot \beta_j\\
+&\propto (x_{1j} - x_{2j})
+\ea
+$$
+
+Specifically, under Cox's model $\haz(t|\vx) = \haz_0(t)\expf{\tp{\vx}\vb}$, the log of the hazard ratio is proportional to the difference in $x_j$, with the proportionality coefficient equal to $\beta_j$.
+
+{{< slidebreak >}}
+
+Further,
+
+$$
+\ba
+\logf{\haz(t|\vx)}
+&=\logf{\haz_0(t)}  + \reglincomb
+\ea
+$$
+
+::: notes
+Under this structure, covariate effects combine by addition on the [log-hazard](#def-loghaz) scale;
+log-hazard functions for different covariate patterns should be vertical shifts of each other.
+
+See also:
+
+<https://en.wikipedia.org/wiki/Proportional_hazards_model#Why_it_is_called_%22proportional%22>
+
+:::

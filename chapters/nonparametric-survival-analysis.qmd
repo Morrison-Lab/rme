@@ -13,6 +13,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and compares
 [survival](intro-to-survival-analysis.qmd#def-surv-fn) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
 without assuming a parametric model for the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times.

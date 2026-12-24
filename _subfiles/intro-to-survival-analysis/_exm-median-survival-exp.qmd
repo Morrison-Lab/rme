@@ -2,7 +2,7 @@
 #### Median survival time of an exponential distribution
 
 Suppose patients in a clinical trial have exponentially distributed
-survival times with rate $\haz = 2$ events per year.
+[survival](#def-surv-fn) times with [rate](@mds:def-rate) $\rate = 2$ events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 What is the median survival time (@def-median-survival)?
 
 Using the exponential inverse survival function from @exm-inv-surv-exp:
@@ -14,7 +14,7 @@ t_{\text{med}}
 && \text{(definition of median survival time)}
 \\
 &= \frac{-\logf{0.5}}{2}
-&& \text{(exponential inverse survival function with $\haz = 2$)}
+&& \text{(exponential inverse survival function with $\rate = 2$)}
 \\
 &= \frac{\logf{2}}{2}
 && \text{($-\logf{1/2} = \logf{2}$)}
@@ -25,8 +25,9 @@ t_{\text{med}}
 &\approx 0.347 \text{ years.}
 && \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-median-survival-exp}
 
+@fig-isf-exp-median has two panels.
 @fig-isf-surv-exp-median and @fig-isf-isf-exp-median show the survival
 function $\surv(t) = \ef{-2t}$ and the inverse survival function
 $\surv^{-1}(p) = -\log(p)/2$, each with the median survival point
@@ -87,7 +88,7 @@ ggplot(
   geom_point(aes(x = 0.5, y = t_med), color = "red", size = 3) +
   labs(
     x = "Probability, p",
-    y = expression("Survival time, " * S^{-1} * (p))
+    y = expression("Survival time, " * S^-1 * (p))
   ) +
   theme_bw()
 ```
@@ -95,7 +96,7 @@ ggplot(
 Inverse survival function $\surv^{-1}(p)$.
 :::
 
-For $\haz = 2$, the survival function $\surv(t)$ (@fig-isf-surv-exp-median) and
+For $\rate = 2$, the [survival function](#def-surv-fn) $\surv(t)$ (@fig-isf-surv-exp-median) and
 inverse survival function $\surv^{-1}(p)$ (@fig-isf-isf-exp-median),
 with the median survival time $\surv^{-1}(0.5) \approx 0.347$ years
 shown as a red point.

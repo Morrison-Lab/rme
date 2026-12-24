@@ -21,7 +21,7 @@ By @thm-mle-exp:
 <!-- check-tautological-equations: allow -->
 $$
 \ba
-\ehaz &= \frac{\sumto{i}{5} d_i}{\sumto{i}{5} \outvar_i}
+\erate &= \frac{\sumto{i}{5} d_i}{\sumto{i}{5} \outvar_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 \\ &= \frac{`r paste(exp_mle_data$d, collapse = " + ")`}{`r paste(exp_mle_data$y, collapse = " + ")`}
 \\ &= \frac{`r exp_events`}{`r exp_time`}
 \\ &\approx `r signif(exp_mle, 3)`
@@ -43,7 +43,11 @@ which is more than twice as high.
 #| label: mle-exp-plot
 #| code-fold: true
 #| fig-height: 3.5
-#| fig-alt: "Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly."
+#| fig-alt: >
+#|   Log-likelihood against the hazard from 0.01 to 0.3 events per year.
+#|   The curve rises steeply,
+#|   peaks at a dotted line at the maximum likelihood estimate,
+#|   and then falls more slowly.
 exp_loglik <- function(haz) log(haz) * exp_events - haz * exp_time
 ggplot2::ggplot() +
   ggplot2::geom_function(fun = exp_loglik, xlim = c(0.01, 0.3)) +

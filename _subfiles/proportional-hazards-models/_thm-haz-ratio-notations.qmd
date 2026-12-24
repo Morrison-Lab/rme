@@ -1,0 +1,45 @@
+:::{#thm-haz-ratio-notations}
+
+#### Relating the hazard-ratio and hazard-factor notations
+
+::: notes
+We are using two similar notations,
+$\hr(\vx,\vxs)$ and $\hazfactor(\vx)$.
+We can link these notations:
+$$\hazfactor(\vx) \eqdef \hr(\vx, \vzero)$$
+
+Then:
+:::
+
+$$\hr(\vx, \vxs) = \frac{\hazfactor(\vx)}{\hazfactor(\vxs)}$$
+$$\hazfactor(\vzero) = \hr(\vzero, \vzero) = 1$$
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+This derivation uses @thm-ph-haz-decomp.
+
+$$
+\ba
+\hr(\vx, \vxs)
+&\eqdef \frac{\haz(t|\vx)}{\haz(t|\vxs)} && \text{(definition of hazard ratio)} \\
+&= \frac{\haz_0(t)\hazfactor(\vx)}{\haz_0(t)\hazfactor(\vxs)} && \text{(applying the PH hazard decomposition)} \\
+&= \frac{\hazfactor(\vx)}{\hazfactor(\vxs)} && \text{(canceling baseline hazard } \haz_0(t)\text{)}
+\ea
+$$ {#eq-relating-the-hazard-ratio-and-1}
+
+Setting $\vx = \vzero$ in @thm-hazard-ratio-vs-baseline-ph yields:
+
+$$
+\ba
+\hazfactor(\vzero)
+&= \expf{\vzero \cdot \vb} && \text{(hazard factor under proportional hazards, with } \vx = \vzero\text{)} \\
+&= \expf{0} && \text{(dot product with the zero vector)} \\
+&= 1 && \text{(exponential of zero)}
+\ea
+$$ {#eq-relating-the-hazard-ratio-and-2}
+
+:::

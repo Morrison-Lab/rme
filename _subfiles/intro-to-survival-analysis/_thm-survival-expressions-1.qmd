@@ -1,0 +1,11 @@
+:::{#thm-survival-expressions-1}
+#### Equivalent expressions for the survival function
+
+$$
+\begin{aligned}
+\surv(t) &\eqdef \Pr(T > t)\\
+&=\int_{u=t}^\infty p(u) du\\
+&=1-F(t)\\
+\end{aligned}
+$$
+:::
