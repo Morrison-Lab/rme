@@ -6,7 +6,8 @@
 The **externally studentized residual** (also called the **jackknife residual**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$
 is its [residual](#def-resid-fitted) divided by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd)
 that does not use observation $i$
-[@faraway2002practical, section 7.3; @wikipedia_externally_studentized_residual]:
+[@faraway2002practical, section 7.3;
+@wikipedia_externally_studentized_residual]:
 
 $$
 t_i \eqdef \frac{\resid_i}{\es_{(-i)} \sqrt{1 - \leverage{ii}}}
