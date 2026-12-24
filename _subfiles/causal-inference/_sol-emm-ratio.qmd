@@ -1,0 +1,13 @@
+:::{#sol-emm-ratio}
+#### A constant risk ratio
+
+Doubling the untreated [risks](binary-outcome-associations.qmd#def-risk-epi) gives treated risks of $2 \cdot 0.1 = 0.2$ in the first group
+and $2 \cdot 0.2 = 0.4$ in the second group.
+The [risk differences](binary-outcome-associations.qmd#def-RD) are:
+
+- $0.2 - 0.1 = 0.1$ in the first group
+- $0.4 - 0.2 = 0.2$ in the second group
+
+The groups have the same [risk ratio](binary-outcome-associations.qmd#def-RR) but different risk differences,
+so the [covariate](Intro-to-GLMs.qmd#def-predictors) that defines them modifies the risk difference only.
+:::

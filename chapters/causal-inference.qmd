@@ -70,6 +70,49 @@ see <https://d-morrison.github.io/cie/>.
 
 {{< include _subfiles/causal-inference/_notes-causal-estimands-counterparts.qmd >}}
 
+## Effect Measure Modification {#sec-causal-emm}
+
+A treatment can have a larger effect in some groups of people than in others.
+Whether it does depends on the scale we use to compare them.
+
+::: notes
+The examples in this section compare observed [risks](binary-outcome-associations.qmd#def-risk-epi).
+Such comparisons [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) causal effects only
+under the [assumptions](#sec-causal-assumptions) that this chapter covers next.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_def-effect-measure-modification.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-emm-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-emm-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exr-emm-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_sol-emm-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_thm-emm-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-emm-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-emm-logistic.qmd >}}
+
 ## Confounding {#sec-causal-confounding}
 
 <!-- No slidebreak here: the heading shares its slide with the def-confounder div. -->

@@ -1,0 +1,59 @@
+:::{#exm-emm-wcgs}
+#### Smoking, age, and coronary heart disease
+
+Investigators in the Western Collaborative Group Study (WCGS) followed middle-aged men for coronary heart disease (CHD) [@rosenman1975coronary].
+We compare smokers with nonsmokers in two age groups:
+
+```{r}
+#| label: emm-wcgs-risks
+#| code-fold: true
+here::here() |>
+  fs::path("Data/wcgs.rda") |>
+  load()
+emm_wcgs <- wcgs |>
+  dplyr::mutate(
+    chd = as.numeric(chd69 == "Yes"),
+    age_group = ifelse(age < 45, "Under 45", "45 or older") |>
+      factor(levels = c("Under 45", "45 or older")),
+    smoker = ifelse(smoke == "Yes", "Smokers", "Nonsmokers")
+  )
+emm_risks <- emm_wcgs |>
+  dplyr::summarize(risk = round(mean(chd), 3), .by = c(age_group, smoker)) |>
+  tidyr::pivot_wider(names_from = smoker, values_from = risk) |>
+  dplyr::arrange(age_group) |>
+  dplyr::mutate(
+    rd = Smokers - Nonsmokers,
+    rr = Smokers / Nonsmokers
+  )
+```
+
+::::{#tbl-emm-wcgs}
+
+```{r}
+#| label: emm-wcgs-table
+#| code-fold: true
+emm_risks |>
+  dplyr::select(age_group, Smokers, Nonsmokers, rd, rr) |>
+  dplyr::mutate(rr = sprintf("%.2f", rr)) |>
+  knitr::kable(
+    col.names = c(
+      "Age", "Smokers", "Nonsmokers", "Risk difference", "Risk ratio"
+    ),
+    align = "lrrrr"
+  )
+```
+
+[Risk](binary-outcome-associations.qmd#def-risk-epi) of CHD by age and smoking in the WCGS.
+
+::::
+
+The [risk difference](binary-outcome-associations.qmd#def-RD) for smoking is `r emm_risks$rd[1]` in the younger men and `r emm_risks$rd[2]` in the older men,
+so age modifies the risk difference in this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+Age also modifies the [risk ratio](binary-outcome-associations.qmd#def-RR),
+but in the opposite direction:
+the risk ratio is `r sprintf("%.2f", emm_risks$rr[1])` in the younger men
+and `r sprintf("%.2f", emm_risks$rr[2])` in the older men.
+
+<!-- no-figure: @tbl-emm-wcgs shows all four risks, and the next example plots risk against age for the same men -->
+
+:::
