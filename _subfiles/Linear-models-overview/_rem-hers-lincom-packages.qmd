@@ -1,6 +1,8 @@
 :::{#rem-hers-lincom-packages}
 #### Package functions for sums of coefficients
 
+<!-- one-point-remark-ok: which function does the calculation, and which argument it needs -->
+
 Stata's `lincom` command does the calculation in @exm-hers-lincom.
 In R, [`marginaleffects::hypotheses()`](https://marginaleffects.com/bonus/hypothesis.html)
 takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) as text,

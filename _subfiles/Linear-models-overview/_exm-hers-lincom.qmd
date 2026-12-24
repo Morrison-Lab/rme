@@ -2,11 +2,11 @@
 #### Effect of hormone therapy among statin users
 
 HERS randomly assigned participants to hormone therapy or placebo.
-We model LDL cholesterol after one year ($Y$)
+We model LDL cholesterol after one year ($\Outvar$)
 as a function of hormone therapy ($H$) and statin use at baseline ($V$):
 
 $$
-\mu(h, v) \eqdef \E{Y \given H=h, V=v} = \beta_0 + \beta_H h + \beta_V v + \beta_{HV} (h \cdot v)
+\mean(h, v) \eqdef \condE{\Outvar}{H=h, V=v} = \regcoef_0 + \regcoef_H h + \regcoef_V v + \regcoef_{HV} (h \cdot v)
 $$ {#eq-hers-ht-statins}
 
 Among statin users,
@@ -14,14 +14,14 @@ the difference in mean LDL cholesterol between hormone therapy and placebo is: <
 
 $$
 \ba
-\Delta \mu
-&\eqdef \mu(1, 1) - \mu(0, 1)
+\Delta \mean
+&\eqdef \mean(1, 1) - \mean(0, 1)
 && \text{(definition)}
 \\
-&= (\beta_0 + \beta_H + \beta_V + \beta_{HV}) - (\beta_0 + \beta_V)
+&= (\regcoef_0 + \regcoef_H + \regcoef_V + \regcoef_{HV}) - (\regcoef_0 + \regcoef_V)
 && \text{(use the model)}
 \\
-&= \beta_H + \beta_{HV}
+&= \regcoef_H + \regcoef_{HV}
 && \text{(cancel)}
 \ea
 $$ {#eq-hers-lincom}
