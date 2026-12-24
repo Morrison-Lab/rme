@@ -40,7 +40,7 @@ The treated women had the higher mean fasting glucose:
 `r round(glucose_means[[2]])` mg/dL,
 compared with `r round(glucose_means[[1]])` mg/dL.
 In a linear model that also includes age and body mass index,
-the coefficient of treatment is `r round(treatment_row[["Estimate"]], 1)` mg/dL
+the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of treatment is `r round(treatment_row[["Estimate"]], 1)` mg/dL
 ([standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) `r round(treatment_row[["Std. Error"]], 1)`).
 
 For [predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model),
