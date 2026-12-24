@@ -21,7 +21,7 @@ format:
 This chapter checks and modifies a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
 [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
 and introduces [competing risks](#def-competing-risks).
-The [Additive Hazards Models](additive-hazards-models.qmd) page gives an alternative to the Cox model.
+The [Additive Hazards Models](additive-hazards-models.qmd) chapter gives an alternative to the [Cox model](proportional-hazards-models.qmd#def-ph-model).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
