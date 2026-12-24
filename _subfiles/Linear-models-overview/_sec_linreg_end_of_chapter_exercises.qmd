@@ -79,7 +79,7 @@ so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimat
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-main-effects-reference.qmd >}}
 
 ::: {.solution}
-\
+\ 
 
 The interpretations that depend on
 `OJ`
@@ -138,7 +138,7 @@ $\b_X + \b_{XZ}$.
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-interaction-coefficient.qmd >}}
 
 ::: {.solution}
-\
+\ 
 
 The dose [slope](@sds:def-slr-slope) is
 $\b_X$ <!-- check-literal-math-letters: allow -->
@@ -292,7 +292,7 @@ are the most questionable here.
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-diagnostics-follow-up.qmd >}}
 
 ::: {.solution}
-\
+\ 
 
 A practical next step is to fit
 a model with a nonlinear weight term
