@@ -6,7 +6,11 @@ Let $\vx_{sj}$ be that person's [covariate vector](https://morrison-lab.github.i
 and let $\risk_{sj} \eqdef \Prf{\Outvar_{sj} = 1 \given \vx_{sj}}$.
 
 The **logistic model for matched sets** gives each set its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\alpha_s$,
-and uses the same [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$ in every set [@wiktionary_logistic; @wiktionary_model; @wiktionary_matched; @wiktionary_sets]:
+and uses the same [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$ in every set
+[@wiktionary_logistic;
+@wiktionary_model;
+@wiktionary_matched;
+@wiktionary_sets]:
 
 $$
 \logitf{\risk_{sj}} = \alpha_s + \vx_{sj} \cdot \vb
