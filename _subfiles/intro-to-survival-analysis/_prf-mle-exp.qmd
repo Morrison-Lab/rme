@@ -11,9 +11,9 @@ $$
 &= \logf{\haz(\outvar_i)^{d_i} \cd \surv(\outvar_i)}
 \\ &= d_i \logf{\haz(\outvar_i)} + \logf{\surv(\outvar_i)}
 \\ &\quad \text{(logarithm of a product and of a power)}
-\\ &= d_i \logf{\rate} + \logf{\ef{-\rate \outvar_i}}
+\\ &= d_i \logf{\rate} + \logf{\ef{-\rate \outvar_i}} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 \\ &\quad \text{(hazard and survival function of the exponential)}
-\\ &= d_i \logf{\rate} - \rate \outvar_i
+\\ &= d_i \logf{\rate} - \rate \outvar_i % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 \\ &\quad \text{(the logarithm undoes the exponential)}
 \ea
 $$ {#eq-exp-loglik-i}
@@ -26,9 +26,9 @@ $$
 \ba
 \llik(\rate)
 &= \sumin \llik_i(\rate)
-\\ &= \sumin \paren{d_i \logf{\rate} - \rate \outvar_i}
+\\ &= \sumin \paren{d_i \logf{\rate} - \rate \outvar_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 \\ &\quad \text{(substitute each person's part)}
-\\ &= \sumin d_i \logf{\rate} - \sumin \rate \outvar_i
+\\ &= \sumin d_i \logf{\rate} - \sumin \rate \outvar_i % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 \\ &\quad \text{(split the sum)}
 \\ &= \logf{\rate} \sumin d_i - \rate \sumin \outvar_i
 \\ &\quad \text{(factor out what does not depend on $i$)}
@@ -53,7 +53,7 @@ $$
 \\ &\quad \text{(add the follow-up time to both sides)}
 \\ \sumin d_i &= \erate \sumin \outvar_i
 \\ &\quad \text{(multiply both sides by $\erate$)}
-\\ \erate &= \frac{\sumin d_i}{\sumin \outvar_i}
+\\ \erate &= \frac{\sumin d_i}{\sumin \outvar_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 \\ &\quad \text{(divide both sides by the follow-up time)}
 \ea
 $$ {#eq-exp-cens-solve}

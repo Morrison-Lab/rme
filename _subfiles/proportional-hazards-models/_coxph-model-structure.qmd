@@ -31,6 +31,7 @@ $\haz(t |\vx) \eqdef \p(T=t|T\ge t,\vX = \vx) = \cuhaz'(t|\vx) = \frac{\pdf(t|\v
 $\defHR$
 
 **[Log-Hazard function](#def-loghaz)**: 
+<!-- check-informal-definitions: allow: this page summarizes definitions given in the linked divs -->
 $\loghaz(t|\vx) \eqdef \logf{\haz(t|\vx)} = \loghaz_0(t) + \diffloghaz(t|\vx)$
 
 *[Proportional Hazards Assumption](#def-pha):*

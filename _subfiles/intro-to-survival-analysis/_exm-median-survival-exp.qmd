@@ -25,9 +25,9 @@ t_{\text{med}}
 &\approx 0.347 \text{ years.}
 && \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-median-survival-exp}
 
-@fig-isf-surv-exp-median and @fig-isf-isf-exp-median show the survival
+@fig-isf-exp-median shows the survival
 function $\surv(t) = \ef{-2t}$ and the inverse survival function
 $\surv^{-1}(p) = -\log(p)/2$, each with the median survival point
 highlighted.

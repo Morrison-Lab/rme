@@ -6,21 +6,21 @@ its [maximum likelihood estimate](intro-to-survival-analysis.qmd#eq-mle-exp) is 
 divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the exit times.
 :::
 
-$$\erate = \frac{\sumin D_i}{\sumin Y_i}$$
+$$\erate = \frac{\sumin D_i}{\sumin \Outvar_i}$$ {#eq-erate-6mp}
 
 -   For the placebo group, the estimated hazard is just the reciprocal of the sample mean time:
 
 $$
 \ba
 \erate_{\text{placebo}}
-&= \frac{\sumin D_i}{\sumin Y_i}
-\\ &= \frac{\sumin 1}{\sumin Y_i}
-\\ &= \frac{n}{\sumin Y_i}
-\\ &= \frac{1}{\bar{Y}}
+&= \frac{\sumin D_i}{\sumin \Outvar_i}
+\\ &= \frac{\sumin 1}{\sumin \Outvar_i}
+\\ &= \frac{\nobs}{\sumin \Outvar_i}
+\\ &= \frac{1}{\bar{\Outvar}}
 \\ &= \frac{1}{`r drug6mp |> pull(t1) |> mean()`}
 \\ &= `r 1/(drug6mp |> pull(t1) |> mean())`
 \ea
-$$
+$$ {#eq-erate-placebo}
 
 The unit of this [hazard rate](intro-to-survival-analysis.qmd#def-hazard) is relapses per child-week of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
 
@@ -31,11 +31,11 @@ The unit of this [hazard rate](intro-to-survival-analysis.qmd#def-hazard) is rel
 $$
 \ba
 \erate_{\text{6-MP}}
-&= \frac{\sumin D_i}{\sumin Y_i}
+&= \frac{\sumin D_i}{\sumin \Outvar_i}
 \\ &= \frac{9}{359}
 \\ &= `r 9/359`
 \ea
-$$
+$$ {#eq-erate-6mp-group}
 
 -   The estimated hazard in the placebo group is 4.6 times as
 large as in the 6-MP group (assuming the hazard is constant over time).

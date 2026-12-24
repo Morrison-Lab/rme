@@ -16,6 +16,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 <!-- Ids that moved to the nonparametric chapter and that other chapters still link to here; the script in moved-anchors-intro-to-survival-analysis.html forwards each one. -->
 <a id="def-KM-estimator" hidden></a>
 <a id="def-interval-censoring" hidden></a>

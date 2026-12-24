@@ -30,11 +30,15 @@ $$
 -\rate t &= \logf{p}\\
 t &= \frac{-\logf{p}}{\rate},
 \ea
-$$
+$$ {#eq-exp-inv-surv-steps}
 
 so the inverse survival function of the exponential distribution is:
 
-$$\surv^{-1}(p) = \frac{-\logf{p}}{\rate}.$$
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$\surv^{-1}(p) = \frac{-\logf{p}}{\rate}.$$ {#eq-exp-inv-surv}
+
+@fig-isf-exp-rates plots this function for four rates.
+A larger rate gives an earlier time at every $p$.
 
 :::{#fig-isf-exp-rates}
 
@@ -66,6 +70,7 @@ ggplot(df_isf, aes(x = p, y = isf, color = lambda)) +
   theme_bw()
 ```
 
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 Exponential inverse survival function $\surv^{-1}(p) = -\log(p)/\rate$
 for various rate parameters $\rate$.
 

@@ -27,7 +27,9 @@ P(T> t) =
 \ef{-\rate t}, & t \ge 0 \\
 1, & t \le 0
 \end{cases}
-$$ where $\rate > 0$.
+$$ {#eq-exp-survfn}
+
+where $\rate > 0$.
 
 @fig-exp-survfuns shows some examples of exponential survival functions.
 

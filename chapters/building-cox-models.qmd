@@ -13,6 +13,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 <!-- check-sources-record: allow: this page holds the model building and competing risks sections of the proportional hazards chapter -->
 
 This chapter checks and modifies a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)

@@ -2,11 +2,13 @@
 
 #### baseline cumulative hazard (base cumulative hazard, reference cumulative hazard)
 
+<!-- check-informal-definitions: allow: the links are in the notes block, which the check skips -->
+
 :::: notes
 The **baseline cumulative hazard**,
 **base cumulative hazard**,
 or **reference cumulative hazard**,
-denoted $\cuhaz_0(t)$ or $\Lambda_0(t)$,
+denoted $\cuhaz_0(t)$ (some sources use $\Lambda_0(t)$),
 is the [cumulative hazard function](intro-to-survival-analysis.qmd#def-cuhaz)
 for the subpopulation of individuals
 whose covariates are all equal to their reference levels:

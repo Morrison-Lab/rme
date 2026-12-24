@@ -10,7 +10,7 @@ Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-
 is the number of observed events divided by the follow-up time of all $\nobs$ people together: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$
-\erate = \frac{\sumin d_i}{\sumin \outvar_i}
+\erate = \frac{\sumin d_i}{\sumin \outvar_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 $$ {#eq-mle-exp}
 
 :::

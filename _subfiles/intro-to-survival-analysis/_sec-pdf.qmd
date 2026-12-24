@@ -16,15 +16,22 @@ In other words, the [support](https://morrison-lab.github.io/mds/indicator-funct
 Recall from Epi 202: the pdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of
 models is:
 
-$$p(T=t) = \1{t \ge 0} \cdot \rate \ef{-\rate t}$$
+$$p(T=t) = \1{t \ge 0} \cdot \rate \ef{-\rate t}$$ {#eq-exp-pdf}
 
 where $\rate > 0$.
 
 ---
 
-Here are some examples of exponential pdfs:
+@fig-exp-pdfs shows some examples of exponential pdfs.
+
+::::{#fig-exp-pdfs}
 
 ```{r, echo = FALSE}
+#| fig-alt: >
+#|   Four decreasing curves of density against time t from 0 to 2.5,
+#|   one for each rate 0.5, 1, 1.5, and 5.
+#|   Each curve starts at its rate and falls toward 0,
+#|   and the curves with larger rates fall faster.
 library(ggplot2)
 ggplot() +
   geom_function(
@@ -63,5 +70,9 @@ ggplot() +
       )
   )
 ```
+
+Density functions of exponential distributions with four rates.
+
+::::
 
 :::

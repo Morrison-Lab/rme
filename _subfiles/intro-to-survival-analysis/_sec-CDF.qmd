@@ -16,13 +16,18 @@ models is:
 
 $$
 P(T\le t) = \1{t \ge 0} \cdot (1- \ef{-\rate t})
-$$ where $\rate > 0$.
+$$ {#eq-exp-cdf}
 
-:::
+where $\rate > 0$.
+@fig-exp-cdfs shows some examples of exponential cdfs.
 
-Here are some examples of exponential cdfs:
+::::{#fig-exp-cdfs}
 
 ```{r, echo = FALSE}
+#| fig-alt: >
+#|   Four increasing curves of cumulative probability against time t from 0 to 2.5,
+#|   one for each rate 0.5, 1, 1.5, and 5.
+#|   All start at 0, and the curves with larger rates approach 1 sooner.
 library(ggplot2)
 ggplot() +
   geom_function(
@@ -61,3 +66,9 @@ ggplot() +
       )
   )
 ```
+
+Cumulative distribution functions of exponential distributions with four rates.
+
+::::
+
+:::

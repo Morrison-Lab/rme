@@ -1,6 +1,8 @@
 :::{#exm-noninformative-censoring}
 #### Administrative censoring
 
+<!-- no-figure: the example computes one patient's likelihood at one parameter value, which is a single number -->
+
 A trial enrolls patients at a steady rate over two years
 and ends four years after the first enrollment,
 so each patient's censoring time $C$ is the time from their enrollment to the end of the study,
