@@ -1,5 +1,6 @@
 :::{#def-interaction-coefficient}
 #### Interaction coefficient
+<!-- local-definition-ok: the interpretation-procedure definition in the linear models chapter bolds this term as a step of its procedure and is cleaned up in a later pass of the one-term-per-definition work (rme#1293) -->
 <!-- def-prose-ok: the defining relation is stated in words and the linear predictor it refers to is displayed in the interaction-term definition -->
 
 The **interaction coefficient** of an [interaction term](#def-interaction-term) $\b_{jk} \predvar_j \predvar_k$
