@@ -1,0 +1,27 @@
+:::{style="column-count: 2; column-gap: 2em;"}
+
+**Log-odds, and log-odds from probability** ([def](binary-outcome-associations.qmd#def-logodds), [thm](binary-outcome-associations.qmd#thm-logodds-pi))
+$$\logodds \eqdef \logf{\omega},
+\qquad \logodds = \logf{\frac{\prob}{1-\prob}}$$
+
+**Logit function, and expanded form** ([def](binary-outcome-associations.qmd#def-logit-fn), [thm](binary-outcome-associations.qmd#thm-logit-function))
+$$\logit(\prob) \eqdef \logf{\oddsf{\prob}} = \logf{\frac{\prob}{1-\prob}}$$
+
+**Log-odds equals logit** ([cor](binary-outcome-associations.qmd#cor-logodds-logit))
+$$\logodds = \logitf{\prob}$$
+
+**Odds and probability from log-odds** ([lem](binary-outcome-associations.qmd#lem-odds-from-logodds), [thm](binary-outcome-associations.qmd#thm-prob-from-logodds))
+$$\odds = \expf{\logodds},
+\qquad \prob = \frac{\expf{\eta}}{1+\expf{\eta}}$$
+
+**Expit / inverse-logit function, and equivalent expressions** ([def](binary-outcome-associations.qmd#def-expit), [thm](binary-outcome-associations.qmd#thm-expit-expressions))
+$$\expit(\logodds) \eqdef \invoddsf{\expf{\logodds}}
+= \frac{\exp{\logodds}}{1+\exp{\logodds}} = (1 + \exp{-\logodds})^{-1}$$
+
+**Probability as expit** ([thm](binary-outcome-associations.qmd#thm-expit-prob-logodds))
+$$\prob = \expitf{\logodds}$$ {#eq-prob-as-expit}
+
+**Logit and expit are inverses** ([thm](binary-outcome-associations.qmd#thm-logit-expit))
+$$\logitf{\expitf{\logodds}} = \logodds \qquad \expitf{\logitf{\pi}} = \pi$$
+
+:::

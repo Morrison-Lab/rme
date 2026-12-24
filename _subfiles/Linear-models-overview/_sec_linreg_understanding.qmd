@@ -440,8 +440,6 @@ so the curve looks almost straight.
 ```{r}
 #| label: fig-birthweight-log-x
 #| fig-cap: "`birthweight` model with `age` entering on log scale"
-bw_lm3 <- lm(weight ~ sex:log(age) - 1, data = bw)
-
 ggbw <-
   bw |>
   ggplot(
