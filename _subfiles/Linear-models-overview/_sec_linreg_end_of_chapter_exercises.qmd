@@ -140,7 +140,7 @@ $\b_X + \b_{XZ}$.
 ::: {.solution}
 \
 
-The dose slope is
+The dose [slope](@sds:def-slr-slope) is
 $\b_X$
 for
 `OJ`
