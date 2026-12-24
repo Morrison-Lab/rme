@@ -5,15 +5,19 @@ In a [generalized linear model](#def-glm) the outcome variance usually changes w
 so raw differences $y_i - \est{\mu}_i$ are not on a common scale;
 dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
 
+For many of these models, the outcome [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a function of the mean, $V(\mean)$:
+
+- for a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) outcome, $V(\mean) = \mean$;
+- for a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) outcome, $V(\mean) = \mean(1 - \mean)$.
+
 {{< slidebreak >}}
 
 ::: {#def-pearson-residual-glm}
 #### Pearson residual
 
-Suppose the outcome variance in a generalized linear model is a function $V$ of the mean $\mu$ alone,
-as in a Poisson model, where $V(\mu) = \mu$,
-or a Bernoulli model, where $V(\mu) = \mu(1 - \mu)$.
-The **Pearson residual** for observation $i$ is
+The **Pearson residual** for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm)
+is the gap between the [outcome](#def-outcome) and its [fitted value](Linear-models-overview.qmd#def-fitted-value),
+divided by the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the outcome:
 
 $$
 r_i \eqdef \frac{y_i - \est{\mu}_i}{\sqrt{V(\est{\mu}_i)}}.
