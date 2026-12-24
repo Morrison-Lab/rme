@@ -1,0 +1,14 @@
+<!-- No slidebreak here: the heading shares its slide with the def-case-cohort div. -->
+
+:::{#def-case-cohort}
+#### Case-cohort sampling
+
+<!-- wiktionary-link: no-entry: case-cohort -->
+
+<!-- def-prose-ok: a procedure for choosing controls -->
+
+In **case-cohort sampling**,
+the [controls](@sds:def-control) are a [random sample](@sds:def-random-sample) of everyone who was in the cohort at the start of [follow-up](@mds:def-follow-up),
+whether or not they later developed the disease
+[@labrecque2021casecontrol; @wiktionary_sampling].
+:::

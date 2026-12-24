@@ -1,0 +1,7 @@
+:::{#exr-case-cohort}
+#### Comparing exposure odds after case-cohort sampling
+
+With [case-cohort sampling](#def-case-cohort),
+which measure of association equals <!-- check-term-links: allow: a measure of association, not a measure on a set -->
+the exposure [odds](binary-outcome-associations.qmd#def-odds) in the [cases](@sds:def-case) divided by the exposure odds in the [controls](@sds:def-control)?
+:::

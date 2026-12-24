@@ -44,6 +44,7 @@ book:
     - part: "Binary and Count Outcomes"
       chapters:
        - chapters/binary-outcome-associations.qmd
+       - chapters/study-designs.qmd
        - chapters/logistic-regression.qmd
        - chapters/fitting-logistic-regression-models.qmd
        - chapters/multiple-logistic-regression.qmd

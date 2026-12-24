@@ -1,0 +1,61 @@
+:::{#exm-inv-surv-exp}
+##### Exponential distribution
+
+For an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$,
+the [survival function](#def-surv-fn) is $\surv(t) = \ef{-\rate t}$.
+
+Setting $\surv(t) = p$ and solving for $t$:
+
+$$
+\ba
+\ef{-\rate t} &= p\\
+-\rate t &= \logf{p}\\
+t &= \frac{-\logf{p}}{\rate},
+\ea
+$$ {#eq-exp-inv-surv-steps}
+
+so the inverse survival function of the exponential distribution is:
+
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$\surv^{-1}(p) = \frac{-\logf{p}}{\rate}.$$ {#eq-exp-inv-surv}
+
+@fig-isf-exp-rates plots this function for four rates.
+A larger rate gives an earlier time at every $p$.
+
+:::{#fig-isf-exp-rates}
+
+```{r}
+#| code-fold: true
+library(ggplot2)
+
+p_seq <- seq(0.001, 0.999, length.out = 500)
+rates <- c(0.5, 1, 2, 4)
+
+df_isf <- do.call(rbind, lapply(rates, function(lam) {
+  data.frame(
+    p = p_seq,
+    isf = -log(p_seq) / lam,
+    lambda = factor(
+      paste0("λ = ", lam),
+      levels = paste0("λ = ", rates)
+    )
+  )
+}))
+
+ggplot(df_isf, aes(x = p, y = isf, color = lambda)) +
+  geom_line() +
+  labs(
+    x = expression("Probability, " * p),
+    y = expression("Survival time, " * S^-1 * (p)),
+    color = NULL
+  ) +
+  theme_bw()
+```
+
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+[Exponential](@pds:def-exponential) [inverse survival function](#def-inv-surv-fn) $\surv^{-1}(p) = -\log(p)/\rate$
+for various [rate parameters](@mds:def-rate) $\rate$.
+
+:::
+
+:::

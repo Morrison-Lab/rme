@@ -127,12 +127,13 @@ jobs:
         # is the one that writes the site-wide search index and sitemap,
         # and it already fits (the PR previews build it that way). The page
         # list is read from the website profile's `render:` list, so new
-        # pages are picked up automatically.
+        # pages are picked up automatically. An entry that starts with `!`
+        # tells Quarto to leave a file out, so it is not a page to render.
         run: |
           set -euo pipefail
           mapfile -t pages < <(
             awk '/^  render:/ {in_render=1; next}
-                 in_render && /^    - / {sub(/^    - /, ""); sub(/[ \t]+#.*$/, ""); sub(/[ \t]+$/, ""); print; next}
+                 in_render && /^    - / {sub(/^    - /, ""); sub(/[ \t]+#.*$/, ""); sub(/[ \t]+$/, ""); gsub(/["\047]/, ""); if (!/^!/) print; next}
                  in_render && !/^[ \t]*(#.*)?$/ {in_render=0}' _quarto-website.yml
           )
           echo "Rendering ${#pages[@]} pages per format, one per invocation"

@@ -6,14 +6,14 @@ then we can estimate [prevalence](https://morrison-lab.github.io/sds/classificat
 using standard methods [@LEEJAMES1994ORoR],
 and we can thus also estimate 
 prevalence differences, 
-[prevalence ratios](#def-RR), 
+[prevalence ratios](study-designs.qmd#def-prevalence-ratio), <!-- check-forward-crossrefs: allow: this list only names them -->
 and prevalence [odds ratios](#def-OR) comparing sub-populations.
 
 * If the cross-sectional study is a stratified probability sample, 
 then we can estimate 
 prevalence, 
 prevalence differences,
-prevalence ratios,
+prevalence ratios, <!-- check-forward-crossrefs: allow: this list only names them -->
 and prevalence odds ratios
 using specialized methods for complex surveys [@lumleyComplexSurveys2010].
 
@@ -23,5 +23,5 @@ then we need to treat it in the same way as a [case-control study](#sec-CC-studi
 and we cannot validly estimate 
 prevalence, 
 prevalence differences, 
-or prevalence ratios;
+or prevalence ratios; <!-- check-forward-crossrefs: allow: this list only names them --> <!-- joined-ok: the second statement is the exception to the first -->
 we can only validly estimate prevalence *[odds](#def-odds)* ratios.

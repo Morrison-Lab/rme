@@ -1,0 +1,28 @@
+:::{#sol-prevalence-as-risk}
+#### Reading a prevalence ratio as a risk ratio
+
+In general, we can't.
+The [random sample](@sds:def-random-sample) makes the survey represent the [population](@sds:def-population),
+so it lets us [estimate](@sds:def-estimate) the [prevalence ratio](#def-prevalence-ratio).
+It doesn't turn [prevalence](@sds:def-prevalence) into [risk](binary-outcome-associations.qmd#def-risk-epi).
+By @thm-prevalence-odds,
+an exposure can change the prevalence through the [rate](@mds:def-rate) of new [cases](@sds:def-case),
+the duration of the disease, or both.
+@exm-prevalence-duration has a prevalence ratio of `r round(prev_ratio, 2)` with a [risk ratio](binary-outcome-associations.qmd#def-RR) of 1.
+
+The prevalence ratio is close to a [risk ratio](binary-outcome-associations.qmd#def-RR) only under extra assumptions:
+
+- *The conditions of @thm-prevalence-odds hold in each group.*
+  In particular, prevalence is stable over time.
+- *The mean duration is the same in both groups.*
+  The durations then cancel,
+  so the [ratio](@mds:def-ratio) of the prevalence [odds](binary-outcome-associations.qmd#def-odds) equals
+  the [rate ratio](@sds:def-rate-ratio).
+- *The disease is rare in both groups.*
+  [Odds ratios are close to ratios of probabilities](binary-outcome-associations.qmd#thm-rare-disease-or-rr) for rare [events](@pds:def-event).
+  @fig-three-ratios shows that rate ratios are also close to risk ratios
+  when the risks are small.
+- *The exposure came before the disease.*
+  In a cross-sectional study,
+  the disease may have changed the exposure instead.
+:::
