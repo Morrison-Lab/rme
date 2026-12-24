@@ -4,7 +4,7 @@
 The `Penicillin` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `lme4` package [@bates2015lme4]
 come from a study that tested 6 penicillin solutions
 on each of 24 plates of bacteria.
-The variable `sample` identifies the solution.
+The variable `sample` is the letter of the solution.
 Every solution was tested on every plate,
 so solutions and plates are crossed,
 as @fig-crossed-effects shows.
