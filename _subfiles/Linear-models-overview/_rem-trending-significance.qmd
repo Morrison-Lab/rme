@@ -1,6 +1,8 @@
 :::{#rem-trending-significance}
 #### Better ways to report a p-value slightly over 0.05
 
+<!-- one-point-remark-ok: the second paragraph says what to write instead -->
+
 One [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) has no direction,
 so it cannot be "trending" anywhere.
 With more [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
