@@ -403,6 +403,10 @@ The rest of this chapter is adapted from
 
 {{< include _subfiles/glms/_sec_choosing_model.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_fig-glm-links.qmd >}}
+
 ---
 
 # Exercises {.unnumbered}
