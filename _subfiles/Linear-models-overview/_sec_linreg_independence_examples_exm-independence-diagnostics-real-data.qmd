@@ -21,7 +21,7 @@ lmtest::bgtest(nile_lm, order = 4)
 ```
 
 In @fig-independence-real-nile-resid-order,
-the [residuals](#def-resid-fitted) are mostly positive in the late 1800s,
+the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) are mostly positive in the late 1800s,
 mostly negative in the early 1900s,
 and mostly positive again in the most recent years:
 

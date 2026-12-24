@@ -36,6 +36,7 @@ book:
        - chapters/Linear-models-overview.qmd
        - chapters/linear-models-fit-and-selection.qmd
        - chapters/linear-model-diagnostics.qmd
+       - chapters/independence-diagnostics.qmd
        - chapters/linear-models-inference.qmd
        - chapters/hers-linear-models.qmd
        - chapters/binary-outcome-associations.qmd

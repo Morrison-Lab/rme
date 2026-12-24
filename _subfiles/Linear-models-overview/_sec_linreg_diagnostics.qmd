@@ -53,4 +53,5 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 
 ## Diagnostics for the independence assumption
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_independence.qmd >}}
+The [Diagnostics for Independent Errors](independence-diagnostics.qmd) chapter
+covers how to check this assumption.

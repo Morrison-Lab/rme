@@ -16,6 +16,7 @@ project:
     - chapters/Linear-models-overview.qmd
     - chapters/linear-models-fit-and-selection.qmd
     - chapters/linear-model-diagnostics.qmd
+    - chapters/independence-diagnostics.qmd
     - chapters/linear-models-inference.qmd
     - chapters/hers-linear-models.qmd
     - chapters/binary-outcome-associations.qmd
@@ -99,6 +100,8 @@ website:
             href: chapters/linear-models-fit-and-selection.qmd
           - text: "Diagnostics for Linear Models"
             href: chapters/linear-model-diagnostics.qmd
+          - text: "Diagnostics for Independent Errors"
+            href: chapters/independence-diagnostics.qmd
           - text: "Inference about Linear Models"
             href: chapters/linear-models-inference.qmd
           - text: "Linear Models for the HERS Study"
@@ -190,6 +193,7 @@ website:
           - chapters/Linear-models-overview.qmd
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
+          - chapters/independence-diagnostics.qmd
           - chapters/linear-models-inference.qmd
           - chapters/hers-linear-models.qmd
           - chapters/binary-outcome-associations.qmd

@@ -1,7 +1,10 @@
 ---
 title: "Diagnostics for Linear Models"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-linear-model-diagnostics.html
+      - ../moved-anchors.html
   revealjs:
     output-file: linear-model-diagnostics-slides.html
   pdf:
