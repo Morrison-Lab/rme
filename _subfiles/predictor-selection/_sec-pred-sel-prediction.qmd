@@ -49,7 +49,7 @@ the residual variance more than the penalty.
 - **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties:
 $$\text{AIC} = -2\est{\llik} + 2p, \quad
   \text{BIC} = -2\est{\llik} + p\log n$$
-(see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)).
+(see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 For **[binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary)**,
 common measures include
@@ -130,7 +130,8 @@ that did not influence the model fit.
 
 ## Cross-validation for LASSO in the HERS data {#sec-pred-sel-cv-hers}
 
-[The LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso) uses [cross-validation](#def-kfold)
+<!-- removed-content-ok: the LASSO section is on its own page now, so the sentence links to it -->
+[The LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso) uses [cross-validation](#def-kfold) <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 to select the [penalty parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$
 that minimizes prediction error.
 The `cv.glmnet` function implements 10-fold cross-validation,
@@ -139,7 +140,7 @@ fitting the LASSO for a grid of $\lambda$ values and evaluating
 The fitted object provides two key $\lambda$ values:
 `lambda.min` (minimizes CV mean squared error) and
 `lambda.1se` (largest $\lambda$ within [one standard error](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) of the minimum).
-See [the LASSO section](automated-predictor-selection.qmd#sec-pred-sel-lasso) for the HERS example
+See [the LASSO section](automated-predictor-selection.qmd#sec-pred-sel-lasso) for the HERS example <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 with coefficient paths and CV results.
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-prediction_notes.qmd >}}

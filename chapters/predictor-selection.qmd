@@ -215,7 +215,7 @@ The right approach depends on the **inferential goal**:
 - Pre-specify well-motivated candidate predictors.
 - Use [cross-validation](#def-kfold) of a target PE measure
   to select among models without [overfitting](#def-overfitting).
-- Shrinkage methods ([LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso), ridge) are effective
+- Shrinkage methods ([LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso), ridge) are effective <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
   when there are many candidates.
 
 **For evaluating a predictor of primary interest** (Goal 2):
@@ -259,13 +259,13 @@ After completing this chapter, students should be able to:
    and determine which covariates to include or exclude.
 3. **Apply backward selection with a liberal criterion**
    to select confounders in observational studies.
-4. **Describe the bias--variance trade-off** and explain
+4. **Describe the [bias--variance trade-off](@sds:def-bias-variance-tradeoff)** and explain
    why cross-validation provides a less optimistic estimate of PE
    than naive within-sample measures.
-5. **Identify and handle collinearity**,
+5. **Identify and handle [collinearity](#def-collinearity)**, <!-- check-term-links: allow: the bold text names a skill, not a term -->
    including using the VIF and understanding its implications
    for different inferential goals.
-6. **Articulate how model selection complicates inference**
+6. **Articulate how [model selection](@sds:def-model-selection) complicates inference**
    and describe best practices for reporting in each inferential context.
 
 # References {.unnumbered}

@@ -13,7 +13,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-# Acknowledgements {.unnumbered}
+# Acknowledgments {.unnumbered}
 
 This content is adapted from:
 
@@ -22,10 +22,14 @@ This content is adapted from:
 
 # Introduction {#sec-auto-sel-intro}
 
-This chapter covers three ways to let the data choose the predictors:
-statistical tests, criteria such as AIC and BIC, and penalized regression.
-The [predictor selection](predictor-selection.qmd) chapter comes first,
-because the purpose of the model decides whether any of the three is a good idea.
+The [data](@sds:def-data-set) can choose the [predictors](Intro-to-GLMs.qmd#def-predictors) in three ways:
+
+- by statistical [tests](@sds:def-hypothesis-test)
+- by criteria such as [AIC](@sds:def-aic) and [BIC](@sds:def-bic)
+- by penalized regression
+
+Whether any of the three is a good idea depends on
+[the purpose of the model](predictor-selection.qmd#sec-pred-sel-goals-chapter).
 
 {{< include _subfiles/predictor-selection/_hers-data-setup.qmd >}}
 
@@ -35,7 +39,7 @@ because the purpose of the model decides whether any of the three is a good idea
 David Rocke's Epi 204 lecture
 [*Variable Selection and Model Choice*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-08.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-4%20Variable%20Selection%20and%20Model%20Choice.pdf))
-covers comparing logistic models with `drop1()`, `add1()`, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic),
+covers comparing logistic models with `drop1()`, `add1()`, [AIC](@sds:def-aic), and [BIC](@sds:def-bic),
 stepwise selection with `step()`,
 and how heavy variable selection produces spurious findings and [overfitting](predictor-selection.qmd#def-overfitting)
 [@rocke2021epi204].
@@ -57,7 +61,7 @@ to decide which predictors to include in a model.
 Stepwise regression has well-known problems:
 
 - It tends to select too many variables ([overfitting](predictor-selection.qmd#def-overfitting)).
-- [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) after selection.
+- [P-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) are [biased](@sds:def-bias) after selection.
 - It ignores model uncertainty.
 - Results can be unstable across different samples.
 
@@ -102,12 +106,12 @@ summary(step_model_ldl)
 When comparing non-nested models,
 we can use information criteria:
 
-- **AIC** ([Akaike Information Criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic)):
+- **AIC** ([Akaike Information Criterion](@sds:def-aic)):
 $$\text{AIC} = -2\,\est{\llik} + 2p$$
-- **BIC** ([Bayesian Information Criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic)):
+- **BIC** ([Bayesian Information Criterion](@sds:def-bic)):
 $$\text{BIC} = -2\,\est{\llik} + p\log n$$
 
-where $\est{\llik}$ is the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik),
+where $\est{\llik}$ is the maximized [log-likelihood](@sds:def-loglik),
 $p$ is the number of model parameters,
 and $n$ is the sample size.
 
@@ -129,10 +133,10 @@ especially for large $n$.
 
 ## Grouped and ungrouped binary data {#sec-pred-sel-grouped}
 
-[Binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) can be stored in two formats,
-and software reports a different [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) for each.
+[Binary outcomes](@sds:def-binary-var) can be stored in two formats,
+and software reports a different [log-likelihood](@sds:def-loglik), [AIC](@sds:def-aic), and [BIC](@sds:def-bic) for each.
 Compare models
-only if they were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+only if they were [fitted](@sds:def-fitted-model) to the same [rows](@lads:def-matrix-row).
 
 {{< slidebreak >}}
 
@@ -154,8 +158,8 @@ only if they were [fitted](https://morrison-lab.github.io/sds/model-validation.h
 
 ## Leave-one-out prediction error {#sec-pred-sel-press}
 
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) judge a model by its maximized [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), less a penalty for its size.
-[PRESS](#def-press) instead is based on how far the model's [predictions](Linear-models-overview.qmd#def-predicted-value) fall from [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that were not used to fit it.
+[AIC](@sds:def-aic) and [BIC](@sds:def-bic) judge a model by its maximized [likelihood](@sds:def-lik), less a penalty for its size.
+[PRESS](#def-press) instead is based on how far the model's [predictions](Linear-models-overview.qmd#def-predicted-value) fall from [observations](@sds:def-observation) that were not used to fit it.
 
 {{< slidebreak >}}
 
@@ -175,12 +179,12 @@ only if they were [fitted](https://morrison-lab.github.io/sds/model-validation.h
 
 ## Mallows's $C_p$ {#sec-pred-sel-cp}
 
-[Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by $n$,
+[Mallows's $C_p$](@sds:def-mallows-cp) is the [residual sum of squares](@sds:def-rss) divided by $n$,
 plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](Intro-to-GLMs.qmd#def-predictors).
-Here $\est{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration.
+Here $\est{\sigma}^2$ is the [residual variance](@lds:def-residual-variance) of the largest model under consideration.
 A smaller value is better.
 If the residual variance is treated as known,
-it [ranks linear models in the same order as AIC](https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error).
+it [ranks linear models in the same order as AIC](@sds:rem-criteria-training-error).
 
 {{< slidebreak >}}
 
@@ -188,7 +192,7 @@ it [ranks linear models in the same order as AIC](https://morrison-lab.github.io
 
 ## Comparing models for LDL
 
-Every criterion in @tbl-model-comparison compares fits to the same [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome),
+Every criterion in @tbl-model-comparison compares fits to the same [outcomes](@pds:def-outcome),
 so all five models use the participants whose body mass index was recorded.
 
 ```{r}
@@ -243,24 +247,24 @@ model_comparison <- tibble::tibble(
 knitr::kable(model_comparison, digits = c(0, 1, 1, 0, 1, 4))
 ```
 
-Comparison of LDL models by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), [PRESS](#def-press), [Mallows's $C_p$](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp), and adjusted $R^2$,
+Comparison of LDL models by [AIC](@sds:def-aic), [BIC](@sds:def-bic), [PRESS](#def-press), [Mallows's $C_p$](@sds:def-mallows-cp), and adjusted $R^2$,
 for the `r nobs(models_ldl[[1]])` participants with recorded body mass index.
 
 :::
 
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
-[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) charges more per predictor,
+[AIC](@sds:def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+[BIC](@sds:def-bic) charges more per predictor,
 and it favors the model with only hormone therapy and statins.
 
 ## Other ways to validate a model {#sec-pred-sel-validation-methods}
 
-- A single [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) is the simplest check:
-  fit each model to one part of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compare their errors on the other part.
+- A single [validation set](@sds:def-validation-set) is the simplest check:
+  fit each model to one part of the [data](@sds:def-data-set) and compare their errors on the other part.
   The answer depends on how the data happened to be split.
-- [$k$-fold cross-validation](predictor-selection.qmd#def-kfold) uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, at the cost of $k$ fits per model.
-  It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
-- [Nested cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-nested-cv) is for estimating the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of a model that was itself chosen by cross-validation.
-- The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement,
+- [$k$-fold cross-validation](predictor-selection.qmd#def-kfold) uses every [observation](@sds:def-observation) for both jobs, at the cost of $k$ fits per model.
+  It works for any kind of model, not only for [least squares](@sds:def-ols).
+- [Nested cross-validation](@sds:def-nested-cv) is for estimating the [prediction error](@pds:def-prediction-error) of a model that was itself chosen by cross-validation.
+- The [bootstrap](@sds:def-bootstrap-sample) refits the model to [samples](@sds:def-sample) drawn with replacement,
   and compares its [predictions](Linear-models-overview.qmd#def-predicted-value) with the observations that each sample left out
   [@hastie2009esl2e, section 7.11].
 
@@ -281,10 +285,10 @@ by shrinking small coefficients toward zero.
 
 {{< include _subfiles/predictor-selection/_def-lasso.qmd >}}
 
-The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ controls the strength of the penalty:
+The [tuning parameter](@sds:def-tuning-parameter) $\lambda$ controls the strength of the penalty:
 
-- $\lambda = 0$: no penalty, so $\evb_0$ is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
-  ([ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) for a Gaussian linear model).
+- $\lambda = 0$: no penalty, so $\evb_0$ is the [maximum likelihood estimate](@sds:def-mle)
+  ([ordinary least squares](@sds:def-ols) for a Gaussian linear model).
 - $\lambda \to \infty$: all coefficients shrink to zero.
 
 For intermediate values of $\lambda$,
@@ -391,8 +395,8 @@ in [the HERS DAG](causal-inference.qmd#fig-hers-dag).
 
 After completing this chapter, students should be able to:
 
-1. **Use AIC and BIC** to compare alternative models.
-2. **Apply and interpret the LASSO**,
+1. **Use [AIC](@sds:def-aic) and [BIC](@sds:def-bic)** to compare alternative models. <!-- check-term-links: allow: the bold text names a skill, not a term -->
+2. **Apply and interpret the [LASSO](#def-lasso)**, <!-- check-term-links: allow: the bold text names a skill, not a term -->
    including cross-validated selection of $\lambda$.
 3. **Explain why stepwise selection is problematic**
    and describe its known pitfalls.
