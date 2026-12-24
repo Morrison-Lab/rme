@@ -77,7 +77,7 @@ half_doses <- sprintf("%.2f", half_doses) |> setNames(names(half_doses))
 | numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | `r half_doses[["cholesky"]]` |
 | computation | general-purpose optimizer, `optim()` | `r half_doses[["optim"]]` |
 | [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | `r half_doses[["ls"]]` |
-| [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log link (@tbl-glm-links) | `r half_doses[["cloglog"]]` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
+| [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) (@tbl-glm-links) | `r half_doses[["cloglog"]]` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
 | [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | `r half_doses[["dose_90"]]` |
 
 [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
