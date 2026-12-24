@@ -35,11 +35,11 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 :::
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
-- [Linear (Gaussian) Models](Linear-models-overview.qmd):
-  the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
-- [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd)
-- [Diagnostics](linear-model-diagnostics.qmd)
-- [Inference about Linear Models](linear-models-inference.qmd)
+- the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter,
+  for the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+- the [Goodness of Fit and Model Selection](linear-models-fit-and-selection.qmd) chapter
+- the [Diagnostics](linear-model-diagnostics.qmd) chapter
+- the [Inference about Linear Models](linear-models-inference.qmd) chapter
 :::
 
 # Data and models {#sec-multiple-lm-hers}

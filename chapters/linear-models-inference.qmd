@@ -28,7 +28,7 @@ include_reference_lines <- FALSE
 
 This chapter draws inferences from a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
 [Gaussian linear regression model](Linear-models-overview.qmd).
-The next chapter, [Linear Models for the HERS Study](hers-linear-models.qmd), applies these methods to a larger data set.
+The [Linear Models for the HERS Study](hers-linear-models.qmd) chapter applies these methods to a larger [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
