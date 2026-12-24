@@ -1333,12 +1333,10 @@ This version comes from @kleinbaum2012survival (e.g., p281):
 
 
 ```{r, eval = FALSE}
-anderson_raw <-
-  paste0(
-    "http://web1.sph.emory.edu/dkleinb/allDatasets/",
-    "surv2datasets/anderson.dta"
-  ) |>
-  haven::read_dta()
+anderson_raw <- haven::read_dta(paste0(
+  "http://web1.sph.emory.edu/dkleinb/allDatasets/",
+  "surv2datasets/anderson.dta"
+))
 ```
 
 ```{r, include = FALSE}
@@ -1361,19 +1359,14 @@ anderson <-
         0 ~ "female",
         1 ~ "male"
       ) |>
-      factor() |>
-      relevel(ref = "female"),
+      factor() |> relevel(ref = "female"),
     rx = rx |>
       case_match(
         0 ~ "new",
         1 ~ "standard"
       ) |>
-      factor() |>
-      relevel(ref = "standard"),
-    surv = Surv(
-      time = survt,
-      event = (status == "relapse")
-    )
+      factor() |> relevel(ref = "standard"),
+    surv = Surv(time = survt, event = (status == "relapse"))
   )
 
 print(anderson)
