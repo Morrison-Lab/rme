@@ -79,7 +79,8 @@ summary(hodg_cox1)
 -   **[survival function](intro-to-survival-analysis.qmd#def-surv-fn)** for the four combinations of disease type and
     graft type.
 -   **observed (nonparametric) vs. expected (semiparametric) survival**
-    functions (@fig-km-cph-hodg).
+    functions.
+    @fig-km-cph-hodg shows these curves.
 -   **complementary log-log survival** for the four groups.
 
 ### Kaplan-Meier survival functions
@@ -573,13 +574,13 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 
 #### Conclusions
 
--   From the score test, the Karnofsky score and the interaction
+-   From the `cox.zph()` results, the Karnofsky score and the [interaction](Intro-to-GLMs.qmd#def-interaction)
     of graft type with disease type show modest but [statistically
     significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) non-proportionality.
 -   The sample size here is relatively small (26 events in 43 subjects).
     If the sample size is large, very small amounts of
     non-proportionality can induce a significant result.
--   As time goes on, the residuals trend upward for autologous grafts,
+-   As time goes on, the [residuals](#def-schoenfeld-residual) trend upward for autologous grafts,
     and downward for the interaction of autologous graft with Hodgkin's disease.
 -   Both the statistical tests and the plots are useful.
 
@@ -740,7 +741,7 @@ numeric variable.
     be discretized.
 
 Let's use this to examine the `score` and `wtime` variables in the
-`hodg2` data set.
+`hodg2` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 #### Karnofsky score {.unnumbered}
 
@@ -853,14 +854,13 @@ The **deviance residual** for subject $i$ is defined as
 
 $$
 \ba
-r_i^D &= \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{\delta_i-r_i^M}}}\\
-      &= \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
+r_i^D &\eqdef \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{\delta_i-r_i^M}}}
 \ea
 $$
 
-where $\signf{\cdot}$ is the sign function,
-$r_i^M$ is the martingale residual (@def-martingale-residual),
-and $r_i^{CS}$ is the Cox-Snell residual (@def-CS-resid).
+where $\signf{\cdot}$ is the sign function
+and $r_i^M$ is the martingale residual (@def-martingale-residual).
+By that definition, $\delta_i - r_i^M$ is the Cox-Snell [residual](linear-model-diagnostics.qmd#def-resid-fitted) (@def-CS-resid).
 
 :::
 
@@ -894,7 +894,7 @@ data.frame(lp = hodg_preds, martingale = hodg_mart) |>
   ylab("Martingale Residual")
 ```
 
-The largest three martingale residuals in order are observations 1, 29, and 18.
+The largest three [martingale residuals](#def-martingale-residual) in order are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1, 29, and 18.
 
 ```{r}
 #| label: fig-deviance-lp
@@ -1014,7 +1014,8 @@ data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 4]) |>
   ylab("dfbeta for Waiting Time > 80 months")
 ```
 
-In @fig-dfbeta-wt2, the two large values are observations 15 and 16.
+The two large values of dfbeta for dichotomized waiting time are observations 15 and 16.
+They stand out in @fig-dfbeta-wt2.
 This behavior may have to do with the discretization of waiting time.
 
 #### Interaction: graft type and disease type
@@ -1117,9 +1118,9 @@ hodg_cox2 |>
   pander()
 ```
 
-For non-Hodgkin's, the estimated hazard is lower with the allogenic graft,
-but that difference is not statistically significant ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
-For Hodgkin's, the estimated hazard is much lower with the autologous graft.
+For non-Hodgkin's, the allogenic graft has the smaller [estimated hazard](intro-to-survival-analysis.qmd#def-hazard),
+but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
+For Hodgkin's, the autologous graft has a much smaller estimated hazard.
 
 ## Addressing Diagnostic Issues Through Model Modification
 
@@ -1193,11 +1194,11 @@ ggcoxzph(hodg_cox3_zph)
 
 ::: notes
 Stratifying by disease type does not fix the problem.
-The test still rejects proportional hazards for graft type
+`cox.zph()` still rejects [proportional hazards](proportional-hazards-models.qmd#def-pha) for graft type
 ($p =$ `r round(hodg_cox3_zph$table["gtype", "p"], 3)`)
 and for the whole model ($p =$ `r round(hodg_cox3_zph$table["GLOBAL", "p"], 3)`).
-This model also leaves out the interaction of graft type with disease type,
-so it assumes the same graft-type hazard ratio for both diseases.
+This model also leaves out the [interaction](Intro-to-GLMs.qmd#def-interaction) of graft type with disease type,
+so it assumes the same graft-type [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for both diseases.
 :::
 
 ### Checking the stratified model: residual diagnostics
@@ -1252,12 +1253,12 @@ so stratifying by disease type did not neutralize their leverage on the
 terms that remain in the model.
 Subject 16, by contrast, is no longer prominent:
 its earlier influence acted largely through the graft-by-disease-type
-interaction, which the stratified model leaves out.
+[interaction](Intro-to-GLMs.qmd#def-interaction), which the stratified model leaves out.
 :::
 
 ### Strategy: stratify by disease type and graft type
 
-A second remedy gives each of the four groups its own baseline hazard:
+A second remedy gives each of the four groups its own [baseline hazard](proportional-hazards-models.qmd#def-base-hazard):
 
 ```{r}
 #| label: zph-hodg-cox4-print
@@ -1290,13 +1291,13 @@ We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-M
 the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of a stratified model
 is computed within strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,
-so the models are not on a common scale and their AIC values are not comparable.
+so the AIC values of these models are not comparable.
 
-In @tbl-model-compare, the global test rejects proportional hazards for every model except `hodg_cox4`.
-The trade-off is that `hodg_cox4` gives no hazard ratio for disease type or graft type,
-because their effects are absorbed into the four baseline hazards.
-It also has only 26 events in four strata,
-so the test has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
+In @tbl-model-compare, `cox.zph()` rejects [proportional hazards](proportional-hazards-models.qmd#def-pha) for every model except `hodg_cox4`.
+The trade-off is that `hodg_cox4` gives no [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for disease type or graft type,
+because their effects are absorbed into the four [baseline hazards](proportional-hazards-models.qmd#def-base-hazard).
+It also has only 26 deaths or relapses in four strata,
+so `cox.zph()` has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
 :::
 
 ## Stratified survival models
@@ -1682,7 +1683,7 @@ results of adding or removing variables.
 -   For each subject where platelet recovery occurs, we set up multiple
     records (lines in the data frame); for example one from t = 0 to the
     time of platelet recovery, and one from that time to relapse,
-    death, or the end of follow-up.
+    death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
 -   We do the same for acute GVHD and chronic GVHD.
 -   For each record, the covariates are constant.
 
