@@ -4,7 +4,9 @@
 <!-- def-prose-ok: a purpose for modeling, quoted from the source -->
 
 **Descriptive modeling** is modeling "aimed at summarizing or representing the data structure in a compact manner"
-[@shmueli2010explain, section 1.3; @wiktionary_descriptive; @wiktionary_modeling].
+[@shmueli2010explain, section 1.3;
+@wiktionary_descriptive;
+@wiktionary_modeling].
 A [regression model](Intro-to-GLMs.qmd#def-regression-model) is descriptive when it summarizes an association,
 rather than supporting a causal conclusion or a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction). <!-- check-prose-symbols: allow: prediction as an aim, not one predicted value -->
 :::
