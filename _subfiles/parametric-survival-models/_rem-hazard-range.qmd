@@ -18,6 +18,6 @@ So a hazard has no meaning without its unit of time.
 
 [Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) can also be arbitrarily large:
 [the maximum of a Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max)
-grows without bound as the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) decreases to 0.
+increases toward infinity as the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) decreases toward 0.
 
 :::

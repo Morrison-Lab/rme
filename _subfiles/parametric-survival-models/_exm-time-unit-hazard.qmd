@@ -13,9 +13,9 @@ with time in weeks and with time in years.
 #| fig-alt: >
 #|   Two panels, each with one rising curve of the same shape.
 #|   In the panel for weeks, the hazard rises
-#|   from 0 to about 0.18 over 26 weeks.
+#|   from 0 to about 0.21 over 26 weeks.
 #|   In the panel for years, it rises
-#|   from 0 to about 9.5 over half a year.
+#|   from 0 to about 11 over half a year.
 stopifnot(anderson_weib$iter[1] < survreg.control()$iter.max)
 weib_shape <- 1 / anderson_weib$scale
 weib_rate <- exp(-sum(coef(anderson_weib)))
