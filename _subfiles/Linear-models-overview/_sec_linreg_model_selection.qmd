@@ -369,7 +369,7 @@ coef(cvfit, s = "lambda.1se")
 For a general MLE-focused discussion of likelihood-ratio tests,
 see [Likelihood ratio tests for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
 
-A **[likelihood ratio test](logistic-regression.qmd#def-lrt) (LRT)** compares two [nested models](#def-nested-lm)
+A **[likelihood ratio test](multiple-logistic-regression.qmd#def-lrt) (LRT)** compares two [nested models](#def-nested-lm)
 by computing twice the difference in their [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
 
 $$2(\llik_1 - \llik_0) \dot \sim \chi^2_q \quad \text{(asymptotically under } H_0 \text{)}$$
