@@ -3,7 +3,7 @@
 ---
 
 1.   The **outcome distribution** family
-(a.k.a. the **[random component](Intro-to-GLMs.qmd#def-outcome-distribution)** of the model),
+(a.k.a. the **[random component](Intro-to-GLMs.qmd#def-outcome-distribution)** of the model), <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
 [conditional on](https://morrison-lab.github.io/pds/random-variables.html#def-cond-distribution) the [covariates](Intro-to-GLMs.qmd#def-predictors) $\vX = \vx$:
 
 * Gaussian (normal)
@@ -24,13 +24,13 @@ $$\eta(\vx) \eqdef \vx \' \vb = \b_0 + \b_1 x_1 + \b_2 x_2 + ...$$
 ---
 
 3.  The **link function** relating the outcome distribution
-to the linear component, typically through the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation-function) $\mu(\vx)$:
+to the linear component, typically through the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation-function) $\mean(\vx)$: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
 
-* identity: $\mu(\vx) = \eta(\vx)$ <!-- check-term-links: allow: the identity function, not an equation that always holds -->
-* [logit](logistic-regression.qmd#def-logit-fn): $\logf{\frac{\mu(\vx)}{1-\mu(\vx)}} = \eta(\vx)$
-* [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log): $\logf{\mu(\vx)} = \eta(\vx)$
-* inverse: $\invf{\mu(\vx)} = \eta(\vx)$ <!-- check-term-links: allow: the reciprocal, not an inverse function -->
-* clog-log: $\logf{-\logf{1-\mu(\vx)}} = \eta(\vx)$
+* identity: $\mean(\vx) = \eta(\vx)$ <!-- check-term-links: allow: the identity function, not an equation that always holds -->
+* [logit function](logistic-regression.qmd#def-logit-fn): $\logf{\frac{\mean(\vx)}{1-\mean(\vx)}} = \eta(\vx)$ <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
+* [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log): $\logf{\mean(\vx)} = \eta(\vx)$
+* inverse: $\invf{\mean(\vx)} = \eta(\vx)$ <!-- check-term-links: allow: the reciprocal, not an inverse function -->
+* clog-log: $\logf{-\logf{1-\mean(\vx)}} = \eta(\vx)$
 
 Components 2 and 3 together are sometimes called
 the **systematic component** of the model
