@@ -1,0 +1,9 @@
+::: {#tbl-bw-x-combos}
+
+```{r}
+bw_X_unique
+```
+
+Unique covariate combinations in the `birthweight` data, with replicate counts
+
+:::

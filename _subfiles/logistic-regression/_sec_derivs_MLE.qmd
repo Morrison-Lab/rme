@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 :::{.callout-note}
 
 See the [general procedure for interpreting a regression coefficient](Linear-models-overview.qmd#def-coef-interp-procedure) for full details, including how to handle [interaction terms](Intro-to-GLMs.qmd#def-interaction-term) and how to set remaining covariates to their reference values.

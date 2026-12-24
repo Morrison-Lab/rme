@@ -1,0 +1,107 @@
+:::{#exm-grouped-binomial-loglik}
+#### Two beetle models in two formats
+
+We fit two [logistic models](logistic-regression.qmd#def-logistic-regression) for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death,
+one linear in the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) dose and one that adds its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square),
+to the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and to the ungrouped data (@tbl-grouped-binomial-criteria).
+
+:::{#tbl-grouped-binomial-criteria}
+
+```{r}
+#| label: grouped-binomial-criteria
+#| code-fold: true
+grouped_linear <- glm(
+  cbind(died, n - died) ~ dose,
+  data = beetles_grouped, family = binomial
+)
+ungrouped_linear <- glm(
+  dead ~ dose,
+  data = beetles_ungrouped, family = binomial
+)
+beetle_fits <- list(
+  grouped_linear,
+  update(grouped_linear, . ~ . + I(dose^2)),
+  ungrouped_linear,
+  update(ungrouped_linear, . ~ . + I(dose^2))
+)
+tibble::tibble(
+  Data = rep(c("Grouped", "Ungrouped"), each = 2),
+  Model = rep(c("Linear", "Quadratic"), 2),
+  Rows = sapply(beetle_fits, nobs),
+  "Log-likelihood" = sapply(beetle_fits, logLik),
+  AIC = sapply(beetle_fits, AIC),
+  BIC = sapply(beetle_fits, BIC)
+) |>
+  knitr::kable(digits = 1)
+```
+
+Criteria for two [logistic models](logistic-regression.qmd#def-logistic-regression) of the beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), in each format.
+
+:::
+
+- The [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of each model differ by $\sumto{i}{8} \logf{\binomial{n_i}{y_i}} = 167.5$ between formats.
+  @fig-grouped-binomial-loglik shows
+  that the whole curve shifts by this constant,
+  so the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are the same.
+- Within either format,
+  the [likelihood ratio statistic](multiple-logistic-regression.qmd#def-lrt-statistic) is 8.0,
+  and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) model's [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller by 6.0.
+  The constant cancels.
+- The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) gap depends on the format.
+  It is 6.0 for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+  and 1.9 for the ungrouped data.
+  R uses the number of [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) as the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size in the BIC penalty,
+  which is 8 in one format and 481 in the other.
+- Comparing across formats is not valid.
+  The linear model on the grouped data has an AIC of 41.4,
+  and the quadratic model on the ungrouped data has an AIC of 370.4,
+  but the quadratic model fits better
+  if both models use the same format.
+
+:::{#fig-grouped-binomial-loglik}
+
+```{r}
+#| label: grouped-binomial-loglik
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Log-likelihood against the slope for log dose, from 25 to 45, in two panels: grouped data on the left and ungrouped data on the right. The two curves have the same shape and peak at a slope of 34.3, marked by a dashed vertical line. The vertical axes differ: the grouped curve peaks near -19 and the ungrouped curve near -186."
+slopes <- seq(25, 45, by = 0.5)
+profile_loglik <- function(slope, fit) {
+  refit <- glm.fit(
+    x = rep(1, length(fit$y)), y = fit$y,
+    weights = fit$prior.weights,
+    offset = slope * fit$data$dose,
+    family = binomial()
+  )
+  # glm.fit() returns the AIC, which includes a penalty of 2 per coefficient
+  refit$rank - refit$aic / 2
+}
+tibble::tibble(
+  slope = rep(slopes, 2),
+  data = rep(c("Grouped", "Ungrouped"), each = length(slopes)),
+  loglik = c(
+    sapply(slopes, profile_loglik, fit = grouped_linear),
+    sapply(slopes, profile_loglik, fit = ungrouped_linear)
+  )
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = slope, y = loglik) +
+  ggplot2::geom_vline(
+    xintercept = coef(grouped_linear)[["dose"]],
+    linetype = "dashed", color = "gray50"
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Slope for log dose",
+    y = "Log-likelihood"
+  ) +
+  ggplot2::facet_wrap(~data, scales = "free_y") +
+  ggplot2::theme_bw()
+```
+
+[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the linear beetle model by [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), with the best [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each slope.
+The panels have different vertical axes.
+
+:::
+
+:::

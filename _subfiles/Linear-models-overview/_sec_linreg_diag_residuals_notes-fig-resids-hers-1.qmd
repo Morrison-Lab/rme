@@ -1,0 +1,10 @@
+::: notes
+@fig-resids-hers-1 plots the [residuals](#def-resid-fitted) of both `hers` models against age,
+with a smooth curve in each smoking group.
+Without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) (@fig-resid-hers-pred-no-intcpt),
+the curves fall from above zero to below zero as age increases,
+so the model [predicts](Linear-models-overview.qmd#def-predicted-value) LDL values that are too low for the youngest participants
+and too high for the oldest.
+With an intercept term (@fig-resid-hers-pred-with-intcpt),
+the curves stay flat at zero. <!-- check-term-links: allow: "flat" here describes the shape of a line or surface, not a flat prior -->
+:::

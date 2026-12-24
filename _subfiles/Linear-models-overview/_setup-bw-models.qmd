@@ -1,0 +1,61 @@
+```{r}
+#| include: false
+# The pages split off from the linear models chapter (rme#1581) reuse
+# the birthweight data and the two fitted models of its first page.
+# This chunk rebuilds them, with the same code as _sec_linreg_understanding.qmd.
+library(dobson)
+library(tidyverse)
+library(parameters)
+library(rlang) # defines the `.data` pronoun
+bw <-
+  birthweight |>
+  pivot_longer(
+    cols = everything(),
+    names_to = c("sex", ".value"),
+    names_sep = "s "
+  ) |>
+  rename(age = `gestational age`) |>
+  mutate(
+    id = row_number(),
+    sex = sex |>
+      case_match(
+        "boy" ~ "male",
+        "girl" ~ "female"
+      ) |>
+      factor(levels = c("female", "male")),
+    male = sex == "male",
+    female = sex == "female"
+  )
+
+plot1 <- bw |>
+  ggplot(aes(
+    x = age,
+    y = weight,
+    shape = sex,
+    col = sex
+  )) +
+  theme_bw() +
+  xlab("Gestational age (weeks)") +
+  ylab("Birthweight (grams)") +
+  theme(legend.position = "bottom") +
+  geom_point(alpha = .7)
+
+bw_lm1 <- lm(
+  formula = weight ~ sex + age,
+  data = bw
+)
+
+bw <-
+  bw |>
+  mutate(`E[Y|X=x]` = fitted(bw_lm1)) |>
+  arrange(sex, age)
+
+bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
+
+bw <-
+  bw |>
+  mutate(
+    predlm2 = predict(bw_lm2)
+  ) |>
+  arrange(sex, age)
+```

@@ -1,0 +1,10 @@
+::: notes
+@fig-hers-maybe-int draws the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from each model over the observed LDL values,
+with nonsmokers (0) and current smokers (1) in separate panels.
+Without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) (@fig-hers-no-int),
+both lines [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) upward with age,
+because each line has to pass through zero at age zero.
+With an intercept term (@fig-hers-with-intercept),
+the line is nearly flat for nonsmokers <!-- check-term-links: allow: "flat" here describes the shape of a line or surface, not a flat prior -->
+and slopes slightly downward for smokers.
+:::

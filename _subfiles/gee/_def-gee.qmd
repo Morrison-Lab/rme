@@ -1,0 +1,19 @@
+:::{#def-gee}
+#### Generalized estimating equations
+
+Let cluster $i$ have $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+with [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector) $\vy_i$ and mean [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vm_i$ from a [marginal model](#def-marginal-model) with $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$.
+Let $\matr{V}_i$ be the working [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\vy_i$,
+which combines the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) from the [outcome](Intro-to-GLMs.qmd#def-outcome)'s [GLM](Intro-to-GLMs.qmd#def-glm) family with a [working correlation](#def-working-correlation).
+The **generalized estimating equations** (GEE) for $n$ clusters are the equations for $\vb$:
+
+$$
+\sumin
+\underbrace{\tp{\paren{\deriv{\tp{\vb}} \vm_i}}}_{p \times n_i}
+\underbrace{\inv{\matr{V}_i}}_{n_i \times n_i}
+\underbrace{(\vy_i - \vm_i)}_{n_i \times 1}
+= \mathbf{0}_{p \times 1}
+$${#eq-gee}
+
+[@gallis2020xtgeebcv].
+:::

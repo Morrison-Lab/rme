@@ -1,0 +1,5 @@
+::: notes
+These residual vectors are nearly identical.
+Any differences are from numerical rounding.
+
+:::

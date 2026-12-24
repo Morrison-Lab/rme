@@ -1,8 +1,6 @@
-{{< include latex-macros/macros.qmd >}}
-
 :::{#exr-logistic-loglik}
 
-Find the [log-likelihood function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for the general [logistic regression model](#def-logistic-regression).
+Find the [log-likelihood function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for the general [logistic regression model](logistic-regression.qmd#def-logistic-regression).
 
 :::
 
