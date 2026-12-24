@@ -1576,7 +1576,7 @@ acute lymphoblastic leukemia (ALL).
 
 #### Possible intermediate events
 
--   graft vs. host disease (**GVHD**),
+-   graft vs. host disease (**GVHD**), <!-- check-term-links: allow: a clinical abbreviation; the link on the next line gives its definition -->
     in which [the transplanted cells attack the patient's healthy tissues](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/graft-versus-host-disease) (bad)
 -   acute (**AGVHD**)
 -   chronic (**CGVHD**)
