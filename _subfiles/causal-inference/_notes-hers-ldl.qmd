@@ -1,9 +1,0 @@
-::: notes
-
-The HERS baseline dataset includes LDL and HDL cholesterol,
-allowing us to examine the effect of hormone therapy on lipid levels.
-
-Here we build models to predict LDL cholesterol,
-illustrating how DAG thinking guides [predictor selection](predictor-selection.qmd#sec-pred-sel-strategies).
-
-:::
