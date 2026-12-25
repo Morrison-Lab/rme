@@ -1,38 +1,22 @@
-```{r}
-llik_beetles0 <- function(beta_0, beta_1) {
-  beetles |>
-    mutate(
-      eta = beta_0 + beta_1 * dose_c,
-      omega = exp(eta),
-      pi = odds_inv(omega),
-      llik = died * eta + n*log(1 - pi)
-    ) |>
-    pull(llik) |>
-    sum()
-}
-
-llik_beetles <- Vectorize(llik_beetles0)
-
-```
-
-::: {.content-visible when-format="html"}
-
 :::{#fig-beetles-llik-centered}
 
 ```{r}
-if (run_graphs) {
-  llik_mat_beetles <- outer(beta_0s, beta_1s, llik_beetles)
-  plotly::plot_ly(
-    type = "surface",
-    x = ~beta_0s,
-    y = ~beta_1s,
-    z = ~ t(llik_mat_beetles)
-  )
-}
+#| label: beetles-llik-centered-fig
+#| fig-alt: >-
+#|   Plot of the log-likelihood of the beetles data against the intercept and
+#|   the slope of the centered model. The log-likelihood is a smooth dome,
+#|   highest at the maximum likelihood estimate, which a black dot marks.
+# coef_grid() and plot_coef() come from the chunk beetles-surface-functions
+beetles_glm_grouped_centered |>
+  coef_grid(level = 0.95) |>
+  mutate(llik = llik_beetles(beta_0, beta_1, x = beetles$dose_c)) |>
+  plot_coef(beetles_glm_grouped_centered, "llik", "log-likelihood")
 ```
 
-log-likelihood of `beetles` data (centered model)
+[Log-likelihood](@sds:def-loglik) of the `beetles` [data](@sds:def-data-set) as a function of the [coefficients](#def-linear-predictor) of the centered model,
+with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::
 
-:::
+@fig-beetles-llik-centered has its peak at the same [coefficients](#def-linear-predictor) as @fig-beetles-lik-centered,
+since the [logarithm](@mds:def-logarithm) is an increasing function.

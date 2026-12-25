@@ -1,0 +1,13 @@
+:::{#thm-hurdle-as-zip}
+#### A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part
+
+At one [covariate pattern](@sds:def-covariate-pattern) and [exposure magnitude](@pds:def-exposure),
+consider a [hurdle Poisson regression model](#def-hurdle-reg) with parameters $\probs_+$ and $\mean_0$.
+Some [zero-inflated Poisson regression model](#def-zip-reg) gives every [count](@sds:def-count) the same [probability](@pds:def-probability)
+[if and only if](@mcs:def-iff) the probability $\probs_+$ of a positive count
+is smaller than it is under $\Pois(\mean_0)$:
+
+$$
+\probs_+ < 1 - \expf{-\mean_0}
+$$ {#eq-hurdle-as-zip}
+:::

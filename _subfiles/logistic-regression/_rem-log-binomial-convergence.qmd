@@ -1,0 +1,11 @@
+:::{#rem-log-binomial-convergence}
+
+#### Log-binomial models often fail to converge
+
+A [log-binomial model](#def-log-binomial-model) needs $\dprodf{\vx}{\vb} \leq 0$ at every [covariate pattern](@sds:def-covariate-pattern) in the [data](@sds:def-data-set),
+because a [log](@mds:def-natural-log) [risk](#def-risk-epi) cannot be positive.
+A [logit](#def-logit-fn) can take any sign, so a [logistic model](#def-logistic-regression) needs no such condition.
+So software often fails to [converge](@mds:def-convergent-sequence) on a log-binomial model
+[@dobson4e, Section 7.9, p. 172].
+
+:::

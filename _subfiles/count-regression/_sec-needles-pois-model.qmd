@@ -1,0 +1,27 @@
+The [Poisson regression model](#def-poisson-reg) for the [expected](@pds:def-expectation) number of shared syringes $\Outvar$ is:
+
+$$
+\ba
+\logf{\condE{\Outvar}{\vX = \vx}}
+  = \b_0
+  &+ \b_{\text{homeless}} \predvar_{\text{homeless}}
+   + \b_{\text{age}} \predvar_{\text{age}}
+   + \b_{\text{sexF}} \predvar_{\text{sexF}} \\
+  &+ \b_{\text{AA}} \predvar_{\text{AA}}
+   + \b_{\text{Hispanic}} \predvar_{\text{Hispanic}}
+   + \b_{\text{Other}} \predvar_{\text{Other}} \\
+  &+ \b_{\text{polydrug}} \predvar_{\text{polydrug}}
+   + \b_{\text{hivstatHIV+}} \predvar_{\text{hivstatHIV+}} \\
+  &+ \b_{\text{sexabuse}} \predvar_{\text{sexabuse}}
+   + \b_{\text{hplsns}} \predvar_{\text{hplsns}}
+\ea
+$$ {#eq-needles-pois-model}
+
+In @eq-needles-pois-model:
+
+- $\predvar_{\text{age}}$ is the participant's age in years,
+  and $\predvar_{\text{hplsns}}$ is their hopelessness score.
+- Each other $\predvar$ is an [indicator variable](@sds:def-indicator-variable):
+  it is 1 if the participant is in the named group, and 0 otherwise.
+- $\predvar_{\text{AA}}$, $\predvar_{\text{Hispanic}}$, and $\predvar_{\text{Other}}$ are 0 for White participants,
+  who are the [reference group](@sds:def-reference-level).
