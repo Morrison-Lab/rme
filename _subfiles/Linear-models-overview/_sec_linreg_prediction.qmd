@@ -13,8 +13,8 @@ The [predicted value](Linear-models-overview.qmd#def-predicted-value) of $Y^*$ i
 
 $$\hat{Y}^* \eqdef \hat\mu(\vxs) = \tp{(\vxs)}\eb$$
 
-We base the prediction interval on the **[prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error)** $Y^* - \hat{Y}^*$,
-so we first find its mean and variance.
+We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$,
+so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-variance).
 
 {{< slidebreak >}}
 
