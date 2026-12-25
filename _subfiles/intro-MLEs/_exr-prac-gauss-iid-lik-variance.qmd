@@ -34,7 +34,7 @@ $$
 \est{\sigma}^2_{\text{ML}} = \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \outbar)^2.
 $$ {#eq-prac-gauss-iid-lik-variance}
 
-This [maximum likelihood estimator](@sds:def-mle) is a [biased](@sds:def-biased) [estimator](@sds:def-estimator) of $\sigma^2$;
+This [maximum likelihood estimator](@sds:def-mle) is a [biased estimator](@sds:def-biased) of $\sigma^2$;
 the [unbiased](@sds:def-unbiased) [sample variance](@sds:def-sample-variance) divides by $\nobs - 1$.
 
 :::

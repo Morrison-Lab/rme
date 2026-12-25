@@ -2,7 +2,7 @@
 #### Second derivative of the binomial log-likelihood
 
 Consider the [score function](@sds:def-score) $\score(\prob; \outvar)$ of [Exercise @exr-prac-binom-lik-score]
-and the estimate $\est{\prob}_{\text{ML}} = \outvar/\nobs$ of [Exercise @exr-prac-binom-lik-mle].
+and the [estimate](@sds:def-estimate) $\est{\prob}_{\text{ML}} = \outvar/\nobs$ of [Exercise @exr-prac-binom-lik-mle].
 
 Show that the second derivative $\hess(\prob; \outvar)$ of the [log-likelihood](@sds:def-loglik) is negative, <!-- check-term-links: allow: ordinary English in an exercise statement -->
 confirming a maximum.
