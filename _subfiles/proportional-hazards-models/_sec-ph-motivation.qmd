@@ -5,8 +5,9 @@ We have two kinds of tools for such questions so far, and each has a gap:
 - [Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator) make no assumption about the shape of the [hazard](intro-to-survival-analysis.qmd#def-hazard),
   but they compare a few groups at a time.
   With several [covariates](Intro-to-GLMs.qmd#def-predictors), the groups soon become too small.
-- A model such as the [exponential distribution](@pds:def-exponential) can include many covariates,
-  but it assumes that the hazard never changes over time.
+- A parametric model can include many covariates,
+  but it assumes a shape for the hazard.
+  For example, the hazard of the [exponential distribution](@pds:def-exponential) never changes over time.
 
 A [proportional hazards model](#def-ph-model) fills the gap. <!-- check-forward-crossrefs: allow: says why the chapter needs the model that it goes on to define -->
 It lets the hazard rise and fall over time in any way,
