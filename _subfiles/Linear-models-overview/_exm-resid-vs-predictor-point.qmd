@@ -8,5 +8,5 @@ the first baby has gestational age `r bw$age[[1]]` weeks
 and [residual](#def-resid-fitted) $\resid_1 = `r round(resid(bw_lm2)[[1]])`$ g.
 So its [point](@lads:def-real-coordinate-space) in the [residuals-versus-predictor plot](#def-resid-vs-predictor-plot) for gestational age is
 $(`r bw$age[[1]]`, `r round(resid(bw_lm2)[[1]])`)$.
-@fig-resids-intxn-bw shows the points of the whole data set.
+@fig-resids-intxn-bw shows the points of the whole [data set](@sds:def-data-set).
 :::
