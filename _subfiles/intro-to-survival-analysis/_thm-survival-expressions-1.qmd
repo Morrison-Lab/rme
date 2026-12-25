@@ -2,6 +2,10 @@
 :::{#thm-survival-expressions-1}
 #### Equivalent expressions for the survival function
 
+Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
+Then the [survival function](#def-surv-fn) is the [integral](@mds:def-riemann-integral) of the density after $t$,
+and it is also 1 minus the cumulative distribution function:
+
 $$
 \begin{aligned}
 \surv(t) &\eqdef \Pr(T > t)\\
@@ -14,8 +18,6 @@ $$
 {{< slidebreak >}}
 
 :::{.proof}
-
-Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
 
 The first [expression](@mcs:def-expression) [integrates](@mds:def-riemann-integral) the [density function](@pds:def-pdf) over the times after $t$:
 
