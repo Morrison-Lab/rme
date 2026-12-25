@@ -1,0 +1,15 @@
+::: {#tbl-hers-ldl-unadj}
+
+```{r}
+#| code-fold: true
+model_ldl_unadj <-
+  lm(LDL1 ~ HT, data = hers_ldl)
+
+model_ldl_unadj |>
+  tbl_regression() |>
+  bold_labels()
+```
+
+Unadjusted [linear regression](#def-lm-general-form) for year 1 LDL in HERS.
+
+:::
