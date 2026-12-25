@@ -17,6 +17,7 @@ format:
 {{< include shared-config.qmd >}}
 
 <!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 <!-- check-sources-record: allow: this page holds the diagnostics section of the linear models chapter and adds no topic -->
 
 ```{r}
