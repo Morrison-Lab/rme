@@ -1,0 +1,40 @@
+:::{#exm-scaled-schoenfeld}
+#### Scaled Schoenfeld residuals for four subjects
+
+<!-- no-figure: one line of arithmetic and a software check -->
+
+```{r}
+#| label: cox-four-scaled-values
+#| code-fold: true
+cox_four_beta <- coef(cox_four_fit)[["exposed"]]
+cox_four_var <- vcov(cox_four_fit)[1, 1]
+cox_four_scaled <- unname(residuals(cox_four_fit, type = "scaledsch"))
+stopifnot(
+  all.equal(
+    cox_four_beta + 3 * cox_four_var * (c(1, 0, 1) - cox_four_share),
+    cox_four_scaled
+  )
+)
+```
+
+Three of the four subjects in @exm-schoenfeld-four failed,
+so $K = 3$.
+The [estimated](@sds:def-estimate) [coefficient](@lads:def-linear-combination) is `r sprintf("%.3f", cox_four_beta)`.
+The [reciprocal](@mcs:def-reciprocal) of minus the [second derivative](@mds:def-second-derivative) of the [log partial likelihood](fitting-proportional-hazards-models.qmd#thm-ph-partial-loglik) is the estimated [variance](@pds:def-variance) of that coefficient, `r sprintf("%.3f", cox_four_var)`.
+So the [scaled Schoenfeld residual](#def-scaled-schoenfeld) of subject B is
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+`r sprintf("%.3f", cox_four_beta)` + 3 \cdot `r sprintf("%.3f", cox_four_var)` \cdot (`r sprintf("%.3f", -cox_four_share[2])`) \approx `r sprintf("%.2f", cox_four_scaled[2])`
+$$ {#eq-cox-four-scaled}
+
+The software gives the same number for B, and the values for A and C:
+
+```{r}
+#| label: cox-four-scaled
+residuals(cox_four_fit, type = "scaledsch")
+```
+
+By @thm-schoenfeld-sum, the average [Schoenfeld residual](#def-schoenfeld-residual) is 0,
+so the average of the three scaled values is the estimated coefficient, `r sprintf("%.3f", mean(cox_four_scaled))`.
+:::

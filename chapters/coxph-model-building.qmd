@@ -433,6 +433,30 @@ A trend signals non-proportionality.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/cox-diagnostics/_def-scaled-schoenfeld.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-scaled-schoenfeld.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-scaled-schoenfeld.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-scaled-schoenfeld.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-scaled-schoenfeld-score.qmd >}}
+
+::: notes
+@thm-scaled-schoenfeld is the reason that we plot [scaled Schoenfeld residuals](#def-scaled-schoenfeld) against time.
+A smooth curve through them [estimates](@sds:def-estimate) the [coefficient](@lads:def-linear-combination) at each time.
+If the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) holds, the curve should be close to a horizontal line.
+:::
+
+{{< slidebreak >}}
+
 ::: notes
 We can test for such a trend
 with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time.
