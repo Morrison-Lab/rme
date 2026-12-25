@@ -456,6 +456,7 @@ format:
     number-depth: 3
     include-in-header:
       - file: pdf-koppa.tex
+      - file: pdf-box-footnotes.tex
       - file: pdf-tables.tex
       - file: pdf-fit-math.tex
       - text: |

@@ -1,0 +1,11 @@
+:::{#exm-resid-vs-fitted-point}
+#### One point of a residuals-versus-fitted plot
+
+<!-- no-figure: the example computes one point by hand. -->
+
+In the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+the first baby (a girl born at `r bw$age[[1]]` weeks) has [fitted value](Linear-models-overview.qmd#def-fitted-value) $\fitted_1 = `r round(fitted(bw_lm2)[[1]])`$ g
+and [residual](#def-resid-fitted) $\resid_1 = `r round(resid(bw_lm2)[[1]])`$ g.
+So its [point](@lads:def-real-coordinate-space) in the [residuals-versus-fitted plot](#def-resid-vs-fitted-plot) is
+$(`r round(fitted(bw_lm2)[[1]])`, `r round(resid(bw_lm2)[[1]])`)$.
+:::

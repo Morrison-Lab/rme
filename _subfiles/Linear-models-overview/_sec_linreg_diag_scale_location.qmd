@@ -8,6 +8,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-hers-scale-loc.qmd >}}
+
+{{< slidebreak >}}
+
 Unlike the residuals-versus-fitted plot (@fig-bw_lm2-resid-vs-fitted),
 the blue line in a scale-location plot doesn't need to be near 0,
 but it should be flat.
