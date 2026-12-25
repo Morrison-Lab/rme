@@ -1,0 +1,15 @@
+:::{#rem-mediator-adjustment}
+#### Adjusting for a mediator
+
+Adjusting for a mediator blocks the indirect causal pathway
+through $M$,
+so the estimated coefficient for $X$ reflects only
+the *direct* effect of $X$ on $Y$ not through $M$.
+
+Whether to adjust for mediators depends on the research question:
+
+- If you want the **total causal effect** of $X$ on $Y$,
+do **not** adjust for $M$.
+- If you want the **direct effect** of $X$ on $Y$ not through $M$,
+adjust for $M$.
+:::

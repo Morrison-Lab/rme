@@ -1,0 +1,7 @@
+:::{#def-collider}
+#### Collider
+
+A **collider** is a variable $L$ that is caused by two or more
+variables on a path:
+$$X \to L \leftarrow Y$$
+:::
