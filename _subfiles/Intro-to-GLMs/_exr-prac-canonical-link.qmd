@@ -1,59 +1,13 @@
-::: {#exr-prac-canonical-link}
-#### Canonical link functions
-(adapted from @dobson4e, Chapter 3, and @dunn2018generalized, Chapter 5)
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link-poisson.qmd >}}
 
-The *canonical link* for a distribution in the exponential family
-is the link $g(\cdot)$ such that
-$g(\mu) = \theta$,
-where $\theta$ is the natural parameter
-(see [Canonical links](canonical-links.qmd#sec-canonical-link)).
+{{< slidebreak >}}
 
-For each listed distribution,
-state the canonical link function
-and the corresponding variance function $V(\mu)$,
-where $\Varf{Y} = \phi\, V(\mu)$ and $\phi$ is the dispersion parameter:
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link-bernoulli.qmd >}}
 
-**(a)** $Y \sim \Pois(\mu)$
+{{< slidebreak >}}
 
-**(b)** $Y \sim \Bernoulli(\pi)$
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link-normal.qmd >}}
 
-**(c)** $Y \sim \Normal(\mu, \sigma^2)$
+{{< slidebreak >}}
 
-**(d)** $Y \sim \text{Gamma}(\mu, \phi)$,
-with mean $\mu$ and shape $1/\phi$
-:::
-
-::: {.solution}
-
-| Distribution | Canonical link | Variance function $V(\mu)$ | $\Varf{Y} = \phi V(\mu)$ |
-|---|---|---|---|
-| (a) Poisson | $g(\mu) = \logf{\mu}$ | $V(\mu) = \mu$ | $\phi = 1$ (fixed) |
-| (b) Bernoulli | $g(\pi) = \logf{\frac{\pi}{1-\pi}}$ (logit) | $V(\pi) = \pi(1-\pi)$ | $\phi = 1$ (fixed) |
-| (c) Normal | $g(\mu) = \mu$ (identity) | $V(\mu) = 1$ | $\Varf{Y} = \sigma^2$ |
-| (d) Gamma | $g(\mu) = -1/\mu$ (inverse) | $V(\mu) = \mu^2$ | $\Varf{Y} = \phi\mu^2$ |
-
-Notes:
-
-- For the Poisson distribution,
-  the variance equals the mean.
-  Overdispersion occurs when the empirical variance exceeds the mean.
-
-- For the Bernoulli distribution,
-  the variance is maximized at $\pi = 0.5$.
-
-- For the Normal distribution,
-  the variance does not depend on the mean;
-  the dispersion parameter $\phi = \sigma^2$.
-
-- For the Gamma distribution,
-  the coefficient of variation $\SD{Y}/\E{Y}$ is constant.
-
-- The sign of the Gamma canonical link is a convention:
-  $\theta = -1/\mu$ in the density's natural parameterization,
-  while R's `Gamma()` family uses $1/\mu$ as its default inverse link.
-  Either way, the linear predictor can produce a negative $\mu$.
-
-The log link (not the canonical inverse link) is often used for Gamma regression in practice,
-because it ensures $\mu > 0$ and gives interpretable multiplicative effects.
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link-gamma.qmd >}}
