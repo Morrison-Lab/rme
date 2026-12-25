@@ -13,6 +13,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing -->
+
 ```{r}
 #| label: gam-setup
 #| include: false

@@ -1,0 +1,12 @@
+::::{#rem-smoothing-spline-parameter}
+#### Effect of the smoothing parameter
+
+The trade-off is controlled by $\l$:
+
+- $\l \to 0$: if the $\predvari$ are all different,
+  the function passes through every [data](@sds:def-data-set) [point](@lads:def-real-coordinate-space) ($g(\predvari) = \outvari$).
+  No penalty for wiggling --- pure interpolation, badly overfits.
+- $\l \to \infty$: the integrated squared second derivative is forced to zero, so $g$ is a straight line.
+  Maximum smoothness --- reduces to ordinary linear regression.
+- Intermediate $\l$: a smooth nonparametric fit.
+::::

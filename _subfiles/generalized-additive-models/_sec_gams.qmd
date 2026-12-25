@@ -13,49 +13,15 @@ The idea is to take any of the nonlinear smoothers we've built up --- regression
 heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
-::::{#def-gam}
-#### Generalized additive model
-
-Let $Y$ be a response variable with conditional distribution from an exponential family (Gaussian, [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), Poisson, etc.), and let $X = (X_1, \ldots, X_p)$ be predictors.
-A **generalized additive model** (GAM) specifies
-
-$$g(\E{Y \mid X = x}) = \b_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p),$$
-
-where:
-
-- $g$ is a link function (identity for Gaussian, logit for binary,
-  log for Poisson --- same as in a GLM).
-- Each $f_j$ is a **smooth function** of the $j$-th predictor,
-  estimated from the data.
-- $\b_0$ is an intercept (sometimes absorbed into one of the $f_j$'s
-  via a centering constraint).
-::::
+{{< include _subfiles/generalized-additive-models/_def-gam.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-gam}
-#### GAM for CHD risk
-
-For the WCGS data with continuous predictors age, systolic blood
-pressure, and cholesterol, a GAM for CHD on the logit scale is
-
-$$\logitf{\Pr(\text{chd69} = 1 \mid \text{age}, \text{sbp}, \text{chol})}
-= \b_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol}),$$
-
-where each $f_j$ is a smoothing spline estimated by REML.
-The three partial-effect curves can be plotted separately, revealing, for example, whether CHD risk rises linearly with age or accelerates nonlinearly.
-::::
+{{< include _subfiles/generalized-additive-models/_exm-gam.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#rem-gam-smooth-function}
-#### What counts as a smooth function
-
-A "smooth function" in practice means a regression spline,
-smoothing spline, or other smoother --- anything that can be written
-as a basis expansion $f_j(x_j) = \sum_k \b_{jk} b_{jk}(x_j)$ with
-the coefficients $\b_{jk}$ estimated jointly across all predictors.
-::::
+{{< include _subfiles/generalized-additive-models/_rem-gam-smooth-function.qmd >}}
 
 The model class includes ordinary linear regression as a special case (every $f_j$ is just $\b_j x_j$) and ordinary GLMs as another special case (same --- every $f_j$ linear, with the right link function).
 The point of the GAM extension is to let *some* $f_j$ be nonlinear while keeping the predictor contributions additive.
@@ -74,8 +40,8 @@ In return, GAMs gain:
   Each $f_j$ can be plotted on its own axis as the predicted shift in the linear predictor as $X_j$ varies, holding the other predictors fixed.
   The same partial-effect intuition that makes linear-model coefficients useful carries over.
 - **Avoidance of the curse of dimensionality.**
-  Fitting a smooth in one dimension takes $O(n)$ data;
-  fitting it in $p$ dimensions jointly takes $O(n^p)$ data.
+  If $m$ [observations](@sds:def-observation) cover the values of one predictor well enough to fit a smooth,
+  then covering the combinations of $p$ predictors as densely takes about $m^p$ observations.
   Additivity is a structural assumption that makes the problem tractable even with several predictors.
 - **Direct extension of GLM workflow.**
   The link function $g$, exponential-family likelihood, residual diagnostics, and AIC comparisons all work essentially unchanged --- GAMs are GLMs in spline coordinates.
@@ -86,9 +52,16 @@ The strict-additivity restriction can be relaxed when needed.
 The two standard escape hatches are:
 
 - **Predictor-by-factor interactions.**
-  A smooth that varies by category --- e.g. an age effect that's different for Type A and Type B behavior patterns (`dibpat`) --- is fit as $f_j(X_j) + f_{j,\text{by}}(X_j) \cdot \indicp{\text{dibpat} = \text{Type A}}$ via `s(age, by = dibpat)` in `mgcv`.
-  When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (the smooth is centered to mean zero in each level, so the level-specific intercepts have to come from somewhere else);
-  the correct idiom is:
+  A smooth that varies by category ---
+  e.g. an age effect that's different for Type A and Type B behavior patterns (`dibpat`) ---
+  is fit via `s(age, by = dibpat)` in `mgcv`.
+  This term gives each level its own smooth:
+  $f_A(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type A}} + f_B(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type B}}$.
+  When `dibpat` is a factor,
+  this syntax requires an accompanying parametric main effect for identifiability
+  (each level's smooth is centered to have mean zero over all the [data](@sds:def-data-set),
+  so the level-specific [intercept terms](@sds:def-slr-intercept) have to come from somewhere else).
+  The correct idiom is:
   ```{r}
   gam(chol ~ dibpat + s(age, by = dibpat), data = wcgs, method = "REML")
   ```

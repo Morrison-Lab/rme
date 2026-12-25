@@ -87,6 +87,12 @@
         el.removeAttribute("id");
       });
 
+      // Quarto opens a collapsed sublist in the original as the reader scrolls,
+      // but it doesn't know about this copy, so open every sublist here.
+      copy.querySelectorAll("ul.collapse").forEach(function (el) {
+        el.classList.remove("collapse");
+      });
+
       var nav = document.createElement("nav");
       nav.setAttribute("aria-label", label);
       nav.appendChild(copy);

@@ -1,0 +1,27 @@
+::: {#exr-prac-score-zero}
+#### Poisson log-likelihood
+<!-- local-definition-ok: this is the rme practice-exam copy of the sds exercise, and the id was already shared before the exercise was split -->
+(adapted from @dobson4e, Chapter 3)
+
+Let $\Outvar_1, \ldots, \Outvar_{\nobs} \siid \Pois(\rate)$
+([Poisson distribution](@pds:def-poisson)).
+
+State the [log-likelihood](@sds:def-loglik) $\llik(\rate; \vy)$ of this [sample](@sds:def-sample).
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\llik(\rate; \vy)
+&= \logf{\prodto{i}{\nobs} \frac{\rate^{\outvar_i} \e{-\rate}}{\outvar_i!}}
+\\
+&= \sumtof{i}{\nobs}{\outvar_i \logf{\rate} - \rate - \logf{\outvar_i!}}
+\\
+&= \paren{\sumto{i}{\nobs} \outvar_i}\logf{\rate} - \nobs\rate - \sumto{i}{\nobs} \logf{\outvar_i!}
+\ea
+$$ {#eq-prac-score-zero-loglik}
+
+:::

@@ -1,0 +1,23 @@
+::: notes
+There are alternatives to the [Poisson model](count-regression.qmd#def-poisson-reg) when [overdispersion](#def-overdispersion) is present.
+Most notably,
+the [negative binomial model](https://morrison-lab.github.io/pds/distributions.html#sec-nb-dist).
+:::
+
+Diagnostics that reveal [overdispersion](#def-overdispersion) are telling us
+that the [data](@sds:def-data-set) violate the standard [Poisson](count-regression.qmd#def-poisson-reg) assumption:
+
+$$\condVar{\Outvar}{\vX=\vx, T=t} = \condE{\Outvar}{\vX=\vx, T=t}$$ {#eq-pois-equal-mean-var}
+
+Ignoring that violation leads to artificially narrow [standard errors](@sds:def-SE)
+and inflated type I error rates.
+The [negative binomial distribution](@pds:def-nb)
+serves as a natural generalization of the [Poisson distribution](@pds:def-poisson)
+for [count](@sds:def-count) [outcomes](Intro-to-GLMs.qmd#def-outcome).
+It introduces an overdispersion parameter $\rho$
+that allows the [conditional variance](@pds:def-cond-variance) to exceed the [mean](@pds:def-expectation):
+
+$$\condVar{\Outvar}{\vX=\vx, T=t} = \mean(\vx, t) + \frac{\mean(\vx, t)^2}{\rho}$$ {#eq-nb-intro-var}
+
+We still model $\mean(\vx, t) = t \expf{\eta(\vx)}$ as before,
+which preserves the [rate-ratio](count-regression.qmd#def-rate-ratio-patterns) interpretation of the [regression coefficients](Intro-to-GLMs.qmd#def-linear-predictor).

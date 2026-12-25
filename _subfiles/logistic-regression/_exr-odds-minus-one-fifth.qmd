@@ -1,0 +1,5 @@
+:::{#exr-odds-minus-one-fifth}
+
+By how much do the [odds](#def-odds) from @exr-odds-of-one-fifth exceed the [probability](@pds:def-probability) of 0.2?
+
+:::

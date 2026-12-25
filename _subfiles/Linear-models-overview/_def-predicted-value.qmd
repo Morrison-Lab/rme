@@ -1,0 +1,8 @@
+:::{#def-predicted-value}
+#### Predicted value
+
+In a [regression model](Intro-to-GLMs.qmd#def-regression-model) $\p(y|\vx)$, 
+the **predicted value** of $y$ given $\vx$ is the estimated mean of $Y$ given $\vX=\vx$:
+
+$$\hat y \eqdef \eExpf{Y|\vX=\vx}$$
+:::

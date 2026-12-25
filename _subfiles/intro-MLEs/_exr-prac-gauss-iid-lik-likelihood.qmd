@@ -1,0 +1,37 @@
+::: {#exr-prac-gauss-iid-lik}
+#### Likelihood for a Gaussian sample
+<!-- local-definition-ok: this is the rme practice-exam copy of the sds exercise, and the id was already shared before the exercise was split -->
+(adapted from @kleinbaum2014applied, Chapter 5)
+
+Let $\Outvar_1, \ldots, \Outvar_{\nobs} \siid \Normal(\mean, \sigma^2)$.
+
+State the [likelihood](@sds:def-lik) $\Lik(\mean, \sigma^2; \vy)$
+for the observed [sample](@sds:def-sample) $\vy = (\outvar_1, \ldots, \outvar_{\nobs})$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\Lik(\mean, \sigma^2; \vy)
+&= \prodto{i}{\nobs} (2\pi\sigma^2)^{-1/2}
+  \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}
+&& \text{(independent observations; Gaussian density)}
+\\
+&= (2\pi\sigma^2)^{-\nobs/2}
+  \prodto{i}{\nobs} \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}
+&& \text{(the product of $\nobs$ equal constants is the constant to the power $\nobs$)}
+\\
+&= (2\pi\sigma^2)^{-\nobs/2}
+  \expf{\sumtof{i}{\nobs}{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
+&& \text{(the product of exponentials is the exponential of the sum)}
+\\
+&= (2\pi\sigma^2)^{-\nobs/2}
+  \expf{-\frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i-\mean)^2}
+&& \text{(factor out the constant $-\frac{1}{2\sigma^2}$)}
+\ea
+$$ {#eq-prac-gauss-iid-lik-likelihood}
+
+:::

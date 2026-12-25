@@ -1,0 +1,65 @@
+::::{#exm-lm-general-form}
+#### Birthweights of girls
+
+The Dobson `birthweight` [data](@sds:def-data-set) [@dobson4e, Example 2.2.2] hold the birthweights $\outvar_i$ (in grams)
+and gestational ages $\predvar_i$ (in weeks) of 12 girls.
+
+```{r}
+#| label: exm-lm-general-form-fit
+#| code-fold: true
+library(dplyr)
+library(ggplot2)
+girls <- dobson::birthweight |>
+  transmute(age = `girls gestational age`, weight = `girls weight`)
+girls_lm <- lm(weight ~ age, data = girls)
+girls_mean_38 <- coef(girls_lm)[[1]] + coef(girls_lm)[[2]] * 38
+```
+
+A straight line [fitted](@sds:def-fitted-model) to these data gives a model with $p = 1$ [covariate](@sds:def-covariate):
+
+- the [random part](#def-lm-general-form) is $\Outvar_i | \predvar_i \simind \Normal(\mean_i, `r round(sigma(girls_lm))`^2)$;
+- the [systematic part](#def-lm-general-form) is $\mean_i = `r round(coef(girls_lm)[[1]])` + `r round(coef(girls_lm)[[2]], 1)` \predvar_i$.
+
+At 38 weeks,
+the mean of this [distribution](@pds:def-distribution) is `r round(girls_mean_38)` g.
+@fig-lm-general-form shows the distribution at three gestational ages:
+the mean changes with age,
+and the [standard deviation](@pds:def-sd) does not.
+
+:::{#fig-lm-general-form}
+
+```{r}
+#| label: lm-general-form-plot
+#| code-fold: true
+#| fig-alt: "Three bell-shaped density curves of birthweight, for girls born at 36, 38 and 40 weeks. The curves have the same width and height, and their peaks lie at about 2,550, 2,810 and 3,070 grams."
+tidyr::expand_grid(age = c(36, 38, 40), weight = seq(2000, 3650, by = 5)) |>
+  mutate(
+    density = dnorm(
+      weight,
+      mean = coef(girls_lm)[[1]] + coef(girls_lm)[[2]] * age,
+      sd = sigma(girls_lm)
+    )
+  ) |>
+  ggplot(aes(
+    x = weight,
+    y = density,
+    colour = factor(age),
+    linetype = factor(age)
+  )) +
+  geom_line(linewidth = 1) +
+  labs(
+    x = "Birthweight (grams)",
+    y = "Probability density",
+    colour = "Gestational age (weeks)",
+    linetype = "Gestational age (weeks)"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Birthweight [distributions](@pds:def-distribution) of girls at three gestational ages,
+according to the [fitted model](@sds:def-fitted-model)
+
+:::
+
+::::

@@ -1,0 +1,23 @@
+::: proof
+Let $U \eqdef \surv_i(T_i)$,
+which has a [uniform distribution](@pds:def-uniform) on $(0, 1)$ by @lem-surv-uniform.
+
+By the [relation between survival and hazard](intro-to-survival-analysis.qmd#cor-surv-int-haz), $\surv_i(t) = \ef{-\cuhaz_i(t)}$,
+so $\cuhaz_i(t) = -\logf{\surv_i(t)}$:
+
+$$
+\ba
+\Prf{\cuhaz_i(T_i) \le w}
+&= \Prf{-\logf{\surv_i(T_i)} \le w}
+&& \text{(substitute)}
+\\
+&= \Prf{-\logf{U} \le w}
+&& \text{(definition of } U)
+\\
+&= 1 - \ef{-w}
+&& \text{(previous lemma)}
+\ea
+$$ {#eq-cuhaz-exponential-steps}
+
+The last step is @lem-nlog-uniform.
+:::
