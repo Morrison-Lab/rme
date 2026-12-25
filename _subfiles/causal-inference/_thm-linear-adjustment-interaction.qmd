@@ -1,21 +1,26 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
+<!-- check-example-placement: allow: the example comes right after the proof -->
+
 :::{#thm-linear-adjustment-interaction}
 #### With interactions, the average treatment effect also depends on the covariate means
 
 Suppose that [consistency](#def-consistency),
 conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
 and [positivity](#def-positivity) hold.
-Suppose also that the outcome model is linear,
-with an [interaction](#def-interaction) between the treatment and each covariate:
+Suppose also that the model for the [outcome](#def-outcome) is linear,
+with an [interaction](#def-interaction) between the treatment and each [covariate](#def-predictors):
 
 $$
 \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}
-= \beta_0 + \beta_A a
+= \regcoef_0 + \regcoef_A a
 + \underbrace{\tp{\vbeta_L}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
 + a \underbrace{\tp{\vbeta_{AL}}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
 $$ {#eq-linear-adjustment-interaction}
 
-Then the [ATE](#def-ate) is the treatment effect at the mean of the covariates:
+Then the [ATE](#def-ate) is the treatment effect at the covariates' [mean](@pds:def-expectation) $\E{\vec{L}}$:
 
-$$\text{ATE} = \beta_A + \tp{\vbeta_{AL}} \E{\vec{L}}$$
+$$\text{ATE} = \regcoef_A + \tprod{\vbeta_{AL}}{\E{\vec{L}}}$$ {#eq-linear-adjustment-interaction-ate}
 
 :::

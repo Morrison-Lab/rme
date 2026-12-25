@@ -52,8 +52,7 @@ G-computation is easily generalized to:
 When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var)
 and the regression model is linear,
 G-computation simplifies to the
-**adjusted treatment coefficient** from a [linear regression](Linear-models-overview.qmd#def-lm-general-form)
-if the model has no treatment-covariate [interactions](Intro-to-GLMs.qmd#def-interaction):
+**adjusted treatment coefficient** from a [linear regression](Linear-models-overview.qmd#def-lm-general-form):
 
 {{< slidebreak >}}
 
@@ -79,13 +78,4 @@ if the model has no treatment-covariate [interactions](Intro-to-GLMs.qmd#def-int
 
 {{< include _subfiles/causal-inference/_exm-linear-adjustment-omitted.qmd >}}
 
-::: notes
-
-The regression adjustment estimator for the ATE
-is equivalent to G-computation
-when the outcome model is linear and has no treatment-covariate interactions.
-When there are interactions,
-G-computation averages the treatment effect over the covariates,
-and the treatment coefficient alone does not.
-
-:::
+{{< include _subfiles/causal-inference/_notes-linear-adjustment.qmd >}}

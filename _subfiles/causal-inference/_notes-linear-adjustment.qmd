@@ -1,0 +1,10 @@
+::: notes
+
+The regression adjustment estimator for the [ATE](#def-ate)
+is equivalent to [G-computation](#sec-causal-g-computation)
+when the [outcome](#def-outcome) model is linear and has no treatment-covariate [interactions](#def-interaction).
+When there are interactions,
+G-computation and the treatment [coefficient](#def-linear-predictor) alone can give different estimates.
+G-computation is preferred in that case.
+
+:::

@@ -1,20 +1,24 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
 ::: proof
 
-The first steps are those in the proof of @thm-linear-adjustment,
-which do not use the outcome model:
+The first five lines of @eq-linear-adjustment-steps
+do not use the model for the [outcome](#def-outcome),
+so they hold here too:
 
 $$
 \ba
 \text{ATE}
 &= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
 && \text{(consistency and exchangeability)}
-\\&= \E{\beta_0 + \beta_A + \tp{\vbeta_L} \vec{L} + \tp{\vbeta_{AL}} \vec{L}} - \E{\beta_0 + \tp{\vbeta_L} \vec{L}}
+\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}} + \tprod{\vbeta_{AL}}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
 && \text{(outcome model with interactions)}
-\\&= \paren{\beta_0 + \beta_A + \tp{\vbeta_L} \E{\vec{L}} + \tp{\vbeta_{AL}} \E{\vec{L}}} - \paren{\beta_0 + \tp{\vbeta_L} \E{\vec{L}}}
+\\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}} + \tprod{\vbeta_{AL}}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
 && \text{(linearity of expectation)}
-\\&= \beta_A + \tp{\vbeta_{AL}} \E{\vec{L}}
+\\&= \regcoef_A + \tprod{\vbeta_{AL}}{\E{\vec{L}}}
 && \text{(subtract the shared terms)}
 \ea
-$$
+$$ {#eq-linear-adjustment-interaction-steps}
 
 :::

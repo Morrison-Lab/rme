@@ -1,14 +1,54 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
 :::{#exm-linear-adjustment}
 #### Reading the average effect from one coefficient
 
-In the population of @exm-exchangeability-strata,
-the mean outcomes of the untreated patients are 8 (mild) and 18 (severe),
-and those of the treated patients are 10 (mild) and 20 (severe).
-One linear model with no interaction gives all four means:
+In the [population](@sds:def-population) of @exm-exchangeability-strata,
+the [mean](@sds:def-sample-mean) [outcomes](#def-outcome) of the untreated patients are 8 (mild) and 18 (severe).
+Those of the treated patients are 10 (mild) and 20 (severe).
+One linear model with no [interaction](#def-interaction) gives all four means:
 
-$$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l$$
+$$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l$$ {#eq-linear-adjustment-example}
 
-By @thm-linear-adjustment, the ATE is the coefficient of the treatment, 2.
+By @thm-linear-adjustment, the [ATE](#def-ate) is the [coefficient](#def-linear-predictor) of the treatment, 2.
+It is the constant gap between the two lines in @fig-linear-adjustment.
 @exm-standardization finds the same value by standardizing.
+
+:::{#fig-linear-adjustment}
+
+```{r}
+#| label: linear-adjustment-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two parallel rising lines of mean outcome against severity, from 0 for
+#|   mild to 1 for severe. The untreated line goes from 8 to 18, and the
+#|   treated line, 2 higher throughout, goes from 10 to 20.
+plot_severity_lines <- function(outcome) {
+  data.frame(
+    severity = c(0, 1, 0, 1),
+    treatment = c("Untreated", "Untreated", "Treated", "Treated"),
+    outcome = outcome
+  ) |>
+    ggplot2::ggplot() +
+    ggplot2::aes(x = severity, y = outcome) +
+    ggplot2::geom_line(ggplot2::aes(linetype = treatment)) +
+    ggplot2::geom_point(size = 2) +
+    ggplot2::labs(
+      x = "Severity (0 = mild, 1 = severe)",
+      y = "Mean outcome",
+      linetype = NULL
+    ) +
+    ggplot2::theme_bw()
+}
+
+plot_severity_lines(c(8, 18, 10, 20))
+```
+
+Mean outcome by severity and treatment in @exm-linear-adjustment.
+The treated line is 2 higher than the untreated line at both severities.
+
+:::
 
 :::

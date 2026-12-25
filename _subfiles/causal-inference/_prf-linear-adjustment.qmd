@@ -1,3 +1,6 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
 ::: proof
 
 $$
@@ -13,15 +16,16 @@ $$
 && \text{(conditional exchangeability)}
 \\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
 && \text{(consistency)}
-\\&= \E{\beta_0 + \beta_A + \tp{\vbeta_L} \vec{L}} - \E{\beta_0 + \tp{\vbeta_L} \vec{L}}
+\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
 && \text{(linear outcome model)}
-\\&= \paren{\beta_0 + \beta_A + \tp{\vbeta_L} \E{\vec{L}}} - \paren{\beta_0 + \tp{\vbeta_L} \E{\vec{L}}}
+\\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
 && \text{(linearity of expectation)}
-\\&= \beta_A
+\\&= \regcoef_A
 && \text{(subtract the shared terms)}
 \ea
-$$
+$$ {#eq-linear-adjustment-steps}
 
-Positivity makes both conditional means in the fourth line defined.
+[Positivity](#def-positivity) makes both
+[conditional means](@pds:def-cond-expectation) in the fourth line defined.
 
 :::
