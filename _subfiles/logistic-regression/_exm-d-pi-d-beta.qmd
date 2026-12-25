@@ -6,7 +6,7 @@
 Consider a model with an [intercept term](#def-linear-predictor) and one [covariate](#def-predictors),
 and a person whose covariate value is 2.
 That person has [covariate vector](#def-predictors) $\vx = \tp{(1, 2)}$.
-Suppose that the coefficients give the person [log-odds](#def-logodds) $\logodds = 0$,
+Suppose that the [coefficients](#def-linear-predictor) give the person [log-odds](#def-logodds) $\logodds = 0$,
 so that $\prob = \expitf{0} = 1/2$.
 By @thm-d_pi_d_beta:
 
@@ -24,5 +24,5 @@ $$
 \ea
 $$ {#eq-d-pi-d-beta-exm}
 
-An increase of 0.01 in the [coefficient](#def-linear-predictor) of the covariate raises this person's [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) by about $0.01 \cdot 1/2 = 0.005$.
+An increase of 0.01 in the coefficient of the covariate raises this person's [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) by about $0.01 \cdot 1/2 = 0.005$.
 :::
