@@ -1,6 +1,7 @@
 ::: {.solution}
 
-From the first [normal equation](@sds:def-normal-equations), dividing both sides by $\nobs$:
+Start from the two [normal equations](@sds:def-normal-equations) in @exr-prac-linreg-score.
+Divide both sides of the first one by $\nobs$:
 
 $$
 \outbar = \hcoef{0} + \hcoef{1}\predbar
