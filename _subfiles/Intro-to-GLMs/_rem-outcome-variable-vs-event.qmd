@@ -21,7 +21,7 @@ $\E{\Outvar} = \Pr(\Outvar = 1)$.
 
 When you read "outcome" alone, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 use the sentence around it to decide which one it refers to:
-a "rare outcome" is an event,
+a "rare outcome" is an event, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 and an "outcome of 2,500 grams" is a value of a variable. <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 In probability, the word has a third meaning:
 [one way that a random procedure can end](@pds:def-experiment-outcome).
