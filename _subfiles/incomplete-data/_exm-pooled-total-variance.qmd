@@ -9,6 +9,7 @@ From @exm-within-variance and @exm-between-variance,
 #| label: rmb-total
 #| code-fold: show
 bmi_total <- bmi_within + (5 + 1) / 5 * bmi_between
+bmi_total
 ```
 
 so the [total variance](#def-pooled-total-variance) is $T = `r sprintf("%.6f", bmi_total)`$,

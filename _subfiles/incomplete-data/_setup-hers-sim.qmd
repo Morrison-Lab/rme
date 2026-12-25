@@ -8,4 +8,5 @@ hers_sim <- hers_ldl |>
     LDL1_full = LDL1,
     LDL1 = ifelse(observed, LDL1_full, NA)
   )
+dplyr::count(hers_sim, observed)
 ```

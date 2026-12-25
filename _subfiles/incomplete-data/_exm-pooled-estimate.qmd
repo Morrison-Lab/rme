@@ -13,6 +13,7 @@ and report five [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) for body 
 bmi_coef <- c(0.145, 0.149, 0.138, 0.150, 0.152)
 bmi_se <- c(0.083, 0.083, 0.084, 0.083, 0.084)
 bmi_pooled <- mean(bmi_coef)
+bmi_pooled
 ```
 
 The [pooled estimate](#def-pooled-estimate) is $\bar{\estimand} = `r sprintf("%.3f", bmi_pooled)`$ mmHg per kg/m^2^.

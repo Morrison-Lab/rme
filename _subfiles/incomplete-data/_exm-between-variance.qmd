@@ -9,6 +9,7 @@ For the five [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in @exm-pool
 #| label: rmb-between
 #| code-fold: show
 bmi_between <- var(bmi_coef)
+bmi_between
 ```
 
 so the [between-imputation variance](#def-between-variance) is $B = `r sprintf("%.6f", bmi_between)`$.

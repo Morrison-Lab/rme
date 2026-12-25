@@ -42,6 +42,7 @@ effects <- lapply(seq(0, 50, by = 10), effect_at_delta) |>
     dplyr::bind_rows(pool_estimates(estimate, se)),
     .by = delta
   )
+effects
 ```
 
 @fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL
