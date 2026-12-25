@@ -1,0 +1,13 @@
+:::{#exm-consistency}
+#### Consistency in the toy sample
+
+In the sample of @exm-potential-outcomes-toy,
+unit 1 received the medication,
+and its recorded blood pressure reduction of 15 mmHg equals $Y_1(1)$.
+Unit 2 did not receive the medication,
+and its recorded reduction of 2 mmHg equals $Y_2(0)$.
+Unit 3 received the medication,
+and its recorded reduction of 12 mmHg equals $Y_3(1)$.
+Every recorded value is the [potential outcome](#def-potential-outcomes) under the treatment received,
+so [consistency](#def-consistency) holds in that sample.
+:::

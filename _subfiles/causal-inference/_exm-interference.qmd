@@ -1,0 +1,12 @@
+:::{#exm-interference}
+#### Vaccination in a household
+
+Two people share a home.
+If one of them is vaccinated against influenza,
+the other is less likely to be exposed to the virus.
+The second person's outcome then depends on two treatments,
+their own and that of the first person,
+so there is [interference](#def-interference).
+"The outcome that the second person would have without a vaccine" is not one value:
+it can differ according to whether the first person is vaccinated.
+:::

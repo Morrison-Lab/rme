@@ -5,5 +5,12 @@ The **consistency** assumption states that
 the [observed outcome](#def-observed-outcome) for a treated unit equals
 that unit's [potential outcome](#def-potential-outcomes) under treatment,
 and similarly for control:
-$$Y_i \eqdef Y_i(A_i)$$
+$$Y_i = Y_i(A_i)$$
+:::
+
+::: notes
+
+This equation has a plain equals sign because it is an assumption about the data.
+It could be false, as @exm-consistency-violation shows.
+
 :::

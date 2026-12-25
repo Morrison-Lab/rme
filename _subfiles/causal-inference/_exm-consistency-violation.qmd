@@ -1,0 +1,36 @@
+:::{#exm-consistency-violation}
+#### Two doses recorded as one treatment
+
+```{r}
+#| label: consistency-doses
+#| include: false
+two_doses <- tibble::tribble(
+  ~patient, ~y1, ~dose,   ~recorded,
+  1,        15,  "20 mg", 15,
+  2,        11,  "20 mg", 11,
+  3,        14,  "10 mg", 9,
+  4,        10,  "10 mg", 6
+)
+```
+
+Suppose that $Y_i(1)$ means the blood pressure reduction (mmHg)
+that patient $i$ would have on a 20 mg tablet each day.
+Four patients are all recorded as treated ($A_i = 1$),
+but two of them took 10 mg tablets:
+
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
+```{r}
+#| label: consistency-doses-table
+#| echo: false
+knitr::kable(
+  two_doses,
+  col.names = c("Patient $i$", "$Y_i(1)$", "Dose taken", "Observed $Y_i$"),
+  align = "cccc"
+)
+```
+
+For patients 3 and 4, the [observed outcome](#def-observed-outcome) is not $Y_i(1)$,
+so [consistency](#def-consistency) fails.
+The mean observed outcome of the treated patients is `r mean(two_doses$recorded)` mmHg,
+which is smaller than the mean of their $Y_i(1)$, `r mean(two_doses$y1)` mmHg.
+:::

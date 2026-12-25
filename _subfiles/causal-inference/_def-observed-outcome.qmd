@@ -1,7 +1,8 @@
 :::{#def-observed-outcome}
 #### Observed outcome
 
-The **observed outcome** for unit $i$ is the potential outcome
-corresponding to the treatment actually received:
-$$Y_i \eqdef Y_i(A_i) = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)$$
+<!-- def-prose-ok: the observed outcome is a recorded value, so no formula defines it -->
+The **observed outcome** $Y_i$ for unit $i$ is the value of the [outcome](#def-outcome)
+that is recorded for that unit
+after it receives treatment $A_i$.
 :::

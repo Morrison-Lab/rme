@@ -1,0 +1,16 @@
+::: notes
+
+These three assumptions ---
+consistency, exchangeability, and positivity ---
+are collectively sufficient to identify causal effects
+from observed data,
+when there is no [interference](#def-interference).
+
+The data alone cannot show that [consistency](#def-consistency)
+or [exchangeability](#def-exchangeability) holds;
+these two assumptions must be justified using subject-matter knowledge.
+[Positivity](#def-positivity) can be checked in part,
+by counting the treated and the untreated units at each covariate value.
+A count of zero can still be due to chance in a small sample.
+
+:::

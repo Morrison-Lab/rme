@@ -1,7 +1,11 @@
 :::{#rem-observed-outcome-consistency}
 #### Observed and potential outcomes: the consistency assumption
 
-This relationship between observed and potential outcomes is sometimes called the **[consistency](#def-consistency)** assumption:
+The definition of the [observed outcome](#def-observed-outcome)
+does not say how the recorded value relates to the [potential outcomes](#def-potential-outcomes).
+The **[consistency](#def-consistency)** assumption makes that link:
 the observed outcome under the observed treatment
 equals the potential outcome under that treatment.
+For a binary treatment, that assumption can be written as one equation:
+$$Y_i = Y_i(A_i) = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)$$
 :::
