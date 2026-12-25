@@ -1,0 +1,16 @@
+::: {#exr-prac-glm-interp-baseline}
+#### Interpreting the exponentiated intercept of a Poisson regression
+
+Use the [Poisson](@pds:def-poisson) log-linear model of @eq-prac-glm-interp-model from [Exercise @exr-prac-glm-interp].
+
+Interpret $\exp{\regcoef_0}$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+By @eq-prac-glm-interp-means, $\exp{\regcoef_0}$ is the [expected count](@sds:def-expected-count) $\mean_0$ when $\predvar_i = 0$.
+So $\exp{\regcoef_0}$ is the expected number of events in the [reference group](@sds:def-reference-level). <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+:::

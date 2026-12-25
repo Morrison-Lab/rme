@@ -30,6 +30,15 @@ and use each man's [predicted probability](#def-cond-predicted-risk) to calculat
 ```{r}
 #| label: ps-wcgs-setup
 #| code-fold: show
+we can use propensity score methods
+to estimate the causal effect of Type A behavior on CHD.
+We first fit a [logistic regression](#def-logistic-regression) model
+predicting Type A behavior from the [confounders](#def-confounder)
+identified by the DAG (@sec-pred-sel-wcgs-dag):
+
+```{r}
+#| label: ps-wcgs-setup
+#| code-fold: true
 
 library(dplyr)
 
@@ -48,6 +57,20 @@ wcgs_ps <-
 
 ps_model <- glm(
   dibpat_A ~ age + bmi + sbp + chol,
+    chd69_yn = as.integer(chd69 == "Yes")
+  ) |>
+  filter(
+    !is.na(age), !is.na(dibpat), !is.na(chd69),
+    !is.na(bmi), !is.na(sbp), !is.na(chol), !is.na(smoke)
+  )
+```
+
+```{r}
+#| label: ps-wcgs-model
+#| code-fold: true
+
+ps_model <- glm(
+  dibpat_A ~ age + bmi + sbp + chol + smoke,
   data = wcgs_ps,
   family = binomial()
 )
@@ -139,5 +162,68 @@ which allow for the [weights](#def-ipw)
 [@hernan2020causal, Chapter 12].
 The standard errors that a weighted `glm()` prints are for a different kind of weight,
 such as the number of people who share the same values.
+::: {#fig-ps-wcgs}
+
+```{r}
+#| code-fold: true
+
+library(ggplot2)
+
+ggplot(wcgs_ps, aes(x = ps, fill = factor(dibpat_A))) +
+  geom_histogram(alpha = 0.6, bins = 30, position = "identity") +
+  scale_fill_manual(
+    values = c("steelblue", "tomato"),
+    labels = c("Type B", "Type A"),
+    name = "Personality type"
+  ) +
+  labs(
+    x = "Estimated propensity score",
+    y = "Count",
+    title = "Propensity score distributions by personality type (WCGS)"
+  ) +
+  theme_bw()
+```
+
+Distribution of estimated propensity scores
+by personality type in the WCGS study.
+Good overlap between the two groups
+(the **overlap** or **common support** assumption)
+supports [positivity](#def-positivity).
+
+:::
+
+::: {#tbl-ps-wcgs-ipw}
+
+```{r}
+#| label: ps-wcgs-ipw
+#| code-fold: true
+
+library(gtsummary)
+
+outcome_ipw <- glm(
+  chd69_yn ~ dibpat_A,
+  data = wcgs_ps,
+  weights = ipw,
+  family = quasibinomial()
+)
+
+outcome_ipw |>
+  tbl_regression(exponentiate = TRUE) |>
+  bold_labels()
+```
+
+Inverse probability weighted (IPW) logistic regression model for the effect of Type A personality on CHD in WCGS.
+
+:::
+
+::: notes
+
+The IPW-weighted odds ratio for Type A vs. Type B behavior
+estimates the causal odds ratio for CHD,
+adjusting for [confounding](#def-confounding-obs) by age, BMI, SBP, cholesterol, and smoking.
+
+Compare this to the unadjusted estimate:
+the difference reflects the degree of confounding
+in the WCGS data.
 
 :::

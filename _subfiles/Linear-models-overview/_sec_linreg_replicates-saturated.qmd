@@ -8,7 +8,7 @@
 
 ---
 
-#### Saturated models {.smaller}
+### Saturated models {.smaller}
 
 The most complicated model we could fit would have one parameter (a mean) for each covariate pattern, plus a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) parameter.
 For the `birthweight` data,

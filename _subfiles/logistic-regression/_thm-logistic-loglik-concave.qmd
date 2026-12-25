@@ -1,0 +1,49 @@
+<!-- This id keeps links to the remark that this theorem replaced working. -->
+[]{#rem-hessian-nsd}
+
+:::{#thm-logistic-loglik-concave}
+
+#### The logistic log-likelihood is concave
+
+The [log-likelihood](@sds:def-loglik) $\llik(\vb)$ of a [logistic regression model](#def-logistic-regression)
+is a [concave function](@mds:def-concave) of the [coefficients](#def-linear-predictor) $\vb$.
+[For all](@mcs:def-universal-quantifier) [vectors](@lads:def-column-vector) $\vb_1, \vb_2 \in \reals^{p+1}$ and every $t \in \sb{0, 1}$:
+
+$$
+\llikf{(1-t)\vb_1 + t\vb_2} \geq (1-t)\llikf{\vb_1} + t\llikf{\vb_2}
+$${#eq-logistic-loglik-concave}
+
+:::
+
+::: proof
+
+By @eq-logistic-hess, the [Hessian](@vcods:def-hessian) is $\llik''(\vb) = -\mX\'\matr{D}\mX$.
+The [diagonal entries](@lads:def-diagonal-entry) of $\matr{D}$ are $\pi_i(1-\pi_i) \geq 0$,
+so $\matr{D}^{1/2} \eqdef \diagf{\sqrt{\pi_i(1-\pi_i)}}$ is well-defined.
+For any [vector](@lads:def-column-vector) $\vv \in \reals^{p+1}$:
+
+$$
+\ba
+&\dims{\tp{\vv}}{1 \times (p+1)} \paren{-\dims{\mX\'}{(p+1) \times \nobs}\dims{\matr{D}}{\nobs \times \nobs}\dims{\mX}{\nobs \times (p+1)}} \dims{\vv}{(p+1) \times 1}
+\\ &\quad= -\qform{\mX\'\matr{D}\mX}{\vv}
+&& \text{(scalar factor)}
+\\ &\quad= -\qform{\mX\'\matr{D}^{1/2}\matr{D}^{1/2}\mX}{\vv}
+&& \text{(} \matr{D} = \matr{D}^{1/2}\matr{D}^{1/2} \text{)}
+\\ &\quad= -\stprod{\paren{\matr{D}^{1/2}\mX\vv}}
+&& \text{(transpose of a product)}
+\\ &\quad= -\normsq{\matr{D}^{1/2}\mX\vv}
+&& \text{(squared norm)}
+\\ &\quad\leq 0
+&& \text{(squares are} \geq 0 \text{)}
+\ea
+$${#eq-logistic-hess-quadratic-form}
+
+The third step uses that $\matr{D}^{1/2}$ is diagonal,
+hence [symmetric](@lads:def-symmetric-matrix).
+So $-\llik''(\vb)$ is [positive semidefinite](@lads:def-positive-semidefinite) for every $\vb$.
+Its entries are [continuous](@vcods:def-continuous-several) in $\vb$,
+because each $\pi_i = \expitf{\vx_i \cdot \vb}$ is.
+Then $\llik$ is [concave](@mds:def-concave) by the [second-derivative test for concavity](@vcods:thm-concave-hessian)
+[see also @boyd2004convex, §3.1.4].
+
+:::

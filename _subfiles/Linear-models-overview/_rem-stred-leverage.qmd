@@ -1,0 +1,9 @@
+:::{#rem-stred-leverage}
+#### The standardized residual in terms of the leverage
+
+Substituting @eq-est-sd-resid into @eq-stred gives:
+
+$$
+\stdresid_i = \frac{\resid_i}{\es\sqrt{1-\leverage{ii}}}
+$$ {#eq-stred-leverage}
+:::

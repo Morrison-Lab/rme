@@ -1,0 +1,82 @@
+:::{#exm-balancing-score}
+#### Two covariate patterns with the same propensity score
+
+```{r}
+#| label: balancing-patients
+#| include: false
+balance_patients <- tibble::tribble(
+  ~severity, ~age,         ~people, ~treated, ~mean_y0,
+  "Mild",    "Under 65",   300,     60,       10,
+  "Mild",    "65 or over", 300,     150,      14,
+  "Severe",  "Under 65",   200,     100,      18,
+  "Severe",  "65 or over", 200,     160,      20
+) |>
+  dplyr::mutate(score = treated / people, untreated = people - treated)
+
+# the two patterns whose propensity score is 0.5
+balance_half <- balance_patients[balance_patients$score == 0.5, ]
+balance_mild <- balance_patients[balance_patients$severity == "Mild", ]
+balance_pct <- function(part, whole) paste0(round(100 * part / whole), "%")
+```
+
+Consider a hypothetical [population](@sds:def-population) of `r sum(balance_patients$people)` patients
+with two binary [covariates](#def-predictors), severity and age:
+
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
+```{r}
+#| label: balancing-patients-table
+#| echo: false
+knitr::kable(
+  balance_patients[c("severity", "age", "people", "treated", "score")],
+  col.names = c("Severity", "Age", "Patients", "Treated", "Propensity score")
+)
+```
+
+Mild patients aged 65 or over and severe patients under 65 both have a [propensity score](#def-propensity-score) of 0.5.
+Among the patients with that score,
+`r balance_pct(balance_half$treated[1], sum(balance_half$treated))` of the treated are mild,
+and so are `r balance_pct(balance_half$untreated[1], sum(balance_half$untreated))` of the untreated,
+as the right panel of @fig-balancing-score shows.
+Each of the other two scores belongs to a single [covariate pattern](@sds:def-covariate-pattern),
+so the treated and the untreated patients with that score are alike too.
+The propensity score is therefore a [balancing score](#def-balancing-score) in this population.
+
+:::{#fig-balancing-score}
+
+```{r}
+#| label: balancing-score-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Stacked bars of the mix of covariate patterns among treated and
+#|   untreated patients, in two panels. Among all patients, the two bars
+#|   differ. Among patients with a propensity score of 0.5, the two bars
+#|   are the same.
+balance_panels <- list(
+  "All patients" = balance_patients,
+  "Mild patients" = balance_mild,
+  "Propensity score 0.5" = balance_half
+)
+balance_shares <-
+  dplyr::bind_rows(balance_panels, .id = "panel") |>
+  dplyr::mutate(pattern = paste(severity, tolower(age), sep = ", ")) |>
+  tidyr::pivot_longer(c(treated, untreated), names_to = "arm") |>
+  dplyr::mutate(share = value / sum(value), .by = c(panel, arm))
+
+balance_shares |>
+  dplyr::filter(panel != "Mild patients") |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = arm, y = share, fill = pattern) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::scale_y_continuous(labels = scales::percent) +
+  ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL) +
+  ggplot2::theme_bw()
+```
+
+Mix of severity and age among treated and untreated patients in @exm-balancing-score.
+The two bars match in the right panel only.
+
+:::
+
+:::

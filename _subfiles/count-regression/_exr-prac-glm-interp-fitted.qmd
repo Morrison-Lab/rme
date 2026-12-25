@@ -1,0 +1,46 @@
+::: {#exr-prac-glm-interp-fitted}
+#### Estimated mean counts from a Poisson regression
+
+Use the [Poisson](@pds:def-poisson) log-linear model of @eq-prac-glm-interp-model from [Exercise @exr-prac-glm-interp].
+Suppose the estimated coefficients are $\ecoef{0} = 1.2$ and $\ecoef{1} = 0.5$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+Compute the estimated mean event count at each value of the binary indicator $\predvar_i$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Substitute the estimated coefficients into @eq-prac-glm-interp-means: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+\emean_0
+&= \exp{\ecoef{0}}
+&& \text{(mean count at } \predvar_i = 0 \text{)}
+\\
+&= \exp{1.2}
+&& \text{(substitute } \ecoef{0} = 1.2 \text{)}
+\\
+&\approx 3.32
+&& \text{(evaluate the exponential)}
+\\
+\emean_1
+&= \exp{\ecoef{0} + \ecoef{1}}
+&& \text{(mean count at } \predvar_i = 1 \text{)}
+\\
+&= \exp{1.2 + 0.5}
+&& \text{(substitute the estimated coefficients)}
+\\
+&= \exp{1.7}
+&& \text{(add the exponents)}
+\\
+&\approx 5.47
+&& \text{(evaluate the exponential)}
+\ea
+$$ {#eq-prac-glm-interp-fitted}
+
+The estimated rate ratio is $\exp{0.5} \approx 1.65$,
+meaning the group with $\predvar_i = 1$ has about 65% more events on average. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+:::
