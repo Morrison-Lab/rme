@@ -128,6 +128,8 @@ and [@dunn2018generalized, Chapters 2--5].
 
 {{< include _subfiles/Linear-models-overview/_exr-prac-slr-closed-form.qmd >}}
 
+{{< include _subfiles/Linear-models-overview/_sol-prac-slr-closed-form.qmd >}}
+
 ---
 
 ## Coefficient interpretation

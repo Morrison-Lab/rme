@@ -1,0 +1,14 @@
+:::{#def-resid-vs-leverage-plot}
+#### Residuals-versus-leverage plot
+
+<!-- wiktionary-link: no-entry: residuals-versus-leverage -->
+
+A **residuals-versus-leverage plot** is a [scatterplot](@sds:def-scatterplot) with one [point](@lads:def-real-coordinate-space) for each [observation](@sds:def-observation):
+the [leverage](@sds:def-leverage) $\leverage{ii}$ on the horizontal axis
+and the [standardized residual](#def-stred) $\stdresid_i$ on the vertical axis
+[@wiktionary_plot]:
+
+$$
+\paren{\leverage{ii}, \stdresid_i}, \quad i = 1, \ldots, \nobs
+$$ {#eq-resid-vs-leverage-plot}
+:::

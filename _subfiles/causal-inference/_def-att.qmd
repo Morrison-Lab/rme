@@ -1,0 +1,8 @@
+:::{#def-att}
+#### Average Treatment Effect on the Treated (ATT)
+
+The **Average Treatment Effect on the Treated** is the expected
+difference in potential outcomes
+among units who actually received treatment:
+$$\text{ATT} \eqdef \E{Y(1) - Y(0) \mid A = 1} = \E{Y(1) \mid A = 1} - \E{Y(0) \mid A = 1}$$
+:::

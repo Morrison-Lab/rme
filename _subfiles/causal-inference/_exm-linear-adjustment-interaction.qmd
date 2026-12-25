@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
+:::{#exm-linear-adjustment-interaction}
+#### A treatment with a larger effect in severe patients
+
+Change the [population](@sds:def-population) of @exm-exchangeability-strata in one way:
+suppose that the severe patients would have a [mean](@sds:def-sample-mean) [outcome](#def-outcome) of 30 with treatment,
+instead of 20.
+The treatment now adds 2 in mild patients and 12 in severe patients.
+The model needs an [interaction](#def-interaction) between treatment and severity:
+
+$$\condE{\Outvar}{\Trtvar = \trtvar, L = l} = 8 + 2 \trtvar + 10 l + 10 \trtvar l$$ {#eq-linear-adjustment-severe}
+
+The [coefficient](#def-linear-predictor) of the treatment, 2, is now the effect in mild patients only.
+A [proportion](@mds:def-proportion) 0.4 of the patients are severe,
+so $\E{L} = 0.4$.
+By @thm-linear-adjustment-interaction:
+
+$$
+\ba
+\text{ATE}
+&= 2 + 10 \cdot 0.4
+&& \text{(coefficients and mean severity)}
+\\&= 2 + 4
+&& \text{(multiply)}
+\\&= 6
+&& \text{(add)}
+\ea
+$$ {#eq-linear-adjustment-severe-ate}
+
+@fig-linear-adjustment-interaction shows this effect
+as the gap between the two lines at the mean severity.
+
+:::{#fig-linear-adjustment-interaction}
+
+```{r}
+#| label: linear-adjustment-interaction-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two rising lines of mean outcome against severity, from 0 for mild to 1
+#|   for severe. The untreated line goes from 8 to 18 and the treated line
+#|   from 10 to 30. A vertical segment at severity 0.4 joins the lines, from
+#|   12 to 18, and is labeled as an average treatment effect of 6.
+plot_severity_lines(c(8, 18, 10, 30)) +
+  ggplot2::annotate("segment", x = 0.4, y = 12, yend = 18, linewidth = 1) +
+  ggplot2::annotate("text", x = 0.42, y = 15, label = "ATE = 6", hjust = 0)
+```
+
+Mean [outcome](#def-outcome) by severity and treatment in @exm-linear-adjustment-interaction.
+The [average treatment effect](#def-ate) is the gap between the lines at the mean severity, 0.4.
+
+:::
+
+:::

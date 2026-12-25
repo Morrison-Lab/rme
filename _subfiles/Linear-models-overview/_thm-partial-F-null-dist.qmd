@@ -1,0 +1,80 @@
+:::{#thm-partial-F-null-dist}
+#### If the reduced model holds, the partial F-statistic has an F-distribution
+
+Suppose that the [errors](@sds:def-noise) $\eps_i$ are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal), with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
+Suppose that the [rank](@lads:def-rank) of the [design matrix](@sds:def-design-matrix) of the [full model](#def-nested-lm) is $p_2$,
+which is less than the number $\nobs$ of [observations](@sds:def-observation).
+If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds,
+then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](@sds:def-f-dist).
+Its [degrees of freedom](@sds:def-f-dist) are the number $q$ of extra [coefficients](#def-linear-predictor) and the [residual degrees of freedom](@sds:def-chi-square-dist) $\nobs - p_2$ of the [full model](#def-nested-lm)
+[@hastie2009esl2e, Section 3.2, p. 49]:
+
+$$
+F \dist F_{q,\; \nobs - p_2}
+$$ {#eq-F-null-dist}
+:::
+
+::: proof
+Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](@sds:def-rss) of the [reduced and full models](#def-nested-lm),
+and let $V_1 \eqdef (\RSS_0 - \RSS_1)/\ss$ and $V_2 \eqdef \RSS_1/\ss$.
+By @lem-rss-rotated, with $r = p_1$ for the [reduced model](#def-nested-lm) and $r = p_2$ for the [full model](#def-nested-lm):
+
+$$
+\ba
+V_1
+&= \frac{\RSS_0 - \RSS_1}{\ss}
+&& \text{(definition of } V_1 \text{)}
+\\
+&= \frac{1}{\ss}\paren{\ss \sum_{j=p_1+1}^{\nobs} Z_j^2 - \ss \sum_{j=p_2+1}^{\nobs} Z_j^2}
+&& \text{(substitute both sums of squares)}
+\\
+&= \sum_{j=p_1+1}^{\nobs} Z_j^2 - \sum_{j=p_2+1}^{\nobs} Z_j^2
+&& \text{(cancel } \ss \text{)}
+\\
+&= \sum_{j=p_1+1}^{p_2} Z_j^2
+&& \text{(cancel the terms with } j > p_2 \text{)}
+\ea
+$$ {#eq-F-numerator-chisq}
+
+$$
+\ba
+V_2
+&= \frac{\RSS_1}{\ss}
+&& \text{(definition of } V_2 \text{)}
+\\
+&= \frac{1}{\ss} \cdot \ss \sum_{j=p_2+1}^{\nobs} Z_j^2
+&& \text{(substitute the sum of squares)}
+\\
+&= \sum_{j=p_2+1}^{\nobs} Z_j^2
+&& \text{(cancel } \ss \text{)}
+\ea
+$$ {#eq-F-denominator-chisq}
+
+By @lem-rotated-errors, the $Z_j$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
+So each of these [sums](@mds:def-summation) has a [chi-square distribution](@sds:thm-chi-square-sum-squares),
+with as many [degrees of freedom](@sds:def-chi-square-dist) as it has terms:
+$p_2 - p_1 = q$ for $V_1$, and $\nobs - p_2$ for $V_2$.
+No $Z_j$ appears in both sums,
+so $V_1$ and $V_2$ are [functions](@mcs:def-function) of separate groups of [independent variables](@pds:def-indpt),
+and such functions are [independent](@pds:thm-indpt-groups),
+also [for continuous variables](@pds:rem-indpt-groups).
+
+Then:
+
+$$
+\ba
+F
+&= \frac{(\RSS_0 - \RSS_1)/q}{\RSS_1/(\nobs - p_2)}
+&& \text{(definition of } F \text{)}
+\\
+&= \frac{\ss V_1/q}{\ss V_2/(\nobs - p_2)}
+&& \text{(definitions of } V_1 \text{ and } V_2 \text{)}
+\\
+&= \frac{V_1/q}{V_2/(\nobs - p_2)}
+&& \text{(cancel } \ss \text{)}
+\ea
+$$ {#eq-F-chisq-ratio}
+
+This [expression](@mcs:def-expression) is a [ratio of independent chi-square variables, each divided by its degrees of freedom](@sds:thm-f-ratio),
+so it has the [F-distribution](@sds:def-f-dist) with $q$ and $\nobs - p_2$ degrees of freedom.
+:::

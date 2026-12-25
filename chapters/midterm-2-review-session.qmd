@@ -207,7 +207,8 @@ Give the actual numbers, not just "it's flat."
 
 Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model
 ($\hat\lambda = \text{events} / \text{total follow-up}$, then
-$\hat{\text{E}}[T] = 1/\hat\lambda$). That computes an exponential-model
+$\eE{T} = 1/\hat\lambda$).
+That computes an exponential-model
 **mean**, not the nonparametric **median**, and answers a different question.
 A second error was reading the median off the wrong curve or the wrong row.
 :::

@@ -1,0 +1,12 @@
+:::{#cor-additive-collapse}
+#### Under additive hazards, the whole population has the same hazard difference as people with the same $Z$
+
+Under the conditions of @thm-additive-balance,
+the difference between the two groups' [hazards](#def-hazard) without conditioning on $Z$ is also $\psi(t)$ <!-- check-term-links: allow: a plain subtraction of two hazards -->
+[@martinussen2020subtleties, Section 3.5]:
+
+$$
+\condhaz{t}{A = 1} - \condhaz{t}{A = 0} = \psi(t)
+$$ {#eq-additive-collapse}
+
+:::

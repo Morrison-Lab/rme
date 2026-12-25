@@ -1,0 +1,13 @@
+:::{#thm-binned-residual-variance}
+#### The variance of a binned residual is the sum of the outcomes' variances over the squared bin size
+
+Let $\Outvar_1, \ldots, \Outvar_m$ be [independent](@pds:def-indpt) [Bernoulli](@pds:def-bernoulli) [outcomes](Intro-to-GLMs.qmd#def-outcome)
+with [probabilities](@pds:def-probability) $\prob_1, \ldots, \prob_m$.
+Let $\smean{\Devn} \eqdef \avgto{i}{m} \devof{\Outvar_i}{\prob_i}$ be the [binned residual](#def-binned-residual) with the true probabilities in place of the predicted ones.
+Its [variance](@pds:def-variance) $\Var{\smean{\Devn}}$ is the [sum](@mds:def-summation) of the outcomes' variances divided by the [square](@mds:def-square) of $m$:
+
+$$
+\Var{\smean{\Devn}} = \frac{1}{\sqf{m}} \sumto{i}{m} \prob_i \devof{1}{\prob_i}
+$$ {#eq-binned-residual-variance}
+
+:::

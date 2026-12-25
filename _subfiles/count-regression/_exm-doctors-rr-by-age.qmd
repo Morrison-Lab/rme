@@ -1,0 +1,67 @@
+:::{#exm-doctors-rr-by-age}
+#### The rate ratio for smoking falls with age
+
+We fit the model in @eq-doctors-interaction:
+
+```{r}
+#| code-fold: show
+doctors_interaction <- glm(
+  deaths ~ smoking * age + I(age^2) + offset(log(personyears)),
+  family = stats::poisson,
+  data = doctors
+)
+stopifnot(doctors_interaction$converged)
+```
+
+```{r}
+#| code-fold: true
+b_int <- coef(doctors_interaction)[["smokingsmoker:age"]]
+b_smk <- coef(doctors_interaction)[["smokingsmoker"]]
+p_int <- coef(summary(doctors_interaction))["smokingsmoker:age", "Pr(>|z|)"]
+v_int <- vcov(doctors_interaction)[
+  c("smokingsmoker", "smokingsmoker:age"),
+  c("smokingsmoker", "smokingsmoker:age")
+]
+rr_by_age <- data.frame(age = 1:5, age_group = age_labels)
+rr_by_age$log_rr <- b_smk + b_int * rr_by_age$age
+rr_by_age$se <- sqrt(
+  v_int[1, 1] + 2 * rr_by_age$age * v_int[1, 2] + rr_by_age$age^2 * v_int[2, 2]
+)
+rr_by_age$fitted <- exp(rr_by_age$log_rr)
+rr_by_age$low <- exp(rr_by_age$log_rr - qnorm(0.975) * rr_by_age$se)
+rr_by_age$high <- exp(rr_by_age$log_rr + qnorm(0.975) * rr_by_age$se)
+rr_by_age$observed <-
+  doctors$rate[doctors$smoking == "smoker"] /
+  doctors$rate[doctors$smoking == "non-smoker"]
+```
+
+The [estimate](@sds:def-estimate) $\ecoef{I} = `r round(b_int, 3)`$ is negative (p = `r signif(p_int, 1)`).
+By @eq-sol-doctors-rr-by-age,
+each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by $\expf{\ecoef{I}} \approx `r sprintf("%.2f", exp(b_int))`$.
+@fig-doctors-rr-by-age shows it falling from `r sprintf("%.1f", rr_by_age$fitted[1])` in the youngest group
+to `r sprintf("%.1f", rr_by_age$fitted[5])` in the oldest.
+The single rate ratio in @exm-doctors-offset hides this pattern.
+
+::: {#fig-doctors-rr-by-age}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7."
+ggplot(rr_by_age) +
+  aes(x = age_group, y = fitted) +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  geom_pointrange(aes(ymin = low, ymax = high, color = "Fitted")) +
+  geom_point(aes(y = observed, color = "Observed"), shape = 17, size = 2.5) +
+  scale_y_log10() +
+  labs(x = "Age (years)", y = "Rate ratio", color = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Rate ratio](#def-rate-ratio-patterns) for smokers against non-smokers by age:
+[fitted](@sds:def-fitted-model) by the model in @eq-doctors-interaction, with 95% [confidence intervals](@sds:def-confidence-interval),
+and observed in @tbl-doctors-rates
+
+:::
+
+:::

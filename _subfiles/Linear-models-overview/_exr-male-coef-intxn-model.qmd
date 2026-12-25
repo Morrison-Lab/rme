@@ -1,0 +1,34 @@
+::: {#exr-male-coef-intxn-model}
+What is the interpretation of $\beta_{M}$ in [Model @eq-BW-lm-interact]?
+:::
+
+---
+
+::: {.solution}
+\ 
+
+Mean birthweight among males with gestational age 0 weeks:
+$$
+\ba
+\mu(1,0) &= \E{Y|M = 1,A = 0}\\
+&= \b_0 + \red{\b_M} \cdot 1 + \b_A \cdot 0 + \b_{AM}\cdot 1 \cdot 0\\
+&= \b_0 + \red{\b_M}
+\ea
+$$ {#eq-lm-interact-mean-males-0}
+Mean birthweight among females with gestational age 0 weeks:
+$$
+\ba
+\mu(0,0) &= \E{Y|M = 0,A = 0}\\
+&= \b_0 + \red{\b_M} \cdot 0 + \b_A \cdot 0 + \b_{AM}\cdot 0 \cdot 0\\
+&= \b_0
+\ea
+$$ {#eq-lm-interact-mean-females-0}
+
+$$
+\ba
+\beta_{M} &= \mu(1,0) - \mu(0,0) \\
+&= \E{Y|M = 1,A = 0} - \E{Y|M = 0,A = 0}
+\ea
+$$ {#eq-lm-interact-male-coef}
+$\b_M$ is the difference in mean birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.
+:::

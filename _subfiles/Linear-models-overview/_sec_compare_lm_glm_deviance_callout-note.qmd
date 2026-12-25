@@ -4,4 +4,5 @@ not the deviance relative to the saturated model.
 To compute the deviance relative to the saturated model,
 subtract the saturated model's RSS:
 `deviance(lm_fit) - deviance(lm_saturated)`.
+Then divide by the [variance](@pds:def-variance) $\es^2$, as in @eq-gaussian-deviance.
 :::

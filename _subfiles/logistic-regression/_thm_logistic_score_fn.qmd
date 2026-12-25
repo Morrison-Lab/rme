@@ -1,22 +1,36 @@
-Finally, 
-combining @lem-score-logistic and @thm-logistic-score-comp, 
-we have:
-
 :::{#thm-logistic-score-fn}
 
 #### Logistic-model score function
 
+The [score function](@sds:def-score) is the transposed [design matrix](@sds:def-design-matrix) times the [vector](@lads:def-column-vector) of [errors](@pds:def-deviation-pop-mean).
+Let $\ubf{\mX}{\nobs \times (p+1)}$ be the design matrix, whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+and let $\ubf{\veps}{\nobs \times 1}$ be the vector of the errors $\eps_i$.
+Then:
+
 $$
-\ba
-\brown{\vec{\llik'}(\vb)} &= \sumin \magenta{\llik_i'(\vb)}
-&& \text{(the score decomposes over observations)}
-\\
-&= \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{\eps_i}_{1 \times 1}
-&& \text{(score component for one observation)}
-\\
-&= \brown{\ub{\mX\'}_{(p+1) \times n} \ub{\veps}_{n \times 1}}
-&& \text{(matrix form: } \sumin \vx_i \eps_i = \mX\'\veps \text{)}
-\ea
+\brown{\scorev(\vb)}
+= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}
+= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\veps}{\nobs \times 1}}
 $${#eq-logit-score}
 
+:::
+
+::: proof
+Combine @lem-score-logistic and @thm-logistic-score-comp:
+
+$$
+\ba
+\brown{\scorev(\vb)} &= \sumin \magenta{\scorei(\vb)}
+&& \text{(the score decomposes over observations)}
+\\
+&= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}
+&& \text{(score component for one observation)}
+\\
+&= \ubf{\pmat{\vx_1 & \cdots & \vx_{\nobs}}}{(p+1) \times \nobs} \ubf{\pmat{\eps_1 \\ \vdots \\ \eps_{\nobs}}}{\nobs \times 1}
+&& \text{(definition of matrix-vector multiplication)}
+\\
+&= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\veps}{\nobs \times 1}}
+&& \text{(the columns of } \tp{\mX} \text{ are the rows of } \mX \text{)}
+\ea
+$$ {#eq-logit-score-proof}
 :::

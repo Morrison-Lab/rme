@@ -1,0 +1,12 @@
+:::{#rem-pois-pearson-denominator}
+#### The Pearson residual does not account for leverage
+
+The [denominator](@mds:def-denominator) in @eq-pois-pearson-residual [estimates](@sds:def-estimate)
+the [standard deviation](@pds:def-sd) of the [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar_i$,
+not of the [residual](linear-model-diagnostics.qmd#def-resid-fitted) $\outvar_i - \emean_i$.
+The residual varies less than the outcome,
+because fitting the model pulls $\emean_i$ toward $\outvar_i$.
+That pull is stronger for [observations](@sds:def-observation) with a higher [leverage](multiple-logistic-regression.qmd#def-leverage-glm).
+[Standardized Pearson residuals](multiple-logistic-regression.qmd#def-standardized-pearson-residual) correct for it.
+
+:::

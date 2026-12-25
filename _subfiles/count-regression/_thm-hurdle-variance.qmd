@@ -1,0 +1,12 @@
+:::{#thm-hurdle-variance}
+#### The variance of a hurdle Poisson model depends on its mean and its untruncated Poisson mean
+
+In a [hurdle Poisson regression model](#def-hurdle-reg),
+let $\mean_0 \eqdef \mean_0(\vx, t)$,
+and let $\mean \eqdef \condE{\Outvar}{\vX = \vx, T = t}$ be the [mean](@pds:def-expectation) of $\Outvar$.
+Then the [variance](@pds:def-variance) of $\Outvar$ is $\mean$ times $1 + \mean_0 - \mean$:
+
+$$
+\condVar{\Outvar}{\vX = \vx, T = t} = \mean \paren{1 + \mean_0 - \mean}
+$$ {#eq-hurdle-variance}
+:::

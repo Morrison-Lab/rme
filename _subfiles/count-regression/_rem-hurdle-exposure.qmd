@@ -1,0 +1,14 @@
+:::{#rem-hurdle-exposure}
+#### Exposure magnitude in the first part of a hurdle model
+
+In @def-hurdle-reg,
+the [probability](@pds:def-probability) of a positive [count](@sds:def-count) does not depend on the [exposure magnitude](@pds:def-exposure) $t$.
+The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg),
+but there a longer exposure still makes a zero less probable,
+because the [Poisson](@pds:def-poisson) part can produce a zero too.
+In the hurdle model, the probability of a zero, $1 - \probs_+(\vx)$, stays the same however long the exposure is.
+When exposure magnitudes differ between people,
+we can extend the hurdle model
+by adding $\logf{t}$ as a [covariate](@sds:def-covariate) in its first part,
+so that the probability of a positive count depends on $t$ too.
+:::

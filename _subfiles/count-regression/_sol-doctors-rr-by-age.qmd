@@ -1,0 +1,18 @@
+:::{#sol-doctors-rr-by-age}
+$$
+\ba
+\rateratio(1, a : 0, a)
+&= \frac{\rate(1, a)}{\rate(0, a)}
+\\ &\quad \text{(definition of the rate ratio)}
+\\ &= \expf{\logf{\rate(1, a)} - \logf{\rate(0, a)}}
+\\ &\quad \text{(quotient rule for exponentials)}
+\\ &= \expf{\paren{\regcoef_0 + \regcoef_S + \regcoef_A a + \regcoef_Q a^2 + \regcoef_I a} - \paren{\regcoef_0 + \regcoef_A a + \regcoef_Q a^2}}
+\\ &\quad \text{(substitute } s = 1 \text{ and } s = 0 \text{)}
+\\ &= \expf{\regcoef_S + \regcoef_I a}
+\\ &\quad \text{(cancel the shared terms)}
+\ea
+$$ {#eq-sol-doctors-rr-by-age}
+
+Each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by $\expf{\regcoef_I}$.
+If $\regcoef_I = 0$, the rate ratio is the same at every age.
+:::

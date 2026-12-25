@@ -208,6 +208,16 @@ and the vertical axis shows the residuals themselves.
 
 ## Residuals versus predictors
 
+<!-- No slidebreak here: the heading shares its slide with the def-resid-vs-predictor-plot div. -->
+
+{{< include _subfiles/Linear-models-overview/_def-resid-vs-predictor-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-vs-predictor-point.qmd >}}
+
+{{< slidebreak >}}
+
 ```{r}
 hers <- hers |>
   mutate(
@@ -225,6 +235,14 @@ hers <- hers |>
 ---
 
 ## Residuals versus fitted values
+
+<!-- No slidebreak here: the heading shares its slide with the def-resid-vs-fitted-plot div. -->
+
+{{< include _subfiles/Linear-models-overview/_def-resid-vs-fitted-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-vs-fitted-point.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-2.qmd >}}
 
@@ -274,6 +292,10 @@ hers_lm_no_int |>
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-stred.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-stred-leverage.qmd >}}
 
 {{< slidebreak >}}
 

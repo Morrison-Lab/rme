@@ -8,6 +8,10 @@ format:
     output-file: concept-map-handout.pdf
   docx:
     output-file: concept-map-handout.docx
+# Run the chunks on every render: the graph file changes with the notes, not with
+# this page, so the saved results would go stale.
+execute:
+  freeze: false
 ---
 
 {{< include shared-config.qmd >}}
@@ -23,12 +27,16 @@ The more descendants a result has,
 the more of the rest of the notes rests on it ---
 so descendant count is a rough measure of how foundational a result is.
 
-The dependency graph is built by `data-raw/callout-graph.R`,
-which scans the source `.qmd` files and saves the result to
-`inst/extdata/callout-graph.rds`.
-This appendix reads that saved file rather than re-scanning the notes on
-every render, so **re-run that script whenever divs are added, removed, or
-re-titled** to refresh the diagram and @tbl-descendants.
+The map also includes the prerequisites that the notes cite on other sites,
+such as [Probability for Data Science](https://morrison-lab.github.io/pds/) (pds)
+and [Statistics for Data Science](https://morrison-lab.github.io/sds/) (sds).
+For a prerequisite on another site,
+the descendants are only the ones in these notes,
+and the name comes from its web address, so some names are short.
+
+Each render reads the map from `chapters/dependency-graph.json`,
+which `tools/build_dependency_graph.py` builds from the cross-references in the source files.
+The same file draws the foldable "Dependencies" diagram under each definition and result.
 
 ```{r}
 #| label: load-concept-graph
@@ -40,39 +48,84 @@ library(igraph)
 library(ggraph)
 library(ggrepel)
 
-cg <- readRDS(here::here("inst/extdata/callout-graph.rds"))
+graph_file <- here::here("chapters/dependency-graph.json")
+# Rebuild the file, so that the map never shows an older copy of the notes.
+builder <- here::here("tools/build_dependency_graph.py")
+builder_args <- c(
+  builder, "--root", here::here(), "--site", "rme", "--out", graph_file
+)
+build_status <- system2("python3", shQuote(builder_args), stdout = FALSE)
+stopifnot(build_status == 0)
+graph_data <- jsonlite::fromJSON(graph_file)
+result_nodes <- graph_data$nodes
 
-type_levels <- c("def", "thm", "lem", "cor", "prp")
+# Two pages can include the same definition.
+# Keep one copy, from the page that comes first in the sidebar.
+sidebar_pages <- do.call(rbind, graph_data$modules$pages)$page
+result_nodes <- result_nodes[order(match(result_nodes$page, sidebar_pages)), ]
+result_nodes$key <- paste0(result_nodes$site, "#", result_nodes$div)
+keys <- stats::setNames(result_nodes$key, result_nodes$id)
+result_nodes <- result_nodes[!duplicated(result_nodes$key), ]
+result_nodes <- result_nodes[c("key", setdiff(names(result_nodes), "key"))]
+
+# An edge in the file goes from a result to the one it uses;
+# here, arrows go the other way, from the one used to the one that uses it.
+result_edges <- unique(data.frame(
+  from = keys[graph_data$edges[, 2]],
+  to = keys[graph_data$edges[, 1]],
+  row.names = NULL
+))
+result_edges <- result_edges[result_edges$from != result_edges$to, ]
+
+result_graph <- graph_from_data_frame(
+  result_edges,
+  vertices = result_nodes,
+  directed = TRUE
+)
+# Each result can reach itself, so subtract 1.
+result_nodes$n_desc <- ego_size(
+  result_graph,
+  order = vcount(result_graph),
+  mode = "out"
+) - 1
+result_nodes$n_direct <- degree(result_graph, mode = "out")
+
+in_notes <- !result_nodes$external
+used_elsewhere <- result_nodes$n_desc >= 1
+
 type_labels <- c(
   def = "Definition", thm = "Theorem", lem = "Lemma",
   cor = "Corollary", prp = "Proposition"
 )
+other_site <- "Prerequisite on another site"
 type_palette <- c(
-  def = "#1b9e77", thm = "#d95f02", lem = "#7570b3",
-  cor = "#e7298a", prp = "#66a61e"
+  Definition = "#1b9e77", Theorem = "#d95f02", Lemma = "#7570b3",
+  Corollary = "#e7298a", Proposition = "#66a61e"
 )
+type_palette[[other_site]] <- "#666666"
 ```
 
-There are `r nrow(cg$nodes)` labeled definitions and results in the notes,
-connected by `r nrow(cg$edges)` direct dependency links.
+There are `r sum(in_notes)` labeled definitions and results in the notes.
+They use `r sum(!in_notes)` prerequisites from other sites,
+and there are `r nrow(result_edges)` direct dependency links in all. <!-- check-term-links: allow: a connection in the diagram, not a link function -->
 
 # Dependency diagram
 
 ::: {.content-visible unless-format="pdf"}
 ::: {.content-visible unless-format="docx"}
 
-@fig-concept-map shows the results that participate in at least one
-dependency link, laid out so that connected results sit near each other.
-Color encodes the type of result.
-Results with no detected dependency links are omitted from the diagram.
+@fig-concept-map shows the [results](@mcs:def-theorem) that at least one other result uses,
+laid out so that connected results sit near each other.
+Color encodes the type of result,
+and the prerequisites on other sites are gray.
+Results that nothing else uses are omitted from the diagram.
 Node labels are larger for results with more total descendants,
 so the most foundational results are visually prominent.
-The most foundational results (most descendants) appear near the center;
-peripheral results have no or few descendants.
-Long names are abbreviated in the diagram;
+The most foundational results (most descendants) appear near the center.
+Long names are abbreviated in the diagram.
 @tbl-descendants gives each result's full name.
-Labels are shifted to avoid overlap;
-a grey line connects a shifted label to its node position.
+Labels are shifted to avoid overlap.
+A gray line connects a shifted label to its node position.
 Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.
 
 :::{#fig-concept-map}
@@ -80,19 +133,29 @@ Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.
 ```{r}
 #| label: concept-map-ggraph
 #| code-fold: true
+#| fig-alt: >-
+#|   Network diagram of several hundred labeled boxes in a disc.
+#|   The box for each result is colored by its type,
+#|   and thin arrows run from the center outward.
+#|   Predictors, linear predictor, regression model, and outcome
+#|   are in the middle, with the largest labels,
+#|   next to gray boxes for random variable, conditional expectation,
+#|   linear combination, and probability,
+#|   which are prerequisites on other sites.
+#|   About half of the boxes are gray.
 #| message: false
 #| warning: false
 #| fig-width: 50
 #| fig-height: 50
 #| out-width: "100%"
 
-connected <- cg$nodes$id[cg$nodes$id %in% c(cg$edges$from, cg$edges$to)]
-core <- graph_from_data_frame(
-  cg$edges,
-  vertices = cg$nodes[cg$nodes$id %in% connected, ],
-  directed = TRUE
+core <- induced_subgraph(result_graph, which(used_elsewhere))
+V(core)$n_desc <- result_nodes$n_desc[used_elsewhere]
+V(core)$type <- ifelse(
+  V(core)$external,
+  other_site,
+  type_labels[V(core)$kind]
 )
-V(core)$type <- factor(V(core)$type, levels = type_levels)
 
 set.seed(204)
 # Use Fruchterman-Reingold for angular arrangement (connected nodes cluster
@@ -113,13 +176,25 @@ layout$y <- target_r * sin(fr_angle)
 
 # Abbreviate long node labels for the diagram only (the descendants table
 # keeps the full titles). First drop synonym lists -- the text after the first
-# comma -- so e.g. "Expectation, expected value, population mean" becomes
-# "Expectation". Then apply curated short forms for the few names that are
-# still long; extend this map as needed.
-layout$label <- sub(",.*$", "", layout$title)
-short_forms <- c("def-hazard" = "Hazard")
-hit <- match(layout$name, names(short_forms))
+# comma or parenthesis -- so e.g. "Hazard function, hazard rate" becomes
+# "Hazard function". Then apply curated short forms for the few names that hold
+# math, which the diagram can't show; extend this map as needed.
+layout$label <- sub(" ?[,(].*$", "", layout$title)
+short_forms <- c(
+  "def-hazard" = "Hazard",
+  "def-local-regression" = "Local regression",
+  "thm-canonical-link-inverse" = "The canonical link is an inverse",
+  "thm-ols-mean-cov" = "Mean and covariance of the OLS estimate",
+  "thm-ph-cuhaz" = "Cumulative hazards are proportional",
+  "thm-ph-surv" = "Survival under proportional hazards"
+)
+hit <- match(layout$div, names(short_forms))
 layout$label <- ifelse(is.na(hit), layout$label, short_forms[hit])
+layout$label <- ifelse(
+  layout$external,
+  paste0(layout$label, " (", layout$site, ")"),
+  layout$label
+)
 layout$label <- stringr::str_wrap(layout$label, width = 15)
 
 ggraph(layout) +
@@ -138,10 +213,13 @@ ggraph(layout) +
     color = "white",
     fontface = "bold",
     max.overlaps = Inf,
+    # Stop on iterations, not on time, so every computer gives the same layout.
+    max.time = Inf,
+    max.iter = 6000,
     force = 3,
     force_pull = 1,
     box.padding = unit(0.15, "lines"),
-    label.padding = unit(0.1, "lines"),
+    label.padding = unit(0.2, "lines"),
     label.r = unit(0.05, "lines"),
     label.size = 0.1,
     alpha = 0.88,
@@ -152,9 +230,9 @@ ggraph(layout) +
     seed = 204
   ) +
   scale_fill_manual(
-    values = type_palette, labels = type_labels, name = "Type", drop = FALSE
+    values = type_palette, breaks = names(type_palette), name = "Type"
   ) +
-  scale_size_continuous(range = c(8.0, 16.0), guide = "none") +
+  scale_size_continuous(range = c(7, 15), guide = "none") +
   theme_void() +
   theme(legend.position = "bottom")
 ```
@@ -162,8 +240,8 @@ ggraph(layout) +
 Dependency structure of the definitions and results in the notes.
 An arrow points from a result to each result that uses it.
 Color indicates result type (see legend).
-Label font size is proportional to the number of total descendants;
-results with more descendants appear closer to the center.
+Results with more descendants have larger names.
+They also appear closer to the center.
 
 :::
 
@@ -188,6 +266,7 @@ The dependency diagram is only available in the
 
 @tbl-descendants lists every result that has at least one descendant,
 sorted by the number of total descendants (direct or transitive).
+Click a name to open the result.
 
 ::: {#tbl-descendants}
 
@@ -197,18 +276,24 @@ sorted by the number of total descendants (direct or transitive).
 #| message: false
 #| warning: false
 
-ranked <- cg$nodes[cg$nodes$n_desc >= 1, ]
+ranked <- result_nodes[used_elsewhere, ]
 ranked <- ranked[order(-ranked$n_desc, ranked$id), ]
+ranked$address <- ifelse(
+  ranked$external,
+  ranked$url,
+  paste0(ranked$page, ".qmd#", ranked$div)
+)
 
 descendant_table <- data.frame(
-  Result               = ranked$title,
-  Type                 = type_labels[ranked$type],
-  `Direct descendants`  = ranked$n_direct,
-  `Total descendants`   = ranked$n_desc,
+  Result = paste0("[", ranked$title, "](", ranked$address, ")"),
+  Type = type_labels[ranked$kind],
+  Site = ranked$site,
+  `Direct descendants` = ranked$n_direct,
+  `Total descendants` = ranked$n_desc,
   check.names = FALSE, row.names = NULL, stringsAsFactors = FALSE
 )
 
-knitr::kable(descendant_table, format = "pipe", align = "llrr")
+knitr::kable(descendant_table, format = "pipe", align = "lllrr")
 ```
 
 All results with at least one descendant,

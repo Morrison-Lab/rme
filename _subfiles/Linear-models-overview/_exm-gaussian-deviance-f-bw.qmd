@@ -1,0 +1,34 @@
+:::{#exm-gaussian-deviance-f-bw}
+#### The F-statistic of the birthweight interaction, from deviances
+
+<!-- no-figure: the example compares two calculations of one number -->
+
+```{r}
+#| label: gaussian-deviance-f-bw
+#| code-fold: true
+df_bw <- df.residual(bw_lm2)
+dev_drop_bw <- dev_bw[["No interaction"]] - dev_bw[["Interaction"]]
+f_bw_right <- dev_drop_bw / (rss_bw[["Interaction"]] / var_bw / df_bw)
+f_bw_wrong <- dev_drop_bw / (dev_bw[["Interaction"]] / df_bw)
+stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
+```
+
+For the birthweight models without and with the [interaction term](#def-interaction-term),
+the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`. <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
+The [larger model](@sds:def-nested-regression-models) has one extra [coefficient](#def-linear-predictor).
+Here $\nobs - p_2 = `r nobs(bw_lm2)` - `r length(coef(bw_lm2))` = `r df_bw`$.
+Substituting into @eq-gaussian-f-from-deviances:
+
+$$
+F
+= \frac{(D_1 - D_2)/1}{\RSS_2/(`r df_bw`\,\es^2)}
+= `r round(f_bw_right, 3)`
+$$ {#eq-f-from-deviance-bw}
+
+The [denominator](@mds:def-denominator) is exactly 1 here,
+because $\es^2$ is the [larger model](@sds:def-nested-regression-models)'s own [estimate](@sds:def-estimate) of the [residual variance](@sds:def-irreducible-error).
+
+`anova(bw_lm1, bw_lm2)` gives the same value.
+If we put $D_2$ in the [denominator](@mds:def-denominator) instead of $\RSS_2/\es^2$, we get `r round(f_bw_wrong, 3)`, which is wrong,
+because these [data](@sds:def-data-set) have [replicates](#def-replicates).
+:::

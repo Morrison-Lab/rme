@@ -1,0 +1,143 @@
+In the WCGS study,
+we can use [propensity scores](#def-propensity-score)
+to [estimate](@sds:def-estimate) the causal effect of Type A behavior on CHD.
+
+{{< slidebreak >}}
+
+### Choose the covariates
+
+@fig-wcgs-dag says which [covariates](#def-predictors) belong in the [propensity score](#def-propensity-score) model:
+
+- Age is a [confounder](#def-confounder),
+  so the model needs it.
+- Smoking is a [mediator](#def-mediator):
+  Type A behavior affects smoking,
+  and smoking affects CHD.
+  Adjusting for it would remove part of the effect that we want to [estimate](@sds:def-estimate),
+  so the model leaves it out.
+- BMI, blood pressure, and cholesterol affect CHD,
+  but Type A behavior does not affect them in this diagram.
+  The model may include them,
+  and does not have to.
+
+{{< slidebreak >}}
+
+### Estimate the propensity scores
+
+We fit a [logistic regression model](#def-logistic-regression) for Type A behavior,
+and use each man's [predicted probability](#def-cond-predicted-risk) to calculate his [weight](#def-ipw):
+
+```{r}
+#| label: ps-wcgs-setup
+#| code-fold: show
+
+library(dplyr)
+
+here::here() |>
+  fs::path("Data/wcgs.rda") |>
+  load()
+
+wcgs_ps <-
+  wcgs |>
+  mutate(
+    dibpat_A = as.integer(dibpat == "Type A"),
+    chd69_yn = as.integer(chd69 == "Yes"),
+    person = row_number()
+  ) |>
+  filter(!is.na(chol))
+
+ps_model <- glm(
+  dibpat_A ~ age + bmi + sbp + chol,
+  data = wcgs_ps,
+  family = binomial()
+)
+
+wcgs_ps <- wcgs_ps |>
+  mutate(
+    ps = predict(ps_model, type = "response"),
+    ipw = dibpat_A / ps + (1 - dibpat_A) / (1 - ps)
+  )
+```
+
+In @fig-ps-wcgs,
+the [propensity scores](#def-propensity-score) of the two behavior types overlap almost completely.
+
+{{< include _subfiles/causal-inference/_fig-ps-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+### Check the balance
+
+If the model is right,
+the weighted groups have about the same [mean](@sds:def-sample-mean) of each [covariate](#def-predictors) in it.
+In @fig-ps-wcgs-balance,
+Type A men are older and have a slightly higher BMI, higher blood pressure, and higher cholesterol before weighting.
+After weighting, those gaps almost disappear.
+The gap in smoking stays,
+because we did not adjust for smoking.
+
+{{< include _subfiles/causal-inference/_fig-ps-wcgs-balance.qmd >}}
+
+{{< slidebreak >}}
+
+### Estimate the effect
+
+{{< include _subfiles/causal-inference/_tbl-ps-wcgs-ipw.qmd >}}
+
+In @tbl-ps-wcgs-ipw:
+
+- Weighting by age, the only [confounder](#def-confounder) in @fig-wcgs-dag,
+  moves the [odds ratio](#def-OR) from `r wcgs_ipw_or("None")` to `r wcgs_ipw_or("Age")`.
+- Adding BMI, blood pressure, and cholesterol moves it to `r wcgs_ipw_or("Age, BMI, blood pressure, cholesterol")`.
+  If the diagram is right,
+  this number and the one for age alone
+  both [estimate](@sds:def-estimate) the effect through all pathways.
+- Adding smoking moves it to `r wcgs_ipw_or("The same, and smoking")`.
+  If smoking is a [mediator](#def-mediator),
+  that number leaves out the part of the effect that works through smoking.
+
+{{< slidebreak >}}
+
+### Question the diagram
+
+In @fig-wcgs-dag,
+age is the only common cause that Type A behavior shares with BMI, blood pressure, or cholesterol,
+and Type A behavior does not affect the three
+or depend on them.
+So among men of the same age,
+Type A and Type B men should not differ in those three.
+We can check that claim by adding the three to a model that has only age:
+
+```{r}
+#| label: ps-wcgs-diagram-check
+#| code-fold: show
+ps_age <- glm(dibpat_A ~ age, data = wcgs_ps, family = binomial())
+anova(ps_age, ps_model, test = "Chisq")
+```
+
+The [likelihood ratio test](#def-lrt) rejects it,
+so the diagram probably leaves something out.
+For blood pressure, there are three possibilities:
+
+- Type A behavior raises blood pressure.
+  Then blood pressure is a [mediator](#def-mediator),
+  and the model should leave it out.
+- Blood pressure affects Type A behavior.
+  Then blood pressure is a [confounder](#def-confounder),
+  and the model should include it.
+- An unrecorded variable affects both of them.
+  Then including blood pressure helps to block that path.
+
+This check cannot tell us which one is right.
+That choice needs knowledge about the subject,
+so a report should show the [odds ratio](#def-OR) with and without blood pressure.
+
+::: notes
+
+The [confidence intervals](@sds:def-confidence-interval) in @tbl-ps-wcgs-ipw use robust [standard errors](@sds:def-SE),
+which allow for the [weights](#def-ipw)
+[@hernan2020causal, Chapter 12].
+The standard errors that a weighted `glm()` prints are for a different kind of weight,
+such as the number of people who share the same values.
+
+:::

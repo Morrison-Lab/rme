@@ -349,8 +349,8 @@ $$
 -   The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) event time can be tricky to calculate:
 
 $$
-\hat{\text{E}}[T|X=x] = \int_{t=0}^{\infty} \esurv(t)dt
-$$
+\eE{T \given \vX = \vx} = \int_{t=0}^{\infty} \esurv(t \given \vx) \, dt
+$$ {#eq-expected-event-time}
 
 ### Wide prediction intervals
 
@@ -383,7 +383,7 @@ intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-int
     -   **[Schoenfeld residuals](#def-schoenfeld-residual)** (via `cox.zph`) for proportionality
     -   **[Cox-Snell residuals](#def-CS-resid)** for goodness of fit (@sec-cox-snell)
     -   **[martingale residuals](#def-martingale-residual)** for non-linearity
-    -   **[dfbeta](#def-dfbeta)** for influence.
+    -   **[dfbeta](multiple-logistic-regression.qmd#def-dfbeta)** for influence.
 
 {{< include _subfiles/proportional-hazards-models/_def-estimated-risk-score.qmd >}}
 
@@ -412,7 +412,7 @@ and $\ehazfactorf{\vx_j}$ is the estimated risk score (@def-estimated-risk-score
 Intuitively,
 $r^S_{ik}$ measures how unusual subject $i$'s covariate value is,
 relative to the risk-weighted average among those at risk when subject $i$ failed.
-If the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) holds,
+If the [proportional hazards assumption](#def-pha) holds,
 these residuals should show no systematic trend over time.
 A trend signals non-proportionality.
 :::
@@ -430,6 +430,32 @@ A trend signals non-proportionality.
 {{< slidebreak >}}
 
 {{< include _subfiles/cox-diagnostics/_exm-schoenfeld-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_def-scaled-schoenfeld.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-scaled-schoenfeld.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-scaled-schoenfeld.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-scaled-schoenfeld.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-scaled-schoenfeld-score.qmd >}}
+
+::: notes
+@thm-scaled-schoenfeld is the reason that we plot [scaled Schoenfeld residuals](#def-scaled-schoenfeld) against time.
+A smooth curve through them [estimates](@sds:def-estimate) the [coefficient](@lads:def-linear-combination) at each time.
+If the [proportional hazards assumption](#def-pha) holds,
+the curve should be close to a horizontal line.
+A trend in the curve makes us doubt the assumption.
+:::
 
 {{< slidebreak >}}
 
@@ -752,7 +778,7 @@ the maximum possible value being 1, but the smallest value can be very
 large negative. Martingale residuals can detect unexpectedly long-lived
 patients, but patients who die unexpectedly early show up only in the
 deviance residual.
-Influence will be examined using [dfbeta](#def-dfbeta) in a similar
+Influence will be examined using [dfbeta](multiple-logistic-regression.qmd#def-dfbeta) in a similar
 way to [linear regression](Linear-models-overview.qmd#def-lm-general-form), [logistic regression](logistic-regression.qmd#def-logistic-regression), or Poisson regression.
 
 ### Deviance Residuals
@@ -844,31 +870,19 @@ Worth examining.
 
 ### dfbeta
 
-:::{#def-dfbeta}
+The [dfbeta](multiple-logistic-regression.qmd#def-dfbeta) for subject $i$ is the change in the
+[coefficient](Intro-to-GLMs.qmd#def-linear-predictor) [vector](@lads:def-column-vector) $\evb$
+if subject $i$ were removed from the [data](@sds:def-data-set).
+`residuals()` approximates that change with one [Newton](@sds:def-newton-raphson) step instead of a new fit
+[@klein2003survival, §11.6]:
 
-#### dfbeta
-
-<!-- wiktionary-link: no-entry: dfbeta -->
-
-<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
-
-The **dfbeta** for observation $i$ is the approximate change in the
-coefficient vector $\evb$ if subject $i$ were removed from the data:
 $$\text{dfbeta}_i \approx \evb - \evb_{(-i)}$$
-computed via a one-step [Newton](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) approximation rather than a full refit
-[@klein2003survival, §11.6].
-:::
 
-{{< slidebreak >}}
+The [dfbetas](multiple-logistic-regression.qmd#def-dfbetas) divides each dfbeta
+by the [estimated standard error](@sds:def-estimated-standard-error)
+of its [coefficient](Intro-to-GLMs.qmd#def-linear-predictor):
 
-:::{#def-dfbetas}
-
-#### dfbetas
-
-The **dfbetas** for observation $i$ standardizes the dfbeta (@def-dfbeta) by the estimated [standard
-error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of each coefficient:
 $$\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / \ese{\eb_k}$$
-:::
 
 ::: notes
 A useful rule of thumb is to examine the observations whose dfbeta values
