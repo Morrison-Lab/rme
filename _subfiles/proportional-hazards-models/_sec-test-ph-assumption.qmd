@@ -2,9 +2,11 @@ If the [hazards](intro-to-survival-analysis.qmd#def-hazard) of several groups ar
 their [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) stay constant over time.
 This section checks that assumption with [graphs](@mcs:def-graph), in three ways:
 
-1. @thm-ph-cuhaz says that the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) are proportional too,
+1. @thm-ph-cuhaz says
+   that the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) are proportional too,
    so their [ratios](@mds:def-ratio) should also be constant.
-2. @thm-log-cuhaz-parallel says that the [logarithms](@mds:def-logarithm) of the cumulative hazards should be parallel.
+2. @thm-log-cuhaz-parallel says
+   that the [logarithms](@mds:def-logarithm) of the cumulative hazards should be parallel.
 3. The hazards themselves should keep the same ratio,
    once we smooth them enough to see them.
 
@@ -60,7 +62,9 @@ In @fig-HR-bmt, the [ratios](@mds:def-ratio) jump up and down for the first few 
 when each group has had only a few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Then they settle, but they keep changing.
 The ratio of high-risk to low-risk AML is
-`r bmt_ratio_at(200)` at day 200, `r bmt_ratio_at(500)` at day 500, and `r bmt_ratio_at(1000)` at day 1000.
+`r bmt_ratio_at(200)` at day 200,
+`r bmt_ratio_at(500)` at day 500,
+and `r bmt_ratio_at(1000)` at day 1000.
 
 {{< slidebreak >}}
 
@@ -72,7 +76,8 @@ The ratio of high-risk to low-risk AML is
 
 ## Cumulative hazards on ordinary and logarithmic axes
 
-It is hard to judge by eye whether curves are [proportional](@mds:def-proportional) on ordinary axes, as in @fig-cuhaz-bmt.
+It is hard to judge by eye
+whether curves are [proportional](@mds:def-proportional) on ordinary axes, as in @fig-cuhaz-bmt.
 
 {{< include _subfiles/proportional-hazards-models/_fig-cuhaz-bmt.qmd >}}
 
@@ -133,8 +138,11 @@ In @fig-smoothed-hazard-bmt,
 all three hazards fall over time, after an early rise for high-risk AML.
 The groups keep the same order until about day 800.
 The [ratio](@mds:def-ratio) of high-risk to low-risk AML shrinks, though:
-it is `r smooth_ratio_at(100)` at day 100 and `r smooth_ratio_at(600)` at day 600.
-After day `r last_event_day`, only the low-risk AML group has any events, and it has only `r late_events`, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+it is `r smooth_ratio_at(100)` at day 100
+and `r smooth_ratio_at(600)` at day 600.
+After day `r last_event_day`,
+only the low-risk AML group has any events,
+and it has only `r late_events`, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 so the late drops and crossings tell us little about whether the hazards are [proportional](#def-pha).
 
 {{< slidebreak >}}
@@ -145,4 +153,5 @@ The three kinds of [graph](@mcs:def-graph) agree.
 The [hazards](intro-to-survival-analysis.qmd#def-hazard) are roughly [proportional](#def-pha),
 and the clearest departure is that the high-risk group's disadvantage shrinks over time.
 Graphs can't tell us whether a departure this large could be due to chance.
-The [Building Cox Models](building-cox-models.qmd#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model. <!-- check-forward-crossrefs: allow: points ahead to the test -->
+The [Building Cox Models](#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests)
+and ways to change the model. <!-- check-forward-crossrefs: allow: points ahead to the test -->

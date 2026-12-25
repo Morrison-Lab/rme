@@ -13,7 +13,9 @@ A [proportional hazards model](#def-ph-model) fills the gap. <!-- check-forward-
 It lets the hazard rise and fall over time in any way,
 and it assumes that each covariate multiplies the hazard by a factor that stays the same over time.
 
-This chapter defines the model, derives its properties, and checks its main assumption with [graphs](@mcs:def-graph).
+This chapter defines the model,
+derives its properties,
+and checks its main assumption with [graphs](@mcs:def-graph).
 It then shows what can go wrong when we read a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
 and how to compare groups by their mean time without the event instead. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 We begin with a review of the exponential distribution.
