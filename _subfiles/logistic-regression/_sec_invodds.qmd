@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 :::{#exr-odds-to-prob}
 
 If $\prob$ is the probability of an event $A$

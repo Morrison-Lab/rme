@@ -1,0 +1,41 @@
+::: proof
+Take $A = 0$ as the baseline.
+Then [the survival function of a proportional hazards model](proportional-hazards-models.qmd#thm-ph-surv), with $\param$ as the [risk score](proportional-hazards-models.qmd#def-risk-score) of the treated group, gives
+
+$$
+\ba
+\Prf{T(1) > t}
+&= \condPr{T(1) > t}{A = 1}
+&& \text{(exchangeability)}
+\\
+&= \condPr{T > t}{A = 1}
+&& \text{(consistency)}
+\\
+&= \sb{\condPr{T > t}{A = 0}}^{\param}
+&& \text{(constant ratio)}
+\\
+&= \sb{\condPr{T(0) > t}{A = 0}}^{\param}
+&& \text{(consistency)}
+\\
+&= \sb{\Prf{T(0) > t}}^{\param}
+&& \text{(exchangeability)}
+\ea
+$$ {#eq-ph-log-surv-ratio-power}
+
+Take [logs](@mds:def-natural-log) of both sides:
+
+$$
+\ba
+\logf{\Prf{T(1) > t}}
+&= \logf{\sb{\Prf{T(0) > t}}^{\param}}
+&& \text{(take logs)}
+\\
+&= \param \, \logf{\Prf{T(0) > t}}
+&& \text{(log of a power)}
+\ea
+$$ {#eq-ph-log-surv-ratio-logs}
+
+Some but not all untreated people would survive past $t$,
+so $\logf{\Prf{T(0) > t}}$ is a negative number.
+Dividing both sides by it gives @eq-ph-log-surv-ratio.
+:::

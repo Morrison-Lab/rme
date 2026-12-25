@@ -41,6 +41,10 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid.qmd >}}
 
+## Comparing the residuals with simulated residuals {#sec-residual-lineups}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_lineup.qmd >}}
+
 # Influence, hand-built diagnostics and independence
 
 ## Cook's distance {#sec-cooks-distance}

@@ -1,0 +1,39 @@
+:::{#exm-morans-i-mean}
+#### All orders of four values
+
+```{r}
+#| label: all-orders
+#| code-fold: show
+orders <- expand.grid(rep(list(sorted), times = 4))
+orders <- orders[apply(orders, 1, function(y) !anyDuplicated(y)), ]
+orders_i <- apply(orders, 1, morans_i, w = district_weights)
+c(orders = nrow(orders), mean = mean(orders_i))
+```
+
+@fig-all-orders shows [Moran's I](#def-morans-i) for every order of the values 2, 4, 6, and 8 in the districts of @exm-spatial-weights.
+The mean of the `r nrow(orders)` values is `r sprintf("%.3f", mean(orders_i))`.
+@thm-morans-i-mean gives the same number,
+$-1 / (4 - 1)$.
+
+:::{#fig-all-orders}
+
+```{r}
+#| label: all-orders-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Bar chart of Moran's I over the 24 orders of four values. The bars run
+#|   from -1 to 0.33. A dashed line marks the mean, at -0.33.
+ggplot2::ggplot(data.frame(i = orders_i)) +
+  ggplot2::aes(x = i) +
+  ggplot2::geom_bar(width = 0.04, fill = "#1F82C0") +
+  ggplot2::geom_vline(xintercept = mean(orders_i), linetype = "dashed") +
+  ggplot2::labs(x = "Moran's I", y = "Number of orders") +
+  ggplot2::theme_bw()
+```
+
+[Moran's I](#def-morans-i) for each order of the values 2, 4, 6, and 8 in the four districts.
+The dashed line marks the mean.
+
+:::
+:::

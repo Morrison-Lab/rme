@@ -3,11 +3,25 @@
 
 {{< include _subfiles/Linear-models-overview/_def-residual-deviation.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-deviation-boy.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_def-signal.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-signal-boys.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-gaussian-resid-deviation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviation-boys.qmd >}}
 
 {{< slidebreak >}}
 
@@ -68,6 +82,12 @@ we use:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-hat-matrix.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-hat-matrix-bw.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-resid-unbiased.qmd >}}
 
 ---
@@ -111,6 +131,10 @@ $$
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-resid-moments-sim.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-resid-gaussian.qmd >}}
 
 ---
@@ -146,6 +170,10 @@ $$
 Therefore $\resid_i \mid \mX \sim \Normal(0, \ss(1 - \leverage{ii}))$.
 
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-gaussian-sim.qmd >}}
 
 ---
 
@@ -247,7 +275,15 @@ hers_lm_no_int |>
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-stred.qmd >}}
 
-Hence, with enough data and a correct model,
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-stred-leverage.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-stred-bw.qmd >}}
+
+Because we divide by $\eSD{\resid_i}$, with enough [data](@sds:def-data-set) and a correct model,
 each [standardized residual](#def-stred) has an approximately [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) **marginal** distribution;
 that is,
 

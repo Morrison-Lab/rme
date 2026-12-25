@@ -1,0 +1,21 @@
+:::{#fig-fitted-probs-chd}
+
+```{r}
+#| label: fitted-probs-chd-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the probability of a CHD event against age,
+#|   from 39 to 59 years.
+#|   The fitted Type A curve lies over the fitted Type B curve at every age.
+#|   Each curve rises with age and has a shaded band,
+#|   and the Type A band is the wider one at older ages.
+#|   Jagged thin lines and points show the observed proportions.
+print(chd_plot_probs + chd_fit_layers)
+```
+
+[Fitted](#def-fitted-value) CHD [risk](#def-risk-epi)
+by age and behavior pattern,
+on the [probability scale](@pds:def-probability),
+with [pointwise 95% confidence bands](@sds:def-confidence-interval)
+
+:::

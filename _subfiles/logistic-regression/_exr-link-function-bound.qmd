@@ -1,0 +1,37 @@
+::: {#exr-link-function-bound}
+#### Bounding the log-link probability
+
+Consider the [log-link](Intro-to-GLMs.qmd#def-link-function) model of Researcher B
+in [Exercise @exr-link-function-choice].
+
+For this model,
+what constraint on the parameters ensures $\pi(x) \leq 1$ for all $x > 0$?
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+For the log-link model,
+$\pi(x) \leq 1$ requires
+$e^{\beta_0 + \beta_1 x} \leq 1$.
+
+Since the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is increasing,
+this requirement is equivalent to
+$$
+\beta_0 + \beta_1 x \leq 0
+\qquad \text{for all } x > 0.
+$$
+
+Because this must hold for all positive $x$,
+a positive slope $\beta_1 > 0$ is not possible on this unbounded domain:
+for sufficiently large $x$,
+we would have $\beta_0 + \beta_1 x > 0$.
+Thus we need $\beta_1 \leq 0$.
+Also, to keep $\beta_0 + \beta_1 x \leq 0$
+for $x$ arbitrarily close to 0,
+we need $\beta_0 \leq 0$.
+So the parameter constraint is
+$\beta_0 \leq 0$ and $\beta_1 \leq 0$.
+
+:::

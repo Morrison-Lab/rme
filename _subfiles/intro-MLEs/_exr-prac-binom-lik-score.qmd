@@ -1,0 +1,26 @@
+::: {#exr-prac-binom-lik-score}
+#### Score function of the binomial log-likelihood
+
+Consider the [log-likelihood](@sds:def-loglik) $\llik(\prob; \outvar)$ of [Exercise @exr-prac-binom-lik].
+
+Derive the [score function](@sds:def-score) $\score(\prob; \outvar) \eqdef \deriv{\prob}\llik(\prob; \outvar)$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\score(\prob; \outvar)
+&= \deriv{\prob}\sb{\outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}}
+\\
+&= \frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}
+\\
+&= \frac{\outvar(1-\prob) - (\nobs-\outvar)\prob}{\prob(1-\prob)}
+\\
+&= \frac{\outvar - \nobs\prob}{\prob(1-\prob)}
+\ea
+$$ {#eq-prac-binom-lik-score}
+
+:::

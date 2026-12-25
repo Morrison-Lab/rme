@@ -1,0 +1,19 @@
+::::{#exm-basis-step}
+#### Step-function regression as a basis expansion
+
+<!-- no-figure: the example says which indicator functions form the basis, before any data are fit -->
+
+For step-function regression with cutpoints $c_1 < \cdots < c_K$
+(@def-step-function-regression), the basis functions are the bin
+indicators
+
+$$b_k(\Predvar) = \indicp{\Predvar \in (c_k, c_{k+1}]}, \quad k = 1, \ldots, K,$$ {#eq-basis-step}
+
+where $c_{K+1} = \infty$,
+so $b_k$ is the indicator $C_{k+1}$ of @def-step-function-regression.
+The first bin is the [reference category](@sds:def-reference-level),
+so it has no basis function.
+If it had one,
+the $K + 1$ indicators would [sum](@mds:def-summation) to 1 for every [observation](@sds:def-observation),
+which would duplicate the [column of the design matrix](@lads:def-matrix-column) for the [intercept term](@sds:def-slr-intercept).
+::::

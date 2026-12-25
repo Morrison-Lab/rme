@@ -21,9 +21,3 @@ $$
 \stdresid_i \eqdef \frac{\resid_i}{\eSD{\resid_i}}
 $$ {#eq-stred}
 :::
-
-Substituting @eq-est-sd-resid into @eq-stred gives:
-
-$$
-\stdresid_i = \frac{\resid_i}{\es\sqrt{1-\leverage{ii}}}
-$$ {#eq-stred-leverage}
