@@ -1,0 +1,12 @@
+:::{#def-modified-poisson}
+
+#### Modified Poisson regression
+
+**Modified Poisson regression** fits a [Poisson regression model](@sds:def-poisson-regression)
+to a [binary outcome](@sds:def-binary-var),
+and reports robust ("sandwich") [standard errors](@sds:def-SE)
+instead of the ones that assume a [Poisson](@pds:def-poisson) [outcome](Intro-to-GLMs.qmd#def-outcome) [@zou2004modified].
+
+<!-- def-prose-ok: the term names a pairing of a model with a standard error, and has no formula of its own -->
+
+:::

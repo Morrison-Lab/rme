@@ -1,0 +1,11 @@
+:::{#rem-link-constant-ratio}
+
+#### The link chooses which ratio stays constant
+
+A model with a [log link](Intro-to-GLMs.qmd#def-link-function) makes the opposite assumption to a [logistic model](logistic-regression.qmd#def-logistic-regression).
+Its [risk ratio](binary-outcome-associations.qmd#def-RR) $\expf{\b_1}$ is the same at every reference [risk](binary-outcome-associations.qmd#def-risk-epi),
+and its [odds ratio](binary-outcome-associations.qmd#def-OR) changes instead.
+Neither assumption follows from the definitions,
+so compare the fit of both models to the [data](@sds:def-data-set).
+
+:::

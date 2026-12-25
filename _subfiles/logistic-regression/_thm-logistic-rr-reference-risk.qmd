@@ -1,0 +1,14 @@
+:::{#thm-logistic-rr-reference-risk}
+
+#### In a logistic model, the risk ratio depends on the reference risk
+
+Let $\risk(\vx)$ be the [risk](binary-outcome-associations.qmd#def-risk-epi) at [covariate pattern](@sds:def-covariate-pattern) $\vx$ in a [logistic regression model](logistic-regression.qmd#def-logistic-regression),
+let $\vxs$ be the reference pattern,
+and let $\ror(\vx,\vxs)$ be the [odds ratio](binary-outcome-associations.qmd#def-OR) that compares them.
+Then the [risk ratio](binary-outcome-associations.qmd#def-RR) is:
+
+$$
+\riskratio(\vx,\vxs) = \frac{\ror(\vx,\vxs)}{1 - \risk(\vxs) + \ror(\vx,\vxs) \cdot \risk(\vxs)}
+$$ {#eq-logistic-rr-reference-risk}
+
+:::

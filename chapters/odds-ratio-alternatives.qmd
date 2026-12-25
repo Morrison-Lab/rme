@@ -39,6 +39,14 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 {{< include _subfiles/logistic-regression/_sec_OR_objections.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-logistic-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-or-added-covariate.qmd >}}
+
 # Estimating risk ratios and risk differences
 
 ## Deriving risk ratios and risk differences from logistic regression models
@@ -49,9 +57,41 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 ## Other link functions for Bernoulli outcomes
 
+### A logistic model has no single risk ratio
+
+{{< include _subfiles/logistic-regression/_thm-logistic-rr-reference-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_prf-logistic-rr-reference-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-rr-reference-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-logistic-rr-coefficients.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-link-constant-ratio.qmd >}}
+
 ### Estimating risk ratios with a log link
 
 {{< include _subfiles/logistic-regression/_sec-non-logistic-bernoulli-models.qmd >}}
+
+### Modified Poisson regression
+
+{{< include _subfiles/logistic-regression/_def-modified-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-modified-poisson-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-modified-poisson-wcgs.qmd >}}
 
 # Quasibinomial
 
