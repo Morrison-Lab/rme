@@ -41,8 +41,9 @@ effects <- lapply(seq(0, 50, by = 10), effect_at_delta) |>
 
 @fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL when the values are [missing at random](#def-mar), $\delta = 0$.
 With $\delta = 50$ mg/dL, the effect is `r sprintf("%.1f", effects$estimate[6])` mg/dL.
-Hormone therapy still lowers LDL,
-so the conclusion doesn't depend on the missing at random assumption.
+The whole [confidence interval](@sds:def-confidence-interval) is still under 0.
+The conclusion that hormone therapy reduces LDL therefore holds
+even if the missing values in that arm are 50 mg/dL higher than the model says.
 
 :::{#fig-delta-adjustment}
 
