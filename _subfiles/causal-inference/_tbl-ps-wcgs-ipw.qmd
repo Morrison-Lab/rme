@@ -12,7 +12,7 @@ wcgs_ipw_fit <- function(covariates, data) {
   data$ipw <- w / mean(w)
   fit <- suppressWarnings(geepack::geeglm(
     chd69_yn ~ dibpat_A,
-    family = binomial(), data = data, weights = ipw, id = person
+    family = binomial(), data = data, weights = data$ipw, id = person
   ))
   est <- coef(summary(fit))["dibpat_A", ]
   exp(est$Estimate + c(or = 0, lower = -1.96, upper = 1.96) * est$Std.err)
