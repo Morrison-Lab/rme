@@ -25,10 +25,10 @@ If one of us calls a step obvious or trivial, stop us immediately.
 Ask for the missing steps.
 
 If you are confused, assume that it is probably our fault, not yours.
-Tell us, so that we can work out together whether you forgot something,
-we did not explain something, or both.
+Please tell us.
+Together we can work out whether you forgot something, we did not explain something, or both.
 We have more experience with this material,
-so together we can find the problem faster than you can alone.
+so we can find the problem faster together than you can alone.
 
 The class scratch notebook is shared with course participants on Canvas
 (the link is restricted to enrolled students).
