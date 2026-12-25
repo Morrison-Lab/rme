@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:38:13 (UTC)
+Last modified: 2026-12-25: 19:00:58 (UTC)
 
 # 1 Introduction
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1056,7 +1058,7 @@ slope_plot <- ggplot2::ggplot(line_data) +
 >
 > $$\eta(x, z) = -2 + x + z, \tag{3}$$
 >
-> with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/logistic-regression.llms.md#def-logodds) link applied to $\eta(x, z)$.
+> with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/binary-outcome-associations.llms.md#def-logodds) link applied to $\eta(x, z)$.
 >
 > The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 12](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
 >
@@ -1435,7 +1437,9 @@ The final step is inference: Dobson and Barnett [\[13, Sec. 2.3.5\]](#ref-dobson
 
 > **NOTE:**
 >
-> **Example 22 (Comparing town and country women)** In [Example 19](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} \bar{y}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} \bar{y}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 20](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
+> **Example 22 (Comparing town and country women)**  
+>
+> In [Example 19](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 20](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
 >
 > $$\begin{aligned}
 > \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
@@ -1443,14 +1447,15 @@ The final step is inference: Dobson and Barnett [\[13, Sec. 2.3.5\]](#ref-dobson
 > && \text{(Hessian of the log-likelihood)}
 > \\
 > &= \begin{pmatrix}
->   \sum_{i} \hat{\mu}_i & \sum_{i:\, x_i = 1} \hat{\mu}_i \\
+>   \sum_{i=1}^{49} \hat{\mu}_i & \sum_{i:\, x_i = 1} \hat{\mu}_i \\
 >   \sum_{i:\, x_i = 1} \hat{\mu}_i & \sum_{i:\, x_i = 1} \hat{\mu}_i
 > \end{pmatrix}
-> && \text{(} x_i \in \{0, 1\} \text{, so } x_i^2 = x_i \text{)}
+> && \text{(} x_i \in {\mathopen{}\left\{0, 1\right\}\mathclose{}} \text{, so } x_i^2 = x_i \text{)}
 > \\
 > &= \underbrace{\begin{pmatrix}58 & 21 \\ 21 & 21\end{pmatrix}}_{2 \times 2}
 > && \text{(} 37 + 21 = 58 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{5}$$
 >
 > Its [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
 >
@@ -1469,11 +1474,16 @@ The final step is inference: Dobson and Barnett [\[13, Sec. 2.3.5\]](#ref-dobson
 > &= \frac{37 + 21}{37 \cdot 21}
 > && \text{(} 58 = 37 + 21 \text{, } 777 = 37 \cdot 21 \text{)}
 > \\
+> &= \frac{37}{37 \cdot 21} + \frac{21}{37 \cdot 21}
+> && \text{(split the fraction over the sum)}
+> \\
 > &= \frac{1}{21} + \frac{1}{37}
-> && \text{(distribute the division over the sum, then cancel the common factors)}
+> && \text{(cancel the common factors)}
 > \\
 > &\approx 0.0746
-> \end{aligned}$$
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{6}$$
 >
 > so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732$.
 >

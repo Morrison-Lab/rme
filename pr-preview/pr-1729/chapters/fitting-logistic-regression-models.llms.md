@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:38:13 (UTC)
+Last modified: 2026-12-25: 19:00:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -192,64 +194,105 @@ We estimate the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 1* (Likelihood of the `beetles` data). `lik_beetles()` multiplies the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) contributions of the dose groups at each pair of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Its `x` [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) holds the doses, so that a later solution can pass centered doses to it:
 >
 > Show R code
 >
 > ``` downlit
-> odds_inv <- function(omega) (1 + omega^-1)^-1
-> lik_beetles0 <- function(beta_0, beta_1) {
->   beetles |>
->     mutate(
->       eta = beta_0 + beta_1 * dose,
->       omega = exp(eta),
->       pi = odds_inv(omega),
->       Lik = pi^died * (1 - pi)^survived,
->       # llik = died*eta + n*log(1 - pi)
->     ) |>
->     pull(Lik) |>
->     prod()
+> lik_beetles <- function(beta_0, beta_1, x = beetles$dose) {
+>   purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
+>     pi <- plogis(b0 + b1 * x)
+>     prod(pi^beetles$died * (1 - pi)^beetles$survived)
+>   })
+> }
+> ```
+>
+> Two more [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) make a grid of coefficients around the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) and draw a function of the coefficients over that grid:
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+>
+> # Every pair of 25 intercepts and 25 slopes from a model's confidence intervals
+> coef_grid <- function(model, level, n_points = 25) {
+>   ranges <- confint.default(model, level = level)
+>   tidyr::expand_grid(
+>     beta_0 = seq(ranges[1, 1], ranges[1, 2], length.out = n_points),
+>     beta_1 = seq(ranges[2, 1], ranges[2, 2], length.out = n_points)
+>   )
 > }
 >
-> lik_beetles <- Vectorize(lik_beetles0)
+> # plotly draws a surface from a matrix with one row for each slope
+> surface_matrix <- function(grid, value) {
+>   matrix(grid[[value]], nrow = n_distinct(grid$beta_1))
+> }
+>
+> # Axis titles, and a first view that keeps the whole box in the frame
+> coef_scene <- function(title) {
+>   list(
+>     xaxis = list(title = "intercept"),
+>     yaxis = list(title = "slope"),
+>     zaxis = list(title = title),
+>     camera = list(
+>       eye = list(x = 0.9, y = -2, z = 0.9),
+>       center = list(x = 0, y = 0, z = -0.2)
+>     )
+>   )
+> }
+>
+> # A surface that the reader can rotate
+> plot_coef_surface <- function(grid, model, value, title) {
+>   plotly::plot_ly(x = unique(grid$beta_0), y = unique(grid$beta_1)) |>
+>     plotly::add_surface(
+>       z = surface_matrix(grid, value),
+>       colorscale = "Viridis",
+>       colorbar = list(title = title)
+>     ) |>
+>     plotly::add_markers(
+>       x = coef(model)[[1]],
+>       y = coef(model)[[2]],
+>       z = max(grid[[value]]),
+>       marker = list(color = "black", size = 5),
+>       name = "estimate",
+>       showlegend = FALSE
+>     ) |>
+>     plotly::layout(scene = c(coef_scene(title), aspectmode = "cube"))
+> }
+>
+> # The same function as contours, for the PDF
+> plot_coef_contours <- function(grid, model, value, title) {
+>   mle <- tibble(beta_0 = coef(model)[[1]], beta_1 = coef(model)[[2]])
+>   ggplot(grid) +
+>     aes(x = beta_0, y = beta_1) +
+>     geom_contour_filled(aes(z = .data[[value]])) +
+>     geom_point(data = mle, size = 3) +
+>     labs(x = "intercept", y = "slope", fill = title) +
+>     theme_bw() +
+>     theme(legend.key.height = unit(0.4, "cm"))
+> }
+>
+> plot_coef <- if (knitr::is_html_output()) {
+>   plot_coef_surface
+> } else {
+>   plot_coef_contours
+> }
 > ```
+>
+> In [Figure 1](#fig-beetles-likelihood), the likelihood forms a ridge. A steeper [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) fits almost as well when the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) is smaller to match, since every dose in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is far from 0. The ridge is narrow compared with the 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) of the coefficients, and a 25 by 25 grid that covered them would have only a few places on the ridge. So the figure covers the 5% confidence intervals instead. The small bumps along the top of the ridge come from the grid, not from the likelihood.
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
-> > ranges <- beetles_glm |> confint.default(level = 0.05)
-> >
-> > n_points <- 25
-> > beta_0s <- seq(
-> >   ranges["(Intercept)", 1],
-> >   ranges["(Intercept)", 2],
-> >   length.out = n_points
-> > )
-> > beta_1s <- seq(
-> >   ranges["dose", 1],
-> >   ranges["dose", 2],
-> >   length.out = n_points
-> > )
-> > names(beta_0s) <- round(beta_0s, 2)
-> > names(beta_1s) <- round(beta_1s, 2)
-> >
-> > if (run_graphs) {
-> >   lik_mat_beetles <- outer(beta_0s, beta_1s, lik_beetles)
-> >   plotly::plot_ly(
-> >     type = "surface",
-> >     x = ~beta_0s,
-> >     y = ~beta_1s,
-> >     z = ~ t(lik_mat_beetles)
-> >   )
-> >   # see https://stackoverflow.com/questions/69472185/correct-use-of-coordinates-to-plot-surface-data-with-plotly 
-> >   # for explanation of why transpose `t()` is needed
-> >   
-> > }
+> > beetles_glm |>
+> >   coef_grid(level = 0.05) |>
+> >   mutate(lik = lik_beetles(beta_0, beta_1)) |>
+> >   plot_coef(beetles_glm, "lik", "likelihood")
 > > ```
 > >
-> > Figure 1: **Likelihood of `beetles` data.** Bumps on ridge are artifacts of render; increase `n_points` to improve render quality.
+> > Figure 1: [Likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as a function of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), with the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in black
 
 ## 1.3 Log-likelihood function
 
@@ -324,29 +367,30 @@ We estimate the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 3* (Log-likelihood of the `beetles` data). `llik_beetles()` adds up the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) contributions of the dose groups. It has the same [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) as `lik_beetles()`:
 >
 > Show R code
 >
 > ``` downlit
-> llik_beetles0 <- function(beta_0, beta_1) {
->   beetles |>
->     mutate(
->       eta = beta_0 + beta_1 * dose,
->       omega = exp(eta),
->       pi = odds_inv(omega), # need for next line:
->       llik = died*eta + n*log(1 - pi)
->     ) |>
->     pull(llik) |>
->     sum()
+> llik_beetles <- function(beta_0, beta_1, x = beetles$dose) {
+>   purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
+>     eta <- b0 + b1 * x
+>     sum(beetles$died * eta - beetles$n * log(1 + exp(eta)))
+>   })
 > }
+> ```
 >
-> llik_beetles <- Vectorize(llik_beetles0)
+> At the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), it agrees with R’s log-likelihood for the model that is [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each beetle:
 >
-> # to check that we implemented it correctly:
-> # ests = coef(beetles_glm_ungrouped)
-> # logLik(beetles_glm_ungrouped)
-> # llik_beetles(ests[1], ests[2])
+> Show R code
+>
+> ``` downlit
+> beetles_glm_long <- glm(outcome ~ dose, family = binomial, data = beetles_long)
+> stopifnot(beetles_glm_long$converged)
+> llik_beetles(coef(beetles_glm)[[1]], coef(beetles_glm)[[2]])
+> #> [1] -186.235
+> logLik(beetles_glm_long)
+> #> 'log Lik.' -186.235 (df=2)
 > ```
 >
 > > **NOTE:**
@@ -354,18 +398,15 @@ We estimate the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 > > Show R code
 > >
 > > ``` downlit
-> > if (run_graphs) {
-> >   llik_mat_beetles <- outer(beta_0s, beta_1s, llik_beetles)
-> >   plotly::plot_ly(
-> >     type = "surface",
-> >     x = ~beta_0s,
-> >     y = ~beta_1s,
-> >     z = ~ t(llik_mat_beetles)
-> >   )
-> > }
+> > beetles_glm |>
+> >   coef_grid(level = 0.05) |>
+> >   mutate(llik = llik_beetles(beta_0, beta_1)) |>
+> >   plot_coef(beetles_glm, "llik", "log-likelihood")
 > > ```
 > >
-> > Figure 2: log-likelihood of `beetles` data
+> > Figure 2: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as a function of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), with the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in black
+>
+> [Figure 2](#fig-beetles-llik) shows the same ridge as [Figure 1](#fig-beetles-likelihood).
 
 Subtracting the average dose from `dose` makes the intercept the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death at the average dose. It also moves the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) surface closer to the origin, which makes the surface easier to plot.
 
@@ -407,93 +448,37 @@ $$\log\left[ \frac { P( \operatorname{died} = \operatorname{1} ) }{ 1 - P( \oper
 >
 > Table 3: Fitted [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for `beetles` data, with `dose` centered
 
-Show R code
-
-``` downlit
-lik_beetles0 <- function(beta_0, beta_1) {
-  beetles |>
-    mutate(
-      eta = beta_0 + beta_1 * dose_c,
-      omega = exp(eta),
-      pi = odds_inv(omega),
-      Lik = (pi^died) * (1 - pi)^(survived)
-    ) |>
-    pull(Lik) |>
-    prod()
-}
-
-lik_beetles <- Vectorize(lik_beetles0)
-```
+With centered doses, [Figure 3](#fig-beetles-lik-centered) covers the 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
-> ranges <- beetles_glm_grouped_centered |> confint.default(level = .95)
->
-> n_points <- 25
-> beta_0s <- seq(
->   ranges["(Intercept)", 1],
->   ranges["(Intercept)", 2],
->   length.out = n_points
-> )
-> beta_1s <- seq(
->   ranges["dose_c", 1],
->   ranges["dose_c", 2],
->   length.out = n_points
-> )
-> names(beta_0s) <- round(beta_0s, 2)
-> names(beta_1s) <- round(beta_1s, 2)
-> if (run_graphs) {
->   lik_mat_beetles <- outer(beta_0s, beta_1s, lik_beetles)
->   plotly::plot_ly(
->     type = "surface",
->     x = ~beta_0s,
->     y = ~beta_1s,
->     z = ~ t(lik_mat_beetles)
->   )
-> }
+> # coef_grid() and plot_coef() come from the chunk beetles-surface-functions
+> beetles_glm_grouped_centered |>
+>   coef_grid(level = 0.95) |>
+>   mutate(lik = lik_beetles(beta_0, beta_1, x = beetles$dose_c)) |>
+>   plot_coef(beetles_glm_grouped_centered, "lik", "likelihood")
 > ```
 >
-> Figure 3: [Likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of `beetles` data (centered model)
-
-Show R code
-
-``` downlit
-llik_beetles0 <- function(beta_0, beta_1) {
-  beetles |>
-    mutate(
-      eta = beta_0 + beta_1 * dose_c,
-      omega = exp(eta),
-      pi = odds_inv(omega),
-      llik = died * eta + n*log(1 - pi)
-    ) |>
-    pull(llik) |>
-    sum()
-}
-
-llik_beetles <- Vectorize(llik_beetles0)
-```
+> Figure 3: [Likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as a function of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the centered model, with the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in black
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> if (run_graphs) {
->   llik_mat_beetles <- outer(beta_0s, beta_1s, llik_beetles)
->   plotly::plot_ly(
->     type = "surface",
->     x = ~beta_0s,
->     y = ~beta_1s,
->     z = ~ t(llik_mat_beetles)
->   )
-> }
+> # coef_grid() and plot_coef() come from the chunk beetles-surface-functions
+> beetles_glm_grouped_centered |>
+>   coef_grid(level = 0.95) |>
+>   mutate(llik = llik_beetles(beta_0, beta_1, x = beetles$dose_c)) |>
+>   plot_coef(beetles_glm_grouped_centered, "llik", "log-likelihood")
 > ```
 >
-> Figure 4: log-likelihood of `beetles` data (centered model)
+> Figure 4: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as a function of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the centered model, with the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in black
+
+[Figure 4](#fig-beetles-llik-centered) has its peak at the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) as [Figure 3](#fig-beetles-lik-centered), since the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is an increasing function.
 
 ## 1.4 Score function
 
@@ -853,98 +838,133 @@ $$\mathbf{X}_{\cdot j} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scri
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 4* (Score function of the centered `beetles` data). By [Example 5](#exm-score-beetles), the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) holds two [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative): the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and the sum of the errors times the doses for the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope). Each error in this code is the observed number of deaths in a dose group minus the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number:
 >
 > Show R code
 >
 > ``` downlit
-> score_fn_beetles_beta0_0 <- function(beta_0, beta_1) {
->   beetles |>
->     mutate(
->       eta = beta_0 + beta_1 * dose_c,
->       omega = exp(eta),
->       pi = odds_inv(omega),
->       mu = pi * n,
->       epsilon = died - mu,
->       score = epsilon
->     ) |>
->     pull(score) |>
->     sum()
+> beetles_errors <- function(beta_0, beta_1, x) {
+>   beetles$died - beetles$n * plogis(beta_0 + beta_1 * x)
 > }
-> score_fn_beetles_beta_0 <- Vectorize(score_fn_beetles_beta0_0)
 >
-> score_fn_beetles_beta1_0 <- function(beta_0, beta_1) {
->   beetles |>
->     mutate(
->       eta = beta_0 + beta_1 * dose_c,
->       omega = exp(eta),
->       pi = odds_inv(omega),
->       mu = pi * n,
->       epsilon = died - mu,
->       score = dose_c * epsilon
->     ) |>
->     pull(score) |>
->     sum()
+> # partial derivative with respect to the intercept
+> score_beetles_0 <- function(beta_0, beta_1, x) {
+>   purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
+>     sum(beetles_errors(b0, b1, x))
+>   })
 > }
-> score_fn_beetles_beta_1 <- Vectorize(score_fn_beetles_beta1_0)
+>
+> # partial derivative with respect to the slope
+> score_beetles_1 <- function(beta_0, beta_1, x) {
+>   purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
+>     sum(x * beetles_errors(b0, b1, x))
+>   })
+> }
 > ```
+>
+> [Figure 5](#fig-beetles-score-zero) draws the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that make each partial derivative 0. Its contour breaks are at 0 alone, rather than at evenly spaced values, because the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) sets both partial derivatives to 0. The two curves cross only at the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
-> > if (run_graphs) {
-> >   scores_beetles_beta_0 <- outer(beta_0s, beta_1s, score_fn_beetles_beta_0)
-> >   scores_beetles_beta_1 <- outer(beta_0s, beta_1s, score_fn_beetles_beta_1)
+> > beta_mle <- coef(beetles_glm_grouped_centered)
+> > score_grid <-
+> >   beetles_glm_grouped_centered |>
+> >   coef_grid(level = 0.95) |>
+> >   mutate(
+> >     intercept = score_beetles_0(beta_0, beta_1, beetles$dose_c),
+> >     slope = score_beetles_1(beta_0, beta_1, beetles$dose_c)
+> >   )
 > >
-> >   plotly::plot_ly(
-> >     x = ~beta_0s,
-> >     y = ~beta_1s
+> > score_grid |>
+> >   tidyr::pivot_longer(
+> >     cols = c(intercept, slope),
+> >     names_to = "derivative",
+> >     values_to = "score"
 > >   ) |>
-> >     plotly::add_markers(
-> >       type = "scatter",
-> >       x = coef(beetles_glm_grouped_centered)["(Intercept)"],
-> >       y = coef(beetles_glm_grouped_centered)["dose_c"],
-> >       z = 0,
-> >       marker = list(color = "black"),
-> >       name = "MLE"
-> >     ) |>
-> >     plotly::add_surface(
-> >       z = ~ t(scores_beetles_beta_1),
-> >       name = "score_beta_1",
-> >       colorscale = list(c(0, 1), c("red", "green")),
-> >       showscale = FALSE,
-> >       contours = list(
-> >         z = list(
-> >           show = TRUE,
-> >           start = -1,
-> >           end = 1,
-> >           size = .1
-> >         )
-> >       ),
-> >       opacity = 0.75
-> >     ) |>
-> >     plotly::add_surface(
-> >       z = ~ t(scores_beetles_beta_0),
-> >       colorscale = list(c(0, 1), c("yellow", "blue")),
-> >       showscale = FALSE,
-> >       contours = list(
-> >         z = list(
-> >           show = TRUE,
-> >           start = -14,
-> >           end = 14,
-> >           size = 2
-> >         )
-> >       ),
-> >       opacity = 0.75,
-> >       name = "score_beta_0"
-> >     ) |>
-> >     plotly::layout(legend = list(orientation = "h"))
-> > }
+> >   ggplot() +
+> >   aes(x = beta_0, y = beta_1) +
+> >   geom_contour(
+> >     aes(z = score, color = derivative, linetype = derivative),
+> >     breaks = 0,
+> >     linewidth = 1
+> >   ) +
+> >   annotate("point", x = beta_mle[[1]], y = beta_mle[[2]], size = 3) +
+> >   labs(
+> >     x = "intercept",
+> >     y = "slope",
+> >     color = "partial derivative equal to 0",
+> >     linetype = "partial derivative equal to 0"
+> >   ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
 > > ```
 > >
-> > Figure 5: [score functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of `beetles` data (centered model), by parameter ($\beta_0$ and $\beta_1$), with [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) marked in black.
+> > [![Graph with the intercept on the horizontal axis and the slope on the vertical axis. Two curves show where each partial derivative is zero. They cross once, at a black dot that marks the maximum likelihood estimate.](fitting-logistic-regression-models_files/figure-html/beetles-score-zero-1.png)](fitting-logistic-regression-models_files/figure-html/beetles-score-zero-1.png "Figure 5: Coefficients of the centered beetles model that make each partial derivative in the score function equal to 0, with the maximum likelihood estimate in black")
+> >
+> > Figure 5: [Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the centered `beetles` model that make each [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) in the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) equal to 0, with the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in black
+>
+> [Figure 6](#fig-beetles-score-centered) draws both [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) as surfaces. Each surface has a line where it crosses 0.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > # The line where a surface crosses 0, drawn at height 0.
+> > # Both surfaces cross 0, since the grid is centered on the estimate.
+> > add_zero_line <- function(plot, grid, value) {
+> >   zero <- contourLines(
+> >     x = unique(grid$beta_0),
+> >     y = unique(grid$beta_1),
+> >     z = t(surface_matrix(grid, value)),
+> >     levels = 0
+> >   )[[1]]
+> >   plotly::add_paths(
+> >     plot,
+> >     x = zero$x,
+> >     y = zero$y,
+> >     z = 0,
+> >     line = list(color = "black", width = 5),
+> >     showlegend = FALSE
+> >   )
+> > }
+> >
+> > add_score_surface <- function(plot, value, color) {
+> >   plot |>
+> >     plotly::add_surface(
+> >       z = surface_matrix(score_grid, value),
+> >       colorscale = list(c(0, 1), c(color, color)),
+> >       opacity = 0.75,
+> >       showscale = FALSE,
+> >       name = value,
+> >       showlegend = TRUE
+> >     ) |>
+> >     add_zero_line(score_grid, value)
+> > }
+> >
+> > plotly::plot_ly(
+> >   x = unique(score_grid$beta_0),
+> >   y = unique(score_grid$beta_1)
+> > ) |>
+> >   add_score_surface("intercept", color = "#E69F00") |>
+> >   add_score_surface("slope", color = "#0072B2") |>
+> >   plotly::add_markers(
+> >     x = beta_mle[[1]],
+> >     y = beta_mle[[2]],
+> >     z = 0,
+> >     marker = list(color = "black", size = 5),
+> >     name = "estimate"
+> >   ) |>
+> >   plotly::layout(
+> >     legend = list(orientation = "h"),
+> >     scene = c(coef_scene("partial derivative"), aspectmode = "cube")
+> >   )
+> > ```
+> >
+> > Figure 6: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) in the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of the centered `beetles` model, with the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in black
 
 ## 1.5 Hessian function
 
@@ -1094,7 +1114,7 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 
 > **NOTE:**
 >
-> **Example 7 (A chord of the beetles log-likelihood)** [Figure 6](#fig-beetles-llik-chord) holds the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) of the centered `beetles` model at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and varies the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$. The [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) between two places on the curve lies below the curve, as [Theorem 5](#thm-logistic-loglik-concave) says that every chord does.
+> **Example 7 (A chord of the beetles log-likelihood)** [Figure 7](#fig-beetles-llik-chord) holds the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) of the centered `beetles` model at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and varies the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$. The [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) between two places on the curve lies below the curve, as [Theorem 5](#thm-logistic-loglik-concave) says that every chord does.
 >
 > > **NOTE:**
 > >
@@ -1106,12 +1126,16 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > >
 > > slice_beetles <-
 > >   tibble(beta_1 = seq(10, 70, by = 0.5)) |>
-> >   mutate(llik = llik_beetles(beta_mle[["(Intercept)"]], beta_1))
+> >   mutate(
+> >     llik = llik_beetles(beta_mle[[1]], beta_1, x = beetles$dose_c)
+> >   )
 > >
 > > chord_beetles <- slice_beetles |> filter(beta_1 %in% c(20, 60))
 > > peak_beetles <-
 > >   tibble(beta_1 = beta_mle[["dose_c"]]) |>
-> >   mutate(llik = llik_beetles(beta_mle[["(Intercept)"]], beta_1))
+> >   mutate(
+> >     llik = llik_beetles(beta_mle[[1]], beta_1, x = beetles$dose_c)
+> >   )
 > >
 > > ggplot(slice_beetles) +
 > >   aes(x = beta_1, y = llik) +
@@ -1123,9 +1147,9 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > >   theme_bw()
 > > ```
 > >
-> > [![Line graph of the beetles log-likelihood against the slope, from 10 to 70. The curve rises steeply from the left, peaks at the marked maximum likelihood estimate near 34, and falls more slowly on the right. A dashed straight line joins the points of the curve at slopes 20 and 60 and lies below the curve everywhere between them.](fitting-logistic-regression-models_files/figure-html/beetles-llik-chord-1.png)](fitting-logistic-regression-models_files/figure-html/beetles-llik-chord-1.png "Figure 6: Log-likelihood of the centered beetles model as a function of the slope (solid), with a chord (dashed) and the maximum likelihood estimate (large black dot)")
+> > [![Line graph of the beetles log-likelihood against the slope, from 10 to 70. The curve rises steeply from the left, peaks at the marked maximum likelihood estimate near 34, and falls more slowly on the right. A dashed straight line joins the points of the curve at slopes 20 and 60 and lies below the curve everywhere between them.](fitting-logistic-regression-models_files/figure-html/beetles-llik-chord-1.png)](fitting-logistic-regression-models_files/figure-html/beetles-llik-chord-1.png "Figure 7: Log-likelihood of the centered beetles model as a function of the slope (solid), with a chord (dashed) and the maximum likelihood estimate (large black dot)")
 > >
-> > Figure 6: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the centered `beetles` model as a function of the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) (solid), with a [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) (dashed) and the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (large black dot)
+> > Figure 7: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the centered `beetles` model as a function of the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) (solid), with a [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) (dashed) and the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (large black dot)
 
 > **NOTE:**
 >
@@ -1149,8 +1173,8 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > ``` downlit
 > beta_mle <- coef(beetles_glm_grouped_centered)
 > c(
->   score_beta_0 = score_fn_beetles_beta_0(beta_mle[[1]], beta_mle[[2]]),
->   score_beta_1 = score_fn_beetles_beta_1(beta_mle[[1]], beta_mle[[2]])
+>   score_beta_0 = score_beetles_0(beta_mle[[1]], beta_mle[[2]], beetles$dose_c),
+>   score_beta_1 = score_beetles_1(beta_mle[[1]], beta_mle[[2]], beetles$dose_c)
 > ) |>
 >   round(6)
 > #> score_beta_0 score_beta_1 
@@ -1185,7 +1209,7 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 >
 > **Example 9 (Two copies of the dose leave the maximum likelihood estimate undetermined)** The `dose` variable is the base-10 [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the carbon disulphide concentration. Suppose that we also add the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the concentration, centered, as a second [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_2$. It equals the first predictor times ${\operatorname{log}\mathopen{}\left\{10\right\}\mathclose{}}$, the natural logarithm of 10, so the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}$ are not [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), $\mathbf{X}$ does not have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), and [Corollary 3](#cor-logistic-mle-unique) does not apply.
 >
-> [Figure 7](#fig-beetles-llik-ridge) shows the consequence: every pair of coefficients on a line gives the same, highest [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+> [Figure 8](#fig-beetles-llik-ridge) shows the consequence: every pair of coefficients on a line gives the same, highest [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 >
 > > **NOTE:**
 > >
@@ -1201,7 +1225,7 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > >   ) |>
 > >   mutate(
 > >     slope = beta_1 + log(10) * beta_2,
-> >     llik = llik_beetles(beta_mle[["(Intercept)"]], slope)
+> >     llik = llik_beetles(beta_mle[[1]], slope, x = beetles$dose_c)
 > >   )
 > >
 > > ggplot(ridge_beetles) +
@@ -1221,9 +1245,9 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > >   theme_bw()
 > > ```
 > >
-> > [![Contour plot of the beetles log-likelihood against the coefficient of the base-10 log dose, from 0 to 70, and the coefficient of the natural log dose, from 0 to 30. The contours are parallel straight bands that run from the upper left to the lower right. A solid red line along the middle of the highest band marks the coefficients that all maximize the log-likelihood.](fitting-logistic-regression-models_files/figure-html/beetles-llik-ridge-1.png)](fitting-logistic-regression-models_files/figure-html/beetles-llik-ridge-1.png "Figure 7: Log-likelihood of the beetles model with two copies of the dose, with the intercept term held at its estimate and a red line at the coefficients that maximize the log-likelihood")
+> > [![Contour plot of the beetles log-likelihood against the coefficient of the base-10 log dose, from 0 to 70, and the coefficient of the natural log dose, from 0 to 30. The contours are parallel straight bands that run from the upper left to the lower right. A solid red line along the middle of the highest band marks the coefficients that all maximize the log-likelihood.](fitting-logistic-regression-models_files/figure-html/beetles-llik-ridge-1.png)](fitting-logistic-regression-models_files/figure-html/beetles-llik-ridge-1.png "Figure 8: Log-likelihood of the beetles model with two copies of the dose, with the intercept term held at its estimate and a red line at the coefficients that maximize the log-likelihood")
 > >
-> > Figure 7: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the `beetles` model with two copies of the dose, with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and a red line at the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that maximize the log-likelihood
+> > Figure 8: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the `beetles` model with two copies of the dose, with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and a red line at the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that maximize the log-likelihood
 >
 > This code fits the model with both copies. R drops the second copy and reports `NA` for its coefficient:
 >

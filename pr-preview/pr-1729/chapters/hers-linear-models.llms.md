@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-25: 7:38:13 (UTC)
+Last modified: 2026-12-25: 19:00:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -144,6 +146,23 @@ hers <- rmb::hers |>
 
 ### 1.1.2 Data as graph
 
+Show R code
+
+``` downlit
+# Quarto does not pass `fig-alt` on to an interactive plot,
+# so this function puts the text on the plot itself.
+add_alt_text <- function(widget) {
+  htmlwidgets::onRender(
+    widget,
+    "function(el, x, text) {
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', text);
+    }",
+    data = knitr::opts_current$get("fig.alt")
+  )
+}
+```
+
 In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cover similar [ranges](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) of age and BMI, and neither shows an obvious trend in LDL.
 
 > **NOTE:**
@@ -156,12 +175,25 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 > hers_scatter_no <- hers_scatter_data |> dplyr::filter(statins == "no")
 > hers_scatter_yes <- hers_scatter_data |> dplyr::filter(statins == "yes")
 >
+> # One set of axis ranges, so that the panels can be compared.
+> # The figures of the fitted planes compute their own ranges (hers_ranges),
+> # because they filter the rows separately.
+> hers_scatter_ranges <-
+>   lapply(hers_scatter_data[c("age", "BMI", "LDL")], extendrange)
 > hers_scatter_axes <- list(
->   xaxis = list(title = "Age (yr)"),
->   yaxis = list(title = "BMI (kg/m²)"),
->   zaxis = list(title = "LDL (mg/dL)")
+>   aspectmode = "cube",
+>   camera = list(eye = list(x = 1.8, y = 1.8, z = 0.9)),
+>   xaxis = list(
+>     title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
+>   ),
+>   yaxis = list(
+>     title = "BMI (kg/m²)", range = hers_scatter_ranges$BMI, nticks = 5
+>   ),
+>   zaxis = list(title = "LDL (mg/dL)", range = hers_scatter_ranges$LDL)
 > )
 >
+> # The panels are stacked, because the axis titles of two panels
+> # side by side do not fit when the window is narrow.
 > plotly::plot_ly() |>
 >   plotly::add_trace(
 >     data = hers_scatter_no,
@@ -178,28 +210,31 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >     marker = list(size = 3, opacity = 0.5, color = "darkorange")
 >   ) |>
 >   plotly::layout(
+>     showlegend = FALSE, # each panel has its own title
+>     margin = list(l = 0, r = 0, t = 0, b = 0),
 >     annotations = list(
 >       list(
->         text = "No statins", x = 0.22, y = 0.95,
+>         text = "No statins", x = 0.5, y = 1,
 >         xref = "paper", yref = "paper", showarrow = FALSE
 >       ),
 >       list(
->         text = "Yes statins", x = 0.78, y = 0.95,
+>         text = "Yes statins", x = 0.5, y = 0.49,
 >         xref = "paper", yref = "paper", showarrow = FALSE
 >       )
 >     ),
 >     scene = c(
 >       hers_scatter_axes,
->       list(domain = list(x = c(0, 0.48), y = c(0, 1)))
+>       list(domain = list(x = c(0, 1), y = c(0.51, 0.98)))
 >     ),
 >     scene2 = c(
 >       hers_scatter_axes,
->       list(domain = list(x = c(0.52, 1), y = c(0, 1)))
+>       list(domain = list(x = c(0, 1), y = c(0, 0.47)))
 >     )
->   )
+>   ) |>
+>   add_alt_text()
 > ```
 >
-> Figure 1: `hers` data (Vittinghoff et al. [\[1\]](#ref-vittinghoff2e)): age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL), split by statin use (left: no statins; right: statins).
+> Figure 1: `hers` data (Vittinghoff et al. [\[1\]](#ref-vittinghoff2e)): age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL), split by statin use (top: no statins; bottom: statins).
 
 ### 1.1.3 Key variables
 
@@ -228,7 +263,7 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![](hers-linear-models_files/figure-html/unnamed-chunk-4-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-4-1.png "Figure 2: Key variables in hers data: outcome (LDL), treatment (HT), and covariates (BMI, statins, age)")
+> [![Grid of plots for each pair of LDL, hormone therapy, BMI, statin use and age, colored by statin use. LDL is right-skewed, and its box plots lie lower for patients taking statins than for the others. The two hormone therapy groups look alike for every variable. LDL has correlations of 0.06 with BMI and -0.05 with age, and BMI and age have a correlation of -0.16.](hers-linear-models_files/figure-html/unnamed-chunk-5-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-5-1.png "Figure 2: Key variables in hers data: outcome (LDL), treatment (HT), and covariates (BMI, statins, age)")
 >
 > Figure 2: Key variables in `hers` data: outcome (LDL), treatment (HT), and [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) (BMI, statins, age)
 
@@ -297,19 +332,6 @@ Show R code
 ``` downlit
 # One set of axis ranges, so that the panels can be compared.
 hers_ranges <- lapply(hers_plot_data[c("age", "BMI", "LDL")], extendrange)
-
-# Quarto does not pass `fig-alt` on to an interactive plot,
-# so this function puts the text on the plot itself.
-add_alt_text <- function(widget) {
-  htmlwidgets::onRender(
-    widget,
-    "function(el, x, text) {
-      el.setAttribute('role', 'img');
-      el.setAttribute('aria-label', text);
-    }",
-    data = knitr::opts_current$get("fig.alt")
-  )
-}
 ```
 
 > **NOTE:**
@@ -795,7 +817,7 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   theme_bw()
 > ```
 >
-> [![Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-html/unnamed-chunk-18-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-18-1.png "Figure 6: Residuals vs fitted values for hers_lm1 (parallel planes model)")
+> [![Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png "Figure 6: Residuals vs fitted values for hers_lm1 (parallel planes model)")
 >
 > Figure 6: Residuals vs fitted values for `hers_lm1` (parallel planes model)
 
@@ -813,7 +835,7 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   theme_bw()
 > ```
 >
-> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png "Figure 7: QQ plot of residuals for hers_lm1 (parallel planes model)")
+> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-html/unnamed-chunk-20-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-20-1.png "Figure 7: QQ plot of residuals for hers_lm1 (parallel planes model)")
 >
 > Figure 7: QQ plot of residuals for `hers_lm1` (parallel planes model)
 
@@ -873,7 +895,7 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   theme_bw()
 > ```
 >
-> [![Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-html/unnamed-chunk-21-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-21-1.png "Figure 8: Residuals vs fitted values for hers_lm2 (interaction model)")
+> [![Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-html/unnamed-chunk-22-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-22-1.png "Figure 8: Residuals vs fitted values for hers_lm2 (interaction model)")
 >
 > Figure 8: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) vs [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for `hers_lm2` (interaction model)
 
@@ -891,7 +913,7 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   theme_bw()
 > ```
 >
-> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-html/unnamed-chunk-22-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-22-1.png "Figure 9: QQ plot of residuals for hers_lm2 (interaction model)")
+> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-html/unnamed-chunk-23-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-23-1.png "Figure 9: QQ plot of residuals for hers_lm2 (interaction model)")
 >
 > Figure 9: [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
 
@@ -1152,7 +1174,7 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 >
 > In an [estimated marginal mean](#def-emmean), the weights decide which [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) the mean describes. Equal weights describe a population in which every combination of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) is equally common. That population suits a balanced experiment [\[5\]](#ref-emmeans). In an observational study, shares that match the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) or a population of interest are usually easier to interpret.
 >
-> [Predictive margins](../chapters/logistic-regression.llms.md#def-predictive-margins) go one step further: they average the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) over the people in the sample, using each person’s own [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> [Predictive margins](../chapters/odds-ratio-alternatives.llms.md#def-predictive-margins) go one step further: they average the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) over the people in the sample, using each person’s own [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
 > **NOTE:**
 >

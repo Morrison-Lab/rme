@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:38:13 (UTC)
+Last modified: 2026-12-25: 19:00:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -490,7 +492,8 @@ y_i &\sim N(\eta_i,\sigma^2)
 - In survival analysis, the equivalent of $y_i$ is the event time $t_i$, which is unknown for the [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) observations.
 - The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) event time can be tricky to calculate:
 
-$$\hat{\text{E}}[T|X=x] = \int_{t=0}^{\infty} \mathop{\hat{\mathbb{S}}}\nolimits(t)dt$$
+$${\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} = \int_{t=0}^{\infty} \mathop{\hat{\mathbb{S}}}\nolimits(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \, dt
+\tag{1}$$
 
 ### 1.4.4 Wide prediction intervals
 
@@ -576,7 +579,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > $${{\bar{x}}_{2}}
 > = \frac{2.562}{1 + 2.562 + 1}
 > \approx 0.562
-> \tag{1}$$
+> \tag{2}$$
 >
 > B is unexposed, so the [Schoenfeld residual](#def-schoenfeld-residual) of B is $0 - 0.562 = -0.562$. The same steps give $1 - 0.719 = 0.281$ for A, and $1 - 0.719 = 0.281$ for C. Subject D didn’t fail, so D has no Schoenfeld residual.
 
@@ -585,7 +588,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > **Theorem 1 (The sum of the Schoenfeld residuals of each predictor is zero)** Suppose that there are no tied event times, and that the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ make the [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) zero, $\ell'^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) = \mathbf{0}_{p \times 1}$. Then the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [Schoenfeld residuals](#def-schoenfeld-residual) over the $K$ subjects who fail is zero for each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $k$:
 >
 > $$\sum_{i=1}^{K} r^S_{ik} = 0
-> \tag{2}$$
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -602,9 +605,9 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > &= \mathbf{0}_{p \times 1}
 > && (\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ makes it 0})
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
-> Element $k$ of this vector equation is [Equation 2](#eq-schoenfeld-sum).
+> Element $k$ of this vector equation is [Equation 3](#eq-schoenfeld-sum).
 
 > **NOTE:**
 >
@@ -613,7 +616,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > In [Example 1](#exm-schoenfeld-four), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [Schoenfeld residuals](#def-schoenfeld-residual) is
 >
 > $$0.281 - 0.562 + 0.281 = 0
-> \tag{4}$$
+> \tag{5}$$
 >
 > The sum is 0 in every fitted model without tied event times, so it can’t tell us whether the model fits. We look at how [Schoenfeld residuals](#def-schoenfeld-residual) change over time instead.
 
@@ -626,7 +629,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > $$\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^{SS}_i}_{p \times 1} \stackrel{\text{def}}{=}
 > \underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{p \times 1}
 > + K \underbrace{{\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}}_{p \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^S_i}_{p \times 1}
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -649,7 +652,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > Three of the four subjects in [Example 1](#exm-schoenfeld-four) failed, so $K = 3$. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is 0.941. The [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of minus the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-loglik) is the estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of that coefficient, 1.538. So the [scaled Schoenfeld residual](#def-scaled-schoenfeld) of subject B is
 >
 > $$0.941 + 3 \cdot 1.538 \cdot (-0.562) \approx -1.65
-> \tag{6}$$
+> \tag{7}$$
 >
 > The software gives the same number for B, and the values for A and C:
 >
@@ -668,12 +671,12 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > **Theorem 2 (Scaled Schoenfeld residuals follow a coefficient that changes over time)** Suppose that the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$, of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) change over time, which makes this the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard):
 >
 > $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathbb{h}}_0(t) \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)\right\}\mathclose{}}
-> \tag{7}$$
+> \tag{8}$$
 >
 > Suppose also that there are no tied event times, that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)$ is close to the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ from a model with constant coefficients, and that the [risk-set covariance matrices](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-cov) $\mathbf{V}_i(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$, computed with the risk scores at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, are nearly the same at every event time. Then, if we treat $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ as a [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant), the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [scaled Schoenfeld residual](#def-scaled-schoenfeld) at $t_i$, given the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set), is approximately the coefficient at $t_i$ [\[2\]](#ref-grambsch1994proportional):
 >
 > $${{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^{SS}_i \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right]\mathclose{}}} \approx \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -693,7 +696,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > &= \underbrace{\mathbf{V}_i(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}_{p \times p} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i) - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{p \times 1}
 > \\ &\quad \text{(cancel)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > The [linear approximation](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation) uses the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the risk-set covariate mean, which is [the risk-set covariance matrix](../chapters/fitting-proportional-hazards-models.llms.md#eq-ph-deriv-mean).
 >
@@ -707,9 +710,9 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > &= \frac{1}{K} \mathopen{}\left\{-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right\}\mathclose{}
 > && \text{(partial Hessian)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
-> Substitute [Equation 9](#eq-schoenfeld-mean-steps) and [Equation 10](#eq-schoenfeld-mean-cov) into [Equation 5](#eq-scaled-schoenfeld):
+> Substitute [Equation 10](#eq-schoenfeld-mean-steps) and [Equation 11](#eq-schoenfeld-mean-cov) into [Equation 6](#eq-scaled-schoenfeld):
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^{SS}_i \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right]\mathclose{}}}
@@ -731,7 +734,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)
 > \\ &\quad \text{(cancel } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -908,7 +911,7 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 > Let $T_i$ be an event time whose [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}_i(t)$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is strictly decreasing from 1 to 0. Then $\mathbb{S}_i(T_i)$ has a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on $(0, 1)$. For every number $u$ between 0 and 1:
 >
 > $${\Pr\mathopen{}\left(\mathbb{S}_i(T_i) \le u\right)\mathclose{}} = u
-> \tag{12}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -928,7 +931,7 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 > &= u
 > && \text{(inverse)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > A single time has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0 because $\mathbb{S}_i$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous).
 
@@ -939,7 +942,7 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 > Let $U$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on $(0, 1)$. Then minus its [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate 1, with this [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) at every number $w > 0$:
 >
 > $${\Pr\mathopen{}\left(-{\operatorname{log}\mathopen{}\left\{U\right\}\mathclose{}} \le w\right)\mathclose{}} = 1 - \text{e}^{-w}
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -957,14 +960,14 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 > &= 1 - {\operatorname{exp}\mathopen{}\left\{-w\right\}\mathclose{}}
 > && \text{(uniform)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
 > **Theorem 3 (The cumulative hazard at the event time has an exponential distribution with rate 1)** Let $T_i$ be an event time that has a [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard), and whose [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is strictly decreasing from 1 to 0, and let ${\mathbb{H}}_i(t)$ be its [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz). Then ${\mathbb{H}}_i(T_i)$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate 1, whatever the shape of the hazard function:
 >
 > $${\Pr\mathopen{}\left({\mathbb{H}}_i(T_i) \le w\right)\mathclose{}} = 1 - \text{e}^{-w} \quad \text{for every } w > 0
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -983,7 +986,7 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 > &= 1 - \text{e}^{-w}
 > && \text{(previous lemma)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 >
 > The last step is [Lemma 2](#lem-nlog-uniform).
 
@@ -1085,7 +1088,7 @@ If the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimat
 > = \hat{{\mathbb{H}}}_0(5) \cdot \text{e}^{\hat{\beta}}
 > = 0.640 \cdot 2.56
 > \approx 1.64
-> \tag{18}$$
+> \tag{19}$$
 >
 > The [Cox-Snell residuals](#def-CS-resid) of A, B, and D are 0.36, 0.36, and 0.64. The value for D belongs to a [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) time, so we treat it as a censored value from the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
 
@@ -1167,7 +1170,7 @@ The line with slope 1 and intercept 0 fits the curve relatively well, so we don�
 > **Theorem 4 (The sum of the martingale residuals is zero)** Let the [Cox-Snell residuals](#def-CS-resid) use the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est), $\hat{{\mathbb{H}}}_0(t)$, of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz). Then the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) of all $n$ subjects is zero:
 >
 > $$\sum_{j=1}^{n} r^M_j = 0
-> \tag{19}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -1196,7 +1199,7 @@ The line with slope 1 and intercept 0 fits the curve relatively well, so we don�
 > &= \sum_{i=1}^{K} d_i
 > \\ &\quad \text{(cancel)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 >
 > This [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the number of failures, which is also $\sum_{j=1}^{n} \delta_j$. So
 >
@@ -1214,7 +1217,7 @@ The line with slope 1 and intercept 0 fits the curve relatively well, so we don�
 > &= 0
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -1429,19 +1432,19 @@ We will check for outliers using the [deviance residuals](#def-deviance-residual
 > $$\begin{aligned}
 > r_i^D &\stackrel{\text{def}}{=}{\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(\delta_i-r_i^M\right)\mathclose{}}\right]\mathclose{}}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 >
 > where ${\operatorname{sign}\mathopen{}\left\{\cdot\right\}\mathclose{}}$ is the sign function and $r_i^M$ is the [martingale residual](#def-martingale-residual).
 
 The [martingale residual](#def-martingale-residual) $r_i^M$ subtracts the [Cox-Snell residual](#def-CS-resid) $r_i^{CS}$ from $\delta_i$, so subtracting $r_i^M$ from $\delta_i$ gives the Cox-Snell residual back:
 
 $$\delta_i - r_i^M = r_i^{CS}
-\tag{23}$$
+\tag{24}$$
 
-Substituting [Equation 23](#eq-martingale-cox-snell) into [Equation 22](#eq-deviance-residual) writes the [deviance residual](#def-deviance-residual) with the Cox-Snell residual:
+Substituting [Equation 24](#eq-martingale-cox-snell) into [Equation 23](#eq-deviance-residual) writes the [deviance residual](#def-deviance-residual) with the Cox-Snell residual:
 
 $$r_i^D = {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(r_i^{CS}\right)\mathclose{}}\right]\mathclose{}}
-\tag{24}$$
+\tag{25}$$
 
 Deviance residuals are roughly centered on 0 with approximate [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1. By symmetrizing the skewed martingale residuals, they make it equally easy to identify unexpectedly early events (large positive $r^D_i$) and unexpectedly long survival (large negative $r^D_i$).
 
@@ -1468,19 +1471,19 @@ Deviance residuals are roughly centered on 0 with approximate [standard deviatio
 > }
 > ```
 >
-> Put the values in [Table 2](#tbl-martingale-four) into [Equation 24](#eq-deviance-residual-cox-snell). Subject A failed, with [martingale residual](#def-martingale-residual) 0.640 and [Cox-Snell residual](#def-CS-resid) 0.360:
+> Put the values in [Table 2](#tbl-martingale-four) into [Equation 25](#eq-deviance-residual-cox-snell). Subject A failed, with [martingale residual](#def-martingale-residual) 0.640 and [Cox-Snell residual](#def-CS-resid) 0.360:
 >
 > $$r^D_A
 > = +\sqrt{-2 \mathopen{}\left[0.640 + {\operatorname{log}\mathopen{}\left\{0.360\right\}\mathclose{}}\right]\mathclose{}}
 > \approx 0.87
-> \tag{25}$$
+> \tag{26}$$
 >
 > Subject D was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), so $\delta_D = 0$ removes the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) term:
 >
 > $$r^D_D
 > = -\sqrt{-2 \cdot (-0.640)}
 > \approx -1.13
-> \tag{26}$$
+> \tag{27}$$
 >
 > A and D have [martingale residuals](#def-martingale-residual) of the same size, but D has the larger [deviance residual](#def-deviance-residual).
 
@@ -1556,7 +1559,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > $$\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1} \stackrel{\text{def}}{=}
 > \delta_j \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i(j)}}\right)\mathclose{}}}_{p \times 1}
 > - \sum_{i : t_i \le Y_j} \frac{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\hat{S}_i} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}}_{p \times 1}
-> \tag{27}$$
+> \tag{28}$$
 >
 > Here
 >
@@ -1583,7 +1586,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > In [Example 1](#exm-schoenfeld-four), subject A is exposed and is the first to fail. The [Schoenfeld residual](#def-schoenfeld-residual) of A is 0.281, and A was [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) for one failure, A’s own. A’s share of the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score), ${\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_A\right)\mathclose{}} / \hat{S}_1$, is 2.56 / 7.12 = 0.360, so the [score residual](#def-score-residual) of A is
 >
 > $$0.281 - 0.360 \cdot 0.281 \approx 0.18
-> \tag{28}$$
+> \tag{29}$$
 >
 > The software gives all four, which [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0:
 >
@@ -1603,7 +1606,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 >
 > $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-j)}}_{p \times 1} \approx
 > \underbrace{{\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}}_{p \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1}
-> \tag{29}$$
+> \tag{30}$$
 >
 > The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}$ is the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) that [`vcov()`](https://rdrr.io/r/stats/vcov.html) returns, and [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) reports the right side as the [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta).
 
@@ -1628,7 +1631,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &= -{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 > \\ &\quad \text{(factor out)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{31}$$
 >
 > Divide by the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) without $j$, and use the small share of subject $j$ in $\hat{S}_i$:
 >
@@ -1640,7 +1643,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &\approx -\frac{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\hat{S}_i} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 > \\ &\quad \text{(small share of the total)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
 > The [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) without $j$ has no term for $j$’s own failure, and it uses the risk-set covariate means without $j$ in the other terms. If $j$ fails, let $t_{i(j)}$ be that failure time:
 >
@@ -1667,7 +1670,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j
 > \\ &\quad \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ solves the score equation)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 >
 > One step of [Newton’s method](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ toward the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without $j$ is
 >
@@ -1682,9 +1685,9 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &\approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- {\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j
 > \\ &\quad \text{(substitute the score without } j \text{)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{34}$$
 >
-> Subtract both sides from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ to get [Equation 29](#eq-dfbeta-score).
+> Subtract both sides from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ to get [Equation 30](#eq-dfbeta-score).
 
 > **NOTE:**
 >
@@ -2613,14 +2616,14 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > A **covariate-by-time interaction** is a term in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). It multiplies a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $x_j$, by a chosen function of time, $g(t)$, and by its own [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\gamma$ [\[3, Sec. 3.5.1\]](#ref-therneau2026survival):
 >
 > $${\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{h}}_0(t) \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x_j \cdot g(t)\right\}\mathclose{}}
-> \tag{34}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
 > **Theorem 6 (A covariate-by-time interaction makes the hazard ratio depend on time)** Suppose a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has an [interaction](#def-ph-time-interaction) between the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ and a function of time, $g(t)$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) that differ only in $x_j$, with $x_j = x^*_j + 1$. Then the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between them depends on time through $g(t)$:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
-> \tag{35}$$
+> \tag{36}$$
 
 > **NOTE:**
 >
@@ -2639,7 +2642,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > \\ &= {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
 > \\ &\quad \text{(the patterns differ by 1, in the covariate } x_j \text{ only)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{37}$$
 
 > **NOTE:**
 >
@@ -2651,7 +2654,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > zph_before <- survival::cox.zph(anderson_cox1)$table
 > ```
 >
-> For the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), `cox.zph(anderson_cox1)` flagged sex ($p = 0.02$). The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of time. In [Equation 34](#eq-ph-time-interaction), this choice is $g(t) = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$.
+> For the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), `cox.zph(anderson_cox1)` flagged sex ($p = 0.02$). The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of time. In [Equation 35](#eq-ph-time-interaction), this choice is $g(t) = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$.
 >
 > The logarithm of time changes during [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), so we first split each patient’s follow-up at every relapse time. In the split data, `survt` is the end of a follow-up period, not the patient’s own relapse time:
 >
@@ -2692,7 +2695,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > By [Theorem 6](#thm-ph-time-interaction-hr), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for male versus female patients at week $t$ is
 >
 > $$\hat{\text{ϙ}}_{{\mathbb{h}}}(t) = {\operatorname{exp}\mathopen{}\left\{4.31 - 2.01 \cdot {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\right\}\mathclose{}}
-> \tag{37}$$
+> \tag{38}$$
 >
 > The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is about 18 at week 2 and 0.28 at week 16. It crosses 1 between weeks 8 and 9 ([Figure 23](#fig-anderson-sex-hr)). The [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wide, because only 30 patients relapsed.
 >
@@ -3556,7 +3559,7 @@ A participant followed for 18 months who dies before experiencing a fracture wou
 >
 > Let $T$ be the time of a participant’s first event of any type. The **cause-specific hazard function** for event type $k$, denoted ${\mathbb{h}}_k(t)$, is the part of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ that comes from events of type $k$ [\[12\]](#ref-wikipedia_hazard_function):
 >
-> $${\mathbb{h}}_k(t) \stackrel{\text{def}}{=}\mathbb{p}(T = t, \text{ the event has type } k \mid T \ge t) \tag{38}$$
+> $${\mathbb{h}}_k(t) \stackrel{\text{def}}{=}\mathbb{p}(T = t, \text{ the event has type } k \mid T \ge t) \tag{39}$$
 >
 > It is the short-term [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) at which participants experience the onset of the $k$-th event among those who have not yet experienced the event of interest or a competing event prior to time $t$.
 
@@ -3734,7 +3737,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > Let $T$ be the time of a participant’s first event of any type. Let $T_k^*$ equal $T$ if that event has type $k$, and $\infty$ if it has any other type. The **subdistribution hazard** for event type $k$, denoted ${\mathbb{h}}_k^*(t)$, is the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $T_k^*$ [\[14\]](#ref-fine1999proportional), [\[15\]](#ref-wiktionary_subdistribution), [\[16\]](#ref-wiktionary_hazard):
 >
 > $${\mathbb{h}}_k^*(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T_k^* = t \mid T_k^* \ge t\right)\mathclose{}}}
-> \tag{39}$$
+> \tag{40}$$
 >
 > Its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) includes the participants who haven’t had an event before time $t$, and also those who have already had a [competing event](#def-competing-risks).
 
@@ -3761,7 +3764,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > **Theorem 7 (The subdistribution hazard determines the cumulative incidence)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and positive. Then at every time $t$ when some people haven’t had an event of type $k$ ($F_k(t) < 1$), the [cumulative incidence](#def-cumulative-incidence) of event type $k$ depends only on the [subdistribution hazard](#def-subdist-hazard) for type $k$ [\[14\]](#ref-fine1999proportional):
 >
 > $$F_k(t) = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
-> \tag{40}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
@@ -3775,7 +3778,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= -\frac{\partial}{\partial u} {\operatorname{log}\mathopen{}\left\{1 - F_k(u)\right\}\mathclose{}}
 > && \text{(chain rule)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{42}$$
 >
 > Now [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) from 0 to $t$:
 >
@@ -3793,7 +3796,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= -{\operatorname{log}\mathopen{}\left\{1 - F_k(t)\right\}\mathclose{}}
 > && ({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0)
 > \end{aligned}
-> \tag{42}$$
+> \tag{43}$$
 >
 > Finally, solve for $F_k(t)$:
 >
@@ -3807,7 +3810,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > F_k(t) &= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{44}$$
 
 > **NOTE:**
 >
@@ -3822,14 +3825,14 @@ An alternative approach directly models the [cumulative incidence function](#def
 >
 > At 5 years, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) of hip fracture is 8%. By [Theorem 7](#thm-subdist-cif), the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is $-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167$ per year.
 >
-> Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 40](#eq-subdist-cif) would give the naive curve in [Figure 25](#fig-mros-cif-vs-naive), which is too high.
+> Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 41](#eq-subdist-cif) would give the naive curve in [Figure 25](#fig-mros-cif-vs-naive), which is too high.
 
 > **NOTE:**
 >
 > **Theorem 8 (The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), with [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$. At every time $t$ when some people are still event-free ($\mathbb{S}(t) > 0$), the [subdistribution hazard](#def-subdist-hazard) and the [cause-specific hazard](#def-cause-specific-hazard) for event type $k$ are related by:
 >
 > $${\mathbb{h}}_k^*(t) = {\mathbb{h}}_k(t) \cdot \frac{\mathbb{S}(t)}{1 - F_k(t)}
-> \tag{44}$$
+> \tag{45}$$
 >
 > The [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is the share who are event-free, among everyone who hasn’t had an event of type $k$. It is at most 1.
 
@@ -3854,9 +3857,9 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= {\mathbb{h}}_k(t) \cdot \mathbb{S}(t)
 > && (T \text{ is continuous})
 > \end{aligned}
-> \tag{45}$$
+> \tag{46}$$
 >
-> Then divide by the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of $T_k^*$, as in [Equation 41](#eq-subdist-log-deriv):
+> Then divide by the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of $T_k^*$, as in [Equation 42](#eq-subdist-log-deriv):
 >
 > $$\begin{aligned}
 > {\mathbb{h}}_k^*(t)
@@ -3869,7 +3872,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= {\mathbb{h}}_k(t) \cdot \frac{\mathbb{S}(t)}{1 - F_k(t)}
 > && \text{(regroup)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{47}$$
 >
 > The people who are event-free are among those who haven’t had an event of type $k$. So the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) of the last [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is at most its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), and the fraction is at most 1.
 
@@ -3886,7 +3889,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > The **Fine-Gray model**, also called the **proportional subdistribution hazards model**, for event type $k$ is a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard) [\[14\]](#ref-fine1999proportional), [\[15\]](#ref-wiktionary_subdistribution), [\[17\]](#ref-wiktionary_model), [\[18\]](#ref-wiktionary_proportional), [\[19\]](#ref-wiktionary_hazards):
 >
 > $${\mathbb{h}}_k^*(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{h}}_{k,0}^*(t) \cdot {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{47}$$
+> \tag{48}$$
 >
 > Here ${\mathbb{h}}_{k,0}^*(t)$ is the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) subdistribution hazard. As in a Cox model, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two people’s subdistribution hazards doesn’t change over time.
 
@@ -3999,7 +4002,7 @@ The Fine-Gray model:
 > **Corollary 1 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)** This result follows from [Theorem 7](#thm-subdist-cif), and needs the same conditions. In the [Fine-Gray model](#def-fine-gray), let $F_{k,0}(t)$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then for every [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $$F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - \mathopen{}\left\{1 - F_{k,0}(t)\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \tag{48}$$
+> \tag{49}$$
 >
 > Someone whose [subdistribution hazard](#def-subdist-hazard) is above the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) has a cumulative incidence of at least $F_{k,0}(t)$ at every time, and someone whose subdistribution hazard is below it has one of at most $F_{k,0}(t)$.
 
@@ -4024,9 +4027,9 @@ The Fine-Gray model:
 > &= \mathopen{}\left\{1 - F_{k,0}(t)\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \\ &\quad \text{(the same theorem, for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 > \end{aligned}
-> \tag{49}$$
+> \tag{50}$$
 >
-> Subtract both sides from 1 to get [Equation 48](#eq-fine-gray-cif). Because $1 - F_{k,0}(t)$ is at most 1, raising it to a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) above 1 makes it no larger, and so makes $F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ no smaller. A power below 1 does the opposite.
+> Subtract both sides from 1 to get [Equation 49](#eq-fine-gray-cif). Because $1 - F_{k,0}(t)$ is at most 1, raising it to a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) above 1 makes it no larger, and so makes $F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ no smaller. A power below 1 does the opposite.
 
 > **NOTE:**
 >
@@ -4061,7 +4064,7 @@ The Fine-Gray model:
 > &= 0.133
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{50}$$
+> \tag{51}$$
 >
 > The [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) at 5 years is then 2.42, which is a little below the ratio of subdistribution hazards.
 

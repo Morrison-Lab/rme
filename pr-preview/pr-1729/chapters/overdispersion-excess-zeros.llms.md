@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-25: 7:38:13 (UTC)
+Last modified: 2026-12-25: 19:00:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1705,6 +1707,12 @@ The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count)
 > hnb_pmf <- dnbinom(hnb_y, size = hnb_rho, mu = hnb_mean0) /
 >   (1 - dnbinom(0, size = hnb_rho, mu = hnb_mean0))
 > hpois_pmf <- dpois(hnb_y, hnb_mean0) / (1 - dpois(0, hnb_mean0))
+> c(
+>   negative_binomial = 1 - sum(hnb_pmf[1:5]),
+>   poisson = 1 - sum(hpois_pmf[1:5])
+> )
+> #> negative_binomial           poisson 
+> #>         0.1316872         0.0191561
 > ```
 >
 > Take $\mu_0 = 2$ in both second parts, and $\rho = 1$ in the [hurdle negative binomial regression model](#def-hurdle-nb-reg). [Figure 6](#fig-hurdle-nb) compares the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count). A count of 6 or more has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.132 in the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) version, and only 0.019 in the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) version.
