@@ -17,7 +17,7 @@ $$
 \hat{\Outvar}^* = \emean(\vxs) = \tp{(\vxs)}\evb
 $$ {#eq-new-predicted-value}
 
-We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$,
+We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$, <!-- check-term-links: allow: "base" is a verb here -->
 so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-variance).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
