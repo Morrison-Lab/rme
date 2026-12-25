@@ -1,10 +1,10 @@
 ::: {#exr-prac-coef-interp-smoking}
 #### Interpreting the smoking coefficient
 
-Consider the smoking [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\est{\regcoef}_2$
+Consider the smoking [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\ecoef{2}$
 of the model in [Exercise @exr-prac-coef-interp].
 
-Interpret $\est{\regcoef}_2$.
+Interpret $\ecoef{2}$.
 :::
 
 {{< slidebreak >}}

@@ -5,7 +5,7 @@
 Suppose $Y_i \mid x_i \simind \Normal(\mu_i, \sigma^2)$,
 where $\mu_i = \beta_0 + \beta_1 x_i$.
 
-Write the [likelihood](@sds:def-lik) $\Lik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
+State the [likelihood](@sds:def-lik) $\Lik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
 for observed data $(y_i, x_i)$, $i = 1, \ldots, n$.
 :::
 

@@ -1,10 +1,10 @@
 ::: {#exr-prac-coef-interp-age}
 #### Interpreting the age coefficient
 
-Consider the age [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\est{\regcoef}_1$
+Consider the age [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\ecoef{1}$
 of the model in [Exercise @exr-prac-coef-interp].
 
-Interpret $\est{\regcoef}_1$.
+Interpret $\ecoef{1}$.
 :::
 
 {{< slidebreak >}}

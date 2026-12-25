@@ -2,7 +2,7 @@
 #### Log-likelihood for simple linear regression
 
 Consider the model and the [likelihood](@sds:def-lik) of [Exercise @exr-prac-linreg-lik],
-and let $\RSS = \sum_{i=1}^{\nobs} (\outvar_i - \mean_i)^2$.
+and let $\RSS = \sumto{i}{\nobs} (\outvar_i - \mean_i)^2$.
 The [log-likelihood](@sds:def-loglik) of this model simplifies to
 
 $$
@@ -11,8 +11,8 @@ $$
   - \frac{1}{2\sigma^2}\RSS.
 $$ {#eq-prac-linreg-lik-simplified}
 
-Write the log-likelihood $\llik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
-and show that it simplifies to @eq-prac-linreg-lik-simplified.
+Show that the log-likelihood $\llik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
+simplifies to @eq-prac-linreg-lik-simplified.
 :::
 
 {{< slidebreak >}}

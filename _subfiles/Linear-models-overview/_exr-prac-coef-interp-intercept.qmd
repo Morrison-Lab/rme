@@ -14,7 +14,7 @@ $X_1$ is age (years),
 and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker).
 Suppose the estimates are $\hat\beta_0 = 55$, $\hat\beta_1 = 0.4$, $\hat\beta_2 = 6$.
 
-Interpret $\est{\regcoef}_0$.
+Interpret $\ecoef{0}$.
 :::
 
 {{< slidebreak >}}
