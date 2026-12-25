@@ -1,10 +1,9 @@
 :::{#lem-rotated-errors}
 #### Rotating independent Gaussian errors gives independent standard Gaussian variables
 
-Let $\veps = \tp{(\eps_1, \ldots, \eps_{\nobs})}$,
-where the errors $\eps_i \siid \ndist{0, \ss}$ and $\ss > 0$.
+Let $\veps$ be a [vector](@lads:def-vector) of $\nobs$ [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
 Let $\mat{U}$ be an $\nobs \times \nobs$ [orthogonal matrix](@lads:def-orthogonal-matrix),
-and let $\vZ \eqdef \frac{1}{\s} \tp{\mat{U}} \veps$.
+and let $\vZ \eqdef \frac{1}{\s} \tprod{\mat{U}}{\veps}$.
 Then the elements of $\vZ$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables:
 
 $$
@@ -18,10 +17,10 @@ First we solve for $\veps$:
 $$
 \ba
 \s \mat{U} \vZ
-&= \s \mat{U} \cdot \frac{1}{\s} \tp{\mat{U}} \veps
+&= \s \mat{U} \cdot \frac{1}{\s} \tprod{\mat{U}}{\veps}
 && \text{(definition of } \vZ \text{)}
 \\
-&= \mat{U} \tp{\mat{U}} \veps
+&= \mat{U} \tprod{\mat{U}}{\veps} % <!-- check-macro-expansions: allow: this step only cancels the scalar -->
 && \text{(cancel } \s \text{)}
 \\
 &= \mat{I}_{\nobs \times \nobs}\, \veps
@@ -32,32 +31,44 @@ $$
 \ea
 $$ {#eq-rotated-errors-inverse}
 
-The errors are [independent](@pds:def-indpt),
-so their joint [density](@pds:def-pdf) at $\vec{e} = \tp{(e_1, \ldots, e_{\nobs})}$ is the [product](@mds:def-product) of $\nobs$ [Gaussian](@pds:def-normal) densities:
+The [errors](@sds:def-noise) are [independent](@pds:def-indpt),
+so their [joint density](@pds:def-joint-density-mass) at $\vec{w} = \tp{(w_1, \ldots, w_{\nobs})}$ is the [product](@mds:def-product) of $\nobs$ [Gaussian](@pds:def-normal) [densities](@pds:def-pdf):
 
 $$
 \ba
-\dens_{\veps}(\vec{e})
-&= \prod_{i=1}^{\nobs} (2\pi\ss)^{-1/2} \expf{-\frac{e_i^2}{2\ss}}
+\dens_{\veps}(\vec{w})
+&= \prodto{i}{\nobs} (2\pi\ss)^{-1/2} \expf{-\frac{w_i^2}{2\ss}}
 && \text{(independence)}
 \\
-&= (2\pi\ss)^{-\nobs/2} \prod_{i=1}^{\nobs} \expf{-\frac{e_i^2}{2\ss}}
+&= (2\pi\ss)^{-\nobs/2} \prodto{i}{\nobs} \expf{-\frac{w_i^2}{2\ss}}
 && \text{(collect the constant factors)}
 \\
-&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{1}{2\ss} \sumin e_i^2}
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{1}{2\ss} \sumin w_i^2}
 && \text{(add the exponents)}
 \\
-&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vec{e}}}{2\ss}}
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vec{w}}}{2\ss}}
 && \text{(squared length)}
 \ea
 $$ {#eq-errors-density}
 
 By @eq-rotated-errors-inverse, $\vZ = \vz$ exactly when $\veps = \s\mat{U}\vz$.
-This change of variables multiplies volumes by $\abs{\detf{\s\mat{U}}}$.
-That factor is $\s^{\nobs}$,
-because $\detf{\s\mat{U}} = \s^{\nobs}\detf{\mat{U}}$
-and the [determinant](@lads:def-determinant) of an [orthogonal matrix](@lads:def-orthogonal-matrix) is $1$ or $-1$.
-So the joint [density](@pds:def-pdf) of $\vZ$ is:
+This change of variables multiplies volumes by the absolute value of a [determinant](@lads:def-determinant):
+
+$$
+\ba
+\abs{\detf{\s\mat{U}}}
+&= \abs{\s^{\nobs}\detf{\mat{U}}}
+&& \text{(determinant of a scalar multiple)}
+\\
+&= \s^{\nobs}\abs{\detf{\mat{U}}}
+&& \text{(} \s \text{ is positive)}
+\\
+&= \s^{\nobs}
+&& \text{(} \mat{U} \text{ is orthogonal, so } \abs{\detf{\mat{U}}} = 1 \text{)}
+\ea
+$$ {#eq-rotated-volume}
+
+So the [joint density](@pds:def-joint-density-mass) of $\vZ$ is:
 
 $$
 \ba
@@ -83,13 +94,13 @@ $$
 &= (2\pi)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}}
 && \text{(cancel } \s^{\nobs} \text{)}
 \\
-&= \prod_{j=1}^{\nobs} (2\pi)^{-1/2} \expf{-\frac{z_j^2}{2}}
+&= \prodto{j}{\nobs} (2\pi)^{-1/2} \expf{-\frac{z_j^2}{2}}
 && \text{(split the sum of squares into factors)}
 \ea
 $$ {#eq-rotated-density}
 
-The fifth step is the lads theorem that [orthogonal matrices preserve length](@lads:thm-orthogonal-norm).
-The last line is a product of $\nobs$ [standard Gaussian](@pds:def-std-normal) densities,
+The fifth step uses the [theorem](@mcs:def-theorem) ["Orthogonal matrices preserve length"](@lads:thm-orthogonal-norm).
+The last line is a [product](@mds:def-product) of $\nobs$ [standard Gaussian](@pds:def-std-normal) [densities](@pds:def-pdf),
 one for each $z_j$,
 so the $Z_j$ are [independent standard Gaussian variables](@pds:thm-indpt-density).
 :::

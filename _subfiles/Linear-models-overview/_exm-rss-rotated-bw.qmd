@@ -4,7 +4,7 @@
 In @exm-nested-lm-bw,
 the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$.
 We [simulate](@sds:def-simulation) `r nobs(bw_lm2)` birthweights for which the reduced model holds,
-because then we know the errors:
+because then we know the [errors](@sds:def-noise):
 the true [means](@pds:def-expectation) are the [fitted values](@sds:def-predicted-value) of `bw_lm1`, and $\s$ is its [estimate](@sds:def-estimate), `r round(sigma(bw_lm1))` grams.
 
 ```{r}
@@ -29,7 +29,7 @@ rss_sim <- data.frame(
 rss_sim
 ```
 
-The two columns agree, as @lem-rss-rotated says.
+The two calculations agree, as @lem-rss-rotated says.
 @fig-rss-rotated-bw shows every term $\ss Z_j^2$.
 The two [residual sums of squares](@sds:def-rss) differ by exactly one term, the one with $j = 4$.
 
@@ -66,7 +66,7 @@ data.frame(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Squared rotated errors $\ss Z_j^2$ in one simulated birthweight sample, by the [residual sums of squares](@sds:def-rss) that contain them
+Squared rotated [errors](@sds:def-noise) $\ss Z_j^2$ in one simulated birthweight [sample](@sds:def-sample), by the [residual sums of squares](@sds:def-rss) that contain them
 
 :::
 :::

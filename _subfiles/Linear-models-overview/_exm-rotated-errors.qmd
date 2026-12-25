@@ -1,17 +1,19 @@
 :::{#exm-rotated-errors}
 #### Two errors, rotated by 30 degrees
 
-Take $\nobs = 2$ errors with $\s = 2$,
-and let the [columns](@lads:def-matrix-column) of $\mat{U}$ be the horizontal and vertical unit [vectors](@lads:def-vector), both turned by 30 degrees:
+Take two [errors](@sds:def-noise) with a [standard deviation](@pds:def-sd) of 2.
+Let the first [column](@lads:def-matrix-column) of $\mat{U}$ be the horizontal unit [vector](@lads:def-vector),
+and let the second be the vertical one,
+both turned by 30 degrees:
 
 $$
 \mat{U} = \pmat{\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ}
 $$ {#eq-rotation-30}
 
-@fig-rotated-errors shows 1,000 simulated pairs of errors, before and after the rotation.
+@fig-rotated-errors shows 1,000 simulated pairs of [errors](@sds:def-noise), before and after the rotation.
 The cloud on the left has no preferred direction,
-so turning it changes nothing about its shape;
-dividing by $\s$ then gives each coordinate a [standard deviation](@pds:def-sd) of about 1.
+so turning it changes nothing about its shape.
+Dividing by $\s$ then gives each coordinate a [standard deviation](@pds:def-sd) of about 1.
 
 ::: {#fig-rotated-errors}
 
@@ -54,7 +56,7 @@ ggplot2::ggplot(rot_data, ggplot2::aes(x = x, y = y)) +
   ggplot2::labs(x = "First coordinate", y = "Second coordinate")
 ```
 
-1,000 simulated pairs of [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) errors (left; the arrows point along the [columns](@lads:def-matrix-column) of $\mat{U}$)
+1,000 simulated pairs of [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) (left, with arrows along the [columns](@lads:def-matrix-column) of $\mat{U}$)
 and the matching pairs $(Z_1, Z_2)$ (right)
 
 :::

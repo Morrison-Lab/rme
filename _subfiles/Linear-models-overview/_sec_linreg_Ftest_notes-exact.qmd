@@ -1,0 +1,8 @@
+::: notes
+This exact distribution is non-asymptotic:
+it holds for any [sample size](@sds:def-sample-size) $\nobs > p_2$ when the [errors](@sds:def-noise) $\eps_i \siid \ndist{0, \ss}$.
+
+The proof uses the [Gaussian](@pds:def-normal) assumption in @lem-rotated-errors:
+for [errors](@sds:def-noise) with other [distributions](@pds:def-distribution), the rotated errors are [uncorrelated](@pds:def-uncorrelated),
+but they need not be [independent](@pds:def-indpt).
+:::

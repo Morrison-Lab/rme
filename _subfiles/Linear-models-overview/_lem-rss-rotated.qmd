@@ -4,17 +4,18 @@
 Let $\mX_0$ be the $\nobs \times p_1$ [design matrix](@sds:def-design-matrix) of the [reduced model](#def-nested-lm),
 and let $\mX_1$ be the $\nobs \times p_2$ design matrix of the [full model](#def-nested-lm),
 whose first $p_1$ [columns](@lads:def-matrix-column) are $\mX_0$.
-Suppose that $\mX_1$ has [rank](@lads:def-rank) $p_2 < \nobs$,
-and that the reduced model holds, with $\eps_i \siid \ndist{0, \ss}$:
+Suppose that the [rank](@lads:def-rank) of $\mX_1$ is $p_2$,
+that $p_2$ is less than the number $\nobs$ of [observations](@sds:def-observation),
+and that the [reduced model](#def-nested-lm) holds:
 
 $$
 \vY = \mX_0 \vb + \veps
 $$ {#eq-reduced-model-holds}
 
+where $\veps$ is the [vector](@lads:def-vector) of [errors](@sds:def-noise), with [variance](@pds:def-variance) $\ss$.
 Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
-such that both [residual sums of squares](@sds:def-rss) are sums of squares of the elements of $\vZ = \frac{1}{\s}\tp{\mat{U}}\veps$.
-For the model with $r$ [coefficients](#def-linear-predictor),
-where $r = p_1$ or $r = p_2$:
+such that both [residual sums of squares](@sds:def-rss) are sums of squares of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\veps}$.
+For either model, with $r$ [coefficients](#def-linear-predictor) ($p_1$ or $p_2$ of them):
 
 $$
 \RSS = \ss \sum_{j = r + 1}^{\nobs} Z_j^2
@@ -28,8 +29,8 @@ because $\mX_1$ has [rank](@lads:def-rank) $p_2$.
 So we can [add vectors to them](@lads:thm-extend-basis) to get a [basis](@lads:def-basis) of $\reals^{\nobs}$.
 Apply the [Gram-Schmidt process](@lads:def-gram-schmidt) to this basis, in order,
 and call the results $\vec{u}_1, \ldots, \vec{u}_{\nobs}$.
-These are [orthonormal](@lads:def-orthonormal-vectors),
-so the matrix $\mat{U}$ with these columns is [orthogonal](@lads:def-orthogonal-matrix).
+These vectors are [orthonormal](@lads:def-orthonormal-vectors),
+so the [matrix](@lads:def-matrix) $\mat{U}$ with these [columns](@lads:def-matrix-column) is [orthogonal](@lads:def-orthogonal-matrix).
 [At every step](@lads:thm-gram-schmidt), the vectors so far have the same [span](@lads:def-span) as the columns they came from.
 Therefore,
 $\vec{u}_1, \ldots, \vec{u}_{p_1}$ span the [column space](@lads:def-column-space) of $\mX_0$,
@@ -39,17 +40,18 @@ and $\vec{u}_1, \ldots, \vec{u}_{p_2}$ span the column space of $\mX_1$.
 In a model with $r$ coefficients,
 the vector of [fitted values](@sds:def-predicted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its design matrix,
 and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that space.
-So by the lads theorems on [projecting with an orthonormal basis](@lads:thm-projector-onb)
-and on [coordinates in an orthonormal basis](@lads:thm-orthonormal-expansion):
+So we can use two [theorems](@mcs:def-theorem),
+["Projecting with an orthonormal basis"](@lads:thm-projector-onb)
+and ["Coordinates in an orthonormal basis are dot products"](@lads:thm-orthonormal-expansion):
 
 $$
 \ba
 \vY - \hat{\vY}
-&= \vY - \sum_{j=1}^{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+&= \vY - \sumto{j}{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
 && \text{(project onto the column space)}
 \\
-&= \sum_{j=1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
-- \sum_{j=1}^{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+&= \sumto{j}{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+- \sumto{j}{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
 && \text{(coordinates of } \vY \text{ in the basis)}
 \\
 &= \sum_{j=r+1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
@@ -58,8 +60,8 @@ $$
 $$ {#eq-residuals-rotated}
 
 *The coordinates.*
-Take any $j > r$.
-Since $r \ge p_1$, $\vec{u}_j$ is [orthogonal](@lads:def-orthogonal-vectors) to each of $\vec{u}_1, \ldots, \vec{u}_{p_1}$,
+Take any $j$ greater than $r$.
+Since $r$ is at least $p_1$, the vector $\vec{u}_j$ is [orthogonal](@lads:def-orthogonal-vectors) to each of $\vec{u}_1, \ldots, \vec{u}_{p_1}$,
 and so to every vector in the [column space](@lads:def-column-space) of $\mX_0$, including $\mX_0\vb$:
 
 $$
@@ -93,7 +95,7 @@ $$
 &= \normsq{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}
 && \text{(substitute the residuals and the coordinates)}
 \\
-&= \dprod{\paren{\sum_{i=r+1}^{\nobs} \s Z_i \vec{u}_i}}{\paren{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}}
+&= \dprod{\paren{\sum_{i=r+1}^{\nobs} \s Z_i \vec{u}_i}}{\paren{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}} % <!-- check-macro-expansions: allow: a dot product of two sums, not a power -->
 && \text{(squared length as a dot product)}
 \\
 &= \sum_{i=r+1}^{\nobs} \sum_{j=r+1}^{\nobs} \ss Z_i Z_j \paren{\dprod{\vec{u}_i}{\vec{u}_j}}

@@ -1,10 +1,12 @@
 :::{#thm-partial-F-null-dist}
 #### If the reduced model holds, the partial F-statistic has an F-distribution
 
-Suppose that the errors are $\eps_i \siid \ndist{0, \ss}$,
-that the [design matrix](@sds:def-design-matrix) of the [full model](#def-nested-lm) has [rank](@lads:def-rank) $p_2 < \nobs$,
-and that $H_0$ is true, so that the [reduced model](#def-nested-lm) holds.
-Then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](@sds:def-f-dist) with $q = p_2 - p_1$ and $\nobs - p_2$ [degrees of freedom](@sds:def-f-dist)
+Suppose that the [errors](@sds:def-noise) are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal), with [mean](@pds:def-expectation) 0 and the same [variance](@pds:def-variance) $\ss$.
+Suppose that the [rank](@lads:def-rank) of the [design matrix](@sds:def-design-matrix) of the [full model](#def-nested-lm) is $p_2$,
+which is less than the number $\nobs$ of [observations](@sds:def-observation).
+If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds,
+then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](@sds:def-f-dist).
+Its [degrees of freedom](@sds:def-f-dist) are the number $q$ of extra [coefficients](#def-linear-predictor) and the residual degrees of freedom of the full model
 [@hastie2009esl2e, Section 3.2, p. 49]:
 
 $$
@@ -71,15 +73,6 @@ F
 \ea
 $$ {#eq-F-chisq-ratio}
 
-This is a [ratio of independent chi-square variables, each divided by its degrees of freedom](@sds:thm-f-ratio),
+This expression is a [ratio of independent chi-square variables, each divided by its degrees of freedom](@sds:thm-f-ratio),
 so it has the [F-distribution](@sds:def-f-dist) with $q$ and $\nobs - p_2$ degrees of freedom.
-:::
-
-::: notes
-This exact distribution is non-asymptotic:
-it holds for any [sample size](@sds:def-sample-size) $\nobs > p_2$ when the errors $\eps_i \siid \ndist{0, \ss}$.
-
-The proof uses the [Gaussian](@pds:def-normal) assumption in @lem-rotated-errors:
-for errors with other distributions, the rotated errors are [uncorrelated](@pds:def-uncorrelated),
-but they need not be [independent](@pds:def-indpt).
 :::
