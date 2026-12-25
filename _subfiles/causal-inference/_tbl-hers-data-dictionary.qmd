@@ -1,0 +1,18 @@
+::: {#tbl-hers-data-dictionary}
+
+Data dictionary for key HERS variables used in the DAG and examples.
+
+| Variable | Meaning | Type |
+|---|---|---|
+| `HT` | Hormone-therapy assignment (placebo vs estrogen+progestin) | [Binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) [categorical](https://morrison-lab.github.io/sds/data.html#def-categorical-var) |
+| `CHD` | Recurrent coronary heart disease event outcome | Binary categorical |
+| `age` | Baseline age (years) | [Continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) |
+| `smoking` | Baseline smoking status | Binary categorical |
+| `diabetes` | Baseline diabetes status | Binary categorical |
+| `BMI` | Body mass index | Continuous |
+| `LDL` | Low-density lipoprotein cholesterol | Continuous |
+| `HDL` | High-density lipoprotein cholesterol | Continuous |
+| `statins` | Baseline statin use | Binary categorical |
+| `SBP` | Systolic blood pressure | Continuous |
+
+:::

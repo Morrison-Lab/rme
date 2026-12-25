@@ -84,24 +84,7 @@ The main goal of the HERS study was to estimate
 the causal effect of hormone therapy (HT)
 on recurrent CHD event [risk](binary-outcome-associations.qmd#def-risk-epi).
 
-::: {#tbl-hers-data-dictionary}
-
-Data dictionary for key HERS variables used in the DAG and examples.
-
-| Variable | Meaning | Type |
-|---|---|---|
-| `HT` | Hormone-therapy assignment (placebo vs estrogen+progestin) | [Binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) [categorical](https://morrison-lab.github.io/sds/data.html#def-categorical-var) |
-| `CHD` | Recurrent coronary heart disease event outcome | Binary categorical |
-| `age` | Baseline age (years) | [Continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) |
-| `smoking` | Baseline smoking status | Binary categorical |
-| `diabetes` | Baseline diabetes status | Binary categorical |
-| `BMI` | Body mass index | Continuous |
-| `LDL` | Low-density lipoprotein cholesterol | Continuous |
-| `HDL` | High-density lipoprotein cholesterol | Continuous |
-| `statins` | Baseline statin use | Binary categorical |
-| `SBP` | Systolic blood pressure | Continuous |
-
-:::
+{{< include _subfiles/causal-inference/_tbl-hers-data-dictionary.qmd >}}
 
 {{< include _subfiles/causal-inference/fig-hers-dag.qmd >}}
 
@@ -121,21 +104,4 @@ adjustmentSets(
 )
 ```
 
-::: notes
-
-Since HT was randomized in HERS,
-there are no [backdoor paths](#def-backdoor-criterion) from HT to CHD.
-The `adjustmentSets()` function confirms that no adjustment is needed
-to estimate the total causal effect of HT on CHD.
-
-The variables `LDL` and `HDL` are [mediators](#def-mediator) on the path
-HT → LDL/HDL → CHD,
-so they should **not** be included
-when estimating the *total* causal effect of HT on CHD.
-
-Including `LDL` and `HDL` in the model would block
-a part of the causal effect of HT,
-giving us only the *direct* effect of HT on CHD
-(not through lipids).
-
-:::
+{{< include _subfiles/causal-inference/_notes-hers-adjustment.qmd >}}
