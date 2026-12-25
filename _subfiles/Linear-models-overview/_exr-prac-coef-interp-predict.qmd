@@ -1,7 +1,7 @@
 ::: {#exr-prac-coef-interp-predict}
 #### Predicting a mean from the coefficients
 
-Use the model and estimates in @exr-prac-coef-interp.
+Use the model and [estimates](@sds:def-estimate) in @exr-prac-coef-interp.
 
 [Predict](@pds:def-prediction) mean diastolic blood pressure for a 50-year-old smoker.
 :::
