@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+
+:::{#def-balancing-score}
+#### Balancing score
+
+<!-- wiktionary-link: wrong-sense: balancing, score -->
+<!-- wiktionary-link: no-entry: balancing, score -->
+<!-- def-prose-ok: the defining property is a conditional independence statement, which has no left-hand side -->
+
+A **balancing score** is a [function](@mcs:def-function) $b(\vec{L})$ of the [covariates](#def-predictors) $\vec{L}$
+such that, given that function,
+the treatment is [conditionally independent](@pds:def-cind) of the covariates
+[@rosenbaum1983central]:
+$\Trtvar \ind \vec{L} \given b(\vec{L})$.
+
+:::

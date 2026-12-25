@@ -1,0 +1,5 @@
+:::{#exr-hess-logistic}
+
+Determine the elements of the Hessian matrix for [logistic regression](logistic-regression.qmd#def-logistic-regression).
+
+:::

@@ -6,3 +6,44 @@ If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive a
 $$\surv(t) = \P(A_t=1) = \E{A_t}$$
 
 :::
+
+{{< slidebreak >}}
+
+:::{.proof}
+
+A person is alive at time $t$ exactly when their event time is later than $t$, <!-- check-term-links: allow: "event time" is the time-to-event variable T, not a probability event -->
+so $A_t = 1$ and $T > t$ are the same [event](@pds:def-event):
+
+$$
+\ba
+\survf{t}
+&\eqdef \Pf{T > t}
+\\ &\quad \text{(definition of the survival function)}
+\\ &= \Pf{A_t = 1}
+\\ &\quad \text{(same event)}
+\ea
+$$ {#eq-prf-surv-status-prob}
+
+$A_t$ is either 0 or 1,
+so its [expectation](@pds:def-expectation) is a [sum over those two values](@pds:cor-expectation-pmf-pdf):
+
+$$
+\ba
+\E{A_t}
+&= 0 \cdot \Pf{A_t = 0} + 1 \cdot \Pf{A_t = 1}
+\\ &\quad \text{(expectation as a sum)}
+\\ &= 0 + 1 \cdot \Pf{A_t = 1}
+\\ &\quad \text{(multiply by 0)}
+\\ &= 0 + \Pf{A_t = 1}
+\\ &\quad \text{(multiply by 1)}
+\\ &= \Pf{A_t = 1}
+\\ &\quad \text{(add 0)}
+\ea
+$$ {#eq-prf-surv-status-mean}
+
+@eq-prf-surv-status-prob and @eq-prf-surv-status-mean end in the same [probability](@pds:def-probability),
+so their left sides are equal:
+
+$$\survf{t} = \E{A_t}$$ {#eq-prf-surv-status-both}
+
+:::
