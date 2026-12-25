@@ -7,9 +7,11 @@ its [potential outcome](#def-potential-outcomes) under the treatment that it rec
 as @fig-consistency shows.
 So [consistency](#def-consistency) holds there.
 
-For unit 1, which received the medication, @eq-consistency-binary gives
+For unit 1, which received the medication,
+@eq-consistency-binary gives
 $\Outvar_1 = 1 \cdot 15 + (1 - 1) \cdot 5 = 15$ mmHg.
-For unit 2, which did not, it gives
+For unit 2, which did not,
+it gives
 $\Outvar_2 = 0 \cdot 8 + (1 - 0) \cdot 2 = 2$ mmHg.
 
 :::{#fig-consistency}

@@ -1,6 +1,7 @@
 ::: notes
 
-@eq-consistency has a plain equals sign because it is an assumption, not a definition.
+@eq-consistency has a plain equals sign
+because it is an assumption, not a definition.
 It can be false, as @exm-consistency-violation shows.
 
 :::
