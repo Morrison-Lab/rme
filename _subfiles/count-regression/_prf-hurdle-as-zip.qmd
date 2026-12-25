@@ -1,12 +1,12 @@
 ::: proof
 Suppose that a [zero-inflated Poisson regression model](#def-zip-reg)
 with [probability](@pds:def-probability) $\probs$ of a [structural zero](#def-zip-reg)
-and [Poisson](@pds:def-poisson) [mean](@pds:def-expectation) $m$ gives every [count](@sds:def-count) the same probability.
+and [Poisson](@pds:def-poisson) [mean](@pds:def-expectation) $\mean_0'$ gives every [count](@sds:def-count) the same probability.
 In a [Poisson distribution](@pds:def-poisson), the probability of 2 is half the mean times the probability of 1.
 Both models multiply the Poisson probabilities of positive counts by a constant,
 so the probability of 2 is $\mean_0 / 2$ times the probability of 1 in the hurdle model,
-and $m / 2$ times it in the zero-inflated model.
-The two models give 1 and 2 the same probabilities, so $m$ equals $\mean_0$.
+and $\mean_0' / 2$ times it in the zero-inflated model.
+The two models give 1 and 2 the same probabilities, so $\mean_0'$ equals $\mean_0$.
 
 The probabilities of a positive count are equal too.
 @eq-sol-zip-as-hurdle-zero gives that probability in the zero-inflated model, so:

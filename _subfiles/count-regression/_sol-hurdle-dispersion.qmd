@@ -24,7 +24,7 @@ $$
 \ea
 $$ {#eq-sol-hurdle-dispersion}
 
-So the [variance](@pds:def-variance) of $\Outvar$ is the larger one exactly when $\probs_+ < 1 - \expf{-\mean_0}$. <!-- inline-ok -->
+So the [variance](@pds:def-variance) of $\Outvar$ is the larger one exactly when $\probs_+ < 1 - \expf{-\mean_0}$. <!-- inline-ok: a short restatement of the condition in the exercise -->
 The last line states that condition for zeros:
 a zero [count](@sds:def-count) is more probable than it is under $\Pois(\mean_0)$.
 :::
