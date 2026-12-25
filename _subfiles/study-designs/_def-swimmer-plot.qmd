@@ -2,6 +2,7 @@
 #### Swimmer plot, swimmer chart
 
 <!-- def-prose-ok: a kind of graph; the examples that follow show it -->
+<!-- wiktionary-link: allow: the phrases have no entry of their own, and the everyday words do not explain the graph -->
 
 A **swimmer plot**, also called a **swimmer chart**, has one horizontal bar for each person.
 The bar's length is the time that the person was followed.
