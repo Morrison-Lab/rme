@@ -39,3 +39,32 @@ div.csl-entry a {
   color: var(--bs-body-color);
   text-decoration: underline;
 }
+
+/* a11y.js moves aria-expanded and data-bs-toggle from a callout header that
+ * holds a link to its toggle icon, where Quarto's rules for a collapsible
+ * header no longer match. Repeat them for the new place, so that a folded
+ * callout's arrow points sideways and its title bar keeps its spacing and
+ * pointer cursor (Morrison-Lab/qwx#19). */
+.callout > .callout-header:has(> .callout-btn-toggle[aria-expanded]) {
+  cursor: pointer;
+}
+
+/* Quarto rounds a folded header's lower corner through its `collapsed` class,
+ * which Bootstrap now sets and clears on the toggle icon instead. */
+.callout > .callout-header:has(> .callout-btn-toggle[aria-expanded="false"]) {
+  border-bottom-right-radius: calc(var(--bs-border-radius, 0.375rem) - 1px);
+}
+
+.callout > .callout-header.collapsed:has(> .callout-btn-toggle[aria-expanded="true"]) {
+  border-bottom-right-radius: 0;
+}
+
+.callout > .callout-header > .callout-btn-toggle[aria-expanded="false"] .callout-toggle::before {
+  transform: rotate(-90deg);
+}
+
+.callout.callout-style-default > .callout-header:has(> .callout-btn-toggle[aria-expanded]) {
+  padding-top: 0;
+  margin-bottom: 0;
+  align-items: center;
+}
