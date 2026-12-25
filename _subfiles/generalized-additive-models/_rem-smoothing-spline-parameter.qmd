@@ -1,0 +1,11 @@
+::::{#rem-smoothing-spline-parameter}
+#### Effect of the smoothing parameter
+
+The trade-off is controlled by $\l$:
+
+- $\l \to 0$: the function passes through every data point ($g(x_i) = y_i$).
+  No penalty for wiggling --- pure interpolation, badly overfits.
+- $\l \to \infty$: the integrated squared second derivative is forced to zero, so $g$ is a straight line.
+  Maximum smoothness --- reduces to ordinary linear regression.
+- Intermediate $\l$: a smooth nonparametric fit.
+::::

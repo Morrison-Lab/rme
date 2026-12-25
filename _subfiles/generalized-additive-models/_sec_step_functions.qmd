@@ -7,38 +7,11 @@ The fit is piecewise-constant --- a staircase rather than a curve.
 
 {{< slidebreak >}}
 
-::::{#def-step-function-regression}
-#### Step-function regression
-
-Choose **cutpoints** $c_1 < c_2 < \cdots < c_K$ on the support of $X$,
-producing $K+1$ bins:
-$(-\infty, c_1]$, $(c_1, c_2]$, ..., $(c_K, \infty)$.
-Using the conventions $c_0 = -\infty$ and $c_{K+1} = \infty$, define indicator
-variables
-
-$$C_k(X) \eqdef \indicp{c_{k-1} < X \le c_k}, \quad k = 1, \ldots, K+1.$$
-
-Because $\sum_{k=1}^{K+1} C_k(X) = 1$ for every $X$ (exactly one indicator is "on"), the full set of $K+1$ indicators plus an intercept is linearly dependent.
-One bin is therefore dropped as the **reference category**.
-Taking bin $1$ as the reference and using $C_2, \ldots, C_{K+1}$, the identified step-function regression model is
-
-$$y_i = \b_0 + \b_2 C_2(x_i) + \b_3 C_3(x_i) + \cdots + \b_{K+1} C_{K+1}(x_i) + \eps_i,$$
-
-with $K$ free slope parameters (one per non-reference bin) plus the
-intercept. $\b_0$ is the expected response in the reference bin and
-$\b_k$ ($k \ge 2$) is the contrast in mean response between bin $k$
-and the reference bin.
-::::
+{{< include _subfiles/generalized-additive-models/_def-step-function-regression.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-step-function-regression}
-#### BMI categories as a step function
-
-Step-function regression is the regression-modeling equivalent of categorizing a continuous predictor.
-The familiar "age groups" or "BMI categories" used in many epidemiology tables are exactly this: cut the continuous predictor into bins, then enter the bin indicators as regressors.
-For example, WHO BMI categories --- underweight ($< 18.5$), normal weight ($18.5$--$24.9$), overweight ($25$--$29.9$), and obese ($\ge 30$) --- use $K = 3$ cutpoints producing four bin indicators, with three slope parameters estimating the mean response contrast between each non-reference category and the reference (here, normal weight).
-::::
+{{< include _subfiles/generalized-additive-models/_exm-step-function-regression.qmd >}}
 
 ## Strengths
 

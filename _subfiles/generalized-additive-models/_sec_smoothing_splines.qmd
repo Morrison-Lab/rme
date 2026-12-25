@@ -13,64 +13,19 @@ Regression splines force the modeler to make several choices --- basis type, num
 heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
-::::{#def-smoothing-spline}
-#### Smoothing spline (penalized least squares)
-
-Among all twice-differentiable functions $g$, the **smoothing
-spline with smoothing parameter $\l \ge 0$** is the minimizer of
-
-$$\underbrace{\sum_{i=1}^n (y_i - g(x_i))^2}_{\text{fit to data}}
-+ \l \underbrace{\int g''(t)^2 \, dt}_{\text{penalty on wiggliness}}.$$
-
-The first term rewards close fit to the data; the second term
-penalizes large second derivatives, i.e. fast changes in slope.
-::::
+{{< include _subfiles/generalized-additive-models/_def-smoothing-spline.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-smoothing-spline}
-#### Effect of the smoothing parameter on a fitted curve
-
-Consider fitting a smoothing spline to a scatterplot of 200
-observations from a U-shaped exposure--outcome relationship.
-
-- With $\l$ very small (near zero), the fitted curve passes through
-  every point --- it wiggles through the noise and overfits.
-- With $\l$ very large, the fitted curve is a straight line ---
-  it misses the U-shape entirely.
-- At the GCV/REML-optimal $\est{\l}$, the effective degrees of freedom
-  lies somewhere between 2 (linear) and $n$ (interpolation),
-  capturing the U-shape without chasing individual data points.
-
-The optimal $\est{\l}$ is selected automatically by
-`smooth.spline(x, y)` (the default `cv = FALSE` uses GCV; pass
-`cv = TRUE` to switch to exact leave-one-out CV) or by
-`mgcv::gam(y ~ s(x), method = "REML")`.
-::::
+{{< include _subfiles/generalized-additive-models/_exm-smoothing-spline.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#rem-smoothing-spline-parameter}
-#### Effect of the smoothing parameter
-
-The trade-off is controlled by $\l$:
-
-- $\l \to 0$: the function passes through every data point ($g(x_i) = y_i$).
-  No penalty for wiggling --- pure interpolation, badly overfits.
-- $\l \to \infty$: the integrated squared second derivative is forced to zero, so $g$ is a straight line.
-  Maximum smoothness --- reduces to ordinary linear regression.
-- Intermediate $\l$: a smooth nonparametric fit.
-::::
+{{< include _subfiles/generalized-additive-models/_rem-smoothing-spline-parameter.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#rem-smoothing-spline-natural-cubic}
-#### The smoothing spline is a natural cubic spline
-
-A foundational result is that the minimizer is always a **natural cubic spline with knots at every unique $x_i$** [@wood2017generalized, §5.1;
-@james2021islr2e, §7.5].
-So even though the problem is defined over all twice-differentiable functions, the answer lives in a finite-dimensional space we can compute with.
-::::
+{{< include _subfiles/generalized-additive-models/_rem-smoothing-spline-natural-cubic.qmd >}}
 
 ## The penalized least-squares solution
 
@@ -94,12 +49,7 @@ The standard replacement is the **effective degrees of freedom**
 
 {{< slidebreak >}}
 
-::::{#def-effective-degrees-of-freedom}
-#### Effective degrees of freedom
-
-$$\text{EDF}(\l) \eqdef \text{tr}(\mat{S}_\l)
-= \sum_{i=1}^n \frac{\partial \est{y}_i}{\partial y_i}.$$
-::::
+{{< include _subfiles/generalized-additive-models/_def-effective-degrees-of-freedom.qmd >}}
 
 {{< slidebreak >}}
 
@@ -107,23 +57,7 @@ $$\text{EDF}(\l) \eqdef \text{tr}(\mat{S}_\l)
 
 {{< slidebreak >}}
 
-::::{#rem-edf-range}
-#### Range of the effective degrees of freedom
-
-The EDF interpolates smoothly between two endpoints.
-For the **full smoothing-spline model** (intercept + smooth term), EDF ranges from:
-
-- $\text{EDF} \approx 2$ when $\l$ is large (model is essentially linear,
-  i.e. 2 parameters: intercept + slope).
-- $\text{EDF} \approx n$ when $\l \to 0$ (model interpolates every data
-  point).
-
-When reading `mgcv::summary.gam()` output later in this chapter, the column labeled `edf` reports a **per-smooth EDF that excludes the global model intercept**, so a smooth that has been penalized down to a straight line shows up as EDF $\approx 1$ --- *not* 2.
-The two conventions are consistent (the intercept is counted once, outside the per-smooth column);
-they just split the parameter count differently.
-An EDF of 1 in `summary()` output therefore means "this smooth has collapsed to a line";
-5--8 means a moderately wiggly curve; larger EDFs indicate more local features.
-::::
+{{< include _subfiles/generalized-additive-models/_rem-edf-range.qmd >}}
 
 ## Choosing $\l$ automatically
 

@@ -1,0 +1,17 @@
+::::{#rem-edf-range}
+#### Range of the effective degrees of freedom
+
+The EDF interpolates smoothly between two endpoints.
+For the **full smoothing-spline model** (intercept + smooth term), EDF ranges from:
+
+- $\text{EDF} \approx 2$ when $\l$ is large (model is essentially linear,
+  i.e. 2 parameters: intercept + slope).
+- $\text{EDF} \approx n$ when $\l \to 0$ (model interpolates every data
+  point).
+
+When reading `mgcv::summary.gam()` output later in this chapter, the column labeled `edf` reports a **per-smooth EDF that excludes the global model intercept**, so a smooth that has been penalized down to a straight line shows up as EDF $\approx 1$ --- *not* 2.
+The two conventions are consistent (the intercept is counted once, outside the per-smooth column);
+they just split the parameter count differently.
+An EDF of 1 in `summary()` output therefore means "this smooth has collapsed to a line";
+5--8 means a moderately wiggly curve; larger EDFs indicate more local features.
+::::

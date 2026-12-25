@@ -13,21 +13,11 @@ The result is much more flexible than a single global polynomial but much smooth
 heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
-::::{#def-piecewise-polynomial}
-#### Piecewise polynomial
-
-Choose **knots** $\xi_1 < \xi_2 < \cdots < \xi_K$ on the support of $X$.
-A **piecewise polynomial of degree $d$** with knots $\xi_1, \ldots, \xi_K$ is a function that is a polynomial of degree $d$ on each of the intervals $(-\infty, \xi_1], (\xi_1, \xi_2], \ldots, (\xi_K, \infty)$ --- but the polynomials in different intervals can have different coefficients.
-::::
+{{< include _subfiles/generalized-additive-models/_def-piecewise-polynomial.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-piecewise-polynomial}
-#### Unconstrained piecewise polynomial parameter count
-
-Without any continuity constraint, an unconstrained piecewise polynomial has $(K+1)(d+1)$ free coefficients ($d+1$ per piece, $K+1$ pieces) and can have **jumps and corners** at every knot --- basically $K+1$ independent polynomial fits glued side by side.
-That's almost always *too* flexible.
-::::
+{{< include _subfiles/generalized-additive-models/_exm-piecewise-polynomial.qmd >}}
 
 ## Continuity and smoothness constraints
 
@@ -38,24 +28,11 @@ so the knots are the only places where a constraint is needed.
 
 {{< slidebreak >}}
 
-::::{#def-spline}
-#### Spline
-
-A **spline of degree $d$** with knots $\xi_1, \ldots, \xi_K$ is a
-piecewise polynomial of degree $d$ that is continuous, has
-continuous first derivative, ..., has continuous $(d-1)$-th
-derivative at every knot.
-::::
+{{< include _subfiles/generalized-additive-models/_def-spline.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-spline}
-#### Effective parameter count for a cubic spline
-
-Each continuity constraint removes one degree of freedom.
-A piecewise-cubic ($d = 3$) with $K$ knots has $(K+1) \cdot 4 = 4K + 4$ unconstrained parameters.
-Requiring continuity of the function and its first two derivatives at each of the $K$ knots imposes $3K$ constraints, leaving $4K + 4 - 3K = K + 4$ effective parameters.
-::::
+{{< include _subfiles/generalized-additive-models/_exm-spline.qmd >}}
 
 The most common choice in practice is $d = 3$ --- the **cubic
 spline** --- because human eyes can't see discontinuities in third or

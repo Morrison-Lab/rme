@@ -1,0 +1,14 @@
+::::{#exm-local-regression}
+#### LOESS fit on age--cholesterol
+
+To smooth the relationship between age and total cholesterol in the
+WCGS data using LOESS with a span of 0.5:
+
+```{r}
+m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
+```
+
+At age 50, the local neighborhood is the 50% of observations with ages closest to 50.
+Each observation in that window is weighted by the tricube kernel --- down-weighted as its age moves away from 50, zero weight outside the window.
+The predicted cholesterol at age 50 is the fitted value from the weighted least-squares linear regression over that neighborhood.
+::::
