@@ -6,6 +6,6 @@ when the model leaves out a variable that affects both missingness and the [outc
 Suppose we [estimate](@sds:def-estimate) the mean year 1 LDL in each treatment arm under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
 and leave baseline LDL out of the model. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 The mean among the [complete cases](#def-complete-case) is then too low in each arm,
-because women with high baseline LDL are less likely to be complete cases
+because women with high baseline LDL are less likely to be complete cases <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 and tend to have higher year 1 LDL.
 :::

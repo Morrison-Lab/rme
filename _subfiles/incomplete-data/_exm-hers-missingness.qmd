@@ -39,7 +39,7 @@ with a 95% [confidence interval](@sds:def-confidence-interval) from `r sprintf("
 That confidence interval excludes 1,
 so the values don't appear to be [missing completely at random](#def-mcar).
 
-The values might be [missing at random](#def-mar) given these baseline variables.
+The values might be [missing at random](#def-mar) given these baseline variables. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 The [data](@sds:def-data-set) can't confirm it,
 because the year 1 values that would tell us are the missing ones.
 

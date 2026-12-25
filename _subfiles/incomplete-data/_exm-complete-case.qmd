@@ -5,6 +5,6 @@
 
 Suppose an analysis uses the baseline and year 1 LDL values in @tbl-proxy-variable. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 Then `r sum(!is.na(hers_all$LDL1[4:9]))` of the six women are [complete cases](#def-complete-case).
-The other woman has a baseline value but no year 1 value,
+The other woman has a baseline value but no year 1 value, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 so her [indicator](@sds:def-indicator-variable) is $C = 1 \cdot 0 = 0$.
 :::
