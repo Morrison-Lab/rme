@@ -16,5 +16,5 @@ interactions::sim_slopes(hers_ht, pred = HT, modx = statins, confint = TRUE)
 
 The output has one [estimate](@sds:def-estimate) and one [confidence interval](@sds:def-confidence-interval) for each statin group,
 and the result for `statins = yes` agrees with @exm-hers-lincom.
-The package calls these estimates "simple slopes".
+The package calls these estimates "simple [slopes](@mds:def-slope)".
 :::
