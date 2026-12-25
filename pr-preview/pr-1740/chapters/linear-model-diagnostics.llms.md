@@ -1,0 +1,2472 @@
+# Diagnostics for Linear Models
+
+Code
+
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
+Published
+
+Last modified: 2026-12-25: 2:55:22 (UTC)
+
+------------------------------------------------------------------------
+
+# Configuring R
+
+Functions from these packages will be used throughout this document:
+
+Show R code
+
+``` downlit
+library(conflicted) # check for conflicting function definitions
+# printr is not loaded here: it inserts help-file output into markdown output
+library(rmarkdown) # Convert R Markdown documents into a variety of formats.
+library(pander) # format tables for markdown
+library(ggplot2) # graphics
+library(ggfortify) # help with graphics
+library(dplyr) # manipulate data
+library(tibble) # `tibble`s extend `data.frame`s
+library(magrittr) # `%>%` and other additional piping tools
+library(haven) # import Stata files
+library(knitr) # format R output for markdown
+library(tidyr) # Tools to help to create tidy data
+library(plotly) # interactive graphics
+library(dobson) # datasets from Dobson and Barnett 2018
+library(parameters) # format model output tables for markdown
+library(haven) # import Stata files
+library(latex2exp) # use LaTeX in R code (for figures and tables)
+library(fs) # filesystem path manipulations
+library(survival) # survival analysis
+library(survminer) # survival analysis graphics
+library(KMsurv) # datasets from Klein and Moeschberger
+library(parameters) # format model output tables for
+library(webshot2) # convert interactive content to static for pdf
+library(forcats) # functions for categorical variables ("factors")
+library(stringr) # functions for dealing with strings
+library(lubridate) # functions for dealing with dates and times
+# Summarizes key information about statistical objects in tidy tibbles
+library(broom)
+# Provides suite of functions to work with regression model
+# `broom::tidy()` tibbles
+library(broom.helpers)
+```
+
+Here are some R settings I use in this document:
+
+Show R code
+
+``` downlit
+rm(list = ls()) # delete any data that's already loaded into R
+
+conflicts_prefer(dplyr::filter)
+ggplot2::theme_set(
+  ggplot2::theme_bw() +
+    # ggplot2::labs(col = "") +
+    ggplot2::theme(
+      legend.position = "bottom",
+      text = ggplot2::element_text(size = 12, family = "serif")
+    )
+)
+
+knitr::opts_chunk$set(message = FALSE)
+options(digits = 6)
+
+panderOptions("big.mark", ",")
+pander::panderOptions("table.emphasize.rownames", FALSE)
+pander::panderOptions("table.split.table", Inf)
+# use the `filter()` function from dplyr() by default
+conflicts_prefer(dplyr::filter)
+legend_text_size <- 9
+run_graphs <- TRUE
+```
+
+Show R code
+
+``` downlit
+include_reference_lines <- FALSE
+```
+
+This chapter checks the assumptions of a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md).
+
+> **NOTE:**
+>
+> From the [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md) chapter:
+>
+> - the [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#sec-understand-LMs) and how to [fit it](../chapters/Linear-models-overview.llms.md#sec-est-LMs)
+
+> **TIP:**
+>
+> Diagnostics for [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) are adapted from Dobson and Barnett [\[1, Secs. 6.2–6.3\]](#ref-dobson4e) and Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
+
+# 1 Assumptions and direct visualization
+
+## 1.1 Assumptions in linear regression models
+
+$$Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \sim_{{{\color{red}{\perp\!\!\!\perp}}}} {{\color{blue}{\operatorname{N}}}}({{\color{orange}{\mu_i}}}, {{\color{green}{\sigma^2}}})$$ $${{\color{orange}{\mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}$$
+
+1.  **Normality**
+
+The model assumes that the distribution conditional on a given $X$ value is Gaussian.
+
+2.  **Correct Functional Form** of Conditional Mean Structure (Linear Component)
+
+The model assumes that the [conditional means](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) have the structure: $${\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+
+3.  **Homoskedasticity**
+
+The model assumes that [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ is constant (with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$).
+
+4.  **Independence**
+
+The model assumes that the observations are statistically [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+## 1.2 Direct visualization
+
+The most direct way to examine the fit of a model is to compare it to the raw observed data.
+
+[Figure 1](#fig-bw-interaction2) draws the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model over the observed birthweights. For each sex, the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) scatter on both sides of the line.
+
+Show R code
+
+``` downlit
+bw <-
+  bw |>
+  mutate(
+    predlm2 = predict(bw_lm2)
+  ) |>
+  arrange(sex, age)
+
+plot1_interact <-
+  plot1 %+% bw +
+  geom_line(aes(y = predlm2))
+
+print(plot1_interact)
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-bw-interaction2-1.png)](linear-model-diagnostics_files/figure-html/fig-bw-interaction2-1.png "Figure 1: Birthweight model with interaction term")
+>
+> Figure 1: Birthweight model with interaction term
+
+It’s not easy to assess these assumptions from this model. If there are multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), it becomes even harder to visualize the raw data.
+
+------------------------------------------------------------------------
+
+#### Fitted model for `hers` data
+
+Consider the `hers` data from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e).
+
+The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[4\]](#ref-HulleyStephen1998RToE).
+
+The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[4\]](#ref-HulleyStephen1998RToE). Women were followed for a sample mean of 4.1 years [\[4\]](#ref-HulleyStephen1998RToE).
+
+The primary outcome was nonfatal myocardial infarction or CHD death [\[4\]](#ref-HulleyStephen1998RToE).
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hers <- rmb::hers |> haven::zap_labels()
+> hers
+> ```
+>
+> Table 1: `hers` data
+
+------------------------------------------------------------------------
+
+Suppose we consider models with and without intercept terms (i.e., possibly forcing the intercept to go through 0):
+
+Show R code
+
+``` downlit
+hers_lm_with_int <- lm(
+  na.action = na.exclude,
+  LDL ~ smoking * age, data = hers
+)
+
+
+library(equatiomatic)
+equatiomatic::extract_eq(hers_lm_with_int)
+```
+
+$$\operatorname{LDL} = \alpha + \beta_{1}(\operatorname{smoking}) + \beta_{2}(\operatorname{age}) + \beta_{3}(\operatorname{smoking} \times \operatorname{age}) + \epsilon$$
+
+Show R code
+
+``` downlit
+hers_lm_no_int <- lm(
+  na.action = na.exclude,
+  LDL ~ age + smoking:age - 1, data = hers
+)
+
+library(equatiomatic)
+equatiomatic::extract_eq(hers_lm_no_int)
+```
+
+$$\operatorname{LDL} = \beta_{1}(\operatorname{age}) + \beta_{2}(\operatorname{age} \times \operatorname{age}_{\operatorname{smoking}}) + \epsilon$$
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(gtsummary)
+> hers_lm_with_int |> 
+>   tbl_regression(intercept = TRUE)
+> ```
+>
+> | **Characteristic**                     | **Beta** | **95% CI**  | **p-value** |
+> |:---------------------------------------|:---------|:------------|:------------|
+> | (Intercept)                            | 154      | 138, 170    | \<0.001     |
+> | current smoker                         | 54       | 15, 94      | 0.007       |
+> | age in years                           | -0.14    | -0.38, 0.09 | 0.2         |
+> | current smoker \* age in years         | -0.79    | -1.4, -0.17 | 0.012       |
+> | Abbreviation: CI = Confidence Interval |          |             |             |
+>
+> \(a\) With intercept
+>
+> Show R code
+>
+> ``` downlit
+> hers_lm_no_int |> 
+>   tbl_regression(intercept = TRUE)
+> ```
+>
+> | **Characteristic**                     | **Beta** | **95% CI** | **p-value** |
+> |:---------------------------------------|:---------|:-----------|:------------|
+> | age in years                           | 2.1      | 2.1, 2.2   | \<0.001     |
+> | age in years \* current smoker         | 0.19     | 0.12, 0.26 | \<0.001     |
+> | Abbreviation: CI = Confidence Interval |          |            |             |
+>
+> \(b\) No intercept
+>
+> Table 2: `hers` data models with and without intercepts
+
+------------------------------------------------------------------------
+
+[Figure 2](#fig-hers-maybe-int) draws the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from each model over the observed LDL values, with nonsmokers (0) and current smokers (1) in separate panels. Without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) ([Figure 2 (a)](#fig-hers-no-int)), both lines [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) upward with age, because each line has to pass through zero at age zero. With an intercept term ([Figure 2 (b)](#fig-hers-with-intercept)), the line is nearly flat for nonsmokers and slopes slightly downward for smokers.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(sjPlot)
+>
+> hers_plot1 <- hers_lm_no_int |>
+>   sjPlot::plot_model(
+>     type = "pred",
+>     terms = c("age", "smoking"),
+>     show.data = TRUE
+>   ) +
+>   facet_wrap(~group_col, ncol = 1) +
+>   expand_limits(y = 0) +
+>   theme(legend.position = "bottom")
+>
+> hers_plot1
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-8-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-8-1.png "Figure 2 (a): No intercept")
+>
+> \(a\) No intercept
+>
+> Show R code
+>
+> ``` downlit
+> library(sjPlot)
+>
+> hers_plot2 <- hers_lm_with_int |>
+>   sjPlot::plot_model(
+>     type = "pred",
+>     terms = c("age", "smoking"),
+>     show.data = TRUE
+>   ) +
+>   facet_wrap(~group_col, ncol = 1) +
+>   expand_limits(y = 0) +
+>   theme(legend.position = "bottom")
+>
+> hers_plot2
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-9-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-9-1.png "Figure 2 (b): With intercept")
+>
+> \(b\) With intercept
+>
+> Figure 2: `hers` data models with and without intercepts
+
+# 2 Checking the residuals
+
+## 2.1 Residuals
+
+Maybe we can transform the data and model in some way to make it easier to inspect.
+
+> **NOTE:**
+>
+> **Definition 1 (Deviation of an observation from its subpopulation mean)** The **deviation of an observation from its subpopulation mean** in a probabilistic model $p(Y \mid X)$, is the difference between an observed value and its model-implied mean given [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors):
+>
+> $$\mathbb{d}(y_i) \stackrel{\text{def}}{=}y_i - {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} \tag{1}$$
+
+Many sources call deviations “error” or “noise.” The model-implied mean can be viewed as an estimate of $Y_i$, before $y_i$ is observed. However, an estimation error is defined as an estimate minus its estimand (see [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)), and deviation is the observed value minus its estimand, so the deviation is actually the *negative* of the estimation error of the mean ${\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}}$ with respect to its estimand $Y_i$:
+
+$$\mathbb{d}(y_i) = -\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} - y_i\right)\mathclose{}$$
+
+On the other hand, each observation $y_i$ can be viewed as a nonparametric estimate of $\mu_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}}$ (albeit an imprecise one, individually, since $n=1$):
+
+$$y_i = \hat{\mu}_i^{(NP)}$$
+
+where $\hat{\mu}_i^{(NP)}$ denotes the nonparametric estimate from a single observed value $y_i$.
+
+Thus, the deviation can be interpreted as the estimation error of $y_i$ with respect to ${\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}}$:
+
+$$\begin{aligned}
+\mathbb{d}(y_i)
+&= y_i - \mu_i
+\\
+&= \hat{\mu}_i^{(NP)} - \mu_i
+\\
+&= {\mathbb{e}\mathopen{}\left(\hat{\mu}_i^{(NP)}\right)\mathclose{}}
+\end{aligned}$$
+
+------------------------------------------------------------------------
+
+We can rearrange [Equation 1](#eq-def-deviation-subpop-mean) to view $y_i$ as the sum of its mean plus the deviation (often called error/noise):
+
+$$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d}(y_i)$$
+
+> **NOTE:**
+>
+> **Definition 2 (Signal (statistical sense))** In statistical modeling, the **signal** is the deterministic part of the model. For mean-based models, the signal is the model-implied [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function), for example ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ (or ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ when there are no [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)).
+
+> **NOTE:**
+>
+> **Theorem 1 (Deviations in Gaussian models)** If $Y$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), then $\mathbb{d}(Y)$ also has a Gaussian distribution, and vice versa.
+
+> **NOTE:**
+>
+> *Proof*. By [Definition 1](#def-deviation-subpop-mean), $\mathbb{d}(Y \mid X = x) = Y - {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$. Let $\mu(x) = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$. Since $\mathbb{d}(Y \mid X = x) = Y - \mu(x)$ is an affine function of $Y$, and Gaussian distributions are closed under affine transformations, if $Y \mid X = x \sim \operatorname{N}(\mu(x), \sigma^2)$, then:
+>
+> $$\mathbb{d}(Y \mid X = x) = Y - \mu(x) \sim \operatorname{N}(\mu(x) - \mu(x), \sigma^2) = \operatorname{N}(0, \sigma^2)$$
+>
+> Conversely, since $Y = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} + \mathbb{d}(Y \mid X = x) = \mu(x) + \mathbb{d}(Y \mid X = x)$, if $\mathbb{d}(Y \mid X = x) \sim \operatorname{N}(0, \sigma^2)$, then $Y \mid X = x = \mu(x) + \mathbb{d}(Y \mid X = x) \sim \operatorname{N}(\mu(x), \sigma^2)$.
+
+> **NOTE:**
+>
+> **Definition 3 (Residuals)** A **residual** is the difference between an observed value and its corresponding [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), $\hat y$: $$\begin{aligned}
+> \hat{\varepsilon}&\stackrel{\text{def}}{=}y - \hat y
+> \end{aligned}$$
+>
+> For indexed observations, the residual is defined as: $$\hat{\varepsilon}_i \stackrel{\text{def}}{=}y_i - \hat y_i$$
+>
+> For a particular fitted model, each residual $\hat{\varepsilon}_i$ is tied to its corresponding fitted value $\hat y_i$. The fitted value $\hat y_i$ is often a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) or fitted [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation), but not always.
+
+> **NOTE:**
+>
+> **Example 1 (Residuals in `birthweight` data)** In [Figure 3](#fig-bw-resids1), each dotted segment connects an observed birthweight to its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the line. The signed length of the segment is the [residual](#def-resid-fitted): positive for [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) above the line and negative for observations below it.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > plot1_interact +
+> >   facet_wrap(~sex) +
+> >   geom_segment(
+> >     aes(
+> >       x = age,
+> >       y = predlm2,
+> >       xend = age,
+> >       yend = weight,
+> >       col = sex,
+> >       group = id
+> >     ),
+> >     linetype = "dotted"
+> >   )
+> > ```
+> >
+> > [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-10-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-10-1.png "Figure 3: Fitted values and residuals for interaction model for birthweight data")
+> >
+> > Figure 3: [Fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) and [residuals](#def-resid-fitted) for [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model for `birthweight` data
+
+> **NOTE:**
+>
+> **Theorem 2 (Residuals are orthogonal to the covariates)** Fit a linear regression model by maximum likelihood, with design matrix $\mathbf{X}$ of full column rank, coefficient estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, fitted values $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \stackrel{\text{def}}{=}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and residual vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}$. Then:
+>
+> $$\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n \times 1} = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
+> \tag{2}$$
+>
+> In particular, if the model has an intercept, the residuals add up to zero, $\sum_{i=1}^n\hat{\varepsilon}_i = 0$, and the residuals are orthogonal to the fitted values, $\sum_{i=1}^n\hat y_i \hat{\varepsilon}_i = 0$.
+
+> **NOTE:**
+>
+> *Proof*. In the [fitting section](../chapters/Linear-models-overview.llms.md#sec-est-LMs), setting the score equal to zero showed that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves ${\mathbf{X}}^{\top}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then:
+>
+> $$\begin{aligned}
+> {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> &= {\mathbf{X}}^{\top}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}\text{ and } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \text{)}
+> \\
+> &= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(distribute } {\mathbf{X}}^{\top} \text{)}
+> \\
+> &= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ solves the score equation)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{(p+1) \times 1}
+> && \text{(subtract)}
+> \end{aligned}$$
+>
+> If the model has an intercept, the first column of $\mathbf{X}$ is all ones, so the first entry of [Equation 2](#eq-ols-resid-orthogonal) is $\sum_{i=1}^n1 \cdot \hat{\varepsilon}_i = 0$. For the fitted values:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n\hat y_i \hat{\varepsilon}_i
+> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(sum of products as an inner product)}
+> \\
+> &= {\mathopen{}\left(\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(definition of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \text{)}
+> \\
+> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^{\top} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(transpose of a product)}
+> \\
+> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{(p+1) \times 1}
+> && \text{(the orthogonality just shown)}
+> \\
+> &= 0
+> && \text{(multiply)}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 2 (Residual sums in the `birthweight` model)** For the `birthweight` model with an interaction term (`bw_lm2`), we can compute ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$, $\sum_{i=1}^n\hat{\varepsilon}_i$, and $\sum_{i=1}^n\hat y_i \hat{\varepsilon}_i$ directly:
+>
+> Show R code
+>
+> ``` downlit
+> bw_resid <- resid(bw_lm2)
+> crossprod(model.matrix(bw_lm2), bw_resid)
+> #>                    [,1]
+> #> (Intercept) 3.41061e-13
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
+> sum(bw_resid)
+> #> [1] 2.45137e-13
+> sum(fitted(bw_lm2) * bw_resid)
+> #> [1] -5.09317e-10
+> ```
+>
+> All three are zero up to floating-point rounding error, as [Theorem 2](#thm-ols-resid-orthogonal) guarantees. Because the model includes an indicator for male babies, the entry of ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.
+
+> **NOTE:**
+>
+> **Example 3 (Without an intercept, the residuals need not add up to zero)** If we drop the intercept and regress birthweight on gestational age alone, $\mathbf{X}$ has a single column, the ages, so [Theorem 2](#thm-ols-resid-orthogonal) only guarantees $\sum_{i=1}^n\text{age}_i \hat{\varepsilon}_i = 0$:
+>
+> Show R code
+>
+> ``` downlit
+> bw_lm0 <- lm(weight ~ 0 + age, data = bw)
+> sum(resid(bw_lm0))
+> #> [1] -75.7726
+> sum(bw$age * resid(bw_lm0))
+> #> [1] -1.03171e-11
+> ```
+>
+> The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.
+
+------------------------------------------------------------------------
+
+## 2.2 Residuals of fitted values vs subpopulation-mean deviations
+
+The residual is a plug-in estimate of the deviation of an observation from its subpopulation mean:
+
+$$\begin{aligned}
+\mathbb{d}(y_i) &= y_i - {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}}
+\\
+\hat{\mathbb{d}}(y_i) &= y_i - \hat y_i
+\\
+&= \hat{\varepsilon}_i
+\end{aligned}$$
+
+Different sources are not fully consistent about these terms. For terminology in this course, we use:
+
+- **deviation** for deviation of an observation from its population mean (typically conditional on [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)). This quantity is often called **error** in other sources, even though it doesn’t directly involve an estimate; cf., <https://en.wikipedia.org/wiki/Errors_and_residuals>;
+- **[estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)** for deviation of an estimate from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand);
+- **residual** for deviation of an observed value from a [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value).
+
+------------------------------------------------------------------------
+
+## 2.3 General characteristics of residuals
+
+> **NOTE:**
+>
+> **Definition 4 (Hat matrix)** For an [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) linear model with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$, the **hat matrix** is
+>
+> $$\mathbf{H}= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}$$
+>
+> so the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) satisfy
+>
+> $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}} = \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (Mean and variance of residuals)** For an ordinary least squares linear model with fitted values $\hat y_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (and fitted-value vector $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}$), if the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) is correctly specified so that:
+>
+> $${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}} = \mathbf{X}\beta$$
+>
+> equivalently:
+>
+> $${\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}} \mid \mathbf{X}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}}$$
+>
+> and if the errors are [homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked) so that ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right)\mathclose{}} = \sigma^2\mathbb{I}_n$ where $\mathbb{I}_n$ is the $n \times n$ [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix), then, treating $\mathbf{X}$ as fixed in this derivation, the residual moments are:
+>
+> $${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}} \mid \mathbf{X}\right]\mathclose{}} = 0 \tag{3}$$ $${\operatorname{Var}\mathopen{}\left(\hat{\varepsilon}_i \mid \mathbf{X}\right)\mathclose{}} = \sigma^2(1-h_{ii}) \tag{4}$$
+>
+> The conditional mean result ([Equation 3](#eq-mean-resid-unbiased)) uses unbiasedness of fitted values. The [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) result ([Equation 4](#eq-var-resid-leverage)) uses the homoskedasticity condition with the OLS hat-matrix representation.
+>
+> When [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is roughly uniform, $h_{ii} \approx k/n$, where $k = \mathrm{rank}(\mathbf{X})$ (so $k = p + 1$ for a full-rank model with an intercept and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)), so ${\operatorname{Var}\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}} \approx \sigma^2$ as $n$ grows.
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> *Proof*. [Equation 3](#eq-mean-resid-unbiased):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}} \mid \mathbf{X}\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}} \mid \mathbf{X}\right]\mathclose{}}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}} \mid \mathbf{X}\right]\mathclose{}}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}} - \mathbf{H}{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}} - \mathbf{H}\mathbf{X}\beta
+> \\ &= \mathbf{X}\beta- \mathbf{H}\mathbf{X}\beta
+> \\ &= \mathbf{X}\beta- \mathbf{X}\beta
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
+> \end{aligned}$$
+>
+> [Equation 4](#eq-var-resid-leverage):
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}} &= (\mathbb{I}_n-\mathbf{H})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}
+> \\ {\operatorname{Var}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}} \mid \mathbf{X}\right)\mathclose{}} &= {\operatorname{Var}\mathopen{}\left((\mathbb{I}_n-\mathbf{H})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right)\mathclose{}}
+> \\ &= (\mathbb{I}_n-\mathbf{H}){\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right)\mathclose{}}{(\mathbb{I}_n-\mathbf{H})}^{\top}
+> \\ &= (\mathbb{I}_n-\mathbf{H})\sigma^2\mathbb{I}_n{(\mathbb{I}_n-\mathbf{H})}^{\top}
+> \\ &= \sigma^2(\mathbb{I}_n-\mathbf{H}){(\mathbb{I}_n-\mathbf{H})}^{\top}
+> \\ &= \sigma^2(\mathbb{I}_n-\mathbf{H})^2
+> \\ &= \sigma^2(\mathbb{I}_n - 2\mathbf{H}+ \mathbf{H}^2)
+> \\ &= \sigma^2(\mathbb{I}_n-\mathbf{H}) \qquad (\text{since } \mathbf{H}^2 = \mathbf{H})
+> \\ {\operatorname{Var}\mathopen{}\left(\hat{\varepsilon}_i \mid \mathbf{X}\right)\mathclose{}} &= \mathopen{}\left[{\operatorname{Var}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}} \mid \mathbf{X}\right)\mathclose{}}\right]\mathclose{}_{ii}
+> \\ &= \mathopen{}\left[\sigma^2(\mathbb{I}_n-\mathbf{H})\right]\mathclose{}_{ii}
+> \\ &= \sigma^2(1-h_{ii})
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (Conditional distribution of residuals in Gaussian models)** In a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$, conditional on the design matrix $\mathbf{X}$, are normally distributed:
+>
+> $$\hat{\varepsilon}_i \mid \mathbf{X}\sim \operatorname{N}\mathopen{}\left(0,\; \sigma^2(1 - h_{ii})\right)\mathclose{}
+> \tag{5}$$
+>
+> where $h_{ii}$ is the $i$-th diagonal element of the hat matrix ([Definition 4](#def-hat-matrix)). When leverage is roughly uniform, $\sigma^2(1-h_{ii}) \approx \sigma^2$ for large $n$; replacing the unknown $\sigma^2$ with its estimate $\hat{\sigma}^2$ gives:
+>
+> $$\hat{\varepsilon}_i \approx \operatorname{N}(0, \hat{\sigma}^2) \tag{6}$$
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> *Proof*. Using the [hat matrix](#def-hat-matrix) ([Definition 4](#def-hat-matrix)), the residual vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}} = (\mathbb{I}_n-\mathbf{H})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, so the $i$-th residual is a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the observations:
+>
+> $$\hat{\varepsilon}_i = [(\mathbb{I}_n-\mathbf{H})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}]_i = \sum_{j=1}^n (\delta_{ij} - h_{ij})\, Y_j$$
+>
+> where $\delta_{ij}$ is the Kronecker delta ($\delta_{ij} = 1$ if $i = j$, else $\delta_{ij} = 0$).
+>
+> Given $\mathbf{X}$, the [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $Y_1, \ldots, Y_n$ are [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) Gaussians by the Gaussian model assumption. Therefore, conditional on $\mathbf{X}$, the residual $\hat{\varepsilon}_i$ is a linear combination of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) Gaussians, so $\hat{\varepsilon}_i$ is Gaussian.
+>
+> The mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) follow from [Theorem 3](#thm-resid-unbiased):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\hat{\varepsilon}_i \mid \mathbf{X}\right]\mathclose{}} &= 0
+> \\ {\operatorname{Var}\mathopen{}\left(\hat{\varepsilon}_i \mid \mathbf{X}\right)\mathclose{}} &= \sigma^2(1 - h_{ii})
+> \end{aligned}$$
+>
+> Therefore $\hat{\varepsilon}_i \mid \mathbf{X}\sim \operatorname{N}(0, \sigma^2(1 - h_{ii}))$.
+
+------------------------------------------------------------------------
+
+## 2.4 Computing residuals in R
+
+R provides a function for [residuals](#def-resid-fitted):
+
+Show R code
+
+``` downlit
+resid(bw_lm2)
+#>         1         2         3         4         5         6         7         8 
+#>  176.2667 -140.7333 -144.1333  -59.5333  177.4667 -126.9333  -68.9333  242.6667 
+#>         9        10        11        12        13        14        15        16 
+#> -139.3333   51.6667  156.6667 -125.1333  274.2759 -137.7069  -27.6897 -246.6897 
+#>        17        18        19        20        21        22        23        24 
+#> -191.6724  189.3276  -11.6724 -242.6379  -47.6379  262.3621  210.3621  -30.6207
+```
+
+> **NOTE:**
+>
+> **Exercise 1** Check R’s output by computing the residuals directly.
+
+> **NOTE:**
+>
+> *Solution*.
+>
+> Show R code
+>
+> ``` downlit
+> bw$weight - fitted(bw_lm2)
+> #>         1         2         3         4         5         6         7         8 
+> #>  176.2667 -140.7333 -144.1333  -59.5333  177.4667 -126.9333  -68.9333  242.6667 
+> #>         9        10        11        12        13        14        15        16 
+> #> -139.3333   51.6667  156.6667 -125.1333  274.2759 -137.7069  -27.6897 -246.6897 
+> #>        17        18        19        20        21        22        23        24 
+> #> -191.6724  189.3276  -11.6724 -242.6379  -47.6379  262.3621  210.3621  -30.6207
+> ```
+>
+> This manually calculated vector matches R’s output!
+
+------------------------------------------------------------------------
+
+## 2.5 Graphing the residuals
+
+[Figure 4](#fig-resid-bw) shows the same [residuals](#def-resid-fitted) in two ways. In [Figure 4 (a)](#fig-bw-resids1-c2), they are the dotted segments between the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines. In [Figure 4 (b)](#fig-resids-intxn-bw), the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) have been subtracted, so both lines become horizontal at zero and the vertical axis shows the residuals themselves.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> plot1_interact +
+>   facet_wrap(~sex) +
+>   geom_segment(
+>     aes(
+>       x = age,
+>       y = predlm2,
+>       xend = age,
+>       yend = weight,
+>       col = sex,
+>       group = id
+>     ),
+>     linetype = "dotted"
+>   )
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-13-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-13-1.png "Figure 4 (a): fitted values")
+>
+> \(a\) [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value)
+>
+> Show R code
+>
+> ``` downlit
+>
+> bw <- bw |>
+>   mutate(
+>     resids_intxn =
+>       weight - fitted(bw_lm2)
+>   )
+>
+> plot_bw_resid <-
+>   bw |>
+>   ggplot(aes(
+>     x = age,
+>     y = resids_intxn,
+>     linetype = sex,
+>     shape = sex,
+>     col = sex
+>   )) +
+>   theme_bw() +
+>   xlab("Gestational age (weeks)") +
+>   ylab("residuals (grams)") +
+>   theme(legend.position = "bottom") +
+>   geom_hline(aes(
+>     yintercept = 0,
+>     col = sex
+>   )) +
+>   geom_segment(
+>     aes(yend = 0),
+>     linetype = "dotted"
+>   ) +
+>   geom_point(alpha = .7)
+> # expand_limits(y = 0, x = 0)
+> print(plot_bw_resid + facet_wrap(~sex))
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-14-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-14-1.png "Figure 4 (b): Residuals")
+>
+> \(b\) [Residuals](#def-resid-fitted)
+>
+> Figure 4: Fitted values and residuals for [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model for `birthweight` data
+
+------------------------------------------------------------------------
+
+## 2.6 Residuals versus predictors
+
+Show R code
+
+``` downlit
+hers <- hers |>
+  mutate(
+    resids_no_intcpt =
+      LDL - fitted(hers_lm_no_int),
+    resids_with_intcpt =
+      LDL - fitted(hers_lm_with_int)
+  )
+```
+
+[Figure 5](#fig-resids-hers-1) plots the [residuals](#def-resid-fitted) of both `hers` models against age, with a smooth curve in each smoking group. Without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) ([Figure 5 (a)](#fig-resid-hers-pred-no-intcpt)), the curves fall from above zero to below zero as age increases, so the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) LDL values that are too low for the youngest participants and too high for the oldest. With an intercept term ([Figure 5 (b)](#fig-resid-hers-pred-with-intcpt)), the curves stay flat at zero.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hers |>
+>   arrange(age) |>
+>   ggplot() +
+>   aes(x = age, y = resids_no_intcpt, col = factor(smoking)) +
+>   geom_point() +
+>   geom_hline(aes(yintercept = 0, col = factor(smoking))) +
+>   facet_wrap(~smoking, labeller = "label_both") +
+>   theme(legend.position = "bottom") +
+>   geom_smooth(
+>     col = "blue",
+>     method = "gam",
+>     formula = y ~ s(x, bs = "cs")
+>   ) +
+>   ylab("Residual LDL cholesterol (mg/dL)")
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-16-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-16-1.png "Figure 5 (a): no intercept")
+>
+> \(a\) no intercept
+>
+> Show R code
+>
+> ``` downlit
+> hers |>
+>   arrange(age) |>
+>   ggplot() +
+>   aes(x = age, y = resids_with_intcpt, col = factor(smoking)) +
+>   geom_point() +
+>   geom_hline(aes(yintercept = 0, col = factor(smoking))) +
+>   facet_wrap(~smoking, labeller = "label_both") +
+>   theme(legend.position = "bottom") +
+>   geom_smooth(
+>     col = "blue",
+>     method = "gam",
+>     formula = y ~ s(x, bs = "cs")
+>   ) +
+>   ylab("Residual LDL cholesterol (mg/dL)")
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-17-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-17-1.png "Figure 5 (b): with intercept")
+>
+> \(b\) with intercept
+>
+> Figure 5: [Residuals](#def-resid-fitted) of `hers` data vs [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)
+
+------------------------------------------------------------------------
+
+## 2.7 Residuals versus fitted values
+
+If the model contains multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), how do we check for errors in the mean structure assumption?
+
+One way is to plot the [residuals](#def-resid-fitted) against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value). [Figure 6](#fig-resids-intxn-hers) does so for the `hers` model without an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept): the residuals are mostly positive at the smallest fitted values and mostly negative at the largest.
+
+Show R code
+
+``` downlit
+library(ggfortify)
+hers_lm_no_int |>
+  update(na.action = na.omit) |>
+  autoplot(
+    which = 1,
+    ncol = 1,
+    smooth.colour = NA
+  ) +
+  geom_hline(yintercept = 0, col = "red")
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-resids-intxn-hers-1.png)](linear-model-diagnostics_files/figure-html/fig-resids-intxn-hers-1.png "Figure 6: Residuals of interaction model for hers data")
+>
+> Figure 6: Residuals of interaction model for `hers` data
+
+------------------------------------------------------------------------
+
+We can add a LOESS smooth to visualize where the [residual](#def-resid-fitted) mean is nonzero. In [Figure 7](#fig-resids-intxn-hers-smooth-no-int), the smooth (blue) declines steadily and crosses the zero line (red) near the middle of the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value):
+
+Show R code
+
+``` downlit
+library(ggfortify)
+hers_lm_no_int |>
+  update(na.action = na.omit) |>
+  autoplot(
+    which = 1,
+    ncol = 1
+  ) +
+  geom_hline(yintercept = 0, col = "red")
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-resids-intxn-hers-smooth-no-int-1.png)](linear-model-diagnostics_files/figure-html/fig-resids-intxn-hers-smooth-no-int-1.png "Figure 7: Residuals of interaction model for hers data, no intercept term")
+>
+> Figure 7: Residuals of interaction model for `hers` data, no intercept term
+
+------------------------------------------------------------------------
+
+[Figure 8](#fig-resid-hers-compare) compares the two models. Without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) ([Figure 8 (a)](#fig-resids-intxn-hers-smooth-no-int-2)), the smooth declines from well above zero to well below it. With an intercept term ([Figure 8 (b)](#fig-resids-intxn-hers-smooth-with-int)), the smooth stays much closer to zero, dipping below it at both ends, where there are few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggfortify)
+> hers_lm_no_int |>
+>   update(na.action = na.omit) |>
+>   autoplot(
+>     which = 1,
+>     ncol = 1
+>   ) +
+>   geom_hline(yintercept = 0, col = "red")
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-18-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-18-1.png "Figure 8 (a): no intercept term")
+>
+> \(a\) no intercept term
+>
+> Show R code
+>
+> ``` downlit
+> hers_lm_with_int |>
+>   update(na.action = na.omit) |>
+>   autoplot(
+>     which = 1,
+>     ncol = 1
+>   ) +
+>   geom_hline(yintercept = 0, col = "red")
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-19-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-19-1.png "Figure 8 (b): with intercept term")
+>
+> \(b\) with intercept term
+>
+> Figure 8: [Residuals](#def-resid-fitted) of [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model for `hers` data, with and without intercept term
+
+> **NOTE:**
+>
+> **Definition 5 (Standardized residuals)** For an ordinary linear model, the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $i$th residual is
+>
+> $${\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}} = \hat{\sigma}\sqrt{1-h_{ii}}$$
+>
+> so the standardized residual is
+>
+> $${\hat{\varepsilon}'{}}_i = \frac{\hat{\varepsilon}_i}{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}}}
+> = \frac{\hat{\varepsilon}_i}{\hat{\sigma}\sqrt{1-h_{ii}}}$$
+
+Hence, with enough data and a correct model, each [standardized residual](#def-stred) has an approximately [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) **marginal** distribution; that is,
+
+$${\hat{\varepsilon}'{}}_i \ \dot{\sim} \ N(0,1)$$
+
+but they are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). If $\mathbf{H}$ is the [hat matrix](#def-hat-matrix) with entries $h_{ij}$, then
+
+$${\operatorname{Cov}\mathopen{}\left(\hat{\varepsilon}_i,\hat{\varepsilon}_j \mid \mathbf{X}\right)\mathclose{}}
+=
+\begin{cases}
+\sigma^2(1-h_{ii}), & i=j,\\
+-\sigma^2h_{ij}, & i\neq j,
+\end{cases}$$
+
+and therefore
+
+$${\operatorname{Cov}\mathopen{}\left({\hat{\varepsilon}'{}}_i,{\hat{\varepsilon}'{}}_j \mid \mathbf{X}\right)\mathclose{}}
+\approx
+\begin{cases}
+1, & i=j,\\
+\dfrac{-h_{ij}}{\sqrt{(1-h_{ii})(1-h_{jj})}}, & i\neq j,
+\end{cases}$$
+
+In particular, for $i \neq j$, these [covariances](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) are generally nonzero.
+
+# 3 Distributions of the residuals
+
+## 3.1 Marginal distributions of residuals
+
+To look for problems with our model, we can check whether the [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$ and [standardized residuals](#def-stred) ${\hat{\varepsilon}'{}}_i$ look like they have the distributions that they are supposed to have, according to the model.
+
+------------------------------------------------------------------------
+
+#### Standardized residuals in R
+
+Show R code
+
+``` downlit
+h_ii <- hatvalues(bw_lm2)
+manual_std_resid <- resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii))
+manual_std_resid
+#>          1          2          3          4          5          6          7 
+#>  1.1598166 -0.9260109 -0.8747917 -0.3472255  1.0350665 -0.7347315 -0.3990086 
+#>          8          9         10         11         12         13         14 
+#>  1.4375164 -0.8253872  0.3060646  0.9280669 -0.8761592  1.9142780 -0.8655921 
+#>         15         16         17         18         19         20         21 
+#> -0.1642993 -1.4637574 -1.1101599  1.0965787 -0.0676062 -1.4615865 -0.2869582 
+#>         22         23         24 
+#>  1.5803994  1.2671652 -0.1980543
+rstandard(bw_lm2)
+#>          1          2          3          4          5          6          7 
+#>  1.1598166 -0.9260109 -0.8747917 -0.3472255  1.0350665 -0.7347315 -0.3990086 
+#>          8          9         10         11         12         13         14 
+#>  1.4375164 -0.8253872  0.3060646  0.9280669 -0.8761592  1.9142780 -0.8655921 
+#>         15         16         17         18         19         20         21 
+#> -0.1642993 -1.4637574 -1.1101599  1.0965787 -0.0676062 -1.4615865 -0.2869582 
+#>         22         23         24 
+#>  1.5803994  1.2671652 -0.1980543
+```
+
+These residual vectors are nearly identical. Any differences are from numerical rounding.
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+rstandard_compare_plot <-
+  tibble(
+    x = resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii)),
+    y = rstandard(bw_lm2)
+  ) |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point() +
+  theme_bw() +
+  coord_equal() +
+  xlab("resid(bw_lm2)/(sigma(bw_lm2)*sqrt(1-h_ii))") +
+  ylab("rstandard(bw_lm2)") +
+  geom_abline(
+    aes(
+      intercept = 0,
+      slope = 1,
+      col = "x=y"
+    )
+  ) +
+  labs(colour = "") +
+  scale_colour_manual(values = "red")
+
+print(rstandard_compare_plot)
+```
+
+[![](linear-model-diagnostics_files/figure-html/unnamed-chunk-21-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-21-1.png)
+
+------------------------------------------------------------------------
+
+Let’s add these residuals to the `tibble` of our dataset:
+
+Show R code
+
+``` downlit
+bw <-
+  bw |>
+  mutate(
+    fitted_lm2 = fitted(bw_lm2),
+    resid_lm2 = resid(bw_lm2),
+    resid_lm2_alt = weight - fitted_lm2,
+    std_resid_lm2 = rstandard(bw_lm2),
+    std_resid_lm2_alt =
+      resid_lm2 / (sigma(bw_lm2) * sqrt(1 - h_ii))
+  )
+
+bw |>
+  select(
+    sex,
+    age,
+    weight,
+    fitted_lm2,
+    resid_lm2,
+    std_resid_lm2
+  )
+```
+
+------------------------------------------------------------------------
+
+Now let’s build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram). In [Figure 9](#fig-marg-dist-resid), one group of [residuals](#def-resid-fitted) lies below zero and another lies well above zero, with very few in between:
+
+Show R code
+
+``` downlit
+resid_marginal_hist <-
+  bw |>
+  ggplot(aes(x = resid_lm2)) +
+  geom_histogram()
+
+print(resid_marginal_hist)
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-marg-dist-resid-1.png)](linear-model-diagnostics_files/figure-html/fig-marg-dist-resid-1.png "Figure 9: Marginal distribution of (nonstandardized) residuals")
+>
+> Figure 9: Marginal distribution of (nonstandardized) residuals
+
+Hard to tell with this small amount of data, but I’m a bit concerned that the histogram doesn’t show a bell-curve shape.
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+std_resid_marginal_hist <-
+  bw |>
+  ggplot(aes(x = std_resid_lm2)) +
+  geom_histogram()
+
+print(std_resid_marginal_hist)
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-marg-stresd-1.png)](linear-model-diagnostics_files/figure-html/fig-marg-stresd-1.png "Figure 10: Marginal distribution of standardized residuals")
+>
+> Figure 10: Marginal distribution of standardized residuals
+
+This standardized residual histogram looks similar, although the scale of the x-axis got narrower, because we divided by $\hat\sigma$ (roughly speaking).
+
+Still hard to tell if the distribution is Gaussian.
+
+------------------------------------------------------------------------
+
+## 3.2 QQ plot of standardized residuals
+
+Another way to assess whether the [standardized residuals](#def-stred) follow a [standard normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) is a **quantile-quantile (QQ) plot**.
+
+A [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) compares the empirical distribution of a dataset to a theoretical reference distribution. Each point corresponds to one observation:
+
+- The **x-axis** (Theoretical Quantiles) shows the $N(0,1)$ quantile corresponding to the plotting position $p_i$ used for the $i$th ordered residual. In R, [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) obtains these plotting positions from `ppoints(n)`.
+- The **y-axis** (Standardized Residuals) shows the observed standardized residuals, plotted in increasing order as $r_{(1)}\le\cdots\le r_{(n)}$. In QQ-plot terminology, these ordered values are [sample quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile). The QQ plot uses points $$\mathopen{}\left(\Phi^{-1}(p_i),\, r_{(i)}\right)\mathclose{}, \quad i = 1, \ldots, n,$$ where $p_i$ denotes the plotting positions returned by `ppoints(n)`. For the common midpoint choice $p_i=(i-0.5)/n$, the sample quantile at $p_i$ equals $r_{(i)}$. More generally, [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) pairs the $i$th ordered residual with the corresponding theoretical quantile computed from its plotting position. So both labels are correct: [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) emphasizes the quantile role (“Sample Quantiles”), while `autoplot.lm()` emphasizes the underlying ordered values (“Standardized residuals”).
+
+If the standardized residuals approximately follow $N(0,1)$, the points should fall approximately on a straight line.
+
+Show R code
+
+``` downlit
+library(ggfortify)
+# needed to make ggplot2::autoplot() work for `lm` objects
+
+qqplot_lm2_auto <-
+  bw_lm2 |>
+  autoplot(
+    which = 2, # options are 1:6; can do multiple at once
+    ncol = 1
+  ) +
+  theme_classic()
+
+print(qqplot_lm2_auto)
+```
+
+[![](linear-model-diagnostics_files/figure-html/unnamed-chunk-23-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-23-1.png)
+
+If the Gaussian model were correct, the points should fall approximately on the reference line.
+
+The **reference line** passes through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75: it connects $(\Phi^{-1}(0.25),\, \hat{Q}_{0.25})$ and $(\Phi^{-1}(0.75),\, \hat{Q}_{0.75})$, where $\Phi^{-1}$ is the standard normal [quantile function](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) and $\hat{Q}_p$ is the $p$-th sample quantile of the standardized residuals. If the standardized residuals are approximately $N(0,1)$, this line should be close to the identity line $y = x$, and the points should fall roughly along a straight line.
+
+Systematic deviations from the line suggest departures from normality:
+
+- **S-shaped curves**: heavier or lighter tails than the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
+- **Concave or convex curves**: skewness
+- **Individual points far from the line**: potential outliers
+
+Fig 2.4 panel (c) in Dobson and Barnett [\[1\]](#ref-dobson4e) is a little different; they didn’t specify how they produced it, but other statistical analysis systems do things differently from R.
+
+See also Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [§3.5.4](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3#Sec14:~:text=3.5.4%20Q%E2%80%93Q%20Plots%20and%20Normality).
+
+------------------------------------------------------------------------
+
+#### QQ plot: typical patterns
+
+[Figure 11](#fig-qqplot-patterns) shows how the shape of a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) appears in its [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot). The points form a [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) curve for the right-skewed [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) and a [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) curve for the left-skewed sample. When the tails are too heavy, the points fall below the line at the left end and above it at the right end. When the tails are too light, the reverse happens. The points from the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) sample stay close to the line, and those from the bimodal sample rise steeply in the middle and flatten toward both ends.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> set.seed(36) # seed chosen for Fig. 3.6 reproduction
+> n <- 150     # sample size as in @dunn2018generalized Fig. 3.6
+>
+> sims <- list(
+>   "Right skewed"    = rchisq(n, df = 3),
+>   "Left skewed"     = -rchisq(n, df = 3),
+>   "Tails too heavy" = rt(n, df = 3),
+>   "Tails too light" = runif(n, -sqrt(3), sqrt(3)),
+>   "True normal"     = rnorm(n),
+>   "Bimodal"         = c(rnorm(n / 2, -2.5), rnorm(n / 2, 2.5))
+> )
+>
+> old_par <- par(
+>   mfcol = c(2, 6),
+>   mar = c(3, 3, 2, 0.5),
+>   oma = c(0, 0, 0, 0)
+> )
+>
+> for (nm in names(sims)) {
+>   qqnorm(
+>     sims[[nm]],
+>     main = nm,
+>     xlab = "Theoretical Quantiles",
+>     ylab = "Sample Quantiles",
+>     pch = 1,
+>     cex = 0.6
+>   )
+>   qqline(sims[[nm]])
+>   hist(
+>     sims[[nm]],
+>     main = "",
+>     xlab = "Residuals",
+>     ylab = "Frequency",
+>     col = "grey70",
+>     border = "white",
+>     breaks = 15
+>   )
+> }
+> ```
+>
+> Show R code
+>
+> ``` downlit
+>
+> par(old_par)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-24-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-24-1.png "Figure 11: Typical QQ-plot patterns for six types of residual distribution. Adapted from @dunn2018generalized [Fig. 3.6], with thanks to the authors; reproduced here using simulated data (n = 150). Each column shows one distribution scenario: a QQ plot (top) paired with a histogram of the simulated data (bottom).")
+>
+> Figure 11: Typical QQ-plot patterns for six types of residual distribution. Adapted from Dunn and Smyth [\[2, Fig. 3.6\]](#ref-dunn2018generalized), with thanks to the authors; reproduced here using simulated data ($n = 150$). Each column shows one distribution scenario: a QQ plot (top) paired with a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of the simulated data (bottom).
+
+------------------------------------------------------------------------
+
+### 3.2.1 QQ plot - how it’s built
+
+To construct a QQ plot by hand:
+
+1.  Assign each standardized residual a **plotting position** $p_i$ based on its rank among the $n$ observations. R’s default formula for $n > 10$ is: $$p_i = \frac{\text{rank}_i - 0.5}{n}$$
+2.  Compute the **theoretical quantile**: $q_i = \Phi^{-1}(p_i)$, the value from $N(0,1)$ that corresponds to probability $p_i$.
+3.  Plot $(q_i, {\hat{\varepsilon}'{}}_i)$ — theoretical quantile $q_i$ on the x-axis, observed standardized residual ${\hat{\varepsilon}'{}}_i$ (see [Definition 5](#def-stred)) on the y-axis.
+4.  Add the **reference line** through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75.
+
+Show R code
+
+``` downlit
+bw <- bw |>
+  mutate(
+    # plotting position: (rank - 0.5) / n
+    p = (rank(std_resid_lm2) - 1 / 2) / n(),
+    expected_quantiles_lm2 = qnorm(p)
+  )
+
+qqplot_lm2 <-
+  bw |>
+  ggplot(
+    aes(
+      x = expected_quantiles_lm2,
+      y = std_resid_lm2,
+      col = sex,
+      shape = sex
+    )
+  ) +
+  geom_point() +
+  theme_classic() +
+  theme(legend.position = "none") + # removing the plot legend
+  ggtitle("Normal Q-Q") +
+  xlab("Theoretical Quantiles") +
+  ylab("Standardized residuals")
+
+# find the reference line through the (theoretical, empirical) quantile pairs
+# at probabilities 0.25 and 0.75:
+
+ps <- c(.25, .75) # reference probabilities
+a <- quantile(rstandard(bw_lm2), ps) # empirical quantiles
+b <- qnorm(ps) # theoretical quantiles
+
+qq_slope <- diff(a) / diff(b)
+qq_intcpt <- a[1] - b[1] * qq_slope
+
+qqplot_lm2 <-
+  qqplot_lm2 +
+  geom_abline(slope = qq_slope, intercept = qq_intcpt)
+```
+
+[Figure 12](#fig-qqplot-comparison) shows the same [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) built by hand with `ggplot2` ([Figure 12 (a)](#fig-qqplot-manual)), with base R ([Figure 12 (b)](#fig-qqplot-baser)), and with `ggfortify::autoplot()` ([Figure 12 (c)](#fig-qqplot-autoplot)). In every version, the smallest [standardized residuals](#def-stred) lie above the reference line and the largest lie below it, which is the pattern of tails lighter than [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> print(qqplot_lm2)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-26-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-26-1.png "Figure 12 (a): ggplot2 (manual construction)")
+>
+> \(a\) `ggplot2` (manual construction)
+>
+> Show R code
+>
+> ``` downlit
+> std_resid_lm2 <- rstandard(bw_lm2)
+>
+> qqnorm(
+>   std_resid_lm2,
+>   main = "Normal Q-Q",
+>   xlab = "Theoretical Quantiles",
+>   ylab = "Standardized residuals"
+> )
+> qqline(std_resid_lm2)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-27-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-27-1.png "Figure 12 (b): base R (qqnorm + qqline)")
+>
+> \(b\) base R (`qqnorm` + `qqline`)
+>
+> Show R code
+>
+> ``` downlit
+> library(ggfortify)
+> autoplot(
+>   bw_lm2,
+>   which = 2,
+>   ncol = 1
+> ) +
+>   theme_classic()
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-28-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-28-1.png "Figure 12 (c): ggfortify::autoplot()")
+>
+> \(c\) `ggfortify::autoplot()`
+>
+> Figure 12: Three equivalent ways to produce a QQ plot of the standardized residuals for the `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact). All three plots show the same data and reference line.
+
+------------------------------------------------------------------------
+
+## 3.3 Alternatives to the QQ plot
+
+A [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) compares [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile), which can be hard to picture. Two other plots make the same comparison with more familiar axes:
+
+- the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) of the [standardized residuals](#def-stred), drawn over a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf)
+- a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the standardized residuals, drawn over a [normal density](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
+
+In both plots, the normal curve has the same mean and the same [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) as the standardized residuals. With mean $\bar r$ and standard deviation $s_r$, the normal CDF is:
+
+$$\Phi\mathopen{}\left(\frac{r - \bar r}{s_r}\right)\mathclose{}
+\tag{7}$$
+
+> **NOTE:**
+>
+> **Example 4 (Two alternatives for the birthweight residuals)**  
+>
+> Show R code
+>
+> ``` downlit
+> grid <- seq(-4, 4, by = 0.02)
+> panels <- c("Empirical CDF", "Kernel density")
+>
+> # empirical CDF and kernel density of one set of residuals, on a grid
+> both_curves <- function(r, set) {
+>   kde <- density(r, from = min(grid), to = max(grid), n = length(grid))
+>   data.frame(
+>     r = rep(grid, times = 2),
+>     height = c(ecdf(r)(grid), kde$y),
+>     panel = rep(panels, each = length(grid)),
+>     set = set
+>   )
+> }
+>
+> # the Gaussian CDF and density with the mean and SD of the residuals
+> normal_curves <- function(r) {
+>   data.frame(
+>     r = rep(grid, times = 2),
+>     height = c(pnorm(grid, mean(r), sd(r)), dnorm(grid, mean(r), sd(r))),
+>     panel = rep(panels, each = length(grid))
+>   )
+> }
+>
+> set.seed(204)
+> simulated_y <- simulate(bw_lm2, nsim = 40)
+> simulated_curves <- lapply(seq_along(simulated_y), function(i) {
+>   sim_data <- transform(bw, weight = simulated_y[[i]])
+>   both_curves(rstandard(update(bw_lm2, data = sim_data)), set = i)
+> }) |>
+>   do.call(what = rbind)
+>
+> bw_resid <- rstandard(bw_lm2)
+> bw_curves <- both_curves(bw_resid, set = 0)
+>
+> # the dip: the lowest point between the two peaks of the density
+> bw_density <- subset(bw_curves, panel == "Kernel density")
+> is_dip <- diff(sign(diff(bw_density$height))) == 2
+> dip <- bw_density[which(is_dip) + 1, ]
+> sim_density <- subset(simulated_curves, panel == "Kernel density")
+> sim_at_dip <- subset(sim_density, abs(r - dip$r) < 1e-8)$height
+> n_lower <- sum(sim_at_dip <= dip$height)
+> n_peaks <- tapply(
+>   sim_density$height,
+>   sim_density$set,
+>   function(h) sum(diff(sign(diff(h))) == -2)
+> )
+> stopifnot(nrow(dip) == 1, length(sim_at_dip) == 40, n_lower == 0)
+> ```
+>
+> [Figure 13](#fig-qq-alternatives-bw) shows both plots for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of birthweight. With only 24 babies, even [residuals](#def-resid-fitted) from a true [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model would not follow the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve exactly. To show how much variation to expect, we simulated 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), refitted the model to each one, and drew their [standardized residuals](#def-stred) in gray.
+>
+> The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the birthweight residuals has two peaks, with a dip near 0.5. The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is nearly level at the same place, because few residuals have those values. Two peaks alone are not surprising: 17 of the 40 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) also have at least two. However, none of the simulated [densities](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) is as low as the birthweight density at the dip, so these plots cast some doubt on the Gaussian model.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot(mapping = aes(x = r, y = height)) +
+> >   geom_step(aes(group = set), data = simulated_curves, colour = "gray80") +
+> >   geom_step(aes(colour = "Residuals"), data = bw_curves) +
+> >   geom_line(aes(colour = "Gaussian"), data = normal_curves(bw_resid)) +
+> >   facet_wrap(~panel, scales = "free_y") +
+> >   scale_colour_manual(values = c(Residuals = "black", Gaussian = "red3")) +
+> >   labs(x = "Standardized residual", y = "", colour = "") +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two panels. In the left panel, the step curve of the birthweight residuals crosses the smooth Gaussian CDF several times and has only one small step between about -0.1 and 0.9. In the right panel, the density of the birthweight residuals has a high peak near -0.6, a dip near 0.5, and a lower peak near 1.2, while the Gaussian density has one peak at 0. Many gray curves from simulated samples surround the Gaussian curves.](linear-model-diagnostics_files/figure-html/qq-alternatives-bw-1.png)](linear-model-diagnostics_files/figure-html/qq-alternatives-bw-1.png "Figure 13: Standardized residuals of the birthweight interaction model, compared with a Gaussian distribution. Gray curves show 40 data sets simulated from the fitted model.")
+> >
+> > Figure 13: [Standardized residuals](#def-stred) of the birthweight [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, compared with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). Gray curves show 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) simulated from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+
+> **NOTE:**
+>
+> **Example 5 (Three views of a long right tail)**  
+>
+> Show R code
+>
+> ``` downlit
+> hers_resid <-
+>   fs::path_package("rme", "extdata/hersdata.dta") |>
+>   haven::read_dta() |>
+>   lm(formula = LDL ~ BMI + age) |>
+>   rstandard()
+> n_hers <- length(hers_resid)
+> n_tail <- sum(hers_resid > 3)
+> fitted_cdf <- function(r) pnorm(r, mean(hers_resid), sd(hers_resid))
+> expected_tail <- n_hers * (1 - fitted_cdf(3))
+> sorted_resid <- sort(hers_resid)
+> normal_cdf <- fitted_cdf(sorted_resid)
+> max_gap <- max(
+>   seq_len(n_hers) / n_hers - normal_cdf,
+>   normal_cdf - (seq_len(n_hers) - 1) / n_hers
+> )
+> ```
+>
+> In the [HERS data](../chapters/hers-linear-models.llms.md#sec-multiple-lm-hers), we regress LDL cholesterol on BMI and age. The fit uses 2,747 women, so sampling variation is small, and any departure from the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve is easier to trust.
+>
+> [Figure 14](#fig-qq-alternatives-hers) shows the [residuals](#def-resid-fitted) in three ways:
+>
+> - The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) shows the shape directly: the peak is left of the Gaussian peak, and the right tail is longer than the left tail.
+> - The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is close to the Gaussian [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) everywhere. The largest vertical gap is 0.048, and the long tail is almost invisible.
+> - The [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) shows the tail most clearly. In this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), 30 [standardized residuals](#def-stred) are larger than 3, and a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) would give about 4.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > grid <- seq(-4, 7, by = 0.02)
+> > curve_panels <- both_curves(hers_resid, set = 0)
+> > normal_panels <- normal_curves(hers_resid)
+> >
+> > p <- ppoints(n_hers)
+> > qq_points <- data.frame(
+> >   r = qnorm(p),
+> >   height = sorted_resid,
+> >   panel = "QQ plot"
+> > )
+> > qq_line <- data.frame(
+> >   r = range(qnorm(p)),
+> >   height = mean(hers_resid) + sd(hers_resid) * range(qnorm(p)),
+> >   panel = "QQ plot"
+> > )
+> >
+> > ggplot(mapping = aes(x = r, y = height)) +
+> >   geom_line(aes(colour = "Residuals"), data = curve_panels) +
+> >   geom_point(aes(colour = "Residuals"), data = qq_points, size = 0.6) +
+> >   geom_line(aes(colour = "Gaussian"), data = rbind(normal_panels, qq_line)) +
+> >   facet_wrap(~panel, scales = "free") +
+> >   scale_colour_manual(values = c(Residuals = "black", Gaussian = "red3")) +
+> >   labs(
+> >     x = "Standardized residual (QQ plot: Gaussian quantile)",
+> >     y = "",
+> >     colour = ""
+> >   ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three panels. In the first, the empirical CDF of the residuals almost covers the Gaussian CDF. In the second, the density of the residuals is higher than the Gaussian density, peaks slightly left of 0, and has a thin right tail out to about 6.5. In the third, the points of the QQ plot follow the line between about -2 and 2 and rise far above it on the right, up to about 6.5 where the line is near 3.5.](linear-model-diagnostics_files/figure-html/qq-alternatives-hers-1.png)](linear-model-diagnostics_files/figure-html/qq-alternatives-hers-1.png "Figure 14: Standardized residuals from a regression of LDL cholesterol on BMI and age in the HERS data, compared with a Gaussian distribution.")
+> >
+> > Figure 14: [Standardized residuals](#def-stred) from a regression of LDL cholesterol on BMI and age in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), compared with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+
+> **NOTE:**
+>
+> *Remark 1* (Choosing among the three plots). [Table 3](#tbl-qq-alternatives) lists what each plot shows well. The plots don’t replace each other, so we suggest a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) to see the shape and a [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) to check the tails.
+>
+> > **NOTE:**
+> >
+> > | Plot | Strength | Weakness |
+> > |:---|:---|:---|
+> > | [Kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) over [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) | Shows skewness and separate peaks directly | The curve depends on how much we smooth |
+> > | [Empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) over [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | Uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with no smoothing | Hides the tails, where both curves are close to 0 or 1 |
+> > | [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) | Shows the tails clearly | Takes practice to read |
+> >
+> > Table 3: Strengths and weaknesses of three plots for comparing [residuals](#def-resid-fitted) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+
+> **NOTE:**
+>
+> *Remark 2* (Avoiding the Kolmogorov–Smirnov p-value here). The largest vertical gap between the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) and the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) is the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) of the [Kolmogorov–Smirnov test](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test). Don’t use the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`ks.test()`](https://rdrr.io/r/stats/ks.test.html) for this comparison, because the normal curve uses a mean and a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) that we [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the same [residuals](#def-resid-fitted). The [R documentation](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/ks.test.html) says that the parameters “must be pre-specified and not estimated from the data”. For a formal test, use the Shapiro–Wilk test, which allows for an unknown mean and standard deviation.
+
+## 3.4 Formal diagnostic tests for linear regression assumptions
+
+Graphical diagnostics are usually the first step, but formal tests can provide numerical summaries.
+
+For linear regression [residuals](#def-resid-fitted), four common tests are:
+
+- [`fligner.test()`](https://rdrr.io/r/stats/fligner.test.html) for equal [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across groups (the Fligner–Killeen test).
+- Levene / Brown–Forsythe test (a median-centered Levene variant, where standard Levene centers on group sample means, and Brown–Forsythe centers on group medians for more robustness; e.g., via `car::leveneTest(..., center = median)` or equivalent code).
+- [`lmtest::bptest()`](https://rdrr.io/pkg/lmtest/man/bptest.html) for error variance that changes with the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) (the [Breusch–Pagan test](#def-breusch-pagan)).
+- [`shapiro.test()`](https://rdrr.io/r/stats/shapiro.test.html) / [Shapiro–Wilk test](https://en.wikipedia.org/wiki/Shapiro%E2%80%93Wilk_test) for normality.
+
+------------------------------------------------------------------------
+
+#### Fligner–Killeen test (homoskedasticity across groups)
+
+Suppose residuals are split into groups ($g = 1, \ldots, G$), for example by a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var).
+
+The test starts from absolute deviations from each group median: $$d_{gi} = |e_{gi} - \text{median}(e_{g1}, \ldots, e_{g,n_g})|.$$
+
+After ranking the pooled $d_{gi}$ values, the Fligner–Killeen statistic is built from normal scores of those ranks.
+
+Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) of equal variances, the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is approximately $\chi^2_{G-1}$. Small [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) suggest [heteroskedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked).
+
+------------------------------------------------------------------------
+
+#### Levene / Brown–Forsythe test (homoskedasticity across groups)
+
+Levene’s test transforms residuals to within-group absolute deviations: $$z_{gi} = |e_{gi} - c_g|,$$ where $c_g$ is the group center.
+
+Classical Levene uses the group sample mean for $c_g$. Brown–Forsythe uses the group median, which is more robust.
+
+Then run a [one-way ANOVA](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) on $z_{gi}$ by group: $$F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}}
+\sim F_{G-1, N-G}
+\quad\text{under }H_0.$$
+
+Small p-values suggest unequal residual variance.
+
+For [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr), Kutner et al. [\[5, pp. 116–117\]](#ref-kutner2005applied) describes the Brown–Forsythe test by splitting observations into two $X$-level groups (low versus high), computing absolute deviations from each group median, and applying a two-sample pooled-variance t test: let $$z_{ij} = |e_{ij} - \tilde e_i|,$$ where $j$ indexes observations within group $i$, and $\tilde e_i$ is the median residual in group $i$. Then: $$t_{\text{BF}} =
+\frac{\bar z_{1} - \bar z_{2}}
+{s_p \sqrt{1/n_{1} + 1/n_{2}}},
+\quad
+t_{\text{BF}} \approx t_{n_{1}+n_{2}-2}
+\text{ under }H_0.$$ Here, $\bar z_{1}$ and $\bar z_{2}$ are the sample means of the $z_{ij}$ values in groups $i=1$ and $i=2$, $s_p$ is their pooled [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), and $n_{1}, n_{2}$ are the two group sample sizes. Large $|t_{\text{BF}}|$ indicates nonconstant residual variance.
+
+#### Breusch–Pagan test (variance changing with covariates)
+
+The Fligner–Killeen and Levene tests compare residual [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across the levels of a grouping variable. The [Breusch–Pagan test](#def-breusch-pagan) instead asks whether the error variance changes with the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) themselves, which can be continuous [\[6\]](#ref-breusch1979simple).
+
+> **NOTE:**
+>
+> **Definition 6 (Auxiliary regression)** Let $\hat{\varepsilon}_1, \ldots, \hat{\varepsilon}_n$ be the [residuals](#def-resid-fitted) from a fitted [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), and let $z_i$ be a vector of $q$ covariates for observation $i$ (by default, the model’s own predictors, without the intercept).
+>
+> The **auxiliary regression** is the ordinary least-squares regression of the squared residuals $\hat{\varepsilon}_i^2$ on $z_i$, with an intercept; let $R^2_{\text{aux}}$ be its [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared).
+
+> **NOTE:**
+>
+> **Definition 7 (Studentized Breusch–Pagan statistic)** With $R^2_{\text{aux}}$ the coefficient of determination of the auxiliary regression ([Definition 6](#def-auxiliary-regression)), the **studentized Breusch–Pagan statistic** [\[7\]](#ref-koenker1981note) is:
+>
+> $$\text{BP} \stackrel{\text{def}}{=}n R^2_{\text{aux}}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Definition 8 (Original Breusch–Pagan statistic)** In contrast to [Equation 8](#eq-breusch-pagan-stat), the **original Breusch–Pagan statistic** [\[6\]](#ref-breusch1979simple) uses $\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\varepsilon}_i^2$ and regresses $g_i \stackrel{\text{def}}{=}\hat{\varepsilon}_i^2 / \hat{\sigma}^2$ on $z_i$; the statistic is half of that regression’s explained sum of squares.
+
+> **NOTE:**
+>
+> **Theorem 5 (Null distribution of the Breusch–Pagan statistic)** Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the error variance is constant, ${\operatorname{Var}\mathopen{}\left(Y_i \mid z_i\right)\mathclose{}} = \sigma^2$ for every $i$, both versions of the Breusch–Pagan statistic are approximately $\chi^2_q$ in large samples. The original version also assumes Gaussian errors [\[6\]](#ref-breusch1979simple); the studentized version does not [\[7\]](#ref-koenker1981note).
+
+The proof uses large-sample score-test theory, which is beyond the scope of these notes; see Breusch and Pagan [\[6\]](#ref-breusch1979simple) and Koenker [\[7\]](#ref-koenker1981note).
+
+The null hypothesis concerns the errors, not the residuals: even when the error variance is constant, the residual variances differ with [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) ([Equation 4](#eq-var-resid-leverage)).
+
+Large values of the statistic, and small [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value), suggest that the error variance changes with $z_i$.
+
+> **NOTE:**
+>
+> **Example 6 (Breusch–Pagan test for the `birthweight` interaction model)** For the [`birthweight` interaction model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), $z_i$ holds sex, gestational age, and their [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), so $q = 3$. We fit both auxiliary regressions by hand and compare the results with [`lmtest::bptest()`](https://rdrr.io/pkg/lmtest/man/bptest.html):
+>
+> Show R code
+>
+> ``` downlit
+> bp_data <-
+>   bw |>
+>   mutate(
+>     resid_sq = resid(bw_lm2)^2,
+>     g = resid_sq / mean(resid_sq)
+>   )
+>
+> bp_n <- nobs(bw_lm2)
+>
+> bp_aux <- lm(resid_sq ~ sex + age + sex:age, data = bp_data)
+> bp_r2 <- summary(bp_aux)$r.squared
+> bp_stat <- bp_n * bp_r2
+> bp_p <- pchisq(bp_stat, df = 3, lower.tail = FALSE)
+>
+> bp_aux_g <- lm(g ~ sex + age + sex:age, data = bp_data)
+> bp_ess <- sum((fitted(bp_aux_g) - mean(bp_data$g))^2)
+> bp_orig <- bp_ess / 2
+> bp_orig_p <- pchisq(bp_orig, df = 3, lower.tail = FALSE)
+>
+> lmtest::bptest(bw_lm2)
+> #> 
+> #>  studentized Breusch-Pagan test
+> #> 
+> #> data:  bw_lm2
+> #> BP = 2.504, df = 3, p-value = 0.475
+> lmtest::bptest(bw_lm2, studentize = FALSE)
+> #> 
+> #>  Breusch-Pagan test
+> #> 
+> #> data:  bw_lm2
+> #> BP = 0.8871, df = 3, p-value = 0.829
+> ```
+>
+> By [Definition 7](#def-breusch-pagan), the studentized statistic is:
+>
+> $$\begin{aligned}
+> \text{BP}
+> &\stackrel{\text{def}}{=}n R^2_{\text{aux}}
+> && \text{(definition of the studentized statistic)}
+> \\
+> &= 24 \times 0.10435
+> && \text{(substitute } n \text{ and } R^2_{\text{aux}}\text{)}
+> \\
+> &\approx 2.504
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{9}$$
+>
+> and the original statistic is:
+>
+> $$\begin{aligned}
+> \text{BP}_{\text{orig}}
+> &\stackrel{\text{def}}{=}\tfrac{1}{2} \text{ESS}_g
+> && \text{(definition of the original statistic)}
+> \\
+> &= \tfrac{1}{2} \times 1.7742
+> && \text{(substitute the explained sum of squares)}
+> \\
+> &\approx 0.887
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Comparing each value with a $\chi^2_3$ distribution ([Theorem 5](#thm-breusch-pagan-null)) gives $p \approx 0.47$ for the studentized statistic and $p \approx 0.83$ for the original statistic, which match `bptest()`. Neither test gives evidence that the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) changes with sex or gestational age. The two statistics differ noticeably. The original statistic divides the explained sum of squares by 2, which is the variance of $\varepsilon_i^2 / \sigma^2$ when the errors are Gaussian, and so the variance that $g_i$ approaches in large samples under Gaussian errors; the studentized statistic equals the same explained sum of squares divided by the mean squared deviation of the $g_i$ values (their variance with divisor $n$) instead, which here is about 0.71. A non-significant result from only 24 babies is weak evidence that the variance is constant, so we would still look at the residual plots.
+
+------------------------------------------------------------------------
+
+#### Shapiro–Wilk test (normality of standardized residuals)
+
+For ordered [standardized residuals](#def-stred) $r_{(1)} \le \cdots \le r_{(n)}$, the Shapiro–Wilk statistic is: $$W =
+\frac{\mathopen{}\left(\sum_{i=1}^n a_i r_{(i)}\right)\mathclose{}^2}
+{\sum_{i=1}^n (r_i - \bar r)^2},$$ where $a_i$ are constants from normal-order-statistic moments. The numerator uses ordered residuals $r_{(i)}$, while the denominator uses the original (unordered) residuals.
+
+If residuals are Gaussian, $W$ tends to be close to 1. Small $W$ (and small p-value) indicates departure from normality.
+
+------------------------------------------------------------------------
+
+#### Numerical example (`birthweight` interaction model)
+
+Show R code
+
+``` downlit
+diag_bw <-
+  broom::augment(bw_lm2, data = bw) |>
+  transmute(
+    sex,
+    resid_lm2 = .resid,
+    std_resid_lm2 = .std.resid
+  )
+
+fligner_bw <- fligner.test(resid_lm2 ~ sex, data = diag_bw)
+
+levene_bw <-
+  diag_bw |>
+  group_by(sex) |>
+  mutate(
+    med_resid = median(resid_lm2),
+    abs_dev = abs(resid_lm2 - med_resid)
+  ) |>
+  ungroup()
+
+levene_fit <- aov(abs_dev ~ sex, data = levene_bw)
+levene_tab <- summary(levene_fit)[[1]]
+levene_F <- unname(levene_tab[1, "F value"])
+levene_p <- unname(levene_tab[1, "Pr(>F)"])
+
+shapiro_bw <- shapiro.test(diag_bw$std_resid_lm2)
+
+tibble(
+  test = c(
+    "Fligner--Killeen: equal variance by sex",
+    "Levene/Brown--Forsythe: equal variance by sex",
+    "Shapiro--Wilk: normality of standardized residuals"
+  ),
+  statistic = c(
+    unname(fligner_bw$statistic),
+    levene_F,
+    unname(shapiro_bw$statistic)
+  ),
+  p_value = c(
+    fligner_bw$p.value,
+    levene_p,
+    shapiro_bw$p.value
+  )
+) |>
+  mutate(
+    statistic = signif(statistic, 4),
+    p_value = signif(p_value, 4)
+  )
+```
+
+Interpretation rule: for all three tests in this table, a small p-value is evidence against the corresponding model assumption.
+
+Compared with visual diagnostics:
+
+- Fligner–Killeen / Levene summarizes the same heteroskedasticity signal that we inspect in residuals-vs-fitted ([Figure 15](#fig-bw_lm2-resid-vs-fitted)) and scale-location ([Figure 23](#fig-bw-scale-loc)) plots.
+- Shapiro–Wilk summarizes the same normality signal that we inspect in [QQ plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) ([Figure 12 (c)](#fig-qqplot-autoplot)) and standardized-residual [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) ([Figure 10](#fig-marg-stresd)).
+- Use tests and plots together: the tests provide a single numerical summary, while the plots show the shape and practical size of departures.
+
+------------------------------------------------------------------------
+
+## 3.5 Conditional distributions of residuals
+
+If our [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$ and [standardized residuals](#def-stred) ${\hat{\varepsilon}'{}}_i$ should have:
+
+- an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
+- a mean of 0
+- a [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)
+
+This mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) structure should be true **for every** value of $x$.
+
+------------------------------------------------------------------------
+
+If we didn’t correctly guess the functional form of the linear component of the mean, for covariate vector $x = (x_1,\ldots,x_p)$, $${\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p$$
+
+Then the residuals might have nonzero mean.
+
+Regardless of whether we guessed the [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) correctly, the variance of the residuals might differ between values of $x$.
+
+------------------------------------------------------------------------
+
+#### Residuals versus fitted values
+
+To look for these issues, we can plot the residuals $\hat{\varepsilon}_i$ against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat y_i$ ([Figure 15](#fig-bw_lm2-resid-vs-fitted)).
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> autoplot(bw_lm2, which = 1, ncol = 1) |> print()
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-31-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-31-1.png "Figure 15: birthweight model: residuals versus fitted values")
+>
+> Figure 15: `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact): [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value)
+
+If the model is correct, the blue line should stay flat and close to 0, and the cloud of dots should have the same vertical spread regardless of the fitted value.
+
+If not, we probably need to change the functional form of the linear component of the mean, $${\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p$$
+
+------------------------------------------------------------------------
+
+#### Example: PLOS Medicine title length data
+
+(Adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), §6.7.1)
+
+In [Figure 16](#fig-plos), articles with more authors tend to have longer titles, and the increase levels off as the number of authors grows. Title lengths vary widely among articles with the same number of authors.
+
+Show R code
+
+``` downlit
+data(PLOS, package = "dobson")
+library(ggplot2)
+fig1 = 
+  PLOS |> 
+  ggplot(
+    aes(x = authors,
+        y = nchar)
+  ) +
+  geom_point() +
+  theme(legend.position = "bottom") +
+  labs(col = "") +
+  guides(col=guide_legend(ncol=3))
+fig1
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-1.png "Figure 16: Number of authors versus title length in PLOS Medicine articles")
+>
+> Figure 16: Number of authors versus title length in *PLOS Medicine* articles
+
+------------------------------------------------------------------------
+
+##### Linear fit
+
+Show R code
+
+``` downlit
+lm_PLOS_linear = lm(
+  formula = nchar ~ authors, 
+  data = PLOS)
+```
+
+In [Figure 17](#fig-plos-lm), the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line rises at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), but the smooth curve through the [residuals](#def-resid-fitted) is arched: it is below zero at the smallest and largest [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) and above zero in between. This arch suggests that mean title length is not a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of the number of authors.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> fig2 = fig1 +
+>   geom_smooth(
+>     method = "lm", 
+>               fullrange = TRUE,
+>               aes(col = "lm(y ~ x)"))
+> fig2
+>
+> library(ggfortify)
+> autoplot(lm_PLOS_linear, which = 1, ncol = 1)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-1.png "Figure 17 (a): Data and fit")
+>
+> \(a\) Data and fit
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-2.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-2.png "Figure 17 (b): Residuals vs fitted")
+>
+> \(b\) Residuals vs fitted
+>
+> Figure 17: Number of authors versus title length in *PLOS Medicine*, with linear model fit
+
+------------------------------------------------------------------------
+
+##### Quadratic fit
+
+Show R code
+
+``` downlit
+lm_PLOS_quad = lm(
+  formula = nchar ~ authors + I(authors^2), 
+  data = PLOS)
+```
+
+[Figure 18](#fig-plos-lm-quad) adds the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit. The quadratic curve rises, peaks, and then declines at the largest numbers of authors.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> fig3 = 
+>   fig2 + 
+> geom_smooth(
+>     method = "lm",
+>     fullrange = TRUE,
+>     formula = y ~ x + I(x ^ 2),
+>     aes(col = "lm(y ~ x + I(x^2))")
+>   )
+> fig3
+>
+> autoplot(lm_PLOS_quad, which = 1, ncol = 1)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-quad-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-quad-1.png "Figure 18 (a): Data and fit")
+>
+> \(a\) Data and fit
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-quad-2.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-quad-2.png "Figure 18 (b): Residuals vs fitted")
+>
+> \(b\) Residuals vs fitted
+>
+> Figure 18: Number of authors versus title length in *PLOS Medicine*, with quadratic model fit
+
+------------------------------------------------------------------------
+
+##### Linear versus quadratic fits
+
+[Figure 19](#fig-plos-lm-resid2) puts the two [residual](#def-resid-fitted) plots side by side. The arch in the linear model’s smooth curve is much flatter for the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) model, although that curve still falls below zero at both ends.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggfortify)
+> autoplot(lm_PLOS_linear, which = 1, ncol = 1)
+>
+> autoplot(lm_PLOS_quad, which = 1, ncol = 1)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-resid2-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-resid2-1.png "Figure 19 (a): Linear")
+>
+> \(a\) Linear
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-resid2-2.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-resid2-2.png "Figure 19 (b): Quadratic")
+>
+> \(b\) Quadratic
+>
+> Figure 19: Residuals versus fitted plot for linear and quadratic fits to `PLOS` data
+
+------------------------------------------------------------------------
+
+##### Cubic fit
+
+Show R code
+
+``` downlit
+lm_PLOS_cub = lm(
+  formula = nchar ~ authors + I(authors^2) + I(authors^3), 
+  data = PLOS)
+```
+
+In [Figure 20](#fig-plos-lm-cubic), the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curve rises, stays nearly flat, and then turns upward at the largest numbers of authors. The smooth curve through its [residuals](#def-resid-fitted) stays close to zero.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> fig4 = 
+>   fig3 + 
+> geom_smooth(
+>     method = "lm",
+>     fullrange = TRUE,
+>     formula = y ~ x + I(x ^ 2) + I(x ^ 3),
+>     aes(col = "lm(y ~ x + I(x^2) + I(x ^ 3))")
+>   )
+> fig4
+>
+> autoplot(lm_PLOS_cub, which = 1, ncol = 1)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-cubic-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-cubic-1.png "Figure 20 (a): Data and fit")
+>
+> \(a\) Data and fit
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-lm-cubic-2.png)](linear-model-diagnostics_files/figure-html/fig-plos-lm-cubic-2.png "Figure 20 (b): Residuals vs fitted")
+>
+> \(b\) Residuals vs fitted
+>
+> Figure 20: Number of authors versus title length in *PLOS Medicine*, with cubic model fit
+
+------------------------------------------------------------------------
+
+##### Logarithmic fit
+
+Show R code
+
+``` downlit
+lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
+```
+
+In [Figure 21](#fig-plos-log), the logarithmic curve rises quickly at first and then more and more slowly. Unlike the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) and [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curves, it never changes direction. The smooth curve through its [residuals](#def-resid-fitted) is close to zero, falling slightly below zero at both ends.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> fig5 = fig4 + 
+>   geom_smooth(
+>     method = "lm",
+>     fullrange = TRUE,
+>     formula = y ~ log(x),
+>     aes(col = "lm(y ~ log(x))")
+>   )
+> fig5
+>
+> autoplot(lm_PLOS_log, which = 1, ncol = 1)
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-log-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-log-1.png "Figure 21 (a): Data and fit")
+>
+> \(a\) Data and fit
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-log-2.png)](linear-model-diagnostics_files/figure-html/fig-plos-log-2.png "Figure 21 (b): Residuals vs fitted")
+>
+> \(b\) Residuals vs fitted
+>
+> Figure 21: logarithmic fit
+
+------------------------------------------------------------------------
+
+##### Model selection
+
+Show R code
+
+``` downlit
+anova(lm_PLOS_linear, lm_PLOS_quad)
+```
+
+> **NOTE:**
+>
+> Table 4: linear vs quadratic
+
+Show R code
+
+``` downlit
+anova(lm_PLOS_quad, lm_PLOS_cub)
+```
+
+> **NOTE:**
+>
+> Table 5: quadratic vs cubic
+
+------------------------------------------------------------------------
+
+##### AIC/BIC
+
+Show R code
+
+``` downlit
+AIC(lm_PLOS_quad)
+#> [1] 8567.61
+AIC(lm_PLOS_cub)
+#> [1] 8554.51
+```
+
+Show R code
+
+``` downlit
+AIC(lm_PLOS_cub)
+#> [1] 8554.51
+AIC(lm_PLOS_log)
+#> [1] 8543.63
+```
+
+Show R code
+
+``` downlit
+BIC(lm_PLOS_cub)
+#> [1] 8578.4
+BIC(lm_PLOS_log)
+#> [1] 8557.97
+```
+
+------------------------------------------------------------------------
+
+##### Extrapolation is dangerous
+
+[Figure 22](#fig-plos-multifit) extends all four fits past the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), which stop at 30 authors. Beyond that number, the fits disagree sharply: the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curve climbs steeply, and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) curve falls below zero, which is impossible for a title length. The linear and logarithmic fits change much more gradually.
+
+Show R code
+
+``` downlit
+fig_all = fig5 +
+  xlim(0, 60)
+fig_all
+```
+
+> **NOTE:**
+>
+> [![](linear-model-diagnostics_files/figure-html/fig-plos-multifit-1.png)](linear-model-diagnostics_files/figure-html/fig-plos-multifit-1.png "Figure 22: Number of authors versus title length in PLOS Medicine")
+>
+> Figure 22: Number of authors versus title length in *PLOS Medicine*
+
+------------------------------------------------------------------------
+
+#### Scale-location plot
+
+> **NOTE:**
+>
+> **Definition 9 (Scale-location plot)** A **scale-location plot** graphs $\sqrt{\mathopen{}\left|{\hat{\varepsilon}'{}}_i\right|\mathclose{}}$, the square root of the absolute value of each [standardized residual](#def-stred), against the corresponding [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat y_i$.
+
+Taking the absolute value folds the negative [residuals](#def-resid-fitted) onto the positive ones, so the height of the cloud of points tracks the spread of the residuals instead of their sign. Taking the square root then shrinks the large values of $\mathopen{}\left|{\hat{\varepsilon}'{}}_i\right|\mathclose{}$, which makes the cloud less skewed.
+
+> **NOTE:**
+>
+> **Example 7 (Scale-location plot for the `birthweight` model)** [Figure 23](#fig-bw-scale-loc) shows the [scale-location plot](#def-scale-location-plot) for the `birthweight` [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > autoplot(bw_lm2, which = 3, ncol = 1) |> print()
+> > ```
+> >
+> > [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-37-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-37-1.png "Figure 23: Scale-location plot of birthweight data")
+> >
+> > Figure 23: Scale-location plot of `birthweight` data
+>
+> The blue trend line is roughly flat, so this plot shows no clear sign that the residual [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) changes with the fitted value.
+
+Unlike the residuals-versus-fitted plot ([Figure 15](#fig-bw_lm2-resid-vs-fitted)), the blue line in a scale-location plot doesn’t need to be near 0, but it should be flat. If the standardized residuals have a standard [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), the line should sit near ${\mathbb{E}\mathopen{}\left[\sqrt{\mathopen{}\left|Z\right|\mathclose{}}\right]\mathclose{}} \approx 0.82$, where $Z \sim {\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}$:
+
+``` downlit
+gamma(3 / 4) * 2^(1 / 4) / sqrt(pi)
+#> [1] 0.822179
+```
+
+If the line trends upward or downward, the residual variance $\sigma^2$ might not be constant. In a residuals-versus-fitted plot, the same problem shows up as a funnel shape; transforming the outcome $Y$ (for example, with $\log{Y}$ or $\sqrt{Y}$) or using a model that allows non-constant variance can help [\[8, Sec. 3.3.3\]](#ref-james2021islr2e).
+
+> **NOTE:**
+>
+> **Example 8 (Scale-location plot when the variance is not constant)** [Figure 24](#fig-scale-loc-hetero) shows a scale-location plot for simulated data whose residual [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows in proportion to the mean. The blue line slopes clearly upward, which is the pattern that signals non-constant variance.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > set.seed(1)
+> > sim_hetero <- tibble::tibble(
+> >   x = runif(200, min = 1, max = 10),
+> >   y = rnorm(200, mean = 2 * x, sd = 0.5 * x)
+> > )
+> > lm(y ~ x, data = sim_hetero) |>
+> >   autoplot(which = 3, ncol = 1) |>
+> >   print()
+> > ```
+> >
+> > [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-39-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-39-1.png "Figure 24: Scale-location plot for simulated data with non-constant variance")
+> >
+> > Figure 24: Scale-location plot for simulated data with non-constant variance
+
+------------------------------------------------------------------------
+
+#### Residuals versus leverage
+
+We can also plot our standardized residuals against “[leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage)”, which roughly speaking is a measure of how unusual each $x_i$ value is. Very unusual $x_i$ values can have extreme effects on the model fit, so we might want to remove those observations as outliers, particularly if they have large residuals.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> autoplot(bw_lm2, which = 5, ncol = 1) |> print()
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-40-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-40-1.png "Figure 25: birthweight model with interactions: residuals versus leverage")
+>
+> Figure 25: `birthweight` [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact): [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage)
+
+The blue line should be relatively flat and close to 0 here. The curved dashed contour lines show where [Cook’s distance](#def-cooks-distance) equals 0.5 and 1; observations near or beyond those contours have substantial influence on the fit (see [Section 4.1](#sec-cooks-distance)).
+
+------------------------------------------------------------------------
+
+# 4 Influence, hand-built diagnostics and independence
+
+## 4.1 Cook’s distance
+
+> **TIP:**
+>
+> This section is adapted from Dobson and Barnett [\[1, Sec. 6.3\]](#ref-dobson4e).
+
+[Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation’s influence on the model fit. [Cook’s distance](#def-cooks-distance) [\[9\]](#ref-cook1977detection) combines them into a single diagnostic.
+
+> **NOTE:**
+>
+> **Definition 10 (Cook’s distance)** For [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with $p$ parameters, the **Cook’s distance** for observation $i$ is
+>
+> $$D_i
+> \stackrel{\text{def}}{=}\frac{{(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}^{\top}
+> {\mathbf{X}}^{\top}\mathbf{X}
+> (\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}{p\,\hat{\sigma}^2}
+> \tag{11}$$
+>
+> where $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$ is the least-squares estimate obtained after deleting observation $i$.
+
+Because refitting the model $n$ times is expensive, [Equation 11](#eq-cooks-distance-def) has an equivalent closed-form expression that uses only quantities from the full-data fit:
+
+$$D_i = \frac{({\hat{\varepsilon}'{}}_i)^2}{p} \cdot \frac{h_{ii}}{1-h_{ii}}
+\tag{12}$$
+
+where ${\hat{\varepsilon}'{}}_i$ is the [standardized residual](#def-stred) ([Definition 5](#def-stred)) and $h_{ii}$ is the leverage (diagonal of the [hat matrix](#def-hat-matrix), [Definition 4](#def-hat-matrix)).
+
+> **NOTE:**
+>
+> **Example 9** Consider a regression with $p = 2$ parameters. Suppose observation $i$ has standardized residual ${\hat{\varepsilon}'{}}_i = 2$ and leverage $h_{ii} = 0.3$. Applying [Equation 12](#eq-cooks-distance-formula),
+>
+> $$D_i = \frac{(2)^2}{2} \cdot \frac{0.3}{1 - 0.3} = 2 \cdot 0.43 \approx 0.86.$$
+
+[Equation 12](#eq-cooks-distance-formula) shows that influence has two ingredients:
+
+- **Residual size** ($({\hat{\varepsilon}'{}}_i)^2$): a poorly fitted observation pushes $D_i$ up regardless of its leverage.
+- **Leverage** ($h_{ii}/(1-h_{ii})$): high leverage amplifies the effect of even a moderate residual.
+
+An observation must be both unusual in its predictor values *and* poorly fitted to have a large Cook’s distance.
+
+#### Cook’s distance plot
+
+We can visualize Cook’s distances for all observations using `autoplot` with `which = 4` ([Figure 26](#fig-bw-cooks-distance)).
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> autoplot(bw_lm2, which = 4, ncol = 1) |> print()
+> ```
+>
+> [![](linear-model-diagnostics_files/figure-html/unnamed-chunk-41-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-41-1.png "Figure 26: Cook’s distance for birthweight model with interactions")
+>
+> Figure 26: [Cook’s distance](../chapters/linear-model-diagnostics.llms.md#def-cooks-distance) for `birthweight` [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
+
+A commonly cited rule of thumb [\[1, Sec. 6.3\]](#ref-dobson4e) flags observation $i$ as influential if
+
+$$D_i > 1$$
+
+A more conservative threshold is $D_i > 4/n$ [\[10\]](#ref-bollen1990regression).
+
+Observations exceeding either threshold warrant closer inspection: check whether they represent genuine data or recording errors, and consider refitting the model with and without them to assess sensitivity.
+
+The residuals-versus-leverage plot ([Figure 25](#fig-bw_lm2_resid-vs-leverage)) also displays Cook’s distance contours as curved dashed lines. An observation lying near or beyond a contour line has substantial influence on the fit.
+
+Computing Cook’s distances in R:
+
+Show R code
+
+``` downlit
+cooks.distance(bw_lm2)
+#>           1           2           3           4           5           6 
+#> 0.138666533 0.088394496 0.038580119 0.003306326 0.029380480 0.012546308 
+#>           7           8           9          10          11          12 
+#> 0.003700182 0.074772987 0.024651000 0.003389576 0.031165758 0.115007141 
+#>          13          14          15          16          17          18 
+#> 0.539629434 0.054112479 0.001002262 0.079551451 0.029067335 0.028360493 
+#>          19          20          21          22          23          24 
+#> 0.000107797 0.098092422 0.003781150 0.114688577 0.073731478 0.003576445
+```
+
+> **NOTE:**
+>
+> **Exercise 2** Verify [Equation 12](#eq-cooks-distance-formula) for the observations in `bw_lm2`: compute $D_i$ using the [standardized residuals](#def-stred) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) values.
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Show R code
+>
+> ``` downlit
+> r_prime <- rstandard(bw_lm2)
+> h <- hatvalues(bw_lm2)
+> p <- length(coef(bw_lm2))
+>
+> D_manual <- (r_prime^2 / p) * (h / (1 - h))
+> head(D_manual, 3)
+> #>         1         2         3 
+> #> 0.1386665 0.0883945 0.0385801
+> ```
+
+> **NOTE:**
+>
+> **Exercise 3** In the setting of [Exercise 2](#exr-cooks-d-formula), check that your computed $D_i$ values match `cooks.distance(bw_lm2)`.
+
+> **NOTE:**
+>
+> *Solution 2*. Compare `D_manual` from [Solution 1](#sol-cooks-d-formula) with the built-in values:
+>
+> Show R code
+>
+> ``` downlit
+> cbind(manual = D_manual, builtin = cooks.distance(bw_lm2)) |> head(3)
+> #>      manual   builtin
+> #> 1 0.1386665 0.1386665
+> #> 2 0.0883945 0.0883945
+> #> 3 0.0385801 0.0385801
+> ```
+
+## 4.2 Outliers
+
+A single unusual [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can come from a mistake in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), or it can be the most interesting observation in the study.
+
+> **NOTE:**
+>
+> **Definition 11 (Outlier in a regression model)**  
+>
+> An **outlier** in a regression model is “a point that does not fit the current model” [\[11, Sec. 7.3\]](#ref-faraway2002practical).
+
+A large [residual](#def-resid-fitted) can show that an observation is an [outlier](#def-lm-outlier). To say how large is unusual, we compare the residual with its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd). The [standardized residual](#def-stred) does so, but an extreme observation also makes $\hat{\sigma}$ larger, which makes its own standardized residual smaller. The next definition avoids this problem.
+
+> **NOTE:**
+>
+> **Definition 12 (Externally studentized residual)**  
+>
+> The **externally studentized residual** (also called the **jackknife residual**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is its [residual](#def-resid-fitted) divided by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that does not use observation $i$ [\[11, Sec. 7.3\]](#ref-faraway2002practical), [\[12\]](#ref-wikipedia_externally_studentized_residual):
+>
+> $$t_i \stackrel{\text{def}}{=}\frac{\hat{\varepsilon}_i}{\hat{\sigma}_{(-i)} \sqrt{1 - h_{ii}}}
+> \tag{13}$$
+>
+> Here $\hat{\sigma}_{(-i)}$ is the estimated residual standard deviation from the model [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) without observation $i$.
+
+If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) linear model is correct and has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), then $t_i$ has a t distribution with $n- p - 1$ degrees of freedom [\[11, Sec. 7.3\]](#ref-faraway2002practical). We usually look at the largest of the $n$ residuals, so each [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) needs a correction for making $n$ comparisons.
+
+> **NOTE:**
+>
+> **Example 10 (An outlier in the WCGS cholesterol data)**  
+>
+> Show R code
+>
+> ``` downlit
+> wcgs_chol <- rmb::wcgs |>
+>   haven::zap_labels() |>
+>   dplyr::filter(!is.na(chol), !is.na(bmi))
+>
+> chol_fit <- lm(chol ~ bmi, data = wcgs_chol)
+> chol_t <- rstudent(chol_fit)
+> outlier <- which.max(abs(chol_t))
+>
+> n_men <- nrow(wcgs_chol)
+> outlier_p <- 2 * pt(-abs(chol_t[[outlier]]), df = n_men - 3)
+> outlier_p_adjusted <- min(1, n_men * outlier_p)
+> stopifnot(outlier_p_adjusted < 0.001)
+> second_p_adjusted <- n_men * 2 *
+>   pt(-sort(abs(chol_t), decreasing = TRUE)[[2]], df = n_men - 3)
+>
+> outlier_h <- hatvalues(chol_fit)[[outlier]]
+> h_ratio <- outlier_h / mean(hatvalues(chol_fit))
+> outlier_d <- cooks.distance(chol_fit)[[outlier]]
+>
+> chol_refit <- update(chol_fit, data = wcgs_chol[-outlier, ])
+> slope_all <- coef(chol_fit)[["bmi"]]
+> slope_without <- coef(chol_refit)[["bmi"]]
+> ```
+>
+> [Figure 27](#fig-wcgs-outlier) plots cholesterol against body mass index for 3,142 men in the Western Collaborative Group Study. One man’s cholesterol was 645 mg/dL. The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) 233 mg/dL for his body mass index, and his [externally studentized residual](#def-external-stred) is 9.7.
+>
+> After a [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni) for testing every man, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for his [residual](#def-resid-fitted) is less than 0.001. The next largest residual has a corrected p-value of 0.054.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > line_labels <- c("All men", "Without the outlier")
+> > wcgs_chol |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = bmi, y = chol) +
+> >   ggplot2::geom_point(alpha = 0.15) +
+> >   ggplot2::geom_point(
+> >     data = wcgs_chol[outlier, ],
+> >     colour = "red",
+> >     size = 3
+> >   ) +
+> >   ggplot2::geom_abline(
+> >     data = tibble::tibble(
+> >       intercept = c(coef(chol_fit)[[1]], coef(chol_refit)[[1]]),
+> >       slope = c(slope_all, slope_without),
+> >       fit = line_labels
+> >     ),
+> >     ggplot2::aes(
+> >       intercept = intercept, slope = slope,
+> >       linetype = fit
+> >     )
+> >   ) +
+> >   ggplot2::labs(
+> >     x = "Body mass index (kg/m²)",
+> >     y = "Cholesterol (mg/dL)",
+> >     linetype = "Fitted line"
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Scatterplot of cholesterol against body mass index for the WCGS men. Almost all points lie between 100 and 400 mg/dL. One highlighted point is far above the others, at 645 mg/dL and a body mass index of 30. Two fitted lines, with and without that man, rise slowly and nearly overlap.](linear-model-diagnostics_files/figure-html/wcgs-outlier-plot-1.png)](linear-model-diagnostics_files/figure-html/wcgs-outlier-plot-1.png "Figure 27: Cholesterol rises slowly with body mass index among the men in the WCGS data. The large red dot is the man with the highest cholesterol.")
+> >
+> > Figure 27: Cholesterol rises slowly with body mass index among the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The large red dot is the man with the highest cholesterol.
+>
+> This man is an [outlier](#def-lm-outlier), but he has little influence on the fit. His [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is 2.9 times the mean leverage, but it is still only 0.0018. His [Cook’s distance](#def-cooks-distance) is 0.08. Leaving him out changes the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) from 1.20 to 1.08 mg/dL per kg/m².
+
+> **NOTE:**
+>
+> *Remark 3* (Outliers and influential observations are different).
+>
+> An [outlier](#def-lm-outlier) is far from the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line. An influential [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) changes the fitted line when we leave it out. An observation can be either one without the other:
+>
+> - The man in [Example 10](#exm-wcgs-outlier) is an outlier with little influence, because 3,141 other men also determine the line.
+> - An observation with high [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) can pull the line toward itself. Its [residual](#def-resid-fitted) is then small, so a plot of the residuals can hide it.
+>
+> The [externally studentized residual](#def-external-stred) helps with the second problem, because its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without the observation in question.
+
+> **NOTE:**
+>
+> *Remark 4* (Steps to take after finding an outlier). Faraway [\[11, Sec. 7.3\]](#ref-faraway2002practical) gives this advice:
+>
+> 1.  Check for a [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) entry mistake.
+> 2.  Ask why the value is so unusual. The answer can be more interesting than the rest of the analysis.
+> 3.  If you leave the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) out of the model, say so in the report. Don’t exclude [outliers](#def-lm-outlier) automatically.
+>
+> It is also useful to report the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with and without the observation, as in [Example 10](#exm-wcgs-outlier).
+
+## 4.3 Diagnostics constructed by hand
+
+Show R code
+
+``` downlit
+bw <-
+  bw |>
+  mutate(
+    predlm2 = predict(bw_lm2),
+    residlm2 = weight - predlm2,
+    std_resid = residlm2 / sigma(bw_lm2),
+    # std_resid_builtin = rstandard(bw_lm2), # uses leverage
+    sqrt_abs_std_resid = std_resid |> abs() |> sqrt()
+  )
+```
+
+##### Residuals vs fitted
+
+Show R code
+
+``` downlit
+resid_vs_fit <- bw |>
+  ggplot(
+    aes(x = predlm2, y = residlm2, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0)
+
+print(resid_vs_fit)
+```
+
+[![](linear-model-diagnostics_files/figure-html/unnamed-chunk-46-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-46-1.png)
+
+##### Standardized residuals vs fitted
+
+Show R code
+
+``` downlit
+bw |>
+  ggplot(
+    aes(x = predlm2, y = std_resid, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0)
+```
+
+[![](linear-model-diagnostics_files/figure-html/unnamed-chunk-47-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-47-1.png)
+
+##### Standardized residuals vs gestational age
+
+Show R code
+
+``` downlit
+bw |>
+  ggplot(
+    aes(x = age, y = std_resid, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0)
+```
+
+[![](linear-model-diagnostics_files/figure-html/unnamed-chunk-48-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-48-1.png)
+
+##### `sqrt(abs(std_resid))` vs fitted
+
+Compare with `autoplot(bw_lm2, 3)` (note: `autoplot` uses leverage-adjusted [`rstandard()`](https://rdrr.io/r/stats/influence.measures.html))
+
+Show R code
+
+``` downlit
+bw |>
+  ggplot(
+    aes(x = predlm2, y = sqrt_abs_std_resid, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0)
+```
+
+[![](linear-model-diagnostics_files/figure-html/unnamed-chunk-49-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-49-1.png)
+
+## 4.4 Diagnostics for the independence assumption
+
+The [Diagnostics for Independent Errors](../chapters/independence-diagnostics.llms.md) chapter covers how to check this assumption.
+
+# References
+
+\[1\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[2\]
+
+P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
+
+\[3\]
+
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+
+\[4\]
+
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
+
+\[5\]
+
+M. H. Kutner, C. J. Nachtsheim, J. Neter, and W. Li, *Applied linear statistical models*. McGraw-Hill, 2005.
+
+\[6\]
+
+T. S. Breusch and A. R. Pagan, “A simple test for heteroscedasticity and random coefficient variation,” *Econometrica*, vol. 47, pp. 1287–1294, 1979.
+
+\[7\]
+
+R. Koenker, “A note on studentizing a test for heteroscedasticity,” *Journal of Econometrics*, vol. 17, pp. 107–112, 1981.
+
+\[8\]
+
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+
+\[9\]
+
+R. D. Cook, “Detection of influential observation in linear regression,” *Technometrics*, vol. 19, no. 1, pp. 15–18, 1977, doi: [10.1080/00401706.1977.10489493](https://doi.org/10.1080/00401706.1977.10489493).
+
+\[10\]
+
+K. A. Bollen and R. W. Jackman, “Regression diagnostics: An expository treatment of outliers and influential cases,” in *Modern methods of data analysis*, J. Fox and J. S. Long, Eds., Newbury Park, CA: Sage, 1990, pp. 257–291.
+
+\[11\]
+
+J. J. Faraway, “Practical regression and anova using R.” Comprehensive R Archive Network, 2002. Available: <https://cran.r-project.org/doc/contrib/Faraway-PRA.pdf>
+
+\[12\]
+
+Wikipedia contributors, “Externally studentized residual — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Externally_studentized_residual>
+
+Back to top
