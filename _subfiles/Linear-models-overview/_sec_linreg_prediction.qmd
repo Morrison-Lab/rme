@@ -11,13 +11,13 @@ $$ {#eq-new-observation}
 where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the training data
 (and therefore independent of $\evb$).
 
-By its definition, the [predicted value](#def-predicted-value) of $\Outvar^*$ is the estimated mean at $\vxs$:
+By its definition, the [predicted value](#def-predicted-value) of $\Outvar^*$ is the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at $\vxs$:
 
 $$
 \hat{\Outvar}^* = \emean(\vxs) = \tp{(\vxs)}\evb
 $$ {#eq-new-predicted-value}
 
-We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$, <!-- check-term-links: allow: "base" is a verb here -->
+We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$,
 so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-variance).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
