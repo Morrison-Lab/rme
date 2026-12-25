@@ -1,0 +1,16 @@
+::: {#tbl-hers-ldl-full}
+
+```{r}
+
+library(gtsummary)
+
+hers_ldl |>
+  dplyr::select(LDL, HT, age, BMI, diabetes, smoking, statins) |>
+  tbl_summary(by = HT) |>
+  add_overall() |>
+  bold_labels()
+```
+
+Summary table for LDL analysis variables in HERS
+
+:::

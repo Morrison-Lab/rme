@@ -1,0 +1,15 @@
+::: {#tbl-wcgs-data-dictionary}
+
+Data dictionary for key WCGS variables used in the DAG and examples.
+
+| Variable | Meaning | Type |
+|---|---|---|
+| `personality_type` | Personality type (Type A vs Type B behavior pattern) | Binary categorical |
+| `CHD` | Coronary heart disease event outcome | Binary categorical |
+| `age` | Baseline age (years) | Continuous |
+| `smoking` | Baseline smoking status | Binary categorical |
+| `chol` | Serum cholesterol | Continuous |
+| `sbp` | Systolic blood pressure | Continuous |
+| `bmi` | Body mass index | Continuous |
+
+:::

@@ -1,0 +1,9 @@
+::: notes
+
+The `adjustmentSets()` function returns the minimal set(s) of variables
+that block all [backdoor paths](#def-backdoor-criterion) from `personality_type` to `CHD`.
+Adjusting for any of these minimal sets is sufficient to
+estimate the total causal effect of Type A behavior on CHD
+(under the assumptions encoded in the DAG).
+
+:::
