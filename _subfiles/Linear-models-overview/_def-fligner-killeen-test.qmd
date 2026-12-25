@@ -1,7 +1,7 @@
 :::{#def-fligner-killeen-test}
 #### Fligner--Killeen test
 
-<!-- wiktionary-link: no-entry: Fligner-Killeen test -->
+<!-- wiktionary-link: allow: neither site has an entry for this test, and its separate words are two surnames and a common noun -->
 
 Split the [residuals](#def-resid-fitted) into $G$ groups,
 with $\nobs_g$ residuals in group $g$,

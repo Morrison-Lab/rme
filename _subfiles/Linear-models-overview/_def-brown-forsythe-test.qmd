@@ -1,7 +1,7 @@
 :::{#def-brown-forsythe-test}
-#### Brown--Forsythe test
+#### Brown–Forsythe test
 
-The **Brown--Forsythe test** is [Levene's test](#def-levene-test)
+The **Brown–Forsythe test** is [Levene's test](#def-levene-test)
 with the [median](@sds:def-sample-median) $m_g$ of each group in place of the group mean $\samplemean{\resid}{g}$
 [@brown1974robust; @wikipedia_brown_forsythe_test]:
 

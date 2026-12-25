@@ -1,9 +1,9 @@
 :::{#def-shapiro-wilk-test}
-#### Shapiro--Wilk test
+#### Shapiro–Wilk test
 
 Sort the [standardized residuals](#def-stred) from the smallest, $\stdresid_{(1)}$,
 to the largest, $\stdresid_{(\nobs)}$.
-The **Shapiro--Wilk test** for normality uses the [statistic](@sds:def-test-statistic)
+The **Shapiro–Wilk test** for normality uses the [statistic](@sds:def-test-statistic)
 [@shapiro1965analysis; @wikipedia_shapiro_wilk_test]:
 $$
 W \eqdef
