@@ -1,7 +1,7 @@
 :::{.proof}
 
 The [outcomes](Intro-to-GLMs.qmd#def-outcome) have the same [distribution](@pds:def-distribution) as $\mX\vb + \s\vec{z}$,
-where $\vec{z} \sim \Normal(\vec{0}, \idmat_{\nobs})$ is a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
+where $\vec{z} \sim \Normal(\vec{0}, \idmat_{\nobs})$ is a [vector](@lads:def-column-vector) of [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
 So we take $\vY = \mX\vb + \s\vec{z}$.
 Let $\vec{w} \eqdef (\idmat_{\nobs} - \hatmat)\vec{z}$,
 where $\hatmat$ is the [hat matrix](#def-hat-matrix).

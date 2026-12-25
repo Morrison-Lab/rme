@@ -6,7 +6,7 @@ Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-gener
 $$\vY \given \mX \sim \Normal(\mX\vb, \ss \idmat_{\nobs})$$ {#eq-gaussian-lm-vector}
 
 where the [noise](@sds:def-noise) [standard deviation](@pds:def-sd) $\s$ is positive,
-the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
+the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ [linearly independent](@lads:def-linearly-independent) [columns](@lads:def-matrix-column),
 and every [leverage](@sds:def-leverage) $\leverage{ii}$ is less than 1.
 
 Then the [joint distribution](@pds:def-joint-distribution) of the [standardized residuals](#def-stred) $\stdresid_1, \ldots, \stdresid_{\nobs}$ given $\mX$
