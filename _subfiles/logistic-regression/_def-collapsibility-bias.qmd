@@ -1,0 +1,6 @@
+:::{#def-collapsibility-bias}
+#### Collapsibility bias
+
+In the setting of @def-collapsibility,
+**collapsibility bias** is the discrepancy that arises when $\theta \neq \E{\theta(Z)}$.
+:::

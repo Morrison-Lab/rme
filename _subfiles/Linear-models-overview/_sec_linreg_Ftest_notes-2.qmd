@@ -1,0 +1,6 @@
+::: notes
+`anova(bw_lm1, bw_lm2)` performs the partial F-test comparing
+the reduced model `bw_lm1` (parallel slopes, no interaction)
+against the full model `bw_lm2` (with sex-age interaction).
+The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
+:::

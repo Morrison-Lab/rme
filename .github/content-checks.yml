@@ -29,3 +29,10 @@ checks:
     # The default also flags letters with no macro to use instead, such as the
     # index letters `i` and `j` (Morrison-Lab/macros#520).
     mode: known
+    # A bare `f(y)`, `F(t)`, `E(Y)`, `S(t)` or `P(A)` has a macro too.
+    # `H`, `h` and `p` stay out: here they are also the cumulative hazard,
+    # a generic function and the Weibull shape.
+    # A smooth term `f(x)` of an additive model is not a density: allow it with
+    # a `check-literal-math-letters: allow` comment that gives the reason.
+    macros-file: latex-macros/macros.qmd
+    operators: 'f F E S P'

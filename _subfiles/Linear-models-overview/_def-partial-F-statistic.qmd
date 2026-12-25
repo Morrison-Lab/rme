@@ -1,0 +1,20 @@
+::: {#def-partial-F-statistic}
+#### Partial F-statistic
+
+Let $\text{RSS}_0$ and $\text{RSS}_1$ denote the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)
+from the reduced and full models, respectively.
+The **partial F-statistic** is:
+
+$$
+F
+= \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}
+       {\text{RSS}_1 \,/\, (n - p_2)}
+$${#eq-partial-F}
+
+where:
+
+-   $\text{RSS}_0 = \sumin (y_i - \hat{y}_i^{(0)})^2$ is the residual SS under $H_0$
+-   $\text{RSS}_1 = \sumin (y_i - \hat{y}_i^{(1)})^2$ is the residual SS under $H_A$
+-   $q = p_2 - p_1$ is the number of constraints (extra parameters in the full model)
+-   $n - p_2$ is the residual degrees of freedom of the full model
+:::

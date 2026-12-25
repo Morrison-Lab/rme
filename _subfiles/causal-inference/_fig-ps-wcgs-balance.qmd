@@ -1,0 +1,48 @@
+::: {#fig-ps-wcgs-balance}
+
+```{r}
+#| label: ps-wcgs-balance
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Dot plot of the gap between Type A and Type B men in five covariates.
+#|   Before weighting, all five gaps are between about 0.05 and 0.2
+#|   standard deviations. After weighting, the gaps in age, BMI, blood
+#|   pressure and cholesterol are at 0, and the gap in smoking is about 0.1.
+wcgs_gap <- function(x, group, weight) {
+  gap <- weighted.mean(x[group == 1], weight[group == 1]) -
+    weighted.mean(x[group == 0], weight[group == 0])
+  gap / sd(x)
+}
+
+wcgs_balance <-
+  wcgs_ps |>
+  transmute(
+    dibpat_A, ipw,
+    Age = age, BMI = bmi, `Blood pressure` = sbp, Cholesterol = chol,
+    Smoking = as.integer(smoke == "Yes")
+  ) |>
+  tidyr::pivot_longer(-c(dibpat_A, ipw), names_to = "covariate") |>
+  summarize(
+    `Before weighting` = wcgs_gap(value, dibpat_A, rep(1, n())),
+    `After weighting` = wcgs_gap(value, dibpat_A, ipw),
+    .by = covariate
+  ) |>
+  tidyr::pivot_longer(-covariate, names_to = "when", values_to = "gap") |>
+  mutate(when = factor(when, c("Before weighting", "After weighting")))
+
+ggplot(wcgs_balance, aes(x = gap, y = covariate, color = when, shape = when)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point(size = 3) +
+  labs(
+    x = "Type A mean minus Type B mean, in standard deviations",
+    y = NULL, color = NULL, shape = NULL
+  ) +
+  theme_bw()
+```
+
+Gaps between Type A and Type B men in the WCGS study,
+before and after weighting,
+in [standard deviations](@sds:def-sample-sd) of each [covariate](#def-predictors).
+
+:::
