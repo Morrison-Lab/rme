@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-25: 18:19:18 (UTC)
+Last modified: 2026-12-25: 18:52:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -315,13 +315,14 @@ If there are only a few distinct $X_i$ values, we can model $\pi_i$ separately f
 Otherwise, we need regression.
 
 $$\begin{aligned}
-\pi(x) &\equiv \text{E}(Y=1|X=x)\\
-&= f({x}^{\top}\beta)
-\end{aligned}$$
+\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\\
+&= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+\end{aligned}
+\tag{1}$$
 
 Typically, we use the $\operatorname{expit}$ inverse-link:
 
-$$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\beta) \tag{1}$$
+$$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \tag{2}$$
 
 ### 2.2.3 Meet the beetles
 
@@ -343,7 +344,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 > beetles
 > ```
 >
-> Table 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use it as is; the figures show the dose itself, in mg/L, on a log-spaced axis.
+> Table 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use that logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 
 > **NOTE:**
 >
@@ -369,7 +370,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.2.4 Why don’t we use linear regression?
+#### Why don’t we use linear regression?
 
 > **NOTE:**
 >
@@ -406,7 +407,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.2.5 Zoom out
+#### Zoom out
 
 > **NOTE:**
 >
@@ -420,7 +421,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.2.6 log transformation of dose?
+#### log transformation of dose?
 
 > **NOTE:**
 >
@@ -440,7 +441,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.2.7 Logistic regression
+#### Logistic regression
 
 > **NOTE:**
 >
@@ -462,7 +463,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles).
 
-### 2.2.8 Three parts to regression models
+### 2.2.4 Three parts to regression models
 
 - What distribution does the outcome have for a specific subpopulation defined by covariates? (outcome model)
 
@@ -470,7 +471,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 
 - How do the covariates combine? ([linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 
-### 2.2.9 Fitting and manipulating logistic regression models in R
+### 2.2.5 Fitting and manipulating logistic regression models in R
 
 > **NOTE:**
 >
@@ -716,7 +717,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 
 > **NOTE:**
 >
-> **Theorem 4 (Derivative of inverse odds function)** $${{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\partial \pi}{\partial \omega} = (1-\pi)^2 = \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}  \tag{2}$$
+> **Theorem 4 (Derivative of inverse odds function)** $${{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\partial \pi}{\partial \omega} = (1-\pi)^2 = \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}  \tag{3}$$
 
 > **NOTE:**
 >
@@ -839,7 +840,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 
 > **NOTE:**
 >
-> **Theorem 7 (Derivative of odds in terms of probability)** $$\frac{\partial \omega}{\partial \eta} = \frac{\pi}{1-\pi} \tag{3}$$
+> **Theorem 7 (Derivative of odds in terms of probability)** $$\frac{\partial \omega}{\partial \eta} = \frac{\pi}{1-\pi} \tag{4}$$
 
 > **NOTE:**
 >
@@ -904,9 +905,9 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \pi(1 - \pi)
 > && \text{(factor out } \pi\text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
-> Then, using [Theorem 8](#thm-d_prob-d_logodds) and [Equation 4](#eq-bernoulli-cond-var):
+> Then, using [Theorem 8](#thm-d_prob-d_logodds) and [Equation 5](#eq-bernoulli-cond-var):
 >
 > $$\begin{aligned}
 > \frac{\partial \pi}{\partial \eta}
@@ -1020,7 +1021,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > **Lemma 3 (Derivative of log-odds w.r.t. predictor)** $$\underbrace{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{(p+1) \times 1}
 > = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -1033,7 +1034,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(derivative of a linear combination w.r.t. covariate vector)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -1047,7 +1048,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= \underbrace{\begin{pmatrix}-2 \\ 0.5\end{pmatrix}}_{2 \times 1}
 > && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)' \text{)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
 > The second entry says that increasing the predictor $x$ by one unit changes the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by $0.5$, whatever the values of $x$ and the intercept term.
 
@@ -1062,7 +1063,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > \\
 > \eta(x) &= \alpha + \beta x
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > Find the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\pi(x) = {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$ with respect to $x$:
 >
@@ -1085,7 +1086,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Corollary 5 (Derivative of the probability with respect to the predictor)** In the single-predictor logistic regression model of [Equation 8](#eq-unipredictor-logreg):
+> **Corollary 5 (Derivative of the probability with respect to the predictor)** In the single-predictor logistic regression model of [Equation 9](#eq-unipredictor-logreg):
 >
 > $$\frac{\partial \pi}{\partial x}
 > = \pi (1-\pi) \beta
@@ -1097,7 +1098,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Example 5 (The slope of a logistic probability curve)** Suppose $\alpha = -2$ and $\beta = 0.5$ in the single-predictor logistic regression model of [Equation 8](#eq-unipredictor-logreg). The code below approximates $\frac{\partial \pi}{\partial x}$ at $x = 1$ with a central difference, and compares it with the formula of [Corollary 5](#cor-logistic-slope):
+> **Example 5 (The slope of a logistic probability curve)** Suppose $\alpha = -2$ and $\beta = 0.5$ in the single-predictor logistic regression model of [Equation 9](#eq-unipredictor-logreg). The code below approximates $\frac{\partial \pi}{\partial x}$ at $x = 1$ with a central difference, and compares it with the formula of [Corollary 5](#cor-logistic-slope):
 >
 > Show R code
 >
@@ -1136,7 +1137,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > Find a concise formula to compute the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{9}$$
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{10}$$
 
 > **NOTE:**
 >
@@ -1149,11 +1150,11 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
 > \end{aligned}$$
 
-[Solution 9](#sol-logistic-OR) is more concrete than [Equation 9](#eq-def-ror), but it doesn’t yet completely explain how to compute $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, so let’s mark it as a lemma:
+[Solution 9](#sol-logistic-OR) is more concrete than [Equation 10](#eq-def-ror), but it doesn’t yet completely explain how to compute $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, so let’s mark it as a lemma:
 
 > **NOTE:**
 >
-> **Lemma 4 (General formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{10}$$
+> **Lemma 4 (General formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{11}$$
 
 > **NOTE:**
 >
@@ -1171,7 +1172,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Corollary 6 (Shorthand general formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{11}$$
+> **Corollary 6 (Shorthand general formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{12}$$
 
 > **NOTE:**
 >
@@ -1241,7 +1242,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > **Theorem 9 (Odds ratio from difference in covariate patterns)** The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{12}$$
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{13}$$
 
 > **NOTE:**
 >
@@ -1291,7 +1292,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= \Delta\eta
 > && \text{(natural logarithm and exponential are inverse functions)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
@@ -1303,7 +1304,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > **Corollary 9 (Odds at one covariate pattern from the odds at another)** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ times the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{14}$$
+> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{15}$$
 
 > **NOTE:**
 >
@@ -1355,7 +1356,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> *Remark 1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 14](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+> *Remark 1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 15](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
 # 5 Further reading
 
@@ -1475,7 +1476,7 @@ These association-measure results are covered in [Measures of Association for Bi
 **Expit / inverse-logit function, and equivalent expressions** ([def](../chapters/binary-outcome-associations.llms.md#def-expit), [thm](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions)) $$\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
 = \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} = (1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}})^{-1}$$
 
-**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{15}$$
+**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{16}$$
 
 **Logit and expit are inverses** ([thm](../chapters/binary-outcome-associations.llms.md#thm-logit-expit)) $${\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} = \eta\qquad {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} = \pi$$
 

@@ -2409,7 +2409,7 @@
    "kind": "def",
    "title": "Balancing score",
    "external": false,
-   "position": 34
+   "position": 36
   },
   {
    "id": "rme/causal-inference#def-classical-error",
@@ -2419,7 +2419,7 @@
    "kind": "def",
    "title": "Classical measurement error",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "rme/causal-inference#def-collider",
@@ -2519,7 +2519,7 @@
    "kind": "def",
    "title": "Inverse probability weighting (IPW)",
    "external": false,
-   "position": 37
+   "position": 39
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2549,7 +2549,7 @@
    "kind": "def",
    "title": "Population least squares slope",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "rme/causal-inference#def-positivity",
@@ -2589,7 +2589,7 @@
    "kind": "def",
    "title": "Propensity score",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/causal-inference#def-pseudo-population",
@@ -2599,7 +2599,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 38
+   "position": 40
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2609,7 +2609,7 @@
    "kind": "def",
    "title": "Regression dilution bias",
    "external": false,
-   "position": 27
+   "position": 29
   },
   {
    "id": "rme/causal-inference#def-reliability-ratio",
@@ -2619,7 +2619,7 @@
    "kind": "def",
    "title": "Reliability ratio",
    "external": false,
-   "position": 28
+   "position": 30
   },
   {
    "id": "rme/causal-inference#def-unconditional-exchangeability",
@@ -2639,7 +2639,7 @@
    "kind": "lem",
    "title": "The reliability ratio is at most 1",
    "external": false,
-   "position": 29
+   "position": 31
   },
   {
    "id": "rme/causal-inference#thm-ate-weighted",
@@ -2689,7 +2689,27 @@
    "kind": "thm",
    "title": "Identification by inverse probability weighting",
    "external": false,
-   "position": 39
+   "position": 41
+  },
+  {
+   "id": "rme/causal-inference#thm-linear-adjustment",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-linear-adjustment",
+   "kind": "thm",
+   "title": "Without interactions, the treatment coefficient is the average treatment effect",
+   "external": false,
+   "position": 25
+  },
+  {
+   "id": "rme/causal-inference#thm-linear-adjustment-interaction",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-linear-adjustment-interaction",
+   "kind": "thm",
+   "title": "With interactions, the average treatment effect also depends on the covariate means",
+   "external": false,
+   "position": 26
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2699,7 +2719,7 @@
    "kind": "thm",
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/causal-inference#thm-ps-balances",
@@ -2709,7 +2729,7 @@
    "kind": "thm",
    "title": "The propensity score is a balancing score",
    "external": false,
-   "position": 35
+   "position": 37
   },
   {
    "id": "rme/causal-inference#thm-ps-exchangeability",
@@ -2719,7 +2739,7 @@
    "kind": "thm",
    "title": "Exchangeability holds given the propensity score",
    "external": false,
-   "position": 36
+   "position": 38
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2739,7 +2759,7 @@
    "kind": "thm",
    "title": "Classical error multiplies the slope by the reliability ratio",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/causal-inference#thm-reliability-correlation",
@@ -2749,7 +2769,7 @@
    "kind": "thm",
    "title": "The correlation between repeated measurements equals the reliability ratio",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/causal-inference#thm-standardization",
@@ -9012,6 +9032,62 @@
    "rme/causal-inference#def-positivity"
   ],
   [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/Intro-to-GLMs#def-interaction"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/causal-inference#def-ate"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/causal-inference#def-consistency"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/causal-inference#def-exchangeability"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment",
+   "rme/causal-inference#def-positivity"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/Intro-to-GLMs#def-interaction"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/causal-inference#def-ate"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/causal-inference#def-consistency"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/causal-inference#def-exchangeability"
+  ],
+  [
+   "rme/causal-inference#thm-linear-adjustment-interaction",
+   "rme/causal-inference#def-positivity"
+  ],
+  [
    "rme/causal-inference#thm-outcome-error",
    "pds/independence#def-indpt"
   ],
@@ -11348,16 +11424,52 @@
    "sds/nonparametric-models#def-empirical-cdf"
   ],
   [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/intro-to-survival-analysis#def-kappa"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
    "rme/nonparametric-survival-analysis#thm-logrank-two-group",
-   "pds/variance-covariance#def-variance"
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-logrank-two-group",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-logrank-two-group",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-var-NA-est",
-   "pds/variance-covariance#def-variance"
+   "rme/intro-to-survival-analysis#def-discrete-haz-risk"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-var-NA-est",
-   "sds/estimation#def-estimator"
+   "rme/nonparametric-survival-analysis#def-na-cuhaz-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-var-NA-est",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-var-NA-est",
+   "rme/nonparametric-survival-analysis#thm-greenwood"
   ],
   [
    "rme/odds-ratio-alternatives#cor-full-sample-pm",

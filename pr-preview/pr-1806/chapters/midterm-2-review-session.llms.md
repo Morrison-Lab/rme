@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 18:19:18 (UTC)
+Last modified: 2026-12-25: 18:52:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -240,7 +240,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **WARNING:**
 >
-> Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model ($\hat\lambda = \text{events} / \text{total follow-up}$, then $\hat{\text{E}}[T] = 1/\hat\lambda$). That computes an exponential-model **mean**, not the nonparametric **median**, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.
+> Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model ($\hat\lambda = \text{events} / \text{total follow-up}$, then ${\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T\right]\mathclose{}} = 1/\hat\lambda$). That computes an exponential-model **mean**, not the nonparametric **median**, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.
 
 > **NOTE:**
 >
