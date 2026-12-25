@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:40:57 (UTC)
+Last modified: 2026-12-25: 7:33:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1341,7 +1341,7 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 
 # 3 Example: Proportional hazards model for the `bmt` data
 
-### 3.0.1 Fit the model
+## 3.1 Fit the model
 
 Show R code
 
@@ -1399,7 +1399,7 @@ Inference on all coefficients and combinations can be constructed using `coef(bm
 
 The Rsquare value is Cox and Snell’s pseudo R-squared and is not very useful.
 
-### 3.0.2 Tests for nested models
+## 3.2 Tests for nested models
 
 [`summary()`](https://rdrr.io/r/base/summary.html) prints three tests for whether the model with the group covariate is better than the one without
 
@@ -1409,7 +1409,7 @@ The Rsquare value is Cox and Snell’s pseudo R-squared and is not very useful.
 
 The [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) is probably best in smaller samples, followed by the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
 
-### 3.0.3 Survival Curves from the Cox Model
+## 3.3 Survival Curves from the Cox Model
 
 We can take a look at the resulting group-specific curves:
 
@@ -1453,7 +1453,7 @@ From [`?survfit.coxph`](https://rdrr.io/pkg/survival/man/survfit.coxph.html):
 
 > If the `newdata` argument is missing, a curve is produced for a single “pseudo” subject with covariate values equal to the means component of the fit. The resulting curve(s) almost never make sense, but the default remains due to an unwarranted attachment to the option shown by some users and by other packages. Two particularly egregious examples are factor variables and interactions. Suppose one were studying interspecies transmission of a virus, and the data set has a factor variable with levels (“pig”, “chicken”) and about equal numbers of observations for each. The “mean” covariate level will be 0.5 – is this a flying pig?
 
-### 3.0.4 Examining `survfit`
+## 3.4 Examining `survfit`
 
 Show R code
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:40:57 (UTC)
+Last modified: 2026-12-25: 7:33:12 (UTC)
 
 # 1 Introduction
 
@@ -101,7 +101,7 @@ Epi 204 is a course on **regression modeling**.
 >
 > Epi 202, Epi 203, and Sta 108 are prerequisites for this course. If you haven’t passed one of these courses, talk to me ASAP.
 
-### 3.0.1 Epi 202: probability models
+## 3.1 Epi 202: probability models
 
 - Probability distributions
   - [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)
@@ -124,7 +124,7 @@ Epi 204 is a course on **regression modeling**.
   - Laws of Large Numbers
   - [Central Limit Theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) for the mean of an iid sample
 
-### 3.0.2 Epi 203: inference for one or several homogenous populations
+## 3.2 Epi 203: inference for one or several homogenous populations
 
 - the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) inference framework:
   - [likelihood functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
@@ -156,9 +156,7 @@ For all of these prerequisite concepts and quantities, and especially for confid
 - how to compute them
 - how to interpret them
 
-------------------------------------------------------------------------
-
-### 3.0.3 Stat 108: linear regression models
+## 3.3 Stat 108: linear regression models
 
 - building models for Gaussian outcomes
   - multiple predictors
