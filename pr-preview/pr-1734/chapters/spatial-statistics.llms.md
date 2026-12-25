@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-25: 6:52:49 (UTC)
+Last modified: 2026-12-25: 7:35:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -95,9 +95,18 @@ The main sources are Wood [\[2\]](#ref-wood2017generalized) and Rothman et al. [
 
 > **NOTE:**
 >
+> From the [Linear Models Overview](../chapters/Linear-models-overview.llms.md) chapter:
+>
+> - the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form)
+>
 > From the [Multilevel Models](../chapters/intro-multilevel-models.llms.md) chapter:
 >
+> - [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect)
 > - the [radon data](../chapters/intro-multilevel-models.llms.md#exm-radon-data)
+>
+> From the [Generalized Additive Models](../chapters/generalized-additive-models.llms.md) chapter:
+>
+> - [generalized additive models](../chapters/generalized-additive-models.llms.md#def-gam)
 >
 > From [Probability for Data Science](https://morrison-lab.github.io/pds/):
 >
@@ -596,7 +605,470 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > >
 > > Figure 6: [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a mean of [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), divided by the variance for the same number of [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) observations.
 
-# 4 Further reading
+# 4 Modeling the correlation
+
+One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) be [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation), more strongly for nearby places than for distant ones.
+
+> **NOTE:**
+>
+> **Definition 4 (Exponential correlation function)**  
+>
+> The **exponential correlation function** makes the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) ${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}}$ between two [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) fall with the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${d_{i j}}$ between their places [\[1, Sec. 7.5\]](#ref-rms2e), [\[9\]](#ref-wikipedia_covariance_function):
+>
+> $${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
+> \tag{10}$$
+>
+> The parameter $\rho > 0$ is a distance. The larger it is, the farther the correlation reaches.
+
+> **NOTE:**
+>
+> **Example 8 (Correlation at three distances)**  
+>
+> Show R code
+>
+> ``` downlit
+> exponential_correlation <- function(distance, range) exp(-distance / range)
+> exponential_correlation(distance = c(10, 50, 150), range = 50)
+> #> [1] 0.8187308 0.3678794 0.0497871
+> ```
+>
+> With $\rho = 50$ km, places 10 km apart have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.82, and places 150 km apart have a correlation of 0.05. [Figure 7](#fig-exponential-correlation) compares three values of $\rho$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > correlation_grid <- expand.grid(distance = 0:300, range = c(20, 50, 150))
+> > correlation_grid$correlation <- exponential_correlation(
+> >   correlation_grid$distance, correlation_grid$range
+> > )
+> > ggplot2::ggplot(correlation_grid) +
+> >   ggplot2::aes(
+> >     x = distance, y = correlation,
+> >     colour = factor(range), linetype = factor(range)
+> >   ) +
+> >   ggplot2::geom_line(linewidth = 0.8) +
+> >   ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00", "#009E73")) +
+> >   ggplot2::labs(
+> >     x = "Distance (km)", y = "Correlation",
+> >     colour = expression(rho ~ "(km)"), linetype = expression(rho ~ "(km)")
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three curves of correlation against distance from 0 to 300 kilometers. All start at 1. The curve for a range of 20 kilometers is close to zero by 100 kilometers, the curve for 50 by 250, and the curve for 150 is still near 0.14 at 300.](spatial-statistics_files/figure-html/exponential-correlation-plot-1.png)](spatial-statistics_files/figure-html/exponential-correlation-plot-1.png "Figure 7: Exponential correlation functions for three values of \rho.")
+> >
+> > Figure 7: [Exponential correlation functions](#def-exponential-correlation) for three values of $\rho$.
+
+> **NOTE:**
+>
+> **Definition 5 (Nugget)**  
+>
+> The **nugget** $\nu$ of a spatial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) function is the amount by which it falls short of 1 for two places that are almost next to each other [\[10\]](#ref-wikipedia_variogram). For $\nu \in [0, 1)$, the [exponential correlation function](#def-exponential-correlation) for two different places becomes [\[11\]](#ref-pinheiro2026nlme)
+>
+> $${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left(1 - \nu\right)\mathclose{}} {\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
+> \tag{11}$$
+
+> **NOTE:**
+>
+> **Example 9 (Two causes of variation)**  
+>
+> Show R code
+>
+> ``` downlit
+> nugget_correlation <- function(distance, range, nugget) {
+>   (1 - nugget) * exp(-distance / range)
+> }
+> nugget_correlation(distance = c(0.1, 10, 50), range = 50, nugget = 0.4)
+> #> [1] 0.598801 0.491238 0.220728
+> ```
+>
+> With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4, even places 100 meters apart have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of only 0.60. A nugget fits when part of the variation is particular to each place, such as the variation from one reading to the next, and the rest is shared with the places around it. [Figure 8](#fig-nugget) compares the curves with and without this nugget.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > nugget_grid <- expand.grid(distance = 0:200, nugget = c(0, 0.4))
+> > nugget_grid$correlation <- nugget_correlation(
+> >   nugget_grid$distance, 50, nugget_grid$nugget
+> > )
+> > ggplot2::ggplot(nugget_grid) +
+> >   ggplot2::aes(
+> >     x = distance, y = correlation,
+> >     colour = factor(nugget), linetype = factor(nugget)
+> >   ) +
+> >   ggplot2::geom_line(linewidth = 0.8) +
+> >   ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00")) +
+> >   ggplot2::coord_cartesian(ylim = c(0, 1)) +
+> >   ggplot2::labs(
+> >     x = "Distance (km)", y = "Correlation",
+> >     colour = "Nugget", linetype = "Nugget"
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Two curves of correlation against distance from 0 to 200 kilometers. The curve without a nugget starts at 1. The curve with a nugget of 0.4 starts at 0.6. Both fall toward zero, and the curve with a nugget stays under the other.](spatial-statistics_files/figure-html/nugget-plot-1.png)](spatial-statistics_files/figure-html/nugget-plot-1.png "Figure 8: Exponential correlation functions with \rho = 50 km, without and with a nugget.")
+> >
+> > Figure 8: [Exponential correlation functions](#def-exponential-correlation) with $\rho = 50$ km, without and with a [nugget](#def-nugget).
+
+> **NOTE:**
+>
+> **Definition 6 (Generalized least squares, GLS)**  
+>
+> Take [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ with mean $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, as in a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), where the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds the $p + 1$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ have any [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\Sigma$ with an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), so they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) or have equal [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). **Generalized least squares** (**GLS**) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ by [\[1, Sec. 7.4\]](#ref-rms2e), [\[12\]](#ref-wikipedia_generalized_least_squares)
+>
+> $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}}_{(p+1) \times 1} \stackrel{\text{def}}{=}
+> \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
+> \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n}
+> \underbrace{{\Sigma^{-1}}}_{n\times n}
+> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{n\times 1}
+> \tag{12}$$
+
+> **NOTE:**
+>
+> **Example 10 (Mean radon with and without correlated errors)**  
+>
+> Show R code
+>
+> ``` downlit
+> fit_counties <- function(formula, data, correlation = NULL) {
+>   nlme::gls(
+>     formula,
+>     data = data,
+>     weights = nlme::varFixed(~ 1 / houses),
+>     correlation = correlation,
+>     method = "ML"
+>   )
+> }
+> by_distance <- nlme::corExp(value = 50, form = ~ east + north)
+> mean_uncorrelated <- fit_counties(log_radon ~ 1, counties)
+> mean_correlated <- fit_counties(log_radon ~ 1, counties, by_distance)
+> by_distance_nugget <- nlme::corExp(
+>   value = c(50, 0.5), form = ~ east + north, nugget = TRUE
+> )
+> mean_nugget <- fit_counties(log_radon ~ 1, counties, by_distance_nugget)
+> fitted_range <- function(fit) {
+>   coef(fit$modelStruct$corStruct, unconstrained = FALSE)[["range"]]
+> }
+> fitted_nugget <- function(fit) {
+>   coef(fit$modelStruct$corStruct, unconstrained = FALSE)[["nugget"]]
+> }
+> se_ratio <- sqrt(
+>   as.vector(vcov(mean_correlated)) / as.vector(vcov(mean_uncorrelated))
+> )
+> ```
+>
+> We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean county value by [generalized least squares](#def-gls) three times: with [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), with the [exponential correlation function](#def-exponential-correlation), and with that function and a [nugget](#def-nugget). The `gls()` function in the `nlme` package first estimates the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the errors, here by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [\[11\]](#ref-pinheiro2026nlme).
+>
+> A county’s value is a mean over its houses, so all three models make the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to 1 divided by the number of houses. That choice is a simplification, because counties also vary for reasons that more houses wouldn’t remove.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > options(knitr.kable.NA = "")
+> > gls_row <- function(fit, errors, range = NA, nugget = NA) {
+> >   data.frame(
+> >     errors = errors,
+> >     mean = coef(fit)[["(Intercept)"]],
+> >     se = sqrt(vcov(fit)[1, 1]),
+> >     range = range,
+> >     nugget = nugget,
+> >     aic = AIC(fit)
+> >   )
+> > }
+> > rbind(
+> >   gls_row(mean_uncorrelated, "uncorrelated"),
+> >   gls_row(mean_correlated, "exponential", fitted_range(mean_correlated)),
+> >   gls_row(
+> >     mean_nugget, "exponential, nugget",
+> >     fitted_range(mean_nugget), fitted_nugget(mean_nugget)
+> >   )
+> > ) |>
+> >   knitr::kable(
+> >     digits = c(0, 3, 3, 0, 2, 1),
+> >     col.names = c("Errors", "Mean", "SE", "$\\rho$ (km)", "Nugget", "AIC")
+> >   )
+> > ```
+> >
+> > | Errors              |   Mean |    SE | $\rho$ (km) | Nugget |   AIC |
+> > |:--------------------|-------:|------:|------------:|-------:|------:|
+> > | uncorrelated        |  0.000 | 0.041 |             |        | 129.5 |
+> > | exponential         | -0.080 | 0.065 |          53 |        | 114.8 |
+> > | exponential, nugget | -0.141 | 0.068 |         453 |   0.38 | 102.9 |
+> >
+> > Table 1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of the county radon values, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), the parameters of the [exponential correlation function](#def-exponential-correlation), and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+>
+> In [Table 1](#tbl-gls-radon), both models with [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) errors have a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model without, and the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1.6 times as large with the [exponential correlation function](#def-exponential-correlation). The mean for uncorrelated errors is 0, because weighting each county by its houses gives the average over all houses.
+>
+> The [nugget](#def-nugget) makes the AIC smaller still, and changes the picture. Without it, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\rho$ is 53 km. With it, the estimate is 453 km: the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) starts at a smaller value and reaches much farther. This estimate is very uncertain: much smaller and much larger values fit nearly as well. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean also moves, from -0.08 to -0.14.
+>
+> [Figure 9](#fig-gls-radon) shows what the curve without a nugget misses. Counties about 75 to 225 km apart look more alike than the curve without a nugget says.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > county_distance <- as.matrix(dist(counties[c("east", "north")]))
+> > scaled <- as.vector(residuals(mean_correlated, type = "pearson"))
+> > products <- data.frame(
+> >   distance = county_distance[upper.tri(county_distance)],
+> >   product = outer(scaled, scaled)[upper.tri(county_distance)]
+> > )
+> > products <- products[products$distance < 300, ]
+> > band <- cut(products$distance, breaks = seq(0, 300, by = 30))
+> > bands <- data.frame(
+> >   distance = as.vector(tapply(products$distance, band, mean)),
+> >   product = as.vector(tapply(products$product, band, mean)),
+> >   pairs = as.vector(table(band))
+> > )
+> > curve <- data.frame(distance = 0:300)
+> > curve$product <- exponential_correlation(
+> >   curve$distance, fitted_range(mean_correlated)
+> > )
+> > ggplot2::ggplot(bands) +
+> >   ggplot2::aes(x = distance, y = product) +
+> >   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+> >   ggplot2::geom_line(data = curve, colour = "#1F82C0", linewidth = 0.8) +
+> >   ggplot2::geom_point(ggplot2::aes(size = pairs)) +
+> >   ggplot2::scale_size_area(max_size = 4) +
+> >   ggplot2::labs(
+> >     x = "Distance between two counties (km)",
+> >     y = "Average product of\nscaled residuals",
+> >     size = "Pairs of\ncounties"
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Points show the average product of two counties' scaled residuals in bands of distance up to 300 kilometers. A small point for the few closest pairs is near zero. The other points fall slowly from about 0.35 near 50 kilometers to about 0.05 near 280. The fitted exponential curve falls faster, and the points from about 75 kilometers on lie over it.](spatial-statistics_files/figure-html/radon-gls-plot-1.png)](spatial-statistics_files/figure-html/radon-gls-plot-1.png "Figure 9: Average product of the residuals of two counties, each divided by the estimated standard deviation of its error, grouped by the distance between the counties (dots). The curve is the estimated exponential correlation function without a nugget.")
+> >
+> > Figure 9: Average product of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of two counties, each divided by the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), grouped by the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) between the counties (dots). The curve is the estimated [exponential correlation function](#def-exponential-correlation) without a [nugget](#def-nugget).
+
+# 5 Explaining the pattern
+
+A second way is to find out why nearby places are alike, and to put the reason in the model.
+
+> **NOTE:**
+>
+> **Example 11 (Uranium explains most of the pattern in radon)**  
+>
+> Show R code
+>
+> ``` downlit
+> uranium_fit <- lm(log_radon ~ floor + log_uranium, data = radon)
+> counties$after_uranium <- county_mean(
+>   resid(uranium_fit), radon$county
+> )
+> uranium_i <- morans_i(counties$after_uranium, neighbors)
+> set.seed(204)
+> uranium_p <- permutation_p(
+>   uranium_i,
+>   replicate(999, morans_i(sample(counties$after_uranium), neighbors))
+> )
+> c(
+>   before = radon_i,
+>   after = uranium_i,
+>   p_after = uranium_p
+> )
+> #>     before      after    p_after 
+> #>  0.2330273 -0.0353167  0.6400000
+> ```
+>
+> Radon comes from the decay of uranium in soil and rock [\[13\]](#ref-wikipedia_radon), and uranium in the soil has strong [spatial autocorrelation](#def-spatial-autocorrelation): [Moran’s I](#def-morans-i) of the counties’ [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) uranium is 0.76. We add this uranium variable to the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), and average the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) over each county.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > plot_counties(counties$after_uranium, "Mean\nresidual")
+> > ```
+> >
+> > [![Map of Minnesota with one color per county, for the mean residual after adjusting for uranium. Orange and blue counties are mixed over most of the state. The far northeast is still blue, but paler than before.](spatial-statistics_files/figure-html/uranium-pattern-map-1.png)](spatial-statistics_files/figure-html/uranium-pattern-map-1.png "Figure 10: Mean residual in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.")
+> >
+> > Figure 10: Mean [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.
+>
+> High and low counties are more mixed in [Figure 10](#fig-uranium-pattern) than in [Figure 1](#fig-radon-map). Moran’s I falls from 0.23 to -0.04, and the [Monte Carlo](https://morrison-lab.github.io/sds/permutation-tests.html#def-monte-carlo-p-value) $p$-value is 0.64. So we have no sign that neighboring counties are still alike after adjusting for uranium.
+
+> **NOTE:**
+>
+> **Example 12 (Correlated errors add nothing once uranium is in the model)**  
+>
+> Show R code
+>
+> ``` downlit
+> uranium_uncorrelated <- fit_counties(log_radon ~ log_uranium, counties)
+> uranium_correlated <- fit_counties(
+>   log_radon ~ log_uranium, counties, by_distance
+> )
+> uranium_nugget <- fit_counties(
+>   log_radon ~ log_uranium, counties, by_distance_nugget
+> )
+> closest <- min(county_distance[upper.tri(county_distance)])
+> largest_correlation <- max(
+>   exponential_correlation(closest, fitted_range(uranium_correlated)),
+>   nugget_correlation(
+>     closest, fitted_range(uranium_nugget), fitted_nugget(uranium_nugget)
+>   )
+> )
+> ```
+>
+> We repeat the comparison of [Example 10](#exm-gls-radon) with the [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of uranium in the model.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > slope_row <- function(fit, errors) {
+> >   data.frame(
+> >     errors = errors,
+> >     slope = coef(fit)[["log_uranium"]],
+> >     se = sqrt(vcov(fit)["log_uranium", "log_uranium"]),
+> >     aic = AIC(fit)
+> >   )
+> > }
+> > rbind(
+> >   slope_row(uranium_uncorrelated, "uncorrelated"),
+> >   slope_row(uranium_correlated, "exponential"),
+> >   slope_row(uranium_nugget, "exponential, nugget")
+> > ) |>
+> >   knitr::kable(
+> >     digits = c(0, 3, 3, 1),
+> >     col.names = c("Errors", "Uranium coefficient", "SE", "AIC")
+> >   )
+> > ```
+> >
+> > | Errors              | Uranium coefficient |    SE |  AIC |
+> > |:--------------------|--------------------:|------:|-----:|
+> > | uncorrelated        |               0.751 | 0.078 | 68.3 |
+> > | exponential         |               0.751 | 0.078 | 70.3 |
+> > | exponential, nugget |               0.751 | 0.078 | 72.3 |
+> >
+> > Table 2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) over the counties of Minnesota, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+>
+> In [Table 2](#tbl-uranium-gls), the three fits agree on the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error). The models with [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) have the higher [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), because they fit no better and have more parameters. Their largest [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two counties is 0.000, so they treat the counties as [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated).
+
+> **NOTE:**
+>
+> *Remark 1* (Look for the predictor first). [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) with [spatial autocorrelation](#def-spatial-autocorrelation) often mean that the model lacks a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with a spatial pattern. Rothman et al. [\[3, Ch. 30\]](#ref-me4) name unmeasured [risk factors](../chapters/Intro-to-GLMs.llms.md#def-predictors) as the reason why nearby regions tend to have similar disease [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). A plot of residuals against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) doesn’t show the problem, because it leaves out the locations [\[2, Sec. 7.6\]](#ref-wood2017generalized), p. 364. Map the residuals, or compute [Moran’s I](#def-morans-i) from them.
+
+# 6 Smooth terms for location
+
+A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) vary smoothly over the map. A [generalized additive model](../chapters/generalized-additive-models.llms.md#def-gam) can include a smooth term in two variables, such as a place’s east and north coordinates. The `mgcv` package fits one with the term `s(east, north, bs = "gp")`, a method also known as [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) process regression or kriging [\[2, Sec. 5.8.2\]](#ref-wood2017generalized).
+
+> **NOTE:**
+>
+> **Example 13 (A smooth map of radon)**  
+>
+> Show R code
+>
+> ``` downlit
+> radon$east <- counties$east[radon$county]
+> radon$north <- counties$north[radon$county]
+> location_gam <- mgcv::gam(
+>   log_radon ~ floor +
+>     s(east, north, bs = "gp", k = 40) +
+>     s(county, bs = "re"),
+>   data = radon,
+>   method = "REML"
+> )
+> stopifnot(location_gam$converged)
+> ```
+>
+> This model has a smooth term for the location of the county’s center, and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county. The random effect lets a county differ from the counties around it, however many houses it has. [Figure 11](#fig-location-smooth) maps the smooth term.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > smooth_of_location <- predict(
+> >   location_gam,
+> >   newdata = data.frame(
+> >     floor = 0,
+> >     county = counties$county,
+> >     east = counties$east,
+> >     north = counties$north
+> >   ),
+> >   type = "terms"
+> > )[, "s(east,north)"]
+> > plot_counties(smooth_of_location, "Smooth\nterm")
+> > ```
+> >
+> > [![Map of Minnesota with one color per county, for the smooth term of the model. The color changes gradually, from orange in the south and west to blue in the northeast.](spatial-statistics_files/figure-html/location-smooth-map-1.png)](spatial-statistics_files/figure-html/location-smooth-map-1.png "Figure 11: Estimated smooth term for location in Minnesota, at the center of each county, in natural log units of radon.")
+> >
+> > Figure 11: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooth term for location in Minnesota, at the center of each county, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units of radon.
+
+> **NOTE:**
+>
+> **Example 14 (The uranium coefficient with and without location)**  
+>
+> Show R code
+>
+> ``` downlit
+> uranium_gam <- mgcv::gam(
+>   log_radon ~ floor + log_uranium + s(county, bs = "re"),
+>   data = radon,
+>   method = "REML"
+> )
+> uranium_location_gam <- mgcv::gam(
+>   log_radon ~ floor + log_uranium +
+>     s(east, north, bs = "gp", k = 40) +
+>     s(county, bs = "re"),
+>   data = radon,
+>   method = "REML"
+> )
+> stopifnot(uranium_gam$converged, uranium_location_gam$converged)
+> ```
+>
+> Uranium and location compete to explain the same pattern.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > uranium_row <- function(fit, terms) {
+> >   data.frame(
+> >     terms = terms,
+> >     slope = coef(fit)[["log_uranium"]],
+> >     se = sqrt(vcov(fit)["log_uranium", "log_uranium"])
+> >   )
+> > }
+> > uranium_slopes <- rbind(
+> >   uranium_row(uranium_gam, "uranium"),
+> >   uranium_row(uranium_location_gam, "uranium and location")
+> > )
+> > knitr::kable(
+> >   uranium_slopes,
+> >   digits = 2,
+> >   col.names = c("Model includes", "Uranium coefficient", "SE")
+> > )
+> > ```
+> >
+> > | Model includes       | Uranium coefficient |   SE |
+> > |:---------------------|--------------------:|-----:|
+> > | uranium              |                0.70 | 0.09 |
+> > | uranium and location |                0.49 | 0.11 |
+> >
+> > Table 3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), in two models with the floor of the measurement and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county.
+>
+> In [Table 3](#tbl-spatial-confounding), adding location changes the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) from 0.70 to 0.49, and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) grows. These two fits can’t say why. The smooth term may stand for causes of radon other than uranium, or it may take over part of the pattern that uranium itself makes: the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the counties’ uranium and the smooth term of [Example 13](#exm-location-smooth) is 0.81.
+>
+> The model with location also has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), 2045.9 against 2053.8. Some broad pattern therefore remains after adjusting for uranium, although neither the comparison of neighbors in [Example 11](#exm-uranium-pattern) nor the [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 12](#exm-uranium-gls) showed it.
+
+> **NOTE:**
+>
+> *Remark 2* (Decide what the smooth is for). A [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that changes when location enters the model may show [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) by location, which Rothman et al. [\[3, Ch. 30\]](#ref-me4) discuss for studies of regions. If the goal is to [predict](../chapters/Linear-models-overview.llms.md#def-predicted-value) radon, the smooth of location helps, because nearby counties are alike. If the goal is the effect of an exposure, the smooth can adjust for unmeasured causes with a spatial pattern. The smooth can also absorb part of the exposure’s own effect, if the exposure has the same pattern. Report the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with and without the smooth, say which one answers the question, and give the reason.
+
+# 7 Further reading
 
 - Wood [\[2, Sec. 5.8\]](#ref-wood2017generalized) covers smooths for areas such as counties and for locations such as wells.
 - Rothman et al. [\[3, Ch. 30\]](#ref-me4) cover studies that compare groups of people in different places, and the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of those studies.
@@ -634,5 +1106,25 @@ Wikipedia contributors, “Moran’s I — Wikipedia, the free encyclopedia.” 
 \[8\]
 
 P. A. P. Moran, “Notes on continuous stochastic phenomena,” *Biometrika*, vol. 37, no. 1–2, pp. 17–23, 1950, doi: [10.1093/biomet/37.1-2.17](https://doi.org/10.1093/biomet/37.1-2.17).
+
+\[9\]
+
+Wikipedia contributors, “Covariance function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Covariance_function>
+
+\[10\]
+
+Wikipedia contributors, “Variogram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variogram>
+
+\[11\]
+
+J. Pinheiro, D. Bates, and R Core Team, *Nlme: Linear and nonlinear mixed effects models*. 2026. doi: [10.32614/CRAN.package.nlme](https://doi.org/10.32614/CRAN.package.nlme).
+
+\[12\]
+
+Wikipedia contributors, “Generalized least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_least_squares>
+
+\[13\]
+
+Wikipedia contributors, “Radon — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Radon>
 
 Back to top
