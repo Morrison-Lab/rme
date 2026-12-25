@@ -13,10 +13,12 @@ are the simplest multilevel models.
 
 {{< include _subfiles/intro-multilevel-models/_exm-multilevel-model.qmd >}}
 
-@eq-multilevel-radon is the [one-way random-effects model](#def-one-way-re),
+Substituting the second line of @eq-multilevel-radon into the first
+gives the [one-way random-effects model](#def-one-way-re),
 with the indices swapped
 and with group sizes that can differ.
-Here $j$ is the group (the county) and $i$ is the [observation](@sds:def-observation) (the house),
+Here $j$ is the group (the county)
+and $i$ is the [observation](@sds:def-observation) (the house),
 in the opposite order from @def-one-way-re.
 County $j$ has $\nobs_j$ houses,
 instead of the same number $m$ in every group.
