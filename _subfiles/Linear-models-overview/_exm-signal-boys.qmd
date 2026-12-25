@@ -5,7 +5,7 @@
 
 Suppose that the mean birthweight of boys born at $\predvar$ weeks is
 $\E{\Outvar | \Predvar = \predvar} = 120 \predvar - 1700$ g.
-The signal is $120 \predvar - 1700$,
+The [signal](#def-signal) is $120 \predvar - 1700$,
 the [mean function](@sds:def-mean-function).
 At 38 weeks it equals $120 \times 38 - 1700 = `r 120 * 38 - 1700`$ g for every boy.
 The difference between one boy's weight and `r 120 * 38 - 1700` g is his [deviation](#def-deviation-subpop-mean),

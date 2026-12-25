@@ -14,7 +14,7 @@ and the proportion of the simulated residuals that do is `r round(mean(abs(sim_r
 ```{r}
 #| label: resid-gaussian-sim-plot
 #| code-fold: true
-#| fig-alt: "Two bell-shaped density curves centered at 0 grams, one for the simulated residuals and one for the exact Gaussian distribution. They nearly coincide, and both are close to 0 beyond 500 grams on each side."
+#| fig-alt: "Two bell-shaped density curves centered at 0 grams, one for the simulated residuals and one for the Gaussian distribution. They nearly coincide, and both are close to 0 beyond 500 grams on each side."
 tibble::tibble(resid = sim_resid[1, ]) |>
   ggplot(aes(x = resid)) +
   geom_density(
@@ -22,7 +22,7 @@ tibble::tibble(resid = sim_resid[1, ]) |>
     key_glyph = "path"
   ) +
   stat_function(
-    aes(colour = "Exact Gaussian", linetype = "Exact Gaussian"),
+    aes(colour = "Gaussian", linetype = "Gaussian"),
     fun = dnorm,
     args = list(mean = 0, sd = sim_sd * sqrt(1 - sim_h[[1]]))
   ) +
@@ -36,7 +36,8 @@ tibble::tibble(resid = sim_resid[1, ]) |>
   theme(legend.position = "bottom")
 ```
 
-Simulated and exact [distributions](@pds:def-distribution) of the first baby's residual
+Simulated [distribution](@pds:def-distribution) of the first baby's [residual](#def-resid-fitted),
+and the Gaussian distribution from @eq-resid-dist-exact
 
 :::
 

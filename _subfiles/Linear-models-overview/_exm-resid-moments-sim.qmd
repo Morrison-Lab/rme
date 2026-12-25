@@ -1,8 +1,8 @@
 ::::{#exm-resid-moments-sim}
 #### Mean and variance of the residuals by simulation
 
-We treat the fitted coefficients and $\es$ of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the true values,
-simulate 10,000 new sets of birthweights with the same covariates,
+We treat the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) and $\es$ of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the true values,
+simulate 10,000 new sets of birthweights with the same [covariates](@sds:def-covariate),
 and compute the [residuals](#def-resid-fitted) each time:
 
 ```{r}
@@ -24,10 +24,10 @@ For the first baby,
 the simulated mean is `r round(sim_resid_mean[[1]], 1)` g,
 close to 0 g.
 Her [leverage](@sds:def-leverage) is $\leverage{11} = `r round(sim_h[[1]], 2)`$,
-so the formula gives a [standard deviation](@pds:def-sd) of
+so @eq-var-resid-leverage gives a [standard deviation](@pds:def-sd) of
 $`r round(sim_sd, 1)` \times \sqrt{1 - `r round(sim_h[[1]], 2)`} = `r round(round(sim_sd, 1) * sqrt(1 - round(sim_h[[1]], 2)))`$ g,
 and the simulated one is `r round(sim_resid_sd[[1]])` g.
-@fig-resid-moments-sim shows that the simulated standard deviations of all the babies follow the formula:
+@fig-resid-moments-sim shows that the simulated standard deviations of all the babies follow @eq-var-resid-leverage:
 they are smaller than $\es = `r round(sim_sd)`$ g,
 and smallest for the babies with the largest leverage.
 
@@ -52,9 +52,9 @@ tibble::tibble(leverage = sim_h, sd = sim_resid_sd) |>
   theme_bw()
 ```
 
-Simulated [standard deviations](@pds:def-sd) of the residuals (points),
-the formula in @eq-var-resid-leverage (blue curve),
-and the outcome standard deviation (dashed line)
+Simulated [standard deviations](@pds:def-sd) of the [residuals](#def-resid-fitted) (dots),
+the values from @eq-var-resid-leverage (blue curve),
+and $\es$ (dashed line)
 
 :::
 

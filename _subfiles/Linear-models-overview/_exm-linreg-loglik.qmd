@@ -20,7 +20,7 @@ logLik(bw_lm2)
 ```
 
 At these values, the first baby has $\eps_1 = `r round(ll_eps[[1]], 1)`$ g,
-so it contributes $\llik_1 = `r format(ll_i[[1]], digits = 3)`$.
+so it contributes $\llik_1 = `r sprintf("%.2f", ll_i[[1]])`$.
 The `r length(ll_i)` contributions add up to $\llik = `r round(sum(ll_i), 2)`$,
 which is the value that `logLik()` reports.
 :::
