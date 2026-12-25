@@ -1,0 +1,25 @@
+:::{#sol-correlated-mean}
+#### The mean of three correlated measurements
+
+Let $\Outvar_1$, $\Outvar_2$, and $\Outvar_3$ be the measurements.
+
+$$
+\ba
+\Var{\frac{\Outvar_1 + \Outvar_2 + \Outvar_3}{3}}
+&= \frac{1}{9} \Var{\Outvar_1 + \Outvar_2 + \Outvar_3}
+\\ &\quad \text{(factor out the constant)}
+\\ &= \frac{1}{9} \paren{\sumto{i}{3} \Var{\Outvar_i} + 2 \Covs{\Outvar_1}{\Outvar_2} + 2 \Covs{\Outvar_2}{\Outvar_3} + 2 \Covs{\Outvar_1}{\Outvar_3}}
+\\ &\quad \text{(variance of a sum)}
+\\ &= \frac{1}{9} \paren{3 \varpar + 2 \cdot 0.5 \varpar + 2 \cdot 0.5 \varpar + 2 \cdot 0.2 \varpar}
+\\ &\quad \text{(covariance is correlation times } \varpar \text{)}
+\\ &= \frac{5.4}{9} \varpar
+\\ &\quad \text{(add)}
+\\ &= 0.6 \varpar
+\\ &\quad \text{(divide)}
+\ea
+$$ {#eq-sol-correlated-mean}
+
+For [uncorrelated](@pds:def-uncorrelated) measurements,
+the [variance](@pds:def-variance) of the mean would be $\varpar / 3$.
+The variance is $0.6 \varpar / (\varpar / 3) = 1.8$ times as large.
+:::
