@@ -17,7 +17,7 @@ $$
 
 Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
 
-The first [expression](@mcs:def-expression) [integrates](@mds:def-riemann-integral) the density function over the times after $t$:
+The first [expression](@mcs:def-expression) [integrates](@mds:def-riemann-integral) the [density function](@pds:def-pdf) over the times after $t$:
 
 $$
 \ba
