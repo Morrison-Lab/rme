@@ -6,7 +6,8 @@ and let $A$ be the treatment that the person receives,
 where each of the two treatments has a positive [probability](@pds:def-probability), $\Prf{A = a} > 0$.
 Suppose that [consistency](causal-inference.qmd#def-consistency) and [unconditional exchangeability](causal-inference.qmd#def-unconditional-exchangeability) hold,
 and that the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) comparing $A = 1$ to $A = 0$ has the same value, $\param$, at every time.
-Then at every time $t$ when some but not all untreated people would survive,
+Then at every time $t$
+when some but not all untreated people would survive,
 the hazard ratio is the [ratio](@mds:def-ratio) of the [log](@mds:def-natural-log) [survival probabilities](intro-to-survival-analysis.qmd#def-surv-fn) with and without treatment
 [@martinussen2020subtleties]:
 

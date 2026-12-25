@@ -5,7 +5,8 @@
   The trial [estimates](@sds:def-estimate) the two groups' [hazards](intro-to-survival-analysis.qmd#def-hazard),
   and every [frailty](#def-frailty) [variance](@pds:def-variance) in the figure gives the same two hazards.
   In their kidney cancer example, @martinussen2020subtleties try several frailty variances,
-  to show how the [causal hazard ratio](#def-causal-hazard-ratio) changes with the choice.
+  to show
+  how the [causal hazard ratio](#def-causal-hazard-ratio) changes with the choice.
 - *The [independence](@pds:def-cind) assumption can't be tested.*
   Nobody sees both [potential](causal-inference.qmd#def-potential-outcomes) event times for one person. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
   The same authors call the assumption biologically implausible,
