@@ -17,10 +17,11 @@ and with a model that has no interaction ($\regcoef_{BV} = 0$).
 hers_statin_lrt <- lmtest::lrtest(hers_lm3, hers_lm4)
 ```
 
-Adding statin use lowers the [AIC](@sds:def-aic) by `r round(hers_statin_table$aic[1] - hers_statin_table$aic[2])`. <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
-The interaction lowers it by only `r round(hers_statin_table$aic[2] - hers_statin_table$aic[3])` more,
+Adding statin use reduces the [AIC](@sds:def-aic) by `r round(hers_statin_table$aic[1] - hers_statin_table$aic[2])`.
+The interaction reduces it by only `r round(hers_statin_table$aic[2] - hers_statin_table$aic[3])` more,
 and the [BIC](@sds:def-bic) barely changes.
-The [likelihood ratio test](@sds:sec-lrt-mles) of the interaction gives a [p-value](@sds:def-p-value) of `r signif(hers_statin_lrt[["Pr(>Chisq)"]][2], 1)`.
+The [likelihood ratio test](@sds:sec-lrt-mles) of the interaction <!-- check-forward-crossrefs: allow: sds defines this test, and this page already uses it to compare the first two models -->
+gives a [p-value](@sds:def-p-value) of `r signif(hers_statin_lrt[["Pr(>Chisq)"]][2], 1)`.
 We prefer @eq-hers-age-bmi-statins,
 because the AIC and the likelihood ratio test both favor keeping the interaction.
 
