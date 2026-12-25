@@ -2,11 +2,11 @@
 #### Coefficient of determination
 (adapted from @kleinbaum2014applied, Chapter 7)
 
-In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $\Outvar$ on $\predvar$,
+In the [simple linear regression](@sds:def-slr) of $\Outvar$ on $\predvar$,
 define:
 
 $$
-\TSS = \sumto{i}{\nobs} (\outvar_i - \bar{\outvar})^2, \qquad
+\TSS = \sumto{i}{\nobs} (\outvar_i - \outbar)^2, \qquad
 \RSS = \sumto{i}{\nobs} (\outvar_i - \eoutvar_i)^2, \qquad
 R^2 = 1 - \frac{\RSS}{\TSS}.
 $$ {#eq-prac-r2-definitions}
@@ -18,7 +18,7 @@ Explain in words what $\TSS$, $\RSS$, and $R^2$ measure. <!-- check-term-links: 
 
 ::: {.solution}
 
-- The [total sum of squares](@sds:def-tss) $\TSS$ is the total variability in $\Outvar$ around its sample mean $\bar{\outvar}$, <!-- check-term-links: allow: ordinary English in the explanation -->
+- The [total sum of squares](@sds:def-tss) $\TSS$ is the total variability in $\Outvar$ around its sample mean $\outbar$, <!-- check-term-links: allow: ordinary English in the explanation -->
   ignoring the predictor $\predvar$. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
 - The [residual sum of squares](@sds:def-rss) $\RSS$ is the residual variability in $\Outvar$ remaining <!-- check-term-links: allow: ordinary English in the explanation -->
   after accounting for the linear regression on $\predvar$. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
