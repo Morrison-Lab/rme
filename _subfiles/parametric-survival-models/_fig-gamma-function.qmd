@@ -15,7 +15,7 @@ ggplot(gamma_points) +
   theme(axis.title.y = element_text(angle = 0))
 ```
 
-The Gamma function.
-The points mark $(t-1)!$ at each [positive integer](@mcs:def-positive-integer) $t$.
+The [Gamma function](@mds:def-gamma-function),
+with dots at $(t-1)!$ for each [positive integer](@mcs:def-positive-integer) $t$.
 
 :::

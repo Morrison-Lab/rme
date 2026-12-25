@@ -25,7 +25,8 @@ ggplot(weibull_densities) +
   )
 ```
 
-[Density](@pds:def-pdf) functions of six [Weibull distributions](@pds:def-weibull) with $\lambda = 1$ and different shapes $p$.
-The vertical axis stops at 3, because the density has no upper bound near $t = 0$ if $p < 1$.
+[Density functions](@pds:def-pdf) of six [Weibull distributions](@pds:def-weibull) with $\lambda = 1$ and different shapes $p$.
+The vertical axis stops at 3,
+because the [density](@pds:def-pdf) grows without [bound](@mds:def-bounded) near $t = 0$ if $p < 1$.
 
 :::
