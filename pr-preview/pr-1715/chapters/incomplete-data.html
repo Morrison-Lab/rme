@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/time-to-event-models.html" rel="next">
+<link href="../chapters/spatial-statistics.html" rel="next">
 <link href="../chapters/generalized-additive-models.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -230,25 +230,15 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -260,15 +250,65 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -280,15 +320,15 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -309,46 +349,6 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -651,6 +651,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/count-regression.html">
  <span class="dropdown-text">Count Regression</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/overdispersion-excess-zeros.html">
+ <span class="dropdown-text">Overdispersion and Excess Zeros</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Model Building and Extensions</li>
         <li>
@@ -676,6 +680,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/incomplete-data.html">
  <span class="dropdown-text">Incomplete Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/spatial-statistics.html">
+ <span class="dropdown-text">Spatial Statistics</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Survival Analysis</li>
@@ -706,6 +714,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/additive-hazards-models.html">
  <span class="dropdown-text">Additive Hazards Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/causal-hazard-contrasts.html">
+ <span class="dropdown-text">Causal Effects and Hazards</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/parametric-survival-models.html">
@@ -930,6 +942,12 @@ window.Quarto = {
  <span class="menu-text">Models for Count Outcomes</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/overdispersion-excess-zeros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overdispersion and Excess Zeros</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -972,6 +990,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/incomplete-data.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Incomplete Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial Statistics</span></a>
   </div>
 </li>
       </ul>
@@ -1022,6 +1046,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/additive-hazards-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Additive Hazards Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/causal-hazard-contrasts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Causal Effects and Hazards</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1133,7 +1163,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 3:42:00 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 5:21:05 (UTC)</p>
     </div>
   </div>
   
@@ -1512,7 +1542,7 @@ Table&nbsp;1: LDL cholesterol (mg/dL) for six women in HERS. The year 1 value is
 <div id="exm-missing-data-mechanism" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A laboratory’s detection limit)</strong></span> &nbsp;</p>
 <!-- no-figure: the mechanism takes only two values, which the equation states -->
-<p>Suppose a laboratory can’t detect an LDL value under 20 mg/dL, and records every other value. Whatever the baseline LDL <span class="math inline">\(x\)</span> is, the <a href="#def-missing-data-mechanism">mechanism</a> for year 1 LDL is</p>
+<p>Suppose a laboratory can’t detect an LDL value under 20 mg/dL, and records every other value. Whatever the baseline LDL <span class="math inline">\(x\)</span> is, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> the <a href="#def-missing-data-mechanism">mechanism</a> for year 1 LDL is</p>
 <p><span id="eq-exm-missing-data-mechanism"><span class="math display">\[
 \pi(x, y) =
 \begin{cases}
@@ -1639,7 +1669,7 @@ Figure&nbsp;1: Year 1 LDL cholesterol when values are <a href="#def-mcar">missin
 <div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-mar" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Women with high baseline LDL skip the visit)</strong></span> Let <span class="math inline">\(X= 1\)</span> for a woman whose baseline LDL is over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median" class="cross-site-xref">median</a>, 141 mg/dL, and let <span class="math inline">\(X= 0\)</span> for the other women. Suppose the year 1 value is observed with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0.8 when <span class="math inline">\(X= 0\)</span> and with probability 0.4 when <span class="math inline">\(X= 1\)</span>. Baseline LDL is recorded for every woman, so the year 1 values are <a href="#def-mar">missing at random</a> given <span class="math inline">\(X\)</span>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[1, Sec. 11.2.1.2]</a></span> call this special case <em>covariate-dependent <a href="#def-mcar">missing completely at random</a></em>.</p>
+<p><span class="theorem-title"><strong>Example 4 (Women with high baseline LDL skip the visit)</strong></span> Let <span class="math inline">\(X= 1\)</span> for a woman whose baseline LDL is over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median" class="cross-site-xref">median</a>, 141 mg/dL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> and let <span class="math inline">\(X= 0\)</span> for the other women. Suppose the year 1 value is observed with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0.8 when <span class="math inline">\(X= 0\)</span> and with probability 0.4 when <span class="math inline">\(X= 1\)</span>. Baseline LDL is recorded for every woman, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> so the year 1 values are <a href="#def-mar">missing at random</a> given <span class="math inline">\(X\)</span>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[1, Sec. 11.2.1.2]</a></span> call this special case <em>covariate-dependent <a href="#def-mcar">missing completely at random</a></em>.</p>
 <p><a href="#fig-mar" class="quarto-xref">Figure&nbsp;2</a> shows that the recorded values are too low as a group. Their mean is 126.6 mg/dL, and the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a> is 132.3 mg/dL.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
@@ -1650,12 +1680,12 @@ Figure&nbsp;1: Year 1 LDL cholesterol when values are <a href="#def-mcar">missin
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_observed</span><span class="op">(</span><span class="va">pr_mar</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mar" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Year 1 LDL cholesterol when values are <a href="#def-mar">missing at random</a> given baseline LDL. Vertical lines mark the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>.
+Figure&nbsp;2: Year 1 LDL cholesterol when values are <a href="#def-mar">missing at random</a> given baseline LDL. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> Vertical lines mark the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>.
 </figcaption><div aria-describedby="fig-mar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="incomplete-data_files/figure-html/mar-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Year 1 LDL cholesterol when values are missing at random given baseline LDL. Vertical lines mark the means."><img src="incomplete-data_files/figure-html/mar-plot-1.png" class="img-fluid figure-img" alt="Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132." width="672"></a></p>
+<figure class="figure"><p><a href="incomplete-data_files/figure-html/mar-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Year 1 LDL cholesterol when values are missing at random given baseline LDL.  Vertical lines mark the means."><img src="incomplete-data_files/figure-html/mar-plot-1.png" class="img-fluid figure-img" alt="Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1772,7 +1802,7 @@ Figure&nbsp;3: Year 1 LDL cholesterol when values are <a href="#def-mnar">missin
 <div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-m-graph" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Graphs for the three mechanisms)</strong></span> <a href="#fig-m-graph" class="quarto-xref">Figure&nbsp;4</a> draws a <a href="#def-m-graph">missingness graph</a> for each of <a href="#exm-mcar" class="quarto-xref">Example&nbsp;3</a>, <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, and <a href="#exm-mnar" class="quarto-xref">Example&nbsp;5</a>, with baseline LDL as <span class="math inline">\(X\)</span> and year 1 LDL as <span class="math inline">\(Y\)</span>. The arrows into <span class="math inline">\(R\)</span> say why values are missing:</p>
+<p><span class="theorem-title"><strong>Example 6 (Graphs for the three mechanisms)</strong></span> <a href="#fig-m-graph" class="quarto-xref">Figure&nbsp;4</a> draws a <a href="#def-m-graph">missingness graph</a> for each of <a href="#exm-mcar" class="quarto-xref">Example&nbsp;3</a>, <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, and <a href="#exm-mnar" class="quarto-xref">Example&nbsp;5</a>, with baseline LDL as <span class="math inline">\(X\)</span> and year 1 LDL as <span class="math inline">\(Y\)</span>. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> The arrows into <span class="math inline">\(R\)</span> say why values are missing:</p>
 <ul>
 <li>There is no arrow into <span class="math inline">\(R\)</span> when values are <a href="#def-mcar">missing completely at random</a>.</li>
 <li>The only arrow into <span class="math inline">\(R\)</span> comes from the fully observed <span class="math inline">\(X\)</span> when values are <a href="#def-mar">missing at random</a>.</li>
@@ -2032,7 +2062,7 @@ C \stackrel{\text{def}}{=}\prod_{j=1}^{m} R_j
 <div id="exm-complete-case" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Complete cases among six women)</strong></span> &nbsp;</p>
 <!-- no-figure: the example reads the rows of a six-row table -->
-<p>Suppose an analysis uses the baseline and year 1 LDL values in <a href="#tbl-proxy-variable" class="quarto-xref">Table&nbsp;1</a>. Then 5 of the six women are <a href="#def-complete-case">complete cases</a>. The other woman has a baseline value but no year 1 value, so her <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> is <span class="math inline">\(C = 1 \cdot 0 = 0\)</span>.</p>
+<p>Suppose an analysis uses the baseline and year 1 LDL values in <a href="#tbl-proxy-variable" class="quarto-xref">Table&nbsp;1</a>. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> Then 5 of the six women are <a href="#def-complete-case">complete cases</a>. The other woman has a baseline value but no year 1 value, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> so her <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> is <span class="math inline">\(C = 1 \cdot 0 = 0\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2081,7 +2111,7 @@ C \stackrel{\text{def}}{=}\prod_{j=1}^{m} R_j
 <span><span class="va">n_missing</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">ldl_model_data</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Suppose we regress year 1 LDL on baseline LDL, treatment arm, BMI, alcohol use, and self-rated health. <a href="#fig-complete-case-counts" class="quarto-xref">Figure&nbsp;6</a> shows how many values are missing. Together they leave 174 of 2,763 women incomplete.</p>
+<p>Suppose we regress year 1 LDL on baseline LDL, treatment arm, BMI, alcohol use, and self-rated health. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> <a href="#fig-complete-case-counts" class="quarto-xref">Figure&nbsp;6</a> shows how many values are missing. Together they leave 174 of 2,763 women incomplete.</p>
 <p>By default, <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> does a <a href="#def-complete-case-analysis">complete-case analysis</a>. It drops those women without a warning:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ldl_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span></span>
@@ -2150,7 +2180,7 @@ Figure&nbsp;6: Missing values in the variables of a <a href="../chapters/Intro-t
 <div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-cc-conditional" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (The observed values in one group)</strong></span> In <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, year 1 LDL values are observed with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0.4 for every woman with high baseline LDL. The mean year 1 LDL of all those women is 149.6 mg/dL.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (The observed values in one group)</strong></span> In <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, year 1 LDL values are observed with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0.4 for every woman with high baseline LDL. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> The mean year 1 LDL of all those women is 149.6 mg/dL.</p>
 <p>What is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> year 1 LDL of the women in that group whose value is observed?</p>
 </div>
 </div>
@@ -2236,7 +2266,7 @@ Figure&nbsp;6: Missing values in the variables of a <a href="../chapters/Intro-t
 <div id="callout-27" class="callout-27-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cc-conditional" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Group means among the complete cases)</strong></span> <a href="#fig-cc-conditional" class="quarto-xref">Figure&nbsp;7</a> shows the mean year 1 LDL in each baseline group. Under the <a href="#def-missing-data-mechanism">mechanism</a> of <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, the <a href="#def-complete-case">complete cases</a> have the same group <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> as all women, as <a href="#thm-cc-conditional" class="quarto-xref">Theorem&nbsp;1</a> says. Under the mechanism of <a href="#exm-mnar" class="quarto-xref">Example&nbsp;5</a>, completeness depends on the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and the complete cases’ means are too low in both groups.</p>
+<p><span class="theorem-title"><strong>Example 11 (Group means among the complete cases)</strong></span> <a href="#fig-cc-conditional" class="quarto-xref">Figure&nbsp;7</a> shows the mean year 1 LDL in each baseline group. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> Under the <a href="#def-missing-data-mechanism">mechanism</a> of <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, the <a href="#def-complete-case">complete cases</a> have the same group <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> as all women, as <a href="#thm-cc-conditional" class="quarto-xref">Theorem&nbsp;1</a> says. Under the mechanism of <a href="#exm-mnar" class="quarto-xref">Example&nbsp;5</a>, completeness depends on the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and the complete cases’ means are too low in both groups.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2269,12 +2299,12 @@ Figure&nbsp;6: Missing values in the variables of a <a href="../chapters/Intro-t
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guides.html">guides</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/guide_legend.html">guide_legend</a></span><span class="op">(</span>nrow <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cc-conditional" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cc-conditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Mean year 1 LDL by baseline LDL, among all women and among the <a href="#def-complete-case">complete cases</a> under two <a href="#def-missing-data-mechanism">missing-data mechanisms</a>.
+Figure&nbsp;7: Mean year 1 LDL by baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> among all women and among the <a href="#def-complete-case">complete cases</a> under two <a href="#def-missing-data-mechanism">missing-data mechanisms</a>.
 </figcaption><div aria-describedby="fig-cc-conditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="incomplete-data_files/figure-html/cc-conditional-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Mean year 1 LDL by baseline LDL, among all women and among the complete cases under two missing-data mechanisms."><img src="incomplete-data_files/figure-html/cc-conditional-plot-1.png" class="img-fluid figure-img" alt="Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140." width="672"></a></p>
+<figure class="figure"><p><a href="incomplete-data_files/figure-html/cc-conditional-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Mean year 1 LDL by baseline LDL,  among all women and among the complete cases under two missing-data mechanisms."><img src="incomplete-data_files/figure-html/cc-conditional-plot-1.png" class="img-fluid figure-img" alt="Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2302,7 +2332,7 @@ Figure&nbsp;7: Mean year 1 LDL by baseline LDL, among all women and among the <a
 <div id="callout-28" class="callout-28-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-cc-model-covariates" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Model the variables that affect missingness). </span>The condition of <a href="#thm-cc-conditional" class="quarto-xref">Theorem&nbsp;1</a> can fail when the model leaves out a variable that affects both missingness and the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. Suppose we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the mean year 1 LDL in each treatment arm under the <a href="#def-missing-data-mechanism">mechanism</a> of <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, and leave baseline LDL out of the model. The mean among the <a href="#def-complete-case">complete cases</a> is then too low in each arm, because women with high baseline LDL are less likely to be complete cases and tend to have higher year 1 LDL.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Model the variables that affect missingness). </span>The condition of <a href="#thm-cc-conditional" class="quarto-xref">Theorem&nbsp;1</a> can fail when the model leaves out a variable that affects both missingness and the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. Suppose we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the mean year 1 LDL in each treatment arm under the <a href="#def-missing-data-mechanism">mechanism</a> of <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, and leave baseline LDL out of the model. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> The mean among the <a href="#def-complete-case">complete cases</a> is then too low in each arm, because women with high baseline LDL are less likely to be complete cases <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> and tend to have higher year 1 LDL.</p>
 </div>
 </div>
 </div>
@@ -2454,14 +2484,14 @@ Figure&nbsp;7: Mean year 1 LDL by baseline LDL, among all women and among the <a
 <span><span class="co">#&gt;   -5.71896   -5.71896</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Under the <a href="#def-missing-data-mechanism">mechanism</a> of <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, women with high baseline LDL are less likely to be <a href="#def-complete-case">complete cases</a>. They also tend to have higher year 1 LDL, so the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov" class="cross-site-xref">covariance</a> is negative. <a href="#thm-cc-mean-bias" class="quarto-xref">Theorem&nbsp;2</a> gives a <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">bias</a> of -5.7 mg/dL, which matches the direct comparison of the two <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>.</p>
+<p>Under the <a href="#def-missing-data-mechanism">mechanism</a> of <a href="#exm-mar" class="quarto-xref">Example&nbsp;4</a>, women with high baseline LDL are less likely to be <a href="#def-complete-case">complete cases</a>. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> They also tend to have higher year 1 LDL, so the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov" class="cross-site-xref">covariance</a> is negative. <a href="#thm-cc-mean-bias" class="quarto-xref">Theorem&nbsp;2</a> gives a <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">bias</a> of -5.7 mg/dL, which matches the direct comparison of the two <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>.</p>
 </div>
 </div>
 </div>
 </div>
 </section></section><section id="sec-checking-the-mechanism" class="level1" data-number="5"><h1 data-number="5">
 <span class="header-section-number">5</span> Checking the mechanism</h1>
-<p>The recorded <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can rule out some <a href="#def-missing-data-mechanism">mechanisms</a>. If a baseline variable is associated with which values are missing, the values aren’t <a href="#def-mcar">missing completely at random</a> <span class="citation" data-cites="vittinghoff2e"><a href="#ref-vittinghoff2e" role="doc-biblioref">[1, Sec. 11.6]</a></span>.</p>
+<p>The recorded <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can rule out some <a href="#def-missing-data-mechanism">mechanisms</a>. If a baseline variable is associated with which values are missing, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> the values aren’t <a href="#def-mcar">missing completely at random</a> <span class="citation" data-cites="vittinghoff2e"><a href="#ref-vittinghoff2e" role="doc-biblioref">[1, Sec. 11.6]</a></span>.</p>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2503,8 +2533,8 @@ Figure&nbsp;7: Mean year 1 LDL by baseline LDL, among all women and among the <a
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#fig-hers-missingness" class="quarto-xref">Figure&nbsp;8</a> shows a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> of the <a href="#def-observation-indicator">observation indicator</a> on baseline variables, using the 2,749 women who have all of them. In the whole study, the year 1 value is missing for 10.5% of women who rated their health poor or fair, and for 4.0% of the other women. The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> for poor or fair health is 0.42, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> from 0.30 to 0.60. That confidence interval excludes 1, so the values don’t appear to be <a href="#def-mcar">missing completely at random</a>.</p>
-<p>The values might be <a href="#def-mar">missing at random</a> given these baseline variables. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t confirm it, because the year 1 values that would tell us are the missing ones.</p>
+<p><a href="#fig-hers-missingness" class="quarto-xref">Figure&nbsp;8</a> shows a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> of the <a href="#def-observation-indicator">observation indicator</a> on baseline variables, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> using the 2,749 women who have all of them. In the whole study, the year 1 value is missing for 10.5% of women who rated their health poor or fair, and for 4.0% of the other women. The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> for poor or fair health is 0.42, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> from 0.30 to 0.60. That confidence interval excludes 1, so the values don’t appear to be <a href="#def-mcar">missing completely at random</a>.</p>
+<p>The values might be <a href="#def-mar">missing at random</a> given these baseline variables. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t confirm it, because the year 1 values that would tell us are the missing ones.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -3746,8 +3776,8 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/time-to-event-models.html" class="pagination-link" aria-label="Time to Event Models">
-        <span class="nav-page-text">Time to Event Models</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/spatial-statistics.html" class="pagination-link" aria-label="Spatial Statistics">
+        <span class="nav-page-text">Spatial Statistics</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
@@ -3985,7 +4015,7 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a><span class="fu"># Checking the mechanism {#sec-checking-the-mechanism}</span></span>
 <span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a>The recorded <span class="co">[</span><span class="ot">data</span><span class="co">](@sds:def-data-set)</span> can rule out some <span class="co">[</span><span class="ot">mechanisms</span><span class="co">](#def-missing-data-mechanism)</span>.</span>
-<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a>If a baseline variable is associated with which values are missing,</span>
+<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a>If a baseline variable is associated with which values are missing, <span class="co">&lt;!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --&gt;</span></span>
 <span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a>the values aren't <span class="co">[</span><span class="ot">missing completely at random</span><span class="co">](#def-mcar)</span></span>
 <span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@vittinghoff2e, Section 11.6</span><span class="co">]</span>.</span>
 <span id="cb20-242"><a href="#cb20-242" aria-hidden="true" tabindex="-1"></a></span>

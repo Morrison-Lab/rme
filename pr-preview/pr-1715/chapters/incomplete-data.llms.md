@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 3:42:00 (UTC)
+Last modified: 2026-12-25: 5:21:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -329,7 +329,7 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 > > plot_observed(pr_mar)
 > > ```
 > >
-> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132.](incomplete-data_files/figure-html/mar-plot-1.png)](incomplete-data_files/figure-html/mar-plot-1.png "Figure 2: Year 1 LDL cholesterol when values are missing at random given baseline LDL. Vertical lines mark the means.")
+> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132.](incomplete-data_files/figure-html/mar-plot-1.png)](incomplete-data_files/figure-html/mar-plot-1.png "Figure 2: Year 1 LDL cholesterol when values are missing at random given baseline LDL.  Vertical lines mark the means.")
 > >
 > > Figure 2: Year 1 LDL cholesterol when values are [missing at random](#def-mar) given baseline LDL. Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
@@ -668,7 +668,7 @@ The simplest way to handle missing values is to leave out the people who have th
 > >   ggplot2::guides(colour = ggplot2::guide_legend(nrow = 3))
 > > ```
 > >
-> > [![Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140.](incomplete-data_files/figure-html/cc-conditional-plot-1.png)](incomplete-data_files/figure-html/cc-conditional-plot-1.png "Figure 7: Mean year 1 LDL by baseline LDL, among all women and among the complete cases under two missing-data mechanisms.")
+> > [![Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140.](incomplete-data_files/figure-html/cc-conditional-plot-1.png)](incomplete-data_files/figure-html/cc-conditional-plot-1.png "Figure 7: Mean year 1 LDL by baseline LDL,  among all women and among the complete cases under two missing-data mechanisms.")
 > >
 > > Figure 7: Mean year 1 LDL by baseline LDL, among all women and among the [complete cases](#def-complete-case) under two [missing-data mechanisms](#def-missing-data-mechanism).
 

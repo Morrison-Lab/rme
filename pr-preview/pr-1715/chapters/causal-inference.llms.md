@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-25: 3:42:00 (UTC)
+Last modified: 2026-12-25: 5:21:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -447,6 +447,12 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 >   age = 39:59
 > )
 > emm_grid$risk <- predict(emm_fit, emm_grid, type = "response")
+>
+> # 95% limits: computed on the log-odds scale, then converted to risks
+> emm_link <- predict(emm_fit, emm_grid, type = "link", se.fit = TRUE)
+> emm_margin <- qnorm(0.975) * emm_link$se.fit
+> emm_grid$lower <- plogis(emm_link$fit - emm_margin)
+> emm_grid$upper <- plogis(emm_link$fit + emm_margin)
 > ```
 >
 > In this model, smoking multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD by the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor at every age, 1.89. So age does not modify the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) behave differently. Between ages 39 and 59, the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) rises from 0.027 to 0.091, and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) falls from 1.84 to 1.69. [Figure 1](#fig-emm-logistic) shows the widening gap.
@@ -458,16 +464,24 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > > ``` downlit
 > > ggplot2::ggplot(emm_grid) +
 > >   ggplot2::aes(x = age, y = risk, color = smoker) +
+> >   ggplot2::geom_ribbon(
+> >     ggplot2::aes(ymin = lower, ymax = upper, fill = smoker),
+> >     alpha = 0.2,
+> >     color = NA
+> >   ) +
 > >   ggplot2::geom_line(linewidth = 1) +
 > >   ggplot2::expand_limits(y = 0) +
-> >   ggplot2::labs(x = "Age (years)", y = "Fitted risk of CHD", color = "") +
+> >   ggplot2::labs(
+> >     x = "Age (years)", y = "Fitted risk of CHD",
+> >     color = "", fill = ""
+> >   ) +
 > >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59.](causal-inference_files/figure-html/emm-logistic-plot-1.png)](causal-inference_files/figure-html/emm-logistic-plot-1.png "Figure 1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term.")
+> > [![Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age.](causal-inference_files/figure-html/emm-logistic-plot-1.png)](causal-inference_files/figure-html/emm-logistic-plot-1.png "Figure 1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term. The shaded regions are pointwise 95% confidence bands.")
 > >
-> > Figure 1: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) for smokers and nonsmokers move apart as age increases, although the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term).
+> > Figure 1: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) for smokers and nonsmokers move apart as age increases, although the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term). The shaded regions are [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 1.5 Confounding
 
@@ -971,11 +985,14 @@ The variables `LDL` and `HDL` are [mediators](#def-mediator) on the path HT → 
 
 Including `LDL` and `HDL` in the model would block a part of the causal effect of HT, giving us only the *direct* effect of HT on CHD (not through lipids).
 
-## 4.6 Analyzing LDL in the HERS study
+## 4.6 Example: hormone therapy and LDL in HERS
 
-The HERS baseline dataset includes LDL and HDL cholesterol, allowing us to examine the effect of hormone therapy on lipid levels.
+The [mediator](#def-mediator) `LDL` in [Figure 3](#fig-hers-dag) is a woman’s low-density lipoprotein (LDL) cholesterol during the trial. HERS measured LDL twice:
 
-Here we build models to predict LDL cholesterol, illustrating how DAG thinking guides [predictor selection](../chapters/predictor-selection.llms.md#sec-pred-sel-strategies).
+- `LDL` in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the baseline value, measured before treatment started;
+- `LDL1` is the value after one year of treatment.
+
+Only `LDL1` can show an effect of hormone therapy (HT), because treatment cannot change a value that was measured before it started.
 
 Show R code
 
@@ -986,7 +1003,7 @@ hers <- rmb::hers |> haven::zap_labels()
 
 hers_ldl <-
   hers |>
-  filter(!is.na(LDL)) |>
+  filter(!is.na(LDL), !is.na(LDL1), !is.na(BMI)) |>
   mutate(
     HT = factor(HT, levels = c(0, 1), labels = c("Placebo", "HT")),
     statins = factor(statins, levels = c(0, 1), labels = c("No", "Yes")),
@@ -995,24 +1012,63 @@ hers_ldl <-
   )
 ```
 
+[Table 4](#tbl-hers-ldl-full) shows that the two groups were alike before treatment.
+
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
 > library(gtsummary)
 >
 > hers_ldl |>
->   dplyr::select(LDL, HT, age, BMI, diabetes, smoking, statins) |>
->   tbl_summary(by = HT) |>
+>   dplyr::select(HT, LDL, LDL1, age, BMI, diabetes, smoking, statins) |>
+>   tbl_summary(
+>     by = HT,
+>     label = list(LDL ~ "Baseline LDL (mg/dL)", LDL1 ~ "Year 1 LDL (mg/dL)")
+>   ) |>
 >   add_overall() |>
 >   bold_labels()
 > ```
 >
 > [TABLE]
 >
-> Table 4: Summary table for LDL analysis variables in HERS
+> Table 4: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
+
+In [Figure 4](#fig-hers-ldl-change), the two groups start with nearly the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL, and after one year the women on hormone therapy have less LDL than the women on placebo.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hers_ldl_means <-
+>   hers_ldl |>
+>   tidyr::pivot_longer(c(LDL, LDL1), names_to = "when", values_to = "ldl") |>
+>   mutate(when = factor(when, c("LDL", "LDL1"), c("Baseline", "Year 1"))) |>
+>   summarize(
+>     mean = mean(ldl),
+>     se = sd(ldl) / sqrt(n()),
+>     .by = c(HT, when)
+>   )
+>
+> ggplot2::ggplot(hers_ldl_means) +
+>   ggplot2::aes(x = when, y = mean, color = HT, shape = HT, group = HT) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_pointrange(
+>     ggplot2::aes(ymin = mean - 1.96 * se, ymax = mean + 1.96 * se)
+>   ) +
+>   ggplot2::labs(
+>     x = NULL, y = "Mean LDL (mg/dL)", color = NULL, shape = NULL
+>   ) +
+>   ggplot2::theme_bw()
+> ```
+>
+> [![Mean LDL cholesterol at baseline and at year 1, one line for each assigned treatment. Both lines start near 145 milligrams per deciliter. At year 1 the placebo line is near 140 and the hormone therapy line is near 125.](causal-inference_files/figure-html/hers-ldl-change-plot-1.png)](causal-inference_files/figure-html/hers-ldl-change-plot-1.png "Figure 4: Mean LDL in HERS at baseline and after one year, with 95% confidence intervals. The two groups were alike at baseline and differed after a year of treatment.")
+>
+> Figure 4: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL in HERS at baseline and after one year, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The two groups were alike at baseline and differed after a year of treatment.
+
+155 of the 2,763 women have no year 1 value: 65 on placebo and 90 on hormone therapy. This analysis leaves them out, and also the 15 women who have a year 1 value but no baseline LDL or BMI. Randomization made the two whole groups [exchangeable](#def-exchangeability). It does not guarantee that the women with a year 1 value are exchangeable too.
 
 ### 4.6.1 Unadjusted model
 
@@ -1021,9 +1077,8 @@ hers_ldl <-
 > Show R code
 >
 > ``` downlit
->
 > model_ldl_unadj <-
->   lm(LDL ~ HT, data = hers_ldl)
+>   lm(LDL1 ~ HT, data = hers_ldl)
 >
 > model_ldl_unadj |>
 >   tbl_regression() |>
@@ -1032,33 +1087,32 @@ hers_ldl <-
 >
 > [TABLE]
 >
-> Table 5: Unadjusted linear regression for LDL in HERS
+> Table 5: Unadjusted [linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS.
+
+In [Table 5](#tbl-hers-ldl-unadj), [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported [\[10\]](#ref-HulleyStephen1998RToE).
 
 ### 4.6.2 Adjusted model
 
-Based on the DAG in [Figure 3](#fig-hers-dag), BMI is a common cause of LDL and other outcomes (but age does not confound the HT → LDL relationship, since HT was randomized).
-
-In a [randomized trial](#sec-causal-rct), treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of pre-treatment [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), so [confounding](#def-confounding-obs) adjustment is not required to estimate the causal effect. However, adjusting for strong [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) can improve [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision).
+In a [randomized trial](#sec-causal-rct), treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of pre-treatment [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), so we do not need to adjust for them to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the causal effect. Adjusting for strong [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) can still improve [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision). The strongest predictor here is baseline LDL. Unlike LDL during the trial, it is not a [mediator](#def-mediator), because it was measured before treatment started.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
 > model_ldl_adj <-
->   lm(LDL ~ HT + age + BMI + diabetes + statins, data = hers_ldl)
+>   lm(LDL1 ~ HT + LDL + age + BMI + diabetes + statins, data = hers_ldl)
 >
 > model_ldl_adj |>
->   tbl_regression() |>
+>   tbl_regression(label = list(LDL ~ "Baseline LDL (mg/dL)")) |>
 >   bold_labels()
 > ```
 >
 > [TABLE]
 >
-> Table 6: Adjusted linear regression for LDL in HERS
+> Table 6: [Linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS, adjusted for baseline variables.
 
-Note that `statins` is a strong predictor of LDL (statin medications are prescribed specifically to lower LDL). Including `statins` substantially reduces residual variability, improving precision of the HT coefficient.
+In [Table 6](#tbl-hers-ldl-adj), the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is 20% narrower.
 
 ## 4.7 An observational study example: WCGS
 
@@ -1116,11 +1170,11 @@ The WCGS was a prospective cohort study of 3,154 men employed by California comp
 > plot(wcgs_dag)
 > ```
 >
-> [![](causal-inference_files/figure-html/unnamed-chunk-5-1.png)](causal-inference_files/figure-html/unnamed-chunk-5-1.png "Figure 4: Directed Acyclic Graph (DAG) for the WCGS study. personality_type = personality type (exposure; Type A vs Type B); CHD = coronary heart disease events (outcome); chol = serum cholesterol; sbp = systolic blood pressure.")
+> [![](causal-inference_files/figure-html/unnamed-chunk-5-1.png)](causal-inference_files/figure-html/unnamed-chunk-5-1.png "Figure 5: Directed Acyclic Graph (DAG) for the WCGS study. personality_type = personality type (exposure; Type A vs Type B); CHD = coronary heart disease events (outcome); chol = serum cholesterol; sbp = systolic blood pressure.")
 >
-> Figure 4: Directed Acyclic Graph (DAG) for the WCGS study. `personality_type` = personality type (exposure; Type A vs Type B); `CHD` = coronary heart disease events (outcome); `chol` = serum cholesterol; `sbp` = systolic blood pressure.
+> Figure 5: Directed Acyclic Graph (DAG) for the WCGS study. `personality_type` = personality type (exposure; Type A vs Type B); `CHD` = coronary heart disease events (outcome); `chol` = serum cholesterol; `sbp` = systolic blood pressure.
 
-In [Figure 4](#fig-wcgs-dag), `age` is a **confounder**: it has direct causal arrows to both the exposure (`personality_type`) and the outcome (`CHD`). We assume `personality_type -> smoking` rather than `smoking -> personality_type` as an explicit modeling assumption for this teaching example: we treat Type A behavior pattern as a relatively stable trait that can influence smoking behavior. Under that assumption, `smoking` is a [mediator](#def-mediator) on the path `personality_type -> smoking -> CHD`, not a confounder. BMI is causally affected by age. Cholesterol and SBP are causally affected by both age and BMI. All three have direct effects on CHD. Unlike in HERS, where HT was randomized to estimate its causal effect on CHD event risk, we cannot assume the exposure is unconfounded here.
+In [Figure 5](#fig-wcgs-dag), `age` is a **confounder**: it has direct causal arrows to both the exposure (`personality_type`) and the outcome (`CHD`). We assume `personality_type -> smoking` rather than `smoking -> personality_type` as an explicit modeling assumption for this teaching example: we treat Type A behavior pattern as a relatively stable trait that can influence smoking behavior. Under that assumption, `smoking` is a [mediator](#def-mediator) on the path `personality_type -> smoking -> CHD`, not a confounder. BMI is causally affected by age. Cholesterol and SBP are causally affected by both age and BMI. All three have direct effects on CHD. Unlike in HERS, where HT was randomized to estimate its causal effect on CHD event risk, we cannot assume the exposure is unconfounded here.
 
 Show R code
 
@@ -1253,49 +1307,28 @@ The regression adjustment estimator for the ATE is equivalent to G-computation w
 
 ## 5.3 Example: regression adjustment for LDL in HERS
 
-The HERS study DAG (see [Section 4.4](#sec-pred-sel-hers-dag)) shows that `LDL` and `HDL` are [mediators](#def-mediator) of the HT → CHD pathway. For estimating the total causal effect of HT on CHD, we should not adjust for `LDL` or `HDL`.
+The HERS diagram in [Figure 3](#fig-hers-dag) shows that `LDL` and `HDL` during the trial are [mediators](#def-mediator) of the HT → CHD pathway. We should not adjust for them when we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect of HT on CHD through all pathways.
 
-However, to estimate the causal effect of **HT on LDL** itself, we use a separate regression model with `LDL` as the outcome. In this model, `LDL` is no longer a mediator but the outcome of interest.
-
-Since HT was randomized in HERS, no adjustment is needed for causal identification of HT → LDL. However, adjusting for strong [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of LDL improves [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision):
+To estimate the effect of HT on LDL itself, we use a separate [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with year 1 LDL as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), as in [Table 6](#tbl-hers-ldl-adj). [G-computation](#sec-causal-g-computation) uses that model to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) each woman’s year 1 LDL twice, once with HT and once with placebo:
 
 Show R code
 
 ``` downlit
-library(dplyr)
-
-hers <- rmb::hers |> haven::zap_labels()
-
-hers_ldl <-
-  hers |>
-  filter(!is.na(LDL)) |>
-  mutate(
-    HT = factor(HT, levels = c(0, 1), labels = c("Placebo", "HT")),
-    statins = factor(statins, levels = c(0, 1), labels = c("No", "Yes")),
-    diabetes = factor(diabetes, levels = c(0, 1), labels = c("No", "Yes"))
-  )
+ldl_gcomp <- sapply(
+  c(HT = "HT", Placebo = "Placebo"),
+  \(treatment, model, data) {
+    data$HT <- treatment
+    mean(predict(model, data))
+  },
+  model = model_ldl_adj,
+  data = hers_ldl
+)
+ldl_gcomp
+#>      HT Placebo 
+#> 124.470 140.027
 ```
 
-> **NOTE:**
->
-> Show R code
->
-> ``` downlit
-> library(gtsummary)
->
-> model_ldl_adj <-
->   lm(LDL ~ HT + age + BMI + diabetes + statins, data = hers_ldl)
->
-> model_ldl_adj |>
->   tbl_regression() |>
->   bold_labels()
-> ```
->
-> [TABLE]
->
-> Table 8: Adjusted regression for the causal effect of HT on LDL in HERS. Since HT was randomized, adjustment is for precision only.
-
-The estimated causal effect of HT on LDL is approximately −11 mg/dL (negative = lower LDL on HT), with narrower [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) than the unadjusted estimate.
+Subtracting the second [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) from the first gives -15.56 mg/dL. The HT [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 6](#tbl-hers-ldl-adj) is the same number, -15.56 mg/dL, because the model is linear and has no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) with treatment.
 
 ## 5.4 Measurement error
 
@@ -1327,7 +1360,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > We treat the 2,030 women in HERS who did not have diabetes as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), with fasting glucose (mg/dL) as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 >
-> The [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 12.89 and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is 26.43, so the [slope](#def-population-slope) is $12.89 / 26.43 = 0.488$ mg/dL per kg/m². [Figure 5](#fig-population-slope) shows the line with that slope.
+> The [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 12.89 and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is 26.43, so the [slope](#def-population-slope) is $12.89 / 26.43 = 0.488$ mg/dL per kg/m². [Figure 6](#fig-population-slope) shows the line with that slope.
 >
 > > **NOTE:**
 > >
@@ -1343,9 +1376,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI.](causal-inference_files/figure-html/population-slope-plot-1.png)](causal-inference_files/figure-html/population-slope-plot-1.png "Figure 5: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line.")
+> > [![Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI.](causal-inference_files/figure-html/population-slope-plot-1.png)](causal-inference_files/figure-html/population-slope-plot-1.png "Figure 6: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line.")
 > >
-> > Figure 5: Fasting glucose and BMI for the HERS women without diabetes, with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+> > Figure 6: Fasting glucose and BMI for the HERS women without diabetes, with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 
 > **NOTE:**
 >
@@ -1373,7 +1406,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > first_bmi_noisy <- round(hers_me$BMI_noisy[1], 1)
 > ```
 >
-> The first woman has a true BMI of 23.7 and a measured BMI of 21.8, so her error is $21.8 - 23.7 = -1.9$. [Figure 6](#fig-classical-error) shows that the errors are centered at 0 for every true BMI.
+> The first woman has a true BMI of 23.7 and a measured BMI of 21.8, so her error is $21.8 - 23.7 = -1.9$. [Figure 7](#fig-classical-error) shows that the errors are centered at 0 for every true BMI.
 >
 > > **NOTE:**
 > >
@@ -1389,9 +1422,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI.](causal-inference_files/figure-html/classical-error-plot-1.png)](causal-inference_files/figure-html/classical-error-plot-1.png "Figure 6: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same.")
+> > [![Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI.](causal-inference_files/figure-html/classical-error-plot-1.png)](causal-inference_files/figure-html/classical-error-plot-1.png "Figure 7: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same.")
 > >
-> > Figure 6: Measured BMI against true BMI, with simulated [classical measurement error](#def-classical-error). On the line, the measured value and the true value are the same.
+> > Figure 7: Measured BMI against true BMI, with simulated [classical measurement error](#def-classical-error). On the line, the measured value and the true value are the same.
 
 > **NOTE:**
 >
@@ -1412,7 +1445,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >   var(hers_me$BMI_noisy)
 > ```
 >
-> The [slope of](#def-population-slope) glucose on true BMI is 0.488 mg/dL per kg/m² ([Example 13](#exm-population-slope)). The slope of glucose on the measured BMI from [Example 14](#exm-classical-error) is 0.260, so the [regression dilution bias](#def-regression-dilution) is $0.260 - 0.488 = -0.228$. [Figure 7](#fig-regression-dilution) shows why the line becomes flatter: the errors spread the dots sideways, while each woman’s glucose stays the same.
+> The [slope of](#def-population-slope) glucose on true BMI is 0.488 mg/dL per kg/m² ([Example 13](#exm-population-slope)). The slope of glucose on the measured BMI from [Example 14](#exm-classical-error) is 0.260, so the [regression dilution bias](#def-regression-dilution) is $0.260 - 0.488 = -0.228$. [Figure 8](#fig-regression-dilution) shows why the line becomes flatter: the errors spread the dots sideways, while each woman’s glucose stays the same.
 >
 > > **NOTE:**
 > >
@@ -1434,9 +1467,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep.](causal-inference_files/figure-html/regression-dilution-plot-1.png)](causal-inference_files/figure-html/regression-dilution-plot-1.png "Figure 7: Fasting glucose against true BMI and against measured BMI, with least squares lines.")
+> > [![Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep.](causal-inference_files/figure-html/regression-dilution-plot-1.png)](causal-inference_files/figure-html/regression-dilution-plot-1.png "Figure 8: Fasting glucose against true BMI and against measured BMI, with least squares lines.")
 > >
-> > Figure 7: Fasting glucose against true BMI and against measured BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+> > Figure 8: Fasting glucose against true BMI and against measured BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
 
 > **NOTE:**
 >
@@ -1479,7 +1512,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > bmi_reliability <- bmi_var / bmi_noisy_var
 > ```
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 14](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 8](#fig-reliability-ratio) shows [Equation 12](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 14](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 9](#fig-reliability-ratio) shows [Equation 12](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
 >
 > > **NOTE:**
 > >
@@ -1501,9 +1534,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15.](causal-inference_files/figure-html/reliability-ratio-plot-1.png)](causal-inference_files/figure-html/reliability-ratio-plot-1.png "Figure 8: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43.")
+> > [![Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15.](causal-inference_files/figure-html/reliability-ratio-plot-1.png)](causal-inference_files/figure-html/reliability-ratio-plot-1.png "Figure 9: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43.")
 > >
-> > Figure 8: [Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error, when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43.
+> > Figure 9: [Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error, when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43.
 
 > **NOTE:**
 >
@@ -1542,7 +1575,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > The reliability ratio of measured BMI is 0.541 ([Example 16](#exm-reliability-ratio)), so [Theorem 4](#thm-regression-dilution) gives a [slope of](#def-population-slope) $0.541 \times 0.488 = 0.264$ for measured BMI. The simulated [slope](#def-population-slope) is 0.260, which differs slightly because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.
 >
-> A study that knew only the measured values and the reliability ratio could correct its slope by dividing: $0.260 / 0.541 = 0.481$, close to the slope of 0.488 for true BMI. [Figure 9](#fig-regression-dilution-factor) repeats the comparison with new simulated errors of different sizes.
+> A study that knew only the measured values and the reliability ratio could correct its slope by dividing: $0.260 / 0.541 = 0.481$, close to the slope of 0.488 for true BMI. [Figure 10](#fig-regression-dilution-factor) repeats the comparison with new simulated errors of different sizes.
 >
 > > **NOTE:**
 > >
@@ -1584,9 +1617,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it.](causal-inference_files/figure-html/regression-dilution-factor-plot-1.png)](causal-inference_files/figure-html/regression-dilution-factor-plot-1.png "Figure 9: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem 4.")
+> > [![Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it.](causal-inference_files/figure-html/regression-dilution-factor-plot-1.png)](causal-inference_files/figure-html/regression-dilution-factor-plot-1.png "Figure 10: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem 4.")
 > >
-> > Figure 9: [Slope of](#def-population-slope) glucose on measured BMI for errors of different sizes. Dots are simulated [slopes](#def-population-slope), one for each size of error. The curve is the slope from [Theorem 4](#thm-regression-dilution).
+> > Figure 10: [Slope of](#def-population-slope) glucose on measured BMI for errors of different sizes. Dots are simulated [slopes](#def-population-slope), one for each size of error. The curve is the slope from [Theorem 4](#thm-regression-dilution).
 
 ### 5.4.2 Error in the outcome
 
@@ -1621,7 +1654,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >   coef(summary(lm(glucose_noisy ~ BMI, data = hers_me)))["BMI", ]
 > ```
 >
-> We now leave BMI alone, and add an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error with [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 10 mg/dL to each glucose value. The [slope of](#def-population-slope) measured glucose on BMI is 0.504, close to the slope of 0.488 for true glucose. The errors make the [slope](#def-population-slope) less precise: its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is 0.059 instead of 0.041. [Figure 10](#fig-outcome-error) shows that the errors spread the dots up and down, which leaves the steepness of the line almost unchanged.
+> We now leave BMI alone, and add an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error with [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 10 mg/dL to each glucose value. The [slope of](#def-population-slope) measured glucose on BMI is 0.504, close to the slope of 0.488 for true glucose. The errors make the [slope](#def-population-slope) less precise: its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is 0.059 instead of 0.041. [Figure 11](#fig-outcome-error) shows that the errors spread the dots up and down, which leaves the steepness of the line almost unchanged.
 >
 > > **NOTE:**
 > >
@@ -1647,9 +1680,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope.](causal-inference_files/figure-html/outcome-error-plot-1.png)](causal-inference_files/figure-html/outcome-error-plot-1.png "Figure 10: True glucose and measured glucose against BMI, with least squares lines.")
+> > [![Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope.](causal-inference_files/figure-html/outcome-error-plot-1.png)](causal-inference_files/figure-html/outcome-error-plot-1.png "Figure 11: True glucose and measured glucose against BMI, with least squares lines.")
 > >
-> > Figure 10: True glucose and measured glucose against BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+> > Figure 11: True glucose and measured glucose against BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
 
 ### 5.4.3 Repeated measurements
 
@@ -1701,7 +1734,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > HERS measured HDL cholesterol at baseline and again after one year. We use the 1,314 women in the placebo group who had both measurements, because hormone therapy could have changed HDL in the other group.
 >
-> The [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at the two visits are almost equal (13.2 and 13.1 mg/dL), as [Theorem 6](#thm-reliability-correlation) requires. The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the visits is 0.75 ([Figure 11](#fig-reliability-correlation)), so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is 0.75. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) assumes that each woman’s usual HDL did not change during the year, and that the errors at the two visits are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). By [Theorem 4](#thm-regression-dilution), if the errors are also independent of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), then the [slope of](#def-population-slope) that outcome on a single HDL measurement would be about three quarters of the [slope](#def-population-slope) on usual HDL. Dividing by 0.75 would correct it.
+> The [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at the two visits are almost equal (13.2 and 13.1 mg/dL), as [Theorem 6](#thm-reliability-correlation) requires. The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the visits is 0.75 ([Figure 12](#fig-reliability-correlation)), so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is 0.75. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) assumes that each woman’s usual HDL did not change during the year, and that the errors at the two visits are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). By [Theorem 4](#thm-regression-dilution), if the errors are also independent of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), then the [slope of](#def-population-slope) that outcome on a single HDL measurement would be about three quarters of the [slope](#def-population-slope) on usual HDL. Dividing by 0.75 would correct it.
 >
 > > **NOTE:**
 > >
@@ -1717,9 +1750,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more.](causal-inference_files/figure-html/reliability-correlation-plot-1.png)](causal-inference_files/figure-html/reliability-correlation-plot-1.png "Figure 11: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.")
+> > [![Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more.](causal-inference_files/figure-html/reliability-correlation-plot-1.png)](causal-inference_files/figure-html/reliability-correlation-plot-1.png "Figure 12: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.")
 > >
-> > Figure 11: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.
+> > Figure 12: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.
 
 > **NOTE:**
 >
@@ -1897,9 +1930,9 @@ wcgs_ps <- wcgs_ps |>
 >   theme_bw()
 > ```
 >
-> [![](causal-inference_files/figure-html/unnamed-chunk-7-1.png)](causal-inference_files/figure-html/unnamed-chunk-7-1.png "Figure 12: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
+> [![](causal-inference_files/figure-html/unnamed-chunk-6-1.png)](causal-inference_files/figure-html/unnamed-chunk-6-1.png "Figure 13: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
 >
-> Figure 12: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
+> Figure 13: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
 
 > **NOTE:**
 >
@@ -1925,7 +1958,7 @@ wcgs_ps <- wcgs_ps |>
 > | dibpat_A | 1.93 | 1.48, 2.53 | \<0.001 |
 > | Abbreviations: CI = Confidence Interval, OR = Odds Ratio |  |  |  |
 >
-> Table 9: Inverse probability weighted (IPW) logistic regression model for the effect of Type A personality on CHD in WCGS.
+> Table 8: Inverse probability weighted (IPW) logistic regression model for the effect of Type A personality on CHD in WCGS.
 
 The IPW-weighted odds ratio for Type A vs. Type B behavior estimates the causal odds ratio for CHD, adjusting for [confounding](#def-confounding-obs) by age, BMI, SBP, cholesterol, and smoking.
 

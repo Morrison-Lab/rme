@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-25: 3:42:00 (UTC)
+Last modified: 2026-12-25: 5:21:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -890,27 +890,47 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> **Exercise 13** What [odds](#def-odds) value corresponds to the probability $\pi = 0.2$, and what is the numerical difference between these two values?
+> **Exercise 13** What [odds](#def-odds) correspond to a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of 0.2?
 
 > **NOTE:**
 >
-> *Solution 14*. The odds value corresponding to $\pi = 0.2$ is:
+> *Solution 14*. The [odds](#def-odds) are the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the event divided by the probability of the non-event:
 >
-> $$\omega= \frac{\pi}{1-\pi}
-> =\frac{.2}{.8}
-> = .25$$
->
-> The numerical difference between the odds and the probability is:
->
-> $$\omega- \pi = .25 - .2 = .05$$
+> $$\begin{aligned}
+> \omega
+> &= \frac{\pi}{1-\pi}
+> \\
+> &= \frac{0.2}{1 - 0.2}
+> \\
+> &= \frac{0.2}{0.8}
+> \\
+> &= 0.25
+> \end{aligned}
+> \tag{14}$$
 
 > **NOTE:**
 >
-> **Exercise 14** Find the difference between an odds $\omega$ and its corresponding probability $\pi$, as a function of $\pi$.
+> **Exercise 14** By how much do the [odds](#def-odds) from [Exercise 13](#exr-odds-of-one-fifth) exceed the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of 0.2?
 
 > **NOTE:**
 >
-> *Solution 15*. $$\begin{aligned}
+> *Solution 15*. The [odds](#def-odds) minus the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is:
+>
+> $$\begin{aligned}
+> \omega- \pi
+> &= 0.25 - 0.2
+> \\
+> &= 0.05
+> \end{aligned}
+> \tag{15}$$
+
+> **NOTE:**
+>
+> **Exercise 15** Find the difference between an odds $\omega$ and its corresponding probability $\pi$, as a function of $\pi$.
+
+> **NOTE:**
+>
+> *Solution 16*. $$\begin{aligned}
 > \omega- \pi
 > &= \frac{\pi}{1-\pi} - \pi
 > \\ &= \frac{\pi}{1-\pi} - \frac{\pi(1-\pi)}{1-\pi}
@@ -920,17 +940,18 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > \\ &= \frac{\pi^2}{1-\pi}
 > \\ &= \frac{\pi}{1-\pi} \pi
 > \\ &= \omega\pi
-> \end{aligned}$$
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
-> **Theorem 8 (Difference between odds and probability)** Let $\omega= \frac{\pi}{1-\pi}$. Then:
+> **Theorem 8 (Difference between odds and probability)** Let $\omega= \frac{\pi}{1-\pi}$ be the [odds](#def-odds) that correspond to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$. The odds exceed the probability by:
 >
-> $$\omega- \pi = \frac{\pi^2}{1-\pi}$$
+> $$\omega- \pi = \frac{\pi^2}{1-\pi} \tag{17}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 15](#sol-odds-minus-probs).
+> *Proof*. By [Solution 16](#sol-odds-minus-probs).
 
 For rare events (small $\pi$), [odds](#def-odds) and probabilities are nearly equal (see [Figure 1](#fig-odds-probs)), because $1-\pi \approx 1$ and $\pi^2 \approx 0$.
 
@@ -940,13 +961,13 @@ For example, in [Example 10](#exm-odds), the probability and odds differ by $6.
 
 > **NOTE:**
 >
-> **Exercise 15** If $\pi$ is the probability of an event $A$ and $\omega$ is the corresponding [odds](#def-odds) of $A$, how can we compute $\pi$ from $\omega$?
+> **Exercise 16** If $\pi$ is the probability of an event $A$ and $\omega$ is the corresponding [odds](#def-odds) of $A$, how can we compute $\pi$ from $\omega$?
 >
 > For example, if $\omega= 3/2$, what is $\pi$?
 
 > **NOTE:**
 >
-> *Solution 16*. Starting from [Theorem 5](#thm-prob-to-odds), we can solve [Equation 6](#eq-odds-prob) for $\pi$ in terms of $\omega$:
+> *Solution 17*. Starting from [Theorem 5](#thm-prob-to-odds), we can solve [Equation 6](#eq-odds-prob) for $\pi$ in terms of $\omega$:
 >
 > $$\begin{aligned}
 > \omega&= \frac{\pi}{1-\pi}
@@ -975,16 +996,16 @@ For example, in [Example 10](#exm-odds), the probability and odds differ by $6.
 >
 > **Theorem 9 (Probability as a function of odds)** If $\pi$ is the probability of an event and $\omega$ is the corresponding [odds](#def-odds) of that event, then:
 >
-> $$\pi = \frac{\omega}{1+\omega} \tag{14}$$
+> $$\pi = \frac{\omega}{1+\omega} \tag{18}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 5](#thm-prob-to-odds) and [Solution 16](#sol-odds-to-prob).
+> *Proof*. By [Theorem 5](#thm-prob-to-odds) and [Solution 17](#sol-odds-to-prob).
 
 > **NOTE:**
 >
 > **Definition 11 (inverse odds function)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
-> \tag{15}$$
+> \tag{19}$$
 >
 > can be called the **inverse-odds function**.
 
@@ -1045,7 +1066,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 
 > **NOTE:**
 >
-> **Exercise 16** What probability corresponds to an odds of $\omega= 1$, and what is the numerical difference between these two values?
+> **Exercise 17** What probability corresponds to an odds of $\omega= 1$, and what is the numerical difference between these two values?
 
 > **NOTE:**
 >
@@ -1076,15 +1097,15 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > \\
 > &= (1+\omega^{-1})^{-1}
 > \end{aligned}
-> \tag{16}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
-> **Exercise 17** Prove that [Equation 16](#eq-inv-odds-reduced) is equivalent to [Definition 11](#def-inv-odds).
+> **Exercise 18** Prove that [Equation 20](#eq-inv-odds-reduced) is equivalent to [Definition 11](#def-inv-odds).
 
 > **NOTE:**
 >
-> *Solution 17*. Analogous to [Solution 13](#sol-odds2).
+> *Solution 18*. Analogous to [Solution 13](#sol-odds2).
 
 > **NOTE:**
 >
@@ -1198,13 +1219,13 @@ From this table, we have:
 
 - $\hat{\omega}(Event|Exposed) = \frac{\frac{a}{a+b}}{\frac{b}{a+b}}=\frac{a}{b}$
 
-- $\hat{\omega}(Event|\neg Exposed) = \frac{c}{d}$ (see [Exercise 18](#exr-odds-generic))
+- $\hat{\omega}(Event|\neg Exposed) = \frac{c}{d}$ (see [Exercise 19](#exr-odds-generic))
 
 - $\text{ϙ}_{\omega}(Exposed,\neg Exposed) = \frac{\frac{a}{b}}{\frac{c}{d}} = \frac{ad}{bc}$
 
 > **NOTE:**
 >
-> **Exercise 18** Given [Table 2](#tbl-2x2-generic), show that $\hat{\omega}(Event|\neg Exposed) = \frac{c}{d}$.
+> **Exercise 19** Given [Table 2](#tbl-2x2-generic), show that $\hat{\omega}(Event|\neg Exposed) = \frac{c}{d}$.
 
 #### Properties of odds ratios
 
@@ -1309,7 +1330,7 @@ From this table, we have:
 
 > **NOTE:**
 >
-> **Exercise 19** For [Table 2](#tbl-2x2-generic), show that $\hat{\text{ϙ}}_{\omega}(Exposed, Unexposed) = \hat{\text{ϙ}}_{\omega}(Event, \neg Event)$.
+> **Exercise 20** For [Table 2](#tbl-2x2-generic), show that $\hat{\text{ϙ}}_{\omega}(Exposed, Unexposed) = \hat{\text{ϙ}}_{\omega}(Event, \neg Event)$.
 
 Conditional odds ratios have the same reversibility property:
 
@@ -1435,7 +1456,7 @@ The relationship between the two spot-checks is captured by a simple algebraic i
 > **Theorem 13 (Odds ratio as risk ratio times a correction factor)** For two probabilities $\pi_1$ and $\pi_2$, the [odds ratio](#def-OR) equals the [risk ratio](#def-RR) times a correction factor:
 >
 > $$\text{ϙ}(\omega_1, \omega_2)
-> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{17}$$
+> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{21}$$
 >
 > When $\pi_1$ and $\pi_2$ are both small, the correction factor $\frac{1-\pi_2}{1-\pi_1}$ is close to 1, so the odds ratio is close to the risk ratio.
 
@@ -1608,7 +1629,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 
 > **NOTE:**
 >
-> **Exercise 20** Calculate the odds ratio of MI with respect to OC use, assuming that [Table 1](#tbl-oc-mi) comes from a [case-control study](#sec-CC-studies). Confirm that the result is the same as in [Example 14](#exm-OR).
+> **Exercise 21** Calculate the odds ratio of MI with respect to OC use, assuming that [Table 1](#tbl-oc-mi) comes from a [case-control study](#sec-CC-studies). Confirm that the result is the same as in [Example 14](#exm-OR).
 
 > **NOTE:**
 >
@@ -1656,13 +1677,13 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 >
 > If $\omega$ is the [odds](#def-odds) of an event $A$, then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$, which we will represent by $\eta$ (“eta”), is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$ [\[14\]](#ref-wikipedia_log-odds):
 >
-> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{18}$$
+> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{22}$$
 
 > **NOTE:**
 >
 > **Theorem 14 (Log-odds as a function of probability)** If $\pi$ is the probability of an event $A$, $\omega$ is the corresponding [odds](#def-odds) of $A$, and $\eta$ is the corresponding [log-odds](#def-logodds) of $A$, then:
 >
-> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{19}$$
+> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{23}$$
 
 > **NOTE:**
 >
@@ -1687,11 +1708,11 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Exercise 21 (Compose the logit function)** Mathematically expand the definition of the [logit function](#def-logit-fn).
+> **Exercise 22 (Compose the logit function)** Mathematically expand the definition of the [logit function](#def-logit-fn).
 
 > **NOTE:**
 >
-> *Solution 18* (Compose the logit function). Using [Definition 16](#def-logit-fn) and [Definition 10](#def-odds-fn):
+> *Solution 19* (Compose the logit function). Using [Definition 16](#def-logit-fn) and [Definition 10](#def-odds-fn):
 >
 > $$\begin{aligned}
 > \operatorname{logit}(\pi)
@@ -1703,11 +1724,11 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Theorem 15 (Expanded expression for logit)** $$\operatorname{logit}(\pi) = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{20}$$
+> **Theorem 15 (Expanded expression for logit)** $$\operatorname{logit}(\pi) = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{24}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 21](#exr-prove-eq-logit), worked in [Solution 18](#sol-prove-eq-logit).
+> *Proof*. This proof is the solution to [Exercise 22](#exr-prove-eq-logit), worked in [Solution 19](#sol-prove-eq-logit).
 
 > **NOTE:**
 >
