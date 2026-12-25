@@ -1,0 +1,24 @@
+::: {#exr-prac-score-zero-score}
+#### Poisson score function
+
+Consider the [log-likelihood](@sds:def-loglik) $\llik(\rate; \vy)$ of [Exercise @exr-prac-score-zero].
+
+Derive the [score function](@sds:def-score) $\score(\rate; \vy)$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\score(\rate; \vy)
+&= \deriv{\rate}\sb{\paren{\sumto{i}{\nobs} \outvar_i}\logf{\rate} - \nobs\rate}
+\\
+&= \frac{\sumto{i}{\nobs} \outvar_i}{\rate} - \nobs
+\\
+&= \frac{\nobs\outbar}{\rate} - \nobs
+\ea
+$$ {#eq-prac-score-zero-score}
+
+:::
