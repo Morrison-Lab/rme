@@ -7,7 +7,7 @@ Start with the absolute [deviations](@pds:def-deviation) $z_{gi}$ from the group
 Sort all $\nobs$ of them together,
 and let $\text{rank}_{gi}$ be the position of $z_{gi}$ in that order,
 where tied values share their average position.
-Turn each position into a score $u_{gi}$, <!-- check-term-links: allow: a normal score, not the derivative of a log-likelihood -->
+Turn each position into a score $u_{gi}$,
 using the [quantile function](@pds:def-quantile-function) $\invn{\Phi}$ of the [standard Gaussian distribution](@pds:def-normal):
 
 $$
