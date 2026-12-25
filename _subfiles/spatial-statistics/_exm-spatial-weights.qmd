@@ -1,0 +1,21 @@
+:::{#exm-spatial-weights}
+#### Four districts in a row
+
+<!-- no-figure: the weights of four districts fit in one small table -->
+
+Districts A, B, C, and D lie along a road,
+and each one borders the next.
+Their [spatial weights](#def-spatial-weights) are:
+
+```{r}
+#| label: district-weights
+#| code-fold: show
+districts <- c("A", "B", "C", "D")
+district_weights <- 1 * (abs(outer(1:4, 1:4, "-")) == 1)
+dimnames(district_weights) <- list(districts, districts)
+district_weights
+```
+
+Their [sum](@mds:def-summation) is `r sum(district_weights)`,
+because each of the `r sum(district_weights) / 2` borders gives a 1 in each direction.
+:::
