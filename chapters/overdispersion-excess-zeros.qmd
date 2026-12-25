@@ -55,7 +55,8 @@ This content is adapted from @dobson4e [Chapter 9] and @vittinghoff2e [Chapter 8
 {{< include _subfiles/count-regression/_exm-nb-reg.qmd >}}
 
 The [negative binomial](@pds:def-nb) [variance](@pds:def-variance) in @eq-nb-reg-var arises naturally
-when each [count](@sds:def-count) is [Poisson](@pds:def-poisson) but its [mean](@pds:def-expectation) varies randomly between [observations](@sds:def-observation),
+when each [count](@sds:def-count) is [Poisson](@pds:def-poisson)
+but its [mean](@pds:def-expectation) varies randomly between [observations](@sds:def-observation),
 for example because of unmeasured heterogeneity.
 
 {{< slidebreak >}}
