@@ -5,6 +5,5 @@ A group has 100 people.
 Each person's [outcome](Intro-to-GLMs.qmd#def-outcome) is recorded with [probability](@pds:def-probability) 0.25,
 whatever the outcome is.
 
-How many outcomes do we [expect](@pds:def-expectation) to record,
-and how many people in the group does each recorded person then stand for?
+On average, how many people in the group does each recorded person stand for?
 :::

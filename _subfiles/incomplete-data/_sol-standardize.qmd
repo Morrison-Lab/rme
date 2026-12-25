@@ -11,10 +11,9 @@ $$
 0.6 \cdot 162 + 0.4 \cdot 176
 &= 97.2 + 70.4
 \\ &\quad \text{(multiply)}
-\\ &= 167.6
+\\ &= 167.6 \text{ cm}
 \\ &\quad \text{(add)}
 \ea
 $$ {#eq-sol-standardize}
 
-The mean height is 167.6 cm.
 :::

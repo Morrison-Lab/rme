@@ -2,7 +2,8 @@
 #### Weighting the recorded LDL values
 
 We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the fraction recorded in each baseline group,
-and give each recorded woman a weight, one divided by that fraction.
+and give each recorded woman an [inverse probability weight](causal-inference.qmd#def-ipw),
+one divided by that fraction.
 
 ```{r}
 #| label: ipw-ldl

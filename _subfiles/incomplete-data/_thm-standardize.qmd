@@ -2,8 +2,7 @@
 #### Averaging the recorded means over everyone's predictors gives the population mean
 
 Suppose $\Outvar$ is [missing at random](#def-mar) given $\Predvar$,
-and every value $\predvar$ of $\Predvar$ has a positive [probability](@pds:def-probability) of a recorded [outcome](Intro-to-GLMs.qmd#def-outcome),
-$\condPr{R = 1}{\Predvar = \predvar} > 0$.
+and every value $\predvar$ of $\Predvar$ has a positive [probability](@pds:def-probability) $\condPr{R = 1}{\Predvar = \predvar}$ of a recorded [outcome](Intro-to-GLMs.qmd#def-outcome).
 Let $m(\predvar) \eqdef \condE{\Outvar}{\Predvar = \predvar, R = 1}$ be the [mean](@pds:def-expectation) among the recorded values at $\predvar$.
 Then the [population mean](@pds:def-expectation) $\E{\Outvar}$ is the average of $m(\Predvar)$ over the whole [population](@sds:def-population):
 

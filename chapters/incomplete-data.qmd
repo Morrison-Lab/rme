@@ -283,9 +283,8 @@ Each woman's value stays recorded with the [probability](@pds:def-probability) i
 
 ## Weighting the recorded values {#sec-ipw-missing}
 
-We can also count each recorded person more than once,
-so that they stand for the people like them whose values are missing.
-The same idea adjusts for confounders in [inverse probability weighting](causal-inference.qmd#def-ipw)
+Each recorded person can also stand for the people like them whose values are missing.
+The same idea adjusts for [confounders](causal-inference.qmd#def-confounder) in [inverse probability weighting](causal-inference.qmd#def-ipw)
 [@vittinghoff2e, Section 11.9.3].
 
 {{< slidebreak >}}
