@@ -1,0 +1,64 @@
+:::{#exm-fine-gray-mros}
+#### Low bone density, hip fracture and death in the MrOS study
+
+```{r}
+#| label: mros-fine-gray-fits
+#| code-fold: show
+library(cmprsk)
+mros_bmd <- mros_data |>
+  mutate(low_bmd = as.numeric(bmd3 == 1))
+
+# cause-specific hazards: a Cox model that censors the other event type
+cause_fits <- lapply(
+  c(fracture = 1, death = 2),
+  \(k) coxph(Surv(years, status == k) ~ low_bmd, data = mros_bmd)
+)
+
+# subdistribution hazards: one Fine-Gray model for each event type
+fine_gray_fits <- lapply(
+  c(fracture = 1, death = 2),
+  \(k) {
+    crr(
+      ftime = mros_bmd$years,
+      fstatus = mros_bmd$status,
+      cov1 = cbind(low_bmd = mros_bmd$low_bmd),
+      failcode = k,
+      cencode = 0
+    )
+  }
+)
+stopifnot(vapply(fine_gray_fits, \(fit) fit$converged, logical(1)))
+```
+
+```{r}
+#| label: mros-fine-gray-text
+#| include: false
+# "ratio (95% CI: low, high)" from an estimate and its standard error
+ratio_ci <- function(coef, se) {
+  x <- sprintf("%.2f", exp(coef + c(0, -1, 1) * qnorm(0.975) * se))
+  paste0(x[1], " (95% CI: ", x[2], ", ", x[3], ")")
+}
+cause_ratio <- function(event) {
+  fit <- cause_fits[[event]]
+  ratio_ci(coef(fit)[[1]], sqrt(vcov(fit)[1, 1]))
+}
+subdist_ratio <- function(event) {
+  fit <- fine_gray_fits[[event]]
+  ratio_ci(fit$coef[[1]], sqrt(fit$var[1, 1]))
+}
+```
+
+Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men.
+The `crr()` function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray).
+For hip fracture:
+
+- the cause-specific [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r cause_ratio("fracture")`;
+- the subdistribution hazard ratio is `r subdist_ratio("fracture")`.
+
+For death without fracture:
+
+- the cause-specific hazard ratio is `r cause_ratio("death")`;
+- the subdistribution hazard ratio is `r subdist_ratio("death")`.
+
+@fig-fine-gray-mros shows that the Fine-Gray models follow the [cumulative incidences](#def-cumulative-incidence) closely.
+:::

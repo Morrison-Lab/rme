@@ -1,0 +1,39 @@
+:::{#exm-subdist-death-ratio}
+#### Why the two hazard ratios for death differ
+
+<!-- no-figure: two fractions, from the curves in the figure of the example before -->
+
+```{r}
+#| label: mros-event-free-share
+#| code-fold: true
+# the last value of a cumulative incidence at or before 5 years
+cif_at_five <- function(which_group, which_event) {
+  direct_cif |>
+    filter(group == which_group, event == which_event, time <= 5) |>
+    slice_max(time) |>
+    pull(estimate)
+}
+event_free_share <- function(which_group) {
+  fracture <- cif_at_five(which_group, "Hip fracture")
+  death <- cif_at_five(which_group, "Death without fracture")
+  (1 - fracture - death) / (1 - death)
+}
+share_low <- round(event_free_share(bmd_names[2]), 3)
+share_other <- round(event_free_share(bmd_names[1]), 3)
+```
+
+In @exm-fine-gray-mros,
+the subdistribution [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for death without fracture is closer to 1 than the cause-specific one.
+@thm-subdist-cause shows why.
+The [subdistribution hazard](#def-subdist-hazard) of death is the [cause-specific hazard](#def-cause-specific-hazard) times the share of men without a fracture,
+among those who haven't died without one.
+At 5 years, this share is:
+
+- `r share_low` for the men with low bone density;
+- `r share_other` for the other men.
+
+The men with low bone density have more fractures,
+so fewer of them can still die without one.
+Their hazard shrinks more,
+and the ratio of the two shares is `r round(share_low / share_other, 2)`, which is below 1.
+:::

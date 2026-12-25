@@ -1,0 +1,20 @@
+:::{#exm-subdist-cif}
+#### The average subdistribution hazard of fracture in the MrOS study
+
+<!-- no-figure: one calculation -->
+
+```{r}
+#| label: mros-average-subdist
+#| code-fold: true
+fracture_pct <- round(100 * fracture_cif_five_yr, 1)
+average_subdist <- -log(1 - fracture_pct / 100) / 5
+```
+
+At 5 years, the [estimated](@sds:def-estimate) cumulative incidence of hip fracture is `r fracture_pct`%.
+By @thm-subdist-cif,
+the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is
+$-\logf{1 - `r fracture_pct / 100`} / 5 = `r round(average_subdist, 4)`$ per year.
+
+The same calculation with the [cause-specific hazard](#def-cause-specific-hazard) would give the naive curve in @fig-mros-cif-vs-naive,
+which is too high.
+:::

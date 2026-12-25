@@ -1,0 +1,21 @@
+:::{#def-fine-gray}
+#### Fine-Gray model (proportional subdistribution hazards model)
+
+<!-- no-graph: the definition covers every baseline and every set of coefficients -->
+
+<!-- wiktionary-link: no-entry: Fine-Gray -->
+
+<!-- wiktionary-link: no-entry: proportional subdistribution hazards -->
+
+The **Fine-Gray model**,
+also called the **proportional subdistribution hazards model**,
+for event type $k$ is a [Cox model](proportional-hazards-models.qmd#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard)
+[@fine1999proportional]:
+
+$$
+\haz_k^*(t \mid \vx) \eqdef \haz_{k,0}^*(t) \cdot \expf{\reglincomb}
+$$ {#eq-fine-gray}
+
+Here $\haz_{k,0}^*(t)$ is the [baseline](proportional-hazards-models.qmd#def-base-hazard) subdistribution hazard.
+The ratio of two values of $\haz_k^*(t \mid \vx)$ is a *subdistribution [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio)*.
+:::

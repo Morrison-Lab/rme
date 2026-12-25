@@ -1,0 +1,24 @@
+:::{#exm-subdist-hazard}
+#### Two hazards of fracture among 10 men
+
+<!-- no-figure: two fractions -->
+
+```{r}
+#| label: ten-men
+#| code-fold: true
+men <- 10
+year1_deaths <- 2
+year2_fractures <- 1
+still_event_free <- men - year1_deaths
+```
+
+Follow `r men` men with nobody [censored](intro-to-survival-analysis.qmd#def-right-censor).
+In year 1, `r year1_deaths` men die without a fracture.
+In year 2, `r year2_fractures` man has a hip fracture.
+For year 2:
+
+- the [cause-specific hazard](#def-cause-specific-hazard) of fracture is $`r year2_fractures`/`r still_event_free` = `r year2_fractures / still_event_free`$ per year,
+  because `r still_event_free` men are still alive without a fracture;
+- the [subdistribution hazard](#def-subdist-hazard) of fracture is $`r year2_fractures`/`r men` = `r year2_fractures / men`$ per year,
+  because the `r year1_deaths` men who died still count in the denominator.
+:::

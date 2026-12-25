@@ -1,0 +1,58 @@
+::::{#fig-fine-gray-mros}
+
+```{r}
+#| label: fine-gray-mros-plot
+#| code-fold: true
+#| fig-width: 8
+#| fig-alt: >
+#|   FIGALT
+event_names <- c(fracture = "Hip fracture", death = "Death without fracture")
+bmd_names <- c("Other men", "Lowest third of bone density")
+
+model_cif <- lapply(names(fine_gray_fits), \(event) {
+  # one column of times, then one column for each group
+  p <- predict(fine_gray_fits[[event]], cbind(low_bmd = c(0, 1)))
+  tibble(
+    time = rep(p[, 1], 2),
+    estimate = c(p[, 2], p[, 3]),
+    group = rep(bmd_names, each = nrow(p)),
+    event = event_names[[event]],
+    method = "Fine-Gray model"
+  )
+}) |>
+  bind_rows()
+
+direct_cif <- survfit(
+  Surv(years, factor(status)) ~ low_bmd,
+  data = mros_bmd
+) |>
+  broom::tidy() |>
+  filter(state != "(s0)") |>
+  mutate(
+    group = if_else(strata == "low_bmd=1", bmd_names[2], bmd_names[1]),
+    event = event_names[as.integer(state)],
+    method = "No model"
+  )
+
+bind_rows(model_cif, direct_cif) |>
+  mutate(event = factor(event, levels = event_names)) |>
+  ggplot() +
+  aes(x = time, y = estimate, color = group, linetype = method) +
+  geom_step() +
+  facet_wrap(~event) +
+  coord_cartesian(xlim = c(0, 6), ylim = c(0, 0.18)) +
+  labs(
+    x = "Years of follow-up",
+    y = "Cumulative incidence",
+    color = NULL, linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+[Cumulative incidences](#def-cumulative-incidence) of hip fracture and of death without fracture in the MrOS study,
+by bone mineral density.
+Solid lines come from the two [Fine-Gray models](#def-fine-gray),
+and dashed lines from the data without a model.
+
+::::

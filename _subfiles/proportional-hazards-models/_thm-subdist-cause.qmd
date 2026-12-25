@@ -1,0 +1,16 @@
+:::{#thm-subdist-cause}
+#### The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free
+
+Let the first event time $T$ be [continuous](@pds:def-continuous-rv), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+with [survival function](intro-to-survival-analysis.qmd#def-surv-fn) $\surv(t)$.
+At every time $t$ with $\surv(t) > 0$,
+the [subdistribution hazard](#def-subdist-hazard) and the [cause-specific hazard](#def-cause-specific-hazard) for event type $k$ are related by:
+
+$$
+\haz_k^*(t) = \haz_k(t) \cdot \frac{\surv(t)}{1 - F_k(t)}
+$$ {#eq-subdist-cause}
+
+The fraction is the share who are event-free,
+among everyone who hasn't had an event of type $k$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+It is at most 1.
+:::

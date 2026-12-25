@@ -1,0 +1,18 @@
+:::{#rem-fine-gray-choice}
+#### Which hazard to model
+
+- *To study causes, model the [cause-specific hazards](#def-cause-specific-hazard).*
+  They describe the people who can still have the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  and may suit questions of etiology better [@austin2016introduction].
+- *To predict, or to describe who will have the event, model the [cumulative incidence](#def-cumulative-incidence).* <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  The [Fine-Gray model](#def-fine-gray) is recommended for these questions [@austin2016introduction].
+- *Don't read a subdistribution [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) as a [risk ratio](@sds:def-risk-ratio).*
+  By @cor-fine-gray-cif, it gives the direction of the change in cumulative incidence.
+  The size of that change also depends on the baseline.
+- *A constant hazard ratio of one kind usually rules out the other.*
+  By @thm-subdist-cause, the two hazards differ by a share that changes over time,
+  and usually by different amounts in different groups.
+
+In either case, fit a model for each event type,
+because a [covariate](@sds:def-covariate) can change one cumulative incidence through its effect on the other event. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+:::

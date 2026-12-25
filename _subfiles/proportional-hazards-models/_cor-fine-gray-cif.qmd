@@ -1,0 +1,14 @@
+:::{#cor-fine-gray-cif}
+#### In a Fine-Gray model, a positive coefficient means a higher cumulative incidence at every time
+
+In the [Fine-Gray model](#def-fine-gray),
+let $F_{k,0}(t)$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\vx = \vzero$.
+Then for every [covariate vector](@sds:def-slr-covariate-vector) $\vx$:
+
+$$
+F_k(t \mid \vx) = 1 - \cb{1 - F_{k,0}(t)}^{\expf{\reglincomb}}
+$$ {#eq-fine-gray-cif}
+
+A subdistribution [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) above 1 raises the cumulative incidence,
+and one below 1 lowers it.
+:::
