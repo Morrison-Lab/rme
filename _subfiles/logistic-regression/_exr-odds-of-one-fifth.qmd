@@ -1,0 +1,6 @@
+<!-- removed-content-ok: the old exercise asked two questions; each now has its own exercise and solution, in new words -->
+:::{#exr-odds-of-one-fifth}
+
+What [odds](#def-odds) correspond to a [probability](@pds:def-probability) of 0.2?
+
+:::

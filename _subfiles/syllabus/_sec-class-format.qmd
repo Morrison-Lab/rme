@@ -8,6 +8,28 @@ Active participation in class is strongly encouraged. Please feel
 welcome to interrupt class frequently to ask questions or to ask us to
 slow down or repeat details that you missed.
 
+You can interrupt to ask almost anything about the class.
+For example, please ask us to:
+
+- repeat something, define a term, or give more detail
+- rewrite board work more clearly or in another place, or leave it up until you are done with it
+- go back to an earlier slide
+- check whether we made a mistake
+- explain the code that we are demonstrating
+- say why we are, or are not, covering a topic
+- answer a question about how the class runs, such as when we will finish grading
+- turn on the microphone, or change the volume or the lights
+
+Do not let us skip steps.
+If one of us calls a step obvious or trivial, stop us immediately.
+Ask for the missing steps.
+
+If you are confused, assume that it is probably our fault, not yours.
+Please tell us.
+Together we can work out whether you forgot something, we did not explain something, or both.
+We have more experience with this material,
+so we can find the problem faster together than you can alone.
+
 The class scratch notebook is shared with course participants on Canvas
 (the link is restricted to enrolled students).
 
@@ -18,6 +40,11 @@ Valley Hall (<https://campusmap.ucdavis.edu/?b=178>) room 1010, starting
 March 31, 2026, and concluding June 4, 2026. The preliminary schedule of
 class session topics is on the [Schedule](schedule.qmd) page and on
 [Canvas](https://canvas.ucdavis.edu/courses/1077308/files/folder/Logistics).
+
+### Office hours
+
+Office hours are also a study hall.
+Please feel free to come and work, even if you do not have a specific question.
 
 ### Attendance
 

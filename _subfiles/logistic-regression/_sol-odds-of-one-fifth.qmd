@@ -1,0 +1,19 @@
+:::{#sol-odds-of-one-fifth}
+
+The [odds](#def-odds) are the [probability](@pds:def-probability) of the event <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes -->
+divided by the probability of the non-event:
+
+$$
+\ba
+\odds
+&= \frac{\pi}{1-\pi}
+\\
+&= \frac{0.2}{1 - 0.2}
+\\
+&= \frac{0.2}{0.8}
+\\
+&= 0.25
+\ea
+$$ {#eq-odds-of-one-fifth}
+
+:::
