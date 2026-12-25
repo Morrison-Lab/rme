@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:24:48 (UTC)
+Last modified: 2026-12-25: 5:21:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -399,6 +399,20 @@ In other words, for a model with an identity link function, if covariates $X$ an
 >
 > At $x = 2$ and $x = 4$, the central differences are 0.16, 0.2 and the formula gives 0.16, 0.2, so the two agree, and the slope increases with $x$.
 
+> **NOTE:**
+>
+> *Remark 1* (A logistic model estimates each coefficient relative to its error scale). One way to read a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is that the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) happens when an unseen score $\beta_0 + \beta_1 x+ \sigma \varepsilon$ is above 0, where $\varepsilon$ has a [standard logistic distribution](https://en.wikipedia.org/wiki/Logistic_distribution). The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) show only whether the score is above 0, so doubling $\beta_0$, $\beta_1$, and $\sigma$ together changes nothing that we can observe. The model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\beta_1 / \sigma$, not $\beta_1$ [\[3\]](#ref-norton2018logodds), “Derivation of Odds Ratio”.
+
+> **NOTE:**
+>
+> *Remark 2* (Adding an independent covariate can move the odds ratio away from 1).
+>
+> Suppose that a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the exposure and helps to [predict](../chapters/Linear-models-overview.llms.md#def-predicted-value) the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Adding it to a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) moves some of the unexplained variation into the model. The scale $\sigma$ in [Remark 1](#rem-logistic-scale) falls, and the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of the exposure moves away from 1, even though the covariate does not confound the exposure [\[3\]](#ref-norton2018logodds), “Sigma”.
+>
+> So odds ratios from models with different covariates, or from different studies, are not directly comparable. Norton and Dowd recommend average marginal effects, such as a [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) averaged over the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), unless the study is a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) [\[3\]](#ref-norton2018logodds), “Conclusions”.
+>
+> For shorter articles on the same topic, see Norton et al. [\[4\]](#ref-norton2018odds) and Norton et al. [\[5\]](#ref-norton2019marginal).
+
 # 2 Estimating risk ratios and risk differences
 
 ## 2.1 Deriving risk ratios and risk differences from logistic regression models
@@ -599,7 +613,7 @@ In causal inference, [potential outcomes](../chapters/causal-inference.llms.md#d
 
 > **NOTE:**
 >
-> *Remark 1* (Interpretation of the potential mean). The potential mean is what the average outcome would be if the entire population were assigned treatment $a$.
+> *Remark 3* (Interpretation of the potential mean). The potential mean is what the average outcome would be if the entire population were assigned treatment $a$.
 
 > **NOTE:**
 >
@@ -714,7 +728,7 @@ We can now place the observed and causal marginal risks side by side:
 
 > **NOTE:**
 >
-> *Remark 2* (Observed vs. causal marginal risk). The two risks differ in what they define — one conditions on the **observed** exposure $A = a$, the other on a **[potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes)** $Y^a$ — and, once unpacked through ${{\color{teal}{\pi(a, z)}}} = \Pr(Y = 1 \mid A = a, Z = z)$, in the distribution of $Z$ they average over:
+> *Remark 4* (Observed vs. causal marginal risk). The two risks differ in what they define — one conditions on the **observed** exposure $A = a$, the other on a **[potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes)** $Y^a$ — and, once unpacked through ${{\color{teal}{\pi(a, z)}}} = \Pr(Y = 1 \mid A = a, Z = z)$, in the distribution of $Z$ they average over:
 >
 > $$\begin{aligned}
 > \text{observed: } \quad \pi(a)
@@ -756,7 +770,7 @@ We can now place the observed and causal marginal risks side by side:
 > > && \text{[causal marginal risk theorem]}
 > > \end{aligned}$$
 
-Under complete randomization of $A$, the design delivers $Z \perp\!\!\!\perp A$ together with the other two identification assumptions as parallel consequences — conditional exchangeability (randomized $A$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the potential outcomes, hence also independent given $Z$) and positivity (every level has positive probability in each stratum) — so consistency and randomization alone suffice [\[3, Ch. 2–3\]](#ref-hernan2020causal). (Marginal independence $Z \perp\!\!\!\perp A$ on its own does not imply exchangeability; randomization is the stronger design assumption that yields all three.)
+Under complete randomization of $A$, the design delivers $Z \perp\!\!\!\perp A$ together with the other two identification assumptions as parallel consequences — conditional exchangeability (randomized $A$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the potential outcomes, hence also independent given $Z$) and positivity (every level has positive probability in each stratum) — so consistency and randomization alone suffice [\[6, Ch. 2–3\]](#ref-hernan2020causal). (Marginal independence $Z \perp\!\!\!\perp A$ on its own does not imply exchangeability; randomization is the stronger design assumption that yields all three.)
 
 > **NOTE:**
 >
@@ -781,7 +795,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 
 > **NOTE:**
 >
-> **Definition 7 (G-computation (g-formula, standardization))** **G-computation** (also called the **g-formula** or **[standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)**) is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm) for estimating the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Definition 6](#def-causal-marginal-risk)) from observed data [\[4\]](#ref-robins1986new), see also [\[3, Ch. 13\]](#ref-hernan2020causal):
+> **Definition 7 (G-computation (g-formula, standardization))** **G-computation** (also called the **g-formula** or **[standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)**) is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm) for estimating the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Definition 6](#def-causal-marginal-risk)) from observed data [\[7\]](#ref-robins1986new), see also [\[6, Ch. 13\]](#ref-hernan2020causal):
 >
 > 1.  Fit a regression model for $\hat\pi(a, z) = \widehat{\Pr}(Y = 1 \mid A = a, Z = z)$
 > 2.  For each observation $i$, predict the risk under exposure level $a$, writing $\hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)$ for short
@@ -828,7 +842,7 @@ Under the identification assumptions of [Theorem 5](#thm-causal-marginal-risk),
 > **Theorem 6 (Consistency of g-computation)** Suppose:
 >
 > - the data $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, are [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) draws from the population;
-> - the outcome regression is correctly specified, so the fitted coefficients are consistent, $\hat\beta \overset{p}{\to} \beta^*$ (standard [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) consistency for a correctly specified GLM; see Agresti [\[5\]](#ref-agresti2015foundations), Chapter 4);
+> - the outcome regression is correctly specified, so the fitted coefficients are consistent, $\hat\beta \overset{p}{\to} \beta^*$ (standard [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) consistency for a correctly specified GLM; see Agresti [\[8\]](#ref-agresti2015foundations), Chapter 4);
 > - the identification assumptions of [Theorem 5](#thm-causal-marginal-risk) hold;
 > - the predictor vectors are uniformly bounded, $\|x_{a,i}\| \le B < \infty$ (as holds when covariates are bounded).
 >
@@ -908,7 +922,7 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 13](#exm-wcgs-causal-margina
 
 > **NOTE:**
 >
-> **Definition 8 (Predictive margins)** A **predictive margin** is the fitted risk $\hat\pi(a, z)$ averaged over a chosen set of observations $S$ the term is due to [\[6\]](#ref-graubard1999predictive), [\[7\]](#ref-lane1982analysis) develop the underlying standardization-as-prediction framework:
+> **Definition 8 (Predictive margins)** A **predictive margin** is the fitted risk $\hat\pi(a, z)$ averaged over a chosen set of observations $S$ the term is due to [\[9\]](#ref-graubard1999predictive), [\[10\]](#ref-lane1982analysis) develop the underlying standardization-as-prediction framework:
 >
 > $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i}$$
 >
@@ -916,7 +930,7 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 13](#exm-wcgs-causal-margina
 
 > **NOTE:**
 >
-> *Remark 3* (Where the term “predictive margins” is used). The term “predictive margins” is commonly used in social science and in Stata’s `margins` command.
+> *Remark 5* (Where the term “predictive margins” is used). The term “predictive margins” is commonly used in social science and in Stata’s `margins` command.
 
 > **NOTE:**
 >
@@ -1117,9 +1131,9 @@ The **bootstrap** is generally the most straightforward approach and does not re
 
 ### 2.1.2 Bootstrap inference
 
-Adapted from [\[8, Sec. 3.6\]](#ref-vittinghoff2e), p. 62, [\[9, Sec. 7.11\]](#ref-hastie2009esl2e), and [\[10, Ch. 5\]](#ref-james2021islr2e), Section 5.2.
+Adapted from [\[11, Sec. 3.6\]](#ref-vittinghoff2e), p. 62, [\[12, Sec. 7.11\]](#ref-hastie2009esl2e), and [\[13, Ch. 5\]](#ref-james2021islr2e), Section 5.2.
 
-The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by Efron [\[11\]](#ref-efron1979bootstrap); Efron and Tibshirani [\[12\]](#ref-efron1993introduction) give a book-length treatment. For an introduction to the bootstrap, see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci).
+The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by Efron [\[14\]](#ref-efron1979bootstrap); Efron and Tibshirani [\[15\]](#ref-efron1993introduction) give a book-length treatment. For an introduction to the bootstrap, see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci).
 
 > **NOTE:**
 >
@@ -1238,7 +1252,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Bootstrap confidence interval
 >
-> Now we use the bootstrap to estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) and construct a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). In the non-parametric bootstrap, each iteration applies both the model-fitting step and the covariate standardization to the same bootstrap resample. This joint refit-and-restandardize approach mirrors the original world in the bootstrap world and is standard practice for this type of [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) [\[12, Ch. 6\]](#ref-efron1993introduction). (An alternative would hold the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at the observed values, but is less common for [g-computation](#def-g-computation) estimators.)
+> Now we use the bootstrap to estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) and construct a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). In the non-parametric bootstrap, each iteration applies both the model-fitting step and the covariate standardization to the same bootstrap resample. This joint refit-and-restandardize approach mirrors the original world in the bootstrap world and is standard practice for this type of [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) [\[15, Ch. 6\]](#ref-efron1993introduction). (An alternative would hold the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at the observed values, but is less common for [g-computation](#def-g-computation) estimators.)
 >
 > Show R code
 >
@@ -1593,7 +1607,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 >
 > **Example 22 (Collapsibility: numerical illustration)**  
 >
-> Continuing the WCGS example with `dibpat` as the exposure, `chd69` as the outcome, and age 50 or older as $Z$ ([Example 7](#exm-observed-marginal-risk)): the causal marginal risk ([Definition 6](#def-causal-marginal-risk)) standardizes **both** exposure groups’ stratum-specific risks to the same population age distribution $f_Z(z)$ ([Remark 2](#rem-observed-vs-causal-marginal-risk)), so this standardization is exactly the common weighting [Definition 16](#def-collapsibility) requires – no simplifying assumptions needed:
+> Continuing the WCGS example with `dibpat` as the exposure, `chd69` as the outcome, and age 50 or older as $Z$ ([Example 7](#exm-observed-marginal-risk)): the causal marginal risk ([Definition 6](#def-causal-marginal-risk)) standardizes **both** exposure groups’ stratum-specific risks to the same population age distribution $f_Z(z)$ ([Remark 4](#rem-observed-vs-causal-marginal-risk)), so this standardization is exactly the common weighting [Definition 16](#def-collapsibility) requires – no simplifying assumptions needed:
 >
 > Show R code
 >
@@ -1642,7 +1656,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 >
 > The marginal risk difference equals the weighted average of the [conditional risk differences](#def-cond-rd) exactly, as [Theorem 8](#thm-collapsibility) guarantees. The marginal risk ratio and marginal odds ratio both differ from the weighted average of their conditional counterparts – though the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)’s discrepancy only shows up in the fourth decimal place here, because the [conditional risk ratios](#def-cond-rrr) happen to be nearly homogeneous across the two age strata ($2.105$ vs. $2.100$).
 >
-> Non-collapsibility is distinct from [effect-measure modification](../chapters/causal-inference.llms.md#def-effect-measure-modification). The [conditional odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) vary more across strata ($2.213$ vs. $2.308$), and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here: if the conditional risk ratio were instead **constant** across strata, the marginal risk ratio would reproduce it exactly, just like the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD). The odds ratio’s discrepancy is different in kind: even if the conditional odds ratio were held *constant* across strata, the marginal odds ratio would generally still differ from it (and lie closer to the null) [\[3, Ch. 4\]](#ref-hernan2020causal), [\[13\]](#ref-greenland1999confounding), [\[14\]](#ref-greenland1986identifiability), whereas a constant conditional risk difference or risk ratio always reproduces the corresponding marginal measure exactly.
+> Non-collapsibility is distinct from [effect-measure modification](../chapters/causal-inference.llms.md#def-effect-measure-modification). The [conditional odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) vary more across strata ($2.213$ vs. $2.308$), and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here: if the conditional risk ratio were instead **constant** across strata, the marginal risk ratio would reproduce it exactly, just like the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD). The odds ratio’s discrepancy is different in kind: even if the conditional odds ratio were held *constant* across strata, the marginal odds ratio would generally still differ from it (and lie closer to the null) [\[6, Ch. 4\]](#ref-hernan2020causal), [\[16\]](#ref-greenland1999confounding), [\[17\]](#ref-greenland1986identifiability), whereas a constant conditional risk difference or risk ratio always reproduces the corresponding marginal measure exactly.
 
 #### Important considerations when computing marginal effects
 
@@ -1700,9 +1714,9 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
     so $\pi_1 / \pi_0 = r$: like the risk difference, the risk ratio is collapsible under a homogeneous conditional effect.
 
-    Odds ratios are non-collapsible in a **stronger** sense than risk ratios: even when the conditional OR is the same in every stratum, the marginal OR is generally different from it (closer to the null) [\[3, Ch. 4\]](#ref-hernan2020causal), [\[13\]](#ref-greenland1999confounding), [\[14\]](#ref-greenland1986identifiability), whereas a constant conditional RD or RR always reproduces the corresponding marginal RD or RR exactly (the marginal RD is the average ${\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}}$ of the stratum-specific RDs by [Theorem 8](#thm-collapsibility), and the average of a constant is that constant).
+    Odds ratios are non-collapsible in a **stronger** sense than risk ratios: even when the conditional OR is the same in every stratum, the marginal OR is generally different from it (closer to the null) [\[6, Ch. 4\]](#ref-hernan2020causal), [\[16\]](#ref-greenland1999confounding), [\[17\]](#ref-greenland1986identifiability), whereas a constant conditional RD or RR always reproduces the corresponding marginal RD or RR exactly (the marginal RD is the average ${\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}}$ of the stratum-specific RDs by [Theorem 8](#thm-collapsibility), and the average of a constant is that constant).
 
-3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[12, Ch. 6\]](#ref-efron1993introduction), [\[15, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
+3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[15, Ch. 6\]](#ref-efron1993introduction), [\[18, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
 
 4.  **Alternative methods**: The multivariate delta method can also be used to compute standard errors analytically, but the formulas are complex. The [`margins`](https://cran.r-project.org/package=margins) package in R provides implementations of the delta method for marginal effects.
 
@@ -1726,9 +1740,97 @@ Counterparts in the lab’s other notes:
 
 - [Collapsibility](#def-collapsibility): [collapsible effect measure in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-collapsible-effect-measure). Both definitions ask that the value in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) be a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the values in the strata. Here, the average must follow the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the covariate over the strata. In win, any [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) will do if they are nonnegative and add up to 1. So the causal [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is [collapsible](#def-collapsibility) in win over a covariate that the treatment does not affect, but it is not collapsible in general here. Both pages call the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) noncollapsible in general.
 
-## 2.2 Other link functions for Bernoulli outcomes
+## 2.2 A logistic model has no single risk ratio
 
-### 2.2.1 Estimating risk ratios with a log link
+> **NOTE:**
+>
+> **Theorem 9 (In a logistic model, the risk ratio depends on the reference risk)** Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be the reference pattern, and let $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares them. Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is:
+>
+> $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> *Proof*. Express the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in terms of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) and the risk at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+>
+> $$\begin{aligned}
+> \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &= \frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{1 + \omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
+> && \text{(inverse odds)}
+> \\
+> &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(odds ratio)}
+> \\
+> &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \frac{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}{1 + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \frac{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}
+> && \text{(odds)}
+> \\
+> &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(multiply by } \tfrac{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \text{)}
+> \end{aligned}
+> \tag{8}$$
+>
+> Dividing by $\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ gives the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
+>
+> $$\begin{aligned}
+> \text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= \frac{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(definition)}
+> \\
+> &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{\mathopen{}\left\{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{} \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(substitute)}
+> \\
+> &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
+> \end{aligned}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> **Example 23 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 2](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > rr_grid <-
+> >   expand.grid(
+> >     risk_ref = seq(0, 1, by = 0.01),
+> >     or = c(0.5, 1.5, 3, 5)
+> >   )
+> > rr_grid$rr <- rr_from_or(rr_grid$or, rr_grid$risk_ref)
+> > rr_grid$or <- factor(rr_grid$or, levels = c(5, 3, 1.5, 0.5))
+> >
+> > ggplot(rr_grid) +
+> >   aes(x = risk_ref, y = rr, color = or, linetype = or) +
+> >   geom_hline(yintercept = 1, color = "gray60") +
+> >   geom_line(linewidth = 1) +
+> >   scale_x_continuous(labels = scales::percent) +
+> >   labs(
+> >     x = "Risk at the reference pattern",
+> >     y = "Risk ratio",
+> >     color = "Odds ratio",
+> >     linetype = "Odds ratio"
+> >   ) +
+> >   theme_bw(base_size = 14)
+> > ```
+> >
+> > [![Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-7-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-7-1.png "Figure 2: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1.")
+> >
+> > Figure 2: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) by the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at the reference pattern, one curve for each [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). Each curve starts at the odds ratio and ends at 1.
+
+> **NOTE:**
+>
+> *Remark 6* (No single coefficient of a logistic model is the log risk ratio). In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with one exposure coded 0 or 1, ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is ${\operatorname{expit}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. By [Theorem 9](#thm-logistic-rr-reference-risk), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) needs both $\beta_0$ and $\beta_1$. With more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), it needs all of their values too. So two groups that share an odds ratio have different risk ratios if their reference risks differ, unless the odds ratio is 1.
+
+> **NOTE:**
+>
+> *Remark 7* (The link chooses which ratio stays constant). In a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same at every reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) changes. A model with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) reverses the two: the risk ratio ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the same at every reference risk, and the odds ratio changes. Neither assumption follows from the definitions, so compare the fit of both models to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+## 2.3 Other link functions for Bernoulli outcomes
+
+### 2.3.1 Estimating risk ratios with a log link
 
 Alternatively, if you want to estimate [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) more directly from the model, you can sometimes change the [link function](../chapters/Intro-to-GLMs.llms.md#sec-why-link) from ${\operatorname{logit}\mathopen{}\left\{\right\}\mathclose{}}$ to ${\operatorname{log}\mathopen{}\left\{\right\}\mathclose{}}$; then you can obtain risk ratios by exponentiating coefficients [^1], just like we did for [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) with the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) link:
 
@@ -1841,15 +1943,15 @@ We can compare the two link functions by plotting their fitted germination proba
 >   theme_bw()
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-9-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-9-1.png "Figure 2: Fitted germination probabilities from the log-link and logit-link models for the anthers data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.")
+> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-11-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-11-1.png "Figure 3: Fitted germination probabilities from the log-link and logit-link models for the anthers data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.")
 >
-> Figure 2: Fitted germination probabilities from the log-link and logit-link models for the `anthers` data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.
+> Figure 3: Fitted germination probabilities from the log-link and logit-link models for the `anthers` data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.
 
 In practice, fitting a binomial model with `link = "log"` often fails to converge, producing errors about not finding good starting values for the estimation procedure. This convergence failure is likely because the model is producing fitted probabilities greater than 1.
 
 When this happens, you can instead switch the outcome distribution from binomial to Poisson and fit a Poisson [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) (we will see those soon!). Note that this substitution is a change in model *structure* — a different outcome distribution — not just a different way of fitting the same model. With a Poisson outcome distribution, you won’t get warnings about fitted probabilities greater than 1, but that distribution isn’t quite right for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var). Despite this mismatch, Poisson regression is the usual fallback when the log-binomial model fails to converge.
 
-### 2.2.2 WCGS: link functions
+### 2.3.2 WCGS: link functions
 
 Show R code
 
@@ -1888,7 +1990,7 @@ wcgs_glm_identity_link |>
 > wcgs_glm_logit_link |> autoplot(which = c(1), ncol = 1) + facet_wrap(~dibpat)
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-11-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-11-1.png "Figure 3 (a): Logistic link")
+> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-13-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-13-1.png "Figure 4 (a): Logistic link")
 >
 > \(a\) Logistic link
 >
@@ -1898,11 +2000,11 @@ wcgs_glm_identity_link |>
 > wcgs_glm_identity_link |> autoplot(which = c(1), ncol = 1) + facet_wrap(~dibpat)
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-12-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-12-1.png "Figure 3 (b): Identity link")
+> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png "Figure 4 (b): Identity link")
 >
 > \(b\) Identity link
 >
-> Figure 3: Residuals vs Fitted plot for `wcgs` models
+> Figure 4: Residuals vs Fitted plot for `wcgs` models
 
 > **NOTE:**
 >
@@ -1924,7 +2026,7 @@ wcgs_glm_identity_link |>
 > beetles_glm_grouped |> autoplot(which = c(1), ncol = 1)
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-13-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-13-1.png "Figure 4 (a): Logistic link")
+> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-15-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-15-1.png "Figure 5 (a): Logistic link")
 >
 > \(a\) Logistic link
 >
@@ -1934,11 +2036,102 @@ wcgs_glm_identity_link |>
 > beetles_lm |> autoplot(which = c(1), ncol = 1)
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png "Figure 4 (b): Identity link")
+> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-16-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-16-1.png "Figure 5 (b): Identity link")
 >
 > \(b\) Identity link
 >
-> Figure 4: Residuals vs Fitted plot for `BeetleMortality` models
+> Figure 5: Residuals vs Fitted plot for `BeetleMortality` models
+
+### 2.3.3 Modified Poisson regression
+
+> **NOTE:**
+>
+> **Definition 18 (Modified Poisson regression)**  
+>
+> **Modified Poisson regression** fits a [Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) to a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and reports robust (“sandwich”) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) instead of the ones that assume a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[19\]](#ref-zou2004modified), [\[20\]](#ref-wikipedia_poisson_regression).
+
+> **NOTE:**
+>
+> *Remark 8* (Poisson standard errors are too large for a binary outcome).
+>
+> A [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) with mean $\pi$ has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\pi$. A [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with the same mean has variance $\pi\cdot (1 - \pi)$, which is smaller. So the Poisson [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too large for a binary outcome, and the gap grows with the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi). Robust standard errors use the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) instead of the Poisson variance.
+>
+> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) do not change. Each exponentiated coefficient estimates a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) if the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) is right.
+
+> **NOTE:**
+>
+> **Example 24 (Risk ratios for behavior pattern in the WCGS)** We fit three models of coronary heart disease on behavior pattern and age to the `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), all with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). [`geepack::geeglm()`](https://rdrr.io/pkg/geepack/man/geeglm.html) reports robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when each person is their own cluster.
+>
+> Show R code
+>
+> ``` downlit
+> wcgs_rr <- wcgs |>
+>   mutate(
+>     across(where(is.labelled), haven::as_factor),
+>     dibpat = relevel(dibpat, ref = "Type B"),
+>     chd = as.integer(chd69 == "Yes"),
+>     person = row_number()
+>   )
+>
+> rr_log_binomial <- glm(
+>   chd ~ dibpat + age,
+>   family = binomial(link = "log"),
+>   data = wcgs_rr,
+>   start = c(log(mean(wcgs_rr$chd)), 0, 0)
+> )
+> rr_poisson <- glm(
+>   chd ~ dibpat + age,
+>   family = poisson(link = "log"),
+>   data = wcgs_rr
+> )
+> rr_modified <- geepack::geeglm(
+>   chd ~ dibpat + age,
+>   family = poisson(link = "log"),
+>   id = person,
+>   data = wcgs_rr
+> )
+> stopifnot(rr_log_binomial$converged, rr_poisson$converged)
+>
+> rr_row <- function(fit, model) {
+>   est <- unname(coef(fit)["dibpatType A"])
+>   se <- summary(fit)$coefficients["dibpatType A", 2]
+>   data.frame(
+>     model = model,
+>     rr = exp(est),
+>     se = se,
+>     low = exp(est - qnorm(0.975) * se),
+>     high = exp(est + qnorm(0.975) * se)
+>   )
+> }
+> rr_models <- rbind(
+>   rr_row(rr_log_binomial, "Log-binomial"),
+>   rr_row(rr_poisson, "Poisson"),
+>   rr_row(rr_modified, "Modified Poisson")
+> )
+> rr_models
+> ```
+>
+> In [Figure 6](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > rr_models |>
+> >   mutate(model = factor(model, levels = rev(model))) |>
+> >   ggplot() +
+> >   aes(x = rr, y = model, xmin = low, xmax = high) +
+> >   geom_vline(xintercept = 1, linetype = "dashed") +
+> >   geom_pointrange() +
+> >   scale_x_log10(breaks = seq(1, 3, by = 0.5)) +
+> >   labs(x = "Risk ratio, Type A against Type B (log scale)", y = NULL) +
+> >   theme_bw(base_size = 14)
+> > ```
+> >
+> > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-18-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-18-1.png "Figure 6: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
+> >
+> > Figure 6: Age-adjusted [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The horizontal axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so that each estimate sits in the middle of its interval, and its tick marks are half a unit apart, which keeps the numbers from crowding.
 
 # 3 Quasibinomial
 
@@ -1998,55 +2191,75 @@ E. C. Norton, B. E. Dowd, M. M. Garrido, and M. L. Maciejewski, “Requiem for o
 
 \[3\]
 
-M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+E. C. Norton and B. E. Dowd, “Log odds and the interpretation of logit models,” *Health Services Research*, vol. 53, no. 2, pp. 859–878, 2018, doi: [10.1111/1475-6773.12712](https://doi.org/10.1111/1475-6773.12712).
 
 \[4\]
 
-J. Robins, “A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,” *Mathematical Modelling*, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: [10.1016/0270-0255(86)90088-6](https://doi.org/10.1016/0270-0255(86)90088-6).
+E. C. Norton, B. E. Dowd, and M. L. Maciejewski, “Odds ratios—current best practice and use,” *JAMA*, vol. 320, no. 1, p. 84, 2018, doi: [10.1001/jama.2018.6971](https://doi.org/10.1001/jama.2018.6971).
 
 \[5\]
 
-A. Agresti, *Foundations of linear and generalized linear models*. John Wiley & Sons, 2015. Available: <https://www.wiley.com/en-us/Foundations+of+Linear+and+Generalized+Linear+Models-p-9781118730034>
+E. C. Norton, B. E. Dowd, and M. L. Maciejewski, “Marginal effects—quantifying the effect of changes in risk factors in logistic regression models,” *JAMA*, vol. 321, no. 13, p. 1304, 2019, doi: [10.1001/jama.2019.1954](https://doi.org/10.1001/jama.2019.1954).
 
 \[6\]
 
-B. I. Graubard and E. L. Korn, “Predictive margins with survey data,” *Biometrics*, vol. 55, no. 2, pp. 652–659, 1999, doi: [10.1111/j.0006-341X.1999.00652.x](https://doi.org/10.1111/j.0006-341X.1999.00652.x).
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
 
 \[7\]
 
-P. W. Lane and J. A. Nelder, “Analysis of covariance and standardization as instances of prediction,” *Biometrics*, vol. 38, no. 3, pp. 613–621, 1982, doi: [10.2307/2530043](https://doi.org/10.2307/2530043).
+J. Robins, “A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,” *Mathematical Modelling*, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: [10.1016/0270-0255(86)90088-6](https://doi.org/10.1016/0270-0255(86)90088-6).
 
 \[8\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+A. Agresti, *Foundations of linear and generalized linear models*. John Wiley & Sons, 2015. Available: <https://www.wiley.com/en-us/Foundations+of+Linear+and+Generalized+Linear+Models-p-9781118730034>
 
 \[9\]
 
-T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+B. I. Graubard and E. L. Korn, “Predictive margins with survey data,” *Biometrics*, vol. 55, no. 2, pp. 652–659, 1999, doi: [10.1111/j.0006-341X.1999.00652.x](https://doi.org/10.1111/j.0006-341X.1999.00652.x).
 
 \[10\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+P. W. Lane and J. A. Nelder, “Analysis of covariance and standardization as instances of prediction,” *Biometrics*, vol. 38, no. 3, pp. 613–621, 1982, doi: [10.2307/2530043](https://doi.org/10.2307/2530043).
 
 \[11\]
 
-B. Efron, “Bootstrap methods: Another look at the jackknife,” *The Annals of Statistics*, vol. 7, no. 1, pp. 1–26, 1979, Available: <https://doi.org/10.1214/aos/1176344552>
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
 
 \[12\]
 
-B. Efron and R. J. Tibshirani, *An introduction to the bootstrap*. in Monographs on statistics and applied probability, no. 57. New York: Chapman & Hall/CRC, 1993. Available: <https://doi.org/10.1201/9780429246593>
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 \[13\]
 
-S. Greenland, J. M. Robins, and J. Pearl, “Confounding and collapsibility in causal inference,” *Statistical Science*, vol. 14, no. 1, pp. 29–46, 1999, Available: <https://doi.org/10.1214/ss/1009211805>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[14\]
 
-S. Greenland and J. M. Robins, “Identifiability, exchangeability, and epidemiological confounding,” *International Journal of Epidemiology*, vol. 15, no. 3, pp. 413–419, 1986, Available: <https://doi.org/10.1093/ije/15.3.413>
+B. Efron, “Bootstrap methods: Another look at the jackknife,” *The Annals of Statistics*, vol. 7, no. 1, pp. 1–26, 1979, Available: <https://doi.org/10.1214/aos/1176344552>
 
 \[15\]
 
+B. Efron and R. J. Tibshirani, *An introduction to the bootstrap*. in Monographs on statistics and applied probability, no. 57. New York: Chapman & Hall/CRC, 1993. Available: <https://doi.org/10.1201/9780429246593>
+
+\[16\]
+
+S. Greenland, J. M. Robins, and J. Pearl, “Confounding and collapsibility in causal inference,” *Statistical Science*, vol. 14, no. 1, pp. 29–46, 1999, Available: <https://doi.org/10.1214/ss/1009211805>
+
+\[17\]
+
+S. Greenland and J. M. Robins, “Identifiability, exchangeability, and epidemiological confounding,” *International Journal of Epidemiology*, vol. 15, no. 3, pp. 413–419, 1986, Available: <https://doi.org/10.1093/ije/15.3.413>
+
+\[18\]
+
 A. C. Davison and D. V. Hinkley, *Bootstrap methods and their application*. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <https://doi.org/10.1017/CBO9780511802843>
+
+\[19\]
+
+G. Zou, “A modified Poisson regression approach to prospective studies with binary data,” *American Journal of Epidemiology*, vol. 159, no. 7, pp. 702–706, 2004, doi: [10.1093/aje/kwh090](https://doi.org/10.1093/aje/kwh090).
+
+\[20\]
+
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
 
 Back to top
 
