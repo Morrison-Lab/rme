@@ -25,14 +25,14 @@ where $\ecdf(t)$ is the usual empirical CDF estimate.
 
 For any time $t$,
 let $m$ be the number of distinct event times that are at most $t$. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
-Label these times in increasing order as $t_1, t_2, \ldots$
+List these times in increasing order as $t_1, t_2, \ldots$
 
-At the first event time, everyone is [at risk](#def-risk-set),
+At the first of these times, everyone is [at risk](#def-risk-set),
 so the [number at risk](#def-number-at-risk) is:
 
 $$r_1 = \nobs$$ {#eq-km-no-cens-start}
 
-Without censoring, people leave the [risk set](#def-risk-set) only by having the event.
+Without censoring, people leave the [risk set](#def-risk-set) only by having the event. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 The number at risk therefore falls by the [number of events](@sds:def-count) at each event time:
 
 $$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
@@ -53,7 +53,7 @@ $$
 \\ &\quad \text{(definition of the Kaplan-Meier estimate)}
 \\ &= \prodto{i}{m} \est{\cs}_i
 \\ &\quad \text{(definition of } m \text{)}
-\\ &= \prodto{i}{m} \frac{r_i - d_i}{r_i}
+\\ &= \prodto{i}{m} \sb{(r_i - d_i) / r_i}
 \\ &\quad \text{(definition of } \est{\cs}_i \text{)}
 \\ &= \prodto{i}{m} \frac{r_{i+1}}{r_i}
 \\ &\quad \text{(number at risk falls by } d_i \text{)}
@@ -61,7 +61,7 @@ $$
 \\ &\quad \text{(write out the product)}
 \\ &= \frac{r_{m+1}}{r_1}
 \\ &\quad \text{(cancel } r_2, \ldots, r_m \text{)}
-\\ &= \frac{1}{\nobs} \paren{\nobs - \sumto{i}{m} d_i}
+\\ &= \frac{1}{\nobs} \sb{\nobs - \sumto{i}{m} d_i}
 \\ &\quad \text{(substitute } r_{m+1} \text{ and } r_1 = \nobs \text{)}
 \\ &= \frac{\nobs}{\nobs} - \frac{1}{\nobs} \sumto{i}{m} d_i
 \\ &\quad \text{(split the fraction)}
