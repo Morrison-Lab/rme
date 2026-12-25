@@ -135,7 +135,7 @@ The groups keep the same order until about day 800.
 The [ratio](@mds:def-ratio) of high-risk to low-risk AML shrinks, though:
 it is `r smooth_ratio_at(100)` at day 100 and `r smooth_ratio_at(600)` at day 600.
 After day `r last_event_day`, only the low-risk AML group has any events, and it has only `r late_events`, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-so the late drops and crossings are weak evidence about whether the hazards are [proportional](#def-pha).
+so the late drops and crossings tell us little about whether the hazards are [proportional](#def-pha).
 
 {{< slidebreak >}}
 
