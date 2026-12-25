@@ -34,7 +34,7 @@ The zero-inflated model splits them into
 `r round(zah_pi, 3)` [structural zeros](#def-zip-reg)
 and `r round((1 - zah_pi) * exp(-zah_mean0), 3)` zeros from its [Poisson](@pds:def-poisson) part.
 The hurdle model has one group of zeros, with probability `r round(1 - zah_pi_plus, 3)`.
-[Data](@sds:def-data-set) on $\Outvar$ alone can't tell the two descriptions apart.
+[Data](@sds:def-data-set) on $\Outvar$ alone cannot tell the two descriptions apart.
 
 ::: {#fig-zip-as-hurdle}
 
