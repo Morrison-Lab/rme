@@ -18,21 +18,13 @@ The two models are:
 - Researcher B uses the **log** link:
   $\logf{\pi} = \beta_0 + \beta_1 x$
 
-**(a)** For each model,
+For each model,
 write $\pi(x)$ as an explicit function of $x$.
-
-**(b)** For the log-link model (Researcher B),
-what constraint on the parameters ensures $\pi(x) \leq 1$ for all $x > 0$?
-
-**(c)** Which link is more commonly used for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var)?
-Give one practical advantage of that link.
 :::
 
 {{< slidebreak >}}
 
 ::: {.solution}
-
-**(a)**
 
 **Logit link (Researcher A):**
 
@@ -51,42 +43,5 @@ $$
 $$
 
 This exponential expression is always positive, but may exceed 1.
-
-**(b)**
-
-For the log-link model,
-$\pi(x) \leq 1$ requires
-$e^{\beta_0 + \beta_1 x} \leq 1$.
-
-Since the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is increasing,
-this requirement is equivalent to
-$$
-\beta_0 + \beta_1 x \leq 0
-\qquad \text{for all } x > 0.
-$$
-
-Because this must hold for all positive $x$,
-a positive slope $\beta_1 > 0$ is not possible on this unbounded domain:
-for sufficiently large $x$,
-we would have $\beta_0 + \beta_1 x > 0$.
-Thus we need $\beta_1 \leq 0$.
-Also, to keep $\beta_0 + \beta_1 x \leq 0$
-for $x$ arbitrarily close to 0,
-we need $\beta_0 \leq 0$.
-So the parameter constraint is
-$\beta_0 \leq 0$ and $\beta_1 \leq 0$.
-
-**(c)**
-
-The **logit link** is more commonly used for binary outcomes.
-
-One practical advantage:
-the logit link **automatically constrains** $\pi(x) \in (0,1)$
-for any real values of $\beta_0$, $\beta_1$, and $x$,
-eliminating the risk of predicted probabilities outside $[0,1]$.
-Additionally, the logit link yields [odds ratios](binary-outcome-associations.qmd#def-OR) as
-the natural measure of association,
-which are widely used in epidemiology
-(see @vittinghoff2e [Chapter 5]).
 
 :::

@@ -122,7 +122,17 @@ for both continuous and [categorical predictors](https://morrison-lab.github.io/
 
 # Exercises {.unnumbered}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_exr-link-function-choice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-link-function-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-link-function-common.qmd >}}
 
 # Summary of definitions and results {.unnumbered}
 
