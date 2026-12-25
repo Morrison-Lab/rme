@@ -45,7 +45,7 @@ plotly::plot_ly(height = 800) |>
     marker = list(size = 3, opacity = 0.5, color = "darkorange")
   ) |>
   plotly::layout(
-    legend = list(orientation = "h"),
+    showlegend = FALSE, # each panel has its own title
     margin = list(l = 0, r = 0, t = 0, b = 0),
     annotations = list(
       list(
