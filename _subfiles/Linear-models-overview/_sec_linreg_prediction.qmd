@@ -1,6 +1,6 @@
 We can also construct [prediction intervals](@sds:def-prediction-interval) for
-the value of a new [observation](@pds:def-new-observation) $\Outvar^*$,
-given a [covariate pattern](#def-covariate-pattern) $\vxs$.
+the value of a [new observation](@pds:def-new-observation) $\Outvar^*$,
+given a [covariate pattern](@sds:def-covariate-pattern) $\vxs$.
 
 A new observation $\Outvar^*$ at $\vxs$ follows the same linear model as the [training data](@sds:def-training-set):
 
@@ -14,7 +14,7 @@ where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](
 The [predicted value](#def-predicted-value) of $\Outvar^*$ is:
 
 $$
-\hat{\Outvar}^* \eqdef \emean(\vxs) = \tp{(\vxs)}\evb
+\hat{\Outvar}^* = \emean(\vxs) = \tp{(\vxs)}\evb
 $$ {#eq-new-predicted-value}
 
 We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$, <!-- check-term-links: allow: "base" is a verb here -->
@@ -44,9 +44,9 @@ The two parts of the variance in @eq-prediction-var explain
 why a [prediction interval](@sds:def-prediction-interval) is always wider than the corresponding [confidence interval](@sds:def-confidence-interval) for the [mean](@pds:def-expectation) $\mean(\vxs)$:
 
 - The confidence interval only accounts for the second part,
-the [variance](@pds:def-variance) that comes from [estimating](@sds:def-estimate) $\mean(\vxs)$ from the data.
+the [variance](@pds:def-variance) that comes from [estimating](@sds:def-estimate) $\mean(\vxs)$ from the [data](@sds:def-data-set).
 - The prediction interval must also account for the first part,
-the noise $\eps^*$ in the new [observation](@pds:def-new-observation).
+the noise $\eps^*$ in the [new observation](@pds:def-new-observation).
 This part is [irreducible](@sds:def-irreducible-error):
 more [training data](@sds:def-training-set) cannot make it smaller.
 
@@ -69,7 +69,8 @@ $$
 \ea
 $$ {#eq-prediction-se-true}
 
-Replacing $\s$ with the residual standard error $\es$ gives the [estimated](@sds:def-estimate) standard error:
+Replacing $\s$ with the residual standard error $\es$ <!-- check-term-links: allow: no lab page defines the residual standard error yet; the next theorem defines its square -->
+gives the [estimated standard error](@sds:def-estimated-standard-error):
 
 $$
 \HSE{\Outvar^* - \hat{\Outvar}^*}

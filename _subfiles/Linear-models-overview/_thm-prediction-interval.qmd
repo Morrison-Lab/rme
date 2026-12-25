@@ -91,7 +91,7 @@ $$
 $$ {#eq-prediction-t}
 
 *Solving for the [new observation](@pds:def-new-observation).*
-Denote $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+[Denote](@mcs:def-denotes) $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 Let $T$ be the [ratio](@mds:def-ratio) in @eq-prediction-t.
 It has a [$t$ distribution](@sds:def-t-dist),
 which is [continuous](@pds:def-continuous-rv) and has the same [density](@pds:def-pdf) at $-u$ as at $u$,

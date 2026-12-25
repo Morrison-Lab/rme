@@ -2,7 +2,7 @@
 #### Prediction interval for one new baby
 
 For a new boy born at 40 weeks,
-we apply @thm-prediction-interval to the birthweight [model with interactions](#eq-BW-lm-interact),
+we apply @thm-prediction-interval to the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 and compare the result with `predict(interval = "prediction")`.
 
 ```{r}

@@ -4,7 +4,7 @@
 Suppose that the [Gaussian linear regression model](#def-lm-general-form) holds for $\nobs$ [training](@sds:def-training-set) [observations](@sds:def-observation),
 with $p$ [coefficients](#def-linear-predictor) $\vb$
 and an $\nobs \times p$ [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@lads:def-full-column-rank).
-Let $\Outvar^* = \tp{(\vxs)}\vb + \eps^*$ be a [new observation](@pds:def-new-observation) at [covariate pattern](#def-covariate-pattern) $\vxs$,
+Let $\Outvar^* = \tp{(\vxs)}\vb + \eps^*$ be a [new observation](@pds:def-new-observation) at [covariate pattern](@sds:def-covariate-pattern) $\vxs$,
 where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the [training data](@sds:def-training-set).
 Let $\hat{\Outvar}^* = \tp{(\vxs)}\evb$ be its [predicted value](#def-predicted-value).
 
