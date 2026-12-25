@@ -31,7 +31,15 @@ stopifnot(two_period_fit$iter < 20)
 period_coef <- coef(two_period_fit)[c("early_score", "late_score")]
 scaled_score <- data.frame(
   days = as.numeric(rownames(residuals(hodg_cox1, "schoenfeld"))),
-  value = residuals(hodg_cox1, "scaledsch")[, 3]
+  value = residuals(hodg_cox1, "scaledsch")[, "score"]
+)
+score_info <- survival::coxph.detail(hodg_cox1)$imat["score", "score", ]
+score_var <- c(score_info[1], score_info[length(score_info)])
+tied_day <- relapse_days[duplicated(relapse_days)]
+tied_patients <- subset(hodg2, time == tied_day & delta == "dead")
+stopifnot(
+  length(tied_day) == 1,
+  nrow(unique(tied_patients[c("gtype", "dtype", "score", "wtime")])) == 1
 )
 period_mean <- with(scaled_score, tapply(value, days > half_time, mean))
 period_lines <- data.frame(
@@ -46,16 +54,21 @@ period_lines <- data.frame(
 We can check this claim with a second model,
 which gives the score one coefficient until day `r half_time` and another one afterward.
 Half of the `r length(relapse_days)` deaths and relapses came by day `r half_time`,
-so each period has enough failures to fit the model.
+so the two periods have the same number of failures.
 The [estimates](@sds:def-estimate) are `r sprintf("%.3f", period_coef[[1]])` early and `r sprintf("%.3f", period_coef[[2]])` late.
 The [average](@sds:def-sample-mean) [scaled Schoenfeld residuals](#def-scaled-schoenfeld) in the two periods are `r sprintf("%.3f", period_mean[[1]])` and `r sprintf("%.3f", period_mean[[2]])`,
 so @fig-scaled-schoenfeld-score shows a smaller change in the same direction,
 without the second model.
-@thm-scaled-schoenfeld is only approximate here,
-because the [risk-set covariance matrices](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov) change as patients leave.
-In both, the value after day `r half_time` is farther from 0 than the value before it.
-A few patients with high scores died or relapsed early,
-and their scaled values are the largest.
+Several patients with high scores died or relapsed early.
+Their scaled values are the most positive,
+and they pull the early average toward 0.
+
+The approximation in @thm-scaled-schoenfeld is rough here,
+because the [risk-set covariance matrices](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov) are not nearly the same.
+The [variance](@pds:def-variance) of the score in the risk set falls from `r round(score_var[[1]])` at the first failure to `r round(score_var[[2]])` at the last.
+Two patients also failed on day `r tied_day`,
+but they have the same covariates,
+so the tie doesn't change these values.
 
 ::::{#fig-scaled-schoenfeld-score}
 
