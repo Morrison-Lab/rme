@@ -1,0 +1,11 @@
+::: {.callout-tip title="Video lecture"}
+David Rocke's
+[Epi 204 lecture on 20 April 2021](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4)
+covers this topic
+([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture7ConditionalLikelihood.pdf))
+[@rocke2021epi204].
+:::
+
+Investigators often choose [controls](@sds:def-control) who resemble a particular case,
+for example in age or in the hospital that treated them.
+The analysis has to take that choice into account.
