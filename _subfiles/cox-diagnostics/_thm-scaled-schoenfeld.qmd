@@ -1,8 +1,8 @@
 :::{#thm-scaled-schoenfeld}
 #### Scaled Schoenfeld residuals follow a coefficient that changes over time
 
-Suppose that the [coefficients](@lads:def-linear-combination), $\vb(t)$, of a [Cox model](proportional-hazards-models.qmd#def-ph-model) change over time,
-which makes this the [hazard](intro-to-survival-analysis.qmd#def-hazard):
+Suppose that the [coefficients](@lads:def-linear-combination), $\vb(t)$, of a [Cox model](#def-ph-model) change over time,
+which makes this the [hazard](#def-hazard):
 
 $$
 \condhaz{t}{\vx} = \haz_0(t) \cdot \expf{\tprod{\vx}{\vb(t)}}
@@ -10,9 +10,9 @@ $$ {#eq-cox-varying-coef}
 
 Suppose also that there are no tied event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 that $\vb(t_i)$ is close to the [estimate](@sds:def-estimate) $\evb$ from a model with constant coefficients,
-and that the [risk-set covariance matrices](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov) $\mat{V}_i(\evb)$, computed with the risk scores at $\evb$, are nearly the same at every event time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and that the [risk-set covariance matrices](#def-ph-risk-set-cov) $\mat{V}_i(\evb)$, computed with the risk scores at $\evb$, are nearly the same at every event time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Then, if we treat $\evb$ as a [constant](@mcs:def-constant),
-the [expected](@pds:def-expectation) [scaled Schoenfeld residual](#def-scaled-schoenfeld) at $t_i$, given the [risk set](nonparametric-survival-analysis.qmd#def-risk-set), is approximately the coefficient at $t_i$
+the [expected](@pds:def-expectation) [scaled Schoenfeld residual](#def-scaled-schoenfeld) at $t_i$, given the [risk set](#def-risk-set), is approximately the coefficient at $t_i$
 [@grambsch1994proportional]:
 
 $$
