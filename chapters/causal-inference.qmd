@@ -317,7 +317,7 @@ to identify causal effects from observed data:
    of receiving each treatment level.
 
 We also assume that there is no [interference](#def-interference):
-the treatment of one unit does not affect the outcome of another.
+the treatment of one unit does not affect the [outcome](#def-outcome) of another.
 
 **[Randomized experiments](#sec-causal-rct)** achieve unconditional exchangeability
 and allow unbiased causal inference
