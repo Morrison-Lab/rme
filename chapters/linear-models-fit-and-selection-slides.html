@@ -1173,16 +1173,22 @@ D
 </section><section class="slide level2"><div id="exm-gaussian-deviance-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Deviances of the birthweight models)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>rss_bw <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb24-2"><a aria-label="2"></a>  <span class="st">"Null"</span> <span class="ot">=</span> <span class="fu">deviance</span>(lm0),</span>
-<span id="cb24-3"><a aria-label="3"></a>  <span class="st">"No interaction"</span> <span class="ot">=</span> <span class="fu">deviance</span>(bw_lm1),</span>
-<span id="cb24-4"><a aria-label="4"></a>  <span class="st">"Interaction"</span> <span class="ot">=</span> <span class="fu">deviance</span>(bw_lm2),</span>
-<span id="cb24-5"><a aria-label="5"></a>  <span class="st">"Saturated"</span> <span class="ot">=</span> <span class="fu">deviance</span>(lm_max)</span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>bw_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="st">"Null"</span> <span class="ot">=</span> lm0,</span>
+<span id="cb24-3"><a aria-label="3"></a>  <span class="st">"No interaction"</span> <span class="ot">=</span> bw_lm1,</span>
+<span id="cb24-4"><a aria-label="4"></a>  <span class="st">"Interaction"</span> <span class="ot">=</span> bw_lm2,</span>
+<span id="cb24-5"><a aria-label="5"></a>  <span class="st">"Saturated"</span> <span class="ot">=</span> lm_max</span>
 <span id="cb24-6"><a aria-label="6"></a>)</span>
-<span id="cb24-7"><a aria-label="7"></a>rss_bw_sat <span class="ot">&lt;-</span> rss_bw[[<span class="st">"Saturated"</span>]]</span>
-<span id="cb24-8"><a aria-label="8"></a>var_bw <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb24-9"><a aria-label="9"></a>dev_bw <span class="ot">&lt;-</span> (rss_bw <span class="sc">-</span> rss_bw_sat) <span class="sc">/</span> var_bw</span>
-<span id="cb24-10"><a aria-label="10"></a>tex_num <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">format</span>(<span class="fu">round</span>(x), <span class="at">big.mark =</span> <span class="st">"{,}"</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-7"><a aria-label="7"></a>rss_bw <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(bw_models, deviance)</span>
+<span id="cb24-8"><a aria-label="8"></a>rss_bw_sat <span class="ot">&lt;-</span> rss_bw[[<span class="st">"Saturated"</span>]]</span>
+<span id="cb24-9"><a aria-label="9"></a>var_bw <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb24-10"><a aria-label="10"></a>dev_bw <span class="ot">&lt;-</span> (rss_bw <span class="sc">-</span> rss_bw_sat) <span class="sc">/</span> var_bw</span>
+<span id="cb24-11"><a aria-label="11"></a>tex_num <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb24-12"><a aria-label="12"></a>  <span class="fu">round</span>(x) <span class="sc">|&gt;</span> <span class="fu">format</span>(<span class="at">big.mark =</span> <span class="st">"{,}"</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb24-13"><a aria-label="13"></a>}</span>
+<span id="cb24-14"><a aria-label="14"></a><span class="fu">round</span>(dev_bw, <span class="dv">2</span>)</span>
+<span id="cb24-15"><a aria-label="15"></a><span class="co">#&gt;           Null No interaction    Interaction      Saturated </span></span>
+<span id="cb24-16"><a aria-label="16"></a><span class="co">#&gt;          43.10           7.20           7.01           0.00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In the birthweight <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, some babies have the same sex and gestational age, so the <a href="#/def-saturated-model">saturated model</a> does not fit every baby exactly: its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> is 423,783 squared grams. The <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a> has a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> of 652,425 and a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of 32,621. By <a href="#/eq-gaussian-deviance" class="quarto-xref">Equation&nbsp;3</a>, its <a href="#/def-deviance">deviance</a> is:</p>
@@ -1193,19 +1199,21 @@ D
 \tag{5}\]</span></span></p>
 <p><a href="#/fig-gaussian-deviance-bw" class="quarto-xref">Figure&nbsp;4</a> splits the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sums of squares</a> of four models into the two parts in <a href="#/thm-gaussian-deviance" class="quarto-xref">Theorem&nbsp;1</a>. Only the upper part, which is <span class="math inline">\(\hat{\sigma}^2 D\)</span>, differs between the models.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>rss_parts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Saturated model's RSS"</span>, <span class="st">"Excess over the saturated model"</span>)</span>
-<span id="cb25-2"><a aria-label="2"></a><span class="fu">data.frame</span>(</span>
-<span id="cb25-3"><a aria-label="3"></a>  <span class="at">model =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">names</span>(rss_bw), <span class="dv">2</span>), <span class="at">levels =</span> <span class="fu">names</span>(rss_bw)),</span>
-<span id="cb25-4"><a aria-label="4"></a>  <span class="at">part =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(rss_parts, <span class="at">each =</span> <span class="dv">4</span>), <span class="at">levels =</span> <span class="fu">rev</span>(rss_parts)),</span>
-<span id="cb25-5"><a aria-label="5"></a>  <span class="at">rss =</span> <span class="fu">c</span>(<span class="fu">rep</span>(rss_bw_sat, <span class="dv">4</span>), rss_bw <span class="sc">-</span> rss_bw_sat) <span class="sc">/</span> <span class="dv">1000</span></span>
-<span id="cb25-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb25-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> model, <span class="at">y =</span> rss, <span class="at">fill =</span> part)) <span class="sc">+</span></span>
-<span id="cb25-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb25-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb25-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Model"</span>,</span>
-<span id="cb25-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Residual sum of squares</span><span class="sc">\n</span><span class="st">(thousands of squared grams)"</span>,</span>
-<span id="cb25-12"><a aria-label="12"></a>    <span class="at">fill =</span> <span class="st">""</span></span>
-<span id="cb25-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb25-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-2"><a aria-label="2"></a>rss_model_names <span class="ot">&lt;-</span> <span class="fu">names</span>(rss_bw)</span>
+<span id="cb25-3"><a aria-label="3"></a>bar_model <span class="ot">&lt;-</span> <span class="fu">rep</span>(rss_model_names, <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">factor</span>(<span class="at">levels =</span> rss_model_names)</span>
+<span id="cb25-4"><a aria-label="4"></a>parts_top_first <span class="ot">&lt;-</span> <span class="fu">rev</span>(rss_parts)</span>
+<span id="cb25-5"><a aria-label="5"></a>bar_part <span class="ot">&lt;-</span> <span class="fu">rep</span>(rss_parts, <span class="at">each =</span> <span class="dv">4</span>) <span class="sc">|&gt;</span> <span class="fu">factor</span>(<span class="at">levels =</span> parts_top_first)</span>
+<span id="cb25-6"><a aria-label="6"></a>saturated_heights <span class="ot">&lt;-</span> <span class="fu">rep</span>(rss_bw_sat, <span class="dv">4</span>)</span>
+<span id="cb25-7"><a aria-label="7"></a>bar_heights <span class="ot">&lt;-</span> <span class="fu">c</span>(saturated_heights, rss_bw <span class="sc">-</span> rss_bw_sat) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb25-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">model =</span> bar_model, <span class="at">part =</span> bar_part, <span class="at">rss =</span> bar_heights) <span class="sc">|&gt;</span></span>
+<span id="cb25-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> model, <span class="at">y =</span> rss, <span class="at">fill =</span> part)) <span class="sc">+</span></span>
+<span id="cb25-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb25-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb25-12"><a aria-label="12"></a>    <span class="at">x =</span> <span class="st">"Model"</span>,</span>
+<span id="cb25-13"><a aria-label="13"></a>    <span class="at">y =</span> <span class="st">"Residual sum of squares</span><span class="sc">\n</span><span class="st">(thousands of squared grams)"</span>,</span>
+<span id="cb25-14"><a aria-label="14"></a>    <span class="at">fill =</span> <span class="st">""</span></span>
+<span id="cb25-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gaussian-deviance-bw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gaussian-deviance-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">Residual sums of squares</a> of four birthweight models, split into the <a href="#/def-saturated-model">saturated model</a>’s <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> and the excess over it
@@ -1311,7 +1319,9 @@ F \ \sim \ F_{p_2 - p_1,\; n- p_2}
 <span id="cb26-2"><a aria-label="2"></a>dev_drop_bw <span class="ot">&lt;-</span> dev_bw[[<span class="st">"No interaction"</span>]] <span class="sc">-</span> dev_bw[[<span class="st">"Interaction"</span>]]</span>
 <span id="cb26-3"><a aria-label="3"></a>f_bw_right <span class="ot">&lt;-</span> dev_drop_bw <span class="sc">/</span> (rss_bw[[<span class="st">"Interaction"</span>]] <span class="sc">/</span> var_bw <span class="sc">/</span> df_bw)</span>
 <span id="cb26-4"><a aria-label="4"></a>f_bw_wrong <span class="ot">&lt;-</span> dev_drop_bw <span class="sc">/</span> (dev_bw[[<span class="st">"Interaction"</span>]] <span class="sc">/</span> df_bw)</span>
-<span id="cb26-5"><a aria-label="5"></a><span class="fu">stopifnot</span>(<span class="fu">all.equal</span>(f_bw_right, <span class="fu">anova</span>(bw_lm1, bw_lm2)<span class="sc">$</span>F[<span class="dv">2</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-5"><a aria-label="5"></a>f_bw_anova <span class="ot">&lt;-</span> <span class="fu">anova</span>(bw_lm1, bw_lm2)<span class="sc">$</span>F[<span class="dv">2</span>]</span>
+<span id="cb26-6"><a aria-label="6"></a>f_bw_agrees <span class="ot">&lt;-</span> <span class="fu">all.equal</span>(f_bw_right, f_bw_anova) <span class="sc">|&gt;</span> <span class="fu">isTRUE</span>()</span>
+<span id="cb26-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(f_bw_agrees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>For the birthweight models without and with the <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a>, the difference of the <a href="#/def-deviance">deviances</a> is 0.195. <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures --> The <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models" class="cross-site-xref">larger model</a> has one extra <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>. Here <span class="math inline">\(n- p_2 = 24 - 4 = 20\)</span>. Substituting into <a href="#/eq-gaussian-f-from-deviances" class="quarto-xref">Equation&nbsp;11</a>:</p>
@@ -2691,31 +2701,40 @@ Z_1, \ldots, Z_{n} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\lef
 <p><a href="#/fig-rotated-errors" class="quarto-xref">Figure&nbsp;15</a> shows 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pairs</a> of <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a>, before and after the rotation. The cloud on the left has no preferred direction, so turning it changes nothing about its shape. Dividing by <span class="math inline">\(\sigma\)</span> then gives each coordinate a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of about 1.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
 <span id="cb60-2"><a aria-label="2"></a>angle <span class="ot">&lt;-</span> pi <span class="sc">/</span> <span class="dv">6</span></span>
-<span id="cb60-3"><a aria-label="3"></a>rot <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">c</span>(<span class="fu">cos</span>(angle), <span class="fu">sin</span>(angle)), <span class="fu">c</span>(<span class="sc">-</span><span class="fu">sin</span>(angle), <span class="fu">cos</span>(angle)))</span>
-<span id="cb60-4"><a aria-label="4"></a>sim_errors <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">2000</span>, <span class="at">sd =</span> <span class="dv">2</span>), <span class="at">ncol =</span> <span class="dv">2</span>)</span>
-<span id="cb60-5"><a aria-label="5"></a>sim_z <span class="ot">&lt;-</span> sim_errors <span class="sc">%*%</span> rot <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb60-6"><a aria-label="6"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Errors"</span>, <span class="st">"Rotated and divided by \u03c3"</span>)</span>
-<span id="cb60-7"><a aria-label="7"></a>rot_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb60-8"><a aria-label="8"></a>  <span class="at">x =</span> <span class="fu">c</span>(sim_errors[, <span class="dv">1</span>], sim_z[, <span class="dv">1</span>]),</span>
-<span id="cb60-9"><a aria-label="9"></a>  <span class="at">y =</span> <span class="fu">c</span>(sim_errors[, <span class="dv">2</span>], sim_z[, <span class="dv">2</span>]),</span>
-<span id="cb60-10"><a aria-label="10"></a>  <span class="at">panel =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(panels, <span class="at">each =</span> <span class="dv">1000</span>), <span class="at">levels =</span> panels)</span>
-<span id="cb60-11"><a aria-label="11"></a>)</span>
-<span id="cb60-12"><a aria-label="12"></a>arrows <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb60-13"><a aria-label="13"></a>  <span class="at">xend =</span> <span class="dv">4</span> <span class="sc">*</span> rot[<span class="dv">1</span>, ],</span>
-<span id="cb60-14"><a aria-label="14"></a>  <span class="at">yend =</span> <span class="dv">4</span> <span class="sc">*</span> rot[<span class="dv">2</span>, ],</span>
-<span id="cb60-15"><a aria-label="15"></a>  <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">1</span>], <span class="at">levels =</span> panels)</span>
-<span id="cb60-16"><a aria-label="16"></a>)</span>
-<span id="cb60-17"><a aria-label="17"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(rot_data, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
-<span id="cb60-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>) <span class="sc">+</span></span>
-<span id="cb60-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb60-20"><a aria-label="20"></a>    <span class="at">data =</span> arrows,</span>
-<span id="cb60-21"><a aria-label="21"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend),</span>
-<span id="cb60-22"><a aria-label="22"></a>    <span class="at">arrow =</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)),</span>
-<span id="cb60-23"><a aria-label="23"></a>    <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb60-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
-<span id="cb60-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>panel) <span class="sc">+</span></span>
-<span id="cb60-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
-<span id="cb60-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"First coordinate"</span>, <span class="at">y =</span> <span class="st">"Second coordinate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb60-3"><a aria-label="3"></a>cos_angle <span class="ot">&lt;-</span> <span class="fu">cos</span>(angle)</span>
+<span id="cb60-4"><a aria-label="4"></a>sin_angle <span class="ot">&lt;-</span> <span class="fu">sin</span>(angle)</span>
+<span id="cb60-5"><a aria-label="5"></a><span class="co"># matrix() fills one column at a time</span></span>
+<span id="cb60-6"><a aria-label="6"></a>rot_entries <span class="ot">&lt;-</span> <span class="fu">c</span>(cos_angle, sin_angle, <span class="sc">-</span>sin_angle, cos_angle)</span>
+<span id="cb60-7"><a aria-label="7"></a>rot <span class="ot">&lt;-</span> <span class="fu">matrix</span>(rot_entries, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb60-8"><a aria-label="8"></a>sim_errors <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">2000</span>, <span class="at">sd =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">matrix</span>(<span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb60-9"><a aria-label="9"></a>sim_z <span class="ot">&lt;-</span> sim_errors <span class="sc">%*%</span> rot <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb60-10"><a aria-label="10"></a>sd_z1 <span class="ot">&lt;-</span> <span class="fu">sd</span>(sim_z[, <span class="dv">1</span>])</span>
+<span id="cb60-11"><a aria-label="11"></a>sd_z2 <span class="ot">&lt;-</span> <span class="fu">sd</span>(sim_z[, <span class="dv">2</span>])</span>
+<span id="cb60-12"><a aria-label="12"></a>cor_z <span class="ot">&lt;-</span> <span class="fu">cor</span>(sim_z[, <span class="dv">1</span>], sim_z[, <span class="dv">2</span>])</span>
+<span id="cb60-13"><a aria-label="13"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Errors"</span>, <span class="st">"Rotated and divided by \u03c3"</span>)</span>
+<span id="cb60-14"><a aria-label="14"></a>first_coord <span class="ot">&lt;-</span> <span class="fu">c</span>(sim_errors[, <span class="dv">1</span>], sim_z[, <span class="dv">1</span>])</span>
+<span id="cb60-15"><a aria-label="15"></a>second_coord <span class="ot">&lt;-</span> <span class="fu">c</span>(sim_errors[, <span class="dv">2</span>], sim_z[, <span class="dv">2</span>])</span>
+<span id="cb60-16"><a aria-label="16"></a>point_panel <span class="ot">&lt;-</span> <span class="fu">rep</span>(panels, <span class="at">each =</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span> <span class="fu">factor</span>(<span class="at">levels =</span> panels)</span>
+<span id="cb60-17"><a aria-label="17"></a>rot_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb60-18"><a aria-label="18"></a>  <span class="at">x =</span> first_coord, <span class="at">y =</span> second_coord, <span class="at">panel =</span> point_panel</span>
+<span id="cb60-19"><a aria-label="19"></a>)</span>
+<span id="cb60-20"><a aria-label="20"></a>arrow_panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(panels[<span class="dv">1</span>], <span class="at">levels =</span> panels)</span>
+<span id="cb60-21"><a aria-label="21"></a>arrows <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb60-22"><a aria-label="22"></a>  <span class="at">xend =</span> <span class="dv">4</span> <span class="sc">*</span> rot[<span class="dv">1</span>, ], <span class="at">yend =</span> <span class="dv">4</span> <span class="sc">*</span> rot[<span class="dv">2</span>, ], <span class="at">panel =</span> arrow_panel</span>
+<span id="cb60-23"><a aria-label="23"></a>)</span>
+<span id="cb60-24"><a aria-label="24"></a>arrow_head_size <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)</span>
+<span id="cb60-25"><a aria-label="25"></a>arrow_head <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> arrow_head_size)</span>
+<span id="cb60-26"><a aria-label="26"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(rot_data, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb60-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>) <span class="sc">+</span></span>
+<span id="cb60-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb60-29"><a aria-label="29"></a>    <span class="at">data =</span> arrows,</span>
+<span id="cb60-30"><a aria-label="30"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend),</span>
+<span id="cb60-31"><a aria-label="31"></a>    <span class="at">arrow =</span> arrow_head,</span>
+<span id="cb60-32"><a aria-label="32"></a>    <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb60-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb60-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>panel) <span class="sc">+</span></span>
+<span id="cb60-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb60-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"First coordinate"</span>, <span class="at">y =</span> <span class="st">"Second coordinate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-rotated-errors" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rotated-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;15: 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pairs</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a> (left, with arrows along the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns of</a> <span class="math inline">\(\mathbf{U}\)</span>) and the matching pairs <span class="math inline">\((Z_1, Z_2)\)</span> (right)
@@ -2813,23 +2832,33 @@ Figure&nbsp;15: 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chap
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>x_full <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
 <span id="cb61-2"><a aria-label="2"></a>n_bw <span class="ot">&lt;-</span> <span class="fu">nrow</span>(x_full)</span>
 <span id="cb61-3"><a aria-label="3"></a>sigma_sim <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm1)</span>
-<span id="cb61-4"><a aria-label="4"></a>u_mat <span class="ot">&lt;-</span> <span class="fu">qr.Q</span>(<span class="fu">qr</span>(x_full), <span class="at">complete =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb61-4"><a aria-label="4"></a>u_mat <span class="ot">&lt;-</span> <span class="fu">qr</span>(x_full) <span class="sc">|&gt;</span> <span class="fu">qr.Q</span>(<span class="at">complete =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb61-5"><a aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
 <span id="cb61-6"><a aria-label="6"></a>err_sim <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_bw, <span class="at">sd =</span> sigma_sim)</span>
 <span id="cb61-7"><a aria-label="7"></a><span class="co"># predict() follows the rows of bw, which was sorted after fitting bw_lm1</span></span>
 <span id="cb61-8"><a aria-label="8"></a>mean_sim <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm1, <span class="at">newdata =</span> bw)</span>
 <span id="cb61-9"><a aria-label="9"></a>y_sim <span class="ot">&lt;-</span> mean_sim <span class="sc">+</span> err_sim</span>
-<span id="cb61-10"><a aria-label="10"></a>z_sim <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">t</span>(u_mat) <span class="sc">%*%</span> err_sim) <span class="sc">/</span> sigma_sim</span>
-<span id="cb61-11"><a aria-label="11"></a>rss_sim <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb61-12"><a aria-label="12"></a>  <span class="at">model =</span> <span class="fu">c</span>(<span class="st">"reduced"</span>, <span class="st">"full"</span>),</span>
-<span id="cb61-13"><a aria-label="13"></a>  <span class="at">by_lm =</span> <span class="fu">c</span>(</span>
-<span id="cb61-14"><a aria-label="14"></a>    <span class="fu">deviance</span>(<span class="fu">lm</span>(y_sim <span class="sc">~</span> sex <span class="sc">+</span> age, <span class="at">data =</span> bw)),</span>
-<span id="cb61-15"><a aria-label="15"></a>    <span class="fu">deviance</span>(<span class="fu">lm</span>(y_sim <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> sex<span class="sc">:</span>age, <span class="at">data =</span> bw))</span>
-<span id="cb61-16"><a aria-label="16"></a>  ),</span>
-<span id="cb61-17"><a aria-label="17"></a>  <span class="at">by_rotation =</span> sigma_sim<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="fu">sum</span>(z_sim[<span class="dv">4</span><span class="sc">:</span>n_bw]<span class="sc">^</span><span class="dv">2</span>), <span class="fu">sum</span>(z_sim[<span class="dv">5</span><span class="sc">:</span>n_bw]<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb61-18"><a aria-label="18"></a>)</span>
-<span id="cb61-19"><a aria-label="19"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(rss_sim<span class="sc">$</span>by_lm, rss_sim<span class="sc">$</span>by_rotation)))</span>
-<span id="cb61-20"><a aria-label="20"></a>rss_sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb61-10"><a aria-label="10"></a>err_rotated <span class="ot">&lt;-</span> <span class="fu">t</span>(u_mat) <span class="sc">%*%</span> err_sim</span>
+<span id="cb61-11"><a aria-label="11"></a>z_sim <span class="ot">&lt;-</span> <span class="fu">drop</span>(err_rotated) <span class="sc">/</span> sigma_sim</span>
+<span id="cb61-12"><a aria-label="12"></a></span>
+<span id="cb61-13"><a aria-label="13"></a>sim_fit_reduced <span class="ot">&lt;-</span> <span class="fu">lm</span>(y_sim <span class="sc">~</span> sex <span class="sc">+</span> age, <span class="at">data =</span> bw)</span>
+<span id="cb61-14"><a aria-label="14"></a>sim_fit_full <span class="ot">&lt;-</span> <span class="fu">lm</span>(y_sim <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> sex<span class="sc">:</span>age, <span class="at">data =</span> bw)</span>
+<span id="cb61-15"><a aria-label="15"></a>sim_rss_reduced <span class="ot">&lt;-</span> <span class="fu">deviance</span>(sim_fit_reduced)</span>
+<span id="cb61-16"><a aria-label="16"></a>sim_rss_full <span class="ot">&lt;-</span> <span class="fu">deviance</span>(sim_fit_full)</span>
+<span id="cb61-17"><a aria-label="17"></a>z_sum_reduced <span class="ot">&lt;-</span> <span class="fu">sum</span>(z_sim[<span class="dv">4</span><span class="sc">:</span>n_bw]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb61-18"><a aria-label="18"></a>z_sum_full <span class="ot">&lt;-</span> <span class="fu">sum</span>(z_sim[<span class="dv">5</span><span class="sc">:</span>n_bw]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb61-19"><a aria-label="19"></a></span>
+<span id="cb61-20"><a aria-label="20"></a>model_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"reduced"</span>, <span class="st">"full"</span>)</span>
+<span id="cb61-21"><a aria-label="21"></a>rss_by_lm <span class="ot">&lt;-</span> <span class="fu">c</span>(sim_rss_reduced, sim_rss_full)</span>
+<span id="cb61-22"><a aria-label="22"></a>z_sums <span class="ot">&lt;-</span> <span class="fu">c</span>(z_sum_reduced, z_sum_full)</span>
+<span id="cb61-23"><a aria-label="23"></a>rss_sim <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb61-24"><a aria-label="24"></a>  <span class="at">model =</span> model_sizes,</span>
+<span id="cb61-25"><a aria-label="25"></a>  <span class="at">by_lm =</span> rss_by_lm,</span>
+<span id="cb61-26"><a aria-label="26"></a>  <span class="at">by_rotation =</span> sigma_sim<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> z_sums</span>
+<span id="cb61-27"><a aria-label="27"></a>)</span>
+<span id="cb61-28"><a aria-label="28"></a>rss_agrees <span class="ot">&lt;-</span> <span class="fu">all.equal</span>(rss_sim<span class="sc">$</span>by_lm, rss_sim<span class="sc">$</span>by_rotation) <span class="sc">|&gt;</span> <span class="fu">isTRUE</span>()</span>
+<span id="cb61-29"><a aria-label="29"></a><span class="fu">stopifnot</span>(rss_agrees)</span>
+<span id="cb61-30"><a aria-label="30"></a>rss_sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -2840,22 +2869,23 @@ Figure&nbsp;15: 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chap
 </div>
 <p>The two calculations agree, as <a href="#/lem-rss-rotated" class="quarto-xref">Lemma&nbsp;2</a> says. <a href="#/fig-rss-rotated-bw" class="quarto-xref">Figure&nbsp;16</a> shows every term <span class="math inline">\(\sigma^2Z_j^2\)</span>. The two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sums of squares</a> differ by exactly one term, the one with <span class="math inline">\(j = 4\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a>rot_groups <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"neither"</span>, <span class="st">"reduced model only"</span>, <span class="st">"both models"</span>)</span>
-<span id="cb62-2"><a aria-label="2"></a><span class="fu">data.frame</span>(</span>
-<span id="cb62-3"><a aria-label="3"></a>  <span class="at">j =</span> <span class="fu">seq_len</span>(n_bw),</span>
-<span id="cb62-4"><a aria-label="4"></a>  <span class="at">term =</span> sigma_sim<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> z_sim<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb62-5"><a aria-label="5"></a>  <span class="at">included =</span> <span class="fu">factor</span>(</span>
-<span id="cb62-6"><a aria-label="6"></a>    <span class="fu">rep</span>(rot_groups, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, n_bw <span class="sc">-</span> <span class="dv">4</span>)),</span>
-<span id="cb62-7"><a aria-label="7"></a>    <span class="at">levels =</span> rot_groups</span>
-<span id="cb62-8"><a aria-label="8"></a>  )</span>
-<span id="cb62-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb62-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> j, <span class="at">y =</span> term, <span class="at">fill =</span> included)) <span class="sc">+</span></span>
-<span id="cb62-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb62-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb62-13"><a aria-label="13"></a>    <span class="at">x =</span> <span class="st">"Rotated coordinate, j"</span>,</span>
-<span id="cb62-14"><a aria-label="14"></a>    <span class="at">y =</span> <span class="st">"Squared rotated error</span><span class="sc">\n</span><span class="st">(thousands of squared grams)"</span>,</span>
-<span id="cb62-15"><a aria-label="15"></a>    <span class="at">fill =</span> <span class="st">"In the RSS of"</span></span>
-<span id="cb62-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb62-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb62-2"><a aria-label="2"></a>rot_group_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, n_bw <span class="sc">-</span> <span class="dv">4</span>)</span>
+<span id="cb62-3"><a aria-label="3"></a>rot_included <span class="ot">&lt;-</span> <span class="fu">rep</span>(rot_groups, <span class="at">times =</span> rot_group_sizes) <span class="sc">|&gt;</span></span>
+<span id="cb62-4"><a aria-label="4"></a>  <span class="fu">factor</span>(<span class="at">levels =</span> rot_groups)</span>
+<span id="cb62-5"><a aria-label="5"></a>rot_index <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_bw)</span>
+<span id="cb62-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb62-7"><a aria-label="7"></a>  <span class="at">j =</span> rot_index,</span>
+<span id="cb62-8"><a aria-label="8"></a>  <span class="at">term =</span> sigma_sim<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> z_sim<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb62-9"><a aria-label="9"></a>  <span class="at">included =</span> rot_included</span>
+<span id="cb62-10"><a aria-label="10"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb62-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> j, <span class="at">y =</span> term, <span class="at">fill =</span> included)) <span class="sc">+</span></span>
+<span id="cb62-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb62-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb62-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"Rotated coordinate, j"</span>,</span>
+<span id="cb62-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="st">"Squared rotated error</span><span class="sc">\n</span><span class="st">(thousands of squared grams)"</span>,</span>
+<span id="cb62-16"><a aria-label="16"></a>    <span class="at">fill =</span> <span class="st">"In the RSS of"</span></span>
+<span id="cb62-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb62-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-rss-rotated-bw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rss-rotated-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;16: Squared rotated <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a> <span class="math inline">\(\sigma^2Z_j^2\)</span> in one simulated birthweight <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>, by the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sums of squares</a> that contain them
@@ -2943,34 +2973,44 @@ F
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
 <span id="cb63-2"><a aria-label="2"></a>n_sim <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
-<span id="cb63-3"><a aria-label="3"></a>y_null <span class="ot">&lt;-</span> mean_sim <span class="sc">+</span></span>
-<span id="cb63-4"><a aria-label="4"></a>  <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_bw <span class="sc">*</span> n_sim, <span class="at">sd =</span> sigma_sim), <span class="at">nrow =</span> n_bw)</span>
-<span id="cb63-5"><a aria-label="5"></a>rss0_null <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">qr.resid</span>(<span class="fu">qr</span>(x_full[, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]), y_null)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb63-6"><a aria-label="6"></a>rss1_null <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">qr.resid</span>(<span class="fu">qr</span>(x_full), y_null)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb63-7"><a aria-label="7"></a>df_full <span class="ot">&lt;-</span> n_bw <span class="sc">-</span> <span class="fu">ncol</span>(x_full)</span>
-<span id="cb63-8"><a aria-label="8"></a>f_null <span class="ot">&lt;-</span> (rss0_null <span class="sc">-</span> rss1_null) <span class="sc">/</span> (rss1_null <span class="sc">/</span> df_full)</span>
-<span id="cb63-9"><a aria-label="9"></a>f_crit <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="dv">1</span>, df_full)</span>
-<span id="cb63-10"><a aria-label="10"></a>f_false_pos <span class="ot">&lt;-</span> <span class="fu">mean</span>(f_null <span class="sc">&gt;</span> f_crit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb63-3"><a aria-label="3"></a>err_null <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_bw <span class="sc">*</span> n_sim, <span class="at">sd =</span> sigma_sim) <span class="sc">|&gt;</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> n_bw)</span>
+<span id="cb63-4"><a aria-label="4"></a>y_null <span class="ot">&lt;-</span> mean_sim <span class="sc">+</span> err_null</span>
+<span id="cb63-5"><a aria-label="5"></a>resid0_null <span class="ot">&lt;-</span> <span class="fu">qr</span>(x_full[, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]) <span class="sc">|&gt;</span> <span class="fu">qr.resid</span>(y_null)</span>
+<span id="cb63-6"><a aria-label="6"></a>resid1_null <span class="ot">&lt;-</span> <span class="fu">qr</span>(x_full) <span class="sc">|&gt;</span> <span class="fu">qr.resid</span>(y_null)</span>
+<span id="cb63-7"><a aria-label="7"></a>rss0_null <span class="ot">&lt;-</span> <span class="fu">colSums</span>(resid0_null<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb63-8"><a aria-label="8"></a>rss1_null <span class="ot">&lt;-</span> <span class="fu">colSums</span>(resid1_null<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb63-9"><a aria-label="9"></a>df_full <span class="ot">&lt;-</span> n_bw <span class="sc">-</span> <span class="fu">ncol</span>(x_full)</span>
+<span id="cb63-10"><a aria-label="10"></a>f_null <span class="ot">&lt;-</span> (rss0_null <span class="sc">-</span> rss1_null) <span class="sc">/</span> (rss1_null <span class="sc">/</span> df_full)</span>
+<span id="cb63-11"><a aria-label="11"></a>f_crit <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="dv">1</span>, df_full)</span>
+<span id="cb63-12"><a aria-label="12"></a>f_false_pos <span class="ot">&lt;-</span> <span class="fu">mean</span>(f_null <span class="sc">&gt;</span> f_crit)</span>
+<span id="cb63-13"><a aria-label="13"></a>f_false_pos</span>
+<span id="cb63-14"><a aria-label="14"></a><span class="co">#&gt; [1] 0.0499</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><a href="#/fig-partial-F-null-bw" class="quarto-xref">Figure&nbsp;17</a> compares the simulated <a href="#/def-partial-F-statistic">F-statistics</a> with the <a href="https://morrison-lab.github.io/sds/inference.html#def-f-dist" class="cross-site-xref">F-distribution</a> in <a href="#/thm-partial-F-null-dist" class="quarto-xref">Theorem&nbsp;2</a>. The bars are 0.5 wide, because narrower bars would be uneven in the tail, where few simulated values fall.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>plot_null_stats <span class="ot">&lt;-</span> <span class="cf">function</span>(stats, density_fn, crit, x_label) {</span>
-<span id="cb64-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">value =</span> stats), ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> value)) <span class="sc">+</span></span>
-<span id="cb64-3"><a aria-label="3"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
-<span id="cb64-4"><a aria-label="4"></a>      ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
-<span id="cb64-5"><a aria-label="5"></a>      <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fu">ceiling</span>(<span class="fu">max</span>(stats)), <span class="at">by =</span> <span class="fl">0.5</span>),</span>
-<span id="cb64-6"><a aria-label="6"></a>      <span class="at">fill =</span> <span class="st">"gray75"</span>, <span class="at">color =</span> <span class="st">"white"</span></span>
-<span id="cb64-7"><a aria-label="7"></a>    ) <span class="sc">+</span></span>
-<span id="cb64-8"><a aria-label="8"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
-<span id="cb64-9"><a aria-label="9"></a>      <span class="at">fun =</span> density_fn, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="dv">10</span>), <span class="at">n =</span> <span class="dv">500</span>, <span class="at">color =</span> <span class="st">"blue"</span></span>
-<span id="cb64-10"><a aria-label="10"></a>    ) <span class="sc">+</span></span>
-<span id="cb64-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> crit, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb64-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>)) <span class="sc">+</span></span>
-<span id="cb64-13"><a aria-label="13"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> x_label, <span class="at">y =</span> <span class="st">"Density"</span>)</span>
-<span id="cb64-14"><a aria-label="14"></a>}</span>
-<span id="cb64-15"><a aria-label="15"></a><span class="fu">plot_null_stats</span>(</span>
-<span id="cb64-16"><a aria-label="16"></a>  f_null, \(x) <span class="fu">df</span>(x, <span class="dv">1</span>, df_full), f_crit, <span class="st">"Partial F-statistic"</span></span>
-<span id="cb64-17"><a aria-label="17"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb64-2"><a aria-label="2"></a>  last_break <span class="ot">&lt;-</span> <span class="fu">max</span>(stats) <span class="sc">|&gt;</span> <span class="fu">ceiling</span>()</span>
+<span id="cb64-3"><a aria-label="3"></a>  bar_breaks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, last_break, <span class="at">by =</span> <span class="fl">0.5</span>)</span>
+<span id="cb64-4"><a aria-label="4"></a>  curve_range <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="dv">10</span>)</span>
+<span id="cb64-5"><a aria-label="5"></a>  shown_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb64-6"><a aria-label="6"></a>  shown_y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>)</span>
+<span id="cb64-7"><a aria-label="7"></a>  stats_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">value =</span> stats)</span>
+<span id="cb64-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(stats_data, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> value)) <span class="sc">+</span></span>
+<span id="cb64-9"><a aria-label="9"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb64-10"><a aria-label="10"></a>      ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
+<span id="cb64-11"><a aria-label="11"></a>      <span class="at">breaks =</span> bar_breaks,</span>
+<span id="cb64-12"><a aria-label="12"></a>      <span class="at">fill =</span> <span class="st">"gray75"</span>, <span class="at">color =</span> <span class="st">"white"</span></span>
+<span id="cb64-13"><a aria-label="13"></a>    ) <span class="sc">+</span></span>
+<span id="cb64-14"><a aria-label="14"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
+<span id="cb64-15"><a aria-label="15"></a>      <span class="at">fun =</span> density_fn, <span class="at">xlim =</span> curve_range, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">color =</span> <span class="st">"blue"</span></span>
+<span id="cb64-16"><a aria-label="16"></a>    ) <span class="sc">+</span></span>
+<span id="cb64-17"><a aria-label="17"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> crit, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb64-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> shown_x, <span class="at">ylim =</span> shown_y) <span class="sc">+</span></span>
+<span id="cb64-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> x_label, <span class="at">y =</span> <span class="st">"Density"</span>)</span>
+<span id="cb64-20"><a aria-label="20"></a>}</span>
+<span id="cb64-21"><a aria-label="21"></a><span class="fu">plot_null_stats</span>(</span>
+<span id="cb64-22"><a aria-label="22"></a>  f_null, \(x) <span class="fu">df</span>(x, <span class="dv">1</span>, df_full), f_crit, <span class="st">"Partial F-statistic"</span></span>
+<span id="cb64-23"><a aria-label="23"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-partial-F-null-bw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-F-null-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;17: <a href="#/def-partial-F-statistic">Partial F-statistics</a> from 10,000 simulated birthweight <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> in which the <a href="#/def-nested-lm">reduced model</a> holds, with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-f-dist" class="cross-site-xref">F-distribution</a> with 1 and 20 <a href="https://morrison-lab.github.io/sds/inference.html#def-f-dist" class="cross-site-xref">degrees of freedom</a> (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
@@ -3058,10 +3098,11 @@ q \cdot F
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a>lrt_null <span class="ot">&lt;-</span> n_bw <span class="sc">*</span> <span class="fu">log</span>(rss0_null <span class="sc">/</span> rss1_null)</span>
 <span id="cb65-2"><a aria-label="2"></a>lrt_crit <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="dv">1</span>)</span>
 <span id="cb65-3"><a aria-label="3"></a>lrt_false_pos <span class="ot">&lt;-</span> <span class="fu">mean</span>(lrt_null <span class="sc">&gt;</span> lrt_crit)</span>
-<span id="cb65-4"><a aria-label="4"></a>lrt_false_pos_exact <span class="ot">&lt;-</span> <span class="fu">pf</span>(</span>
-<span id="cb65-5"><a aria-label="5"></a>  df_full <span class="sc">*</span> (<span class="fu">exp</span>(lrt_crit <span class="sc">/</span> n_bw) <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">1</span>, df_full,</span>
-<span id="cb65-6"><a aria-label="6"></a>  <span class="at">lower.tail =</span> <span class="cn">FALSE</span></span>
-<span id="cb65-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb65-4"><a aria-label="4"></a>lrt_crit_as_f <span class="ot">&lt;-</span> df_full <span class="sc">*</span> (<span class="fu">exp</span>(lrt_crit <span class="sc">/</span> n_bw) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb65-5"><a aria-label="5"></a>lrt_false_pos_exact <span class="ot">&lt;-</span> <span class="fu">pf</span>(lrt_crit_as_f, <span class="dv">1</span>, df_full, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb65-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">simulated =</span> lrt_false_pos, <span class="at">exact =</span> lrt_false_pos_exact)</span>
+<span id="cb65-7"><a aria-label="7"></a><span class="co">#&gt; simulated     exact </span></span>
+<span id="cb65-8"><a aria-label="8"></a><span class="co">#&gt; 0.0761000 0.0771815</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><a href="#/fig-lrt-false-positives-bw" class="quarto-xref">Figure&nbsp;18</a> compares them with the <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-square distribution</a> that the approximate <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat" class="cross-site-xref">test</a> uses. The bars are 0.5 wide, because <a href="#/fig-partial-F-null-bw" class="quarto-xref">Figure&nbsp;17</a> uses the same width.</p>

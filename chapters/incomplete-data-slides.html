@@ -1120,7 +1120,543 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </div>
 </div>
 </section><section class="slide level2"><p><span class="citation" data-cites="mohan2021graphical">Mohan and Pearl <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.2]</a></span> show that <a href="#/def-mar">missing at random</a> has consequences that data can contradict only if two or more variables have missing values. Data can contradict the assumption in that case, but they can never confirm it. Defending it takes knowledge of why values went missing, and a <a href="#/def-m-graph">missingness graph</a> puts that knowledge where readers can question it.</p>
-</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+</section></section><section><section id="sec-mar-methods" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Correcting for missing values</h1>
+
+</section><section class="slide level2"><p><a href="#/thm-cc-mean-bias" class="quarto-xref">Theorem&nbsp;2</a> says that the <a href="#/def-complete-case">complete cases</a> can give the wrong <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a>. When the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is <a href="#/def-mar">missing at random</a> given <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> that are recorded for everyone, those predictors can correct it. In this section, <span class="math inline">\(Y\)</span> is again the variable with missing values, <span class="math inline">\(R\)</span> is its <a href="#/def-observation-indicator">observation indicator</a>, and <span class="math inline">\(X\)</span> stands for the predictors that are recorded for everyone.</p>
+<p>The examples in <a href="#/sec-missing-data-mechanisms" class="quarto-xref">Section&nbsp;2</a> treat the HERS women as a whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>. In this section, we treat them as a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from a larger population, so even the mean of all their values has a <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a>.</p>
+<p>To compare a correction with the truth, the examples hide some year 1 LDL values on purpose. Each woman’s value stays recorded with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> in <a href="#/exm-mar" class="quarto-xref">Example&nbsp;4</a>. <code>LDL1_full</code> keeps the hidden values, only to check the corrections:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1291</span>)</span>
+<span id="cb20-2"><a aria-label="2"></a>hers_sim <span class="ot">&lt;-</span> hers_ldl <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb20-4"><a aria-label="4"></a>    <span class="at">observed =</span> <span class="fu">rbinom</span>(dplyr<span class="sc">::</span><span class="fu">n</span>(), <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> pr_mar) <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb20-5"><a aria-label="5"></a>    <span class="at">LDL1_full =</span> LDL1,</span>
+<span id="cb20-6"><a aria-label="6"></a>    <span class="at">LDL1 =</span> <span class="fu">ifelse</span>(observed, LDL1_full, <span class="cn">NA</span>)</span>
+<span id="cb20-7"><a aria-label="7"></a>  )</span>
+<span id="cb20-8"><a aria-label="8"></a>dplyr<span class="sc">::</span><span class="fu">count</span>(hers_sim, observed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["observed"],"name":[1],"type":["lgl"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"FALSE","2":"1025"},{"1":"TRUE","2":"1572"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section><section id="sec-standardize-missing" class="slide level2" data-number="6.1"><h2>
+<span class="header-section-number">6.1</span> Averaging over the predictors</h2>
+<!-- No slidebreak here: the heading shares its slide with the exr-standardize-missing div. -->
+<div id="exr-standardize-missing" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A mean from two groups)</strong></span> A study <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> has 60% women and 40% men, and everyone’s sex is recorded. Height is recorded for only some of the people, and is <a href="#/def-mar">missing at random</a> given sex. Among people with a recorded height, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is 162 cm in women and 176 cm in men.</p>
+<p>Find the mean height in the whole population.</p>
+</div>
+</section><section class="slide level2"><div id="sol-standardize-missing" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em> (A mean from two groups). </span>By <a href="#/thm-cc-conditional" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> recorded height in each group is also the mean height of everyone in that group. Multiply each mean by its group’s share of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>, and add:</p>
+<p><span id="eq-sol-standardize-missing"><span class="math display">\[
+\begin{aligned}
+0.6 \cdot 162 + 0.4 \cdot 176
+&amp;= 97.2 + 70.4
+\\ &amp;\quad \text{(multiply)}
+\\ &amp;= 167.6 \text{ cm}
+\\ &amp;\quad \text{(add)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-standardize-missing" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Averaging the recorded means over everyone’s predictors gives the population mean)</strong></span> Suppose <span class="math inline">\(Y\)</span> is <a href="#/def-mar">missing at random</a> given <span class="math inline">\(X\)</span>, and every value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> has a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}\)</span> of a recorded <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. Let <span class="math inline">\(m(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X= x, R = 1\right]\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> among the recorded values at <span class="math inline">\(x\)</span>. Then the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is the average of <span class="math inline">\(m(X)\)</span> over the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>:</p>
+<p><span id="eq-standardize-missing"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}
+\tag{17}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/def-mar" class="quarto-xref">Definition&nbsp;5</a> says that <span class="math inline">\(R\)</span> and <span class="math inline">\(Y\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-cind" class="cross-site-xref">conditionally independent given</a> <span class="math inline">\(X\)</span>. <a href="#/thm-cc-conditional" class="quarto-xref">Theorem&nbsp;1</a> with <span class="math inline">\(C = R\)</span> therefore gives <span class="math inline">\(m(x) = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}\)</span> for every <span class="math inline">\(x\)</span>. Then</p>
+<p><span id="eq-standardize-missing-steps"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+\\ &amp;\quad \text{(law of iterated expectations)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}
+\\ &amp;\quad \text{(the two conditional means are equal)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-standardize-missing" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Year 1 LDL from the recorded values)</strong></span> &nbsp;</p>
+<!-- no-figure: the example averages two group means, which the text states -->
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>group_size <span class="ot">&lt;-</span> <span class="fu">table</span>(hers_sim<span class="sc">$</span>high_ldl)</span>
+<span id="cb21-2"><a aria-label="2"></a>group_share <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(group_size)</span>
+<span id="cb21-3"><a aria-label="3"></a>group_mean <span class="ot">&lt;-</span> <span class="fu">tapply</span>(hers_sim<span class="sc">$</span>LDL1, hers_sim<span class="sc">$</span>high_ldl, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb21-4"><a aria-label="4"></a>mean_recorded <span class="ot">&lt;-</span> <span class="fu">mean</span>(hers_sim<span class="sc">$</span>LDL1, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb21-5"><a aria-label="5"></a>mean_standardized <span class="ot">&lt;-</span> <span class="fu">sum</span>(group_share <span class="sc">*</span> group_mean)</span>
+<span id="cb21-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">recorded =</span> mean_recorded, <span class="at">standardized =</span> mean_standardized)</span>
+<span id="cb21-7"><a aria-label="7"></a><span class="co">#&gt;     recorded standardized </span></span>
+<span id="cb21-8"><a aria-label="8"></a><span class="co">#&gt;      126.514      132.013</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> of the recorded year 1 values is 126.5 mg/dL, and the mean of all the values is 132.3 mg/dL. Averaging the two group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">means</a> over everyone’s baseline group gives 132.0 mg/dL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> as <a href="#/thm-standardize-missing" class="quarto-xref">Theorem&nbsp;3</a> suggests.</p>
+</div>
+</section><section id="sec-ipw-missing" class="slide level2" data-number="6.2"><h2>
+<span class="header-section-number">6.2</span> Weighting the recorded values</h2>
+<p>Each recorded person can also stand for the people like them whose values are missing. The same idea adjusts for <a href="../chapters/causal-inference.html#def-confounder">confounders</a> in <a href="../chapters/causal-inference.html#def-ipw">inverse probability weighting</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.9.3]</a></span>.</p>
+</section><section class="slide level2"><div id="exr-ipw-missing" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (The people that a recorded person stands for)</strong></span> A group has 100 people. Each person’s <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is recorded with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0.25, whatever the outcome is.</p>
+<p>On average, how many people in the group does each recorded person stand for?</p>
+</div>
+</section><section class="slide level2"><div id="sol-ipw-missing" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em> (The people that a recorded person stands for). </span>We <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expect</a> to record <span class="math inline">\(100 \cdot 0.25 = 25\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a>. The 25 recorded people stand for 100 people, so each one stands for <span class="math inline">\(100 / 25 = 4\)</span> people. That number is <span class="math inline">\(1 / 0.25\)</span>, one divided by the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of being recorded.</p>
+</div>
+</section><section class="slide level2"><div id="thm-ipw-missing" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Weighting each recorded value by one over its probability of being recorded gives the population mean)</strong></span> Suppose <span class="math inline">\(Y\)</span> is <a href="#/def-mar">missing at random</a> given <span class="math inline">\(X\)</span>, and every value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> has a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi(x) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}\)</span> of a recorded <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. Then the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is the mean of <span class="math inline">\(Y/ \pi(X)\)</span>, with missing values counted as zero:</p>
+<p><span id="eq-ipw-missing"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)}\right]\mathclose{}}
+\tag{19}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-ipw-missing-steps"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)}\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)} \mid X\right]\mathclose{}}}\right]\mathclose{}}
+\\ &amp;\quad \text{(law of iterated expectations)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[R Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
+\\ &amp;\quad \text{(} \pi(X) \text{ is fixed given } X\text{)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[R \mid X\right]\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
+\\ &amp;\quad \text{(missing at random)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[\frac{\pi(X) \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
+\\ &amp;\quad \text{(mean of an indicator)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+\\ &amp;\quad \text{(cancel)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+\\ &amp;\quad \text{(law of iterated expectations)}
+\end{aligned}
+\tag{20}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-ipw-missing" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Weighting the recorded LDL values)</strong></span> We <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a recorded value by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> recorded in each baseline group, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> and give each recorded woman an <a href="../chapters/causal-inference.html#def-ipw">inverse probability weight</a>, one divided by that proportion.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>recorded <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(hers_sim<span class="sc">$</span>observed)</span>
+<span id="cb22-2"><a aria-label="2"></a>pr_recorded <span class="ot">&lt;-</span> <span class="fu">ave</span>(recorded, hers_sim<span class="sc">$</span>high_ldl)</span>
+<span id="cb22-3"><a aria-label="3"></a>ipw <span class="ot">&lt;-</span> hers_sim<span class="sc">$</span>observed <span class="sc">/</span> pr_recorded</span>
+<span id="cb22-4"><a aria-label="4"></a>mean_ipw <span class="ot">&lt;-</span> <span class="fu">weighted.mean</span>(hers_sim<span class="sc">$</span>LDL1_full, <span class="at">w =</span> ipw)</span>
+<span id="cb22-5"><a aria-label="5"></a>mean_ipw</span>
+<span id="cb22-6"><a aria-label="6"></a><span class="co">#&gt; [1] 132.013</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The code multiplies each hidden value by 0, so none of them enters the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a>. The result is 132.0 mg/dL, the same as in <a href="#/exm-standardize-missing" class="quarto-xref">Example&nbsp;14</a>. <a href="#/fig-ipw-missing" class="quarto-xref">Figure&nbsp;9</a> shows that these <a href="../chapters/causal-inference.html#def-ipw">weights</a> also bring the whole curve close to the curve of all the values.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>ipw_groups <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"all women"</span>, <span class="st">"recorded"</span>, <span class="st">"recorded, weighted"</span>)</span>
+<span id="cb23-2"><a aria-label="2"></a>ipw_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#1F82C0"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
+<span id="cb23-3"><a aria-label="3"></a>n_sim <span class="ot">&lt;-</span> <span class="fu">nrow</span>(hers_sim)</span>
+<span id="cb23-4"><a aria-label="4"></a>weight_all <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> n_sim, n_sim)</span>
+<span id="cb23-5"><a aria-label="5"></a>weight_recorded <span class="ot">&lt;-</span> hers_sim<span class="sc">$</span>observed <span class="sc">/</span> <span class="fu">sum</span>(hers_sim<span class="sc">$</span>observed)</span>
+<span id="cb23-6"><a aria-label="6"></a>weight_ipw <span class="ot">&lt;-</span> ipw <span class="sc">/</span> <span class="fu">sum</span>(ipw)</span>
+<span id="cb23-7"><a aria-label="7"></a>ldl_repeated <span class="ot">&lt;-</span> <span class="fu">rep</span>(hers_sim<span class="sc">$</span>LDL1_full, <span class="at">times =</span> <span class="dv">3</span>)</span>
+<span id="cb23-8"><a aria-label="8"></a>group_repeated <span class="ot">&lt;-</span> <span class="fu">rep</span>(ipw_groups, <span class="at">each =</span> n_sim)</span>
+<span id="cb23-9"><a aria-label="9"></a>weight_stacked <span class="ot">&lt;-</span> <span class="fu">c</span>(weight_all, weight_recorded, weight_ipw)</span>
+<span id="cb23-10"><a aria-label="10"></a><span class="fu">data.frame</span>(</span>
+<span id="cb23-11"><a aria-label="11"></a>  <span class="at">ldl =</span> ldl_repeated,</span>
+<span id="cb23-12"><a aria-label="12"></a>  <span class="at">values =</span> group_repeated,</span>
+<span id="cb23-13"><a aria-label="13"></a>  <span class="at">weight =</span> weight_stacked</span>
+<span id="cb23-14"><a aria-label="14"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb23-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb23-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> ldl, <span class="at">weight =</span> weight, <span class="at">colour =</span> values, <span class="at">linetype =</span> values) <span class="sc">+</span></span>
+<span id="cb23-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_density</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb23-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> ipw_colours) <span class="sc">+</span></span>
+<span id="cb23-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb23-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"LDL cholesterol at year 1 (mg/dL)"</span>,</span>
+<span id="cb23-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="st">"Density"</span>,</span>
+<span id="cb23-22"><a aria-label="22"></a>    <span class="at">colour =</span> <span class="cn">NULL</span>,</span>
+<span id="cb23-23"><a aria-label="23"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
+<span id="cb23-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb23-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb23-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-ipw-missing" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ipw-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of being recorded.
+</figcaption><div aria-describedby="fig-ipw-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="incomplete-data_files/figure-revealjs/ipw-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their probability of being recorded."><img data-src="incomplete-data_files/figure-revealjs/ipw-plot-1.png" alt="Three density curves of year 1 LDL cholesterol. The curve for recorded women is shifted to the left of the curve for all women. The curve for recorded women with weights nearly covers the curve for all women." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-imputation" class="slide level2" data-number="6.3"><h2>
+<span class="header-section-number">6.3</span> Single imputation</h2>
+<p>Another approach fills in the missing values and then analyzes everyone.</p>
+</section><section class="slide level2"><div id="def-imputation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Imputation)</strong></span> An <strong>imputation</strong> replaces a missing value of <span class="math inline">\(Y\)</span> with a substitute value <span class="math inline">\(Z\)</span>, worked out from the recorded <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="citation" data-cites="wiktionary_imputation wikipedia_imputation vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.3.2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The completed variable is</p>
+<p><span id="eq-imputation"><span class="math display">\[
+\tilde{Y} \stackrel{\text{def}}{=}
+\begin{cases}
+Y&amp; \text{if } R = 1 \\
+Z &amp; \text{if } R = 0
+\end{cases}
+\tag{21}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-imputation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Carrying the baseline value forward)</strong></span> &nbsp;</p>
+<!-- no-figure: the example fills in one value from a six-row table -->
+<p>One woman in <a href="#/tbl-proxy-variable" class="quarto-xref">Table&nbsp;1</a> has a baseline LDL of 229 mg/dL and no year 1 value. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> We could <a href="#/def-imputation">impute</a> her baseline value, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> so <span class="math inline">\(Z = 229\)</span>. That choice assumes that LDL doesn’t change in a year. In HERS, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> fell by 12.4 mg/dL among women with both values, so her imputed value is probably too high.</p>
+</div>
+</section><section class="slide level2"><div id="def-single-imputation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Single imputation)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section describes the approach -->
+<!-- def-prose-ok: the term names a procedure, which no equation states -->
+<p>A <strong>single imputation</strong> <a href="#/def-imputation">imputes</a> each missing value once, and then analyzes the completed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> as if every value had been recorded <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.3.2.1]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-single-imputation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (Imputing the predicted LDL value)</strong></span> We fit a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a> of year 1 LDL on baseline LDL to the recorded values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> and <a href="#/def-single-imputation">impute</a> each missing value by its <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a>.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>impute_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> LDL, <span class="at">data =</span> hers_sim)</span>
+<span id="cb24-2"><a aria-label="2"></a>ldl_predicted <span class="ot">&lt;-</span> <span class="fu">predict</span>(impute_fit, <span class="at">newdata =</span> hers_sim)</span>
+<span id="cb24-3"><a aria-label="3"></a>ldl_single <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(hers_sim<span class="sc">$</span>observed, hers_sim<span class="sc">$</span>LDL1, ldl_predicted)</span>
+<span id="cb24-4"><a aria-label="4"></a>mean_and_sd <span class="ot">&lt;-</span> <span class="cf">function</span>(y) {</span>
+<span id="cb24-5"><a aria-label="5"></a>  y_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb24-6"><a aria-label="6"></a>  y_sd <span class="ot">&lt;-</span> <span class="fu">sd</span>(y)</span>
+<span id="cb24-7"><a aria-label="7"></a>  <span class="fu">c</span>(<span class="at">mean =</span> y_mean, <span class="at">sd =</span> y_sd)</span>
+<span id="cb24-8"><a aria-label="8"></a>}</span>
+<span id="cb24-9"><a aria-label="9"></a><span class="fu">mean_and_sd</span>(ldl_single)</span>
+<span id="cb24-10"><a aria-label="10"></a><span class="co">#&gt;    mean      sd </span></span>
+<span id="cb24-11"><a aria-label="11"></a><span class="co">#&gt; 131.989  31.613</span></span>
+<span id="cb24-12"><a aria-label="12"></a><span class="fu">mean_and_sd</span>(hers_sim<span class="sc">$</span>LDL1_full)</span>
+<span id="cb24-13"><a aria-label="13"></a><span class="co">#&gt;     mean       sd </span></span>
+<span id="cb24-14"><a aria-label="14"></a><span class="co">#&gt; 132.3248  39.0456</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> is close to the mean of all the values. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd" class="cross-site-xref">standard deviation</a> is too small, because <a href="#/fig-single-imputation" class="quarto-xref">Figure&nbsp;10</a> shows every imputed value on the line, and the recorded values scatter around it. A <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> computed from the completed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is then too small as well <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.3.2.1]</a></span>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>value_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#1F82C0"</span>)</span>
+<span id="cb25-2"><a aria-label="2"></a>hers_sim <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb25-4"><a aria-label="4"></a>    <span class="at">value =</span> <span class="fu">ifelse</span>(observed, <span class="st">"recorded"</span>, <span class="st">"imputed"</span>),</span>
+<span id="cb25-5"><a aria-label="5"></a>    <span class="at">ldl_single =</span> ldl_single</span>
+<span id="cb25-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb25-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(value)) <span class="sc">|&gt;</span></span>
+<span id="cb25-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb25-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> LDL, <span class="at">y =</span> ldl_single, <span class="at">colour =</span> value) <span class="sc">+</span></span>
+<span id="cb25-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">0.8</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb25-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> value_colours) <span class="sc">+</span></span>
+<span id="cb25-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb25-13"><a aria-label="13"></a>    <span class="at">x =</span> <span class="st">"Baseline LDL cholesterol (mg/dL)"</span>,</span>
+<span id="cb25-14"><a aria-label="14"></a>    <span class="at">y =</span> <span class="st">"Year 1 LDL cholesterol (mg/dL)"</span>,</span>
+<span id="cb25-15"><a aria-label="15"></a>    <span class="at">colour =</span> <span class="cn">NULL</span></span>
+<span id="cb25-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb25-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-single-imputation" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-single-imputation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Year 1 LDL against baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> with each missing value <a href="#/def-imputation">imputed</a> by its <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> from a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a>.
+</figcaption><div aria-describedby="fig-single-imputation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="incomplete-data_files/figure-revealjs/single-imputation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Year 1 LDL against baseline LDL,  with each missing value imputed by its predicted value from a linear regression."><img data-src="incomplete-data_files/figure-revealjs/single-imputation-plot-1.png" alt="Scatter plot of year 1 LDL against baseline LDL. Recorded values form a wide cloud that rises from left to right. Imputed values all lie on a straight line through the middle of the cloud." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-multiple-imputation" class="slide level2" data-number="6.4"><h2>
+<span class="header-section-number">6.4</span> Multiple imputation</h2>
+<p>Repeating the <a href="#/def-imputation">imputation</a> shows how much the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> depend on the values that were filled in.</p>
+</section><section class="slide level2"><div id="def-multiple-imputation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Multiple imputation)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the term names a procedure, and the definitions that follow give its equations -->
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article explains it -->
+<!-- check-example-placement: allow: exm-pooled-estimate starts a worked example that runs through the next four definitions -->
+<p>A <strong>multiple imputation</strong> <a href="#/def-imputation">imputes</a> every missing value <span class="math inline">\(M\)</span> times, with new <a href="https://morrison-lab.github.io/pds/notation.html#def-random" class="cross-site-xref">random</a> values each time, so it makes <span class="math inline">\(M\)</span> completed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data sets</a>. It analyzes each completed data set in the usual way, and combines the <span class="math inline">\(M\)</span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="citation" data-cites="wikipedia_imputation vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+</div>
+<h3 id="sec-pooling">Combining the results</h3>
+<!-- No slidebreak here: the heading shares its slide with the def-pooled-estimate div. -->
+<div id="def-pooled-estimate" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14 (Pooled estimate)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section describes the average -->
+<p>Let <span class="math inline">\(\hat{\Delta}_1, \ldots, \hat{\Delta}_M\)</span> be the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimand</a> <span class="math inline">\(\Delta\)</span> from the <span class="math inline">\(M\)</span> completed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data sets</a> of a <a href="#/def-multiple-imputation">multiple imputation</a>. The <strong>pooled estimate</strong> is their average <span class="citation" data-cites="rms2e"><a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 3.8]</a></span>:</p>
+<p><span id="eq-pooled-estimate"><span class="math display">\[
+\bar{\Delta} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} \hat{\Delta}_k
+\tag{22}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-pooled-estimate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (Body mass index and blood pressure in HERS)</strong></span> &nbsp;</p>
+<!-- no-figure: the example averages five numbers, which the code lists -->
+<p><span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5]</a></span> model blood pressure in HERS. They use <span class="math inline">\(M = 5\)</span> <a href="#/def-multiple-imputation">imputations</a> of missing glucose values, and report five <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> for body mass index with their <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>bmi_coef <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.145</span>, <span class="fl">0.149</span>, <span class="fl">0.138</span>, <span class="fl">0.150</span>, <span class="fl">0.152</span>)</span>
+<span id="cb26-2"><a aria-label="2"></a>bmi_se <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.083</span>, <span class="fl">0.083</span>, <span class="fl">0.084</span>, <span class="fl">0.083</span>, <span class="fl">0.084</span>)</span>
+<span id="cb26-3"><a aria-label="3"></a>bmi_pooled <span class="ot">&lt;-</span> <span class="fu">mean</span>(bmi_coef)</span>
+<span id="cb26-4"><a aria-label="4"></a>bmi_pooled</span>
+<span id="cb26-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.1468</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="#/def-pooled-estimate">pooled estimate</a> is <span class="math inline">\(\bar{\Delta} = 0.147\)</span> mmHg per kg/m<sup>2</sup>.</p>
+</div>
+</section><section class="slide level2"><div id="def-within-variance" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Within-imputation variance)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section gives the equation -->
+<p>Let <span class="math inline">\({\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> from completed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> <span class="math inline">\(k\)</span> of a <a href="#/def-multiple-imputation">multiple imputation</a>. The <strong>within-imputation variance</strong> is the average of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> <span class="citation" data-cites="rms2e"><a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 3.8]</a></span>:</p>
+<p><span id="eq-within-variance"><span class="math display">\[
+W \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}^2
+\tag{23}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-within-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Within-imputation variance for body mass index)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one line of arithmetic -->
+<p>For the five analyses in <a href="#/exm-pooled-estimate" class="quarto-xref">Example&nbsp;18</a>,</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>bmi_within <span class="ot">&lt;-</span> <span class="fu">mean</span>(bmi_se<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb27-2"><a aria-label="2"></a>bmi_within</span>
+<span id="cb27-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.0069558</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>so the <a href="#/def-within-variance">within-imputation variance</a> is <span class="math inline">\(W = 0.006956\)</span>. Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> is 0.0834, a typical <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> from one completed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a>.</p>
+</div>
+</section><section class="slide level2"><div id="def-between-variance" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Between-imputation variance)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section describes the quantity -->
+<p>The <strong>between-imputation variance</strong> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance" class="cross-site-xref">sample variance</a> of the <span class="math inline">\(M\)</span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> around the <a href="#/def-pooled-estimate">pooled estimate</a> <span class="math inline">\(\bar{\Delta}\)</span> <span class="citation" data-cites="rms2e"><a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 3.8]</a></span>:</p>
+<p><span id="eq-between-variance"><span class="math display">\[
+B \stackrel{\text{def}}{=}\frac{1}{M - 1} {\sum_{k=1}^{M} \mathopen{}\left(\hat{\Delta}_k - \bar{\Delta}\right)\mathclose{}}^2
+\tag{24}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-between-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Between-imputation variance for body mass index)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one line of arithmetic -->
+<p>For the five <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <a href="#/exm-pooled-estimate" class="quarto-xref">Example&nbsp;18</a>,</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>bmi_between <span class="ot">&lt;-</span> <span class="fu">var</span>(bmi_coef)</span>
+<span id="cb28-2"><a aria-label="2"></a>bmi_between</span>
+<span id="cb28-3"><a aria-label="3"></a><span class="co">#&gt; [1] 3.07e-05</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>so the <a href="#/def-between-variance">between-imputation variance</a> is <span class="math inline">\(B = 0.000031\)</span>. It is much smaller than the <a href="#/def-within-variance">within-imputation variance</a> in <a href="#/exm-within-variance" class="quarto-xref">Example&nbsp;19</a>, so not knowing the missing glucose values adds little uncertainty to this coefficient.</p>
+</div>
+</section><section class="slide level2"><div id="def-pooled-total-variance" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Total variance of a pooled estimate)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section gives the equation -->
+<p>Let <span class="math inline">\(\bar{\Delta}\)</span> be the <a href="#/def-pooled-estimate">pooled estimate</a> from <span class="math inline">\(M\)</span> <a href="#/def-imputation">imputations</a>. The <strong>total variance of a pooled estimate</strong> combines the <a href="#/def-within-variance">within-imputation variance</a> <span class="math inline">\(W\)</span> and the <a href="#/def-between-variance">between-imputation variance</a> <span class="math inline">\(B\)</span> <span class="citation" data-cites="rms2e"><a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 3.8]</a></span>:</p>
+<p><span id="eq-pooled-total-variance"><span class="math display">\[
+T \stackrel{\text{def}}{=}W + \frac{M + 1}{M} B
+\tag{25}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> <span class="math inline">\(\sqrt{T}\)</span> is the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> of <span class="math inline">\(\bar{\Delta}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-pooled-total-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 21 (Standard error for body mass index)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one line of arithmetic -->
+<p>From <a href="#/exm-within-variance" class="quarto-xref">Example&nbsp;19</a> and <a href="#/exm-between-variance" class="quarto-xref">Example&nbsp;20</a>,</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>bmi_total <span class="ot">&lt;-</span> bmi_within <span class="sc">+</span> (<span class="dv">5</span> <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">5</span> <span class="sc">*</span> bmi_between</span>
+<span id="cb29-2"><a aria-label="2"></a>bmi_total</span>
+<span id="cb29-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.00699264</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>so the <a href="#/def-pooled-total-variance">total variance</a> is <span class="math inline">\(T = 0.006993\)</span>, and the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> is <span class="math inline">\(\sqrt{T} = 0.084\)</span>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5]</a></span> report the same value.</p>
+</div>
+<h3 id="sec-imputing-in-practice">Imputing in practice</h3>
+<!-- No slidebreak here: the heading shares its slide with the exm-multiple-imputation div. -->
+<div id="exm-multiple-imputation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22 (Multiple imputation of year 1 LDL)</strong></span> We <a href="#/def-multiple-imputation">impute</a> the hidden year 1 values <span class="math inline">\(M = 20\)</span> times from the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a> in <a href="#/exm-single-imputation" class="quarto-xref">Example&nbsp;17</a>. Each <a href="#/def-imputation">imputation</a> draws two kinds of <a href="https://morrison-lab.github.io/pds/notation.html#def-random" class="cross-site-xref">random values</a>:</p>
+<ul>
+<li>new values of the <a href="https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error" class="cross-site-xref">residual standard error</a> and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, because we only have <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of them</li>
+<li>a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a> for each woman, because her value wouldn’t fall exactly on the line</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>draw_imputation <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, data) {</span>
+<span id="cb30-2"><a aria-label="2"></a>  df <span class="ot">&lt;-</span> <span class="fu">df.residual</span>(fit)</span>
+<span id="cb30-3"><a aria-label="3"></a>  chisq_draw <span class="ot">&lt;-</span> <span class="fu">rchisq</span>(<span class="dv">1</span>, df)</span>
+<span id="cb30-4"><a aria-label="4"></a>  sigma_draw <span class="ot">&lt;-</span> <span class="fu">sigma</span>(fit) <span class="sc">*</span> <span class="fu">sqrt</span>(df <span class="sc">/</span> chisq_draw)</span>
+<span id="cb30-5"><a aria-label="5"></a>  coef_estimates <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)</span>
+<span id="cb30-6"><a aria-label="6"></a>  fit_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)</span>
+<span id="cb30-7"><a aria-label="7"></a>  coef_variance <span class="ot">&lt;-</span> sigma_draw<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> fit_summary<span class="sc">$</span>cov.unscaled</span>
+<span id="cb30-8"><a aria-label="8"></a>  coef_draw <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">mvrnorm</span>(<span class="at">n =</span> <span class="dv">1</span>, <span class="at">mu =</span> coef_estimates, <span class="at">Sigma =</span> coef_variance)</span>
+<span id="cb30-9"><a aria-label="9"></a>  x <span class="ot">&lt;-</span> <span class="fu">terms</span>(fit) <span class="sc">|&gt;</span></span>
+<span id="cb30-10"><a aria-label="10"></a>    <span class="fu">delete.response</span>() <span class="sc">|&gt;</span></span>
+<span id="cb30-11"><a aria-label="11"></a>    <span class="fu">model.matrix</span>(<span class="at">data =</span> data)</span>
+<span id="cb30-12"><a aria-label="12"></a>  fitted_draw <span class="ot">&lt;-</span> <span class="fu">drop</span>(x <span class="sc">%*%</span> coef_draw)</span>
+<span id="cb30-13"><a aria-label="13"></a>  n_rows <span class="ot">&lt;-</span> <span class="fu">nrow</span>(x)</span>
+<span id="cb30-14"><a aria-label="14"></a>  fitted_draw <span class="sc">+</span> <span class="fu">rnorm</span>(n_rows, <span class="at">sd =</span> sigma_draw)</span>
+<span id="cb30-15"><a aria-label="15"></a>}</span>
+<span id="cb30-16"><a aria-label="16"></a></span>
+<span id="cb30-17"><a aria-label="17"></a>pool_estimates <span class="ot">&lt;-</span> <span class="cf">function</span>(estimates, std_errors) {</span>
+<span id="cb30-18"><a aria-label="18"></a>  within <span class="ot">&lt;-</span> <span class="fu">mean</span>(std_errors<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb30-19"><a aria-label="19"></a>  between <span class="ot">&lt;-</span> <span class="fu">var</span>(estimates)</span>
+<span id="cb30-20"><a aria-label="20"></a>  total <span class="ot">&lt;-</span> within <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">length</span>(estimates)) <span class="sc">*</span> between</span>
+<span id="cb30-21"><a aria-label="21"></a>  pooled <span class="ot">&lt;-</span> <span class="fu">mean</span>(estimates)</span>
+<span id="cb30-22"><a aria-label="22"></a>  pooled_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(total)</span>
+<span id="cb30-23"><a aria-label="23"></a>  <span class="fu">c</span>(<span class="at">estimate =</span> pooled, <span class="at">se =</span> pooled_se)</span>
+<span id="cb30-24"><a aria-label="24"></a>}</span>
+<span id="cb30-25"><a aria-label="25"></a></span>
+<span id="cb30-26"><a aria-label="26"></a>n_imputations <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb30-27"><a aria-label="27"></a>completed <span class="ot">&lt;-</span> <span class="fu">replicate</span>(n_imputations, {</span>
+<span id="cb30-28"><a aria-label="28"></a>  ldl_draw <span class="ot">&lt;-</span> <span class="fu">draw_imputation</span>(impute_fit, hers_sim)</span>
+<span id="cb30-29"><a aria-label="29"></a>  <span class="fu">ifelse</span>(hers_sim<span class="sc">$</span>observed, hers_sim<span class="sc">$</span>LDL1, ldl_draw)</span>
+<span id="cb30-30"><a aria-label="30"></a>})</span>
+<span id="cb30-31"><a aria-label="31"></a>std_error <span class="ot">&lt;-</span> <span class="cf">function</span>(y) {</span>
+<span id="cb30-32"><a aria-label="32"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
+<span id="cb30-33"><a aria-label="33"></a>  <span class="fu">sd</span>(y) <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb30-34"><a aria-label="34"></a>}</span>
+<span id="cb30-35"><a aria-label="35"></a>completed_means <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(completed)</span>
+<span id="cb30-36"><a aria-label="36"></a>completed_ses <span class="ot">&lt;-</span> <span class="fu">apply</span>(completed, <span class="dv">2</span>, std_error)</span>
+<span id="cb30-37"><a aria-label="37"></a>ldl_pooled <span class="ot">&lt;-</span> <span class="fu">pool_estimates</span>(completed_means, completed_ses)</span>
+<span id="cb30-38"><a aria-label="38"></a>ldl_pooled</span>
+<span id="cb30-39"><a aria-label="39"></a><span class="co">#&gt;   estimate         se </span></span>
+<span id="cb30-40"><a aria-label="40"></a><span class="co">#&gt; 131.917211   0.874394</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><a href="#/fig-multiple-imputation" class="quarto-xref">Figure&nbsp;11</a> compares four analyses of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> year 1 LDL. The <a href="#/def-single-imputation">single imputation</a> has a shorter <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> than the analysis of all the values, as if we knew more after losing <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The <a href="#/def-multiple-imputation">multiple imputation</a> has a longer confidence interval, because it includes the uncertainty from the missing values.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>ldl_recorded <span class="ot">&lt;-</span> hers_sim<span class="sc">$</span>LDL1[hers_sim<span class="sc">$</span>observed]</span>
+<span id="cb31-2"><a aria-label="2"></a>analyses <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb31-3"><a aria-label="3"></a>  <span class="st">"all values"</span>, <span class="st">"complete cases"</span>, <span class="st">"single imputation"</span>, <span class="st">"multiple imputation"</span></span>
+<span id="cb31-4"><a aria-label="4"></a>)</span>
+<span id="cb31-5"><a aria-label="5"></a>plot_order <span class="ot">&lt;-</span> <span class="fu">rev</span>(analyses)</span>
+<span id="cb31-6"><a aria-label="6"></a>ldl_versions <span class="ot">&lt;-</span> <span class="fu">list</span>(hers_sim<span class="sc">$</span>LDL1_full, ldl_recorded, ldl_single)</span>
+<span id="cb31-7"><a aria-label="7"></a>version_means <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(ldl_versions, mean)</span>
+<span id="cb31-8"><a aria-label="8"></a>version_ses <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(ldl_versions, std_error)</span>
+<span id="cb31-9"><a aria-label="9"></a>analysis_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(analyses, <span class="at">levels =</span> plot_order)</span>
+<span id="cb31-10"><a aria-label="10"></a>analysis_means <span class="ot">&lt;-</span> <span class="fu">c</span>(version_means, ldl_pooled[[<span class="st">"estimate"</span>]])</span>
+<span id="cb31-11"><a aria-label="11"></a>analysis_ses <span class="ot">&lt;-</span> <span class="fu">c</span>(version_ses, ldl_pooled[[<span class="st">"se"</span>]])</span>
+<span id="cb31-12"><a aria-label="12"></a><span class="fu">data.frame</span>(</span>
+<span id="cb31-13"><a aria-label="13"></a>  <span class="at">analysis =</span> analysis_factor,</span>
+<span id="cb31-14"><a aria-label="14"></a>  <span class="at">mean =</span> analysis_means,</span>
+<span id="cb31-15"><a aria-label="15"></a>  <span class="at">se =</span> analysis_ses</span>
+<span id="cb31-16"><a aria-label="16"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb31-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb31-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean, <span class="at">y =</span> analysis) <span class="sc">+</span></span>
+<span id="cb31-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> version_means[<span class="dv">1</span>], <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb31-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb31-21"><a aria-label="21"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">xend =</span> mean <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
+<span id="cb31-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb31-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">colour =</span> <span class="st">"#1F82C0"</span>) <span class="sc">+</span></span>
+<span id="cb31-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean LDL at year 1 (mg/dL)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb31-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-multiple-imputation" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-multiple-imputation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimates</a> of mean year 1 LDL with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>. The vertical line marks the mean of all the values.
+</figcaption><div aria-describedby="fig-multiple-imputation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Estimates of mean year 1 LDL with 95% confidence intervals. The vertical line marks the mean of all the values."><img data-src="incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png" alt="Four estimates of mean year 1 LDL with intervals. All values, single imputation and multiple imputation are near 132, with the longest interval of the three for multiple imputation and the shortest for single imputation. Complete cases are lower, near 126.5." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-impute-with-outcome" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Use the outcome to impute a predictor). </span>When a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> has missing values, include the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> in the model that <a href="#/def-imputation">imputes</a> it. Leaving the outcome out <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biases</a> the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the predictor’s association with the outcome <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5.1]</a></span>.</p>
+</div>
+</section><section class="slide level2"><p>When several variables have missing values, each one can have its own <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> that <a href="#/def-imputation">imputes</a> it from the others. The models take turns until the imputed values settle down <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5.2.1]</a></span>. The R package <a href="https://cran.r-project.org/package=mice"><code>mice</code></a> does this <a href="#/def-multiple-imputation">multiple imputation</a> by chained equations, and computes the <a href="#/def-pooled-estimate">pooled estimate</a>.</p>
+</section><section id="sec-missing-data-sensitivity" class="slide level2" data-number="6.5"><h2>
+<span class="header-section-number">6.5</span> Sensitivity analysis</h2>
+<p>The corrections so far assume that values are <a href="#/def-mar">missing at random</a>, and the recorded <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t confirm that assumption.</p>
+</section><section class="slide level2"><div id="def-mar-sensitivity-analysis" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Missing at random sensitivity analysis)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the delta adjustment defined next is the method that exm-delta-adjustment uses for a sensitivity analysis -->
+<!-- wiktionary-link: allow: the cited paper gives the missing-data meaning, which is narrower than the general one -->
+<!-- def-prose-ok: a sensitivity analysis is a way of working, with no formula of its own -->
+<p>A <strong>missing at random sensitivity analysis</strong> repeats an analysis under assumptions that depart from <a href="#/def-mar">missing at random</a> by different amounts, to see how much the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> change <span class="citation" data-cites="leacy2017delta"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-delta-adjustment" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 19 (Delta adjustment)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited paper reviews the method -->
+<p>For a numeric <span class="math inline">\(Y\)</span>, a <strong>delta adjustment</strong> adds a chosen number <span class="math inline">\(\delta\)</span> to each value <span class="math inline">\(Z\)</span> that a <a href="#/def-multiple-imputation">multiple imputation</a> draws under the <a href="#/def-mar">missing at random</a> assumption. The equation shows one group: the number <span class="math inline">\(\delta\)</span> can differ between groups, such as treatment arms, if everyone’s group is recorded <span class="citation" data-cites="leacy2017delta"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
+<p><span id="eq-delta-adjustment"><span class="math display">\[
+\tilde{Y}_{\delta} \stackrel{\text{def}}{=}
+\begin{cases}
+Y&amp; \text{if } R = 1 \\
+Z + \delta &amp; \text{if } R = 0
+\end{cases}
+\tag{26}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-delta-adjustment" class="theorem example">
+<p><span class="theorem-title"><strong>Example 23 (The effect of hormone therapy on LDL in HERS)</strong></span> We now <a href="#/def-multiple-imputation">impute</a> the values that HERS really failed to record. We <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">difference</a> in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> among the women with a baseline value. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a>. This <a href="#/def-mar-sensitivity-analysis">sensitivity analysis</a> therefore adds <span class="math inline">\(\delta\)</span> to the <a href="#/def-imputation">imputed</a> values in that arm, and 0 to the imputed values in the placebo arm.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>hers_trial <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(hers_all, <span class="sc">!</span><span class="fu">is.na</span>(LDL))</span>
+<span id="cb32-2"><a aria-label="2"></a>missing_ht <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1[hers_trial<span class="sc">$</span>HT <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb32-3"><a aria-label="3"></a>trial_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> hers_trial)</span>
+<span id="cb32-4"><a aria-label="4"></a>trial_draws <span class="ot">&lt;-</span> <span class="fu">replicate</span>(n_imputations, {</span>
+<span id="cb32-5"><a aria-label="5"></a>  <span class="fu">draw_imputation</span>(trial_fit, hers_trial)</span>
+<span id="cb32-6"><a aria-label="6"></a>})</span>
+<span id="cb32-7"><a aria-label="7"></a>trial_effect <span class="ot">&lt;-</span> <span class="cf">function</span>(draw, delta) {</span>
+<span id="cb32-8"><a aria-label="8"></a>  completed_trial <span class="ot">&lt;-</span> hers_trial</span>
+<span id="cb32-9"><a aria-label="9"></a>  missing <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1)</span>
+<span id="cb32-10"><a aria-label="10"></a>  completed_trial<span class="sc">$</span>LDL1[missing] <span class="ot">&lt;-</span> (draw <span class="sc">+</span> delta <span class="sc">*</span> hers_trial<span class="sc">$</span>HT)[missing]</span>
+<span id="cb32-11"><a aria-label="11"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> completed_trial)</span>
+<span id="cb32-12"><a aria-label="12"></a>  fit_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)</span>
+<span id="cb32-13"><a aria-label="13"></a>  fit_summary<span class="sc">$</span>coefficients[<span class="st">"HT"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb32-14"><a aria-label="14"></a>}</span>
+<span id="cb32-15"><a aria-label="15"></a>effect_at_delta <span class="ot">&lt;-</span> <span class="cf">function</span>(delta) {</span>
+<span id="cb32-16"><a aria-label="16"></a>  fits <span class="ot">&lt;-</span> <span class="fu">apply</span>(trial_draws, <span class="dv">2</span>, trial_effect, <span class="at">delta =</span> delta)</span>
+<span id="cb32-17"><a aria-label="17"></a>  <span class="co"># pool_estimates() is defined in an earlier example</span></span>
+<span id="cb32-18"><a aria-label="18"></a>  pooled <span class="ot">&lt;-</span> <span class="fu">pool_estimates</span>(fits[<span class="dv">1</span>, ], fits[<span class="dv">2</span>, ]) <span class="co"># nolint: object_usage_linter</span></span>
+<span id="cb32-19"><a aria-label="19"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb32-20"><a aria-label="20"></a>    <span class="at">delta =</span> delta,</span>
+<span id="cb32-21"><a aria-label="21"></a>    <span class="at">estimate =</span> pooled[[<span class="st">"estimate"</span>]],</span>
+<span id="cb32-22"><a aria-label="22"></a>    <span class="at">se =</span> pooled[[<span class="st">"se"</span>]]</span>
+<span id="cb32-23"><a aria-label="23"></a>  )</span>
+<span id="cb32-24"><a aria-label="24"></a>}</span>
+<span id="cb32-25"><a aria-label="25"></a>effects <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">50</span>, <span class="at">by =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-26"><a aria-label="26"></a>  <span class="fu">lapply</span>(effect_at_delta) <span class="sc">|&gt;</span></span>
+<span id="cb32-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
+<span id="cb32-28"><a aria-label="28"></a>effects</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["delta"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["se"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"-15.3944","3":"1.19223"},{"1":"10","2":"-14.7392","3":"1.19426"},{"1":"20","2":"-14.0840","3":"1.19999"},{"1":"30","2":"-13.4289","3":"1.20938"},{"1":"40","2":"-12.7737","3":"1.22233"},{"1":"50","2":"-12.1186","3":"1.23875"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p><a href="#/fig-delta-adjustment" class="quarto-xref">Figure&nbsp;12</a> shows an effect of -15.4 mg/dL when the values are <a href="#/def-mar">missing at random</a>, <span class="math inline">\(\delta = 0\)</span>. With <span class="math inline">\(\delta = 50\)</span> mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(effects) <span class="sc">+</span></span>
+<span id="cb33-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> delta, <span class="at">y =</span> estimate) <span class="sc">+</span></span>
+<span id="cb33-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb33-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb33-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">yend =</span> estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
+<span id="cb33-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb33-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">colour =</span> <span class="st">"#1F82C0"</span>) <span class="sc">+</span></span>
+<span id="cb33-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb33-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Added to imputed values in the hormone therapy arm (mg/dL)"</span>,</span>
+<span id="cb33-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Difference in mean LDL (mg/dL)"</span></span>
+<span id="cb33-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb33-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-delta-adjustment" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-delta-adjustment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>, after a <a href="#/def-delta-adjustment">delta adjustment</a> in the hormone therapy arm.
+</figcaption><div aria-describedby="fig-delta-adjustment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm."><img data-src="incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png" alt="Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-delta-binary" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Binary variables shift on the log-odds scale). </span>If <span class="math inline">\(Y\)</span> is 0 or 1, adding <span class="math inline">\(\delta\)</span> to an <a href="#/def-imputation">imputed</a> value would give values other than 0 and 1. The <a href="#/def-delta-adjustment">delta adjustment</a> then adds <span class="math inline">\(\delta\)</span> to the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds" class="cross-site-xref">log-odds</a> that <span class="math inline">\(Y= 1\)</span>, before each value is drawn <span class="citation" data-cites="leacy2017delta"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+</div>
+</section></section><section><section id="sec-incomplete-data-further-reading" class="title-slide slide level1 center" data-number="7"><h1>
+<span class="header-section-number">7</span> Further reading</h1>
+
+</section><section class="slide level2"><ul>
+<li>
+<a href="https://stefvanbuuren.name/fimd/"><em>Flexible Imputation of Missing Data</em></a> by Stef van Buuren <span class="citation" data-cites="van2018flexible"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> is a free online book about <a href="#/def-multiple-imputation">multiple imputation</a>, by an author of the <code>mice</code> package.</li>
+<li>
+<span class="citation" data-cites="mohan2021graphical">Mohan and Pearl <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> cover recovery of other quantities from <a href="#/def-m-graph">missingness graphs</a>, including some that are <a href="#/def-recoverable">recoverable</a> when values are <a href="#/def-mnar">missing not at random</a>.</li>
+</ul></section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-vittinghoff2e" class="csl-entry" role="listitem">
@@ -1155,6 +1691,29 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <div id="ref-wikipedia_listwise_deletion" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Listwise deletion — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Listwise_deletion">https://en.wikipedia.org/wiki/Listwise_deletion</a>
+</div>
+</div>
+<div id="ref-wiktionary_imputation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Imputation — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/imputation">https://en.wiktionary.org/wiki/imputation</a>
+</div>
+</div>
+<div id="ref-wikipedia_imputation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Imputation (statistics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Imputation_(statistics)">https://en.wikipedia.org/wiki/Imputation_(statistics)</a>
+</div>
+</div>
+<div id="ref-rms2e" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">F. E. Harrell, <em>Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis</em>, 2nd ed. Springer, 2015. doi: <a href="https://doi.org/10.1007/978-3-319-19425-7">10.1007/978-3-319-19425-7</a>.</div>
+</div>
+<div id="ref-leacy2017delta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">F. P. Leacy, S. Floyd, T. A. Yates, and I. R. White, <span>“Analyses of sensitivity to the missing-at-random assumption using multiple imputation with delta adjustment: Application to a tuberculosis/HIV prevalence survey with incomplete HIV-status data,”</span> <em>American Journal of Epidemiology</em>, vol. 185, no. 4, pp. 304–315, 2017, doi: <a href="https://doi.org/10.1093/aje/kww107">10.1093/aje/kww107</a>.</div>
+</div>
+<div id="ref-van2018flexible" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">S. Van Buuren, <em>Flexible imputation of missing data</em>. CRC press, 2018. Available: <a href="https://stefvanbuuren.name/fimd/">https://stefvanbuuren.name/fimd/</a>
 </div>
 </div>
 </div>

@@ -5,19 +5,6 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "modules": [
   {
-   "title": "Course Logistics",
-   "pages": [
-    {
-     "page": "syllabus",
-     "title": "Syllabus"
-    },
-    {
-     "page": "schedule",
-     "title": "Schedule"
-    }
-   ]
-  },
-  {
    "title": "Generalized Linear Models",
    "pages": [
     {
@@ -2805,6 +2792,16 @@
    "position": 0
   },
   {
+   "id": "rme/count-regression#def-exact-rate-test",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "def-exact-rate-test",
+   "kind": "def",
+   "title": "Exact test for two rates",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "rme/count-regression#def-pois-pearson-residual",
    "site": "rme",
    "page": "count-regression",
@@ -2812,7 +2809,7 @@
    "kind": "def",
    "title": "Pearson residual in Poisson regression",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "rme/count-regression#def-poisson-reg",
@@ -2835,6 +2832,16 @@
    "position": 1
   },
   {
+   "id": "rme/count-regression#thm-pois-conditional-binomial",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "thm-pois-conditional-binomial",
+   "kind": "thm",
+   "title": "Given their sum, one of two Poisson counts is binomial",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "rme/count-regression#thm-pois-deviance",
    "site": "rme",
    "page": "count-regression",
@@ -2842,7 +2849,7 @@
    "kind": "thm",
    "title": "The deviance of a Poisson regression model depends only on the observed and fitted counts",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "rme/count-regression#thm-pois-deviance-residual",
@@ -2852,7 +2859,7 @@
    "kind": "thm",
    "title": "Deviance residuals in Poisson regression",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "rme/count-regression#thm-pois-fitted-totals",
@@ -3585,6 +3592,16 @@
    "position": 2
   },
   {
+   "id": "rme/incomplete-data#def-between-variance",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-between-variance",
+   "kind": "def",
+   "title": "Between-imputation variance",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "rme/incomplete-data#def-complete-case",
    "site": "rme",
    "page": "incomplete-data",
@@ -3605,6 +3622,26 @@
    "position": 9
   },
   {
+   "id": "rme/incomplete-data#def-delta-adjustment",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-delta-adjustment",
+   "kind": "def",
+   "title": "Delta adjustment",
+   "external": false,
+   "position": 22
+  },
+  {
+   "id": "rme/incomplete-data#def-imputation",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-imputation",
+   "kind": "def",
+   "title": "Imputation",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "rme/incomplete-data#def-m-graph",
    "site": "rme",
    "page": "incomplete-data",
@@ -3623,6 +3660,16 @@
    "title": "Missing at random, MAR",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "rme/incomplete-data#def-mar-sensitivity-analysis",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-mar-sensitivity-analysis",
+   "kind": "def",
+   "title": "Missing at random sensitivity analysis",
+   "external": false,
+   "position": 21
   },
   {
    "id": "rme/incomplete-data#def-mcar",
@@ -3655,6 +3702,16 @@
    "position": 5
   },
   {
+   "id": "rme/incomplete-data#def-multiple-imputation",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-multiple-imputation",
+   "kind": "def",
+   "title": "Multiple imputation",
+   "external": false,
+   "position": 16
+  },
+  {
    "id": "rme/incomplete-data#def-observation-indicator",
    "site": "rme",
    "page": "incomplete-data",
@@ -3663,6 +3720,26 @@
    "title": "Observation indicator, response indicator",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "rme/incomplete-data#def-pooled-estimate",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-pooled-estimate",
+   "kind": "def",
+   "title": "Pooled estimate",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "rme/incomplete-data#def-pooled-total-variance",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-pooled-total-variance",
+   "kind": "def",
+   "title": "Total variance of a pooled estimate",
+   "external": false,
+   "position": 20
   },
   {
    "id": "rme/incomplete-data#def-proxy-variable",
@@ -3685,6 +3762,26 @@
    "position": 7
   },
   {
+   "id": "rme/incomplete-data#def-single-imputation",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-single-imputation",
+   "kind": "def",
+   "title": "Single imputation",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "rme/incomplete-data#def-within-variance",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-within-variance",
+   "kind": "def",
+   "title": "Within-imputation variance",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "rme/incomplete-data#thm-cc-conditional",
    "site": "rme",
    "page": "incomplete-data",
@@ -3703,6 +3800,26 @@
    "title": "The complete-case mean is off by a covariance divided by the chance of a complete case",
    "external": false,
    "position": 11
+  },
+  {
+   "id": "rme/incomplete-data#thm-ipw-missing",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-ipw-missing",
+   "kind": "thm",
+   "title": "Weighting each recorded value by one over its probability of being recorded gives the population mean",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "rme/incomplete-data#thm-standardize-missing",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-standardize-missing",
+   "kind": "thm",
+   "title": "Averaging the recorded means over everyone's predictors gives the population mean",
+   "external": false,
+   "position": 12
   },
   {
    "id": "rme/independence-diagnostics#def-autoregressive-errors",
@@ -4352,7 +4469,7 @@
    "kind": "def",
    "title": "Auxiliary regression",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/linear-model-diagnostics#def-breusch-pagan",
@@ -4362,7 +4479,7 @@
    "kind": "def",
    "title": "Studentized Breusch--Pagan statistic",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "rme/linear-model-diagnostics#def-breusch-pagan-original",
@@ -4372,7 +4489,17 @@
    "kind": "def",
    "title": "Original Breusch--Pagan statistic",
    "external": false,
-   "position": 13
+   "position": 16
+  },
+  {
+   "id": "rme/linear-model-diagnostics#def-brown-forsythe-test",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "def-brown-forsythe-test",
+   "kind": "def",
+   "title": "Brown-Forsythe test",
+   "external": false,
+   "position": 12
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance",
@@ -4382,7 +4509,7 @@
    "kind": "def",
    "title": "Cook's distance",
    "external": false,
-   "position": 19
+   "position": 23
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance-plot",
@@ -4392,7 +4519,7 @@
    "kind": "def",
    "title": "Cook's distance plot",
    "external": false,
-   "position": 20
+   "position": 24
   },
   {
    "id": "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -4412,7 +4539,17 @@
    "kind": "def",
    "title": "Externally studentized residual",
    "external": false,
-   "position": 22
+   "position": 26
+  },
+  {
+   "id": "rme/linear-model-diagnostics#def-fligner-killeen-test",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "def-fligner-killeen-test",
+   "kind": "def",
+   "title": "Fligner--Killeen test",
+   "external": false,
+   "position": 13
   },
   {
    "id": "rme/linear-model-diagnostics#def-hat-matrix",
@@ -4425,6 +4562,16 @@
    "position": 5
   },
   {
+   "id": "rme/linear-model-diagnostics#def-levene-test",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "def-levene-test",
+   "kind": "def",
+   "title": "Levene's test",
+   "external": false,
+   "position": 11
+  },
+  {
    "id": "rme/linear-model-diagnostics#def-lm-outlier",
    "site": "rme",
    "page": "linear-model-diagnostics",
@@ -4432,7 +4579,7 @@
    "kind": "def",
    "title": "Outlier in a regression model",
    "external": false,
-   "position": 21
+   "position": 25
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-fitted",
@@ -4462,7 +4609,7 @@
    "kind": "def",
    "title": "Residuals-versus-leverage plot",
    "external": false,
-   "position": 16
+   "position": 20
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-vs-predictor-plot",
@@ -4482,7 +4629,7 @@
    "kind": "def",
    "title": "Lineup",
    "external": false,
-   "position": 17
+   "position": 21
   },
   {
    "id": "rme/linear-model-diagnostics#def-scale-location-plot",
@@ -4492,7 +4639,17 @@
    "kind": "def",
    "title": "Scale-location plot",
    "external": false,
-   "position": 15
+   "position": 19
+  },
+  {
+   "id": "rme/linear-model-diagnostics#def-shapiro-wilk-test",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "def-shapiro-wilk-test",
+   "kind": "def",
+   "title": "Shapiro-Wilk test",
+   "external": false,
+   "position": 18
   },
   {
    "id": "rme/linear-model-diagnostics#def-signal",
@@ -4522,7 +4679,7 @@
    "kind": "thm",
    "title": "Null distribution of the Breusch--Pagan statistic",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "rme/linear-model-diagnostics#thm-gaussian-resid-deviation",
@@ -4572,7 +4729,7 @@
    "kind": "thm",
    "title": "Standardized residuals do not depend on the parameters",
    "external": false,
-   "position": 18
+   "position": 22
   },
   {
    "id": "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference",
@@ -5882,7 +6039,17 @@
    "kind": "cor",
    "title": "A hurdle Poisson model is overdispersed exactly when it has more zeros than its untruncated Poisson distribution",
    "external": false,
-   "position": 14
+   "position": 17
+  },
+  {
+   "id": "rme/overdispersion-excess-zeros#def-hurdle-nb-reg",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "def-hurdle-nb-reg",
+   "kind": "def",
+   "title": "Hurdle negative binomial regression model",
+   "external": false,
+   "position": 21
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-hurdle-reg",
@@ -5892,7 +6059,7 @@
    "kind": "def",
    "title": "Hurdle Poisson regression model",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-nb-reg",
@@ -5925,6 +6092,26 @@
    "position": 3
   },
   {
+   "id": "rme/overdispersion-excess-zeros#def-robust-se",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "def-robust-se",
+   "kind": "def",
+   "title": "Robust standard error",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "rme/overdispersion-excess-zeros#def-sandwich-variance",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "def-sandwich-variance",
+   "kind": "def",
+   "title": "Sandwich variance estimator, robust variance estimator",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/overdispersion-excess-zeros#def-zero-truncated-poisson",
    "site": "rme",
    "page": "overdispersion-excess-zeros",
@@ -5932,7 +6119,7 @@
    "kind": "def",
    "title": "Zero-truncated Poisson distribution",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-zip-reg",
@@ -5942,7 +6129,7 @@
    "kind": "def",
    "title": "Zero-inflated Poisson regression model",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "rme/overdispersion-excess-zeros#prp-ztp-pmf",
@@ -5952,7 +6139,7 @@
    "kind": "prp",
    "title": "A zero-truncated Poisson probability is the Poisson probability divided by the probability of a positive count",
    "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-as-zip",
@@ -5962,7 +6149,17 @@
    "kind": "thm",
    "title": "A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part",
    "external": false,
-   "position": 16
+   "position": 19
+  },
+  {
+   "id": "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "thm-hurdle-loglik",
+   "kind": "thm",
+   "title": "The two parts of a hurdle Poisson model can be fitted separately",
+   "external": false,
+   "position": 20
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-mean",
@@ -5972,7 +6169,7 @@
    "kind": "thm",
    "title": "The mean of a hurdle Poisson model is the probability of a positive count times the mean positive count",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-pmf",
@@ -5982,7 +6179,7 @@
    "kind": "thm",
    "title": "The two parts of a hurdle Poisson model multiply to give the probability of each positive count",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-variance",
@@ -5992,7 +6189,7 @@
    "kind": "thm",
    "title": "The variance of a hurdle Poisson model depends on its mean and its untruncated Poisson mean",
    "external": false,
-   "position": 13
+   "position": 16
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-nb-mixture-moments",
@@ -6005,6 +6202,16 @@
    "position": 2
   },
   {
+   "id": "rme/overdispersion-excess-zeros#thm-robust-two-group",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "thm-robust-two-group",
+   "kind": "thm",
+   "title": "The robust variance of a two-group log rate ratio is a sum of one term per group",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "rme/overdispersion-excess-zeros#thm-zip-as-hurdle",
    "site": "rme",
    "page": "overdispersion-excess-zeros",
@@ -6012,7 +6219,7 @@
    "kind": "thm",
    "title": "At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-moments",
@@ -6022,7 +6229,7 @@
    "kind": "thm",
    "title": "Mean and variance of the zero-inflated Poisson model",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-pmf",
@@ -6032,7 +6239,7 @@
    "kind": "thm",
    "title": "Probability mass function of the zero-inflated Poisson model",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-ztp-mean",
@@ -6042,7 +6249,7 @@
    "kind": "thm",
    "title": "The mean of a zero-truncated Poisson distribution is larger than its parameter",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "rme/parametric-survival-models#cor-time-unit-hr",
@@ -9217,6 +9424,10 @@
    "sds/model-validation#def-data-set"
   ],
   [
+   "rme/count-regression#def-exact-rate-test",
+   "rme/count-regression#thm-pois-conditional-binomial"
+  ],
+  [
    "rme/count-regression#def-pois-pearson-residual",
    "rme/Intro-to-GLMs#def-pearson-residual-glm"
   ],
@@ -9263,6 +9474,10 @@
   [
    "rme/count-regression#def-rate-ratio-patterns",
    "sds/poisson-regression#def-rate-ratio"
+  ],
+  [
+   "rme/count-regression#thm-pois-conditional-binomial",
+   "rme/count-regression#def-rate-ratio-patterns"
   ],
   [
    "rme/count-regression#thm-pois-deviance",
@@ -10001,12 +10216,24 @@
    "sds/logistic-inference#def-covariate-pattern"
   ],
   [
+   "rme/incomplete-data#def-between-variance",
+   "rme/incomplete-data#def-pooled-estimate"
+  ],
+  [
    "rme/incomplete-data#def-complete-case",
    "rme/incomplete-data#def-observation-indicator"
   ],
   [
    "rme/incomplete-data#def-complete-case-analysis",
    "rme/incomplete-data#def-complete-case"
+  ],
+  [
+   "rme/incomplete-data#def-delta-adjustment",
+   "rme/incomplete-data#def-mar"
+  ],
+  [
+   "rme/incomplete-data#def-delta-adjustment",
+   "rme/incomplete-data#def-multiple-imputation"
   ],
   [
    "rme/incomplete-data#def-m-graph",
@@ -10017,12 +10244,48 @@
    "rme/incomplete-data#def-proxy-variable"
   ],
   [
+   "rme/incomplete-data#def-mar-sensitivity-analysis",
+   "rme/incomplete-data#def-mar"
+  ],
+  [
+   "rme/incomplete-data#def-multiple-imputation",
+   "rme/incomplete-data#def-imputation"
+  ],
+  [
+   "rme/incomplete-data#def-pooled-estimate",
+   "rme/incomplete-data#def-multiple-imputation"
+  ],
+  [
+   "rme/incomplete-data#def-pooled-total-variance",
+   "rme/incomplete-data#def-between-variance"
+  ],
+  [
+   "rme/incomplete-data#def-pooled-total-variance",
+   "rme/incomplete-data#def-imputation"
+  ],
+  [
+   "rme/incomplete-data#def-pooled-total-variance",
+   "rme/incomplete-data#def-pooled-estimate"
+  ],
+  [
+   "rme/incomplete-data#def-pooled-total-variance",
+   "rme/incomplete-data#def-within-variance"
+  ],
+  [
    "rme/incomplete-data#def-proxy-variable",
    "rme/incomplete-data#def-observation-indicator"
   ],
   [
    "rme/incomplete-data#def-recoverable",
    "rme/incomplete-data#def-m-graph"
+  ],
+  [
+   "rme/incomplete-data#def-single-imputation",
+   "rme/incomplete-data#def-imputation"
+  ],
+  [
+   "rme/incomplete-data#def-within-variance",
+   "rme/incomplete-data#def-multiple-imputation"
   ],
   [
    "rme/incomplete-data#thm-cc-conditional",
@@ -10043,6 +10306,26 @@
   [
    "rme/incomplete-data#thm-cc-mean-bias",
    "rme/incomplete-data#def-complete-case"
+  ],
+  [
+   "rme/incomplete-data#thm-ipw-missing",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-ipw-missing",
+   "rme/incomplete-data#def-mar"
+  ],
+  [
+   "rme/incomplete-data#thm-standardize-missing",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-standardize-missing",
+   "rme/incomplete-data#def-mar"
+  ],
+  [
+   "rme/incomplete-data#thm-standardize-missing",
+   "rme/incomplete-data#thm-cc-conditional"
   ],
   [
    "rme/independence-diagnostics#def-autoregressive-errors",
@@ -10629,6 +10912,10 @@
    "rme/linear-model-diagnostics#def-auxiliary-regression"
   ],
   [
+   "rme/linear-model-diagnostics#def-brown-forsythe-test",
+   "rme/linear-model-diagnostics#def-levene-test"
+  ],
+  [
    "rme/linear-model-diagnostics#def-cooks-distance",
    "sds/correlation-regression#def-ols"
   ],
@@ -10661,6 +10948,14 @@
    "sds/model-validation#def-fitted-model"
   ],
   [
+   "rme/linear-model-diagnostics#def-fligner-killeen-test",
+   "rme/linear-model-diagnostics#def-levene-test"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-fligner-killeen-test",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
    "rme/linear-model-diagnostics#def-hat-matrix",
    "rme/Linear-models-overview#def-fitted-value"
   ],
@@ -10671,6 +10966,10 @@
   [
    "rme/linear-model-diagnostics#def-hat-matrix",
    "sds/correlation-regression#def-ols"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-levene-test",
+   "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
    "rme/linear-model-diagnostics#def-resid-fitted",
@@ -10718,6 +11017,10 @@
   ],
   [
    "rme/linear-model-diagnostics#def-scale-location-plot",
+   "rme/linear-model-diagnostics#def-stred"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-shapiro-wilk-test",
    "rme/linear-model-diagnostics#def-stred"
   ],
   [
@@ -11853,6 +12156,14 @@
    "rme/overdispersion-excess-zeros#thm-hurdle-variance"
   ],
   [
+   "rme/overdispersion-excess-zeros#def-hurdle-nb-reg",
+   "rme/overdispersion-excess-zeros#def-hurdle-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-hurdle-nb-reg",
+   "rme/overdispersion-excess-zeros#def-nb-reg"
+  ],
+  [
    "rme/overdispersion-excess-zeros#def-hurdle-reg",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -11877,6 +12188,26 @@
    "rme/Intro-to-GLMs#def-pearson-chisq-glm"
   ],
   [
+   "rme/overdispersion-excess-zeros#def-robust-se",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-robust-se",
+   "rme/overdispersion-excess-zeros#def-sandwich-variance"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-sandwich-variance",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-sandwich-variance",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-sandwich-variance",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
    "rme/overdispersion-excess-zeros#def-zip-reg",
    "rme/count-regression#def-poisson-reg"
   ],
@@ -11895,6 +12226,22 @@
   [
    "rme/overdispersion-excess-zeros#thm-hurdle-as-zip",
    "rme/overdispersion-excess-zeros#thm-zip-as-hurdle"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
+   "rme/overdispersion-excess-zeros#def-hurdle-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
+   "rme/overdispersion-excess-zeros#def-zero-truncated-poisson"
   ],
   [
    "rme/overdispersion-excess-zeros#thm-hurdle-mean",
@@ -11931,6 +12278,26 @@
   [
    "rme/overdispersion-excess-zeros#thm-nb-mixture-moments",
    "rme/overdispersion-excess-zeros#def-nb-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-robust-two-group",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-robust-two-group",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-robust-two-group",
+   "rme/count-regression#def-rate-ratio-patterns"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-robust-two-group",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#thm-robust-two-group",
+   "rme/overdispersion-excess-zeros#def-sandwich-variance"
   ],
   [
    "rme/overdispersion-excess-zeros#thm-zip-as-hurdle",
