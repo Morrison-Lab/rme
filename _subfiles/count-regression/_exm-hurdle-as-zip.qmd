@@ -1,0 +1,12 @@
+:::{#exm-hurdle-as-zip}
+#### A hurdle model that no zero-inflated model matches
+
+<!-- no-figure: the result is one negative number, which shows that no matching model exists -->
+
+In @exm-hurdle-dispersion, $\probs_+ = `r few_pi`$ and $\mean_0 = `r few_mean0`$.
+There, $1 - \expf{-\mean_0} \approx `r round(1 - exp(-few_mean0), 3)`$ is smaller than $\probs_+$,
+so by @cor-hurdle-as-zip no [zero-inflated Poisson regression model](#def-zip-reg) matches this hurdle model.
+The formula in @eq-prf-hurdle-as-zip would give the negative value
+$\probs \approx `r round(1 - few_pi / (1 - exp(-few_mean0)), 3)`$,
+which is not a [probability](@pds:def-probability).
+:::

@@ -1,5 +1,3 @@
 ::: proof
-@sol-hurdle-dispersion shows that the [variance](@pds:def-variance) is larger than the [mean](@pds:def-expectation)
-if and only if $1 - \expf{-\mean_0} > \probs_+$.
-Adding $\expf{-\mean_0} - \probs_+$ to both sides gives $1 - \probs_+ > \expf{-\mean_0}$.
+@sol-hurdle-dispersion derives this result.
 :::

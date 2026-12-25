@@ -38,7 +38,7 @@ $$
 \ea
 $$ {#eq-sol-hurdle-second-moment}
 
-and the variance is:
+The variance follows from the two means:
 
 $$
 \ba

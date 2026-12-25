@@ -21,7 +21,7 @@ $$
 &\approx `r hurdle_m` \cdot \paren{1 + `r hurdle_mean0` - `r hurdle_m`}
 && \text{(substitute)} \\
 &= `r hurdle_m` \cdot `r 1 + hurdle_mean0 - hurdle_m`
-&& \text{(add and subtract)} \\
+&& \text{(simplify)} \\
 &\approx `r round(hurdle_m * (1 + hurdle_mean0 - hurdle_m), 2)`
 && \text{(multiply)}
 \ea

@@ -272,7 +272,13 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< slidebreak >}}
 
-{{< include _subfiles/count-regression/_rem-hurdle-not-zip.qmd >}}
+{{< include _subfiles/count-regression/_cor-hurdle-as-zip.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-as-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-as-zip.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,15 +1,12 @@
-Which model fits the question better depends on what a zero means.
+The choice between the two models depends on what a zero stands for.
 
-- Use a [zero-inflated model](#def-zip-reg)
-  when some people could not have had an event,
+- Use a [zero-inflated Poisson regression model](#def-zip-reg)
+  when some people could not have had a positive [count](@sds:def-count),
   and others could have but did not.
-  A person who never injects drugs cannot share syringes,
+  For example, a person who never injects drugs cannot share syringes,
   while a person who injects may have shared none this month.
   The [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) then describe two groups of people that we do not observe separately.
-- Use a [hurdle model](#def-hurdle-reg)
+- Use a [hurdle Poisson regression model](#def-hurdle-reg)
   when the question is about two steps that we do observe:
-  whether a person had any event,
-  and how many events the people with at least one had.
-
-The two models often fit about equally well,
-so the [data](@sds:def-data) rarely settle the choice.
+  whether a person had a positive count,
+  and how large the positive counts are.

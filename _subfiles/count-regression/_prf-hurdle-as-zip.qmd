@@ -1,0 +1,19 @@
+::: proof
+Solve @eq-zip-as-hurdle for the [probability](@pds:def-probability) $\probs$ of a [structural zero](#def-zip-reg):
+
+$$
+\ba
+\probs_+ &= (1 - \probs) \cdot \sb{1 - \expf{-\mean_0}}
+&& \text{(matching condition)} \\
+\frac{\probs_+}{1 - \expf{-\mean_0}} &= 1 - \probs
+&& \text{(divide by } 1 - \expf{-\mean_0} \text{)} \\
+\probs &= 1 - \frac{\probs_+}{1 - \expf{-\mean_0}}
+&& \text{(solve for } \probs \text{)}
+\ea
+$$ {#eq-prf-hurdle-as-zip}
+
+A [zero-inflated Poisson regression model](#def-zip-reg) needs $0 < \probs < 1$.
+Since $\probs_+ > 0$, this $\probs$ is always less than 1.
+It is positive [if and only if](@mds:def-iff) the fraction is less than 1,
+which is the condition in @eq-hurdle-as-zip.
+:::

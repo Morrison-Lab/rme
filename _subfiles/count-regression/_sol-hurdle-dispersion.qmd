@@ -18,10 +18,12 @@ $$
 1 &> \frac{\probs_+}{1 - \expf{-\mean_0}}
 && \text{(divide by } \mean_0 > 0 \text{)} \\
 1 - \expf{-\mean_0} &> \probs_+
-&& \text{(multiply by } 1 - \expf{-\mean_0} \text{)}
+&& \text{(multiply by } 1 - \expf{-\mean_0} \text{)} \\
+1 - \probs_+ &> \expf{-\mean_0}
+&& \text{(add } \expf{-\mean_0} - \probs_+ \text{)}
 \ea
 $$ {#eq-sol-hurdle-dispersion}
 
 So the [variance](@pds:def-variance) of $\Outvar$ is the larger one
-exactly when a positive [count](@sds:def-count) is less probable than it is under $\Pois(\mean_0)$.
+exactly when a zero [count](@sds:def-count) is more probable than it is under $\Pois(\mean_0)$.
 :::

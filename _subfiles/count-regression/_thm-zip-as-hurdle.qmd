@@ -4,7 +4,7 @@
 At one [covariate pattern](@sds:def-covariate-pattern) and [exposure magnitude](@pds:def-exposure),
 consider a [zero-inflated Poisson regression model](#def-zip-reg)
 with [probability](@pds:def-probability) $\probs$ of a [structural zero](#def-zip-reg)
-and Poisson [mean](@pds:def-expectation) $\mean_0$.
+and [Poisson](@pds:def-poisson) [mean](@pds:def-expectation) $\mean_0$.
 The [hurdle Poisson regression model](#def-hurdle-reg) with the same $\mean_0$
 gives every [count](@sds:def-count) the same probability
 if its probability $\probs_+$ of a positive count

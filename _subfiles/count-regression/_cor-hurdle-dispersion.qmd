@@ -3,8 +3,9 @@
 
 In a [hurdle Poisson regression model](#def-hurdle-reg),
 let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
-Then the [variance](@pds:def-variance) of $\Outvar$ is larger than its [mean](@pds:def-expectation)
-if and only if the [probability](@pds:def-probability) of a zero, $1 - \probs_+$, is larger than the $\Pois(\mean_0)$ probability of a zero:
+By @thm-hurdle-variance,
+the [variance](@pds:def-variance) of $\Outvar$ is larger than its [mean](@pds:def-expectation)
+[if and only if](@mds:def-iff) a zero is more probable than under $\Pois(\mean_0)$:
 
 $$
 \condVar{\Outvar}{\vX = \vx, T = t} > \condE{\Outvar}{\vX = \vx, T = t}
