@@ -4,23 +4,23 @@
 Suppose that the people are [independent](@pds:def-indpt),
 and that the [censoring is non-informative](#def-noninformative-censoring).
 With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in either group, $(O_g - E_g)^2$,
-divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\widehat{\Varf{O_g - E_g}}$ of that gap,
+divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\varhf{O_g - E_g}$ of that gap,
 approximately has the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$
 when the groups have the same [survival function](#def-surv-fn).
 The [statistic](@sds:def-statistic) is:
 
 $$
 \chi^2_{\text{LR}}
-\;=\; \frac{(O_g - E_g)^2}{\widehat{\Varf{O_g - E_g}}}
+\;=\; \frac{(O_g - E_g)^2}{\varhf{O_g - E_g}}
 \;\stackrel{H_0}{\dsim}\; \chi^2_1.
 $$ {#eq-logrank-stat-2grp}
 
 Let $r_{1i}$ and $r_{2i}$ be the [numbers at risk](#def-number-at-risk) in groups 1 and 2
 at time $t_i$ (i.e., $r_{gi}$ from @sec-logrank-notation).
-The [variance](@pds:def-variance) [estimate](@sds:def-estimate) $\widehat{\Varf{O_g - E_g}}$, summed over the failure times with more than one person [at risk](#def-number-at-risk), is
+The [variance](@pds:def-variance) [estimate](@sds:def-estimate) $\varhf{O_g - E_g}$, summed over the failure times with more than one person [at risk](#def-number-at-risk), is
 
 $$
-\widehat{\Varf{O_g - E_g}}
+\varhf{O_g - E_g}
 \;=\; \sum_{i=1}^{k}
    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}. % <!-- check-macro-expansions: allow: d_i counts failures here -->
 $$ {#eq-logrank-var-2grp}

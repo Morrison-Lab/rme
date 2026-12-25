@@ -26,14 +26,14 @@ The [numbers at risk](#def-number-at-risk) are not really constants,
 because each one depends on how many people had the [event](@pds:def-event) or were [censored](#def-right-censor) earlier.
 Treating them as constants ignores that dependence.
 
-The [estimate](@sds:def-estimate) of $\cs_i$ is the [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
+The [estimate](@sds:def-estimate) of $\cs_i$ is the [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\est{\cs}_i \eqdef (r_i-d_i)/r_i$.
 Its [variance](@pds:def-variance) is:
 
 $$
 \ba
-\Varf{\hat{\cs}_i}
+\Varf{\est{\cs}_i}
 &= \Varf{\frac{r_i-d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(definition of } \hat{\cs}_i \text{)}
+&& \text{(definition of } \est{\cs}_i \text{)}
 \\
 &= \frac{1}{r_i^2} \Varf{r_i-d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(variance of a constant times a variable)}
@@ -47,47 +47,47 @@ $$
 $$ {#eq-var-cond-surv-est}
 
 Both the [estimator](@sds:def-estimator) and the [survival function](#def-surv-fn) are products over the [event](@pds:def-event) times: <!-- check-serial-comma: allow -->
-$\esurv(t) = \prod_{t_i \le t} \hat{\cs}_i$ and $\surv(t) = \prod_{t_i \le t} \cs_i$,
+$\esurv(t) = \prod_{t_i \le t} \est{\cs}_i$ and $\surv(t) = \prod_{t_i \le t} \cs_i$,
 so their [ratio](@mds:def-ratio) is:
 
 $$
 \ba
 \frac{\esurv(t)}{\surv(t)}
-&= \prod_{t_i \le t} \frac{\hat{\cs}_i}{\cs_i}
+&= \prod_{t_i \le t} \frac{\est{\cs}_i}{\cs_i}
 && \text{(ratio of the two products)}
 \\
-&= \prod_{t_i \le t} \paren{1+\frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&= \prod_{t_i \le t} \paren{1+\frac{\est{\cs}_i-\cs_i}{\cs_i}}
 && \text{(the estimate is } \cs_i \text{ plus its deviation from } \cs_i \text{)}
 \\
-&\approx 1+\sum_{t_i \le t} \frac{\hat{\cs}_i-\cs_i}{\cs_i}
+&\approx 1+\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}
 && \text{(drop products of two or more deviations)}
 \ea
 $$ {#eq-km-ratio-approx}
 
-In large [samples](@sds:def-sample) each [deviation](@pds:def-deviation-pop-mean) $\hat{\cs}_i-\cs_i$ is small,
+In large [samples](@sds:def-sample) each [deviation](@pds:def-deviation-pop-mean) $\est{\cs}_i-\cs_i$ is small,
 so a product of two or more of them is much smaller than the [sum](@mds:def-summation).
 The [variance](@pds:def-variance) of the ratio, $\Varf{\esurv(t)/\surv(t)}$, is then:
 
 $$
 \ba
 \Varf{\frac{\esurv(t)}{\surv(t)}}
-&\approx \Varf{1+\sum_{t_i \le t} \frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&\approx \Varf{1+\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
 && \text{(approximation of the ratio)}
 \\
-&= \Varf{\sum_{t_i \le t} \frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&= \Varf{\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
 && \text{(adding a constant does not change a variance)}
 \\
-&= \sum_{t_i \le t} \Varf{\frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&= \sum_{t_i \le t} \Varf{\frac{\est{\cs}_i-\cs_i}{\cs_i}}
 && \text{(independence)}
 \\
-&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\hat{\cs}_i-\cs_i}
+&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i-\cs_i}
 && \text{(variance of a constant times a variable)}
 \\
-&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\hat{\cs}_i}
+&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i}
 && \text{(subtracting a constant does not change a variance)}
 \\
 &= \sum_{t_i \le t} \frac{1}{\cs_i^2}\frac{\cs_i(1-\cs_i)}{r_i}
-&& \text{(variance of } \hat{\cs}_i \text{)}
+&& \text{(variance of } \est{\cs}_i \text{)}
 \\
 &= \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
 && \text{(cancel } \cs_i \text{)}
@@ -112,17 +112,17 @@ $$
 $$ {#eq-var-km-approx}
 
 To [estimate](@sds:def-estimate) this variance,
-replace $\surv(t)$ with $\esurv(t)$ and each $\cs_i$ with $\hat{\cs}_i$.
+replace $\surv(t)$ with $\esurv(t)$ and each $\cs_i$ with $\est{\cs}_i$.
 Each term of the sum becomes:
 
 $$
 \ba
-\frac{1-\hat{\cs}_i}{\hat{\cs}_i r_i}
-&= \frac{1-\hat{\cs}_i}{r_i-d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(} \hat{\cs}_i r_i = r_i-d_i \text{)}
+\frac{1-\est{\cs}_i}{\est{\cs}_i r_i}
+&= \frac{1-\est{\cs}_i}{r_i-d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(} \est{\cs}_i r_i = r_i-d_i \text{)}
 \\
 &= \frac{d_i/r_i}{r_i-d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(} 1-\hat{\cs}_i = d_i/r_i \text{)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(} 1-\est{\cs}_i = d_i/r_i \text{)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\
 &= \frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(simplify the fraction)}
