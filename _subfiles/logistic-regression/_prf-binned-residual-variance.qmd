@@ -1,0 +1,19 @@
+:::{.proof}
+
+$$
+\ba
+\Var{\smean{\Devn}}
+&= \Var{\avgto{i}{m} \devof{\Outvar_i}{\prob_i}}
+\\ &\quad \text{(definition of } \smean{\Devn} \text{)}
+\\ &= \frac{1}{\sqf{m}} \Var{\sumto{i}{m} \devof{\Outvar_i}{\prob_i}}
+\\ &\quad \text{(factor out the square of } 1/m \text{)}
+\\ &= \frac{1}{\sqf{m}} \sumto{i}{m} \Var{\devof{\Outvar_i}{\prob_i}}
+\\ &\quad \text{(independent outcomes)}
+\\ &= \frac{1}{\sqf{m}} \sumto{i}{m} \Var{\Outvar_i}
+\\ &\quad \text{(subtracting a constant doesn't change a variance)}
+\\ &= \frac{1}{\sqf{m}} \sumto{i}{m} \prob_i \devof{1}{\prob_i}
+\\ &\quad \text{(variance of a Bernoulli outcome)}
+\ea
+$$ {#eq-binned-residual-variance-steps}
+
+:::

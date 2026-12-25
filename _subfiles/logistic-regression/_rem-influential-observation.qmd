@@ -1,0 +1,10 @@
+:::{#rem-influential-observation}
+#### Check an influential observation, don't delete it
+
+A large [dfbetas](#def-dfbetas) is a reason to look,
+not a reason to delete.
+First check the record for mistakes.
+If the values are correct,
+keep the [observation](@sds:def-observation),
+and report how the [estimate](@sds:def-estimate) changes without it.
+:::
