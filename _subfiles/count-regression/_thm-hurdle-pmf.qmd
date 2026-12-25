@@ -1,16 +1,16 @@
 :::{#thm-hurdle-pmf}
 #### The two parts of a hurdle Poisson model multiply to give the probability of each positive count
 
-In a hurdle Poisson regression model (@def-hurdle-reg),
+In a [hurdle Poisson regression model](#def-hurdle-reg),
 let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
-Then the probability of a zero is $1 - \probs_+$,
+Then the [probability](@pds:def-probability) of a zero is $1 - \probs_+$,
 and the probability of a positive count is $\probs_+$ times its zero-truncated Poisson probability:
 
 $$
 \condPr{\Outvar = \outvar}{\vX = \vx, T = t}
 = \begin{cases}
 1 - \probs_+ & \text{if } \outvar = 0 \\
-\probs_+ \dfrac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar} \paren{1 - \expf{-\mean_0}}} & \text{if } \outvar \geq 1
+\probs_+ \dfrac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \dfrac{1}{1 - \expf{-\mean_0}} & \text{if } \outvar \geq 1
 \end{cases}
 $$ {#eq-hurdle-pmf}
 :::

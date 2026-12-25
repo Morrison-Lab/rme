@@ -12,10 +12,10 @@ $$
 && \text{(} W = \outvar \text{ implies } W > 0 \text{)} \\
 &= \frac{\Prf{W = \outvar}}{1 - \Prf{W = 0}}
 && \text{(complement)} \\
-&= \frac{\mean_0^{\outvar} \expf{-\mean_0} / \factorial{\outvar}}{1 - \expf{-\mean_0}}
-&& \text{(Poisson PMF)} \\
-&= \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar} \paren{1 - \expf{-\mean_0}}}
-&& \text{(simplify)}
+&= \frac{\Prf{W = \outvar}}{1 - \expf{-\mean_0}}
+&& \text{(Poisson, at 0)} \\
+&= \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+&& \text{(Poisson, at } \outvar \text{)}
 \ea
 $$ {#eq-ztp-pmf-proof}
 :::

@@ -1,5 +1,5 @@
 ::: proof
-Every probability and mean in this proof is conditional on $\vX = \vx$ and $T = t$,
+Every [probability](@pds:def-probability) and [mean](@pds:def-expectation) in this proof is [conditional on](@pds:def-conditional-prob) $\vX = \vx$ and $T = t$,
 which we leave out of the notation.
 By the [law of total expectation](@pds:thm-lie):
 
@@ -19,5 +19,5 @@ $$
 \ea
 $$ {#eq-hurdle-mean-proof}
 
-The last step uses the zero-truncated Poisson mean, @eq-ztp-mean.
+The last step uses the mean of the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), @eq-ztp-mean.
 :::

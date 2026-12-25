@@ -22,5 +22,5 @@ $$
 \ea
 $$ {#eq-exm-hurdle-mean}
 
-People with this covariate pattern shared about `r round(hurdle_overall_mean, 2)` syringes on average.
+People with this [covariate pattern](@sds:def-covariate-pattern) shared about `r round(hurdle_overall_mean, 2)` syringes on average.
 :::

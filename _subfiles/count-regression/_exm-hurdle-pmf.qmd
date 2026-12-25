@@ -1,9 +1,9 @@
 :::{#exm-hurdle-pmf}
-#### Probabilities of zero, one and two shared syringes
+#### Probabilities of the first few counts of shared syringes
 
 In @exm-hurdle-reg,
 $\probs_+ = `r hurdle_pi`$ and $\mean_0 = `r hurdle_mean0`$.
-The code applies @thm-hurdle-pmf to the counts 0 through 8.
+The code applies @thm-hurdle-pmf to the [counts](@sds:def-count) 0 through 8.
 
 ```{r}
 #| label: exm-hurdle-pmf-calc
@@ -17,7 +17,7 @@ hurdle_pmf <- ifelse(
 hurdle_overall_mean <- hurdle_pi * hurdle_mean0 / (1 - exp(-hurdle_mean0))
 ```
 
-The probabilities of 0, 1 and 2 shared syringes are
+The [probabilities](@pds:def-probability) of 0, 1, and 2 shared syringes are
 `r paste(round(hurdle_pmf[1:3], 3), collapse = ", ")`.
 @fig-hurdle-pmf compares the model with a [Poisson distribution](@pds:def-poisson) that has the same mean.
 The hurdle model puts more probability on zero and on counts of 3 or more,
@@ -45,8 +45,8 @@ ggplot(hurdle_data) +
   theme(legend.position = "bottom")
 ```
 
-Hurdle Poisson model with $\probs_+ = `r hurdle_pi`$ and $\mean_0 = `r hurdle_mean0`$,
-and a Poisson distribution with the same mean
+The [hurdle Poisson regression model](#def-hurdle-reg) of @exm-hurdle-reg,
+and a [Poisson distribution](@pds:def-poisson) with the same mean
 
 :::
 

@@ -10,8 +10,8 @@ ztp_mean0 <- 2
 Suppose that the [number](@sds:def-count) of syringes shared in a month
 has a [Poisson distribution](@pds:def-poisson) with [mean](@pds:def-expectation) $\mean_0 = `r ztp_mean0`$.
 If we keep only the people who shared at least one syringe,
-their counts have the zero-truncated Poisson distribution with parameter $\mean_0 = `r ztp_mean0`$ (@def-zero-truncated-poisson).
-@fig-zero-truncated-poisson compares the two distributions.
+their [counts](@sds:def-count) have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mean_0 = `r ztp_mean0`$.
+@fig-zero-truncated-poisson compares the two [distributions](@pds:def-distribution).
 Dropping the zeros leaves the shape of the rest unchanged:
 every positive count becomes more probable by the same factor.
 
@@ -41,8 +41,8 @@ ggplot(ztp_data) +
   theme(legend.position = "bottom")
 ```
 
-Poisson distribution with mean `r ztp_mean0`,
-and the zero-truncated Poisson distribution with the same parameter
+[Poisson distribution](@pds:def-poisson) with mean `r ztp_mean0`,
+and the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with the same parameter
 
 :::
 

@@ -15,7 +15,7 @@ $$
 \ea
 $$ {#eq-ztp-mean-proof-total}
 
-The zero-truncated Poisson distribution is the distribution of $W$ given $W > 0$, so:
+The [zero-truncated Poisson distribution](#def-zero-truncated-poisson) is the [distribution](@pds:def-distribution) of $W$ given $W > 0$, so:
 
 $$
 \ba
@@ -29,7 +29,7 @@ $$
 &= \frac{\mean_0}{1 - \Prf{W = 0}}
 && \text{(complement)} \\
 &= \frac{\mean_0}{1 - \expf{-\mean_0}}
-&& \text{(Poisson PMF at 0)}
+&& \text{(Poisson, at 0)}
 \ea
 $$ {#eq-ztp-mean-proof}
 

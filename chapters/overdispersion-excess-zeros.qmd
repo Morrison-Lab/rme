@@ -210,14 +210,6 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_exm-hurdle-mean.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include _subfiles/count-regression/_exr-hurdle-variance.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/count-regression/_sol-hurdle-variance.qmd >}}
-
 # References {.unnumbered}
 
 ::: {#refs}
