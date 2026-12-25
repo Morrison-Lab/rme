@@ -5,6 +5,10 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-1.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-lm-general-form.qmd >}}
+
 ---
 
 ## Motivating example: birthweights and gestational age {.smaller}
