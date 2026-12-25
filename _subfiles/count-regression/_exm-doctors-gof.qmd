@@ -1,0 +1,90 @@
+:::{#exm-doctors-gof}
+#### Testing the fit of the British doctors models
+
+We compute the [deviance](linear-models-fit-and-selection.qmd#def-deviance) $D$ with @thm-pois-deviance,
+and the [Pearson chi-squared statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm) $X^2$,
+for the model in @exm-doctors-offset and for the one in @exm-doctors-rr-by-age:
+
+```{r}
+#| code-fold: show
+fit_tests <- function(fit, model) {
+  y <- fit$y
+  mu <- fitted(fit)
+  tibble(
+    Model = model,
+    statistic = c("Deviance", "Pearson"),
+    value = c(2 * sum(y * log(y / mu)), sum((y - mu)^2 / mu)),
+    df = df.residual(fit),
+    p = pchisq(value, df = df, lower.tail = FALSE)
+  )
+}
+doctors_gof <- bind_rows(
+  fit_tests(doctors_adjusted, "One rate ratio"),
+  fit_tests(doctors_interaction, "Rate ratio depends on age")
+)
+stopifnot(all.equal(doctors_gof$value[1], deviance(doctors_adjusted)))
+```
+
+```{r}
+#| code-fold: true
+gof_one <- doctors_gof[doctors_gof$Model == "One rate ratio", ]
+gof_age <- doctors_gof[doctors_gof$Model != "One rate ratio", ]
+```
+
+The [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) has one parameter for each of the `r nrow(doctors)` groups,
+so the degrees of freedom of the [deviance test](multiple-logistic-regression.qmd#def-deviance-test) are `r nrow(doctors)` minus the number of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+
+::: {#tbl-doctors-gof}
+
+```{r}
+#| code-fold: true
+knitr::kable(
+  doctors_gof,
+  digits = c(0, 0, 2, 0, 3),
+  col.names = c("Model", "Statistic", "Value", "Degrees of freedom", "p-value")
+)
+```
+
+Goodness-of-fit statistics for two models of the British doctors [data](@sds:def-data-set)
+
+:::
+
+In @tbl-doctors-gof, the model with one [rate ratio](#def-rate-ratio-patterns) for smoking does not fit well
+(p = `r signif(gof_one$p[1], 2)` for the deviance).
+The model in which the rate ratio depends on age fits better with one parameter fewer
+(p = `r signif(gof_age$p[1], 2)`).
+@fig-doctors-gof shows where the first model fails:
+among non-smokers, it expects too many deaths at the youngest ages and too few at the oldest.
+
+::: {#fig-doctors-gof}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1."
+doctors_residuals <- bind_rows(
+  mutate(
+    doctors,
+    model = "One rate ratio",
+    r = residuals(doctors_adjusted, type = "pearson")
+  ),
+  mutate(
+    doctors,
+    model = "Rate ratio depends on age",
+    r = residuals(doctors_interaction, type = "pearson")
+  )
+)
+ggplot(doctors_residuals) +
+  aes(x = age_group, y = r, color = smoking, shape = smoking) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_point(size = 2.5) +
+  facet_wrap(~model) +
+  labs(x = "Age (years)", y = "Pearson residual", color = NULL, shape = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm) of two models of the British doctors [data](@sds:def-data-set)
+
+:::
+
+:::

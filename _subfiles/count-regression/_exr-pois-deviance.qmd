@@ -1,0 +1,9 @@
+:::{#exr-pois-deviance}
+#### The deviance of a Poisson regression model
+
+Suppose that a [Poisson regression model](#def-poisson-reg) has an intercept,
+and that $\evb$ is its [maximum likelihood estimate](@sds:def-mle).
+Use the [deviance residuals](#thm-pois-deviance-residual) and @thm-pois-fitted-totals
+to find the [deviance](linear-models-fit-and-selection.qmd#def-deviance) $D$ of the model.
+
+:::

@@ -1,0 +1,18 @@
+:::{#rem-pois-gof-small-means}
+#### These tests need large enough fitted counts
+
+```{r}
+#| code-fold: true
+smallest_doctors <- min(fitted(doctors_adjusted))
+needles_below_1 <- sum(fitted(glm1) < 1)
+```
+
+The [chi-squared distribution](@sds:def-chi-square-dist) of $D$ and $X^2$ is an approximation,
+and it is poor when many [fitted](Linear-models-overview.qmd#def-fitted-value) [counts](@sds:def-count) are small [@dunn2018generalized, Chapter 7].
+In the British doctors data, the smallest fitted count is `r round(smallest_doctors, 1)` deaths.
+In the needle-sharing model, `r needles_below_1` of the `r nobs(glm1)` participants have a fitted count under 1,
+because each row there is one person and not a group.
+So we do not read a p-value from the deviance of that model.
+Its [Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm) in @exm-needle-sharing-dx still show that it fits badly.
+
+:::
