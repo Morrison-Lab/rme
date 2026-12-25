@@ -1,0 +1,23 @@
+::::{#tbl-outcome-event-wcgs}
+
+```{r}
+#| label: outcome-event-wcgs-table
+#| code-fold: true
+wcgs_events |>
+  dplyr::filter(typchd69 %in% c("None", "infdeath", "angina")) |>
+  dplyr::slice_head(n = 1, by = typchd69) |>
+  dplyr::mutate(
+    typchd69 = dplyr::case_match(
+      as.character(typchd69),
+      "None" ~ "none",
+      "infdeath" ~ "heart attack or CHD death",
+      "angina" ~ "angina"
+    )
+  ) |>
+  dplyr::select(id, chd69, typchd69, time169) |>
+  knitr::kable()
+```
+
+One CHD [event](#def-outcome-event), recorded in three columns, for three men in the Western Collaborative Group Study.
+
+::::

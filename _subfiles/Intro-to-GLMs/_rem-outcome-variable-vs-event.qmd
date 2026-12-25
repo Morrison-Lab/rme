@@ -1,0 +1,22 @@
+:::{#rem-outcome-variable-vs-event}
+#### "Outcome" can mean the variable or the event
+
+<!-- one-point-remark-ok: the one point is which sense of the word applies -->
+
+An [outcome event](#def-outcome-event) happens to a person;
+an [outcome variable](#def-outcome) is a column of the [data](@sds:def-data-set).
+People use "outcome" alone for both:
+
+- "The [risk](logistic-regression.qmd#def-risk-epi) of the outcome" means the event, <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+  because a risk is the [probability](@pds:def-probability) that something happens.
+- "The [mean](@pds:def-expectation) of the outcome" means the variable,
+  because only a number has a mean.
+
+If a binary outcome variable is coded 1 for people with the event and 0 for everyone else,
+the two phrases describe the same number:
+the mean of the variable is the risk of the event.
+
+In these notes, "outcome" alone means the outcome variable.
+In probability, the word has a third meaning:
+[one way that a random procedure can end](@pds:def-experiment-outcome).
+:::

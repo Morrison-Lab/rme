@@ -1,0 +1,33 @@
+:::{#exm-outcome-event-wcgs}
+#### Three outcome variables from one outcome event
+
+<!-- no-figure: the example shows how one event is recorded in columns, which a table shows directly -->
+
+```{r}
+#| label: outcome-event-wcgs-data
+#| code-fold: true
+wcgs_events <- readRDS(here::here("inst/extdata/wcgs.rds"))
+n_chd <- sum(wcgs_events$chd69 == "Yes")
+```
+
+The Western Collaborative Group Study followed `r format(nrow(wcgs_events), big.mark = ",")` men
+for coronary heart disease (CHD) [@rosenman1975coronary].
+The [outcome event](#def-outcome-event) is a CHD event, such as a heart attack.
+It happened to `r n_chd` of the men during the study.
+
+The [data set](@sds:def-data-set) records this one event in three [outcome variables](#def-outcome):
+
+- `chd69`, a [binary variable](@sds:def-binary-var):
+  whether the event happened
+- `typchd69`, a [categorical variable](@sds:def-categorical-var):
+  which type of event happened, if any
+- `time169`, a number of days:
+  the time until the event, or until the end of follow-up for a man without one
+
+@tbl-outcome-event-wcgs shows three of the men.
+Each variable leads to a different regression model:
+[logistic regression](logistic-regression.qmd#def-logistic-regression) for `chd69`, <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+for example, and [survival analysis](intro-to-survival-analysis.qmd) for `time169` together with `chd69`. <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+
+{{< include _subfiles/Intro-to-GLMs/_tbl-outcome-event-wcgs.qmd >}}
+:::
