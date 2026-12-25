@@ -105,7 +105,8 @@ $$
 = \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
 $$ {#eq-se-fitted-slr}
 
-It increases as $a$ moves away from $\smean{a}$ in either direction.
+It increases as $a$ moves away from $\smean{a}$ in either direction,
+because $\sqf{a - \smean{a}}$ does.
 
 {{< slidebreak >}}
 

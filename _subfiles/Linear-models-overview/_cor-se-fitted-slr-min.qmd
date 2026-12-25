@@ -1,7 +1,8 @@
 :::{#cor-se-fitted-slr-min}
 #### The confidence band of a simple linear regression is narrowest at the average covariate value
 
-Suppose that the conditions of @thm-var-fitted-slr hold.
+Suppose that the conditions of @thm-var-fitted-slr hold,
+and that there are at least three [observations](@sds:def-observation).
 Then the 95% [confidence interval](#thm-ci-mean) for the [mean](@pds:def-expectation) $\mean(a)$ is narrowest at the average [covariate](@sds:def-covariate) value.
 In symbols, its [half-width](@sds:def-margin-error) at every value $a$ is at least its half-width at $\smean{a}$:
 
