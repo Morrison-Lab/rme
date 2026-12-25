@@ -16,7 +16,7 @@ format:
 
 <!-- check-sources-record: allow: R loads every CSV file in data/ as a data set, so a sources record there breaks the package build; the pull request description lists the sources surveyed -->
 
-Most studies fail to record some of the values that they set out to collect.
+Most studies fail to record some of the values that they planned to record.
 People skip visits, decline to answer questions, and drop out of the study.
 Laboratories lose blood tubes.
 The reasons for the missing values decide how much they distort an analysis,
