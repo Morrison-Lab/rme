@@ -65,9 +65,9 @@ and they pull the early average toward 0.
 
 The approximation in @thm-scaled-schoenfeld is rough here,
 because the [risk-set covariance matrices](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov) are not nearly the same.
-The [variance](@pds:def-variance) of the score in the risk set falls from `r round(score_var[[1]])` at the first failure to `r round(score_var[[2]])` at the last.
+The [variance](@pds:def-variance) of the score in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) falls from `r round(score_var[[1]])` at the first failure to `r round(score_var[[2]])` at the last.
 Two patients also failed on day `r tied_day`,
-but they have the same covariates,
+but they have the same [covariates](@sds:def-covariate),
 so the tie doesn't change these values.
 
 ::::{#fig-scaled-schoenfeld-score}

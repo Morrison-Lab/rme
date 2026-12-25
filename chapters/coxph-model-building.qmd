@@ -454,7 +454,7 @@ A trend signals non-proportionality.
 A smooth curve through them [estimates](@sds:def-estimate) the [coefficient](@lads:def-linear-combination) at each time.
 If the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) holds,
 the curve should be close to a horizontal line.
-A trend in the curve is evidence against the assumption.
+A trend in the curve makes us doubt the assumption.
 :::
 
 {{< slidebreak >}}
