@@ -3,7 +3,7 @@
 
 With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in one group, $(O_g - E_g)^2$,
 divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\widehat{\Varf{O_g - E_g}}$ of that gap,
-is approximately [chi-squared](@sds:def-chi-square-dist) with one degree of freedom when the groups have the same [survival function](#def-surv-fn).
+approximately has the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$ when the groups have the same [survival function](#def-surv-fn).
 For either $g \in \{1, 2\}$,
 
 $$
