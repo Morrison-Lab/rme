@@ -21,5 +21,5 @@ $$
 \ea
 $$ {#eq-gaussian-deviance-three-points}
 
-If the known [variance](@pds:def-variance) is $\ss = 1$, the [deviance](#def-deviance) is $D = 1.5/1 = 1.5$.
+If the known [variance](@pds:def-variance) is $\ss = 1$, then by @eq-gaussian-deviance-no-replicates the [deviance](#def-deviance) is $D = 1.5/1 = 1.5$.
 :::
