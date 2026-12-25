@@ -258,8 +258,8 @@ In this section, $\Outvar$ is again the variable with missing values,
 $R$ is its [observation indicator](#def-observation-indicator),
 and $\Predvar$ stands for the predictors that are recorded for everyone.
 
-From here on,
-we treat the HERS women as a [sample](@sds:def-sample) from a larger [population](@sds:def-population),
+The examples in @sec-missing-data-mechanisms treat the HERS women as a whole [population](@sds:def-population).
+In this section, we treat them as a [sample](@sds:def-sample) from a larger population,
 so even the mean of all their values has a [standard error](@sds:def-standard-error).
 
 To compare a correction with the truth,
