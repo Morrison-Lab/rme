@@ -81,7 +81,9 @@ They have the property:
 For routine plotting and reporting in epidemiology, these bands are the right thing to display.
 If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: `gratia::smooth_samples()` (gratia >= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via `mgcv::rmvn()` with the fitted `Vp`).
 See [@wood2017generalized, §6.10] for the underlying theory.
-Note that `simulate(m_gam)` is a *different* tool --- it returns simulated [outcomes](Intro-to-GLMs.qmd#def-outcome), with the coefficients held at their [estimates](@sds:def-estimate), not smooth-coefficient draws, so it's appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
+Note that `simulate(m_gam)` is a *different* tool ---
+it returns simulated [outcomes](Intro-to-GLMs.qmd#def-outcome), with the coefficients held at their [estimates](@sds:def-estimate), not smooth-coefficient draws,
+so it's appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
 
 ## Comparing models
 

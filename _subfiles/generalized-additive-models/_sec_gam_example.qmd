@@ -166,7 +166,8 @@ and the [GLM](Intro-to-GLMs.qmd#def-glm)'s is the smaller.
 When most smooths have an EDF near 1,
 as three of the four do here,
 the GLM is the parsimonious choice.
-The GAM earns its extra complexity only when one or more smooths show clear curvature
+The GAM earns its extra complexity only
+when one or more smooths show clear curvature
 and the curve plots reveal a substantively interesting shape.
 If they do, the GAM is the better report.
 

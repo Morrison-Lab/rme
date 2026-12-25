@@ -52,10 +52,14 @@ The strict-additivity restriction can be relaxed when needed.
 The two standard escape hatches are:
 
 - **Predictor-by-factor interactions.**
-  A smooth that varies by category --- e.g. an age effect that's different for Type A and Type B behavior patterns (`dibpat`) --- is fit via `s(age, by = dibpat)` in `mgcv`.
+  A smooth that varies by category ---
+  e.g. an age effect that's different for Type A and Type B behavior patterns (`dibpat`) ---
+  is fit via `s(age, by = dibpat)` in `mgcv`.
   This term gives each level its own smooth:
   $f_A(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type A}} + f_B(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type B}}$.
-  When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (each level's smooth is centered to have mean zero over all the [data](@sds:def-data-set), so the level-specific [intercept terms](@sds:def-slr-intercept) have to come from somewhere else).
+  When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability
+  (each level's smooth is centered to have mean zero over all the [data](@sds:def-data-set),
+  so the level-specific [intercept terms](@sds:def-slr-intercept) have to come from somewhere else).
   The correct idiom is:
   ```{r}
   gam(chol ~ dibpat + s(age, by = dibpat), data = wcgs, method = "REML")
