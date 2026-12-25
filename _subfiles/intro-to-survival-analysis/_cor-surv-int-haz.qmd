@@ -29,14 +29,14 @@ because a [continuous random variable](@pds:def-continuous-rv) has no single tim
 By @thm-h-logS, the [derivative](@mds:def-derivative) of $-\log{\survf{u}}$ is $\haz(u)$,
 except at the [finitely many](@mcs:def-finite-set) times where the [density function](@pds:def-pdf) isn't [continuous](@mds:def-continuous).
 Those times split the period from 0 to $t$ into stretches.
-On every closed interval inside a stretch,
-the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives the [integral](@mds:def-riemann-integral) of the hazard
+On every [closed interval](@mcs:def-closed-interval) inside a stretch,
+the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives the [integral](@mds:def-riemann-integral) of the [hazard](#def-hazard)
 as the change in $-\log{\survf{u}}$.
-Now let the ends of the interval approach the ends of the stretch.
+Now let the ends of the [interval](@mcs:def-interval) approach the ends of the stretch.
 The change in $-\log{\survf{u}}$ approaches its change over the whole stretch,
 because $-\log{\survf{u}}$ is continuous.
-If the hazard has no upper bound near an end,
-this [limit](@mds:def-limit) is what the integral means there.
+If the hazard has no [upper bound](@mds:def-upper-bound) near an end,
+this [limit](@mds:def-limit) defines the integral there.
 Adding the stretches cancels the values where they meet:
 
 $$

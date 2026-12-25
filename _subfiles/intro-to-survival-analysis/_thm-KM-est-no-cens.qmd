@@ -104,6 +104,6 @@ Before the first of the $k$ times, $m$ is 0 and the product is empty,
 so both sides of @eq-prf-km-no-cens equal 1.
 
 Just after the third event time, $m$ is 3, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
-and these steps give the expressions in the theorem.
+and these steps give the [expressions](@mcs:def-expression) in @thm-KM-est-no-cens.
 
 :::
