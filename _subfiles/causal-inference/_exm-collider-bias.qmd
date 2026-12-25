@@ -34,7 +34,8 @@ $$ \ba \condE{\Outvar}{\Predvar = \predvar, L = l}
 \ea
 $$ {#eq-collider-bias-slope}
 
-The symmetry step holds because $\Outvar$ and $\eps$ are independent with the same [distribution](@pds:def-distribution),
+The symmetry step holds
+because $\Outvar$ and $\eps$ are independent with the same [distribution](@pds:def-distribution),
 so they have the same [mean](@pds:def-expectation) given their sum.
 Those two [means](@pds:def-expectation) add up to the sum,
 so each is half of it.
