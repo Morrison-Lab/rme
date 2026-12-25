@@ -87,31 +87,9 @@ wcgs <- wcgs |>
 
 ### What's in the data {.smaller}
 
-::: notes
 @tbl-wcgs-demos summarizes the data.
-:::
 
-:::{#tbl-wcgs-demos}
-
-```{r}
-library(gtsummary)
-wcgs |>
-  dplyr::select(
-    -dplyr::all_of(c("id", "uni", "t1"))
-  ) |>
-  gtsummary::tbl_summary(
-    by = "chd69",
-    missing_text = "Missing"
-  ) |>
-  gtsummary::add_p() |>
-  gtsummary::add_overall() |>
-  gtsummary::bold_labels() |> 
-  gtsummary::separate_p_footnotes()
-```
-
-Baseline characteristics by CHD status at end of follow-up
-
-:::
+{{< include _subfiles/logistic-regression/_tbl-wcgs-demos.qmd >}}
 
 ### Data by age and personality type
 
@@ -293,16 +271,23 @@ chd_glm_contrasts |>
 
 ### Stratified parametrization
 
-We could instead use a stratified parametrization:
+We could instead use a stratified parametrization,
+which gives each personality type
+its own intercept and its own age slope.
+Writing $\gamma_B, \gamma_A$ for the stratum-specific intercepts
+and $\delta_B, \delta_A$ for the stratum-specific age slopes:
+
+$$
+\eta(p, a) \eqdef
+\gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
+$$ {#eq-wcgs-model-strat}
 
 ```{r}
-#| results: asis
 chd_glm_strat <- glm(
   "formula" = chd69 == "Yes" ~ dibpat + dibpat:age - 1,
   "data" = wcgs,
   "family" = binomial(link = "logit")
 )
-equatiomatic::extract_eq(chd_glm_strat)
 ```
 
 ```{r}
@@ -330,9 +315,7 @@ Compare with @tbl-model-corner-point.
 
 {{< slidebreak >}}
 
-:::{#exr-strat-to-contrast}
-If I give you model 1, how would you get the coefficients of model 2?
-:::
+{{< include _subfiles/logistic-regression/_exr-strat-to-contrast.qmd >}}
 
 {{< slidebreak >}}
 
@@ -346,15 +329,7 @@ $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa$$
 
 Model 2 is the stratified parametrization
 fitted in `chd_glm_strat`,
-which gives each personality type
-its own intercept and its own age slope.
-Writing $\gamma_B, \gamma_A$ for the stratum-specific intercepts
-and $\delta_B, \delta_A$ for the stratum-specific age slopes:
-
-$$
-\eta(p, a) \eqdef
-\gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
-$$ {#eq-wcgs-model-strat}
+with linear predictor @eq-wcgs-model-strat.
 
 The two parametrizations span the same set of linear-predictor functions,
 so both models have the same fitted linear predictor $\eta(p, a)$.

@@ -1,0 +1,4 @@
+:::{#exr-strat-to-contrast}
+How would you compute the [coefficients](#def-linear-predictor) of the stratified parametrization (@eq-wcgs-model-strat)
+from the coefficients of the corner-point parametrization (@eq-wcgs-model-1)?
+:::
