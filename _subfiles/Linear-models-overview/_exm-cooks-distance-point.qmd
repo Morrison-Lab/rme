@@ -3,7 +3,7 @@
 
 @fig-bw-cooks-distance is the [Cook's distance plot](#def-cooks-distance-plot) for the birthweight [data set](@sds:def-data-set).
 In the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-the first baby has [Cook's distance](#def-cooks-distance) $D_1 = `r round(cooks.distance(bw_lm2)[[1]], 2)`$.
+the first baby (a girl born at `r bw$age[[1]]` weeks) has [Cook's distance](#def-cooks-distance) $D_1 = `r round(cooks.distance(bw_lm2)[[1]], 2)`$.
 So the plot has a vertical line at 1,
 from 0 up to `r round(cooks.distance(bw_lm2)[[1]], 2)`.
 
