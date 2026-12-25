@@ -116,7 +116,7 @@ and $\smean{\stdresid}$ is the [sample mean](@sds:def-sample-mean) of the standa
 The [numerator](@mds:def-numerator) uses the ordered [standardized residuals](#def-stred) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
 while the [denominator](@mds:def-denominator) uses the original (unordered) standardized residuals.
 
-If residuals are Gaussian,
+If the standardized residuals are Gaussian,
 $W$ tends to be close to 1.
 Small $W$ (and small p-value)
 indicates departure from normality.
