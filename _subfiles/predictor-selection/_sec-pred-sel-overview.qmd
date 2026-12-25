@@ -33,18 +33,18 @@ Use statistical tests to decide which predictors to include.
 Examples include forward selection, backward elimination,
 and stepwise selection.
 These methods have well-known problems and should be used with caution
-(see @sec-pred-sel-stepwise).
+(see [stepwise selection](automated-predictor-selection.qmd#sec-pred-sel-stepwise)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 3. **Criterion-based selection**:
 Compare models using information criteria such as [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) or [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic).
 These criteria balance model fit against complexity
-(see @sec-pred-sel-aic-bic).
+(see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 4. **Penalized regression**:
 Use regularization methods (such as the LASSO)
 that shrink coefficients toward zero,
 effectively performing selection and estimation simultaneously
-(see @sec-pred-sel-lasso).
+(see [the LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 ## The role of subject-matter knowledge {#sec-pred-sel-subject-matter}
 

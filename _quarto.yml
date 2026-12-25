@@ -23,12 +23,15 @@ format:
 # (version in its `_extension.yml`); it labels each highlighted code block with its language (R,
 # Python, Julia, ...) in the HTML and revealjs formats, and leaves PDF alone.
 filters:
-  # Short links to the other lab sites, from the lab's shared extension Morrison-Lab/qwx
+  # Short links, from the lab's shared extension Morrison-Lab/qwx
   # (update it with `quarto update Morrison-Lab/qwx`, never by hand).
   # `cross-site-xrefs.lua` turns `@mds:def-foo` and `[text](@mds:def-foo)`
   # into a link to that lab site.
-  # It comes first, so later filters see links, not citations.
+  # `cross-page-refs.lua` turns `@def-foo` and `[text](#def-foo)` into a link
+  # to the chapter that defines the id, when the current page does not.
+  # They come first, so later filters see links, not citations.
   - _extensions/Morrison-Lab/qwx/cross-site-xrefs.lua
+  - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
   - d-morrison/div-anchors
   - d-morrison/equation-anchors
   - d-morrison/code-language-labels
@@ -39,6 +42,11 @@ filters:
 # Shared with the other lab notes sites; see latex-macros/citations/README.md.
 # Set here, not beside `bibliography:`, so every profile and format gets it.
 csl: latex-macros/citations/numeric-author.csl
+
+# Read by cross-page-refs.lua. No other lab site is a submodule here,
+# so an id that no chapter defines is left alone.
+cross-page-refs:
+  fallbacks: []
 
 editor_options:
   chunk_output_type: console
