@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 20:36:42 (UTC)
+Last modified: 2026-12-25: 20:55:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -659,16 +659,22 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > Show R code
 >
 > ``` downlit
-> rss_bw <- c(
->   "Null" = deviance(lm0),
->   "No interaction" = deviance(bw_lm1),
->   "Interaction" = deviance(bw_lm2),
->   "Saturated" = deviance(lm_max)
+> bw_models <- list(
+>   "Null" = lm0,
+>   "No interaction" = bw_lm1,
+>   "Interaction" = bw_lm2,
+>   "Saturated" = lm_max
 > )
+> rss_bw <- purrr::map_dbl(bw_models, deviance)
 > rss_bw_sat <- rss_bw[["Saturated"]]
 > var_bw <- sigma(bw_lm2)^2
 > dev_bw <- (rss_bw - rss_bw_sat) / var_bw
-> tex_num <- function(x) format(round(x), big.mark = "{,}", scientific = FALSE)
+> tex_num <- function(x) {
+>   round(x) |> format(big.mark = "{,}", scientific = FALSE)
+> }
+> round(dev_bw, 2)
+> #>           Null No interaction    Interaction      Saturated 
+> #>          43.10           7.20           7.01           0.00
 > ```
 >
 > In the birthweight [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), some babies have the same sex and gestational age, so the [saturated model](#def-saturated-model) does not fit every baby exactly: its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is 423,783 squared grams. The [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) has a [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of 652,425 and a [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 32,621. By [Equation 3](#eq-gaussian-deviance), its [deviance](#def-deviance) is:
@@ -686,11 +692,13 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > >
 > > ``` downlit
 > > rss_parts <- c("Saturated model's RSS", "Excess over the saturated model")
-> > data.frame(
-> >   model = factor(rep(names(rss_bw), 2), levels = names(rss_bw)),
-> >   part = factor(rep(rss_parts, each = 4), levels = rev(rss_parts)),
-> >   rss = c(rep(rss_bw_sat, 4), rss_bw - rss_bw_sat) / 1000
-> > ) |>
+> > rss_model_names <- names(rss_bw)
+> > bar_model <- rep(rss_model_names, 2) |> factor(levels = rss_model_names)
+> > parts_top_first <- rev(rss_parts)
+> > bar_part <- rep(rss_parts, each = 4) |> factor(levels = parts_top_first)
+> > saturated_heights <- rep(rss_bw_sat, 4)
+> > bar_heights <- c(saturated_heights, rss_bw - rss_bw_sat) / 1000
+> > tibble::tibble(model = bar_model, part = bar_part, rss = bar_heights) |>
 > >   ggplot2::ggplot(ggplot2::aes(x = model, y = rss, fill = part)) +
 > >   ggplot2::geom_col() +
 > >   ggplot2::labs(
@@ -805,7 +813,9 @@ The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denom
 > dev_drop_bw <- dev_bw[["No interaction"]] - dev_bw[["Interaction"]]
 > f_bw_right <- dev_drop_bw / (rss_bw[["Interaction"]] / var_bw / df_bw)
 > f_bw_wrong <- dev_drop_bw / (dev_bw[["Interaction"]] / df_bw)
-> stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
+> f_bw_anova <- anova(bw_lm1, bw_lm2)$F[2]
+> f_bw_agrees <- all.equal(f_bw_right, f_bw_anova) |> isTRUE()
+> stopifnot(f_bw_agrees)
 > ```
 >
 > For the birthweight models without and with the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), the difference of the [deviances](#def-deviance) is 0.195. The [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) has one extra [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Here $n- p_2 = 24 - 4 = 20$. Substituting into [Equation 11](#eq-gaussian-f-from-deviances):
@@ -2103,26 +2113,35 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > > ``` downlit
 > > set.seed(204)
 > > angle <- pi / 6
-> > rot <- cbind(c(cos(angle), sin(angle)), c(-sin(angle), cos(angle)))
-> > sim_errors <- matrix(rnorm(2000, sd = 2), ncol = 2)
+> > cos_angle <- cos(angle)
+> > sin_angle <- sin(angle)
+> > # matrix() fills one column at a time
+> > rot_entries <- c(cos_angle, sin_angle, -sin_angle, cos_angle)
+> > rot <- matrix(rot_entries, nrow = 2)
+> > sim_errors <- rnorm(2000, sd = 2) |> matrix(ncol = 2)
 > > sim_z <- sim_errors %*% rot / 2
+> > sd_z1 <- sd(sim_z[, 1])
+> > sd_z2 <- sd(sim_z[, 2])
+> > cor_z <- cor(sim_z[, 1], sim_z[, 2])
 > > panels <- c("Errors", "Rotated and divided by \u03c3")
-> > rot_data <- data.frame(
-> >   x = c(sim_errors[, 1], sim_z[, 1]),
-> >   y = c(sim_errors[, 2], sim_z[, 2]),
-> >   panel = factor(rep(panels, each = 1000), levels = panels)
+> > first_coord <- c(sim_errors[, 1], sim_z[, 1])
+> > second_coord <- c(sim_errors[, 2], sim_z[, 2])
+> > point_panel <- rep(panels, each = 1000) |> factor(levels = panels)
+> > rot_data <- tibble::tibble(
+> >   x = first_coord, y = second_coord, panel = point_panel
 > > )
-> > arrows <- data.frame(
-> >   xend = 4 * rot[1, ],
-> >   yend = 4 * rot[2, ],
-> >   panel = factor(panels[1], levels = panels)
+> > arrow_panel <- factor(panels[1], levels = panels)
+> > arrows <- tibble::tibble(
+> >   xend = 4 * rot[1, ], yend = 4 * rot[2, ], panel = arrow_panel
 > > )
+> > arrow_head_size <- grid::unit(0.1, "inches")
+> > arrow_head <- grid::arrow(length = arrow_head_size)
 > > ggplot2::ggplot(rot_data, ggplot2::aes(x = x, y = y)) +
 > >   ggplot2::geom_point(alpha = 0.25) +
 > >   ggplot2::geom_segment(
 > >     data = arrows,
 > >     ggplot2::aes(x = 0, y = 0, xend = xend, yend = yend),
-> >     arrow = grid::arrow(length = grid::unit(0.1, "inches")),
+> >     arrow = arrow_head,
 > >     color = "red", linewidth = 1
 > >   ) +
 > >   ggplot2::facet_wrap(~panel) +
@@ -2226,22 +2245,32 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > x_full <- model.matrix(bw_lm2)
 > n_bw <- nrow(x_full)
 > sigma_sim <- sigma(bw_lm1)
-> u_mat <- qr.Q(qr(x_full), complete = TRUE)
+> u_mat <- qr(x_full) |> qr.Q(complete = TRUE)
 > set.seed(204)
 > err_sim <- rnorm(n_bw, sd = sigma_sim)
 > # predict() follows the rows of bw, which was sorted after fitting bw_lm1
 > mean_sim <- predict(bw_lm1, newdata = bw)
 > y_sim <- mean_sim + err_sim
-> z_sim <- drop(t(u_mat) %*% err_sim) / sigma_sim
+> err_rotated <- t(u_mat) %*% err_sim
+> z_sim <- drop(err_rotated) / sigma_sim
+>
+> sim_fit_reduced <- lm(y_sim ~ sex + age, data = bw)
+> sim_fit_full <- lm(y_sim ~ sex + age + sex:age, data = bw)
+> sim_rss_reduced <- deviance(sim_fit_reduced)
+> sim_rss_full <- deviance(sim_fit_full)
+> z_sum_reduced <- sum(z_sim[4:n_bw]^2)
+> z_sum_full <- sum(z_sim[5:n_bw]^2)
+>
+> model_sizes <- c("reduced", "full")
+> rss_by_lm <- c(sim_rss_reduced, sim_rss_full)
+> z_sums <- c(z_sum_reduced, z_sum_full)
 > rss_sim <- data.frame(
->   model = c("reduced", "full"),
->   by_lm = c(
->     deviance(lm(y_sim ~ sex + age, data = bw)),
->     deviance(lm(y_sim ~ sex + age + sex:age, data = bw))
->   ),
->   by_rotation = sigma_sim^2 * c(sum(z_sim[4:n_bw]^2), sum(z_sim[5:n_bw]^2))
+>   model = model_sizes,
+>   by_lm = rss_by_lm,
+>   by_rotation = sigma_sim^2 * z_sums
 > )
-> stopifnot(isTRUE(all.equal(rss_sim$by_lm, rss_sim$by_rotation)))
+> rss_agrees <- all.equal(rss_sim$by_lm, rss_sim$by_rotation) |> isTRUE()
+> stopifnot(rss_agrees)
 > rss_sim
 > ```
 >
@@ -2253,13 +2282,14 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > >
 > > ``` downlit
 > > rot_groups <- c("neither", "reduced model only", "both models")
-> > data.frame(
-> >   j = seq_len(n_bw),
+> > rot_group_sizes <- c(3, 1, n_bw - 4)
+> > rot_included <- rep(rot_groups, times = rot_group_sizes) |>
+> >   factor(levels = rot_groups)
+> > rot_index <- seq_len(n_bw)
+> > tibble::tibble(
+> >   j = rot_index,
 > >   term = sigma_sim^2 * z_sim^2 / 1000,
-> >   included = factor(
-> >     rep(rot_groups, times = c(3, 1, n_bw - 4)),
-> >     levels = rot_groups
-> >   )
+> >   included = rot_included
 > > ) |>
 > >   ggplot2::ggplot(ggplot2::aes(x = j, y = term, fill = included)) +
 > >   ggplot2::geom_col() +
@@ -2347,14 +2377,18 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 > ``` downlit
 > set.seed(204)
 > n_sim <- 10000
-> y_null <- mean_sim +
->   matrix(rnorm(n_bw * n_sim, sd = sigma_sim), nrow = n_bw)
-> rss0_null <- colSums(qr.resid(qr(x_full[, 1:3]), y_null)^2)
-> rss1_null <- colSums(qr.resid(qr(x_full), y_null)^2)
+> err_null <- rnorm(n_bw * n_sim, sd = sigma_sim) |> matrix(nrow = n_bw)
+> y_null <- mean_sim + err_null
+> resid0_null <- qr(x_full[, 1:3]) |> qr.resid(y_null)
+> resid1_null <- qr(x_full) |> qr.resid(y_null)
+> rss0_null <- colSums(resid0_null^2)
+> rss1_null <- colSums(resid1_null^2)
 > df_full <- n_bw - ncol(x_full)
 > f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
 > f_crit <- qf(0.95, 1, df_full)
 > f_false_pos <- mean(f_null > f_crit)
+> f_false_pos
+> #> [1] 0.0499
 > ```
 >
 > [Figure 17](#fig-partial-F-null-bw) compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) in [Theorem 2](#thm-partial-F-null-dist). The bars are 0.5 wide, because narrower bars would be uneven in the tail, where few simulated values fall.
@@ -2365,17 +2399,23 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 > >
 > > ``` downlit
 > > plot_null_stats <- function(stats, density_fn, crit, x_label) {
-> >   ggplot2::ggplot(data.frame(value = stats), ggplot2::aes(x = value)) +
+> >   last_break <- max(stats) |> ceiling()
+> >   bar_breaks <- seq(0, last_break, by = 0.5)
+> >   curve_range <- c(0.02, 10)
+> >   shown_x <- c(0, 10)
+> >   shown_y <- c(0, 0.3)
+> >   stats_data <- tibble::tibble(value = stats)
+> >   ggplot2::ggplot(stats_data, ggplot2::aes(x = value)) +
 > >     ggplot2::geom_histogram(
 > >       ggplot2::aes(y = ggplot2::after_stat(density)),
-> >       breaks = seq(0, ceiling(max(stats)), by = 0.5),
+> >       breaks = bar_breaks,
 > >       fill = "gray75", color = "white"
 > >     ) +
 > >     ggplot2::geom_function(
-> >       fun = density_fn, xlim = c(0.02, 10), n = 500, color = "blue"
+> >       fun = density_fn, xlim = curve_range, n = 500, color = "blue"
 > >     ) +
 > >     ggplot2::geom_vline(xintercept = crit, linetype = "dashed") +
-> >     ggplot2::coord_cartesian(xlim = c(0, 10), ylim = c(0, 0.3)) +
+> >     ggplot2::coord_cartesian(xlim = shown_x, ylim = shown_y) +
 > >     ggplot2::labs(x = x_label, y = "Density")
 > > }
 > > plot_null_stats(
@@ -2478,10 +2518,11 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 > lrt_null <- n_bw * log(rss0_null / rss1_null)
 > lrt_crit <- qchisq(0.95, 1)
 > lrt_false_pos <- mean(lrt_null > lrt_crit)
-> lrt_false_pos_exact <- pf(
->   df_full * (exp(lrt_crit / n_bw) - 1), 1, df_full,
->   lower.tail = FALSE
-> )
+> lrt_crit_as_f <- df_full * (exp(lrt_crit / n_bw) - 1)
+> lrt_false_pos_exact <- pf(lrt_crit_as_f, 1, df_full, lower.tail = FALSE)
+> c(simulated = lrt_false_pos, exact = lrt_false_pos_exact)
+> #> simulated     exact 
+> #> 0.0761000 0.0771815
 > ```
 >
 > [Figure 18](#fig-lrt-false-positives-bw) compares them with the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) that the approximate [test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) uses. The bars are 0.5 wide, because [Figure 17](#fig-partial-F-null-bw) uses the same width.

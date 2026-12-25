@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 20:36:42 (UTC)
+Last modified: 2026-12-25: 20:55:24 (UTC)
 
 # Preface
 
@@ -290,6 +290,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 - [PHP 1511/2511, Applied Regression in R](https://php-1511-2511.github.io/). A course that surveys regression for the continuous, binary, count and survival outcomes common in public health data. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Models for Binary Outcomes](../chapters/logistic-regression.llms.md), [Models for Count Outcomes](../chapters/count-regression.llms.md), [Introduction to Survival Analysis](../chapters/intro-to-survival-analysis.llms.md).
 
 - [Lecture notes for 36-707, Regression Analysis](https://www.refsmmat.com/courses/707/lecture-notes/), by Alex Reinhart. Course notes from Carnegie Mellon University. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md).
+
+- [Flexible Imputation of Missing Data](https://stefvanbuuren.name/fimd/), by Stef van Buuren. A free online book about multiple imputation, by an author of the R package `mice`. Related chapters: [Incomplete Data](../chapters/incomplete-data.llms.md).
 
 - [Applied Statistical Methods: Regression Analysis](https://chenshizhe.github.io/STA108_UCD/), by Shizhe Chen. R code for linear regression from UC Davis’s STA 108, including simulation, diagnostics and model selection. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Predictor Selection](../chapters/predictor-selection.llms.md).
 
