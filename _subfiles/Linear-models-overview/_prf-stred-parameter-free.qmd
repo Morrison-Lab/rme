@@ -34,7 +34,8 @@ The $i$th entry of each side of @eq-resid-scaled-noise gives:
 
 $$\resid_i = \s w_i$$ {#eq-resid-entry-scaled-noise}
 
-The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) $\es$ divides the [sum](@mds:def-summation) of squared residuals by $\nobs - p$,
+The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) $\es$
+divides the [sum](@mds:def-summation) of squared residuals by $\nobs - p$,
 the residual degrees of freedom, <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
 as R's `rstandard()` and `simulate()` do:
 
