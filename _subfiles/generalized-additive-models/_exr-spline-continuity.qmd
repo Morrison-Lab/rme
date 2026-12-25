@@ -30,7 +30,7 @@ f_1(\Predvar)
 \end{aligned}
 $$ {#eq-spline-continuity-f1}
 
-For $\Predvar \ge \xi$, the positive part is $\Predvar - \xi$.
+For $\Predvar \ge \xi$, the positive part is $\Predvar - \xi$. <!-- check-term-links: allow: ordinary English in a solution -->
 Substituting that value into @eq-spline-truncated-basis adds one cubic term to $f_1$:
 
 $$
