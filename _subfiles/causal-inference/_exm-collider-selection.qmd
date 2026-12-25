@@ -23,7 +23,7 @@ sackett_or <- tibble::tribble(
 ggplot2::ggplot(sackett_or) +
   ggplot2::aes(
     x = odds_ratio,
-    y = paste0(group, "\n(n = ", format(people, big.mark = ",", trim = TRUE), ")")
+    y = paste0(group, "\n(n = ", prettyNum(people, big.mark = ","), ")")
   ) +
   ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
   ggplot2::geom_point(size = 3) +
@@ -42,7 +42,7 @@ The dashed line marks no association.
 ::::
 
 The odds ratio was `r sackett_or$odds_ratio[2]` among the hospitalized people
-and `r sackett_or$odds_ratio[1]` in the general population.
+and `r sackett_or$odds_ratio[1]` in the general [population](@sds:def-population).
 The first group holds only people with one value of a [collider](#def-collider), hospital admission (@exm-collider).
 The stronger association in that group is what [collider bias](#def-collider-bias) would produce.
 :::
