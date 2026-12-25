@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-25: 4:07:21 (UTC)
+Last modified: 2026-12-25: 5:05:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -539,7 +539,7 @@ The primary aim is to minimize [prediction error](https://morrison-lab.github.io
 >
 > **Example 5** *Example*: Walter et al. [\[8\]](#ref-Walter2001) developed a model to identify older adults at high risk of death following hospitalization, using backward selection on a development set and validating predictions in an independent hospital.
 
-For this goal, we use measures of **prediction error** (PE) to choose among candidate models. [Overfitting](#def-overfitting) — the tendency of flexible models to fit noise — is the central concern. Strategies such as [cross-validation](#def-kfold) and penalized regression (see [Section 4](#sec-pred-sel-prediction) and [the LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) protect against overfitting.
+For this goal, we use measures of **prediction error** (PE) to choose among candidate models. [Overfitting](#def-overfitting) — the tendency of flexible models to fit noise — is the central concern. Strategies such as [cross-validation](#def-kfold) and penalized regression (see [Section 3](#sec-pred-sel-prediction) and [the LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) protect against overfitting.
 
 ### 2.2.2 Goal 2: Evaluating a predictor of primary interest
 
@@ -559,11 +559,11 @@ The aim is to discover which predictors are independently associated with the ou
 >
 > **Example 7** *Example*: Orwoll et al. [\[10\]](#ref-Orwoll1996) examined independent predictors of bone mass in the Study of Osteoporotic Fractures (SOF), including all predictors [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) at $p < 0.05$ in age-adjusted models.
 
-Identifying important predictors is the most challenging goal because inferences about multiple predictors are of direct interest, making false-positive findings and unstable selections particular concerns. Inclusive models with cautious interpretation are preferred (see [Section 6.1](#sec-pred-sel-multiple)).
+Identifying important predictors is the most challenging goal because inferences about multiple predictors are of direct interest, making false-positive findings and unstable selections particular concerns. Inclusive models with cautious interpretation are preferred (see [Section 5.1](#sec-pred-sel-multiple)).
 
 In practice, these goals often overlap. For example, an analysis can estimate the causal effect of treatment (Goal 2) while also selecting additional prognostic covariates to improve individualized risk prediction performance (Goal 1) in the same model-building workflow.
 
-# 3 Causal Thinking and DAGs
+## 2.3 Causal thinking and DAGs
 
 DAG material for this course is covered in the [causal inference chapter](../chapters/causal-inference.llms.md#sec-pred-sel-dag).
 
@@ -572,13 +572,13 @@ For the worked examples, see:
 - [The HERS DAG example](../chapters/causal-inference.llms.md#sec-pred-sel-hers-dag)
 - [The WCGS DAG example](../chapters/causal-inference.llms.md#sec-pred-sel-wcgs-dag)
 
-# 4 Prediction
+# 3 Prediction
 
 > **TIP:**
 >
 > David Rocke’s Epi 204 lecture [*Prediction and Classification*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-6%20Measures%20of%20Classification%20Success.pdf)) covers sensitivity, [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), predictive values, and ROC curves for classifying outcomes with a fitted [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) [\[11\]](#ref-rocke2021epi204).
 
-## 4.1 Bias–variance trade-off and overfitting
+## 3.1 Bias–variance trade-off and overfitting
 
 When building a prediction model, adding more predictors generally **reduces [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias)**: the model better captures the true relationships in the population. But it also **increases [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)**: more parameters to estimate means more sampling variability, and the model can start to fit noise in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set).
 
@@ -586,7 +586,7 @@ Including too many predictors relative to the effective [sample](https://morriso
 
 A good prediction model minimizes the sum of bias and variance — the **[bias–variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff)**. Adding a predictor helps only if the reduction in bias outweighs the increase in variance.
 
-## 4.2 Numerical example of overfitting
+## 3.2 Numerical example of overfitting
 
 [Table 2](#tbl-overfit-example) gives a simple numerical example. A parsimonious model and an intentionally overfit model are both trained on the same [development set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set). The overfit model adds many noise predictors that have no true relationship with LDL.
 
@@ -656,7 +656,7 @@ A good prediction model minimizes the sum of bias and variance — the **[bias�
 
 In this example, the overfit model usually has lower training [sample root mean squared error (sRMSE)](https://morrison-lab.github.io/sds/estimation.html#def-rmse) but higher validation sRMSE, which is the defining pattern of [overfitting](#def-overfitting).
 
-## 4.3 Measures of prediction error
+## 3.3 Measures of prediction error
 
 To select a model that minimizes [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), we need a measure of PE that does not simply increase with the number of predictors.
 
@@ -688,7 +688,7 @@ For **survival outcomes**, the analogous measure is the **C-index**, defined as 
 = \frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
 {N_{\text{comparable}}},$$ where pairs are comparable when one subject is observed to fail before the other is known to fail or be [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), and concordance means the subject with earlier failure has the higher predicted [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score).
 
-## 4.4 Optimism and cross-validation
+## 3.4 Optimism and cross-validation
 
 Naive estimates of PE evaluated on the same data used to fit the model are **optimistic**: they overstate the model’s ability to predict new data. For example, $R^2$ always increases when a predictor is added, even if the predictor is pure noise.
 
@@ -702,7 +702,7 @@ Here, cross-validation means $k$-fold cross-validation, with the summary PE meas
 
 Using cross-validation to select predictors avoids overfitting because the predictive performance is evaluated on [held-out data](https://morrison-lab.github.io/sds/model-validation.html#def-held-out-set) that did not influence the model fit.
 
-## 4.5 Cross-validation for LASSO in the HERS data
+## 3.5 Cross-validation for LASSO in the HERS data
 
 [The LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) uses [cross-validation](#def-kfold) to select the [penalty parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ that minimizes prediction error. The `cv.glmnet` function implements 10-fold cross-validation, fitting the LASSO for a grid of $\lambda$ values and evaluating [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse) on held-out folds. The fitted object provides two key $\lambda$ values: `lambda.min` (minimizes CV mean squared error) and `lambda.1se` (largest $\lambda$ within [one standard error](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) of the minimum). See [the LASSO section](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) for the HERS example with coefficient paths and CV results.
 
@@ -711,7 +711,7 @@ The two recommended values of $\lambda$ represent different points on the [bias�
 - `lambda.min` minimizes cross-validated sample mean squared error (sMSE), yielding a model with good predictive accuracy.
 - `lambda.1se` uses a larger penalty (farther from zero, more shrinkage), resulting in a sparser, more conservative model that is often preferred for interpretability.
 
-## 4.6 Development and validation sets
+## 3.6 Development and validation sets
 
 The most transparent approach to measuring prediction error is to split the data into a **[development set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** (used to fit the model) and a **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** (used only to evaluate predictions).
 
@@ -748,21 +748,21 @@ cat(
 
 If the validation sRMSE is much larger than the training sRMSE, this discrepancy is a sign of overfitting. In well-specified models with adequate sample sizes, the two values are typically close.
 
-# 5 Evaluating a Predictor of Primary Interest
+# 4 Evaluating a Predictor of Primary Interest
 
-## 5.1 Evaluating a predictor of primary interest
+## 4.1 Evaluating a predictor of primary interest
 
 When the goal is to estimate the causal effect of a specific exposure on an outcome, the central challenge in observational data is **[confounding](../chapters/causal-inference.llms.md#def-confounding-obs)**. Relatively inclusive models — those including more potential confounders — are better at minimizing confounding bias.
 
 The following principles guide predictor selection for this goal.
 
-## 5.2 Including predictors for face validity
+## 4.2 Including predictors for face validity
 
 Some predictors are such well-established causal antecedents of the outcome that they should be included regardless of their [statistical significance](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in the current data. Including these variables ensures the **face validity** of the model: readers and reviewers can be confident that obvious [confounders](../chapters/causal-inference.llms.md#def-confounder) have been accounted for.
 
 For example, age and smoking are established CHD risk factors and would be included in any model for CHD outcomes, even if they are not statistically significant in a small sample.
 
-## 5.3 Selecting confounders on statistical grounds
+## 4.3 Selecting confounders on statistical grounds
 
 In addition to variables included for face validity, we may consider other potential [confounders](../chapters/causal-inference.llms.md#def-confounder) identified in previous studies or on substantive grounds.
 
@@ -788,7 +788,7 @@ The threshold is often taken as 10–20%, depending on the context. A smaller th
 >
 > The 10% change-in-estimate rule focuses on **bias** rather than **statistical significance**. A variable can be a meaningful confounder even if it is not statistically significant (because of small sample size or measurement error), and conversely, a statistically significant variable may cause negligible confounding. The p-value criterion and the change-in-estimate rule can disagree, and Vittinghoff et al. [\[1\]](#ref-vittinghoff2e) recommends using both as complementary checks.
 
-### 5.3.1 Numerical example: 10% rule in WCGS
+### 4.3.1 Numerical example: 10% rule in WCGS
 
 The WCGS (Western Collaborative Group Study) is an observational prospective cohort of 3,154 men followed for CHD events. Unlike HERS (a randomized trial), the WCGS exposure — Type A behavior pattern — was not randomly assigned, so [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) is a genuine concern.
 
@@ -1000,7 +1000,7 @@ For further reading on model selection strategies in epidemiologic analyses, see
 >
 > Unlike [collinearity](#def-collinearity) between a predictor of primary interest and other covariates (which inflates its standard error), collinearity *among* adjustment variables does not affect the precision of the primary predictor’s estimate. Thus, two collinear confounders can both be retained if both are judged necessary on substantive grounds.
 
-## 5.4 Example: backward selection for CHD confounders
+## 4.4 Example: backward selection for CHD confounders
 
 In the HERS data, we can use backward selection to identify which baseline covariates confound the effect of hormone therapy on LDL. Since HT was randomized in HERS, adjustment is needed for precision, not confounding; but this toy example illustrates the procedure.
 
@@ -1042,13 +1042,13 @@ summary(back_model)
 
 The backward selection procedure retains the predictors that most improve model fit according to [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). In this setting, since HT was randomized, we interpret the selected set as prognostic covariates that improve precision of the HT estimate, not as confounders.
 
-## 5.5 Interactions with the primary predictor
+## 4.5 Interactions with the primary predictor
 
 A useful check on the validity of the selected model is to test for **interactions** between the primary predictor and key covariates. Particularly for novel findings, showing that the association is consistent across subgroups strengthens credibility.
 
 If a substantial and biologically plausible interaction is found, the analysis must account for it. However, exploratory interaction tests are susceptible to false-positive findings, and unexpected interactions should be interpreted cautiously.
 
-## 5.6 Randomized experiments
+## 4.6 Randomized experiments
 
 In randomized trials, participants are allocated to treatment randomly, so the treatment indicator is by design [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with pre-treatment covariates in expectation. [Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) adjustment is therefore **not required** for causal inference.
 
@@ -1066,9 +1066,115 @@ However, there are several reasons to include covariates in trial analyses:
 >
 > Adjusted analyses in clinical trials should ideally be **pre-specified in the study protocol**, to prevent post-hoc selection of covariates that minimize the treatment effect p-value.
 
-# 6 Identifying Multiple Important Predictors
+## 4.7 Choosing confounders from causal knowledge
 
-## 6.1 Identifying multiple important predictors
+A causal diagram needs an arrow or a missing arrow between every pair of variables. When we do not know enough to draw one, we can still choose [confounders](../chapters/causal-inference.llms.md#def-confounder) with a rule that needs less knowledge: what causes the exposure, and what causes the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
+
+> **NOTE:**
+>
+> **Definition 3 (Instrumental variable)**  
+>
+> An **instrumental variable** for the relationship between an exposure and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is a variable that causes the exposure and that has no relationship with the outcome except through the exposure [\[16\]](#ref-vanderweele2019principles), [\[17\]](#ref-wikipedia_instrumental_variable).
+
+> **NOTE:**
+>
+> **Example 8 (Treatment assignment in HERS)**  
+>
+> In HERS, some women in the hormone therapy group stopped taking the treatment [\[18\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
+>
+> Assignment causes the exposure, because only the women in the hormone therapy group were given the hormones. Chance decided the assignment, and the placebo pills hid it from the women, so it should affect their heart disease only through the hormones that they took. Assignment is therefore an [instrumental variable](#def-instrumental-variable) for taking hormone therapy.
+
+> **NOTE:**
+>
+> **Definition 4 (Modified disjunctive cause criterion)**  
+>
+> The **modified disjunctive cause criterion** chooses the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to adjust for from what we know about causes, in three steps [\[16\]](#ref-vanderweele2019principles), [\[19\]](#ref-wiktionary_modified), [\[20\]](#ref-wiktionary_disjunctive), [\[21\]](#ref-wiktionary_cause), [\[22\]](#ref-wiktionary_criterion):
+>
+> 1.  Include each covariate that causes the exposure, the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), or both.
+> 2.  Leave out any variable that we know is an [instrumental variable](#def-instrumental-variable).
+> 3.  Include any proxy (a measured stand-in) for an unmeasured variable that causes both the exposure and the outcome.
+>
+> All of the candidates must come before the exposure.
+
+> **NOTE:**
+>
+> **Example 9 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 4](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
+>
+> > **NOTE:**
+> >
+> > | [Covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Role in the diagram | Include? |
+> > |:---|:---|:---|
+> > | age | causes the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) | yes |
+> > | BMI | causes the outcome | yes |
+> > | cholesterol | causes the outcome | yes |
+> > | systolic blood pressure | causes the outcome | yes |
+> > | smoking | the exposure causes it | no: it comes after the exposure |
+> >
+> > Table 5: Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)
+>
+> In the diagram, smoking is a [mediator](../chapters/causal-inference.llms.md#def-mediator). Adjusting for it would remove part of the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+>
+> [Figure 4](#fig-wcgs-disjunctive) compares three [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the men with a cholesterol measurement.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > wcgs_complete <- wcgs |> dplyr::filter(!is.na(chol))
+> > adjustment_sets <- c(
+> >   "None" = "dibpat",
+> >   "Criterion" = "dibpat + age + bmi + chol + sbp",
+> >   "Criterion and smoking" = "dibpat + age + bmi + chol + sbp + smoke"
+> > )
+> > type_a_or <- lapply(names(adjustment_sets), function(set) {
+> >   fit <- glm(
+> >     as.formula(paste("I(chd69 == \"Yes\") ~", adjustment_sets[[set]])),
+> >     data = wcgs_complete, family = binomial
+> >   )
+> >   stopifnot(fit$converged)
+> >   ci <- confint.default(fit)["dibpatType A", ]
+> >   data.frame(
+> >     set = set,
+> >     or = exp(coef(fit)[["dibpatType A"]]),
+> >     lower = exp(ci[[1]]),
+> >     upper = exp(ci[[2]])
+> >   )
+> > }) |>
+> >   do.call(what = rbind)
+> >
+> > type_a_or |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = or, xmin = lower, xmax = upper,
+> >     y = factor(set, levels = rev(names(adjustment_sets)))
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+> >   ggplot2::geom_pointrange() +
+> >   ggplot2::labs(
+> >     x = "Odds ratio for CHD (95% CI)",
+> >     y = "Adjustment set"
+> >   )
+> > ```
+> >
+> > [![Three estimated odds ratios with 95% confidence intervals, one above another. The unadjusted odds ratio is the largest, at about 2.4. The two adjusted odds ratios are both close to 2. All three intervals overlap and lie to the right of a dashed line at 1.](predictor-selection_files/figure-html/wcgs-disjunctive-1.png)](predictor-selection_files/figure-html/wcgs-disjunctive-1.png "Figure 4: Odds ratios for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets")
+> >
+> > Figure 4: [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
+>
+> Adjusting for the four [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) that the criterion includes moves the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from 2.37 to 2.06. Also adjusting for smoking moves it to 2.01.
+
+> **NOTE:**
+>
+> *Remark 3* (Limits of choosing confounders from the data alone). In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 10% rule in [Table 3](#tbl-wcgs-10pct) calls no single [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) a meaningful [confounder](../chapters/causal-inference.llms.md#def-confounder), while the criterion in [Definition 4](#def-modified-disjunctive-cause) includes four of them. VanderWeele [\[16\]](#ref-vanderweele2019principles) gives several reasons not to rely on the data alone:
+>
+> - A [mediator](../chapters/causal-inference.llms.md#def-mediator) can change the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) just as a [confounder](../chapters/causal-inference.llms.md#def-confounder) does, and the data alone cannot tell them apart.
+> - An estimate can change by 10% by chance.
+> - [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and [hazard ratios](../chapters/proportional-hazards-models.llms.md#def-hazard-ratio) can change when we add a covariate that is not a confounder, if the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is common.
+> - The usual [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are no longer valid after we use the same data to choose the covariates.
+
+# 5 Identifying Multiple Important Predictors
+
+## 5.1 Identifying multiple important predictors
 
 When the goal is to identify *all* important predictors of an outcome (Goal 3, [Section 2.2](#sec-pred-sel-goals)), [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) remains a primary concern for each predictor in turn, not just a single primary predictor of interest.
 
@@ -1080,9 +1186,9 @@ This goal is the most challenging because:
 
 The same strategies recommended for Goal 2 (face validity, backward selection with liberal criterion) also apply here. However, cautious interpretation of novel and borderline findings becomes even more important.
 
-## 6.2 Allen–Cady modified backward selection
+## 5.2 Allen–Cady modified backward selection
 
-A modified backward selection procedure due to Allen and Cady [\[16\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
+A modified backward selection procedure due to Allen and Cady [\[23\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
 
 The procedure works as follows:
 
@@ -1093,7 +1199,7 @@ The procedure works as follows:
 
 This procedure limits false positives because there is a single pre-specified deletion sequence, and selection stops at the first retained variable. In contrast, conventional backward selection considers *all* remaining predictors at each step, producing many more potential opportunities for false findings.
 
-## 6.3 Cautious interpretation
+## 5.3 Cautious interpretation
 
 For Goal 3 analyses, we do **not** recommend using only predictors significant at $p < 0.05$: in small samples, even important predictors may fail to meet this threshold, and a parsimonious model may have substantial residual [confounding](../chapters/causal-inference.llms.md#def-confounding-obs).
 
@@ -1104,21 +1210,21 @@ Instead, the recommended approach is:
 - Report the **full list of candidate covariates** considered, including those ultimately excluded.
 - Acknowledge inflated type-I error as a study limitation.
 
-## 6.4 Example: risk factors for CHD in HERS
+## 5.4 Example: risk factors for CHD in HERS
 
-Vittinghoff et al. [\[17\]](#ref-Vittinghoff2003) identified independent CHD risk factors in the HERS cohort using a multipredictor [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). The large number of outcome events ($n = 361$) allowed all previously identified risk factors with $p < 0.2$ in unadjusted models to be included.
+Vittinghoff et al. [\[24\]](#ref-Vittinghoff2003) identified independent CHD risk factors in the HERS cohort using a multipredictor [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). The large number of outcome events ($n = 361$) allowed all previously identified risk factors with $p < 0.2$ in unadjusted models to be included.
 
 Among 11 predictors retained as important on both substantive and statistical grounds were: ethnicity, exercise habits, diabetes, angina, congestive heart failure, prior heart attacks, blood pressure, LDL, HDL, Lp(a), and creatinine clearance.
 
 The model also controlled for age, smoking, alcohol use, and obesity (not statistically significant after adjustment) to rule out confounding and ensure face validity.
 
-# 7 Some Details
+# 6 Some Details
 
-## 7.1 Collinearity
+## 6.1 Collinearity
 
 > **NOTE:**
 >
-> **Definition 3 (Collinearity)** **Collinearity** refers to high [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between predictors, sufficient to substantially degrade the precision of one or more regression coefficient estimates.
+> **Definition 5 (Collinearity)** **Collinearity** refers to high [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between predictors, sufficient to substantially degrade the precision of one or more regression coefficient estimates.
 
 When two predictors are highly correlated, each appears unimportant in the model adjusting for the other, even if both are [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in simpler models. The joint [F-test](../chapters/linear-models-fit-and-selection.llms.md#sec-partial-F-test) for both predictors may be highly significant, while the individual t-tests are not.
 
@@ -1129,20 +1235,20 @@ How we handle collinearity depends on the inferential goal:
 - **Collinearity among confounders**: Does not affect the precision of the primary predictor’s estimate. Both variables can be retained if needed for confounding control.
 - **Identifying multiple predictors**: Choose among collinear variables on substantive grounds (causal plausibility, measurement quality, fewer missing values).
 
-## 7.2 Variance inflation factor
+## 6.2 Variance inflation factor
 
 > **NOTE:**
 >
-> **Definition 4 (Variance inflation factor, VIF)**  
+> **Definition 6 (Variance inflation factor, VIF)**  
 >
-> Let $R_j^2$ be the $R^2$ from a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ on all of the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **variance inflation factor** (**VIF**) of predictor $j$ is [\[18\]](#ref-wikipedia_variance_inflation_factor):
+> Let $R_j^2$ be the $R^2$ from a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ on all of the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **variance inflation factor** (**VIF**) of predictor $j$ is [\[25\]](#ref-wikipedia_variance_inflation_factor):
 >
 > $$\text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}
 > \tag{16}$$
 
 > **NOTE:**
 >
-> **Example 8 (Body mass index and waist circumference)** Suppose we model LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) using body mass index (BMI), waist circumference, and age. In [Figure 4](#fig-vif-hers), women with a larger waist circumference tend to have a higher BMI.
+> **Example 10 (Body mass index and waist circumference)** Suppose we model LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) using body mass index (BMI), waist circumference, and age. In [Figure 5](#fig-vif-hers), women with a larger waist circumference tend to have a higher BMI.
 >
 > Show R code
 >
@@ -1174,15 +1280,15 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of body mass index against waist circumference. The cloud rises steadily from about 22 kilograms per square meter at 75 centimeters to about 38 at 120 centimeters.](predictor-selection_files/figure-html/vif-hers-scatter-1.png)](predictor-selection_files/figure-html/vif-hers-scatter-1.png "Figure 4: Body mass index increases with waist circumference in the HERS data.")
+> > [![Scatterplot of body mass index against waist circumference. The cloud rises steadily from about 22 kilograms per square meter at 75 centimeters to about 38 at 120 centimeters.](predictor-selection_files/figure-html/vif-hers-scatter-1.png)](predictor-selection_files/figure-html/vif-hers-scatter-1.png "Figure 5: Body mass index increases with waist circumference in the HERS data.")
 > >
-> > Figure 4: Body mass index increases with waist circumference in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Figure 5: Body mass index increases with waist circumference in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 > **NOTE:**
 >
-> **Example 9 (Seven predictors with little collinearity)**  
+> **Example 11 (Seven predictors with little collinearity)**  
 >
-> Consider a linear model for LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with seven [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors): hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure. The [stepwise regression](../chapters/automated-predictor-selection.llms.md#stepwise-regression) example starts from the same model. [Table 5](#tbl-vif-low) lists their [variance inflation factors](#def-vif).
+> Consider a linear model for LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with seven [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors): hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure. The [stepwise regression](../chapters/automated-predictor-selection.llms.md#stepwise-regression) example starts from the same model. [Table 6](#tbl-vif-low) lists their [variance inflation factors](#def-vif).
 >
 > > **NOTE:**
 > >
@@ -1209,13 +1315,13 @@ How we handle collinearity depends on the inferential goal:
 > > | statins   | 1.01 |
 > > | HT        | 1.00 |
 > >
-> > Table 5: All seven [variance inflation factors](#def-vif) are close to 1.
+> > Table 6: All seven [variance inflation factors](#def-vif) are close to 1.
 >
 > The largest is 1.13. None of these predictors can be predicted well from the other six.
 
 > **NOTE:**
 >
-> *Remark 3* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[19, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[20, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
+> *Remark 4* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[26, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[27, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
 
 > **NOTE:**
 >
@@ -1307,7 +1413,7 @@ How we handle collinearity depends on the inferential goal:
 
 > **NOTE:**
 >
-> **Example 10 (Variance inflation and standard error inflation)** Suppose a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), $x_1$ and $x_2$, with [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r = 0.95$. Regressing $x_1$ on $x_2$ gives $R_1^2 = r^2 = 0.95^2 = 0.9025$. The [variance inflation factor](#def-vif) of $x_1$ is:
+> **Example 12 (Variance inflation and standard error inflation)** Suppose a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), $x_1$ and $x_2$, with [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r = 0.95$. Regressing $x_1$ on $x_2$ gives $R_1^2 = r^2 = 0.95^2 = 0.9025$. The [variance inflation factor](#def-vif) of $x_1$ is:
 >
 > $$\begin{aligned}
 > \text{VIF}_1
@@ -1318,7 +1424,7 @@ How we handle collinearity depends on the inferential goal:
 > \end{aligned}
 > \tag{24}$$
 >
-> By [Theorem 2](#thm-vif-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_1$ is 10.26 times what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated), so that $R_1^2 = 0$. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is $\sqrt{10.26} \approx 3.20$ times as large. [Figure 5](#fig-vif-curve) shows that the standard error increases slowly at first, and steeply when the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is near 1.
+> By [Theorem 2](#thm-vif-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_1$ is 10.26 times what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated), so that $R_1^2 = 0$. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is $\sqrt{10.26} \approx 3.20$ times as large. [Figure 6](#fig-vif-curve) shows that the standard error increases slowly at first, and steeply when the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is near 1.
 >
 > > **NOTE:**
 > >
@@ -1341,13 +1447,13 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Curve of the standard error multiplier against the correlation. It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9, and 3.2 at 0.95, where a dot marks the example.](predictor-selection_files/figure-html/vif-curve-1.png)](predictor-selection_files/figure-html/vif-curve-1.png "Figure 5: The standard error grows with the correlation between two predictors. The dot marks a correlation of 0.95.")
+> > [![Curve of the standard error multiplier against the correlation. It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9, and 3.2 at 0.95, where a dot marks the example.](predictor-selection_files/figure-html/vif-curve-1.png)](predictor-selection_files/figure-html/vif-curve-1.png "Figure 6: The standard error grows with the correlation between two predictors. The dot marks a correlation of 0.95.")
 > >
-> > Figure 5: The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dot marks a correlation of 0.95.
+> > Figure 6: The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dot marks a correlation of 0.95.
 
 > **NOTE:**
 >
-> **Example 11 (Standard error of the BMI coefficient, with and without waist circumference)** We continue [Example 8](#exm-vif-hers). We fit the model for LDL cholesterol again, without waist circumference. Then we compute the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in each model from [Theorem 2](#thm-vif-variance).
+> **Example 13 (Standard error of the BMI coefficient, with and without waist circumference)** We continue [Example 10](#exm-vif-hers). We fit the model for LDL cholesterol again, without waist circumference. Then we compute the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in each model from [Theorem 2](#thm-vif-variance).
 >
 > Show R code
 >
@@ -1365,7 +1471,7 @@ How we handle collinearity depends on the inferential goal:
 > )
 > ```
 >
-> Both standard errors match those from [`lm()`](https://rdrr.io/r/stats/lm.html). Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. [Figure 6](#fig-vif-se-hers) shows the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Both standard errors match those from [`lm()`](https://rdrr.io/r/stats/lm.html). Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. [Figure 7](#fig-vif-se-hers) shows the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
 > > **NOTE:**
 > >
@@ -1391,11 +1497,11 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Estimates and 95 percent confidence intervals for the BMI coefficient. Without waist circumference, the estimate is about 0.35 and the interval runs from about 0.1 to 0.6. With waist circumference, the estimate is about 0.59 and the interval runs from about 0.1 to 1.1.](predictor-selection_files/figure-html/vif-se-hers-intervals-1.png)](predictor-selection_files/figure-html/vif-se-hers-intervals-1.png "Figure 6: The confidence interval for the BMI coefficient is wider when waist circumference is in the model.")
+> > [![Estimates and 95 percent confidence intervals for the BMI coefficient. Without waist circumference, the estimate is about 0.35 and the interval runs from about 0.1 to 0.6. With waist circumference, the estimate is about 0.59 and the interval runs from about 0.1 to 1.1.](predictor-selection_files/figure-html/vif-se-hers-intervals-1.png)](predictor-selection_files/figure-html/vif-se-hers-intervals-1.png "Figure 7: The confidence interval for the BMI coefficient is wider when waist circumference is in the model.")
 > >
-> > Figure 6: The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is wider when waist circumference is in the model.
+> > Figure 7: The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is wider when waist circumference is in the model.
 
-## 7.3 Number of predictors
+## 6.3 Number of predictors
 
 A widely used rule of thumb specifies a minimum number of observations (or events) per predictor:
 
@@ -1410,7 +1516,7 @@ This EPV guideline exists because with too many parameters relative to informati
 
 The rule is best used as a **warning flag**: if the EPV falls below 10, check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large, and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) give consistent results. If problems are detected, tighten the backward selection criterion (e.g., to $p < 0.15$ or $p < 0.10$) and verify that a more parsimonious model gives consistent results.
 
-## 7.4 Alternatives to backward selection
+## 6.4 Alternatives to backward selection
 
 The main alternatives to backward selection are:
 
@@ -1426,7 +1532,7 @@ The main alternatives to backward selection are:
 >
 > Backward selection begins with the full set of candidates, so it is **less likely to miss negatively confounded sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own.
 
-## 7.5 Model selection complicates inference
+## 6.5 Model selection complicates inference
 
 When predictors are selected from the data, the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) computed as if the model were pre-specified are no longer valid.
 
@@ -1442,7 +1548,7 @@ How much these issues matter depends on the inferential goal:
 
 - **Evaluating a primary predictor** (Goal 2): The primary predictor is included by default in all candidate models, so its estimate is relatively unaffected by selection. Post-selection inference is most problematic when the primary predictor is of borderline significance.
 
-- **Identifying multiple predictors** (Goal 3): Selection most severely complicates inference here, since p-values for all retained predictors are of direct interest. Careful pre-specification, use of inclusive models, and the Allen–Cady procedure (see [Section 6.2](#sec-pred-sel-allen-cady)) reduce, but do not eliminate, this problem.
+- **Identifying multiple predictors** (Goal 3): Selection most severely complicates inference here, since p-values for all retained predictors are of direct interest. Careful pre-specification, use of inclusive models, and the Allen–Cady procedure (see [Section 5.2](#sec-pred-sel-allen-cady)) reduce, but do not eliminate, this problem.
 
 > **TIP:**
 >
@@ -1453,7 +1559,7 @@ How much these issues matter depends on the inferential goal:
 > 3.  Interpret **novel, weak, and borderline significant** findings with explicit caution.
 > 4.  Examine **alternative models** with different predictor subsets and report consistency of key results.
 
-# 8 Summary
+# 7 Summary
 
 Predictor selection is the process of choosing appropriate variables for inclusion in a multivariable regression model. The right approach depends on the **inferential goal**:
 
@@ -1466,6 +1572,7 @@ Predictor selection is the process of choosing appropriate variables for inclusi
 **For evaluating a predictor of primary interest** (Goal 2):
 
 - Use a DAG to identify [confounders](../chapters/causal-inference.llms.md#def-confounder), [mediators](../chapters/causal-inference.llms.md#def-mediator), and [colliders](../chapters/causal-inference.llms.md#def-collider).
+- If you cannot draw a DAG, use the [modified disjunctive cause criterion](#def-modified-disjunctive-cause).
 - Include all well-established confounders for face validity.
 - Use backward selection with a liberal criterion ($p < 0.2$) to remove apparent non-confounders.
 - In randomized trials, covariates are not required for confounding control but improve precision (and de-attenuate estimates in logistic/Cox models).
@@ -1558,21 +1665,49 @@ K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiolo
 
 \[16\]
 
-D. M. Allen and F. B. Cady, *Analyzing experimental data by regression*. Belmont, CA: Lifetime Learning Publications, 1982.
+T. J. VanderWeele, “Principles of confounder selection,” *European Journal of Epidemiology*, vol. 34, no. 3, pp. 211–219, 2019, doi: [10.1007/s10654-019-00494-6](https://doi.org/10.1007/s10654-019-00494-6).
 
 \[17\]
 
-E. Vittinghoff *et al.*, “Risk factors and secondary prevention in women with heart disease: The Heart and Estrogen/progestin Replacement Study,” *Annals of Internal Medicine*, vol. 139, no. 4, pp. 274–281, 2003, doi: [10.7326/0003-4819-139-4-200308190-00006](https://doi.org/10.7326/0003-4819-139-4-200308190-00006).
+Wikipedia contributors, “Instrumental variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variable>
 
 \[18\]
 
-Wikipedia contributors, “Variance inflation factor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_inflation_factor>
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
 
 \[19\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+Wiktionary contributors, “Modified — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/modified>
 
 \[20\]
+
+Wiktionary contributors, “Disjunctive — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/disjunctive>
+
+\[21\]
+
+Wiktionary contributors, “Cause — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cause>
+
+\[22\]
+
+Wiktionary contributors, “Criterion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/criterion>
+
+\[23\]
+
+D. M. Allen and F. B. Cady, *Analyzing experimental data by regression*. Belmont, CA: Lifetime Learning Publications, 1982.
+
+\[24\]
+
+E. Vittinghoff *et al.*, “Risk factors and secondary prevention in women with heart disease: The Heart and Estrogen/progestin Replacement Study,” *Annals of Internal Medicine*, vol. 139, no. 4, pp. 274–281, 2003, doi: [10.7326/0003-4819-139-4-200308190-00006](https://doi.org/10.7326/0003-4819-139-4-200308190-00006).
+
+\[25\]
+
+Wikipedia contributors, “Variance inflation factor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_inflation_factor>
+
+\[26\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[27\]
 
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 

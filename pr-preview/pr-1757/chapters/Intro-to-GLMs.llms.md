@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 4:07:21 (UTC)
+Last modified: 2026-12-25: 5:05:58 (UTC)
 
 # 1 Introduction
 
@@ -113,7 +113,7 @@ Epi 204 is a course on **regression modeling**.
 
 - Characteristics of probability distributions
   - [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), median, mode, [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
-  - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](../chapters/count-regression.llms.md#def-overdispersion)
+  - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion)
 
 ------------------------------------------------------------------------
 
@@ -395,6 +395,8 @@ ggpenguins |> print()
 
 ## 6.6 Modeling non-Gaussian outcomes
 
+[Figure 5](#fig-beetles-mortality) shows an [outcome](#def-outcome) that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
+
 > **NOTE:**
 >
 > Show R code
@@ -542,11 +544,9 @@ ggpenguins |> print()
 >
 > **Definition 2 (Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label))**  
 >
-> The **outcome variable** in a regression model is the variable whose distribution is being described; in other words, the variable on the left-hand side of the “\|” (“pipe”) symbol.
+> The **outcome variable** in a regression model is the variable whose [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is being described. It is the variable on the left-hand side of the “\|” (“pipe”) symbol.
 >
-> It is also called the **response variable**, **regressand**, **predicted variable**, **explained variable**, **experimental variable**, **output variable**, **dependent variable**, **endogenous variable**, **target**, or **label**.
->
-> and is typically denoted $Y$.
+> It is also called the **response variable**, **regressand**, **predicted variable**, **explained variable**, **experimental variable**, **output variable**, **dependent variable**, **endogenous variable**, **target**, or **label**, and is typically denoted $Y$.
 
 > **NOTE:**
 >
@@ -565,9 +565,9 @@ ggpenguins |> print()
 > n_chd <- sum(wcgs_events$chd69 == "Yes")
 > ```
 >
-> The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) [\[11\]](#ref-rosenman1975coronary). The [outcome event](#def-outcome-event) is a CHD [event](#def-outcome-event), such as a heart attack. It happened to 257 of the men during the study.
+> The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) [\[11\]](#ref-rosenman1975coronary). The [outcome event](#def-outcome-event) is the first appearance of CHD, such as a heart attack. It happened to 257 of the men during the study.
 >
-> The [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records this one [event](#def-outcome-event) in three [outcome variables](#def-outcome):
+> The study’s [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records this one [event](#def-outcome-event) in three [outcome variables](#def-outcome):
 >
 > - `chd69`, a [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var): whether the event happened
 > - `typchd69`, a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var): which type of event happened, if any
@@ -617,7 +617,7 @@ ggpenguins |> print()
 >
 > *Remark 1* (“Outcome” can mean the variable or the event).
 >
-> An [outcome event](#def-outcome-event) happens to a person. An [outcome variable](#def-outcome) is a [column of the data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). People use “outcome” alone for both:
+> An [outcome event](#def-outcome-event) happens to a person. An [outcome variable](#def-outcome) takes a value for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records those values. People use “outcome” alone for both:
 >
 > - “The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of the outcome” refers to the [event](#def-outcome-event), because a risk is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that something happens.
 > - “The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the outcome” refers to the variable, because only a numeric variable has a mean.
@@ -1382,7 +1382,7 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 >
 > **Definition 14 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 13](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[12, Ch. 7\]](#ref-dunn2018generalized) and 8.
 
-If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1; a ratio well above 1 suggests [overdispersion](../chapters/count-regression.llms.md#def-overdispersion) [\[12, Ch. 7\]](#ref-dunn2018generalized). The [count regression chapter](../chapters/count-regression.llms.md) returns to overdispersion.
+If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[12, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
 > **NOTE:**
 >
@@ -1628,7 +1628,7 @@ The choice of statistical model depends on several considerations, primary among
 
 - If the outcome is a [count](https://morrison-lab.github.io/sds/data.html#def-count), we can use [Poisson regression](../chapters/count-regression.llms.md).
 
-- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/count-regression.llms.md#def-overdispersion) Poisson models.
+- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
 
 - Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
