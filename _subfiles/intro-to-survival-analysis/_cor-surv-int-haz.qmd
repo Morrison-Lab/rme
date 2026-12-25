@@ -1,20 +1,33 @@
 :::{#cor-surv-int-haz}
 #### Survival function from the cumulative hazard
 
+Suppose that $T$ is a [continuous random variable](@pds:def-continuous-rv)
+whose [density function](@pds:def-pdf) is [continuous](@mds:def-continuous) at all but finitely many times.
+Suppose also that everyone survives past time 0,
+and that some people survive past time $t$:
+
+$$\survf{0} = 1, \quad \survf{t} > 0$$ {#eq-surv-int-haz-start}
+
+Then:
+
 $$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
 :::
 
----
+{{< slidebreak >}}
 
 :::{.proof}
 
-Suppose that everyone survives past time 0,
-and that some people survive past time $t$:
+Surviving past time $t$ requires surviving past every earlier time $u$,
+so the survival function is positive all the way from 0 to $t$:
 
-$$\survf{0} = 1, \quad \survf{t} > 0$$ {#eq-prf-surv-int-haz-start}
+$$\survf{u} \ge \survf{t} > 0$$ {#eq-prf-surv-int-haz-positive}
 
-@thm-h-logS holds at every time $u$ from 0 to $t$,
-so we can [integrate](@mds:def-riemann-integral) both sides:
+The logarithm of $\survf{u}$ is therefore defined and [continuous](@mds:def-continuous) at these times.
+By @thm-h-logS, the [derivative](@mds:def-derivative) of $-\log{\survf{u}}$ is $\haz(u)$,
+except at the finitely many times where the density function jumps or grows without limit.
+We can [integrate](@mds:def-riemann-integral) over each stretch between those times,
+and the values at the ends of neighboring stretches cancel,
+so the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives the change from 0 to $t$:
 
 $$
 \ba
@@ -34,7 +47,6 @@ $$
 \ea
 $$ {#eq-prf-surv-int-haz}
 
-The second step uses the [fundamental theorem of calculus](@mds:thm-ftc-part2).
 Now solve @eq-prf-surv-int-haz for $\survf{t}$:
 
 $$

@@ -11,7 +11,7 @@ $$
 $$
 :::
 
----
+{{< slidebreak >}}
 
 :::{.proof}
 
@@ -29,7 +29,7 @@ $$
 \ea
 $$ {#eq-prf-surv-density}
 
-The second expression uses the [complement rule](@pds:cor-p-neg):
+The second expression uses the [complement rule](@pds:cor-p-neg0):
 
 $$
 \ba

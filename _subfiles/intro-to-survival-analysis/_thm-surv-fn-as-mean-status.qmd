@@ -7,7 +7,7 @@ $$\surv(t) = \P(A_t=1) = \E{A_t}$$
 
 :::
 
----
+{{< slidebreak >}}
 
 :::{.proof}
 
@@ -17,7 +17,7 @@ so $A_t = 1$ and $T > t$ are the same [event](@pds:def-event):
 $$
 \ba
 \survf{t}
-&\eqdef \Prf{T > t}
+&\eqdef \Pf{T > t}
 \\ &\quad \text{(definition of the survival function)}
 \\ &= \Pf{A_t = 1}
 \\ &\quad \text{(same event)}
@@ -25,13 +25,13 @@ $$
 $$ {#eq-prf-surv-status-prob}
 
 $A_t$ is either 0 or 1,
-so its [expectation](@pds:def-expectation) has two terms:
+so its [expectation](@pds:def-expectation) is a [sum over those two values](@pds:cor-expectation-pmf-pdf):
 
 $$
 \ba
 \E{A_t}
 &= 0 \cdot \Pf{A_t = 0} + 1 \cdot \Pf{A_t = 1}
-\\ &\quad \text{(definition of expectation)}
+\\ &\quad \text{(expectation as a sum)}
 \\ &= 0 + 1 \cdot \Pf{A_t = 1}
 \\ &\quad \text{(multiply by 0)}
 \\ &= 0 + \Pf{A_t = 1}
@@ -40,5 +40,10 @@ $$
 \\ &\quad \text{(add 0)}
 \ea
 $$ {#eq-prf-surv-status-mean}
+
+@eq-prf-surv-status-prob and @eq-prf-surv-status-mean end in the same probability,
+so their left sides are equal:
+
+$$\survf{t} = \E{A_t}$$ {#eq-prf-surv-status-both}
 
 :::
