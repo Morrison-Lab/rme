@@ -3,7 +3,7 @@
 
 The condition of @thm-cc-conditional can fail
 when the model leaves out a variable that affects both missingness and the [outcome](Intro-to-GLMs.qmd#def-outcome).
-Suppose we estimate the mean year 1 LDL in each treatment arm under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
+Suppose we [estimate](@sds:def-estimate) the mean year 1 LDL in each treatment arm under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
 and leave baseline LDL out of the model.
 The mean among the [complete cases](#def-complete-case) is then too low in each arm,
 because women with high baseline LDL are less likely to be complete cases
