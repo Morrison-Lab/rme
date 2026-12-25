@@ -462,37 +462,11 @@ ggbw2 <- ggbw +
 ggbw2 |> print()
 ```
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-19.qmd >}}
 
-```{r}
-#| label: fig-penguins-log-x
-#| fig-cap: "`palmerpenguins` model with `bill_length` entering on log scale"
-library(palmerpenguins)
-
-ggpenguins <-
-  palmerpenguins::penguins |>
-  dplyr::filter(species == "Adelie") |>
-  ggplot(
-    aes(x = bill_length_mm, y = body_mass_g)
-  ) +
-  geom_point() +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-
-ggpenguins2 <- ggpenguins +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ log(x),
-    geom = "smooth"
-  ) +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-
-
-ggpenguins2 |> print()
-```
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_fig-hers-log-x.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling.qmd >}}
 
