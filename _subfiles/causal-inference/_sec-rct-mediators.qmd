@@ -10,6 +10,7 @@ only if nothing that we leave out affects both the mediator and the [outcome](#d
 [@cole2002fallibility].
 Randomizing the treatment does not ensure that condition,
 because the mediator is not randomized.
+@exm-rct-mediator shows what can go wrong.
 
 ::: notes
 
