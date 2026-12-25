@@ -7,6 +7,8 @@ Suppose the year 1 value is observed with [probability](@pds:def-probability) `r
 and with probability `r pr_high` when $\Predvar = 1$.
 Baseline LDL is recorded for every woman,
 so the year 1 values are [missing at random](#def-mar) given $\Predvar$.
+@vittinghoff2e [Section 11.2.1.2] call this special case
+*covariate-dependent [missing completely at random](#def-mcar)*.
 
 @fig-mar shows that the recorded values are too low as a group.
 Their mean is `r mean_mar` mg/dL,
