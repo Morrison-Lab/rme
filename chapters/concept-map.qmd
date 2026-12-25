@@ -49,6 +49,15 @@ library(ggraph)
 library(ggrepel)
 
 graph_file <- here::here("chapters/dependency-graph.json")
+# The website render builds this file first; other renders build it here.
+if (!file.exists(graph_file)) {
+  builder <- here::here("tools/build_dependency_graph.py")
+  builder_args <- c(
+    builder, "--root", here::here(), "--site", "rme", "--out", graph_file
+  )
+  system2("python3", shQuote(builder_args))
+}
+stopifnot(file.exists(graph_file))
 graph_data <- jsonlite::fromJSON(graph_file)
 result_nodes <- graph_data$nodes
 
