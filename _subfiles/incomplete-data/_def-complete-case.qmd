@@ -1,0 +1,15 @@
+:::{#def-complete-case}
+#### Complete case
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook chapter explains it -->
+
+A **complete case** is a person for whom every variable in the analysis is observed
+[@vittinghoff2e, Chapter 11].
+If the analysis uses variables $1, \ldots, m$ with [observation indicators](#def-observation-indicator) $R_1, \ldots, R_m$,
+the [indicator](@sds:def-indicator-variable) $C$ of a complete case is
+
+$$
+C \eqdef \prodto{j}{m} R_j
+$$ {#eq-complete-case}
+
+:::

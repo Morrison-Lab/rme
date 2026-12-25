@@ -1,11 +1,9 @@
 
 Since $\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$ (see @thm-h-logS), we also have:
 
-:::{#cor-surv-int-haz}
-#### Survival function from the cumulative hazard
+{{< slidebreak >}}
 
-$$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
-:::
+{{< include _subfiles/intro-to-survival-analysis/_cor-surv-int-haz.qmd >}}
 
 ---
 

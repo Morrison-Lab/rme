@@ -1,0 +1,14 @@
+:::{#def-missing-data-mechanism}
+#### Missing-data mechanism
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section defines it -->
+
+The **missing-data mechanism** of $\Outvar$ is the [conditional probability](@pds:def-conditional-prob) $\pi$ of observing $\Outvar$,
+as a function of the values of $\Predvar$ and $\Outvar$
+[@vittinghoff2e, Section 11.2.1]:
+
+$$
+\pi(\predvar, \outvar) \eqdef \condPr{R = 1}{\Predvar = \predvar, \Outvar = \outvar}
+$$ {#eq-missing-data-mechanism}
+
+:::
