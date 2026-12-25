@@ -6,6 +6,6 @@ from the "heart and estrogen/progestin study" (HERS).
 
 The figure shows two blood measurements from the start of the study:
 HDL cholesterol and triglycerides.
-The fitted curve falls quickly where triglycerides are low
+The [fitted](@sds:def-fitted-model) curve falls quickly where triglycerides are low
 and levels off where they are high.
 :::

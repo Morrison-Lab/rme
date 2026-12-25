@@ -1,0 +1,22 @@
+::: {#fig-hers-log-x}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve."
+rmb::hers |>
+  haven::zap_labels() |>
+  filter(!is.na(TG), !is.na(HDL)) |>
+  ggplot(aes(x = TG, y = HDL)) +
+  geom_point(alpha = .15) +
+  stat_smooth(
+    method = "lm",
+    formula = y ~ log(x),
+    geom = "smooth"
+  ) +
+  xlab("Triglycerides (mg/dL)") +
+  ylab("HDL cholesterol (mg/dL)")
+```
+
+HDL cholesterol against triglycerides in HERS,
+with the [fitted](@sds:def-fitted-model) model whose [covariate](@sds:def-covariate) is the [natural logarithm](@mds:def-natural-log) of triglycerides
+:::

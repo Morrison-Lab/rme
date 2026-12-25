@@ -1,0 +1,32 @@
+::: {#fig-hers-dm-numeric}
+
+<!-- check-unexplained-choices: allow: the three breaks are the only values that X takes -->
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second."
+hers_dm_means <-
+  hers_dm |>
+  summarize(.by = c(treatment, X), glucose = mean(glucose))
+
+hers_dm_plot1 <- hers_dm |>
+  ggplot(aes(x = X, y = glucose)) +
+  geom_point(alpha = .1) +
+  geom_point(data = hers_dm_means, colour = "red", shape = 17, size = 4) +
+  geom_abline(
+    intercept = coef(hers_dm_lm1)[1],
+    slope = coef(hers_dm_lm1)[2]
+  ) +
+  scale_x_continuous(
+    breaks = 1:3,
+    labels = c("1 (none)", "2 (insulin)", "3 (pills)")
+  ) +
+  labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
+  theme_bw(base_size = 18)
+print(hers_dm_plot1)
+```
+
+Fasting glucose by numeric coding of diabetes treatment:
+women (gray dots), group [means](@sds:def-sample-mean) (red triangles),
+and the [fitted](@sds:def-fitted-model) straight line (black)
+:::
