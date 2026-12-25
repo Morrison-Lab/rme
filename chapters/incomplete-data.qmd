@@ -232,7 +232,7 @@ so their overall mean can be wrong when every group mean is right
 # Checking the mechanism {#sec-checking-the-mechanism}
 
 The recorded [data](@sds:def-data-set) can rule out some [mechanisms](#def-missing-data-mechanism).
-If a baseline variable is associated with which values are missing,
+If a baseline variable is associated with which values are missing, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 the values aren't [missing completely at random](#def-mcar)
 [@vittinghoff2e, Section 11.6].
 
