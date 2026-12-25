@@ -85,7 +85,7 @@ In @tbl-ps-wcgs-ipw:
 - Weighting by age, the only [confounder](#def-confounder) in @fig-wcgs-dag,
   moves the [odds ratio](#def-OR) from `r wcgs_ipw_or("None")` to `r wcgs_ipw_or("Age")`.
 - Adding BMI, blood pressure, and cholesterol moves it to `r wcgs_ipw_or("Age, BMI, blood pressure, cholesterol")`.
-  If the diagram is right, this number and the one for age alone both estimate the total effect.
+  If the diagram is right, this number and the one for age alone both [estimate](@sds:def-estimate) the effect through all pathways.
 - Adding smoking moves it to `r wcgs_ipw_or("The same, and smoking")`.
   If smoking is a [mediator](#def-mediator),
   that number leaves out the part of the effect that works through smoking.
@@ -116,7 +116,7 @@ For blood pressure, there are three possibilities:
   Then blood pressure is a [mediator](#def-mediator), and the model should leave it out.
 - Blood pressure affects Type A behavior.
   Then blood pressure is a [confounder](#def-confounder), and the model should include it.
-- Something that we didn't measure affects both of them.
+- An unrecorded variable affects both of them.
   Then including blood pressure helps to block that path.
 
 This check can't tell us which one is right.
