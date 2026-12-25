@@ -5,7 +5,7 @@
 Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
 
 $$
-\E{\Outvar \given \predvar_1, \predvar_2}
+\condE{\Outvar}{\predvar_1, \predvar_2}
 = \regcoef_0 + \regcoef_1 \predvar_1 + \regcoef_2 \predvar_2,
 $$ {#eq-prac-coef-interp-model}
 
