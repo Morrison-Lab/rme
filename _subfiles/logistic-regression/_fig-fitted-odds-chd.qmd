@@ -1,0 +1,20 @@
+:::{#fig-fitted-odds-chd}
+
+```{r}
+#| label: fitted-odds-chd-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the probability of a CHD event against age,
+#|   with the vertical axis spaced in proportion to the odds.
+#|   The fitted Type A curve and its shaded band
+#|   rise faster than the fitted Type B curve and its band.
+#|   Jagged thin lines and points show the observed proportions.
+print(chd_plot_odds + chd_fit_layers)
+```
+
+[Fitted](#def-fitted-value) CHD [odds](#def-odds)
+by age and behavior pattern,
+on the [odds scale](#def-odds),
+with [pointwise 95% confidence bands](@sds:def-confidence-interval)
+
+:::

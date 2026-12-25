@@ -2,8 +2,11 @@
 #### Seven predictors with little collinearity
 
 <!-- no-figure: seven nearly equal values are easier to read in the table -->
-In the section on [stepwise regression](#stepwise-regression), we fit a model for LDL cholesterol
-with seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+<!-- removed-content-ok: the stepwise section is on its own page now, so the example states its model here -->
+Consider a linear model for LDL cholesterol in the HERS [data](@sds:def-data-set)
+with seven [predictors](Intro-to-GLMs.qmd#def-predictors):
+hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure.
+The [stepwise regression](automated-predictor-selection.qmd#stepwise-regression) example starts from the same model. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 @tbl-vif-low lists their [variance inflation factors](#def-vif).
 
 :::{#tbl-vif-low}
@@ -12,6 +15,10 @@ with seven [predictors](Intro-to-GLMs.qmd#def-predictors).
 #| label: vif-ldl-hers
 #| code-fold: true
 
+full_model_ldl <- lm(
+  LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
+  data = hers_ldl
+)
 ldl_vifs <- car::vif(full_model_ldl)
 tibble::enframe(ldl_vifs, name = "Predictor", value = "VIF") |>
   dplyr::arrange(dplyr::desc(VIF)) |>

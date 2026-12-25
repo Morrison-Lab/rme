@@ -1,0 +1,14 @@
+:::{#sol-odds-minus-one-fifth}
+
+The [odds](#def-odds) minus the [probability](@pds:def-probability) is:
+
+$$
+\ba
+\odds - \pi
+&= 0.25 - 0.2
+\\
+&= 0.05
+\ea
+$$ {#eq-odds-minus-one-fifth}
+
+:::

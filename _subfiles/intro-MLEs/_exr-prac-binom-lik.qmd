@@ -1,90 +1,15 @@
 {{< include latex-macros/macros.qmd >}}
 
-::: {#exr-prac-binom-lik}
-#### Binomial likelihood (adapted from @dobson4e, Chapter 3)
+{{< include _subfiles/intro-MLEs/_exr-prac-binom-lik-loglik.qmd >}}
 
-Let $Y \sim \dBinf{n, \pi}$
-([binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial)),
-so that
+{{< slidebreak >}}
 
-$$
-\p(Y = y \mid \pi) = \binom{n}{y} \pi^y (1-\pi)^{n-y},
-\quad y \in \{0, 1, \ldots, n\}.
-$$
+{{< include _subfiles/intro-MLEs/_exr-prac-binom-lik-score.qmd >}}
 
-Assume $0 < y < n$ so the MLE lies in the interior of $(0, 1)$.
+{{< slidebreak >}}
 
-**(a)** Write the log-likelihood $\llik(\pi; y)$ for a single observation $y$.
+{{< include _subfiles/intro-MLEs/_exr-prac-binom-lik-mle.qmd >}}
 
-**(b)** Derive the score function
-$\score(\pi; y) \eqdef \deriv{\pi}\llik(\pi; y)$.
+{{< slidebreak >}}
 
-**(c)** Set the score equal to zero and solve for $\hat\pi_{ML}$.
-Confirm that $\hat\pi_{ML} = y/n$.
-
-**(d)** Compute the second derivative
-$\hess(\pi; y)$ and verify that it is negative,
-confirming a maximum.
-:::
-
-::: {.solution}
-
-**(a)**
-
-$$
-\ba
-\llik(\pi; y)
-&= \logf{\binom{n}{y} \pi^y (1-\pi)^{n-y}}
-\\
-&= \logf{\binom{n}{y}} + y\logf{\pi} + (n-y)\logf{1-\pi}
-\\
-&\propto y\logf{\pi} + (n-y)\logf{1-\pi}
-\ea
-$$
-
-**(b)**
-
-$$
-\ba
-\score(\pi; y)
-&= \deriv{\pi}\sb{y\logf{\pi} + (n-y)\logf{1-\pi}}
-\\
-&= \frac{y}{\pi} - \frac{n-y}{1-\pi}
-\\
-&= \frac{y(1-\pi) - (n-y)\pi}{\pi(1-\pi)}
-\\
-&= \frac{y - n\pi}{\pi(1-\pi)}
-\ea
-$$
-
-**(c)**
-
-Setting $\score(\pi; y) = 0$:
-
-$$
-\ba
-0 &= \frac{y - n\pi}{\pi(1-\pi)}
-\\
-y &= n\pi
-\\
-\hat\pi_{ML} &= \frac{y}{n}
-\ea
-$$
-
-**(d)**
-
-$$
-\ba
-\hess(\pi; y)
-&= \deriv{\pi}\sb{\frac{y}{\pi} - \frac{n-y}{1-\pi}}
-\\
-&= -\frac{y}{\pi^2} - \frac{n-y}{(1-\pi)^2}
-\ea
-$$
-
-Since $y \geq 0$, $n - y \geq 0$, and $\pi \in (0,1)$,
-each term is non-positive,
-and $\hess(\hat\pi_{ML}; y) < 0$ whenever $0 < y < n$,
-confirming $\hat\pi_{ML} = y/n$ is a maximum.
-
-:::
+{{< include _subfiles/intro-MLEs/_exr-prac-binom-lik-hessian.qmd >}}

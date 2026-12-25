@@ -1,0 +1,16 @@
+:::{#def-always-survivors}
+#### Always-survivors
+
+<!-- wiktionary-link: no-entry: always-survivors -->
+
+Let $T(1)$ and $T(0)$ be a person's [potential](causal-inference.qmd#def-potential-outcomes) event times with and without treatment. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+The **always-survivors** at time $t$ are the people
+who would still be [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at time $t$ with treatment,
+and also without it
+[@martinussen2020subtleties]:
+
+$$
+\cb{T(0) \ge t} \cap \cb{T(1) \ge t}
+$$ {#eq-always-survivors}
+
+:::

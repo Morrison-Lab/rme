@@ -1,0 +1,142 @@
+---
+title: "Overdispersion and Excess Zeros"
+subtitle: "Count models beyond Poisson regression"
+format:
+  html: default
+  revealjs:
+    output-file: overdispersion-excess-zeros-slides.html
+  pdf:
+    output-file: overdispersion-excess-zeros-handout.pdf
+  docx:
+    output-file: overdispersion-excess-zeros-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the overdispersion and zero-inflation sections of the Models for Count Outcomes page and adds no topic; that page's sources cover it -->
+
+A [Poisson regression model](count-regression.qmd#def-poisson-reg) sets the [variance](@pds:def-variance) of a [count](@sds:def-count) equal to its [mean](@pds:def-expectation).
+Observed counts often vary more than that,
+and they often include more zeros than a [Poisson distribution](@pds:def-poisson) allows.
+The models on this page relax one or both of those assumptions.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Models for Count Outcomes](count-regression.qmd) chapter:
+
+- the [Poisson regression model](count-regression.qmd#def-poisson-reg)
+  and its [exposure offset](count-regression.qmd#eq-pois-offset)
+- the [needle-sharing study](count-regression.qmd#example-needle-sharing),
+  which the later examples use
+:::
+
+This content is adapted from @dobson4e [Chapter 9] and @vittinghoff2e [Chapter 8].
+
+# Over-dispersion
+
+{{< include _subfiles/count-regression/_sec-overdispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_note_glm-naming.qmd >}}
+
+{{< slidebreak >}}
+
+## Negative binomial models
+
+{{< include _subfiles/count-regression/_sec-nb-intro.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-nb-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-nb-reg.qmd >}}
+
+The [negative binomial](@pds:def-nb) [variance](@pds:def-variance) in @eq-nb-reg-var arises naturally
+when each [count](@sds:def-count) is [Poisson](@pds:def-poisson)
+but its [mean](@pds:def-expectation) varies randomly between [observations](@sds:def-observation),
+for example because of unmeasured heterogeneity.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-nb-mixture-moments.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-nb-mixture-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-nb-mixture-moments.qmd >}}
+
+{{< slidebreak >}}
+
+## Example: needle-sharing model extensions
+
+We return to the [needle-sharing study](count-regression.qmd#example-needle-sharing),
+and prepare its [data](@sds:def-data-set) in the same way:
+
+{{< include _subfiles/count-regression/_setup-needles-data.qmd >}}
+
+{{< include _subfiles/count-regression/_setup-needles-drop-trans.qmd >}}
+
+The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its predicted [counts](@sds:def-count) are also the same as before:
+
+{{< include _subfiles/count-regression/_setup-needles-pois-fit.qmd >}}
+
+{{< include _subfiles/count-regression/_setup-needles-pois-predictions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include exr-needle-sharing-extensions.qmd >}}
+
+{{< slidebreak >}}
+
+## Quasipoisson regression
+
+<!-- No slidebreak here: the heading shares its slide with the def-quasipoisson div. -->
+
+{{< include _subfiles/count-regression/_def-quasipoisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-quasipoisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-quasipoisson.qmd >}}
+
+# Zero-inflation
+
+## Models for zero-inflated counts
+
+<!-- No slidebreak here: the heading shares its slide with the def-zip-reg div. -->
+
+{{< include _subfiles/count-regression/_def-zip-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec_zero-inflation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec_zero-inflation-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-zip-reg.qmd >}}
+
+{{< slidebreak >}}
+
+## Zero-inflated models for needle-sharing
+
+{{< include _subfiles/count-regression/_sec-needles-zip.qmd >}}
+
+## Zero-inflated negative binomial model
+
+{{< include _subfiles/count-regression/_sec-needles-zinb.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

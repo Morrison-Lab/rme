@@ -1,11 +1,11 @@
-To evaluate whether overdispersion and excess zeros distort inference
+To evaluate whether [overdispersion](#def-overdispersion) distorts inference
 in the needle-sharing dataset,
 we fit a [negative binomial regression model](#def-nb-reg)
 with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate)
-as the baseline [Poisson regression model](#def-poisson-reg),
+as the baseline [Poisson regression model](count-regression.qmd#def-poisson-reg),
 and compare its coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
 and [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE)
-against that [Poisson model](#def-poisson-reg).
+against that [Poisson model](count-regression.qmd#def-poisson-reg).
 
 ```{r}
 #| label: fit-nb-model
@@ -51,7 +51,7 @@ glm1_nb |>
 Evaluating the estimated parameters across models reveals
 how accounting for overdispersion affects inference.
 The coefficient for homelessness, the exposure of interest,
-changes little between the [Poisson](#def-poisson-reg) and [negative binomial models](#def-nb-reg),
+changes little between the [Poisson](count-regression.qmd#def-poisson-reg) and [negative binomial models](#def-nb-reg),
 while several adjustment [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) shift substantially,
 and some change sign.
 The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) standard errors are several times
@@ -74,75 +74,3 @@ tibble(
 {{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_fig-needles-pois-nb.qmd >}}
-
-{{< slidebreak >}}
-
-#### Zero-inflated models for needle-sharing
-
-Because many participants report zero shared syringes in the past 30 days,
-we fit a zero-inflated Poisson (ZIP) model
-to distinguish structural non-sharers from count variability.
-
-```{r}
-#| tbl-cap: "Zero-inflated Poisson model"
-#| label: tbl-zeroinf-poisson
-library(glmmTMB)
-zinf_pois <- glmmTMB(
-  family = "poisson",
-  data = needles,
-  formula = shared_syr ~ homeless +
-    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
-  # the zero-inflation submodel uses the exposure, matching Vittinghoff's
-  # `inflate(i.homeless)` (@vittinghoff2e, §8.3.1)
-  ziformula = ~ homeless
-)
-
-zinf_pois |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
-
-::: notes
-
-Another R package for zero-inflated models is
-[`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (@pscl08).
-
-:::
-
-{{< slidebreak >}}
-
-#### Zero-inflated negative binomial model
-
-To combine flexible dispersion modeling with zero-inflation,
-we also fit a zero-inflated negative binomial (ZINB) model.
-
-```{r}
-#| tbl-cap: "Zero-inflated negative binomial model"
-#| label: tbl-zeroinf-nb
-zinf_nb <- glmmTMB(
-  family = nbinom2,
-  data = needles,
-  formula = shared_syr ~ homeless +
-    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
-  ziformula = ~ homeless
-)
-
-zinf_nb |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
-
-::: notes
-Both zero-inflated models keep the zero-inflation (structural-zero) submodel
-parsimonious --- just the exposure, `ziformula = ~ homeless` ---
-matching @vittinghoff2e's `inflate(i.homeless)` [§8.3.1].
-
-A richer zero-inflation submodel is poorly identified here.
-With the negative binomial in particular,
-the overdispersion parameter and the zero-inflation component
-both compete to explain the excess zeros,
-so adding several covariates to the submodel makes the logistic fit
-*separate*: its coefficients diverge and the exponentiated estimates
-([odds ratios](binary-outcome-associations.qmd#def-OR)) run off to $\pm\infty$.
-Keeping the submodel small avoids that.
-:::

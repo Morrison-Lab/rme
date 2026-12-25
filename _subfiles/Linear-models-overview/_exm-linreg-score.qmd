@@ -1,0 +1,34 @@
+:::{#exm-linreg-score}
+#### Score of the birthweight model at two sets of coefficients
+
+<!-- no-figure: the example evaluates two vectors from the data. -->
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+with the same $\ss = `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)`$ g$^2$ as in @exm-linreg-loglik,
+we evaluate the [score](@sds:def-score) at the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+and again after adding 100 g to the [intercept term](@mds:def-intercept):
+
+```{r}
+#| label: exm-linreg-score-calc
+#| code-fold: show
+score_x <- model.matrix(bw_lm2)
+score_var <- mean(resid(bw_lm2)^2)
+score_at <- function(beta) {
+  drop(crossprod(score_x, bw$weight - score_x %*% beta)) / score_var
+}
+score_shifted <- score_at(coef(bw_lm2) + c(100, 0, 0, 0))
+cbind(
+  fitted = round(score_at(coef(bw_lm2)), 6),
+  intercept_plus_100 = score_shifted
+)
+```
+
+At the fitted coefficients,
+every entry rounds to zero.
+After the shift,
+every predicted mean is 100 g higher,
+so the first entry is
+$`r nrow(bw)` \times (-100) / `r format(round(score_var), scientific = FALSE)` = `r round(score_shifted[[1]], 3)`$.
+It is negative,
+so lowering the intercept term would raise the [log-likelihood](@sds:def-loglik).
+:::
