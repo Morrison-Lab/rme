@@ -1,10 +1,12 @@
 :::{#thm-robust-two-group}
 #### The robust variance of a two-group log rate ratio is a sum of one term per group
 
-A [Poisson regression model](count-regression.qmd#def-poisson-reg) has one [binary covariate](@sds:def-binary-var).
-In group $k$, let $D_k$ be the positive [sum](@mds:def-summation) of the [counts](@sds:def-count),
+A [Poisson regression model](count-regression.qmd#def-poisson-reg) has one [binary covariate](@sds:def-binary-var) $\predvar$.
+Its value is $k = 0$ in one group, and $k = 1$ in the other.
+Let $\eb_1$ be the [estimate](@sds:def-estimate) of its [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\b_1$, which is the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) of group 1 to group 0.
+In the group with $\predvar = k$, let $D_k$ be the positive [sum](@mds:def-summation) of the [counts](@sds:def-count),
 and let $S_k$ be the sum of the squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\paren{\outvar_\iobs - \emean_\iobs}^2$.
-The [robust variance estimate](#def-sandwich-variance) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) $\eb_1$ is a sum of one term per group,
+The [robust variance estimate](#def-sandwich-variance) of the log rate ratio $\eb_1$ is a sum of one term per group,
 $S_k$ divided by the [square](@mds:def-square) of $D_k$:
 
 $$

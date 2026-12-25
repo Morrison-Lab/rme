@@ -14,7 +14,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: this page holds the overdispersion and zero-inflation sections of the Models for Count Outcomes page and adds no topic; that page's sources cover it -->
+<!-- check-sources-record: allow: this page holds the overdispersion and zero-inflation sections of the Models for Count Outcomes page and robust standard errors for the same models; that page's sources cover them -->
 
 A [Poisson regression model](count-regression.qmd#def-poisson-reg) sets the [variance](@pds:def-variance) of a [count](@sds:def-count) equal to its [mean](@pds:def-expectation).
 Observed counts often vary more than that,
@@ -35,6 +35,8 @@ This content is adapted from @dobson4e [Chapter 9] and @vittinghoff2e [Chapter 8
 # Over-dispersion
 
 {{< include _subfiles/count-regression/_sec-overdispersion.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-overdispersion-remedies.qmd >}}
 
 {{< slidebreak >}}
 

@@ -63,6 +63,8 @@ D_0 S_1
 \\ &\quad \text{(distribute)}
 \\ &= \frac{D_1^2 S_0 + D_0^2 S_1}{\paren{D_0 D_1}^2}
 \\ &\quad \text{(cancel } D_0 D_1 S_1 \text{)}
+\\ &= \frac{D_1^2 S_0 + D_0^2 S_1}{D_0^2 D_1^2}
+\\ &\quad \text{(square each factor)}
 \\ &= \frac{D_1^2 S_0}{D_0^2 D_1^2} + \frac{D_0^2 S_1}{D_0^2 D_1^2}
 \\ &\quad \text{(split the fraction)}
 \\ &= \frac{S_0}{D_0^2} + \frac{S_1}{D_1^2}
