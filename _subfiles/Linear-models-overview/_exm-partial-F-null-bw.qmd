@@ -1,0 +1,87 @@
+:::{#exm-partial-F-null-bw}
+#### False positives of the F-test and the likelihood ratio test at the birthweight sample size
+
+We repeat the [simulation](@sds:def-simulation) in @exm-rss-rotated-bw 10,000 times.
+The [reduced model](#def-nested-lm) holds in every simulated sample,
+so each rejection of $H_0$ is a [false positive](@sds:def-type-1-error).
+
+```{r}
+#| label: partial-F-null-sim
+#| code-fold: true
+set.seed(204)
+n_sim <- 10000
+y_null <- fitted(bw_lm1) +
+  matrix(rnorm(n_bw * n_sim, sd = sigma_sim), nrow = n_bw)
+rss0_null <- colSums(qr.resid(qr(model.matrix(bw_lm1)), y_null)^2)
+rss1_null <- colSums(qr.resid(qr(x_full), y_null)^2)
+df_full <- n_bw - ncol(x_full)
+f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
+lrt_null <- n_bw * log(rss0_null / rss1_null)
+f_crit <- qf(0.95, 1, df_full)
+lrt_crit <- qchisq(0.95, 1)
+f_fp <- mean(f_null > f_crit)
+lrt_fp <- mean(lrt_null > lrt_crit)
+lrt_fp_exact <- pf(
+  df_full * (exp(lrt_crit / n_bw) - 1), 1, df_full,
+  lower.tail = FALSE
+)
+```
+
+@fig-partial-F-null-bw compares the simulated test statistics with the [distributions](@pds:def-distribution) that the two tests use.
+
+::: {#fig-partial-F-null-bw}
+
+```{r}
+#| label: partial-F-null-plot
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two histograms of 10,000 simulated test statistics,
+#|   each with a density curve and a dashed line at the 5% critical value.
+#|   Both fall steeply from their highest bars at zero.
+#|   The F-statistics follow their curve closely.
+#|   The likelihood ratio statistics are above their curve in the right tail.
+stat_names <- c("F-statistic", "Likelihood ratio statistic")
+null_stats <- data.frame(
+  value = c(f_null, lrt_null),
+  stat = rep(stat_names, each = n_sim)
+)
+stat_grid <- seq(0.02, 10, by = 0.02)
+null_curves <- data.frame(
+  value = rep(stat_grid, 2),
+  density = c(df(stat_grid, 1, df_full), dchisq(stat_grid, 1)),
+  stat = rep(stat_names, each = length(stat_grid))
+)
+null_crit <- data.frame(value = c(f_crit, lrt_crit), stat = stat_names)
+ggplot2::ggplot(null_stats, ggplot2::aes(x = value)) +
+  # bins of 0.5, because they are wide enough to be smooth in the tail
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    breaks = seq(0, ceiling(max(null_stats$value)), by = 0.5),
+    fill = "gray75", color = "white"
+  ) +
+  ggplot2::geom_line(
+    data = null_curves, ggplot2::aes(y = density), color = "blue"
+  ) +
+  ggplot2::geom_vline(
+    data = null_crit, ggplot2::aes(xintercept = value), linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(~stat) +
+  ggplot2::coord_cartesian(xlim = c(0, 10), ylim = c(0, 0.3)) +
+  ggplot2::labs(x = "Value of the test statistic", y = "Density")
+```
+
+Test statistics from 10,000 simulated birthweight samples in which the [reduced model](#def-nested-lm) holds,
+with the [density](@pds:def-pdf) of $F_{1, `r df_full`}$ (left) and of $\dchisq_1$ (right).
+The [vertical axis](@mds:def-vertical-axis) stops at 0.3, to show the tails;
+the dashed lines are the 5% [critical values](@sds:def-critical-value).
+
+:::
+
+At the 5% [significance level](@sds:def-significance-level),
+the F-test rejects $H_0$ in `r round(100 * f_fp, 1)`% of the simulated samples.
+The [likelihood ratio test](@sds:def-lrt-stat) rejects it in `r round(100 * lrt_fp, 1)`% of them.
+We can also find the second rate without simulation.
+The likelihood ratio statistic in @eq-gaussian-LRT is larger than its [critical value](@sds:def-critical-value) $c$
+exactly when $F > \frac{\nobs - p_2}{q}\paren{\expf{c/\nobs} - 1}$,
+and by @thm-partial-F-null-dist this has [probability](@pds:def-probability) `r round(100 * lrt_fp_exact, 1)`%.
+:::

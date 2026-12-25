@@ -81,39 +81,32 @@ where:
 
 {{< slidebreak >}}
 
-::: {#thm-partial-F-null-dist}
-#### Null distribution of the partial F-statistic
+To find the [distribution](@pds:def-distribution) of this statistic when $H_0$ is true,
+we rotate the [vector](@lads:def-vector) of errors so that each model's [residual sum of squares](@sds:def-rss) becomes a simple sum.
 
-Under $H_0$ and the Gaussian linear regression assumptions,
+{{< slidebreak >}}
 
-$$
-F \dist F_{q,\; n - p_2}
-$${#eq-F-null-dist}
+{{< include _subfiles/Linear-models-overview/_lem-rotated-errors.qmd >}}
 
-This exact distribution is non-asymptotic:
-it holds for any sample size $n$ when the errors $\epsilon_i \siid N(0, \sigma^2)$.
-:::
+{{< slidebreak >}}
 
----
+{{< include _subfiles/Linear-models-overview/_exm-rotated-errors.qmd >}}
 
-::: proof
+{{< slidebreak >}}
 
-Under $H_0$, the extra predictors $\vec{z}$ contribute nothing,
-so the numerator $\text{RSS}_0 - \text{RSS}_1 \dist \sigma^2 \chi^2_q$
-and the denominator $\text{RSS}_1 \dist \sigma^2 \chi^2_{n-p_2}$
-are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) chi-squared [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
-(this independence property follows from the Gauss-Markov theorem and the properties
-of [projections](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) in the [column spaces](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) of the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)).
-Therefore,
+{{< include _subfiles/Linear-models-overview/_lem-rss-rotated.qmd >}}
 
-$$
-F
-= \frac{(\text{RSS}_0 - \text{RSS}_1)/q}{\text{RSS}_1/(n - p_2)}
-= \frac{\chi^2_q / q}{\chi^2_{n-p_2} / (n-p_2)}
-\dist F_{q,\; n-p_2}.
-$$
+{{< slidebreak >}}
 
-:::
+{{< include _subfiles/Linear-models-overview/_exm-rss-rotated-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-partial-F-null-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-F-null-bw.qmd >}}
 
 ---
 
@@ -230,7 +223,8 @@ For Gaussian linear regression:
   It accounts for the estimation of $\sigma^2$ via the residual degrees of freedom.
 
 - The **LRT** is **approximate** --- it relies on the asymptotic $\chi^2_q$ distribution,
-  which requires large $n$ and treats $\sigma^2$ as known (fixed at its MLE).
+  which requires large $n$ and ignores the uncertainty in the [estimates](@sds:def-estimate) of $\sigma^2$.
+  In small [samples](@sds:def-sample), it therefore rejects a true $H_0$ too often (@exm-partial-F-null-bw).
 
 Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$.
 For small to moderate $n$, the F-test is preferred because it is exact.

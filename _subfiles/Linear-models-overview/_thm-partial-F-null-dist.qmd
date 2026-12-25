@@ -1,0 +1,85 @@
+:::{#thm-partial-F-null-dist}
+#### If the reduced model holds, the partial F-statistic has an F-distribution
+
+Suppose that the errors are $\eps_i \siid \ndist{0, \ss}$,
+that the [design matrix](@sds:def-design-matrix) of the [full model](#def-nested-lm) has [rank](@lads:def-rank) $p_2 < \nobs$,
+and that $H_0$ is true, so that the [reduced model](#def-nested-lm) holds.
+Then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](@sds:def-f-dist) with $q = p_2 - p_1$ and $\nobs - p_2$ [degrees of freedom](@sds:def-f-dist)
+[@hastie2009esl2e, Section 3.2, p. 49]:
+
+$$
+F \dist F_{q,\; \nobs - p_2}
+$$ {#eq-F-null-dist}
+:::
+
+::: proof
+Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](@sds:def-rss) of the [reduced and full models](#def-nested-lm),
+and let $V_1 \eqdef (\RSS_0 - \RSS_1)/\ss$ and $V_2 \eqdef \RSS_1/\ss$.
+By @lem-rss-rotated, with $r = p_1$ for the reduced model and $r = p_2$ for the full model:
+
+$$
+\ba
+V_1
+&= \frac{\RSS_0 - \RSS_1}{\ss}
+&& \text{(definition of } V_1 \text{)}
+\\
+&= \frac{1}{\ss}\paren{\ss \sum_{j=p_1+1}^{\nobs} Z_j^2 - \ss \sum_{j=p_2+1}^{\nobs} Z_j^2}
+&& \text{(substitute both sums of squares)}
+\\
+&= \sum_{j=p_1+1}^{\nobs} Z_j^2 - \sum_{j=p_2+1}^{\nobs} Z_j^2
+&& \text{(cancel } \ss \text{)}
+\\
+&= \sum_{j=p_1+1}^{p_2} Z_j^2
+&& \text{(cancel the terms with } j > p_2 \text{)}
+\ea
+$$ {#eq-F-numerator-chisq}
+
+$$
+\ba
+V_2
+&= \frac{\RSS_1}{\ss}
+&& \text{(definition of } V_2 \text{)}
+\\
+&= \frac{1}{\ss} \cdot \ss \sum_{j=p_2+1}^{\nobs} Z_j^2
+&& \text{(substitute the sum of squares)}
+\\
+&= \sum_{j=p_2+1}^{\nobs} Z_j^2
+&& \text{(cancel } \ss \text{)}
+\ea
+$$ {#eq-F-denominator-chisq}
+
+By @lem-rotated-errors, the $Z_j$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
+So each of these sums has a [chi-square distribution](@sds:thm-chi-square-sum-squares),
+with as many [degrees of freedom](@sds:def-chi-square-dist) as it has terms:
+$p_2 - p_1 = q$ for $V_1$, and $\nobs - p_2$ for $V_2$.
+No $Z_j$ appears in both sums,
+so [$V_1$ and $V_2$ are independent](@pds:thm-indpt-groups).
+
+Then:
+
+$$
+\ba
+F
+&= \frac{(\RSS_0 - \RSS_1)/q}{\RSS_1/(\nobs - p_2)}
+&& \text{(definition of } F \text{)}
+\\
+&= \frac{\ss V_1/q}{\ss V_2/(\nobs - p_2)}
+&& \text{(definitions of } V_1 \text{ and } V_2 \text{)}
+\\
+&= \frac{V_1/q}{V_2/(\nobs - p_2)}
+&& \text{(cancel } \ss \text{)}
+\ea
+$$ {#eq-F-chisq-ratio}
+
+This is a [ratio of independent chi-square variables, each divided by its degrees of freedom](@sds:thm-f-ratio),
+so it has the [F-distribution](@sds:def-f-dist) with $q$ and $\nobs - p_2$ degrees of freedom.
+:::
+
+::: notes
+This exact distribution is non-asymptotic:
+it holds for any [sample size](@sds:def-sample-size) $\nobs > p_2$ when the errors $\eps_i \siid \ndist{0, \ss}$.
+
+The proof uses the [Gaussian](@pds:def-normal) assumption in @lem-rotated-errors:
+for errors with other distributions, the rotated errors are [uncorrelated](@pds:def-uncorrelated),
+but they need not be [independent](@pds:def-indpt).
+:::

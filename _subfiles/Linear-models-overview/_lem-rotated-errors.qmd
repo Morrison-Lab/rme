@@ -1,0 +1,95 @@
+:::{#lem-rotated-errors}
+#### Rotating independent Gaussian errors gives independent standard Gaussian variables
+
+Let $\veps = \tp{(\eps_1, \ldots, \eps_{\nobs})}$,
+where the errors $\eps_i \siid \ndist{0, \ss}$ and $\ss > 0$.
+Let $\mat{U}$ be an $\nobs \times \nobs$ [orthogonal matrix](@lads:def-orthogonal-matrix),
+and let $\vZ \eqdef \frac{1}{\s} \tp{\mat{U}} \veps$.
+Then the elements of $\vZ$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables:
+
+$$
+Z_1, \ldots, Z_{\nobs} \siid \ndist{0, 1}
+$$ {#eq-rotated-errors}
+:::
+
+::: proof
+First we solve for $\veps$:
+
+$$
+\ba
+\s \mat{U} \vZ
+&= \s \mat{U} \cdot \frac{1}{\s} \tp{\mat{U}} \veps
+&& \text{(definition of } \vZ \text{)}
+\\
+&= \mat{U} \tp{\mat{U}} \veps
+&& \text{(cancel } \s \text{)}
+\\
+&= \mat{I}_{\nobs \times \nobs}\, \veps
+&& \text{(} \mat{U} \text{ is orthogonal)}
+\\
+&= \veps
+&& \text{(multiply by the identity matrix)}
+\ea
+$$ {#eq-rotated-errors-inverse}
+
+The errors are [independent](@pds:def-indpt),
+so their joint [density](@pds:def-pdf) at $\vec{e} = \tp{(e_1, \ldots, e_{\nobs})}$ is the [product](@mds:def-product) of $\nobs$ [Gaussian](@pds:def-normal) densities:
+
+$$
+\ba
+\dens_{\veps}(\vec{e})
+&= \prod_{i=1}^{\nobs} (2\pi\ss)^{-1/2} \expf{-\frac{e_i^2}{2\ss}}
+&& \text{(independence)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \prod_{i=1}^{\nobs} \expf{-\frac{e_i^2}{2\ss}}
+&& \text{(collect the constant factors)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{1}{2\ss} \sumin e_i^2}
+&& \text{(add the exponents)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vec{e}}}{2\ss}}
+&& \text{(squared length)}
+\ea
+$$ {#eq-errors-density}
+
+By @eq-rotated-errors-inverse, $\vZ = \vz$ exactly when $\veps = \s\mat{U}\vz$.
+This change of variables multiplies volumes by $\abs{\detf{\s\mat{U}}}$.
+That factor is $\s^{\nobs}$,
+because $\detf{\s\mat{U}} = \s^{\nobs}\detf{\mat{U}}$
+and the [determinant](@lads:def-determinant) of an [orthogonal matrix](@lads:def-orthogonal-matrix) is $1$ or $-1$.
+So the joint [density](@pds:def-pdf) of $\vZ$ is:
+
+$$
+\ba
+\dens_{\vZ}(\vz)
+&= \dens_{\veps}(\s\mat{U}\vz) \cdot \s^{\nobs}
+&& \text{(change of variables)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\s\mat{U}\vz}}{2\ss}} \cdot \s^{\nobs}
+&& \text{(density of } \veps \text{)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\ss\normsq{\mat{U}\vz}}{2\ss}} \cdot \s^{\nobs}
+&& \text{(move } \s \text{ out of the squared length)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\mat{U}\vz}}{2}} \cdot \s^{\nobs}
+&& \text{(cancel } \ss \text{)}
+\\
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}} \cdot \s^{\nobs}
+&& \text{(orthogonal matrices preserve length)}
+\\
+&= (2\pi)^{-\nobs/2}\, \s^{-\nobs} \expf{-\frac{\normsq{\vz}}{2}} \cdot \s^{\nobs}
+&& \text{(split the power)}
+\\
+&= (2\pi)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}}
+&& \text{(cancel } \s^{\nobs} \text{)}
+\\
+&= \prod_{j=1}^{\nobs} (2\pi)^{-1/2} \expf{-\frac{z_j^2}{2}}
+&& \text{(split the sum of squares into factors)}
+\ea
+$$ {#eq-rotated-density}
+
+The fifth step is the lads theorem that [orthogonal matrices preserve length](@lads:thm-orthogonal-norm).
+The last line is a product of $\nobs$ [standard Gaussian](@pds:def-std-normal) densities,
+one for each $z_j$,
+so the $Z_j$ are [independent standard Gaussian variables](@pds:thm-indpt-density).
+:::

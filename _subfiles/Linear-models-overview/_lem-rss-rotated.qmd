@@ -1,0 +1,112 @@
+:::{#lem-rss-rotated}
+#### If the reduced model holds, each model's residual sum of squares is a sum of squared rotated errors
+
+Let $\mX_0$ be the $\nobs \times p_1$ [design matrix](@sds:def-design-matrix) of the [reduced model](#def-nested-lm),
+and let $\mX_1$ be the $\nobs \times p_2$ design matrix of the [full model](#def-nested-lm),
+whose first $p_1$ [columns](@lads:def-matrix-column) are $\mX_0$.
+Suppose that $\mX_1$ has [rank](@lads:def-rank) $p_2 < \nobs$,
+and that the reduced model holds, with $\eps_i \siid \ndist{0, \ss}$:
+
+$$
+\vY = \mX_0 \vb + \veps
+$$ {#eq-reduced-model-holds}
+
+Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
+such that both [residual sums of squares](@sds:def-rss) are sums of squares of the elements of $\vZ = \frac{1}{\s}\tp{\mat{U}}\veps$.
+For the model with $r$ [coefficients](#def-linear-predictor),
+where $r = p_1$ or $r = p_2$:
+
+$$
+\RSS = \ss \sum_{j = r + 1}^{\nobs} Z_j^2
+$$ {#eq-rss-rotated}
+:::
+
+::: proof
+*Choosing $\mat{U}$.*
+The $p_2$ [columns](@lads:def-matrix-column) of $\mX_1$ are [linearly independent](@lads:def-linearly-independent),
+because $\mX_1$ has [rank](@lads:def-rank) $p_2$.
+So we can [add vectors to them](@lads:thm-extend-basis) to get a [basis](@lads:def-basis) of $\reals^{\nobs}$.
+Apply the [Gram-Schmidt process](@lads:def-gram-schmidt) to this basis, in order,
+and call the results $\vec{u}_1, \ldots, \vec{u}_{\nobs}$.
+These are [orthonormal](@lads:def-orthonormal-vectors),
+so the matrix $\mat{U}$ with these columns is [orthogonal](@lads:def-orthogonal-matrix).
+[At every step](@lads:thm-gram-schmidt), the vectors so far have the same [span](@lads:def-span) as the columns they came from.
+Therefore,
+$\vec{u}_1, \ldots, \vec{u}_{p_1}$ span the [column space](@lads:def-column-space) of $\mX_0$,
+and $\vec{u}_1, \ldots, \vec{u}_{p_2}$ span the column space of $\mX_1$.
+
+*The [residuals](@sds:def-residual).*
+In a model with $r$ coefficients,
+the vector of [fitted values](@sds:def-predicted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its design matrix,
+and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that space.
+So by the lads theorems on [projecting with an orthonormal basis](@lads:thm-projector-onb)
+and on [coordinates in an orthonormal basis](@lads:thm-orthonormal-expansion):
+
+$$
+\ba
+\vY - \hat{\vY}
+&= \vY - \sum_{j=1}^{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+&& \text{(project onto the column space)}
+\\
+&= \sum_{j=1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+- \sum_{j=1}^{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+&& \text{(coordinates of } \vY \text{ in the basis)}
+\\
+&= \sum_{j=r+1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
+&& \text{(cancel the first } r \text{ terms)}
+\ea
+$$ {#eq-residuals-rotated}
+
+*The coordinates.*
+Take any $j > r$.
+Since $r \ge p_1$, $\vec{u}_j$ is [orthogonal](@lads:def-orthogonal-vectors) to each of $\vec{u}_1, \ldots, \vec{u}_{p_1}$,
+and so to every vector in the [column space](@lads:def-column-space) of $\mX_0$, including $\mX_0\vb$:
+
+$$
+\ba
+\dprod{\vec{u}_j}{\vY}
+&= \dprod{\vec{u}_j}{\paren{\mX_0\vb + \veps}}
+&& \text{(the reduced model holds)}
+\\
+&= \dprod{\vec{u}_j}{\mX_0\vb} + \dprod{\vec{u}_j}{\veps}
+&& \text{(distribute)}
+\\
+&= 0 + \dprod{\vec{u}_j}{\veps}
+&& \text{(orthogonal)}
+\\
+&= \dprod{\vec{u}_j}{\veps}
+&& \text{(drop the zero)}
+\\
+&= \s Z_j
+&& \text{(definition of } \vZ \text{)}
+\ea
+$$ {#eq-rotated-coordinate}
+
+*The sum of squares.*
+
+$$
+\ba
+\RSS
+&= \normsq{\vY - \hat{\vY}}
+&& \text{(definition of } \RSS \text{)}
+\\
+&= \normsq{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}
+&& \text{(substitute the residuals and the coordinates)}
+\\
+&= \dprod{\paren{\sum_{i=r+1}^{\nobs} \s Z_i \vec{u}_i}}{\paren{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}}
+&& \text{(squared length as a dot product)}
+\\
+&= \sum_{i=r+1}^{\nobs} \sum_{j=r+1}^{\nobs} \ss Z_i Z_j \paren{\dprod{\vec{u}_i}{\vec{u}_j}}
+&& \text{(distribute)}
+\\
+&= \sum_{j=r+1}^{\nobs} \ss Z_j^2 \paren{\dprod{\vec{u}_j}{\vec{u}_j}}
+&& \text{(} \dprod{\vec{u}_i}{\vec{u}_j} = 0 \text{ when } i \ne j \text{)}
+\\
+&= \sum_{j=r+1}^{\nobs} \ss Z_j^2
+&& \text{(} \dprod{\vec{u}_j}{\vec{u}_j} = 1 \text{)}
+\\
+&= \ss \sum_{j=r+1}^{\nobs} Z_j^2
+&& \text{(factor out } \ss \text{)}
+\ea
+$$ {#eq-rss-rotated-steps}
+:::
