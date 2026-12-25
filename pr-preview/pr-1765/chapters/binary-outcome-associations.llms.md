@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-25: 7:35:20 (UTC)
+Last modified: 2026-12-25: 18:43:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1019,28 +1021,59 @@ For example, in [Example 10](#exm-odds), the probability and odds differ by $6.
 
 > **NOTE:**
 >
-> **Corollary 4 (Inverse-odds function inverts the odds function)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{odds}^{-1}\mathopen{}\left\{\omega\right\}\mathclose{}}$$
+> **Corollary 4 (Inverse-odds function inverts the odds function)** By [Theorem 9](#thm-odds-to-prob), the [inverse-odds function](#def-inv-odds) is the [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of the [odds function](#def-odds-fn):
+>
+> $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{odds}^{-1}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{20}$$
 
 > **NOTE:**
 >
-> *Proof*. Using [Corollary 1](#cor-oddsf-to-odds) and [Theorem 9](#thm-odds-to-prob):
+> *Proof*. We apply the two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in both orders and show that each order returns the value that went in.
+>
+> For $\pi\in [0, 1)$, let $\omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}$. Using [Corollary 1](#cor-oddsf-to-odds) and [Theorem 9](#thm-odds-to-prob):
 >
 > $$\begin{aligned}
 > {\operatorname{invodds}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
 > &= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}
+> && \text{(substitute } \omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} \text{)}
 > \\
 > &= \frac
 > {\omega}
 > {1 + \omega}
+> && \text{(definition of the inverse-odds function)}
 > \\
 > &= \pi
-> \end{aligned}$$
+> && \text{(probability as a function of odds)}
+> \end{aligned}
+> \tag{21}$$
 >
-> Likewise (not shown):
+> For $\omega\geq 0$:
 >
-> $${\operatorname{odds}\mathopen{}\left\{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}\right\}\mathclose{}} = \omega$$
+> $$\begin{aligned}
+> {\operatorname{odds}\mathopen{}\left\{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}\right\}\mathclose{}}
+> &= \frac{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}}{1 - {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}}
+> && \text{(definition of the odds function)}
+> \\
+> &= \frac{\frac{\omega}{1 + \omega}}{1 - \frac{\omega}{1 + \omega}}
+> && \text{(definition of the inverse-odds function)}
+> \\
+> &= \frac{\frac{\omega}{1 + \omega}}{\frac{1 + \omega}{1 + \omega} - \frac{\omega}{1 + \omega}}
+> && \text{(write 1 over the common denominator)}
+> \\
+> &= \frac{\frac{\omega}{1 + \omega}}{\frac{(1 + \omega) - \omega}{1 + \omega}}
+> && \text{(subtract the fractions)}
+> \\
+> &= \frac{\frac{\omega}{1 + \omega}}{\frac{1}{1 + \omega}}
+> && \text{(cancel } \omega\text{)}
+> \\
+> &= \frac{\omega}{1 + \omega} \cdot (1 + \omega)
+> && \text{(divide by a fraction)}
+> \\
+> &= \omega
+> && \text{(cancel } 1 + \omega\text{)}
+> \end{aligned}
+> \tag{22}$$
 
-The [inverse-odds function](#def-inv-odds) converts [odds](#def-odds) into their corresponding probabilities ([Figure 2](#fig-inv-odds)). Its domain of inputs is $\omega\in [0,\infty)$ and its range of outputs is $\pi\in [0,1]$.
+The [inverse-odds function](#def-inv-odds) converts [odds](#def-odds) into their corresponding probabilities ([Figure 2](#fig-inv-odds)). Its [domain](https://morrison-lab.github.io/mcs/chapters/functions.html#def-domain) is $\omega\in [0,\infty)$ and its [range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range) is $\pi\in [0, 1)$.
 
 I haven’t seen anyone give the inverse-odds function a concise name; maybe $\operatorname{prob}()$ or $\operatorname{prob}()$ or $\operatorname{risk}()$?
 
@@ -1060,7 +1093,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 >   geom_abline(aes(intercept = 0, slope = 1, col = "x=y"))
 > ```
 >
-> [![](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The inverse odds function, {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}")
+> [![The inverse-odds function for odds from 0 to 5, with the line y = x for comparison. The curve starts at 0, passes through 0.5 at odds of 1, and flattens out below 1. It lies under the line y = x everywhere after 0.](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The inverse odds function, {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}")
 >
 > Figure 2: The inverse odds function, ${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}$
 
@@ -1070,7 +1103,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 
 > **NOTE:**
 >
-> *Solution*. $$\begin{aligned}
+> *Solution 18*. $$\begin{aligned}
 > \pi
 > &= {\operatorname{invodds}\mathopen{}\left\{1\right\}\mathclose{}}
 > \\
@@ -1091,21 +1124,71 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 >
 > Equivalent expressions for the [inverse odds function](#def-inv-odds) are:
 >
+> For $\omega> 0$,
+>
 > $$\begin{aligned}
 > {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}
 > &= \frac{1}{1+\omega^{-1}}
 > \\
 > &= (1+\omega^{-1})^{-1}
 > \end{aligned}
-> \tag{20}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
-> **Exercise 18** Prove that [Equation 20](#eq-inv-odds-reduced) is equivalent to [Definition 11](#def-inv-odds).
+> **Exercise 18** Prove that [Equation 23](#eq-inv-odds-reduced) is equivalent to [Definition 11](#def-inv-odds).
 
 > **NOTE:**
 >
-> *Solution 18*. Analogous to [Solution 13](#sol-odds2).
+> *Solution 19*. Let $\omega> 0$, so that $\omega$ has a [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal), ${\omega^{-1}}$. Starting from [Definition 11](#def-inv-odds):
+>
+> $$\begin{aligned}
+> {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} &\stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
+> && \text{(definition of the inverse-odds function)}
+> \\
+> &= \frac{\omega}{1 + \omega} \cdot \frac{{\omega^{-1}}}{{\omega^{-1}}}
+> && \text{(multiply numerator and denominator by } {\omega^{-1}} \text{)}
+> \\
+> &= \frac{\omega{\omega^{-1}}}{(1 + \omega) {\omega^{-1}}}
+> && \text{(multiply the fractions)}
+> \\
+> &= \frac{1}{(1 + \omega) {\omega^{-1}}}
+> && \text{(simplify the numerator: } \omega{\omega^{-1}} = 1 \text{)}
+> \\
+> &= \frac{1}{{\omega^{-1}} + \omega{\omega^{-1}}}
+> && \text{(distribute } {\omega^{-1}} \text{ in the denominator)}
+> \\
+> &= \frac{1}{{\omega^{-1}} + 1}
+> && \text{(simplify the denominator: } \omega{\omega^{-1}} = 1 \text{)}
+> \\
+> &= \frac{1}{1 + {\omega^{-1}}}
+> && \text{(reorder the sum)}
+> \\
+> &= {\mathopen{}\left(1 + {\omega^{-1}}\right)\mathclose{}}^{-1}
+> && \text{(write the reciprocal as a power)}
+> \end{aligned}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 13 (Computing a probability using the simplified expression)**  
+>
+> If the [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) are $\omega= 3/2$, then by [Lemma 1](#lem-invodds-simplified):
+>
+> $$\begin{aligned}
+> {\operatorname{invodds}\mathopen{}\left\{3/2\right\}\mathclose{}} &= \frac{1}{1 + {(3/2)^{-1}}}
+> && \text{(simplified inverse-odds expression)}
+> \\
+> &= \frac{1}{1 + 2/3}
+> && \text{(reciprocal)}
+> \\
+> &= \frac{1}{5/3}
+> && \text{(addition)}
+> \\
+> &= \frac{3}{5}
+> && \text{(reciprocal)}
+> \end{aligned}
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -1125,7 +1208,40 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 
 > **NOTE:**
 >
-> **Corollary 5 (One plus odds in terms of non-event probability)** $$1+\omega= \frac{1}{1-\pi}$$
+> **Corollary 5 (One plus odds in terms of non-event probability)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi\in [0, 1)$ and [odds](#def-odds) $\omega$, then by [Lemma 2](#lem-one-minus-odds-inv), one plus the odds is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the probability of no event:
+>
+> $$1+\omega= \frac{1}{1-\pi} \tag{26}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Lemma 2](#lem-one-minus-odds-inv):
+>
+> $$\begin{aligned}
+> \frac{1}{1 - \pi} &= \frac{1}{\frac{1}{1 + \omega}}
+> && \text{(one minus inverse-odds)}
+> \\
+> &= 1 + \omega
+> && \text{(reciprocal of a reciprocal)}
+> \end{aligned}
+> \tag{27}$$
+
+> **NOTE:**
+>
+> **Example 14 (One plus the odds, when** $\pi= 3/5$)  
+>
+> If $\pi= 3/5$, then the [odds](#def-odds) are $\omega= 3/2$ ([Solution 17](#sol-odds-to-prob)), so $1 + \omega= 5/2$. [Corollary 5](#cor-inverse-odds-nonevent) gives the same value from the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+>
+> $$\begin{aligned}
+> \frac{1}{1 - \pi} &= \frac{1}{1 - 3/5}
+> && \text{(substitute } \pi= 3/5 \text{)}
+> \\
+> &= \frac{1}{2/5}
+> && \text{(subtraction)}
+> \\
+> &= \frac{5}{2}
+> && \text{(reciprocal)}
+> \end{aligned}
+> \tag{28}$$
 
 ### 1.3.3 Odds ratios
 
@@ -1170,7 +1286,7 @@ An *[odds ratio](#def-OR)* is a *ratio of [odds](#def-odds)*. An odds is a ratio
 
 > **NOTE:**
 >
-> **Example 13 (The OC-MI odds ratio as a ratio of ratios)** Using the MI [risk](#def-risk-epi) estimates from [Solution 1](#sol-compute-probs), $\hat\pi(OC) = 13/5000$ and $\hat\pi(\neg OC) = 7/10000$, [Theorem 10](#thm-or-ratio-ratio) expresses the [odds ratio](#def-OR) as a ratio of the two [odds](#def-odds), each of which is itself a ratio of probabilities. The steps use [Definition 12](#def-OR) and [Theorem 5](#thm-prob-to-odds):
+> **Example 15 (The OC-MI odds ratio as a ratio of ratios)** Using the MI [risk](#def-risk-epi) estimates from [Solution 1](#sol-compute-probs), $\hat\pi(OC) = 13/5000$ and $\hat\pi(\neg OC) = 7/10000$, [Theorem 10](#thm-or-ratio-ratio) expresses the [odds ratio](#def-OR) as a ratio of the two [odds](#def-odds), each of which is itself a ratio of probabilities. The steps use [Definition 12](#def-OR) and [Theorem 5](#thm-prob-to-odds):
 >
 > $$\begin{aligned}
 > \text{ϙ}(\omega(OC), \omega(\neg OC))
@@ -1188,7 +1304,7 @@ An *[odds ratio](#def-OR)* is a *ratio of [odds](#def-odds)*. An odds is a ratio
 
 > **NOTE:**
 >
-> **Example 14 (Calculating odds ratios)** In [Example 3](#exm-oc-mi), the [odds ratio](#def-OR) for OC users versus OC-non-users is:
+> **Example 16 (Calculating odds ratios)** In [Example 3](#exm-oc-mi), the [odds ratio](#def-OR) for OC users versus OC-non-users is:
 >
 > $$\begin{aligned}
 > \text{ϙ}(\omega(OC), \omega(\neg OC))
@@ -1296,7 +1412,7 @@ From this table, we have:
 
 > **NOTE:**
 >
-> **Example 15 (Reversibility of the OC-MI odds ratio)** [Theorem 11](#thm-or-swap) says $\text{ϙ}_{\omega}(MI|OC) = \text{ϙ}_{\omega}(OC|MI)$: we can swap the roles of the outcome (MI) and the covariate (OC use) without changing the [odds ratio](#def-OR). We can confirm this equality numerically using the counts from [Example 3](#exm-oc-mi).
+> **Example 17 (Reversibility of the OC-MI odds ratio)** [Theorem 11](#thm-or-swap) says $\text{ϙ}_{\omega}(MI|OC) = \text{ϙ}_{\omega}(OC|MI)$: we can swap the roles of the outcome (MI) and the covariate (OC use) without changing the [odds ratio](#def-OR). We can confirm this equality numerically using the counts from [Example 3](#exm-oc-mi).
 >
 > The **disease** odds ratio (the [odds](#def-odds) of MI, comparing OC users to non-users) is, using [Definition 12](#def-OR) and [Theorem 6](#thm-est-odds):
 >
@@ -1399,7 +1515,7 @@ Conditional odds ratios have the same reversibility property:
 
 > **NOTE:**
 >
-> **Example 16 (Reversibility within age strata in the WCGS data)** [Theorem 12](#thm-conditional-OR-swap) says a [conditional odds ratio](#def-OR) is also reversible: $\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C)$. We can illustrate this equality using data from the Western Collaborative Group Study (`wcgs`) [\[11\]](#ref-rosenman1975coronary), a prospective cohort study of coronary heart disease (CHD) in 3,154 men aged 39–59, which classified each participant’s behavioral pattern as Type A (urgent, competitive) or Type B (relaxed). For this example, we take the covariate $B$ to be behavioral pattern (Type A versus Type B), the outcome $A$ to be CHD by 1969, and the conditioning event $C$ to be an age stratum.
+> **Example 18 (Reversibility within age strata in the WCGS data)** [Theorem 12](#thm-conditional-OR-swap) says a [conditional odds ratio](#def-OR) is also reversible: $\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C)$. We can illustrate this equality using data from the Western Collaborative Group Study (`wcgs`) [\[11\]](#ref-rosenman1975coronary), a prospective cohort study of coronary heart disease (CHD) in 3,154 men aged 39–59, which classified each participant’s behavioral pattern as Type A (urgent, competitive) or Type B (relaxed). For this example, we take the covariate $B$ to be behavioral pattern (Type A versus Type B), the outcome $A$ to be CHD by 1969, and the conditioning event $C$ to be an age stratum.
 >
 > Among participants under 50, the [disease odds ratio](#def-disease-OR) (the [odds](#def-odds) of CHD, comparing Type A to Type B) is 2.212757, and the [exposure odds ratio](#def-exposure-OR) (the odds of Type A, comparing CHD cases to non-cases) is 2.212757; the two agree, as [Theorem 12](#thm-conditional-OR-swap) requires.
 >
@@ -1428,7 +1544,7 @@ odds(pi2) / odds(pi1)
 
 > **NOTE:**
 >
-> **Example 17** In [Example 3](#exm-oc-mi), the outcome is rare for both OC and non-OC participants, so the [odds](#def-odds) for both groups are similar to the corresponding probabilities, and the odds ratio is similar the [risk ratio](#def-RR).
+> **Example 19** In [Example 3](#exm-oc-mi), the outcome is rare for both OC and non-OC participants, so the [odds](#def-odds) for both groups are similar to the corresponding probabilities, and the odds ratio is similar the [risk ratio](#def-RR).
 
 ##### Case 2: frequent events
 
@@ -1456,7 +1572,7 @@ The relationship between the two spot-checks is captured by a simple algebraic i
 > **Theorem 13 (Odds ratio as risk ratio times a correction factor)** For two probabilities $\pi_1$ and $\pi_2$, the [odds ratio](#def-OR) equals the [risk ratio](#def-RR) times a correction factor:
 >
 > $$\text{ϙ}(\omega_1, \omega_2)
-> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{21}$$
+> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{29}$$
 >
 > When $\pi_1$ and $\pi_2$ are both small, the correction factor $\frac{1-\pi_2}{1-\pi_1}$ is close to 1, so the odds ratio is close to the risk ratio.
 
@@ -1478,7 +1594,7 @@ The relationship between the two spot-checks is captured by a simple algebraic i
 
 > **NOTE:**
 >
-> **Example 18 (The correction factor in the two spot-checks)** [Theorem 13](#thm-rare-disease-or-rr) explains the two spot-checks preceding it.
+> **Example 20 (The correction factor in the two spot-checks)** [Theorem 13](#thm-rare-disease-or-rr) explains the two spot-checks preceding it.
 >
 > In **Case 1** (rare events), take $\pi_1 = 0.02$ and $\pi_2 = 0.01$. The correction factor $\frac{1-\pi_2}{1-\pi_1} = 1.010204$ is close to 1, so the [odds ratio](#def-OR) (2.020408) is close to the [risk ratio](#def-RR) (2).
 >
@@ -1618,7 +1734,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 
 > **NOTE:**
 >
-> **Example 19 (Exposure odds ratio in the OC-MI study)** For the OC-MI study, the estimated [exposure odds ratio](#def-exposure-OR) is:
+> **Example 21 (Exposure odds ratio in the OC-MI study)** For the OC-MI study, the estimated [exposure odds ratio](#def-exposure-OR) is:
 >
 > $$\hat{\text{ϙ}}_{\omega}(OC|MI) =
 > \frac{\hat{\omega}(OC|MI)}{\hat{\omega}(OC|\neg MI)}$$
@@ -1629,7 +1745,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 
 > **NOTE:**
 >
-> **Exercise 21** Calculate the odds ratio of MI with respect to OC use, assuming that [Table 1](#tbl-oc-mi) comes from a [case-control study](#sec-CC-studies). Confirm that the result is the same as in [Example 14](#exm-OR).
+> **Exercise 21** Calculate the odds ratio of MI with respect to OC use, assuming that [Table 1](#tbl-oc-mi) comes from a [case-control study](#sec-CC-studies). Confirm that the result is the same as in [Example 16](#exm-OR).
 
 > **NOTE:**
 >
@@ -1657,7 +1773,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 >
 > - $\text{ϙ}_{\omega}(OC|MI) = \frac{\omega(OC|MI)}{\omega(OC|\neg MI)} = \frac{13/7}{4987/9993} = 3.721361$
 >
-> This odds-ratio estimate is the same one we calculated in [Example 14](#exm-OR).
+> This odds-ratio estimate is the same one we calculated in [Example 16](#exm-OR).
 
 #### Odds Ratios in Cross-Sectional Studies
 
@@ -1677,13 +1793,13 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 >
 > If $\omega$ is the [odds](#def-odds) of an event $A$, then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$, which we will represent by $\eta$ (“eta”), is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$ [\[14\]](#ref-wikipedia_log-odds):
 >
-> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{22}$$
+> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{30}$$
 
 > **NOTE:**
 >
 > **Theorem 14 (Log-odds as a function of probability)** If $\pi$ is the probability of an event $A$, $\omega$ is the corresponding [odds](#def-odds) of $A$, and $\eta$ is the corresponding [log-odds](#def-logodds) of $A$, then:
 >
-> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{23}$$
+> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{31}$$
 
 > **NOTE:**
 >
@@ -1712,7 +1828,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> *Solution 19* (Compose the logit function). Using [Definition 16](#def-logit-fn) and [Definition 10](#def-odds-fn):
+> *Solution 20* (Compose the logit function). Using [Definition 16](#def-logit-fn) and [Definition 10](#def-odds-fn):
 >
 > $$\begin{aligned}
 > \operatorname{logit}(\pi)
@@ -1724,11 +1840,11 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Theorem 15 (Expanded expression for logit)** $$\operatorname{logit}(\pi) = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{24}$$
+> **Theorem 15 (Expanded expression for logit)** $$\operatorname{logit}(\pi) = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{32}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 22](#exr-prove-eq-logit), worked in [Solution 19](#sol-prove-eq-logit).
+> *Proof*. This proof is the solution to [Exercise 22](#exr-prove-eq-logit), worked in [Solution 20](#sol-prove-eq-logit).
 
 > **NOTE:**
 >
@@ -1749,7 +1865,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Example 20 (Log-odds of an event with probability 0.75)** Suppose the probability of an event $A$ is $\pi= 0.75$. Then, by [Theorem 5](#thm-prob-to-odds), the corresponding [odds](#def-odds) of $A$ are $\omega= \frac{0.75}{1-0.75} = \frac{0.75}{0.25} = 3$, and by [Corollary 6](#cor-logodds-logit) and [Theorem 15](#thm-logit-function), the corresponding [log-odds](#def-logodds) of $A$ are:
+> **Example 22 (Log-odds of an event with probability 0.75)** Suppose the probability of an event $A$ is $\pi= 0.75$. Then, by [Theorem 5](#thm-prob-to-odds), the corresponding [odds](#def-odds) of $A$ are $\omega= \frac{0.75}{1-0.75} = \frac{0.75}{0.25} = 3$, and by [Corollary 6](#cor-logodds-logit) and [Theorem 15](#thm-logit-function), the corresponding [log-odds](#def-logodds) of $A$ are:
 >
 > $$\begin{aligned}
 > \eta= {\operatorname{logit}\mathopen{}\left\{0.75\right\}\mathclose{}}
@@ -1898,7 +2014,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Example 21 (Probability of an event with log-odds** ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$) In [Example 20](#exm-logit-numeric), a probability of $\pi= 0.75$ corresponded to a [log-odds](#def-logodds) of $\eta= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986$. By [Theorem 18](#thm-expit-prob-logodds) and [Theorem 17](#thm-expit-expressions), the [expit function](#def-expit) recovers the probability from that log-odds:
+> **Example 23 (Probability of an event with log-odds** ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$) In [Example 22](#exm-logit-numeric), a probability of $\pi= 0.75$ corresponded to a [log-odds](#def-logodds) of $\eta= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986$. By [Theorem 18](#thm-expit-prob-logodds) and [Theorem 17](#thm-expit-expressions), the [expit function](#def-expit) recovers the probability from that log-odds:
 >
 > $$\begin{aligned}
 > \pi= {\operatorname{expit}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}
@@ -1979,7 +2095,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> **Example 22 (Numeric confirmation of the inverse relationship)** Combining [Example 20](#exm-logit-numeric) and [Example 21](#exm-expit-numeric) confirms [Theorem 19](#thm-logit-expit) numerically: ${\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{0.75\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}} = 0.75$.
+> **Example 24 (Numeric confirmation of the inverse relationship)** Combining [Example 22](#exm-logit-numeric) and [Example 23](#exm-expit-numeric) confirms [Theorem 19](#thm-logit-expit) numerically: ${\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{0.75\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}} = 0.75$.
 
 ### 1.4.3 Diagram of expit and logit
 

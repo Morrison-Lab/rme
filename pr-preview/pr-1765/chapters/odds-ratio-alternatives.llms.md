@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:35:20 (UTC)
+Last modified: 2026-12-25: 18:43:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1019,16 +1021,17 @@ The WCGS exposed-subgroup predictive margin from [Example 15](#exm-subgroup-pm)
 >
 > > **NOTE:**
 > >
-> > *Proof*. The maximum-likelihood [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for a logistic GLM set $\sum_{i} x_{ij} (Y_i - \hat\mu_i) = 0$ for each covariate column $x_{\cdot j}$, where $\hat\mu_i = \hat\pi(A_i, z_i)$ is observation $i$’s fitted risk. Because $A$ enters as a categorical covariate, the indicator column for level $a$ contributes the score equation
+> > *Proof*. Let $\hat{\mu}_i \stackrel{\text{def}}{=}{\hat{\pi}\mathopen{}\left(A_i, z_i\right)\mathclose{}}$ be the [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. The maximum-likelihood [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for a logistic GLM set $\sum_{i=1}^{n} x_{ij} (Y_i - \hat{\mu}_i) = 0$ for the [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $x_{\cdot j}$ that holds each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). Because $A$ enters as a categorical covariate, the indicator column for level $a$ contributes the score equation
 > >
-> > $$\sum_{i : A_i = a} (Y_i - \hat\mu_i) = 0,
+> > $$\sum_{i : A_i = a} (Y_i - \hat{\mu}_i) = 0,
 > > \quad\text{i.e.}\quad
-> > \sum_{i : A_i = a} \hat\mu_i = \sum_{i : A_i = a} Y_i.$$
+> > \sum_{i : A_i = a} \hat{\mu}_i = \sum_{i : A_i = a} Y_i.
+> > \tag{4}$$
 > >
-> > (For the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), which has no indicator column of its own, the same identity follows by subtracting the non-reference indicator score equations from the intercept score equation $\sum_{i=1}^n (Y_i - \hat\mu_i) = 0$.)
+> > (For the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), which has no indicator column of its own, the same identity follows by subtracting the non-reference indicator score equations from the intercept score equation $\sum_{i=1}^{n} (Y_i - \hat{\mu}_i) = 0$.)
 > >
-> > For an observation with $A_i = a$ we have $\hat\mu_i = \hat\pi(a, z_i)$, so dividing by $n_a$ gives $\hat\pi_a(a) = \frac{1}{n_a}\sum_{i : A_i = a}\hat\pi(a, z_i)
-> > = \frac{1}{n_a}\sum_{i : A_i = a} Y_i = \bar Y_a$.
+> > For an observation with $A_i = a$ we have $\hat{\mu}_i = {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$, so dividing by $n_a$ gives $\hat{\pi}_a(a) = \frac{1}{n_a}\sum_{i : A_i = a} {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
+> > = \frac{1}{n_a}\sum_{i : A_i = a} Y_i = \bar{Y}_a$.
 
 The following example applies these [predictive margins](#def-predictive-margins) to the same WCGS data.
 
@@ -1554,20 +1557,21 @@ cat("95% Percentile CI: (",
 > **Definition 16 (Collapsibility)** An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is **collapsible** with respect to a covariate $Z$ if the population-level estimand equals the marginal-distribution-weighted average of stratum-specific estimands:
 >
 > $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}.
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
 > **Definition 17 (Collapsibility bias)** In the setting of [Definition 16](#def-collapsibility), **collapsibility bias** is the discrepancy that arises when $\theta \neq {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$.
 
-By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)), [Equation 4](#eq-def-collapsibility) expands into a weighted sum or integral over $Z$’s distribution, depending on whether $Z$ is discrete or continuous:
+By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)), [Equation 5](#eq-def-collapsibility) expands into a weighted sum or integral over $Z$’s distribution, depending on whether $Z$ is discrete or continuous:
 
 $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 \begin{cases}
-\sum_z \theta(z)\, \mathbb{P}(Z=z), & Z \text{ discrete},
+\sum_{z \in \mathcal{R}(Z)} \theta(z)\, \mathbb{P}(Z=z), & Z \text{ discrete},
 \\
-\int \theta(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
-\end{cases}$$
+\int_{z \in \mathcal{R}(Z)} \theta(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
+\end{cases}
+\tag{6}$$
 
 > **NOTE:**
 >
@@ -1588,7 +1592,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 > > && \text{[linearity of expectation]}
 > > \end{aligned}$$
 > >
-> > Ratio and log-odds measures are not collapsible in general: [Example 22](#exm-collapsibility) gives a counterexample in which the marginal risk ratio and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) differ from the marginal-distribution-weighted average of their stratum-specific values, and [Equation 6](#eq-rr-not-collapsible) derives the discrepancy algebraically for the risk-ratio case.
+> > Ratio and log-odds measures are not collapsible in general: [Example 22](#exm-collapsibility) gives a counterexample in which the marginal risk ratio and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) differ from the marginal-distribution-weighted average of their stratum-specific values, and [Equation 8](#eq-rr-not-collapsible) derives the discrepancy algebraically for the risk-ratio case.
 > >
 > > For the **observational** case, when $Z \perp\!\!\!\perp A$ the conditional weights coincide with the marginal ones, $f_{Z \mid A}(z \mid a) = f_Z(z)$, so by [Theorem 3](#thm-observed-marginal-risk):
 > >
@@ -1662,7 +1666,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
 1.  **Target population**: The marginal effect is specific to the covariate distribution in your sample. If your sample is not representative of your target population, you may want to use standardization or weighting.
 
-2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 5](#eq-rd-collapsible) and [Equation 6](#eq-rr-not-collapsible) re-derive [Theorem 8](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $f_Z$,
+2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 7](#eq-rd-collapsible) and [Equation 8](#eq-rr-not-collapsible) re-derive [Theorem 8](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $f_Z$,
 
     $$\begin{aligned}
     \pi_1 - \pi_0
@@ -1675,7 +1679,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
     &= {\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}},
     && \text{[definition of conditional risk difference]}
     \end{aligned}
-    \tag{5}$$
+    \tag{7}$$
 
     so there is no collapsibility bias from averaging over a covariate $Z$. [Risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) are **not** collapsible in general: when the conditional RR varies across strata, the marginal RR does not equal the marginal-distribution-weighted average of conditional RRs, ${\mathbb{E}\mathopen{}\left[\text{RR}(Z)\right]\mathclose{}}$, because a ratio of [expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is not the same as an expectation of ratios:
 
@@ -1690,7 +1694,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
     &= {\mathbb{E}\mathopen{}\left[\text{RR}(Z)\right]\mathclose{}}.
     && \text{[definition of conditional risk ratio]}
     \end{aligned}
-    \tag{6}$$
+    \tag{8}$$
 
     Unlike the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), though, this discrepancy is entirely a consequence of the conditional RR *varying* across strata: when the [conditional risk ratio](#def-cond-rrr) is instead **constant**, $\text{RR}(z) = r$ for every $z$, the marginal RR reproduces it exactly:
 
@@ -1747,7 +1751,7 @@ Counterparts in the lab’s other notes:
 > **Theorem 9 (In a logistic model, the risk ratio depends on the reference risk)** Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be the reference pattern, and let $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares them. Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is:
 >
 > $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> \tag{7}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -1767,7 +1771,7 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(multiply by } \tfrac{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 >
 > Dividing by $\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ gives the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
 >
@@ -1782,7 +1786,7 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -1832,227 +1836,175 @@ Counterparts in the lab’s other notes:
 
 ### 2.3.1 Estimating risk ratios with a log link
 
-Alternatively, if you want to estimate [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) more directly from the model, you can sometimes change the [link function](../chapters/Intro-to-GLMs.llms.md#sec-why-link) from ${\operatorname{logit}\mathopen{}\left\{\right\}\mathclose{}}$ to ${\operatorname{log}\mathopen{}\left\{\right\}\mathclose{}}$; then you can obtain risk ratios by exponentiating coefficients [^1], just like we did for [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) with the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) link:
-
-Show R code
-
-``` downlit
-data(anthers, package = "dobson")
-anthers_sum <- aggregate(
-  anthers[c("n", "y")],
-  by = anthers[c("storage")], FUN = sum
-)
-
-anthers_glm_log <- glm(
-  formula = cbind(y, n - y) ~ storage,
-  data = anthers_sum,
-  family = binomial(link = "log")
-)
-
-anthers_glm_log |>
-  parameters() |>
-  print_md()
-```
-
-| Parameter   | Log-Risk |  SE  |     95% CI     |   z   |    p    |
-|:------------|:--------:|:----:|:--------------:|:-----:|:-------:|
-| (Intercept) |  -0.80   | 0.12 | (-1.04, -0.58) | -6.81 | \< .001 |
-| storage     |   0.17   | 0.07 |  (0.02, 0.31)  | 2.31  |  0.021  |
-
-Now ${\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}$ gives us risk ratios instead of odds ratios:
-
-Show R code
-
-``` downlit
-anthers_glm_log |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
-
-| Parameter   | Risk Ratio |  SE  |    95% CI    |   z   |    p    |
-|:------------|:----------:|:----:|:------------:|:-----:|:-------:|
-| (Intercept) |    0.45    | 0.05 | (0.35, 0.56) | -6.81 | \< .001 |
-| storage     |    1.18    | 0.09 | (1.03, 1.36) | 2.31  |  0.021  |
-
-Let’s compare this model with a logistic model:
-
-Show R code
-
-``` downlit
-anthers_glm_logit <- glm(
-  formula = cbind(y, n - y) ~ storage,
-  data = anthers_sum,
-  family = binomial(link = "logit")
-)
-
-anthers_glm_logit |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
-
-| Parameter   | Odds Ratio |  SE  |    95% CI    |   z   |   p   |
-|:------------|:----------:|:----:|:------------:|:-----:|:-----:|
-| (Intercept) |    0.76    | 0.20 | (0.45, 1.27) | -1.05 | 0.296 |
-| storage     |    1.49    | 0.26 | (1.06, 2.10) | 2.29  | 0.022 |
-
-We can compare the two link functions by plotting their fitted germination probabilities across the range of the storage covariate, alongside the observed proportions:
+> **NOTE:**
+>
+> **Definition 18 (Log-binomial model)**  
+>
+> A **log-binomial model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[19, Sec. 7.9\]](#ref-dobson4e), p. 172:
+>
+> $${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \tag{12}$$
 
 > **NOTE:**
+>
+> **Theorem 10 (In a log-binomial model, exponentiated coefficients are risk ratios)** In a [log-binomial model](#def-log-binomial-model), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
+>
+> $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> \tag{13}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= \frac{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(definition)}
+> \\
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+> && \text{(exponentiate the model equation)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> && \text{(quotient of exponentials)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ only by one unit of [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x_j$, the last line is ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Example 24 (Storage condition and embryogenic anthers)** The `anthers` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold the number of *Datura innoxia* anthers that became embryogenic under two storage conditions: an untreated [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) condition, and 48 hours at 3°C [\[19, Sec. 7.4.1\]](#ref-dobson4e), p. 159. As in Dobson and Barnett [\[19, Sec. 7.9\]](#ref-dobson4e), p. 173, we ignore the centrifuging force.
 >
 > Show R code
 >
 > ``` downlit
-> library(tidyr)
->
-> anthers_fitted_grid <-
->   data.frame(
->     storage = seq(
->       min(anthers_sum$storage),
->       max(anthers_sum$storage),
->       length.out = 100
->     )
->   ) |>
+> data(anthers, package = "dobson")
+> anthers_sum <- anthers |>
 >   mutate(
->     `Log link` = predict(anthers_glm_log, pick(storage), type = "response"),
->     `Logit link` = predict(anthers_glm_logit, pick(storage), type = "response")
+>     storage = factor(storage, labels = c("Control", "Treatment"))
 >   ) |>
->   pivot_longer(
->     cols = c(`Log link`, `Logit link`),
->     names_to = "Link function",
->     values_to = "fitted"
->   )
->
-> anthers_observed <-
->   anthers_sum |>
->   mutate(proportion = y / n)
->
-> ggplot() +
->   geom_line(
->     data = anthers_fitted_grid,
->     mapping = aes(x = storage, y = fitted, color = `Link function`)
->   ) +
->   geom_point(
->     data = anthers_observed,
->     mapping = aes(x = storage, y = proportion),
->     size = 3
->   ) +
->   labs(
->     x = "Storage condition",
->     y = "Fitted probability of germination"
->   ) +
->   theme_bw()
+>   summarize(.by = storage, y = sum(y), n = sum(n)) |>
+>   mutate(risk = y / n)
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-11-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-11-1.png "Figure 3: Fitted germination probabilities from the log-link and logit-link models for the anthers data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.")
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > anthers_sum |>
+> >   knitr::kable(
+> >     digits = 3,
+> >     col.names = c("Storage", "Embryogenic", "Total", "Proportion")
+> >   )
+> > ```
+> >
+> > | Storage   | Embryogenic | Total | Proportion |
+> > |:----------|------------:|------:|-----------:|
+> > | Control   |         164 |   309 |      0.531 |
+> > | Treatment |         155 |   247 |      0.628 |
+> >
+> > Table 2: Embryogenic anthers by storage condition.
 >
-> Figure 3: Fitted germination probabilities from the log-link and logit-link models for the `anthers` data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.
-
-In practice, fitting a binomial model with `link = "log"` often fails to converge, producing errors about not finding good starting values for the estimation procedure. This convergence failure is likely because the model is producing fitted probabilities greater than 1.
-
-When this happens, you can instead switch the outcome distribution from binomial to Poisson and fit a Poisson [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) (we will see those soon!). Note that this substitution is a change in model *structure* — a different outcome distribution — not just a different way of fitting the same model. With a Poisson outcome distribution, you won’t get warnings about fitted probabilities greater than 1, but that distribution isn’t quite right for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var). Despite this mismatch, Poisson regression is the usual fallback when the log-binomial model fails to converge.
-
-### 2.3.2 WCGS: link functions
-
-Show R code
-
-``` downlit
-wcgs_glm_logit_link <- chd_grouped_data |>
-  mutate(type = relevel(dibpat, ref = "Type B")) |>
-  glm(
-    "formula" = cbind(x, `n - x`) ~ dibpat * age,
-    "data" = _,
-    "family" = binomial(link = "logit")
-  )
-
-wcgs_glm_identity_link <-
-  chd_grouped_data |>
-  mutate(type = relevel(dibpat, ref = "Type B")) |>
-  glm(
-    "formula" = cbind(x, `n - x`) ~ dibpat * age,
-    "data" = _,
-    "family" = binomial(link = "identity")
-  )
-wcgs_glm_identity_link |>
-  coef() |>
-  pander()
-```
-
-| (Intercept) | dibpatType A |   age    | dibpatType A:age |
-|:-----------:|:------------:|:--------:|:----------------:|
-|  -0.08257   |   -0.1374    | 0.002906 |     0.004194     |
-
-> **NOTE:**
+> We fit a [log-binomial model](#def-log-binomial-model) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) to the [counts](https://morrison-lab.github.io/sds/data.html#def-count) in [Table 2](#tbl-anthers-sum):
 >
 > Show R code
 >
 > ``` downlit
-> library(ggfortify)
-> wcgs_glm_logit_link |> autoplot(which = c(1), ncol = 1) + facet_wrap(~dibpat)
+> anthers_glm_log <- glm(
+>   formula = cbind(y, n - y) ~ storage,
+>   data = anthers_sum,
+>   family = binomial(link = "log")
+> )
+> anthers_glm_logit <- glm(
+>   formula = cbind(y, n - y) ~ storage,
+>   data = anthers_sum,
+>   family = binomial(link = "logit")
+> )
 > ```
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-13-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-13-1.png "Figure 4 (a): Logistic link")
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > anthers_row <- function(fit, model, ratio) {
+> >   limits <- confint.default(fit)["storageTreatment", ]
+> >   data.frame(
+> >     model = model,
+> >     ratio = ratio,
+> >     log_estimate = coef(fit)[["storageTreatment"]],
+> >     estimate = exp(coef(fit)[["storageTreatment"]]),
+> >     low = exp(limits[[1]]),
+> >     high = exp(limits[[2]])
+> >   )
+> > }
+> > anthers_links <- rbind(
+> >   anthers_row(anthers_glm_log, "Log-binomial", "Risk ratio"),
+> >   anthers_row(anthers_glm_logit, "Logistic", "Odds ratio")
+> > )
+> > anthers_links |>
+> >   knitr::kable(
+> >     digits = 3,
+> >     col.names = c(
+> >       "Model", "Ratio", "Coefficient", "exp(coefficient)",
+> >       "95% CI, low", "95% CI, high"
+> >     )
+> >   )
+> > ```
+> >
+> > | Model        | Ratio      | Coefficient | exp(coefficient) | 95% CI, low | 95% CI, high |
+> > |:-------------|:-----------|------------:|-----------------:|------------:|-------------:|
+> > | Log-binomial | Risk ratio |       0.168 |            1.182 |       1.026 |        1.363 |
+> > | Logistic     | Odds ratio |       0.399 |            1.490 |       1.059 |        2.095 |
+> >
+> > Table 3: Treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) from each model, exponentiated to a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) with its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
-> \(a\) Logistic link
+> By [Theorem 10](#thm-log-binomial-rr), the exponentiated [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [log-binomial model](#def-log-binomial-model) in [Table 3](#tbl-anthers-links) is a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR). It agrees with the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) in [Table 2](#tbl-anthers-sum):
 >
-> Show R code
+> $$\hat{\text{ϙ}}_{\pi}\approx \frac{0.628}{0.531} \approx 1.182
+> \tag{15}$$
 >
-> ``` downlit
-> wcgs_glm_identity_link |> autoplot(which = c(1), ncol = 1) + facet_wrap(~dibpat)
-> ```
+> The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) gives the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the same two proportions, 1.490, which is farther from 1 ([Figure 3](#fig-anthers-links)). Both models fit the two proportions exactly, because each has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for two groups.
 >
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png "Figure 4 (b): Identity link")
->
-> \(b\) Identity link
->
-> Figure 4: Residuals vs Fitted plot for `wcgs` models
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot(anthers_links) +
+> >   aes(x = estimate, y = ratio, xmin = low, xmax = high) +
+> >   geom_vline(xintercept = 1, linetype = "dashed") +
+> >   geom_pointrange() +
+> >   scale_x_log10(breaks = seq(1, 2, by = 0.25)) +
+> >   labs(x = "Ratio, treatment against control (log scale)", y = NULL) +
+> >   theme_bw(base_size = 14)
+> > ```
+> >
+> > [![Two points with horizontal 95% confidence intervals, to the right of a dashed line at 1. The risk ratio from the log-binomial model is about 1.2, and the odds ratio from the logistic model is about 1.5 with a wider interval.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-12-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-12-1.png "Figure 3: Risk ratio and odds ratio for treatment against control storage, with 95% confidence intervals.")
+> >
+> > Figure 3: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for treatment against [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) storage, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
-> Show R code
->
-> ``` downlit
-> beetles_lm <-
->   beetles_long |>
->   lm(formula = died ~ dose)
->
-> beetles_glm_grouped <- beetles |>
->   glm(formula = cbind(died, survived) ~ dose, family = "binomial")
->
->
-> beetles <-
->   beetles |> mutate(
->     resid_logit = beetles_glm_grouped |> resid(type = "response")
->   )
-> beetles_glm_grouped |> autoplot(which = c(1), ncol = 1)
-> ```
->
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-15-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-15-1.png "Figure 5 (a): Logistic link")
->
-> \(a\) Logistic link
->
-> Show R code
->
-> ``` downlit
-> beetles_lm |> autoplot(which = c(1), ncol = 1)
-> ```
->
-> [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-16-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-16-1.png "Figure 5 (b): Identity link")
->
-> \(b\) Identity link
->
-> Figure 5: Residuals vs Fitted plot for `BeetleMortality` models
-
-### 2.3.3 Modified Poisson regression
+> *Remark 8* (Log-binomial models often fail to converge). A [log-binomial model](#def-log-binomial-model) needs $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \leq 0$ at every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), because a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) cannot be positive. A [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) can take any sign, so a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) needs no such condition. So software often fails to [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) on a log-binomial model [\[19, Sec. 7.9\]](#ref-dobson4e), p. 172.
 
 > **NOTE:**
 >
-> **Definition 18 (Modified Poisson regression)**  
->
-> **Modified Poisson regression** fits a [Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) to a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and reports robust (“sandwich”) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) instead of the ones that assume a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[19\]](#ref-zou2004modified), [\[20\]](#ref-wikipedia_poisson_regression).
+> *Remark 9* (A Poisson model as the fallback). If a [log-binomial model](#def-log-binomial-model) does not [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence), a common fallback keeps the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) and changes the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) to [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson). A Poisson [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) can be any positive number, so a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) can exceed 1 without a warning. This substitution changes the model’s *structure*, not only the way we fit the model.
+
+### 2.3.2 Modified Poisson regression
 
 > **NOTE:**
 >
-> *Remark 8* (Poisson standard errors are too large for a binary outcome).
+> **Definition 19 (Modified Poisson regression)**  
+>
+> **Modified Poisson regression** fits a [Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) to a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and reports robust (“sandwich”) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) instead of the ones that assume a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[20\]](#ref-zou2004modified), [\[21\]](#ref-wikipedia_poisson_regression).
+
+> **NOTE:**
+>
+> *Remark 10* (Poisson standard errors are too large for a binary outcome).
 >
 > A [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) with mean $\pi$ has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\pi$. A [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with the same mean has variance $\pi\cdot (1 - \pi)$, which is smaller. So the Poisson [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too large for a binary outcome, and the gap grows with the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi). Robust standard errors use the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) instead of the Poisson variance.
 >
@@ -2060,7 +2012,7 @@ wcgs_glm_identity_link |>
 
 > **NOTE:**
 >
-> **Example 24 (Risk ratios for behavior pattern in the WCGS)** We fit three models of coronary heart disease on behavior pattern and age to the `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), all with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). [`geepack::geeglm()`](https://rdrr.io/pkg/geepack/man/geeglm.html) reports robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when each person is their own cluster.
+> **Example 25 (Risk ratios for behavior pattern in the WCGS)** We fit three models of coronary heart disease on behavior pattern and age to the `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), all with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). [`geepack::geeglm()`](https://rdrr.io/pkg/geepack/man/geeglm.html) reports robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when each person is their own cluster.
 >
 > Show R code
 >
@@ -2111,7 +2063,7 @@ wcgs_glm_identity_link |>
 > rr_models
 > ```
 >
-> In [Figure 6](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
+> In [Figure 4](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
 >
 > > **NOTE:**
 > >
@@ -2129,9 +2081,200 @@ wcgs_glm_identity_link |>
 > >   theme_bw(base_size = 14)
 > > ```
 > >
-> > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-18-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-18-1.png "Figure 6: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
+> > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-14-1.png "Figure 4: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
 > >
-> > Figure 6: Age-adjusted [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The horizontal axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so that each estimate sits in the middle of its interval, and its tick marks are half a unit apart, which keeps the numbers from crowding.
+> > Figure 4: Age-adjusted [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The horizontal axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so that each estimate sits in the middle of its interval, and its tick marks are half a unit apart, which keeps the numbers from crowding.
+
+### 2.3.3 Estimating risk differences with an identity link
+
+> **NOTE:**
+>
+> **Definition 20 (Additive risk model)**  
+>
+> An **additive risk model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with an [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[11, Sec. 5.5.3\]](#ref-vittinghoff2e), p. 186:
+>
+> $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Theorem 11 (In an additive risk model, coefficients are risk differences)** In an [additive risk model](#def-additive-risk-model), the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
+>
+> $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \tag{17}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(model equation)}
+> \\
+> &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+> \end{aligned}
+> \tag{18}$$
+>
+> If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ only by one unit of [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x_j$, the last line is $\beta_j$.
+
+> **NOTE:**
+>
+> **Example 26 (Risk differences for behavior pattern in the WCGS)** We fit a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) and an [additive risk model](#def-additive-risk-model) to the grouped `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), each with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between behavior pattern and age:
+>
+> Show R code
+>
+> ``` downlit
+> wcgs_glm_logit_link <- glm(
+>   formula = cbind(x, `n - x`) ~ dibpat * age,
+>   data = chd_grouped_data,
+>   family = binomial(link = "logit")
+> )
+> wcgs_glm_identity_link <- glm(
+>   formula = cbind(x, `n - x`) ~ dibpat * age,
+>   data = chd_grouped_data,
+>   family = binomial(link = "identity")
+> )
+> stopifnot(wcgs_glm_logit_link$converged, wcgs_glm_identity_link$converged)
+> wcgs_rd <- coef(wcgs_glm_identity_link)
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > wcgs_glm_identity_link |>
+> >   summary() |>
+> >   coef() |>
+> >   knitr::kable(digits = 4)
+> > ```
+> >
+> > |                  | Estimate | Std. Error | z value | Pr(\>\|z\|) |
+> > |:-----------------|---------:|-----------:|--------:|------------:|
+> > | (Intercept)      |  -0.0826 |     0.0489 | -1.6872 |      0.0916 |
+> > | dibpatType A     |  -0.1374 |     0.0800 | -1.7163 |      0.0861 |
+> > | age              |   0.0029 |     0.0011 |  2.6528 |      0.0080 |
+> > | dibpatType A:age |   0.0042 |     0.0018 |  2.3618 |      0.0182 |
+> >
+> > Table 4: [Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [additive risk model](#def-additive-risk-model) for coronary heart disease in the WCGS.
+>
+> By [Theorem 11](#thm-additive-risk-rd) and [Table 4](#tbl-wcgs-identity), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between Type A and Type B behavior at age $a$ is:
+>
+> $$\hat{\pi}(\text{Type A}, a) - \hat{\pi}(\text{Type B}, a) = -0.1374 + 0.0042 \cdot a
+> \tag{19}$$
+>
+> This [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) is 3.0 [percentage points](https://en.wikipedia.org/wiki/Percentage_point) at age 40, and 9.3 at age 55. [Figure 5](#fig-wcgs-links) shows that the two models give nearly the same [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > chd_grouped_data |>
+> >   mutate(
+> >     Logistic = fitted(wcgs_glm_logit_link),
+> >     `Additive risk` = fitted(wcgs_glm_identity_link)
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = c("Logistic", "Additive risk"),
+> >     names_to = "Model",
+> >     values_to = "risk"
+> >   ) |>
+> >   ggplot() +
+> >   aes(x = age, y = risk) +
+> >   geom_point(aes(y = x / n), color = "gray50") +
+> >   geom_line(aes(color = Model, linetype = Model), linewidth = 1) +
+> >   facet_wrap(~dibpat) +
+> >   scale_y_continuous(labels = scales::percent) +
+> >   labs(x = "Age (years)", y = "Risk of coronary heart disease") +
+> >   theme_bw(base_size = 14) +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Risk of coronary heart disease by age, 39 to 59, in two panels. Type B risk rises from about 3 to 9 percent and Type A risk from about 5 to 20 percent. In each panel the straight line of the additive risk model and the slight curve of the logistic model nearly overlap, and the observed proportions scatter around both.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-18-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-18-1.png "Figure 5: Fitted risk of coronary heart disease by age and behavior pattern from the two models, with the observed proportions as points.")
+> >
+> > Figure 5: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease by age and behavior pattern from the two models, with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) as points.
+>
+> The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the two models also look alike in [Figure 6](#fig-diagnostics-glm1): compare [Figure 6 (a)](#fig-diagnostics-glm1-logit) with [Figure 6 (b)](#fig-diagnostics-glm1-identity).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggfortify)
+> > wcgs_glm_logit_link |>
+> >   autoplot(which = 1, ncol = 1) +
+> >   facet_wrap(~dibpat)
+> > ```
+> >
+> > [![Residuals against predicted log odds, one panel for each behavior pattern. The points scatter around zero, mostly between -2 and 2, with no clear trend.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-19-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-19-1.png "Figure 6 (a): Logit link")
+> >
+> > \(a\) [Logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) [link](../chapters/Intro-to-GLMs.llms.md#def-link-function)
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > wcgs_glm_identity_link |>
+> >   autoplot(which = 1, ncol = 1) +
+> >   facet_wrap(~dibpat)
+> > ```
+> >
+> > [![Residuals against predicted risk, one panel for each behavior pattern. The points scatter around zero in nearly the same arrangement as in the logit panel.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-20-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-20-1.png "Figure 6 (b): Identity link")
+> >
+> > \(b\) [Identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function)
+> >
+> > Figure 6: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) against [predicted values](../chapters/Linear-models-overview.llms.md#def-predicted-value) for the two `wcgs` models.
+
+> **NOTE:**
+>
+> **Example 27 (A straight line that passes 100% (counterexample))** The [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in the flour beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from 10% to 100%, so a straight line fits them badly. [`glm()`](https://rdrr.io/r/stats/glm.html) finds no valid starting values for the [additive risk model](#def-additive-risk-model) here, so we fit the line with [`lm()`](https://rdrr.io/r/stats/lm.html) instead. Each dose is weighted by its number of beetles:
+>
+> Show R code
+>
+> ``` downlit
+> beetles_glm_grouped <- glm(
+>   formula = cbind(died, survived) ~ dose,
+>   data = beetles,
+>   family = binomial(link = "logit")
+> )
+> beetles_line <- lm(pct ~ dose, data = beetles, weights = n)
+> ```
+>
+> At the highest dose, the line gives a [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of 109%, which is impossible. The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) stays below 100%. It is closer to the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) at 5 of the 8 doses ([Figure 7](#fig-diagnostics-beetles)).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > beetles |>
+> >   mutate(
+> >     `Logistic model` = pct - fitted(beetles_glm_grouped),
+> >     `Straight line` = pct - fitted(beetles_line)
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = c("Logistic model", "Straight line"),
+> >     names_to = "model",
+> >     values_to = "residual"
+> >   ) |>
+> >   ggplot() +
+> >   aes(x = dose, y = residual) +
+> >   geom_hline(yintercept = 0, linetype = "dashed") +
+> >   geom_segment(aes(xend = dose, yend = 0)) +
+> >   geom_point(size = 2) +
+> >   facet_wrap(~model) +
+> >   scale_y_continuous(labels = scales::percent) +
+> >   labs(
+> >     x = "Log10 dose of carbon disulphide (mg/L)",
+> >     y = "Observed minus fitted mortality"
+> >   ) +
+> >   theme_bw(base_size = 14)
+> > ```
+> >
+> > [![Observed minus fitted mortality at eight doses, for the logistic model and the straight line. The straight line's residuals are negative at the second to fourth doses, positive at the next three, up to 13 percentage points, and about -9 percentage points at the highest dose.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-23-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-23-1.png "Figure 7: Residuals of the two models for the flour beetle mortality proportions.")
+> >
+> > Figure 7: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the two models for the flour beetle mortality [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion).
 
 # 3 Quasibinomial
 
@@ -2255,14 +2398,14 @@ A. C. Davison and D. V. Hinkley, *Bootstrap methods and their application*. in C
 
 \[19\]
 
-G. Zou, “A modified Poisson regression approach to prospective studies with binary data,” *American Journal of Epidemiology*, vol. 159, no. 7, pp. 702–706, 2004, doi: [10.1093/aje/kwh090](https://doi.org/10.1093/aje/kwh090).
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[20\]
+
+G. Zou, “A modified Poisson regression approach to prospective studies with binary data,” *American Journal of Epidemiology*, vol. 159, no. 7, pp. 702–706, 2004, doi: [10.1093/aje/kwh090](https://doi.org/10.1093/aje/kwh090).
+
+\[21\]
 
 Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
 
 Back to top
-
-## Footnotes
-
-[^1]: or [linear combinations](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of coefficients, depending on what covariate patterns you are contrasting

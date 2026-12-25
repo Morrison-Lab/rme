@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-25: 7:35:20 (UTC)
+Last modified: 2026-12-25: 18:43:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1379,13 +1381,13 @@ How we handle collinearity depends on the inferential goal:
 > $$\sum_{i=1}^nu_{ij} \hat{\varepsilon}_i = 0
 > \tag{21}$$
 >
-> Next, we multiply the outcomes by the $u_{ij}$ and add them up:
+> Let $p$ be the number of predictors in the outcome model. Next, we multiply the outcomes by the $u_{ij}$ and add them up:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^nu_{ij} y_i
-> &= \sum_{i=1}^nu_{ij} \mathopen{}\left(\hat{\beta}_0 + \sum_k \hat{\beta}_k x_{ik} + \hat{\varepsilon}_i\right)\mathclose{} && \text{(fitted model)}
+> &= \sum_{i=1}^nu_{ij} \mathopen{}\left(\hat{\beta}_0 + \sum_{k=1}^{p} \hat{\beta}_k x_{ik} + \hat{\varepsilon}_i\right)\mathclose{} && \text{(fitted model)}
 > \\
-> &= \hat{\beta}_0 \sum_{i=1}^nu_{ij} + \sum_k \hat{\beta}_k \sum_{i=1}^nu_{ij} x_{ik} + \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i && \text{(distribute)}
+> &= \hat{\beta}_0 \sum_{i=1}^nu_{ij} + \sum_{k=1}^{p} \hat{\beta}_k \sum_{i=1}^nu_{ij} x_{ik} + \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i && \text{(distribute)}
 > \\
 > &= \hat{\beta}_j \sum_{i=1}^nu_{ij} x_{ij} && \text{(zero sums)}
 > \\
