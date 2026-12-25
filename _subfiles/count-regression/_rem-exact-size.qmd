@@ -5,6 +5,7 @@
 #| code-fold: true
 p_by_count <- vapply(p_null, \(p) sum(p_null[p_null <= p]), numeric(1))
 size_young <- sum(p_null[p_by_count <= 0.05])
+size_young
 ```
 
 An [exact test](#def-exact-rate-test) rejects a true [null hypothesis](@sds:def-null-hypothesis) with [probability](@pds:def-probability) no larger than its [nominal level](@sds:def-significance-level).
