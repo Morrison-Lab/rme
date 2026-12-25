@@ -8,7 +8,7 @@ the **potential outcomes** for unit $i$ are:
 - $\Outvar_i(1)$: the [outcome](#def-outcome) that unit $i$ would have
   if it received the treatment in the version that the study question specifies
 - $\Outvar_i(0)$: the outcome that unit $i$ would have
-  if it received the control condition that the study question specifies
+  if it received the alternative to that treatment that the study question specifies
 
 These potential outcomes are also called **counterfactual outcomes**,
 because for each unit,

@@ -76,7 +76,7 @@ ggplot2::ggplot(two_doses) +
 
 Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings)
 in @exm-consistency-violation.
-Dashed lines show the differences.
+Dashed lines join the two values.
 
 :::
 
