@@ -1,0 +1,73 @@
+:::{#exm-zip-as-hurdle}
+#### Two descriptions of the same counts of shared syringes
+
+In @exm-zip-reg, a [zero-inflated Poisson regression model](#def-zip-reg)
+has $\probs = 0.3$ and $\mean_0 = 2$.
+The code finds the matching [hurdle Poisson regression model](#def-hurdle-reg) with @thm-zip-as-hurdle,
+and computes the [probabilities](@pds:def-probability) of the [counts](@sds:def-count) 0 through 8 from both models:
+
+```{r}
+#| label: exm-zip-as-hurdle-calc
+#| code-fold: show
+zah_pi <- 0.3
+zah_mean0 <- 2
+zah_pi_plus <- (1 - zah_pi) * (1 - exp(-zah_mean0))
+zah_y <- 0:8
+zah_zip <- zah_pi * (zah_y == 0) + (1 - zah_pi) * dpois(zah_y, zah_mean0)
+zah_hurdle <- ifelse(
+  zah_y == 0,
+  1 - zah_pi_plus,
+  zah_pi_plus * dpois(zah_y, zah_mean0) / (1 - exp(-zah_mean0))
+)
+stopifnot(isTRUE(all.equal(zah_zip, zah_hurdle)))
+```
+
+The matching hurdle model has $\probs_+ \approx `r round(zah_pi_plus, 3)`$,
+and the two sets of probabilities agree.
+@fig-zip-as-hurdle divides the zeros in the two ways.
+The zero-inflated model splits them into
+`r round(zah_pi, 3)` structural zeros
+and `r round((1 - zah_pi) * exp(-zah_mean0), 3)` zeros from its Poisson part.
+The hurdle model has one group of zeros, with probability `r round(1 - zah_pi_plus, 3)`.
+[Data](@sds:def-data) on $\Outvar$ alone can't tell the two descriptions apart.
+
+::: {#fig-zip-as-hurdle}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two panels of bars for counts 0 to 8, with the same total heights. In the zero-inflated panel, the bar at zero, about 0.39 tall, is stacked from 0.30 of structural zeros and about 0.09 from the Poisson part. In the hurdle panel, the same bar is one block of zeros. The bars for one and two are about 0.19 in both panels, and the later bars shrink toward zero."
+library(ggplot2)
+zah_data <- rbind(
+  data.frame(
+    model = "Zero-inflated Poisson",
+    y = zah_y,
+    source = "Poisson part",
+    probability = (1 - zah_pi) * dpois(zah_y, zah_mean0)
+  ),
+  data.frame(
+    model = "Zero-inflated Poisson",
+    y = 0,
+    source = "Structural zeros",
+    probability = zah_pi
+  ),
+  data.frame(
+    model = "Hurdle Poisson",
+    y = zah_y,
+    source = ifelse(zah_y == 0, "Zeros below the hurdle", "Positive counts"),
+    probability = zah_hurdle
+  )
+)
+ggplot(zah_data) +
+  aes(x = factor(y), y = probability, fill = source) +
+  geom_col() +
+  facet_wrap(~model) +
+  labs(x = "Count", y = "Probability", fill = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+A [zero-inflated Poisson regression model](#def-zip-reg) and the [hurdle Poisson regression model](#def-hurdle-reg) that matches it
+
+:::
+
+:::

@@ -1,0 +1,15 @@
+Which model fits the question better depends on what a zero means.
+
+- Use a [zero-inflated model](#def-zip-reg)
+  when some people could not have had an event,
+  and others could have but did not.
+  A person who never injects drugs cannot share syringes,
+  while a person who injects may have shared none this month.
+  The [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) then describe two groups of people that we do not observe separately.
+- Use a [hurdle model](#def-hurdle-reg)
+  when the question is about two steps that we do observe:
+  whether a person had any event,
+  and how many events the people with at least one had.
+
+The two models often fit about equally well,
+so the [data](@sds:def-data) rarely settle the choice.

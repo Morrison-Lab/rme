@@ -1,0 +1,9 @@
+:::{#exr-hurdle-dispersion}
+#### When a hurdle Poisson model is overdispersed
+
+In a [hurdle Poisson regression model](#def-hurdle-reg),
+let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
+Compare the [variance](@pds:def-variance) of $\Outvar$ with the variance of a [Poisson distribution](@pds:def-poisson) that has the same [mean](@pds:def-expectation).
+
+For which values of $\probs_+$ is the variance of $\Outvar$ the larger one?
+:::

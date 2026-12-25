@@ -1,0 +1,14 @@
+:::{#cor-hurdle-dispersion}
+#### A hurdle Poisson model is overdispersed exactly when it has more zeros than its untruncated Poisson distribution
+
+In a [hurdle Poisson regression model](#def-hurdle-reg),
+let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
+Then the [variance](@pds:def-variance) of $\Outvar$ is larger than its [mean](@pds:def-expectation)
+if and only if the [probability](@pds:def-probability) of a zero, $1 - \probs_+$, is larger than the $\Pois(\mean_0)$ probability of a zero:
+
+$$
+\condVar{\Outvar}{\vX = \vx, T = t} > \condE{\Outvar}{\vX = \vx, T = t}
+\iff
+1 - \probs_+ > \expf{-\mean_0}
+$$ {#eq-hurdle-dispersion}
+:::

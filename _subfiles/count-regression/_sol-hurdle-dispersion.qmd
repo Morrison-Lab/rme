@@ -1,0 +1,27 @@
+:::{#sol-hurdle-dispersion}
+Let $\mean \eqdef \condE{\Outvar}{\vX = \vx, T = t}$.
+A [Poisson distribution](@pds:def-poisson) with [mean](@pds:def-expectation) $\mean$ has [variance](@pds:def-variance) $\mean$.
+Each line here is equivalent to the line before it:
+
+$$
+\ba
+\mean \paren{1 + \mean_0 - \mean} &> \mean
+&& \text{(larger variance)} \\
+1 + \mean_0 - \mean &> 1
+&& \text{(divide by } \mean > 0 \text{)} \\
+\mean_0 - \mean &> 0
+&& \text{(subtract 1)} \\
+\mean_0 &> \mean
+&& \text{(add } \mean \text{)} \\
+\mean_0 &> \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
+&& \text{(hurdle mean)} \\
+1 &> \frac{\probs_+}{1 - \expf{-\mean_0}}
+&& \text{(divide by } \mean_0 > 0 \text{)} \\
+1 - \expf{-\mean_0} &> \probs_+
+&& \text{(multiply by } 1 - \expf{-\mean_0} \text{)}
+\ea
+$$ {#eq-sol-hurdle-dispersion}
+
+So the [variance](@pds:def-variance) of $\Outvar$ is the larger one
+exactly when a positive [count](@sds:def-count) is less probable than it is under $\Pois(\mean_0)$.
+:::

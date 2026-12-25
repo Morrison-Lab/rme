@@ -1,0 +1,34 @@
+:::{#sol-zip-as-hurdle}
+Every [probability](@pds:def-probability) in this solution is [conditional on](@pds:def-conditional-prob) $\vX = \vx$ and $T = t$,
+which we leave out of the notation.
+The hurdle model's $\probs_+$ has to equal the probability of a positive [count](@sds:def-count) in the zero-inflated model:
+
+$$
+\ba
+\Prf{\Outvar > 0}
+&= 1 - \Prf{\Outvar = 0}
+&& \text{(complement)} \\
+&= 1 - \sb{\probs + (1 - \probs) \expf{-\mean_0}}
+&& \text{(zero-inflated PMF at 0)} \\
+&= 1 - \probs - (1 - \probs) \expf{-\mean_0}
+&& \text{(distribute the minus sign)} \\
+&= (1 - \probs) \cdot \sb{1 - \expf{-\mean_0}}
+&& \text{(factor out } 1 - \probs \text{)}
+\ea
+$$ {#eq-sol-zip-as-hurdle-zero}
+
+Set $\probs_+$ to this value and keep the same $\mean_0$.
+Then the hurdle model gives each $\outvar \geq 1$ the same probability as the zero-inflated model:
+
+$$
+\ba
+\probs_+ \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+&= (1 - \probs) \cdot \sb{1 - \expf{-\mean_0}} \cdot \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+&& \text{(substitute)} \\
+&= (1 - \probs) \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}}
+&& \text{(cancel)}
+\ea
+$$ {#eq-sol-zip-as-hurdle-positive}
+
+which is the zero-inflated [probability mass function](@pds:def-pmf) in @thm-zip-pmf.
+:::

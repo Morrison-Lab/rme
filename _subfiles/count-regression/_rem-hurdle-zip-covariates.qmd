@@ -1,0 +1,12 @@
+:::{#rem-hurdle-zip-covariates}
+#### The two regression models differ once covariates enter
+
+With [covariates](@sds:def-covariate),
+a [zero-inflated Poisson](#def-zip-reg) and a [hurdle Poisson](#def-hurdle-reg) regression model are different models,
+even though each one can match the other at some covariate patterns.
+A zero-inflated model puts a [logistic regression model](logistic-regression.qmd#def-logistic-regression) on the [probability](@pds:def-probability) $\probs(\vx)$ of a structural zero.
+A hurdle model puts one on the probability $\probs_+(\vx)$ of a positive [count](@sds:def-count).
+If $\probs(\vx)$ follows a logistic model,
+then @eq-zip-as-hurdle makes $\probs_+(\vx)$ depend on $\mean_0(\vx, t)$ too,
+so in general it does not follow one.
+:::

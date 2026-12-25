@@ -1,0 +1,4 @@
+A [zero-inflated Poisson model](#def-zip-reg) and a [hurdle Poisson model](#def-hurdle-reg)
+both add zeros to a [Poisson distribution](@pds:def-poisson).
+At a single [covariate pattern](@sds:def-covariate-pattern) and [exposure magnitude](@pds:def-exposure),
+one is a special case of the other.
