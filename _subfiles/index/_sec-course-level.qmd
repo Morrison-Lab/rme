@@ -8,4 +8,4 @@ The three courses overlap with undergraduate courses at UC Davis:
 - Epi 204 shares some topics with STA 108 and STA 138,
   but it was not derived from either one.
 
-The [syllabus](syllabus.qmd#sec-after-epi-204) suggests what to do after Epi 204.
+The [syllabus](https://morrison-lab.github.io/epi204/chapters/syllabus.html#sec-after-epi-204) suggests what to do after Epi 204.
