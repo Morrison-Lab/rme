@@ -1,0 +1,13 @@
+:::{#rem-logistic-scale}
+
+#### A logistic model estimates each coefficient relative to its error scale
+
+One way to read a [logistic regression model](logistic-regression.qmd#def-logistic-regression) is that the [outcome](Intro-to-GLMs.qmd#def-outcome) happens
+when an unseen score $\b_0 + \b_1 \predvar + \sigma \err$ is above 0,
+where $\err$ has a [standard logistic distribution](https://en.wikipedia.org/wiki/Logistic_distribution).
+The [data](@sds:def-data-set) show only whether the score is above 0,
+so doubling $\b_0$, $\b_1$, and $\sigma$ together changes nothing that we can observe.
+The model [estimates](@sds:def-estimate) the [ratio](@mds:def-ratio) $\b_1 / \sigma$, not $\b_1$
+[@norton2018logodds, "Derivation of Odds Ratio"].
+
+:::
