@@ -13,7 +13,8 @@ print(chd_plot_odds + chd_fit_layers)
 ```
 
 [Fitted](#def-fitted-value) CHD [odds](#def-odds)
-by age and behavior pattern ([odds scale](#def-odds)),
+by age and behavior pattern,
+on the [odds scale](#def-odds),
 with [pointwise 95% confidence bands](@sds:def-confidence-interval)
 
 :::

@@ -14,7 +14,8 @@ print(chd_plot_logit + chd_fit_layers)
 ```
 
 [Fitted](#def-fitted-value) CHD [log-odds](#def-logodds)
-by age and behavior pattern ([log-odds scale](#def-logodds)),
+by age and behavior pattern,
+on the [log-odds scale](#def-logodds),
 with [pointwise 95% confidence bands](@sds:def-confidence-interval)
 
 :::

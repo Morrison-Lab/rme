@@ -14,7 +14,8 @@ print(chd_plot_probs + chd_fit_layers)
 ```
 
 [Fitted](#def-fitted-value) CHD [risk](#def-risk-epi)
-by age and behavior pattern ([probability scale](@pds:def-probability)),
+by age and behavior pattern,
+on the [probability scale](@pds:def-probability),
 with [pointwise 95% confidence bands](@sds:def-confidence-interval)
 
 :::
