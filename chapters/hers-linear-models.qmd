@@ -67,6 +67,10 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 {{< include _subfiles/Linear-models-overview/_rem-hers-lincom-packages.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-hers-simple-slopes.qmd >}}
+
 ## Stratified model {.smaller}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
