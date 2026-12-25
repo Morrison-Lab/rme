@@ -241,11 +241,15 @@ from covariate patterns with small sample sizes can be unreliable (high
 
 {{< slidebreak >}}
 
+### Deviance residual of a covariate pattern
+
+<!-- No slidebreak here: the heading shares its slide with the def-deviance-residual-logistic div. -->
+
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-deviance-residual-logistic.qmd >}}
 
 {{< slidebreak >}}
 
-## Standardized deviance residuals
+### Standardized deviance residuals
 
 Analogously to the standardized Pearson residual (@def-standardized-pearson-residual),
 we can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm):
