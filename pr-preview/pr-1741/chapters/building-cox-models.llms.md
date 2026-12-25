@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:57:18 (UTC)
+Last modified: 2026-12-25: 4:09:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -677,7 +677,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 
 > **NOTE:**
 >
-> *Proof*. Given the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) and one failure at $t_i$, [the probability that a given subject is the one who fails](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-which-subject) is the subject’s share of the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score). That share uses the subject’s [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) at $t_i$, with the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)$. That result uses only the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at $t_i$, so it also applies when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$ changes over time. Its approximation becomes an equality as $\Delta t$ shrinks to 0. So the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-mean) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)$:
+> *Proof*. Given the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) and one failure at $t_i$, [the probability that a given subject is the one who fails](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-which-subject) is the subject’s share of the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score). That share uses the subject’s [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) at $t_i$, with the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)$. That result uses only the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at $t_i$, so it also applies when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$ changes over time. Its approximation becomes an equality as the time step, $\Delta t$, shrinks to 0. So the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-mean) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)$:
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^S_i \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right]\mathclose{}}}
@@ -1553,7 +1553,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 >
 > **Definition 9 (Score residual)**  
 >
-> Suppose that there are no tied event times. The **score residual** of subject $j$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of that subject’s contributions to the [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score). If the subject fails, it starts with the subject’s own [Schoenfeld residual](#def-schoenfeld-residual). Then it subtracts a term for each failure while the subject is [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) [\[3\]](#ref-therneau2026survival):
+> Suppose that there are no tied event times. The **score residual** of subject $j$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of that subject’s contributions to the [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score). If the subject fails, it starts with the subject’s own [Schoenfeld residual](#def-schoenfeld-residual). Then it subtracts a term for each failure while the subject is [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) [\[3\]](#ref-therneau2026survival), [\[7\]](#ref-wiktionary_residual):
 >
 > $$\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1} \stackrel{\text{def}}{=}
 > \delta_j \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i(j)}}\right)\mathclose{}}}_{p \times 1}
