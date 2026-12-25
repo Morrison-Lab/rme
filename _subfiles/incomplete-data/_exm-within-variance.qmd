@@ -12,6 +12,6 @@ bmi_within <- mean(bmi_se^2)
 ```
 
 so the [within-imputation variance](#def-within-variance) is $W = `r sprintf("%.6f", bmi_within)`$.
-Its square root is `r sprintf("%.4f", sqrt(bmi_within))`,
-a typical [standard error](@sds:def-standard-error) from one completed data set.
+Its [square root](@mds:def-square-root) is `r sprintf("%.4f", sqrt(bmi_within))`,
+a typical [standard error](@sds:def-standard-error) from one completed [data set](@sds:def-data-set).
 :::

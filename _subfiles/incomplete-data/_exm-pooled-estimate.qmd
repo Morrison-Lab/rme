@@ -5,7 +5,7 @@
 
 @vittinghoff2e [Section 11.5] model blood pressure in HERS.
 They use $M = 5$ [imputations](#def-multiple-imputation) of missing glucose values,
-and report five coefficients for body mass index with their [standard errors](@sds:def-standard-error):
+and report five [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) for body mass index with their [standard errors](@sds:def-standard-error):
 
 ```{r}
 #| label: rmb-imputations

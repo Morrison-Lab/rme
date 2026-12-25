@@ -1,7 +1,7 @@
 :::{#sol-ipw-missing}
-#### How many people each recorded person stands for
+#### The people that a recorded person stands for
 
-We [expect](@pds:def-expectation) to record $100 \cdot 0.25 = 25$ outcomes.
+We [expect](@pds:def-expectation) to record $100 \cdot 0.25 = 25$ [outcomes](Intro-to-GLMs.qmd#def-outcome).
 The 25 recorded people stand for 100 people,
 so each one stands for $100 / 25 = 4$ people.
 That number is $1 / 0.25$,

@@ -2,7 +2,7 @@
 #### Imputing the predicted LDL value
 
 We fit a [linear regression](@sds:def-linear-regression) of year 1 LDL on baseline LDL to the recorded values,
-and [impute](#def-single-imputation) each missing value by its predicted value.
+and [impute](#def-single-imputation) each missing value by its [predicted value](Linear-models-overview.qmd#def-predicted-value).
 
 ```{r}
 #| label: single-imputation
@@ -21,7 +21,7 @@ The [mean](@sds:def-sample-mean) is close to the mean of all the values.
 The [standard deviation](@sds:def-sample-sd) is too small,
 because @fig-single-imputation shows every imputed value on the line,
 and real values scatter around it.
-A [standard error](@sds:def-standard-error) computed from the completed data is then too small as well
+A [standard error](@sds:def-standard-error) computed from the completed [data](@sds:def-data-set) is then too small as well
 [@vittinghoff2e, Section 11.3.2.1].
 
 :::{#fig-single-imputation}
@@ -54,7 +54,7 @@ hers_sim |>
 ```
 
 Year 1 LDL against baseline LDL,
-with each missing value [imputed](#def-imputation) by its prediction from a [linear regression](@sds:def-linear-regression).
+with each missing value [imputed](#def-imputation) by its [predicted value](Linear-models-overview.qmd#def-predicted-value) from a [linear regression](@sds:def-linear-regression).
 
 :::
 :::

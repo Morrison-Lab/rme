@@ -8,7 +8,7 @@ The **pooled estimate** is their average
 [@rms2e, Section 3.8]:
 
 $$
-\bar{\estimand} \eqdef \frac{1}{M} \sumto{k}{M} \est{\estimand}_k
+\bar{\estimand} \eqdef \avgto{k}{M} \est{\estimand}_k
 $$ {#eq-pooled-estimate}
 
 :::

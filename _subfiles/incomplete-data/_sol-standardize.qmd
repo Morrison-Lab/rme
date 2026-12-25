@@ -2,19 +2,19 @@
 #### A mean from two groups
 
 By @thm-cc-conditional,
-the [mean](@pds:def-expectation) recorded weight in each group is also the mean weight of everyone in that group.
-Average the two means,
-and weight each one by its group's share of the [population](@sds:def-population):
+the [mean](@pds:def-expectation) recorded height in each group is also the mean height of everyone in that group.
+Multiply each mean by its group's share of the [population](@sds:def-population),
+and add:
 
 $$
 \ba
-0.6 \cdot 70 + 0.4 \cdot 80
-&= 42 + 32
+0.6 \cdot 162 + 0.4 \cdot 176
+&= 97.2 + 70.4
 \\ &\quad \text{(multiply)}
-\\ &= 74
+\\ &= 167.6
 \\ &\quad \text{(add)}
 \ea
 $$ {#eq-sol-standardize}
 
-The mean weight is 74 kg.
+The mean height is 167.6 cm.
 :::

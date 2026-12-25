@@ -1,11 +1,11 @@
 :::{#exm-delta-adjustment}
 #### The effect of hormone therapy on LDL in HERS
 
-This example uses the values that HERS really failed to record.
-We [estimate](@sds:def-estimate) the difference in mean year 1 LDL between the hormone therapy arm and the placebo arm,
+We now impute the values that HERS really failed to record.
+We [estimate](@sds:def-estimate) the [difference](Linear-models-overview.qmd#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm,
 adjusted for baseline LDL.
 Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills,
-so their year 1 LDL was higher than the model predicts.
+so their year 1 LDL was higher than the model [predicts](Linear-models-overview.qmd#def-predicted-value).
 We therefore add $\delta$ to their [imputed](#def-imputation) values only.
 
 ```{r}
@@ -22,18 +22,22 @@ effect_at_delta <- function(delta) {
     trial_draws,
     2,
     function(draw) {
-      ldl_completed <- ifelse(
-        is.na(hers_trial$LDL1),
-        draw + delta * hers_trial$HT,
-        hers_trial$LDL1
+      completed_trial <- dplyr::mutate(
+        hers_trial,
+        LDL1 = ifelse(is.na(LDL1), draw + delta * HT, LDL1)
       )
-      fit <- lm(ldl_completed ~ HT + LDL, data = hers_trial)
+      fit <- lm(LDL1 ~ HT + LDL, data = completed_trial)
       summary(fit)$coefficients["HT", 1:2]
     }
   )
-  c(delta = delta, pool_estimates(fits[1, ], fits[2, ]))
+  data.frame(delta = delta, estimate = fits[1, ], se = fits[2, ])
 }
-effects <- as.data.frame(t(sapply(seq(0, 50, by = 10), effect_at_delta)))
+effects <- lapply(seq(0, 50, by = 10), effect_at_delta) |>
+  dplyr::bind_rows() |>
+  dplyr::reframe(
+    dplyr::bind_rows(pool_estimates(estimate, se)),
+    .by = delta
+  )
 ```
 
 @fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL when the values are [missing at random](#def-mar), $\delta = 0$.

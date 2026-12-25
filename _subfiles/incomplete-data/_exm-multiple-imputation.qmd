@@ -2,11 +2,11 @@
 #### Multiple imputation of year 1 LDL
 
 We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](@sds:def-linear-regression) in @exm-single-imputation.
-Each imputation draws two things at random:
+Each [imputation](#def-imputation) draws at [random](@pds:def-random):
 
-- new values of the [residual standard error](@lds:def-residual-standard-error) and the coefficients,
+- new values of the [residual standard error](@lds:def-residual-standard-error) and the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
   because we only have [estimates](@sds:def-estimate) of them
-- a random error for each woman,
+- a [residual](@lds:def-residual) for each woman,
   because her value wouldn't fall exactly on the line
 
 ```{r}
@@ -49,10 +49,10 @@ ldl_pooled
 ```
 
 @fig-multiple-imputation compares four analyses of [mean](@sds:def-sample-mean) year 1 LDL.
-The [single imputation](#def-single-imputation) has a shorter interval than the analysis of all the values,
-as if we knew more after losing data.
-The multiple imputation has a longer interval,
-because it counts the uncertainty from the missing values.
+The [single imputation](#def-single-imputation) has a shorter [confidence interval](@sds:def-confidence-interval) than the analysis of all the values,
+as if we knew more after losing [data](@sds:def-data-set).
+The [multiple imputation](#def-multiple-imputation) has a longer confidence interval,
+because it includes the uncertainty from the missing values.
 
 :::{#fig-multiple-imputation}
 

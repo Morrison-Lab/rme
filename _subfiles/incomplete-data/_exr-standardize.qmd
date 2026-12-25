@@ -2,10 +2,10 @@
 #### A mean from two groups
 
 A study [population](@sds:def-population) has 60% women and 40% men, and everyone's sex is recorded.
-Weight is recorded for only some of the people,
+Height is recorded for only some of the people,
 and is [missing at random](#def-mar) given sex.
-Among people with a recorded weight,
-the [mean](@pds:def-expectation) is 70 kg in women and 80 kg in men.
+Among people with a recorded height,
+the [mean](@pds:def-expectation) is 162 cm in women and 176 cm in men.
 
-Find the mean weight in the whole population.
+Find the mean height in the whole population.
 :::

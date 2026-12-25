@@ -2,7 +2,7 @@
 #### Weighting the recorded LDL values
 
 We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the fraction recorded in each baseline group,
-and give each recorded woman one divided by that fraction as her weight.
+and give each recorded woman a weight, one divided by that fraction.
 
 ```{r}
 #| label: ipw-ldl
@@ -55,7 +55,7 @@ data.frame(
 
 Year 1 LDL cholesterol for all women,
 for the recorded women,
-and for the recorded women weighted by one over their probability of being recorded.
+and for the recorded women weighted by one over their [probability](@pds:def-probability) of being recorded.
 
 :::
 :::

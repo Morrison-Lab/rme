@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example is one line of arithmetic -->
 
-For the five coefficients in @exm-pooled-estimate,
+For the five [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in @exm-pooled-estimate,
 
 ```{r}
 #| label: rmb-between
