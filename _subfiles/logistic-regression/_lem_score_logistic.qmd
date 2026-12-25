@@ -6,7 +6,7 @@ If the [observations](@sds:def-observation) are [independent](@pds:def-indpt),
 then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of one score component for each observation:
 
 $$
-\brown{\scorev(\vb)} = \sumin \magenta{\scorevi(\vb)},
+\ubf{\brown{\scorev(\vb)}}{(p+1) \times 1} = \sumin \ubf{\magenta{\scorevi(\vb)}}{(p+1) \times 1},
 \qquad \magenta{\scorevi(\vb)} \eqdef \deriv{\vb} \llik_i(\vb)
 $$ {#eq-score-logistic-sum}
 

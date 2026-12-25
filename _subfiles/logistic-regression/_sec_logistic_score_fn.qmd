@@ -1,3 +1,5 @@
+<!-- No slidebreak here: the section heading shares its slide with the first lemma. -->
+
 {{< include _subfiles/logistic-regression/_lem_score_logistic.qmd >}}
 
 {{< slidebreak >}}

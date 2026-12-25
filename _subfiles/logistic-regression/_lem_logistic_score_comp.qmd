@@ -2,13 +2,13 @@
 
 #### Chain rule applied to the score component
 
-By the chain rule,
-the [score](@sds:def-score) component of [observation](@sds:def-observation) $i$ is the [derivative](@mds:def-derivative) of its [log-odds](#def-logodds) $\logodds_i$ times its [outcome](#def-outcome) $\outvar_i$,
+The [score](@sds:def-score) component of [observation](@sds:def-observation) $i$ is the [derivative](@mds:def-derivative) of its [log-odds](#def-logodds) $\logodds_i$ times its [outcome](#def-outcome) $\outvar_i$,
 minus the derivative of its [odds](#def-odds) $\odds_i$ divided by one plus those odds:
 
 $$
-\magenta{\scorevi(\vb)}
-= \red{\derivf{\logodds_i}{\vb}}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
+\ubf{\magenta{\scorevi(\vb)}}{(p+1) \times 1}
+= \ubf{\red{\derivf{\logodds_i}{\vb}}}{(p+1) \times 1} \ubf{\outvar_i}{1 \times 1}
+- \ubf{\purple{\derivf{\odds_i}{\vb}}}{(p+1) \times 1} \ubf{\frac{1}{1+\odds_i}}{1 \times 1}
 $$ {#eq-logistic-score-comp-chain}
 
 :::

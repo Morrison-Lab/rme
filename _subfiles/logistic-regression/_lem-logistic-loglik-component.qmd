@@ -12,7 +12,37 @@ $$\llik_i(\prob_i) = \outvar_i \logodds_i - \logf{1+\odds_i}$$ {#eq-logistic-log
 :::
 
 ::: proof
-@eq-logistic-loglik-component-steps starts from the [log](@mds:def-natural-log) of the [Bernoulli](@pds:def-bernoulli) [likelihood](@sds:def-lik)
-and ends at the right-hand side of @eq-logistic-loglik-component,
-with one algebraic operation on each line.
+Using [log-odds as a function of probability](#thm-logodds-pi) and [one plus odds in terms of non-event probability](#cor-inverse-odds-nonevent):
+
+$$
+\ba
+\red{\llik_i}(\prob_i)
+   &\eqdef \logf{\Lik_i(\prob_i)}
+&& \text{(definition of the log-likelihood component)}
+\\ &= \logf{\prob_i^{\outvar_i}(1-\prob_i)^{1-\outvar_i}}
+&& \text{(Bernoulli likelihood)}
+\\ &= \logf{\prob_i^{\outvar_i}} + \logf{(1-\prob_i)^{1-\outvar_i}}
+&& \text{(log of a product is the sum of the logs)}
+\\ &= \outvar_i \logf{\prob_i} + (1 - \outvar_i) \logf{1-\prob_i}
+&& \text{(log of a power, twice)}
+\\ &= \outvar_i \logf{\prob_i} + 1 \cd \logf{1-\prob_i} - \outvar_i \cd \logf{1-\prob_i}
+&& \text{(distribute } (1-\outvar_i) \text{)}
+\\ &= \outvar_i \logf{\prob_i} + \logf{1-\prob_i} - \outvar_i \logf{1-\prob_i}
+&& \text{(multiplicative identity: } 1 \cd \logf{1-\prob_i} = \logf{1-\prob_i} \text{)}
+\\ &= \outvar_i \logf{\prob_i} - \outvar_i \logf{\teal{1-\prob_i}} + \logf{1-\prob_i}
+&& \text{(commute the addition)}
+\\ &= \outvar_i \paren{\logf{\red{\prob_i}} - \logf{\teal{1-\prob_i}}} + \logf{1-\prob_i}
+&& \text{(factor out } \outvar_i \text{)}
+\\ &= \outvar_i \logf{\frac{\red{\prob_i}}{\teal{1-\prob_i}}} + \logf{1-\prob_i}
+&& \text{(difference of logs is the log of the quotient)}
+\\ &= \outvar_i \logit(\prob_i) + \logf{1-\prob_i}
+&& \text{(log-odds identity: } \logit(\prob) = \logf{\prob/(1-\prob)} \text{)}
+\\ &= \outvar_i \logodds_i + \logf{1-\prob_i}
+&& \text{(definition: } \logodds_i \eqdef \logit(\prob_i) \text{)}
+\\ &= \outvar_i \logodds_i + \logf{\invf{1+\odds_i}}
+&& \text{(non-event probability: } 1-\prob_i = \invf{1+\odds_i} \text{)}
+\\ &= \outvar_i \logodds_i - \logf{1+\odds_i}
+&& \text{(log of a reciprocal)}
+\ea
+$$ {#eq-logistic-loglik-component-steps}
 :::
