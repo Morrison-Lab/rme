@@ -3,7 +3,7 @@
 
 In the [population](@sds:def-population) of @exm-balancing-score,
 severity is also a [function](@mcs:def-function) of the [covariates](#def-predictors).
-Among the mild patients, though,
+Among the mild patients in @fig-not-balancing-score, though,
 `r balance_pct(balance_mild$treated[2], sum(balance_mild$treated))` of the treated are 65 or over,
 compared with `r balance_pct(balance_mild$untreated[2], sum(balance_mild$untreated))` of the untreated.
 Age still depends on the treatment given severity,
@@ -30,7 +30,7 @@ balance_shares |>
 ```
 
 Age of the mild patients in @exm-balancing-score, by treatment.
-Knowing that a patient is mild does not make age independent of treatment.
+Knowing that a patient is mild does not make age [independent](@pds:def-cind) of treatment.
 
 :::
 

@@ -22,6 +22,7 @@ balance_pct <- function(part, whole) paste0(round(100 * part / whole), "%")
 Consider a hypothetical [population](@sds:def-population) of `r sum(balance_patients$people)` patients
 with two binary [covariates](#def-predictors), severity and age:
 
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
 ```{r}
 #| label: balancing-patients-table
 #| echo: false
@@ -35,7 +36,7 @@ Mild patients aged 65 or over and severe patients under 65 both have a [propensi
 Among the patients with that score,
 `r balance_pct(balance_half$treated[1], sum(balance_half$treated))` of the treated are mild,
 and so are `r balance_pct(balance_half$untreated[1], sum(balance_half$untreated))` of the untreated.
-Each of the other two scores belongs to a single [covariate pattern](#def-covariate-pattern),
+Each of the other two scores belongs to a single [covariate pattern](@sds:def-covariate-pattern),
 so the treated and the untreated patients with that score are alike too.
 The propensity score is therefore a [balancing score](#def-balancing-score) in this population,
 as the right panel of @fig-balancing-score shows.
