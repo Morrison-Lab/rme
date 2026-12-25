@@ -2,7 +2,7 @@
 #### A regression coefficient that comes only from collider bias
 
 Let the exposure $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third variable $\eps$
-be [independent](@pds:def-indpt) [standard Gaussian](@pds:def-normal) variables.
+be [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
 Then $\Predvar$ has no effect on $\Outvar$.
 Their [sum](@mds:def-summation),
 <!-- check-literal-math-letters: allow -->
@@ -34,7 +34,7 @@ $$ \ba \condE{\Outvar}{\Predvar = \predvar, L = l}
 \ea
 $$ {#eq-collider-bias-slope}
 
-The symmetry step holds because $\Outvar$ and $\eps$ are independent with the same [distribution](@pds:def-prob-dist),
+The symmetry step holds because $\Outvar$ and $\eps$ are independent with the same [distribution](@pds:def-distribution),
 so they have the same [mean](@pds:def-expectation) given their sum.
 Those two [means](@pds:def-expectation) add up to the sum,
 so each is half of it.
@@ -96,7 +96,7 @@ ggplot2::ggplot(collider_data) +
 
 Simulated values of the exposure and the [outcome](#def-outcome), which are [independent](@pds:def-indpt).
 The dashed line is the [least squares](@sds:def-ols) fit without the [collider](#def-collider).
-The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2.
+The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2 from the bottom line to the top line.
 
 ::::
 
