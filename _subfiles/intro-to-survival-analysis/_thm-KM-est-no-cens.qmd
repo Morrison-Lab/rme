@@ -33,7 +33,7 @@ At the first of the $k$ times, everyone is [at risk](#def-risk-set):
 
 $$r_1 = \nobs$$ {#eq-km-no-cens-start}
 
-Without censoring, people leave the [risk set](#def-risk-set) only by having the event,
+Without censoring, people leave the [risk set](#def-risk-set) only by having the event, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 so between one event time and the next, the [number at risk](#def-number-at-risk) falls by $d_i$:
 
 $$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
