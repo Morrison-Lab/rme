@@ -1,0 +1,10 @@
+:::{#rem-confounder-vs-mediator}
+#### Confounders compared with mediators
+
+Unlike a confounder (@def-confounder),
+a [mediator](#def-mediator) lies on the causal path
+from $X$ to $Y$
+and is not a common cause of $X$ and $Y$.
+
+Adjusting for confounders removes [confounding](#def-confounding-obs) bias.
+:::

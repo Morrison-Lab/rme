@@ -1,0 +1,18 @@
+:::{#rem-mediator-adjustment}
+#### Adjusting for a mediator
+
+<!-- one-point-remark-ok: what adjusting for a mediator does, and so when to do it -->
+
+Adjusting for a mediator blocks the indirect causal pathway
+through $M$.
+
+Whether to adjust for mediators depends on the research question:
+
+- If you want the **total causal effect** of $X$ on $Y$,
+do **not** adjust for $M$.
+- If you want the **direct effect** of $X$ on $Y$ not through $M$,
+adjust for $M$,
+and also for every variable that affects both $M$ and $\Outvar$ [@cole2002fallibility].
+If such a variable is left out,
+the [estimate](@sds:def-estimate) of the direct effect is [biased](@sds:def-bias).
+:::
