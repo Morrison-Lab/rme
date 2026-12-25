@@ -50,7 +50,7 @@ Because $\sigma^2$ is unknown and must be estimated,
 comparing deviances between two nested Gaussian models uses an **F-test**,
 which is exact under Gaussian assumptions.
 Let model 1 be the smaller model and model 2 the [larger model](@sds:def-nested-regression-models).
-The test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1.
+The F-test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1.
 Dividing its [numerator](@mds:def-numerator) and [denominator](@mds:def-denominator) by $\es^2$ brings in the two [deviances](#def-deviance):
 
 $$
@@ -67,7 +67,7 @@ F
 \ea
 $$ {#eq-gaussian-f-from-deviances}
 
-If the smaller model is correct, this statistic has an [F-distribution](@sds:def-f-distribution):
+If the smaller model is correct, this [statistic](@sds:def-test-statistic) has an [F-distribution](@sds:def-f-dist):
 
 $$
 F \dist F_{p_2 - p_1,\; \nobs - p_2}
