@@ -1,0 +1,13 @@
+:::{#thm-ipw-missing}
+#### Weighting each recorded value by one over its probability of being recorded gives the population mean
+
+Suppose $\Outvar$ is [missing at random](#def-mar) given $\Predvar$,
+and every value $\predvar$ of $\Predvar$ has a positive [probability](@pds:def-probability) $\pi(\predvar) \eqdef \condPr{R = 1}{\Predvar = \predvar}$ of a recorded [outcome](Intro-to-GLMs.qmd#def-outcome).
+Then the [population mean](@pds:def-expectation) $\E{\Outvar}$ is the mean of $\Outvar / \pi(\Predvar)$,
+with missing values counted as zero:
+
+$$
+\E{\Outvar} = \E{\frac{R \Outvar}{\pi(\Predvar)}}
+$$ {#eq-ipw-missing}
+
+:::

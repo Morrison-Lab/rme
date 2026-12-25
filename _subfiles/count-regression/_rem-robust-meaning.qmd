@@ -1,0 +1,16 @@
+:::{#rem-robust-meaning}
+#### Robust to a wrong variance, not to a wrong mean
+
+A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](linear-model-diagnostics.qmd#def-resid-fitted),
+but it does not require the model's [variance function](canonical-links.qmd#def-variance-function) to be correct.
+It accumulates the squared residuals across [observations](@sds:def-observation)
+instead of scaling the variance formula the model supplied.
+Its validity therefore does not depend on that variance function
+being the right one,
+only on the mean model being approximately correct,
+and on the observations being [independent](@pds:def-indpt)
+[@vittinghoff2e, §4.7.3.6 for linear regression;
+@vittinghoff2e, §8.3.1 for the generalized linear model case].
+The [quasipoisson](#def-quasipoisson) scaling has no such guarantee:
+its single $\eth$ is [estimated](@sds:def-estimate) under the assumption of proportionality.
+:::

@@ -1,0 +1,7 @@
+:::{#rem-backdoor-adjustment}
+#### Identification by backdoor adjustment
+
+If $\vec{L}$ satisfies the backdoor criterion,
+then adjusting for $\vec{L}$ identifies the causal effect of $A$ on $Y$:
+$$\E{Y(a)} = \sum_{\vec{l}} \E{Y \mid A = a, \vec{L} = \vec{l}} \Pf{\vec{L} = \vec{l}}$$
+:::

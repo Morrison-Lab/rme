@@ -10,13 +10,15 @@ df_bw <- df.residual(bw_lm2)
 dev_drop_bw <- dev_bw[["No interaction"]] - dev_bw[["Interaction"]]
 f_bw_right <- dev_drop_bw / (rss_bw[["Interaction"]] / var_bw / df_bw)
 f_bw_wrong <- dev_drop_bw / (dev_bw[["Interaction"]] / df_bw)
-stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
+f_bw_anova <- anova(bw_lm1, bw_lm2)$F[2]
+f_bw_agrees <- all.equal(f_bw_right, f_bw_anova) |> isTRUE()
+stopifnot(f_bw_agrees)
 ```
 
 For the birthweight models without and with the [interaction term](#def-interaction-term),
 the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`. <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 The [larger model](@sds:def-nested-regression-models) has one extra [coefficient](#def-linear-predictor).
-Here $\nobs - p_2 = `r nobs(bw_lm2)` - `r length(coef(bw_lm2))` = `r df_bw`$.
+Here $\nobs - p_2 = `r nobs(bw_lm2)` - `r coef(bw_lm2) |> length()` = `r df_bw`$.
 Substituting into @eq-gaussian-f-from-deviances:
 
 $$

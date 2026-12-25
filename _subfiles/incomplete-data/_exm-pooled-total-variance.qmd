@@ -1,0 +1,18 @@
+:::{#exm-pooled-total-variance}
+#### Standard error for body mass index
+
+<!-- no-figure: the example is one line of arithmetic -->
+
+From @exm-within-variance and @exm-between-variance,
+
+```{r}
+#| label: rmb-total
+#| code-fold: show
+bmi_total <- bmi_within + (5 + 1) / 5 * bmi_between
+bmi_total
+```
+
+so the [total variance](#def-pooled-total-variance) is $T = `r sprintf("%.6f", bmi_total)`$,
+and the [estimated standard error](@sds:def-estimated-standard-error) is $\sqrt{T} = `r sprintf("%.3f", sqrt(bmi_total))`$.
+@vittinghoff2e [Section 11.5] report the same value.
+:::

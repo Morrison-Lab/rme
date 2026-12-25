@@ -1,0 +1,22 @@
+:::{#def-sandwich-variance}
+#### Sandwich variance estimator, robust variance estimator
+
+<!-- wiktionary-link: no-entry: Sandwich variance estimator -->
+<!-- wiktionary-link: allow: a sandwich, and robust in its everyday sense, are not what the name means, and the cited paper defines the whole phrase -->
+
+Let $\vx_\iobs$ be the $(p + 1) \times 1$ [covariate vector](@sds:def-slr-covariate-vector) of [observation](@sds:def-observation) $\iobs$ in a [Poisson regression model](count-regression.qmd#def-poisson-reg),
+with first element 1 for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
+Let $\emean_\iobs$ be its [fitted value](Linear-models-overview.qmd#def-fitted-value),
+and let $\matr{A}$ be the [observed information matrix](@sds:def-oinf) $\sumto{\iobs}{\nobs} \emean_\iobs \, \oprod{\vx_\iobs}{\vx_\iobs}$ at the [estimates](@sds:def-estimate) $\evb$.
+The **sandwich variance estimator**, or **robust variance estimator**, of $\evb$ is
+[@zeileis2006sandwich, §4;
+@wikipedia_heteroskedasticity-consistent_standard_errors, for linear regression]:
+
+$$
+\underbrace{\evar_R\paren{\evb}}_{(p + 1) \times (p + 1)}
+\eqdef
+\underbrace{\inv{\matr{A}}}_{(p + 1) \times (p + 1)}
+\underbrace{\sumtof{\iobs}{\nobs}{\paren{\outvar_\iobs - \emean_\iobs}^2 \, \oprod{\vx_\iobs}{\vx_\iobs}}}_{(p + 1) \times (p + 1)}
+\underbrace{\inv{\matr{A}}}_{(p + 1) \times (p + 1)}
+$$ {#eq-sandwich-variance}
+:::

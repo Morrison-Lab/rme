@@ -1,0 +1,18 @@
+:::{#exm-between-variance}
+#### Between-imputation variance for body mass index
+
+<!-- no-figure: the example is one line of arithmetic -->
+
+For the five [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in @exm-pooled-estimate,
+
+```{r}
+#| label: rmb-between
+#| code-fold: show
+bmi_between <- var(bmi_coef)
+bmi_between
+```
+
+so the [between-imputation variance](#def-between-variance) is $B = `r sprintf("%.6f", bmi_between)`$.
+It is much smaller than the [within-imputation variance](#def-within-variance) in @exm-within-variance,
+so not knowing the missing glucose values adds little uncertainty to this coefficient.
+:::

@@ -1,0 +1,16 @@
+If [overdispersion](#def-overdispersion) is detected via [residual](linear-model-diagnostics.qmd#def-resid-fitted) diagnostics
+(such as the deviance or [Pearson $\chi^2$ statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm),
+divided by its residual degrees of freedom,
+substantially exceeding 1),
+practitioners can address it by incorporating missing predictors,
+using [quasipoisson](#def-quasipoisson) [estimation](@sds:def-estimate) or [robust standard errors](#def-robust-se), or <!-- check-forward-crossrefs: allow: this list names the remedies that the next sections define -->
+fitting a [negative binomial regression model](#def-nb-reg).
+
+::: notes
+
+c.f.
+@dobson4e §3.2.1, 7.7, 9.8;
+@vittinghoff2e §8.1.5;
+and <https://en.wikipedia.org/wiki/Overdispersion>.
+
+:::

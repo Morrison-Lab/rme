@@ -1,0 +1,13 @@
+:::{#rem-shapiro-wilk-reading}
+#### Reading the Shapiro--Wilk statistic
+
+<!-- one-point-remark-ok: the one point is how to read W -->
+
+The [numerator](@mds:def-numerator) uses the ordered [standardized residuals](#def-stred) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
+while the [denominator](@mds:def-denominator) uses the original (unordered) standardized residuals.
+
+If the standardized residuals are [Gaussian](@pds:def-normal),
+$W$ tends to be close to 1.
+Small $W$ (and small [p-value](@sds:def-p-value))
+indicates departure from normality.
+:::

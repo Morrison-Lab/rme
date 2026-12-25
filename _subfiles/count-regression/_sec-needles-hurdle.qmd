@@ -1,0 +1,20 @@
+@tbl-hurdle-nb gives the [estimates](@sds:def-estimate) of a [hurdle negative binomial regression model](#def-hurdle-nb-reg) for the [needle-sharing study](count-regression.qmd#example-needle-sharing).
+The first block of the table describes the second part of the model.
+The "Zero-Inflation" block describes the first part.
+`glmmTMB` uses that name for hurdle models too.
+
+```{r}
+#| tbl-cap: "Hurdle negative binomial model for the needle-sharing data"
+#| label: tbl-hurdle-nb
+hurdle_nb <- glmmTMB::glmmTMB(
+  hurdle_formula,
+  ziformula = ~ homeless,
+  family = glmmTMB::truncated_nbinom2,
+  data = needles
+)
+stopifnot(hurdle_nb$fit$convergence == 0, hurdle_nb$sdr$pdHess)
+
+hurdle_nb |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```

@@ -3,95 +3,53 @@ Graphical diagnostics are usually the first step,
 but formal tests can provide numerical summaries.
 
 For linear regression [residuals](#def-resid-fitted),
-four common tests are:
+five common tests are:
 
-- `fligner.test()` for equal [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across groups
-  (the Fligner--Killeen test).
-- Levene / Brown--Forsythe test
-  (a median-centered Levene variant,
-  where standard Levene centers on group sample means,
-  and Brown--Forsythe centers on group medians for more robustness;
-  e.g., via `car::leveneTest(..., center = median)` or equivalent code).
+- [Levene's test](#def-levene-test) and the [Brown--Forsythe test](#def-brown-forsythe-test) for equal [variances](@pds:def-variance) across groups
+- the [Fligner--Killeen test](#def-fligner-killeen-test), `fligner.test()`, also for equal variances across groups
 - `lmtest::bptest()` for error variance that changes with the [covariates](Intro-to-GLMs.qmd#def-predictors)
   (the [Breusch--Pagan test](#def-breusch-pagan)).
-- `shapiro.test()` /
-  [Shapiro--Wilk test](https://en.wikipedia.org/wiki/Shapiro%E2%80%93Wilk_test)
-  for normality.
+- the [Shapiro--Wilk test](#def-shapiro-wilk-test), `shapiro.test()`, for normality
 
 ---
 
-#### Fligner--Killeen test (homoskedasticity across groups)
+#### Tests for equal variances across groups
 
-Suppose residuals are split into groups
-($g = 1, \ldots, G$),
-for example by a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var).
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
 
-The test starts from absolute deviations from each group median:
-$$
-d_{gi} = \abs{\resid_{gi} - \text{median}(\resid_{g1}, \ldots, \resid_{g,\nobs_g})}. % <!-- check-macro-expansions: allow: absolute deviations of residuals, not entries of a generic matrix -->
-$$ {#eq-fligner-deviations}
+{{< include _subfiles/Linear-models-overview/_def-levene-test.qmd >}}
 
-After ranking the pooled $d_{gi}$ values,
-the Fligner--Killeen statistic is built from normal scores of those ranks.
+{{< slidebreak >}}
 
-Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) of equal variances,
-the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is approximately $\chi^2_{G-1}$.
-Small [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) suggest [heteroskedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked).
+{{< include _subfiles/Linear-models-overview/_exm-levene-test-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
-#### Levene / Brown--Forsythe test (homoskedasticity across groups)
+{{< include _subfiles/Linear-models-overview/_def-brown-forsythe-test.qmd >}}
 
-Levene's test transforms residuals to within-group absolute deviations:
-$$
-z_{gi} = \abs{\resid_{gi} - c_g},
-$$ {#eq-levene-deviations}
-where $c_g$ is the group center.
+{{< slidebreak >}}
 
-Classical Levene uses the group sample mean for $c_g$.
-Brown--Forsythe uses the group median,
-which is more robust.
+{{< include _subfiles/Linear-models-overview/_exm-brown-forsythe-bw.qmd >}}
 
-Then run a [one-way ANOVA](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) on $z_{gi}$ by group:
-$$
-F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}}
-\sim F_{G-1, N-G}
-\quad\text{under }H_0.
-$$
+{{< slidebreak >}}
 
-Small p-values suggest unequal residual variance.
+{{< include _subfiles/Linear-models-overview/_rem-levene-null-distribution.qmd >}}
 
-For [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr),
-@kutner2005applied [pp. 116--117] describes
-the Brown--Forsythe test
-by splitting observations into two $X$-level groups
-(low versus high),
-computing absolute deviations from each group median,
-and applying a two-sample pooled-variance t test:
-let
-$$
-z_{ij} = \abs{\resid_{ij} - m_i},
-$$ {#eq-brown-forsythe-deviations}
-where
-$j$ indexes observations within group $i$,
-and $m_i$ is the median residual in group $i$.
-Then:
-$$
-t_{\text{BF}} =
-\frac{\bar z_{1} - \bar z_{2}}
-{s_p \sqrt{1/n_{1} + 1/n_{2}}},
-\quad
-t_{\text{BF}} \approx t_{n_{1}+n_{2}-2}
-\text{ under }H_0.
-$$
-Here,
-$\bar z_{1}$ and $\bar z_{2}$
-are the sample means of the $z_{ij}$ values
-in groups $i=1$ and $i=2$,
-$s_p$ is their pooled [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
-and $n_{1}, n_{2}$ are the two group sample sizes.
-Large $|t_{\text{BF}}|$
-indicates nonconstant residual variance.
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-brown-forsythe-two-groups.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-fligner-killeen-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-fligner-null-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-fligner-killeen-bw.qmd >}}
 
 {{< slidebreak >}}
 
@@ -101,95 +59,32 @@ indicates nonconstant residual variance.
 
 ---
 
-#### Shapiro--Wilk test (normality of standardized residuals)
+#### Test for normality of standardized residuals
 
-Sort the [standardized residuals](#def-stred) from the smallest, $\stdresid_{(1)}$,
-to the largest, $\stdresid_{(\nobs)}$.
-The Shapiro--Wilk [statistic](@sds:def-test-statistic) is:
-$$
-W =
-\frac{\paren{\sumin a_i \stdresid_{(i)}}^2} % <!-- check-index-parens: allow: an order statistic --> <!-- check-macro-expansions: allow: weights times order statistics, not entries of a generic matrix -->
-{\sumin \devof{\stdresid_i}{\smean{\stdresid}}^2},
-$$ {#eq-shapiro-wilk}
-where $a_i$ are constants from normal-order-statistic moments,
-and $\smean{\stdresid}$ is the [sample mean](@sds:def-sample-mean) of the standardized residuals.
-The [numerator](@mds:def-numerator) uses the ordered [standardized residuals](#def-stred) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
-while the [denominator](@mds:def-denominator) uses the original (unordered) standardized residuals.
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
 
-If the standardized residuals are [Gaussian](@pds:def-normal),
-$W$ tends to be close to 1.
-Small $W$ (and small p-value)
-indicates departure from normality.
+{{< include _subfiles/Linear-models-overview/_def-shapiro-wilk-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-shapiro-wilk-reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-shapiro-wilk-bw.qmd >}}
 
 ---
 
-#### Numerical example (`birthweight` interaction model)
+#### Tests and plots together
 
-```{r}
-diag_bw <-
-  broom::augment(bw_lm2, data = bw) |>
-  transmute(
-    sex,
-    resid_lm2 = .resid,
-    std_resid_lm2 = .std.resid
-  )
+@tbl-formal-tests-bw puts four of the tests side by side. <!-- check-term-links: allow: hypothesis tests, not diagnostic tests -->
+For each of them,
+a small [p-value](@sds:def-p-value) is evidence against the corresponding model assumption.
 
-fligner_bw <- fligner.test(resid_lm2 ~ sex, data = diag_bw)
+{{< include _subfiles/Linear-models-overview/_tbl-formal-tests-bw.qmd >}}
 
-levene_bw <-
-  diag_bw |>
-  group_by(sex) |>
-  mutate(
-    med_resid = median(resid_lm2),
-    abs_dev = abs(resid_lm2 - med_resid)
-  ) |>
-  ungroup()
+{{< slidebreak >}}
 
-levene_fit <- aov(abs_dev ~ sex, data = levene_bw)
-levene_tab <- summary(levene_fit)[[1]]
-levene_F <- unname(levene_tab[1, "F value"])
-levene_p <- unname(levene_tab[1, "Pr(>F)"])
-
-shapiro_bw <- shapiro.test(diag_bw$std_resid_lm2)
-
-tibble(
-  test = c(
-    "Fligner--Killeen: equal variance by sex",
-    "Levene/Brown--Forsythe: equal variance by sex",
-    "Shapiro--Wilk: normality of standardized residuals"
-  ),
-  statistic = c(
-    unname(fligner_bw$statistic),
-    levene_F,
-    unname(shapiro_bw$statistic)
-  ),
-  p_value = c(
-    fligner_bw$p.value,
-    levene_p,
-    shapiro_bw$p.value
-  )
-) |>
-  mutate(
-    statistic = signif(statistic, 4),
-    p_value = signif(p_value, 4)
-  )
-```
-
-Interpretation rule:
-for all three tests in this table,
-a small p-value is evidence against the corresponding model assumption.
-
-Compared with visual diagnostics:
-
-- Fligner--Killeen / Levene summarizes the same heteroskedasticity signal
-  that we inspect in residuals-vs-fitted (@fig-bw_lm2-resid-vs-fitted)
-  and scale-location (@fig-bw-scale-loc) plots.
-- Shapiro--Wilk summarizes the same normality signal
-  that we inspect in [QQ plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) (@fig-qqplot-autoplot)
-  and standardized-residual [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) (@fig-marg-stresd).
-- Use tests and plots together:
-  the tests provide a single numerical summary,
-  while the plots show the shape and practical size of departures.
+{{< include _subfiles/Linear-models-overview/_rem-tests-vs-plots.qmd >}}
 
 ---
-

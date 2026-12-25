@@ -1,0 +1,6 @@
+:::{#rem-collider-adjustment}
+#### Adjusting for a collider
+
+Adjusting for a [collider](#def-collider) opens a non-causal path
+between $\Predvar$ and $\Outvar$.
+:::

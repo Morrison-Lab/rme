@@ -111,11 +111,15 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 
 {{< include _subfiles/count-regression/_exm-doctors-data.qmd >}}
 
-{{< slidebreak >}}
+## Offset for person-years
+
+<!-- No slidebreak here: the heading shares its slide with the exm-doctors-offset div. -->
 
 {{< include _subfiles/count-regression/_exm-doctors-offset.qmd >}}
 
-{{< slidebreak >}}
+## Rate ratios by age group
+
+<!-- No slidebreak here: the heading shares its slide with the exr-doctors-rr-by-age div. -->
 
 {{< include _subfiles/count-regression/_exr-doctors-rr-by-age.qmd >}}
 
@@ -130,6 +134,46 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 {{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_rem-doctors-rate-difference.qmd >}}
+
+## Exact test for two rates
+
+<!-- No slidebreak here: the heading shares its slide with the exr-pois-conditional-binomial div. -->
+
+{{< include _subfiles/count-regression/_exr-pois-conditional-binomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-pois-conditional-binomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-pois-conditional-binomial.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-pois-conditional-binomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-exact-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-exact-rate-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-exact-rate-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-exact-meaning.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-exact-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-exact-regression.qmd >}}
 
 # Diagnostics
 

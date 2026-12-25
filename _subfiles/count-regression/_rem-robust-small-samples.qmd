@@ -1,0 +1,20 @@
+:::{#rem-robust-small-samples}
+#### Robust standard errors can be too small in small samples
+
+<!-- one-point-remark-ok: the second paragraph gives numbers for the point of the first -->
+
+[Robust standard errors](#def-robust-se) are not a free improvement, though.
+For linear regression, @vittinghoff2e [§4.7.3.6] reports simulations
+in which robust standard errors can be too small
+in samples as large as 250 [observations](@sds:def-observation),
+and recommends the more conservative HC3 [estimator](@sds:def-estimator) at those sizes, <!-- check-term-links: allow: conservative means larger here, and the next line says how -->
+which makes the squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of observations with high [leverage](linear-model-diagnostics.qmd#def-leverage) larger.
+The specific remedy is a linear-model construction,
+but the caution about small samples is worth carrying over
+to the sample sizes many epidemiological studies actually have.
+
+The `sandwich` package also computes a version of that estimator for [generalized linear models](Intro-to-GLMs.qmd#def-glm).
+In the needle-sharing model, which has `r nobs(glm1)` participants,
+it raises the [standard error](@sds:def-SE) for homelessness
+from `r sprintf("%.2f", homeless_se$se[3])` to `r sprintf("%.2f", sqrt(sandwich::vcovHC(glm1, type = "HC3")[homeless, homeless]))`.
+:::

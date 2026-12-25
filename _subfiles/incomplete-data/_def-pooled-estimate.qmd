@@ -1,0 +1,14 @@
+:::{#def-pooled-estimate}
+#### Pooled estimate
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section describes the average -->
+
+Let $\est{\estimand}_1, \ldots, \est{\estimand}_M$ be the [estimates](@sds:def-estimate) of an [estimand](@sds:def-estimand) $\estimand$ from the $M$ completed [data sets](@sds:def-data-set) of a [multiple imputation](#def-multiple-imputation).
+The **pooled estimate** is their average
+[@rms2e, Section 3.8]:
+
+$$
+\bar{\estimand} \eqdef \avgto{k}{M} \est{\estimand}_k
+$$ {#eq-pooled-estimate}
+
+:::

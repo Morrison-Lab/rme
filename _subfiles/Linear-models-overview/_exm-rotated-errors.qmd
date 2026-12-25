@@ -29,26 +29,35 @@ Dividing by $\s$ then gives each coordinate a [standard deviation](@pds:def-sd) 
 #|   mostly within 3 units.
 set.seed(204)
 angle <- pi / 6
-rot <- cbind(c(cos(angle), sin(angle)), c(-sin(angle), cos(angle)))
-sim_errors <- matrix(rnorm(2000, sd = 2), ncol = 2)
+cos_angle <- cos(angle)
+sin_angle <- sin(angle)
+# matrix() fills one column at a time
+rot_entries <- c(cos_angle, sin_angle, -sin_angle, cos_angle)
+rot <- matrix(rot_entries, nrow = 2)
+sim_errors <- rnorm(2000, sd = 2) |> matrix(ncol = 2)
 sim_z <- sim_errors %*% rot / 2
+sd_z1 <- sd(sim_z[, 1])
+sd_z2 <- sd(sim_z[, 2])
+cor_z <- cor(sim_z[, 1], sim_z[, 2])
 panels <- c("Errors", "Rotated and divided by \u03c3")
-rot_data <- data.frame(
-  x = c(sim_errors[, 1], sim_z[, 1]),
-  y = c(sim_errors[, 2], sim_z[, 2]),
-  panel = factor(rep(panels, each = 1000), levels = panels)
+first_coord <- c(sim_errors[, 1], sim_z[, 1])
+second_coord <- c(sim_errors[, 2], sim_z[, 2])
+point_panel <- rep(panels, each = 1000) |> factor(levels = panels)
+rot_data <- tibble::tibble(
+  x = first_coord, y = second_coord, panel = point_panel
 )
-arrows <- data.frame(
-  xend = 4 * rot[1, ],
-  yend = 4 * rot[2, ],
-  panel = factor(panels[1], levels = panels)
+arrow_panel <- factor(panels[1], levels = panels)
+arrows <- tibble::tibble(
+  xend = 4 * rot[1, ], yend = 4 * rot[2, ], panel = arrow_panel
 )
+arrow_head_size <- grid::unit(0.1, "inches")
+arrow_head <- grid::arrow(length = arrow_head_size)
 ggplot2::ggplot(rot_data, ggplot2::aes(x = x, y = y)) +
   ggplot2::geom_point(alpha = 0.25) +
   ggplot2::geom_segment(
     data = arrows,
     ggplot2::aes(x = 0, y = 0, xend = xend, yend = yend),
-    arrow = grid::arrow(length = grid::unit(0.1, "inches")),
+    arrow = arrow_head,
     color = "red", linewidth = 1
   ) +
   ggplot2::facet_wrap(~panel) +
@@ -62,6 +71,6 @@ and the matching pairs $(Z_1, Z_2)$ (right)
 :::
 
 In this [simulation](@sds:def-simulation-study),
-the [sample standard deviations](@sds:def-sample-sd) of $Z_1$ and $Z_2$ are `r round(sd(sim_z[, 1]), 2)` and `r round(sd(sim_z[, 2]), 2)`,
-and their [sample correlation](@sds:def-pearson-r) is `r round(cor(sim_z[, 1], sim_z[, 2]), 2)`.
+the [sample standard deviations](@sds:def-sample-sd) of $Z_1$ and $Z_2$ are `r round(sd_z1, 2)` and `r round(sd_z2, 2)`,
+and their [sample correlation](@sds:def-pearson-r) is `r round(cor_z, 2)`.
 :::

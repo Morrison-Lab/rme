@@ -1,0 +1,108 @@
+:::{#exm-exact-rate-test}
+#### Coronary deaths among the youngest British doctors
+
+Among the British doctors of @exm-doctors-data,
+few of the youngest men, at ages 35 to 44, died from coronary heart disease.
+We [test](@sds:sec-hypothesis-tests) the [null hypothesis](@sds:def-null-hypothesis) that smokers (group 1) and non-smokers (group 0) had the same [event rate](@pds:def-event-rate),
+which is a [rate ratio](#def-rate-ratio-patterns) $\rateratio$ of 1:
+
+```{r}
+#| code-fold: show
+young <- doctors |> filter(age_group == "35-44")
+deaths_young <- setNames(young$deaths, young$smoking)
+years_young <- setNames(young$personyears, young$smoking)
+m_young <- sum(deaths_young)
+prob_null <- years_young[["smoker"]] / sum(years_young)
+p_null <- dbinom(0:m_young, size = m_young, prob = prob_null)
+p_observed <- dbinom(
+  deaths_young[["smoker"]],
+  size = m_young, prob = prob_null
+)
+p_exact <- sum(p_null[p_null <= p_observed])
+
+exact_young <- poisson.test(unname(deaths_young), unname(years_young))
+stopifnot(all.equal(p_exact, exact_young$p.value))
+```
+
+There were $m = `r m_young`$ deaths.
+Smokers had `r sprintf("%.1f", 100 * prob_null)`% of the [person-years](@mds:def-person-years).
+If the null hypothesis is true,
+each death has [probability](@pds:def-probability) $\prob = `r sprintf("%.3f", prob_null)`$ of being a smoker's, by @thm-pois-conditional-binomial.
+We would then expect about `r round(m_young * prob_null)` deaths among smokers,
+and there were `r deaths_young[["smoker"]]`.
+In @fig-exact-rate-test, the [exact p-value](#def-exact-rate-test) is the [sum](@mds:def-summation) of the red bars, `r sprintf("%.4f", p_exact)`.
+
+::: {#fig-exact-rate-test}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray."
+library(ggplot2)
+data.frame(d = 0:m_young, p = p_null) |>
+  ggplot() +
+  aes(x = d, y = p, fill = p <= p_observed) +
+  geom_col() +
+  scale_fill_manual(
+    values = c("FALSE" = "gray60", "TRUE" = "red"),
+    labels = c("FALSE" = "more probable", "TRUE" = "no more probable"),
+    name = "Compared with 32 deaths"
+  ) +
+  labs(x = "Deaths among smokers", y = "Probability") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Probability](@pds:def-probability) of each number of smokers' deaths,
+if both groups have the same [event rate](@pds:def-event-rate)
+
+:::
+
+The same [binomial distribution](@pds:def-binomial) gives a [confidence interval](@sds:def-confidence-interval) for the rate ratio.
+The `poisson.test()` function finds the Clopper-Pearson [interval](@mcs:def-interval) for $\prob$,
+which keeps every value that neither of two one-sided tests at the 2.5% level rejects,
+and solves @eq-thm-pois-conditional-binomial for $\rateratio$ at both ends.
+We compare it with the [Wald interval](@sds:def-wald-ci):
+
+```{r}
+#| code-fold: show
+fit_young <- glm(
+  deaths ~ smoker + offset(log(years)),
+  family = stats::poisson,
+  data = data.frame(
+    deaths = deaths_young,
+    years = years_young,
+    smoker = as.integer(names(deaths_young) == "smoker")
+  )
+)
+stopifnot(fit_young$converged)
+wald_young <- exp(confint.default(fit_young, parm = "smoker"))
+p_wald <- coef(summary(fit_young))["smoker", "Pr(>|z|)"]
+```
+
+::: {#tbl-exact-rate-test}
+
+```{r}
+#| code-fold: true
+data.frame(
+  Method = c("Exact test, Clopper-Pearson interval", "Wald"),
+  rr = rep(exp(coef(fit_young)[["smoker"]]), 2),
+  low = c(exact_young$conf.int[1], wald_young[1]),
+  high = c(exact_young$conf.int[2], wald_young[2]),
+  p = c(p_exact, p_wald)
+) |>
+  knitr::kable(
+    digits = c(0, 1, 1, 1, 3),
+    col.names = c("Method", "Rate ratio", "Lower limit", "Upper limit", "p-value")
+  )
+```
+
+[Rate ratio](#def-rate-ratio-patterns) for smoking at ages 35 to 44, with 95% [confidence intervals](@sds:def-confidence-interval)
+
+:::
+
+In @tbl-exact-rate-test, both methods find a higher event rate among smokers.
+The Clopper-Pearson interval reaches about twice as high as the Wald one.
+The Wald interval treats the [log](@mds:def-natural-log) rate ratio as [Gaussian](@pds:def-normal),
+which is a poor approximation
+if one of the two [counts](@sds:def-count) is only 2.
+:::

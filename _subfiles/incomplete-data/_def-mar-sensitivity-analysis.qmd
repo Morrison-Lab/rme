@@ -1,0 +1,12 @@
+:::{#def-mar-sensitivity-analysis}
+#### Missing at random sensitivity analysis
+
+<!-- check-example-placement: allow: the delta adjustment defined next is the method that exm-delta-adjustment uses for a sensitivity analysis -->
+<!-- wiktionary-link: allow: the cited paper gives the missing-data meaning, which is narrower than the general one -->
+<!-- def-prose-ok: a sensitivity analysis is a way of working, with no formula of its own -->
+
+A **missing at random sensitivity analysis** repeats an analysis under assumptions that depart from [missing at random](#def-mar) by different amounts,
+to see how much the [estimates](@sds:def-estimate) change
+[@leacy2017delta].
+
+:::
