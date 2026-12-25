@@ -29,5 +29,4 @@ Based on the residual-vs-fitted
 and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot)
 in @fig-eoc-lm-diagnostics,
 which assumptions look most questionable?
-State one practical follow-up step.
 :::
