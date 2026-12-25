@@ -5,8 +5,9 @@ Suppose that the people are [independent](@pds:def-indpt),
 and that the [censoring is non-informative](#def-noninformative-censoring).
 With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in one group, $(O_g - E_g)^2$,
 divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\widehat{\Varf{O_g - E_g}}$ of that gap,
-approximately has the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$ when the groups have the same [survival function](#def-surv-fn).
-For either group $g$,
+approximately has the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$
+when the groups have the same [survival function](#def-surv-fn).
+The statistic is:
 
 $$
 \chi^2_{\text{LR}}
@@ -14,7 +15,8 @@ $$
 \;\stackrel{H_0}{\dsim}\; \chi^2_1
 $$ {#eq-logrank-stat-2grp}
 
-where $r_{1i}$ and $r_{2i}$ are the at-risk counts for groups 1 and 2
+where $g$ is either of the two groups,
+$r_{1i}$ and $r_{2i}$ are the at-risk counts for groups 1 and 2
 at time $t_i$ (i.e., $r_{gi}$ from @sec-logrank-notation for $g = 1, 2$),
 and the [variance](@pds:def-variance) [estimate](@sds:def-estimate) $\widehat{\Varf{O_g - E_g}}$, summed over the failure times with more than one person [at risk](#def-number-at-risk), is
 
@@ -35,10 +37,11 @@ when the [null hypothesis](@sds:def-null-hypothesis) $H_0$ is true.
 
 ::: proof
 **One failure time.**
-Consider a failure time $t_i$ when at least two people are [at risk](#def-number-at-risk),
+Consider a failure time $t_i$ with at least two people [at risk](#def-number-at-risk),
 and take the [counts](@sds:def-count) $d_i$, $r_{1i}$, and $r_{2i}$ as given.
 For each person $j$ at risk,
-let $F_j$ be 1 if that person fails at $t_i$ and 0 otherwise.
+let $F_j$ be 1 if that person fails at $t_i$,
+and 0 otherwise.
 Under $H_0$, with [independent](@pds:def-indpt) people and [non-informative censoring](#def-noninformative-censoring),
 each person at risk has the same chance of failing at $t_i$.
 Every set of $d_i$ people among the $r_i$ people at risk is equally likely to be the set that fails.
@@ -111,7 +114,8 @@ $$
 $$ {#eq-logrank-var-one-time}
 
 If only one person is at risk, then that person is the one who fails,
-so $d_{gi} - r_{gi}\ehaz_i$ is 0 for certain and that failure time adds nothing to the variance. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
+so $d_{gi} - r_{gi}\ehaz_i$ is 0 for certain,
+and that failure time adds nothing to the variance. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 
 **All failure times.**
 Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\ehaz_i$ has mean 0 under $H_0$. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->

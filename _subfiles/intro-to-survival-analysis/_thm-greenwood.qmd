@@ -8,7 +8,8 @@ As a working simplification,
 treat the [numbers at risk](#def-number-at-risk) $r_i$ as constants,
 and treat the numbers of people who survive past each time, $r_i - d_i$,
 as [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \cs_i}$.
-Suppose also that some of the people [at risk](#def-number-at-risk) survive past each $t_i$ up to $t$, so that $d_i < r_i$.
+Suppose also that some of the people [at risk](#def-number-at-risk) survive past each $t_i$ up to $t$,
+so that $d_i < r_i$.
 Then in large [samples](@sds:def-sample),
 the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$ is [estimated](@sds:def-estimate) by the squared [estimate](@sds:def-estimate) times a [sum](@mds:def-summation) over the event times up to $t$:
 
