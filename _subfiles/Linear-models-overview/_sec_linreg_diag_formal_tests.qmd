@@ -113,7 +113,7 @@ W =
 $$ {#eq-shapiro-wilk}
 where $a_i$ are constants from normal-order-statistic moments,
 and $\smean{\stdresid}$ is the [sample mean](@sds:def-sample-mean) of the standardized residuals.
-The [numerator](@mds:def-numerator) uses the ordered standardized [residuals](#def-resid-fitted) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
+The [numerator](@mds:def-numerator) uses the ordered [standardized residuals](#def-stred) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
 while the [denominator](@mds:def-denominator) uses the original (unordered) standardized residuals.
 
 If residuals are Gaussian,
