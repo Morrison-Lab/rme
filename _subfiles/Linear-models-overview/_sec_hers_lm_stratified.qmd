@@ -1,6 +1,7 @@
 ::: notes
-Until now, statin use ($U$) has appeared only as the color grouping in our HERS plots;
-here it finally enters the model, as the stratifying variable.
+In the age--BMI models for baseline LDL,
+statin use ($U$) only split the plots;
+here it enters the model for baseline LDL, as the stratifying variable.
 
 As an alternative to the age--BMI models fit previously,
 we can model LDL as a function of BMI,

@@ -12,7 +12,8 @@ Plots are faceted by statin use to check for group-level residual patterns.
 
 ```{r}
 #| code-fold: true
-hers_diag <- hers_lm_data |>
+#| fig-alt: "Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins."
+hers_diag <- hers |>
   dplyr::mutate(
     .fitted = fitted(hers_lm1),
     .resid = residuals(hers_lm1)
@@ -37,6 +38,7 @@ Residuals vs fitted values for `hers_lm1` (parallel planes model)
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end."
 ggplot(hers_diag, aes(sample = .resid)) +
   stat_qq() +
   stat_qq_line() +
@@ -48,14 +50,34 @@ QQ plot of residuals for `hers_lm1` (parallel planes model)
 
 :::
 
+```{r}
+#| code-fold: true
+hers_resid_means <- tapply(
+  hers_diag$.resid,
+  hers_diag$statins,
+  mean,
+  na.rm = TRUE
+)
+hers_resid_means
+```
+
 ::: notes
-The residuals scatter around zero with no clear curve (@fig-hers-resid-fitted),
-so the linearity assumption looks reasonable;
+Within each statin group, the residuals show no clear curve (@fig-hers-resid-fitted),
+so the linearity assumption looks reasonable for age and BMI;
 their spread grows only slightly at higher fitted values,
 indicating at most mild non-constant [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 The QQ plot (@fig-hers-qq) bends above the reference line in the upper tail,
 reflecting the right skew of LDL --- a mild departure from normality.
 With several thousand observations,
 the central limit theorem makes inference about the model coefficients robust to this mild non-normality.
-Both statin groups show the same pattern.
+Both statin groups show the same skewness.
+
+The two groups differ in their centers.
+The mean residual is `r round(hers_resid_means[["no"]], 1)` mg/dL among patients not taking statins
+and `r round(hers_resid_means[["yes"]], 1)` mg/dL among patients taking them.
+If the model were correct,
+both means would be close to zero.
+The model leaves out statin use,
+so it predicts LDL values that are too low for the first group
+and too high for the second.
 :::
