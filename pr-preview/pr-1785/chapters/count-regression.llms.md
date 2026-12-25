@@ -1,0 +1,1687 @@
+# Models for Count Outcomes
+
+Code
+
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
+Poisson regression and variations
+
+Published
+
+Last modified: 2026-12-25: 6:20:16 (UTC)
+
+# Acknowledgements
+
+This content is adapted from:
+
+- Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9
+- Vittinghoff et al. [\[2\]](#ref-vittinghoff2e), Chapter 8
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+# Configuring R
+
+Functions from these packages will be used throughout this document:
+
+Show R code
+
+``` downlit
+library(conflicted) # check for conflicting function definitions
+# printr is not loaded here: it inserts help-file output into markdown output
+library(rmarkdown) # Convert R Markdown documents into a variety of formats.
+library(pander) # format tables for markdown
+library(ggplot2) # graphics
+library(ggfortify) # help with graphics
+library(dplyr) # manipulate data
+library(tibble) # `tibble`s extend `data.frame`s
+library(magrittr) # `%>%` and other additional piping tools
+library(haven) # import Stata files
+library(knitr) # format R output for markdown
+library(tidyr) # Tools to help to create tidy data
+library(plotly) # interactive graphics
+library(dobson) # datasets from Dobson and Barnett 2018
+library(parameters) # format model output tables for markdown
+library(haven) # import Stata files
+library(latex2exp) # use LaTeX in R code (for figures and tables)
+library(fs) # filesystem path manipulations
+library(survival) # survival analysis
+library(survminer) # survival analysis graphics
+library(KMsurv) # datasets from Klein and Moeschberger
+library(parameters) # format model output tables for
+library(webshot2) # convert interactive content to static for pdf
+library(forcats) # functions for categorical variables ("factors")
+library(stringr) # functions for dealing with strings
+library(lubridate) # functions for dealing with dates and times
+# Summarizes key information about statistical objects in tidy tibbles
+library(broom)
+# Provides suite of functions to work with regression model
+# `broom::tidy()` tibbles
+library(broom.helpers)
+```
+
+Here are some R settings I use in this document:
+
+Show R code
+
+``` downlit
+rm(list = ls()) # delete any data that's already loaded into R
+
+conflicts_prefer(dplyr::filter)
+ggplot2::theme_set(
+  ggplot2::theme_bw() +
+    # ggplot2::labs(col = "") +
+    ggplot2::theme(
+      legend.position = "bottom",
+      text = ggplot2::element_text(size = 12, family = "serif")
+    )
+)
+
+knitr::opts_chunk$set(message = FALSE)
+options(digits = 6)
+
+panderOptions("big.mark", ",")
+pander::panderOptions("table.emphasize.rownames", FALSE)
+pander::panderOptions("table.split.table", Inf)
+# use the `filter()` function from dplyr() by default
+conflicts_prefer(dplyr::filter)
+legend_text_size <- 9
+run_graphs <- TRUE
+```
+
+# 1 Introduction
+
+> **TIP:**
+>
+> David Rocke’s Epi 204 lecture [*Poisson Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-22.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-8%20Poisson%20Regression.pdf)) covers Poisson regression with a log link and a population [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset), rate ratios, residual diagnostics, goodness of fit, and [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion), using Danish lung cancer incidence data [\[3\]](#ref-rocke2021epi204).
+
+> **TIP:**
+>
+> Richard McElreath’s [*Modeling Events*](https://www.youtube.com/watch?v=RuBUVQELw-c) (Statistical Rethinking 2026, Lecture A09) accompanies Chapters 10 and 11 of McElreath [\[4\]](#ref-statrethink2e), which cover generalized linear models for binary and count outcomes, including Poisson regression. The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) rather than the [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) used in this chapter [\[5\]](#ref-mcelreath2026rethinking).
+
+This chapter presents models for [count data](https://morrison-lab.github.io/sds/data.html#sec-count-vars) outcomes. With covariates, the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda$ becomes a function of the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \dots, X_p)}^{\top} \in \mathbb{R}^p$. Typically, count data models use a ${\operatorname{log}\mathopen{}\left\{\right\}\mathclose{}}$ [link function](../chapters/Intro-to-GLMs.llms.md#sec-why-link), and thus an ${\operatorname{exp}\mathopen{}\left\{\right\}\mathclose{}}$ inverse-link function.
+
+> **NOTE:**
+>
+> **Definition 1 (Poisson regression model)**  
+>
+> Let $Y$ be a count outcome, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the events in $Y$ are counted. A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure $t$, where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[6\]](#ref-wikipedia_poisson_regression), [\[7\]](#ref-wiktionary_model):
+>
+> $${\operatorname{log}\mathopen{}\left\{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
+> \tag{1}$$
+
+> **NOTE:**
+>
+> *Remark 1* (The mean of a Poisson regression model). The [Poisson regression model](#def-poisson-reg) says that $Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t \sim \operatorname{Pois}(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t))$. Written out one piece at a time, its mean is:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}} &= \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},t) \\
+> \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},t) &\stackrel{\text{def}}{=}\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot t \\
+> \lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \\
+> \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &\stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
+> \end{aligned}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 1 (Poisson regression with one binary covariate)** Let $x_1 = 1$ for smokers and $x_1 = 0$ for non-smokers, and suppose a Poisson regression model for hospitalizations has $\beta_0 = {\operatorname{log}\mathopen{}\left\{0.002\right\}\mathclose{}}$ and $\beta_1 = {\operatorname{log}\mathopen{}\left\{1.5\right\}\mathclose{}}$, with exposure measured in person-years. By [Equation 2](#eq-mean-poisson), the event rates are:
+>
+> $$\begin{aligned}
+> \lambda(x_1 = 0)
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
+> && \text{(rate function with } x_1 = 0 \text{)} \\
+> &= 0.002
+> && \text{(} {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{0.002\right\}\mathclose{}}\right\}\mathclose{}} = 0.002 \text{)} \\
+> \lambda(x_1 = 1)
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
+> && \text{(rate function with } x_1 = 1 \text{)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
+> && \text{(product rule for exponentials)} \\
+> &= 0.002 \cdot 1.5
+> && \text{(evaluate each factor)} \\
+> &= 0.003
+> && \text{(multiply)}
+> \end{aligned}$$
+>
+> For a group of non-smokers followed for $t = 500$ person-years, the expected number of hospitalizations is
+>
+> $$\begin{aligned}
+> \mu(x_1 = 0, t = 500)
+> &= \lambda(x_1 = 0) \cdot 500
+> && \text{(mean = rate} \times \text{exposure)} \\
+> &= 0.002 \cdot 500
+> && \text{(substitute the rate)} \\
+> &= 1
+> && \text{(multiply)}
+> \end{aligned}$$
+>
+> and the probability that this group has no hospitalizations is
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y = 0 \mid x_1 = 0, t = 500)
+> &= \frac{1^0 {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}}{0!}
+> && \text{(Poisson PMF with mean 1)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
+> && \text{(} 1^0 = 0! = 1 \text{)} \\
+> &\approx 0.368
+> && \text{(evaluate)}
+> \end{aligned}$$
+>
+> The same follow-up time for smokers gives $\mu(x_1 = 1, t = 500) = 0.003 \cdot 500 = 1.5$ expected hospitalizations.
+
+> **NOTE:**
+>
+> **Exercise 1** Where have we seen a relationship like $\mu = \lambda \cdot t$ before?
+
+> **NOTE:**
+>
+> *Solution 1*. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [count](https://morrison-lab.github.io/sds/data.html#def-count) has the same form, with $n$ trials and success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$:
+>
+> $$\mu = n \cdot \pi
+> \tag{3}$$
+>
+> Each trial is one chance for a success, so $n$ is an [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in the binomial model. [Table 1](#tbl-exposure-trials) compares it with the exposure in a [Poisson model](#def-poisson-reg).
+>
+> The two models nearly agree when successes are rare. For example, 1000 trials with a success probability of 0.003 have a mean of 3 successes. The binomial probability of no successes is 0.0496, and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) probability with the same mean is 0.0498.
+>
+> > **NOTE:**
+> >
+> > | Quantity | [Poisson](#def-poisson-reg) | [Binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) |
+> > |:---|:--:|:--:|
+> > | [Exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) | time, $t$ | trials, $n$ |
+> > | Mean per unit of exposure | [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), $\lambda$ | [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi$ |
+> > | [Offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) with a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) link | ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ | ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ |
+> > | Largest possible value | none | $n$ |
+> > | [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | $\lambda \cdot t$ | $n \cdot \pi \cdot (1 - \pi)$ |
+> >
+> > Table 1: Exposure in Poisson and binomial models
+
+We can also express the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$ directly as a component of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+
+$$\begin{aligned}
+{\operatorname{log}\mathopen{}\left\{{\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}\right\}\mathclose{}}
+&= {\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)\right\}\mathclose{}} \\ &\quad \text{(definition of the conditional mean)} \\
+&= {\operatorname{log}\mathopen{}\left\{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot t\right\}\mathclose{}} \\ &\quad \text{(substituting the rate relationship)} \\
+&= {\operatorname{log}\mathopen{}\left\{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \\ &\quad \text{(logarithmic product rule)} \\
+&= {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \\ &\quad \text{(substituting the rate function)} \\
+&= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \\ &\quad \text{(by inverse relationship of log and exp)} \\
+&= (\beta_0 + \beta_1 x_1 + \dots + \beta_p x_p) + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \\ &\quad \text{(expanding the linear predictor } \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\text{)}
+\end{aligned}
+\tag{4}$$
+
+In contrast with the other covariates (represented by $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$), $t$ enters this expression with a $\log{}$ transformation and without an estimated $\beta$ coefficient; in other words, ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ is an [offset term](https://morrison-lab.github.io/pds/distributions.html#def-offset).
+
+> **NOTE:**
+>
+> **Exercise 2** What are the units of $\mu$ in [Equation 2](#eq-mean-poisson)?
+
+> **NOTE:**
+>
+> *Solution 2*. $\mu$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$. Because $Y$ represents a count of events, $\mu$ is expressed in units of event counts; for example:
+>
+> - 3.1 cyclones,
+> - 10.23 ER visits,
+> - 15.01 infections.
+
+> **NOTE:**
+>
+> **Exercise 3** What are the units of $\lambda$ in [Equation 2](#eq-mean-poisson)?
+
+> **NOTE:**
+>
+> *Solution 3*. $\lambda = \mu/t$, so $\lambda$ is an event rate per unit of exposure $t$. For example:
+>
+> - 3.1 cyclones *per year*,
+> - 2.023 ER visits per 10 person-years,
+> - 15.01 infections per 1000 person-years at risk.
+
+# 2 Interpreting Poisson regression models
+
+Applying the [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) to the log-rate linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ shows that $\beta_j$ is the difference in log-rates per one-unit increase in $x_j$, holding all other covariates fixed (and equal to their reference values when interactions are present).
+
+Differences on the log-rate scale become ratios on the rate scale, because exponentiating a difference yields a quotient:
+
+$${\operatorname{exp}\mathopen{}\left\{a-b\right\}\mathclose{}} = \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}}}$$
+
+(recall from [Algebra 2](https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum))
+
+So Poisson regression coefficients are naturally interpreted through rate ratios.
+
+> **NOTE:**
+>
+> **Definition 2 (Rate ratio between covariate patterns)**  
+>
+> In a model for the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a function of the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is
+>
+> $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}$$
+
+> **NOTE:**
+>
+> **Example 2 (Rate ratio for smoking)** In [Example 1](#exm-poisson-reg), smokers ($x_1 = 1$) have hospitalization rate $0.003$ per person-year and non-smokers ($x_1 = 0$) have rate $0.002$ per person-year, so by [Definition 2](#def-rate-ratio-patterns):
+>
+> $$\begin{aligned}
+> \text{ϙ}_{{\lambda}}(x_1 = 1 : x_1 = 0)
+> &= \frac{\lambda(x_1 = 1)}{\lambda(x_1 = 0)}
+> && \text{(definition of rate ratio)} \\
+> &= \frac{0.003}{0.002}
+> && \text{(substitute the two rates)} \\
+> &= 1.5
+> && \text{(divide)}
+> \end{aligned}$$
+>
+> Smokers are hospitalized at 1.5 times the rate of non-smokers.
+
+> **NOTE:**
+>
+> **Theorem 1 (Rate ratios in Poisson regression)**  
+>
+> In a Poisson regression model ([Definition 1](#def-poisson-reg)), suppose covariate $x_j$ enters the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ only through the single term $\beta_j x_j$ (no interactions or transformations involving $x_j$). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns that are identical except that $x_j = a$ and $x^*_j = b$. Then
+>
+> $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}} \tag{5}$$
+>
+> and for any common exposure magnitude $t > 0$, the ratio of expected counts equals the same rate ratio:
+>
+> $$\frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)}{\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, t)} = \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$$
+
+> **NOTE:**
+>
+> *Proof*. Because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ agree on every covariate except $x_j$, every term of $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ except $\beta_j x_j$ is shared with $\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$:
+>
+> $$\begin{aligned}
+> \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j a}}} + \ldots+ \beta_p x_p\right)\mathclose{} \\
+> &\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j b}}} + \ldots+ \beta_p x_p\right)\mathclose{}
+> && \text{(substitute the linear predictor)} \\
+> &= {{\color{red}{\beta_j a}}} - {{\color{red}{\beta_j b}}}
+> && \text{(cancel the shared terms)} \\
+> &= {{\color{red}{\beta_j (a - b)}}}
+> && \text{(factor out } \beta_j \text{)}
+> \end{aligned}$$
+>
+> Then the rate ratio is:
+>
+> $$\begin{aligned}
+> \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= \frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(definition of rate ratio)} \\
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}}
+> && \text{(Poisson regression rate function)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}
+> && \text{(quotient rule for exponentials)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}}
+> && \text{(substitute the difference of linear predictors)}
+> \end{aligned}$$
+>
+> For the expected counts at a common exposure $t > 0$:
+>
+> $$\begin{aligned}
+> \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)}{\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, t)}
+> &= \frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot t}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot t}
+> && \text{(Poisson regression mean function)} \\
+> &= \frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(cancel } t > 0 \text{)} \\
+> &= \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> && \text{(definition of rate ratio)}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 3 (Rate ratio for a ten-year age difference)** Suppose a Poisson regression model for emergency-room visits includes age in years, $x_1$, with coefficient $\beta_1 = 0.03$ and no interactions involving age. By [Theorem 1](#thm-poisson-rate-ratio) with $a = 60$ and $b = 50$, the rate ratio comparing a 60-year-old to a 50-year-old with the same values of every other covariate is:
+>
+> $$\begin{aligned}
+> \text{ϙ}_{{\lambda}}(x_1 = 60 : x_1 = 50)
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_1 (60 - 50)\right\}\mathclose{}}
+> && \text{(rate ratio theorem)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{0.03 \cdot 10\right\}\mathclose{}}
+> && \text{(substitute } \beta_1 \text{ and subtract)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{0.3\right\}\mathclose{}}
+> && \text{(multiply)} \\
+> &\approx 1.350
+> && \text{(evaluate)}
+> \end{aligned}$$
+>
+> A one-year age difference instead gives ${\operatorname{exp}\mathopen{}\left\{0.03\right\}\mathclose{}} \approx 1.030$, a 3% higher rate per year of age. The ten-year rate ratio is not ten times the one-year excess: ${\operatorname{exp}\mathopen{}\left\{0.3\right\}\mathclose{}} = \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{0.03\right\}\mathclose{}}\right)\mathclose{}^{10}$, because rate ratios multiply across successive one-year steps.
+
+# 3 Example: needle-sharing
+
+(adapted from Vittinghoff et al. [\[2\]](#ref-vittinghoff2e), §8)
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+library(tidyverse)
+library(haven)
+needles <-
+  here::here("inst/extdata/needle_sharing.dta") |>
+  read_dta() |>
+  as_tibble() |>
+  mutate(
+    hivstat = hivstat |>
+      case_match(1 ~ "HIV+", 0 ~ "HIV-") |>
+      factor() |>
+      relevel(ref = "HIV-"),
+    polydrug = polydrug |>
+      case_match(1 ~ "multiple drugs used", 0 ~ "one drug used") |>
+      factor() |>
+      relevel(ref = "one drug used"),
+    homeless = homeless |>
+      case_match(1 ~ "homeless", 0 ~ "not homeless") |>
+      factor() |>
+      relevel(ref = "not homeless"),
+    sexabuse = sexabuse |>
+      case_match(1 ~ "yes", 0 ~ "no") |>
+      factor() |>
+      relevel(ref = "no"),
+    ethn = ethn |>
+      factor() |>
+      forcats::fct_lump_min(min = 5, other_level = "Other") |>
+      relevel(ref = "White"),
+    sex = sex |> factor() |> relevel(ref = "M")
+  ) |>
+  labelled::set_variable_labels(
+    "id" = "Participant identifier",
+    "sex" = "Biological sex (reference = Male)",
+    "ethn" = "Self-reported ethnicity (reference = White; n<5 lumped to Other)",
+    "age" = "Age at first interview (years)",
+    "dprsn_dx" = "Depression diagnosis indicator",
+    "sexabuse" = "History of sexual abuse (1 = yes, 0 = no)",
+    "shared_syr" = "Number of shared syringes (in 30 days)",
+    "hivstat" = "HIV serostatus (reference = HIV-)",
+    "hplsns" = "Hopelessness score",
+    "nivdu" = "Number of injections (in 30 days)",
+    "shsyryn" = "Shared syringe? (1 = yes, 0 = no)",
+    "sqrtnivd" = "sqrt(No. of injections in 30 days)",
+    "logshsyr" = "log(No. of shared needles)",
+    "polydrug" = "Multiple non-injection drugs used?",
+    "sqrtninj" = "sqrt(No. of injections in 30 days); duplicate of sqrtnivd",
+    "homeless" = "Homeless? (reference = not homeless)",
+    "shsyr" = "Shared needles (30 days); sparse duplicate of shared_syr"
+  )
+```
+
+## 3.1 Introduction
+
+This example, from Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), models *risky drug-use behavior* — needle sharing — among injection drug users (IDUs), a behavior of public-health interest because shared syringes can transmit blood-borne infections. We examine how needle-sharing frequency relates to participants’ age, sex, ethnicity, housing status (homelessness), drug-use patterns, HIV serostatus, sexual-abuse history, and hopelessness score; injection frequency reflects how often each participant has the opportunity to share a syringe.
+
+These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[8\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> dict <- tibble(
+>   variable = names(needles),
+>   description = labelled::get_variable_labels(needles) |> 
+>     sapply(function(x) ifelse(is.null(x), "", x)),
+> )
+> dict |> pander::pander()
+> ```
+>
+> | variable | description |
+> |:--:|:--:|
+> | id | Participant identifier |
+> | sex | Biological sex (reference = Male) |
+> | ethn | Self-reported ethnicity (reference = White; n\<5 lumped to Other) |
+> | age | Age at first interview (years) |
+> | dprsn_dx | Depression diagnosis indicator |
+> | sexabuse | History of sexual abuse (1 = yes, 0 = no) |
+> | shared_syr | Number of shared syringes (in 30 days) |
+> | hivstat | HIV serostatus (reference = HIV-) |
+> | hplsns | Hopelessness score |
+> | nivdu | Number of injections (in 30 days) |
+> | shsyryn | Shared syringe? (1 = yes, 0 = no) |
+> | sqrtnivd | sqrt(No. of injections in 30 days) |
+> | logshsyr | log(No. of shared needles) |
+> | polydrug | Multiple non-injection drugs used? |
+> | sqrtninj | sqrt(No. of injections in 30 days); duplicate of sqrtnivd |
+> | homeless | Homeless? (reference = not homeless) |
+> | shsyr | Shared needles (30 days); sparse duplicate of shared_syr |
+>
+> Table 2: Data dictionary for `needles` data
+
+------------------------------------------------------------------------
+
+[Table 3](#tbl-needles-demographics) summarizes the demographic and behavioural variables for the participants.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> needles |>
+>   dplyr::select(-id) |>
+>   gtsummary::tbl_summary()
+> ```
+>
+> [TABLE]
+>
+> Table 3: Demographics and behavioural variables for the needle-sharing dataset (all participants).
+
+Before modeling, we sketch a hypothesized causal structure for these variables.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(dagitty)
+> library(ggdag)
+> library(dplyr)
+>
+> # This design is a cross-sectional study: every covariate is measured at a
+> # single interview, so we cannot causally order time-varying covariates among
+> # themselves. We draw their mutual associations -- from shared, unobserved
+> # earlier circumstances -- as non-directional (bidirected) edges, instead of
+> # giving each covariate its own separate latent "past state" node.
+> demographics <- c("age", "sex", "ethn") # fixed at (or determined by) birth
+> covariates <- c(
+>   "homeless", "polydrug", "hivstat", "sexabuse", "dprsn_dx", "hplsns"
+> )
+>
+> # every unordered pair of time-varying covariates gets a bidirected edge
+> covariate_pairs <- utils::combn(covariates, 2)
+> bidirected_edges <- paste(covariate_pairs[1, ], "<->", covariate_pairs[2, ])
+> demographic_edges <- as.vector(
+>   outer(demographics, covariates, function(a, b) paste(a, "->", b))
+> )
+>
+> needles_dag <- dagitty(paste0("dag {", paste(c(
+>   # birth-fixed demographics cause the current states, injection frequency,
+>   # and the outcome
+>   demographic_edges,
+>   paste(demographics, "-> nivdu"),
+>   paste(demographics, "-> shared_syr"),
+>   # time-varying covariates are mutually associated, with no causal ordering
+>   bidirected_edges,
+>   # each time-varying covariate can affect injection frequency and the outcome
+>   paste(covariates, "-> nivdu"),
+>   paste(covariates, "-> shared_syr"),
+>   # injecting is the only mediator: sharing a syringe requires injecting
+>   "nivdu -> shared_syr",
+>   # study inclusion is conditioned on; several covariates affect being sampled,
+>   # so conditioning on `selected` induces associations (selection bias)
+>   paste(c(demographics, "homeless", "polydrug", "hivstat"), "-> selected")
+> ), collapse = "; "), "}"))
+>
+> # layout: time flows left -> right (birth-fixed demographics -> current
+> # covariates -> injection frequency -> shared syringes)
+> y_cov <- seq(4, -4, length.out = length(covariates))
+> coordinates(needles_dag) <- list(
+>   x = c(
+>     age = -1, sex = -1, ethn = -1,
+>     setNames(rep(2, length(covariates)), covariates),
+>     nivdu = 5, shared_syr = 7, selected = 5
+>   ),
+>   y = c(
+>     age = 2, sex = 0, ethn = -2,
+>     setNames(y_cov, covariates),
+>     nivdu = 3.2, shared_syr = 0, selected = -5.5
+>   )
+> )
+>
+> needles_tidy <- needles_dag |>
+>   tidy_dagitty() |>
+>   mutate(role = case_when(
+>     name == "homeless" ~ "exposure",
+>     name == "shared_syr" ~ "outcome",
+>     name == "nivdu" ~ "mediator",
+>     name == "selected" ~ "study inclusion (conditioned on)",
+>     name %in% demographics ~ "demographic (birth-fixed)",
+>     TRUE ~ "time-varying covariate (current/recent status)"
+>   ))
+>
+> # split edges so associations and causal arrows can be styled separately
+> directed_edges <- function(d) dplyr::filter(d, .data$direction == "->")
+> association_edges <- function(d) dplyr::filter(d, .data$direction == "<->")
+>
+> needles_tidy |>
+>   ggplot() +
+>   aes(x = x, y = y, xend = xend, yend = yend) +
+>   # non-directional associations among time-varying covariates: dashed grey arcs
+>   geom_dag_edges_arc(
+>     data = association_edges, curvature = 0.4, arrow = NULL,
+>     edge_colour = "grey65", edge_linetype = "dashed", edge_width = 0.4,
+>     start_cap = ggraph::circle(5, "mm"), end_cap = ggraph::circle(5, "mm")
+>   ) +
+>   # causal (directed) edges: solid arrows
+>   geom_dag_edges_link(
+>     data = directed_edges, edge_width = 0.35, edge_colour = "grey20",
+>     start_cap = ggraph::circle(5, "mm"), end_cap = ggraph::circle(5, "mm")
+>   ) +
+>   geom_dag_point(aes(colour = role, shape = role), size = 7) +
+>   geom_dag_text(colour = "black", size = 1.7) +
+>   scale_shape_manual(values = c(
+>     "exposure" = 16, "outcome" = 16, "mediator" = 16,
+>     "study inclusion (conditioned on)" = 15,
+>     "demographic (birth-fixed)" = 16,
+>     "time-varying covariate (current/recent status)" = 16
+>   )) +
+>   scale_colour_manual(values = c(
+>     "exposure" = "#d73027", "outcome" = "#4575b4", "mediator" = "#1a9850",
+>     "study inclusion (conditioned on)" = "grey30",
+>     "demographic (birth-fixed)" = "grey55",
+>     "time-varying covariate (current/recent status)" = "grey80"
+>   )) +
+>   guides(colour = guide_legend(nrow = 2), shape = guide_legend(nrow = 2)) +
+>   theme_dag() +
+>   theme(legend.position = "bottom", legend.title = element_blank())
+> ```
+>
+> [![](count-regression_files/figure-html/unnamed-chunk-4-1.png)](count-regression_files/figure-html/unnamed-chunk-4-1.png "Figure 1: Hypothesized causal structure for the needle-sharing example, drawn for a cross-sectional study. The exposure of interest is homelessness (homeless, red) and the outcome is the count of shared syringes (shared_syr, blue). Injection frequency (nivdu, green) is the one genuine mediator: sharing a syringe requires injecting. Demographic variables (age, sex, ethn, darker grey) are fixed at (or determined by) birth, so they sit upstream of every other variable, with arrows into the time-varying covariates, injection frequency, and the outcome. Because every other covariate is measured at the same single interview, we cannot order the time-varying covariates (lighter grey) causally among themselves; their mutual associations — from shared, unobserved earlier circumstances — are drawn as dashed, non-directional edges. Each time-varying covariate may still affect injection frequency and the 30-day outcome, shown as solid arrows into nivdu and shared_syr. The study-inclusion indicator (selected, square) is conditioned on by design; because several covariates influence who is sampled, conditioning on it can induce associations among them (selection bias).")
+>
+> Figure 1: Hypothesized causal structure for the needle-sharing example, drawn for a **cross-sectional** study. The exposure of interest is homelessness (`homeless`, red) and the outcome is the count of shared syringes (`shared_syr`, blue). Injection frequency (`nivdu`, green) is the one genuine mediator: sharing a syringe requires injecting. Demographic variables (`age`, `sex`, `ethn`, darker grey) are fixed at (or determined by) birth, so they sit upstream of every other variable, with arrows into the time-varying covariates, injection frequency, and the outcome. Because every other covariate is measured at the same single interview, we cannot order the time-varying covariates (lighter grey) causally among themselves; their mutual associations — from shared, unobserved earlier circumstances — are drawn as dashed, non-directional edges. Each time-varying covariate may still affect injection frequency and the 30-day outcome, shown as solid arrows into `nivdu` and `shared_syr`. The study-inclusion indicator (`selected`, square) is conditioned on by design; because several covariates influence who is sampled, conditioning on it can induce associations among them (selection bias).
+
+We treat **homelessness as the exposure of interest** and ask how it affects the number of shared syringes — following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), who model this outcome on `homeless`.
+
+Injection frequency `nivdu` is a **[mediator](../chapters/causal-inference.llms.md#def-mediator)**: a shared syringe is necessarily one of the injections, so homelessness can raise sharing partly by raising how often a person injects. Because `nivdu` lies *on* the causal path from `homeless` to `shared_syr`, we do **not** adjust for it (neither as a covariate nor as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset)); doing so would block that path and estimate only a partial effect. We want the **total** effect of homelessness on needle-sharing.
+
+Because the study is **cross-sectional**, the remaining covariates are measured at the same interview as the exposure, so we cannot order them causally relative to `homeless` or to one another. We draw their mutual associations as non-directional (bidirected) edges and adjust for the measured covariates to control the [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) they carry. A single fitted coefficient is therefore an **adjusted association**, not an isolated causal effect.
+
+Conditioning on study inclusion (`selected`) is unavoidable — we only observe people who were sampled — but because several covariates influence who is sampled, it can induce **selection bias** that no covariate adjustment removes.
+
+Show R code
+
+``` downlit
+needles
+```
+
+> **NOTE:**
+>
+> Table 4: Needle-sharing data
+
+------------------------------------------------------------------------
+
+[Figure 2](#fig-needles) plots the shared-syringe counts against age, split by the covariate subgroups (point size shows injection frequency).
+
+Show R code
+
+``` downlit
+library(ggplot2)
+
+needles |>
+  ggplot() +
+  aes(
+    x = age,
+    y = shared_syr,
+    shape = sex,
+    col = hivstat
+  ) +
+  geom_point(aes(size = nivdu), alpha = .5) +
+  scale_size_area(max_size = 4) +
+  scale_y_continuous(
+    transform = "pseudo_log",
+    breaks = c(0, 1, 3, 10, 30, 60)
+  ) +
+  facet_grid(cols = vars(polydrug), rows = vars(homeless)) +
+  labs(y = "Number of shared syringes (30 days)") +
+  theme(legend.position = "bottom")
+```
+
+> **NOTE:**
+>
+> [![](count-regression_files/figure-html/fig-needles-1.png)](count-regression_files/figure-html/fig-needles-1.png "Figure 2: Needle-sharing counts by age")
+>
+> Figure 2: Needle-sharing counts by age
+
+[Figure 3](#fig-needles-raw) shows the underlying counts: the number of shared syringes against the number of injections, with a dashed $y = x$ line marking the ceiling where every injection involves a shared syringe.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+>
+> needles |>
+>   ggplot() +
+>   aes(
+>     x = nivdu,
+>     y = shared_syr,
+>     shape = sex,
+>     col = hivstat
+>   ) +
+>   geom_point(alpha = .5) +
+>   geom_abline(slope = 1, intercept = 0, linetype = "dashed", alpha = .5) +
+>   # both axes are counts, so pseudo-log both: a shared transform keeps the
+>   # y = x reference line straight (data diagonal -> panel diagonal)
+>   scale_x_continuous(
+>     transform = "pseudo_log",
+>     breaks = c(0, 3, 10, 30, 100, 300, 900)
+>   ) +
+>   scale_y_continuous(
+>     transform = "pseudo_log",
+>     breaks = c(0, 1, 3, 10, 30, 60)
+>   ) +
+>   facet_grid(cols = vars(polydrug), rows = vars(homeless)) +
+>   labs(
+>     x = "Number of injections (in 30 days)",
+>     y = "Number of shared syringes (in 30 days)"
+>   ) +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![](count-regression_files/figure-html/unnamed-chunk-5-1.png)](count-regression_files/figure-html/unnamed-chunk-5-1.png "Figure 3: Number of shared syringes versus number of injections (raw counts, 30-day window). The dashed line marks y = x (every injection involves a shared syringe).")
+>
+> Figure 3: Number of shared syringes versus number of injections (raw counts, 30-day window). The dashed line marks $y = x$ (every injection involves a shared syringe).
+
+------------------------------------------------------------------------
+
+## 3.2 Covariate counts
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> needles |>
+>   dplyr::select(sex, homeless, polydrug) |>
+>   summary()
+> #>     sex             homeless                 polydrug  
+> #>  M    :97   not homeless:63   one drug used      :109  
+> #>  F    :30   homeless    :61   multiple drugs used: 19  
+> #>  Trans: 1   NAs         : 4
+> ```
+>
+> Table 5: Counts in `needles` by sex, housing status, and multiple drug use
+
+------------------------------------------------------------------------
+
+There’s only one individual with `sex = Trans`, which unfortunately isn’t enough data to analyze. We will remove that individual:
+
+remove singleton observation with sex == Trans
+
+``` downlit
+needles <- needles |> filter(sex != "Trans")
+```
+
+------------------------------------------------------------------------
+
+## 3.3 Model
+
+Following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), we take **homelessness as the exposure of interest** and ask how it affects the **count** of shared syringes, using a Poisson regression (log link) rather than modeling a rate. The remaining covariates enter as adjustments for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) ([Figure 1](#fig-needles-dag)): because the study is cross-sectional, they are mutually associated with homelessness through shared, unobserved earlier circumstances, which we cannot resolve into a causal order.
+
+> **NOTE:**
+>
+> **Exercise 4** A Poisson *rate* model would add `offset(log(nivdu))`, forcing the expected count to be proportional to injection frequency (the coefficient of `log(nivdu)` fixed at exactly 1). Why not use `nivdu` as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) here?
+
+> **NOTE:**
+>
+> *Solution 4*. We avoid an offset here for two reasons:
+>
+> - **`nivdu` is a [mediator](../chapters/causal-inference.llms.md#def-mediator), not an exposure window.** An offset is appropriate when its variable is a known denominator — person-time or population at risk — that is external to the causal question. Injection frequency is instead on the causal path from homelessness to sharing ([Figure 1](#fig-needles-dag)): being homeless can raise sharing partly by raising how often a person injects. Conditioning on it (whether as an offset or as a covariate) would block that path and estimate only a partial effect. We want the *total* effect of homelessness on needle-sharing.
+> - **It imposes an untested proportionality assumption.** Fixing the `log(nivdu)` coefficient at 1 assumes sharing scales one-for-one with injecting, which the data need not support.
+
+Vittinghoff’s analysis uses neither an offset nor `nivdu` as a covariate.
+
+> **TIP:**
+>
+> An offset’s exposure is usually something fixed by the *study design* — person-time of follow-up, population at risk, area surveyed, number of trials — a known denominator that remains *exogenous* to the question (not caused by the predictors of interest). When the candidate denominator is instead something the participants *did*, and the predictors also influence it (here, how often they inject), it is a mediator rather than an exposure window, and we model the count directly instead of dividing by it.
+
+We adjust for the measured covariates to control the confounding they carry in [Figure 1](#fig-needles-dag) — demographic (`age`, `sex`, `ethn`), social (`polydrug`), serostatus (`hivstat`), and trauma/mental-health (`sexabuse`, hopelessness score `hplsns`) — using **main effects only**. We exclude the mediator `nivdu` (discussed in [Exercise 4](#exr-nivdu-offset)) and the depression indicator `dprsn_dx`, whose `1`/`5` coding is undocumented in the source data and so cannot be interpreted.
+
+Show R code
+
+``` downlit
+glm1 <- glm(
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  family = stats::poisson,
+  data = needles
+)
+```
+
+Show R code
+
+``` downlit
+library(equatiomatic)
+equatiomatic::extract_eq(glm1)
+```
+
+$$\log ({ E( \operatorname{shared_syr} ) })  = \alpha + \beta_{1}(\operatorname{homeless}) + \beta_{2}(\operatorname{age}) + \beta_{3}(\operatorname{sex}_{\operatorname{F}}) + \beta_{4}(\operatorname{ethn}_{\operatorname{AA}}) + \beta_{5}(\operatorname{ethn}_{\operatorname{Hispanic}}) + \beta_{6}(\operatorname{ethn}_{\operatorname{Other}}) + \beta_{7}(\operatorname{polydrug}) + \beta_{8}(\operatorname{hivstat}_{\operatorname{HIV+}}) + \beta_{9}(\operatorname{sex}_{\operatorname{abuseyes}} \times \operatorname{sexabuse}_{\operatorname{yes}}) + \beta_{10}(\operatorname{hplsns})$$
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+
+library(parameters)
+glm1 |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+> **NOTE:**
+>
+> | Parameter                      | IRR  |    SE    |    95% CI    |   z   |    p    |
+> |:-------------------------------|:----:|:--------:|:------------:|:-----:|:-------:|
+> | (Intercept)                    | 3.69 |   1.35   | (1.78, 7.46) | 3.58  | \< .001 |
+> | homeless (homeless)            | 6.04 |   1.01   | (4.38, 8.45) | 10.73 | \< .001 |
+> | age                            | 0.96 | 8.79e-03 | (0.94, 0.97) | -4.75 | \< .001 |
+> | sex (F)                        | 2.42 |   0.36   | (1.81, 3.23) | 5.97  | \< .001 |
+> | ethn (AA)                      | 2.59 |   0.48   | (1.80, 3.74) | 5.13  | \< .001 |
+> | ethn (Hispanic)                | 1.78 |   0.57   | (0.91, 3.20) | 1.81  |  0.070  |
+> | ethn (Other)                   | 1.04 |   0.41   | (0.44, 2.08) | 0.09  |  0.927  |
+> | polydrug (multiple drugs used) | 0.19 |   0.06   | (0.10, 0.33) | -5.48 | \< .001 |
+> | hivstat (HIV+)                 | 0.11 |   0.05   | (0.04, 0.25) | -4.72 | \< .001 |
+> | sexabuse (yes)                 | 0.23 |   0.07   | (0.12, 0.40) | -4.71 | \< .001 |
+> | hplsns                         | 0.97 |   0.01   | (0.94, 1.00) | -2.21 |  0.027  |
+>
+> Table 6: Poisson count model for needle-sharing data
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+# Predicted expected counts across age for the two homelessness groups,
+# holding the other covariates at their reference levels (hplsns at its
+# median). The model has no offset, so exponentiating the linear
+# predictor gives the expected number of shared syringes directly.
+ref_lvl <- function(v, model) levels(model$model[[v]])[1]
+pred_grid <- expand.grid(
+  age = seq(min(glm1$model$age), max(glm1$model$age), length.out = 100),
+  homeless = levels(glm1$model$homeless),
+  sex = ref_lvl("sex", glm1),
+  ethn = ref_lvl("ethn", glm1),
+  polydrug = ref_lvl("polydrug", glm1),
+  hivstat = ref_lvl("hivstat", glm1),
+  sexabuse = ref_lvl("sexabuse", glm1),
+  hplsns = median(glm1$model$hplsns)
+)
+pred_link <- predict(glm1, newdata = pred_grid, type = "link", se.fit = TRUE)
+pred_grid$shared_syr <- exp(pred_link$fit)
+# 95% intervals are computed on the log scale, then exponentiated:
+pred_grid$lower <- exp(pred_link$fit - 1.96 * pred_link$se.fit)
+pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
+```
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+> ggplot(glm1$model) +
+>   aes(x = age, y = shared_syr, colour = homeless) +
+>   geom_point(alpha = 0.4) +
+>   geom_ribbon(
+>     data = pred_grid,
+>     aes(ymin = lower, ymax = upper, fill = homeless),
+>     alpha = 0.2,
+>     colour = NA
+>   ) +
+>   geom_line(data = pred_grid, linewidth = 1) +
+>   scale_y_continuous(
+>     transform = "pseudo_log",
+>     breaks = c(0, 1, 3, 10, 30, 60)
+>   ) +
+>   labs(
+>     y = "Number of shared syringes (30 days)",
+>     colour = "Housing status",
+>     fill = "Housing status"
+>   ) +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![](count-regression_files/figure-html/unnamed-chunk-8-1.png)](count-regression_files/figure-html/unnamed-chunk-8-1.png "Figure 4: Fitted Poisson model: expected sharing by age and housing status. The other categorical covariates are at their reference levels, and the hopelessness score is at its median. The shaded bands are pointwise 95% confidence intervals for the expected count, from the model-based standard errors. The dots are the observed counts.")
+>
+> Figure 4: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [Poisson model](#def-poisson-reg): [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) sharing by age and housing status. The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level), and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median). The shaded bands are pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation), from the model-based [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE). The dots are the observed [counts](https://morrison-lab.github.io/sds/data.html#def-count).
+
+## 3.4 Interpreting the coefficients
+
+For a Poisson model with a log link, exponentiating a coefficient turns it into a *ratio of expected counts* (an **incidence rate ratio**, IRR, in Vittinghoff et al. [\[2\]](#ref-vittinghoff2e)’s terminology): ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is the multiplicative change in the expected number of shared syringes per one-unit increase in $x_j$, holding the other covariates fixed. Our **focal estimate is the IRR for homelessness**; the remaining coefficients are adjustments for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), not effects of separate interest. Because we do not condition on the [mediator](../chapters/causal-inference.llms.md#def-mediator) `nivdu`, the homelessness IRR is a *total* effect. The fitted ratios are reported in [Table 6](#tbl-needles-pois).
+
+Show R code
+
+``` downlit
+irr <- exp(coef(glm1))
+```
+
+**Baseline (intercept).** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_0\right\}\mathclose{}} = 3.69$ is the expected count of shared syringes for the reference participant (male, not homeless, White, one drug used, HIV-negative, no sexual-abuse history, hopelessness score 0), extrapolated to age 0. Age 0 is outside the data, so the intercept is a mathematical anchor rather than a directly interpretable quantity.
+
+**Age.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{age}}\right\}\mathclose{}} = 0.957$ per year: essentially no association between age and the expected count.
+
+**Sex.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexF}}\right\}\mathclose{}} = 2.42$: women’s expected count of shared syringes is about 2.42 times men’s, adjusting for the other covariates.
+
+**Homelessness (the focal exposure).** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{homeless}}\right\}\mathclose{}} = 6.04$: homeless participants share syringes about 6.04 times as often as the non-homeless, adjusting for the other covariates. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) reports an *unadjusted* IRR of about 3.3 for homelessness in a single-predictor model; adjusting for the confounder-proxies here moves the estimate to about 6.
+
+**Multiple-drug use.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{polydrug}}\right\}\mathclose{}} = 0.19$: multiple-drug users have a *lower* expected count than single-drug users, though only 19 participants used multiple drugs, so this estimate is imprecise.
+
+**HIV serostatus.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{hivstatHIV+}}\right\}\mathclose{}} = 0.11$: HIV-positive participants have a lower expected count of shared syringes than HIV-negative participants, adjusting for the other covariates. Only 8 participants are HIV+ in this sample, so this estimate is imprecise.
+
+**Ethnicity.** The `ethn` coefficients compare each retained group to the White reference (small groups were lumped into “Other”); they adjust for any confounding of the homelessness effect by ethnicity but are not of separate interest.
+
+**Sexual-abuse history.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexabuse}}\right\}\mathclose{}} = 0.23$: participants with a history of sexual abuse share syringes about 0.23 times as often as those without, adjusting for the other covariates.
+
+**Hopelessness.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{hplsns}}\right\}\mathclose{}} = 0.97$ per point: each one-point increase in the hopelessness score multiplies the expected count by 0.97, adjusting for the other covariates.
+
+> **WARNING:**
+>
+> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends robust standard errors or a [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
+
+# 4 Inference for count regression models
+
+## 4.1 Maximum likelihood estimates for two groups
+
+> **NOTE:**
+>
+> **Theorem 2 (Poisson regression estimates for two groups)** Suppose we fit the Poisson regression model ([Definition 1](#def-poisson-reg)) $\eta(x) = \beta_0 + \beta_1 x$ with a single binary covariate $x \in \mathopen{}\left\{0, 1\right\}\mathclose{}$ to independent observations $(y_i, x_i, t_i)$, $i = 1, \ldots, n$. For each group $k \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, let
+>
+> $$D_k \stackrel{\text{def}}{=}\sum_{i: x_i = k} y_i,
+> \qquad
+> T_k \stackrel{\text{def}}{=}\sum_{i: x_i = k} t_i$$
+>
+> be the group’s total event count and total exposure, and suppose $D_0 > 0$, $D_1 > 0$, $T_0 > 0$, and $T_1 > 0$. Then the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the two event rates are the groups’ crude event rates:
+>
+> $$\hat{\lambda}(0) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0\right\}\mathclose{}} = \frac{D_0}{T_0},
+> \qquad
+> \hat{\lambda}(1) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1\right\}\mathclose{}} = \frac{D_1}{T_1}$$
+>
+> so the estimated rate ratio is the ratio of the crude rates:
+>
+> $$\hat{\text{ϙ}}_{{\lambda}}(1 : 0) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}} = \frac{D_1 / T_1}{D_0 / T_0}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. Write $\mu_i \stackrel{\text{def}}{=}t_i {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$ for observation $i$’s mean. Each $y_i$ has a Poisson distribution with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+>
+> $$\begin{aligned}
+> \ell(\beta_0, \beta_1)
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{y_i!}\right\}\mathclose{}}
+> && \text{(independence; Poisson PMF)} \\
+> &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(log of a product and quotient)} \\
+> &= \sum_{i=1}^n\mathopen{}\left(y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \beta_0 + \beta_1 x_i\right)\mathclose{} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(} {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \beta_0 + \beta_1 x_i \text{)}
+> \end{aligned}$$
+>
+> Each mean has derivatives $\frac{\partial}{\partial \beta_0} \mu_i = \mu_i$ and $\frac{\partial}{\partial \beta_1} \mu_i = \mu_i x_i$ (chain rule for ${\operatorname{exp}\mathopen{}\left\{\cdot\right\}\mathclose{}}$), so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) are:
+>
+> $$\begin{aligned}
+> 0 = \frac{\partial}{\partial \beta_0} \ell
+> &= \sum_{i=1}^n\mathopen{}\left(y_i - \mu_i\right)\mathclose{}
+> && \text{(differentiate term by term)} \\
+> 0 = \frac{\partial}{\partial \beta_1} \ell
+> &= \sum_{i=1}^nx_i \mathopen{}\left(y_i - \mu_i\right)\mathclose{}
+> && \text{(differentiate term by term)}
+> \end{aligned}$$
+>
+> In the second score equation, the terms with $x_i = 0$ vanish, and every remaining term has mean $\mu_i = t_i {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$:
+>
+> $$\begin{aligned}
+> 0
+> &= \sum_{i: x_i = 1} \mathopen{}\left(y_i - t_i {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(drop the } x_i = 0 \text{ terms)} \\
+> &= D_1 - T_1 {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
+> && \text{(definitions of } D_1 \text{ and } T_1 \text{)} \\
+> {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
+> &= \frac{D_1}{T_1}
+> && \text{(solve for } {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}} \text{)}
+> \end{aligned}$$
+>
+> Subtracting the second score equation from the first leaves the terms with $x_i = 0$, whose means are $\mu_i = t_i {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$:
+>
+> $$\begin{aligned}
+> 0
+> &= \sum_{i: x_i = 0} \mathopen{}\left(y_i - t_i {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(first equation minus second)} \\
+> &= D_0 - T_0 {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
+> && \text{(definitions of } D_0 \text{ and } T_0 \text{)} \\
+> {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
+> &= \frac{D_0}{T_0}
+> && \text{(solve for } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
+> \end{aligned}$$
+>
+> Both solutions are positive because $D_k > 0$, so the logarithm gives a unique stationary point $(\hat{\beta}_0, \hat{\beta}_1)$. That stationary point is the maximum, because $\ell$ is strictly concave. To see this concavity, write $x_{i0} \stackrel{\text{def}}{=}1$ and $x_{i1} \stackrel{\text{def}}{=}x_i$, so that both score equations read $\frac{\partial}{\partial \beta_j} \ell= \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i - \mu_i\right)\mathclose{}$. Differentiating again:
+>
+> $$\begin{aligned}
+> \frac{\partial^2 \ell}{\partial \beta_j \, \partial \beta_k}
+> &= \frac{\partial}{\partial \beta_k} \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i - \mu_i\right)\mathclose{}
+> && \text{(differentiate the score)} \\
+> &= -\sum_{i=1}^nx_{ij} \frac{\partial}{\partial \beta_k} \mu_i
+> && \text{(} y_i \text{ and } x_{ij} \text{ do not depend on } \beta_k \text{)} \\
+> &= -\sum_{i=1}^nx_{ij} x_{ik} \mu_i
+> && \text{(} \frac{\partial}{\partial \beta_k} \mu_i = \mu_i x_{ik} \text{)}
+> \end{aligned}$$
+>
+> Let $\mu_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i = k} \mu_i > 0$ be group $k$’s total mean. Because $x_i^2 = x_i$ for $x_i \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, $\sum_{i=1}^nx_i^2 \mu_i = \sum_{i=1}^nx_i \mu_i = \mu_{\cdot 1}$ and $\sum_{i=1}^n\mu_i = \mu_{\cdot 0} + \mu_{\cdot 1}$, so the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) of $\ell$ is
+>
+> $$\underbrace{\ell''}_{2 \times 2}
+> = -\underbrace{\begin{bmatrix}
+> \sum_{i=1}^n\mu_i & \sum_{i=1}^nx_i \mu_i \\
+> \sum_{i=1}^nx_i \mu_i & \sum_{i=1}^nx_i^2 \mu_i
+> \end{bmatrix}}_{2 \times 2}
+> = -\underbrace{\begin{bmatrix}
+> \mu_{\cdot 0} + \mu_{\cdot 1} & \mu_{\cdot 1} \\
+> \mu_{\cdot 1} & \mu_{\cdot 1}
+> \end{bmatrix}}_{2 \times 2}
+> \tag{7}$$
+>
+> Its upper-left entry $-(\mu_{\cdot 0} + \mu_{\cdot 1})$ is negative and its determinant is
+>
+> $$\begin{aligned}
+> \det \ell''
+> &= (-1)^2 \det \begin{bmatrix}
+> \mu_{\cdot 0} + \mu_{\cdot 1} & \mu_{\cdot 1} \\
+> \mu_{\cdot 1} & \mu_{\cdot 1}
+> \end{bmatrix}
+> && \text{(} \det(-\mathbf{A}) = (-1)^2 \det \mathbf{A} \text{ for a } 2 \times 2 \text{ matrix)} \\
+> &= (\mu_{\cdot 0} + \mu_{\cdot 1}) \mu_{\cdot 1} - \mu_{\cdot 1}^2
+> && \text{(} 2 \times 2 \text{ determinant formula; } (-1)^2 = 1 \text{)} \\
+> &= \mu_{\cdot 0} \mu_{\cdot 1} + \mu_{\cdot 1}^2 - \mu_{\cdot 1}^2
+> && \text{(distribute)} \\
+> &= \mu_{\cdot 0} \mu_{\cdot 1}
+> && \text{(cancel)} \\
+> &> 0
+> && \text{(both group totals are positive)}
+> \end{aligned}$$
+>
+> so $\ell''$ is negative definite at every $(\beta_0, \beta_1)$, which makes $\ell$ strictly concave.
+>
+> Finally, the rate ratio estimate follows by division:
+>
+> $$\begin{aligned}
+> \hat{\text{ϙ}}_{{\lambda}}(1 : 0)
+> &= \frac{\hat{\lambda}(1)}{\hat{\lambda}(0)}
+> && \text{(definition of rate ratio)} \\
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0\right\}\mathclose{}}}
+> && \text{(fitted rate function)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}}
+> && \text{(quotient rule for exponentials)} \\
+> &= \frac{D_1 / T_1}{D_0 / T_0}
+> && \text{(substitute the two solutions)}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 4 (Estimating a rate ratio from two cohorts)** An unexposed cohort contributes $D_0 = 12$ events over $T_0 = 4000$ person-years, and an exposed cohort contributes $D_1 = 15$ events over $T_1 = 2500$ person-years. By [Theorem 2](#thm-pois-two-group-mle), the Poisson regression estimates are:
+>
+> $$\begin{aligned}
+> \hat{\lambda}(0)
+> &= \frac{D_0}{T_0}
+> && \text{(crude rate, unexposed)} \\
+> &= \frac{12}{4000}
+> && \text{(substitute)} \\
+> &= 0.003
+> && \text{(divide)} \\
+> \hat{\lambda}(1)
+> &= \frac{D_1}{T_1}
+> && \text{(crude rate, exposed)} \\
+> &= \frac{15}{2500}
+> && \text{(substitute)} \\
+> &= 0.006
+> && \text{(divide)} \\
+> \hat{\text{ϙ}}_{{\lambda}}(1 : 0)
+> &= \frac{0.006}{0.003}
+> && \text{(ratio of crude rates)} \\
+> &= 2
+> && \text{(divide)}
+> \end{aligned}$$
+>
+> so $\hat{\beta}_0 = {\operatorname{log}\mathopen{}\left\{0.003\right\}\mathclose{}} \approx -5.809$ and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. Fitting the same model in R (with ${\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}}$ as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset)) gives the same estimates:
+>
+> Show R code
+>
+> ``` downlit
+> two_cohorts <- data.frame(
+>   exposed = c(0, 1),
+>   events = c(12, 15),
+>   person_years = c(4000, 2500)
+> )
+> fit_two_cohorts <- glm(
+>   events ~ exposed + offset(log(person_years)),
+>   family = poisson(),
+>   data = two_cohorts
+> )
+> coef(fit_two_cohorts)
+> #> (Intercept)     exposed 
+> #>   -5.809143    0.693147
+> exp(coef(fit_two_cohorts))
+> #> (Intercept)     exposed 
+> #>       0.003       2.000
+> ```
+
+## 4.2 Fitted totals
+
+> **NOTE:**
+>
+> **Theorem 3 (Poisson regression reproduces observed totals)** Suppose we fit the Poisson regression model ([Definition 1](#def-poisson-reg)) with linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p$ to independent observations $(y_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i)$, $i = 1, \ldots, n$, and that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ exists. Write $x_{i0} \stackrel{\text{def}}{=}1$ for the intercept’s covariate, and $\hat{\mu}_i \stackrel{\text{def}}{=}t_i {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ for the fitted mean of observation $i$. Then, for every $j \in \mathopen{}\left\{0, 1, \ldots, p\right\}\mathclose{}$:
+>
+> $$\sum_{i=1}^nx_{ij} \, y_i = \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
+> \tag{8}$$
+>
+> In particular, taking $j = 0$, the fitted event counts add up to the observed event count: $\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i$. If $x_j$ is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for a group, then the fitted event counts in that group add up to the group’s observed event count.
+
+> **NOTE:**
+>
+> *Proof*. Write $\mu_i \stackrel{\text{def}}{=}t_i {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ for observation $i$’s mean. Each $y_i$ has a Poisson distribution with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+>
+> $$\begin{aligned}
+> \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{y_i!}\right\}\mathclose{}}
+> && \text{(independence; Poisson PMF)} \\
+> &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(log of a product and quotient)} \\
+> &= \sum_{i=1}^n\mathopen{}\left(y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \sum_{k=0}^p x_{ik} \beta_k\right)\mathclose{} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(substitute } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{)}
+> \end{aligned}$$
+>
+> Each mean has derivative $\frac{\partial}{\partial \beta_j} \mu_i = \mu_i x_{ij}$ (chain rule for the exponential), so the partial derivative of $\ell$ with respect to $\beta_j$ is:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial \beta_j} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> &= \sum_{i=1}^n\mathopen{}\left(y_i x_{ij} - \mu_i x_{ij}\right)\mathclose{}
+> && \text{(differentiate term by term)} \\
+> &= \sum_{i=1}^nx_{ij} \, y_i - \sum_{i=1}^nx_{ij} \, \mu_i
+> && \text{(distribute the sum over the terms)}
+> \end{aligned}$$
+>
+> The maximum likelihood estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ maximizes $\ell$ over all of $\mathbb{R}^{p+1}$, so it solves the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial}{\partial \beta_j} \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) = 0$ for every $j$. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, each $\mu_i$ equals $\hat{\mu}_i$, so:
+>
+> $$\begin{aligned}
+> 0
+> &= \sum_{i=1}^nx_{ij} \, y_i - \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
+> && \text{(score equation at } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)} \\
+> \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
+> &= \sum_{i=1}^nx_{ij} \, y_i
+> && \text{(add } \textstyle\sum_{i=1}^nx_{ij} \, \hat{\mu}_i \text{ to both sides)}
+> \end{aligned}$$
+>
+> For $j = 0$, every $x_{i0} = 1$, which gives $\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i$. If $x_j$ is a group indicator, the terms with $x_{ij} = 0$ vanish from both sides, and the terms with $x_{ij} = 1$ are exactly the group’s observations.
+
+> **NOTE:**
+>
+> **Example 5 (Fitted totals for automobile insurance claims)** The `Insurance` data distributed with the `MASS` R package [\[9\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
+>
+> Show R code
+>
+> ``` downlit
+> ins <- MASS::Insurance
+> ins$Age <- factor(ins$Age, ordered = FALSE)
+> ins_glm <- glm(
+>   Claims ~ District + Age + offset(log(Holders)),
+>   family = stats::poisson(),
+>   data = ins
+> )
+> c(observed = sum(ins$Claims), fitted = sum(fitted(ins_glm)))
+> #> observed   fitted 
+> #>     3151     3151
+> cbind(
+>   observed = tapply(ins$Claims, ins$District, sum),
+>   fitted = tapply(fitted(ins_glm), ins$District, sum)
+> )
+> #>   observed fitted
+> #> 1     1381   1381
+> #> 2      891    891
+> #> 3      553    553
+> #> 4      326    326
+> cbind(
+>   observed = tapply(ins$Claims, ins$Age, sum),
+>   fitted = tapply(fitted(ins_glm), ins$Age, sum)
+> )
+> #>       observed fitted
+> #> <25        229    229
+> #> 25-29      404    404
+> #> 30-35      453    453
+> #> >35       2065   2065
+> ```
+>
+> As [Theorem 3](#thm-pois-fitted-totals) guarantees, the fitted claim counts add up to the 3151 observed claims, and they also reproduce the observed total in each district and in each age group, because each non-reference group has an indicator variable in the model, and each reference group’s total is the overall total minus the other groups’ totals. The fitted counts do not match the individual rows, though:
+>
+> Show R code
+>
+> ``` downlit
+> head(cbind(ins[c("District", "Age")], observed = ins$Claims,
+>            fitted = round(fitted(ins_glm), 1)), 4)
+> ```
+>
+> The first four rows have 38, 35, 20, and 156 observed claims, but fitted counts of about 38.4, 44.0, 35.6, and 196.9: the model has no indicator for each row, so [Theorem 3](#thm-pois-fitted-totals) says nothing about individual rows.
+
+> **NOTE:**
+>
+> **Example 6 (Without an intercept, the totals need not match)** [Theorem 3](#thm-pois-fitted-totals) only matches totals for the covariates that are in the model. If we drop the intercept from the model in [Example 5](#exm-pois-fitted-totals) and use only a numeric age-group score $x_i \in \mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}$ as the covariate, the $j = 0$ equation no longer applies:
+>
+> Show R code
+>
+> ``` downlit
+> ins$age_num <- as.integer(ins$Age)
+> ins_glm0 <- glm(
+>   Claims ~ 0 + age_num + offset(log(Holders)),
+>   family = stats::poisson(),
+>   data = ins
+> )
+> c(observed = sum(ins$Claims), fitted = sum(fitted(ins_glm0)))
+> #> observed   fitted 
+> #>  3151.00  3655.34
+> c(
+>   observed = sum(ins$age_num * ins$Claims),
+>   fitted = sum(ins$age_num * fitted(ins_glm0))
+> )
+> #> observed   fitted 
+> #>    10656    10656
+> ```
+>
+> The fitted counts add up to about 3655, not the 3151 observed claims. The only score equation this model has is the one for the age score, so only the weighted total $\sum_{i=1}^nx_i y_i = 10656$ is reproduced.
+
+## 4.3 Confidence intervals for regression coefficients and rate ratios
+
+A [Wald 95% confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for a single coefficient $\beta_j$ is:
+
+$$\beta_j \in \mathopen{}\left[\hat{\beta}_j \pm z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right]\mathclose{}$$
+
+where $z_{1-\alpha/2} \approx 1.96$ for $\alpha = 0.05$.
+
+Because the log-rate scale is related to the rate scale by exponentiation, we obtain a confidence interval for the rate ratio ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ by exponentiating both endpoints:
+
+$${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
+  \mathopen{}\left[
+    {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j - z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right\}\mathclose{}},\;
+    {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j + z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right\}\mathclose{}}
+  \right]\mathclose{}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (Standard error of a two-group log rate ratio)** Under the conditions of [Theorem 2](#thm-pois-two-group-mle), the standard error of $\hat{\beta}_1$ estimated from the inverse of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is
+>
+> $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} = \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. The observed information matrix is the negative Hessian of $\ell$, so by [Equation 7](#eq-pois-two-group-hessian), evaluated at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+>
+> $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
+> = \underbrace{\begin{bmatrix}
+> \hat{\mu}_{\cdot 0} + \hat{\mu}_{\cdot 1} & \hat{\mu}_{\cdot 1} \\
+> \hat{\mu}_{\cdot 1} & \hat{\mu}_{\cdot 1}
+> \end{bmatrix}}_{2 \times 2}$$
+>
+> where $\hat{\mu}_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i = k} t_i \hat{\lambda}(k)$ is group $k$’s total fitted count. By [Theorem 2](#thm-pois-two-group-mle), each group’s total fitted count equals its observed count:
+>
+> $$\begin{aligned}
+> \hat{\mu}_{\cdot k}
+> &= \hat{\lambda}(k) \sum_{i: x_i = k} t_i
+> && \text{(factor out the common rate)} \\
+> &= \frac{D_k}{T_k} \cdot T_k
+> && \text{(fitted rate equals crude rate; definition of } T_k \text{)} \\
+> &= D_k
+> && \text{(cancel } T_k \text{)}
+> \end{aligned}$$
+>
+> so
+>
+> $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
+> = \underbrace{\begin{bmatrix}
+> D_0 + D_1 & D_1 \\
+> D_1 & D_1
+> \end{bmatrix}}_{2 \times 2}$$
+>
+> Its determinant is
+>
+> $$\begin{aligned}
+> \det {I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
+> &= (D_0 + D_1) D_1 - D_1^2
+> && \text{(} 2 \times 2 \text{ determinant formula)} \\
+> &= D_0 D_1 + D_1^2 - D_1^2
+> && \text{(distribute)} \\
+> &= D_0 D_1
+> && \text{(cancel)}
+> \end{aligned}$$
+>
+> and the $2 \times 2$ inverse formula ${\mathopen{}\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right)\mathclose{}}^{-1}
+> = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$ gives
+>
+> $$\underbrace{{\mathopen{}\left({I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{-1}}_{2 \times 2}
+> = \frac{1}{D_0 D_1}
+> \underbrace{\begin{bmatrix}
+> D_1 & -D_1 \\
+> -D_1 & D_0 + D_1
+> \end{bmatrix}}_{2 \times 2}$$
+>
+> The estimated variance of $\hat{\beta}_1$ is the lower-right entry:
+>
+> $$\begin{aligned}
+> {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}^2
+> &= \frac{D_0 + D_1}{D_0 D_1}
+> && \text{(lower-right entry of the inverse)} \\
+> &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
+> && \text{(distribute the division over the sum in the numerator)} \\
+> &= \frac{1}{D_1} + \frac{1}{D_0}
+> && \text{(cancel)}
+> \end{aligned}$$
+>
+> Taking the square root gives [Equation 9](#eq-pois-two-group-se).
+
+> **NOTE:**
+>
+> **Example 7 (Confidence interval for a two-cohort rate ratio)** In [Example 4](#exm-pois-two-group-mle), $D_0 = 12$, $D_1 = 15$, and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. By [Theorem 4](#thm-pois-two-group-se):
+>
+> $$\begin{aligned}
+> {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}
+> &= \sqrt{\frac{1}{12} + \frac{1}{15}}
+> && \text{(two-group standard error formula)} \\
+> &= \sqrt{0.0833 + 0.0667}
+> && \text{(evaluate each fraction)} \\
+> &= \sqrt{0.15}
+> && \text{(add)} \\
+> &\approx 0.387
+> && \text{(square root)}
+> \end{aligned}$$
+>
+> The Wald 95% confidence interval for $\beta_1$ is then
+>
+> $$\begin{aligned}
+> \hat{\beta}_1 \pm 1.96 \cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}
+> &= 0.693 \pm 1.96 \cdot 0.387
+> && \text{(substitute)} \\
+> &= 0.693 \pm 0.759
+> && \text{(multiply)} \\
+> &= \mathopen{}\left[-0.066, 1.452\right]\mathclose{}
+> && \text{(add and subtract)}
+> \end{aligned}$$
+>
+> and exponentiating both endpoints gives a 95% confidence interval for the rate ratio of $\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}$. The point estimate doubles the rate, but with only 27 events in total the interval still includes 1.
+>
+> R’s [`confint.default()`](https://rdrr.io/r/stats/confint.html), which computes Wald intervals from the observed information, reproduces this interval:
+>
+> Show R code
+>
+> ``` downlit
+> exp(confint.default(fit_two_cohorts, parm = "exposed"))
+> #>            2.5 %  97.5 %
+> #> exposed 0.936184 4.27267
+> ```
+
+### 4.3.1 Hypothesis tests for regression coefficients
+
+To test $H_0: \beta_j = \beta_{j,0}$ against a one- or [two-sided alternative](https://morrison-lab.github.io/sds/inference.html#def-two-sided-alternative), compute the [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z$-statistic:
+
+$$z = \frac{\hat{\beta}_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}$$
+
+and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The most common [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0: \beta_j = 0$, i.e., that covariate $j$ has no association with the outcome rate.
+
+> **NOTE:**
+>
+> **Example 8 (Wald test for a two-cohort rate ratio)** To test $H_0: \beta_1 = 0$ (equal event rates in the two cohorts of [Example 4](#exm-pois-two-group-mle)), use $\hat{\beta}_1 \approx 0.693$ and ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx 0.387$ from [Example 7](#exm-pois-two-group-ci):
+>
+> $$\begin{aligned}
+> z
+> &= \frac{\hat{\beta}_1 - 0}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}}
+> && \text{(Wald } z \text{-statistic with } \beta_{1,0} = 0 \text{)} \\
+> &= \frac{0.693}{0.387}
+> && \text{(substitute)} \\
+> &\approx 1.79
+> && \text{(divide)}
+> \end{aligned}$$
+>
+> The two-sided $p$-value is $2 \cdot \mathbb{P}(Z > 1.79) \approx 0.074$, where $Z$ has a standard Gaussian distribution, so at the 5% level these data do not reject equal rates. That conclusion agrees with the 95% confidence interval for the rate ratio in [Example 7](#exm-pois-two-group-ci), which includes 1.
+
+### 4.3.2 Comparing nested models
+
+To compare a smaller model $M_0$ (with $p_0$ parameters) to a larger model $M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic):
+
+$$G^2 = 2\mathopen{}\left[\hat{\ell}_1 - \hat{\ell}_0\right]\mathclose{}$$
+
+where $\hat{\ell}_1$ and $\hat{\ell}_0$ are the maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $M_1$ and $M_0$ respectively.
+
+Under $H_0$ that the additional $p_1 - p_0$ parameters are all zero, $G^2 \ \dot{\sim} \ \chi^2_{p_1 - p_0}$.
+
+See Dobson and Barnett [\[1, Ch. 9\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Sec. 8.1\]](#ref-vittinghoff2e) for details.
+
+# 5 Prediction
+
+$$\begin{aligned}
+\hat{y}
+&\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}} \\
+&\quad \text{(definition of estimated conditional expectation)} \\
+&= \hat{\mu}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \\
+&\quad \text{(estimated mean count function)} \\
+&= \hat{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot t \\
+&\quad \text{(substituting the estimated rate relation)} \\
+&= {\operatorname{exp}\mathopen{}\left\{\hat{\eta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \cdot t \\
+&\quad \text{(substituting the inverse link function)} \\
+&= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1 x_1 + \dots + \hat{\beta}_p x_p\right\}\mathclose{}} \cdot t \\
+&\quad \text{(substituting estimated linear predictor } \hat{\eta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\text{)}
+\end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 9 (Predicted count for a new exposed cohort)** Using the two-cohort fit from [Example 4](#exm-pois-two-group-mle), the predicted number of events for a new exposed cohort ($x = 1$) followed for $t = 1000$ person-years is:
+>
+> $$\begin{aligned}
+> \hat{y}
+> &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1\right\}\mathclose{}} \cdot t
+> && \text{(fitted mean function)} \\
+> &= \hat{\lambda}(1) \cdot 1000
+> && \text{(fitted rate for } x = 1 \text{)} \\
+> &= 0.006 \cdot 1000
+> && \text{(substitute the fitted rate)} \\
+> &= 6
+> && \text{(multiply)}
+> \end{aligned}$$
+>
+> Show R code
+>
+> ``` downlit
+> predict(
+>   fit_two_cohorts,
+>   newdata = data.frame(exposed = 1, person_years = 1000),
+>   type = "response"
+> )
+> #> 1 
+> #> 6
+> ```
+
+# 6 Diagnostics
+
+## 6.1 Residuals
+
+#### Observation residuals
+
+$$e_i \stackrel{\text{def}}{=}y_i - \hat{y}_i$$
+
+#### Pearson residuals
+
+$$r_i \stackrel{\text{def}}{=}\frac{e_i}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(e_i\right)\mathclose{}}} \approx \frac{e_i}{\sqrt{\hat{y}_i}}$$
+
+#### Standardized Pearson residuals
+
+$$r_{p,i} \stackrel{\text{def}}{=}\frac{r_i}{\sqrt{1-h_{i}}}$$ where $h_{i}$ is the [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) of observation $i$: the $i$-th diagonal element of the weighted [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix). The leverage definition in the logistic regression chapter is stated for a logistic model, so it uses binomial weights; for Poisson regression the corresponding weight is $\hat{\mu}_i$. The leverage definition also indexes covariate patterns, which here we take to be the individual observations.
+
+#### Deviance residuals
+
+$$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
+\sqrt{2\mathopen{}\left[\ell_{\text{full}}(y_i) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; y_i)\right]\mathclose{}}$$
+
+> **NOTE:**
+>
+> $$\operatorname{sign}(x) \stackrel{\text{def}}{=}
+> \begin{cases}
+> \frac{x}{|x|} & x \neq 0\\
+> 0 & x = 0
+> \end{cases}$$ In other words:
+>
+> - $\operatorname{sign}(x) = -1$ if $x < 0$
+> - $\operatorname{sign}(x) = 0$ if $x = 0$
+> - $\operatorname{sign}(x) = 1$ if $x > 0$
+
+> **NOTE:**
+>
+> **Theorem 5 (Deviance residuals in Poisson regression)** In a Poisson regression model, the deviance residual of observation $i$ is
+>
+> $$d_i = \operatorname{sign}(y_i - \hat{y}_i)
+> \sqrt{2\mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{y}_i}\right\}\mathclose{}} - (y_i - \hat{y}_i)\right]\mathclose{}}
+> \tag{10}$$
+>
+> where $y_i {\operatorname{log}\mathopen{}\left\{y_i / \hat{y}_i\right\}\mathclose{}}$ is taken to be $0$ when $y_i = 0$.
+
+> **NOTE:**
+>
+> *Proof*. The [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) fits each observation’s mean exactly, so its fitted mean for observation $i$ is $y_i$, while the fitted Poisson regression model has fitted mean $\hat{y}_i$. A Poisson observation with mean $\mu$ contributes the log-likelihood term
+>
+> $$\begin{aligned}
+> \ell(\mu; y_i)
+> &= {\operatorname{log}\mathopen{}\left\{\frac{\mu^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{y_i!}\right\}\mathclose{}}
+> && \text{(log of the Poisson PMF)} \\
+> &= y_i {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} - \mu - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+> && \text{(log of a product and quotient)}
+> \end{aligned}$$
+>
+> For $y_i > 0$, the difference between the saturated and fitted terms is
+>
+> $$\begin{aligned}
+> \ell_{\text{full}}(y_i) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; y_i)
+> &= \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - y_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{} \\
+> &\phantom{={}} - \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\hat{y}_i\right\}\mathclose{}} - \hat{y}_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
+> && \text{(substitute } \mu = y_i \text{ and } \mu = \hat{y}_i \text{)} \\
+> &= y_i {\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - y_i - y_i {\operatorname{log}\mathopen{}\left\{\hat{y}_i\right\}\mathclose{}} + \hat{y}_i
+> && \text{(cancel } {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}} \text{)} \\
+> &= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{y}_i\right\}\mathclose{}}\right)\mathclose{} - (y_i - \hat{y}_i)
+> && \text{(group terms)} \\
+> &= y_i {\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{y}_i}\right\}\mathclose{}} - (y_i - \hat{y}_i)
+> && \text{(quotient rule for logarithms)}
+> \end{aligned}$$
+>
+> For $y_i = 0$, the saturated mean is $0$, and a Poisson variable with mean $0$ equals $0$ with probability $1$, so $\ell_{\text{full}}(0) = {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0$, and
+>
+> $$\begin{aligned}
+> \ell_{\text{full}}(0) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; 0)
+> &= 0 - \mathopen{}\left(0 \cdot {\operatorname{log}\mathopen{}\left\{\hat{y}_i\right\}\mathclose{}} - \hat{y}_i - {\operatorname{log}\mathopen{}\left\{0!\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(substitute } y_i = 0 \text{)} \\
+> &= \hat{y}_i
+> && \text{(} {\operatorname{log}\mathopen{}\left\{0!\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0 \text{)} \\
+> &= 0 - (0 - \hat{y}_i)
+> && \text{(the bracket in the residual formula, with } y_i {\operatorname{log}\mathopen{}\left\{y_i/\hat{y}_i\right\}\mathclose{}} \stackrel{\text{def}}{=}0 \text{)}
+> \end{aligned}$$
+>
+> Substituting either case into the deviance residual definition $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
+> \sqrt{2\mathopen{}\left[\ell_{\text{full}}(y_i) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; y_i)\right]\mathclose{}}$$
+>
+> gives [Equation 10](#eq-pois-deviance-residual).
+
+> **NOTE:**
+>
+> **Example 10 (Residuals for two observations)** Suppose an observation has $y_i = 5$ events and fitted mean $\hat{y}_i = 2.5$. Its Pearson residual is
+>
+> $$\begin{aligned}
+> r_i
+> &\approx \frac{y_i - \hat{y}_i}{\sqrt{\hat{y}_i}}
+> && \text{(Pearson residual)} \\
+> &= \frac{5 - 2.5}{\sqrt{2.5}}
+> && \text{(substitute)} \\
+> &\approx 1.581
+> && \text{(evaluate)}
+> \end{aligned}$$
+>
+> and by [Theorem 5](#thm-pois-deviance-residual) its deviance residual is
+>
+> $$\begin{aligned}
+> d_i
+> &= \operatorname{sign}(5 - 2.5) \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{\frac{5}{2.5}\right\}\mathclose{}} - (5 - 2.5)\right]\mathclose{}}
+> && \text{(deviance residual formula)} \\
+> &= \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} - 2.5\right]\mathclose{}}
+> && \text{(} \operatorname{sign}(2.5) = 1 \text{; simplify)} \\
+> &\approx \sqrt{2\mathopen{}\left[3.466 - 2.5\right]\mathclose{}}
+> && \text{(} 5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 3.466 \text{)} \\
+> &= \sqrt{1.931}
+> && \text{(subtract and double)} \\
+> &\approx 1.390
+> && \text{(square root)}
+> \end{aligned}$$
+>
+> An observation with $y_i = 0$ and the same fitted mean has Pearson residual $-2.5 / \sqrt{2.5} \approx -1.581$ and deviance residual
+>
+> $$\begin{aligned}
+> d_i
+> &= \operatorname{sign}(0 - 2.5) \sqrt{2\mathopen{}\left[0 - (0 - 2.5)\right]\mathclose{}}
+> && \text{(deviance residual formula with } y_i = 0 \text{)} \\
+> &= -\sqrt{5}
+> && \text{(} \operatorname{sign}(-2.5) = -1 \text{; simplify)} \\
+> &\approx -2.236
+> && \text{(square root)}
+> \end{aligned}$$
+>
+> The two Pearson residuals have equal magnitude, but the deviance residuals do not. The saturated model predicts an observed zero with probability 1, so the fitted model loses more log-likelihood on the zero than on the count of 5, and the deviance residual of the zero is larger in magnitude.
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+library(ggfortify)
+autoplot(glm1)
+```
+
+> **NOTE:**
+>
+> [![](count-regression_files/figure-html/tbl-pois-model-diagnostics-1.png)](count-regression_files/figure-html/tbl-pois-model-diagnostics-1.png "Table 7: Diagnostics for Poisson model")
+>
+> Table 7: Diagnostics for Poisson model
+
+# 7 More on count regression
+
+- <https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html>
+
+# Exercises
+
+> **NOTE:**
+>
+> **Exercise 5 (Interpreting Poisson regression coefficients)** (adapted from Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 5, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9)
+>
+> Consider a Poisson log-linear model for the expected number of events $\mu_i$:
+>
+> $${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i,$$
+>
+> where $x_i$ is a [binary indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) ($x_i = 0$ or $x_i = 1$).
+>
+> **(a)** Express $\mu_i$ as a function of $x_i$.
+>
+> **(b)** Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$.
+>
+> **(c)** Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$.
+>
+> **(d)** If $\hat{\beta}_0 = 1.2$ and $\hat{\beta}_1 = 0.5$, compute the estimated mean event count for $x_i = 0$ and $x_i = 1$.
+
+> **NOTE:**
+>
+> *Solution*. **(a)**
+>
+> $$\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^{x_i}$$
+>
+> For $x_i = 0$: $\mu_0 = {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. For $x_i = 1$: $\mu_1 = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$.
+>
+> **(b)**
+>
+> ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the expected mean count when $x_i = 0$ (the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level)).
+>
+> **(c)**
+>
+> $${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
+> = \frac{\mu_1}{\mu_0}
+> = \frac{{\operatorname{exp}\mathopen{}\left\{\beta_0+\beta_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}}$$
+>
+> ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the **rate ratio** (or count ratio): the multiplicative factor by which the expected count changes when $x_i$ increases from 0 to 1.
+>
+> If $\beta_1 > 0$, the group with $x_i = 1$ has a higher expected count.
+>
+> **(d)**
+>
+> For $x_i = 0$: $$\hat{\mu}_0 = {\operatorname{exp}\mathopen{}\left\{1.2\right\}\mathclose{}} \approx 3.32$$
+>
+> For $x_i = 1$: $$\hat{\mu}_1 = {\operatorname{exp}\mathopen{}\left\{1.2 + 0.5\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{1.7\right\}\mathclose{}} \approx 5.47$$
+>
+> The estimated rate ratio is ${\operatorname{exp}\mathopen{}\left\{0.5\right\}\mathclose{}} \approx 1.65$, meaning the group with $x_i = 1$ has about 65% more events on average.
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> **Exercise 6 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 4)
+>
+> Consider the Poisson log-linear model ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i$, with $Y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$.
+>
+> **(a)** Write the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+>
+> **(b)** Derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial}{\partial \beta_0}\ell= 0$ and $\frac{\partial}{\partial \beta_1}\ell= 0$.
+>
+> **(c)** Interpret the score equations: what condition on the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i$ do they imply?
+
+> **NOTE:**
+>
+> *Solution*. **(a)**
+>
+> $$\begin{aligned}
+> \ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &= \sum_{i=1}^n \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> \\
+> &\propto \sum_{i=1}^n \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i\right)\mathclose{}
+> \end{aligned}$$
+>
+> where ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i$, so $\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$.
+>
+> **(b)**
+>
+> Using the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) with $\frac{\partial}{\partial \beta_j}\mu_i = \mu_i x_{ij}$ (where $x_{i0} = 1$ and $x_{i1} = x_i$):
+>
+> $$\frac{\partial}{\partial \beta_j}\ell
+> = \sum_{i=1}^n \mathopen{}\left(\frac{y_i}{\mu_i} - 1\right)\mathclose{}\mu_i x_{ij}
+> = \sum_{i=1}^n (y_i - \mu_i) x_{ij}$$
+>
+> Setting the score equations to zero:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial \beta_0}\ell= 0
+> &\;\Rightarrow\; \sum_{i=1}^n (y_i - \mu_i) = 0
+> \\
+> \frac{\partial}{\partial \beta_1}\ell= 0
+> &\;\Rightarrow\; \sum_{i=1}^n x_i(y_i - \mu_i) = 0
+> \end{aligned}$$
+>
+> **(c)**
+>
+> These equations hold at the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, where $\mu_i$ takes its fitted value $\hat{\mu}_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1 x_i\right\}\mathclose{}}$.
+>
+> The first equation says $\sum_i y_i = \sum_i \hat{\mu}_i$: the total fitted count equals the total observed count.
+>
+> The second equation says $\sum_i x_i y_i = \sum_i x_i \hat{\mu}_i$: the fitted counts are balanced against observed counts, weighted by $x_i$.
+>
+> More generally, these score equations say that the **[residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted)** $(y_i - \hat{\mu}_i)$ are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors) to each predictor column: for each predictor $j$, the residual vector $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}})$ satisfies ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(j)}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}) = 0$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(j)} \stackrel{\text{def}}{=}{(x_{1j}, \ldots, x_{nj})}^{\top} \in \mathbb{R}^n$ is the column of $j$-th predictor values across observations. This system of equations is the GLM analogue of the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
+
+# References
+
+\[1\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[2\]
+
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+
+\[3\]
+
+D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+
+\[4\]
+
+R. McElreath, *Statistical rethinking : A Bayesian course with examples in R and Stan*, Second edition. in Chapman & hall/CRC texts in statistical science series. Boca Raton, FL: CRC Press, 2020.
+
+\[5\]
+
+R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
+
+\[6\]
+
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
+
+\[7\]
+
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+
+\[8\]
+
+J. I. Tsui, E. Vittinghoff, J. A. Hahn, J. L. Evans, P. J. Davidson, and K. Page, “Risk behaviors after hepatitis C virus seroconversion in young injection drug users in San Francisco,” *Drug and Alcohol Dependence*, vol. 105, no. 1–2, pp. 160–163, 2009, doi: [10.1016/j.drugalcdep.2009.05.022](https://doi.org/10.1016/j.drugalcdep.2009.05.022).
+
+\[9\]
+
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+
+\[10\]
+
+P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
+
+Back to top
