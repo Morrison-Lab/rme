@@ -51,13 +51,21 @@ Setting @eq-prac-glm-score-derivative to zero for $j = 0$ and $j = 1$ gives the 
 
 $$
 \ba
-\deriv{\regcoef_0}\llik = 0
-&\;\Rightarrow\; \sumto{i}{\nobs} (\outvar_i - \mean_i) = 0
+\deriv{\regcoef_0}\llik
+&= \sumto{i}{\nobs} (\outvar_i - \mean_i)
 && \text{(set } j = 0 \text{, where } \predvar_{i0} = 1 \text{)}
 \\
-\deriv{\regcoef_1}\llik = 0
-&\;\Rightarrow\; \sumto{i}{\nobs} \predvar_i (\outvar_i - \mean_i) = 0
+0
+&= \sumto{i}{\nobs} (\outvar_i - \mean_i)
+&& \text{(set the score to zero)}
+\\
+\deriv{\regcoef_1}\llik
+&= \sumto{i}{\nobs} \predvar_i (\outvar_i - \mean_i)
 && \text{(set } j = 1 \text{, where } \predvar_{i1} = \predvar_i \text{)}
+\\
+0
+&= \sumto{i}{\nobs} \predvar_i (\outvar_i - \mean_i)
+&& \text{(set the score to zero)}
 \ea
 $$ {#eq-prac-glm-score-equations}
 

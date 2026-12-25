@@ -28,10 +28,10 @@ to each predictor column**:
 for each predictor $j$, the residual vector $(\vy - \est{\vec{\mean}})$ satisfies <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 $$
-\tp{\vx_{(j)}}(\vy - \est{\vec{\mean}}) = 0,
+\tp{\vx_j}(\vy - \est{\vec{\mean}}) = 0,
 $$ {#eq-prac-glm-score-orthogonality}
 
-where $\vx_{(j)} \eqdef \tp{(\predvar_{1j}, \ldots, \predvar_{\nobs j})} \in \reals^\nobs$ is the column of $j$-th <!-- check-term-links: allow: ordinary English in an exercise statement -->
+where $\vx_j \eqdef \tp{(\predvar_{1j}, \ldots, \predvar_{\nobs j})} \in \reals^\nobs$ is the column of $j$-th <!-- check-term-links: allow: ordinary English in an exercise statement -->
 predictor values across observations.
 This system of equations is the GLM analogue of the [OLS](@sds:def-ols) [normal equations](@sds:def-normal-equations).
 
