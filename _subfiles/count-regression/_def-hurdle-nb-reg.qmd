@@ -1,0 +1,18 @@
+:::{#def-hurdle-nb-reg}
+#### Hurdle negative binomial regression model
+
+A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg).
+In its second part,
+a positive [count](@sds:def-count) $\Outvar$ has the [distribution](@pds:def-distribution) of $W$ given that $W > 0$,
+where $W$ follows a [negative binomial regression model](#def-nb-reg)
+with [mean](@pds:def-expectation) $\mean_0(\vx, t) = t \expf{\eta(\vx)}$
+and overdispersion parameter $\rho$
+[@wiktionary_hurdle;
+@wikipedia_negative_binomial_distribution;
+@wiktionary_model]:
+
+$$
+\condPr{\Outvar = \outvar}{\Outvar > 0, \vX = \vx, T = t}
+\eqdef \condPr{W = \outvar}{W > 0, \vX = \vx, T = t}
+$$ {#eq-def-hurdle-nb-reg}
+:::

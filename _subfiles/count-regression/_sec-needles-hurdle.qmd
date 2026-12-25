@@ -1,6 +1,7 @@
-[Overdispersion](#def-overdispersion) remains among the positive [counts](@sds:def-count) of shared syringes,
-so we also fit a hurdle model whose second part is a zero-truncated [negative binomial distribution](@pds:def-nb).
-@tbl-hurdle-nb gives the [estimates](@sds:def-estimate).
+@tbl-hurdle-nb gives the [estimates](@sds:def-estimate) of a [hurdle negative binomial regression model](#def-hurdle-nb-reg) for the [needle-sharing study](count-regression.qmd#example-needle-sharing).
+The "Fixed Effects" block describes the second part of the model.
+The "Zero-Inflation" block describes the first part;
+`glmmTMB` uses that name for hurdle models too.
 
 ```{r}
 #| tbl-cap: "Hurdle negative binomial model for the needle-sharing data"

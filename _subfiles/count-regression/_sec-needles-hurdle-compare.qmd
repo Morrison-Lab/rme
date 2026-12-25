@@ -2,9 +2,9 @@
 Each one uses the same participants and the same [covariates](@sds:def-covariate) for the counts.
 The zero-inflated and hurdle models use homelessness alone for the zeros.
 
+::: {#tbl-needles-count-aic}
+
 ```{r}
-#| tbl-cap: "Count models for the needle-sharing data, from smallest to largest AIC"
-#| label: tbl-needles-count-aic
 count_fits <- list(
   "Poisson" = glm1,
   "Negative binomial" = glm1_nb,
@@ -22,6 +22,11 @@ data.frame(
   dplyr::arrange(AIC) |>
   knitr::kable(digits = 1, row.names = FALSE)
 ```
+
+[Count](@sds:def-count) models for the [needle-sharing study](count-regression.qmd#example-needle-sharing),
+from smallest to largest [AIC](@sds:def-aic)
+
+:::
 
 The three [negative binomial models](#def-nb-reg) have nearly equal AIC values,
 and all three fit much better than the three [Poisson models](count-regression.qmd#def-poisson-reg).

@@ -1,0 +1,48 @@
+:::{#exm-hurdle-nb-reg}
+#### Two second parts with the same untruncated mean
+
+```{r}
+#| label: exm-hurdle-nb-params
+#| code-fold: show
+hnb_mean0 <- 2
+hnb_rho <- 1
+hnb_y <- 1:12
+hnb_pmf <- dnbinom(hnb_y, size = hnb_rho, mu = hnb_mean0) /
+  (1 - dnbinom(0, size = hnb_rho, mu = hnb_mean0))
+hpois_pmf <- dpois(hnb_y, hnb_mean0) / (1 - dpois(0, hnb_mean0))
+```
+
+Take $\mean_0 = `r hnb_mean0`$ in both second parts,
+and $\rho = `r hnb_rho`$ in the [hurdle negative binomial regression model](#def-hurdle-nb-reg).
+@fig-hurdle-nb compares the [distributions](@pds:def-distribution) of a positive [count](@sds:def-count).
+A count of 6 or more has [probability](@pds:def-probability) `r round(1 - sum(hnb_pmf[1:5]), 3)` in the negative binomial version,
+and only `r round(1 - sum(hpois_pmf[1:5]), 3)` in the Poisson version.
+
+::: {#fig-hurdle-nb}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Paired bars for positive counts 1 to 12. The zero-truncated negative binomial distribution starts higher, at about 0.33 against 0.31 for a count of 1, is lower at 2, 3, and 4, and has a longer tail: its bars from 5 on are taller, and still visible at 12, while the Poisson bars vanish by 8."
+library(ggplot2)
+hnb_data <- data.frame(
+  y = rep(hnb_y, times = 2),
+  model = rep(
+    c("Negative binomial", "Poisson"),
+    each = length(hnb_y)
+  ),
+  probability = c(hnb_pmf, hpois_pmf)
+)
+ggplot(hnb_data) +
+  aes(x = factor(y), y = probability, fill = model) +
+  geom_col(position = "dodge") +
+  labs(x = "Positive count", y = "Probability", fill = "Second part") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Distribution](@pds:def-distribution) of a positive [count](@sds:def-count) in a [hurdle negative binomial regression model](#def-hurdle-nb-reg)
+and in a [hurdle Poisson regression model](#def-hurdle-reg) with the same untruncated [mean](@pds:def-expectation)
+
+:::
+
+:::

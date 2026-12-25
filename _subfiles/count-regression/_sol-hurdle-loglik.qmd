@@ -1,18 +1,36 @@
 :::{#sol-hurdle-loglik}
 By @thm-hurdle-pmf, a zero contributes $1 - \probs_{+\iobs}(\vecf{\g})$ to the [likelihood](@sds:def-lik),
 and a positive [count](@sds:def-count) contributes $\probs_{+\iobs}(\vecf{\g}) \, \Lik_{+\iobs}(\vb)$.
-The [observations](@sds:def-observation) are [independent](@pds:def-indpt), so the [log-likelihood](@sds:def-loglik) adds up the [logarithms](@mds:def-natural-log):
+The [observations](@sds:def-observation) are [independent](@pds:def-indpt), so the likelihood is the [product](@mds:def-product) of these contributions:
+
+$$
+\ba
+\Likf{\vecf{\g}, \vb}
+&= \prodto{\iobs}{\nobs} \condPr{\Outvar_\iobs = \outvari}{\vX_\iobs = \vx_\iobs, T_\iobs = t_\iobs}
+\\ &\quad \text{(independence)}
+\\ &= \sb{\prod_{\iobs : \outvari = 0} \paren{1 - \probs_{+\iobs}(\vecf{\g})}}
+\cdot \sb{\prod_{\iobs : \outvari > 0} \probs_{+\iobs}(\vecf{\g}) \, \Lik_{+\iobs}(\vb)}
+\\ &\quad \text{(zeros, then positive counts)}
+\ea
+$$ {#eq-sol-hurdle-lik}
+
+Its [logarithm](@mds:def-natural-log) is the log-likelihood:
 
 $$
 \ba
 \llikf{\vecf{\g}, \vb}
-&= \sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})}
+&= \logf{\Likf{\vecf{\g}, \vb}}
+\\ &\quad \text{(definition of the log-likelihood)}
+\\ &= \sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})}
 \\ &\quad + \sumover{\iobs : \outvari > 0} \logf{\probs_{+\iobs}(\vecf{\g}) \, \Lik_{+\iobs}(\vb)}
-\\ &\quad \text{(zeros, then positive counts)}
+\\ &\quad \text{(logarithm of the products over } \iobs \text{)}
+\\ &= \sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})}
+\\ &\quad + \sumover{\iobs : \outvari > 0} \paren{\logf{\probs_{+\iobs}(\vecf{\g})} + \logf{\Lik_{+\iobs}(\vb)}}
+\\ &\quad \text{(logarithm of a product of two factors)}
 \\ &= \sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})}
 \\ &\quad + \sumover{\iobs : \outvari > 0} \logf{\probs_{+\iobs}(\vecf{\g})}
 + \sumover{\iobs : \outvari > 0} \logf{\Lik_{+\iobs}(\vb)}
-\\ &\quad \text{(logarithm of a product)}
+\\ &\quad \text{(split the sum)}
 \ea
 $$ {#eq-sol-hurdle-loglik}
 
