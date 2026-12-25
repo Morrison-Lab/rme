@@ -6,9 +6,9 @@ indicating at most mild non-constant [variance](https://morrison-lab.github.io/p
 The QQ plot (@fig-hers-qq) bends above the reference line in the upper tail,
 reflecting the right skew of LDL.
 With several thousand observations,
-the central limit theorem makes inference about the model coefficients robust to this non-normality.
+the [central limit theorem](@pds:thm-clt) makes inference about the model [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) robust to this non-normality.
 Both statin groups are right-skewed:
-the skewness of the residuals (the mean of their cubed standardized values) is `r round(hers_resid_skew[["no"]], 1)` without statins
+the skewness of the residuals (the mean of their cubed [standardized values](@sds:def-standardization)) is `r round(hers_resid_skew[["no"]], 1)` without statins
 and `r round(hers_resid_skew[["yes"]], 1)` with statins.
 
 The two groups differ in their centers.
