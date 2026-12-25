@@ -1,56 +1,9 @@
-::: {#exr-prac-r2}
-#### Coefficient of determination
-(adapted from @kleinbaum2014applied, Chapter 7)
+{{< include _subfiles/Linear-models-overview/_exr-prac-r2-measures.qmd >}}
 
-In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $Y$ on $X$,
-define:
+{{< slidebreak >}}
 
-$$
-\text{TSS} = \sum_{i=1}^n (y_i - \bar{y})^2, \qquad
-\text{RSS} = \sum_{i=1}^n (y_i - \hat{y}_i)^2, \qquad
-R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}.
-$$
+{{< include _subfiles/Linear-models-overview/_exr-prac-r2-rss.qmd >}}
 
-**(a)** Explain in words what $\text{TSS}$, $\text{RSS}$, and $R^2$ measure.
+{{< slidebreak >}}
 
-**(b)** If $n = 20$, $\text{TSS} = 400$, and $R^2 = 0.75$, compute $\text{RSS}$.
-
-**(c)** Is a large $R^2$ sufficient to conclude the model is correct?
-Briefly explain.
-:::
-
-::: {.solution}
-
-**(a)**
-
-- $\text{TSS}$ ([total sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-tss)): the total variability in $Y$ around its sample mean $\bar{y}$,
-  ignoring the predictor $X$.
-- $\text{RSS}$ ([residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)): the residual variability in $Y$ remaining
-  after accounting for the linear regression on $X$.
-  Smaller values indicate a better-fitting model.
-- $R^2$: the proportion of the total variability in $Y$ explained by
-  the linear regression on $X$.
-  $R^2 = 0$ means $X$ explains none of the variation;
-  $R^2 = 1$ means $X$ perfectly predicts $Y$.
-
-**(b)**
-
-$$
-\text{RSS} = \text{TSS} \times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
-$$
-
-**(c)**
-
-No.
-A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained,
-but does not guarantee the model is correctly specified.
-For example:
-
-- The true relationship may be nonlinear,
-  and a high $R^2$ can still be achieved with a linear model over a limited range.
-- Important [confounders](causal-inference.qmd#def-confounder) or interaction terms may be omitted.
-- The [residuals](linear-model-diagnostics.qmd#def-resid-fitted) may violate the model assumptions
-  (non-normality, [heteroscedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked), dependence),
-  which would invalidate inference even with high $R^2$.
-
-:::
+{{< include _subfiles/Linear-models-overview/_exr-prac-r2-sufficiency.qmd >}}

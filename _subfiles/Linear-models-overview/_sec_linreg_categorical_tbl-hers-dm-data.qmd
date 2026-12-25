@@ -1,0 +1,11 @@
+::: {#tbl-hers-dm-data}
+
+```{r}
+#| code-fold: true
+hers_dm |>
+  head()
+```
+
+Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m^2^), and age (years)
+of the first six HERS participants with diabetes
+:::

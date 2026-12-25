@@ -1,0 +1,15 @@
+:::{#exm-subdist-cause}
+#### The 10 men again
+
+<!-- no-figure: one calculation -->
+
+In @exm-subdist-hazard,
+`r still_event_free` of the `r men` men are event-free at the start of year 2,
+and nobody has had a fracture yet.
+Treat each year's [hazard](intro-to-survival-analysis.qmd#def-hazard) as constant.
+The share changes a little during the year,
+so use its value at the start.
+The share in @thm-subdist-cause is $`r still_event_free`/`r men` = `r still_event_free / men`$.
+The [cause-specific hazard](#def-cause-specific-hazard) times this share is the [subdistribution hazard](#def-subdist-hazard):
+$`r year2_fractures / still_event_free` \times `r still_event_free / men` = `r year2_fractures / men`$ per year.
+:::

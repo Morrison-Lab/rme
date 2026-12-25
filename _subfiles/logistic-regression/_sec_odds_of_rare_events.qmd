@@ -1,84 +1,27 @@
-
-:::{#exr-odds-probs}
-
-What [odds](#def-odds) value corresponds to the probability $\pi = 0.2$,
-and what is the numerical difference between these two values?
-
-:::
+{{< include _subfiles/logistic-regression/_exr-odds-of-one-fifth.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-odds-probs}
-
-The odds value corresponding to $\pi = 0.2$ is:
-
-$$
-\odds = \frac{\pi}{1-\pi}
-=\frac{.2}{.8}
-= .25
-$$
-
-The numerical difference between the odds and the probability is:
-
-$$
-\odds - \pi = .25 - .2 = .05
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-odds-of-one-fifth.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-odds-minus-probs}
-
-Find the difference between
-an odds $\omega$ and its corresponding probability $\pi$,
-as a function of $\pi$.
-
-:::
+{{< include _subfiles/logistic-regression/_exr-odds-minus-one-fifth.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-odds-minus-probs}
-
-$$
-\ba
-\odds - \pi
-&= \frac{\pi}{1-\pi} - \pi
-\\ &= \frac{\pi}{1-\pi} - \frac{\pi(1-\pi)}{1-\pi}
-\\ &= \frac{\pi}{1-\pi} - \frac{\pi - \pi^2}{1-\pi}
-\\ &= \frac{\pi - (\pi - \pi^2)}{1-\pi}
-\\ &= \frac{\pi - \pi + \pi^2}{1-\pi}
-\\ &= \frac{\pi^2}{1-\pi}
-\\ &= \frac{\pi}{1-\pi} \pi
-\\ &= \odds \pi
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-odds-minus-one-fifth.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-odds-minus-probs}
+{{< include _subfiles/logistic-regression/_exr-odds-minus-probs.qmd >}}
 
-#### Difference between odds and probability
+{{< slidebreak >}}
 
-Let $\odds = \frac{\pi}{1-\pi}$. Then:
+{{< include _subfiles/logistic-regression/_sol-odds-minus-probs.qmd >}}
 
-$$\odds - \pi = \frac{\pi^2}{1-\pi}$$
+{{< slidebreak >}}
 
-:::
+{{< include _subfiles/logistic-regression/_thm-odds-minus-probs.qmd >}}
 
-::: proof
-By @sol-odds-minus-probs. <!-- check-solution-citations: allow -->
-:::
-
-::: notes
-
-For rare events (small $\pi$),
-[odds](#def-odds) and probabilities are nearly equal 
-(see @fig-odds-probs), 
-because $1-\pi \approx 1$ and $\pi^2 \approx 0$.
-
-For example, in @exm-odds, the probability and odds differ by $`r abs(pi_OC - odds_OC)`$.
-
-:::
+{{< include _subfiles/logistic-regression/_note-odds-of-rare-events.qmd >}}

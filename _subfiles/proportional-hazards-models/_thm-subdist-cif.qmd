@@ -1,0 +1,12 @@
+:::{#thm-subdist-cif}
+#### The subdistribution hazard determines the cumulative incidence
+
+Let the first event time $T$ be [continuous](@pds:def-continuous-rv) and positive. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then at every time $t$ when some people haven't had an event of type $k$ ($F_k(t) < 1$), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+the [cumulative incidence](#def-cumulative-incidence) of event type $k$ depends only on the [subdistribution hazard](#def-subdist-hazard) for type $k$ <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+[@fine1999proportional]:
+
+$$
+F_k(t) = 1 - \expf{-\int_0^t \haz_k^*(u) \, du}
+$$ {#eq-subdist-cif}
+:::

@@ -1,0 +1,52 @@
+:::{#exm-predicted-value-bw}
+#### Predicted birthweight of a boy born at 40 weeks
+
+<!-- no-figure: the example evaluates one linear predictor -->
+
+[Model @eq-lm-parallel] [predicts](@pds:def-prediction) birthweight from sex and gestational age.
+A boy born at 40 weeks has $m = 1$ and $a = 40$.
+
+```{r}
+#| label: predicted-value-bw-hand
+#| code-fold: show
+x <- c(1, 1, 40)
+b_hat <- coef(bw_lm1)
+sum(x * b_hat)
+```
+
+```{r}
+#| include: false
+b_round <- round(b_hat, 1)
+terms_round <- b_round * x
+one_dp <- function(value) formatC(value, format = "f", digits = 1)
+```
+
+With the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) rounded to one decimal place,
+the [predicted value](#def-predicted-value) is:
+
+$$
+\ba
+\eoutvar
+&= \ecoef{0} \cdot 1 + \ecoef{M} \cdot 1 + \ecoef{A} \cdot 40
+&& \text{(set } m = 1 \text{ and } a = 40 \text{)} \\
+&\approx `r one_dp(b_round[[1]])` + `r one_dp(b_round[[2]])` + `r one_dp(b_round[[3]])` \cdot 40
+&& \text{(substitute the rounded estimates)} \\
+&= `r one_dp(b_round[[1]])` + `r one_dp(b_round[[2]])` + `r one_dp(terms_round[[3]])`
+&& \text{(multiply)} \\
+&= `r one_dp(sum(terms_round))`
+&& \text{(add)}
+\ea
+$$ {#eq-predicted-value-bw}
+
+Without rounding the coefficients,
+the answer is `r one_dp(sum(x * b_hat))` grams.
+
+`predict()` does the same calculation:
+
+```{r}
+#| label: predicted-value-bw-predict
+#| code-fold: show
+new_boy <- tibble(age = 40, sex = "male")
+bw_lm1 |> predict(newdata = new_boy)
+```
+:::

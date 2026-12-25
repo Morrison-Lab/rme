@@ -1,0 +1,6 @@
+::::{#def-effective-degrees-of-freedom}
+#### Effective degrees of freedom
+
+$$\text{EDF}(\l) \eqdef \text{tr}(\mat{S}_\l)
+= \sum_{i=1}^n \frac{\partial \est{y}_i}{\partial y_i}.$$
+::::

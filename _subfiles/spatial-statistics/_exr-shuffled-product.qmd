@@ -1,0 +1,11 @@
+:::{#exr-shuffled-product}
+#### Two places after a shuffle
+
+Three places have the values 1, 2, and 3,
+with [mean](@sds:def-sample-mean) 2.
+We shuffle the three values over the three places,
+with all 6 orders equally likely.
+
+What is the [expected value](@pds:def-expectation) of the first place's value minus 2,
+times the second place's value minus 2?
+:::
