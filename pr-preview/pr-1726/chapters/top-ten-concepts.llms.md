@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:25:05 (UTC)
+Last modified: 2026-12-25: 7:33:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -196,6 +196,17 @@ run_graphs <- TRUE
 # 5 We use (log) likelihood ratios to compare models
 
 Sometimes we adjust these comparisons for model size ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
+
+# 6 The right analysis depends on the context
+
+No single model fits every problem. Statistical models are tools that people built for particular purposes, so ask of each one when it is appropriate and when it is not. Answering that question takes knowledge of the subject, common sense, and experience, as well as statistics.
+
+Many questions in this course have the same answer: “it depends”.
+
+- The interpretation of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) depends on the structure of the model.
+- The reliability of a result depends on how close the model’s assumptions are to correct.
+- A comparison between two groups depends on the values of any [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) that [interact](../chapters/Intro-to-GLMs.llms.md#def-interaction) with the grouping variable.
+- The choice of analysis depends on the research question, and on whether the goal is [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) or [causal inference](../chapters/causal-inference.llms.md).
 
 # References
 

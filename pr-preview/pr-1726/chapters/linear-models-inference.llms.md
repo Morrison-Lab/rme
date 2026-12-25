@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:25:05 (UTC)
+Last modified: 2026-12-25: 7:33:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -734,6 +734,26 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 >
 > *Proof*. This proof is the solution to [Exercise 2](#exr-se-mean), worked in [Solution 2](#sol-se-mean).
 
+> **NOTE:**
+>
+> **Example 6 (Standard error of the mean birthweight of 40-week boys)**  
+>
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), a boy born at 40 weeks has the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1, 40, 40)}^{\top}$: the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), male, age, and their product.
+>
+> Show R code
+>
+> ``` downlit
+> se_mean_x <- c(1, 1, 40, 40)
+> se_mean_var <- drop(t(se_mean_x) %*% vcov(bw_lm2) %*% se_mean_x)
+> se_mean_predict <- predict(
+>   bw_lm2,
+>   newdata = data.frame(sex = "male", age = 40),
+>   se.fit = TRUE
+> )$se.fit
+> ```
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is 5062 g$^2$, so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is $\sqrt{5062} = 71.1$ g. [`predict()`](https://rdrr.io/r/stats/predict.html) reports the same value, 71.1 g.
+
 ------------------------------------------------------------------------
 
 #### In R
@@ -905,7 +925,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 > **NOTE:**
 >
-> **Example 6 (Confidence interval for the male-female birthweight difference at 40 weeks)** For the `birthweight` model with an interaction (`bw_lm2`), the code below applies [Theorem 4](#thm-ci-diff-means) to the difference between males and females at 40 weeks, using the estimated covariance matrix of the coefficients. As a check, it refits the model with age centered at 40 weeks, where the `sex` coefficient is exactly this difference:
+> **Example 7 (Confidence interval for the male-female birthweight difference at 40 weeks)** For the `birthweight` model with an interaction (`bw_lm2`), the code below applies [Theorem 4](#thm-ci-diff-means) to the difference between males and females at 40 weeks, using the estimated covariance matrix of the coefficients. As a check, it refits the model with age centered at 40 weeks, where the `sex` coefficient is exactly this difference:
 >
 > Show R code
 >
@@ -960,7 +980,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 > **NOTE:**
 >
-> **Example 7 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
+> **Example 8 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
 >
 > Show R code
 >
@@ -1056,6 +1076,26 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 Compare [Equation 13](#eq-est-se-diff-means) with the formula for [inference for predicted means](#exr-se-mean): the only change is to replace $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
 
+> **NOTE:**
+>
+> **Example 9 (Standard error of the difference between boys and girls at 40 weeks)**  
+>
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), a boy and a girl who are both born at 40 weeks differ by $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1, 40, 40)}^{\top} - {(1, 0, 40, 0)}^{\top} = {(0, 1, 0, 40)}^{\top}$.
+>
+> Show R code
+>
+> ``` downlit
+> se_diff_x <- c(0, 1, 0, 40)
+> se_diff_var <- drop(t(se_diff_x) %*% vcov(bw_lm2) %*% se_diff_x)
+> se_each <- predict(
+>   bw_lm2,
+>   newdata = data.frame(sex = c("male", "female"), age = 40),
+>   se.fit = TRUE
+> )$se.fit
+> ```
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is 9186 g$^2$, so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is $\sqrt{9186} = 95.8$ g. It is larger than the standard error of either mean (71.1 g for boys and 64.2 g for girls), because this model computes the boys’ mean and the girls’ mean from different babies, so their variances add up.
+
 ------------------------------------------------------------------------
 
 In R, we can compute the CI for the difference in means by computing the predicted means for both covariate patterns and applying the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) formula directly:
@@ -1112,11 +1152,11 @@ tibble(
 >
 > A [linear regression model](../chapters/Linear-models-overview.llms.md) describes a whole [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) at each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), but a [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is one number. We use the mean of that distribution when we judge [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) by their [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss). Among all the ways to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an outcome from the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), [the conditional mean has the smallest expected squared error](https://morrison-lab.github.io/pds/loss-risk.html#thm-best-predictor). The predicted value is our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of that conditional mean.
 >
-> A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number, as [Example 8](#exm-mean-as-prediction) shows. For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean, and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max). So the mean, the middle value, and the most likely value give the same prediction.
+> A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number, as [Example 10](#exm-mean-as-prediction) shows. For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean, and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max). So the mean, the middle value, and the most likely value give the same prediction.
 
 > **NOTE:**
 >
-> **Example 8 (Predicting triglycerides with one number)**  
+> **Example 10 (Predicting triglycerides with one number)**  
 >
 > Show R code
 >
@@ -1346,7 +1386,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 
 > **NOTE:**
 >
-> **Example 9 (Centered terms for two babies)**  
+> **Example 11 (Centered terms for two babies)**  
 >
 > Show R code
 >
@@ -1487,7 +1527,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 
 > **NOTE:**
 >
-> **Example 10 (The `terms` option of [`predict()`](https://rdrr.io/r/stats/predict.html))**  
+> **Example 12 (The `terms` option of [`predict()`](https://rdrr.io/r/stats/predict.html))**  
 >
 > In R, [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "terms"` returns the [centered terms](#def-centered-term). It stores the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in an attribute named `constant`:
 >
