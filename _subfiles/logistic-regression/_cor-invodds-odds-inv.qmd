@@ -2,7 +2,7 @@
 
 #### Inverse-odds function inverts the odds function
 
-By @thm-odds-to-prob, the [inverse-odds function](#def-inv-odds) is the inverse of the [odds function](#def-odds-fn):
+By @thm-odds-to-prob, the [inverse-odds function](#def-inv-odds) is the [inverse](@mds:def-inverse-function) of the [odds function](#def-odds-fn):
 
 $$\invoddsf{\odds} = \oddsinvf{\odds}$$ {#eq-invodds-is-odds-inv}
 

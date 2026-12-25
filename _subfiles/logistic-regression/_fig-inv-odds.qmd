@@ -1,6 +1,7 @@
 :::{#fig-inv-odds}
 ```{r}
 #| code-fold: true
+#| fig-alt: "The inverse-odds function for odds from 0 to 5, with the line y = x for comparison. The curve starts at 0, passes through 0.5 at odds of 1, and flattens out below 1. It lies under the line y = x everywhere after 0."
 
 odds_inv <- function(omega) (1 + omega^-1)^-1
 library(ggplot2)
