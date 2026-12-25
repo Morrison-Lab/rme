@@ -1,3 +1,4 @@
+<!-- This id keeps links to the remark that this theorem replaced working. -->
 []{#rem-hessian-nsd}
 
 :::{#thm-logistic-loglik-concave}
@@ -37,7 +38,8 @@ $$
 \ea
 $${#eq-logistic-hess-quadratic-form}
 
-The third step uses that $\matr{D}^{1/2}$ is diagonal, hence [symmetric](@lads:def-symmetric-matrix).
+The third step uses that $\matr{D}^{1/2}$ is diagonal,
+hence [symmetric](@lads:def-symmetric-matrix).
 So $-\llik''(\vb)$ is [positive semidefinite](@lads:def-positive-semidefinite) for every $\vb$.
 Its entries are [continuous](@vcods:def-continuous-several) in $\vb$,
 because each $\pi_i = \expitf{\vx_i \cdot \vb}$ is.
