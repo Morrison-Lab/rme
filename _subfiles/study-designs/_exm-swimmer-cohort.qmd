@@ -17,7 +17,7 @@ A patient who died early had little chance to get a transplant,
 so many early deaths fall in the group without one.
 Comparing patients by whether they ever got a transplant
 would make transplants look better than they are,
-a problem known as immortal time bias
+a problem known as immortal time [bias](@sds:def-bias)
 [@andersen2020intensity, Section 3.4].
 
 ::::{#fig-swimmer-cohort}
