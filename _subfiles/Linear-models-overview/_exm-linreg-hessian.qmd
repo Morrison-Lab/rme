@@ -1,0 +1,26 @@
+:::{#exm-linreg-hessian}
+#### Hessian of the birthweight model
+
+<!-- no-figure: the example evaluates one matrix from the data. -->
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+we replace $\ss$ in the [Hessian](@mds:def-hessian) by $\es^2 = `r format(round(sigma(bw_lm2)^2), scientific = FALSE)`$ g$^2$.
+This [estimate](@sds:def-estimate) divides the [sum](@mds:def-summation) of the $\eps_i^2$ by $`r nrow(bw)` - `r length(coef(bw_lm2))` = `r df.residual(bw_lm2)`$,
+not by `r nrow(bw)` as in @exm-linreg-loglik,
+because R uses it for [standard errors](@sds:def-standard-error):
+
+```{r}
+#| label: exm-linreg-hessian-calc
+#| code-fold: show
+hess_bw <- -crossprod(model.matrix(bw_lm2)) / sigma(bw_lm2)^2
+hess_bw
+sqrt(diag(solve(-hess_bw)))
+sqrt(diag(vcov(bw_lm2)))
+```
+
+The entry for the [intercept term](@mds:def-intercept) is
+$-`r nrow(bw)` / `r format(round(sigma(bw_lm2)^2), scientific = FALSE)` = `r format(signif(hess_bw[1, 1], 3), scientific = FALSE)`$.
+The [square roots](@mds:def-square-root) of the diagonal of $\inv{-\hess}$ are the [standard errors](@sds:def-standard-error) that R reports:
+for the [slope](@mds:def-slope) for girls,
+both are `r round(sqrt(diag(vcov(bw_lm2)))[["age"]], 1)` g per week.
+:::

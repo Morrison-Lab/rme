@@ -1,0 +1,123 @@
+::: proof
+Let $G_a(t) \eqdef \int_{u=0}^{t} g_a(u) \, du$.
+By @eq-frailty, the [potential](causal-inference.qmd#def-potential-outcomes) event time $T(a)$ of a person with [frailty](#def-frailty) $z$ has [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) $z \, G_a(t)$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+A [gamma distribution](@pds:def-gamma) with mean 1 and [variance](@pds:def-variance) $\phi$ has shape and rate both equal to $r \eqdef 1/\phi$. <!-- check-term-links: allow: the rate is this distribution's second parameter -->
+So the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) in group $a$ is a mean over this [distribution](@pds:def-distribution):
+
+$$
+\ba
+\surv(t \given a)
+&= \condPr{T > t}{A = a}
+&& \text{(definition)}
+\\
+&= \condPr{T(a) > t}{A = a}
+&& \text{(consistency)}
+\\
+&= \Prf{T(a) > t}
+&& \text{(exchangeability)}
+\\
+&= \E{\condPr{T(a) > t}{Z}}
+&& \text{(total prob.)}
+\\
+&= \E{\expf{-Z \, G_a(t)}}
+&& \text{(from hazard)}
+\\
+&= \int_{z=0}^{\infty} \ef{-z G_a(t)} \, \frac{r^r}{\Gamma(r)} \, z^{r-1} \ef{-rz} \, dz
+&& \text{(gamma density)}
+\\
+&= \int_{z=0}^{\infty} \frac{r^r}{\Gamma(r)} \, z^{r-1} \ef{-z \paren{r + G_a(t)}} \, dz
+&& \text{(add exponents)}
+\\
+&= \frac{r^r}{\Gamma(r)} \cdot \frac{\Gamma(r)}{\paren{r + G_a(t)}^r}
+&& \text{(gamma integral)}
+\\
+&= \frac{r^r}{\paren{r + G_a(t)}^r}
+&& \text{(cancel)}
+\\
+&= \paren{\frac{r}{r + G_a(t)}}^r
+&& \text{(one power)}
+\\
+&= \paren{\frac{1/\phi}{1/\phi + G_a(t)}}^{1/\phi}
+&& (r = 1/\phi)
+\\
+&= \paren{\frac{1}{1 + \phi \, G_a(t)}}^{1/\phi}
+&& (\times \phi / \phi)
+\\
+&= \paren{1 + \phi \, G_a(t)}^{-1/\phi}
+&& \text{(reciprocal)}
+\ea
+$$ {#eq-gamma-frailty-surv}
+
+So the cumulative hazard in group $a$ is
+
+$$
+\ba
+\condcuhaz{t}{a}
+&= -\logf{\surv(t \given a)}
+&& \text{(from survival)}
+\\
+&= -\logf{\paren{1 + \phi \, G_a(t)}^{-1/\phi}}
+&& \text{(substitute)}
+\\
+&= -\paren{-\frac{1}{\phi}} \logf{1 + \phi \, G_a(t)}
+&& \text{(log of a power)}
+\\
+&= \frac{1}{\phi} \logf{1 + \phi \, G_a(t)}
+&& \text{(cancel signs)}
+\ea
+$$ {#eq-gamma-frailty-cuhaz}
+
+Solve @eq-gamma-frailty-cuhaz for $G_a(t)$:
+
+$$
+\ba
+\phi \, \condcuhaz{t}{a} &= \logf{1 + \phi \, G_a(t)}
+&& (\times \phi)
+\\
+\expf{\phi \, \condcuhaz{t}{a}} &= 1 + \phi \, G_a(t)
+&& \text{(exponentiate)}
+\\
+\expf{\phi \, \condcuhaz{t}{a}} - 1 &= \phi \, G_a(t)
+&& \text{(subtract 1)}
+\\
+\frac{\expf{\phi \, \condcuhaz{t}{a}} - 1}{\phi} &= G_a(t)
+&& (\div \phi)
+\ea
+$$ {#eq-gamma-frailty-solve}
+
+Then take the [derivative](@mds:def-derivative) of both sides with respect to $t$:
+
+$$
+\ba
+g_a(t)
+&= \derivf{}{t} \, \frac{\expf{\phi \, \condcuhaz{t}{a}} - 1}{\phi}
+&& \text{(derivative)}
+\\
+&= \frac{1}{\phi} \, \expf{\phi \, \condcuhaz{t}{a}} \cdot \phi \, \condhaz{t}{a}
+&& \text{(chain rule)}
+\\
+&= \condhaz{t}{a} \, \expf{\phi \, \condcuhaz{t}{a}}
+&& \text{(cancel } \phi)
+\ea
+$$ {#eq-gamma-frailty-g}
+
+Substitute @eq-gamma-frailty-g into @thm-causal-hr-frailty:
+
+$$
+\ba
+\hazratio^*(t)
+&= \frac{g_1(t)}{g_0(t)}
+&& \text{(theorem)}
+\\
+&= \frac{\condhaz{t}{1} \, \expf{\phi \, \condcuhaz{t}{1}}}{\condhaz{t}{0} \, \expf{\phi \, \condcuhaz{t}{0}}}
+&& \text{(substitute)}
+\\
+&= \frac{\condhaz{t}{1}}{\condhaz{t}{0}} \cdot \expf{\phi \, \condcuhaz{t}{1} - \phi \, \condcuhaz{t}{0}}
+&& \text{(subtract powers)}
+\\
+&= \frac{\condhaz{t}{1}}{\condhaz{t}{0}} \cdot \expf{\phi \sb{\condcuhaz{t}{1} - \condcuhaz{t}{0}}}
+&& \text{(factor out } \phi)
+\ea
+$$ {#eq-gamma-frailty-ratio}
+
+:::

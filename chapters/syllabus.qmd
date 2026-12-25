@@ -90,6 +90,10 @@ the authoritative, continuously-updated version is posted on
 
 {{< include _subfiles/syllabus/_sec-changes.qmd >}}
 
+# Planning your next steps after Epi 204 {#sec-after-epi-204}
+
+{{< include _subfiles/syllabus/_sec-after-epi-204.qmd >}}
+
 # Finding Employment on Campus
 
 {{< include _subfiles/syllabus/_sec-employment-campus.qmd >}}

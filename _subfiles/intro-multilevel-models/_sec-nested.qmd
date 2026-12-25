@@ -5,22 +5,7 @@ the random effects are **nested**
 
 {{< slidebreak >}}
 
-:::{#def-nested-re}
-#### Two-level nested random-effects model
-
-Suppose $a$ laboratories each analyze $b$ batches,
-with $r$ replicate measurements per batch.
-The **two-level nested random-effects model** is
-
-$$
-Y_{ijk} \eqdef \mu + L_i + B_{ij} + \epsilon_{ijk},
-$$ {#eq-nested-re}
-
-where $L_i \siid \ndist{0, \sigma_L^2}$ is the effect of laboratory $i$,
-$B_{ij} \siid \ndist{0, \sigma_B^2}$ is the effect of batch $j$ within laboratory $i$,
-$\epsilon_{ijk} \siid \ndist{0, \sigma^2}$ is the replicate error,
-and all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
-:::
+{{< include _subfiles/intro-multilevel-models/_def-nested-re.qmd >}}
 
 By the same argument as @thm-ems-one-way,
 the expected mean squares of the nested ANOVA are
@@ -33,45 +18,7 @@ not by $\text{MS}_E$.
 
 {{< slidebreak >}}
 
-:::{#exm-coop}
-#### A cooperative trial
-
-The `coop` data in the `MASS` package [@venables2002modern]
-come from a cooperative trial
-in which $a = 6$ laboratories each analyzed $b = 3$ batches,
-a month apart,
-with $r = 2$ replicates per batch.
-We use the measurements of specimen `S1`:
-
-```{r}
-#| label: coop-anova
-#| code-fold: show
-coop2 <- subset(MASS::coop, Spc == "S1")
-anova(lm(Conc ~ Lab + Lab:Bat, data = coop2))
-```
-
-The `Lab:Bat` term is the batch-within-laboratory effect.
-The $F$ statistic that `anova()` prints for `Lab` uses $\text{MS}_E$ as its denominator,
-which is wrong here;
-the correct statistic is
-$F = 0.37804 / 0.01703 \approx 22.2$ on $(5, 12)$ degrees of freedom.
-
-The equivalent [mixed model](#def-mixed-model) has a random intercept for each laboratory
-and for each batch within each laboratory:
-
-```{r}
-#| label: coop-lmer
-#| code-fold: show
-coop_lmer <- lmer(Conc ~ 1 + (1 | Lab) + (1 | Lab:Bat), data = coop2)
-VarCorr(coop_lmer) |> as.data.frame()
-```
-
-The estimated variance components are
-$\est\sigma^2 \approx 0.0063$ (same-day replicates),
-$\est\sigma_B^2 \approx 0.0054$ (batches a month apart),
-and $\est\sigma_L^2 \approx 0.0602$ (laboratories).
-Most of the variation in the measurements comes from differences between laboratories.
-:::
+{{< include _subfiles/intro-multilevel-models/_exm-coop.qmd >}}
 
 {{< slidebreak >}}
 
@@ -84,7 +31,8 @@ Most of the variation in the measurements comes from differences between laborat
 {{< include _subfiles/intro-multilevel-models/_exm-nested-re-cov.qmd >}}
 
 Testing whether a variance component is zero is harder than testing a [fixed effect](#def-fixed-effect),
-because $\sigma^2 = 0$ lies on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space):
+<!-- check-literal-math-letters: allow -->
+because a value such as $\sigma_L^2 = 0$ lies on the boundary of the [parameter space](@sds:def-parameter-space):
 a variance cannot be negative,
 so the usual large-sample distribution of the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) does not apply
 [@rocke2021epi204].

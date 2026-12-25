@@ -1,0 +1,51 @@
+:::{#exm-spatial-autocorrelation}
+#### Each county and its neighbors
+
+```{r}
+#| label: neighbor-means
+#| code-fold: show
+counties$neighbor_radon <- as.vector(
+  neighbors %*% counties$log_radon / rowSums(neighbors)
+)
+high_radon <- counties$log_radon > 0
+high_neighbors <- counties$neighbor_radon > 0
+```
+
+@fig-neighbor-means compares each county with the mean of its neighbors.
+The mean of the neighbors is positive for `r sum(high_radon & high_neighbors)` of the `r sum(high_radon)` counties with positive relative radon,
+and for only `r sum(!high_radon & high_neighbors)` of the `r sum(!high_radon)` other counties.
+This contrast suggests
+that radon has positive [spatial autocorrelation](#def-spatial-autocorrelation) in Minnesota.
+
+:::{#fig-neighbor-means}
+
+```{r}
+#| label: neighbor-means-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Scatterplot with one point per county. The horizontal axis is the
+#|   county's relative log radon, and the vertical axis is the mean of its
+#|   neighbors. The points are widely scattered around a
+#|   line that rises from left to right.
+ggplot2::ggplot(counties) +
+  ggplot2::aes(x = log_radon, y = neighbor_radon) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_vline(xintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::geom_smooth(
+    method = "lm", formula = y ~ x, se = FALSE, colour = "#1F82C0"
+  ) +
+  ggplot2::labs(
+    x = "Relative log radon, county",
+    y = "Relative log radon,\nmean of its neighbors"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Relative radon in each Minnesota county and the mean for the counties on its borders,
+in [natural log](@mds:def-natural-log) units,
+with a [least-squares](@sds:def-ols) line.
+
+:::
+:::

@@ -1,0 +1,9 @@
+::: notes
+Even this model leaves most of the variation in LDL unexplained:
+its $R^2$ is `r round(summary(hers_lm4)$r.squared, 2)`.
+
+Statin use was not randomized in HERS,
+so the statin terms, $\regcoef_V + \regcoef_{BV} b$,
+compare patients of the same age and BMI who did and did not take statins.
+That comparison does not [estimate](@sds:def-estimate) the effect of statins.
+:::

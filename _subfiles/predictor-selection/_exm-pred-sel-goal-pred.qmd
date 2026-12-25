@@ -1,0 +1,6 @@
+:::{#exm-pred-sel-goal-pred}
+*Example*: @Walter2001 developed a model to identify
+older adults at high risk of death following hospitalization,
+using backward selection on a development set
+and validating predictions in an independent hospital.
+:::

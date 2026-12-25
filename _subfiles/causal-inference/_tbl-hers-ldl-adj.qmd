@@ -1,0 +1,15 @@
+::: {#tbl-hers-ldl-adj}
+
+```{r}
+#| code-fold: true
+model_ldl_adj <-
+  lm(LDL1 ~ HT + LDL + age + BMI + diabetes + statins, data = hers_ldl)
+
+model_ldl_adj |>
+  tbl_regression(label = list(LDL ~ "Baseline LDL (mg/dL)")) |>
+  bold_labels()
+```
+
+[Linear regression](#def-lm-general-form) for year 1 LDL in HERS, adjusted for baseline variables.
+
+:::
