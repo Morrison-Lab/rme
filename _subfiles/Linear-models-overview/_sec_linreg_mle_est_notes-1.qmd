@@ -1,0 +1,9 @@
+:::{.notes}
+
+In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs),
+we learned how to fit outcome-only models of the form $p(X=x|\theta)$
+to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) data $\vx = (x_1,…,x_n)$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+
+Now, we apply the same procedure to [linear regression models](#def-lm-general-form):
+
+:::

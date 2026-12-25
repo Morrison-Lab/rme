@@ -1,0 +1,60 @@
+::: {#exr-prac-glm-interp}
+#### Interpreting Poisson regression coefficients
+(adapted from @dunn2018generalized, Chapter 5, and @dobson4e, Chapter 9)
+
+Consider a [Poisson](@pds:def-poisson) log-linear model for the expected number of events $\mean_i$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\logf{\mean_i} = \regcoef_0 + \regcoef_1 \predvar_i,
+$$ {#eq-prac-glm-interp-model}
+
+where $\predvar_i$ is a [binary indicator](@sds:def-indicator-variable) ($\predvar_i = 0$ or $\predvar_i = 1$).
+
+Express $\mean_i$ as a function of $\predvar_i$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+The [log link](#def-link-function) is inverted by the [exponential function](@mds:def-exponential-function):
+
+$$
+\ba
+\mean_i
+&= \exp{\logf{\mean_i}}
+&& \text{(the exponential function undoes the log)}
+\\
+&= \exp{\regcoef_0 + \regcoef_1 \predvar_i}
+&& \text{(substitute the model for the log mean)}
+\\
+&= \exp{\regcoef_0} \cdot \exp{\regcoef_1 \predvar_i}
+&& \text{(the exponential of a sum is a product)}
+\\
+&= \exp{\regcoef_0} \cdot (\exp{\regcoef_1})^{\predvar_i}
+&& \text{(the exponential of a product is a power)}
+\ea
+$$ {#eq-prac-glm-interp-mean}
+
+Write $\mean_0$ and $\mean_1$ for the [expected count](@sds:def-expected-count) when $\predvar_i = 0$ and when $\predvar_i = 1$.
+Substituting each value into @eq-prac-glm-interp-mean gives:
+
+$$
+\ba
+\mean_0
+&= \exp{\regcoef_0} \cdot (\exp{\regcoef_1})^0
+&& \text{(set } \predvar_i = 0 \text{)}
+\\
+&= \exp{\regcoef_0}
+&& \text{(any number to the power 0 is 1)}
+\\
+\mean_1
+&= \exp{\regcoef_0} \cdot (\exp{\regcoef_1})^1
+&& \text{(set } \predvar_i = 1 \text{)}
+\\
+&= \exp{\regcoef_0 + \regcoef_1}
+&& \text{(the product of exponentials is the exponential of a sum)}
+\ea
+$$ {#eq-prac-glm-interp-means}
+
+:::

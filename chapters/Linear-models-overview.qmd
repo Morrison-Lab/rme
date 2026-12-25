@@ -17,6 +17,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 ```{r}
 include_reference_lines <- FALSE
 ```
@@ -49,6 +51,8 @@ For more recommendations, see the discussion on [Reddit](https://www.reddit.com/
   <https://www2.stat.duke.edu/courses/Spring23/sta211.01/>
 
 :::
+
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
 
 # Overview
 

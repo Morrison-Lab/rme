@@ -1,0 +1,51 @@
+::: {#exr-prac-gauss-iid-lik-mean}
+#### Maximum likelihood estimator of a Gaussian mean
+
+Consider the [log-likelihood](@sds:def-loglik) $\llik(\mean, \sigma^2; \vy)$ of [Exercise @exr-prac-gauss-iid-lik-loglik].
+
+Derive the [maximum likelihood estimator](@sds:def-mle) $\emean_{\text{ML}}$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+First differentiate the [log-likelihood](@sds:def-loglik) with respect to $\mean$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+\deriv{\mean}\llik
+&= \deriv{\mean}\sb{-\frac{\nobs}{2}\logf{2\pi\sigma^2}}
+  + \deriv{\mean}\sb{-\frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2}
+&& \text{(sum rule)}
+\\
+&= 0 - \frac{1}{2\sigma^2}\sumtof{i}{\nobs}{-2(\outvar_i - \mean)}
+&& \text{(the first term is constant in $\mean$; chain rule)}
+\\
+&= \frac{1}{\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean)
+&& \text{(multiply the constants)}
+\\
+&= \frac{\sumto{i}{\nobs} \outvar_i - \nobs\mean}{\sigma^2}
+&& \text{(split the sum; sum the constant $\mean$ $\nobs$ times)}
+\ea
+$$ {#eq-prac-gauss-iid-lik-mean-score}
+
+Then set this derivative to zero and solve for $\mean$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+0 &= \frac{\sumto{i}{\nobs} \outvar_i - \nobs\mean}{\sigma^2}
+&& \text{(set the derivative to zero)}
+\\
+0 &= \sumto{i}{\nobs} \outvar_i - \nobs\mean
+&& \text{(multiply both sides by $\sigma^2 > 0$)}
+\\
+\nobs\mean &= \sumto{i}{\nobs} \outvar_i
+&& \text{(add $\nobs\mean$ to both sides)}
+\\
+\emean_{\text{ML}} &= \avgto{i}{\nobs} \outvar_i \eqdef \outbar
+&& \text{(divide both sides by $\nobs$)}
+\ea
+$$ {#eq-prac-gauss-iid-lik-mean}
+
+:::

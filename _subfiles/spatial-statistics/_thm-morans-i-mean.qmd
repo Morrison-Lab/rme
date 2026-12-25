@@ -1,0 +1,20 @@
+:::{#thm-morans-i-mean}
+#### Moran's I is negative on average when the values are shuffled
+
+Take at least two values,
+not all equal,
+one for each of $\nobs$ places.
+Shuffle the values over the places,
+with every order equally likely.
+Let $I$ be [Moran's I](#def-morans-i) of the shuffled values,
+for [spatial weights](#def-spatial-weights) $w_{ij}$ with a positive [sum](@mds:def-summation).
+The [expected value](@pds:def-expectation) of $I$ is negative,
+and depends only on the number of places:
+
+$$
+\E{I} = -\frac{1}{\nobs - 1}
+$$ {#eq-morans-i-mean}
+
+With many places,
+the expected value is close to 0.
+:::

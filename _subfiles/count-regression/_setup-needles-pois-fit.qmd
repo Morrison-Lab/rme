@@ -1,0 +1,8 @@
+```{r}
+glm1 <- glm(
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  family = stats::poisson,
+  data = needles
+)
+```

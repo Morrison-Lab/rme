@@ -1,7 +1,7 @@
 :::{#exm-cc-conditional}
 #### Group means among the complete cases
 
-@fig-cc-conditional shows the mean year 1 LDL in each baseline group.
+@fig-cc-conditional shows the mean year 1 LDL in each baseline group. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 Under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
 the [complete cases](#def-complete-case) have the same group [means](@pds:def-expectation) as all women,
 as @thm-cc-conditional says.
@@ -46,7 +46,7 @@ data.frame(
   ggplot2::guides(colour = ggplot2::guide_legend(nrow = 3))
 ```
 
-Mean year 1 LDL by baseline LDL,
+Mean year 1 LDL by baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 among all women and among the [complete cases](#def-complete-case) under two [missing-data mechanisms](#def-missing-data-mechanism).
 
 :::

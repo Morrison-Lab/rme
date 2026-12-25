@@ -1,12 +1,4 @@
-:::{.notes}
-
-In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs),
-we learned how to fit outcome-only models of the form $p(X=x|\theta)$
-to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) data $\vx = (x_1,…,x_n)$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
-
-Now, we apply the same procedure to [linear regression models](#def-lm-general-form):
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-1.qmd >}}
 
 ---
 
@@ -108,6 +100,10 @@ $$
 \ea
 $$ {#eq-linreg-loglik}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-loglik.qmd >}}
+
 ## Score function
 
 $$
@@ -208,6 +204,10 @@ $$
 \ea
 $$
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-score.qmd >}}
+
 ## Solving the score equation
 
 To find the [maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (MLE),
@@ -263,6 +263,10 @@ $$
 && \text{(matrix formulation of ordinary least squares / MLE vector)}
 \ea
 $$
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
 
 ---
 
@@ -326,6 +330,10 @@ Expressed as a summation, the [Hessian matrix](https://morrison-lab.github.io/md
 
 $$\hess = -\frac{1}{\ss} \sumin \vx_i \tp{\vx_i}$${#eq-lm-hess}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-hessian.qmd >}}
+
 ---
 
 ## Alternative approach using matrix derivatives
@@ -347,9 +355,7 @@ $$ {#eq-linreg-score}
 
 ---
 
-::: notes
-Let's switch to matrix-vector notation:
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-2.qmd >}}
 
 The sum of squared deviations can be rewritten in vector notation using the inner product:
 
@@ -377,9 +383,7 @@ $$
 
 ---
 
-::: notes
-We will use some results from [vector calculus](https://morrison-lab.github.io/mds/vector-calculus.html):
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-3.qmd >}}
 
 Differentiating each term in the expanded sum-of-squared-deviations quadratic form with respect to $\vb$:
 
@@ -473,3 +477,6 @@ Similarly (not shown):
 $$
 \es^2_{\text{ML}} = \frac{1}{n} \tp{(\vy - \mX\evb)}(\vy - \mX\evb)
 $$
+
+For the birthweight [model with interactions](#eq-BW-lm-interact),
+this [estimate](@sds:def-estimate) is `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)` g$^2$ (@exm-linreg-loglik).

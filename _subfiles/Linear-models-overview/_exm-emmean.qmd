@@ -1,5 +1,5 @@
 :::{#exm-emmean}
-#### Mean LDL by hormone therapy group in HERS
+#### Mean LDL after one year by hormone therapy group in HERS
 
 <!-- no-figure: the result is one mean for each of two groups. -->
 

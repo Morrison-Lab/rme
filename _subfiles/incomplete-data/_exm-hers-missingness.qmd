@@ -30,7 +30,7 @@ pct_missing <- sprintf(
 )
 ```
 
-@fig-hers-missingness shows a [logistic regression](logistic-regression.qmd#def-logistic-regression) of the [observation indicator](#def-observation-indicator) on baseline variables,
+@fig-hers-missingness shows a [logistic regression](logistic-regression.qmd#def-logistic-regression) of the [observation indicator](#def-observation-indicator) on baseline variables, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 using the `r format(nobs(observed_fit), big.mark = ",")` women who have all of them.
 In the whole study, the year 1 value is missing for `r pct_missing[2]`% of women who rated their health poor or fair,
 and for `r pct_missing[1]`% of the other women.
@@ -39,7 +39,7 @@ with a 95% [confidence interval](@sds:def-confidence-interval) from `r sprintf("
 That confidence interval excludes 1,
 so the values don't appear to be [missing completely at random](#def-mcar).
 
-The values might be [missing at random](#def-mar) given these baseline variables.
+The values might be [missing at random](#def-mar) given these baseline variables. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 The [data](@sds:def-data-set) can't confirm it,
 because the year 1 values that would tell us are the missing ones.
 

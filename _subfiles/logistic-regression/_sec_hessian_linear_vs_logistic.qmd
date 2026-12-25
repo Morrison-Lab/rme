@@ -1,0 +1,10 @@
+Compare with [the linear regression Hessian](Linear-models-overview.qmd#eq-lm-hess):
+
+$$
+\ba
+\llik''(\vb) &= -\frac{1}{\ss}\sumin \ub{\vx_i}_{(p+1) \times 1} \ub{\vx_i'}_{1 \times (p+1)}
+&& \text{(linear-model Hessian)}
+\\ &= -\ub{\mX\'}_{(p+1) \times n} \ub{\matr{D}^{-1}}_{n \times n} \ub{\mX}_{n \times (p+1)}
+&& \text{(matrix form: here } \matr{D} = \ss \idmat_{n \times n} \text{, so } \matr{D}^{-1} = \frac{1}{\ss}\idmat_{n \times n} \text{)}
+\ea
+$${#eq-linear-hess}

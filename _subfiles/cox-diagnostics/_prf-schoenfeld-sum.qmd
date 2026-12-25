@@ -1,0 +1,21 @@
+::: proof
+Let $\vec{r}^S_i$ be the [vector](@lads:def-column-vector) of [Schoenfeld residuals](#def-schoenfeld-residual) of the subject who fails at $t_i$.
+It subtracts the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean), $\samplemean{\vx}{i}(\evb)$, from that subject's [covariate vector](@sds:def-slr-covariate-vector), $\vx_{(i)}$. <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+So the [sum](@mds:def-summation) of these vectors is the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) at the [estimates](@sds:def-estimate):
+
+$$
+\ba
+\sumto{i}{K} \dims{\vec{r}^S_i}{p \times 1}
+&= \sumto{i}{K} \devof{\vx_{(i)}}{\samplemean{\vx}{i}(\evb)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+&& \text{(definition)}
+\\
+&= \underbrace{\score^*(\evb)}_{p \times 1}
+&& \text{(partial score)}
+\\
+&= \mathbf{0}_{p \times 1}
+&& (\evb \text{ makes it 0})
+\ea
+$$ {#eq-schoenfeld-sum-steps}
+
+Element $k$ of this vector equation is @eq-schoenfeld-sum.
+:::

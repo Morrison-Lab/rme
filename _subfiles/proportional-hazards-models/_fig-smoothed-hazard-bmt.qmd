@@ -1,0 +1,27 @@
+:::{#fig-smoothed-hazard-bmt}
+
+```{r}
+#| label: bmt-smooth-hazard-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Three smooth curves over about 1200 days. High-risk AML rises to a
+#|   peak near day 60 and then falls steeply, ALL starts lower and falls
+#|   less steeply, and low-risk AML is lowest and falls slowly. After about
+#|   day 800, the curves for high-risk AML and ALL drop below the curve for
+#|   low-risk AML and reach zero near day 1000.
+ggplot(bmt_smooth) +
+  aes(x = days, y = hazard, color = group) +
+  geom_line() +
+  coord_cartesian(xlim = c(0, 1200)) +
+  labs(
+    x = "Days since transplant",
+    y = "Smoothed hazard (per day)",
+    color = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Smoothed [hazards](intro-to-survival-analysis.qmd#def-hazard) of relapse or death in the `bmt` [data](@sds:def-data-set).
+
+:::

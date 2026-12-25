@@ -1,0 +1,38 @@
+::: {#exr-prac-glm-score-interpretation}
+#### Interpreting the Poisson regression score equations
+
+Consider the [score equations](@sds:def-score-equation) of @eq-prac-glm-score-equations from [Exercise @exr-prac-glm-score-equations].
+
+State the condition that the score equations imply on the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\emean_i$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+These equations hold at the [maximum likelihood estimate](@sds:def-mle) $\evb$,
+where $\mean_i$ takes its [fitted value](#def-fitted-value)
+$\emean_i \eqdef \exp{\ecoef{0} + \ecoef{1} \predvar_i}$.
+
+The first equation says $\sumto{i}{\nobs} \outvar_i = \sumto{i}{\nobs} \emean_i$:
+the total fitted count equals the total observed count.
+
+The second equation says $\sumto{i}{\nobs} \predvar_i \outvar_i = \sumto{i}{\nobs} \predvar_i \emean_i$:
+the fitted counts are balanced against observed counts,
+weighted by $\predvar_i$.
+
+More generally,
+these [score equations](@sds:def-score-equation) say that the **[residuals](linear-model-diagnostics.qmd#def-resid-fitted) $(\outvar_i - \emean_i)$
+are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors)
+to each predictor column**:
+for each predictor $j$, the residual vector $(\vy - \est{\vec{\mean}})$ satisfies <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\tp{\vx_j}(\vy - \est{\vec{\mean}}) = 0,
+$$ {#eq-prac-glm-score-orthogonality}
+
+where $\vx_j \eqdef \tp{(\predvar_{1j}, \ldots, \predvar_{\nobs j})} \in \reals^\nobs$ is the column of $j$-th <!-- check-term-links: allow: ordinary English in an exercise statement -->
+predictor values across observations.
+This system of equations is the GLM analogue of the [OLS](@sds:def-ols) [normal equations](@sds:def-normal-equations).
+
+:::

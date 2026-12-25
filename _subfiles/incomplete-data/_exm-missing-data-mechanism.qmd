@@ -5,7 +5,7 @@
 
 Suppose a laboratory can't detect an LDL value under 20 mg/dL,
 and records every other value.
-Whatever the baseline LDL $\predvar$ is,
+Whatever the baseline LDL $\predvar$ is, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 the [mechanism](#def-missing-data-mechanism) for year 1 LDL is
 
 $$

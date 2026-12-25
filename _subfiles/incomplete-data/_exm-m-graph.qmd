@@ -2,7 +2,7 @@
 #### Graphs for the three mechanisms
 
 @fig-m-graph draws a [missingness graph](#def-m-graph) for each of @exm-mcar, @exm-mar, and @exm-mnar,
-with baseline LDL as $\Predvar$ and year 1 LDL as $\Outvar$.
+with baseline LDL as $\Predvar$ and year 1 LDL as $\Outvar$. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 The arrows into $R$ say why values are missing:
 
 - There is no arrow into $R$ when values are [missing completely at random](#def-mcar).

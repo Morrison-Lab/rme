@@ -15,11 +15,27 @@ AIC(gam1, gam2, gam3)
 # Book's question: does year belong, and does it need a smooth?
 gam0 <- gam(wage ~ s(age, k = 5) + education, data = Wage)
 anova(gam0, gam2, gam1, test = "F")
-
-par(mfrow = c(1, 3))
-plot(gam1, shade = TRUE, seWithMean = TRUE,
-     main = "GAM1: s(year) + s(age) + education")
 ```
+
+@fig-lab-gam-continuous shows the two smooths of `gam1`.
+
+::::{#fig-lab-gam-continuous}
+
+```{r}
+#| label: lab-gam-plot-r
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Two panels of partial effects on wage, with bands. The effect of year rises in nearly a straight line, from about 3 thousand dollars below average in 2003 to about 4 thousand above in 2009. The effect of age rises from about 37 thousand dollars below average at age 18 to about 7 thousand above near age 47, then falls to about 14 thousand below at age 80, where the band is widest."
+par(mfrow = c(1, 2))
+plot(gam1, scheme = 1, seWithMean = TRUE)
+```
+
+Partial effects of year and age on wage, in thousands of dollars,
+in the model `gam1`, which also adjusts for education.
+The shaded bands are two [standard errors](@sds:def-SE) on each side.
+
+::::
+
 #### Python
 ```{python}
 #| eval: false

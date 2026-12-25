@@ -1,0 +1,6 @@
+::::{#rem-local-regression-fitted-curve}
+#### From local fits to a fitted curve
+
+To get the entire fitted curve, repeat for a dense grid of $x_0$
+values and connect the resulting predictions.
+::::

@@ -1,0 +1,88 @@
+:::{#exm-modified-poisson-wcgs}
+
+#### Risk ratios for behavior pattern in the WCGS
+
+We fit three models of coronary heart disease on behavior pattern and age
+to the `wcgs` [data](@sds:def-data-set),
+all with a [log link](Intro-to-GLMs.qmd#def-link-function).
+`geepack::geeglm()` reports robust [standard errors](@sds:def-SE)
+when each person is their own cluster.
+
+```{r}
+#| code-fold: show
+wcgs_rr <- wcgs |>
+  mutate(
+    across(where(is.labelled), haven::as_factor),
+    dibpat = relevel(dibpat, ref = "Type B"),
+    chd = as.integer(chd69 == "Yes"),
+    person = row_number()
+  )
+
+rr_log_binomial <- glm(
+  chd ~ dibpat + age,
+  family = binomial(link = "log"),
+  data = wcgs_rr,
+  start = c(log(mean(wcgs_rr$chd)), 0, 0)
+)
+rr_poisson <- glm(
+  chd ~ dibpat + age,
+  family = poisson(link = "log"),
+  data = wcgs_rr
+)
+rr_modified <- geepack::geeglm(
+  chd ~ dibpat + age,
+  family = poisson(link = "log"),
+  id = person,
+  data = wcgs_rr
+)
+stopifnot(rr_log_binomial$converged, rr_poisson$converged)
+
+rr_row <- function(fit, model) {
+  est <- unname(coef(fit)["dibpatType A"])
+  se <- summary(fit)$coefficients["dibpatType A", 2]
+  data.frame(
+    model = model,
+    rr = exp(est),
+    se = se,
+    low = exp(est - qnorm(0.975) * se),
+    high = exp(est + qnorm(0.975) * se)
+  )
+}
+rr_models <- rbind(
+  rr_row(rr_log_binomial, "Log-binomial"),
+  rr_row(rr_poisson, "Poisson"),
+  rr_row(rr_modified, "Modified Poisson")
+)
+rr_models
+```
+
+In @fig-modified-poisson-wcgs,
+the three [risk ratio](binary-outcome-associations.qmd#def-RR) [estimates](@sds:def-estimate) agree to two digits.
+The [standard error](@sds:def-SE) of the [log](@mds:def-natural-log) risk ratio is `r sprintf("%.3f", rr_models$se[2])` from the [Poisson model](@sds:def-poisson-regression),
+and `r sprintf("%.3f", rr_models$se[3])` from the modified Poisson model.
+The log-binomial model gives `r sprintf("%.3f", rr_models$se[1])`.
+
+:::{#fig-modified-poisson-wcgs}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same."
+rr_models |>
+  mutate(model = factor(model, levels = rev(model))) |>
+  ggplot() +
+  aes(x = rr, y = model, xmin = low, xmax = high) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_pointrange() +
+  scale_x_log10(breaks = seq(1, 3, by = 0.5)) +
+  labs(x = "Risk ratio, Type A against Type B (log scale)", y = NULL) +
+  theme_bw(base_size = 14)
+```
+
+Age-adjusted [risk ratios](binary-outcome-associations.qmd#def-RR) of coronary heart disease for Type A against Type B behavior,
+with 95% [confidence intervals](@sds:def-confidence-interval).
+The horizontal axis is [logarithmic](@mds:def-natural-log), so that each estimate sits in the middle of its interval, <!-- check-term-links: allow: the interval is the confidence interval linked in the sentence before -->
+and its tick marks are half a unit apart, which keeps the numbers from crowding.
+
+:::
+
+:::
