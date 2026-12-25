@@ -1,9 +1,8 @@
 ::: notes
 
-The treatment is independent of the potential outcomes
-in a perfectly conducted [randomized trial](#sec-causal-rct).
+@thm-estimands-equal applies to a perfectly conducted [randomized trial](#sec-causal-rct).
 In observational studies,
-these three estimands can differ substantially.
+the [ATE](#def-ate), [ATT](#def-att), and [ATU](#def-atu) can differ substantially.
 The choice of estimand depends on the research question.
 
 :::

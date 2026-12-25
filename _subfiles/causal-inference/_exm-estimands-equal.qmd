@@ -5,7 +5,7 @@ Suppose instead that half of the patients with each severity in @exm-estimands-d
 and that a lottery picks them.
 Every patient has the same chance of treatment,
 so the treatment is [independent](@pds:def-indpt) of the [potential outcomes](#def-potential-outcomes),
-and @thm-estimands-equal says that the three estimands are equal.
+and @thm-estimands-equal says that the ATE, [ATT](#def-att), and [ATU](#def-atu) are equal.
 
 The numbers agree.
 The treated and the untreated each have
