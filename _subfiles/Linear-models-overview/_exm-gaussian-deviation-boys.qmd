@@ -1,0 +1,22 @@
+:::{#exm-gaussian-deviation-boys}
+#### Deviations of boys born at 38 weeks
+
+<!-- no-figure: the example computes one probability in two ways. -->
+
+Suppose that the birthweights of boys born at 38 weeks have a [Gaussian distribution](@pds:def-normal)
+with mean `r boy_mean` g and [standard deviation](@pds:def-sd) 180 g.
+Then their [deviations](#def-deviation-subpop-mean) have a Gaussian distribution
+with mean 0 g and standard deviation 180 g.
+
+```{r}
+#| label: exm-gaussian-deviation-calc
+#| code-fold: show
+# `boy_mean` and `boy_weight` are defined in _exm-deviation-boy.qmd,
+# which has to be included first.
+pnorm(boy_weight, mean = boy_mean, sd = 180)
+pnorm(boy_weight - boy_mean, mean = 0, sd = 180)
+```
+
+Both lines give the [probability](@pds:def-probability) of weighing less than the boy in @exm-deviation-boy,
+`r round(pnorm(boy_weight, mean = boy_mean, sd = 180), 2)`.
+:::

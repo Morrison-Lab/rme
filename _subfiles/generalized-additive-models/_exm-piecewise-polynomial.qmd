@@ -1,0 +1,6 @@
+::::{#exm-piecewise-polynomial}
+#### Unconstrained piecewise polynomial parameter count
+
+Without any continuity constraint, an unconstrained piecewise polynomial has $(K+1)(d+1)$ free coefficients ($d+1$ per piece, $K+1$ pieces) and can have **jumps and corners** at every knot --- basically $K+1$ independent polynomial fits glued side by side.
+That's almost always *too* flexible.
+::::

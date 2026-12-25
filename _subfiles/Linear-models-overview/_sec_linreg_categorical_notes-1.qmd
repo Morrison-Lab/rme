@@ -1,0 +1,13 @@
+::: notes
+For example, consider the `r nrow(hers_dm)` women in HERS who had diabetes at baseline.
+Each of them reported whether she took insulin
+and whether she took diabetes pills.
+We put them in three groups:
+
+- "none": neither pills nor insulin
+- "pills": pills but no insulin
+- "insulin": insulin, with or without pills
+
+@tbl-hers-dm-data shows the first few women,
+and @tbl-hers-dm-summary provides summary [statistics](@sds:def-statistic) for each group.
+:::

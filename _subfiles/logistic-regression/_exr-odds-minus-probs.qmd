@@ -1,0 +1,7 @@
+:::{#exr-odds-minus-probs}
+
+Find the difference between
+an odds $\omega$ and its corresponding probability $\pi$,
+as a function of $\pi$.
+
+:::

@@ -1,0 +1,23 @@
+:::{#fig-hers-resid-fitted-lm2}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins."
+hers_diag2 <- hers |>
+  dplyr::mutate(
+    .fitted = fitted(hers_lm2),
+    .resid = residuals(hers_lm2)
+  )
+
+ggplot(hers_diag2, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.3) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  facet_wrap(~statins, labeller = label_both) +
+  xlab("Fitted values") +
+  ylab("Residuals") +
+  theme_bw()
+```
+
+[Residuals](linear-model-diagnostics.qmd#def-resid-fitted) vs [fitted values](Linear-models-overview.qmd#def-fitted-value) for `hers_lm2` (interaction model)
+
+:::

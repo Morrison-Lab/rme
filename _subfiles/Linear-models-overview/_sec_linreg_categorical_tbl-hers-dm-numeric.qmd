@@ -1,0 +1,12 @@
+::: {#tbl-hers-dm-numeric}
+
+```{r}
+#| code-fold: show
+hers_dm_lm1 <- lm(glucose ~ X, data = hers_dm)
+hers_dm_lm1 |>
+  parameters() |>
+  print_md()
+```
+
+Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
+:::

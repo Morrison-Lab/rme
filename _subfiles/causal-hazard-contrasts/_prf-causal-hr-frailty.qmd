@@ -1,0 +1,39 @@
+::: proof
+Let $\mathcal{S}_t$ be the event that a person is an [always-survivor](#def-always-survivors) at time $t$. <!-- check-term-links: allow: a set of outcomes, as in the pds definition -->
+Given $Z$, the event time $T(a)$ is independent of the other [potential](causal-inference.qmd#def-potential-outcomes) event time, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so also conditioning on the other time doesn't change the [hazard](intro-to-survival-analysis.qmd#def-hazard) of $T(a)$.
+For an always-survivor with [frailty](#def-frailty) $z$, that hazard is therefore $z \, g_a(t)$.
+The hazard of $T(a)$ among all the always-survivors is the mean of these hazards.
+[The theorem on the hazard of a mixed population](proportional-hazards-models.qmd#thm-population-hazard) gives the reason for $K$ groups,
+and the same steps work for a [continuous](@pds:def-continuous-rv) frailty,
+with an [integral](@mds:def-integral) over $z$ in place of the [sum](@mds:def-summation):
+
+$$
+\ba
+\haz_a^*(t)
+&= \condE{Z \, g_a(t)}{\mathcal{S}_t}
+&& \text{(mean hazard)}
+\\
+&= g_a(t) \, \condE{Z}{\mathcal{S}_t}
+&& \text{(factor out)}
+\ea
+$$ {#eq-causal-hr-frailty-mean}
+
+The mean frailty of the always-survivors is the same number for $a = 1$ and $a = 0$,
+so it cancels:
+
+$$
+\ba
+\hazratio^*(t)
+&= \frac{\haz_1^*(t)}{\haz_0^*(t)}
+&& \text{(definition)}
+\\
+&= \frac{g_1(t) \, \condE{Z}{\mathcal{S}_t}}{g_0(t) \, \condE{Z}{\mathcal{S}_t}}
+&& \text{(substitute)}
+\\
+&= \frac{g_1(t)}{g_0(t)}
+&& \text{(cancel)}
+\ea
+$$ {#eq-causal-hr-frailty-cancel}
+
+:::

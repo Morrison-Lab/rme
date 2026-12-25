@@ -1,0 +1,14 @@
+:::{#def-frailty}
+#### Frailty
+
+A person's **frailty** is a positive number $Z$ that multiplies the person's [hazard](intro-to-survival-analysis.qmd#def-hazard),
+and that nobody has measured
+[@martinussen2020subtleties; @wiktionary_frailty].
+Let $g_a(t)$ be the hazard of the [potential](causal-inference.qmd#def-potential-outcomes) event time $T(a)$ for a person with frailty 1. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the hazard of $T(a)$ for a person with frailty $z$ is
+
+$$
+\haz_a(t \given z) = z \, g_a(t)
+$$ {#eq-frailty}
+
+:::

@@ -40,7 +40,7 @@ files on Canvas).
 - A textbook on generalized linear [mixed models](intro-multilevel-models.qmd#def-mixed-model) is Stroup, Walter W.
   *Generalized Linear Mixed Models: Modern Concepts, Methods and <!-- check-forward-crossrefs: allow: a book title --> <!-- check-serial-comma: allow -->
   Applications* (Routledge):
-  <https://www.routledge.com/Generalized-Linear-Mixed-Models-Modern-Concepts-Methods-and-Applications/Stroup/p/book/9781439815120>
+  <https://www.routledge.com/Generalized-Linear-Mixed-Models-Modern-Concepts-Methods-and-Applications/Stroup-Ptukhina-Garai/p/book/9781498755566>
 
 The "self-learning" books by Kleinbaum and Klein are less mathematical
 than this course, but provide lots of helpful practice problems:

@@ -24,6 +24,10 @@
 
 {{< include _subfiles/Linear-models-overview/_thm_est_se_mean.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-est-se-mean.qmd >}}
+
 ---
 
 #### In R

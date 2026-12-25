@@ -1,0 +1,4 @@
+::: notes
+We repeat the same checks for the [interaction](Intro-to-GLMs.qmd#def-interaction) model
+(`hers_lm2`, @eq-hers-interact, fitted in @tbl-hers-lm2).
+:::
