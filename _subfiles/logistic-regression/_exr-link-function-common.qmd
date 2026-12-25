@@ -4,7 +4,7 @@
 Consider the two models of
 [Exercise @exr-link-function-choice].
 
-Give one practical advantage of the link
+Give one practical advantage of the [link](Intro-to-GLMs.qmd#def-link-function)
 that is more commonly used for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var).
 :::
 

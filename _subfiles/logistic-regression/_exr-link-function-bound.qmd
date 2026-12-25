@@ -1,7 +1,7 @@
 ::: {#exr-link-function-bound}
 #### Bounding the log-link probability
 
-Consider the log-link model of Researcher B
+Consider the [log-link](Intro-to-GLMs.qmd#def-link-function) model of Researcher B
 in [Exercise @exr-link-function-choice].
 
 For this model,
