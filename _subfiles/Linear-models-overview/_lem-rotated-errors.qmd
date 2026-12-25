@@ -32,7 +32,7 @@ $$
 $$ {#eq-rotated-errors-inverse}
 
 The [errors](@sds:def-noise) are [independent](@pds:def-indpt),
-so their [joint density](@pds:def-joint-density-mass) at $\vec{w} = \tp{(w_1, \ldots, w_{\nobs})}$ is the product of $\nobs$ [Gaussian](@pds:def-normal) [densities](@pds:def-pdf):
+so their [joint density](@pds:def-joint-density-mass) at $\vec{w} = \tp{(w_1, \ldots, w_{\nobs})}$ is the product of $\nobs$ [Gaussian densities](@pds:def-normal):
 
 $$
 \ba
@@ -99,8 +99,8 @@ $$
 \ea
 $$ {#eq-rotated-density}
 
-The fifth step uses the theorem [Orthogonal matrices preserve length](@lads:thm-orthogonal-norm).
-The last line is a product of $\nobs$ [standard Gaussian](@pds:def-std-normal) [densities](@pds:def-pdf),
+The fifth step uses the [theorem](@mcs:def-theorem) [Orthogonal matrices preserve length](@lads:thm-orthogonal-norm).
+The last line is a product of $\nobs$ [standard Gaussian densities](@pds:def-std-normal),
 one for each $z_j$,
 so the $Z_j$ are [independent standard Gaussian variables](@pds:thm-indpt-density).
 :::

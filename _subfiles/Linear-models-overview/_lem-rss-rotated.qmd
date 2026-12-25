@@ -14,7 +14,7 @@ $$ {#eq-reduced-model-holds}
 
 where $\veps$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with positive [variance](@pds:def-variance) $\ss$.
 Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
-such that both [residual sums of squares](@sds:def-rss) are sums of squares of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\veps}$.
+such that both [residual sums of squares](@sds:def-rss) are [sums](@mds:def-summation) of [squares](@mds:def-square) of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\veps}$.
 For either model, with $r$ [coefficients](#def-linear-predictor) ($p_1$ or $p_2$ of them):
 
 $$
@@ -24,7 +24,7 @@ $$ {#eq-rss-rotated}
 
 ::: proof
 *Choosing $\mat{U}$.*
-The $p_2$ [columns](@lads:def-matrix-column) of $\mX_1$ are [linearly independent](@lads:def-linearly-independent),
+The $p_2$ [columns of](@lads:def-matrix-column) $\mX_1$ are [linearly independent](@lads:def-linearly-independent),
 because $\mX_1$ has [rank](@lads:def-rank) $p_2$.
 So we can [add vectors to them](@lads:thm-extend-basis) to get a [basis](@lads:def-basis) of $\reals^{\nobs}$.
 Apply the [Gram-Schmidt process](@lads:def-gram-schmidt) to this basis, in order,
@@ -36,11 +36,11 @@ Therefore,
 $\vec{u}_1, \ldots, \vec{u}_{p_1}$ span the [column space](@lads:def-column-space) of $\mX_0$,
 and $\vec{u}_1, \ldots, \vec{u}_{p_2}$ span the column space of $\mX_1$.
 
-*The difference between $\vY$ and its [fitted values](#def-fitted-value).*
+*Subtracting the [fitted values](#def-fitted-value) from $\vY$.*
 In a model with $r$ [coefficients](#def-linear-predictor),
 the vector of [fitted values](#def-fitted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its [design matrix](@sds:def-design-matrix),
-and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that space.
-So we can use the theorem [Projecting with an orthonormal basis](@lads:thm-projector-onb)
+and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that [column space](@lads:def-column-space).
+So we can use the [theorem](@mcs:def-theorem) [Projecting with an orthonormal basis](@lads:thm-projector-onb)
 and the theorem [Coordinates in an orthonormal basis are dot products](@lads:thm-orthonormal-expansion):
 
 $$
@@ -83,7 +83,7 @@ $$
 \ea
 $$ {#eq-rotated-coordinate}
 
-*The sum of squares.*
+*The [sum](@mds:def-summation) of [squares](@mds:def-square).*
 
 $$
 \ba
