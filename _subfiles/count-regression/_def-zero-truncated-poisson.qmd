@@ -1,0 +1,15 @@
+:::{#def-zero-truncated-poisson}
+#### Zero-truncated Poisson distribution
+
+Let $W$ be a [Poisson](@pds:def-poisson) [random variable](@pds:def-random-variable) with [mean](@pds:def-expectation) $\mean_0 > 0$:
+$W \sim \Pois(\mean_0)$.
+The **zero-truncated Poisson distribution** with parameter $\mean_0$
+is the [conditional distribution](@pds:def-cond-distribution) of $W$ given that $W > 0$
+[@wikipedia_zero-truncated_poisson_distribution].
+If $\Outvar$ has this [distribution](@pds:def-distribution),
+then for every $\outvar$:
+
+$$
+\Prf{\Outvar = \outvar} \eqdef \condPr{W = \outvar}{W > 0}
+$$ {#eq-def-ztp}
+:::
