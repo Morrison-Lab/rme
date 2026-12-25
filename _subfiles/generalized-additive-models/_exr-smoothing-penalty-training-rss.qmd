@@ -2,7 +2,7 @@
 
 Use the [smoothing spline](#def-smoothing-spline) in @eq-smoothing-spline-objective, defined in [Exercise @exr-smoothing-penalty].
 
-Determine the training [residual sum of squares](@sds:def-rss) of $\est{g}$ as $\l \to 0$.
+Determine the training [residual sum of squares](@sds:def-rss) of $\est{g}$ as $\l \to 0$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 ::::
 
@@ -11,7 +11,7 @@ Determine the training [residual sum of squares](@sds:def-rss) of $\est{g}$ as $
 
 ::::{#sol-smoothing-penalty-training-rss}
 
-As $\l \to 0$, the [spline](#def-spline) interpolates every training point, so $\est{g}(\predvar_i) = \outvar_i$ for each $i$.
+As $\l \to 0$, the [spline](#def-spline) interpolates every training point, so $\est{g}(\predvar_i) = \outvar_i$ for each $i$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 Each residual is then zero: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 $$
@@ -26,6 +26,6 @@ $$
 \end{aligned}
 $$ {#eq-smoothing-penalty-training-rss}
 
-So the training [residual sum of squares](@sds:def-rss) is zero, which is the overfit extreme.
+So the training [residual sum of squares](@sds:def-rss) is zero, which is the overfit extreme. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 ::::

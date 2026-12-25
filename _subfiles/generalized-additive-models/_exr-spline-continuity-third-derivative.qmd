@@ -2,7 +2,7 @@
 
 Use the truncated power basis and the two [cubics](@mds:def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise @exr-spline-continuity]. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
-State the highest order of [derivative](@mds:def-derivative) that is [continuous](@mds:def-continuous) at the knot $\xi$, by comparing the third derivatives of $f_1$ and $f_2$.
+State the highest order of [derivative](@mds:def-derivative) that is [continuous at](@mds:def-continuous) the knot $\xi$, by comparing the third derivatives of $f_1$ and $f_2$.
 
 ::::
 
@@ -31,7 +31,7 @@ $$ {#eq-spline-continuity-third-derivative-diff}
 
 The difference in @eq-spline-continuity-third-derivative-diff is nonzero whenever $\b_4 \ne 0$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 So the third [derivative](@mds:def-derivative) jumps at the knot.
-The function and its first and [second derivatives](@mds:def-second-derivative) are [continuous](@mds:def-continuous) at the knot.
+The function and its first and [second derivatives](@mds:def-second-derivative) are [continuous at](@mds:def-continuous) the knot.
 Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 ::::

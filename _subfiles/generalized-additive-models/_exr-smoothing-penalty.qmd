@@ -16,8 +16,8 @@ Determine the limiting form of $\est{g}$ as $\l \to \infty$.
 ::::{#sol-smoothing-penalty}
 
 As $\l \to \infty$, the roughness penalty in @eq-smoothing-spline-objective dominates the [residual sum of squares](@sds:def-rss).
-The penalty is zero only when $g^{\prime\prime}(t) = 0$ for all $t$.
-The only functions with a zero [second derivative](@mds:def-second-derivative) everywhere are [linear functions](@mds:def-linear-function), $g(\predvar) = a + b \predvar$.
+The penalty is zero only when $g^{\prime\prime}(t) = 0$ for all $t$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+The only functions with a zero [second derivative](@mds:def-second-derivative) everywhere are [linear functions](@mds:def-linear-function), $g(\predvar) = a + b \predvar$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 So $\est{g}$ converges to the ordinary least-squares line.
 
 ::::

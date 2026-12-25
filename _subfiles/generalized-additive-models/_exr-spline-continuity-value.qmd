@@ -28,6 +28,6 @@ f_2(\xi) - f_1(\xi)
 $$ {#eq-spline-continuity-value-diff}
 
 Adding $f_1(\xi)$ to both sides of @eq-spline-continuity-value-diff gives $f_2(\xi) = f_1(\xi)$.
-The function $f$ is therefore [continuous](@mds:def-continuous) at the knot.
+The function $f$ is therefore [continuous at](@mds:def-continuous) the knot.
 
 ::::
