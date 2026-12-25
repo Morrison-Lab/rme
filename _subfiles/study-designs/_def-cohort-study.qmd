@@ -1,0 +1,11 @@
+:::{#def-cohort-study}
+#### Cohort study
+
+<!-- def-prose-ok: a way to choose and follow people, with no formula of its own -->
+
+A **cohort study** chooses a group of people (the *cohort*),
+records their exposures,
+and follows them over time to see who develops the [outcome](Intro-to-GLMs.qmd#def-outcome)
+[@wikipedia_cohort_study].
+The investigators don't assign the exposures.
+:::

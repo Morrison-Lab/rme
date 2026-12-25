@@ -1,0 +1,10 @@
+:::{#def-swimmer-plot}
+#### Swimmer plot (swimmer chart)
+
+<!-- def-prose-ok: a kind of graph; the examples that follow show it -->
+
+A **swimmer plot**, also called a **swimmer chart**, has one horizontal bar for each person.
+The bar's length is the time that the person was followed.
+Colors and symbols on the bar show what happened to the person, and when
+[@swimplot].
+:::

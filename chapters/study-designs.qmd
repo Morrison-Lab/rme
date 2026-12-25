@@ -33,6 +33,40 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
   and [odds ratios](binary-outcome-associations.qmd#def-OR)
 :::
 
+# Studies that follow people over time {#sec-follow-up-studies}
+
+Some studies follow people forward from an exposure to an [outcome](Intro-to-GLMs.qmd#def-outcome).
+In a [randomized trial](causal-inference.qmd#sec-causal-rct),
+the investigators assign the exposure at [random](@pds:def-random).
+In a cohort study, they only observe it.
+
+{{< include _subfiles/study-designs/_setup-swimmer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-cohort-study.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-cohort-study.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-swimmer-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-swimmer-trial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-swimmer-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+The R package [`swimplot`](https://cran.r-project.org/package=swimplot) draws [swimmer plots](#def-swimmer-plot) with less code.
+It is built on `ggplot2`, which draws the plots on this page.
+
 # Case-control studies {#sec-control-sampling}
 
 {{< include _subfiles/study-designs/_sec-control-sampling-intro.qmd >}}
