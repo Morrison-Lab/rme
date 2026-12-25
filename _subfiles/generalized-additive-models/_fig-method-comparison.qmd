@@ -23,7 +23,9 @@ ggplot(bands) +
   theme(legend.position = "bottom")
 ```
 
-Seven ways to fit the same `r n` [observations](@sds:def-observation) differ most where the true curve bends.
-The dots are the observations, and the shaded regions are 95% pointwise [confidence bands](@sds:def-confidence-interval) for the mean.
+Seven ways to fit the same `r n` [observations](@sds:def-observation) differ most
+where the true curve bends.
+The dots are the observations,
+and the shaded regions are 95% pointwise [confidence bands](@sds:def-confidence-interval) for the mean.
 
 ::::
