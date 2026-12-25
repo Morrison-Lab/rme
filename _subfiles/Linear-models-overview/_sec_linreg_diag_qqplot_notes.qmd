@@ -21,7 +21,7 @@ Each point corresponds to one observation:
   For the common midpoint choice $p_i=(i-0.5)/n$,
   the sample quantile at $p_i$ equals $\stdresid_{(i)}$. <!-- check-index-parens: allow: an order statistic -->
   More generally,
-  `qqnorm()` pairs the $i$th ordered standardized residual
+  `qqnorm()` pairs the $i$th ordered standardized residual <!-- check-term-links: allow: "pairs" is a verb here -->
   with the corresponding theoretical quantile
   computed from its plotting position.
   So both labels are correct:
