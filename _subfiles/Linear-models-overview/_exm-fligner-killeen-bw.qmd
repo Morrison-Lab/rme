@@ -21,15 +21,13 @@ score_mean <- mean(fligner_scores$score)
 score_var <- var(fligner_scores$score)
 fk_stat <- sum(group_scores$n_g * (group_scores$mean_g - score_mean)^2) /
   score_var
-round(fk_stat, 4)
+round(fk_stat, 6)
 
 fligner_bw <- fligner.test(resid_lm2 ~ sex, data = diag_bw)
 fligner_bw
 ```
 
-The two [statistics](@sds:def-test-statistic) agree to four decimal places.
-(They can differ after that,
-because rounding inside the computer can break a tie between two values.)
+The two [statistics](@sds:def-test-statistic) agree.
 With $p = `r round(fligner_bw$p.value, 2)`$,
 the [data](@sds:def-data-set) are again compatible with equal [residual variances](@sds:def-irreducible-error).
 :::

@@ -15,6 +15,8 @@ five common tests are:
 
 #### Tests for equal variances across groups
 
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
+
 {{< include _subfiles/Linear-models-overview/_def-levene-test.qmd >}}
 
 {{< slidebreak >}}
@@ -58,6 +60,8 @@ five common tests are:
 ---
 
 #### Test for normality of standardized residuals
+
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
 
 {{< include _subfiles/Linear-models-overview/_def-shapiro-wilk-test.qmd >}}
 
