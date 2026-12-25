@@ -1,0 +1,30 @@
+::: {#exr-prac-glm-components}
+#### Identifying GLM components
+(adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 5)
+
+A [GLM](Intro-to-GLMs.qmd#def-glm) has three components:
+the [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution),
+the [link function](Intro-to-GLMs.qmd#def-link-function) $\link$,
+and the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\lp{\vx}$.
+
+Consider modeling the [probability](@pds:def-probability) of a [binary outcome](@sds:def-binary-var) (disease/no disease)
+as a function of continuous predictors,
+using the logit link.
+
+Identify the three components of the GLM. <!-- check-term-links: allow: "Identify" is an instruction here -->
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+[Logistic regression](logistic-regression.qmd#def-logistic-regression):
+
+1. **Outcome distribution**: $Y_i \mid \vx_i \simind \text{Bernoulli}(\pi_i)$
+2. **Link function**: logit link, $g(\pi) = \logf{\pi/(1-\pi)}$
+3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+
+The mean function (inverse link) is:
+$\pi_i = \expit(\eta_i) = \frac{e^{\eta_i}}{1 + e^{\eta_i}}$.
+
+:::

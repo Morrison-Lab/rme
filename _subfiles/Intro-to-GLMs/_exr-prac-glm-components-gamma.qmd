@@ -1,0 +1,23 @@
+::: {#exr-prac-glm-components-gamma}
+#### Identifying GLM components for a positive outcome
+
+Consider modeling a [continuous](@sds:def-continuous-var), strictly positive [outcome](Intro-to-GLMs.qmd#def-outcome)
+using a gamma distribution and [log link](Intro-to-GLMs.qmd#def-link-function).
+
+Identify the three components of the [GLM](Intro-to-GLMs.qmd#def-glm), <!-- check-term-links: allow: "Identify" is an instruction here -->
+as in [Exercise @exr-prac-glm-components].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Gamma regression with log link: <!-- check-term-links: allow: this is the gamma GLM, not the gamma AFT model of the survival chapters -->
+
+1. **Outcome distribution**: $Y_i \mid \vx_i \simind \text{Gamma}(\text{mean} = \mu_i)$
+2. **Link function**: log link, $g(\mu) = \logf{\mu}$
+3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+
+The mean function is: $\mu_i = e^{\eta_i}$.
+
+:::

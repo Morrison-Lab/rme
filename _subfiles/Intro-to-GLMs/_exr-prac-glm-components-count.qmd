@@ -1,0 +1,24 @@
+::: {#exr-prac-glm-components-count}
+#### Identifying GLM components for count data
+
+Consider modeling [count data](@sds:def-count) ([number of events](@sds:def-count) per [person-year](@mds:def-person-years))
+as a function of continuous predictors,
+using the log link.
+
+Identify the three components of the [GLM](Intro-to-GLMs.qmd#def-glm), <!-- check-term-links: allow: "Identify" is an instruction here -->
+as in [Exercise @exr-prac-glm-components].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+[Poisson](@pds:def-poisson) (log-linear) regression:
+
+1. **Outcome distribution**: $Y_i \mid \vx_i \simind \Pois(\mu_i)$
+2. **Link function**: log link, $g(\mu) = \logf{\mu}$
+3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+
+The mean function (inverse link) is: $\mu_i = e^{\eta_i}$.
+
+:::

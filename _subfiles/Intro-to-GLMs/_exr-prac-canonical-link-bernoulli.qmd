@@ -1,0 +1,24 @@
+::: {#exr-prac-canonical-link-bernoulli}
+#### Canonical link of the Bernoulli distribution
+
+Consider $\Outvar \sim \Bernoulli(\prob)$.
+
+State the [canonical link function](canonical-links.qmd#def-canonical-link)
+and the corresponding [variance function](canonical-links.qmd#def-variance-function),
+as in [Exercise @exr-prac-canonical-link].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+<!-- check-literal-math-letters: allow -->
+The [canonical link](canonical-links.qmd#def-canonical-link) is the [logit](binary-outcome-associations.qmd#def-logit-fn), $\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}$, and the [variance function](canonical-links.qmd#def-variance-function) is $V(\prob) = \prob(1-\prob)$.
+
+<!-- check-literal-math-letters: allow -->
+The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = 1$ (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect -->
+
+For the [Bernoulli distribution](@pds:def-bernoulli),
+the [variance](@pds:def-variance) is maximized at $\prob = 0.5$.
+
+:::
