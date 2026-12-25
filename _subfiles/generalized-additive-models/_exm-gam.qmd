@@ -1,0 +1,12 @@
+::::{#exm-gam}
+#### GAM for CHD risk
+
+For the WCGS data with continuous predictors age, systolic blood
+pressure, and cholesterol, a GAM for CHD on the logit scale is
+
+$$\logitf{\Pr(\text{chd69} = 1 \mid \text{age}, \text{sbp}, \text{chol})}
+= \b_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol}),$$
+
+where each $f_j$ is a smoothing spline estimated by REML.
+The three partial-effect curves can be plotted separately, revealing, for example, whether CHD risk rises linearly with age or accelerates nonlinearly.
+::::

@@ -1,0 +1,8 @@
+::::{#rem-gam-smooth-function}
+#### What counts as a smooth function
+
+A "smooth function" in practice means a regression spline,
+smoothing spline, or other smoother --- anything that can be written
+as a basis expansion $f_j(x_j) = \sum_k \b_{jk} b_{jk}(x_j)$ with
+the coefficients $\b_{jk}$ estimated jointly across all predictors.
+::::

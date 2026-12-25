@@ -155,7 +155,10 @@ ggpenguins |> print()
 
 ## Modeling non-Gaussian outcomes
 
-::: {#fig-beetles_1a}
+@fig-beetles-mortality shows an [outcome](#def-outcome) that a straight line fits badly:
+the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
+
+::: {#fig-beetles-mortality}
 
 ```{r}
 

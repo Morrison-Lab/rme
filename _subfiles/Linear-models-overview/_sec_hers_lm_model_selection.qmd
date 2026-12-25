@@ -1,29 +1,14 @@
-::: notes
-We compare the parallel-planes model (`hers_lm1`: `LDL ~ age + BMI`)
-and the [interaction](Intro-to-GLMs.qmd#def-interaction) model (`hers_lm2`: `LDL ~ age + BMI + age:BMI`)
-using a [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) (LRT).
-A small [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) indicates that the interaction term significantly improves model fit.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_model_selection_notes-1.qmd >}}
 
 ### Comparing HERS models using LRT
 
-::: {#tbl-hers-lrt}
-
-```{r}
-#| code-fold: true
-hers_lrt <- lmtest::lrtest(hers_lm1, hers_lm2)
-hers_lrt
-```
-
-Likelihood ratio test comparing the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
-
-:::
+{{< include _subfiles/Linear-models-overview/_tbl-hers-lrt.qmd >}}
 
 
 Here, the likelihood ratio test is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant)
 (@tbl-hers-lrt: $\chi^2_1 \approx `r round(hers_lrt[["Chisq"]][2], 1)`$, $p \approx `r round(hers_lrt[["Pr(>Chisq)"]][2], 2)`$):
 the age-BMI interaction does not fit the data meaningfully better
 than we would expect from adding one parameter by chance.
-So we prefer the simpler parallel-planes model
+So of these two models, we prefer the simpler parallel-planes model
 (`hers_lm1`, @eq-hers-parallel) on parsimony grounds,
 consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in @tbl-hers-aic-bic.

@@ -1,0 +1,15 @@
+```{r}
+#| label: swimmer-setup
+#| code-fold: true
+data(drug6mp, package = "KMsurv")
+heart <- survival::heart
+n_shown <- 30
+early_days <- 60
+shown <- heart |>
+  filter(id <= n_shown) |>
+  mutate(status = ifelse(transplant == 1, "After transplant", "No transplant yet"))
+never <- shown |>
+  filter(!any(transplant == 1), .by = id)
+n_never <- nrow(never)
+n_early <- sum(never$event == 1 & never$stop <= early_days)
+```

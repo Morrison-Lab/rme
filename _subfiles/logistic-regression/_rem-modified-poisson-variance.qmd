@@ -1,0 +1,17 @@
+:::{#rem-modified-poisson-variance}
+
+#### Poisson standard errors are too large for a binary outcome
+
+<!-- one-point-remark-ok: the second paragraph says what the robust standard errors leave unchanged -->
+
+A [Poisson](@pds:def-poisson) [outcome](Intro-to-GLMs.qmd#def-outcome) with mean $\risk$ has [variance](@pds:def-variance) $\risk$.
+A [binary outcome](@sds:def-binary-var) with the same mean has variance $\risk \cdot (1 - \risk)$, which is smaller.
+So the Poisson [standard errors](@sds:def-SE) are too large for a binary outcome,
+and the gap grows with the [risk](binary-outcome-associations.qmd#def-risk-epi).
+[Robust standard errors](#def-robust-se) use the spread of the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) <!-- check-forward-crossrefs: allow: this sentence says what they do, and the linked page gives the formula -->
+instead of the Poisson variance.
+
+The [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) [estimates](@sds:def-estimate) do not change.
+Each exponentiated coefficient estimates a [risk ratio](binary-outcome-associations.qmd#def-RR) if the [log link](Intro-to-GLMs.qmd#def-link-function) is right.
+
+:::

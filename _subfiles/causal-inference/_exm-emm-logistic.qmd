@@ -14,6 +14,12 @@ emm_grid <- expand.grid(
   age = 39:59
 )
 emm_grid$risk <- predict(emm_fit, emm_grid, type = "response")
+
+# 95% limits: computed on the log-odds scale, then converted to risks
+emm_link <- predict(emm_fit, emm_grid, type = "link", se.fit = TRUE)
+emm_margin <- qnorm(0.975) * emm_link$se.fit
+emm_grid$lower <- plogis(emm_link$fit - emm_margin)
+emm_grid$upper <- plogis(emm_link$fit + emm_margin)
 ```
 
 ```{r}
@@ -21,7 +27,11 @@ emm_grid$risk <- predict(emm_fit, emm_grid, type = "response")
 #| include: false
 emm_ends <- emm_grid |>
   dplyr::filter(age %in% range(age)) |>
-  tidyr::pivot_wider(names_from = smoker, values_from = risk) |>
+  tidyr::pivot_wider(
+    id_cols = age,
+    names_from = smoker,
+    values_from = risk
+  ) |>
   dplyr::mutate(
     rd = round(Smokers - Nonsmokers, 3),
     rr = Smokers / Nonsmokers
@@ -44,18 +54,27 @@ and the [risk ratio](binary-outcome-associations.qmd#def-RR) falls from `r sprin
 #| label: emm-logistic-plot
 #| code-fold: true
 #| fig-height: 4
-#| fig-alt: "Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59."
+#| fig-alt: "Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age."
 ggplot2::ggplot(emm_grid) +
   ggplot2::aes(x = age, y = risk, color = smoker) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = lower, ymax = upper, fill = smoker),
+    alpha = 0.2,
+    color = NA
+  ) +
   ggplot2::geom_line(linewidth = 1) +
   ggplot2::expand_limits(y = 0) +
-  ggplot2::labs(x = "Age (years)", y = "Fitted risk of CHD", color = "") +
+  ggplot2::labs(
+    x = "Age (years)", y = "Fitted risk of CHD",
+    color = "", fill = ""
+  ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
 The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](binary-outcome-associations.qmd#def-risk-epi) for smokers and nonsmokers move apart as age increases,
 although the [logistic model](logistic-regression.qmd#def-logistic-regression) has no [interaction term](Intro-to-GLMs.qmd#def-interaction-term).
+The shaded regions are [pointwise 95% confidence bands](@sds:def-confidence-interval).
 
 ::::
 
