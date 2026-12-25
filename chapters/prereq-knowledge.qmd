@@ -3,7 +3,7 @@ Epi 202, Epi 203, and Sta 108 are prerequisites for this course.
 If you haven't passed one of these courses, talk to me ASAP.
 :::
 
-### Epi 202: probability models
+## Epi 202: probability models
 
 - Probability distributions
     -   [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)
@@ -26,7 +26,7 @@ If you haven't passed one of these courses, talk to me ASAP.
     - Laws of Large Numbers
     - [Central Limit Theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) for the mean of an iid sample
 
-### Epi 203: inference for one or several homogenous populations {.smaller}
+## Epi 203: inference for one or several homogenous populations {.smaller}
 
 * the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) inference framework:
     + [likelihood functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
@@ -61,9 +61,7 @@ you should know how **both**:
 - how to compute them
 - how to interpret them
 
----
-
-### Stat 108: linear regression models {.smaller}
+## Stat 108: linear regression models {.smaller}
 
 * building models for Gaussian outcomes
     + multiple predictors

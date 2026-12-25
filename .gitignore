@@ -52,6 +52,7 @@ site_libs/
 *.aux
 *.log
 *.tex
+!/pdf-fit-math.tex
 !/pdf-koppa.tex
 !/pdf-tables.tex
 *.toc

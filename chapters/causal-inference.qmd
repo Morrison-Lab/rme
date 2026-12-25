@@ -290,6 +290,10 @@ such as a person's usual blood pressure, cholesterol, or diet.
 
 {{< include _subfiles/causal-inference/_sec_propensity_scores.qmd >}}
 
+## Propensity score example: WCGS {#sec-ps-wcgs}
+
+{{< include _subfiles/causal-inference/_sec-ps-wcgs.qmd >}}
+
 {{< include _subfiles/causal-inference/_notes-propensity-scores-counterparts.qmd >}}
 
 # Summary {#sec-causal-summary}
