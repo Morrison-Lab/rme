@@ -1,0 +1,14 @@
+::: proof
+$$
+\ba
+\operatorname{ATE}
+&\eqdef \E{\Outvar(1) - \Outvar(0)}
+&& \text{(definition of ATE)} \\
+&= \Pf{\Trtvar = 1} \cdot \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 1}
+\\&\quad + \Pf{\Trtvar = 0} \cdot \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 0}
+&& \text{(law of total expectation over } \Trtvar \text{)} \\
+&= \Pf{\Trtvar = 1} \cdot \ATT + \Pf{\Trtvar = 0} \cdot \operatorname{ATU}
+&& \text{(definitions of ATT and ATU)}
+\ea
+$$ {#eq-ate-weighted-proof}
+:::

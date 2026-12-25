@@ -15,6 +15,4 @@ We calculate the population-level estimands across all three units:
 
 In this toy population, treatment effect heterogeneity exists ($\tau_i$ varies across units),
 but because average gains happen to balance across treatment groups, ATE = ATT = ATU.
-In general observational datasets with selection bias,
-ATT and ATU often differ markedly from ATE.
 :::

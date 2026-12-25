@@ -24,10 +24,30 @@ averages of [potential outcomes](#def-potential-outcomes) over a [population](ht
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_rem-atu-interpretation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_exm-causal-estimands-toy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/causal-inference/_rem-atu-interpretation.qmd >}}
+{{< include _subfiles/causal-inference/_thm-ate-weighted.qmd >}}
+
+{{< include _subfiles/causal-inference/_prf-ate-weighted.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-estimands-differ.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_thm-estimands-equal.qmd >}}
+
+{{< include _subfiles/causal-inference/_prf-estimands-equal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-estimands-equal.qmd >}}
 
 {{< include _subfiles/causal-inference/_notes-estimands-equal.qmd >}}

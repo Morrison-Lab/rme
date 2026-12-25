@@ -1,0 +1,8 @@
+:::{#thm-ate-weighted}
+#### The ATE is a weighted average of the ATT and the ATU
+
+If $0 < \Pf{\Trtvar = 1} < 1$,
+then the [ATE](#def-ate) is the average of the [ATT](#def-att) and the [ATU](#def-atu),
+weighted by the shares of the population that are treated and untreated:
+$$\operatorname{ATE} = \Pf{\Trtvar = 1} \cdot \ATT + \Pf{\Trtvar = 0} \cdot \operatorname{ATU}$$ {#eq-ate-weighted}
+:::

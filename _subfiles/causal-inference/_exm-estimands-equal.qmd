@@ -1,0 +1,14 @@
+:::{#exm-estimands-equal}
+#### The same patients in a randomized trial
+
+Suppose that the 1000 patients of @exm-estimands-differ enter a [randomized trial](#sec-causal-rct),
+which gives the medication to half of the patients with each severity.
+The treated group and the untreated group then each have
+300 patients with mild hypertension and 200 with severe hypertension.
+Both groups have the same mix,
+so both have the same average effect,
+which is also the [ATE](#def-ate):
+$(300 \cdot 4 + 200 \cdot 12) / 500 = `r (300 * 4 + 200 * 12) / 500`$ mmHg.
+
+<!-- no-figure: both groups have one common value, so a plot would show the same dot three times -->
+:::
