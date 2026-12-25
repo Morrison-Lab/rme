@@ -25,37 +25,21 @@ cc_groups <- c(
   "complete cases, missing at random",
   "complete cases, missing not at random"
 )
-lapply(
-  0:1,
-  function(group) {
-    rows <- hers_ldl$high_ldl == group
-    data.frame(
-      baseline = c("low baseline LDL", "high baseline LDL")[group + 1],
-      women = cc_groups,
-      mean = c(
-        mean(hers_ldl$LDL1[rows]),
-        mean_observed(hers_ldl$LDL1[rows], pr_mar[rows]),
-        mean_observed(hers_ldl$LDL1[rows], pr_mnar[rows])
-      )
-    )
-  }
+observed_weights <- cbind(1, pr_mar, pr_mnar)
+group_means <- rowsum(hers_ldl$LDL1 * observed_weights, hers_ldl$high_ldl) /
+  rowsum(observed_weights, hers_ldl$high_ldl)
+baseline_groups <- c("low baseline LDL", "high baseline LDL")
+data.frame(
+  baseline = factor(rep(baseline_groups, times = 3), levels = baseline_groups),
+  women = rep(cc_groups, each = 2),
+  mean = as.vector(group_means)
 ) |>
-  dplyr::bind_rows() |>
-  dplyr::mutate(
-    baseline = factor(baseline, levels = unique(baseline))
-  ) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = baseline, y = mean, colour = women, shape = women) +
-  ggplot2::geom_point(
-    size = 3,
-    position = ggplot2::position_dodge(width = 0.4)
-  ) +
+  ggplot2::geom_point(size = 3, position = ggplot2::position_dodge(0.4)) +
   ggplot2::scale_colour_manual(values = c("#1F82C0", "#009E73", "#D55E00")) +
   ggplot2::labs(
-    x = NULL,
-    y = "Mean LDL at year 1 (mg/dL)",
-    colour = NULL,
-    shape = NULL
+    x = NULL, y = "Mean LDL at year 1 (mg/dL)", colour = NULL, shape = NULL
   ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom") +
