@@ -4,7 +4,8 @@ let $\delta_j$ be 1 if the subject fails and 0 if not,
 let $d_i$ be the number of failures at the $i$th of the $K$ failure times,
 and let $\ehazfactorf{\vx_j}$ be the [estimated risk score](#def-estimated-risk-score) of subject $j$.
 Let $\est{S}_i \eqdef \sum_{j \in \risksetf{t_i}} \ehazfactorf{\vx_j}$ be the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) at $t_i$.
-Subject $j$ is in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at $t_i$ exactly when $t_i \le \Outvar_j$,
+Subject $j$ is in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at $t_i$
+exactly when $t_i \le \Outvar_j$,
 so the [Cox-Snell residuals](#def-CS-resid) add up to
 
 $$

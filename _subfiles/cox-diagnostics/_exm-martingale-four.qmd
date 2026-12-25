@@ -24,7 +24,8 @@ cox_four |>
 
 ::::
 
-In @tbl-martingale-four, A failed at year 2, when the model [expected](@pds:def-expectation) `r sprintf("%.2f", cox_four$cox_snell[1])` failures,
+In @tbl-martingale-four, A failed at year 2,
+when the model [expected](@pds:def-expectation) `r sprintf("%.2f", cox_four$cox_snell[1])` failures,
 so A has a positive [martingale residual](#def-martingale-residual).
 D was followed for 7 years without failing,
 so D has a negative one.
