@@ -25,7 +25,7 @@ $$
 && \text{(the product of $\nobs$ equal constants is the constant to the power $\nobs$)}
 \\
 &= (2\pi\sigma^2)^{-\nobs/2}
-  \expf{\sumto{i}{\nobs} \paren{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
+  \expf{\sumtof{i}{\nobs}{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
 && \text{(the product of exponentials is the exponential of the sum)}
 \\
 &= (2\pi\sigma^2)^{-\nobs/2}

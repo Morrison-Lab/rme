@@ -24,11 +24,11 @@ $$
   \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
 && \text{(the log of a product is the sum of the logs)}
 \\
-&= \sumto{i}{\nobs} \paren{\logf{(2\pi\sigma^2)^{-1/2}}
+&= \sumtof{i}{\nobs}{\logf{(2\pi\sigma^2)^{-1/2}}
   + \logf{\expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}}
 && \text{(the log of a product is the sum of the logs)}
 \\
-&= \sumto{i}{\nobs} \paren{-\frac{1}{2}\logf{2\pi\sigma^2}
+&= \sumtof{i}{\nobs}{-\frac{1}{2}\logf{2\pi\sigma^2}
   - \frac{(\outvar_i - \mean)^2}{2\sigma^2}}
 && \text{(the log of a power; the log inverts the exponential)}
 \\
