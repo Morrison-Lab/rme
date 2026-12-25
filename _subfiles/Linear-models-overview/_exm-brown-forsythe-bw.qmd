@@ -27,7 +27,7 @@ bf_p <- bf_tab[["Pr(>F)"]][1]
 
 The conclusion is the same as in @exm-levene-test-bw:
 $F = `r round(bf_F, 2)`$ and $p = `r round(bf_p, 2)`$,
-so the data are compatible with equal [residual variances](@sds:def-irreducible-error).
+so the [data](@sds:def-data-set) are compatible with equal [residual variances](@sds:def-irreducible-error).
 
 Two packages have this test ready-made: <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
 `car::leveneTest()` and

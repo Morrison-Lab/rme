@@ -22,5 +22,5 @@ $s_p$ is their pooled [standard deviation](@pds:def-sd),
 and $\nobs_{1}$ and $\nobs_{2}$ are the two group sizes.
 Under the [null hypothesis](@sds:def-null-hypothesis),
 $t_{\text{BF}}$ has approximately a t distribution with $\nobs_{1}+\nobs_{2}-2$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
-Large $\abs{t_{\text{BF}}}$ suggests nonconstant residual variance.
+Large $\abs{t_{\text{BF}}}$ suggests nonconstant [residual variance](@sds:def-irreducible-error).
 :::

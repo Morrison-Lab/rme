@@ -5,18 +5,19 @@
 <!-- check-results-in-remarks: allow -->
 
 Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
-the $F$ [statistic](@sds:def-test-statistic) of either test is compared with an F distribution:
+the $F$ [statistic](@sds:def-test-statistic) of Levene's test and of the Brown--Forsythe test
+is compared with an [F distribution](@sds:def-f-dist):
 
 $$
 F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}}
 \dsim F_{G-1, \nobs-G}
 $$ {#eq-levene-null}
 
-This distribution is not exact,
+The F distribution is only an approximation,
 because the $z_{gi}$ values are neither [Gaussian](@pds:def-normal) nor [independent](@pds:def-indpt).
-Small [p-values](@sds:def-p-value) suggest unequal residual variances.
+Small [p-values](@sds:def-p-value) suggest unequal [residual variances](@sds:def-irreducible-error).
 
 The [Brown--Forsythe test](#def-brown-forsythe-test) is more robust than [Levene's test](#def-levene-test):
-its p-values stay closer to correct when the errors are not Gaussian
+its p-values stay closer to correct when the outcomes are not Gaussian
 [@brown1974robust].
 :::

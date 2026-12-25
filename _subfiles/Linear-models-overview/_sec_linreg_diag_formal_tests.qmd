@@ -73,8 +73,8 @@ five common tests are:
 
 #### Tests and plots together
 
-@tbl-formal-tests-bw collects the results.
-For all four tests in this table,
+@tbl-formal-tests-bw puts four of the tests side by side. <!-- check-term-links: allow: hypothesis tests, not diagnostic tests -->
+In each row,
 a small [p-value](@sds:def-p-value) is evidence against the corresponding model assumption.
 
 {{< include _subfiles/Linear-models-overview/_tbl-formal-tests-bw.qmd >}}

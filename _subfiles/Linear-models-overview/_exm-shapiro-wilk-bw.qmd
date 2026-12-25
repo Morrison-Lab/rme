@@ -13,9 +13,9 @@ shapiro_bw
 ```
 
 Here $W = `r round(unname(shapiro_bw$statistic), 3)`$ and $p = `r round(shapiro_bw$p.value, 3)`$.
-If the standardized residuals were a Gaussian sample,
+If the standardized residuals came from a Gaussian distribution,
 $W$ would be this small or smaller
-in about `r round(100 * shapiro_bw$p.value, 1)`% of samples.
+about `r round(100 * shapiro_bw$p.value, 1)`% of the time.
 That result is close to the usual 5% cutoff, <!-- check-term-links: allow: a significance level, not a classification cutoff -->
-so it is worth looking at the shape of the QQ plot (@fig-qqplot-autoplot).
+so it is worth looking at the shape of the [QQ plot](@sds:def-qq-plot) (@fig-qqplot-autoplot).
 :::

@@ -26,6 +26,6 @@ tibble(
   knitr::kable(digits = 3, col.names = c("Test", "Statistic", "p-value"))
 ```
 
-Four tests of the [residuals](#def-resid-fitted) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) (24 babies).
+Four tests of the [residuals](#def-resid-fitted) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) (24 babies). <!-- check-term-links: allow: hypothesis tests, not diagnostic tests -->
 
 ::::

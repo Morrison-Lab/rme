@@ -31,5 +31,5 @@ The two [statistics](@sds:def-test-statistic) agree to four decimal places.
 (They can differ after that,
 because rounding inside the computer can break a tie between two values.)
 With $p = `r round(fligner_bw$p.value, 2)`$,
-the data are again compatible with equal [residual variances](@sds:def-irreducible-error).
+the [data](@sds:def-data-set) are again compatible with equal [residual variances](@sds:def-irreducible-error).
 :::
