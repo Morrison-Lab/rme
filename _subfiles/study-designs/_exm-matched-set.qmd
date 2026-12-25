@@ -1,0 +1,40 @@
+:::{#exm-matched-set}
+#### Secondary infertility after abortion
+
+@trichopoulos1976induced studied women in Athens with secondary infertility.
+For each case,
+the investigators looked for two healthy [controls](@sds:def-control) from the same hospital
+with the same age, parity, and level of education.
+The R dataset `infert` has the [matched sets](#def-matched-set).
+@tbl-matched-sets shows the first two of them.
+
+::::{#tbl-matched-sets}
+
+```{r}
+#| label: matched-sets-table
+#| code-fold: true
+infert |>
+  filter(stratum <= 2) |>
+  arrange(stratum, desc(case)) |>
+  mutate(case = ifelse(case == 1, "Case", "Control")) |>
+  select(stratum, case, age, parity, education, spontaneous, induced) |>
+  knitr::kable(
+    col.names = c(
+      "Set", "Status", "Age", "Parity",
+      "Education", "Spontaneous", "Induced"
+    )
+  )
+```
+
+Two [matched sets](#def-matched-set) from the infertility study,
+with the numbers of earlier spontaneous and induced abortions
+(2 stands for two or more).
+
+::::
+
+The study has `r n_distinct(infert$stratum)` matched sets.
+All but one of them have two controls.
+
+<!-- no-figure: the example shows how the rows of a dataset form sets, which the table displays directly -->
+
+:::

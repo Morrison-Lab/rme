@@ -1,0 +1,60 @@
+::: {#exm-semi-parametric-counterexample}
+#### An exponential model is not semi-parametric (counterexample)
+
+Suppose that the [baseline hazard](#def-base-hazard) in @eq-semi-parametric-cox
+is a constant, $\rate_0$:
+
+$$\haz(t|\predvar) = \rate_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-relapse}
+
+The two parameters of this [exponential model](@pds:def-exponential) are $\rate_0$ and $\regcoef$.
+The model leaves no function unspecified,
+so it is a [parametric model](@lds:def-parametric-model).
+
+```{r}
+#| label: exponential-ph-fit
+#| code-fold: show
+relapse_exp <- survreg(
+  Surv(time, relapse) ~ on_6mp,
+  data = relapse_data,
+  dist = "exponential"
+)
+stopifnot(relapse_exp$iter < survreg.control()$maxiter)
+# survreg() models log(time), so both signs change
+exp_estimates <- c(
+  base_hazard = exp(-coef(relapse_exp)[["(Intercept)"]]),
+  beta = -coef(relapse_exp)[["on_6mp"]]
+)
+```
+
+The [estimates](@sds:def-estimate) are
+$\erate_0 = `r round(exp_estimates[["base_hazard"]], 3)`$ relapses per week
+and $\eb = `r round(exp_estimates[["beta"]], 2)`$.
+In @fig-semi-parametric-counterexample,
+the exponential model's [baseline cumulative hazard](#def-base-cuhaz)
+is the straight line $\erate_0 t$.
+
+:::: {#fig-semi-parametric-counterexample}
+
+```{r}
+#| fig-alt: >-
+#|   The step function from the Cox model,
+#|   with the straight line from the exponential model added in orange.
+#|   The line lies slightly above the steps for the first 8 weeks
+#|   and crosses them several times after that.
+#|   The largest gap is at week 23,
+#|   where the steps reach 3.9 and the line is at 2.7.
+cox_step_plot +
+  geom_line(
+    aes(y = exp_estimates[["base_hazard"]] * time),
+    color = "#D55E00"
+  )
+```
+
+The [exponential model](@pds:def-exponential) forces the [baseline cumulative hazard](#def-base-cuhaz) to be a line,
+and the [Cox model](#def-ph-model) does not.
+The line is the exponential model,
+and the step function is the Cox model.
+
+::::
+
+:::

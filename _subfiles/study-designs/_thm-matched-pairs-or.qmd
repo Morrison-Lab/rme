@@ -1,0 +1,63 @@
+:::{#thm-matched-pairs-or}
+#### The conditional odds ratio for matched pairs is a ratio of discordant pairs
+
+Suppose that every [matched set](#def-matched-set) has one case and one [control](@sds:def-control),
+and that the only [covariate](Intro-to-GLMs.qmd#def-predictors) is a binary exposure.
+Let $a$ be the number of pairs in which only the case is exposed, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+and let $b$ be the number in which only the control is exposed.
+If both numbers are positive,
+the [conditional logistic regression](#def-conditional-logistic) [estimate](@sds:def-estimate) of the [odds ratio](binary-outcome-associations.qmd#def-OR) is their [ratio](@mds:def-ratio):
+
+$$
+\expf{\eb} = \frac{a}{b}
+$$ {#eq-matched-pairs-or}
+
+:::
+
+::: proof
+By @thm-matched-set-prob,
+a pair contributes $\expf{\regcoef} / (\expf{\regcoef} + 1)$ if only the case is exposed,
+and $1 / (\expf{\regcoef} + 1)$ if only the [control](@sds:def-control) is exposed.
+A pair whose two members have the same exposure contributes $1/2$,
+which doesn't depend on $\regcoef$.
+So for some constant $c$,
+the [logarithm](@mds:def-natural-log) of the [conditional likelihood](#def-matched-conditional-lik) is:
+
+$$
+\ba
+\llikf{\regcoef}
+&= a \logf{\frac{\expf{\regcoef}}{\expf{\regcoef} + 1}} + b \logf{\frac{1}{\expf{\regcoef} + 1}} + c && \text{(sum over pairs)}
+\\
+&= a \regcoef - a \logf{\expf{\regcoef} + 1} - b \logf{\expf{\regcoef} + 1} + c && \text{(log of a quotient)}
+\\
+&= a \regcoef - (a + b) \logf{\expf{\regcoef} + 1} + c && \text{(collect terms)}
+\ea
+$$ {#eq-matched-pairs-llik}
+
+Its [derivative](@mds:def-derivative) is:
+
+$$
+\llik'(\regcoef) = a - (a + b) \frac{\expf{\regcoef}}{\expf{\regcoef} + 1}
+$$ {#eq-matched-pairs-score}
+
+Setting the derivative to 0 gives:
+
+$$
+\ba
+(a + b) \frac{\expf{\eb}}{\expf{\eb} + 1} &= a && \text{(add to both sides)}
+\\
+(a + b) \expf{\eb} &= a (\expf{\eb} + 1) && \text{(multiply)}
+\\
+a \expf{\eb} + b \expf{\eb} &= a \expf{\eb} + a && \text{(distribute)}
+\\
+b \expf{\eb} &= a && \text{(subtract } a \expf{\eb} \text{)}
+\\
+\expf{\eb} &= \frac{a}{b} && \text{(divide by } b \text{)}
+\ea
+$$ {#eq-matched-pairs-solve}
+
+In @eq-matched-pairs-score, $\expf{\regcoef} / (\expf{\regcoef} + 1)$ increases with $\regcoef$,
+so the derivative decreases with $\regcoef$.
+The [log-likelihood](@sds:def-loglik) is therefore [concave](@mds:def-concave),
+and the solution is its [maximum](@mds:def-maximum).
+:::
