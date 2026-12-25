@@ -1,5 +1,5 @@
 ::: notes
-The residuals-versus-leverage plot (@fig-bw_lm2_resid-vs-leverage)
-also displays Cook's distance contours as curved dashed lines.
+The base R version of the [residuals-versus-leverage plot](#def-resid-vs-leverage-plot), `plot(bw_lm2, which = 5)`,
+also displays [Cook's distance](#def-cooks-distance) contours as curved dashed lines.
 An observation lying near or beyond a contour line has substantial influence on the fit.
 :::

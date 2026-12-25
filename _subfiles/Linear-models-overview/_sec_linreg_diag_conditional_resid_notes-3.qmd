@@ -1,6 +1,6 @@
 ::: notes
-
-We can also plot our standardized residuals against "[leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage)", which roughly speaking is a measure of how unusual each $x_i$ value is.
-Very unusual $x_i$ values can have extreme effects on the model fit, so we might want to remove those observations as outliers, particularly if they have large residuals.
-
+[Leverage](@sds:def-leverage) measures how unusual the covariate values $\vx_i$ of an observation are.
+An observation with unusual covariate values can pull the fitted line toward itself.
+So we look at the right side of the plot for large standardized residuals.
+@rem-outlier-actions says what to do with such an observation.
 :::

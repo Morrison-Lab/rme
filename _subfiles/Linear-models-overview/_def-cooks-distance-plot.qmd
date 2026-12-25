@@ -1,0 +1,12 @@
+:::{#def-cooks-distance-plot}
+#### Cook's distance plot
+
+A **Cook's distance plot** draws a vertical line for each observation,
+from 0 up to its [Cook's distance](#def-cooks-distance),
+at the position of the observation in the [data set](@sds:def-data-set).
+The tops of the lines are the points:
+
+$$
+\paren{i, D_i}, \quad i = 1, \ldots, \nobs
+$$ {#eq-cooks-distance-plot}
+:::

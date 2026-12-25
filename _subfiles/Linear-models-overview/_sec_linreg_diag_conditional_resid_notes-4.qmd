@@ -1,6 +1,7 @@
 ::: notes
 The blue line should be relatively flat and close to 0 here.
-The curved dashed contour lines show where [Cook's distance](#def-cooks-distance) equals 0.5 and 1;
-observations near or beyond those contours have substantial influence on the fit
+The base R version of this plot, `plot(bw_lm2, which = 5)`,
+also draws dashed contour lines where [Cook's distance](#def-cooks-distance) equals 0.5 and 1;
+observations beyond those contours have substantial influence on the fit
 (see @sec-cooks-distance).
 :::

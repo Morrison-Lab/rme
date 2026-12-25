@@ -1,0 +1,21 @@
+::::{#exm-hers-scale-loc}
+#### Scale-location plot for the HERS model
+
+@fig-hers-scale-loc shows the [scale-location plot](#def-scale-location-plot)
+for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an intercept (@fig-hers-with-intercept).
+
+:::{#fig-hers-scale-loc}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Scale-location plot. Most points form a dense vertical band at fitted values between about 143 and 147, and the rest are spread from about 136 to 166. The blue trend line stays between about 0.77 and 0.88 across the whole range."
+autoplot(hers_lm_diag, which = 3, ncol = 1) |> print()
+```
+
+Scale-location plot for the HERS model
+
+:::
+
+The blue trend line stays near 0.8 for all [fitted values](Linear-models-overview.qmd#def-fitted-value),
+so this plot also shows no clear sign of non-constant [variance](@pds:def-variance).
+::::
