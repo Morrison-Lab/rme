@@ -2,7 +2,7 @@
 #### Simulated prediction errors average about zero
 
 To see @thm-prediction-error-mean at work,
-we treat the [fitted](@sds:def-fitted-model) birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the truth.
+we treat the [fitted](@sds:def-fitted-model) birthweight [model with interactions](#eq-BW-lm-interact) as the truth.
 We [simulate](@sds:def-simulation-study) the whole process 10,000 times:
 generate new [training data](@sds:def-training-set) with the same babies' ages and sexes,
 refit the model,

@@ -2,7 +2,7 @@
 #### Prediction interval: with probability $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error
 
 Suppose that the conditions of @thm-prediction-error-mean hold,
-and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](#def-linear-predictor).
 Choose a miss [probability](@pds:def-probability) $\alpha \in (0, 1)$.
 Let $\es^2 \eqdef \frac{\RSS}{\nobs - p}$ be the [estimate](@sds:def-estimate) of the [residual variance](@sds:def-irreducible-error) $\ss$,
 where $\RSS$ is the [residual sum of squares](@sds:def-rss) at $\evb$.
@@ -41,7 +41,7 @@ Z \eqdef \frac{\Outvar^* - \hat{\Outvar}^*}{\s\sqrt{1 + h^*}} \sim \ndist{0, 1}
 $$ {#eq-prediction-z}
 
 *The [denominator](@mds:def-denominator).*
-In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
+In a [Gaussian linear regression model](#def-lm-general-form),
 the [estimate](@sds:def-estimate) $\es^2$ of the [residual variance](@sds:def-irreducible-error) is [independent](@pds:def-indpt) of $\evb$.
 Multiplied by $(\nobs - p)/\ss$,
 it has a [chi-square distribution](@sds:def-chi-square-dist)
@@ -91,7 +91,7 @@ $$
 $$ {#eq-prediction-t}
 
 *Solving for the [new observation](@pds:def-new-observation).*
-Write $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+Denote $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 Let $T$ be the [ratio](@mds:def-ratio) in @eq-prediction-t.
 It has a [$t$ distribution](@sds:def-t-dist),
 which is [continuous](@pds:def-continuous-rv) and has the same [density](@pds:def-pdf) at $-u$ as at $u$,

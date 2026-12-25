@@ -1,20 +1,26 @@
-We can also construct **[prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)** for
-the value of a new observation $Y^*$,
-given a covariate pattern $\vxs$.
+We can also construct [prediction intervals](@sds:def-prediction-interval) for
+the value of a new [observation](@pds:def-new-observation) $\Outvar^*$,
+given a [covariate pattern](#def-covariate-pattern) $\vxs$.
 
-A new observation $Y^*$ at $\vxs$ follows the same linear model as the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set):
+A new observation $\Outvar^*$ at $\vxs$ follows the same linear model as the [training data](@sds:def-training-set):
 
-$$Y^* = \tp{(\vxs)}\vb + \eps^*$$
+$$
+\Outvar^* = \tp{(\vxs)}\vb + \eps^*
+$$ {#eq-new-observation}
 
-where $\eps^* \sim \ndist{0, \sigma^2}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the training data
-(and therefore independent of $\eb$).
+where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the training data
+(and therefore independent of $\evb$).
 
-The [predicted value](Linear-models-overview.qmd#def-predicted-value) of $Y^*$ is:
+The [predicted value](#def-predicted-value) of $\Outvar^*$ is:
 
-$$\hat{Y}^* \eqdef \hat\mu(\vxs) = \tp{(\vxs)}\eb$$
+$$
+\hat{\Outvar}^* \eqdef \emean(\vxs) = \tp{(\vxs)}\evb
+$$ {#eq-new-predicted-value}
 
 We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$, <!-- check-term-links: allow: "base" is a verb here -->
 so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-variance).
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
 
 {{< slidebreak >}}
 
@@ -34,38 +40,41 @@ so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-varian
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
+The two parts of the variance in @eq-prediction-var explain
+why a [prediction interval](@sds:def-prediction-interval) is always wider than the corresponding [confidence interval](@sds:def-confidence-interval) for the [mean](@pds:def-expectation) $\mean(\vxs)$:
 
-The variance (@eq-prediction-var) has two components:
+- The confidence interval only accounts for the second part,
+the [variance](@pds:def-variance) that comes from [estimating](@sds:def-estimate) $\mean(\vxs)$ from the data.
+- The prediction interval must also account for the first part,
+the noise $\eps^*$ in the new [observation](@pds:def-new-observation).
+This part is [irreducible](@sds:def-irreducible-error):
+more [training data](@sds:def-training-set) cannot make it smaller.
 
-- $\Var{\eps^*} = \sigma^2$:
-the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the future observation's own noise
-(the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error)),
-which is irreducible given $\vxs$.
-
-- $\Var{\dprodf{\vxs}{\eb}} = \tp{(\vxs)}\Var{\eb}\vxs$:
-the variance due to estimating the mean $\dprodf{\vxs}{\vb}$ from the data.
-
-The first component is not present in the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\hat\mu(\vxs)$,
-which only accounts for estimation uncertainty.
-This extra variance component is why prediction intervals are always wider than the corresponding confidence intervals:
-a prediction interval must additionally account for
-the noise $\eps^*$ in a new observation.
-
-The **[standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE)** of the prediction error is the square root of its variance:
+The [standard error](@sds:def-SE) of the [prediction error](@pds:def-prediction-error) is the [square root](@mds:def-square-root) of its variance:
 
 $$
-\SE{Y^* - \hat{Y}^*}
-= \sqrt{\Var{Y^* - \hat{Y}^*}}
-= \sigma\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
-$$
+\ba
+\SE{\Outvar^* - \hat{\Outvar}^*}
+&= \sqrt{\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}}
+&& \text{(definition of the standard error)}
+\\
+&= \sqrt{\ss + \ss\,\bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
+&& \text{(substitute the variance)}
+\\
+&= \sqrt{\ss \paren{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}}
+&& \text{(factor out } \ss \text{)}
+\\
+&= \s\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
+&& \text{(take } \s \text{ out of the square root)}
+\ea
+$$ {#eq-prediction-se-true}
 
-Replacing $\sigma$ with the residual standard error $\es$ gives the estimated standard error:
+Replacing $\s$ with the residual standard error $\es$ gives the [estimated](@sds:def-estimate) standard error:
 
 $$
-\HSE{Y^* - \hat{Y}^*}
-= \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
-$${#eq-prediction-se}
+\HSE{\Outvar^* - \hat{\Outvar}^*}
+= \es\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
+$$ {#eq-prediction-se}
 
 {{< slidebreak >}}
 
