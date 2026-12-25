@@ -15,7 +15,7 @@ brown_forsythe_bw <-
     .by = sex
   )
 
-bf_tab <- anova(lm(abs_dev ~ sex, data = brown_forsythe_bw))
+bf_tab <- lm(abs_dev ~ sex, data = brown_forsythe_bw) |> anova()
 bf_tab
 ```
 
@@ -30,7 +30,7 @@ $F = `r round(bf_F, 2)`$ and $p = `r round(bf_p, 2)`$,
 so the [data](@sds:def-data-set) are compatible with equal [residual variances](@sds:def-irreducible-error).
 
 Two packages have this test ready-made: <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
-`car::leveneTest()` and
+[`car::leveneTest()`](https://rdrr.io/cran/car/man/leveneTest.html) and
 [`rstatix::levene_test()`](https://rpkgs.datanovia.com/rstatix/reference/levene_test.html).
 Both use the median
 unless you ask for the mean.

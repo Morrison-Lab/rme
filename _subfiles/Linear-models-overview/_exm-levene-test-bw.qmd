@@ -24,7 +24,7 @@ levene_bw <-
     .by = sex
   )
 
-levene_tab <- anova(lm(abs_dev ~ sex, data = levene_bw))
+levene_tab <- lm(abs_dev ~ sex, data = levene_bw) |> anova()
 levene_tab
 ```
 
