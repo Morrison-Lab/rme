@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:35:50 (UTC)
+Last modified: 2026-12-25: 18:45:18 (UTC)
 
 # Preface
 
@@ -295,6 +295,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [Applied Statistical Methods: Regression Analysis](https://chenshizhe.github.io/STA108_UCD/), by Shizhe Chen. R code for linear regression from UC Davis’s STA 108, including simulation, diagnostics and model selection. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Predictor Selection](../chapters/predictor-selection.llms.md).
 
+- [Statistical data science notes](https://github.com/ChenShizhe/StatDataScience), by Zhichao Jiang, Kean Ming Tan, and Shizhe Chen (editors). Notebooks in R, written for students at UC Davis. The chapters cover linear regression, analysis of variance, GLMs, prediction, study design, and causal inference. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Introduction to GLMs](../chapters/Intro-to-GLMs.llms.md), [Causal Inference](../chapters/causal-inference.llms.md).
+
 - [Course Notes for 431](https://thomaselove.github.io/431-notes/), by Thomas E. Love. The first half of a two-semester applied statistics course at Case Western Reserve University. One chapter builds prediction models for the `wcgs` data, which these notes also use. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Predictor Selection](../chapters/predictor-selection.llms.md).
 
 - [Linear Regression in Stata and R](https://bookdown.org/sarahwerth2024/RegressionLabsBook/), by Rose Werth. Lessons and labs on coding linear regression in either language. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md).
@@ -330,6 +332,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 - [The STROBE Statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC2020495/). A 22-item checklist for reporting cohort, case-control and cross-sectional studies.
 
 - [The Book of OHDSI](https://ohdsi.github.io/TheBookOfOhdsi/), by Observational Health Data Sciences and Informatics. A guide to OHDSI’s open standards and open-source software for observational health data.
+
+- [Tidy R Programming with the OMOP Common Data Model](https://ohdsi.github.io/Tidy-R-programming-with-OMOP/), by Edward Burn and Martí Català. A free online book on analyzing health care databases from R with tidyverse code. The second part covers databases in the OMOP format, which *The Book of OHDSI* describes. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
 
 - [Mastering Statistical Process Control Charts in Healthcare](https://anhoej.github.io/spc4hc/), by Jacob Anhøj and Mohammed Amin Mohammed. The online version of a book on plotting health care data over time to detect unusual patterns. It builds each kind of control chart in R.
 
