@@ -1,0 +1,24 @@
+:::{#def-gls}
+#### Generalized least squares, GLS
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article defines the estimator -->
+
+Take [outcomes](Intro-to-GLMs.qmd#def-outcome) $\vOutvar$ with mean $\mX \vb$,
+as in a [linear regression model](Linear-models-overview.qmd#def-lm-general-form),
+where the [design matrix](@sds:def-design-matrix) $\mX$ has [full column rank](@lads:def-full-column-rank)
+and $\vb$ holds the $p + 1$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+Let the [errors](@pds:def-deviation-pop-mean) $\vNoise$ have any [covariance matrix](@pds:def-cov-vec-x) $\covmat$ with an [inverse](@lads:def-matrix-inverse),
+so they need not be [independent](@pds:def-indpt) or have equal [variances](@pds:def-variance).
+**Generalized least squares** (**GLS**) [estimates](@sds:def-estimate) $\vb$ by
+[@wikipedia_generalized_least_squares; @rms2e, Section 7.4]
+
+<!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
+$$
+\dims{\evb_{\text{GLS}}}{(p+1) \times 1} \eqdef
+\dims{\inv{\bform{\invn{\covmat}}{\mX}{\mX}}}{(p+1) \times (p+1)}
+\ub{\tp{\mX}}_{(p+1) \times \nobs}
+\dims{\invn{\covmat}}{\nobs \times \nobs}
+\dims{\vOutvar}{\nobs \times 1}
+$$ {#eq-gls}
+
+:::

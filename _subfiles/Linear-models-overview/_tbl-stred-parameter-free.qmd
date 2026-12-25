@@ -1,0 +1,25 @@
+::::{#tbl-stred-parameter-free}
+
+```{r}
+#| label: stred-parameter-free-table
+#| code-fold: true
+data.frame(
+  toy_noise,
+  resid_a = resid(toy_fit_a),
+  resid_b = resid(toy_fit_b),
+  std_a = rstandard(toy_fit_a),
+  std_b = rstandard(toy_fit_b)
+) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c(
+      "$x$", "$z$",
+      "Residual, A", "Residual, B",
+      "Standardized, A", "Standardized, B"
+    )
+  )
+```
+
+[Residuals](#def-resid-fitted) and [standardized residuals](#def-stred) of two simulated [data sets](@sds:def-data-set) that share the same [noise](@sds:def-noise) values $z$.
+
+::::

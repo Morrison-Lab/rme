@@ -1,0 +1,23 @@
+:::{#exm-recoverable}
+#### The mean under MCAR
+
+<!-- no-figure: the example rewrites one mean in two steps, with nothing to plot -->
+
+Suppose values are [missing completely at random](#def-mcar),
+and some values are recorded, so $\Prf{R = 1} > 0$.
+Then $\Outvar$ is [independent](@pds:def-indpt) of $R$,
+so the [population mean](@pds:def-expectation) of $\Outvar$ is
+
+$$
+\ba
+\E{\Outvar}
+&= \condE{\Outvar}{R = 1}
+\\ &\quad \text{(independence)}
+\\ &= \condE{\starf{\Outvar}}{R = 1}
+\\ &\quad \text{(the proxy equals } \Outvar \text{ when } R = 1 \text{)}
+\ea
+$$ {#eq-exm-recoverable}
+
+The last [expression](@mcs:def-expression) uses only recorded variables,
+so the population mean is [recoverable](#def-recoverable).
+:::

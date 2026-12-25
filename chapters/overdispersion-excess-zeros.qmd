@@ -14,7 +14,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: this page holds the overdispersion and zero-inflation sections of the Models for Count Outcomes page and robust standard errors for the same models; that page's sources cover them -->
+<!-- check-sources-record: allow: the sources of the Models for Count Outcomes page cover the overdispersion, zero-inflation and robust standard error sections, and the hurdle section cites its own sources, Mullahy (1986) and Zeileis, Kleiber and Jackman (2008) -->
 
 A [Poisson regression model](count-regression.qmd#def-poisson-reg) sets the [variance](@pds:def-variance) of a [count](@sds:def-count) equal to its [mean](@pds:def-expectation).
 Observed counts often vary more than that,
@@ -233,6 +233,80 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 ## Zero-inflated negative binomial model
 
 {{< include _subfiles/count-regression/_sec-needles-zinb.qmd >}}
+
+# Hurdle models
+
+{{< include _subfiles/count-regression/_sec-hurdle-intro.qmd >}}
+
+{{< slidebreak >}}
+
+## Zero-truncated counts
+
+<!-- No slidebreak here: the heading shares its slide with the def-zero-truncated-poisson div. -->
+
+{{< include _subfiles/count-regression/_def-zero-truncated-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-zero-truncated-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_prp-ztp-pmf.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-ztp-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-ztp-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-ztp-mean.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-ztp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-ztp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+## The hurdle regression model
+
+<!-- No slidebreak here: the heading shares its slide with the def-hurdle-reg div. -->
+
+{{< include _subfiles/count-regression/_def-hurdle-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-hurdle-exposure.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-hurdle-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-pmf.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-mean.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-mean.qmd >}}
 
 # References {.unnumbered}
 

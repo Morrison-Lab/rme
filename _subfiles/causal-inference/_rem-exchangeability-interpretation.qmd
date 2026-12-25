@@ -1,0 +1,8 @@
+:::{#rem-exchangeability-interpretation}
+#### Interpretation of exchangeability
+
+Intuitively, exchangeability means that among individuals with the same
+covariate values,
+treatment was assigned as if at random ---
+there are no unmeasured common causes of treatment and outcome.
+:::

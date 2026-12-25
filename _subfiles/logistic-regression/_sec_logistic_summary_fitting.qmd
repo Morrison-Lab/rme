@@ -23,11 +23,12 @@ $\evb$ must be computed by numerical iteration.
 **Hessian** ([eq](fitting-logistic-regression-models.qmd#eq-logistic-hess))
 $$\underbrace{\llik''(\vb)}_{(p+1) \times (p+1)} = -\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\matr{D}}_{n \times n} \underbrace{\mX}_{n \times (p+1)}, \qquad \matr{D} \eqdef \text{diag}(\Varf{Y_i|\vX_i=\vx_i}) = \text{diag}(\pi_i(1-\pi_i))$$
 
-**Concavity** ([rem](fitting-logistic-regression-models.qmd#rem-hessian-nsd)):
+**[Concavity](#thm-logistic-loglik-concave)**:
 the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is negative semi-definite for every $\vb$
 (negative definite when $\mX$ has full column rank),
 so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex)
-and every solution of the score equation is a global maximum.
+and every solution of the score equation is a [global maximum](#cor-logistic-score-global-max).
+When $\mX$ has full column rank, there is [at most one](#cor-logistic-mle-unique) solution.
 
 **Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson))
 $$\underbrace{\esttmp{\vb}}_{(p+1) \times 1} \leftarrow \underbrace{\esttmp{\vb}}_{(p+1) \times 1} - \underbrace{\inv{\hessf{\vec y; \esttmp{\vb}}}}_{(p+1) \times (p+1)} \underbrace{\scoref{\vec y; \esttmp{\vb}}}_{(p+1) \times 1}$$

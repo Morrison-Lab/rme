@@ -1,0 +1,17 @@
+:::{#def-proxy-variable}
+#### Proxy variable
+
+<!-- wiktionary-link: allow: the general entries describe a stand-in for an unmeasured variable, and this narrower use comes from the cited paper -->
+
+The **proxy variable** $\starf{\Outvar}$ of a variable $\Outvar$ with [observation indicator](#def-observation-indicator) $R$ is the entry that the [data set](@sds:def-data-set) holds
+[@mohan2021graphical, Section 2.1]:
+
+$$
+\starf{\Outvar} \eqdef
+\begin{cases}
+\Outvar & \text{if } R = 1 \\
+\text{missing} & \text{if } R = 0
+\end{cases}
+$$ {#eq-proxy-variable}
+
+:::

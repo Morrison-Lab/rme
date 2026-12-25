@@ -1,4 +1,14 @@
-Now we can combine 
+:::{#thm-logistic-score-comp}
+#### Score component for one observation
+
+The score component of [observation](@sds:def-observation) $i$ is its [covariate vector](#def-predictors) times its [error](@pds:def-deviation-pop-mean)
+$\err_i \eqdef \err(\outvar_i|\vX_i=\vx_i)$:
+
+$$\ubf{\magenta{\scorei(\vb)}}{(p+1) \times 1} = \ubf{\magenta{\vx_i}}{(p+1) \times 1} \ubf{\magenta{\err_i}}{1 \times 1}$${#eq-score-comp}
+:::
+
+::: proof
+Combine
 @lem-logistic-score-comp,
 @lem-d_logodds-d_vb,
 and
@@ -6,41 +16,31 @@ and
 
 $$
 \ba
-\magenta{\llik_i'(\vb)}
-&= \red{\derivf{\eta_i}{\vb}}y_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
-&& \text{(score component lemma)}
+\magenta{\scorei(\vb)}
+&= \red{\derivf{\logodds_i}{\vb}}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
+&& \text{(chain rule applied to the score component)}
 \\
-&= \red{\vx_i}y_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
-&& \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\eta_i}{\vb} = \vx_i \text{)}
+&= \red{\vx_i}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
+&& \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\logodds_i}{\vb} = \vx_i \text{)}
 \\
-&= \red{\vx_i}y_i - \red{\vx_i} \teal{\odds_i}\frac{1}{1+\odds_i}
+&= \red{\vx_i}\outvar_i - \red{\vx_i} \teal{\odds_i}\frac{1}{1+\odds_i}
 && \text{(gradient of odds w.r.t. coefficients: } \derivf{\odds_i}{\vb} = \vx_i \odds_i \text{)}
 \\
-&= \red{\vx_i}y_i - \red{\vx_i} \frac{\teal{\odds_i}}{1+\odds_i}
+&= \red{\vx_i}\outvar_i - \red{\vx_i} \frac{\teal{\odds_i}}{1+\odds_i}
 && \text{(combine the scalar factors into one fraction)}
 \\
-&= \vx_i y_i - \vx_i \pi_i
-&& \text{(inverse-odds identity: } \frac{\odds_i}{1+\odds_i} = \pi_i \text{)}
-\\ &= \vx_i (y_i - \pi_i)
+&= \vx_i \outvar_i - \vx_i \prob_i
+&& \text{(inverse-odds identity: } \frac{\odds_i}{1+\odds_i} = \prob_i \text{)}
+\\ &= \vx_i (\outvar_i - \prob_i)
 && \text{(factor out } \vx_i \text{)}
-\\ &= \vx_i (y_i - \mu_i)
-&& \text{(Bernoulli conditional mean: } \pi_i = \mu_i \text{)}
-\\ &= \vx_i (y_i - \Expp[Y_i|\vX_i=\vx_i])
-&& \text{(definition: } \mu_i \eqdef \Expp[Y_i|\vX_i=\vx_i] \text{)}
-\\ &= \vx_i \ \err(y_i|\vX_i=\vx_i)
-&& \text{(definition of the error: } \err(y|\vX=\vx) \eqdef y - \Expp[Y|\vX=\vx] \text{)}
+\\ &= \vx_i (\outvar_i - \mean_i)
+&& \text{(Bernoulli conditional mean: } \prob_i = \mean_i \text{)}
+\\ &= \vx_i (\outvar_i - \Expp[\Outvar_i|\vX_i=\vx_i])
+&& \text{(definition: } \mean_i \eqdef \Expp[\Outvar_i|\vX_i=\vx_i] \text{)}
+\\ &= \vx_i \ \err(\outvar_i|\vX_i=\vx_i)
+&& \text{(definition of the error: } \err(\outvar|\vX=\vx) \eqdef \outvar - \Expp[\Outvar|\vX=\vx] \text{)}
 \\ &= \magenta{\vx_i \err_i}
-&& \text{(abbreviation: } \err_i \eqdef \err(y_i|\vX_i=\vx_i) \text{)}
+&& \text{(abbreviation: } \err_i \eqdef \err(\outvar_i|\vX_i=\vx_i) \text{)}
 \ea
-$$
-
-
-:::{#thm-logistic-score-comp}
-#### Score component for one observation
-$$\magenta{\llik_i'(\vb)} = \magenta{\vx_i \err_i}$${#eq-score-comp}
-:::
-
-::: notes
-
-This last expression is essentially the same as we found in [linear regression](Linear-models-overview.qmd#eq-scorefun-linreg).
+$$ {#eq-score-comp-proof}
 :::

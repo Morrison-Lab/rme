@@ -1,0 +1,91 @@
+:::{#exm-estimands-differ}
+#### A treatment given mostly to those it helps most
+
+Suppose that a medication reduces blood pressure more in severe than in mild hypertension,
+and that doctors prescribe it more often to patients with severe hypertension.
+Suppose also that among patients with the same severity,
+the average effect is the same for the treated and the untreated:
+
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
+```{r}
+#| label: estimands-differ-data
+#| code-fold: true
+estimand_groups <- tibble::tribble(
+  ~severity, ~people, ~treated, ~effect,
+  "Mild",    600,     120,      4,
+  "Severe",  400,     280,      12
+) |>
+  dplyr::mutate(untreated = people - treated)
+
+knitr::kable(
+  estimand_groups[c("severity", "treated", "untreated", "effect")],
+  col.names = c(
+    "Hypertension",
+    "Treated patients",
+    "Untreated patients",
+    "Average effect (mmHg)"
+  )
+)
+```
+
+```{r}
+#| label: estimands-differ-values
+#| code-fold: true
+estimand_ate <- with(estimand_groups, weighted.mean(effect, people))
+estimand_att <- with(estimand_groups, weighted.mean(effect, treated))
+estimand_atu <- with(estimand_groups, weighted.mean(effect, untreated))
+share_treated <- with(estimand_groups, sum(treated) / sum(people))
+```
+
+Each causal [estimand](@sds:def-estimand) is a different [weighted average](@lads:def-weighted-average) of the two effects,
+as @fig-estimands-differ shows:
+
+- The [ATE](#def-ate) is over all patients:
+  $(600 \cdot 4 + 400 \cdot 12) / 1000 = `r estimand_ate`$ mmHg.
+- The [ATT](#def-att) is over the treated patients:
+  $(120 \cdot 4 + 280 \cdot 12) / 400 = `r estimand_att`$ mmHg.
+- The [ATU](#def-atu) is over the untreated patients:
+  $(480 \cdot 4 + 120 \cdot 12) / 600 = `r estimand_atu`$ mmHg.
+
+The three differ
+because severity affects both who is treated
+and how much the treatment helps.
+As @thm-ate-weighted says,
+$`r share_treated` \cdot `r estimand_att` + `r 1 - share_treated` \cdot `r estimand_atu` = `r share_treated * estimand_att + (1 - share_treated) * estimand_atu`$.
+
+:::{#fig-estimands-differ}
+
+```{r}
+#| label: estimands-differ-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Dot plot of three average effects between dashed lines at 4 mmHg for
+#|   mild and 12 mmHg for severe hypertension. The effect on the untreated
+#|   is 5.6, the effect on everyone is 7.2, and the effect on the treated is
+#|   9.6 mmHg.
+estimand_values <- data.frame(
+  estimand = factor(
+    c("ATU (untreated)", "ATE (everyone)", "ATT (treated)"),
+    levels = c("ATU (untreated)", "ATE (everyone)", "ATT (treated)")
+  ),
+  value = c(estimand_atu, estimand_ate, estimand_att)
+)
+
+ggplot2::ggplot(estimand_values) +
+  ggplot2::aes(x = value, y = estimand) +
+  ggplot2::geom_vline(
+    xintercept = estimand_groups$effect,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::labs(x = "Average effect (mmHg)", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+Average effect of the medication in three groups of patients, in @exm-estimands-differ.
+Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.
+
+:::
+
+:::

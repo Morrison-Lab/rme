@@ -1,0 +1,33 @@
+::: proof
+Every [probability](@pds:def-probability) in this proof is [conditional on](@pds:def-conditional-prob) $\vX = \vx$ and $T = t$,
+which we leave out of the notation.
+For a zero:
+
+$$
+\ba
+\Prf{\Outvar = 0}
+&= 1 - \Prf{\Outvar > 0}
+&& \text{(complement)} \\
+&= 1 - \probs_+
+&& \text{(first part)}
+\ea
+$$ {#eq-hurdle-pmf-proof-zero}
+
+For $\outvar \geq 1$:
+
+$$
+\ba
+\Prf{\Outvar = \outvar}
+&= \Prf{\Outvar = \outvar, \Outvar > 0}
+&& \text{(} \outvar > 0 \text{)} \\
+&= \Prf{\Outvar > 0} \, \condPr{\Outvar = \outvar}{\Outvar > 0}
+&& \text{(product rule)} \\
+&= \probs_+ \, \condPr{\Outvar = \outvar}{\Outvar > 0}
+&& \text{(first part)} \\
+&= \probs_+ \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+&& \text{(second part)}
+\ea
+$$ {#eq-hurdle-pmf-proof-positive}
+
+The last step uses the probability of $\outvar$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), @eq-ztp-pmf.
+:::

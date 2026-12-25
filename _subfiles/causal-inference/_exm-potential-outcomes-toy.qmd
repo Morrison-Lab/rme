@@ -1,0 +1,17 @@
+:::{#exm-potential-outcomes-toy}
+#### Potential outcomes and observed outcomes in a toy sample
+
+Consider a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of three individuals being evaluated for a medication ($A \in \{0, 1\}$)
+where the [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ is blood pressure reduction (mmHg):
+
+| Unit $i$ | $Y_i(0)$ | $Y_i(1)$ | $\tau_i = Y_i(1) - Y_i(0)$ | Observed $A_i$ | Observed $Y_i$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 5 | 15 | +10 | 1 | 15 |
+| 2 | 2 | 8 | +6 | 0 | 2 |
+| 3 | 10 | 12 | +2 | 1 | 12 |
+
+For unit 1 ($A_1 = 1$), we observe $Y_1 = Y_1(1) = 15$, while $Y_1(0) = 5$ is unobserved (counterfactual).
+For unit 2 ($A_2 = 0$), we observe $Y_2 = Y_2(0) = 2$, while $Y_2(1) = 8$ is counterfactual.
+Because only one potential outcome is observed per unit,
+we cannot directly calculate $\tau_i$ for any individual in real data.
+:::
