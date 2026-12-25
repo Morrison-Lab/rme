@@ -1,0 +1,30 @@
+<!-- check-example-placement: allow: the example comes after the F-statistic that uses this corollary -->
+:::{#cor-gaussian-deviance-difference}
+#### The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance
+
+Let two [Gaussian linear regression models](#def-lm-general-form) for the same [observations](@sds:def-observation)
+have [residual sums of squares](@sds:def-rss) $\RSS_1$ and $\RSS_2$.
+Measure both models against one [saturated model](#def-saturated-model), with one [mean](@pds:def-expectation) for each [covariate pattern](@sds:def-covariate-pattern) of all the [covariates](@sds:def-covariate) in the two models, <!-- check-term-links: allow: "measure" is a verb here -->
+and let their [deviances](#def-deviance) $D_1$ and $D_2$ use the same [variance](@pds:def-variance) $\es^2$.
+By @thm-gaussian-deviance, the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](@sds:def-rss), divided by the [variance](@pds:def-variance) $\es^2$: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
+
+$$
+D_1 - D_2 = \frac{\RSS_1 - \RSS_2}{\es^2}
+$$ {#eq-gaussian-deviance-difference}
+:::
+
+::: proof
+$$
+\ba
+D_1 - D_2
+&= \frac{\RSS_1 - \RSS_{\text{sat}}}{\es^2} - \frac{\RSS_2 - \RSS_{\text{sat}}}{\es^2}
+&& \text{(deviance of each model)}
+\\
+&= \frac{\RSS_1 - \RSS_{\text{sat}} - \RSS_2 + \RSS_{\text{sat}}}{\es^2}
+&& \text{(combine the fractions)}
+\\
+&= \frac{\RSS_1 - \RSS_2}{\es^2}
+&& \text{(cancel } \RSS_{\text{sat}} \text{)}
+\ea
+$$ {#eq-gaussian-deviance-difference-steps}
+:::
