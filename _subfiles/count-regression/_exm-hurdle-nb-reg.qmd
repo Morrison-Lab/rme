@@ -10,6 +10,10 @@ hnb_y <- 1:12
 hnb_pmf <- dnbinom(hnb_y, size = hnb_rho, mu = hnb_mean0) /
   (1 - dnbinom(0, size = hnb_rho, mu = hnb_mean0))
 hpois_pmf <- dpois(hnb_y, hnb_mean0) / (1 - dpois(0, hnb_mean0))
+c(
+  negative_binomial = 1 - sum(hnb_pmf[1:5]),
+  poisson = 1 - sum(hpois_pmf[1:5])
+)
 ```
 
 Take $\mean_0 = `r hnb_mean0`$ in both second parts,
