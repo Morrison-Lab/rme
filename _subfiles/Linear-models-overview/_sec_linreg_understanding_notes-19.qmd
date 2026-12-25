@@ -1,3 +1,11 @@
 ::: notes
-@fig-penguins-log-x displays an example with a slightly more obvious curve.
+@fig-hers-log-x displays an example with a more obvious curve.
+Its [data](@sds:def-data-set) come from a clinical trial.
+
+{{< include _subfiles/shared/_sec_hers_intro.qmd >}}
+
+The figure shows two blood measurements from the start of the study:
+HDL cholesterol and triglycerides.
+The [fitted](@sds:def-fitted-model) curve falls quickly where triglycerides are low
+and levels off where they are high.
 :::

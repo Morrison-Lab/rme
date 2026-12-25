@@ -1,0 +1,18 @@
+:::{#thm-dfbeta-score}
+#### The change from removing one subject is approximately the score residual times the estimated covariance matrix
+
+Suppose that there are no tied event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+that each subject has a small share of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) in every [risk set](nonparametric-survival-analysis.qmd#def-risk-set),
+that removing subject $j$ changes the [partial Hessian](fitting-proportional-hazards-models.qmd#thm-ph-partial-hessian) little,
+and that one step of [Newton's method](@sds:def-newton-raphson) from $\evb$ lands close to the [estimate](@sds:def-estimate) without subject $j$.
+Then the change in the [coefficient](@lads:def-linear-combination) estimates $\evb$ from removing subject $j$ is approximately the [inverse](@lads:def-matrix-inverse) of minus the partial Hessian times the subject's [score residual](#def-score-residual), $\vec{r}^U_j$
+[@therneau2026survival]:
+
+$$
+\dims{\evb - \evb_{(-j)}}{p \times 1} \approx
+\underbrace{\inv{-\hess^*(\evb)}}_{p \times p} \dims{\vec{r}^U_j}{p \times 1}
+$$ {#eq-dfbeta-score}
+
+The [matrix](@lads:def-matrix) $\inv{-\hess^*(\evb)}$ is the [covariance matrix](@pds:def-cov-vec-x) that `vcov()` returns,
+and `coxph()` reports the right side as the [dfbeta](#def-dfbeta).
+:::

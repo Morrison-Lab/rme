@@ -23,6 +23,7 @@ which [measures of association](binary-outcome-associations.qmd) it can [estimat
 Two designs are often misread:
 [case-control studies](@sds:def-case-control-study)
 and cross-sectional studies.
+Before those two, we look at studies that follow people forward in time.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd) chapter:
@@ -32,6 +33,34 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
 - [odds](binary-outcome-associations.qmd#def-odds)
   and [odds ratios](binary-outcome-associations.qmd#def-OR)
 :::
+
+# Studies that follow people over time {#sec-follow-up-studies}
+
+Some studies follow people forward from an exposure to an [outcome](Intro-to-GLMs.qmd#def-outcome).
+In a [randomized trial](causal-inference.qmd#sec-causal-rct), <!-- check-forward-crossrefs: allow: plain words here; the link leads to a fuller account -->
+the investigators assign the exposure by [random choice](@pds:def-random-choice).
+In a prospective cohort study,
+the investigators record exposures that they didn't assign.
+
+{{< include _subfiles/study-designs/_setup-swimmer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_def-swimmer-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-swimmer-trial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-swimmer-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+The R package [`swimplot`](https://cran.r-project.org/package=swimplot) also draws [swimmer plots](#def-swimmer-plot).
+It is built on `ggplot2`,
+which draws the plots on this page.
 
 # Case-control studies {#sec-control-sampling}
 

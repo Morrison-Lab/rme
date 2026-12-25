@@ -1,4 +1,4 @@
-The [time-to-event models](time-to-event-models.qmd) module has six chapters.
+The [time-to-event models](time-to-event-models.qmd) module has eight chapters.
 
 1. The [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter
 defines the basic quantities for time-to-event data:
@@ -32,7 +32,10 @@ and introduces [competing risks](building-cox-models.qmd#def-competing-risks).
 6. The [Additive Hazards Models](additive-hazards-models.qmd) chapter
 compares [hazards](intro-to-survival-analysis.qmd#def-hazard) by their difference instead of their ratio. <!-- check-forward-crossrefs: allow: this list says what each later chapter covers --> <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
 
-7. The [Parametric Survival Models](parametric-survival-models.qmd) chapter
+7. The [Causal Effects and Hazards](causal-hazard-contrasts.qmd) chapter
+asks when a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) describes the effect of a treatment. <!-- check-forward-crossrefs: allow: this list says what each later chapter covers -->
+
+8. The [Parametric Survival Models](parametric-survival-models.qmd) chapter
 assumes a specific distributional family for the event times,
 such as the [exponential regression model](parametric-survival-models.qmd#def-exp-reg)
 and the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull),

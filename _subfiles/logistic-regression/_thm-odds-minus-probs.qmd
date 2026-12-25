@@ -1,0 +1,14 @@
+:::{#thm-odds-minus-probs}
+
+#### Difference between odds and probability
+
+Let $\odds = \frac{\pi}{1-\pi}$ be the [odds](#def-odds) that correspond to the [probability](@pds:def-probability) $\pi$.
+The odds exceed the probability by:
+
+$$\odds - \pi = \frac{\pi^2}{1-\pi}$$ {#eq-odds-minus-prob}
+
+:::
+
+::: proof
+By @sol-odds-minus-probs. <!-- check-solution-citations: allow -->
+:::

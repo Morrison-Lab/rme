@@ -1,0 +1,38 @@
+To combine flexible dispersion modeling with zero-inflation,
+we also fit a zero-inflated negative binomial (ZINB) model.
+It accounts for both [structural zeros](#def-zip-reg) and extra [variance](@pds:def-variance),
+because the [negative binomial distribution](@pds:def-nb) takes the place of the [Poisson distribution](@pds:def-poisson)
+for the [counts](@sds:def-count) that are not structural zeros.
+@tbl-zeroinf-nb gives the [estimates](@sds:def-estimate).
+
+```{r}
+#| tbl-cap: "Zero-inflated negative binomial model"
+#| label: tbl-zeroinf-nb
+zinf_nb <- glmmTMB(
+  family = nbinom2,
+  data = needles,
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  ziformula = ~ homeless
+)
+stopifnot(zinf_nb$fit$convergence == 0, zinf_nb$sdr$pdHess)
+
+zinf_nb |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+::: notes
+Both zero-inflated models keep the zero-inflation (structural-zero) submodel
+parsimonious --- just the exposure, `ziformula = ~ homeless` ---
+matching @vittinghoff2e's `inflate(i.homeless)` [§8.3.1].
+
+A richer zero-inflation submodel is poorly identified here.
+With the [negative binomial](@pds:def-nb) in particular,
+the overdispersion parameter and the zero-inflation component
+both compete to explain the excess zeros.
+So adding several [covariates](@sds:def-covariate) to the submodel makes the [logistic](logistic-regression.qmd#def-logistic-regression) fit
+*separate*: its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) diverge and the exponentiated estimates
+([odds ratios](binary-outcome-associations.qmd#def-OR)) run off to $\pm\infty$.
+Keeping the submodel small avoids that.
+:::

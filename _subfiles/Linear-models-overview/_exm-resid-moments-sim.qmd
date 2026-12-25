@@ -1,0 +1,63 @@
+::::{#exm-resid-moments-sim}
+#### Mean and variance of the residuals by simulation
+
+We treat the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) and $\es$ of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the true values,
+simulate 10,000 new sets of birthweights with the same [covariates](@sds:def-covariate),
+and compute the [residuals](#def-resid-fitted) each time:
+
+```{r}
+#| label: exm-resid-moments-sim-calc
+#| code-fold: show
+set.seed(1)
+sim_sd <- sigma(bw_lm2)
+sim_h <- hatvalues(bw_lm2)
+sim_x <- model.matrix(bw_lm2)
+sim_resid <- replicate(10000, {
+  sim_y <- rnorm(nrow(bw), mean = fitted(bw_lm2), sd = sim_sd)
+  lm.fit(sim_x, sim_y)$residuals
+})
+sim_resid_mean <- rowMeans(sim_resid)
+sim_resid_sd <- apply(sim_resid, 1, sd)
+```
+
+The babies are sorted by sex (girls first) and then by gestational age,
+so the first baby is the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
+For her,
+the simulated mean is `r round(sim_resid_mean[[1]], 1)` g,
+close to 0 g.
+Her [leverage](@sds:def-leverage) is $\leverage{11} = `r round(sim_h[[1]], 2)`$,
+so @eq-var-resid-leverage gives a [standard deviation](@pds:def-sd) of
+$`r round(sim_sd, 1)` \times \sqrt{1 - `r round(sim_h[[1]], 2)`} = `r round(round(sim_sd, 1) * sqrt(1 - round(sim_h[[1]], 2)))`$ g,
+and the simulated one is `r round(sim_resid_sd[[1]])` g.
+@fig-resid-moments-sim shows that the simulated standard deviations of all the babies follow @eq-var-resid-leverage:
+they are smaller than $\es = `r round(sim_sd)`$ g,
+and smallest for the babies with the largest leverage.
+
+:::{#fig-resid-moments-sim}
+
+```{r}
+#| label: resid-moments-sim-plot
+#| code-fold: true
+#| fig-alt: "Standard deviation of the residual against leverage. The 24 points lie close to a falling curve, from about 173 grams at leverage 0.09 to about 143 grams at leverage 0.37. A dashed horizontal line at about 181 grams lies above all of them."
+tibble::tibble(leverage = sim_h, sd = sim_resid_sd) |>
+  ggplot(aes(x = leverage, y = sd)) +
+  stat_function(
+    fun = function(h) sim_sd * sqrt(1 - h),
+    colour = "blue"
+  ) +
+  geom_hline(yintercept = sim_sd, linetype = "dashed") +
+  geom_point(size = 2) +
+  labs(
+    x = "Leverage",
+    y = "Standard deviation of the residual (grams)"
+  ) +
+  theme_bw()
+```
+
+Simulated [standard deviations](@pds:def-sd) of the [residuals](#def-resid-fitted) (dots),
+the values from @eq-var-resid-leverage (blue curve),
+and $\es$ (dashed line)
+
+:::
+
+::::

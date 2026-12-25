@@ -68,6 +68,10 @@ denotes the Cox PH baseline log-hazard term.
 
 Sometimes we adjust these comparisons for model size ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
 
+# The right analysis depends on the context
+
+{{< include _subfiles/top-ten-concepts/_sec-context-matters.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

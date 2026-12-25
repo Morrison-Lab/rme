@@ -49,7 +49,7 @@ Several packages extend the modeling capabilities beyond the core `survival` pac
 - **[`flexsurv`](https://cran.r-project.org/web/packages/flexsurv/index.html)**: Flexible parametric survival models with a wide range of distributions
 - **[`rms`](https://cran.r-project.org/web/packages/rms/index.html)** (Regression Modeling Strategies): 
 Advanced regression modeling including survival models with tools for model validation and calibration
-- **[`cmprsk`](https://cran.r-project.org/web/packages/cmprsk/index.html)**: Competing risks regression using the Fine-Gray model
+- **[`cmprsk`](https://cran.r-project.org/web/packages/cmprsk/index.html)**: [Competing risks](building-cox-models.qmd#def-competing-risks) regression using the [Fine-Gray model](building-cox-models.qmd#def-fine-gray) <!-- check-forward-crossrefs: allow: a list of packages, which points ahead to the model -->
 - **[`mstate`](https://cran.r-project.org/web/packages/mstate/index.html)**: Multi-state survival models for complex event histories
 - **[`timereg`](https://cran.r-project.org/web/packages/timereg/index.html)**: Flexible regression models for survival data,
 including [additive hazards models](additive-hazards-models.qmd#def-additive-haz) <!-- check-forward-crossrefs: allow: a list of what a package does -->

@@ -1,0 +1,10 @@
+::: notes
+
+For rare events (small $\pi$),
+[odds](#def-odds) and probabilities are nearly equal 
+(see @fig-odds-probs), 
+because $1-\pi \approx 1$ and $\pi^2 \approx 0$.
+
+For example, in @exm-odds, the probability and odds differ by $`r abs(pi_OC - odds_OC)`$.
+
+:::

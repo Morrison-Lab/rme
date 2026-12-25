@@ -42,6 +42,10 @@
 
 {{< include _subfiles/Linear-models-overview/_note_linreg_diff_means_inference_1.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-est-se-diff-means.qmd >}}
+
 ---
 
 In R, we can compute the CI for the difference in means

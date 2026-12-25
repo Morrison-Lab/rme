@@ -1,0 +1,18 @@
+::: {#exm-choose-family}
+#### Matching outcomes to families and links
+
+Each of the following outcomes calls for a different choice of family and link:
+
+| Outcome | Data type | Family | Link |
+|---------|-----------|--------|------|
+| systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
+| whether a participant develops diabetes during follow-up | binary | binomial | logit |
+| number of chronic medical conditions (@exm-chronic-spec) | count | Poisson | log |
+| hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
+
+For the last outcome,
+the canonical inverse link of the gamma family would also be allowed,
+but the log link keeps the fitted means positive for every value of the linear predictor
+and makes $\expf{\beta_j}$ a ratio of means,
+just as in @exm-chronic-spec.
+:::

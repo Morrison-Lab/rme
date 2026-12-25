@@ -5,22 +5,22 @@ we will need to compute various [derivatives](https://morrison-lab.github.io/mds
 This section compiles some useful results.
 :::
 
-### Derivatives of odds function
+## Derivatives of odds function
 
 {{< include _subfiles/logistic-regression/_thms-deriv-odds.qmd >}}
 
-### Derivatives of inverse-odds function
+## Derivatives of inverse-odds function
 
 {{< include _subfiles/logistic-regression/_sec_invodds_derivs.qmd >}}
 
-### Derivatives of logit function
+## Derivatives of logit function
 
 {{< include _subfiles/logistic-regression/_sec_derivs_logit.qmd >}}
 
-### Derivatives of expit function
+## Derivatives of expit function
 
 {{< include _subfiles/logistic-regression/_sec_derivs_expit.qmd >}}
 
-### Summary matrix of derivatives
+## Summary matrix of derivatives
 
 {{< include _subfiles/logistic-regression/_tbl-logistic-deriv-matrix.qmd >}}

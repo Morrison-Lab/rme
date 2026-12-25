@@ -1,0 +1,58 @@
+::: proof
+Let $\Outvar_j$ be the [follow-up](@mds:def-follow-up) time of subject $j$,
+let $\delta_j$ be 1 if the subject fails and 0 if not,
+let $d_i$ be the number of failures at the $i$th of the $K$ failure times,
+and let $\ehazfactorf{\vx_j}$ be the [estimated risk score](#def-estimated-risk-score) of subject $j$.
+Let $\est{S}_i \eqdef \sum_{j \in \risksetf{t_i}} \ehazfactorf{\vx_j}$ be the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) at $t_i$.
+Subject $j$ is in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at $t_i$
+exactly when $t_i \le \Outvar_j$,
+so the [Cox-Snell residuals](#def-CS-resid) add up to
+
+$$
+\ba
+\sumto{j}{\nobs} r^{CS}_j
+&= \sumto{j}{\nobs} \ecuhaz(\Outvar_j \given \vx_j)
+\\ &\quad \text{(definition of the Cox-Snell residual)}
+\\
+&= \sumto{j}{\nobs} \ecuhaz_0(\Outvar_j) \, \ehazfactorf{\vx_j}
+\\ &\quad \text{(proportional hazards)}
+\\
+&= \sumto{j}{\nobs} \sum_{i : t_i \le \Outvar_j} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+\\ &\quad \text{(Breslow estimator)}
+\\
+&= \sumto{i}{K} \sum_{j \in \risksetf{t_i}} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+\\ &\quad \text{(change the order of the sums)}
+\\
+&= \sumto{i}{K} d_i \cdot \frac{1}{\est{S}_i} \sum_{j \in \risksetf{t_i}} \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+\\ &\quad \text{(factor out)}
+\\
+&= \sumto{i}{K} d_i \cdot \frac{1}{\est{S}_i} \, \est{S}_i % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+\\ &\quad \text{(definition of } \est{S}_i \text{)}
+\\
+&= \sumto{i}{K} d_i
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-cox-snell-sum}
+
+This [sum](@mds:def-summation) is the number of failures,
+which is also $\sumto{j}{\nobs} \delta_j$.
+So
+
+$$
+\ba
+\sumto{j}{\nobs} r^M_j
+&= \sumto{j}{\nobs} \devof{\delta_j}{r^{CS}_j}
+&& \text{(definition)}
+\\
+&= \sumto{j}{\nobs} \delta_j - \sumto{j}{\nobs} r^{CS}_j
+&& \text{(split the sum)}
+\\
+&= \sumto{i}{K} d_i - \sumto{i}{K} d_i
+&& \text{(both totals)}
+\\
+&= 0
+&& \text{(cancel)}
+\ea
+$$ {#eq-martingale-sum-steps}
+
+:::

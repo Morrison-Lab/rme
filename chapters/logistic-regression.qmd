@@ -35,6 +35,8 @@ This content is adapted from:
 
 # Introduction
 
+## Bernoulli models for binary outcomes
+
 {{< include _subfiles/logistic-regression/_sec_overview_bernoulli_models.qmd >}}
 
 ::: notes
@@ -47,6 +49,8 @@ which are reviewed in
 :::
 
 # Introduction to logistic regression
+
+## Lectures and videos
 
 ::: {.callout-tip title="Video lecture"}
 David Rocke's Epi 204 lecture
@@ -77,6 +81,8 @@ The lecture fits these models using Bayesian inference
 rather than the maximum likelihood estimation used in this chapter
 [@mcelreath2026rethinking].
 :::
+
+## Logistic regression with one predictor
 
 {{< include _subfiles/logistic-regression/_sec_one_cov_logistic.qmd >}}
 
