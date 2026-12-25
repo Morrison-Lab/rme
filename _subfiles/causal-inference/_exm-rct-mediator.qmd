@@ -86,7 +86,7 @@ because both the program and exercise affect it.
 If we also adjust for exercise, the problem goes away.
 Among people who exercise alike and who all lost 5 kg (or all did not),
 blood pressure falls by the same amount with and without the program,
-so the difference is 0, which is the direct effect.
+so the comparison gives 0, which is the direct effect.
 
 :::{#fig-rct-mediator}
 
