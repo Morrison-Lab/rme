@@ -9,7 +9,7 @@ By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.
 depending on whether $Z$ is discrete or continuous:
 
 $$
-\E{\theta(Z)} =
+\E{\param(Z)} =
 \begin{cases}
 \sum_{z \in \rangef{Z}} \param(z)\, \P(Z=z), & Z \text{ discrete},
 \\

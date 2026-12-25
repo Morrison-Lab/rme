@@ -14,27 +14,27 @@ $$
 
 ::: {.proof}
 
+Let $\emean_i \eqdef \eprobf{A_i, z_i}$ be the [fitted](#def-fitted-value) [risk](#def-risk-epi) of [observation](@sds:def-observation) $i$.
 The maximum-likelihood [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for a logistic GLM
-set $\sumto{i}{\nobs} \predvar_{ij} (\Outvar_i - \hat{\mean}_i) = 0$ for each [covariate](Intro-to-GLMs.qmd#def-predictors) [column](@lads:def-matrix-column) $\predvar_{\cdot j}$,
-where $\hat\mu_i = \hat\pi(A_i, z_i)$ is observation $i$'s fitted risk.
+set $\sumto{i}{\nobs} \predvar_{ij} (\Outvar_i - \emean_i) = 0$ for the [column](@lads:def-matrix-column) $\predvar_{\cdot j}$ that holds each [covariate](#def-predictors).
 Because $A$ enters as a categorical covariate,
 the indicator column for level $a$ contributes the score equation
 
 $$
-\sum_{i : A_i = a} (Y_i - \hat\mu_i) = 0,
+\sum_{i : A_i = a} (\Outvar_i - \emean_i) = 0,
 \quad\text{i.e.}\quad
-\sum_{i : A_i = a} \hat\mu_i = \sum_{i : A_i = a} Y_i.
-$$
+\sum_{i : A_i = a} \emean_i = \sum_{i : A_i = a} \Outvar_i.
+$$ {#eq-subgroup-score-equation}
 
 (For the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), which has no indicator column of its own,
 the same identity follows by subtracting the non-reference indicator
 score equations from the intercept score equation
-$\sum_{i=1}^n (Y_i - \hat\mu_i) = 0$.)
+$\sumto{i}{\nobs} (\Outvar_i - \emean_i) = 0$.)
 
-For an observation with $A_i = a$ we have $\hat\mu_i = \hat\pi(a, z_i)$,
+For an observation with $A_i = a$ we have $\emean_i = \eprobf{a, z_i}$,
 so dividing by $n_a$ gives
-$\hat\pi_a(a) = \frac{1}{n_a}\sum_{i : A_i = a}\hat\pi(a, z_i)
-= \frac{1}{n_a}\sum_{i : A_i = a} Y_i = \bar Y_a$.
+$\eprob_a(a) = \frac{1}{\nobs_a}\sum_{i : A_i = a} \eprobf{a, z_i}
+= \frac{1}{\nobs_a}\sum_{i : A_i = a} \Outvar_i = \bar{\Outvar}_a$.
 
 :::
 

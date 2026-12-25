@@ -61,7 +61,8 @@ $$
 \ea
 $$ {#eq-edf-variance-derivation}
 
-The last step holds because $b'(\param)$ is the mean of $\Outvar$. <!-- check-prose-symbols: allow: @eq-edf-mean-result shows it -->
+The last step holds
+because $b'(\param)$ is the mean of $\Outvar$. <!-- check-prose-symbols: allow: @eq-edf-mean-result shows it -->
 Multiply both sides by $\phi^2$ and rearrange:
 
 $$

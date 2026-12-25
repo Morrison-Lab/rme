@@ -19,10 +19,10 @@ tests $H_0: \beta_j = 0$.
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
 
 In @exm-chronic-mle, the fitted means sum to
-$\sum_{i:\, x_i = 0} \est{\mu}_i = n_{\text{town}} \bar{y}_{\text{town}} = 37$
+$\sum_{i:\, \predvar_i = 0} \emean_i = \nobs_{\text{town}} \outbar_{\text{town}} = 37$
 for the town women
 and
-$\sum_{i:\, x_i = 1} \est{\mu}_i = n_{\text{country}} \bar{y}_{\text{country}} = 21$
+$\sum_{i:\, \predvar_i = 1} \emean_i = \nobs_{\text{country}} \outbar_{\text{country}} = 21$
 for the country women.
 Substituting into the Hessian from @exm-chronic-concavity,
 the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
@@ -30,14 +30,14 @@ the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.
 $$
 \ba
 \underbrace{-\hessf{\eb}}_{2 \times 2}
-&= \sum_{i=1}^{49} \est{\mu}_i \pmat{1 & x_i \\ x_i & x_i^2}
+&= \sumto{i}{49} \emean_i \pmat{1 & \predvar_i \\ \predvar_i & \predvar_i^2}
 && \text{(Hessian of the log-likelihood)}
 \\
 &= \pmat{
   \sumto{i}{49} \emean_i & \sum_{i:\, \predvar_i = 1} \emean_i \\
-  \sum_{i:\, x_i = 1} \est{\mu}_i & \sum_{i:\, x_i = 1} \est{\mu}_i
+  \sum_{i:\, \predvar_i = 1} \emean_i & \sum_{i:\, \predvar_i = 1} \emean_i
 }
-&& \text{(} x_i \in \{0, 1\} \text{, so } x_i^2 = x_i \text{)}
+&& \text{(} \predvar_i \in \set{0, 1} \text{, so } \predvar_i^2 = \predvar_i \text{)}
 \\
 &= \underbrace{\pmat{58 & 21 \\ 21 & 21}}_{2 \times 2}
 && \text{(} 37 + 21 = 58 \text{)}
