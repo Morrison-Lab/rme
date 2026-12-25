@@ -13,7 +13,7 @@ as in [Exercise @exr-prac-canonical-link].
 ::: {.solution}
 
 <!-- check-literal-math-letters: allow -->
-The [canonical link](canonical-links.qmd#def-canonical-link) is the [logit](binary-outcome-associations.qmd#def-logit-fn), $\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}$, and the [variance function](canonical-links.qmd#def-variance-function) is $V(\prob) = \prob(1-\prob)$.
+The [canonical link](canonical-links.qmd#def-canonical-link) is the logit function, $\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}$, and the [variance function](canonical-links.qmd#def-variance-function) is $V(\prob) = \prob(1-\prob)$. <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates -->
 
 <!-- check-literal-math-letters: allow -->
 The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = 1$ (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect -->

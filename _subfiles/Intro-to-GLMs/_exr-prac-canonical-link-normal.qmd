@@ -1,5 +1,5 @@
 ::: {#exr-prac-canonical-link-normal}
-#### Canonical link of the normal distribution
+#### Canonical link of the Gaussian distribution
 
 <!-- check-literal-math-letters: allow -->
 Consider $\Outvar \sim \Normal(\mean, \sigma^2)$.
@@ -19,7 +19,7 @@ The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} =
 <!-- check-literal-math-letters: allow -->
 The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = \sigma^2$, so $\Varf{\Outvar} = \sigma^2$.
 
-For the [Normal distribution](@pds:def-normal),
+For the [Gaussian distribution](@pds:def-normal),
 the [variance](@pds:def-variance) does not depend on the mean.
 
 :::

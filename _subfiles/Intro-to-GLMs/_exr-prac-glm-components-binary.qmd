@@ -5,7 +5,7 @@
 A [GLM](Intro-to-GLMs.qmd#def-glm) has three components: <!-- check-term-links: allow: "components" is ordinary English here -->
 the [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution),
 the [link function](Intro-to-GLMs.qmd#def-link-function) $\link$,
-and the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\lp{\vx}$.
+and the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\lpdp$.
 
 Consider modeling the [probability](@pds:def-probability) of a [binary outcome](@sds:def-binary-var) (disease/no disease)
 as a function of continuous predictors,
@@ -18,7 +18,7 @@ Identify the three components of the GLM. <!-- check-term-links: allow: "Identif
 
 ::: {.solution}
 
-[Logistic regression](logistic-regression.qmd#def-logistic-regression):
+Logistic regression: <!-- check-term-links: allow: logistic regression is defined in a later chapter, which this exercise anticipates -->
 
 1. **Outcome distribution**: $Y_i \mid \vx_i \simind \text{Bernoulli}(\pi_i)$
 2. **Link function**: logit link, $g(\pi) = \logf{\pi/(1-\pi)}$

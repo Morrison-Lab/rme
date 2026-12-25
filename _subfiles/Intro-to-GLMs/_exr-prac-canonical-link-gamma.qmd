@@ -28,6 +28,6 @@ while R's `Gamma()` family uses $1/\mean$ as its default [inverse link](Intro-to
 Either way, the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) can produce a negative $\mean$.
 
 The log link (not the canonical inverse link) is often used for Gamma regression in practice,
-because it ensures $\mean > 0$ and gives interpretable multiplicative effects.
+because it ensures a positive mean and gives interpretable multiplicative effects.
 
 :::
