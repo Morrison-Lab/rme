@@ -1,0 +1,153 @@
+::::{#exm-hosmer-lemeshow-wcgs}
+
+#### Hosmer-Lemeshow test for the WCGS CHD model
+
+To run a [Hosmer-Lemeshow test](#def-hosmer-lemeshow) of our CHD model,
+we have to choose how to group the [observations](@sds:def-observation) by their [predicted probabilities](@sds:def-predicted-probability):
+
+```{r}
+#| label: hosmer-lemeshow-setup
+#| code-fold: true
+
+wcgs_hl <-
+  wcgs |>
+  mutate(
+    event = chd69 == "Yes",
+    pred_prob = fitted(chd_glm_contrasts)
+  )
+pred_prob_summary <-
+  wcgs_hl |>
+  summarize(
+    participants = n(),
+    distinct_pred_probs = n_distinct(pred_prob),
+    max_pred_prob = max(pred_prob)
+  )
+pred_prob_summary
+n_patterns <- pred_prob_summary$distinct_pred_probs
+max_pred_pct <- 100 * pred_prob_summary$max_pred_prob
+n_equal_width <- ceiling(max_pred_pct / 10)
+```
+
+We could cut the predicted probabilities at 10%, 20%, and so on,
+but no participant has a predicted probability above
+$`r ceiling(max_pred_pct)`\%$,
+so that grouping would leave only $`r n_equal_width`$ groups.
+Instead, we use ten groups, cut at the [deciles](@sds:def-sample-quantile) of the predicted probabilities.
+Ten groups are the usual choice,
+and the deciles make their sizes as equal as possible.
+The sizes still differ,
+because the participants share only $`r n_patterns`$ distinct predicted probabilities.
+
+:::{#tbl-hosmer-lemeshow-wcgs}
+
+```{r}
+#| label: hosmer-lemeshow-groups
+#| code-fold: true
+
+count_hl_groups <- function(data, breaks) {
+  data |>
+    mutate(
+      group = cut(pred_prob, breaks = breaks, include.lowest = TRUE)
+    ) |>
+    summarize(
+      .by = group,
+      n = n(),
+      events_obs = sum(event),
+      events_exp = sum(pred_prob)
+    ) |>
+    mutate(
+      nonevents_obs = n - events_obs,
+      nonevents_exp = n - events_exp,
+      contribution = (events_obs - events_exp)^2 / events_exp +
+        (nonevents_obs - nonevents_exp)^2 / nonevents_exp
+    ) |>
+    arrange(group)
+}
+
+decile_probs <- seq(0, 1, by = 0.1)
+decile_breaks <- quantile(wcgs_hl$pred_prob, probs = decile_probs)
+hl_table <- count_hl_groups(wcgs_hl, breaks = decile_breaks)
+
+hl_table |>
+  select(
+    group, n, events_obs, events_exp,
+    nonevents_obs, nonevents_exp, contribution
+  ) |>
+  knitr::kable(
+    digits = c(0, 0, 0, 1, 0, 1, 2),
+    col.names = c(
+      "Predicted probability", "Participants",
+      "Events observed", "Events expected",
+      "Non-events observed", "Non-events expected",
+      "Term in the statistic"
+    )
+  )
+```
+
+Observed and expected CHD events and non-events in the WCGS study, <!-- check-term-links: allow: the event is a heart disease diagnosis, not a set of outcomes -->
+by decile of [predicted probability](@sds:def-predicted-probability)
+
+:::
+
+```{r}
+#| label: hosmer-lemeshow-test
+#| code-fold: true
+
+hl_g <- nrow(hl_table)
+hl_x2 <- sum(hl_table$contribution)
+hl_pval <- pchisq(hl_x2, df = hl_g - 2, lower.tail = FALSE)
+hl_events_only <-
+  sum((hl_table$events_obs - hl_table$events_exp)^2 / hl_table$events_exp)
+c("statistic" = hl_x2, "p-value" = hl_pval)
+```
+
+Adding up the last set of values in @tbl-hosmer-lemeshow-wcgs gives
+$X^2 = `r round(hl_x2, 2)`$.
+With $g = `r hl_g`$ groups,
+we compare it to a $\chi^2(`r hl_g - 2`)$ [distribution](@sds:def-chi-square-dist),
+and the [p-value](@sds:def-p-value) is
+$p(\chi^2(`r hl_g - 2`) > `r round(hl_x2, 2)`) = `r round(hl_pval, 2)`$,
+so we find no [statistically significant](@sds:def-statistically-significant) lack of fit.
+The events alone would add up to only $`r round(hl_events_only, 2)`$. <!-- check-term-links: allow: the event is a heart disease diagnosis, not a set of outcomes -->
+
+The `performance_hosmer()` function
+from the [{performance}](https://easystats.github.io/performance/) package
+does the same calculation.
+
+@fig-hosmer-lemeshow-wcgs compares the observed and expected events graphically. <!-- check-term-links: allow: the event is a heart disease diagnosis, not a set of outcomes -->
+
+:::{#fig-hosmer-lemeshow-wcgs}
+
+```{r}
+#| label: hosmer-lemeshow-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Line chart of the number of CHD events in ten groups ordered by predicted
+#|   probability. The observed and expected counts both rise from about 15
+#|   events in the lowest group to over 50 in the highest. The two lines stay
+#|   close, except in the ninth group, where 48 events were observed and about
+#|   37 were expected.
+
+hl_table |>
+  ggplot(aes(x = group)) +
+  geom_line(aes(y = events_exp, group = "Expected", col = "Expected")) +
+  geom_point(aes(y = events_exp, size = n, col = "Expected")) +
+  geom_line(aes(y = events_obs, group = "Observed", col = "Observed")) +
+  geom_point(aes(y = events_obs, size = n, col = "Observed")) +
+  scale_size(range = c(1, 4)) +
+  labs(
+    x = "Predicted probability",
+    y = "Number of CHD events",
+    col = "Count",
+    size = "Group size"
+  ) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+Observed and expected numbers of CHD events in the WCGS study, <!-- check-term-links: allow: the event is a heart disease diagnosis, not a set of outcomes -->
+by decile of [predicted probability](@sds:def-predicted-probability)
+
+:::
+
+::::
