@@ -8,6 +8,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing, and the page collects exercises from several chapters -->
+
 These exercises cover maximum likelihood estimation,
 Gaussian linear regression,
 and generalized linear models.
