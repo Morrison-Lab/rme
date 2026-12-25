@@ -1,0 +1,91 @@
+:::{#exm-doctors-offset}
+#### The rate ratio for smoking, adjusted for age
+
+The groups in @tbl-doctors-rates have very different amounts of [follow-up](@mds:def-follow-up),
+so we model the [rate](@pds:def-event-rate), and give the [logarithm](@mds:def-natural-log) of the [person-years](@mds:def-person-years) as the [offset](@pds:def-offset) (@eq-pois-offset):
+
+```{r}
+#| code-fold: show
+doctors_crude <- glm(
+  deaths ~ smoking + offset(log(personyears)),
+  family = stats::poisson,
+  data = doctors
+)
+doctors_adjusted <- glm(
+  deaths ~ smoking + age_group + offset(log(personyears)),
+  family = stats::poisson,
+  data = doctors
+)
+stopifnot(doctors_crude$converged, doctors_adjusted$converged)
+```
+
+```{r}
+#| code-fold: true
+rr_smoking <- function(fit) {
+  est <- coef(fit)[["smokingsmoker"]]
+  se <- sqrt(vcov(fit)["smokingsmoker", "smokingsmoker"])
+  exp(est + c(rr = 0, low = -1, high = 1) * qnorm(0.975) * se)
+}
+rr_crude <- rr_smoking(doctors_crude)
+rr_adjusted <- rr_smoking(doctors_adjusted)
+by_smoking <- doctors |>
+  summarize(
+    .by = smoking,
+    deaths = sum(deaths),
+    share_old = sum(personyears[age >= 4]) / sum(personyears)
+  )
+smokers <- by_smoking[by_smoking$smoking == "smoker", ]
+nonsmokers <- by_smoking[by_smoking$smoking == "non-smoker", ]
+```
+
+@tbl-doctors-adjusted gives the age-adjusted model.
+Its [estimated](@sds:def-estimate) [rate ratio](#def-rate-ratio-patterns) for smoking is `r sprintf("%.2f", rr_adjusted["rr"])`
+(95% [confidence interval](@sds:def-confidence-interval) `r sprintf("%.2f", rr_adjusted["low"])` to `r sprintf("%.2f", rr_adjusted["high"])`).
+
+::: {#tbl-doctors-adjusted}
+
+```{r}
+#| code-fold: true
+parameters::parameters(doctors_adjusted, exponentiate = TRUE) |>
+  parameters::print_md()
+```
+
+[Poisson regression model](#def-poisson-reg) of coronary deaths on smoking and age
+
+:::
+
+Two simpler comparisons give larger numbers (@fig-doctors-three-ratios):
+
+- Without the age groups, the rate ratio is `r sprintf("%.2f", rr_crude["rr"])`.
+  Age [confounds](causal-inference.qmd#def-confounding-obs) this comparison: <!-- check-forward-crossrefs: allow: the next line says what confounding does here -->
+  the smokers spent more of their follow-up at ages 65 and over,
+  `r sprintf("%.1f", 100 * smokers$share_old)`% against `r sprintf("%.1f", 100 * nonsmokers$share_old)`%.
+- Without the offset too, the model compares numbers of deaths, `r smokers$deaths` against `r nonsmokers$deaths`.
+  That [ratio](@mds:def-ratio) is `r sprintf("%.1f", smokers$deaths / nonsmokers$deaths)`,
+  mostly because smokers have more person-years.
+
+::: {#fig-doctors-three-ratios}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4."
+three_ratios <- data.frame(
+  comparison = c("Deaths", "Rates", "Rates, age-adjusted"),
+  ratio = c(
+    smokers$deaths / nonsmokers$deaths, rr_crude[["rr"]], rr_adjusted[["rr"]]
+  )
+)
+ggplot(three_ratios) +
+  aes(x = ratio, y = factor(comparison, levels = rev(comparison))) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  labs(x = "Ratio, smokers against non-smokers", y = NULL) +
+  theme_bw()
+```
+
+Three comparisons of coronary deaths between smokers and non-smokers
+
+:::
+
+:::

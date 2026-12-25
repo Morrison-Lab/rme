@@ -1,0 +1,16 @@
+:::{#exr-doctors-rr-by-age}
+#### A rate ratio that depends on age
+
+@dobson4e [Chapter 9] models the coronary death [rate](@pds:def-event-rate) $\rate(s, a)$ with a [quadratic function](@mds:def-quadratic-polynomial) of age
+and an [interaction](Intro-to-GLMs.qmd#def-interaction-term) between smoking and age:
+
+$$
+\logf{\rate(s, a)} = \regcoef_0 + \regcoef_S s + \regcoef_A a + \regcoef_Q a^2 + \regcoef_I s a
+$$ {#eq-doctors-interaction}
+
+Here $s = 1$ for smokers and $s = 0$ for non-smokers,
+and $a = 1, \dots, 5$ numbers the age groups from youngest to oldest.
+
+Find the [rate ratio](#def-rate-ratio-patterns) comparing smokers to non-smokers of the same age.
+
+:::

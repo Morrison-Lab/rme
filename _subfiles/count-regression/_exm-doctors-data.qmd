@@ -1,0 +1,70 @@
+:::{#exm-doctors-data}
+#### Coronary deaths in the British doctors study
+
+In 1951, a study of British doctors asked each man about his smoking,
+and then recorded deaths from coronary heart disease for ten years
+[@doll1966mortality; @dobson4e, Chapter 9].
+The `doctors` [data set](@sds:def-data-set) in the `dobson` package has one [row](@lads:def-matrix-row) for each of ten groups.
+Each group is one ten-year age band of smokers or of non-smokers.
+Each row gives the number of deaths and the [person-years](@mds:def-person-years) of [follow-up](@mds:def-follow-up):
+
+```{r}
+#| code-fold: show
+library(dplyr)
+age_labels <- c("35-44", "45-54", "55-64", "65-74", "75-84")
+doctors <- dobson::doctors |>
+  as.data.frame() |>
+  mutate(
+    age_group = factor(age, labels = age_labels),
+    rate = deaths / personyears * 100000
+  )
+```
+
+@tbl-doctors-rates gives each group's [event rate](@pds:def-event-rate).
+In @fig-doctors-rates, smokers have the higher event rate in the first four age groups, but not in the last.
+
+::: {#tbl-doctors-rates}
+
+```{r}
+#| code-fold: true
+doctors |>
+  select(age_group, smoking, deaths, personyears, rate) |>
+  arrange(age_group, smoking) |>
+  knitr::kable(
+    digits = 0,
+    format.args = list(big.mark = ","),
+    col.names = c("Age", "Smoking", "Deaths", "Person-years", "Rate")
+  )
+```
+
+Coronary deaths, [person-years](@mds:def-person-years), and deaths per 100,000 person-years,
+by age and smoking
+
+:::
+
+::: {#fig-doctors-rates}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100."
+library(ggplot2)
+ggplot(doctors) +
+  aes(x = age_group, y = rate, color = smoking, shape = smoking) +
+  geom_line(aes(group = smoking)) +
+  geom_point(size = 2.5) +
+  scale_y_log10() +
+  labs(
+    x = "Age (years)", y = "Deaths per 100,000 person-years",
+    color = NULL, shape = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Coronary death [rates](@pds:def-event-rate) by age and smoking.
+The vertical axis is [logarithmic](@mds:def-natural-log),
+so equal vertical gaps are equal [rate ratios](#def-rate-ratio-patterns).
+
+:::
+
+:::
