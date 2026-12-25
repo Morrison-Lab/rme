@@ -19,11 +19,12 @@ hers_statin_lrt <- lmtest::lrtest(hers_lm3, hers_lm4)
 
 Adding statin use reduces the [AIC](@sds:def-aic) by `r round(hers_statin_table$aic[1] - hers_statin_table$aic[2])`.
 The interaction reduces it by only `r round(hers_statin_table$aic[2] - hers_statin_table$aic[3])` more,
-and the [BIC](@sds:def-bic) barely changes.
+and the [BIC](@sds:def-bic) rises by `r round(hers_statin_table$bic[3] - hers_statin_table$bic[2])`.
 The [likelihood ratio test](@sds:sec-lrt-mles) of the interaction <!-- check-forward-crossrefs: allow: sds defines this test, and this page already uses it to compare the first two models -->
 gives a [p-value](@sds:def-p-value) of `r signif(hers_statin_lrt[["Pr(>Chisq)"]][2], 1)`.
 We prefer @eq-hers-age-bmi-statins,
 because the AIC and this [likelihood ratio test](@sds:sec-lrt-mles) <!-- check-forward-crossrefs: allow: sds defines this test, and this page already uses it to compare the first two models -->
-both favor keeping the interaction.
+both favor keeping the interaction,
+although the BIC slightly favors leaving it out.
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_add_statins_notes-1.qmd >}}

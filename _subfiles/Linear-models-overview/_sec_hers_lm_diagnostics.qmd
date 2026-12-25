@@ -17,6 +17,16 @@ hers_resid_means <- tapply(
   na.rm = TRUE
 )
 hers_resid_means
+
+hers_resid_skew <- tapply(
+  hers_diag$.resid,
+  hers_diag$statins,
+  function(r) {
+    r <- na.omit(r)
+    mean(((r - mean(r)) / sd(r))^3)
+  }
+)
+hers_resid_skew
 ```
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics_notes-2.qmd >}}
