@@ -23,7 +23,7 @@
 
 The [Cox model](proportional-hazards-models.qmd#def-ph-model) has no balance result like @thm-additive-balance,
 as the second treatment in @exm-additive-balance shows.
-@aalen2015does say this about trials in general:
+@aalen2015does describe this problem for trials in general:
 when the treatment has an effect and the model leaves out causes of the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 later [risk sets](nonparametric-survival-analysis.qmd#def-risk-set) lose the balance that randomization gave,
 even without [censoring](intro-to-survival-analysis.qmd#def-right-censor).
