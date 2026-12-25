@@ -375,7 +375,7 @@
 text-align: center;
 }
 </style>
-<!-- check-sources-record: allow: this page holds the goodness-of-fit and model selection sections of the linear models chapter and adds no topic --><div class="cell">
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing --><!-- check-sources-record: allow: this page holds the goodness-of-fit and model selection sections of the linear models chapter and adds no topic --><div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>include_reference_lines <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -1202,7 +1202,7 @@ D = 2\sum_{i=1}^n
 + (n_i - y_i){\operatorname{log}\mathopen{}\left\{\frac{n_i - y_i}{n_i - \hat{\mu}_i}\right\}\mathclose{}}\right]\mathclose{}
 \tag{4}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-binomial-deviance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Binomial deviance for the beetle mortality data)</strong></span> In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the <a href="../chapters/Intro-to-GLMs.html#fig-beetles_1a">beetle mortality data</a>. <a href="#/fig-binomial-deviance" class="quarto-xref">Figure&nbsp;4</a> shows the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportions</a> and a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> to them. <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve --> We compute the <a href="#/def-deviance">deviance</a> from <a href="#/eq-binomial-deviance" class="quarto-xref">Equation&nbsp;4</a>, and compare it with the deviance that R reports:</p>
+<p><span class="theorem-title"><strong>Example 5 (Binomial deviance for the beetle mortality data)</strong></span> In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the <a href="../chapters/Intro-to-GLMs.html#fig-beetles-mortality">beetle mortality data</a>. <a href="#/fig-binomial-deviance" class="quarto-xref">Figure&nbsp;4</a> shows the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportions</a> and a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> to them. <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve --> We compute the <a href="#/def-deviance">deviance</a> from <a href="#/eq-binomial-deviance" class="quarto-xref">Equation&nbsp;4</a>, and compare it with the deviance that R reports:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">data</span>(BeetleMortality, <span class="at">package =</span> <span class="st">"glmx"</span>)</span>
 <span id="cb26-2"><a aria-label="2"></a>beetle_fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
@@ -2926,32 +2926,47 @@ Table&nbsp;11: Methods for one <a href="../chapters/Intro-to-GLMs.html#def-linea
 
 </section><section class="slide level2"><div id="exr-prac-r2" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Coefficient of determination)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 7)</p>
-<p>In the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr">simple linear regression</a> of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>, define:</p>
-<p><span id="eqn-825e9741" class="equation-anchor-auto"><span class="math display">\[
-\text{TSS} = \sum_{i=1}^n (y_i - \bar{y})^2, \qquad
-\text{RSS} = \sum_{i=1}^n (y_i - \hat{y}_i)^2, \qquad
-R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}.
-\]</span></span></p>
-<p><strong>(a)</strong> Explain in words what <span class="math inline">\(\text{TSS}\)</span>, <span class="math inline">\(\text{RSS}\)</span>, and <span class="math inline">\(R^2\)</span> measure.</p>
-<p><strong>(b)</strong> If <span class="math inline">\(n = 20\)</span>, <span class="math inline">\(\text{TSS} = 400\)</span>, and <span class="math inline">\(R^2 = 0.75\)</span>, compute <span class="math inline">\(\text{RSS}\)</span>.</p>
-<p><strong>(c)</strong> Is a large <span class="math inline">\(R^2\)</span> sufficient to conclude the model is correct? Briefly explain.</p>
+<p>In the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr" class="cross-site-xref">simple linear regression</a> of <span class="math inline">\(Y\)</span> on <span class="math inline">\(x\)</span>, define:</p>
+<p><span id="eq-prac-r2-definitions"><span class="math display">\[
+\operatorname{TSS}= \sum_{i=1}^{n} (y_i - {\bar{y}})^2, \qquad
+\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \hat{y}_i)^2, \qquad
+R^2 = 1 - \frac{\operatorname{RSS}}{\operatorname{TSS}}.
+\tag{22}\]</span></span></p>
+<p>Explain in words what <span class="math inline">\(\operatorname{TSS}\)</span>, <span class="math inline">\(\operatorname{RSS}\)</span>, and <span class="math inline">\(R^2\)</span> measure. <!-- check-term-links: allow: "measure" is a verb here --></p>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><strong>(a)</strong></p>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
 <ul>
+<li>The <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-tss" class="cross-site-xref">total sum of squares</a> <span class="math inline">\(\operatorname{TSS}\)</span> is the total variability in <span class="math inline">\(Y\)</span> around its sample mean <span class="math inline">\({\bar{y}}\)</span>, <!-- check-term-links: allow: ordinary English in the explanation --> ignoring the predictor <span class="math inline">\(x\)</span>. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
+</li>
+<li>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span> is the residual variability in <span class="math inline">\(Y\)</span> remaining <!-- check-term-links: allow: ordinary English in the explanation --> after accounting for the linear regression on <span class="math inline">\(x\)</span>. <!-- check-term-links: allow: carried over unchanged from the original exercise --> Smaller values indicate a better-fitting model.</li>
 <li>
-<span class="math inline">\(\text{TSS}\)</span> (<a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-tss">total sum of squares</a>): the total variability in <span class="math inline">\(Y\)</span> around its sample mean <span class="math inline">\(\bar{y}\)</span>, ignoring the predictor <span class="math inline">\(X\)</span>.</li>
-<li>
-<span class="math inline">\(\text{RSS}\)</span> (<a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss">residual sum of squares</a>): the residual variability in <span class="math inline">\(Y\)</span> remaining after accounting for the linear regression on <span class="math inline">\(X\)</span>. Smaller values indicate a better-fitting model.</li>
-<li>
-<span class="math inline">\(R^2\)</span>: the proportion of the total variability in <span class="math inline">\(Y\)</span> explained by the linear regression on <span class="math inline">\(X\)</span>. <span class="math inline">\(R^2 = 0\)</span> means <span class="math inline">\(X\)</span> explains none of the variation; <span class="math inline">\(R^2 = 1\)</span> means <span class="math inline">\(X\)</span> perfectly predicts <span class="math inline">\(Y\)</span>.</li>
+<span class="math inline">\(R^2\)</span>: the proportion of the total variability in <span class="math inline">\(Y\)</span> explained by <!-- check-term-links: allow: carried over unchanged from the original exercise --> the linear regression on <span class="math inline">\(x\)</span>. <!-- check-term-links: allow: carried over unchanged from the original exercise --> <span class="math inline">\(R^2 = 0\)</span> means <span class="math inline">\(x\)</span> explains none of the variation. <!-- check-term-links: allow: carried over unchanged from the original exercise --> <span class="math inline">\(R^2 = 1\)</span> means <span class="math inline">\(x\)</span> perfectly predicts <span class="math inline">\(Y\)</span>. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
+</li>
 </ul>
-<p><strong>(b)</strong></p>
-<p><span id="eqn-e58c4a59" class="equation-anchor-auto"><span class="math display">\[
-\text{RSS} = \text{TSS} \times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
-\]</span></span></p>
-<p><strong>(c)</strong></p>
-<p>No. A high <span class="math inline">\(R^2\)</span> indicates good fit in terms of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> explained, but does not guarantee the model is correctly specified. For example:</p>
+</div>
+</section><section class="slide level2"><div id="exr-prac-r2-rss" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Computing the residual sum of squares)</strong></span> Consider the quantities of <a href="#/exr-prac-r2" class="quarto-xref">Exercise&nbsp;2</a> with</p>
+<p><span id="eq-prac-r2-rss-given"><span class="math display">\[
+\begin{aligned}
+n&amp;= 20 \\
+\operatorname{TSS}&amp;= 400 \\
+R^2 &amp;= 0.75.
+\end{aligned}
+\tag{23}\]</span></span></p>
+<p>Compute the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-r2-rss-solution"><span class="math display">\[
+\operatorname{RSS}= \operatorname{TSS}\times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
+\tag{24}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-prac-r2-sufficiency" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Interpreting a large coefficient of determination)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared" class="cross-site-xref">coefficient of determination</a> <span class="math inline">\(R^2\)</span> of <a href="#/exr-prac-r2" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+<p>Explain briefly whether a large <span class="math inline">\(R^2\)</span> is sufficient to conclude the model is correct. <!-- check-term-links: allow: "sufficient" is ordinary English here --></p>
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>No: a large <span class="math inline">\(R^2\)</span> is not sufficient to conclude the model is correct. <!-- check-term-links: allow: "sufficient" is ordinary English here --> A high <span class="math inline">\(R^2\)</span> indicates good fit in terms of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> explained, but does not guarantee the model is correctly specified. For example:</p>
 <ul>
 <li>The true relationship may be nonlinear, and a high <span class="math inline">\(R^2\)</span> can still be achieved with a linear model over a limited range.</li>
 <li>Important <a href="../chapters/causal-inference.html#def-confounder">confounders</a> or interaction terms may be omitted.</li>

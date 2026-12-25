@@ -415,7 +415,7 @@ text-align: center;
 <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">Mean</a>, median, mode, <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantiles</a>
 </li>
 <li>
-<a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">Variance</a>, <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a>, <a href="../chapters/count-regression.html#def-overdispersion">overdispersion</a>
+<a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">Variance</a>, <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a>, <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: this list links each term to the page that teaches it -->
 </li>
 </ul>
 </li>
@@ -757,6 +757,7 @@ Figure&nbsp;4: Palmer penguins - multiple groups
 </div>
 </section><section id="modeling-non-gaussian-outcomes" class="slide level2" data-number="6.6"><h2>
 <span class="header-section-number">6.6</span> Modeling non-Gaussian outcomes</h2>
+<p><a href="#/fig-beetles-mortality" class="quarto-xref">Figure&nbsp;5</a> shows an <a href="#/def-outcome">outcome</a> that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a></span>
 <span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(glmx)</span>
 <span id="cb6-3"><a aria-label="3"></a><span class="fu">data</span>(BeetleMortality)</span>
@@ -777,10 +778,10 @@ Figure&nbsp;4: Palmer penguins - multiple groups
 <span id="cb6-18"><a aria-label="18"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
 <span id="cb6-19"><a aria-label="19"></a></span>
 <span id="cb6-20"><a aria-label="20"></a><span class="fu">print</span>(plot1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-beetles_1a" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles_1a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</details><div id="fig-beetles-mortality" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide (Bliss 1935). The <code>dose</code> column holds the base-10 logarithm of the dose in mg/L, and the models use it as is; the figures show the dose itself, in mg/L, on a log-spaced axis.
-</figcaption><div aria-describedby="fig-beetles_1a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="fig-beetles-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1732,7 +1733,7 @@ r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 </section><section class="slide level2"><div id="def-pearson-chisq-glm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Pearson chi-squared statistic)</strong></span> The <strong>Pearson chi-squared statistic</strong> of a generalized linear model (<a href="#/def-pearson-residual-glm" class="quarto-xref">Definition&nbsp;12</a>) is <span class="math inline">\(X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 7]</a> and 8</span>.</p>
 </div>
-<aside class="notes"><p>If the model is adequate and the fitted means are not too small, <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist">chi-squared distributed</a> with <span class="math inline">\(n - p\)</span> degrees of freedom, where <span class="math inline">\(p\)</span> is the number of regression coefficients, so <span class="math inline">\(X^2 / (n - p)\)</span> should be close to 1; a ratio well above 1 suggests <a href="../chapters/count-regression.html#def-overdispersion">overdispersion</a> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 7]</a></span>. The <a href="../chapters/count-regression.html">count regression chapter</a> returns to overdispersion.</p>
+<aside class="notes"><p>If the model is adequate and the fitted means are not too small, <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist">chi-squared distributed</a> with <span class="math inline">\(n - p\)</span> degrees of freedom, where <span class="math inline">\(p\)</span> is the number of regression coefficients, <!-- check-literal-math-letters: allow: the notation of the linked definition --> so <span class="math inline">\(X^2 / (n - p)\)</span> should be close to 1. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> well above 1 suggests <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it --> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 7]</a></span>. The <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a> page returns to overdispersion.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2082,7 +2083,7 @@ Table&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <li><p>Patient survival times, which may be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">right-censored</a>, call for time-to-event methods such as <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimation</a> or <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox proportional hazards regression</a>.</p></li>
 <li><p>If the outcome is binary (0/1), we can use <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression models</a>.</p></li>
 <li><p>If the outcome is a <a href="https://morrison-lab.github.io/sds/data.html#def-count">count</a>, we can use <a href="../chapters/count-regression.html">Poisson regression</a>.</p></li>
-<li><p>If count data exhibit greater variance than assumed under the Poisson model, we can use <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb">negative binomial</a> regression or <a href="../chapters/count-regression.html#def-overdispersion">overdispersed</a> Poisson models.</p></li>
+<li><p>If count data exhibit greater variance than assumed under the Poisson model, we can use <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb">negative binomial</a> regression or <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersed</a> Poisson models. <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --></p></li>
 <li><p>Other outcome structures correspond to other families within the <a href="#/def-glm">generalized linear model</a> framework.</p></li>
 </ul>
 <p>In generalized linear modeling, we specify a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> of the same form as in linear regression. In principle, a linear predictor can yield any real value, whether positive, negative, or zero.</p>

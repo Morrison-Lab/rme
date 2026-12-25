@@ -375,7 +375,8 @@
 .quarto-figure-center > figure {
 text-align: center;
 }
-</style></section></section><section><section id="acknowledgements" class="title-slide slide level1 unnumbered center"><h1>Acknowledgements</h1>
+</style>
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing --></section></section><section><section id="acknowledgements" class="title-slide slide level1 unnumbered center"><h1>Acknowledgements</h1>
 
 </section><section class="slide level2"><p>This chapter is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 9]</a></span> and draws on the companion causal inference notes available at <a href="https://d-morrison.github.io/cie/" class="uri">https://d-morrison.github.io/cie/</a>.</p>
 <p>See also <span class="citation" data-cites="hernan2020causal">Hernán and Robins <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> for a comprehensive treatment of causal inference from observational data.</p>
@@ -845,25 +846,39 @@ Table&nbsp;1: <a href="../chapters/binary-outcome-associations.html#def-risk-epi
 <span id="cb5-4"><a aria-label="4"></a>  <span class="at">smoker =</span> <span class="fu">c</span>(<span class="st">"Nonsmokers"</span>, <span class="st">"Smokers"</span>),</span>
 <span id="cb5-5"><a aria-label="5"></a>  <span class="at">age =</span> <span class="dv">39</span><span class="sc">:</span><span class="dv">59</span></span>
 <span id="cb5-6"><a aria-label="6"></a>)</span>
-<span id="cb5-7"><a aria-label="7"></a>emm_grid<span class="sc">$</span>risk <span class="ot">&lt;-</span> <span class="fu">predict</span>(emm_fit, emm_grid, <span class="at">type =</span> <span class="st">"response"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-7"><a aria-label="7"></a>emm_grid<span class="sc">$</span>risk <span class="ot">&lt;-</span> <span class="fu">predict</span>(emm_fit, emm_grid, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="co"># 95% limits: computed on the log-odds scale, then converted to risks</span></span>
+<span id="cb5-10"><a aria-label="10"></a>emm_link <span class="ot">&lt;-</span> <span class="fu">predict</span>(emm_fit, emm_grid, <span class="at">type =</span> <span class="st">"link"</span>, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-11"><a aria-label="11"></a>emm_margin <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> emm_link<span class="sc">$</span>se.fit</span>
+<span id="cb5-12"><a aria-label="12"></a>emm_grid<span class="sc">$</span>lower <span class="ot">&lt;-</span> <span class="fu">plogis</span>(emm_link<span class="sc">$</span>fit <span class="sc">-</span> emm_margin)</span>
+<span id="cb5-13"><a aria-label="13"></a>emm_grid<span class="sc">$</span>upper <span class="ot">&lt;-</span> <span class="fu">plogis</span>(emm_link<span class="sc">$</span>fit <span class="sc">+</span> emm_margin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In this model, smoking multiplies the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of CHD by the same <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> factor at every age, 1.89. So age does not modify the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> behave differently. Between ages 39 and 59, the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> rises from 0.027 to 0.091, and the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> falls from 1.84 to 1.69. <a href="#/fig-emm-logistic" class="quarto-xref">Figure&nbsp;1</a> shows the widening gap.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(emm_grid) <span class="sc">+</span></span>
 <span id="cb6-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> risk, <span class="at">color =</span> smoker) <span class="sc">+</span></span>
-<span id="cb6-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb6-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb6-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Fitted risk of CHD"</span>, <span class="at">color =</span> <span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb6-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
+<span id="cb6-4"><a aria-label="4"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper, <span class="at">fill =</span> smoker),</span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="at">alpha =</span> <span class="fl">0.2</span>,</span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="at">color =</span> <span class="cn">NA</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Fitted risk of CHD"</span>,</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">color =</span> <span class="st">""</span>, <span class="at">fill =</span> <span class="st">""</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb6-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-emm-logistic" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emm-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> for smokers and nonsmokers move apart as age increases, although the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> has no <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a>.
+Figure&nbsp;1: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> for smokers and nonsmokers move apart as age increases, although the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> has no <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a>. The shaded regions are <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">pointwise 95% confidence bands</a>.
 </figcaption><div aria-describedby="fig-emm-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/emm-logistic-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term."><img data-src="causal-inference_files/figure-revealjs/emm-logistic-plot-1.png" alt="Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/emm-logistic-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term. The shaded regions are pointwise 95% confidence bands."><img data-src="causal-inference_files/figure-revealjs/emm-logistic-plot-1.png" alt="Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1539,27 +1554,23 @@ Table&nbsp;3
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section id="sec-pred-sel-hers-ldl" class="slide level2" data-number="4.6"><h2>
-<span class="header-section-number">4.6</span> Analyzing LDL in the HERS study</h2>
-<aside class="notes"><p>The HERS baseline dataset includes LDL and HDL cholesterol, allowing us to examine the effect of hormone therapy on lipid levels.</p>
-<p>Here we build models to predict LDL cholesterol, illustrating how DAG thinking guides <a href="../chapters/predictor-selection.html#sec-pred-sel-strategies">predictor selection</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
+<span class="header-section-number">4.6</span> Example: hormone therapy and LDL in HERS</h2>
+<p>The <a href="#/def-mediator">mediator</a> <code>LDL</code> in <a href="#/fig-hers-dag" class="quarto-xref">Figure&nbsp;3</a> is a woman’s low-density lipoprotein (LDL) cholesterol during the trial. HERS measured LDL twice:</p>
+<ul>
+<li>
+<code>LDL</code> in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is the baseline value, measured before treatment started;</li>
+<li>
+<code>LDL1</code> is the value after one year of treatment.</li>
+</ul>
+<p>Only <code>LDL1</code> can show an effect of hormone therapy (HT), because treatment cannot change a value that was measured before it started.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb10-2"><a aria-label="2"></a></span>
 <span id="cb10-3"><a aria-label="3"></a>hers <span class="ot">&lt;-</span> rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>()</span>
 <span id="cb10-4"><a aria-label="4"></a></span>
 <span id="cb10-5"><a aria-label="5"></a>hers_ldl <span class="ot">&lt;-</span></span>
 <span id="cb10-6"><a aria-label="6"></a>  hers <span class="sc">|&gt;</span></span>
-<span id="cb10-7"><a aria-label="7"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(LDL)) <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a aria-label="7"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(LDL), <span class="sc">!</span><span class="fu">is.na</span>(LDL1), <span class="sc">!</span><span class="fu">is.na</span>(BMI)) <span class="sc">|&gt;</span></span>
 <span id="cb10-8"><a aria-label="8"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb10-9"><a aria-label="9"></a>    <span class="at">HT =</span> <span class="fu">factor</span>(HT, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"HT"</span>)),</span>
 <span id="cb10-10"><a aria-label="10"></a>    <span class="at">statins =</span> <span class="fu">factor</span>(statins, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)),</span>
@@ -1568,37 +1579,40 @@ Table&nbsp;3
 <span id="cb10-13"><a aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="fu">library</span>(gtsummary)</span>
-<span id="cb11-3"><a aria-label="3"></a></span>
-<span id="cb11-4"><a aria-label="4"></a>hers_ldl <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(LDL, HT, age, BMI, diabetes, smoking, statins) <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a aria-label="6"></a>  <span class="fu">tbl_summary</span>(<span class="at">by =</span> HT) <span class="sc">|&gt;</span></span>
-<span id="cb11-7"><a aria-label="7"></a>  <span class="fu">add_overall</span>() <span class="sc">|&gt;</span></span>
-<span id="cb11-8"><a aria-label="8"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/tbl-hers-ldl-full" class="quarto-xref">Table&nbsp;4</a> shows that the two groups were alike before treatment.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">library</span>(gtsummary)</span>
+<span id="cb11-2"><a aria-label="2"></a></span>
+<span id="cb11-3"><a aria-label="3"></a>hers_ldl <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(HT, LDL, LDL1, age, BMI, diabetes, smoking, statins) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a aria-label="5"></a>  <span class="fu">tbl_summary</span>(</span>
+<span id="cb11-6"><a aria-label="6"></a>    <span class="at">by =</span> HT,</span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="at">label =</span> <span class="fu">list</span>(LDL <span class="sc">~</span> <span class="st">"Baseline LDL (mg/dL)"</span>, LDL1 <span class="sc">~</span> <span class="st">"Year 1 LDL (mg/dL)"</span>)</span>
+<span id="cb11-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a aria-label="9"></a>  <span class="fu">add_overall</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-10"><a aria-label="10"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ldl-full" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Summary table for LDL analysis variables in HERS
+Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
 </figcaption><div aria-describedby="tbl-hers-ldl-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="vrlbofvogp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vrlbofvogp table {
+<div id="hshpvtrxte" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hshpvtrxte table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vrlbofvogp thead, #vrlbofvogp tbody, #vrlbofvogp tfoot, #vrlbofvogp tr, #vrlbofvogp td, #vrlbofvogp th {
+#hshpvtrxte thead, #hshpvtrxte tbody, #hshpvtrxte tfoot, #hshpvtrxte tr, #hshpvtrxte td, #hshpvtrxte th {
   border-style: none;
 }
 
-#vrlbofvogp p {
+#hshpvtrxte p {
   margin: 0;
   padding: 0;
 }
 
-#vrlbofvogp .gt_table {
+#hshpvtrxte .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1624,12 +1638,12 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-left-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_caption {
+#hshpvtrxte .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vrlbofvogp .gt_title {
+#hshpvtrxte .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1641,7 +1655,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-width: 0;
 }
 
-#vrlbofvogp .gt_subtitle {
+#hshpvtrxte .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1653,7 +1667,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-top-width: 0;
 }
 
-#vrlbofvogp .gt_heading {
+#hshpvtrxte .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1665,13 +1679,13 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_bottom_border {
+#hshpvtrxte .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_col_headings {
+#hshpvtrxte .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1686,7 +1700,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_col_heading {
+#hshpvtrxte .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1706,7 +1720,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   overflow-x: hidden;
 }
 
-#vrlbofvogp .gt_column_spanner_outer {
+#hshpvtrxte .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1718,15 +1732,15 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 4px;
 }
 
-#vrlbofvogp .gt_column_spanner_outer:first-child {
+#hshpvtrxte .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vrlbofvogp .gt_column_spanner_outer:last-child {
+#hshpvtrxte .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vrlbofvogp .gt_column_spanner {
+#hshpvtrxte .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1738,11 +1752,11 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   width: 100%;
 }
 
-#vrlbofvogp .gt_spanner_row {
+#hshpvtrxte .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vrlbofvogp .gt_group_heading {
+#hshpvtrxte .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1768,7 +1782,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   text-align: left;
 }
 
-#vrlbofvogp .gt_empty_group_heading {
+#hshpvtrxte .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1783,15 +1797,15 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   vertical-align: middle;
 }
 
-#vrlbofvogp .gt_from_md > :first-child {
+#hshpvtrxte .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vrlbofvogp .gt_from_md > :last-child {
+#hshpvtrxte .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vrlbofvogp .gt_row {
+#hshpvtrxte .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1810,7 +1824,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   overflow-x: hidden;
 }
 
-#vrlbofvogp .gt_stub {
+#hshpvtrxte .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1823,7 +1837,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#vrlbofvogp .gt_stub_row_group {
+#hshpvtrxte .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1837,15 +1851,15 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   vertical-align: top;
 }
 
-#vrlbofvogp .gt_row_group_first td {
+#hshpvtrxte .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vrlbofvogp .gt_row_group_first th {
+#hshpvtrxte .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vrlbofvogp .gt_summary_row {
+#hshpvtrxte .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1855,16 +1869,16 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#vrlbofvogp .gt_first_summary_row {
+#hshpvtrxte .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_first_summary_row.thick {
+#hshpvtrxte .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vrlbofvogp .gt_last_summary_row {
+#hshpvtrxte .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1874,7 +1888,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_grand_summary_row {
+#hshpvtrxte .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1884,7 +1898,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#vrlbofvogp .gt_first_grand_summary_row {
+#hshpvtrxte .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1894,7 +1908,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-top-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_last_grand_summary_row_top {
+#hshpvtrxte .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1904,11 +1918,11 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_striped {
+#hshpvtrxte .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vrlbofvogp .gt_table_body {
+#hshpvtrxte .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1917,7 +1931,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_footnotes {
+#hshpvtrxte .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1931,7 +1945,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_footnote {
+#hshpvtrxte .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1940,7 +1954,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#vrlbofvogp .gt_sourcenotes {
+#hshpvtrxte .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1954,7 +1968,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#vrlbofvogp .gt_sourcenote {
+#hshpvtrxte .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1962,72 +1976,72 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#vrlbofvogp .gt_left {
+#hshpvtrxte .gt_left {
   text-align: left;
 }
 
-#vrlbofvogp .gt_center {
+#hshpvtrxte .gt_center {
   text-align: center;
 }
 
-#vrlbofvogp .gt_right {
+#hshpvtrxte .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vrlbofvogp .gt_font_normal {
+#hshpvtrxte .gt_font_normal {
   font-weight: normal;
 }
 
-#vrlbofvogp .gt_font_bold {
+#hshpvtrxte .gt_font_bold {
   font-weight: bold;
 }
 
-#vrlbofvogp .gt_font_italic {
+#hshpvtrxte .gt_font_italic {
   font-style: italic;
 }
 
-#vrlbofvogp .gt_super {
+#hshpvtrxte .gt_super {
   font-size: 65%;
 }
 
-#vrlbofvogp .gt_footnote_marks {
+#hshpvtrxte .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vrlbofvogp .gt_asterisk {
+#hshpvtrxte .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vrlbofvogp .gt_indent_1 {
+#hshpvtrxte .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vrlbofvogp .gt_indent_2 {
+#hshpvtrxte .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vrlbofvogp .gt_indent_3 {
+#hshpvtrxte .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vrlbofvogp .gt_indent_4 {
+#hshpvtrxte .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vrlbofvogp .gt_indent_5 {
+#hshpvtrxte .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vrlbofvogp .katex-display {
+#hshpvtrxte .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vrlbofvogp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hshpvtrxte div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2042,59 +2056,59 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
 <th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
 <th id="stat_0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
 <strong>Overall</strong><br>
-N = 2,752<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+N = 2,593<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
 <th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
 <strong>Placebo</strong><br>
-N = 1,379<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+N = 1,311<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
 <th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
 <strong>HT</strong><br>
-N = 1,373<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+N = 1,282<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
 </tr></thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">LDL cholesterol (mg/dl)</td>
-<td class="gt_row gt_center" headers="stat_0">141 (120, 166)</td>
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">Baseline LDL (mg/dL)</td>
+<td class="gt_row gt_center" headers="stat_0">141 (119, 166)</td>
 <td class="gt_row gt_center" headers="stat_1">141 (119, 165)</td>
-<td class="gt_row gt_center" headers="stat_2">141 (120, 167)</td>
+<td class="gt_row gt_center" headers="stat_2">142 (120, 166)</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">Year 1 LDL (mg/dL)</td>
+<td class="gt_row gt_center" headers="stat_0">129 (107, 154)</td>
+<td class="gt_row gt_center" headers="stat_1">134 (114, 160)</td>
+<td class="gt_row gt_center" headers="stat_2">122 (100, 145)</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="label" style="font-weight: bold">age in years</td>
 <td class="gt_row gt_center" headers="stat_0">67 (62, 72)</td>
 <td class="gt_row gt_center" headers="stat_1">68 (62, 72)</td>
-<td class="gt_row gt_center" headers="stat_2">67 (62, 72)</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">BMI (kg/m^2)</td>
-<td class="gt_row gt_center" headers="stat_0">27.7 (24.6, 31.7)</td>
-<td class="gt_row gt_center" headers="stat_1">27.6 (24.5, 31.7)</td>
-<td class="gt_row gt_center" headers="stat_2">27.9 (24.7, 31.8)</td>
+<td class="gt_row gt_center" headers="stat_2">67 (62, 71)</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Unknown</td>
-<td class="gt_row gt_center" headers="stat_0">5</td>
-<td class="gt_row gt_center" headers="stat_1">4</td>
-<td class="gt_row gt_center" headers="stat_2">1</td>
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">BMI (kg/m^2)</td>
+<td class="gt_row gt_center" headers="stat_0">27.8 (24.6, 31.7)</td>
+<td class="gt_row gt_center" headers="stat_1">27.6 (24.5, 31.6)</td>
+<td class="gt_row gt_center" headers="stat_2">27.9 (24.8, 31.7)</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label" style="font-weight: bold">diabetes</td>
-<td class="gt_row gt_center" headers="stat_0">727 (26%)</td>
-<td class="gt_row gt_center" headers="stat_1">350 (25%)</td>
-<td class="gt_row gt_center" headers="stat_2">377 (27%)</td>
+<td class="gt_row gt_center" headers="stat_0">669 (26%)</td>
+<td class="gt_row gt_center" headers="stat_1">327 (25%)</td>
+<td class="gt_row gt_center" headers="stat_2">342 (27%)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="label" style="font-weight: bold">smoking</td>
-<td class="gt_row gt_center" headers="stat_0">355 (13%)</td>
-<td class="gt_row gt_center" headers="stat_1">180 (13%)</td>
-<td class="gt_row gt_center" headers="stat_2">175 (13%)</td>
+<td class="gt_row gt_center" headers="stat_0">330 (13%)</td>
+<td class="gt_row gt_center" headers="stat_1">168 (13%)</td>
+<td class="gt_row gt_center" headers="stat_2">162 (13%)</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label" style="font-weight: bold">statins</td>
-<td class="gt_row gt_center" headers="stat_0">998 (36%)</td>
-<td class="gt_row gt_center" headers="stat_1">516 (37%)</td>
-<td class="gt_row gt_center" headers="stat_2">482 (35%)</td>
+<td class="gt_row gt_center" headers="stat_0">957 (37%)</td>
+<td class="gt_row gt_center" headers="stat_1">496 (38%)</td>
+<td class="gt_row gt_center" headers="stat_2">461 (36%)</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_footnotes odd">
@@ -2108,37 +2122,83 @@ N = 1,373<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </div>
 </figure>
 </div>
-<h3 id="unadjusted-model">Unadjusted model</h3>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a></span>
-<span id="cb12-2"><a aria-label="2"></a>model_ldl_unadj <span class="ot">&lt;-</span></span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="fu">lm</span>(LDL <span class="sc">~</span> HT, <span class="at">data =</span> hers_ldl)</span>
-<span id="cb12-4"><a aria-label="4"></a></span>
-<span id="cb12-5"><a aria-label="5"></a>model_ldl_unadj <span class="sc">|&gt;</span></span>
-<span id="cb12-6"><a aria-label="6"></a>  <span class="fu">tbl_regression</span>() <span class="sc">|&gt;</span></span>
-<span id="cb12-7"><a aria-label="7"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><p>In <a href="#/fig-hers-ldl-change" class="quarto-xref">Figure&nbsp;4</a>, the two groups start with nearly the same <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> LDL, and after one year the women on hormone therapy have less LDL than the women on placebo.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>hers_ldl_means <span class="ot">&lt;-</span></span>
+<span id="cb12-2"><a aria-label="2"></a>  hers_ldl <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(LDL, LDL1), <span class="at">names_to =</span> <span class="st">"when"</span>, <span class="at">values_to =</span> <span class="st">"ldl"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">when =</span> <span class="fu">factor</span>(when, <span class="fu">c</span>(<span class="st">"LDL"</span>, <span class="st">"LDL1"</span>), <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Year 1"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a aria-label="5"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb12-6"><a aria-label="6"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(ldl),</span>
+<span id="cb12-7"><a aria-label="7"></a>    <span class="at">se =</span> <span class="fu">sd</span>(ldl) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()),</span>
+<span id="cb12-8"><a aria-label="8"></a>    <span class="at">.by =</span> <span class="fu">c</span>(HT, when)</span>
+<span id="cb12-9"><a aria-label="9"></a>  )</span>
+<span id="cb12-10"><a aria-label="10"></a></span>
+<span id="cb12-11"><a aria-label="11"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(hers_ldl_means) <span class="sc">+</span></span>
+<span id="cb12-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> when, <span class="at">y =</span> mean, <span class="at">color =</span> HT, <span class="at">shape =</span> HT, <span class="at">group =</span> HT) <span class="sc">+</span></span>
+<span id="cb12-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb12-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
+<span id="cb12-15"><a aria-label="15"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> mean <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">ymax =</span> mean <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
+<span id="cb12-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb12-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Mean LDL (mg/dL)"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
+<span id="cb12-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-hers-ldl-change" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-ldl-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">Mean</a> LDL in HERS at baseline and after one year, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>. The two groups were alike at baseline and differed after a year of treatment.
+</figcaption><div aria-describedby="fig-hers-ldl-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Mean LDL in HERS at baseline and after one year, with 95% confidence intervals. The two groups were alike at baseline and differed after a year of treatment."><img data-src="causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png" alt="Mean LDL cholesterol at baseline and at year 1, one line for each assigned treatment. Both lines start near 145 milligrams per deciliter. At year 1 the placebo line is near 140 and the hormone therapy line is near 125." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<aside class="notes"><p>155 of the 2,763 women have no year 1 value: 65 on placebo and 90 on hormone therapy. This analysis leaves them out, and also the 15 women who have a year 1 value but no baseline LDL or BMI. Randomization made the two whole groups <a href="#/def-exchangeability">exchangeable</a>. It does not guarantee that the women with a year 1 value are exchangeable too.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside></section><section class="slide level2"><h3 id="unadjusted-model">Unadjusted model</h3>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>model_ldl_unadj <span class="ot">&lt;-</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT, <span class="at">data =</span> hers_ldl)</span>
+<span id="cb13-3"><a aria-label="3"></a></span>
+<span id="cb13-4"><a aria-label="4"></a>model_ldl_unadj <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a aria-label="5"></a>  <span class="fu">tbl_regression</span>() <span class="sc">|&gt;</span></span>
+<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ldl-unadj" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-unadj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Unadjusted linear regression for LDL in HERS
+Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression</a> for year 1 LDL in HERS.
 </figcaption><div aria-describedby="tbl-hers-ldl-unadj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="ucjuomdsqk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ucjuomdsqk table {
+<div id="irwiadjczo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#irwiadjczo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ucjuomdsqk thead, #ucjuomdsqk tbody, #ucjuomdsqk tfoot, #ucjuomdsqk tr, #ucjuomdsqk td, #ucjuomdsqk th {
+#irwiadjczo thead, #irwiadjczo tbody, #irwiadjczo tfoot, #irwiadjczo tr, #irwiadjczo td, #irwiadjczo th {
   border-style: none;
 }
 
-#ucjuomdsqk p {
+#irwiadjczo p {
   margin: 0;
   padding: 0;
 }
 
-#ucjuomdsqk .gt_table {
+#irwiadjczo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2164,12 +2224,12 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-left-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_caption {
+#irwiadjczo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ucjuomdsqk .gt_title {
+#irwiadjczo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2181,7 +2241,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-width: 0;
 }
 
-#ucjuomdsqk .gt_subtitle {
+#irwiadjczo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2193,7 +2253,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-top-width: 0;
 }
 
-#ucjuomdsqk .gt_heading {
+#irwiadjczo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2205,13 +2265,13 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_bottom_border {
+#irwiadjczo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_col_headings {
+#irwiadjczo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2226,7 +2286,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_col_heading {
+#irwiadjczo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2246,7 +2306,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   overflow-x: hidden;
 }
 
-#ucjuomdsqk .gt_column_spanner_outer {
+#irwiadjczo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2258,15 +2318,15 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 4px;
 }
 
-#ucjuomdsqk .gt_column_spanner_outer:first-child {
+#irwiadjczo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ucjuomdsqk .gt_column_spanner_outer:last-child {
+#irwiadjczo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ucjuomdsqk .gt_column_spanner {
+#irwiadjczo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2278,11 +2338,11 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   width: 100%;
 }
 
-#ucjuomdsqk .gt_spanner_row {
+#irwiadjczo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ucjuomdsqk .gt_group_heading {
+#irwiadjczo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2308,7 +2368,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   text-align: left;
 }
 
-#ucjuomdsqk .gt_empty_group_heading {
+#irwiadjczo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2323,15 +2383,15 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   vertical-align: middle;
 }
 
-#ucjuomdsqk .gt_from_md > :first-child {
+#irwiadjczo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ucjuomdsqk .gt_from_md > :last-child {
+#irwiadjczo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ucjuomdsqk .gt_row {
+#irwiadjczo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2350,7 +2410,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   overflow-x: hidden;
 }
 
-#ucjuomdsqk .gt_stub {
+#irwiadjczo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2363,7 +2423,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#ucjuomdsqk .gt_stub_row_group {
+#irwiadjczo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2377,15 +2437,15 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   vertical-align: top;
 }
 
-#ucjuomdsqk .gt_row_group_first td {
+#irwiadjczo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ucjuomdsqk .gt_row_group_first th {
+#irwiadjczo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ucjuomdsqk .gt_summary_row {
+#irwiadjczo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2395,16 +2455,16 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#ucjuomdsqk .gt_first_summary_row {
+#irwiadjczo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_first_summary_row.thick {
+#irwiadjczo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ucjuomdsqk .gt_last_summary_row {
+#irwiadjczo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2414,7 +2474,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_grand_summary_row {
+#irwiadjczo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2424,7 +2484,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#ucjuomdsqk .gt_first_grand_summary_row {
+#irwiadjczo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2434,7 +2494,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-top-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_last_grand_summary_row_top {
+#irwiadjczo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2444,11 +2504,11 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_striped {
+#irwiadjczo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ucjuomdsqk .gt_table_body {
+#irwiadjczo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2457,7 +2517,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_footnotes {
+#irwiadjczo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2471,7 +2531,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_footnote {
+#irwiadjczo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2480,7 +2540,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#ucjuomdsqk .gt_sourcenotes {
+#irwiadjczo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2494,7 +2554,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#ucjuomdsqk .gt_sourcenote {
+#irwiadjczo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2502,72 +2562,72 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#ucjuomdsqk .gt_left {
+#irwiadjczo .gt_left {
   text-align: left;
 }
 
-#ucjuomdsqk .gt_center {
+#irwiadjczo .gt_center {
   text-align: center;
 }
 
-#ucjuomdsqk .gt_right {
+#irwiadjczo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ucjuomdsqk .gt_font_normal {
+#irwiadjczo .gt_font_normal {
   font-weight: normal;
 }
 
-#ucjuomdsqk .gt_font_bold {
+#irwiadjczo .gt_font_bold {
   font-weight: bold;
 }
 
-#ucjuomdsqk .gt_font_italic {
+#irwiadjczo .gt_font_italic {
   font-style: italic;
 }
 
-#ucjuomdsqk .gt_super {
+#irwiadjczo .gt_super {
   font-size: 65%;
 }
 
-#ucjuomdsqk .gt_footnote_marks {
+#irwiadjczo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ucjuomdsqk .gt_asterisk {
+#irwiadjczo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ucjuomdsqk .gt_indent_1 {
+#irwiadjczo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ucjuomdsqk .gt_indent_2 {
+#irwiadjczo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ucjuomdsqk .gt_indent_3 {
+#irwiadjczo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ucjuomdsqk .gt_indent_4 {
+#irwiadjczo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ucjuomdsqk .gt_indent_5 {
+#irwiadjczo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ucjuomdsqk .katex-display {
+#irwiadjczo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ucjuomdsqk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#irwiadjczo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2599,8 +2659,569 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;HT</td>
-<td class="gt_row gt_center" headers="estimate">0.36</td>
-<td class="gt_row gt_center" headers="conf.low">-2.5, 3.2</td>
+<td class="gt_row gt_center" headers="estimate">-15</td>
+<td class="gt_row gt_center" headers="conf.low">-18, -12</td>
+<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
+</tr>
+</tbody>
+<tfoot><tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote">Abbreviation: CI = Confidence Interval</td>
+</tr></tfoot>
+</table>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>In <a href="#/tbl-hers-ldl-unadj" class="quarto-xref">Table&nbsp;5</a>, <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported <span class="citation" data-cites="HulleyStephen1998RToE"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
+</section><section class="slide level2"><h3 id="adjusted-model">Adjusted model</h3>
+<p>In a <a href="#/sec-causal-rct">randomized trial</a>, treatment assignment is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of pre-treatment <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, so we do not need to adjust for them to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the causal effect. Adjusting for strong <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> can still improve <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precision</a>. The strongest predictor here is baseline LDL. Unlike LDL during the trial, it is not a <a href="#/def-mediator">mediator</a>, because it was measured before treatment started.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>model_ldl_adj <span class="ot">&lt;-</span></span>
+<span id="cb14-2"><a aria-label="2"></a>  <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL <span class="sc">+</span> age <span class="sc">+</span> BMI <span class="sc">+</span> diabetes <span class="sc">+</span> statins, <span class="at">data =</span> hers_ldl)</span>
+<span id="cb14-3"><a aria-label="3"></a></span>
+<span id="cb14-4"><a aria-label="4"></a>model_ldl_adj <span class="sc">|&gt;</span></span>
+<span id="cb14-5"><a aria-label="5"></a>  <span class="fu">tbl_regression</span>(<span class="at">label =</span> <span class="fu">list</span>(LDL <span class="sc">~</span> <span class="st">"Baseline LDL (mg/dL)"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-6"><a aria-label="6"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-hers-ldl-adj" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Linear regression</a> for year 1 LDL in HERS, adjusted for baseline variables.
+</figcaption><div aria-describedby="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div id="lxchzjahjd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lxchzjahjd table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lxchzjahjd thead, #lxchzjahjd tbody, #lxchzjahjd tfoot, #lxchzjahjd tr, #lxchzjahjd td, #lxchzjahjd th {
+  border-style: none;
+}
+
+#lxchzjahjd p {
+  margin: 0;
+  padding: 0;
+}
+
+#lxchzjahjd .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lxchzjahjd .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lxchzjahjd .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lxchzjahjd .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lxchzjahjd .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lxchzjahjd .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lxchzjahjd .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lxchzjahjd .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lxchzjahjd .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lxchzjahjd .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lxchzjahjd .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lxchzjahjd .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lxchzjahjd .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lxchzjahjd .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lxchzjahjd .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxchzjahjd .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lxchzjahjd .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lxchzjahjd .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lxchzjahjd .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxchzjahjd .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lxchzjahjd .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxchzjahjd .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lxchzjahjd .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxchzjahjd .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lxchzjahjd .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxchzjahjd .gt_left {
+  text-align: left;
+}
+
+#lxchzjahjd .gt_center {
+  text-align: center;
+}
+
+#lxchzjahjd .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lxchzjahjd .gt_font_normal {
+  font-weight: normal;
+}
+
+#lxchzjahjd .gt_font_bold {
+  font-weight: bold;
+}
+
+#lxchzjahjd .gt_font_italic {
+  font-style: italic;
+}
+
+#lxchzjahjd .gt_super {
+  font-size: 65%;
+}
+
+#lxchzjahjd .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lxchzjahjd .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lxchzjahjd .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lxchzjahjd .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lxchzjahjd .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lxchzjahjd .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lxchzjahjd .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lxchzjahjd .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lxchzjahjd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="gt_col_headings header">
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
+<th id="estimate" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Beta</strong></th>
+<th id="conf.low" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>95% CI</strong></th>
+<th id="p.value" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>p-value</strong></th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">HT</td>
+<td class="gt_row gt_center" headers="estimate"><br></td>
+<td class="gt_row gt_center" headers="conf.low"><br></td>
+<td class="gt_row gt_center" headers="p.value"><br></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Placebo</td>
+<td class="gt_row gt_center" headers="estimate">—</td>
+<td class="gt_row gt_center" headers="conf.low">—</td>
+<td class="gt_row gt_center" headers="p.value"><br></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;HT</td>
+<td class="gt_row gt_center" headers="estimate">-16</td>
+<td class="gt_row gt_center" headers="conf.low">-18, -13</td>
+<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">Baseline LDL (mg/dL)</td>
+<td class="gt_row gt_center" headers="estimate">0.61</td>
+<td class="gt_row gt_center" headers="conf.low">0.58, 0.64</td>
+<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">age in years</td>
+<td class="gt_row gt_center" headers="estimate">-0.15</td>
+<td class="gt_row gt_center" headers="conf.low">-0.33, 0.02</td>
+<td class="gt_row gt_center" headers="p.value">0.091</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">BMI (kg/m^2)</td>
+<td class="gt_row gt_center" headers="estimate">0.01</td>
+<td class="gt_row gt_center" headers="conf.low">-0.21, 0.24</td>
+<td class="gt_row gt_center" headers="p.value">&gt;0.9</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">diabetes</td>
+<td class="gt_row gt_center" headers="estimate"><br></td>
+<td class="gt_row gt_center" headers="conf.low"><br></td>
+<td class="gt_row gt_center" headers="p.value"><br></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
+<td class="gt_row gt_center" headers="estimate">—</td>
+<td class="gt_row gt_center" headers="conf.low">—</td>
+<td class="gt_row gt_center" headers="p.value"><br></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Yes</td>
+<td class="gt_row gt_center" headers="estimate">-1.3</td>
+<td class="gt_row gt_center" headers="conf.low">-4.1, 1.5</td>
+<td class="gt_row gt_center" headers="p.value">0.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">statins</td>
+<td class="gt_row gt_center" headers="estimate"><br></td>
+<td class="gt_row gt_center" headers="conf.low"><br></td>
+<td class="gt_row gt_center" headers="p.value"><br></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
+<td class="gt_row gt_center" headers="estimate">—</td>
+<td class="gt_row gt_center" headers="conf.low">—</td>
+<td class="gt_row gt_center" headers="p.value"><br></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Yes</td>
+<td class="gt_row gt_center" headers="estimate">-0.38</td>
+<td class="gt_row gt_center" headers="conf.low">-2.9, 2.1</td>
 <td class="gt_row gt_center" headers="p.value">0.8</td>
 </tr>
 </tbody>
@@ -2614,563 +3235,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
 </div>
 </figure>
 </div>
-<h3 id="adjusted-model">Adjusted model</h3>
-<p>Based on the DAG in <a href="#/fig-hers-dag" class="quarto-xref">Figure&nbsp;3</a>, BMI is a common cause of LDL and other outcomes (but age does not confound the HT → LDL relationship, since HT was randomized).</p>
-<p>In a <a href="#/sec-causal-rct">randomized trial</a>, treatment assignment is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of pre-treatment <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, so <a href="#/def-confounding-obs">confounding</a> adjustment is not required to estimate the causal effect. However, adjusting for strong <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> can improve <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision">precision</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a></span>
-<span id="cb13-2"><a aria-label="2"></a>model_ldl_adj <span class="ot">&lt;-</span></span>
-<span id="cb13-3"><a aria-label="3"></a>  <span class="fu">lm</span>(LDL <span class="sc">~</span> HT <span class="sc">+</span> age <span class="sc">+</span> BMI <span class="sc">+</span> diabetes <span class="sc">+</span> statins, <span class="at">data =</span> hers_ldl)</span>
-<span id="cb13-4"><a aria-label="4"></a></span>
-<span id="cb13-5"><a aria-label="5"></a>model_ldl_adj <span class="sc">|&gt;</span></span>
-<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">tbl_regression</span>() <span class="sc">|&gt;</span></span>
-<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-hers-ldl-adj" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: Adjusted linear regression for LDL in HERS
-</figcaption><div aria-describedby="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div id="yfzgbkhkos" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yfzgbkhkos table {
-  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#yfzgbkhkos thead, #yfzgbkhkos tbody, #yfzgbkhkos tfoot, #yfzgbkhkos tr, #yfzgbkhkos td, #yfzgbkhkos th {
-  border-style: none;
-}
-
-#yfzgbkhkos p {
-  margin: 0;
-  padding: 0;
-}
-
-#yfzgbkhkos .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-#yfzgbkhkos .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-
-#yfzgbkhkos .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-
-#yfzgbkhkos .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-
-#yfzgbkhkos .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-#yfzgbkhkos .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-
-#yfzgbkhkos .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-
-#yfzgbkhkos .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-#yfzgbkhkos .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-
-#yfzgbkhkos .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-
-#yfzgbkhkos .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-
-#yfzgbkhkos .gt_from_md > :first-child {
-  margin-top: 0;
-}
-
-#yfzgbkhkos .gt_from_md > :last-child {
-  margin-bottom: 0;
-}
-
-#yfzgbkhkos .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-
-#yfzgbkhkos .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#yfzgbkhkos .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-
-#yfzgbkhkos .gt_row_group_first td {
-  border-top-width: 2px;
-}
-
-#yfzgbkhkos .gt_row_group_first th {
-  border-top-width: 2px;
-}
-
-#yfzgbkhkos .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#yfzgbkhkos .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-
-#yfzgbkhkos .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#yfzgbkhkos .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-
-#yfzgbkhkos .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#yfzgbkhkos .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#yfzgbkhkos .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#yfzgbkhkos .gt_left {
-  text-align: left;
-}
-
-#yfzgbkhkos .gt_center {
-  text-align: center;
-}
-
-#yfzgbkhkos .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-#yfzgbkhkos .gt_font_normal {
-  font-weight: normal;
-}
-
-#yfzgbkhkos .gt_font_bold {
-  font-weight: bold;
-}
-
-#yfzgbkhkos .gt_font_italic {
-  font-style: italic;
-}
-
-#yfzgbkhkos .gt_super {
-  font-size: 65%;
-}
-
-#yfzgbkhkos .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-
-#yfzgbkhkos .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-
-#yfzgbkhkos .gt_indent_1 {
-  text-indent: 5px;
-}
-
-#yfzgbkhkos .gt_indent_2 {
-  text-indent: 10px;
-}
-
-#yfzgbkhkos .gt_indent_3 {
-  text-indent: 15px;
-}
-
-#yfzgbkhkos .gt_indent_4 {
-  text-indent: 20px;
-}
-
-#yfzgbkhkos .gt_indent_5 {
-  text-indent: 25px;
-}
-
-#yfzgbkhkos .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-
-#yfzgbkhkos div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
-  height: 0px !important;
-}
-</style>
-<table class="gt_table caption-top" data-quarto-bootstrap="false">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead><tr class="gt_col_headings header">
-<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
-<th id="estimate" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Beta</strong></th>
-<th id="conf.low" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>95% CI</strong></th>
-<th id="p.value" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>p-value</strong></th>
-</tr></thead>
-<tbody class="gt_table_body">
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">HT</td>
-<td class="gt_row gt_center" headers="estimate"><br></td>
-<td class="gt_row gt_center" headers="conf.low"><br></td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Placebo</td>
-<td class="gt_row gt_center" headers="estimate">—</td>
-<td class="gt_row gt_center" headers="conf.low">—</td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;HT</td>
-<td class="gt_row gt_center" headers="estimate">-0.14</td>
-<td class="gt_row gt_center" headers="conf.low">-2.9, 2.6</td>
-<td class="gt_row gt_center" headers="p.value">&gt;0.9</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">age in years</td>
-<td class="gt_row gt_center" headers="estimate">-0.23</td>
-<td class="gt_row gt_center" headers="conf.low">-0.44, -0.02</td>
-<td class="gt_row gt_center" headers="p.value">0.035</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">BMI (kg/m^2)</td>
-<td class="gt_row gt_center" headers="estimate">0.46</td>
-<td class="gt_row gt_center" headers="conf.low">0.19, 0.72</td>
-<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">diabetes</td>
-<td class="gt_row gt_center" headers="estimate"><br></td>
-<td class="gt_row gt_center" headers="conf.low"><br></td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
-<td class="gt_row gt_center" headers="estimate">—</td>
-<td class="gt_row gt_center" headers="conf.low">—</td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Yes</td>
-<td class="gt_row gt_center" headers="estimate">-4.6</td>
-<td class="gt_row gt_center" headers="conf.low">-7.9, -1.4</td>
-<td class="gt_row gt_center" headers="p.value">0.005</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">statins</td>
-<td class="gt_row gt_center" headers="estimate"><br></td>
-<td class="gt_row gt_center" headers="conf.low"><br></td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
-<td class="gt_row gt_center" headers="estimate">—</td>
-<td class="gt_row gt_center" headers="conf.low">—</td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Yes</td>
-<td class="gt_row gt_center" headers="estimate">-17</td>
-<td class="gt_row gt_center" headers="conf.low">-20, -14</td>
-<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
-</tr>
-</tbody>
-<tfoot><tr class="gt_sourcenotes odd">
-<td colspan="4" class="gt_sourcenote">Abbreviation: CI = Confidence Interval</td>
-</tr></tfoot>
-</table>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-<p>Note that <code>statins</code> is a strong predictor of LDL (statin medications are prescribed specifically to lower LDL). Including <code>statins</code> substantially reduces residual variability, improving precision of the HT coefficient.</p>
+<p>In <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;6</a>, the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is 20% narrower.</p>
 </section><section id="sec-pred-sel-wcgs-dag" class="slide level2" data-number="4.7"><h2>
 <span class="header-section-number">4.7</span> An observational study example: WCGS</h2>
 <p>The HERS study is a randomized trial, so <a href="#/def-confounding-obs">confounding</a> of the treatment-outcome relationship is not a concern. To illustrate DAG-guided <a href="#/def-confounder">confounder</a> selection in an <strong>observational study</strong>, we use the Western Collaborative Group Study (WCGS).</p>
@@ -3232,41 +3297,41 @@ Table&nbsp;7
 </div>
 </figure>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>wcgs_dag <span class="ot">&lt;-</span> <span class="fu">dagitty</span>(</span>
-<span id="cb14-2"><a aria-label="2"></a>  <span class="st">'dag {</span></span>
-<span id="cb14-3"><a aria-label="3"></a><span class="st">    personality_type [exposure, pos="0,0"]</span></span>
-<span id="cb14-4"><a aria-label="4"></a><span class="st">    CHD [outcome, pos="4,0"]</span></span>
-<span id="cb14-5"><a aria-label="5"></a><span class="st">    age [pos="1.4,2"]</span></span>
-<span id="cb14-6"><a aria-label="6"></a><span class="st">    bmi [pos="-0.3,1.1"]</span></span>
-<span id="cb14-7"><a aria-label="7"></a><span class="st">    smoking [pos="1.1,-1.8"]</span></span>
-<span id="cb14-8"><a aria-label="8"></a><span class="st">    chol [pos="2.7,1"]</span></span>
-<span id="cb14-9"><a aria-label="9"></a><span class="st">    sbp [pos="2.8,-1.2"]</span></span>
-<span id="cb14-10"><a aria-label="10"></a></span>
-<span id="cb14-11"><a aria-label="11"></a><span class="st">    personality_type -&gt; CHD</span></span>
-<span id="cb14-12"><a aria-label="12"></a><span class="st">    age -&gt; CHD</span></span>
-<span id="cb14-13"><a aria-label="13"></a><span class="st">    age -&gt; chol</span></span>
-<span id="cb14-14"><a aria-label="14"></a><span class="st">    age -&gt; sbp</span></span>
-<span id="cb14-15"><a aria-label="15"></a><span class="st">    age -&gt; bmi</span></span>
-<span id="cb14-16"><a aria-label="16"></a><span class="st">    age -&gt; personality_type</span></span>
-<span id="cb14-17"><a aria-label="17"></a><span class="st">    personality_type -&gt; smoking</span></span>
-<span id="cb14-18"><a aria-label="18"></a><span class="st">    smoking -&gt; CHD</span></span>
-<span id="cb14-19"><a aria-label="19"></a><span class="st">    chol -&gt; CHD</span></span>
-<span id="cb14-20"><a aria-label="20"></a><span class="st">    sbp -&gt; CHD</span></span>
-<span id="cb14-21"><a aria-label="21"></a><span class="st">    bmi -&gt; CHD</span></span>
-<span id="cb14-22"><a aria-label="22"></a><span class="st">    bmi -&gt; chol</span></span>
-<span id="cb14-23"><a aria-label="23"></a><span class="st">    bmi -&gt; sbp</span></span>
-<span id="cb14-24"><a aria-label="24"></a><span class="st">  }'</span></span>
-<span id="cb14-25"><a aria-label="25"></a>)</span>
-<span id="cb14-26"><a aria-label="26"></a></span>
-<span id="cb14-27"><a aria-label="27"></a><span class="fu">plot</span>(wcgs_dag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>wcgs_dag <span class="ot">&lt;-</span> <span class="fu">dagitty</span>(</span>
+<span id="cb15-2"><a aria-label="2"></a>  <span class="st">'dag {</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="st">    personality_type [exposure, pos="0,0"]</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="st">    CHD [outcome, pos="4,0"]</span></span>
+<span id="cb15-5"><a aria-label="5"></a><span class="st">    age [pos="1.4,2"]</span></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="st">    bmi [pos="-0.3,1.1"]</span></span>
+<span id="cb15-7"><a aria-label="7"></a><span class="st">    smoking [pos="1.1,-1.8"]</span></span>
+<span id="cb15-8"><a aria-label="8"></a><span class="st">    chol [pos="2.7,1"]</span></span>
+<span id="cb15-9"><a aria-label="9"></a><span class="st">    sbp [pos="2.8,-1.2"]</span></span>
+<span id="cb15-10"><a aria-label="10"></a></span>
+<span id="cb15-11"><a aria-label="11"></a><span class="st">    personality_type -&gt; CHD</span></span>
+<span id="cb15-12"><a aria-label="12"></a><span class="st">    age -&gt; CHD</span></span>
+<span id="cb15-13"><a aria-label="13"></a><span class="st">    age -&gt; chol</span></span>
+<span id="cb15-14"><a aria-label="14"></a><span class="st">    age -&gt; sbp</span></span>
+<span id="cb15-15"><a aria-label="15"></a><span class="st">    age -&gt; bmi</span></span>
+<span id="cb15-16"><a aria-label="16"></a><span class="st">    age -&gt; personality_type</span></span>
+<span id="cb15-17"><a aria-label="17"></a><span class="st">    personality_type -&gt; smoking</span></span>
+<span id="cb15-18"><a aria-label="18"></a><span class="st">    smoking -&gt; CHD</span></span>
+<span id="cb15-19"><a aria-label="19"></a><span class="st">    chol -&gt; CHD</span></span>
+<span id="cb15-20"><a aria-label="20"></a><span class="st">    sbp -&gt; CHD</span></span>
+<span id="cb15-21"><a aria-label="21"></a><span class="st">    bmi -&gt; CHD</span></span>
+<span id="cb15-22"><a aria-label="22"></a><span class="st">    bmi -&gt; chol</span></span>
+<span id="cb15-23"><a aria-label="23"></a><span class="st">    bmi -&gt; sbp</span></span>
+<span id="cb15-24"><a aria-label="24"></a><span class="st">  }'</span></span>
+<span id="cb15-25"><a aria-label="25"></a>)</span>
+<span id="cb15-26"><a aria-label="26"></a></span>
+<span id="cb15-27"><a aria-label="27"></a><span class="fu">plot</span>(wcgs_dag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-wcgs-dag" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Directed Acyclic Graph (DAG) for the WCGS study. <code>personality_type</code> = personality type (exposure; Type A vs Type B); <code>CHD</code> = coronary heart disease events (outcome); <code>chol</code> = serum cholesterol; <code>sbp</code> = systolic blood pressure.
+Figure&nbsp;5: Directed Acyclic Graph (DAG) for the WCGS study. <code>personality_type</code> = personality type (exposure; Type A vs Type B); <code>CHD</code> = coronary heart disease events (outcome); <code>chol</code> = serum cholesterol; <code>sbp</code> = systolic blood pressure.
 </figcaption><div aria-describedby="fig-wcgs-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Directed Acyclic Graph (DAG) for the WCGS study. personality_type = personality type (exposure; Type A vs Type B); CHD = coronary heart disease events (outcome); chol = serum cholesterol; sbp = systolic blood pressure."><img data-src="causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png" width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Directed Acyclic Graph (DAG) for the WCGS study. personality_type = personality type (exposure; Type A vs Type B); CHD = coronary heart disease events (outcome); chol = serum cholesterol; sbp = systolic blood pressure."><img data-src="causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3274,16 +3339,16 @@ Figure&nbsp;4: Directed Acyclic Graph (DAG) for the WCGS study. <code>personalit
 </div>
 </figure>
 </div>
-<p>In <a href="#/fig-wcgs-dag" class="quarto-xref">Figure&nbsp;4</a>, <code>age</code> is a <strong>confounder</strong>: it has direct causal arrows to both the exposure (<code>personality_type</code>) and the outcome (<code>CHD</code>). We assume <code>personality_type -&gt; smoking</code> rather than <code>smoking -&gt; personality_type</code> as an explicit modeling assumption for this teaching example: we treat Type A behavior pattern as a relatively stable trait that can influence smoking behavior. Under that assumption, <code>smoking</code> is a <a href="#/def-mediator">mediator</a> on the path <code>personality_type -&gt; smoking -&gt; CHD</code>, not a confounder. BMI is causally affected by age. Cholesterol and SBP are causally affected by both age and BMI. All three have direct effects on CHD. Unlike in HERS, where HT was randomized to estimate its causal effect on CHD event risk, we cannot assume the exposure is unconfounded here.</p>
+<p>In <a href="#/fig-wcgs-dag" class="quarto-xref">Figure&nbsp;5</a>, <code>age</code> is a <strong>confounder</strong>: it has direct causal arrows to both the exposure (<code>personality_type</code>) and the outcome (<code>CHD</code>). We assume <code>personality_type -&gt; smoking</code> rather than <code>smoking -&gt; personality_type</code> as an explicit modeling assumption for this teaching example: we treat Type A behavior pattern as a relatively stable trait that can influence smoking behavior. Under that assumption, <code>smoking</code> is a <a href="#/def-mediator">mediator</a> on the path <code>personality_type -&gt; smoking -&gt; CHD</code>, not a confounder. BMI is causally affected by age. Cholesterol and SBP are causally affected by both age and BMI. All three have direct effects on CHD. Unlike in HERS, where HT was randomized to estimate its causal effect on CHD event risk, we cannot assume the exposure is unconfounded here.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>wcgs_adj <span class="ot">&lt;-</span> <span class="fu">adjustmentSets</span>(</span>
-<span id="cb15-2"><a aria-label="2"></a>  wcgs_dag,</span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="at">exposure =</span> <span class="st">"personality_type"</span>,</span>
-<span id="cb15-4"><a aria-label="4"></a>  <span class="at">outcome =</span> <span class="st">"CHD"</span>,</span>
-<span id="cb15-5"><a aria-label="5"></a>  <span class="at">type =</span> <span class="st">"minimal"</span></span>
-<span id="cb15-6"><a aria-label="6"></a>)</span>
-<span id="cb15-7"><a aria-label="7"></a>wcgs_adj</span>
-<span id="cb15-8"><a aria-label="8"></a><span class="co">#&gt; { age }</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>wcgs_adj <span class="ot">&lt;-</span> <span class="fu">adjustmentSets</span>(</span>
+<span id="cb16-2"><a aria-label="2"></a>  wcgs_dag,</span>
+<span id="cb16-3"><a aria-label="3"></a>  <span class="at">exposure =</span> <span class="st">"personality_type"</span>,</span>
+<span id="cb16-4"><a aria-label="4"></a>  <span class="at">outcome =</span> <span class="st">"CHD"</span>,</span>
+<span id="cb16-5"><a aria-label="5"></a>  <span class="at">type =</span> <span class="st">"minimal"</span></span>
+<span id="cb16-6"><a aria-label="6"></a>)</span>
+<span id="cb16-7"><a aria-label="7"></a>wcgs_adj</span>
+<span id="cb16-8"><a aria-label="8"></a><span class="co">#&gt; { age }</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <aside class="notes"><p>The <code>adjustmentSets()</code> function returns the minimal set(s) of variables that block all <a href="#/def-backdoor-criterion">backdoor paths</a> from <code>personality_type</code> to <code>CHD</code>. Adjusting for any of these minimal sets is sufficient to estimate the total causal effect of Type A behavior on CHD (under the assumptions encoded in the DAG).</p>
@@ -3435,579 +3500,24 @@ Figure&nbsp;4: Directed Acyclic Graph (DAG) for the WCGS study. <code>personalit
           display:block!important;
       }</style></aside></section><section id="sec-causal-hers-ldl-adj" class="slide level2" data-number="5.3"><h2>
 <span class="header-section-number">5.3</span> Example: regression adjustment for LDL in HERS</h2>
-<p>The HERS study DAG (see <a href="#/sec-pred-sel-hers-dag" class="quarto-xref">Section&nbsp;4.4</a>) shows that <code>LDL</code> and <code>HDL</code> are <a href="#/def-mediator">mediators</a> of the HT → CHD pathway. For estimating the total causal effect of HT on CHD, we should not adjust for <code>LDL</code> or <code>HDL</code>.</p>
-<p>However, to estimate the causal effect of <strong>HT on LDL</strong> itself, we use a separate regression model with <code>LDL</code> as the outcome. In this model, <code>LDL</code> is no longer a mediator but the outcome of interest.</p>
-<p>Since HT was randomized in HERS, no adjustment is needed for causal identification of HT → LDL. However, adjusting for strong <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> of LDL improves <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision">precision</a>:</p>
+<p>The HERS diagram in <a href="#/fig-hers-dag" class="quarto-xref">Figure&nbsp;3</a> shows that <code>LDL</code> and <code>HDL</code> during the trial are <a href="#/def-mediator">mediators</a> of the HT → CHD pathway. We should not adjust for them when we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the effect of HT on CHD through all pathways.</p>
+<p>To estimate the effect of HT on LDL itself, we use a separate <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> with year 1 LDL as the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, as in <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;6</a>. <a href="#/sec-causal-g-computation">G-computation</a> uses that model to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> each woman’s year 1 LDL twice, once with HT and once with placebo:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb16-2"><a aria-label="2"></a></span>
-<span id="cb16-3"><a aria-label="3"></a>hers <span class="ot">&lt;-</span> rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>()</span>
-<span id="cb16-4"><a aria-label="4"></a></span>
-<span id="cb16-5"><a aria-label="5"></a>hers_ldl <span class="ot">&lt;-</span></span>
-<span id="cb16-6"><a aria-label="6"></a>  hers <span class="sc">|&gt;</span></span>
-<span id="cb16-7"><a aria-label="7"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(LDL)) <span class="sc">|&gt;</span></span>
-<span id="cb16-8"><a aria-label="8"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb16-9"><a aria-label="9"></a>    <span class="at">HT =</span> <span class="fu">factor</span>(HT, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"HT"</span>)),</span>
-<span id="cb16-10"><a aria-label="10"></a>    <span class="at">statins =</span> <span class="fu">factor</span>(statins, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)),</span>
-<span id="cb16-11"><a aria-label="11"></a>    <span class="at">diabetes =</span> <span class="fu">factor</span>(diabetes, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>))</span>
-<span id="cb16-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>ldl_gcomp <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">c</span>(<span class="at">HT =</span> <span class="st">"HT"</span>, <span class="at">Placebo =</span> <span class="st">"Placebo"</span>),</span>
+<span id="cb17-3"><a aria-label="3"></a>  \(treatment, model, data) {</span>
+<span id="cb17-4"><a aria-label="4"></a>    data<span class="sc">$</span>HT <span class="ot">&lt;-</span> treatment</span>
+<span id="cb17-5"><a aria-label="5"></a>    <span class="fu">mean</span>(<span class="fu">predict</span>(model, data))</span>
+<span id="cb17-6"><a aria-label="6"></a>  },</span>
+<span id="cb17-7"><a aria-label="7"></a>  <span class="at">model =</span> model_ldl_adj,</span>
+<span id="cb17-8"><a aria-label="8"></a>  <span class="at">data =</span> hers_ldl</span>
+<span id="cb17-9"><a aria-label="9"></a>)</span>
+<span id="cb17-10"><a aria-label="10"></a>ldl_gcomp</span>
+<span id="cb17-11"><a aria-label="11"></a><span class="co">#&gt;      HT Placebo </span></span>
+<span id="cb17-12"><a aria-label="12"></a><span class="co">#&gt; 124.470 140.027</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">library</span>(gtsummary)</span>
-<span id="cb17-2"><a aria-label="2"></a></span>
-<span id="cb17-3"><a aria-label="3"></a>model_ldl_adj <span class="ot">&lt;-</span></span>
-<span id="cb17-4"><a aria-label="4"></a>  <span class="fu">lm</span>(LDL <span class="sc">~</span> HT <span class="sc">+</span> age <span class="sc">+</span> BMI <span class="sc">+</span> diabetes <span class="sc">+</span> statins, <span class="at">data =</span> hers_ldl)</span>
-<span id="cb17-5"><a aria-label="5"></a></span>
-<span id="cb17-6"><a aria-label="6"></a>model_ldl_adj <span class="sc">|&gt;</span></span>
-<span id="cb17-7"><a aria-label="7"></a>  <span class="fu">tbl_regression</span>() <span class="sc">|&gt;</span></span>
-<span id="cb17-8"><a aria-label="8"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-causal-hers-ldl-adj" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-causal-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Since HT was randomized, adjustment is for precision only.
-</figcaption><div aria-describedby="tbl-causal-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div id="arlgtszcgw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#arlgtszcgw table {
-  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#arlgtszcgw thead, #arlgtszcgw tbody, #arlgtszcgw tfoot, #arlgtszcgw tr, #arlgtszcgw td, #arlgtszcgw th {
-  border-style: none;
-}
-
-#arlgtszcgw p {
-  margin: 0;
-  padding: 0;
-}
-
-#arlgtszcgw .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-#arlgtszcgw .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-
-#arlgtszcgw .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-
-#arlgtszcgw .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-
-#arlgtszcgw .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-#arlgtszcgw .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-
-#arlgtszcgw .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-
-#arlgtszcgw .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-#arlgtszcgw .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-
-#arlgtszcgw .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-
-#arlgtszcgw .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-
-#arlgtszcgw .gt_from_md > :first-child {
-  margin-top: 0;
-}
-
-#arlgtszcgw .gt_from_md > :last-child {
-  margin-bottom: 0;
-}
-
-#arlgtszcgw .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-
-#arlgtszcgw .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#arlgtszcgw .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-
-#arlgtszcgw .gt_row_group_first td {
-  border-top-width: 2px;
-}
-
-#arlgtszcgw .gt_row_group_first th {
-  border-top-width: 2px;
-}
-
-#arlgtszcgw .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#arlgtszcgw .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-
-#arlgtszcgw .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#arlgtszcgw .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-
-#arlgtszcgw .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#arlgtszcgw .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#arlgtszcgw .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#arlgtszcgw .gt_left {
-  text-align: left;
-}
-
-#arlgtszcgw .gt_center {
-  text-align: center;
-}
-
-#arlgtszcgw .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-#arlgtszcgw .gt_font_normal {
-  font-weight: normal;
-}
-
-#arlgtszcgw .gt_font_bold {
-  font-weight: bold;
-}
-
-#arlgtszcgw .gt_font_italic {
-  font-style: italic;
-}
-
-#arlgtszcgw .gt_super {
-  font-size: 65%;
-}
-
-#arlgtszcgw .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-
-#arlgtszcgw .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-
-#arlgtszcgw .gt_indent_1 {
-  text-indent: 5px;
-}
-
-#arlgtszcgw .gt_indent_2 {
-  text-indent: 10px;
-}
-
-#arlgtszcgw .gt_indent_3 {
-  text-indent: 15px;
-}
-
-#arlgtszcgw .gt_indent_4 {
-  text-indent: 20px;
-}
-
-#arlgtszcgw .gt_indent_5 {
-  text-indent: 25px;
-}
-
-#arlgtszcgw .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-
-#arlgtszcgw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
-  height: 0px !important;
-}
-</style>
-<table class="gt_table caption-top" data-quarto-bootstrap="false">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead><tr class="gt_col_headings header">
-<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
-<th id="estimate" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Beta</strong></th>
-<th id="conf.low" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>95% CI</strong></th>
-<th id="p.value" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>p-value</strong></th>
-</tr></thead>
-<tbody class="gt_table_body">
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">HT</td>
-<td class="gt_row gt_center" headers="estimate"><br></td>
-<td class="gt_row gt_center" headers="conf.low"><br></td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Placebo</td>
-<td class="gt_row gt_center" headers="estimate">—</td>
-<td class="gt_row gt_center" headers="conf.low">—</td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;HT</td>
-<td class="gt_row gt_center" headers="estimate">-0.14</td>
-<td class="gt_row gt_center" headers="conf.low">-2.9, 2.6</td>
-<td class="gt_row gt_center" headers="p.value">&gt;0.9</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">age in years</td>
-<td class="gt_row gt_center" headers="estimate">-0.23</td>
-<td class="gt_row gt_center" headers="conf.low">-0.44, -0.02</td>
-<td class="gt_row gt_center" headers="p.value">0.035</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">BMI (kg/m^2)</td>
-<td class="gt_row gt_center" headers="estimate">0.46</td>
-<td class="gt_row gt_center" headers="conf.low">0.19, 0.72</td>
-<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">diabetes</td>
-<td class="gt_row gt_center" headers="estimate"><br></td>
-<td class="gt_row gt_center" headers="conf.low"><br></td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
-<td class="gt_row gt_center" headers="estimate">—</td>
-<td class="gt_row gt_center" headers="conf.low">—</td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Yes</td>
-<td class="gt_row gt_center" headers="estimate">-4.6</td>
-<td class="gt_row gt_center" headers="conf.low">-7.9, -1.4</td>
-<td class="gt_row gt_center" headers="p.value">0.005</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">statins</td>
-<td class="gt_row gt_center" headers="estimate"><br></td>
-<td class="gt_row gt_center" headers="conf.low"><br></td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
-<td class="gt_row gt_center" headers="estimate">—</td>
-<td class="gt_row gt_center" headers="conf.low">—</td>
-<td class="gt_row gt_center" headers="p.value"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Yes</td>
-<td class="gt_row gt_center" headers="estimate">-17</td>
-<td class="gt_row gt_center" headers="conf.low">-20, -14</td>
-<td class="gt_row gt_center" headers="p.value">&lt;0.001</td>
-</tr>
-</tbody>
-<tfoot><tr class="gt_sourcenotes odd">
-<td colspan="4" class="gt_sourcenote">Abbreviation: CI = Confidence Interval</td>
-</tr></tfoot>
-</table>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-<p>The estimated causal effect of HT on LDL is approximately −11 mg/dL (negative = lower LDL on HT), with narrower <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a> than the unadjusted estimate.</p>
+<p>Subtracting the second <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> from the first gives -15.56 mg/dL. The HT <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;6</a> is the same number, -15.56 mg/dL, because the model is linear and has no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interactions</a> with treatment.</p>
 </section><section id="sec-causal-measurement-error" class="slide level2" data-number="5.4"><h2>
 <span class="header-section-number">5.4</span> Measurement error</h2>
 <p>Regression adjustment treats the recorded values of the exposure, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and the <a href="#/def-confounder">confounders</a> as the true values. Many epidemiologic variables are recorded with error, such as a person’s usual blood pressure, cholesterol, or diet.</p>
@@ -4030,7 +3540,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
 </details>
 </div>
 <p>We treat the 2,030 women in HERS who did not have diabetes as a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a>, with fasting glucose (mg/dL) as the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> and body mass index (BMI, kg/m²) as the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>.</p>
-<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov">covariance</a> is 12.89 and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of BMI is 26.43, so the <a href="#/def-population-slope">slope</a> is <span class="math inline">\(12.89 / 26.43 = 0.488\)</span> mg/dL per kg/m². <a href="#/fig-population-slope" class="quarto-xref">Figure&nbsp;5</a> shows the line with that slope.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov">covariance</a> is 12.89 and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of BMI is 26.43, so the <a href="#/def-population-slope">slope</a> is <span class="math inline">\(12.89 / 26.43 = 0.488\)</span> mg/dL per kg/m². <a href="#/fig-population-slope" class="quarto-xref">Figure&nbsp;6</a> shows the line with that slope.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>hers_me <span class="sc">|&gt;</span></span>
 <span id="cb19-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb19-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> BMI, <span class="at">y =</span> glucose) <span class="sc">+</span></span>
@@ -4040,12 +3550,12 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
 <span id="cb19-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-population-slope" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-population-slope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Fasting glucose and BMI for the HERS women without diabetes, with the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> line.
+Figure&nbsp;6: Fasting glucose and BMI for the HERS women without diabetes, with the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> line.
 </figcaption><div aria-describedby="fig-population-slope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/population-slope-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line."><img data-src="causal-inference_files/figure-revealjs/population-slope-plot-1.png" alt="Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/population-slope-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line."><img data-src="causal-inference_files/figure-revealjs/population-slope-plot-1.png" alt="Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4073,7 +3583,7 @@ Figure&nbsp;5: Fasting glucose and BMI for the HERS women without diabetes, with
 <span id="cb20-9"><a aria-label="9"></a>first_bmi_noisy <span class="ot">&lt;-</span> <span class="fu">round</span>(hers_me<span class="sc">$</span>BMI_noisy[<span class="dv">1</span>], <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The first woman has a true BMI of 23.7 and a measured BMI of 21.8, so her error is <span class="math inline">\(21.8 - 23.7 = -1.9\)</span>. <a href="#/fig-classical-error" class="quarto-xref">Figure&nbsp;6</a> shows that the errors are centered at 0 for every true BMI.</p>
+<p>The first woman has a true BMI of 23.7 and a measured BMI of 21.8, so her error is <span class="math inline">\(21.8 - 23.7 = -1.9\)</span>. <a href="#/fig-classical-error" class="quarto-xref">Figure&nbsp;7</a> shows that the errors are centered at 0 for every true BMI.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>hers_me <span class="sc">|&gt;</span></span>
 <span id="cb21-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb21-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> BMI, <span class="at">y =</span> BMI_noisy) <span class="sc">+</span></span>
@@ -4083,12 +3593,12 @@ Figure&nbsp;5: Fasting glucose and BMI for the HERS women without diabetes, with
 <span id="cb21-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-classical-error" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-classical-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Measured BMI against true BMI, with simulated <a href="#/def-classical-error">classical measurement error</a>. On the line, the measured value and the true value are the same.
+Figure&nbsp;7: Measured BMI against true BMI, with simulated <a href="#/def-classical-error">classical measurement error</a>. On the line, the measured value and the true value are the same.
 </figcaption><div aria-describedby="fig-classical-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/classical-error-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same."><img data-src="causal-inference_files/figure-revealjs/classical-error-plot-1.png" alt="Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/classical-error-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same."><img data-src="causal-inference_files/figure-revealjs/classical-error-plot-1.png" alt="Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4109,7 +3619,7 @@ Figure&nbsp;6: Measured BMI against true BMI, with simulated <a href="#/def-clas
 <span id="cb22-2"><a aria-label="2"></a>  <span class="fu">var</span>(hers_me<span class="sc">$</span>BMI_noisy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <a href="#/def-population-slope">slope of</a> glucose on true BMI is 0.488 mg/dL per kg/m² (<a href="#/exm-population-slope" class="quarto-xref">Example&nbsp;13</a>). The slope of glucose on the measured BMI from <a href="#/exm-classical-error" class="quarto-xref">Example&nbsp;14</a> is 0.260, so the <a href="#/def-regression-dilution">regression dilution bias</a> is <span class="math inline">\(0.260 - 0.488 = -0.228\)</span>. <a href="#/fig-regression-dilution" class="quarto-xref">Figure&nbsp;7</a> shows why the line becomes flatter: the errors spread the dots sideways, while each woman’s glucose stays the same.</p>
+<p>The <a href="#/def-population-slope">slope of</a> glucose on true BMI is 0.488 mg/dL per kg/m² (<a href="#/exm-population-slope" class="quarto-xref">Example&nbsp;13</a>). The slope of glucose on the measured BMI from <a href="#/exm-classical-error" class="quarto-xref">Example&nbsp;14</a> is 0.260, so the <a href="#/def-regression-dilution">regression dilution bias</a> is <span class="math inline">\(0.260 - 0.488 = -0.228\)</span>. <a href="#/fig-regression-dilution" class="quarto-xref">Figure&nbsp;8</a> shows why the line becomes flatter: the errors spread the dots sideways, while each woman’s glucose stays the same.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>hers_me <span class="sc">|&gt;</span></span>
 <span id="cb23-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(glucose, <span class="st">`</span><span class="at">True BMI</span><span class="st">`</span> <span class="ot">=</span> BMI, <span class="st">`</span><span class="at">Measured BMI</span><span class="st">`</span> <span class="ot">=</span> BMI_noisy) <span class="sc">|&gt;</span></span>
 <span id="cb23-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>glucose, <span class="at">names_to =</span> <span class="st">"version"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">|&gt;</span></span>
@@ -4125,12 +3635,12 @@ Figure&nbsp;6: Measured BMI against true BMI, with simulated <a href="#/def-clas
 <span id="cb23-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-regression-dilution" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-regression-dilution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Fasting glucose against true BMI and against measured BMI, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> lines.
+Figure&nbsp;8: Fasting glucose against true BMI and against measured BMI, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> lines.
 </figcaption><div aria-describedby="fig-regression-dilution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/regression-dilution-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Fasting glucose against true BMI and against measured BMI, with least squares lines."><img data-src="causal-inference_files/figure-revealjs/regression-dilution-plot-1.png" alt="Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/regression-dilution-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Fasting glucose against true BMI and against measured BMI, with least squares lines."><img data-src="causal-inference_files/figure-revealjs/regression-dilution-plot-1.png" alt="Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4169,7 +3679,7 @@ Figure&nbsp;7: Fasting glucose against true BMI and against measured BMI, with <
 <span id="cb24-2"><a aria-label="2"></a>bmi_reliability <span class="ot">&lt;-</span> bmi_var <span class="sc">/</span> bmi_noisy_var</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of true BMI is 26.43 and the variance of measured BMI in <a href="#/exm-classical-error" class="quarto-xref">Example&nbsp;14</a> is 48.86, so the <a href="#/def-reliability-ratio">reliability ratio</a> is <span class="math inline">\(26.43 / 48.86 = 0.541\)</span>. <a href="#/fig-reliability-ratio" class="quarto-xref">Figure&nbsp;8</a> shows <a href="#/eq-reliability-ratio-error" class="quarto-xref">Equation&nbsp;12</a> for other sizes of error. Its value at a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a> with BMI.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of true BMI is 26.43 and the variance of measured BMI in <a href="#/exm-classical-error" class="quarto-xref">Example&nbsp;14</a> is 48.86, so the <a href="#/def-reliability-ratio">reliability ratio</a> is <span class="math inline">\(26.43 / 48.86 = 0.541\)</span>. <a href="#/fig-reliability-ratio" class="quarto-xref">Figure&nbsp;9</a> shows <a href="#/eq-reliability-ratio-error" class="quarto-xref">Equation&nbsp;12</a> for other sizes of error. Its value at a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a> with BMI.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
 <span id="cb25-2"><a aria-label="2"></a>  <span class="at">error_sd =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.1</span>),</span>
 <span id="cb25-3"><a aria-label="3"></a>  <span class="at">reliability =</span> <span class="fu">var</span>(hers_me<span class="sc">$</span>BMI) <span class="sc">/</span> (<span class="fu">var</span>(hers_me<span class="sc">$</span>BMI) <span class="sc">+</span> error_sd<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -4185,12 +3695,12 @@ Figure&nbsp;7: Fasting glucose against true BMI and against measured BMI, with <
 <span id="cb25-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-reliability-ratio" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-reliability-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: <a href="#/def-reliability-ratio">Reliability ratio</a> of measured BMI against the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of the error, when the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of true BMI is 26.43.
+Figure&nbsp;9: <a href="#/def-reliability-ratio">Reliability ratio</a> of measured BMI against the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of the error, when the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of true BMI is 26.43.
 </figcaption><div aria-describedby="fig-reliability-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43."><img data-src="causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png" alt="Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43."><img data-src="causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png" alt="Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4229,7 +3739,7 @@ Figure&nbsp;8: <a href="#/def-reliability-ratio">Reliability ratio</a> of measur
 </section><section class="slide level2"><div id="exm-regression-dilution-factor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Predicting and correcting the flatter slope)</strong></span> By <a href="#/lem-reliability-ratio" class="quarto-xref">Lemma&nbsp;1</a>, the <a href="#/def-reliability-ratio">reliability ratio</a> is at most 1, so classical error moves the <a href="#/def-population-slope">slope</a> toward 0.</p>
 <p>The reliability ratio of measured BMI is 0.541 (<a href="#/exm-reliability-ratio" class="quarto-xref">Example&nbsp;16</a>), so <a href="#/thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a> gives a <a href="#/def-population-slope">slope of</a> <span class="math inline">\(0.541 \times 0.488 = 0.264\)</span> for measured BMI. The simulated <a href="#/def-population-slope">slope</a> is 0.260, which differs slightly because the simulated errors are not exactly <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a> with BMI and glucose.</p>
-<p>A study that knew only the measured values and the reliability ratio could correct its slope by dividing: <span class="math inline">\(0.260 / 0.541 = 0.481\)</span>, close to the slope of 0.488 for true BMI. <a href="#/fig-regression-dilution-factor" class="quarto-xref">Figure&nbsp;9</a> repeats the comparison with new simulated errors of different sizes.</p>
+<p>A study that knew only the measured values and the reliability ratio could correct its slope by dividing: <span class="math inline">\(0.260 / 0.541 = 0.481\)</span>, close to the slope of 0.488 for true BMI. <a href="#/fig-regression-dilution-factor" class="quarto-xref">Figure&nbsp;10</a> repeats the comparison with new simulated errors of different sizes.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
 <span id="cb26-2"><a aria-label="2"></a>dilution_slope <span class="ot">&lt;-</span> <span class="cf">function</span>(error_sd, x, y) {</span>
 <span id="cb26-3"><a aria-label="3"></a>  noisy_x <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(x), <span class="at">sd =</span> error_sd)</span>
@@ -4265,12 +3775,12 @@ Figure&nbsp;8: <a href="#/def-reliability-ratio">Reliability ratio</a> of measur
 <span id="cb26-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-regression-dilution-factor" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-regression-dilution-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: <a href="#/def-population-slope">Slope of</a> glucose on measured BMI for errors of different sizes. Dots are simulated <a href="#/def-population-slope">slopes</a>, one for each size of error. The curve is the slope from <a href="#/thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a>.
+Figure&nbsp;10: <a href="#/def-population-slope">Slope of</a> glucose on measured BMI for errors of different sizes. Dots are simulated <a href="#/def-population-slope">slopes</a>, one for each size of error. The curve is the slope from <a href="#/thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a>.
 </figcaption><div aria-describedby="fig-regression-dilution-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem&nbsp;4."><img data-src="causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png" alt="Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem&nbsp;4."><img data-src="causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png" alt="Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4306,7 +3816,7 @@ Figure&nbsp;9: <a href="#/def-population-slope">Slope of</a> glucose on measured
 <span id="cb27-4"><a aria-label="4"></a>  <span class="fu">coef</span>(<span class="fu">summary</span>(<span class="fu">lm</span>(glucose_noisy <span class="sc">~</span> BMI, <span class="at">data =</span> hers_me)))[<span class="st">"BMI"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>We now leave BMI alone, and add an <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> error with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> 10 mg/dL to each glucose value. The <a href="#/def-population-slope">slope of</a> measured glucose on BMI is 0.504, close to the slope of 0.488 for true glucose. The errors make the <a href="#/def-population-slope">slope</a> less precise: its <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> is 0.059 instead of 0.041. <a href="#/fig-outcome-error" class="quarto-xref">Figure&nbsp;10</a> shows that the errors spread the dots up and down, which leaves the steepness of the line almost unchanged.</p>
+<p>We now leave BMI alone, and add an <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> error with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> 10 mg/dL to each glucose value. The <a href="#/def-population-slope">slope of</a> measured glucose on BMI is 0.504, close to the slope of 0.488 for true glucose. The errors make the <a href="#/def-population-slope">slope</a> less precise: its <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> is 0.059 instead of 0.041. <a href="#/fig-outcome-error" class="quarto-xref">Figure&nbsp;11</a> shows that the errors spread the dots up and down, which leaves the steepness of the line almost unchanged.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>hers_me <span class="sc">|&gt;</span></span>
 <span id="cb28-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
 <span id="cb28-3"><a aria-label="3"></a>    BMI,</span>
@@ -4326,12 +3836,12 @@ Figure&nbsp;9: <a href="#/def-population-slope">Slope of</a> glucose on measured
 <span id="cb28-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-outcome-error" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-outcome-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: True glucose and measured glucose against BMI, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> lines.
+Figure&nbsp;11: True glucose and measured glucose against BMI, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> lines.
 </figcaption><div aria-describedby="fig-outcome-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/outcome-error-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: True glucose and measured glucose against BMI, with least squares lines."><img data-src="causal-inference_files/figure-revealjs/outcome-error-plot-1.png" alt="Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/outcome-error-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: True glucose and measured glucose against BMI, with least squares lines."><img data-src="causal-inference_files/figure-revealjs/outcome-error-plot-1.png" alt="Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4381,7 +3891,7 @@ Figure&nbsp;10: True glucose and measured glucose against BMI, with <a href="htt
 </details>
 </div>
 <p>HERS measured HDL cholesterol at baseline and again after one year. We use the 1,314 women in the placebo group who had both measurements, because hormone therapy could have changed HDL in the other group.</p>
-<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviations</a> at the two visits are almost equal (13.2 and 13.1 mg/dL), as <a href="#/thm-reliability-correlation" class="quarto-xref">Theorem&nbsp;6</a> requires. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> between the visits is 0.75 (<a href="#/fig-reliability-correlation" class="quarto-xref">Figure&nbsp;11</a>), so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="#/def-reliability-ratio">reliability ratio</a> of one HDL measurement is 0.75. This <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> assumes that each woman’s usual HDL did not change during the year, and that the errors at the two visits are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. By <a href="#/thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a>, if the errors are also independent of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, then the <a href="#/def-population-slope">slope of</a> that outcome on a single HDL measurement would be about three quarters of the <a href="#/def-population-slope">slope</a> on usual HDL. Dividing by 0.75 would correct it.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviations</a> at the two visits are almost equal (13.2 and 13.1 mg/dL), as <a href="#/thm-reliability-correlation" class="quarto-xref">Theorem&nbsp;6</a> requires. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> between the visits is 0.75 (<a href="#/fig-reliability-correlation" class="quarto-xref">Figure&nbsp;12</a>), so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="#/def-reliability-ratio">reliability ratio</a> of one HDL measurement is 0.75. This <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> assumes that each woman’s usual HDL did not change during the year, and that the errors at the two visits are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. By <a href="#/thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a>, if the errors are also independent of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, then the <a href="#/def-population-slope">slope of</a> that outcome on a single HDL measurement would be about three quarters of the <a href="#/def-population-slope">slope</a> on usual HDL. Dividing by 0.75 would correct it.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>hers_hdl <span class="sc">|&gt;</span></span>
 <span id="cb30-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb30-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> HDL, <span class="at">y =</span> HDL1) <span class="sc">+</span></span>
@@ -4391,12 +3901,12 @@ Figure&nbsp;10: True glucose and measured glucose against BMI, with <a href="htt
 <span id="cb30-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-reliability-correlation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-reliability-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.
+Figure&nbsp;12: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.
 </figcaption><div aria-describedby="fig-reliability-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal."><img data-src="causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png" alt="Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more." width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal."><img data-src="causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png" alt="Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4593,12 +4103,12 @@ Figure&nbsp;11: HDL cholesterol at baseline and after one year in the HERS place
 <span id="cb33-15"><a aria-label="15"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ps-wcgs" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ps-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the <strong>overlap</strong> or <strong>common support</strong> assumption) supports <a href="#/def-positivity">positivity</a>.
+Figure&nbsp;13: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the <strong>overlap</strong> or <strong>common support</strong> assumption) supports <a href="#/def-positivity">positivity</a>.
 </figcaption><div aria-describedby="fig-ps-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="causal-inference_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity."><img data-src="causal-inference_files/figure-revealjs/unnamed-chunk-7-1.png" width="672"></a></p>
+<figure><p><a href="causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;13: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity."><img data-src="causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4620,7 +4130,7 @@ Figure&nbsp;12: Distribution of estimated propensity scores by personality type 
 <span id="cb34-12"><a aria-label="12"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-ps-wcgs-ipw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ps-wcgs-ipw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9: Inverse probability weighted (IPW) logistic regression model for the effect of Type A personality on CHD in WCGS.
+Table&nbsp;8: Inverse probability weighted (IPW) logistic regression model for the effect of Type A personality on CHD in WCGS.
 </figcaption><div aria-describedby="tbl-ps-wcgs-ipw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

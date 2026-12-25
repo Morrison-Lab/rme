@@ -681,6 +681,16 @@ text-align: center;
 </div>
 <p>At <span class="math inline">\(x = 2\)</span> and <span class="math inline">\(x = 4\)</span>, the central differences are 0.16, 0.2 and the formula gives 0.16, 0.2, so the two agree, and the slope increases with <span class="math inline">\(x\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="rem-logistic-scale" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (A logistic model estimates each coefficient relative to its error scale). </span>One way to read a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> is that the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> happens when an unseen score <span class="math inline">\(\beta_0 + \beta_1 x+ \sigma \varepsilon\)</span> is above 0, where <span class="math inline">\(\varepsilon\)</span> has a <a href="https://en.wikipedia.org/wiki/Logistic_distribution">standard logistic distribution</a>. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> show only whether the score is above 0, so doubling <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span>, and <span class="math inline">\(\sigma\)</span> together changes nothing that we can observe. The model <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(\beta_1 / \sigma\)</span>, not <span class="math inline">\(\beta_1\)</span> <span class="citation" data-cites="norton2018logodds"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, “Derivation of Odds Ratio”</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-or-added-covariate" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Adding an independent covariate can move the odds ratio away from 1). </span></p>
+<!-- one-point-remark-ok: the later paragraphs give the consequence for reporting and further reading on the same point -->
+<p>Suppose that a <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the exposure and helps to <a href="../chapters/Linear-models-overview.html#def-predicted-value">predict</a> the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. Adding it to a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> moves some of the unexplained variation into the model. The scale <span class="math inline">\(\sigma\)</span> in <a href="#/rem-logistic-scale" class="quarto-xref">Remark&nbsp;1</a> falls, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --> and the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> of the exposure moves away from 1, even though the covariate does not confound the exposure <span class="citation" data-cites="norton2018logodds"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, “Sigma”</span>.</p>
+<p>So odds ratios from models with different covariates, or from different studies, are not directly comparable. Norton and Dowd recommend average marginal effects, <!-- check-term-links: allow: a marginal effect is a change in the mean, not a marginal distribution --> such as a <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> averaged over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>, unless the study is a <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study" class="cross-site-xref">case-control study</a> <span class="citation" data-cites="norton2018logodds"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, “Conclusions”</span>.</p>
+<p>For shorter articles on the same topic, see <span class="citation" data-cites="norton2018odds">Norton et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> and <span class="citation" data-cites="norton2019marginal">Norton et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+</div>
 </section></section><section><section id="estimating-risk-ratios-and-risk-differences" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Estimating risk ratios and risk differences</h1>
 
@@ -890,7 +900,7 @@ text-align: center;
 <p><span id="eqn-d6e9175e" class="equation-anchor-auto"><span class="math display">\[\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-potential-mean-interpretation" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Interpretation of the potential mean). </span>The potential mean is what the average outcome would be if the entire population were assigned treatment <span class="math inline">\(a\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Interpretation of the potential mean). </span>The potential mean is what the average outcome would be if the entire population were assigned treatment <span class="math inline">\(a\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-potential-mean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Illustration: potential mean)</strong></span> Suppose, hypothetically, that if every man in the WCGS cohort had exhibited Type A behavior pattern (<span class="math inline">\(a = 1\)</span>), the fraction who would go on to develop CHD by 1969 were close to the fraction actually observed among the men who really did have that behavior pattern, <span class="math inline">\(\hat{\pi}(1) = 0.112\)</span> (<a href="#/exm-observed-marginal-risk-direct" class="quarto-xref">Example&nbsp;6</a>). Under that supposition, the <a href="#/def-potential-mean">potential mean</a> is <span class="math inline">\(\mu_1 = {\mathbb{E}\mathopen{}\left[Y^1\right]\mathclose{}} = 0.112\)</span>.</p>
@@ -987,7 +997,7 @@ text-align: center;
 </div>
 <p>We can now place the observed and causal marginal risks side by side:</p>
 </section><section class="slide level2"><div id="rem-observed-vs-causal-marginal-risk" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Observed vs.&nbsp;causal marginal risk). </span>The two risks differ in what they define — one conditions on the <strong>observed</strong> exposure <span class="math inline">\(A = a\)</span>, the other on a <strong><a href="../chapters/causal-inference.html#def-potential-outcomes">potential outcome</a></strong> <span class="math inline">\(Y^a\)</span> — and, once unpacked through <span class="math inline">\({{\color{teal}{\pi(a, z)}}} = \Pr(Y = 1 \mid A = a, Z = z)\)</span>, in the distribution of <span class="math inline">\(Z\)</span> they average over:</p>
+<p><span class="proof-title"><em>Remark 4</em> (Observed vs.&nbsp;causal marginal risk). </span>The two risks differ in what they define — one conditions on the <strong>observed</strong> exposure <span class="math inline">\(A = a\)</span>, the other on a <strong><a href="../chapters/causal-inference.html#def-potential-outcomes">potential outcome</a></strong> <span class="math inline">\(Y^a\)</span> — and, once unpacked through <span class="math inline">\({{\color{teal}{\pi(a, z)}}} = \Pr(Y = 1 \mid A = a, Z = z)\)</span>, in the distribution of <span class="math inline">\(Z\)</span> they average over:</p>
 <p><span id="eqn-376a59b5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{observed: } \quad \pi(a)
@@ -1025,7 +1035,7 @@ text-align: center;
 \]</span></span></p>
 </div>
 </div>
-<p>Under complete randomization of <span class="math inline">\(A\)</span>, the design delivers <span class="math inline">\(Z \perp\!\!\!\perp A\)</span> together with the other two identification assumptions as parallel consequences — conditional exchangeability (randomized <span class="math inline">\(A\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the potential outcomes, hence also independent given <span class="math inline">\(Z\)</span>) and positivity (every level has positive probability in each stratum) — so consistency and randomization alone suffice <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 2–3]</a></span>. (Marginal independence <span class="math inline">\(Z \perp\!\!\!\perp A\)</span> on its own does not imply exchangeability; randomization is the stronger design assumption that yields all three.)</p>
+<p>Under complete randomization of <span class="math inline">\(A\)</span>, the design delivers <span class="math inline">\(Z \perp\!\!\!\perp A\)</span> together with the other two identification assumptions as parallel consequences — conditional exchangeability (randomized <span class="math inline">\(A\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the potential outcomes, hence also independent given <span class="math inline">\(Z\)</span>) and positivity (every level has positive probability in each stratum) — so consistency and randomization alone suffice <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 2–3]</a></span>. (Marginal independence <span class="math inline">\(Z \perp\!\!\!\perp A\)</span> on its own does not imply exchangeability; randomization is the stronger design assumption that yields all three.)</p>
 </section><section class="slide level2"><div id="exm-observed-equals-causal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Illustration: coincidence under randomization)</strong></span> Take the same age-specific risks <span class="math inline">\(\pi(1, 0) = 0.089\)</span> and <span class="math inline">\(\pi(1, 1) = 0.159\)</span> of <a href="#/exm-observed-marginal-risk" class="quarto-xref">Example&nbsp;7</a>, but now suppose <span class="math inline">\(A\)</span> had been randomized, so the exposed would carry the population’s age distribution instead of the actual, older-skewing one: <span class="math inline">\(\Pr(Z = 1 \mid A = 1) = \Pr(Z = 1) = 0.287\)</span>. Then the <a href="#/def-observed-marginal-risk">observed marginal risk</a> would be</p>
 <p><span id="eqn-23288510" class="equation-anchor-auto"><span class="math display">\[
@@ -1046,7 +1056,7 @@ text-align: center;
 </div>
 <p>Two related procedures estimate these marginal risks from a fitted <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a>:</p>
 </section><section class="slide level2 scrollable"><div id="def-g-computation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (G-computation (g-formula, standardization))</strong></span> <strong>G-computation</strong> (also called the <strong>g-formula</strong> or <strong><a href="https://morrison-lab.github.io/cie/competing-events.html#def-standardization">standardization</a></strong>) is a <a href="https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm">procedure</a> for estimating the <a href="#/def-causal-marginal-risk">causal marginal risk</a> <span class="math inline">\(\pi_a\)</span> (<a href="#/def-causal-marginal-risk" class="quarto-xref">Definition&nbsp;6</a>) from observed data <span class="citation" data-cites="robins1986new hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, see also <a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 13]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 7 (G-computation (g-formula, standardization))</strong></span> <strong>G-computation</strong> (also called the <strong>g-formula</strong> or <strong><a href="https://morrison-lab.github.io/cie/competing-events.html#def-standardization">standardization</a></strong>) is a <a href="https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm">procedure</a> for estimating the <a href="#/def-causal-marginal-risk">causal marginal risk</a> <span class="math inline">\(\pi_a\)</span> (<a href="#/def-causal-marginal-risk" class="quarto-xref">Definition&nbsp;6</a>) from observed data <span class="citation" data-cites="robins1986new hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, see also <a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 13]</a></span>:</p>
 <!-- Reviewer note (verified, do not re-flag): in Hernán & Robins,
 "Causal Inference: What If" (single edition, 2020), Chapter 13 is
 "Standardization and the parametric g-formula"; Chapter 14 is
@@ -1093,7 +1103,7 @@ correct for g-computation. -->
 <p><span class="theorem-title"><strong>Theorem 6 (Consistency of g-computation)</strong></span> Suppose:</p>
 <ul>
 <li>the data <span class="math inline">\((Y_i, A_i, Z_i)\)</span>, <span class="math inline">\(i = 1, \dots, n\)</span>, are <a href="https://morrison-lab.github.io/pds/independence.html#def-iid">i.i.d.</a> draws from the population;</li>
-<li>the outcome regression is correctly specified, so the fitted coefficients are consistent, <span class="math inline">\(\hat\beta \overset{p}{\to} \beta^*\)</span> (standard <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">MLE</a> consistency for a correctly specified GLM; see <span class="citation" data-cites="agresti2015foundations">Agresti <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, Chapter 4);</li>
+<li>the outcome regression is correctly specified, so the fitted coefficients are consistent, <span class="math inline">\(\hat\beta \overset{p}{\to} \beta^*\)</span> (standard <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">MLE</a> consistency for a correctly specified GLM; see <span class="citation" data-cites="agresti2015foundations">Agresti <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, Chapter 4);</li>
 <li>the identification assumptions of <a href="#/thm-causal-marginal-risk" class="quarto-xref">Theorem&nbsp;5</a> hold;</li>
 <li>the predictor vectors are uniformly bounded, <span class="math inline">\(\|x_{a,i}\| \le B &lt; \infty\)</span> (as holds when covariates are bounded).</li>
 </ul>
@@ -1170,14 +1180,14 @@ correct for g-computation. -->
 </div>
 <p>The WCGS estimate <span class="math inline">\(\hat\pi_1\)</span> computed in <a href="#/exm-wcgs-causal-marginal-risks" class="quarto-xref">Example&nbsp;13</a> is a realization of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> that <a href="#/thm-g-computation-consistency" class="quarto-xref">Theorem&nbsp;6</a> covers: as the sample grows, that estimate is guaranteed to converge to the causal marginal risk <span class="math inline">\(\pi_1\)</span>.</p>
 </section><section class="slide level2"><div id="def-predictive-margins" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Predictive margins)</strong></span> A <strong>predictive margin</strong> is the fitted risk <span class="math inline">\(\hat\pi(a, z)\)</span> averaged over a chosen set of observations <span class="math inline">\(S\)</span> <span class="citation" data-cites="graubard1999predictive lane1982analysis">the term is due to <a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a> develop the underlying standardization-as-prediction framework</span>:</p>
+<p><span class="theorem-title"><strong>Definition 8 (Predictive margins)</strong></span> A <strong>predictive margin</strong> is the fitted risk <span class="math inline">\(\hat\pi(a, z)\)</span> averaged over a chosen set of observations <span class="math inline">\(S\)</span> <span class="citation" data-cites="graubard1999predictive lane1982analysis">the term is due to <a href="#/references" role="doc-biblioref" onclick="">[9]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a> develop the underlying standardization-as-prediction framework</span>:</p>
 <p><span id="eqn-70e21ee7" class="equation-anchor-auto"><span class="math display">\[
 \widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i}
 \]</span></span></p>
 <p>using the shorthand <span class="math inline">\(\hat\pi_{a,i} = \hat\pi(a, z_i)\)</span> from <a href="#/def-g-computation" class="quarto-xref">Definition&nbsp;7</a>, where <span class="math inline">\(|S|\)</span> is the number of observations in <span class="math inline">\(S\)</span>. The choice of the averaging set <span class="math inline">\(S\)</span> determines which <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">estimand</a> the margin targets; the two standard choices each have their own name.</p>
 </div>
 </section><section class="slide level2"><div id="rem-predictive-margins-terminology" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Where the term “predictive margins” is used). </span>The term “predictive margins” is commonly used in social science and in Stata’s <code>margins</code> command.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Where the term “predictive margins” is used). </span>The term “predictive margins” is commonly used in social science and in Stata’s <code>margins</code> command.</p>
 </div>
 </section><section class="slide level2"><div id="def-full-sample-predictive-margin" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Full-sample predictive margin)</strong></span> The <strong>full-sample predictive margin</strong> averages the fitted risks over the <strong>whole sample</strong> <span class="math inline">\(S = \{1, \dots, n\}\)</span>:</p>
@@ -1347,8 +1357,8 @@ correct for g-computation. -->
 <p>To quantify uncertainty for <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> or <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> estimates derived from <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression models</a> (e.g., to calculate SEs, CIs, and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a>), you will need to use the bootstrap, the multivariate delta method, or some other special technique.</p>
 <p>The <strong>bootstrap</strong> is generally the most straightforward approach and does not require deriving complex formulas.</p>
 </section><section class="slide level2"><h3 id="bootstrap-inference">Bootstrap inference</h3>
-<p>Adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 3.6]</a>, p.&nbsp;62</span>, <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 7.11]</a></span>, and <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 5]</a>, Section 5.2</span>.</p>
-<p>The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by <span class="citation" data-cites="efron1979bootstrap">Efron <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>; <span class="citation" data-cites="efron1993introduction">Efron and Tibshirani <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> give a book-length treatment. For an introduction to the bootstrap, see <a href="https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci">Bootstrap Confidence Intervals</a>.</p>
+<p>Adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 3.6]</a>, p.&nbsp;62</span>, <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 7.11]</a></span>, and <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 5]</a>, Section 5.2</span>.</p>
+<p>The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by <span class="citation" data-cites="efron1979bootstrap">Efron <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>; <span class="citation" data-cites="efron1993introduction">Efron and Tibshirani <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span> give a book-length treatment. For an introduction to the bootstrap, see <a href="https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci">Bootstrap Confidence Intervals</a>.</p>
 </section><section class="slide level2 scrollable"><div id="def-bootstrap-marginal-rd" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Bootstrap algorithm for a marginal risk difference)</strong></span> To construct a bootstrap <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> for a marginal risk difference:</p>
 <ol type="1">
@@ -1501,7 +1511,7 @@ correct for g-computation. -->
 </details>
 </div>
 <h5 id="sec-wcgs-rd-bootstrap-ci">Bootstrap confidence interval</h5>
-<p>Now we use the bootstrap to estimate the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> and construct a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a>. In the non-parametric bootstrap, each iteration applies both the model-fitting step and the covariate standardization to the same bootstrap resample. This joint refit-and-restandardize approach mirrors the original world in the bootstrap world and is standard practice for this type of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> <span class="citation" data-cites="efron1993introduction"><a href="#/references" role="doc-biblioref" onclick="">[12, Ch. 6]</a></span>. (An alternative would hold the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> at the observed values, but is less common for <a href="#/def-g-computation">g-computation</a> estimators.)</p>
+<p>Now we use the bootstrap to estimate the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> and construct a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a>. In the non-parametric bootstrap, each iteration applies both the model-fitting step and the covariate standardization to the same bootstrap resample. This joint refit-and-restandardize approach mirrors the original world in the bootstrap world and is standard practice for this type of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> <span class="citation" data-cites="efron1993introduction"><a href="#/references" role="doc-biblioref" onclick="">[15, Ch. 6]</a></span>. (An alternative would hold the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> at the observed values, but is less common for <a href="#/def-g-computation">g-computation</a> estimators.)</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="co"># Set seed for reproducibility</span></span>
 <span id="cb20-2"><a aria-label="2"></a><span class="fu">set.seed</span>(<span class="dv">20260512</span>)</span>
@@ -1845,7 +1855,7 @@ below, rather than opening a title-only slide of its own. -->
 </section><section class="slide level2"><div id="exm-collapsibility" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Collapsibility: numerical illustration)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares six numbers, and the table lets a reader check them to four decimal places -->
-<p>Continuing the WCGS example with <code>dibpat</code> as the exposure, <code>chd69</code> as the outcome, and age 50 or older as <span class="math inline">\(Z\)</span> (<a href="#/exm-observed-marginal-risk" class="quarto-xref">Example&nbsp;7</a>): the causal marginal risk (<a href="#/def-causal-marginal-risk" class="quarto-xref">Definition&nbsp;6</a>) standardizes <strong>both</strong> exposure groups’ stratum-specific risks to the same population age distribution <span class="math inline">\(f_Z(z)\)</span> (<a href="#/rem-observed-vs-causal-marginal-risk" class="quarto-xref">Remark&nbsp;2</a>), so this standardization is exactly the common weighting <a href="#/def-collapsibility" class="quarto-xref">Definition&nbsp;16</a> requires – no simplifying assumptions needed:</p>
+<p>Continuing the WCGS example with <code>dibpat</code> as the exposure, <code>chd69</code> as the outcome, and age 50 or older as <span class="math inline">\(Z\)</span> (<a href="#/exm-observed-marginal-risk" class="quarto-xref">Example&nbsp;7</a>): the causal marginal risk (<a href="#/def-causal-marginal-risk" class="quarto-xref">Definition&nbsp;6</a>) standardizes <strong>both</strong> exposure groups’ stratum-specific risks to the same population age distribution <span class="math inline">\(f_Z(z)\)</span> (<a href="#/rem-observed-vs-causal-marginal-risk" class="quarto-xref">Remark&nbsp;4</a>), so this standardization is exactly the common weighting <a href="#/def-collapsibility" class="quarto-xref">Definition&nbsp;16</a> requires – no simplifying assumptions needed:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>wcgs_nonexposed <span class="ot">&lt;-</span> wcgs_clean[wcgs_clean<span class="sc">$</span>dibpat <span class="sc">==</span> <span class="st">"Type B"</span>, ]</span>
 <span id="cb27-2"><a aria-label="2"></a>pi0_z0 <span class="ot">&lt;-</span> <span class="fu">mean</span>(wcgs_nonexposed<span class="sc">$</span>chd69_binary[wcgs_nonexposed<span class="sc">$</span>age_ge50 <span class="sc">==</span> <span class="dv">0</span>])</span>
@@ -1919,7 +1929,7 @@ below, rather than opening a title-only slide of its own. -->
 </div>
 </div>
 <p>The marginal risk difference equals the weighted average of the <a href="#/def-cond-rd">conditional risk differences</a> exactly, as <a href="#/thm-collapsibility" class="quarto-xref">Theorem&nbsp;8</a> guarantees. The marginal risk ratio and marginal odds ratio both differ from the weighted average of their conditional counterparts – though the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a>’s discrepancy only shows up in the fourth decimal place here, because the <a href="#/def-cond-rrr">conditional risk ratios</a> happen to be nearly homogeneous across the two age strata (<span class="math inline">\(2.105\)</span> vs.&nbsp;<span class="math inline">\(2.100\)</span>).</p>
-<p>Non-collapsibility is distinct from <a href="../chapters/causal-inference.html#def-effect-measure-modification">effect-measure modification</a>. <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on --> The <a href="../chapters/binary-outcome-associations.html#def-OR">conditional odds ratios</a> vary more across strata (<span class="math inline">\(2.213\)</span> vs.&nbsp;<span class="math inline">\(2.308\)</span>), and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here: if the conditional risk ratio were instead <strong>constant</strong> across strata, the marginal risk ratio would reproduce it exactly, just like the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a>. The odds ratio’s discrepancy is different in kind: even if the conditional odds ratio were held <em>constant</em> across strata, the marginal odds ratio would generally still differ from it (and lie closer to the null) <span class="citation" data-cites="hernan2020causal greenland1999confounding greenland1986identifiability"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>, whereas a constant conditional risk difference or risk ratio always reproduces the corresponding marginal measure exactly.</p>
+<p>Non-collapsibility is distinct from <a href="../chapters/causal-inference.html#def-effect-measure-modification">effect-measure modification</a>. <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on --> The <a href="../chapters/binary-outcome-associations.html#def-OR">conditional odds ratios</a> vary more across strata (<span class="math inline">\(2.213\)</span> vs.&nbsp;<span class="math inline">\(2.308\)</span>), and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here: if the conditional risk ratio were instead <strong>constant</strong> across strata, the marginal risk ratio would reproduce it exactly, just like the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a>. The odds ratio’s discrepancy is different in kind: even if the conditional odds ratio were held <em>constant</em> across strata, the marginal odds ratio would generally still differ from it (and lie closer to the null) <span class="citation" data-cites="hernan2020causal greenland1999confounding greenland1986identifiability"><a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>, whereas a constant conditional risk difference or risk ratio always reproduces the corresponding marginal measure exactly.</p>
 </div>
 </section><section class="slide level2 scrollable"><h4 id="sec-marginal-effect-considerations">Important considerations when computing marginal effects</h4>
 <ol type="1">
@@ -1974,9 +1984,9 @@ below, rather than opening a title-only slide of its own. -->
 \end{aligned}
 \]</span></span></p>
 <p>so <span class="math inline">\(\pi_1 / \pi_0 = r\)</span>: like the risk difference, the risk ratio is collapsible under a homogeneous conditional effect.</p>
-<p>Odds ratios are non-collapsible in a <strong>stronger</strong> sense than risk ratios: even when the conditional OR is the same in every stratum, the marginal OR is generally different from it (closer to the null) <span class="citation" data-cites="hernan2020causal greenland1999confounding greenland1986identifiability"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>, whereas a constant conditional RD or RR always reproduces the corresponding marginal RD or RR exactly (the marginal RD is the average <span class="math inline">\({\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}}\)</span> of the stratum-specific RDs by <a href="#/thm-collapsibility" class="quarto-xref">Theorem&nbsp;8</a>, and the average of a constant is that constant).</p>
+<p>Odds ratios are non-collapsible in a <strong>stronger</strong> sense than risk ratios: even when the conditional OR is the same in every stratum, the marginal OR is generally different from it (closer to the null) <span class="citation" data-cites="hernan2020causal greenland1999confounding greenland1986identifiability"><a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>, whereas a constant conditional RD or RR always reproduces the corresponding marginal RD or RR exactly (the marginal RD is the average <span class="math inline">\({\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}}\)</span> of the stratum-specific RDs by <a href="#/thm-collapsibility" class="quarto-xref">Theorem&nbsp;8</a>, and the average of a constant is that constant).</p>
 </li>
-<li><p><strong>Bootstrap sample size</strong>: A <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> needs more bootstrap resamples than a <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a>, because it depends on the tails of the <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution">bootstrap distribution</a> rather than just its spread <span class="citation" data-cites="efron1993introduction davison1997bootstrap"><a href="#/references" role="doc-biblioref" onclick="">[12, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15, Ch. 2]</a></span>. As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.</p></li>
+<li><p><strong>Bootstrap sample size</strong>: A <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> needs more bootstrap resamples than a <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a>, because it depends on the tails of the <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution">bootstrap distribution</a> rather than just its spread <span class="citation" data-cites="efron1993introduction davison1997bootstrap"><a href="#/references" role="doc-biblioref" onclick="">[15, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, Ch. 2]</a></span>. As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.</p></li>
 <li><p><strong>Alternative methods</strong>: The multivariate delta method can also be used to compute standard errors analytically, but the formulas are complex. The <a href="https://cran.r-project.org/package=margins"><code>margins</code></a> package in R provides implementations of the delta method for marginal effects.</p></li>
 <li><p><strong>Case-control studies</strong>: These methods are <strong>not valid</strong> for case-control studies, where sampling is stratified by outcome. In case-control designs, only odds ratios can be estimated consistently (see <a href="../chapters/binary-outcome-associations.html#sec-CC-studies">Odds Ratios in Case-Control Studies</a>).</p></li>
 </ol>
@@ -2000,26 +2010,113 @@ below, rather than opening a title-only slide of its own. -->
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="other-link-functions-for-bernoulli-outcomes" class="slide level2 scrollable" data-number="2.2"><h2>
-<span class="header-section-number">2.2</span> Other link functions for Bernoulli outcomes</h2>
+      }</style></aside></section><section id="a-logistic-model-has-no-single-risk-ratio" class="slide level2" data-number="2.2"><h2>
+<span class="header-section-number">2.2</span> A logistic model has no single risk ratio</h2>
+<!-- No slidebreak here: the heading shares its slide with the theorem. -->
+<div id="thm-logistic-rr-reference-risk" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (In a logistic model, the risk ratio depends on the reference risk)</strong></span> Let <span class="math inline">\(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a>, let <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> be the reference pattern, and let <span class="math inline">\(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> be the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> that compares them. Then the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is:</p>
+<p><span id="eq-logistic-rr-reference-risk"><span class="math display">\[
+\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+\tag{7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Express the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in terms of the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> and the risk at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
+<p><span id="eq-logistic-risk-from-or"><span class="math display">\[
+\begin{aligned}
+\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+&amp;= \frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{1 + \omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
+&amp;&amp; \text{(inverse odds)}
+\\
+&amp;= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+&amp;&amp; \text{(odds ratio)}
+\\
+&amp;= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \frac{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}{1 + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \frac{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}
+&amp;&amp; \text{(odds)}
+\\
+&amp;= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+&amp;&amp; \text{(multiply by } \tfrac{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \text{)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>Dividing by <span class="math inline">\(\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> gives the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a>:</p>
+<p><span id="eq-logistic-rr-from-risks"><span class="math display">\[
+\begin{aligned}
+\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+&amp;= \frac{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+&amp;&amp; \text{(definition)}
+\\
+&amp;= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{\mathopen{}\left\{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{} \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+&amp;&amp; \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-logistic-rr-reference-risk" class="theorem example">
+<p><span class="theorem-title"><strong>Example 23 (One odds ratio, many risk ratios)</strong></span> Suppose that an exposure has an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> of 3 at every age. In <a href="#/fig-logistic-rr-reference-risk" class="quarto-xref">Figure&nbsp;2</a>, its <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is 2.94 where the reference <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb28-2"><a aria-label="2"></a>rr_grid <span class="ot">&lt;-</span></span>
+<span id="cb28-3"><a aria-label="3"></a>  <span class="fu">expand.grid</span>(</span>
+<span id="cb28-4"><a aria-label="4"></a>    <span class="at">risk_ref =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>),</span>
+<span id="cb28-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb28-6"><a aria-label="6"></a>  )</span>
+<span id="cb28-7"><a aria-label="7"></a>rr_grid<span class="sc">$</span>rr <span class="ot">&lt;-</span> <span class="fu">rr_from_or</span>(rr_grid<span class="sc">$</span>or, rr_grid<span class="sc">$</span>risk_ref)</span>
+<span id="cb28-8"><a aria-label="8"></a>rr_grid<span class="sc">$</span>or <span class="ot">&lt;-</span> <span class="fu">factor</span>(rr_grid<span class="sc">$</span>or, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">0.5</span>))</span>
+<span id="cb28-9"><a aria-label="9"></a></span>
+<span id="cb28-10"><a aria-label="10"></a><span class="fu">ggplot</span>(rr_grid) <span class="sc">+</span></span>
+<span id="cb28-11"><a aria-label="11"></a>  <span class="fu">aes</span>(<span class="at">x =</span> risk_ref, <span class="at">y =</span> rr, <span class="at">color =</span> or, <span class="at">linetype =</span> or) <span class="sc">+</span></span>
+<span id="cb28-12"><a aria-label="12"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb28-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb28-14"><a aria-label="14"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb28-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
+<span id="cb28-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Risk at the reference pattern"</span>,</span>
+<span id="cb28-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Risk ratio"</span>,</span>
+<span id="cb28-18"><a aria-label="18"></a>    <span class="at">color =</span> <span class="st">"Odds ratio"</span>,</span>
+<span id="cb28-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"Odds ratio"</span></span>
+<span id="cb28-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb28-21"><a aria-label="21"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-logistic-rr-reference-risk" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-logistic-rr-reference-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: <a href="../chapters/binary-outcome-associations.html#def-RR">Risk ratio</a> by the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at the reference pattern, one curve for each <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>. Each curve starts at the odds ratio and ends at 1.
+</figcaption><div aria-describedby="fig-logistic-rr-reference-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1."><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png" alt="Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-logistic-rr-coefficients" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (No single coefficient of a logistic model is the log risk ratio). </span>In a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> with one exposure coded 0 or 1, <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}\)</span> is the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, and the reference <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> is <span class="math inline">\({\operatorname{expit}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\)</span>. By <a href="#/thm-logistic-rr-reference-risk" class="quarto-xref">Theorem&nbsp;9</a>, the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> needs both <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>. With more <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, it needs all of their values too. So two groups that share an odds ratio have different risk ratios if their reference risks differ, unless the odds ratio is 1.</p>
+</div>
+</section><section class="slide level2"><div id="rem-link-constant-ratio" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (The link chooses which ratio stays constant). </span>In a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a>, the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is the same at every reference <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a>, and the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> changes. A model with a <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a> reverses the two: the risk ratio <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}\)</span> is the same at every reference risk, and the odds ratio changes. Neither assumption follows from the definitions, so compare the fit of both models to the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
+</div>
+</section><section id="other-link-functions-for-bernoulli-outcomes" class="slide level2 scrollable" data-number="2.3"><h2>
+<span class="header-section-number">2.3</span> Other link functions for Bernoulli outcomes</h2>
 <h3 id="estimating-risk-ratios-with-a-log-link">Estimating risk ratios with a log link</h3>
 <p>Alternatively, if you want to estimate <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a> more directly from the model, you can sometimes change the <a href="../chapters/Intro-to-GLMs.html#sec-why-link">link function</a> from <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\right\}\mathclose{}}\)</span> to <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\right\}\mathclose{}}\)</span>; then you can obtain risk ratios by exponentiating coefficients <sup>1</sup>, just like we did for <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> with the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> link:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">data</span>(anthers, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
-<span id="cb28-2"><a aria-label="2"></a>anthers_sum <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(</span>
-<span id="cb28-3"><a aria-label="3"></a>  anthers[<span class="fu">c</span>(<span class="st">"n"</span>, <span class="st">"y"</span>)],</span>
-<span id="cb28-4"><a aria-label="4"></a>  <span class="at">by =</span> anthers[<span class="fu">c</span>(<span class="st">"storage"</span>)], <span class="at">FUN =</span> sum</span>
-<span id="cb28-5"><a aria-label="5"></a>)</span>
-<span id="cb28-6"><a aria-label="6"></a></span>
-<span id="cb28-7"><a aria-label="7"></a>anthers_glm_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb28-8"><a aria-label="8"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(y, n <span class="sc">-</span> y) <span class="sc">~</span> storage,</span>
-<span id="cb28-9"><a aria-label="9"></a>  <span class="at">data =</span> anthers_sum,</span>
-<span id="cb28-10"><a aria-label="10"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"log"</span>)</span>
-<span id="cb28-11"><a aria-label="11"></a>)</span>
-<span id="cb28-12"><a aria-label="12"></a></span>
-<span id="cb28-13"><a aria-label="13"></a>anthers_glm_log <span class="sc">|&gt;</span></span>
-<span id="cb28-14"><a aria-label="14"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
-<span id="cb28-15"><a aria-label="15"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">data</span>(anthers, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
+<span id="cb29-2"><a aria-label="2"></a>anthers_sum <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(</span>
+<span id="cb29-3"><a aria-label="3"></a>  anthers[<span class="fu">c</span>(<span class="st">"n"</span>, <span class="st">"y"</span>)],</span>
+<span id="cb29-4"><a aria-label="4"></a>  <span class="at">by =</span> anthers[<span class="fu">c</span>(<span class="st">"storage"</span>)], <span class="at">FUN =</span> sum</span>
+<span id="cb29-5"><a aria-label="5"></a>)</span>
+<span id="cb29-6"><a aria-label="6"></a></span>
+<span id="cb29-7"><a aria-label="7"></a>anthers_glm_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb29-8"><a aria-label="8"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(y, n <span class="sc">-</span> y) <span class="sc">~</span> storage,</span>
+<span id="cb29-9"><a aria-label="9"></a>  <span class="at">data =</span> anthers_sum,</span>
+<span id="cb29-10"><a aria-label="10"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"log"</span>)</span>
+<span id="cb29-11"><a aria-label="11"></a>)</span>
+<span id="cb29-12"><a aria-label="12"></a></span>
+<span id="cb29-13"><a aria-label="13"></a>anthers_glm_log <span class="sc">|&gt;</span></span>
+<span id="cb29-14"><a aria-label="14"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb29-15"><a aria-label="15"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="caption-top">
 <thead><tr class="header">
@@ -2053,9 +2150,9 @@ below, rather than opening a title-only slide of its own. -->
 </div>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>or <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combinations</a> of coefficients, depending on what covariate patterns you are contrasting</p></li></ol></aside></section><section class="slide level2"><p>Now <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}\)</span> gives us risk ratios instead of odds ratios:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>anthers_glm_log <span class="sc">|&gt;</span></span>
-<span id="cb29-2"><a aria-label="2"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb29-3"><a aria-label="3"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>anthers_glm_log <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a aria-label="2"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb30-3"><a aria-label="3"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="caption-top">
 <thead><tr class="header">
@@ -2089,15 +2186,15 @@ below, rather than opening a title-only slide of its own. -->
 </div>
 </section><section class="slide level2"><p>Let’s compare this model with a logistic model:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>anthers_glm_logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb30-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(y, n <span class="sc">-</span> y) <span class="sc">~</span> storage,</span>
-<span id="cb30-3"><a aria-label="3"></a>  <span class="at">data =</span> anthers_sum,</span>
-<span id="cb30-4"><a aria-label="4"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
-<span id="cb30-5"><a aria-label="5"></a>)</span>
-<span id="cb30-6"><a aria-label="6"></a></span>
-<span id="cb30-7"><a aria-label="7"></a>anthers_glm_logit <span class="sc">|&gt;</span></span>
-<span id="cb30-8"><a aria-label="8"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb30-9"><a aria-label="9"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>anthers_glm_logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb31-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(y, n <span class="sc">-</span> y) <span class="sc">~</span> storage,</span>
+<span id="cb31-3"><a aria-label="3"></a>  <span class="at">data =</span> anthers_sum,</span>
+<span id="cb31-4"><a aria-label="4"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
+<span id="cb31-5"><a aria-label="5"></a>)</span>
+<span id="cb31-6"><a aria-label="6"></a></span>
+<span id="cb31-7"><a aria-label="7"></a>anthers_glm_logit <span class="sc">|&gt;</span></span>
+<span id="cb31-8"><a aria-label="8"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-9"><a aria-label="9"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="caption-top">
 <thead><tr class="header">
@@ -2130,53 +2227,53 @@ below, rather than opening a title-only slide of its own. -->
 </div>
 </div>
 </section><section class="slide level2"><p>We can compare the two link functions by plotting their fitted germination probabilities across the range of the storage covariate, alongside the observed proportions:</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb31-2"><a aria-label="2"></a></span>
-<span id="cb31-3"><a aria-label="3"></a>anthers_fitted_grid <span class="ot">&lt;-</span></span>
-<span id="cb31-4"><a aria-label="4"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb31-5"><a aria-label="5"></a>    <span class="at">storage =</span> <span class="fu">seq</span>(</span>
-<span id="cb31-6"><a aria-label="6"></a>      <span class="fu">min</span>(anthers_sum<span class="sc">$</span>storage),</span>
-<span id="cb31-7"><a aria-label="7"></a>      <span class="fu">max</span>(anthers_sum<span class="sc">$</span>storage),</span>
-<span id="cb31-8"><a aria-label="8"></a>      <span class="at">length.out =</span> <span class="dv">100</span></span>
-<span id="cb31-9"><a aria-label="9"></a>    )</span>
-<span id="cb31-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb31-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb31-12"><a aria-label="12"></a>    <span class="st">`</span><span class="at">Log link</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict</span>(anthers_glm_log, <span class="fu">pick</span>(storage), <span class="at">type =</span> <span class="st">"response"</span>),</span>
-<span id="cb31-13"><a aria-label="13"></a>    <span class="st">`</span><span class="at">Logit link</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict</span>(anthers_glm_logit, <span class="fu">pick</span>(storage), <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb31-14"><a aria-label="14"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb31-15"><a aria-label="15"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb31-16"><a aria-label="16"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">Log link</span><span class="st">`</span>, <span class="st">`</span><span class="at">Logit link</span><span class="st">`</span>),</span>
-<span id="cb31-17"><a aria-label="17"></a>    <span class="at">names_to =</span> <span class="st">"Link function"</span>,</span>
-<span id="cb31-18"><a aria-label="18"></a>    <span class="at">values_to =</span> <span class="st">"fitted"</span></span>
-<span id="cb31-19"><a aria-label="19"></a>  )</span>
-<span id="cb31-20"><a aria-label="20"></a></span>
-<span id="cb31-21"><a aria-label="21"></a>anthers_observed <span class="ot">&lt;-</span></span>
-<span id="cb31-22"><a aria-label="22"></a>  anthers_sum <span class="sc">|&gt;</span></span>
-<span id="cb31-23"><a aria-label="23"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> y <span class="sc">/</span> n)</span>
-<span id="cb31-24"><a aria-label="24"></a></span>
-<span id="cb31-25"><a aria-label="25"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb31-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>(</span>
-<span id="cb31-27"><a aria-label="27"></a>    <span class="at">data =</span> anthers_fitted_grid,</span>
-<span id="cb31-28"><a aria-label="28"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> storage, <span class="at">y =</span> fitted, <span class="at">color =</span> <span class="st">`</span><span class="at">Link function</span><span class="st">`</span>)</span>
-<span id="cb31-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-30"><a aria-label="30"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb31-31"><a aria-label="31"></a>    <span class="at">data =</span> anthers_observed,</span>
-<span id="cb31-32"><a aria-label="32"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> storage, <span class="at">y =</span> proportion),</span>
-<span id="cb31-33"><a aria-label="33"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb31-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-35"><a aria-label="35"></a>  <span class="fu">labs</span>(</span>
-<span id="cb31-36"><a aria-label="36"></a>    <span class="at">x =</span> <span class="st">"Storage condition"</span>,</span>
-<span id="cb31-37"><a aria-label="37"></a>    <span class="at">y =</span> <span class="st">"Fitted probability of germination"</span></span>
-<span id="cb31-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-39"><a aria-label="39"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb32-2"><a aria-label="2"></a></span>
+<span id="cb32-3"><a aria-label="3"></a>anthers_fitted_grid <span class="ot">&lt;-</span></span>
+<span id="cb32-4"><a aria-label="4"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb32-5"><a aria-label="5"></a>    <span class="at">storage =</span> <span class="fu">seq</span>(</span>
+<span id="cb32-6"><a aria-label="6"></a>      <span class="fu">min</span>(anthers_sum<span class="sc">$</span>storage),</span>
+<span id="cb32-7"><a aria-label="7"></a>      <span class="fu">max</span>(anthers_sum<span class="sc">$</span>storage),</span>
+<span id="cb32-8"><a aria-label="8"></a>      <span class="at">length.out =</span> <span class="dv">100</span></span>
+<span id="cb32-9"><a aria-label="9"></a>    )</span>
+<span id="cb32-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb32-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb32-12"><a aria-label="12"></a>    <span class="st">`</span><span class="at">Log link</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict</span>(anthers_glm_log, <span class="fu">pick</span>(storage), <span class="at">type =</span> <span class="st">"response"</span>),</span>
+<span id="cb32-13"><a aria-label="13"></a>    <span class="st">`</span><span class="at">Logit link</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict</span>(anthers_glm_logit, <span class="fu">pick</span>(storage), <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb32-14"><a aria-label="14"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb32-15"><a aria-label="15"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb32-16"><a aria-label="16"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">Log link</span><span class="st">`</span>, <span class="st">`</span><span class="at">Logit link</span><span class="st">`</span>),</span>
+<span id="cb32-17"><a aria-label="17"></a>    <span class="at">names_to =</span> <span class="st">"Link function"</span>,</span>
+<span id="cb32-18"><a aria-label="18"></a>    <span class="at">values_to =</span> <span class="st">"fitted"</span></span>
+<span id="cb32-19"><a aria-label="19"></a>  )</span>
+<span id="cb32-20"><a aria-label="20"></a></span>
+<span id="cb32-21"><a aria-label="21"></a>anthers_observed <span class="ot">&lt;-</span></span>
+<span id="cb32-22"><a aria-label="22"></a>  anthers_sum <span class="sc">|&gt;</span></span>
+<span id="cb32-23"><a aria-label="23"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> y <span class="sc">/</span> n)</span>
+<span id="cb32-24"><a aria-label="24"></a></span>
+<span id="cb32-25"><a aria-label="25"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb32-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb32-27"><a aria-label="27"></a>    <span class="at">data =</span> anthers_fitted_grid,</span>
+<span id="cb32-28"><a aria-label="28"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> storage, <span class="at">y =</span> fitted, <span class="at">color =</span> <span class="st">`</span><span class="at">Link function</span><span class="st">`</span>)</span>
+<span id="cb32-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-30"><a aria-label="30"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb32-31"><a aria-label="31"></a>    <span class="at">data =</span> anthers_observed,</span>
+<span id="cb32-32"><a aria-label="32"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> storage, <span class="at">y =</span> proportion),</span>
+<span id="cb32-33"><a aria-label="33"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb32-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-35"><a aria-label="35"></a>  <span class="fu">labs</span>(</span>
+<span id="cb32-36"><a aria-label="36"></a>    <span class="at">x =</span> <span class="st">"Storage condition"</span>,</span>
+<span id="cb32-37"><a aria-label="37"></a>    <span class="at">y =</span> <span class="st">"Fitted probability of germination"</span></span>
+<span id="cb32-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-39"><a aria-label="39"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-anthers-fitted-scales" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-anthers-fitted-scales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Fitted germination probabilities from the log-link and logit-link models for the <code>anthers</code> data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.
+Figure&nbsp;3: Fitted germination probabilities from the log-link and logit-link models for the <code>anthers</code> data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between.
 </figcaption><div aria-describedby="fig-anthers-fitted-scales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Fitted germination probabilities from the log-link and logit-link models for the anthers data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between."><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-9-1.png" width="672"></a></p>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fitted germination probabilities from the log-link and logit-link models for the anthers data, with the observed proportions as points. The two link functions nearly coincide here because the model is saturated (two parameters fit to two storage conditions), so both reproduce the observed proportions at the data points and differ only slightly in between."><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-11-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2188,25 +2285,25 @@ Figure&nbsp;2: Fitted germination probabilities from the log-link and logit-link
 <p>When this happens, you can instead switch the outcome distribution from binomial to Poisson and fit a Poisson <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> (we will see those soon!). Note that this substitution is a change in model <em>structure</em> — a different outcome distribution — not just a different way of fitting the same model. With a Poisson outcome distribution, you won’t get warnings about fitted probabilities greater than 1, but that distribution isn’t quite right for <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var">binary outcomes</a>. Despite this mismatch, Poisson regression is the usual fallback when the log-binomial model fails to converge.</p>
 <h3 id="wcgs-link-functions">WCGS: link functions</h3>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>wcgs_glm_logit_link <span class="ot">&lt;-</span> chd_grouped_data <span class="sc">|&gt;</span></span>
-<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">type =</span> <span class="fu">relevel</span>(dibpat, <span class="at">ref =</span> <span class="st">"Type B"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb32-3"><a aria-label="3"></a>  <span class="fu">glm</span>(</span>
-<span id="cb32-4"><a aria-label="4"></a>    <span class="st">"formula"</span> <span class="ot">=</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
-<span id="cb32-5"><a aria-label="5"></a>    <span class="st">"data"</span> <span class="ot">=</span> _,</span>
-<span id="cb32-6"><a aria-label="6"></a>    <span class="st">"family"</span> <span class="ot">=</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
-<span id="cb32-7"><a aria-label="7"></a>  )</span>
-<span id="cb32-8"><a aria-label="8"></a></span>
-<span id="cb32-9"><a aria-label="9"></a>wcgs_glm_identity_link <span class="ot">&lt;-</span></span>
-<span id="cb32-10"><a aria-label="10"></a>  chd_grouped_data <span class="sc">|&gt;</span></span>
-<span id="cb32-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(<span class="at">type =</span> <span class="fu">relevel</span>(dibpat, <span class="at">ref =</span> <span class="st">"Type B"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb32-12"><a aria-label="12"></a>  <span class="fu">glm</span>(</span>
-<span id="cb32-13"><a aria-label="13"></a>    <span class="st">"formula"</span> <span class="ot">=</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
-<span id="cb32-14"><a aria-label="14"></a>    <span class="st">"data"</span> <span class="ot">=</span> _,</span>
-<span id="cb32-15"><a aria-label="15"></a>    <span class="st">"family"</span> <span class="ot">=</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"identity"</span>)</span>
-<span id="cb32-16"><a aria-label="16"></a>  )</span>
-<span id="cb32-17"><a aria-label="17"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span></span>
-<span id="cb32-18"><a aria-label="18"></a>  <span class="fu">coef</span>() <span class="sc">|&gt;</span></span>
-<span id="cb32-19"><a aria-label="19"></a>  <span class="fu">pander</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>wcgs_glm_logit_link <span class="ot">&lt;-</span> chd_grouped_data <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">type =</span> <span class="fu">relevel</span>(dibpat, <span class="at">ref =</span> <span class="st">"Type B"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb33-3"><a aria-label="3"></a>  <span class="fu">glm</span>(</span>
+<span id="cb33-4"><a aria-label="4"></a>    <span class="st">"formula"</span> <span class="ot">=</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
+<span id="cb33-5"><a aria-label="5"></a>    <span class="st">"data"</span> <span class="ot">=</span> _,</span>
+<span id="cb33-6"><a aria-label="6"></a>    <span class="st">"family"</span> <span class="ot">=</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
+<span id="cb33-7"><a aria-label="7"></a>  )</span>
+<span id="cb33-8"><a aria-label="8"></a></span>
+<span id="cb33-9"><a aria-label="9"></a>wcgs_glm_identity_link <span class="ot">&lt;-</span></span>
+<span id="cb33-10"><a aria-label="10"></a>  chd_grouped_data <span class="sc">|&gt;</span></span>
+<span id="cb33-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(<span class="at">type =</span> <span class="fu">relevel</span>(dibpat, <span class="at">ref =</span> <span class="st">"Type B"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb33-12"><a aria-label="12"></a>  <span class="fu">glm</span>(</span>
+<span id="cb33-13"><a aria-label="13"></a>    <span class="st">"formula"</span> <span class="ot">=</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
+<span id="cb33-14"><a aria-label="14"></a>    <span class="st">"data"</span> <span class="ot">=</span> _,</span>
+<span id="cb33-15"><a aria-label="15"></a>    <span class="st">"family"</span> <span class="ot">=</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"identity"</span>)</span>
+<span id="cb33-16"><a aria-label="16"></a>  )</span>
+<span id="cb33-17"><a aria-label="17"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span></span>
+<span id="cb33-18"><a aria-label="18"></a>  <span class="fu">coef</span>() <span class="sc">|&gt;</span></span>
+<span id="cb33-19"><a aria-label="19"></a>  <span class="fu">pander</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="caption-top" style="width:82%;">
 <colgroup>
@@ -2232,12 +2329,12 @@ Figure&nbsp;2: Fitted germination probabilities from the log-link and logit-link
 </div>
 <div id="fig-diagnostics-glm1" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-diagnostics-glm1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Residuals vs Fitted plot for <code>wcgs</code> models
+Figure&nbsp;4: Residuals vs Fitted plot for <code>wcgs</code> models
 </figcaption><div aria-describedby="fig-diagnostics-glm1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnostics-glm1" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">library</span>(ggfortify)</span>
-<span id="cb33-2"><a aria-label="2"></a>wcgs_glm_logit_link <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">library</span>(ggfortify)</span>
+<span id="cb34-2"><a aria-label="2"></a>wcgs_glm_logit_link <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-glm1-logit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-diagnostics-glm1-logit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Logistic link
@@ -2245,7 +2342,7 @@ Figure&nbsp;3: Residuals vs Fitted plot for <code>wcgs</code> models
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="fig-diagnostics-glm1" title="Figure&nbsp;3&nbsp;(a): Logistic link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-11-1.png" data-ref-parent="fig-diagnostics-glm1" width="672"></a></p>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="fig-diagnostics-glm1" title="Figure&nbsp;4&nbsp;(a): Logistic link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-13-1.png" data-ref-parent="fig-diagnostics-glm1" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2255,7 +2352,7 @@ Figure&nbsp;3: Residuals vs Fitted plot for <code>wcgs</code> models
 </div>
 </div>
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnostics-glm1" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-glm1-identity" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-diagnostics-glm1-identity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Identity link
@@ -2263,7 +2360,7 @@ Figure&nbsp;3: Residuals vs Fitted plot for <code>wcgs</code> models
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="fig-diagnostics-glm1" title="Figure&nbsp;3&nbsp;(b): Identity link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-12-1.png" data-ref-parent="fig-diagnostics-glm1" width="672"></a></p>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="fig-diagnostics-glm1" title="Figure&nbsp;4&nbsp;(b): Identity link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png" data-ref-parent="fig-diagnostics-glm1" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2278,23 +2375,23 @@ Figure&nbsp;3: Residuals vs Fitted plot for <code>wcgs</code> models
 </div>
 <div id="fig-diagnostics-beetles" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-diagnostics-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Residuals vs Fitted plot for <code>BeetleMortality</code> models
+Figure&nbsp;5: Residuals vs Fitted plot for <code>BeetleMortality</code> models
 </figcaption><div aria-describedby="fig-diagnostics-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnostics-beetles" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>beetles_lm <span class="ot">&lt;-</span></span>
-<span id="cb35-2"><a aria-label="2"></a>  beetles_long <span class="sc">|&gt;</span></span>
-<span id="cb35-3"><a aria-label="3"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> died <span class="sc">~</span> dose)</span>
-<span id="cb35-4"><a aria-label="4"></a></span>
-<span id="cb35-5"><a aria-label="5"></a>beetles_glm_grouped <span class="ot">&lt;-</span> beetles <span class="sc">|&gt;</span></span>
-<span id="cb35-6"><a aria-label="6"></a>  <span class="fu">glm</span>(<span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
-<span id="cb35-7"><a aria-label="7"></a></span>
-<span id="cb35-8"><a aria-label="8"></a></span>
-<span id="cb35-9"><a aria-label="9"></a>beetles <span class="ot">&lt;-</span></span>
-<span id="cb35-10"><a aria-label="10"></a>  beetles <span class="sc">|&gt;</span> <span class="fu">mutate</span>(</span>
-<span id="cb35-11"><a aria-label="11"></a>    <span class="at">resid_logit =</span> beetles_glm_grouped <span class="sc">|&gt;</span> <span class="fu">resid</span>(<span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb35-12"><a aria-label="12"></a>  )</span>
-<span id="cb35-13"><a aria-label="13"></a>beetles_glm_grouped <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>beetles_lm <span class="ot">&lt;-</span></span>
+<span id="cb36-2"><a aria-label="2"></a>  beetles_long <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a aria-label="3"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> died <span class="sc">~</span> dose)</span>
+<span id="cb36-4"><a aria-label="4"></a></span>
+<span id="cb36-5"><a aria-label="5"></a>beetles_glm_grouped <span class="ot">&lt;-</span> beetles <span class="sc">|&gt;</span></span>
+<span id="cb36-6"><a aria-label="6"></a>  <span class="fu">glm</span>(<span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
+<span id="cb36-7"><a aria-label="7"></a></span>
+<span id="cb36-8"><a aria-label="8"></a></span>
+<span id="cb36-9"><a aria-label="9"></a>beetles <span class="ot">&lt;-</span></span>
+<span id="cb36-10"><a aria-label="10"></a>  beetles <span class="sc">|&gt;</span> <span class="fu">mutate</span>(</span>
+<span id="cb36-11"><a aria-label="11"></a>    <span class="at">resid_logit =</span> beetles_glm_grouped <span class="sc">|&gt;</span> <span class="fu">resid</span>(<span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb36-12"><a aria-label="12"></a>  )</span>
+<span id="cb36-13"><a aria-label="13"></a>beetles_glm_grouped <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-beetles-logit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-diagnostics-beetles-logit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Logistic link
@@ -2302,7 +2399,7 @@ Figure&nbsp;4: Residuals vs Fitted plot for <code>BeetleMortality</code> models
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="fig-diagnostics-beetles" title="Figure&nbsp;4&nbsp;(a): Logistic link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-13-1.png" data-ref-parent="fig-diagnostics-beetles" width="672"></a></p>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="fig-diagnostics-beetles" title="Figure&nbsp;5&nbsp;(a): Logistic link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-15-1.png" data-ref-parent="fig-diagnostics-beetles" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2312,7 +2409,7 @@ Figure&nbsp;4: Residuals vs Fitted plot for <code>BeetleMortality</code> models
 </div>
 </div>
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnostics-beetles" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>beetles_lm <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>beetles_lm <span class="sc">|&gt;</span> <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="fu">c</span>(<span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-beetles-identity" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-diagnostics-beetles-identity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Identity link
@@ -2320,7 +2417,7 @@ Figure&nbsp;4: Residuals vs Fitted plot for <code>BeetleMortality</code> models
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="fig-diagnostics-beetles" title="Figure&nbsp;4&nbsp;(b): Identity link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png" data-ref-parent="fig-diagnostics-beetles" width="672"></a></p>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-16-1.png" class="lightbox" data-gallery="fig-diagnostics-beetles" title="Figure&nbsp;5&nbsp;(b): Identity link"><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-16-1.png" data-ref-parent="fig-diagnostics-beetles" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2332,6 +2429,102 @@ Figure&nbsp;4: Residuals vs Fitted plot for <code>BeetleMortality</code> models
 </div>
 </div>
 </figure>
+</div>
+<h3 id="modified-poisson-regression">Modified Poisson regression</h3>
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
+<div id="def-modified-poisson" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Modified Poisson regression)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: Modified -->
+<!-- wiktionary-link: no-entry: Modified -->
+<p><strong>Modified Poisson regression</strong> fits a <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression" class="cross-site-xref">Poisson regression model</a> to a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a>, and reports robust (“sandwich”) <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> instead of the ones that assume a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="citation" data-cites="zou2004modified wikipedia_poisson_regression"><a href="#/references" role="doc-biblioref" onclick="">[19]</a>, <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
+<!-- def-prose-ok: the term names a pairing of a model with a standard error, and has no formula of its own -->
+</div>
+</section><section class="slide level2"><div id="rem-modified-poisson-variance" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Poisson standard errors are too large for a binary outcome). </span></p>
+<!-- one-point-remark-ok: the second paragraph says what the robust standard errors leave unchanged -->
+<p>A <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> with mean <span class="math inline">\(\pi\)</span> has <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\pi\)</span>. A <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> with the same mean has variance <span class="math inline">\(\pi\cdot (1 - \pi)\)</span>, which is smaller. So the Poisson <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> are too large for a binary outcome, and the gap grows with the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a>. Robust standard errors use the spread of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> instead of the Poisson variance.</p>
+<p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> do not change. Each exponentiated coefficient estimates a <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> if the <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a> is right.</p>
+</div>
+</section><section class="slide level2"><div id="exm-modified-poisson-wcgs" class="theorem example">
+<p><span class="theorem-title"><strong>Example 24 (Risk ratios for behavior pattern in the WCGS)</strong></span> We fit three models of coronary heart disease on behavior pattern and age to the <code>wcgs</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, all with a <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>. <code><a href="https://rdrr.io/pkg/geepack/man/geeglm.html">geepack::geeglm()</a></code> reports robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> when each person is their own cluster.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>wcgs_rr <span class="ot">&lt;-</span> wcgs <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb38-3"><a aria-label="3"></a>    <span class="fu">across</span>(<span class="fu">where</span>(is.labelled), haven<span class="sc">::</span>as_factor),</span>
+<span id="cb38-4"><a aria-label="4"></a>    <span class="at">dibpat =</span> <span class="fu">relevel</span>(dibpat, <span class="at">ref =</span> <span class="st">"Type B"</span>),</span>
+<span id="cb38-5"><a aria-label="5"></a>    <span class="at">chd =</span> <span class="fu">as.integer</span>(chd69 <span class="sc">==</span> <span class="st">"Yes"</span>),</span>
+<span id="cb38-6"><a aria-label="6"></a>    <span class="at">person =</span> <span class="fu">row_number</span>()</span>
+<span id="cb38-7"><a aria-label="7"></a>  )</span>
+<span id="cb38-8"><a aria-label="8"></a></span>
+<span id="cb38-9"><a aria-label="9"></a>rr_log_binomial <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb38-10"><a aria-label="10"></a>  chd <span class="sc">~</span> dibpat <span class="sc">+</span> age,</span>
+<span id="cb38-11"><a aria-label="11"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb38-12"><a aria-label="12"></a>  <span class="at">data =</span> wcgs_rr,</span>
+<span id="cb38-13"><a aria-label="13"></a>  <span class="at">start =</span> <span class="fu">c</span>(<span class="fu">log</span>(<span class="fu">mean</span>(wcgs_rr<span class="sc">$</span>chd)), <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb38-14"><a aria-label="14"></a>)</span>
+<span id="cb38-15"><a aria-label="15"></a>rr_poisson <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb38-16"><a aria-label="16"></a>  chd <span class="sc">~</span> dibpat <span class="sc">+</span> age,</span>
+<span id="cb38-17"><a aria-label="17"></a>  <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb38-18"><a aria-label="18"></a>  <span class="at">data =</span> wcgs_rr</span>
+<span id="cb38-19"><a aria-label="19"></a>)</span>
+<span id="cb38-20"><a aria-label="20"></a>rr_modified <span class="ot">&lt;-</span> geepack<span class="sc">::</span><span class="fu">geeglm</span>(</span>
+<span id="cb38-21"><a aria-label="21"></a>  chd <span class="sc">~</span> dibpat <span class="sc">+</span> age,</span>
+<span id="cb38-22"><a aria-label="22"></a>  <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb38-23"><a aria-label="23"></a>  <span class="at">id =</span> person,</span>
+<span id="cb38-24"><a aria-label="24"></a>  <span class="at">data =</span> wcgs_rr</span>
+<span id="cb38-25"><a aria-label="25"></a>)</span>
+<span id="cb38-26"><a aria-label="26"></a><span class="fu">stopifnot</span>(rr_log_binomial<span class="sc">$</span>converged, rr_poisson<span class="sc">$</span>converged)</span>
+<span id="cb38-27"><a aria-label="27"></a></span>
+<span id="cb38-28"><a aria-label="28"></a>rr_row <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, model) {</span>
+<span id="cb38-29"><a aria-label="29"></a>  est <span class="ot">&lt;-</span> <span class="fu">unname</span>(<span class="fu">coef</span>(fit)[<span class="st">"dibpatType A"</span>])</span>
+<span id="cb38-30"><a aria-label="30"></a>  se <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)<span class="sc">$</span>coefficients[<span class="st">"dibpatType A"</span>, <span class="dv">2</span>]</span>
+<span id="cb38-31"><a aria-label="31"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb38-32"><a aria-label="32"></a>    <span class="at">model =</span> model,</span>
+<span id="cb38-33"><a aria-label="33"></a>    <span class="at">rr =</span> <span class="fu">exp</span>(est),</span>
+<span id="cb38-34"><a aria-label="34"></a>    <span class="at">se =</span> se,</span>
+<span id="cb38-35"><a aria-label="35"></a>    <span class="at">low =</span> <span class="fu">exp</span>(est <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se),</span>
+<span id="cb38-36"><a aria-label="36"></a>    <span class="at">high =</span> <span class="fu">exp</span>(est <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se)</span>
+<span id="cb38-37"><a aria-label="37"></a>  )</span>
+<span id="cb38-38"><a aria-label="38"></a>}</span>
+<span id="cb38-39"><a aria-label="39"></a>rr_models <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb38-40"><a aria-label="40"></a>  <span class="fu">rr_row</span>(rr_log_binomial, <span class="st">"Log-binomial"</span>),</span>
+<span id="cb38-41"><a aria-label="41"></a>  <span class="fu">rr_row</span>(rr_poisson, <span class="st">"Poisson"</span>),</span>
+<span id="cb38-42"><a aria-label="42"></a>  <span class="fu">rr_row</span>(rr_modified, <span class="st">"Modified Poisson"</span>)</span>
+<span id="cb38-43"><a aria-label="43"></a>)</span>
+<span id="cb38-44"><a aria-label="44"></a>rr_models</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["model"],"name":[1],"type":["chr"],"align":["left"]},{"label":["rr"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["se"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["low"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["high"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"Log-binomial","2":"2.07603","3":"0.130427","4":"1.60773","5":"2.68073"},{"1":"Poisson","2":"2.07504","3":"0.135779","4":"1.59020","5":"2.70771"},{"1":"Modified Poisson","2":"2.07504","3":"0.130302","4":"1.60736","5":"2.67880"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>In <a href="#/fig-modified-poisson-wcgs" class="quarto-xref">Figure&nbsp;6</a>, the three <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> agree to two digits. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> risk ratio is 0.136 from the <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression" class="cross-site-xref">Poisson model</a>, and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>rr_models <span class="sc">|&gt;</span></span>
+<span id="cb39-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">factor</span>(model, <span class="at">levels =</span> <span class="fu">rev</span>(model))) <span class="sc">|&gt;</span></span>
+<span id="cb39-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb39-4"><a aria-label="4"></a>  <span class="fu">aes</span>(<span class="at">x =</span> rr, <span class="at">y =</span> model, <span class="at">xmin =</span> low, <span class="at">xmax =</span> high) <span class="sc">+</span></span>
+<span id="cb39-5"><a aria-label="5"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb39-6"><a aria-label="6"></a>  <span class="fu">geom_pointrange</span>() <span class="sc">+</span></span>
+<span id="cb39-7"><a aria-label="7"></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="at">by =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb39-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Risk ratio, Type A against Type B (log scale)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb39-9"><a aria-label="9"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-modified-poisson-wcgs" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-modified-poisson-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Age-adjusted <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a> of coronary heart disease for Type A against Type B behavior, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>. The horizontal axis is <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithmic</a>, so that each estimate sits in the middle of its interval, <!-- check-term-links: allow: the interval is the confidence interval linked in the sentence before --> and its tick marks are half a unit apart, which keeps the numbers from crowding.
+</figcaption><div aria-describedby="fig-modified-poisson-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;6: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding."><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-18-1.png" alt="Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section></section><section><section id="quasibinomial" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Quasibinomial</h1>
@@ -2377,64 +2570,85 @@ Figure&nbsp;4: Residuals vs Fitted plot for <code>BeetleMortality</code> models
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">E. C. Norton, B. E. Dowd, M. M. Garrido, and M. L. Maciejewski, <span>“Requiem for odds ratios,”</span> <em>Health Services Research</em>, vol. 59, no. 4, p. e14337, 2024, doi: <a href="https://doi.org/10.1111/1475-6773.14337">https://doi.org/10.1111/1475-6773.14337</a>.</div>
 </div>
-<div id="ref-hernan2020causal" class="csl-entry" role="listitem">
+<div id="ref-norton2018logodds" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">E. C. Norton and B. E. Dowd, <span>“Log odds and the interpretation of logit models,”</span> <em>Health Services Research</em>, vol. 53, no. 2, pp. 859–878, 2018, doi: <a href="https://doi.org/10.1111/1475-6773.12712">10.1111/1475-6773.12712</a>.</div>
+</div>
+<div id="ref-norton2018odds" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">E. C. Norton, B. E. Dowd, and M. L. Maciejewski, <span>“Odds ratios—current best practice and use,”</span> <em>JAMA</em>, vol. 320, no. 1, p. 84, 2018, doi: <a href="https://doi.org/10.1001/jama.2018.6971">10.1001/jama.2018.6971</a>.</div>
+</div>
+<div id="ref-norton2019marginal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">E. C. Norton, B. E. Dowd, and M. L. Maciejewski, <span>“Marginal effects—quantifying the effect of changes in risk factors in logistic regression models,”</span> <em>JAMA</em>, vol. 321, no. 13, p. 1304, 2019, doi: <a href="https://doi.org/10.1001/jama.2019.1954">10.1001/jama.2019.1954</a>.</div>
+</div>
+<div id="ref-hernan2020causal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">M. A. Hernán and J. M. Robins, <em>Causal inference: What if</em>. Chapman &amp; Hall/CRC, 2020. Available: <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/</a>
 </div>
 </div>
 <div id="ref-robins1986new" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">J. Robins, <span>“A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,”</span> <em>Mathematical Modelling</em>, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: <a href="https://doi.org/10.1016/0270-0255(86)90088-6">10.1016/0270-0255(86)90088-6</a>.</div>
 </div>
 <div id="ref-agresti2015foundations" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">A. Agresti, <em>Foundations of linear and generalized linear models</em>. John Wiley &amp; Sons, 2015. Available: <a href="https://www.wiley.com/en-us/Foundations+of+Linear+and+Generalized+Linear+Models-p-9781118730034">https://www.wiley.com/en-us/Foundations+of+Linear+and+Generalized+Linear+Models-p-9781118730034</a>
 </div>
 </div>
 <div id="ref-graubard1999predictive" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">B. I. Graubard and E. L. Korn, <span>“Predictive margins with survey data,”</span> <em>Biometrics</em>, vol. 55, no. 2, pp. 652–659, 1999, doi: <a href="https://doi.org/10.1111/j.0006-341X.1999.00652.x">10.1111/j.0006-341X.1999.00652.x</a>.</div>
 </div>
 <div id="ref-lane1982analysis" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">P. W. Lane and J. A. Nelder, <span>“Analysis of covariance and standardization as instances of prediction,”</span> <em>Biometrics</em>, vol. 38, no. 3, pp. 613–621, 1982, doi: <a href="https://doi.org/10.2307/2530043">10.2307/2530043</a>.</div>
 </div>
 <div id="ref-vittinghoff2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. Available: <a href="https://doi.org/10.1007/978-1-4614-1353-0">https://doi.org/10.1007/978-1-4614-1353-0</a>
 </div>
 </div>
 <div id="ref-hastie2009esl2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">T. Hastie, R. Tibshirani, and J. Friedman, <em>The elements of statistical learning: Data mining, inference, and prediction</em>, 2nd ed. Springer, 2009. doi: <a href="https://doi.org/10.1007/978-0-387-84858-7">10.1007/978-0-387-84858-7</a>.</div>
 </div>
 <div id="ref-james2021islr2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">G. James, D. Witten, T. Hastie, and R. Tibshirani, <em>An introduction to statistical learning: With applications in <span>R</span></em>, 2nd ed. Springer, 2021. doi: <a href="https://doi.org/10.1007/978-1-0716-1418-1">10.1007/978-1-0716-1418-1</a>.</div>
 </div>
 <div id="ref-efron1979bootstrap" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">B. Efron, <span>“Bootstrap methods: Another look at the jackknife,”</span> <em>The Annals of Statistics</em>, vol. 7, no. 1, pp. 1–26, 1979, Available: <a href="https://doi.org/10.1214/aos/1176344552">https://doi.org/10.1214/aos/1176344552</a>
 </div>
 </div>
 <div id="ref-efron1993introduction" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">B. Efron and R. J. Tibshirani, <em>An introduction to the bootstrap</em>. in Monographs on statistics and applied probability, no. 57. New York: Chapman &amp; Hall/CRC, 1993. Available: <a href="https://doi.org/10.1201/9780429246593">https://doi.org/10.1201/9780429246593</a>
 </div>
 </div>
 <div id="ref-greenland1999confounding" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">S. Greenland, J. M. Robins, and J. Pearl, <span>“Confounding and collapsibility in causal inference,”</span> <em>Statistical Science</em>, vol. 14, no. 1, pp. 29–46, 1999, Available: <a href="https://doi.org/10.1214/ss/1009211805">https://doi.org/10.1214/ss/1009211805</a>
 </div>
 </div>
 <div id="ref-greenland1986identifiability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">S. Greenland and J. M. Robins, <span>“Identifiability, exchangeability, and epidemiological confounding,”</span> <em>International Journal of Epidemiology</em>, vol. 15, no. 3, pp. 413–419, 1986, Available: <a href="https://doi.org/10.1093/ije/15.3.413">https://doi.org/10.1093/ije/15.3.413</a>
 </div>
 </div>
 <div id="ref-davison1997bootstrap" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">A. C. Davison and D. V. Hinkley, <em>Bootstrap methods and their application</em>. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <a href="https://doi.org/10.1017/CBO9780511802843">https://doi.org/10.1017/CBO9780511802843</a>
+</div>
+</div>
+<div id="ref-zou2004modified" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div>
+<div class="csl-right-inline">G. Zou, <span>“A modified <span>Poisson</span> regression approach to prospective studies with binary data,”</span> <em>American Journal of Epidemiology</em>, vol. 159, no. 7, pp. 702–706, 2004, doi: <a href="https://doi.org/10.1093/aje/kwh090">10.1093/aje/kwh090</a>.</div>
+</div>
+<div id="ref-wikipedia_poisson_regression" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Poisson regression — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Poisson_regression">https://en.wikipedia.org/wiki/Poisson_regression</a>
 </div>
 </div>
 </div>

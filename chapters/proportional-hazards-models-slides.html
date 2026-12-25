@@ -377,6 +377,14 @@ text-align: center;
 </style></section></section><section><section id="introduction" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Introduction</h1>
 
+</section><section class="slide level2"><p>How long do people with leukemia stay disease-free after a bone marrow transplant, and how does that time depend on their type of leukemia, their age, and their treatment? Two kinds of tools could answer such questions, and each has a gap:</p>
+<ul>
+<li>
+<a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curves</a> make no assumption about the shape of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>, but they compare a few groups at a time. With several <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, the groups soon become too small.</li>
+<li>A parametric model can include many covariates, but it assumes a shape for the hazard. For example, the hazard of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> never changes over time.</li>
+</ul>
+<p>A <a href="#/def-ph-model">proportional hazards model</a> fills the gap. <!-- check-forward-crossrefs: allow: says why the chapter needs the model that it goes on to define --> It lets the hazard rise and fall over time in any way, and it assumes that each covariate multiplies the hazard by a factor that stays the same over time.</p>
+<p>This chapter defines the model, derives its properties, and checks its main assumption with <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graphs</a>. It then shows what can go wrong when we read a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, and how to compare groups by their mean time without the event instead. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> We begin with a review of the exponential distribution.</p>
 </section><section class="slide level2"><div id="exr-review-exp-dist" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1</strong></span> Recall the key characteristics of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>:</p>
 <ul>
@@ -1344,7 +1352,7 @@ Figure&nbsp;3: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </section></section><section><section id="testing-the-proportional-hazards-assumption" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Testing the proportional hazards assumption</h1>
 
-</section><section class="slide level2"><div class="cell">
+</section><section class="slide level2 scrollable"><div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">library</span>(KMsurv)</span>
 <span id="cb11-2"><a aria-label="2"></a><span class="fu">library</span>(survival)</span>
 <span id="cb11-3"><a aria-label="3"></a><span class="fu">library</span>(dplyr)</span>
@@ -1360,64 +1368,67 @@ Figure&nbsp;3: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 <span id="cb11-13"><a aria-label="13"></a>        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"ALL"</span>,<span class="st">"Low Risk AML"</span>,<span class="st">"High Risk AML"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<aside class="notes"><p>The <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> is usually used for estimates of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> and often the cumulative hazard.</p>
-<p>If the hazards of the three groups are <a href="#/def-pha">proportional</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> remains constant over <span class="math inline">\(t\)</span>. We can test this using the ratios of the estimated cumulative hazards, which also would be proportional.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>nafit <span class="ot">=</span> <span class="fu">survfit</span>(</span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">Surv</span>(t2,d3) <span class="sc">~</span> group,</span>
+<p>If the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> of several groups are <a href="#/def-pha">proportional</a>, their <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratios</a> stay constant over time. This section checks that assumption with <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graphs</a>, in three ways:</p>
+<ol type="1">
+<li>
+<a href="#/thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a> says that the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> are proportional too, so their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratios</a> should also be constant.</li>
+<li>
+<a href="#/thm-log-cuhaz-parallel" class="quarto-xref">Theorem&nbsp;13</a> says that the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms</a> of the cumulative hazards should be parallel.</li>
+<li>The hazards themselves should keep the same ratio, once we smooth them enough to see them.</li>
+</ol>
+<p>The example is the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> on people who had a bone marrow transplant for leukemia. The variable <code>t2</code> is the time in days until relapse, death, or the end of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, and <code>d3</code> is 1 for a relapse or death. The three groups are:</p>
+<ul>
+<li>acute lymphoblastic leukemia (ALL);</li>
+<li>acute myeloid leukemia (AML) with a low <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk" class="cross-site-xref">risk</a> of relapse;</li>
+<li>AML with a high risk of relapse.</li>
+</ul></section><section id="ratios-of-cumulative-hazards" class="slide level2" data-number="3.1"><h2>
+<span class="header-section-number">3.1</span> Ratios of cumulative hazards</h2>
+<p>The <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimator</a> gives each group’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>nafit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(</span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group,</span>
 <span id="cb12-3"><a aria-label="3"></a>  <span class="at">type =</span> <span class="st">"fleming-harrington"</span>,</span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="at">data =</span> bmt)</span>
-<span id="cb12-5"><a aria-label="5"></a></span>
-<span id="cb12-6"><a aria-label="6"></a>bmt_curves <span class="ot">=</span> <span class="fu">tibble</span>(<span class="at">timevec =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span>)</span>
-<span id="cb12-7"><a aria-label="7"></a>sf1 <span class="ot">&lt;-</span> <span class="fu">with</span>(nafit[<span class="dv">1</span>], <span class="fu">stepfun</span>(time,<span class="fu">c</span>(<span class="dv">1</span>,surv)))</span>
-<span id="cb12-8"><a aria-label="8"></a>sf2 <span class="ot">&lt;-</span> <span class="fu">with</span>(nafit[<span class="dv">2</span>], <span class="fu">stepfun</span>(time,<span class="fu">c</span>(<span class="dv">1</span>,surv)))</span>
-<span id="cb12-9"><a aria-label="9"></a>sf3 <span class="ot">&lt;-</span> <span class="fu">with</span>(nafit[<span class="dv">3</span>], <span class="fu">stepfun</span>(time,<span class="fu">c</span>(<span class="dv">1</span>,surv)))</span>
-<span id="cb12-10"><a aria-label="10"></a></span>
-<span id="cb12-11"><a aria-label="11"></a>bmt_curves <span class="ot">=</span></span>
-<span id="cb12-12"><a aria-label="12"></a>  bmt_curves <span class="sc">|&gt;</span></span>
-<span id="cb12-13"><a aria-label="13"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb12-14"><a aria-label="14"></a>    <span class="at">cumhaz1 =</span> <span class="sc">-</span><span class="fu">log</span>(<span class="fu">sf1</span>(timevec)),</span>
-<span id="cb12-15"><a aria-label="15"></a>    <span class="at">cumhaz2 =</span> <span class="sc">-</span><span class="fu">log</span>(<span class="fu">sf2</span>(timevec)),</span>
-<span id="cb12-16"><a aria-label="16"></a>    <span class="at">cumhaz3 =</span> <span class="sc">-</span><span class="fu">log</span>(<span class="fu">sf3</span>(timevec)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="at">data =</span> bmt</span>
+<span id="cb12-5"><a aria-label="5"></a>)</span>
+<span id="cb12-6"><a aria-label="6"></a></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="co"># this type of fit has survival = exp(-cumulative hazard)</span></span>
+<span id="cb12-8"><a aria-label="8"></a>cuhaz_at <span class="ot">&lt;-</span> <span class="cf">function</span>(group_number, days) {</span>
+<span id="cb12-9"><a aria-label="9"></a>  fit <span class="ot">&lt;-</span> nafit[group_number]</span>
+<span id="cb12-10"><a aria-label="10"></a>  <span class="sc">-</span><span class="fu">log</span>(<span class="fu">stepfun</span>(fit<span class="sc">$</span>time, <span class="fu">c</span>(<span class="dv">1</span>, fit<span class="sc">$</span>surv))(days))</span>
+<span id="cb12-11"><a aria-label="11"></a>}</span>
+<span id="cb12-12"><a aria-label="12"></a></span>
+<span id="cb12-13"><a aria-label="13"></a><span class="co"># before day 10, one group has no events, so its cumulative hazard is 0</span></span>
+<span id="cb12-14"><a aria-label="14"></a>bmt_curves <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb12-15"><a aria-label="15"></a>  <span class="at">days =</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1000</span>,</span>
+<span id="cb12-16"><a aria-label="16"></a>  <span class="at">all =</span> <span class="fu">cuhaz_at</span>(<span class="dv">1</span>, days),</span>
+<span id="cb12-17"><a aria-label="17"></a>  <span class="at">low =</span> <span class="fu">cuhaz_at</span>(<span class="dv">2</span>, days),</span>
+<span id="cb12-18"><a aria-label="18"></a>  <span class="at">high =</span> <span class="fu">cuhaz_at</span>(<span class="dv">3</span>, days)</span>
+<span id="cb12-19"><a aria-label="19"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb13-2"><a aria-label="2"></a>bmt_rel_hazard_plot <span class="ot">=</span></span>
-<span id="cb13-3"><a aria-label="3"></a>  bmt_curves <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(</span>
-<span id="cb13-5"><a aria-label="5"></a>    <span class="fu">aes</span>(</span>
-<span id="cb13-6"><a aria-label="6"></a>      <span class="at">x =</span> timevec,</span>
-<span id="cb13-7"><a aria-label="7"></a>      <span class="at">y =</span> cumhaz1<span class="sc">/</span>cumhaz2)</span>
-<span id="cb13-8"><a aria-label="8"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"ALL/Low Risk AML"</span>)) <span class="sc">+</span></span>
-<span id="cb13-10"><a aria-label="10"></a>  <span class="fu">ylab</span>(<span class="st">"Hazard Ratio"</span>) <span class="sc">+</span></span>
-<span id="cb13-11"><a aria-label="11"></a>  <span class="fu">xlab</span>(<span class="st">"Time"</span>) <span class="sc">+</span></span>
-<span id="cb13-12"><a aria-label="12"></a>  <span class="fu">ylim</span>(<span class="dv">0</span>,<span class="dv">6</span>) <span class="sc">+</span></span>
-<span id="cb13-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> cumhaz3<span class="sc">/</span>cumhaz1, <span class="at">col =</span> <span class="st">"High Risk AML/ALL"</span>)) <span class="sc">+</span></span>
-<span id="cb13-14"><a aria-label="14"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> cumhaz3<span class="sc">/</span>cumhaz2, <span class="at">col =</span> <span class="st">"High Risk AML/Low Risk AML"</span>)) <span class="sc">+</span></span>
-<span id="cb13-15"><a aria-label="15"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb13-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">colour =</span> <span class="st">"Comparison"</span>) <span class="sc">+</span></span>
-<span id="cb13-17"><a aria-label="17"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>)</span>
-<span id="cb13-18"><a aria-label="18"></a></span>
-<span id="cb13-19"><a aria-label="19"></a><span class="fu">print</span>(bmt_rel_hazard_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-2"><a aria-label="2"></a>bmt_ratio_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(bmt_curves) <span class="sc">+</span></span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="fu">aes</span>(<span class="at">x =</span> days) <span class="sc">+</span></span>
+<span id="cb13-4"><a aria-label="4"></a>  <span class="fu">geom_step</span>(<span class="fu">aes</span>(<span class="at">y =</span> all <span class="sc">/</span> low, <span class="at">color =</span> <span class="st">"ALL / low-risk AML"</span>)) <span class="sc">+</span></span>
+<span id="cb13-5"><a aria-label="5"></a>  <span class="fu">geom_step</span>(<span class="fu">aes</span>(<span class="at">y =</span> high <span class="sc">/</span> all, <span class="at">color =</span> <span class="st">"High-risk AML / ALL"</span>)) <span class="sc">+</span></span>
+<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">geom_step</span>(<span class="fu">aes</span>(<span class="at">y =</span> high <span class="sc">/</span> low, <span class="at">color =</span> <span class="st">"High-risk / low-risk AML"</span>)) <span class="sc">+</span></span>
+<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb13-8"><a aria-label="8"></a>  <span class="fu">labs</span>(</span>
+<span id="cb13-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Days since transplant"</span>,</span>
+<span id="cb13-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Ratio of cumulative hazards"</span>,</span>
+<span id="cb13-11"><a aria-label="11"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
+<span id="cb13-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-13"><a aria-label="13"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb13-14"><a aria-label="14"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb13-15"><a aria-label="15"></a>bmt_ratio_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-HR-bmt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-HR-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Hazard Ratios by Disease Group for <code>bmt</code> data
+Figure&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">Ratios</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> of relapse or death in the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. If the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> were <a href="#/def-pha">proportional</a>, each curve would be level apart from chance.
 </figcaption><div aria-describedby="fig-HR-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Hazard Ratios by Disease Group for bmt data"><img data-src="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-4-1.png" width="672"></a></p>
+<figure><p><a href="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Ratios of the estimated cumulative hazards of relapse or death in the bmt data. If the hazards were proportional, each curve would be level apart from chance."><img data-src="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-1.png" alt="Three step curves of ratios over 1000 days. All three jump between about 0.3 and 5.4 in the first 200 days. Then the curve for high-risk over low-risk AML falls slowly from about 5 to below 3, the curve for ALL over low-risk AML from above 3 to 2, and the curve for high-risk AML over ALL stays near 1.5." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1425,16 +1436,17 @@ Figure&nbsp;4: Hazard Ratios by Disease Group for <code>bmt</code> data
 </div>
 </figure>
 </div>
-</section><section class="slide level2"><p>We can zoom in on the first 300 days to take a closer look:</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>bmt_rel_hazard_plot <span class="sc">+</span> <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">300</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/fig-HR-bmt" class="quarto-xref">Figure&nbsp;4</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratios</a> jump up and down for the first few months, when each group has had only a few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then they settle, but they keep changing. The ratio of high-risk to low-risk AML is 5.1 at day 200, 3.0 at day 500, and 2.7 at day 1000.</p>
+</section><section class="slide level2"><p><a href="#/fig-HR-bmt-inset" class="quarto-xref">Figure&nbsp;5</a> takes a closer look at the first 300 days.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>bmt_ratio_plot <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-HR-bmt-inset" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-HR-bmt-inset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Hazard Ratios by Disease Group (0-300 Days)
+Figure&nbsp;5: The first 300 days of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratios</a> of <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> in the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="fig-HR-bmt-inset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Hazard Ratios by Disease Group (0-300 Days)"><img data-src="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-5-1.png" width="672"></a></p>
+<figure><p><a href="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-early-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The first 300 days of the ratios of cumulative hazards in the bmt data."><img data-src="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-early-1.png" alt="The three ratio curves in the first 300 days. High-risk AML over ALL peaks above 5 near day 50 and stays between 1.4 and 2 after day 130. High-risk over low-risk AML jumps between 1.2 and 3.7 in the first 60 days and then climbs in steps to about 5 near day 200. ALL over low-risk AML is below 1 for much of the first 100 days, and then is above 2 from about day 120." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1442,24 +1454,32 @@ Figure&nbsp;5: Hazard Ratios by Disease Group (0-300 Days)
 </div>
 </figure>
 </div>
-</section><section class="slide level2"><p>The cumulative hazard curves should also be proportional.</p>
+</section><section id="cumulative-hazards-on-ordinary-and-logarithmic-axes" class="slide level2" data-number="3.2"><h2>
+<span class="header-section-number">3.2</span> Cumulative hazards on ordinary and logarithmic axes</h2>
+<p>It is hard to judge by eye whether curves are <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> on ordinary axes, as in <a href="#/fig-cuhaz-bmt" class="quarto-xref">Figure&nbsp;6</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">library</span>(ggfortify)</span>
-<span id="cb15-2"><a aria-label="2"></a>plot_cuhaz_bmt <span class="ot">=</span></span>
-<span id="cb15-3"><a aria-label="3"></a>  bmt <span class="sc">|&gt;</span></span>
-<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">survfit</span>(<span class="at">formula =</span> <span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group) <span class="sc">|&gt;</span></span>
-<span id="cb15-5"><a aria-label="5"></a>  <span class="fu">autoplot</span>(<span class="at">fun =</span> <span class="st">"cumhaz"</span>,</span>
-<span id="cb15-6"><a aria-label="6"></a>           <span class="at">mark.time =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb15-7"><a aria-label="7"></a>  <span class="fu">ylab</span>(<span class="st">"Cumulative hazard"</span>)</span>
-<span id="cb15-8"><a aria-label="8"></a></span>
-<span id="cb15-9"><a aria-label="9"></a>plot_cuhaz_bmt <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-2"><a aria-label="2"></a>plot_cuhaz_bmt <span class="ot">&lt;-</span> <span class="fu">survfit</span>(</span>
+<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group,</span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="at">type =</span> <span class="st">"fleming-harrington"</span>,</span>
+<span id="cb15-5"><a aria-label="5"></a>  <span class="at">data =</span> bmt</span>
+<span id="cb15-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a aria-label="7"></a>  <span class="fu">autoplot</span>(<span class="at">fun =</span> <span class="st">"cumhaz"</span>, <span class="at">mark.time =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb15-8"><a aria-label="8"></a>  <span class="fu">labs</span>(</span>
+<span id="cb15-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Days since transplant"</span>,</span>
+<span id="cb15-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Cumulative hazard"</span>,</span>
+<span id="cb15-11"><a aria-label="11"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span></span>
+<span id="cb15-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-13"><a aria-label="13"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb15-14"><a aria-label="14"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb15-15"><a aria-label="15"></a>plot_cuhaz_bmt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cuhaz-bmt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cuhaz-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Disease-Free Cumulative Hazard by Disease Group
+Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> of relapse or death in the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> patients.
 </figcaption><div aria-describedby="fig-cuhaz-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Disease-Free Cumulative Hazard by Disease Group"><img data-src="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-6-1.png" width="672"></a></p>
+<figure><p><a href="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Estimated cumulative hazards of relapse or death in the bmt data, with 95% confidence bands. Plus signs mark censored patients."><img data-src="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-1.png" alt="Three rising step curves with shaded bands over about 2600 days. The curve for high-risk AML is highest and levels off near 1.4, the curve for ALL near 1.0, and the curve for low-risk AML near 0.6 until a last step to 0.8. The band for ALL overlaps both others. The bands for high-risk and low-risk AML are apart from about day 115 to day 2200." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1467,17 +1487,18 @@ Figure&nbsp;6: Disease-Free Cumulative Hazard by Disease Group
 </div>
 </figure>
 </div>
-</section><section class="slide level2"><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>plot_cuhaz_bmt <span class="sc">+</span></span>
+</section><section class="slide level2"><p>On logarithmic axes, proportional curves have the same vertical gap at every time.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>plot_cuhaz_bmt <span class="sc">+</span></span>
 <span id="cb16-2"><a aria-label="2"></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
 <span id="cb16-3"><a aria-label="3"></a>  <span class="fu">scale_x_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cuhaz-bmt-loglog" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cuhaz-bmt-loglog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Disease-Free Cumulative Hazard by Disease Group (log-scale)
+Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> in the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with logarithmic axes. If the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> were <a href="#/def-pha">proportional</a>, the curves would be parallel apart from chance.
 </figcaption><div aria-describedby="fig-cuhaz-bmt-loglog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Disease-Free Cumulative Hazard by Disease Group (log-scale)"><img data-src="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-7-1.png" width="672"></a></p>
+<figure><p><a href="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-loglog-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The cumulative hazards in the bmt data with logarithmic axes. If the hazards were proportional, the curves would be parallel apart from chance."><img data-src="proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-loglog-1.png" alt="The same three step curves on logarithmic axes. They cross between about day 15 and day 110. After that, high-risk AML is highest, then ALL, then low-risk AML, and the gap between the highest and the lowest curve is widest near day 200 and narrows after that." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1485,33 +1506,39 @@ Figure&nbsp;7: Disease-Free Cumulative Hazard by Disease Group (log-scale)
 </div>
 </figure>
 </div>
-<h3 id="smoothed-hazard-functions">Smoothed hazard functions</h3>
-<aside class="notes"><p>The Nelson-Aalen estimate of the cumulative hazard is usually used for estimates of the hazard. Since the hazard is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the cumulative hazard, we need a smooth estimate of the cumulative hazard, which is provided by smoothing the step-function cumulative hazard.</p>
-<p>The R package <code>muhaz</code> handles this task. What we are looking for is whether the hazard function is more or less the same shape, increasing, decreasing, constant, etc. Are the hazards “proportional”?</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">library</span>(muhaz)</span>
-<span id="cb17-2"><a aria-label="2"></a></span>
-<span id="cb17-3"><a aria-label="3"></a><span class="fu">muhaz</span>(bmt<span class="sc">$</span>t2,bmt<span class="sc">$</span>d3,bmt<span class="sc">$</span>group<span class="sc">==</span><span class="st">"High Risk AML"</span>) <span class="sc">|&gt;</span> <span class="fu">plot</span>(<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="dv">3</span>)</span>
-<span id="cb17-4"><a aria-label="4"></a><span class="fu">muhaz</span>(bmt<span class="sc">$</span>t2,bmt<span class="sc">$</span>d3,bmt<span class="sc">$</span>group<span class="sc">==</span><span class="st">"ALL"</span>) <span class="sc">|&gt;</span> <span class="fu">lines</span>(<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="dv">1</span>)</span>
-<span id="cb17-5"><a aria-label="5"></a><span class="fu">muhaz</span>(bmt<span class="sc">$</span>t2,bmt<span class="sc">$</span>d3,bmt<span class="sc">$</span>group<span class="sc">==</span><span class="st">"Low Risk AML"</span>) <span class="sc">|&gt;</span> <span class="fu">lines</span>(<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="dv">2</span>)</span>
-<span id="cb17-6"><a aria-label="6"></a><span class="fu">legend</span>(<span class="st">"topright"</span>,<span class="fu">c</span>(<span class="st">"ALL"</span>,<span class="st">"Low Risk AML"</span>,<span class="st">"High Risk AML"</span>),<span class="at">col=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/fig-cuhaz-bmt-loglog" class="quarto-xref">Figure&nbsp;7</a>, the curves cross in the first few months, where the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a> are wide and overlap. After that, they are roughly parallel, although the gap between high-risk and low-risk AML narrows slowly.</p>
+</section><section id="smoothed-hazard-functions" class="slide level2" data-number="3.3"><h2>
+<span class="header-section-number">3.3</span> Smoothed hazard functions</h2>
+<p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>, but the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimate</a> is a step function, so we have to smooth it first. The <code>muhaz</code> package does this smoothing.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">library</span>(muhaz)</span>
+<span id="cb17-2"><a aria-label="2"></a>bmt_smooth <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">levels</span>(bmt<span class="sc">$</span>group), \(g) {</span>
+<span id="cb17-3"><a aria-label="3"></a>  fit <span class="ot">&lt;-</span> <span class="fu">muhaz</span>(bmt<span class="sc">$</span>t2, bmt<span class="sc">$</span>d3, <span class="at">subset =</span> bmt<span class="sc">$</span>group <span class="sc">==</span> g)</span>
+<span id="cb17-4"><a aria-label="4"></a>  <span class="fu">tibble</span>(<span class="at">group =</span> g, <span class="at">days =</span> fit<span class="sc">$</span>est.grid, <span class="at">hazard =</span> fit<span class="sc">$</span>haz.est)</span>
+<span id="cb17-5"><a aria-label="5"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb17-6"><a aria-label="6"></a>  <span class="fu">bind_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb17-7"><a aria-label="7"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">factor</span>(group, <span class="at">levels =</span> <span class="fu">levels</span>(bmt<span class="sc">$</span>group)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">ggplot</span>(bmt_smooth) <span class="sc">+</span></span>
+<span id="cb18-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> days, <span class="at">y =</span> hazard, <span class="at">color =</span> group) <span class="sc">+</span></span>
+<span id="cb18-3"><a aria-label="3"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb18-4"><a aria-label="4"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1200</span>)) <span class="sc">+</span></span>
+<span id="cb18-5"><a aria-label="5"></a>  <span class="fu">labs</span>(</span>
+<span id="cb18-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="st">"Days since transplant"</span>,</span>
+<span id="cb18-7"><a aria-label="7"></a>    <span class="at">y =</span> <span class="st">"Smoothed hazard (per day)"</span>,</span>
+<span id="cb18-8"><a aria-label="8"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
+<span id="cb18-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-10"><a aria-label="10"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb18-11"><a aria-label="11"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-smoothed-hazard-bmt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-smoothed-hazard-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Smoothed Hazard Rate Estimates by Disease Group
+Figure&nbsp;8: Smoothed <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> of relapse or death in the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="fig-smoothed-hazard-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Smoothed Hazard Rate Estimates by Disease Group"><img data-src="proportional-hazards-models_files/figure-revealjs/unnamed-chunk-8-1.png" width="672"></a></p>
+<figure><p><a href="proportional-hazards-models_files/figure-revealjs/bmt-smooth-hazard-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Smoothed hazards of relapse or death in the bmt data."><img data-src="proportional-hazards-models_files/figure-revealjs/bmt-smooth-hazard-plot-1.png" alt="Three smooth curves over about 1200 days. High-risk AML rises to a peak near day 60 and then falls steeply, ALL starts lower and falls less steeply, and low-risk AML is lowest and falls slowly. After about day 800, the curves for high-risk AML and ALL drop below the curve for low-risk AML and reach zero near day 1000." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1519,41 +1546,33 @@ Figure&nbsp;8: Smoothed Hazard Rate Estimates by Disease Group
 </div>
 </figure>
 </div>
-<aside class="notes"><p>Group 3 was plotted first because it has the highest hazard.</p>
-<p>Except for an initial blip in the high risk AML group, the hazards look roughly proportional. They are all strongly decreasing.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section></section><section><section id="sec-hr-selection" class="title-slide slide level1 center" data-number="4"><h1>
+<p>In <a href="#/fig-smoothed-hazard-bmt" class="quarto-xref">Figure&nbsp;8</a>, all three hazards fall over time, after an early rise for high-risk AML. The groups keep the same order until about day 800. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of high-risk to low-risk AML shrinks, though: it is 3.8 at day 100 and 2.3 at day 600. After day 677, only the low-risk AML group has any events, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and it has only 5, so the late drops and crossings tell us little about whether the hazards are <a href="#/def-pha">proportional</a>.</p>
+</section><section id="conclusion" class="slide level2" data-number="3.4"><h2>
+<span class="header-section-number">3.4</span> Conclusion</h2>
+<p>The three kinds of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graph</a> agree. The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> are roughly <a href="#/def-pha">proportional</a>, and the clearest departure is that the high-risk group’s disadvantage shrinks over time. Graphs can’t tell us whether a departure this large could be due to chance. The <a href="../chapters/building-cox-models.html#def-schoenfeld-residual">Building Cox Models</a> chapter adds a <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">hypothesis test</a> <!-- check-forward-crossrefs: allow: points ahead to the test --> and ways to change the model.</p>
+</section></section><section><section id="sec-hr-selection" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Hazard ratios and the people still at risk</h1>
 
 </section><section class="slide level2"><p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> describes only the people who are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time <span class="math inline">\(t\)</span>. A treatment that causes <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">events</a> also changes who is still at risk. So even in a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> after baseline compares two groups that may no longer be alike <span class="citation" data-cites="hernan2010hazards"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-whi-period-hr" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Hazard ratios by year in the Women’s Health Initiative trial)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>whi <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb18-2"><a aria-label="2"></a>  <span class="at">year =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>, <span class="st">"6+"</span>),</span>
-<span id="cb18-3"><a aria-label="3"></a>  <span class="at">hr =</span> <span class="fu">c</span>(<span class="fl">1.81</span>, <span class="fl">1.34</span>, <span class="fl">1.27</span>, <span class="fl">1.25</span>, <span class="fl">1.45</span>, <span class="fl">0.70</span>)</span>
-<span id="cb18-4"><a aria-label="4"></a>)</span>
-<span id="cb18-5"><a aria-label="5"></a>whi_average <span class="ot">&lt;-</span> <span class="fl">1.24</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>whi <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb19-2"><a aria-label="2"></a>  <span class="at">year =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>, <span class="st">"6+"</span>),</span>
+<span id="cb19-3"><a aria-label="3"></a>  <span class="at">hr =</span> <span class="fu">c</span>(<span class="fl">1.81</span>, <span class="fl">1.34</span>, <span class="fl">1.27</span>, <span class="fl">1.25</span>, <span class="fl">1.45</span>, <span class="fl">0.70</span>)</span>
+<span id="cb19-4"><a aria-label="4"></a>)</span>
+<span id="cb19-5"><a aria-label="5"></a>whi_average <span class="ot">&lt;-</span> <span class="fl">1.24</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> of coronary heart disease. The abstract reported one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 (<a href="#/fig-whi-period-hr" class="quarto-xref">Figure&nbsp;9</a>) <span class="citation" data-cites="hernan2010hazards"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 <p>The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern (<a href="#/exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;9</a>). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on --></p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">ggplot</span>(whi) <span class="sc">+</span></span>
-<span id="cb19-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> hr) <span class="sc">+</span></span>
-<span id="cb19-3"><a aria-label="3"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb19-4"><a aria-label="4"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> whi_average, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb19-5"><a aria-label="5"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb19-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year of follow-up"</span>, <span class="at">y =</span> <span class="st">"Hazard ratio"</span>) <span class="sc">+</span></span>
-<span id="cb19-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">ggplot</span>(whi) <span class="sc">+</span></span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> hr) <span class="sc">+</span></span>
+<span id="cb20-3"><a aria-label="3"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb20-4"><a aria-label="4"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> whi_average, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb20-5"><a aria-label="5"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb20-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year of follow-up"</span>, <span class="at">y =</span> <span class="st">"Hazard ratio"</span>) <span class="sc">+</span></span>
+<span id="cb20-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-whi-period-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-whi-period-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratios</a> for coronary heart disease by year of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up">follow-up</a>, hormone therapy versus placebo, as quoted by <span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. The dashed line marks the average hazard ratio.
@@ -1617,29 +1636,29 @@ Figure&nbsp;9: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-r
 </section><section class="slide level2"><div id="exm-depletion-susceptibles" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (A harmful treatment with a hazard ratio less than 1)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>theta <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb20-2"><a aria-label="2"></a>haz_low <span class="ot">&lt;-</span> <span class="fl">0.02</span></span>
-<span id="cb20-3"><a aria-label="3"></a>haz_high <span class="ot">&lt;-</span> <span class="fl">0.40</span></span>
-<span id="cb20-4"><a aria-label="4"></a>share_high <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
-<span id="cb20-5"><a aria-label="5"></a></span>
-<span id="cb20-6"><a aria-label="6"></a><span class="co"># survival, population hazard, and high-risk share among those still at risk</span></span>
-<span id="cb20-7"><a aria-label="7"></a>population <span class="ot">&lt;-</span> <span class="cf">function</span>(t, a) {</span>
-<span id="cb20-8"><a aria-label="8"></a>  s_low <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>haz_low <span class="sc">*</span> theta<span class="sc">^</span>a <span class="sc">*</span> t)</span>
-<span id="cb20-9"><a aria-label="9"></a>  s_high <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>haz_high <span class="sc">*</span> theta<span class="sc">^</span>a <span class="sc">*</span> t)</span>
-<span id="cb20-10"><a aria-label="10"></a>  surv <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> share_high) <span class="sc">*</span> s_low <span class="sc">+</span> share_high <span class="sc">*</span> s_high</span>
-<span id="cb20-11"><a aria-label="11"></a>  high <span class="ot">&lt;-</span> share_high <span class="sc">*</span> s_high <span class="sc">/</span> surv</span>
-<span id="cb20-12"><a aria-label="12"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb20-13"><a aria-label="13"></a>    <span class="at">t =</span> t,</span>
-<span id="cb20-14"><a aria-label="14"></a>    <span class="at">arm =</span> <span class="fu">ifelse</span>(a <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Treated"</span>, <span class="st">"Control"</span>),</span>
-<span id="cb20-15"><a aria-label="15"></a>    <span class="at">surv =</span> surv,</span>
-<span id="cb20-16"><a aria-label="16"></a>    <span class="at">high =</span> high,</span>
-<span id="cb20-17"><a aria-label="17"></a>    <span class="at">haz =</span> theta<span class="sc">^</span>a <span class="sc">*</span> ((<span class="dv">1</span> <span class="sc">-</span> high) <span class="sc">*</span> haz_low <span class="sc">+</span> high <span class="sc">*</span> haz_high)</span>
-<span id="cb20-18"><a aria-label="18"></a>  )</span>
-<span id="cb20-19"><a aria-label="19"></a>}</span>
-<span id="cb20-20"><a aria-label="20"></a>year5 <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">population</span>(<span class="dv">5</span>, <span class="dv">1</span>), <span class="fu">population</span>(<span class="dv">5</span>, <span class="dv">0</span>))</span>
-<span id="cb20-21"><a aria-label="21"></a>hr5 <span class="ot">&lt;-</span> year5<span class="sc">$</span>haz[<span class="dv">1</span>] <span class="sc">/</span> year5<span class="sc">$</span>haz[<span class="dv">2</span>]</span>
-<span id="cb20-22"><a aria-label="22"></a><span class="fu">stopifnot</span>(hr5 <span class="sc">&lt;</span> <span class="dv">1</span>, <span class="fu">all</span>(<span class="fu">population</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span>)<span class="sc">$</span>surv <span class="sc">&lt;</span> <span class="fu">population</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">0</span>)<span class="sc">$</span>surv))</span>
-<span id="cb20-23"><a aria-label="23"></a>pct <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> x), <span class="st">"%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>theta <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb21-2"><a aria-label="2"></a>haz_low <span class="ot">&lt;-</span> <span class="fl">0.02</span></span>
+<span id="cb21-3"><a aria-label="3"></a>haz_high <span class="ot">&lt;-</span> <span class="fl">0.40</span></span>
+<span id="cb21-4"><a aria-label="4"></a>share_high <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb21-5"><a aria-label="5"></a></span>
+<span id="cb21-6"><a aria-label="6"></a><span class="co"># survival, population hazard, and high-risk share among those still at risk</span></span>
+<span id="cb21-7"><a aria-label="7"></a>population <span class="ot">&lt;-</span> <span class="cf">function</span>(t, a) {</span>
+<span id="cb21-8"><a aria-label="8"></a>  s_low <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>haz_low <span class="sc">*</span> theta<span class="sc">^</span>a <span class="sc">*</span> t)</span>
+<span id="cb21-9"><a aria-label="9"></a>  s_high <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>haz_high <span class="sc">*</span> theta<span class="sc">^</span>a <span class="sc">*</span> t)</span>
+<span id="cb21-10"><a aria-label="10"></a>  surv <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> share_high) <span class="sc">*</span> s_low <span class="sc">+</span> share_high <span class="sc">*</span> s_high</span>
+<span id="cb21-11"><a aria-label="11"></a>  high <span class="ot">&lt;-</span> share_high <span class="sc">*</span> s_high <span class="sc">/</span> surv</span>
+<span id="cb21-12"><a aria-label="12"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb21-13"><a aria-label="13"></a>    <span class="at">t =</span> t,</span>
+<span id="cb21-14"><a aria-label="14"></a>    <span class="at">arm =</span> <span class="fu">ifelse</span>(a <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Treated"</span>, <span class="st">"Control"</span>),</span>
+<span id="cb21-15"><a aria-label="15"></a>    <span class="at">surv =</span> surv,</span>
+<span id="cb21-16"><a aria-label="16"></a>    <span class="at">high =</span> high,</span>
+<span id="cb21-17"><a aria-label="17"></a>    <span class="at">haz =</span> theta<span class="sc">^</span>a <span class="sc">*</span> ((<span class="dv">1</span> <span class="sc">-</span> high) <span class="sc">*</span> haz_low <span class="sc">+</span> high <span class="sc">*</span> haz_high)</span>
+<span id="cb21-18"><a aria-label="18"></a>  )</span>
+<span id="cb21-19"><a aria-label="19"></a>}</span>
+<span id="cb21-20"><a aria-label="20"></a>year5 <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">population</span>(<span class="dv">5</span>, <span class="dv">1</span>), <span class="fu">population</span>(<span class="dv">5</span>, <span class="dv">0</span>))</span>
+<span id="cb21-21"><a aria-label="21"></a>hr5 <span class="ot">&lt;-</span> year5<span class="sc">$</span>haz[<span class="dv">1</span>] <span class="sc">/</span> year5<span class="sc">$</span>haz[<span class="dv">2</span>]</span>
+<span id="cb21-22"><a aria-label="22"></a><span class="fu">stopifnot</span>(hr5 <span class="sc">&lt;</span> <span class="dv">1</span>, <span class="fu">all</span>(<span class="fu">population</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span>)<span class="sc">$</span>surv <span class="sc">&lt;</span> <span class="fu">population</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">0</span>)<span class="sc">$</span>surv))</span>
+<span id="cb21-23"><a aria-label="23"></a>pct <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> x), <span class="st">"%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In a large randomized trial, half of the people have a low constant <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>, 0.02 <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">events</a> per year without treatment. The other half have a high constant hazard, 0.40 events per year without treatment. The treatment multiplies everyone’s hazard by 2, at every time. So the treatment harms every person throughout the trial, and <a href="#/def-ph-model">proportional hazards</a> hold within each <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group.</p>
@@ -1652,39 +1671,39 @@ Figure&nbsp;9: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-r
 <li>
 <em><a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival</a>.</em> Survival is worse under treatment at every time after baseline: 42% of the treated group and 52% of the untreated group have no event by 5 years.</li>
 </ul>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
-<span id="cb21-2"><a aria-label="2"></a>treated <span class="ot">&lt;-</span> <span class="fu">population</span>(times, <span class="dv">1</span>)</span>
-<span id="cb21-3"><a aria-label="3"></a>control <span class="ot">&lt;-</span> <span class="fu">population</span>(times, <span class="dv">0</span>)</span>
-<span id="cb21-4"><a aria-label="4"></a>arms <span class="ot">&lt;-</span> <span class="fu">rbind</span>(treated, control)</span>
-<span id="cb21-5"><a aria-label="5"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"High-risk share"</span>, <span class="st">"Hazard ratio"</span>, <span class="st">"Survival"</span>)</span>
-<span id="cb21-6"><a aria-label="6"></a>curves <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb21-7"><a aria-label="7"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> arms<span class="sc">$</span>t, <span class="at">value =</span> arms<span class="sc">$</span>high, <span class="at">arm =</span> arms<span class="sc">$</span>arm, <span class="at">panel =</span> panels[<span class="dv">1</span>]),</span>
-<span id="cb21-8"><a aria-label="8"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb21-9"><a aria-label="9"></a>    <span class="at">t =</span> times,</span>
-<span id="cb21-10"><a aria-label="10"></a>    <span class="at">value =</span> treated<span class="sc">$</span>haz <span class="sc">/</span> control<span class="sc">$</span>haz,</span>
-<span id="cb21-11"><a aria-label="11"></a>    <span class="at">arm =</span> <span class="st">"Treated vs. control"</span>,</span>
-<span id="cb21-12"><a aria-label="12"></a>    <span class="at">panel =</span> panels[<span class="dv">2</span>]</span>
-<span id="cb21-13"><a aria-label="13"></a>  ),</span>
-<span id="cb21-14"><a aria-label="14"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> arms<span class="sc">$</span>t, <span class="at">value =</span> arms<span class="sc">$</span>surv, <span class="at">arm =</span> arms<span class="sc">$</span>arm, <span class="at">panel =</span> panels[<span class="dv">3</span>])</span>
-<span id="cb21-15"><a aria-label="15"></a>)</span>
-<span id="cb21-16"><a aria-label="16"></a>curves<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(curves<span class="sc">$</span>panel, <span class="at">levels =</span> panels)</span>
-<span id="cb21-17"><a aria-label="17"></a>reference <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">value =</span> <span class="dv">1</span>, <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">2</span>], <span class="at">levels =</span> panels))</span>
-<span id="cb21-18"><a aria-label="18"></a><span class="fu">ggplot</span>(curves) <span class="sc">+</span></span>
-<span id="cb21-19"><a aria-label="19"></a>  <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> value, <span class="at">colour =</span> arm) <span class="sc">+</span></span>
-<span id="cb21-20"><a aria-label="20"></a>  <span class="fu">geom_hline</span>(<span class="fu">aes</span>(<span class="at">yintercept =</span> value), <span class="at">data =</span> reference, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb21-21"><a aria-label="21"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb21-22"><a aria-label="22"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb21-23"><a aria-label="23"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb21-24"><a aria-label="24"></a>  <span class="fu">scale_colour_manual</span>(</span>
-<span id="cb21-25"><a aria-label="25"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb21-26"><a aria-label="26"></a>      <span class="at">Control =</span> <span class="st">"steelblue"</span>,</span>
-<span id="cb21-27"><a aria-label="27"></a>      <span class="at">Treated =</span> <span class="st">"darkorange"</span>,</span>
-<span id="cb21-28"><a aria-label="28"></a>      <span class="st">"Treated vs. control"</span> <span class="ot">=</span> <span class="st">"black"</span></span>
-<span id="cb21-29"><a aria-label="29"></a>    )</span>
-<span id="cb21-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb21-31"><a aria-label="31"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years since randomization"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">colour =</span> <span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb21-32"><a aria-label="32"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb21-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb22-2"><a aria-label="2"></a>treated <span class="ot">&lt;-</span> <span class="fu">population</span>(times, <span class="dv">1</span>)</span>
+<span id="cb22-3"><a aria-label="3"></a>control <span class="ot">&lt;-</span> <span class="fu">population</span>(times, <span class="dv">0</span>)</span>
+<span id="cb22-4"><a aria-label="4"></a>arms <span class="ot">&lt;-</span> <span class="fu">rbind</span>(treated, control)</span>
+<span id="cb22-5"><a aria-label="5"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"High-risk share"</span>, <span class="st">"Hazard ratio"</span>, <span class="st">"Survival"</span>)</span>
+<span id="cb22-6"><a aria-label="6"></a>curves <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb22-7"><a aria-label="7"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> arms<span class="sc">$</span>t, <span class="at">value =</span> arms<span class="sc">$</span>high, <span class="at">arm =</span> arms<span class="sc">$</span>arm, <span class="at">panel =</span> panels[<span class="dv">1</span>]),</span>
+<span id="cb22-8"><a aria-label="8"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb22-9"><a aria-label="9"></a>    <span class="at">t =</span> times,</span>
+<span id="cb22-10"><a aria-label="10"></a>    <span class="at">value =</span> treated<span class="sc">$</span>haz <span class="sc">/</span> control<span class="sc">$</span>haz,</span>
+<span id="cb22-11"><a aria-label="11"></a>    <span class="at">arm =</span> <span class="st">"Treated vs. control"</span>,</span>
+<span id="cb22-12"><a aria-label="12"></a>    <span class="at">panel =</span> panels[<span class="dv">2</span>]</span>
+<span id="cb22-13"><a aria-label="13"></a>  ),</span>
+<span id="cb22-14"><a aria-label="14"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> arms<span class="sc">$</span>t, <span class="at">value =</span> arms<span class="sc">$</span>surv, <span class="at">arm =</span> arms<span class="sc">$</span>arm, <span class="at">panel =</span> panels[<span class="dv">3</span>])</span>
+<span id="cb22-15"><a aria-label="15"></a>)</span>
+<span id="cb22-16"><a aria-label="16"></a>curves<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(curves<span class="sc">$</span>panel, <span class="at">levels =</span> panels)</span>
+<span id="cb22-17"><a aria-label="17"></a>reference <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">value =</span> <span class="dv">1</span>, <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">2</span>], <span class="at">levels =</span> panels))</span>
+<span id="cb22-18"><a aria-label="18"></a><span class="fu">ggplot</span>(curves) <span class="sc">+</span></span>
+<span id="cb22-19"><a aria-label="19"></a>  <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> value, <span class="at">colour =</span> arm) <span class="sc">+</span></span>
+<span id="cb22-20"><a aria-label="20"></a>  <span class="fu">geom_hline</span>(<span class="fu">aes</span>(<span class="at">yintercept =</span> value), <span class="at">data =</span> reference, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb22-21"><a aria-label="21"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb22-22"><a aria-label="22"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb22-23"><a aria-label="23"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb22-24"><a aria-label="24"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb22-25"><a aria-label="25"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb22-26"><a aria-label="26"></a>      <span class="at">Control =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-27"><a aria-label="27"></a>      <span class="at">Treated =</span> <span class="st">"darkorange"</span>,</span>
+<span id="cb22-28"><a aria-label="28"></a>      <span class="st">"Treated vs. control"</span> <span class="ot">=</span> <span class="st">"black"</span></span>
+<span id="cb22-29"><a aria-label="29"></a>    )</span>
+<span id="cb22-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-31"><a aria-label="31"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years since randomization"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">colour =</span> <span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb22-32"><a aria-label="32"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb22-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-depletion-susceptibles" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-depletion-susceptibles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: <a href="#/def-depletion-susceptibles">Depletion of susceptibles</a> in a hypothetical trial, where treatment doubles every person’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>.
@@ -1758,9 +1777,9 @@ Figure&nbsp;10: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 </section><section class="slide level2"><div id="exm-rmst-five" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Five people followed for 10 years)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>event_time <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">15</span>)</span>
-<span id="cb22-2"><a aria-label="2"></a>horizon <span class="ot">&lt;-</span> <span class="dv">10</span></span>
-<span id="cb22-3"><a aria-label="3"></a>restricted <span class="ot">&lt;-</span> <span class="fu">pmin</span>(event_time, horizon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>event_time <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">15</span>)</span>
+<span id="cb23-2"><a aria-label="2"></a>horizon <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb23-3"><a aria-label="3"></a>restricted <span class="ot">&lt;-</span> <span class="fu">pmin</span>(event_time, horizon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Suppose that a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a> has five people, who have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">events</a> at 2, 4, 7, 11, and 15 years. With a horizon of 10 years, the last two people contribute 10 years each. So the <a href="#/def-rmst">restricted mean survival time</a> is</p>
@@ -1770,23 +1789,23 @@ Figure&nbsp;10: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 = 6.6 \text{ years}
 \tag{44}\]</span></span></p>
 <p><a href="#/fig-rmst-five" class="quarto-xref">Figure&nbsp;11</a> draws each person as a bar. Each bar is one fifth of a unit high, so the shaded area is also 6.6. The outline of the bars is the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>: at time <span class="math inline">\(t\)</span>, its height is the share of people who have no event by time <span class="math inline">\(t\)</span>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>bars <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb23-2"><a aria-label="2"></a>  <span class="at">end =</span> restricted,</span>
-<span id="cb23-3"><a aria-label="3"></a>  <span class="at">top =</span> <span class="fu">rev</span>(<span class="fu">seq_along</span>(event_time)) <span class="sc">/</span> <span class="fu">length</span>(event_time)</span>
-<span id="cb23-4"><a aria-label="4"></a>)</span>
-<span id="cb23-5"><a aria-label="5"></a>curve <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb23-6"><a aria-label="6"></a>  <span class="at">t =</span> <span class="fu">c</span>(<span class="dv">0</span>, event_time),</span>
-<span id="cb23-7"><a aria-label="7"></a>  <span class="at">surv =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">seq_along</span>(event_time) <span class="sc">/</span> <span class="fu">length</span>(event_time))</span>
-<span id="cb23-8"><a aria-label="8"></a>)</span>
-<span id="cb23-9"><a aria-label="9"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb23-10"><a aria-label="10"></a>  <span class="fu">geom_rect</span>(</span>
-<span id="cb23-11"><a aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">xmin =</span> <span class="dv">0</span>, <span class="at">xmax =</span> end, <span class="at">ymin =</span> top <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">length</span>(event_time), <span class="at">ymax =</span> top),</span>
-<span id="cb23-12"><a aria-label="12"></a>    <span class="at">data =</span> bars, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">colour =</span> <span class="st">"white"</span></span>
-<span id="cb23-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb23-14"><a aria-label="14"></a>  <span class="fu">geom_step</span>(<span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> surv), <span class="at">data =</span> curve, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb23-15"><a aria-label="15"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> horizon, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb23-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>) <span class="sc">+</span></span>
-<span id="cb23-17"><a aria-label="17"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>bars <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="at">end =</span> restricted,</span>
+<span id="cb24-3"><a aria-label="3"></a>  <span class="at">top =</span> <span class="fu">rev</span>(<span class="fu">seq_along</span>(event_time)) <span class="sc">/</span> <span class="fu">length</span>(event_time)</span>
+<span id="cb24-4"><a aria-label="4"></a>)</span>
+<span id="cb24-5"><a aria-label="5"></a>curve <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb24-6"><a aria-label="6"></a>  <span class="at">t =</span> <span class="fu">c</span>(<span class="dv">0</span>, event_time),</span>
+<span id="cb24-7"><a aria-label="7"></a>  <span class="at">surv =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">seq_along</span>(event_time) <span class="sc">/</span> <span class="fu">length</span>(event_time))</span>
+<span id="cb24-8"><a aria-label="8"></a>)</span>
+<span id="cb24-9"><a aria-label="9"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb24-10"><a aria-label="10"></a>  <span class="fu">geom_rect</span>(</span>
+<span id="cb24-11"><a aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">xmin =</span> <span class="dv">0</span>, <span class="at">xmax =</span> end, <span class="at">ymin =</span> top <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">length</span>(event_time), <span class="at">ymax =</span> top),</span>
+<span id="cb24-12"><a aria-label="12"></a>    <span class="at">data =</span> bars, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb24-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-14"><a aria-label="14"></a>  <span class="fu">geom_step</span>(<span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> surv), <span class="at">data =</span> curve, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb24-15"><a aria-label="15"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> horizon, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb24-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>) <span class="sc">+</span></span>
+<span id="cb24-17"><a aria-label="17"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-rmst-five" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rmst-five-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: Event-free time before 10 years for five hypothetical people, one bar per person. The step curve is their <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>, and the dashed line is the horizon.
@@ -1843,28 +1862,28 @@ Figure&nbsp;11: Event-free time before 10 years for five hypothetical people, on
 </section><section class="slide level2"><div id="exm-rmst-bmt" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Disease-free time after a bone marrow transplant)</strong></span> &nbsp;</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>bmt_horizon <span class="ot">&lt;-</span> <span class="dv">730</span></span>
-<span id="cb24-2"><a aria-label="2"></a>bmt_aml <span class="ot">&lt;-</span> bmt <span class="sc">|&gt;</span></span>
-<span id="cb24-3"><a aria-label="3"></a>  <span class="fu">filter</span>(group <span class="sc">!=</span> <span class="st">"ALL"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">droplevels</span>(group))</span>
-<span id="cb24-5"><a aria-label="5"></a>bmt_km <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> bmt_aml)</span>
-<span id="cb24-6"><a aria-label="6"></a>bmt_rmst <span class="ot">&lt;-</span> <span class="fu">summary</span>(bmt_km, <span class="at">rmean =</span> bmt_horizon)<span class="sc">$</span>table</span>
-<span id="cb24-7"><a aria-label="7"></a>bmt_rmst[, <span class="fu">c</span>(<span class="st">"records"</span>, <span class="st">"events"</span>, <span class="st">"rmean"</span>, <span class="st">"se(rmean)"</span>)]</span>
-<span id="cb24-8"><a aria-label="8"></a><span class="co">#&gt;                     records events   rmean se(rmean)</span></span>
-<span id="cb24-9"><a aria-label="9"></a><span class="co">#&gt; group=Low Risk AML       54     25 560.407   33.9190</span></span>
-<span id="cb24-10"><a aria-label="10"></a><span class="co">#&gt; group=High Risk AML      45     34 325.422   40.9139</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>bmt_horizon <span class="ot">&lt;-</span> <span class="dv">730</span></span>
+<span id="cb25-2"><a aria-label="2"></a>bmt_aml <span class="ot">&lt;-</span> bmt <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a aria-label="3"></a>  <span class="fu">filter</span>(group <span class="sc">!=</span> <span class="st">"ALL"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">droplevels</span>(group))</span>
+<span id="cb25-5"><a aria-label="5"></a>bmt_km <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> bmt_aml)</span>
+<span id="cb25-6"><a aria-label="6"></a>bmt_rmst <span class="ot">&lt;-</span> <span class="fu">summary</span>(bmt_km, <span class="at">rmean =</span> bmt_horizon)<span class="sc">$</span>table</span>
+<span id="cb25-7"><a aria-label="7"></a>bmt_rmst[, <span class="fu">c</span>(<span class="st">"records"</span>, <span class="st">"events"</span>, <span class="st">"rmean"</span>, <span class="st">"se(rmean)"</span>)]</span>
+<span id="cb25-8"><a aria-label="8"></a><span class="co">#&gt;                     records events   rmean se(rmean)</span></span>
+<span id="cb25-9"><a aria-label="9"></a><span class="co">#&gt; group=Low Risk AML       54     25 560.407   33.9190</span></span>
+<span id="cb25-10"><a aria-label="10"></a><span class="co">#&gt; group=High Risk AML      45     34 325.422   40.9139</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>rmst_low <span class="ot">&lt;-</span> <span class="fu">round</span>(bmt_rmst[<span class="st">"group=Low Risk AML"</span>, <span class="st">"rmean"</span>])</span>
-<span id="cb25-2"><a aria-label="2"></a>rmst_high <span class="ot">&lt;-</span> <span class="fu">round</span>(bmt_rmst[<span class="st">"group=High Risk AML"</span>, <span class="st">"rmean"</span>])</span>
-<span id="cb25-3"><a aria-label="3"></a>rmst_diff <span class="ot">&lt;-</span> rmst_low <span class="sc">-</span> rmst_high</span>
-<span id="cb25-4"><a aria-label="4"></a>rmst_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(bmt_rmst[, <span class="st">"se(rmean)"</span>]<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb25-5"><a aria-label="5"></a>rmst_ci <span class="ot">&lt;-</span> <span class="fu">round</span>(</span>
-<span id="cb25-6"><a aria-label="6"></a>  <span class="sc">-</span><span class="fu">diff</span>(bmt_rmst[, <span class="st">"rmean"</span>]) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> rmst_se</span>
-<span id="cb25-7"><a aria-label="7"></a>)</span>
-<span id="cb25-8"><a aria-label="8"></a><span class="co"># the largest observed time in each group must reach the horizon</span></span>
-<span id="cb25-9"><a aria-label="9"></a><span class="fu">stopifnot</span>(<span class="fu">tapply</span>(bmt_aml<span class="sc">$</span>t2, bmt_aml<span class="sc">$</span>group, max) <span class="sc">&gt;=</span> bmt_horizon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>rmst_low <span class="ot">&lt;-</span> <span class="fu">round</span>(bmt_rmst[<span class="st">"group=Low Risk AML"</span>, <span class="st">"rmean"</span>])</span>
+<span id="cb26-2"><a aria-label="2"></a>rmst_high <span class="ot">&lt;-</span> <span class="fu">round</span>(bmt_rmst[<span class="st">"group=High Risk AML"</span>, <span class="st">"rmean"</span>])</span>
+<span id="cb26-3"><a aria-label="3"></a>rmst_diff <span class="ot">&lt;-</span> rmst_low <span class="sc">-</span> rmst_high</span>
+<span id="cb26-4"><a aria-label="4"></a>rmst_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(bmt_rmst[, <span class="st">"se(rmean)"</span>]<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb26-5"><a aria-label="5"></a>rmst_ci <span class="ot">&lt;-</span> <span class="fu">round</span>(</span>
+<span id="cb26-6"><a aria-label="6"></a>  <span class="sc">-</span><span class="fu">diff</span>(bmt_rmst[, <span class="st">"rmean"</span>]) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> rmst_se</span>
+<span id="cb26-7"><a aria-label="7"></a>)</span>
+<span id="cb26-8"><a aria-label="8"></a><span class="co"># the largest observed time in each group must reach the horizon</span></span>
+<span id="cb26-9"><a aria-label="9"></a><span class="fu">stopifnot</span>(<span class="fu">tapply</span>(bmt_aml<span class="sc">$</span>t2, bmt_aml<span class="sc">$</span>group, max) <span class="sc">&gt;=</span> bmt_horizon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>, <code>t2</code> is the disease-free time in days after the transplant, and <code>d3</code> marks a relapse or a death. We compare the two acute myeloid leukemia (AML) groups with a horizon of 730 days, or two years.</p>
@@ -1878,26 +1897,26 @@ Figure&nbsp;11: Event-free time before 10 years for five hypothetical people, on
 <em>Comparison:</em> <span class="math inline">\(560 - 325 = 235\)</span> days.</li>
 </ul>
 <p>The groups are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, so the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error">standard error</a> of the difference <!-- check-term-links: allow: a plain subtraction of two means --> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the squared standard errors, 53 days. The 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci">Wald confidence interval</a> runs from 131 to 339 days.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>km_steps <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb26-2"><a aria-label="2"></a>  <span class="at">t =</span> bmt_km<span class="sc">$</span>time,</span>
-<span id="cb26-3"><a aria-label="3"></a>  <span class="at">surv =</span> bmt_km<span class="sc">$</span>surv,</span>
-<span id="cb26-4"><a aria-label="4"></a>  <span class="at">group =</span> <span class="fu">rep</span>(<span class="fu">levels</span>(bmt_aml<span class="sc">$</span>group), bmt_km<span class="sc">$</span>strata)</span>
-<span id="cb26-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb26-6"><a aria-label="6"></a>  <span class="fu">filter</span>(t <span class="sc">&lt;</span> bmt_horizon) <span class="sc">|&gt;</span></span>
-<span id="cb26-7"><a aria-label="7"></a>  <span class="fu">bind_rows</span>(<span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span>, <span class="at">surv =</span> <span class="dv">1</span>, <span class="at">group =</span> <span class="fu">levels</span>(bmt_aml<span class="sc">$</span>group))) <span class="sc">|&gt;</span></span>
-<span id="cb26-8"><a aria-label="8"></a>  <span class="fu">arrange</span>(group, t, <span class="fu">desc</span>(surv)) <span class="sc">|&gt;</span></span>
-<span id="cb26-9"><a aria-label="9"></a>  <span class="fu">mutate</span>(<span class="at">end =</span> <span class="fu">lead</span>(t, <span class="at">default =</span> bmt_horizon), <span class="at">.by =</span> group) <span class="sc">|&gt;</span></span>
-<span id="cb26-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">factor</span>(group, <span class="at">levels =</span> <span class="fu">levels</span>(bmt_aml<span class="sc">$</span>group)))</span>
-<span id="cb26-11"><a aria-label="11"></a><span class="fu">ggplot</span>(km_steps) <span class="sc">+</span></span>
-<span id="cb26-12"><a aria-label="12"></a>  <span class="fu">geom_rect</span>(</span>
-<span id="cb26-13"><a aria-label="13"></a>    <span class="fu">aes</span>(<span class="at">xmin =</span> t, <span class="at">xmax =</span> end, <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> surv),</span>
-<span id="cb26-14"><a aria-label="14"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span></span>
-<span id="cb26-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
-<span id="cb26-16"><a aria-label="16"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">xend =</span> end, <span class="at">y =</span> surv, <span class="at">yend =</span> surv)) <span class="sc">+</span></span>
-<span id="cb26-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>group) <span class="sc">+</span></span>
-<span id="cb26-18"><a aria-label="18"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb26-19"><a aria-label="19"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days since transplant"</span>, <span class="at">y =</span> <span class="st">"Disease-free survival"</span>) <span class="sc">+</span></span>
-<span id="cb26-20"><a aria-label="20"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>km_steps <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb27-2"><a aria-label="2"></a>  <span class="at">t =</span> bmt_km<span class="sc">$</span>time,</span>
+<span id="cb27-3"><a aria-label="3"></a>  <span class="at">surv =</span> bmt_km<span class="sc">$</span>surv,</span>
+<span id="cb27-4"><a aria-label="4"></a>  <span class="at">group =</span> <span class="fu">rep</span>(<span class="fu">levels</span>(bmt_aml<span class="sc">$</span>group), bmt_km<span class="sc">$</span>strata)</span>
+<span id="cb27-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb27-6"><a aria-label="6"></a>  <span class="fu">filter</span>(t <span class="sc">&lt;</span> bmt_horizon) <span class="sc">|&gt;</span></span>
+<span id="cb27-7"><a aria-label="7"></a>  <span class="fu">bind_rows</span>(<span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span>, <span class="at">surv =</span> <span class="dv">1</span>, <span class="at">group =</span> <span class="fu">levels</span>(bmt_aml<span class="sc">$</span>group))) <span class="sc">|&gt;</span></span>
+<span id="cb27-8"><a aria-label="8"></a>  <span class="fu">arrange</span>(group, t, <span class="fu">desc</span>(surv)) <span class="sc">|&gt;</span></span>
+<span id="cb27-9"><a aria-label="9"></a>  <span class="fu">mutate</span>(<span class="at">end =</span> <span class="fu">lead</span>(t, <span class="at">default =</span> bmt_horizon), <span class="at">.by =</span> group) <span class="sc">|&gt;</span></span>
+<span id="cb27-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">factor</span>(group, <span class="at">levels =</span> <span class="fu">levels</span>(bmt_aml<span class="sc">$</span>group)))</span>
+<span id="cb27-11"><a aria-label="11"></a><span class="fu">ggplot</span>(km_steps) <span class="sc">+</span></span>
+<span id="cb27-12"><a aria-label="12"></a>  <span class="fu">geom_rect</span>(</span>
+<span id="cb27-13"><a aria-label="13"></a>    <span class="fu">aes</span>(<span class="at">xmin =</span> t, <span class="at">xmax =</span> end, <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> surv),</span>
+<span id="cb27-14"><a aria-label="14"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span></span>
+<span id="cb27-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb27-16"><a aria-label="16"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">xend =</span> end, <span class="at">y =</span> surv, <span class="at">yend =</span> surv)) <span class="sc">+</span></span>
+<span id="cb27-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>group) <span class="sc">+</span></span>
+<span id="cb27-18"><a aria-label="18"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb27-19"><a aria-label="19"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days since transplant"</span>, <span class="at">y =</span> <span class="st">"Disease-free survival"</span>) <span class="sc">+</span></span>
+<span id="cb27-20"><a aria-label="20"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-rmst-bmt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rmst-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curves</a> for disease-free <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> in the two AML groups of the <code>bmt</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. Each shaded area is the group’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="#/def-rmst">restricted mean survival time</a> up to 730 days.
@@ -1966,6 +1985,7 @@ Figure&nbsp;12: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 <li>The <a href="../chapters/building-cox-models.html">Building Cox Models</a> chapter covers diagnostics, stratified models, time-varying <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, and <a href="../chapters/building-cox-models.html#def-competing-risks">competing risks</a>.</li>
 <li>The <a href="../chapters/additive-hazards-models.html">Additive Hazards Models</a> chapter compares hazards by their difference. <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
 </li>
+<li>The <a href="../chapters/causal-hazard-contrasts.html">Causal Effects and Hazards</a> chapter asks when a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> describes the effect of a treatment.</li>
 </ul></section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">

@@ -397,7 +397,9 @@ text-align: center;
 </ul></section></section><section><section id="introduction" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Introduction</h1>
 
-</section><section class="slide level2"><div id="exr-def-logistic-regression" class="theorem exercise">
+</section><section id="bernoulli-models-for-binary-outcomes" class="slide level2" data-number="1.1"><h2>
+<span class="header-section-number">1.1</span> Bernoulli models for binary outcomes</h2>
+<div id="exr-def-logistic-regression" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1</strong></span> What is <a href="#/def-logistic-regression">logistic regression</a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-def-logistic-regression" class="proof solution">
@@ -438,7 +440,8 @@ text-align: center;
 \end{aligned}
 \]</span></span></p>
 </div>
-</section><section class="slide level2"><h3 id="logistic-regression-versus-linear-regression">Logistic regression versus linear regression</h3>
+</section><section id="logistic-regression-versus-linear-regression" class="slide level2" data-number="1.2"><h2>
+<span class="header-section-number">1.2</span> Logistic regression versus linear regression</h2>
 <p><a href="#/def-logistic-regression">Logistic regression</a> differs from linear regression, which uses the Gaussian (“normal”) distribution to model the outcome variable, conditional on the covariates.</p>
 </section><section class="slide level2"><div id="exr-examples-linreg" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4</strong></span> Recall: what kinds of outcomes is linear regression used for?</p>
@@ -467,7 +470,9 @@ text-align: center;
       }</style></aside></section></section><section><section id="introduction-to-logistic-regression" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Introduction to logistic regression</h1>
 
-</section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
+</section><section id="lectures-and-videos" class="slide level2" data-number="2.1"><h2>
+<span class="header-section-number">2.1</span> Lectures and videos</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -506,6 +511,8 @@ text-align: center;
 </div>
 </div>
 </div>
+</section><section id="logistic-regression-with-one-predictor" class="slide level2" data-number="2.2"><h2>
+<span class="header-section-number">2.2</span> Logistic regression with one predictor</h2>
 </section><section class="slide level2"><aside class="notes"><ul>
 <li><p>In <a href="../chapters/binary-outcome-associations.html#exm-oc-mi">the OC-MI example</a>, we estimated the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> and the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of MI for two groups, defined by oral contraceptive use.</p></li>
 <li><p>If the predictor is quantitative (dose) or there is more than one predictor, the task becomes more difficult.</p></li>
@@ -1055,7 +1062,8 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><h3 id="derivatives-of-odds-function">Derivatives of odds function</h3>
+      }</style></aside></section><section id="derivatives-of-odds-function" class="slide level2" data-number="3.1"><h2>
+<span class="header-section-number">3.1</span> Derivatives of odds function</h2>
 <div id="thm-deriv-odds" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Derivative of odds function)</strong></span> <span id="eqn-f03c09f5" class="equation-anchor-auto"><span class="math display">\[{{\operatorname{odds}}'\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{\partial \omega}{\partial \pi} = \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}\]</span></span></p>
 </div>
@@ -1092,7 +1100,8 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
 \end{aligned}
 \]</span></span></p>
 </div>
-<h3 id="derivatives-of-inverse-odds-function">Derivatives of inverse-odds function</h3>
+</section><section id="derivatives-of-inverse-odds-function" class="slide level2" data-number="3.2"><h2>
+<span class="header-section-number">3.2</span> Derivatives of inverse-odds function</h2>
 <div id="thm-deriv-invodds" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Derivative of inverse odds function)</strong></span> <span id="eq-d_prob-d_odds"><span class="math display">\[{{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\partial \pi}{\partial \omega} = (1-\pi)^2 = \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}  \tag{2}\]</span></span></p>
 </div>
@@ -1137,7 +1146,8 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
 \end{aligned}
 \]</span></span></p>
 </div>
-<h3 id="derivatives-of-logit-function">Derivatives of logit function</h3>
+</section><section id="derivatives-of-logit-function" class="slide level2" data-number="3.3"><h2>
+<span class="header-section-number">3.3</span> Derivatives of logit function</h2>
 <div id="lem-d_logodds-d_odds" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Derivative of log-odds by odds)</strong></span> <span id="eqn-90c2ae65" class="equation-anchor-auto"><span class="math display">\[\frac{\partial \eta}{\partial \omega} = \omega^{-1}\]</span></span></p>
 </div>
@@ -1201,7 +1211,8 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
 \end{aligned}
 \]</span></span></p>
 </div>
-<h3 id="derivatives-of-expit-function">Derivatives of expit function</h3>
+</section><section id="derivatives-of-expit-function" class="slide level2" data-number="3.4"><h2>
+<span class="header-section-number">3.4</span> Derivatives of expit function</h2>
 <div id="lem-deriv-invodds" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (Derivative of odds w.r.t. log-odds)</strong></span> <span id="eqn-92fb2d1e" class="equation-anchor-auto"><span class="math display">\[\frac{\partial \omega}{\partial \eta} = \omega\]</span></span></p>
 </div>
@@ -1341,7 +1352,8 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
           display:block!important;
       }</style></aside>
 </div>
-<h3 id="summary-matrix-of-derivatives">Summary matrix of derivatives</h3>
+</section><section id="summary-matrix-of-derivatives" class="slide level2" data-number="3.5"><h2>
+<span class="header-section-number">3.5</span> Summary matrix of derivatives</h2>
 <aside class="notes"><p>Each entry gives the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the <strong>column quantity</strong> with respect to the <strong>row quantity</strong>; that is, the entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> is <span class="math inline">\(\frac{\partial (\text{col } j)}{\partial (\text{row } i)}\)</span>.</p>
 <p><strong>Dimensions</strong> of each entry depend on the types of the row and column quantities:</p>
 <ul>
