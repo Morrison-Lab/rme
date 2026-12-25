@@ -2,10 +2,19 @@
 
 #### Gradient of fitted probability w.r.t. coefficients
 
+The gradient $\derivf{\prob}{\vb}$ of the [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) $\prob$ with respect to the [coefficients](#def-linear-predictor) $\vb$
+is the [covariate vector](#def-predictors) $\vx$ times $\prob (1-\prob)$:
+
+$$
+\ubf{\derivf{\prob}{\vb}}{(p+1) \times 1}
+= \ubf{\red{\vx}}{(p+1) \times 1} \ubf{\teal{\prob (1-\prob)}}{1 \times 1}
+$$ {#eq-d-pi-d-beta}
+
+:::
+
+::: proof
 By @lem-d_logodds-d_vb and
-[the derivative $\derivf{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](logistic-regression.qmd#thm-d_prob-d_logodds),
-the gradient of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) probability with respect to the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$
-is the [covariate vector](Intro-to-GLMs.qmd#def-predictors) $\vx$ times $\prob (1-\prob)$:
+[the derivative $\derivf{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](logistic-regression.qmd#thm-d_prob-d_logodds):
 
 $$
 \ba
@@ -19,6 +28,9 @@ $$
 &= \red{\vx} \teal{\prob (1-\prob)}
 && \text{(derivative of probability w.r.t. log-odds: } \derivf{\prob}{\logodds} = \prob(1-\prob) \text{)}
 \ea
-$$
-
+$$ {#eq-d-pi-d-beta-proof}
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-d-pi-d-beta.qmd >}}

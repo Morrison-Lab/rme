@@ -23,7 +23,6 @@
 
 # Quarto and render artifacts
 /.quarto/
-/_book/
 /_site/
 /_slides/*
 !/_slides/images/
@@ -53,6 +52,7 @@ site_libs/
 *.aux
 *.log
 *.tex
+!/pdf-fit-math.tex
 !/pdf-koppa.tex
 !/pdf-tables.tex
 *.toc

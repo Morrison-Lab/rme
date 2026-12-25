@@ -1,0 +1,7 @@
+:::{#rem-cc-missing-predictors}
+#### Predictors can be missing too
+
+@thm-cc-conditional also covers missing values of a [predictor](Intro-to-GLMs.qmd#def-predictors).
+The predictor may even affect its own missingness,
+as long as completeness doesn't depend on the [outcome](Intro-to-GLMs.qmd#def-outcome) given the predictors.
+:::

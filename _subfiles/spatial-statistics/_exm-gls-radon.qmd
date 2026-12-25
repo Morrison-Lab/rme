@@ -1,0 +1,156 @@
+:::{#exm-gls-radon}
+#### Mean radon with and without correlated errors
+
+```{r}
+#| label: radon-gls
+#| code-fold: show
+fit_counties <- function(formula, data, correlation = NULL) {
+  nlme::gls(
+    formula,
+    data = data,
+    weights = nlme::varFixed(~ 1 / houses),
+    correlation = correlation,
+    method = "ML"
+  )
+}
+by_distance <- nlme::corExp(value = 50, form = ~ east + north)
+mean_uncorrelated <- fit_counties(log_radon ~ 1, counties)
+mean_correlated <- fit_counties(log_radon ~ 1, counties, by_distance)
+by_distance_nugget <- nlme::corExp(
+  value = c(50, 0.5), form = ~ east + north, nugget = TRUE
+)
+mean_nugget <- fit_counties(log_radon ~ 1, counties, by_distance_nugget)
+fitted_range <- function(fit) {
+  coef(fit$modelStruct$corStruct, unconstrained = FALSE)[["range"]]
+}
+fitted_nugget <- function(fit) {
+  coef(fit$modelStruct$corStruct, unconstrained = FALSE)[["nugget"]]
+}
+se_ratio <- sqrt(
+  as.vector(vcov(mean_correlated)) / as.vector(vcov(mean_uncorrelated))
+)
+```
+
+We [estimate](@sds:def-estimate) the mean county value by [generalized least squares](#def-gls) three times:
+with [uncorrelated](@pds:def-uncorrelated) [errors](@pds:def-deviation-pop-mean),
+with the [exponential correlation function](#def-exponential-correlation),
+and with that function and a [nugget](#def-nugget).
+The `gls()` function in the `nlme` package first estimates the [covariance matrix](@pds:def-cov-vec-x) of the errors,
+here by [maximum likelihood](@sds:def-mle) [@pinheiro2026nlme].
+
+A county's value is a mean over its houses,
+so all three models make the error [variance](@pds:def-variance) [proportional](@mds:def-proportional) to 1 divided by the number of houses.
+That choice is a simplification,
+because counties also vary for reasons that more houses wouldn't remove.
+
+:::{#tbl-gls-radon}
+
+```{r}
+#| label: radon-gls-table
+#| code-fold: true
+options(knitr.kable.NA = "")
+gls_row <- function(fit, errors, range = NA, nugget = NA) {
+  data.frame(
+    errors = errors,
+    mean = coef(fit)[["(Intercept)"]],
+    se = sqrt(vcov(fit)[1, 1]),
+    range = range,
+    nugget = nugget,
+    aic = AIC(fit)
+  )
+}
+rbind(
+  gls_row(mean_uncorrelated, "uncorrelated"),
+  gls_row(mean_correlated, "exponential", fitted_range(mean_correlated)),
+  gls_row(
+    mean_nugget, "exponential, nugget",
+    fitted_range(mean_nugget), fitted_nugget(mean_nugget)
+  )
+) |>
+  knitr::kable(
+    digits = c(0, 3, 3, 0, 2, 1),
+    col.names = c("Errors", "Mean", "SE", "$\\rho$ (km)", "Nugget", "AIC")
+  )
+```
+
+[Estimated](@sds:def-estimate) mean of the county radon values,
+in [natural log](@mds:def-natural-log) units,
+with its [standard error](@sds:def-standard-error) (SE),
+the parameters of the [exponential correlation function](#def-exponential-correlation),
+and the model's [AIC](@sds:def-aic).
+
+:::
+
+In @tbl-gls-radon,
+both models with [correlated](@pds:def-correlation) errors have a smaller [AIC](@sds:def-aic) than the model without,
+and the [standard error](@sds:def-standard-error) is `r sprintf("%.1f", se_ratio)` times as large with the [exponential correlation function](#def-exponential-correlation).
+The mean for uncorrelated errors is 0,
+because weighting each county by its houses gives the average over all houses.
+
+The [nugget](#def-nugget) makes the AIC smaller still,
+and changes the picture.
+Without it,
+the [estimate](@sds:def-estimate) of $\rho$ is `r round(fitted_range(mean_correlated))` km.
+With it,
+the estimate is `r round(fitted_range(mean_nugget))` km:
+the [correlation](@pds:def-correlation) starts at a smaller value
+and reaches much farther.
+This estimate is very uncertain:
+much smaller and much larger values fit nearly as well.
+The [estimated](@sds:def-estimate) mean also moves,
+from `r sprintf("%.2f", coef(mean_correlated))` to `r sprintf("%.2f", coef(mean_nugget))`.
+
+@fig-gls-radon shows what the curve without a nugget misses.
+Counties about 75 to 225 km apart look more alike
+than the curve without a nugget says.
+
+:::{#fig-gls-radon}
+
+```{r}
+#| label: radon-gls-plot
+#| code-fold: true
+#| fig-height: 3.4
+#| fig-alt: >
+#|   Points show the average product of two counties' scaled residuals
+#|   in bands of distance up to 300 kilometers. A small point for the few
+#|   closest pairs is near zero. The other points fall slowly from about 0.35
+#|   near 50 kilometers to about 0.05 near 280. The fitted exponential curve
+#|   falls faster, and the points from about 75 kilometers on lie over it.
+county_distance <- as.matrix(dist(counties[c("east", "north")]))
+scaled <- as.vector(residuals(mean_correlated, type = "pearson"))
+products <- data.frame(
+  distance = county_distance[upper.tri(county_distance)],
+  product = outer(scaled, scaled)[upper.tri(county_distance)]
+)
+products <- products[products$distance < 300, ]
+band <- cut(products$distance, breaks = seq(0, 300, by = 30))
+bands <- data.frame(
+  distance = as.vector(tapply(products$distance, band, mean)),
+  product = as.vector(tapply(products$product, band, mean)),
+  pairs = as.vector(table(band))
+)
+curve <- data.frame(distance = 0:300)
+curve$product <- exponential_correlation(
+  curve$distance, fitted_range(mean_correlated)
+)
+ggplot2::ggplot(bands) +
+  ggplot2::aes(x = distance, y = product) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_line(data = curve, colour = "#1F82C0", linewidth = 0.8) +
+  ggplot2::geom_point(ggplot2::aes(size = pairs)) +
+  ggplot2::scale_size_area(max_size = 4) +
+  ggplot2::labs(
+    x = "Distance between two counties (km)",
+    y = "Average product of\nscaled residuals",
+    size = "Pairs of\ncounties"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Average product of the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of two counties,
+each divided by the [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) of its [error](@pds:def-deviation-pop-mean),
+grouped by the [distance](@lads:def-euclidean-distance) between the counties (dots).
+The curve is the estimated [exponential correlation function](#def-exponential-correlation) without a [nugget](#def-nugget).
+
+:::
+:::

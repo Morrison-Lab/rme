@@ -1,0 +1,4 @@
+::: notes
+
+This last expression is essentially the same as we found in [linear regression](Linear-models-overview.qmd#eq-scorefun-linreg).
+:::

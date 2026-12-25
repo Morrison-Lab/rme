@@ -37,6 +37,7 @@ project:
     - chapters/automated-predictor-selection.qmd
     - chapters/intro-multilevel-models.qmd
     - chapters/generalized-additive-models.qmd
+    - chapters/incomplete-data.qmd
     - chapters/spatial-statistics.qmd
     - chapters/time-to-event-models.qmd
     - chapters/intro-to-survival-analysis.qmd
@@ -156,6 +157,8 @@ website:
             href: chapters/intro-multilevel-models.qmd
           - text: "Generalized Additive Models"
             href: chapters/generalized-additive-models.qmd
+          - text: "Incomplete Data"
+            href: chapters/incomplete-data.qmd
           - text: "Spatial Statistics"
             href: chapters/spatial-statistics.qmd
           - text: "---"
@@ -247,6 +250,7 @@ website:
           - chapters/automated-predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
           - chapters/generalized-additive-models.qmd
+          - chapters/incomplete-data.qmd
           - chapters/spatial-statistics.qmd
       - section: "Survival Analysis"
         contents:
@@ -453,6 +457,7 @@ format:
     include-in-header:
       - file: pdf-koppa.tex
       - file: pdf-tables.tex
+      - file: pdf-fit-math.tex
       - text: |
           \newcounter{chapter}
           \renewcommand{\thechapter}{\arabic{section}}

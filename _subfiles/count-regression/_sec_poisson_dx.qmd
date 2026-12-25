@@ -6,7 +6,13 @@ $$e_i \eqdef y_i - \ey_i$$
 
 #### Pearson residuals
 
-$$r_i \eqdef \frac{e_i}{\ese{e_i}} \approx \frac{e_i}{\sqrt{\ey_i}}$$
+<!-- No slidebreak here: the heading shares its slide with the def-pois-pearson-residual div. -->
+
+{{< include _subfiles/count-regression/_def-pois-pearson-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-pois-pearson-denominator.qmd >}}
 
 #### Standardized Pearson residuals
 

@@ -1,0 +1,27 @@
+::: {#cor-logistic-score-global-max}
+
+#### Every solution of the logistic score equation is a global maximum
+
+Suppose that $\evb$ solves the [score equation](@sds:def-score-equation) $\vec{\llik'}(\vb) = \vzero$
+of a [logistic regression model](#def-logistic-regression).
+Then $\evb$ is a [maximum likelihood estimate](@sds:def-mle):
+no other [coefficients](#def-linear-predictor) give a higher [log-likelihood](@sds:def-loglik).
+
+$$
+\llikf{\evb} \geq \llikf{\vb} \qquad \text{for every } \vb \in \reals^{p+1}
+$${#eq-logistic-score-global-max}
+
+:::
+
+::: proof
+
+A [solution of](@mds:def-equation-solution) the [score equation](@sds:def-score-equation) is a [stationary point](@vcods:def-stationary-point) of $\llik$,
+so it is also a stationary point of $-\llik$.
+By @thm-logistic-loglik-concave, $\llik$ is [concave](@mds:def-concave),
+so $-\llik$ is a [convex function](@mds:def-convex-function).
+Every stationary point of a convex function is a [global minimizer](@vcods:cor-convex-stationary)
+[see also @boyd2004convex, §4.2.2],
+so $\evb$ minimizes $-\llik$,
+and $\evb$ maximizes $\llik$.
+
+:::

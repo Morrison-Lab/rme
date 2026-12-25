@@ -1,0 +1,52 @@
+::: {#exm-logistic-concave-beetles}
+
+#### A chord of the beetles log-likelihood
+
+@fig-beetles-llik-chord holds the [intercept term](@mds:def-intercept-term) of the centered `beetles` model at its [estimate](@sds:def-estimate)
+and varies the [slope](@mds:def-slope) $\b_1$.
+The [chord](@mds:def-chord) between two places on the curve lies below the curve,
+as @thm-logistic-loglik-concave says that every chord does.
+
+::: {#fig-beetles-llik-chord}
+
+```{r}
+#| label: beetles-llik-chord
+#| fig-alt: >-
+#|   Line graph of the beetles log-likelihood against the slope, from 10 to 70.
+#|   The curve rises steeply from the left, peaks at the marked maximum
+#|   likelihood estimate near 34, and falls more slowly on the right.
+#|   A dashed straight line joins the points of the curve at slopes 20 and 60
+#|   and lies below the curve everywhere between them.
+library(ggplot2)
+beta_mle <- coef(beetles_glm_grouped_centered)
+
+slice_beetles <-
+  tibble(beta_1 = seq(10, 70, by = 0.5)) |>
+  mutate(
+    llik = llik_beetles(beta_mle[[1]], beta_1, x = beetles$dose_c)
+  )
+
+chord_beetles <- slice_beetles |> filter(beta_1 %in% c(20, 60))
+peak_beetles <-
+  tibble(beta_1 = beta_mle[["dose_c"]]) |>
+  mutate(
+    llik = llik_beetles(beta_mle[[1]], beta_1, x = beetles$dose_c)
+  )
+
+ggplot(slice_beetles) +
+  aes(x = beta_1, y = llik) +
+  geom_line() +
+  geom_line(data = chord_beetles, linetype = "dashed", color = "blue") +
+  geom_point(data = chord_beetles, color = "blue") +
+  geom_point(data = peak_beetles, size = 3) +
+  labs(x = expression("slope," ~ beta[1]), y = "log-likelihood") +
+  theme_bw()
+```
+
+[Log-likelihood](@sds:def-loglik) of the centered `beetles` model as a function of the [slope](@mds:def-slope) (solid),
+with a [chord](@mds:def-chord) (dashed)
+and the [maximum likelihood estimate](@sds:def-mle) (large black dot)
+
+:::
+
+:::

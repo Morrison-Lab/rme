@@ -1,0 +1,18 @@
+:::{#def-potential-outcomes}
+#### Potential outcomes (counterfactual outcomes)
+
+<!-- def-prose-ok: each potential outcome is described by the treatment it belongs to, not by a formula -->
+For a binary treatment $\Trtvar \in \{0, 1\}$,
+the **potential outcomes** for unit $i$ are:
+
+- $\Outvar_i(1)$: the [outcome](#def-outcome) that unit $i$ would have
+  if it received the treatment in the version that the study question specifies
+- $\Outvar_i(0)$: the outcome that unit $i$ would have
+  if it received the alternative to that treatment that the study question specifies
+
+These potential outcomes are also called **counterfactual outcomes**,
+because for each unit,
+at least one of them is counterfactual:
+it corresponds to a treatment that the unit did not receive.
+
+:::

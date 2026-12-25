@@ -1,0 +1,52 @@
+::::{#exm-hosmer-lemeshow-groups}
+
+#### Changing the number of groups for the WCGS CHD model
+
+<!-- no-figure: the example compares four p-values, which the table shows directly -->
+
+To see how much the grouping matters,
+we repeat the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) for our CHD model
+with 5, 8, 10, and 20 groups.
+These numbers of groups are arbitrary choices on both sides of the usual ten.
+Each time, we cut at evenly spaced [quantiles](@sds:def-sample-quantile) of the [predicted probabilities](@sds:def-predicted-probability),
+so that the groups are about equal in size.
+@tbl-hosmer-lemeshow-groups compares the four tests. <!-- check-term-links: allow: a hypothesis test, linked at its first use here -->
+
+:::{#tbl-hosmer-lemeshow-groups}
+
+```{r}
+#| label: hosmer-lemeshow-vary-g
+#| code-fold: true
+
+test_hl <- function(g) {
+  probs <- seq(0, 1, length.out = g + 1)
+  breaks <- quantile(wcgs_hl$pred_prob, probs = probs)
+  groups <- count_hl_groups(wcgs_hl, breaks = breaks)
+  x2 <- sum(groups$contribution)
+  tibble(
+    g = g,
+    x2 = x2,
+    df = g - 2,
+    p_value = pchisq(x2, df = g - 2, lower.tail = FALSE)
+  )
+}
+
+hl_by_g <- purrr::map(c(5, 8, 10, 20), test_hl)
+hl_by_g_table <- bind_rows(hl_by_g)
+
+hl_by_g_table |>
+  knitr::kable(
+    digits = c(0, 2, 0, 2),
+    col.names = c("Groups", "Statistic", "Degrees of freedom", "p-value")
+  )
+```
+
+[Hosmer-Lemeshow tests](#def-hosmer-lemeshow) of the WCGS CHD model with different numbers of groups
+
+:::
+
+All four use the same model and the same participants,
+but the [p-value](@sds:def-p-value) changes from
+$`r round(min(hl_by_g_table$p_value), 2)`$ to $`r round(max(hl_by_g_table$p_value), 2)`$.
+
+::::

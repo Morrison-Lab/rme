@@ -1,0 +1,20 @@
+:::{#lem-invodds-simplified}
+
+##### Simplified expression for inverse odds function
+
+::: notes
+Equivalent expressions for the [inverse odds function](#def-inv-odds) are:
+:::
+
+For $\odds > 0$,
+
+$$
+\ba
+\invoddsf{\odds}
+&= \frac{1}{1+\odds^{-1}}
+\\
+&= (1+\odds^{-1})^{-1}
+\ea
+$$ {#eq-inv-odds-reduced}
+
+:::

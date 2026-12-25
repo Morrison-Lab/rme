@@ -1,5 +1,5 @@
 :::{#exm-qq-alternatives-bw}
-#### Two alternatives for the birthweight residuals
+#### Two alternatives for the standardized birthweight residuals
 
 ```{r}
 #| label: qq-alternatives-bw-calc
@@ -55,13 +55,13 @@ stopifnot(nrow(dip) == 1, length(sim_at_dip) == 40, n_lower == 0)
 
 @fig-qq-alternatives-bw shows both plots for the [interaction](Intro-to-GLMs.qmd#def-interaction) model of birthweight.
 With only `r nrow(bw)` babies,
-even [residuals](#def-resid-fitted) from a true [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model would not follow the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve exactly.
+even [standardized residuals](#def-stred) from a true [Gaussian](@pds:def-normal) model would not follow the [Gaussian](@pds:def-normal) curve exactly.
 To show how much variation to expect,
 we simulated 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model),
 refitted the model to each one,
 and drew their [standardized residuals](#def-stred) in gray.
 
-The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the birthweight residuals has two peaks,
+The [kernel density](@sds:def-density-plot) of the [standardized birthweight residuals](#def-stred) has two peaks,
 with a dip near `r round(dip$r, 1)`.
 The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is nearly level at the same place,
 because few residuals have those values.
@@ -77,13 +77,15 @@ so these plots cast some doubt on the Gaussian model.
 #| code-fold: true
 #| fig-width: 8
 #| fig-height: 4
-#| fig-alt: "Two panels. In the left panel, the step curve of the birthweight residuals crosses the smooth Gaussian CDF several times and has only one small step between about -0.1 and 0.9. In the right panel, the density of the birthweight residuals has a high peak near -0.6, a dip near 0.5, and a lower peak near 1.2, while the Gaussian density has one peak at 0. Many gray curves from simulated samples surround the Gaussian curves."
+#| fig-alt: "Two panels. In the left panel, the step curve of the standardized birthweight residuals crosses the smooth Gaussian CDF several times and has only one small step between about -0.1 and 0.9. In the right panel, the density of the standardized birthweight residuals has a high peak near -0.6, a dip near 0.5, and a lower peak near 1.2, while the Gaussian density has one peak at 0. Many gray curves from simulated samples surround the Gaussian curves."
 ggplot(mapping = aes(x = r, y = height)) +
   geom_step(aes(group = set), data = simulated_curves, colour = "gray80") +
-  geom_step(aes(colour = "Residuals"), data = bw_curves) +
+  geom_step(aes(colour = "Standardized residuals"), data = bw_curves) +
   geom_line(aes(colour = "Gaussian"), data = normal_curves(bw_resid)) +
   facet_wrap(~panel, scales = "free_y") +
-  scale_colour_manual(values = c(Residuals = "black", Gaussian = "red3")) +
+  scale_colour_manual(
+    values = c("Standardized residuals" = "black", Gaussian = "red3")
+  ) +
   labs(x = "Standardized residual", y = "", colour = "") +
   theme_bw() +
   theme(legend.position = "bottom")

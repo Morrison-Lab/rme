@@ -1,0 +1,112 @@
+:::{#exm-scaled-schoenfeld-score}
+#### The effect of the Karnofsky score early and late in follow-up
+
+```{r}
+#| label: score-two-periods
+#| code-fold: show
+relapse_days <- with(hodg2, sort(time[delta == "dead"]))
+half_time <- median(relapse_days)
+hodg_split <- hodg2 |>
+  as.data.frame() |>
+  dplyr::mutate(died = as.numeric(delta == "dead")) |>
+  dplyr::select(time, died, gtype, dtype, score, wtime) |>
+  survival::survSplit(
+    formula = Surv(time, died) ~ .,
+    cut = half_time,
+    episode = "period"
+  )
+hodg_split$early_score <- with(hodg_split, score * (period == 1))
+hodg_split$late_score <- with(hodg_split, score * (period == 2))
+two_period_fit <- survival::coxph(
+  survival::Surv(tstart, time, died) ~
+    gtype * dtype + early_score + late_score + wtime,
+  data = hodg_split
+)
+```
+
+```{r}
+#| label: score-two-period-values
+#| code-fold: true
+stopifnot(two_period_fit$iter < 20)
+period_coef <- coef(two_period_fit)[c("early_score", "late_score")]
+scaled_score <- data.frame(
+  days = as.numeric(rownames(residuals(hodg_cox1, "schoenfeld"))),
+  value = residuals(hodg_cox1, "scaledsch")[, "score"]
+)
+score_info <- survival::coxph.detail(hodg_cox1)$imat["score", "score", ]
+score_var <- c(score_info[1], score_info[length(score_info)])
+tied_day <- relapse_days[duplicated(relapse_days)]
+tied_patients <- subset(hodg2, time == tied_day & delta == "dead")
+stopifnot(
+  length(tied_day) == 1,
+  nrow(unique(tied_patients[c("gtype", "dtype", "score", "wtime")])) == 1
+)
+period_mean <- with(scaled_score, tapply(value, days > half_time, mean))
+period_lines <- data.frame(
+  start = rep(c(min(relapse_days), half_time), 2),
+  end = rep(c(half_time, max(relapse_days)), 2),
+  height = c(period_coef, period_mean),
+  kind = rep(c("Two-period model", "Average residual"), each = 2)
+)
+```
+
+@thm-scaled-schoenfeld says that the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) of the Karnofsky score follow the score's [coefficient](@lads:def-linear-combination) over time.
+We can check this claim with a second model,
+which gives the score one coefficient until day `r half_time` and another one afterward.
+Half of the `r length(relapse_days)` deaths and relapses came by day `r half_time`,
+so the two periods have the same number of failures.
+The [estimates](@sds:def-estimate) are `r sprintf("%.3f", period_coef[[1]])` early and `r sprintf("%.3f", period_coef[[2]])` late.
+The [average](@sds:def-sample-mean) [scaled Schoenfeld residuals](#def-scaled-schoenfeld) in the two periods are `r sprintf("%.3f", period_mean[[1]])` and `r sprintf("%.3f", period_mean[[2]])`,
+so @fig-scaled-schoenfeld-score shows a smaller change in the same direction,
+without the second model.
+Several patients with high scores died or relapsed early.
+Their scaled values are the most positive,
+and they pull the early average toward 0.
+
+The approximation in @thm-scaled-schoenfeld is rough here,
+because the [risk-set covariance matrices](#def-ph-risk-set-cov) are not nearly the same.
+The [variance](@pds:def-variance) of the score in the [risk set](#def-risk-set), weighted by the [risk scores](#def-risk-score), falls from `r round(score_var[[1]])` at the first failure to `r round(score_var[[2]])` at the last.
+Two patients also failed on day `r tied_day`,
+but they have the same [covariates](@sds:def-covariate),
+so the tie doesn't change either comparison.
+
+::::{#fig-scaled-schoenfeld-score}
+
+```{r}
+#| label: scaled-schoenfeld-score-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Points of scaled Schoenfeld residuals of the Karnofsky score, from -0.15
+#|   to 0.1, against days since transplant on a log scale. Horizontal segments
+#|   mark the average residual, about -0.03 before day 62.5 and -0.07 after it,
+#|   and the two-period model's coefficients, about -0.03 and -0.09.
+ggplot2::ggplot(scaled_score) +
+  ggplot2::aes(x = days, y = value) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_point() +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = start, xend = end, y = height, yend = height,
+      linetype = kind, colour = kind
+    ),
+    data = period_lines,
+    linewidth = 1
+  ) +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(
+    x = "Days since transplant (log scale)",
+    y = "Scaled Schoenfeld residual of the score",
+    linetype = NULL,
+    colour = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of the Karnofsky score in `hodg_cox1`,
+with their average in each period,
+and the two [estimated](@sds:def-estimate) [coefficients](@lads:def-linear-combination) from the two-period model.
+
+::::
+:::

@@ -1,0 +1,9 @@
+:::{#exr-odds-to-prob}
+
+If $\prob$ is the probability of an event $A$
+and $\odds$ is the corresponding [odds](#def-odds) of $A$,
+how can we compute $\prob$ from $\odds$?
+
+For example, if $\odds = 3/2$, what is $\prob$?
+
+:::
