@@ -1,5 +1,5 @@
-:::{#thm-prediction-error-moments}
-#### The prediction error has mean zero, and its variance is the noise variance plus the variance of the predicted value
+:::{#thm-prediction-error-mean}
+#### The prediction error has mean zero
 
 Suppose that the [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) holds for $\nobs$ [training](@sds:def-training-set) [observations](@sds:def-observation),
 with $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$
@@ -14,14 +14,6 @@ the [mean](@pds:def-expectation) $\condE{\Outvar^* - \hat{\Outvar}^*}{\mX}$ of t
 $$
 \condE{\Outvar^* - \hat{\Outvar}^*}{\mX} = 0
 $$ {#eq-prediction-error-mean}
-
-Its [variance](@pds:def-variance) $\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}$ is the [variance of the noise](@sds:def-irreducible-error)
-plus the variance of the [predicted value](Linear-models-overview.qmd#def-predicted-value):
-
-$$
-\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}
-= \ss + \ss\,\dims{\tp{(\vxs)}}{1 \times p}\dims{\inv{\stprod{\mX}}}{p \times p}\dims{\vxs}{p \times 1}
-$$ {#eq-prediction-var}
 :::
 
 ::: proof
@@ -43,7 +35,6 @@ $$
 \ea
 $$ {#eq-prediction-error-split}
 
-For the [mean](@pds:def-expectation),
 @thm-ols-mean-cov says that $\evb$ is [unbiased](@sds:def-unbiased) for $\vb$:
 
 $$
@@ -68,35 +59,4 @@ $$
 && \text{(subtract)}
 \ea
 $$ {#eq-prediction-error-mean-steps}
-
-For the [variance](@pds:def-variance),
-$\evb$ depends only on the [training data](@sds:def-training-set),
-so it is [independent](@pds:def-indpt) of $\eps^*$.
-@thm-ols-mean-cov also gives the [covariance matrix](@pds:def-cov-vec-x) of $\evb$:
-
-$$
-\ba
-\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}
-&= \condVar{\eps^* - \tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(split the prediction error)}
-\\
-&= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(independent terms)}
-\\
-&= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\evb}{\mX}
-&& \text{(shifting by a constant keeps the variance)}
-\\
-&= \ss + \condVar{\tp{(\vxs)}\evb}{\mX}
-&& \text{(variance of } \eps^* \text{)}
-\\
-&= \ss + \bform{\Cov{\evb \given \mX}}{(\vxs)}{\vxs}
-&& \text{(variance of a linear combination)}
-\\
-&= \ss + \bform{\paren{\ss\inv{\stprod{\mX}}}}{(\vxs)}{\vxs}
-&& \text{(covariance matrix of } \evb \text{)}
-\\
-&= \ss + \ss\,\bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}
-&& \text{(move the scalar } \ss \text{ to the front)}
-\ea
-$$ {#eq-prediction-var-steps}
 :::

@@ -18,11 +18,19 @@ so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-varian
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_thm-prediction-error-moments.qmd >}}
+{{< include _subfiles/Linear-models-overview/_thm-prediction-error-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_exm-prediction-error-moments-bw.qmd >}}
+{{< include _subfiles/Linear-models-overview/_exm-prediction-error-mean-sim.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-prediction-error-var.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-prediction-error-var-bw.qmd >}}
 
 {{< slidebreak >}}
 

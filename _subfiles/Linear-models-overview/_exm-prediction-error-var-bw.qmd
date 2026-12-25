@@ -1,5 +1,5 @@
-:::{#exm-prediction-error-moments-bw}
-#### Prediction error for one new baby
+:::{#exm-prediction-error-var-bw}
+#### Variance of the prediction error for one new baby
 
 <!-- no-figure: the example splits one variance into two numbers -->
 
@@ -8,7 +8,7 @@ to [predict](@pds:def-prediction) the birthweight of a new boy born at 40 weeks.
 We replace $\ss$ in @eq-prediction-var with its [estimate](@sds:def-estimate) $\es^2$:
 
 ```{r}
-#| label: prediction-error-moments-bw
+#| label: prediction-error-var-bw
 #| code-fold: show
 new_boy <- data.frame(sex = "male", age = 40)
 new_boy_mean <- predict(bw_lm2, newdata = new_boy, se.fit = TRUE)
