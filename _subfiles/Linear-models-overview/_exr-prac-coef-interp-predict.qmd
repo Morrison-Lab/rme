@@ -12,7 +12,7 @@ Predict mean blood pressure for this smoker. <!-- check-term-links: allow: "Pred
 ::: {.solution}
 
 $$
-\hat\mu = 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
+\est{\mean} = 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
 $$
 
 :::

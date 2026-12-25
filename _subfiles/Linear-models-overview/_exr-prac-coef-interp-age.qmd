@@ -11,7 +11,7 @@ Interpret $\ecoef{1}$.
 
 ::: {.solution}
 
-$\hat\beta_1 = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure
+$\ecoef{1} = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation -->
 per one-year increase in age,
 holding smoking status constant.
 Or equivalently:

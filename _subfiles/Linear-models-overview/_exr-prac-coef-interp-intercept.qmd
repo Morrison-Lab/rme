@@ -12,7 +12,7 @@ $$
 where $Y$ is diastolic blood pressure (mmHg),
 $X_1$ is age (years),
 and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker).
-Suppose the estimates are $\hat\beta_0 = 55$, $\hat\beta_1 = 0.4$, $\hat\beta_2 = 6$.
+Suppose the estimates are $\ecoef{0} = 55$, $\ecoef{1} = 0.4$, $\ecoef{2} = 6$. <!-- check-term-links: allow: ordinary English in the setup -->
 
 Interpret $\ecoef{0}$.
 :::
@@ -21,7 +21,7 @@ Interpret $\ecoef{0}$.
 
 ::: {.solution}
 
-$\hat\beta_0 = 55$ mmHg is the estimated mean diastolic blood pressure
+$\ecoef{0} = 55$ mmHg is the estimated mean diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation -->
 among non-smokers ($X_2 = 0$) aged zero ($X_1 = 0$).
 This prediction is an extrapolation beyond the observed range of ages
 and may not be a meaningful quantity on its own.

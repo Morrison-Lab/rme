@@ -7,7 +7,7 @@ The [log-likelihood](@sds:def-loglik) of this model simplifies to
 
 $$
 \llik
-= -\frac{n}{2}\logf{2\pi\sigma^2}
+= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
   - \frac{1}{2\sigma^2}\RSS.
 $$ {#eq-prac-linreg-lik-simplified}
 
@@ -22,12 +22,12 @@ simplifies to @eq-prac-linreg-lik-simplified.
 $$
 \ba
 \llik
-&= \sum_{i=1}^n \logf{(2\pi\sigma^2)^{-1/2}\expf{-\frac{(y_i-\mu_i)^2}{2\sigma^2}}}
+&= \sumto{i}{\nobs} \logf{(2\pi\sigma^2)^{-1/2}\expf{-\frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}}
 \\
-&= -\frac{n}{2}\logf{2\pi\sigma^2}
-   - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \mu_i)^2
+&= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
+   - \frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean_i)^2
 \\
-&= -\frac{n}{2}\logf{2\pi\sigma^2}
+&= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
    - \frac{\RSS}{2\sigma^2}
 \ea
 $$ {#eq-prac-linreg-lik-log-solution}
