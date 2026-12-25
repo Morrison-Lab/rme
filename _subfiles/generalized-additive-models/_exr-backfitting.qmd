@@ -3,10 +3,12 @@
 The **backfitting algorithm** [@hastie2009esl2e, §9.1.1] fits an additive model
 $\Outvar = \a + \sum_j f_j(\Predvar_j) + \eps$ by iteratively smoothing partial residuals. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 Consider $p=2$ [predictors](#def-predictors) with linear component smoothers $\est{f_j}(\Predvar_j) = \eb_j \Predvar_j$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
-The algorithm starts from $\est{\a} = \outbar$ and $\est{f_1} = \est{f_2} = 0$.
+The backfitting algorithm starts from $\est{\a} = \outbar$ and $\est{f_1} = \est{f_2} = 0$.
 
 It then repeats two updates until convergence, in Gauss--Seidel order. <!-- check-term-links: allow: ordinary English in an exercise statement -->
-Each update re-centers the new $\est{f_j}$ immediately, so the centered $\est{f_1}$ is used when computing $r_2$.
+Each update re-centers the new $\est{f_j}$ immediately,
+so the centered $\est{f_1}$ is used
+when computing $r_2$.
 
 The first update computes the partial residuals $r_1$ and regresses them on $\predvar_1$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
@@ -86,6 +88,7 @@ print(f"Backfitting: b1={b1:.4f}, b2={b2:.4f}")
 
 :::
 
-The data were simulated with true coefficients $3$ and $-1.5$, and the backfitting [estimates](@sds:def-estimate) land close to them. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+The data were simulated with true coefficients $3$ and $-1.5$, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+and the backfitting [estimates](@sds:def-estimate) land close to them. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 ::::

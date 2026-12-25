@@ -11,6 +11,8 @@ Verify that the backfitting coefficients match the coefficients from `lm(y ~ x1 
 
 ::::{#sol-backfitting-lm-agreement}
 
+The code reuses the data and the fitted objects from @sol-backfitting, so the two solutions must stay on one page. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
 ::: {.panel-tabset}
 
 #### R
@@ -37,7 +39,8 @@ print(f"OLS:         b1={b_ols[1]:.4f}, b2={b_ols[2]:.4f}")
 
 :::
 
-The coefficients agree, confirming backfitting converges to OLS when
-all component smoothers are linear [@hastie2009esl2e, §9.1.1].
+The coefficients agree, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+confirming backfitting converges to OLS <!-- check-term-links: allow: ordinary English in an exercise statement -->
+when all component smoothers are linear [@hastie2009esl2e, §9.1.1].
 
 ::::

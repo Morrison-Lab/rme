@@ -13,7 +13,8 @@ Show that the first [derivatives](@mds:def-derivative) of $f_1$ and $f_2$ agree 
 
 <!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
 
-Differentiate $f_2(\Predvar) = f_1(\Predvar) + \b_4 (\Predvar-\xi)^3$ term by term, then evaluate the difference at the knot: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+Differentiate $f_2(\Predvar) = f_1(\Predvar) + \b_4 (\Predvar-\xi)^3$ term by term, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+then evaluate the difference at the knot: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 $$
 \begin{aligned}
