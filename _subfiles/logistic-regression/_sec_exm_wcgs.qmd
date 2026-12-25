@@ -274,13 +274,16 @@ chd_glm_contrasts |>
 We could instead use a stratified parametrization,
 which gives each personality type
 its own intercept and its own age slope.
-Writing $\gamma_B, \gamma_A$ for the stratum-specific intercepts
-and $\delta_B, \delta_A$ for the stratum-specific age slopes:
+Its [linear predictor](#def-linear-predictor) is:
 
 $$
 \eta(p, a) \eqdef
 \gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
 $$ {#eq-wcgs-model-strat}
+
+In @eq-wcgs-model-strat,
+$\gamma_B$ and $\gamma_A$ are the stratum-specific [intercept terms](@sds:def-slr-intercept),
+and $\delta_B$ and $\delta_A$ are the stratum-specific age slopes.
 
 ```{r}
 chd_glm_strat <- glm(
