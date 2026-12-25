@@ -1,6 +1,8 @@
 :::{#cor-surv-int-haz}
 #### Survival function from the cumulative hazard
 
+<!-- local-definition-ok: rme integrates the hazard from 0, for a time-to-event variable that everyone survives past 0; pds integrates from minus infinity -->
+
 Suppose that $T$ is a [continuous random variable](@pds:def-continuous-rv)
 whose [density function](@pds:def-pdf) is [continuous at](@mds:def-continuous) all but [finitely many](@mcs:def-finite-set) times.
 Suppose also that everyone survives past time 0,

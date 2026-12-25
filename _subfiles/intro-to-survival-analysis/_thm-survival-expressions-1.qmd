@@ -2,6 +2,8 @@
 :::{#thm-survival-expressions-1}
 #### Equivalent expressions for the survival function
 
+<!-- local-definition-ok: this chapter already stated this result for a time-to-event variable, in one chain with both expressions; rme#767 asks for a proof beside each such result, and pds proves the version for any random variable -->
+
 Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
 Then the [survival function](#def-surv-fn) is the [integral](@mds:def-riemann-integral) of the density after $t$,
 and it is also 1 minus the cumulative distribution function:
