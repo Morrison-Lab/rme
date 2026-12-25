@@ -1,0 +1,24 @@
+::: {#exr-prac-score-zero-interpretation}
+#### Interpreting a zero score
+
+Consider the [score function](@sds:def-score) $\score(\rate; \vy)$ of [Exercise @exr-prac-score-zero-score]
+at the [estimate](@sds:def-estimate) $\erate_{\text{ML}} = \outbar$ of [Exercise @exr-prac-score-zero-mle].
+
+Explain intuitively why the score equals zero at $\erate_{\text{ML}}$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+The score measures the rate of change of the log-likelihood.
+When it equals zero,
+increasing or decreasing $\rate$ slightly would not improve the fit.
+We are at a "flat" point. <!-- check-term-links: allow: "flat" and "point" are ordinary English here -->
+Intuitively,
+$\erate_{\text{ML}} = \outbar$ is the value of $\rate$ that makes
+the expected count per observation ($\rate$) exactly equal to
+the sample mean count ($\outbar$), <!-- check-term-links: allow: ordinary English in an exercise statement -->
+the best possible match between model and data.
+
+:::

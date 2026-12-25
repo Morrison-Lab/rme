@@ -1,0 +1,9 @@
+:::{#def-fitted-value}
+#### Fitted value
+
+For a given dataset $(\vY, \mX)$ and corresponding fitted model $\p_{\eb}(\vy|\mx)$, 
+the **fitted value** of $y_i$ is 
+the predicted value (see @def-predicted-value) of $y$ when $\vX=\vx_i$ using the estimated parameters $\eb$:
+
+$$\hat y_i \eqdef \eExpf{Y_i|\vX=\vx_i} = \tp{\vxi}\eb$$
+:::

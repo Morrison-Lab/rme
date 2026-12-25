@@ -619,42 +619,9 @@ The variables in this dataset include:
 - `sex`: Patient sex (`female` vs `male`).
 - `surv`: Survival outcome object created with `Surv(time = survt, event = (status == "relapse"))`.
 
-```{r}
-#| eval: false
-library(haven)
-library(survival)
-anderson <-
-  paste0(
-    "http://web1.sph.emory.edu/dkleinb/allDatasets",
-    "/surv2datasets/anderson.dta"
-  ) |>
-  read_dta() |>
-  mutate(
-    status = status |>
-      case_match(
-        1 ~ "relapse",
-        0 ~ "censored"
-      ),
-    sex = sex |>
-      case_match(
-        0 ~ "female",
-        1 ~ "male"
-      ),
-
-    rx = rx |>
-      case_match(
-        0 ~ "new",
-        1 ~ "standard"
-      ),
-
-    surv = Surv(time = survt, event = (status == "relapse"))
-  )
-
-print(anderson)
-```
+The code reads the copy of the [data](@sds:def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
 ```{r}
-#| include: false
 #| label: anderson-load-local
 library(haven)
 library(survival)

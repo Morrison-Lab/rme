@@ -1,0 +1,23 @@
+::::{#tbl-method-comparison}
+
+```{r}
+#| label: method-comparison-table
+#| code-fold: true
+comparison <- do.call(rbind, lapply(split(bands, bands$method), function(b) {
+  data.frame(
+    method = as.character(b$method[1]),
+    rmse = sqrt(mean((b$fit - b$truth)^2)),
+    coverage = mean(b$lower <= b$truth & b$truth <= b$upper)
+  )
+}))
+knitr::kable(
+  transform(comparison, coverage = 100 * coverage),
+  digits = c(0, 2, 0), row.names = FALSE,
+  col.names = c("Method", "RMSE", "Truth inside band (%)")
+)
+```
+
+The [smoothing spline](#def-smoothing-spline) has the smallest RMSE on this dataset,
+and the straight line and the [quadratic](@mds:def-quadratic-polynomial) have the largest.
+
+::::

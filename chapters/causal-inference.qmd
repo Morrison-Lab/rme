@@ -11,6 +11,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing -->
+
 # Acknowledgements {.unnumbered}
 
 This chapter is adapted from [@vittinghoff2e, Chapter 9]
@@ -196,6 +198,10 @@ and should not adjust for
 
 {{< include _subfiles/causal-inference/_sec_regression_adjustment.qmd >}}
 
+## Example: regression adjustment for LDL in HERS {#sec-causal-hers-ldl-adj}
+
+{{< include _subfiles/causal-inference/_exm-hers-ldl-gcomp.qmd >}}
+
 ## Measurement error {#sec-causal-measurement-error}
 
 Regression adjustment treats the recorded values of the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), and the [confounders](#def-confounder) as the true values.
@@ -283,6 +289,10 @@ such as a person's usual blood pressure, cholesterol, or diet.
 # Propensity Score Methods {#sec-causal-propensity}
 
 {{< include _subfiles/causal-inference/_sec_propensity_scores.qmd >}}
+
+## Propensity score example: WCGS {#sec-ps-wcgs}
+
+{{< include _subfiles/causal-inference/_sec-ps-wcgs.qmd >}}
 
 {{< include _subfiles/causal-inference/_notes-propensity-scores-counterparts.qmd >}}
 

@@ -1,0 +1,10 @@
+:::{#thm-martingale-sum}
+#### The sum of the martingale residuals is zero
+
+Let the [Cox-Snell residuals](#def-CS-resid) use the [Breslow estimator](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est), $\ecuhaz_0(t)$, of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz).
+Then the [sum](@mds:def-summation) of the [martingale residuals](#def-martingale-residual) of all $\nobs$ subjects is zero:
+
+$$
+\sumto{j}{\nobs} r^M_j = 0
+$$ {#eq-martingale-sum}
+:::

@@ -59,6 +59,7 @@ Suggests:
     jsonlite,
     yaml,
     haven,
+    htmlwidgets,
     kableExtra,
     KMsurv,
     mgcv,

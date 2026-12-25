@@ -1,0 +1,53 @@
+:::{#exm-logistic-rr-reference-risk}
+
+#### One odds ratio, many risk ratios
+
+```{r}
+#| include: false
+rr_from_or <- function(or, risk_ref) {
+  or / (1 - risk_ref + or * risk_ref)
+}
+or_exm <- 3
+```
+
+Suppose that an exposure has an [odds ratio](binary-outcome-associations.qmd#def-OR) of `r or_exm` at every age.
+In @fig-logistic-rr-reference-risk,
+its [risk ratio](binary-outcome-associations.qmd#def-RR) is `r round(rr_from_or(or_exm, 0.01), 2)` where the reference [risk](binary-outcome-associations.qmd#def-risk-epi) is 1%,
+`r round(rr_from_or(or_exm, 0.1), 2)` where it is 10%,
+and `r round(rr_from_or(or_exm, 0.5), 2)` where it is 50%.
+
+:::{#fig-logistic-rr-reference-risk}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1."
+library(ggplot2)
+rr_grid <-
+  expand.grid(
+    risk_ref = seq(0, 1, by = 0.01),
+    or = c(0.5, 1.5, 3, 5)
+  )
+rr_grid$rr <- rr_from_or(rr_grid$or, rr_grid$risk_ref)
+rr_grid$or <- factor(rr_grid$or, levels = c(5, 3, 1.5, 0.5))
+
+ggplot(rr_grid) +
+  aes(x = risk_ref, y = rr, color = or, linetype = or) +
+  geom_hline(yintercept = 1, color = "gray60") +
+  geom_line(linewidth = 1) +
+  scale_x_continuous(labels = scales::percent) +
+  labs(
+    x = "Risk at the reference pattern",
+    y = "Risk ratio",
+    color = "Odds ratio",
+    linetype = "Odds ratio"
+  ) +
+  theme_bw(base_size = 14)
+```
+
+[Risk ratio](binary-outcome-associations.qmd#def-RR) by the [risk](binary-outcome-associations.qmd#def-risk-epi) at the reference pattern,
+one curve for each [odds ratio](binary-outcome-associations.qmd#def-OR).
+Each curve starts at the odds ratio and ends at 1.
+
+:::
+
+:::

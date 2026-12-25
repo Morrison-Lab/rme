@@ -1,0 +1,72 @@
+::: {#exr-prac-glm-score-equations}
+#### Score equations of a Poisson regression
+
+Consider the [log-likelihood](@sds:def-loglik) $\llik(\regcoef_0, \regcoef_1; \vy, \vx)$ of [Exercise @exr-prac-glm-score].
+
+Derive the [score equations](@sds:def-score-equation)
+$\deriv{\regcoef_0}\llik = 0$
+and
+$\deriv{\regcoef_1}\llik = 0$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Let $\predvar_{i0} = 1$ and $\predvar_{i1} = \predvar_i$,
+so that $\logf{\mean_i} = \regcoef_0 \predvar_{i0} + \regcoef_1 \predvar_{i1}$.
+The [log link](#def-link-function) gives the [derivative](@mds:def-derivative) of each mean with respect to each coefficient: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+\deriv{\regcoef_j}\mean_i
+&= \deriv{\regcoef_j}\exp{\regcoef_0 + \regcoef_1 \predvar_i}
+&& \text{(substitute the model for } \mean_i \text{)}
+\\
+&= \exp{\regcoef_0 + \regcoef_1 \predvar_i} \cdot \predvar_{ij}
+&& \text{(chain rule: the inner derivative is } \predvar_{ij} \text{)}
+\\
+&= \mean_i \predvar_{ij}
+&& \text{(the exponential is } \mean_i \text{)}
+\ea
+$$ {#eq-prac-glm-score-dmean}
+
+Apply the [chain rule](@mds:thm-chain-rule) to the [log-likelihood](@sds:def-loglik) with @eq-prac-glm-score-dmean:
+
+$$
+\ba
+\deriv{\regcoef_j}\llik
+&= \sumto{i}{\nobs} \sb{\frac{\outvar_i}{\mean_i} - 1} \deriv{\regcoef_j}\mean_i
+&& \text{(differentiate } \outvar_i \logf{\mean_i} - \mean_i \text{ with respect to } \mean_i \text{)}
+\\
+&= \sumto{i}{\nobs} \sb{\frac{\outvar_i}{\mean_i} - 1} \mean_i \predvar_{ij}
+&& \text{(substitute the derivative of the mean)}
+\\
+&= \sumto{i}{\nobs} (\outvar_i - \mean_i) \predvar_{ij}
+&& \text{(distribute } \mean_i \text{ over the parenthesis)}
+\ea
+$$ {#eq-prac-glm-score-derivative}
+
+Setting @eq-prac-glm-score-derivative to zero for $j = 0$ and $j = 1$ gives the [score equations](@sds:def-score-equation):
+
+$$
+\ba
+\deriv{\regcoef_0}\llik
+&= \sumto{i}{\nobs} (\outvar_i - \mean_i)
+&& \text{(set } j = 0 \text{, where } \predvar_{i0} = 1 \text{)}
+\\
+0
+&= \sumto{i}{\nobs} (\outvar_i - \mean_i)
+&& \text{(set the score to zero)}
+\\
+\deriv{\regcoef_1}\llik
+&= \sumto{i}{\nobs} \predvar_i (\outvar_i - \mean_i)
+&& \text{(set } j = 1 \text{, where } \predvar_{i1} = \predvar_i \text{)}
+\\
+0
+&= \sumto{i}{\nobs} \predvar_i (\outvar_i - \mean_i)
+&& \text{(set the score to zero)}
+\ea
+$$ {#eq-prac-glm-score-equations}
+
+:::

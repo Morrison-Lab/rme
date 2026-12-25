@@ -1,0 +1,21 @@
+:::{#thm-gamma-frailty-hr}
+#### With a gamma frailty, the causal hazard ratio depends on the frailty variance
+
+<!-- check-example-placement: allow: @exm-hr-becomes-one uses it -->
+
+Suppose that [consistency](causal-inference.qmd#def-consistency) and [unconditional exchangeability](causal-inference.qmd#def-unconditional-exchangeability) hold,
+as they do in an ideal [randomized experiment](causal-inference.qmd#sec-causal-rct).
+Suppose also that each treatment has a positive [probability](@pds:def-probability), $\Prf{A = a} > 0$,
+that the conditions of @thm-causal-hr-frailty hold,
+and that the [frailty](#def-frailty) $Z$ has a [gamma distribution](@pds:def-gamma) with mean 1 and [variance](@pds:def-variance) $\phi > 0$.
+Let $\haz(t \given a)$ and $\cuhaz(t \given a)$ be the [hazard](intro-to-survival-analysis.qmd#def-hazard) and [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) in the group with treatment $a$.
+Then the [causal hazard ratio](#def-causal-hazard-ratio) is the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of the two groups, times a factor that depends on their cumulative hazards
+[@martinussen2020subtleties]:
+
+$$
+\hazratio^*(t)
+= \frac{\condhaz{t}{1}}{\condhaz{t}{0}}
+\cdot \expf{\phi \sb{\condcuhaz{t}{1} - \condcuhaz{t}{0}}}
+$$ {#eq-gamma-frailty-hr}
+
+:::

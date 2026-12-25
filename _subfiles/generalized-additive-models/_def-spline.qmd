@@ -1,0 +1,8 @@
+::::{#def-spline}
+#### Spline
+
+A **spline of degree $d$** with knots $\xi_1, \ldots, \xi_K$ is a
+piecewise polynomial of degree $d$ that is continuous, has
+continuous first derivative, ..., has continuous $(d-1)$-th
+derivative at every knot.
+::::

@@ -1,0 +1,20 @@
+::: {#tbl-numeric-coding}
+
+```{r}
+#| code-fold: show
+hers_dm <-
+  hers_dm |>
+  mutate(
+    X = case_when(
+      treatment == "none" ~ 1,
+      treatment == "insulin" ~ 2,
+      treatment == "pills" ~ 3
+    )
+  )
+
+hers_dm |>
+  distinct(treatment, X)
+```
+
+Numeric coding of diabetes treatment
+:::

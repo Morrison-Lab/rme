@@ -1,0 +1,19 @@
+:::{#exm-deviation-boy}
+#### Deviation of one boy's birthweight
+
+<!-- no-figure: the example is one subtraction. -->
+
+```{r}
+#| label: exm-deviation-boy-calc
+#| include: false
+boy_mean <- 2860
+boy_weight <- bw$weight[bw$sex == "male" & bw$age == 38][[1]]
+```
+
+The true mean of a group of babies is unknown in practice,
+so suppose that boys born at 38 weeks weigh `r boy_mean` g on average.
+One of the `r sum(bw$sex == "male" & bw$age == 38)` boys born at 38 weeks in the birthweight [data](@sds:def-data-set) weighed `r boy_weight` g.
+His [deviation](#def-deviation-subpop-mean) is
+$`r boy_weight` - `r boy_mean` = `r boy_weight - boy_mean`$ g:
+he weighed `r abs(boy_weight - boy_mean)` g less than the supposed mean.
+:::

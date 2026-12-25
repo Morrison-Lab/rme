@@ -1,0 +1,36 @@
+:::{#exm-radon-map}
+#### Radon in the counties of Minnesota
+
+The [radon data](intro-multilevel-models.qmd#exm-radon-data) hold `r nrow(radon)` houses in `r nrow(counties)` counties.
+Basement readings run higher than first-floor readings,
+so we compare each house with all houses measured on the same floor.
+A county's relative radon is the [mean](@sds:def-sample-mean) [natural log](@mds:def-natural-log) of radon in its houses,
+minus the overall mean for the same floors.
+
+:::{#fig-radon-map}
+
+```{r}
+#| label: radon-map
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: >
+#|   Map of Minnesota with one color per county. Most counties in the south
+#|   and west are orange, for more radon than average. Most counties in the
+#|   northeast are blue, for less radon than average. Two counties are grey,
+#|   for no measurements.
+plot_counties(counties$log_radon, "Relative\nlog radon")
+```
+
+Radon in each Minnesota county, relative to all houses measured on the same floors,
+in [natural log](@mds:def-natural-log) units.
+The two gray counties have no measurements.
+Each axis is 0 near the middle of the state.
+The county outlines come from the `maps` R package [@becker2026maps].
+
+:::
+
+In @fig-radon-map,
+neighboring counties tend to have similar colors.
+The pattern is clearest in the northeast,
+where every county has low radon.
+:::

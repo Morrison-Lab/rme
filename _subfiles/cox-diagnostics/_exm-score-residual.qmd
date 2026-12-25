@@ -1,0 +1,38 @@
+:::{#exm-score-residual}
+#### Score residuals for four subjects
+
+<!-- no-figure: one calculation and a software check -->
+
+```{r}
+#| label: cox-four-score-values
+#| code-fold: true
+cox_four_score <- unname(residuals(cox_four_fit, type = "score"))
+score_a <- c(1 - cox_four_share[1], cox_four$cox_snell[1])
+stopifnot(all.equal(score_a[1] - score_a[2] * score_a[1], cox_four_score[1]))
+```
+
+In @exm-schoenfeld-four, subject A is exposed and is the first to fail.
+The [Schoenfeld residual](#def-schoenfeld-residual) of A is `r sprintf("%.3f", score_a[1])`,
+and A was [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) for one failure, A's own.
+A's share of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score), $\ehazfactorf{\vx_A} / \est{S}_1$, is `r sprintf("%.2f", cox_four_ratio)` / `r sprintf("%.2f", cox_four_totals[1])` = `r sprintf("%.3f", score_a[2])`,
+so the [score residual](#def-score-residual) of A is
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+`r sprintf("%.3f", score_a[1])` - `r sprintf("%.3f", score_a[2])` \cdot `r sprintf("%.3f", score_a[1])` \approx `r sprintf("%.2f", cox_four_score[1])`
+$$ {#eq-cox-four-score-residual}
+
+The software gives all four,
+which [sum](@mds:def-summation) to 0:
+
+```{r}
+#| label: cox-four-score-residuals
+residuals(cox_four_fit, type = "score")
+```
+
+C and D were both at risk at each of the three failures.
+C's own [Schoenfeld residual](#def-schoenfeld-residual) is positive and cancels part of the terms that we subtract.
+D never failed,
+so nothing cancels D's three terms,
+and D has the largest score residual.
+:::

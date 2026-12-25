@@ -1,0 +1,13 @@
+:::{#lem-nlog-uniform}
+#### Minus the log of a uniform random variable has an exponential distribution with rate 1
+
+<!-- check-example-placement: allow: @exm-cuhaz-exponential, after the theorem that uses both lemmas, simulates this result -->
+
+Let $U$ be a [random variable](@pds:def-random-variable) with a [uniform distribution](@pds:def-uniform) on $(0, 1)$.
+Then minus its [log](@mds:def-natural-log) has an [exponential distribution](@pds:def-exponential) with rate 1, <!-- check-term-links: allow: the rate is this distribution's parameter -->
+with this [cumulative distribution function](@pds:def-cdf) at every number $w > 0$:
+
+$$
+\Prf{-\logf{U} \le w} = 1 - \ef{-w}
+$$ {#eq-nlog-uniform}
+:::

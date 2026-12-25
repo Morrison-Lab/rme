@@ -1,0 +1,24 @@
+```{r}
+#| label: needles-pois-predictions
+#| code-fold: true
+# Predicted expected counts across age for the two homelessness groups,
+# holding the other covariates at their reference levels (hplsns at its
+# median). The model has no offset, so exponentiating the linear
+# predictor gives the expected number of shared syringes directly.
+ref_lvl <- function(v, model) levels(model$model[[v]])[1]
+pred_grid <- expand.grid(
+  age = seq(min(glm1$model$age), max(glm1$model$age), length.out = 100),
+  homeless = levels(glm1$model$homeless),
+  sex = ref_lvl("sex", glm1),
+  ethn = ref_lvl("ethn", glm1),
+  polydrug = ref_lvl("polydrug", glm1),
+  hivstat = ref_lvl("hivstat", glm1),
+  sexabuse = ref_lvl("sexabuse", glm1),
+  hplsns = median(glm1$model$hplsns)
+)
+pred_link <- predict(glm1, newdata = pred_grid, type = "link", se.fit = TRUE)
+pred_grid$shared_syr <- exp(pred_link$fit)
+# 95% intervals are computed on the log scale, then exponentiated:
+pred_grid$lower <- exp(pred_link$fit - 1.96 * pred_link$se.fit)
+pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
+```

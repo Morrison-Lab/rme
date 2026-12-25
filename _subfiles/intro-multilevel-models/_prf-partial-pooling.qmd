@@ -80,4 +80,19 @@ $$
 && \text{(} w_j + \tfrac{b}{a + b} = 1\text{)}
 \ea
 $$ {#eq-prf-partial-pooling-mean}
+
+In @eq-prf-partial-pooling-square, $\devof{\mean_j}{m}^2$ is multiplied by $-(a + b) / 2$,
+so this normal density has [variance](@pds:def-variance) $1 / (a + b)$.
+The [conditional variance](@pds:def-cond-variance) of $\mean_j$ is:
+
+$$
+\ba
+\Var{\mean_j \given \text{data}}
+&= \frac{1}{a + b}
+&& \text{(normal density)}
+\\
+&= \frac{1}{\nobs_j / \sigma^2 + 1 / \sigma_\alpha^2}
+&& \text{(definitions of } a, b\text{)}
+\ea
+$$ {#eq-prf-partial-pooling-variance}
 :::
