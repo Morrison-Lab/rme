@@ -16,10 +16,9 @@ stopifnot(fit_logit_gam$converged)
 summary(fit_logit_gam)
 ```
 
-The smooths are on the [log-odds](binary-outcome-associations.qmd#def-logodds) scale <!-- check-term-links: allow: "scale" here means the units of the axis, not a scale parameter -->
-and leave out the [intercept term](@sds:def-slr-intercept),
-so `shift` adds it before `trans` applies the [inverse logit](binary-outcome-associations.qmd#def-expit).
-@fig-lab-gam-binary shows the result.
+@fig-lab-gam-binary shows the [fitted model](@sds:def-fitted-model) for a worker whose education ended with high school.
+We calculate each curve and its band in [log-odds](binary-outcome-associations.qmd#def-logodds),
+then apply the [inverse logit](binary-outcome-associations.qmd#def-expit), `plogis()`.
 
 ::::{#fig-lab-gam-binary}
 
@@ -27,18 +26,43 @@ so `shift` adds it before `trans` applies the [inverse logit](binary-outcome-ass
 #| label: lab-gam-logistic-plot-r
 #| code-fold: true
 #| fig-height: 4
-#| fig-alt: "Two panels of the estimated probability of a wage over $250k, with bands. Against year, from 2003 to 2009, the curve is almost flat near 0.4 percent. Against age, it is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches 7 percent."
-par(mfrow = c(1, 2))
-plot(fit_logit_gam, scheme = 1, seWithMean = TRUE,
-     shift = coef(fit_logit_gam)[["(Intercept)"]], trans = plogis,
-     ylab = "Probability of a wage over $250k")
+#| fig-alt: "Two panels of the estimated probability of a wage over $250k, with bands. Against age, the curve is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches above 7 percent. Against year, from 2003 to 2009, the curve is almost flat near 0.7 percent, inside a band from about 0.3 to 2 percent."
+# Vary one predictor and hold the other at its median.
+high_wage_curve <- function(variable, data) {
+  new <- data.frame(
+    year = rep(median(data$year), 200),
+    age = median(data$age),
+    education = "2. HS Grad"
+  )
+  new[[variable]] <- seq(
+    min(data[[variable]]), max(data[[variable]]), length.out = 200
+  )
+  pred <- predict(fit_logit_gam, new, type = "link", se.fit = TRUE)
+  data.frame(
+    variable = variable,
+    value = new[[variable]],
+    probability = plogis(pred$fit),
+    lower = plogis(pred$fit - 1.96 * pred$se.fit),
+    upper = plogis(pred$fit + 1.96 * pred$se.fit)
+  )
+}
+high_wage <- rbind(
+  high_wage_curve("year", Wage),
+  high_wage_curve("age", Wage)
+)
+ggplot(high_wage) +
+  aes(x = value, y = probability) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
+  geom_line() +
+  facet_wrap(~variable, scales = "free_x") +
+  labs(x = NULL, y = "Probability of a wage over $250k") +
+  theme_bw()
 ```
 
 [Estimated](@sds:def-estimate) [probability](@pds:def-probability) of earning more than \$250k,
 for a worker whose education ended with high school.
-In each panel, the other smooth is at its average.
-The shaded bands are two [standard errors](@sds:def-SE) on each side,
-calculated in [log-odds](binary-outcome-associations.qmd#def-logodds).
+In each panel, the other [predictor](Intro-to-GLMs.qmd#def-predictors) is at its [median](@sds:def-sample-median): `r median(Wage$age)` years of age, or the year `r median(Wage$year)`.
+The shaded bands are 95% pointwise [confidence bands](@sds:def-confidence-interval).
 
 ::::
 

@@ -50,6 +50,7 @@ Each column reports:
 
 ### Adjusted $R^2$ and deviance explained
 
+<!-- No slidebreak here: the heading shares its slide with the def-deviance-explained div. -->
 {{< include _subfiles/generalized-additive-models/_def-deviance-explained.qmd >}}
 
 {{< slidebreak >}}
@@ -60,7 +61,6 @@ Each column reports:
 
 The summary reports both an [adjusted $R^2$](@sds:def-adjusted-r-squared) and the [deviance explained](#def-deviance-explained) (the [GLM](Intro-to-GLMs.qmd#def-glm) analog of $R^2$).
 For [outcomes](Intro-to-GLMs.qmd#def-outcome) that aren't [Gaussian](@pds:def-normal), use the deviance explained.
-Same interpretation as in the GLM chapters.
 
 ## Confidence bands for smooth terms
 
@@ -115,4 +115,5 @@ A reasonable workflow:
    nonlinearity is plausible.
 3. Read the EDF: if EDF $\approx 1$, the linear form is fine --- drop
    `s()` and refit as a GLM for parsimony.
-4. If EDF $> 1$, report the GAM with a curve plot.
+4. If the EDF is clearly larger than 1 and the shape of the curve matters for your question,
+   report the GAM with a curve plot.

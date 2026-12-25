@@ -60,11 +60,12 @@ optimizing one of:
   Computes faster than REML but can occasionally select a much wigglier smooth than is justified by the data, especially when $n$ is small or signal is weak.
 
 **Recommendation: use `method = "REML"`** for routine work.
-If you're comparing GAMs to GLMs via AIC, also set `select = TRUE` to turn on smoothness selection at the term level.
+To compare a GAM with a [GLM](Intro-to-GLMs.qmd#def-glm), use `AIC()` on the two fits, with no refit.
+Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](Intro-to-GLMs.qmd#def-predictors).
 `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero --- effectively functioning as variable selection [@wood2017generalized, §5.4].
-Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero;
+Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero.
 `select = TRUE` extends that floor all the way down.
-This refit makes AIC comparisons more honest because the GAM is then allowed to "discover" that a predictor's smooth shouldn't be there at all.
+The GAM is then allowed to "discover" that a predictor's smooth shouldn't be there at all.
 
 ## Checking the fit
 
