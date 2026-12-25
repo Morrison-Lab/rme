@@ -3,7 +3,7 @@
 
 <!-- no-figure: arithmetic for one covariate vector, which has no curve or data to plot -->
 
-Consider a person with covariate vector $\vx = \tp{(1, 2)}$ and [log-odds](#def-logodds) $\logodds = 0$,
+Consider a person with [covariate vector](#def-predictors) $\vx = \tp{(1, 2)}$ and [log-odds](#def-logodds) $\logodds = 0$,
 so that $\prob = \expitf{0} = 1/2$.
 By @thm-d_pi_d_beta:
 
@@ -13,13 +13,13 @@ $$
 &= \vx \prob (1-\prob)
 && \text{(gradient of fitted probability w.r.t. coefficients)}
 \\
-&= \ub{\pmat{1 \\ 2}}_{2 \times 1} \cdot \frac{1}{2} \cdot \frac{1}{2}
+&= \ubf{\pmat{1 \\ 2}}{2 \times 1} \cdot \frac{1}{2} \cdot \frac{1}{2}
 && \text{(substitute } \vx \text{ and } \prob \text{)}
 \\
-&= \ub{\pmat{1/4 \\ 1/2}}_{2 \times 1}
+&= \ubf{\pmat{1/4 \\ 1/2}}{2 \times 1}
 && \text{(multiplication)}
 \ea
 $$ {#eq-d-pi-d-beta-exm}
 
-A small increase of 0.01 in the coefficient of the covariate raises this person's fitted probability by about $0.01 \cdot 1/2 = 0.005$.
+An increase of 0.01 in the [coefficient](#def-linear-predictor) of the [covariate](#def-predictors) raises this person's [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) by about $0.01 \cdot 1/2 = 0.005$.
 :::

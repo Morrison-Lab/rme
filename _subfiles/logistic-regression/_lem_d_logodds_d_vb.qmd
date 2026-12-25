@@ -2,8 +2,11 @@
 
 #### Derivative of log-odds with respect to coefficients
 
+The derivative of the [log-odds](#def-logodds) $\logodds$ with respect to the [coefficients](#def-linear-predictor) $\vb$
+is the [covariate vector](#def-predictors) $\vx$:
+
 $$
-\ub{\red{\derivf{\logodds}{\vb}}}_{(p+1) \times 1} = \ub{\red{\vx}}_{(p+1) \times 1}
+\ubf{\red{\derivf{\logodds}{\vb}}}{(p+1) \times 1} = \ubf{\red{\vx}}{(p+1) \times 1}
 $${#eq-d_eta_d_vb}
 
 :::

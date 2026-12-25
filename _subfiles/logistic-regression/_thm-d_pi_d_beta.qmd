@@ -2,12 +2,12 @@
 
 #### Gradient of fitted probability w.r.t. coefficients
 
-The [gradient](@mds:def-gradient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) probability with respect to the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$
-is the [covariate vector](Intro-to-GLMs.qmd#def-predictors) $\vx$ times $\prob (1-\prob)$:
+The gradient $\derivf{\prob}{\vb}$ of the [fitted](@sds:def-fitted-model) probability $\prob$ with respect to the [coefficients](#def-linear-predictor) $\vb$
+is the [covariate vector](#def-predictors) $\vx$ times $\prob (1-\prob)$:
 
 $$
-\ub{\derivf{\prob}{\vb}}_{(p+1) \times 1}
-= \ub{\red{\vx}}_{(p+1) \times 1} \ub{\teal{\prob (1-\prob)}}_{1 \times 1}
+\ubf{\derivf{\prob}{\vb}}{(p+1) \times 1}
+= \ubf{\red{\vx}}{(p+1) \times 1} \ubf{\teal{\prob (1-\prob)}}{1 \times 1}
 $$ {#eq-d-pi-d-beta}
 
 :::
@@ -30,7 +30,3 @@ $$
 \ea
 $$ {#eq-d-pi-d-beta-proof}
 :::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-d-pi-d-beta.qmd >}}

@@ -3,28 +3,28 @@
 
 <!-- no-figure: arithmetic with two observations, which has no curve or data to plot -->
 
-Take the two observations of @exm-logistic-score-comp as the whole data set,
+Take the two [observations](@sds:def-observation) of @exm-logistic-score-comp as the whole [data set](@sds:def-data-set),
 again at $\vb = \mathbf{0}_{2 \times 1}$.
-The matrix form of @thm-logistic-score-fn gives:
+The [matrix](@lads:def-matrix) form of @thm-logistic-score-fn gives:
 
 $$
 \ba
-\vec{\llik'}(\vb)
-&= \tp{\mX} \veps
+\scorev(\vb)
+&= \tprod{\mX}{\veps}
 && \text{(logistic-model score function)}
 \\
-&= \ub{\pmat{1 & 1 \\ 2 & 3}}_{2 \times 2} \ub{\pmat{1/2 \\ -1/2}}_{2 \times 1}
+&= \ubf{\pmat{1 & 1 \\ 2 & 3}}{2 \times 2} \ubf{\pmat{1/2 \\ -1/2}}{2 \times 1}
 && \text{(substitute the covariate vectors and the errors)}
 \\
-&= \ub{\pmat{1/2 - 1/2 \\ 1 - 3/2}}_{2 \times 1}
+&= \ubf{\pmat{1/2 - 1/2 \\ 1 - 3/2}}{2 \times 1}
 && \text{(matrix-vector multiplication)}
 \\
-&= \ub{\pmat{0 \\ -1/2}}_{2 \times 1}
+&= \ubf{\pmat{0 \\ -1/2}}{2 \times 1}
 && \text{(subtraction)}
 \ea
 $$ {#eq-logistic-score-fn-exm}
 
-Adding the two score components (@eq-logistic-score-comp-exm-1 and @eq-logistic-score-comp-exm-2) gives the same vector.
+The [sum](@mds:def-summation) of the two results in @exm-logistic-score-comp is the same [vector](@lads:def-column-vector).
 The second element is negative,
-so lowering the coefficient of the covariate a little increases the [log-likelihood](@sds:def-loglik).
+so lowering the [coefficient](#def-linear-predictor) of the [covariate](#def-predictors) a little increases the [log-likelihood](@sds:def-loglik).
 :::

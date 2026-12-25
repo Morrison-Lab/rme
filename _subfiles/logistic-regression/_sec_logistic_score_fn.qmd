@@ -16,9 +16,19 @@
 
 {{< include _subfiles/logistic-regression/_thm_logistic_score_comp.qmd >}}
 
+{{< include _subfiles/logistic-regression/_notes-logistic-score-comp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-comp.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_thm_logistic_score_fn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-fn.qmd >}}
 
 {{< slidebreak >}}
 

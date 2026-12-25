@@ -2,17 +2,17 @@
 
 #### Per-observation log-likelihood component
 
-Let $\prob_i$ be the [event probability](@pds:def-probability) of observation $i$,
+Let $\prob_i$ be the [event probability](@pds:def-probability) of [observation](@sds:def-observation) $i$,
 let $\odds_i$ be its [odds](#def-odds),
 and let $\logodds_i$ be its [log-odds](#def-logodds).
-The [log-likelihood](@sds:def-loglik) component of that observation is:
+The [log-likelihood](@sds:def-loglik) component of that observation is its outcome times its log-odds, minus the [log](@mds:def-natural-log) of one plus its odds:
 
 $$\llik_i(\prob_i) = \outvar_i \logodds_i - \logf{1+\odds_i}$$ {#eq-logistic-loglik-component}
 
 :::
 
 ::: proof
-@eq-logistic-loglik-component-steps starts from the log of the [Bernoulli](@pds:def-bernoulli) [likelihood](@sds:def-likelihood)
-and ends at this expression,
+@eq-logistic-loglik-component-steps starts from the [log](@mds:def-natural-log) of the [Bernoulli](@pds:def-bernoulli) [likelihood](@sds:def-lik)
+and ends at the right-hand side of @eq-logistic-loglik-component,
 with one algebraic operation on each line.
 :::

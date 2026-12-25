@@ -1,11 +1,10 @@
 :::{#thm-logistic-score-comp}
 #### Score component for one observation
 
-The score component of observation $i$ is its [covariate vector](#def-predictors) times its [error](#def-error)
-$\err_i \eqdef \outvar_i - \mean_i$,
-where $\mean_i \eqdef \condE{\Outvar_i}{\vX_i = \vx_i}$:
+The score component of observation $i$ is its [covariate vector](#def-predictors) times its [error](@pds:def-deviation-pop-mean)
+$\err_i \eqdef \err(\outvar_i|\vX_i=\vx_i)$:
 
-$$\ub{\magenta{\vec{\llik_i'}(\vb)}}_{(p+1) \times 1} = \ub{\magenta{\vx_i}}_{(p+1) \times 1} \ub{\magenta{\err_i}}_{1 \times 1}$${#eq-score-comp}
+$$\ubf{\magenta{\scorevi(\vb)}}{(p+1) \times 1} = \ubf{\magenta{\vx_i}}{(p+1) \times 1} \ubf{\magenta{\err_i}}{1 \times 1}$${#eq-score-comp}
 :::
 
 ::: proof
@@ -17,7 +16,7 @@ and
 
 $$
 \ba
-\magenta{\vec{\llik_i'}(\vb)}
+\magenta{\scorevi(\vb)}
 &= \red{\derivf{\logodds_i}{\vb}}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
 && \text{(chain rule applied to the score component)}
 \\
@@ -36,17 +35,12 @@ $$
 && \text{(factor out } \vx_i \text{)}
 \\ &= \vx_i (\outvar_i - \mean_i)
 && \text{(Bernoulli conditional mean: } \prob_i = \mean_i \text{)}
+\\ &= \vx_i (\outvar_i - \Expp[\Outvar_i|\vX_i=\vx_i])
+&& \text{(definition: } \mean_i \eqdef \Expp[\Outvar_i|\vX_i=\vx_i] \text{)}
+\\ &= \vx_i \ \err(\outvar_i|\vX_i=\vx_i)
+&& \text{(definition of the error: } \err(\outvar|\vX=\vx) \eqdef \outvar - \Expp[\Outvar|\vX=\vx] \text{)}
 \\ &= \magenta{\vx_i \err_i}
-&& \text{(definition of the error)}
+&& \text{(abbreviation: } \err_i \eqdef \err(\outvar_i|\vX_i=\vx_i) \text{)}
 \ea
 $$ {#eq-score-comp-proof}
 :::
-
-::: notes
-
-This last expression is essentially the same as we found in [linear regression](Linear-models-overview.qmd#eq-scorefun-linreg).
-:::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-logistic-score-comp.qmd >}}

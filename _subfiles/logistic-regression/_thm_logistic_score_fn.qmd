@@ -2,14 +2,15 @@
 
 #### Logistic-model score function
 
-Let $\ub{\mX}_{n \times (p+1)}$ be the [design matrix](@sds:def-design-matrix), whose $i^{th}$ row is $\tp{\vx_i}$,
-and let $\ub{\veps}_{n \times 1}$ be the vector of the errors $\eps_i$.
+The [score function](@sds:def-score) is the transposed design matrix times the vector of errors.
+Let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix), whose $i^{th}$ row is $\tp{\vx_i}$,
+and let $\ubf{\veps}{\nobs \times 1}$ be the vector of the [errors](@pds:def-deviation-pop-mean) $\eps_i$.
 Then:
 
 $$
-\brown{\vec{\llik'}(\vb)}
-= \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{\eps_i}_{1 \times 1}
-= \brown{\ub{\tp{\mX}}_{(p+1) \times n} \ub{\veps}_{n \times 1}}
+\brown{\scorev(\vb)}
+= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}
+= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\veps}{\nobs \times 1}}
 $${#eq-logit-score}
 
 :::
@@ -19,21 +20,17 @@ Combine @lem-score-logistic and @thm-logistic-score-comp:
 
 $$
 \ba
-\brown{\vec{\llik'}(\vb)} &= \sumin \magenta{\vec{\llik_i'}(\vb)}
+\brown{\scorev(\vb)} &= \sumin \magenta{\scorevi(\vb)}
 && \text{(the score decomposes over observations)}
 \\
-&= \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{\eps_i}_{1 \times 1}
+&= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}
 && \text{(score component for one observation)}
 \\
-&= \ub{\pmat{\vx_1 & \cdots & \vx_n}}_{(p+1) \times n} \ub{\pmat{\eps_1 \\ \vdots \\ \eps_n}}_{n \times 1}
+&= \ubf{\pmat{\vx_1 & \cdots & \vx_{\nobs}}}{(p+1) \times \nobs} \ubf{\pmat{\eps_1 \\ \vdots \\ \eps_{\nobs}}}{\nobs \times 1}
 && \text{(definition of matrix-vector multiplication)}
 \\
-&= \brown{\ub{\tp{\mX}}_{(p+1) \times n} \ub{\veps}_{n \times 1}}
+&= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\veps}{\nobs \times 1}}
 && \text{(the columns of } \tp{\mX} \text{ are the rows of } \mX \text{)}
 \ea
 $$ {#eq-logit-score-proof}
 :::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-logistic-score-fn.qmd >}}

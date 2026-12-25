@@ -24,6 +24,10 @@ $${#eq-logit-hessian-i}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exm-d-pi-d-beta.qmd >}}
+
+{{< slidebreak >}}
+
 Using @thm-d_pi_d_beta:
 
 $$

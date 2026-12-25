@@ -2,8 +2,12 @@
 
 #### Chain rule applied to the score component
 
+By the chain rule,
+the [score](@sds:def-score) component of observation $i$ is a combination of two gradients,
+the gradient of its [log-odds](#def-logodds) $\logodds_i$ and the gradient of its [odds](#def-odds) $\odds_i$:
+
 $$
-\magenta{\vec{\llik_i'}(\vb)}
+\magenta{\scorevi(\vb)}
 = \red{\derivf{\logodds_i}{\vb}}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
 $$ {#eq-logistic-score-comp-chain}
 
@@ -15,7 +19,7 @@ and apply the [vector chain rule](@mds:thm-chain-vec):
 
 $$
 \ba
-\magenta{\vec{\llik_i'}(\vb)}
+\magenta{\scorevi(\vb)}
    &\eqdef \deriv{\vb} \llik_i(\vb)
 && \text{(definition of the score component)}
 \\ &= \deriv{\vb}\paren{\outvar_i \logodds_i - \logf{1+\odds_i}}
