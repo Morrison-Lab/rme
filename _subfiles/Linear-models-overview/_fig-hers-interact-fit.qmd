@@ -21,6 +21,7 @@ plotly::plot_ly(
   ) |>
   plotly::layout(
     scene = list(
+      aspectmode = "cube",
       xaxis = list(title = "Age (yr)"),
       yaxis = list(title = "BMI (kg/m\u00b2)"),
       zaxis = list(title = "LDL (mg/dL)")
@@ -54,6 +55,7 @@ plotly::plot_ly(
   ) |>
   plotly::layout(
     scene = list(
+      aspectmode = "cube",
       xaxis = list(title = "Age (yr)"),
       yaxis = list(title = "BMI (kg/m\u00b2)"),
       zaxis = list(title = "LDL (mg/dL)")
@@ -66,7 +68,7 @@ Fitted regression surface from [Model @eq-hers-interact]
 
 :::
 
-Fitted regression surface from [Model @eq-hers-interact],
+Regression surface [fitted](@sds:def-fitted-model) by [Model @eq-hers-interact],
 drawn over the patients in each statin group.
 The surface is the same in both panels.
 
