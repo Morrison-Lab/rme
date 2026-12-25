@@ -1,0 +1,20 @@
+::: notes
+Within each statin group, the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) show no clear curve (@fig-hers-resid-fitted),
+so the linearity assumption looks reasonable for age and BMI.
+The spread of the residuals grows only slightly at higher fitted values,
+indicating at most mild non-constant [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+The QQ plot (@fig-hers-qq) bends above the reference line in the upper tail,
+reflecting the right skew of LDL --- a mild departure from normality.
+With several thousand observations,
+the central limit theorem makes inference about the model coefficients robust to this mild non-normality.
+Both statin groups show the same skewness.
+
+The two groups differ in their centers.
+The mean residual is `r round(hers_resid_means[["no"]], 1)` mg/dL among patients not taking statins
+and `r round(hers_resid_means[["yes"]], 1)` mg/dL among patients taking them.
+If the model were correct,
+both [means](@sds:def-sample-mean) would be close to zero.
+The model leaves out statin use,
+so it [predicts](Linear-models-overview.qmd#def-predicted-value) LDL values that are too low for the first group
+and too high for the second.
+:::

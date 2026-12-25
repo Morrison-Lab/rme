@@ -1,54 +1,12 @@
-::: notes
-We check whether the assumptions of the parallel-planes model
-(`hers_lm1`, @eq-hers-parallel, fitted in @tbl-hers-lm1) hold
-by examining [residuals](linear-model-diagnostics.qmd#def-resid-fitted) vs. fitted values (to assess linearity and [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked))
-and a [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) (to assess normality of residuals).
-Plots are faceted by statin use to check for group-level residual patterns.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics_notes-1.qmd >}}
 
 #### Residuals vs fitted for `hers_lm1`
 
-:::{#fig-hers-resid-fitted}
-
-```{r}
-#| code-fold: true
-#| fig-alt: "Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins."
-hers_diag <- hers |>
-  dplyr::mutate(
-    .fitted = fitted(hers_lm1),
-    .resid = residuals(hers_lm1)
-  )
-
-ggplot(hers_diag, aes(x = .fitted, y = .resid)) +
-  geom_point(alpha = 0.3) +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  facet_wrap(~statins, labeller = label_both) +
-  xlab("Fitted values") +
-  ylab("Residuals") +
-  theme_bw()
-```
-
-Residuals vs fitted values for `hers_lm1` (parallel planes model)
-
-:::
+{{< include _subfiles/Linear-models-overview/_fig-hers-resid-fitted.qmd >}}
 
 #### QQ plot for `hers_lm1`
 
-:::{#fig-hers-qq}
-
-```{r}
-#| code-fold: true
-#| fig-alt: "Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end."
-ggplot(hers_diag, aes(sample = .resid)) +
-  stat_qq() +
-  stat_qq_line() +
-  facet_wrap(~statins, labeller = label_both) +
-  theme_bw()
-```
-
-QQ plot of residuals for `hers_lm1` (parallel planes model)
-
-:::
+{{< include _subfiles/Linear-models-overview/_fig-hers-qq.qmd >}}
 
 ```{r}
 #| code-fold: true
@@ -61,23 +19,4 @@ hers_resid_means <- tapply(
 hers_resid_means
 ```
 
-::: notes
-Within each statin group, the residuals show no clear curve (@fig-hers-resid-fitted),
-so the linearity assumption looks reasonable for age and BMI;
-their spread grows only slightly at higher fitted values,
-indicating at most mild non-constant [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
-The QQ plot (@fig-hers-qq) bends above the reference line in the upper tail,
-reflecting the right skew of LDL --- a mild departure from normality.
-With several thousand observations,
-the central limit theorem makes inference about the model coefficients robust to this mild non-normality.
-Both statin groups show the same skewness.
-
-The two groups differ in their centers.
-The mean residual is `r round(hers_resid_means[["no"]], 1)` mg/dL among patients not taking statins
-and `r round(hers_resid_means[["yes"]], 1)` mg/dL among patients taking them.
-If the model were correct,
-both means would be close to zero.
-The model leaves out statin use,
-so it predicts LDL values that are too low for the first group
-and too high for the second.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics_notes-2.qmd >}}

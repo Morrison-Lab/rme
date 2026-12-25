@@ -54,7 +54,7 @@ hers_emm_weights |>
   )
 ```
 
-[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean LDL after one year by hormone therapy group in HERS,
+[Estimated](@sds:def-estimate) mean LDL after one year by hormone therapy group in HERS,
 with equal weights <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 and with weights [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 

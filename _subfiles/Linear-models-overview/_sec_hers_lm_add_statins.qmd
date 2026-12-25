@@ -1,4 +1,4 @@
-The [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of the parallel-planes model have different means in the two statin groups (@fig-hers-resid-fitted).
+The [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of the parallel-planes model have different [means](@sds:def-sample-mean) in the two statin groups (@fig-hers-resid-fitted).
 We therefore add statin use ($V$) to the model,
 together with its [interaction](Intro-to-GLMs.qmd#def-interaction) with BMI from @eq-hers-strat-interact:
 
@@ -10,50 +10,18 @@ $$ {#eq-hers-age-bmi-statins}
 @tbl-hers-statin-models compares this model with the parallel-planes model
 and with a model that has no interaction ($\regcoef_{BV} = 0$).
 
-::: {#tbl-hers-statin-models}
-
-```{r}
-#| code-fold: true
-hers_lm3 <- update(hers_lm1, . ~ . + statins)
-hers_lm4 <- update(hers_lm3, . ~ . + BMI:statins)
-hers_statin_models <- list(
-  "Age, BMI" = hers_lm1,
-  "Age, BMI, statins" = hers_lm3,
-  "Age, BMI, statins, BMI x statins" = hers_lm4
-)
-hers_statin_table <- data.frame(
-  sd = sapply(hers_statin_models, sigma),
-  aic = sapply(hers_statin_models, AIC),
-  bic = sapply(hers_statin_models, BIC)
-)
-knitr::kable(
-  hers_statin_table,
-  digits = 1,
-  col.names = c("Residual SD (mg/dL)", "AIC", "BIC")
-)
-```
-
-Adding statin use improves the `hers` parallel-planes model much more than adding the interaction does.
-
-:::
+{{< include _subfiles/Linear-models-overview/_tbl-hers-statin-models.qmd >}}
 
 ```{r}
 #| include: false
 hers_statin_lrt <- lmtest::lrtest(hers_lm3, hers_lm4)
 ```
 
-Adding statin use lowers the [AIC](@sds:def-aic) by `r round(hers_statin_table$aic[1] - hers_statin_table$aic[2])`.
-The interaction lowers it by only `r round(hers_statin_table$aic[2] - hers_statin_table$aic[3])` more
-([likelihood ratio test](@sds:sec-lrt-mles) $p = `r signif(hers_statin_lrt[["Pr(>Chisq)"]][2], 2)`$),
+Adding statin use lowers the [AIC](@sds:def-aic) by `r round(hers_statin_table$aic[1] - hers_statin_table$aic[2])`. <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
+The interaction lowers it by only `r round(hers_statin_table$aic[2] - hers_statin_table$aic[3])` more,
 and the [BIC](@sds:def-bic) barely changes.
+The [likelihood ratio test](@sds:sec-lrt-mles) of the interaction gives a [p-value](@sds:def-p-value) of `r signif(hers_statin_lrt[["Pr(>Chisq)"]][2], 1)`.
 We prefer @eq-hers-age-bmi-statins,
-because the AIC and the test both favor keeping the interaction.
+because the AIC and the likelihood ratio test both favor keeping the interaction.
 
-::: notes
-Even this model leaves most of the variation in LDL unexplained:
-its $R^2$ is `r round(summary(hers_lm4)$r.squared, 2)`.
-
-Statin use was not randomized in HERS,
-so its [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) compares patients who did and did not take statins;
-it does not estimate the effect of statins.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_add_statins_notes-1.qmd >}}

@@ -1,0 +1,14 @@
+:::{#fig-hers-qq-lm2}
+
+```{r}
+#| code-fold: true
+ggplot(hers_diag2, aes(sample = .resid)) +
+  stat_qq() +
+  stat_qq_line() +
+  facet_wrap(~statins, labeller = label_both) +
+  theme_bw()
+```
+
+[QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
+
+:::

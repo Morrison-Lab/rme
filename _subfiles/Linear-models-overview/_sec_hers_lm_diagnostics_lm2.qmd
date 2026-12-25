@@ -1,58 +1,11 @@
-::: notes
-We repeat the same checks for the [interaction](Intro-to-GLMs.qmd#def-interaction) model
-(`hers_lm2`, @eq-hers-interact, fitted in @tbl-hers-lm2).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics_lm2_notes-1.qmd >}}
 
 #### Residuals vs fitted for `hers_lm2`
 
-:::{#fig-hers-resid-fitted-lm2}
-
-```{r}
-#| code-fold: true
-#| fig-alt: "Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins."
-hers_diag2 <- hers |>
-  dplyr::mutate(
-    .fitted = fitted(hers_lm2),
-    .resid = residuals(hers_lm2)
-  )
-
-ggplot(hers_diag2, aes(x = .fitted, y = .resid)) +
-  geom_point(alpha = 0.3) +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  facet_wrap(~statins, labeller = label_both) +
-  xlab("Fitted values") +
-  ylab("Residuals") +
-  theme_bw()
-```
-
-[Residuals](linear-model-diagnostics.qmd#def-resid-fitted) vs [fitted values](Linear-models-overview.qmd#def-fitted-value) for `hers_lm2` (interaction model)
-
-:::
+{{< include _subfiles/Linear-models-overview/_fig-hers-resid-fitted-lm2.qmd >}}
 
 #### QQ plot for `hers_lm2`
 
-:::{#fig-hers-qq-lm2}
+{{< include _subfiles/Linear-models-overview/_fig-hers-qq-lm2.qmd >}}
 
-```{r}
-#| code-fold: true
-ggplot(hers_diag2, aes(sample = .resid)) +
-  stat_qq() +
-  stat_qq_line() +
-  facet_wrap(~statins, labeller = label_both) +
-  theme_bw()
-```
-
-[QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
-
-:::
-
-::: notes
-The residual and QQ plots for the interaction model
-(@fig-hers-resid-fitted-lm2, @fig-hers-qq-lm2)
-look essentially identical to those for the parallel-planes model:
-adding the age-BMI interaction barely changes the residual structure,
-and it leaves the gap between the statin groups in place.
-This similarity previews the model-selection result ---
-the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) (@tbl-hers-lrt) shows the interaction
-does not improve the fit enough to justify the extra parameter.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_diagnostics_lm2_notes-2.qmd >}}

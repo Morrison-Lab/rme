@@ -1,0 +1,23 @@
+:::{#fig-hers-resid-fitted}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins."
+hers_diag <- hers |>
+  dplyr::mutate(
+    .fitted = fitted(hers_lm1),
+    .resid = residuals(hers_lm1)
+  )
+
+ggplot(hers_diag, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.3) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  facet_wrap(~statins, labeller = label_both) +
+  xlab("Fitted values") +
+  ylab("Residuals") +
+  theme_bw()
+```
+
+Residuals vs fitted values for `hers_lm1` (parallel planes model)
+
+:::
