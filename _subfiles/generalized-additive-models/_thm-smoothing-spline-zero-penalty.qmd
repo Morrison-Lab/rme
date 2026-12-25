@@ -12,6 +12,7 @@ so the training residual sum of squares $\sumin (y_i - \est{g}_\l(x_i))^2$ appro
 
 ::: proof
 
+This proof combines the solutions to @exr-smoothing-penalty-zero and @exr-smoothing-penalty-training-rss. <!-- check-term-links: allow: ordinary English in a cross-reference sentence -->
 Write $\RSS(g) \eqdef \sumin \devof{\outvari}{g(\predvari)}^2$ and $\text{Rough}(g) \eqdef \int g^{\prime\prime}(t)^2 \, dt$.
 Let $g_0$ be the [natural cubic spline](#def-natural-cubic-spline) that has its [knots](@lds:def-knot) at the $\predvari$
 and passes through every [data](@sds:def-data-set) [point](@lads:def-real-coordinate-space).

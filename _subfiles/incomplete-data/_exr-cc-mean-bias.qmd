@@ -1,0 +1,12 @@
+:::{#exr-cc-mean-bias}
+#### The proportion among the complete cases
+
+Half of a [population](@sds:def-population) has a disease.
+Let $\Outvar = 1$ for a diseased person and $\Outvar = 0$ for a healthy one.
+The study records disease status with [probability](@pds:def-probability) 0.4 for a diseased person,
+and with probability 0.8 for a healthy one.
+A person whose status is recorded is a [complete case](#def-complete-case),
+with $C = 1$.
+
+Find the [proportion](@mds:def-proportion) of the complete cases who are diseased.
+:::

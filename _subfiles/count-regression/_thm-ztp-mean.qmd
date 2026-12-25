@@ -1,0 +1,11 @@
+:::{#thm-ztp-mean}
+#### The mean of a zero-truncated Poisson distribution is larger than its parameter
+
+Let $\Outvar$ have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mean_0$.
+Then the [mean](@pds:def-expectation) of $\Outvar$ is $\mean_0$ divided by the $\Pois(\mean_0)$ [probability](@pds:def-probability) of a positive [count](@sds:def-count),
+and it is larger than $\mean_0$:
+
+$$
+\Ef{\Outvar} = \frac{\mean_0}{1 - \expf{-\mean_0}} > \mean_0
+$$ {#eq-ztp-mean}
+:::

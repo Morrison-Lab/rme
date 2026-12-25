@@ -1,0 +1,16 @@
+:::{#def-exponential-correlation}
+#### Exponential correlation function
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article gives this function -->
+
+The **exponential correlation function** makes the [correlation](@pds:def-correlation) $\Cors{\Noise_i}{\Noise_j}$ between two [errors](@pds:def-deviation-pop-mean) fall with the [distance](@lads:def-euclidean-distance) $\genentd{i}{j}$ between their places
+[@wikipedia_covariance_function; @rms2e, Section 7.5]:
+
+$$
+\Cors{\Noise_i}{\Noise_j} \eqdef \expf{-\genentd{i}{j} / \rho}
+$$ {#eq-exponential-correlation}
+
+The parameter $\rho > 0$ is a distance.
+The larger it is,
+the farther the correlation reaches.
+:::

@@ -5,8 +5,8 @@ bw <-
   mutate(
     predlm2 = predict(bw_lm2),
     residlm2 = weight - predlm2,
-    std_resid = residlm2 / sigma(bw_lm2),
-    # std_resid_builtin = rstandard(bw_lm2), # uses leverage
+    # same values as rstandard(bw_lm2):
+    std_resid = residlm2 / (sigma(bw_lm2) * sqrt(1 - hatvalues(bw_lm2))),
     sqrt_abs_std_resid = std_resid |> abs() |> sqrt()
   )
 ```
@@ -52,7 +52,7 @@ bw |>
 
 ##### `sqrt(abs(std_resid))` vs fitted
 
-Compare with `autoplot(bw_lm2, 3)` (note: `autoplot` uses leverage-adjusted `rstandard()`)
+This plot shows the same points as `autoplot(bw_lm2, 3)`. <!-- check-term-links: allow: "points" here are marks on the plot, in their everyday sense -->
 
 ```{r}
 bw |>

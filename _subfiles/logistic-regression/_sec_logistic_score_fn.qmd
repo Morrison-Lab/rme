@@ -1,3 +1,5 @@
+<!-- No slidebreak here: the section heading shares its slide with the first lemma. -->
+
 {{< include _subfiles/logistic-regression/_lem_score_logistic.qmd >}}
 
 {{< slidebreak >}}
@@ -16,9 +18,19 @@
 
 {{< include _subfiles/logistic-regression/_thm_logistic_score_comp.qmd >}}
 
+{{< include _subfiles/logistic-regression/_notes-logistic-score-comp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-comp.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_thm_logistic_score_fn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-fn.qmd >}}
 
 {{< slidebreak >}}
 

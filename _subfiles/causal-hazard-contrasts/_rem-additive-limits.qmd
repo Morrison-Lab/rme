@@ -1,0 +1,31 @@
+:::{#rem-additive-limits}
+#### Limits on reading a hazard difference as an effect
+
+- *The balance is between two different groups of people.*
+  @thm-additive-balance compares the treated people who are still [at risk](#def-number-at-risk) with the untreated people who are.
+  They needn't be the same kind of people in ways that $Z$ leaves out
+  [@martinussen2020subtleties, Section 3.5].
+- *The conditions of @thm-causal-haz-diff are strong.*
+  They ask for a $Z$ that explains everything that the two [potential](#def-potential-outcomes) event times share, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  and for [hazards](#def-hazard) that are additive given that $Z$.
+  If both hold in a [randomized experiment](causal-inference.qmd#sec-causal-rct) with [consistency](#def-consistency),
+  the hazard difference in @cor-additive-collapse is also the always-survivors' difference, <!-- check-term-links: allow: a plain subtraction of two hazards -->
+  even when nobody measured $Z$.
+  The authors say that additive hazards are often unlikely for such a rich $Z$
+  [@martinussen2020subtleties, Section 3.5].
+- *A good fit doesn't show that the hazards are additive given $Z$.*
+  With only $A$ in the model, $\psi(t)$ can be any function,
+  so an [additive hazards model](#def-additive-haz) fits every two-group trial.
+  In @exm-hr-becomes-one, the two groups' hazards are equal after year 4,
+  although the treatment still protects people with the same [frailty](#def-frailty).
+  In that example, the frailty multiplies the hazards,
+  so the treatment's effect on the hazard depends on the frailty,
+  and the hazards aren't additive given it.
+
+The [Cox model](#def-ph-model) has no balance result like @thm-additive-balance,
+as the second treatment in @exm-additive-balance shows.
+@aalen2015does describe this problem for randomized trials that are analyzed with a Cox model:
+when the treatment has an effect and the Cox model leaves out causes of the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+later [risk sets](#def-risk-set) can lose the balance that randomization gave,
+even without [censoring](#def-right-censor).
+:::

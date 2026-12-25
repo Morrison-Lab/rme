@@ -1,0 +1,17 @@
+:::{#def-partial-residual}
+#### Partial residual
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited book gives this formula -->
+
+The **partial residual** of [observation](@sds:def-observation) $i$ for [predictor](Intro-to-GLMs.qmd#def-predictors) $j$ in a [logistic regression model](logistic-regression.qmd#def-logistic-regression) is
+[@rms2e, Section 10.4; @rocke2021epi204]
+
+$$
+\resid_{ij}^{\text{partial}} \eqdef \eb_j \predvar_{ij} + \frac{\devof{\outvar_i}{\eprob_i}}{\eprob_i \devof{1}{\eprob_i}}
+$$ {#eq-partial-residual}
+
+where $\eb_j$ is the [estimated](@sds:def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor),
+$\predvar_{ij}$ is the value of the predictor,
+$\outvar_i$ is the [outcome](Intro-to-GLMs.qmd#def-outcome) (coded 0 for no and 1 for yes),
+and $\eprob_i$ is the [predicted probability](@sds:def-predicted-probability).
+:::

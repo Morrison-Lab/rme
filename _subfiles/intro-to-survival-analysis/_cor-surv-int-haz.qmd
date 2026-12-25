@@ -1,0 +1,79 @@
+:::{#cor-surv-int-haz}
+#### Survival function from the cumulative hazard
+
+<!-- local-definition-ok: rme integrates the hazard from 0, for a time-to-event variable that everyone survives past 0; pds integrates from minus infinity -->
+
+Suppose that $T$ is a [continuous random variable](@pds:def-continuous-rv)
+whose [density function](@pds:def-pdf) is [continuous at](@mds:def-continuous) all but [finitely many](@mcs:def-finite-set) times.
+Suppose also that everyone survives past time 0,
+and that some people survive past time $t$:
+
+$$\survf{0} = 1, \quad \survf{t} > 0$$ {#eq-surv-int-haz-start}
+
+Then, by @thm-h-logS, the [survival function](#def-surv-fn) is the [exponential](@mds:def-exponential-function)
+of minus the [integral](@mds:def-riemann-integral) of the [hazard function](#def-hazard):
+
+$$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
+:::
+
+{{< slidebreak >}}
+
+:::{.proof}
+
+Surviving past time $t$ requires surviving past every earlier time $u$,
+so the [survival function](#def-surv-fn) is positive all the way from 0 to $t$:
+
+$$\survf{u} \ge \survf{t}, \quad \survf{t} > 0$$ {#eq-prf-surv-int-haz-positive}
+
+The [logarithm](@mds:def-natural-log) of $\survf{u}$ is therefore defined at these times.
+It is also [continuous](@mds:def-continuous),
+because a [continuous random variable](@pds:def-continuous-rv) has no single time with positive [probability](@pds:def-probability).
+By @thm-h-logS, the [derivative](@mds:def-derivative) of $-\log{\survf{u}}$ is $\haz(u)$,
+except at the [finitely many](@mcs:def-finite-set) times where the [density function](@pds:def-pdf) isn't [continuous](@mds:def-continuous).
+Those times split the period from 0 to $t$ into stretches.
+On every [closed interval](@mcs:def-closed-interval) inside a stretch,
+the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives the [integral](@mds:def-riemann-integral) of the [hazard](#def-hazard)
+as the change in $-\log{\survf{u}}$.
+Now let the ends of the [interval](@mcs:def-interval) approach the ends of the stretch.
+The change in $-\log{\survf{u}}$ approaches its change over the whole stretch,
+because $-\log{\survf{u}}$ is continuous.
+The integral approaches the integral over the whole stretch,
+because the pieces left out shrink to zero width.
+If the hazard has no [upper bound](@mds:def-upper-bound) near an end,
+this [limit](@mds:def-limit) defines the integral there.
+Adding the stretches cancels the values where they meet:
+
+$$
+\ba
+\int_{u=0}^t \haz(u) du
+&= \int_{u=0}^t \deriv{u}\cb{-\log{\survf{u}}} du
+\\ &\quad \text{(hazard from the survival function)}
+\\ &= \cb{-\log{\survf{t}}} - \cb{-\log{\survf{0}}}
+\\ &\quad \text{(fundamental theorem of calculus)}
+\\ &= -\log{\survf{t}} + \log{\survf{0}}
+\\ &\quad \text{(subtracting a negative)}
+\\ &= -\log{\survf{t}} + \log{1}
+\\ &\quad \text{(} \survf{0} = 1 \text{)}
+\\ &= -\log{\survf{t}} + 0
+\\ &\quad \text{(} \log{1} = 0 \text{)}
+\\ &= -\log{\survf{t}}
+\\ &\quad \text{(add 0)}
+\ea
+$$ {#eq-prf-surv-int-haz}
+
+Now solve @eq-prf-surv-int-haz for $\survf{t}$:
+
+$$
+\ba
+-\log{\survf{t}} &= \int_{u=0}^t \haz(u) du
+\\ &\quad \text{(swap sides)}
+\\ \log{\survf{t}} &= -\int_{u=0}^t \haz(u) du
+\\ &\quad \text{(multiply by } -1 \text{)}
+\\ \expf{\log{\survf{t}}} &= \expf{-\int_{u=0}^t \haz(u) du}
+\\ &\quad \text{(exponentiate both sides)}
+\\ \survf{t} &= \expf{-\int_{u=0}^t \haz(u) du}
+\\ &\quad \text{(exponentiating undoes the logarithm)}
+\ea
+$$ {#eq-prf-surv-int-haz-solve}
+
+:::

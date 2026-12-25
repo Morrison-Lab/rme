@@ -1,0 +1,70 @@
+::: proof
+Given the [risk set](#def-risk-set) and one failure at $t_i$,
+[the probability that a given subject is the one who fails](#lem-ph-which-subject) is the subject's share of the [risk-set score total](#def-ph-risk-set-score).
+That share uses the subject's [risk score](#def-risk-score) at $t_i$, with the [coefficients](@lads:def-linear-combination) $\vb(t_i)$.
+That result uses only the [hazards](#def-hazard) at $t_i$,
+so it also applies when $\vb(t)$ changes over time.
+Its approximation becomes an equality as the time step, $\Delta t$, shrinks to 0.
+So the [expected](@pds:def-expectation) [covariate vector](@sds:def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](#def-ph-risk-set-mean) at $\vb(t_i)$:
+
+$$
+\ba
+\condE{\vec{r}^S_i}{\risksetf{t_i}}
+&= \condE{\vx_{(i)}}{\risksetf{t_i}} - \samplemean{\vx}{i}(\evb) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(definition; the mean at } \evb \text{ is fixed)}
+\\
+&= \samplemean{\vx}{i}(\vb(t_i)) - \samplemean{\vx}{i}(\evb)
+\\ &\quad \text{(expected covariate vector)}
+\\
+&\approx \samplemean{\vx}{i}(\evb) + \mat{V}_i(\evb) \devof{\vb(t_i)}{\evb} - \samplemean{\vx}{i}(\evb)
+\\ &\quad \text{(linear approximation at } \evb \text{)}
+\\
+&= \underbrace{\mat{V}_i(\evb)}_{p \times p} \dims{\devof{\vb(t_i)}{\evb}}{p \times 1}
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-schoenfeld-mean-steps}
+
+The [linear approximation](@mds:def-linear-approximation) uses the [derivative](@mds:def-derivative) of the risk-set covariate mean,
+which is [the risk-set covariance matrix](fitting-proportional-hazards-models.qmd#eq-ph-deriv-mean).
+
+The [partial Hessian](#thm-ph-partial-hessian) is minus the [sum](@mds:def-summation) of the $K$ [risk-set covariance matrices](#def-ph-risk-set-cov) $\mat{V}_i(\evb)$.
+They are nearly the same,
+so each one is close to their average:
+
+$$
+\ba
+\mat{V}_i(\evb)
+&\approx \avgto{j}{K} \mat{V}_j(\evb)
+&& \text{(nearly equal)}
+\\
+&= \frac{1}{K} \cb{-\hess^*(\evb)}
+&& \text{(partial Hessian)}
+\ea
+$$ {#eq-schoenfeld-mean-cov}
+
+Substitute @eq-schoenfeld-mean-steps and @eq-schoenfeld-mean-cov into @eq-scaled-schoenfeld:
+
+$$
+\ba
+\condE{\vec{r}^{SS}_i}{\risksetf{t_i}}
+&= \evb + K \inv{-\hess^*(\evb)} \condE{\vec{r}^S_i}{\risksetf{t_i}}
+\\ &\quad \text{(expectation of a linear function)}
+\\
+&\approx \evb + K \inv{-\hess^*(\evb)} \mat{V}_i(\evb) \devof{\vb(t_i)}{\evb}
+\\ &\quad \text{(expected Schoenfeld residual)}
+\\
+&\approx \evb + K \inv{-\hess^*(\evb)} \frac{1}{K} \cb{-\hess^*(\evb)} \devof{\vb(t_i)}{\evb}
+\\ &\quad \text{(nearly equal covariance matrices)}
+\\
+&= \evb + \inv{-\hess^*(\evb)} \cb{-\hess^*(\evb)} \devof{\vb(t_i)}{\evb}
+\\ &\quad \text{(cancel } K \text{)}
+\\
+&= \evb + \devof{\vb(t_i)}{\evb}
+\\ &\quad \text{(a matrix times its inverse)}
+\\
+&= \vb(t_i)
+\\ &\quad \text{(cancel } \evb \text{)}
+\ea
+$$ {#eq-scaled-schoenfeld-steps}
+
+:::
