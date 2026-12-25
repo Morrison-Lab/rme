@@ -35,9 +35,9 @@ rr_by_age$observed <-
   doctors$rate[doctors$smoking == "non-smoker"]
 ```
 
-The [estimate](@sds:def-estimate) $\est{\regcoef}_I = `r round(b_int, 3)`$ is negative (p = `r signif(p_int, 1)`). <!-- check-macro-expansions: allow: the macro that the check names is not defined yet -->
+The [estimate](@sds:def-estimate) $\ecoef{I} = `r round(b_int, 3)`$ is negative (p = `r signif(p_int, 1)`).
 By @eq-sol-doctors-rr-by-age,
-each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by $\expf{\est{\regcoef}_I} \approx `r sprintf("%.2f", exp(b_int))`$. <!-- check-macro-expansions: allow: the macro that the check names is not defined yet -->
+each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by $\expf{\ecoef{I}} \approx `r sprintf("%.2f", exp(b_int))`$.
 @fig-doctors-rr-by-age shows it falling from `r sprintf("%.1f", rr_by_age$fitted[1])` in the youngest group
 to `r sprintf("%.1f", rr_by_age$fitted[5])` in the oldest.
 The single rate ratio in @exm-doctors-offset hides this pattern.
@@ -46,7 +46,7 @@ The single rate ratio in @exm-doctors-offset hides this pattern.
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, with a confidence interval that narrows and then crosses a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7."
+#| fig-alt: "Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7."
 ggplot(rr_by_age) +
   aes(x = age_group, y = fitted) +
   geom_hline(yintercept = 1, linetype = "dashed") +
