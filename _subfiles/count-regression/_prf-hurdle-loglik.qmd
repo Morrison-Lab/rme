@@ -1,0 +1,3 @@
+::: proof
+@sol-hurdle-loglik derives this result.
+:::

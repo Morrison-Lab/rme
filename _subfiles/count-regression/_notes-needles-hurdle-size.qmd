@@ -1,0 +1,10 @@
+::: notes
+```{r}
+#| include: false
+hurdle_n_pos <- sum(needles_used$shared_syr > 0)
+```
+
+Only `r hurdle_n_pos` participants in this fit shared any syringes,
+and the second part has `r length(glmmTMB::fixef(hurdle_nb)$cond)` [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+so its [estimates](@sds:def-estimate) are imprecise.
+:::
