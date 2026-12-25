@@ -1,0 +1,49 @@
+:::{#exm-linear-adjustment-omitted}
+#### Leaving out an interaction that the model needs
+
+Suppose that we fit the model of @thm-linear-adjustment
+to the population of @exm-linear-adjustment-interaction,
+which has an interaction:
+
+```{r}
+#| label: linear-adjustment-omitted
+#| code-fold: show
+severity_cells <- data.frame(
+  severe = c(0, 0, 1, 1),
+  treated = c(0, 1, 0, 1),
+  patients = c(480, 120, 120, 280),
+  outcome = c(8, 10, 18, 30)
+)
+fit_without <- lm(
+  outcome ~ treated + severe,
+  data = severity_cells,
+  weights = patients
+)
+fit_with <- lm(
+  outcome ~ treated * severe,
+  data = severity_cells,
+  weights = patients
+)
+
+gcomp_ate <- function(fit, cells) {
+  treated <- predict(fit, transform(cells, treated = 1))
+  untreated <- predict(fit, transform(cells, treated = 0))
+  weighted.mean(treated - untreated, cells$patients)
+}
+
+c(
+  coefficient_without = coef(fit_without)[["treated"]],
+  gcomp_without = gcomp_ate(fit_without, severity_cells),
+  coefficient_with = coef(fit_with)[["treated"]],
+  gcomp_with = gcomp_ate(fit_with, severity_cells)
+)
+```
+
+Only G-computation with the interaction in the model gives the ATE,
+`r round(gcomp_ate(fit_with, severity_cells), 1)`.
+Without the interaction,
+the treatment coefficient and G-computation agree with each other,
+but both give `r round(coef(fit_without)[["treated"]], 1)`.
+G-computation does not repair a model that is wrong.
+
+:::

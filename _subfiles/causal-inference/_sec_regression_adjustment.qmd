@@ -52,30 +52,32 @@ G-computation is easily generalized to:
 When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var)
 and the regression model is linear,
 G-computation simplifies to the
-**adjusted treatment coefficient** from a [linear regression](Linear-models-overview.qmd#def-lm-general-form):
+**adjusted treatment coefficient** from a [linear regression](Linear-models-overview.qmd#def-lm-general-form)
+if the model has no treatment-covariate [interactions](Intro-to-GLMs.qmd#def-interaction):
 
-$$Y = \beta_0 + \beta_A A + \tp{\vbeta_L} \vec{L} + \varepsilon$$
+{{< slidebreak >}}
 
-Under [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability),
-and [positivity](#def-positivity),
-the coefficient $\beta_A$ equals
-the average causal effect of $A$ on $Y$:
+{{< include _subfiles/causal-inference/_thm-linear-adjustment.qmd >}}
 
-$$
-\ba
-\text{ATE}
-&\eqdef \E{Y(1) - Y(0)} && \text{(definition of ATE)}
-\\&= \E{Y(1)} - \E{Y(0)} && \text{(linearity of expectation)}
-\\&= \E{\E{Y(1) \mid \vec{L}}} - \E{\E{Y(0) \mid \vec{L}}} && \text{(law of iterated expectations)}
-\\&= \E{\E{Y \mid A = 1, \vec{L}}} - \E{\E{Y \mid A = 0, \vec{L}}} && \text{(consistency and conditional exchangeability)}
-\\&= \E{\beta_0 + \beta_A (1) + \tp{\vbeta_L} \vec{L}} - \E{\beta_0 + \beta_A (0) + \tp{\vbeta_L} \vec{L}} && \text{(linear outcome model specification)}
-\\&= \paren{\beta_0 + \beta_A + \tp{\vbeta_L} \E{\vec{L}}} - \paren{\beta_0 + \tp{\vbeta_L} \E{\vec{L}}} && \text{(linearity of expectation)}
-\\&= \beta_A && \text{(algebraic simplification)}
-\ea
-$$
+{{< include _subfiles/causal-inference/_prf-linear-adjustment.qmd >}}
 
-Thus, when the outcome model is correctly specified and contains no treatment-covariate [interactions](Intro-to-GLMs.qmd#def-interaction),
-$\beta_A$ directly identifies the ATE.
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-linear-adjustment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_thm-linear-adjustment-interaction.qmd >}}
+
+{{< include _subfiles/causal-inference/_prf-linear-adjustment-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-linear-adjustment-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-linear-adjustment-omitted.qmd >}}
 
 ::: notes
 
@@ -83,7 +85,7 @@ The regression adjustment estimator for the ATE
 is equivalent to G-computation
 when the outcome model is linear and has no treatment-covariate interactions.
 When there are interactions,
-G-computation and regression adjustment can give different estimates.
-G-computation is preferred in that case.
+G-computation averages the treatment effect over the covariates,
+and the treatment coefficient alone does not.
 
 :::

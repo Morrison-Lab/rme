@@ -1,0 +1,19 @@
+:::{#thm-linear-adjustment}
+#### Without interactions, the treatment coefficient is the average treatment effect
+
+Suppose that [consistency](#def-consistency),
+conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
+and [positivity](#def-positivity) hold.
+Suppose also that the outcome model is linear
+and has no treatment-covariate [interactions](#def-interaction):
+
+$$
+\condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}
+= \beta_0 + \beta_A a + \underbrace{\tp{\vbeta_L}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
+$$ {#eq-linear-adjustment}
+
+Then the [ATE](#def-ate) is the coefficient of the treatment:
+
+$$\text{ATE} = \beta_A$$
+
+:::

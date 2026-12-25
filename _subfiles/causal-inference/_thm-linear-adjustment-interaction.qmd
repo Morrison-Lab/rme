@@ -1,0 +1,21 @@
+:::{#thm-linear-adjustment-interaction}
+#### With interactions, the average treatment effect also depends on the covariate means
+
+Suppose that [consistency](#def-consistency),
+conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
+and [positivity](#def-positivity) hold.
+Suppose also that the outcome model is linear,
+with an [interaction](#def-interaction) between the treatment and each covariate:
+
+$$
+\condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}
+= \beta_0 + \beta_A a
++ \underbrace{\tp{\vbeta_L}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
++ a \underbrace{\tp{\vbeta_{AL}}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
+$$ {#eq-linear-adjustment-interaction}
+
+Then the [ATE](#def-ate) is the treatment effect at the mean of the covariates:
+
+$$\text{ATE} = \beta_A + \tp{\vbeta_{AL}} \E{\vec{L}}$$
+
+:::

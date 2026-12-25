@@ -1,0 +1,14 @@
+:::{#exm-linear-adjustment}
+#### Reading the average effect from one coefficient
+
+In the population of @exm-exchangeability-strata,
+the mean outcomes of the untreated patients are 8 (mild) and 18 (severe),
+and those of the treated patients are 10 (mild) and 20 (severe).
+One linear model with no interaction gives all four means:
+
+$$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l$$
+
+By @thm-linear-adjustment, the ATE is the coefficient of the treatment, 2.
+@exm-standardization finds the same value by standardizing.
+
+:::
