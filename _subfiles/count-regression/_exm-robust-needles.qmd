@@ -1,0 +1,78 @@
+:::{#exm-robust-needles}
+#### Four standard errors for homelessness
+
+The needle-sharing [Poisson model](count-regression.qmd#def-poisson-reg) and the [negative binomial model](#def-nb-reg) both [estimate](@sds:def-estimate) a [rate ratio](count-regression.qmd#def-rate-ratio-patterns) for homelessness.
+For the Poisson model, we compare the usual [standard error](@sds:def-SE),
+the [quasipoisson](#def-quasipoisson) one, and the [robust](#def-robust-se) one:
+
+```{r}
+#| code-fold: show
+homeless <- "homelesshomeless"
+theta_needles <- sum(residuals(glm1, type = "pearson")^2) / df.residual(glm1)
+homeless_se <- data.frame(
+  method = c("Poisson", "Quasipoisson", "Poisson, robust", "Negative binomial"),
+  log_rr = c(
+    rep(coef(glm1)[[homeless]], 3), glmmTMB::fixef(glm1_nb)$cond[[homeless]]
+  ),
+  se = sqrt(c(
+    vcov(glm1)[homeless, homeless],
+    theta_needles * vcov(glm1)[homeless, homeless],
+    sandwich::sandwich(glm1)[homeless, homeless],
+    vcov(glm1_nb)$cond[homeless, homeless]
+  ))
+)
+homeless_se <- transform(
+  homeless_se,
+  rr = exp(log_rr),
+  low = exp(log_rr - qnorm(0.975) * se),
+  high = exp(log_rr + qnorm(0.975) * se)
+)
+```
+
+::: {#tbl-robust-needles}
+
+```{r}
+#| code-fold: true
+knitr::kable(
+  homeless_se[c("method", "se", "rr", "low", "high")],
+  digits = c(0, 2, 1, 1, 1),
+  col.names = c(
+    "Method", "Standard error", "Rate ratio", "Lower limit", "Upper limit"
+  )
+)
+```
+
+[Standard error](@sds:def-SE) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) for homelessness, and the [rate ratio](count-regression.qmd#def-rate-ratio-patterns) with its 95% [confidence interval](@sds:def-confidence-interval), by method
+
+:::
+
+In @tbl-robust-needles, the usual [Poisson](@pds:def-poisson) standard error is far too small.
+The [robust standard error](#def-robust-se) is `r sprintf("%.1f", homeless_se$se[3] / homeless_se$se[1])` times as large.
+It is also larger than the quasipoisson one, and close to the [negative binomial](#def-nb-reg) one.
+[Quasipoisson regression](#def-quasipoisson) multiplies every standard error by the same number,
+so it cannot show that one [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) needs a larger correction than another.
+@fig-robust-needles shows the effect of this choice on the [confidence interval](@sds:def-confidence-interval).
+The usual Poisson confidence interval suggests that the rate ratio is known within a factor of 2,
+but the others are much wider, and the robust one reaches a rate ratio of 1.
+
+::: {#fig-robust-needles}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Rate ratio for homelessness with a 95% confidence interval, for four methods, on a logarithmic scale. The Poisson interval is narrow, from about 4 to 8. The quasipoisson interval runs from about 1.6 to 22. The robust interval runs from just below 1 to about 37, and the negative binomial interval from about 1.3 to 44."
+ggplot(homeless_se) +
+  aes(
+    x = rr, xmin = low, xmax = high,
+    y = factor(method, levels = rev(method))
+  ) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_pointrange() +
+  scale_x_log10() +
+  labs(x = "Rate ratio for homelessness", y = NULL) +
+  theme_bw()
+```
+
+[Rate ratio](count-regression.qmd#def-rate-ratio-patterns) for homelessness and its 95% [confidence interval](@sds:def-confidence-interval), by method
+
+:::
+:::

@@ -1,0 +1,3 @@
+::: proof
+@sol-robust-two-group derives this result.
+:::

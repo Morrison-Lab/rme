@@ -1,0 +1,13 @@
+:::{#thm-robust-two-group}
+#### The robust variance of a two-group log rate ratio is a sum of one term per group
+
+A [Poisson regression model](count-regression.qmd#def-poisson-reg) has one [binary covariate](@sds:def-binary-var).
+In group $k$, let $D_k$ be the positive [sum](@mds:def-summation) of the [counts](@sds:def-count),
+and let $S_k$ be the sum of the squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\paren{\outvar_\iobs - \emean_\iobs}^2$.
+The [robust variance estimate](#def-sandwich-variance) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) $\eb_1$ is a sum of one term per group,
+$S_k$ divided by the [square](@mds:def-square) of $D_k$:
+
+$$
+\evar_R\paren{\eb_1} = \frac{S_0}{D_0^2} + \frac{S_1}{D_1^2}
+$$ {#eq-thm-robust-two-group}
+:::

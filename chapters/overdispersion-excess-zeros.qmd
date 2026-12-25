@@ -106,6 +106,52 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_sec-quasipoisson.qmd >}}
 
+{{< slidebreak >}}
+
+## Robust standard errors
+
+<!-- No slidebreak here: the heading shares its slide with the def-sandwich-variance div. -->
+
+{{< include _subfiles/count-regression/_def-sandwich-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-robust-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-robust-meaning.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-robust-two-group.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-robust-agreement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-robust-needles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-robust-small-samples.qmd >}}
+
 # Zero-inflation
 
 ## Models for zero-inflated counts

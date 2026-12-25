@@ -1,0 +1,10 @@
+:::{#exr-robust-two-group}
+#### The robust variance of a log rate ratio
+
+A [Poisson regression model](count-regression.qmd#def-poisson-reg) has one [binary covariate](@sds:def-binary-var) $\predvar$.
+Its value is 0 in one group, and 1 in the other.
+In group $k$, let $D_k$ be the [sum](@mds:def-summation) of the [counts](@sds:def-count), which is positive,
+and let $S_k$ be the sum of the squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\paren{\outvar_\iobs - \emean_\iobs}^2$.
+
+Find the [sandwich variance estimate](#def-sandwich-variance) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) $\eb_1$.
+:::

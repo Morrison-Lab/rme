@@ -1,0 +1,72 @@
+:::{#sol-robust-two-group}
+In the [Poisson regression model](count-regression.qmd#def-poisson-reg), the [covariate vector](@sds:def-slr-covariate-vector) $\vx_\iobs$ is $\tp{(1, 0)}$ in group 0 and $\tp{(1, 1)}$ in group 1.
+The [fitted values](Linear-models-overview.qmd#def-fitted-value) $\emean_\iobs$ add up to $D_k$ in each group,
+so $\matr{A}$ is the [matrix](@lads:def-matrix) in the [two-group standard error theorem](count-regression.qmd#thm-pois-two-group-se), and its [inverse](@lads:def-matrix-inverse) is known:
+
+$$
+\underbrace{\inv{\matr{A}}}_{2 \times 2}
+= \frac{1}{D_0 D_1}
+\underbrace{\begin{bmatrix}
+D_1 & -D_1 \\
+-D_1 & D_0 + D_1
+\end{bmatrix}}_{2 \times 2}
+$$ {#eq-sol-robust-inverse}
+
+The middle of the sandwich has the same pattern as $\matr{A}$, with $S_k$ in place of $D_k$:
+
+$$
+\underbrace{\sumtof{\iobs}{\nobs}{\paren{\outvar_\iobs - \emean_\iobs}^2 \, \oprod{\vx_\iobs}{\vx_\iobs}}}_{2 \times 2}
+= \underbrace{\begin{bmatrix}
+S_0 + S_1 & S_1 \\
+S_1 & S_1
+\end{bmatrix}}_{2 \times 2}
+$$ {#eq-sol-robust-middle}
+
+The [variance](@pds:def-variance) of $\eb_1$ is the lower-right element of the [product](@mds:def-product).
+It uses the second [row of](@lads:def-matrix-row) $\inv{\matr{A}}$ on both sides:
+
+$$
+\ba
+\evar_R\paren{\eb_1}
+&= \frac{1}{\paren{D_0 D_1}^2}
+\underbrace{\begin{bmatrix} -D_1 & D_0 + D_1 \end{bmatrix}}_{1 \times 2}
+\underbrace{\begin{bmatrix}
+S_0 + S_1 & S_1 \\
+S_1 & S_1
+\end{bmatrix}}_{2 \times 2}
+\underbrace{\begin{bmatrix} -D_1 \\ D_0 + D_1 \end{bmatrix}}_{2 \times 1}
+\\ &\quad \text{(second row times middle times second column)}
+\\ &= \frac{1}{\paren{D_0 D_1}^2}
+\underbrace{\begin{bmatrix} -D_1 & D_0 + D_1 \end{bmatrix}}_{1 \times 2}
+\underbrace{\begin{bmatrix}
+-D_1 \paren{S_0 + S_1} + \paren{D_0 + D_1} S_1 \\
+-D_1 S_1 + \paren{D_0 + D_1} S_1
+\end{bmatrix}}_{2 \times 1}
+\\ &\quad \text{(multiply the last two factors)}
+\\ &= \frac{1}{\paren{D_0 D_1}^2}
+\underbrace{\begin{bmatrix} -D_1 & D_0 + D_1 \end{bmatrix}}_{1 \times 2}
+\underbrace{\begin{bmatrix}
+-D_1 S_0 - D_1 S_1 + D_0 S_1 + D_1 S_1 \\
+-D_1 S_1 + D_0 S_1 + D_1 S_1
+\end{bmatrix}}_{2 \times 1}
+\\ &\quad \text{(distribute)}
+\\ &= \frac{1}{\paren{D_0 D_1}^2}
+\underbrace{\begin{bmatrix} -D_1 & D_0 + D_1 \end{bmatrix}}_{1 \times 2}
+\underbrace{\begin{bmatrix}
+D_0 S_1 - D_1 S_0 \\
+D_0 S_1
+\end{bmatrix}}_{2 \times 1}
+\\ &\quad \text{(cancel } D_1 S_1 \text{ in each row)}
+\\ &= \frac{-D_1 \paren{D_0 S_1 - D_1 S_0} + \paren{D_0 + D_1} D_0 S_1}{\paren{D_0 D_1}^2}
+\\ &\quad \text{(multiply the last two factors)}
+\\ &= \frac{-D_0 D_1 S_1 + D_1^2 S_0 + D_0^2 S_1 + D_0 D_1 S_1}{\paren{D_0 D_1}^2}
+\\ &\quad \text{(distribute)}
+\\ &= \frac{D_1^2 S_0 + D_0^2 S_1}{\paren{D_0 D_1}^2}
+\\ &\quad \text{(cancel } D_0 D_1 S_1 \text{)}
+\\ &= \frac{D_1^2 S_0}{D_0^2 D_1^2} + \frac{D_0^2 S_1}{D_0^2 D_1^2}
+\\ &\quad \text{(split the fraction)}
+\\ &= \frac{S_0}{D_0^2} + \frac{S_1}{D_1^2}
+\\ &\quad \text{(cancel the common factor in each fraction)}
+\ea
+$$ {#eq-sol-robust-two-group}
+:::

@@ -1,0 +1,59 @@
+:::{#exm-robust-two-group}
+#### A robust standard error for eight counts
+
+Two groups of four people have these [counts](@sds:def-count), all with the same [exposure](@pds:def-exposure):
+
+```{r}
+#| code-fold: show
+eight <- data.frame(
+  group = rep(c(0, 1), each = 4),
+  y = c(0, 0, 1, 3, 0, 1, 2, 9)
+)
+eight_sums <- eight |>
+  dplyr::mutate(.by = group, fitted = mean(y)) |>
+  dplyr::summarize(.by = group, counts = sum(y), squares = sum((y - fitted)^2))
+d_k <- eight_sums$counts
+s_k <- eight_sums$squares
+var_usual <- sum(1 / d_k)
+var_robust <- sum(s_k / d_k^2)
+
+fit_eight <- glm(y ~ group, family = stats::poisson, data = eight)
+stopifnot(
+  fit_eight$converged,
+  all.equal(var_robust, sandwich::sandwich(fit_eight)["group", "group"])
+)
+```
+
+The [sums](@mds:def-summation) of the counts are $D_0 = `r d_k[1]`$ and $D_1 = `r d_k[2]`$,
+and the sums of squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) are $S_0 = `r s_k[1]`$ and $S_1 = `r s_k[2]`$.
+Both $S_k$ are larger than $D_k$, so the counts vary more than a [Poisson model](count-regression.qmd#def-poisson-reg) allows.
+By @thm-robust-two-group, the [robust standard error](#def-robust-se) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) is
+
+<!-- check-tautological-equations: allow -->
+$$
+\sqrt{\frac{`r s_k[1]`}{`r d_k[1]`^2} + \frac{`r s_k[2]`}{`r d_k[2]`^2}} \approx `r sprintf("%.2f", sqrt(var_robust))`
+$$ {#eq-exm-robust-two-group}
+
+The `sandwich` package gives the same value.
+The usual [standard error](@sds:def-SE) is $\sqrt{1 / `r d_k[1]` + 1 / `r d_k[2]`} \approx `r sprintf("%.2f", sqrt(var_usual))`$, which is too small for these counts.
+@fig-robust-two-group shows the counts and the [mean](@sds:def-sample-mean) of each group.
+The larger dot is two people with the same count.
+
+::: {#fig-robust-two-group}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Counts for two groups of four people. Group 0 has counts 0, 0, 1 and 3, with a mean of 1. Group 1 has counts 0, 1, 2 and 9, with a mean of 3. The larger dot at count 0 in group 0 stands for two people. In group 1, one count of 9 lies far above the mean."
+library(ggplot2)
+ggplot(eight) +
+  aes(x = factor(group), y = y) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "red") +
+  geom_count(show.legend = FALSE) +
+  labs(x = "Group", y = "Count") +
+  theme_bw()
+```
+
+[Counts](@sds:def-count) in two groups of four people, with the [mean](@sds:def-sample-mean) of each group as a red line
+
+:::
+:::

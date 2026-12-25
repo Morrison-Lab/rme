@@ -15,29 +15,9 @@ remain identical to standard Poisson regression,
 their estimated [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are scaled by $\sqrt{\eth}$.
 This approach provides valid standard errors and [$p$-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
 when overdispersion is multiplicative.
-That validity comes from the assumed mean-variance relationship itself.
-A sandwich (robust) variance estimator also uses the residuals,
-but it does not require the model's variance function to be correct;
-it accumulates the squared residuals across observations
-instead of scaling the variance formula the model supplied.
-Its validity therefore does not depend on that variance function
-being the right one,
-only on the mean model being approximately correct
-[@vittinghoff2e, §4.7.3.6 for linear regression;
-@vittinghoff2e, §8.3.1 for the generalized linear model case].
-The quasipoisson scaling has no such guarantee:
-its single $\eth$ is estimated under the assumption of proportionality,
-so if the variance is not proportional to the mean,
+That validity comes from the assumed mean-variance relationship itself:
+if the [variance](@pds:def-variance) is not [proportional](@mds:def-proportional) to the mean,
 the scaled standard errors are simply wrong.
-
-Robust standard errors are not a free improvement, though.
-For linear regression, @vittinghoff2e [§4.7.3.6] reports simulations
-in which robust standard errors can be too small
-in samples as large as 250 observations,
-and recommends the more conservative HC3 estimator at those sizes.
-The specific remedy is a linear-model construction,
-but the caution about small samples is worth carrying over
-to the sample sizes many epidemiological studies actually have.
 
 The quasipoisson approach is simpler to implement
 than the negative binomial model,
