@@ -1,0 +1,30 @@
+:::{#exm-var-fitted-slr-bw}
+#### Variance of the estimated mean birthweight at three gestational ages
+
+<!-- no-figure: the example compares a formula with software output at three ages; the next example draws the band -->
+
+We regress birthweight on gestational age alone.
+We then compute the [variance](@pds:def-variance) in @eq-var-fitted-slr at the average age,
+1.5 weeks before it, and three weeks before it,
+with $\ss$ replaced by its [estimate](@sds:def-estimate) $\es^2$:
+
+```{r}
+#| label: var-fitted-slr-bw
+#| code-fold: show
+bw_slr <- lm(weight ~ age, data = bw)
+age_mean <- mean(bw$age)
+s_aa <- sum((bw$age - age_mean)^2)
+slr_ages <- tibble(age = age_mean - c(0, 1.5, 3))
+slr_variances <- slr_ages |>
+  dplyr::mutate(
+    by_formula =
+      sigma(bw_slr)^2 * (1 / nrow(bw) + (age - age_mean)^2 / s_aa),
+    by_predict =
+      predict(bw_slr, newdata = slr_ages, se.fit = TRUE)$se.fit^2
+  )
+slr_variances
+```
+
+@eq-var-fitted-slr agrees with `predict()`.
+Three weeks from the average age, the variance is `r round(slr_variances$by_formula[3] / slr_variances$by_formula[1], 1)` times as large as at the average age.
+:::

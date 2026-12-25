@@ -1,6 +1,5 @@
 ```{r}
 #| label: beetles-lik-centered-fig
-odds_inv <- function(omega) (1 + omega^-1)^-1
 lik_beetles0 <- function(beta_0, beta_1) {
   beetles |>
     mutate(

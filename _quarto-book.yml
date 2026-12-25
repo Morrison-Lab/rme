@@ -58,6 +58,7 @@ book:
        - chapters/automated-predictor-selection.qmd
        - chapters/intro-multilevel-models.qmd
        - chapters/generalized-additive-models.qmd
+       - chapters/incomplete-data.qmd
        - chapters/spatial-statistics.qmd
     - part: chapters/time-to-event-models.qmd
       chapters:
@@ -135,6 +136,7 @@ format:
     include-in-header:
       - file: pdf-koppa.tex
       - file: pdf-tables.tex
+      - file: pdf-fit-math.tex
       - text: |
           \usepackage{makeidx}
           \makeindex

@@ -1,0 +1,19 @@
+:::{#exm-missing-data-mechanism}
+#### A laboratory's detection limit
+
+<!-- no-figure: the mechanism takes only two values, which the equation states -->
+
+Suppose a laboratory can't detect an LDL value under 20 mg/dL,
+and records every other value.
+Whatever the baseline LDL $\predvar$ is, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+the [mechanism](#def-missing-data-mechanism) for year 1 LDL is
+
+$$
+\pi(\predvar, \outvar) =
+\begin{cases}
+0 & \text{if } \outvar < 20 \\
+1 & \text{if } \outvar \ge 20
+\end{cases}
+$$ {#eq-exm-missing-data-mechanism}
+
+:::

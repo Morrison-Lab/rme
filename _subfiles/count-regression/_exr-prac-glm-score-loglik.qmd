@@ -1,0 +1,37 @@
+::: {#exr-prac-glm-score}
+#### Score equations for a Poisson GLM
+(adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 4)
+
+Consider the Poisson log-linear model
+$\logf{\mean_i} = \regcoef_0 + \regcoef_1 \predvar_i$,
+with $\Outvar_i \given \predvar_i \simind \Pois(\mean_i)$.
+
+Derive the [log-likelihood](@sds:def-loglik)
+$\llik(\regcoef_0, \regcoef_1; \vy, \vx)$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Observations are independent, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+so the [log-likelihood](@sds:def-loglik) is the sum of the log [probability mass functions](@pds:def-pmf): <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+\llik(\regcoef_0, \regcoef_1; \vy, \vx)
+&= \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i - \logf{\outvar_i!}}
+&& \text{(sum of Poisson log pmfs)}
+\\
+&= \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i} - \sumtof{i}{\nobs}{\logf{\outvar_i!}}
+&& \text{(split the sum)}
+\\
+&= \sumtof{i}{\nobs}{\outvar_i (\regcoef_0 + \regcoef_1 \predvar_i) - \exp{\regcoef_0 + \regcoef_1 \predvar_i}} - \sumtof{i}{\nobs}{\logf{\outvar_i!}}
+&& \text{(substitute the model for } \logf{\mean_i} \text{ and } \mean_i \text{)}
+\ea
+$$ {#eq-prac-glm-score-loglik}
+
+The last [sum](@mds:def-summation) does not depend on the [coefficients](#def-linear-predictor),
+so it drops out of the [derivatives](@mds:def-derivative).
+
+:::

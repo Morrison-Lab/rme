@@ -32,6 +32,10 @@ From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
 - the [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model)
 - [hazard ratios and the people still at risk](proportional-hazards-models.qmd#sec-hr-selection)
 
+From the [Additive Hazards Models](additive-hazards-models.qmd) chapter:
+
+- the [additive hazards model](#def-additive-haz)
+
 From the [Causal Inference](causal-inference.qmd) chapter:
 
 - [potential outcomes](causal-inference.qmd#def-potential-outcomes)
@@ -91,6 +95,37 @@ From the [Causal Inference](causal-inference.qmd) chapter:
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-hazard-contrasts/_rem-causal-hr-assumptions.qmd >}}
+
+# Additive hazards {#sec-causal-additive}
+<!-- No slidebreak here: the heading shares its slide with the thm-additive-balance div. -->
+
+{{< include _subfiles/causal-hazard-contrasts/_thm-additive-balance.qmd >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_prf-additive-balance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_cor-additive-collapse.qmd >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_prf-additive-collapse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_exm-additive-balance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_thm-causal-haz-diff.qmd >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_prf-causal-haz-diff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_exm-causal-haz-diff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-hazard-contrasts/_rem-additive-limits.qmd >}}
 
 # Further reading
 

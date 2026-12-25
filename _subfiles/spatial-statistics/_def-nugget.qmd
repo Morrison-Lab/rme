@@ -1,0 +1,16 @@
+:::{#def-nugget}
+#### Nugget
+
+<!-- wiktionary-link: allow: the statistical sense has no dictionary entry, and the cited Wikipedia article defines it -->
+
+The **nugget** $\nu$ of a spatial [correlation](@pds:def-correlation) function is the amount by which it falls short of 1
+for two places that are almost next to each other
+[@wikipedia_variogram].
+For $\nu \in [0, 1)$,
+the [exponential correlation function](#def-exponential-correlation) for two different places becomes [@pinheiro2026nlme]
+
+$$
+\Cors{\Noise_i}{\Noise_j} \eqdef \devof{1}{\nu} \expf{-\genentd{i}{j} / \rho}
+$$ {#eq-nugget}
+
+:::

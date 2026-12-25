@@ -1,0 +1,8 @@
+:::{#def-atu}
+#### Average Treatment Effect on the Untreated (ATU)
+
+The **Average Treatment Effect on the Untreated** is the expected
+difference in potential outcomes
+among units who did not receive treatment:
+$$\text{ATU} \eqdef \E{Y(1) - Y(0) \mid A = 0} = \E{Y(1) \mid A = 0} - \E{Y(0) \mid A = 0}$$
+:::

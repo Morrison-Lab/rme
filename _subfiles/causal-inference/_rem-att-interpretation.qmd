@@ -1,0 +1,6 @@
+:::{#rem-att-interpretation}
+#### Interpretation of the ATT
+
+The ATT answers the question:
+"On average, how much did treatment help the people who received it?"
+:::

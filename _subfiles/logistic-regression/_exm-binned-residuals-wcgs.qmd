@@ -1,0 +1,105 @@
+:::{#exm-binned-residuals-wcgs}
+#### Binned residuals for heart disease
+
+```{r}
+#| label: binned-residuals
+#| code-fold: show
+binned_residuals <- function(fit, sort_by, bins) {
+  bin <- cut(rank(sort_by, ties.method = "min"), bins, labels = FALSE)
+  fitted_prob <- fitted(fit)
+  size <- as.vector(tapply(sort_by, bin, length))
+  data.frame(
+    size = size,
+    x = as.vector(tapply(sort_by, bin, mean)),
+    residual = as.vector(
+      tapply(residuals(fit, type = "response"), bin, mean)
+    ),
+    se = as.vector(
+      sqrt(tapply(fitted_prob * (1 - fitted_prob), bin, sum)) / size
+    )
+  )
+}
+chd_binned <- binned_residuals(
+  chd_individual, fitted(chd_individual), bins = 40
+)
+outside <- sum(abs(chd_binned$residual) > 2 * chd_binned$se)
+
+# the longest run of neighboring bins on one side of 0
+side <- rle(sign(chd_binned$residual))
+last <- cumsum(side$lengths)[which.max(side$lengths)]
+run <- chd_binned[seq(to = last, length.out = max(side$lengths)), ]
+run_expected <- sum(run$size * run$x)
+run_observed <- run_expected + sum(run$size * run$residual)
+```
+
+The model `chd_individual` has `r length(coef(chd_individual)) - 1` [predictors](Intro-to-GLMs.qmd#def-predictors)
+and `r nrow(wcgs_complete)` men,
+and no two of them share a [covariate pattern](@sds:def-covariate-pattern).
+@fig-binned-residuals-wcgs sorts the men by [predicted probability](@sds:def-predicted-probability),
+and shows the [binned residuals](#def-binned-residual).
+We chose 40 [bins](@sds:def-bin) of about equal size,
+nearly 80 men each,
+because fewer bins could hide a trend
+and more would make each dot noisier.
+
+:::{#fig-binned-residuals-wcgs}
+
+```{r}
+#| label: binned-residuals-wcgs-plot
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-alt: >
+#|   Dots for 40 bins of mean residual against mean fitted probability, from
+#|   0.01 to 0.38. Two dashed lines mark two standard
+#|   errors on each side of zero, and widen as the probability grows. Nearly
+#|   all dots lie between them. The first six dots lie under zero, and ten
+#|   dots in a row lie over it, between about 0.08 and 0.15.
+plot_binned <- function(binned, x_label) {
+  ggplot2::ggplot(binned) +
+    ggplot2::aes(x = x, y = residual) + # nolint: object_usage_linter.
+    ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+    ggplot2::geom_line(
+      ggplot2::aes(y = 2 * se), # nolint: object_usage_linter.
+      linetype = "dashed"
+    ) +
+    ggplot2::geom_line(
+      ggplot2::aes(y = -2 * se), # nolint: object_usage_linter.
+      linetype = "dashed"
+    ) +
+    ggplot2::geom_point(colour = "#1F82C0") +
+    ggplot2::labs(x = x_label, y = "Mean residual in the bin") +
+    ggplot2::theme_bw()
+}
+plot_binned(chd_binned, "Mean fitted probability in the bin")
+```
+
+[Binned residuals](#def-binned-residual) of the `chd_individual` model,
+with the men sorted by [predicted probability](@sds:def-predicted-probability).
+The dashed lines are 2 [standard errors](@sds:def-standard-error) from 0.
+
+:::
+
+If the model is right,
+each [outcome](Intro-to-GLMs.qmd#def-outcome) has its [probability](@pds:def-probability) as its [expected value](@pds:def-expectation),
+so a [binned residual](#def-binned-residual) should be near 0.
+The [standard errors](@sds:def-standard-error) come from @thm-binned-residual-variance,
+with each [predicted probability](@sds:def-predicted-probability) in place of the true one.
+About 95% of the dots should then lie between the dashed lines,
+although that percentage is rough for bins with little heart disease.
+Here `r outside` of the 40 dots lies outside.
+
+Look at the pattern as well as the lines.
+A run of `r nrow(run)` neighboring dots lies over 0,
+at predicted probabilities from `r sprintf("%.2f", min(run$x))` to `r sprintf("%.2f", max(run$x))`.
+The model expects `r round(run_expected)` of those men to develop heart disease,
+and `r round(run_observed)` did.
+Such a run is a hint of a poor fit there,
+but not proof.
+
+::: notes
+In R,
+`arm::binnedplot()` can draw its lines from the spread of the [response residuals](#def-response-residual-logistic) within each [bin](@sds:def-bin) instead [@gelman2026arm].
+Such lines are too narrow in a bin where few men developed heart disease,
+so more dots fall outside.
+:::
+:::

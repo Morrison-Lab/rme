@@ -1,0 +1,53 @@
+:::{#exm-prediction-error-mean-sim}
+#### Simulated prediction errors average about zero
+
+To see @thm-prediction-error-mean at work,
+we treat the [fitted](@sds:def-fitted-model) birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the truth.
+We [simulate](@sds:def-simulation-study) the whole process 10,000 times:
+generate new [training data](@sds:def-training-set) with the same babies' ages and sexes,
+refit the model,
+[predict](@pds:def-prediction) the birthweight of a new boy born at 40 weeks,
+and compare the [prediction](@pds:def-prediction) with a birthweight generated for that boy.
+
+```{r}
+#| label: prediction-error-mean-sim
+#| code-fold: show
+n_sims <- 10000
+sim_boy <- data.frame(sex = "male", age = 40)
+true_mean <- predict(bw_lm2, newdata = sim_boy)
+sim_weights <- as.matrix(simulate(bw_lm2, nsim = n_sims, seed = 204))
+sim_coefs <- qr.coef(qr(model.matrix(bw_lm2)), sim_weights)
+# the covariate pattern: intercept, male, age, male-by-age
+sim_predicted <- drop(c(1, 1, 40, 40) %*% sim_coefs)
+set.seed(205)
+sim_new <- rnorm(n_sims, mean = true_mean, sd = sigma(bw_lm2))
+sim_errors <- sim_new - sim_predicted
+c(mean = mean(sim_errors), sd = sd(sim_errors))
+```
+
+::: {#fig-prediction-error-sim}
+
+```{r}
+#| label: prediction-error-sim-plot
+#| fig-alt: >-
+#|   Histogram of 10,000 simulated prediction errors in grams.
+#|   It is bell-shaped and centered at a dashed vertical line at zero,
+#|   and nearly all errors are between -600 and 600.
+ggplot2::ggplot(data.frame(error = sim_errors), ggplot2::aes(x = error)) +
+  ggplot2::geom_histogram(
+    binwidth = 50, boundary = 0, fill = "grey70", color = "white"
+  ) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+  ggplot2::labs(x = "Prediction error (g)", y = "Number of simulations")
+```
+
+Simulated [prediction errors](@pds:def-prediction-error) for a new boy born at 40 weeks, with a dashed line at zero.
+We chose bars that cover 50 g, about a quarter of the [standard deviation](@pds:def-sd),
+because narrower bars rise and fall by chance and much wider ones hide the shape.
+
+:::
+
+A single [prediction error](@pds:def-prediction-error) is often a few hundred grams,
+but the [prediction errors](@pds:def-prediction-error) [average](@sds:def-sample-mean) `r round(mean(sim_errors), 1)` g,
+close to zero (@fig-prediction-error-sim).
+:::

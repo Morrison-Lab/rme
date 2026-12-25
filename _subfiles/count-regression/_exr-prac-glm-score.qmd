@@ -1,87 +1,9 @@
-::: {#exr-prac-glm-score}
-#### Score equations for a Poisson GLM
-(adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 4)
+{{< include _subfiles/count-regression/_exr-prac-glm-score-loglik.qmd >}}
 
-Consider the Poisson log-linear model
-$\logf{\mu_i} = \beta_0 + \beta_1 x_i$,
-with $Y_i \mid x_i \simind \Pois(\mu_i)$.
+{{< slidebreak >}}
 
-**(a)** Write the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
-$\llik(\beta_0, \beta_1; \vy, \vx)$.
+{{< include _subfiles/count-regression/_exr-prac-glm-score-equations.qmd >}}
 
-**(b)** Derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation)
-$\deriv{\beta_0}\llik = 0$
-and
-$\deriv{\beta_1}\llik = 0$.
+{{< slidebreak >}}
 
-**(c)** Interpret the score equations:
-what condition on the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\emu_i$ do they imply?
-:::
-
-::: {.solution}
-
-**(a)**
-
-$$
-\ba
-\llik(\beta_0, \beta_1; \vy, \vx)
-&= \sum_{i=1}^n \paren{y_i \logf{\mu_i} - \mu_i - \logf{y_i!}}
-\\
-&= \sumin \paren{\outvar_i \logf{\mean_i} - \mean_i} - \sumin \logf{\outvar_i!}
-&& \text{(split the sum)}
-\ea
-$$ {#eq-prac-glm-loglik}
-
-where $\logf{\mu_i} = \beta_0 + \beta_1 x_i$,
-so $\mu_i = \exp{\beta_0 + \beta_1 x_i}$.
-
-The last [sum](@mds:def-summation) does not depend on the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
-so it drops out of the [derivatives](@mds:def-derivative).
-
-**(b)**
-
-Using the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) with $\deriv{\beta_j}\mu_i = \mu_i x_{ij}$
-(where $x_{i0} = 1$ and $x_{i1} = x_i$):
-
-$$
-\deriv{\beta_j}\llik
-= \sum_{i=1}^n \paren{\frac{y_i}{\mu_i} - 1}\mu_i x_{ij}
-= \sum_{i=1}^n (y_i - \mu_i) x_{ij}
-$$
-
-Setting the score equations to zero:
-
-$$
-\ba
-\deriv{\beta_0}\llik = 0
-&\;\Rightarrow\; \sum_{i=1}^n (y_i - \mu_i) = 0
-\\
-\deriv{\beta_1}\llik = 0
-&\;\Rightarrow\; \sum_{i=1}^n x_i(y_i - \mu_i) = 0
-\ea
-$$
-
-**(c)**
-
-These equations hold at the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\evb$,
-where $\mu_i$ takes its fitted value
-$\emu_i \eqdef \exp{\eb_0 + \eb_1 x_i}$.
-
-The first equation says $\sum_i y_i = \sum_i \emu_i$:
-the total fitted count equals the total observed count.
-
-The second equation says $\sum_i x_i y_i = \sum_i x_i \emu_i$:
-the fitted counts are balanced against observed counts,
-weighted by $x_i$.
-
-More generally,
-these score equations say that the **[residuals](linear-model-diagnostics.qmd#def-resid-fitted) $(y_i - \emu_i)$
-are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors)
-to each predictor column**:
-for each predictor $j$, the residual vector $(\vy - \est{\vec{\mu}})$ satisfies
-$\tp{\vx_{(j)}}(\vy - \est{\vec{\mu}}) = 0$,
-where $\vx_{(j)} \eqdef \tp{(x_{1j}, \ldots, x_{nj})} \in \reals^n$ is the column of $j$-th
-predictor values across observations.
-This system of equations is the GLM analogue of the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
-
-:::
+{{< include _subfiles/count-regression/_exr-prac-glm-score-interpretation.qmd >}}
