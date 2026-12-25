@@ -1,0 +1,37 @@
+::: proof
+Let $q_t(z)$ be the [probability](@pds:def-probability) in @eq-additive-balance,
+which is the same number in both groups.
+By [the theorem on the hazard of a mixed population](proportional-hazards-models.qmd#thm-population-hazard),
+
+$$
+\ba
+\condhaz{t}{A = a}
+&= \sum_{z} q_t(z) \, \condhaz{t}{a, z}
+&& \text{(mean over } Z)
+\\
+&= \sum_{z} q_t(z) \, \cb{\psi(t) \, a + \omega(t, z)}
+&& \text{(additive hazards)}
+\\
+&= \psi(t) \, a \sum_{z} q_t(z) + \sum_{z} q_t(z) \, \omega(t, z)
+&& \text{(distribute)}
+\\
+&= \psi(t) \, a + \sum_{z} q_t(z) \, \omega(t, z)
+&& \text{(probabilities)}
+\ea
+$$ {#eq-additive-collapse-steps}
+
+The last [sum](@mds:def-summation) is the same for $a = 1$ and $a = 0$,
+so it cancels when we subtract:
+
+$$
+\ba
+\condhaz{t}{A = 1} - \condhaz{t}{A = 0}
+&= \psi(t) \cdot 1 - \psi(t) \cdot 0
+&& \text{(cancel the sums)}
+\\
+&= \psi(t)
+&& \text{(simplify)}
+\ea
+$$ {#eq-additive-collapse-difference}
+
+:::

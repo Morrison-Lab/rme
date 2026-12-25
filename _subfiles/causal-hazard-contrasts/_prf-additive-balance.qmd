@@ -1,0 +1,57 @@
+::: proof
+Let $\Psi(t) \eqdef \int_0^t \psi(u) \, du$ and $\Omega(t, z) \eqdef \int_0^t \omega(u, z) \, du$.
+The [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is a product of one factor for $a$ and one for $z$:
+
+$$
+\ba
+\surv(t \given a, z)
+&= \expf{-\int_0^t \condhaz{u}{a, z} \, du}
+\\ &\quad \text{(survival from the hazard)}
+\\
+&= \expf{-\int_0^t \cb{\psi(u) \, a + \omega(u, z)} \, du}
+\\ &\quad \text{(additive hazards)}
+\\
+&= \expf{-a \, \Psi(t) - \Omega(t, z)}
+\\ &\quad \text{(integral of a sum)}
+\\
+&= \expf{-a \, \Psi(t)} \, \expf{-\Omega(t, z)}
+\\ &\quad \text{(exponential of a sum)}
+\ea
+$$ {#eq-additive-surv-factors}
+
+The first step is [the relation between survival and hazard](intro-to-survival-analysis.qmd#cor-surv-int-haz).
+Then, for $a = 0$ and for $a = 1$,
+
+$$
+\ba
+\condPr{Z = z}{T \ge t, A = a}
+&= \frac{\condPr{Z = z}{A = a} \, \condPr{T \ge t}{A = a, Z = z}}
+{\sumto{k}{K} \condPr{Z = k}{A = a} \, \condPr{T \ge t}{A = a, Z = k}}
+\\ &\quad \text{(Bayes' theorem)}
+\\
+&= \frac{\Prf{Z = z} \, \condPr{T \ge t}{A = a, Z = z}}
+{\sumto{k}{K} \Prf{Z = k} \, \condPr{T \ge t}{A = a, Z = k}}
+\\ &\quad \text{(} A \text{ and } Z \text{ are independent)}
+\\
+&= \frac{\Prf{Z = z} \, \surv(t \given a, z)}
+{\sumto{k}{K} \Prf{Z = k} \, \surv(t \given a, k)}
+\\ &\quad \text{(continuous event time)}
+\\
+&= \frac{\Prf{Z = z} \, \expf{-a \, \Psi(t)} \, \expf{-\Omega(t, z)}}
+{\sumto{k}{K} \Prf{Z = k} \, \expf{-a \, \Psi(t)} \, \expf{-\Omega(t, k)}}
+\\ &\quad \text{(the two factors)}
+\\
+&= \frac{\expf{-a \, \Psi(t)} \, \Prf{Z = z} \, \expf{-\Omega(t, z)}}
+{\expf{-a \, \Psi(t)} \, \sumto{k}{K} \Prf{Z = k} \, \expf{-\Omega(t, k)}}
+\\ &\quad \text{(factor out)}
+\\
+&= \frac{\Prf{Z = z} \, \expf{-\Omega(t, z)}}
+{\sumto{k}{K} \Prf{Z = k} \, \expf{-\Omega(t, k)}}
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-additive-balance-steps}
+
+The last line doesn't contain $a$,
+so it is the same for both groups.
+The first step is [Bayes' theorem](@pds:thm-bayes).
+:::

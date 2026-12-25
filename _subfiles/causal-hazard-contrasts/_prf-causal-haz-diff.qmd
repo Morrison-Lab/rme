@@ -1,0 +1,26 @@
+::: proof
+Let $q^*_t(z)$ be the [probability](@pds:def-probability) that $Z = z$ among the [always-survivors](#def-always-survivors) at time $t$.
+Given $Z$, the event time $T(a)$ is independent of the other [potential](causal-inference.qmd#def-potential-outcomes) event time, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so also conditioning on the other time doesn't change the [hazard](intro-to-survival-analysis.qmd#def-hazard) of $T(a)$.
+As in the proof of @thm-causal-hr-frailty,
+the hazard among all the always-survivors is a mean:
+
+$$
+\ba
+\haz_a^*(t)
+&= \sum_{z} q^*_t(z) \, \cb{\psi(t) \, a + \omega(t, z)}
+&& \text{(mean hazard)}
+\\
+&= \psi(t) \, a \sum_{z} q^*_t(z) + \sum_{z} q^*_t(z) \, \omega(t, z)
+&& \text{(distribute)}
+\\
+&= \psi(t) \, a + \sum_{z} q^*_t(z) \, \omega(t, z)
+&& \text{(probabilities)}
+\ea
+$$ {#eq-causal-haz-diff-steps}
+
+The always-survivors are one group of people,
+so $q^*_t(z)$ is the same number for $a = 1$ and $a = 0$.
+The last [sum](@mds:def-summation) therefore cancels when we subtract,
+and $\psi(t) \cdot 1 - \psi(t) \cdot 0 = \psi(t)$ is left.
+:::

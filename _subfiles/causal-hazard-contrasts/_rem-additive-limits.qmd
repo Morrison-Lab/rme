@@ -1,0 +1,21 @@
+:::{#rem-additive-limits}
+#### Limits on reading a hazard difference as an effect
+
+- *Balance compares two different groups of people.*
+  @thm-additive-balance compares the treated people who are still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) with the untreated people who are.
+  They needn't be the same kind of people in ways that $Z$ leaves out
+  [@martinussen2020subtleties, Section 3.5].
+- *The effect at one time needs a rich $Z$.*
+  @thm-causal-haz-diff needs a $Z$ that explains everything the two [potential](causal-inference.qmd#def-potential-outcomes) event times share, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  and [hazards](intro-to-survival-analysis.qmd#def-hazard) that are additive for that $Z$.
+  The authors call this additive form unlikely.
+- *A good fit doesn't show that the hazards are additive.*
+  With only $A$ in the model, $\psi(t)$ can be any function,
+  so an [additive hazards model](additive-hazards-models.qmd#def-additive-haz) fits every two-group trial.
+  In @exm-hr-becomes-one, the hazard difference is 0 after year 4, <!-- check-term-links: allow: a plain subtraction of two hazards -->
+  although the treatment still protects people with the same [frailty](#def-frailty).
+
+@aalen2015does make the related point about the [Cox model](proportional-hazards-models.qmd#def-ph-model):
+randomization balances the groups at the start,
+and later [risk sets](nonparametric-survival-analysis.qmd#def-risk-set) lose this balance even without [censoring](intro-to-survival-analysis.qmd#def-right-censor).
+:::

@@ -1,0 +1,97 @@
+:::{#exm-additive-balance}
+#### A treatment that adds to the hazard, and one that multiplies it
+
+```{r}
+#| label: additive-balance-calc
+#| code-fold: true
+add_low <- 0.02
+add_high <- 0.40
+add_effect <- 0.10
+mult_effect <- 2
+
+# the high-risk share, and the mean hazard, among the people still at risk
+still_at_risk <- function(t, low, high) {
+  share <- exp(-high * t) / (exp(-high * t) + exp(-low * t))
+  list(share = share, haz = share * high + (1 - share) * low)
+}
+untreated <- function(t) still_at_risk(t, add_low, add_high)
+adds <- function(t) {
+  still_at_risk(t, add_low + add_effect, add_high + add_effect)
+}
+multiplies <- function(t) {
+  still_at_risk(t, add_low * mult_effect, add_high * mult_effect)
+}
+stopifnot(
+  all.equal(adds(1:10)$share, untreated(1:10)$share),
+  all.equal(adds(1:10)$haz - untreated(1:10)$haz, rep(add_effect, 10)),
+  multiplies(5)$haz < untreated(5)$haz
+)
+share_pct <- function(x) paste0(round(100 * x), "%")
+```
+
+Take a trial like the one in [the example of a harmful treatment](proportional-hazards-models.qmd#exm-depletion-susceptibles).
+Half of the people have a low constant [hazard](intro-to-survival-analysis.qmd#def-hazard) without treatment, `r add_low` deaths per [person-year](@mds:def-person-years).
+The other half have a high one, `r format(add_high, nsmall = 2)`.
+@fig-additive-balance shows the high-risk share among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) for two harmful treatments.
+
+- *The treatment adds `r format(add_effect, nsmall = 1)` to everyone's hazard.*
+  The two groups lose their high-risk people equally fast.
+  At 5 years, the high-risk share is `r share_pct(adds(5)$share)` with treatment and `r share_pct(untreated(5)$share)` without it.
+  By @cor-additive-collapse, the hazards of the two whole groups also differ by `r format(add_effect, nsmall = 1)` at every time.
+- *The treatment multiplies everyone's hazard by `r mult_effect`.*
+  The treated group loses its high-risk people faster.
+  At 5 years, the shares are `r share_pct(multiplies(5)$share)` and `r share_pct(untreated(5)$share)`.
+  The treated group's hazard is then `r sprintf("%.3f", multiplies(5)$haz)`,
+  which is lower than the untreated group's `r sprintf("%.3f", untreated(5)$haz)`,
+  although the treatment harms everyone.
+
+::::{#fig-additive-balance}
+
+```{r}
+#| label: additive-balance-plot
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-alt: >
+#|   Two panels of the high-risk share among people still at risk over 10
+#|   years. In the first panel, where the treatment adds to the hazard, the
+#|   treated and untreated curves coincide and fall from 50 percent to about 2
+#|   percent. In the second, where the treatment multiplies the hazard, the
+#|   treated curve falls faster and is below the untreated curve after the
+#|   start.
+years <- seq(0, 10, by = 0.1)
+panel_names <- c("Treatment adds 0.1", "Treatment multiplies by 2")
+shares <- data.frame(
+  years = rep(years, 4),
+  share = c(
+    untreated(years)$share, adds(years)$share,
+    untreated(years)$share, multiplies(years)$share
+  ),
+  group = rep(rep(c("Untreated", "Treated"), each = length(years)), 2),
+  panel = rep(panel_names, each = 2 * length(years))
+)
+ggplot2::ggplot(shares) +
+  ggplot2::aes(x = years, y = share, colour = group, linetype = group) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::facet_wrap(~panel) +
+  ggplot2::scale_y_continuous(labels = scales::percent) +
+  ggplot2::scale_colour_manual(
+    values = c(Untreated = "steelblue", Treated = "darkorange")
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c(Untreated = "solid", Treated = "dashed")
+  ) +
+  ggplot2::labs(
+    x = "Years since randomization",
+    y = "High-risk share of those at risk",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+High-risk share among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in two hypothetical trials,
+one with an additive treatment effect and one with a multiplicative effect.
+
+::::
+:::
