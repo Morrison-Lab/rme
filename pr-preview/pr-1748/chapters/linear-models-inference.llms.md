@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:36:42 (UTC)
+Last modified: 2026-12-25: 18:58:33 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -623,7 +625,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 >
 > *Solution 1*.
 >
-> By [the Gauss-Markov theorem](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem), the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is the best linear [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimator of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. A 95% confidence interval for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can be constructed directly on the original scale:
+> By [the Gauss-Markov theorem](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem), the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is the best linear [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimator of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. If the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) are also [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), then ${\mathopen{}\left(\hat{\mu}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}$ has a [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist). So a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can be constructed directly on the original scale ([sds definition](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-mean-confidence-interval)):
 >
 > $$\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \pm t_{n-p}(0.975) \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}$$
 >
@@ -700,7 +702,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 >
 > ------------------------------------------------------------------------
 >
-> Combining [Equation 4](#eq-var-mean) and the Gauss-Markov theorem:
+> We do not know $\Sigma$, so we replace it in [Equation 4](#eq-var-mean) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
 >
 > $$\begin{aligned}
 > {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}}
@@ -1202,7 +1204,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 >
 > ------------------------------------------------------------------------
 >
-> Combining [Equation 18](#eq-var-diff-means) and the Gauss-Markov theorem:
+> We do not know $\Sigma$, so we replace it in [Equation 18](#eq-var-diff-means) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
 >
 > $$\begin{aligned}
 > {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}

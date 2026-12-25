@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:36:42 (UTC)
+Last modified: 2026-12-25: 18:58:33 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -269,57 +271,61 @@ $$\begin{aligned}
 >
 > - It is implemented by the [`gamma()`](https://rdrr.io/r/base/Special.html) function in R.
 >
-> [![](parametric-survival-models_files/figure-html/unnamed-chunk-1-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-1-1.png)
+> [Figure 1](#fig-gamma-factorials) plots it.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > gamma_points <- tibble::tibble(t = 1:5, value = gamma(t))
+> > ggplot(gamma_points) +
+> >   aes(x = t, y = value) +
+> >   geom_function(fun = gamma) +
+> >   geom_point() +
+> >   expand_limits(y = 0) +
+> >   labs(x = "Argument, t", y = "Gamma function,\nΓ(t)") +
+> >   theme_bw() +
+> >   theme(axis.title.y = element_text(angle = 0))
+> > ```
+> >
+> > [![The Gamma function for t from 1 to 5. The curve is nearly flat at about 1 between t = 1 and t = 2, and then climbs steeply to 24 at t = 5. Points mark the values 1, 1, 2, 6, and 24 at the whole numbers.](parametric-survival-models_files/figure-html/unnamed-chunk-1-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-1-1.png "Figure 1: The Gamma function, with dots at (t-1)! for each positive integer t.")
+> >
+> > Figure 1: The [Gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), with dots at $(t-1)!$ for each [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$.
 
-Here are some Weibull [density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with $\lambda = 1$ and $p$ varying:
+[Figure 2](#fig-weibull-densities) shows how the shape $p$ changes the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). For $p > 1$, the density rises from 0 to a peak and then falls. For $p \leq 1$, it falls from the start.
 
-Show R code
-
-``` downlit
-library(ggplot2)
-lambda <- 1
-ggplot() +
-  geom_function(
-    aes(col = "0.25"),
-    fun = \(x) dweibull(x, shape = 0.25, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "0.5"),
-    fun = \(x) dweibull(x, shape = 0.5, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "1"),
-    fun = \(x) dweibull(x, shape = 1, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "1.5"),
-    fun = \(x) dweibull(x, shape = 1.5, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "2"),
-    fun = \(x) dweibull(x, shape = 2, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "5"),
-    fun = \(x) dweibull(x, shape = 5, scale = 1 / lambda)
-  ) +
-  theme_bw() +
-  xlim(0, 2.5) +
-  ylab("Density,\nf(t)") +
-  theme(axis.title.y = element_text(angle = 0)) +
-  theme(legend.position = "bottom") +
-  guides(
-    col =
-      guide_legend(
-        title = "p",
-        label.theme = element_text(size = 12)
-      )
-  )
-```
-
-[![Density functions for Weibull distribution](parametric-survival-models_files/figure-html/unnamed-chunk-2-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-2-1.png "Density functions for Weibull distribution")
-
-Density functions for Weibull distribution
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+> weibull_densities <-
+>   expand.grid(
+>     t = seq(0.01, 2.5, by = 0.01),
+>     p = c(0.25, 0.5, 1, 1.5, 2, 5)
+>   ) |>
+>   dplyr::mutate(
+>     density = dweibull(t, shape = p, scale = 1),
+>     p = factor(p)
+>   )
+> ggplot(weibull_densities) +
+>   aes(x = t, y = density, color = p) +
+>   geom_line() +
+>   coord_cartesian(ylim = c(0, 3)) +
+>   labs(x = "Time, t", y = "Density,\nf(t)", color = "p") +
+>   theme_bw() +
+>   theme(
+>     axis.title.y = element_text(angle = 0),
+>     legend.position = "bottom"
+>   )
+> ```
+>
+> [![Six Weibull density curves for t from 0 to 2.5, one for each shape p. The curves for p = 0.25, 0.5, and 1 fall from the start, and the first two shoot up near t = 0. The curves for p = 1.5, 2, and 5 start at 0, rise to a peak, and fall. The curve for p = 5 has the tallest and narrowest peak, near t = 1.](parametric-survival-models_files/figure-html/unnamed-chunk-2-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-2-1.png "Figure 2: Density functions of six Weibull distributions with \lambda = 1 and different shapes p. The vertical axis stops at 3, because the density grows without bound near t = 0 if p < 1.")
+>
+> Figure 2: [Density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of six [Weibull distributions](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with $\lambda = 1$ and different shapes $p$. The vertical axis stops at 3, because the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) grows without [bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) near $t = 0$ if $p < 1$.
 
 ### 1.2.1 Properties of Weibull hazard functions
 
@@ -396,7 +402,7 @@ Density functions for Weibull distribution
 >
 > **Exercise 3** In the setting of [Example 4](#exm-weibull-props), explain how the shape parameter $p$ affects [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) curves.
 
-The Weibull distribution provides more flexibility than the exponential. [Figure 1](#fig-exm-weibull-hazards) shows some Weibull hazard functions, with $\lambda = 1$ and $p$ varying:
+The Weibull distribution provides more flexibility than the exponential. [Figure 3](#fig-exm-weibull-hazards) shows some Weibull hazard functions, with $\lambda = 1$ and $p$ varying:
 
 Show R code
 
@@ -442,9 +448,9 @@ ggplot() +
 
 > **NOTE:**
 >
-> [![Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0.](parametric-survival-models_files/figure-html/fig-exm-weibull-hazards-1.png)](parametric-survival-models_files/figure-html/fig-exm-weibull-hazards-1.png "Figure 1: Hazard functions for Weibull distribution")
+> [![Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0.](parametric-survival-models_files/figure-html/fig-exm-weibull-hazards-1.png)](parametric-survival-models_files/figure-html/fig-exm-weibull-hazards-1.png "Figure 3: Hazard functions for Weibull distribution")
 >
-> Figure 1: Hazard functions for Weibull distribution
+> Figure 3: Hazard functions for Weibull distribution
 
 ------------------------------------------------------------------------
 
@@ -496,9 +502,9 @@ ggplot() +
 
 > **NOTE:**
 >
-> [![](parametric-survival-models_files/figure-html/fig-surv-weibull-1.png)](parametric-survival-models_files/figure-html/fig-surv-weibull-1.png "Figure 2: Survival functions for Weibull distribution")
+> [![](parametric-survival-models_files/figure-html/fig-surv-weibull-1.png)](parametric-survival-models_files/figure-html/fig-surv-weibull-1.png "Figure 4: Survival functions for Weibull distribution")
 >
-> Figure 2: Survival functions for Weibull distribution
+> Figure 4: Survival functions for Weibull distribution
 
 ## 1.3 Exponential Regression
 
@@ -1070,7 +1076,7 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 >
 > In [Table 1](#tbl-aft-ph-hr), the Weibull estimate is not equal to the [Cox](../chapters/proportional-hazards-models.llms.md#def-ph-model) estimate. If we put the Cox estimate into [Equation 6](#eq-weibull-aft-ph-coef), we get $-0.732 \times 1.572 \approx -1.151$. The [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) coefficient is $-1.267$.
 >
-> The models differ in what they assume about the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard). The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) makes no assumption about its shape. [Figure 3](#fig-aft-ph-hr) compares the two parametric models with the [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> The models differ in what they assume about the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard). The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) makes no assumption about its shape. [Figure 5](#fig-aft-ph-hr) compares the two parametric models with the [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 >
 > > **NOTE:**
 > >
@@ -1126,13 +1132,13 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps.](parametric-survival-models_files/figure-html/aft-ph-hr-curves-1.png)](parametric-survival-models_files/figure-html/aft-ph-hr-curves-1.png "Figure 3: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates.")
+> > [![Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps.](parametric-survival-models_files/figure-html/aft-ph-hr-curves-1.png)](parametric-survival-models_files/figure-html/aft-ph-hr-curves-1.png "Figure 5: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates.")
 > >
-> > Figure 3: The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The gray steps are the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> > Figure 5: The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The gray steps are the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 
 ### 1.5.4 Diagnostic: complementary log-log survival plot
 
-To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 4](#fig-weibull-cloglog-check):
+To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 6](#fig-weibull-cloglog-check):
 
 Show R code
 
@@ -1168,9 +1174,9 @@ survfit(
 
 > **NOTE:**
 >
-> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel. ](parametric-survival-models_files/figure-html/fig-weibull-cloglog-check-1.png)](parametric-survival-models_files/figure-html/fig-weibull-cloglog-check-1.png "Figure 4: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)")
+> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel. ](parametric-survival-models_files/figure-html/fig-weibull-cloglog-check-1.png)](parametric-survival-models_files/figure-html/fig-weibull-cloglog-check-1.png "Figure 6: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)")
 >
-> Figure 4: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)
+> Figure 6: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)
 
 If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.
 
@@ -1264,7 +1270,7 @@ haz_week <- anderson |>
 
 > **NOTE:**
 >
-> **Example 13 (The leukemia relapse hazard in weeks and in years)** [Figure 5](#fig-time-unit-hazard) shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for the standard treatment, with time in weeks and with time in years.
+> **Example 13 (The leukemia relapse hazard in weeks and in years)** [Figure 7](#fig-time-unit-hazard) shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for the standard treatment, with time in weeks and with time in years.
 >
 > > **NOTE:**
 > >
@@ -1296,9 +1302,9 @@ haz_week <- anderson |>
 > >   theme_bw()
 > > ```
 > >
-> > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-html/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-html/time-unit-hazard-plot-1.png "Figure 5: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
+> > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-html/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-html/time-unit-hazard-plot-1.png "Figure 7: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
 > >
-> > Figure 5: The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time. Each value per year is 52.18 times the value per week.
+> > Figure 7: The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time. Each value per year is 52.18 times the value per week.
 >
 > At 10 weeks, the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.147 relapses per week. By [Theorem 7](#thm-time-unit-hazard), with $c = 52.18$ weeks per year, the same hazard is 7.67 relapses per year.
 
@@ -1436,7 +1442,7 @@ The other models on this page describe times, which may be [censored](../chapter
 >
 > The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean, and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). So if $\hat{\beta}_j$ is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$, then ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j\right\}\mathclose{}}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), stage $j$ divided by stage 1 [\[4, Sec. 8.2.3\]](#ref-vittinghoff2e), p. 316.
 >
-> In [Figure 6](#fig-gamma-copper-fit), the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): 1.32, 3.10).
+> In [Figure 8](#fig-gamma-copper-fit), the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): 1.32, 3.10).
 >
 > > **NOTE:**
 > >
@@ -1457,9 +1463,9 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png "Figure 6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
+> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png "Figure 8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
 > >
-> > Figure 6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
+> > Figure 8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
 
 > **NOTE:**
 >
@@ -1507,7 +1513,7 @@ The other models on this page describe times, which may be [censored](../chapter
 
 > **NOTE:**
 >
-> **Example 16 (Spread of urinary copper by stage)** By [Theorem 8](#thm-gamma-regression-sd), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) to the mean should be about the same in every disease stage. [Figure 7](#fig-gamma-copper-sd) compares the two quantities by stage.
+> **Example 16 (Spread of urinary copper by stage)** By [Theorem 8](#thm-gamma-regression-sd), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) to the mean should be about the same in every disease stage. [Figure 9](#fig-gamma-copper-sd) compares the two quantities by stage.
 >
 > Show R code
 >
@@ -1552,9 +1558,9 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png "Figure 7: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
+> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png "Figure 9: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
 > >
-> > Figure 7: The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean. The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
+> > Figure 9: The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean. The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
 
 > **NOTE:**
 >
@@ -1582,7 +1588,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > copper_4 <- round(copper_compare[4, -1], 1)
 > ```
 >
-> In stage 4, the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is 127.1 and the [sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) is 98.5. [Gamma regression](#def-gamma-regression) fits 127.1, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper gives 94.6. [Figure 8](#fig-gamma-vs-log-outcome) shows all four stages.
+> In stage 4, the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is 127.1 and the [sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) is 98.5. [Gamma regression](#def-gamma-regression) fits 127.1, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper gives 94.6. [Figure 10](#fig-gamma-vs-log-outcome) shows all four stages.
 >
 > > **NOTE:**
 > >
@@ -1622,9 +1628,9 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   )
 > > ```
 > >
-> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png "Figure 8: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
+> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png "Figure 10: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
 > >
-> > Figure 8: [Gamma regression](#def-gamma-regression) describes the mean of urinary copper, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
+> > Figure 10: [Gamma regression](#def-gamma-regression) describes the mean of urinary copper, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
 
 Back to top
 
