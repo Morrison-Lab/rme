@@ -1,0 +1,16 @@
+:::{#fig-hers-marg-stresd}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Histogram of standardized residuals with one peak slightly to the left of 0. The left side ends near -3, and the right side has a long thin tail that reaches past 6."
+tibble::tibble(std_resid = hers_std_resid) |>
+  ggplot(aes(x = std_resid)) +
+  geom_histogram(binwidth = 0.25) +
+  labs(x = "Standardized residual", y = "Number of women") +
+  theme_bw()
+```
+
+[Standardized residuals](#def-stred) of the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept),
+with bars of width 0.25, chosen to show the right tail
+
+:::
