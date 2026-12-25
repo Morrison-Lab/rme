@@ -89,7 +89,7 @@ $$ {#eq-logrank-cov-indicator}
 
 The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 so its mean is $r_{gi}\ehaz_i$ with $\ehaz_i \eqdef d_i/r_i$,
-the same [expected](@pds:def-expectation) number as in @eq-logrank-expected.
+the same expected number as in @eq-logrank-expected.
 Its [variance](@pds:def-variance) adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
 
 $$
@@ -120,17 +120,17 @@ and that failure time adds nothing to the variance.
 Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\ehaz_i$ has mean 0 under $H_0$. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 It is therefore [uncorrelated](@pds:def-uncorrelated) with the same quantity at every earlier failure time,
 so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the [sum](@mds:def-summation) of the variances at the separate times. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
-Each of those variances is the [mean](@pds:def-expectation) of @eq-logrank-var-one-time over the possible counts,
-because the [mean](@pds:def-expectation) given the counts is always 0.
-So the [sum](@mds:def-summation) of @eq-logrank-var-one-time at the observed counts, which is @eq-logrank-var-2grp,
+Each of those variances is the mean of @eq-logrank-var-one-time over the possible counts,
+because the mean given the counts is always 0.
+So the sum of @eq-logrank-var-one-time at the observed counts, which is @eq-logrank-var-2grp,
 [estimates](@sds:def-estimate) the variance of $O_g - E_g$.
 
 **Large [samples](@sds:def-sample).**
-$O_g - E_g$ is a [sum](@mds:def-summation) of [uncorrelated](@pds:def-uncorrelated) terms with mean 0.
-Dividing it by its [standard deviation](@pds:def-sd) gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large [samples](@sds:def-sample),
+$O_g - E_g$ is a sum of uncorrelated terms with mean 0.
+Dividing it by its [standard deviation](@pds:def-sd) gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large samples,
 by the martingale version of the [central limit theorem](@pds:thm-clt) [@klein2003survival, Section 3.6, p. 85].
 Its proof is beyond these notes.
-In large [samples](@sds:def-sample) the [estimated](@sds:def-estimate) variance is close to the true one,
+In large samples the estimated variance is close to the true one,
 so dividing by the [square root](@mds:def-square-root) of the estimate gives the same approximate [distribution](@pds:def-distribution).
-The [square](@mds:def-square) of a [standard Gaussian](@pds:def-std-normal) variable has the $\chi^2_1$ [distribution](@pds:def-distribution).
+The [square](@mds:def-square) of a standard Gaussian variable has the $\chi^2_1$ distribution.
 :::
