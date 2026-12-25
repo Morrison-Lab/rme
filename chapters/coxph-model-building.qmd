@@ -1234,20 +1234,13 @@ other variables and without the pairing.
 This version comes from @kleinbaum2012survival (e.g., p281):
 
 
-```{r, eval = FALSE}
-anderson_raw <- haven::read_dta(paste0(
-  "http://web1.sph.emory.edu/dkleinb/allDatasets/",
-  "surv2datasets/anderson.dta"
-))
-```
+The code reads the copy of the data that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
-```{r, include = FALSE}
+```{r}
 anderson_raw <-
   fs::path_package("rme", "extdata/anderson.dta") |>
   haven::read_dta()
-```
 
-```{r}
 anderson <-
   anderson_raw |>
   dplyr::mutate(
@@ -1864,22 +1857,9 @@ related to cow tuberculosis.
     was 20? This falsely narrows confidence intervals by a factor of
     $\sqrt{2}=1.41$.
 
-```{r}
-#| eval: false
-bladder <-
-  paste0(
-    "http://web1.sph.emory.edu/dkleinb/allDatasets",
-    "/surv2datasets/bladder.dta"
-  ) |>
-  read_dta() |>
-  as_tibble()
-
-bladder <- bladder[-1, ] # remove subject with 0 observation time
-print(bladder)
-```
+The code reads the copy of the bladder cancer [data](@sds:def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
 ```{r}
-#| include: false
 bladder <-
   fs::path_package(
     "rme", "extdata/bladder.dta"
