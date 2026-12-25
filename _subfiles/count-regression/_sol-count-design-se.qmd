@@ -1,7 +1,7 @@
 :::{#sol-count-design-se}
 Let $D_k$ be the [sum](@mds:def-summation) of the $\nobs / 2$ [counts](@sds:def-count) in group $k$ of the trial in @exr-count-design-se.
 Its [expected value](@pds:def-expectation) is $\nobs \mean_k / 2$.
-The [quasipoisson standard error](#def-quasipoisson) is the [Poisson one](count-regression.qmd#thm-pois-two-group-se) times the [square root](@mds:def-square-root) of $\eparam$,
+The [quasipoisson standard error](#def-quasipoisson) is the [Poisson one](#thm-pois-two-group-se) times the [square root](@mds:def-square-root) of $\eparam$,
 the [estimate](@sds:def-estimate) of $\param$:
 
 $$

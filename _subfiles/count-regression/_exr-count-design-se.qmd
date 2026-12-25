@@ -8,7 +8,7 @@ and the counts are [independent](@pds:def-indpt):
 
 - $\mean_k$ is the [mean](@pds:def-expectation) of a count in group $k$.
 - $\param \mean_k$ is the [variance](@pds:def-variance) of a count in group $k$, with the same dispersion $\param$ in both groups.
-- $\b_1 = \logf{\mean_1 / \mean_0}$ is the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns).
+- $\b_1 = \logf{\mean_1 / \mean_0}$ is the [log](@mds:def-natural-log) [rate ratio](#def-rate-ratio-patterns).
 - $\eb_1$ is its [estimate](@sds:def-estimate) from a [quasipoisson regression](#def-quasipoisson).
 
 Before the trial starts, we have no counts and no estimate of $\param$.

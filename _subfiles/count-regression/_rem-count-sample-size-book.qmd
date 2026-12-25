@@ -14,7 +14,7 @@ n_book
 
 For the trial in @exm-count-sample-size, the shorter version gives `r n_book` people instead of `r n_trial`.
 By @eq-sol-count-sample-size-power, `r n_book` people give a [power](@sds:def-power) of only `r sprintf("%.0f", 100 * approx_power(n_book, 10, 5, 30))`%.
-The group with the smaller mean adds the most to the [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns),
+The group with the smaller mean adds the most to the [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [rate ratio](#def-rate-ratio-patterns),
 and the overall mean hides that group's extra share.
 The two versions are close
 if $\mean_0$ and $\mean_1$ are close.

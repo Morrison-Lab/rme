@@ -6,7 +6,7 @@ Every person is followed for the same length of time.
 Each person's [count](@sds:def-count) is [independent](@pds:def-indpt) of the others.
 In group $k$, the count has [mean](@pds:def-expectation) $\mean_k$.
 The [variance](@pds:def-variance) of the count is $\param \mean_k$.
-The [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) is $\b_1 = \logf{\mean_1 / \mean_0}$, and $\b_1 \neq 0$.
+The [log](@mds:def-natural-log) [rate ratio](#def-rate-ratio-patterns) is $\b_1 = \logf{\mean_1 / \mean_0}$, and $\b_1 \neq 0$.
 Let $z_q$ be the $q$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
 Let $\alpha$ be the [significance level](@sds:def-significance-level) of a [Wald test](@sds:def-wald-test) of $\b_1 = 0$ in a [quasipoisson regression](#def-quasipoisson),
 and let $\gamma$ be its [power](@sds:def-power),
