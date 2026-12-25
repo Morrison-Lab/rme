@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 9:42:10 (UTC)
+Last modified: 2026-12-25: 17:35:55 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -486,13 +488,13 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > crossprod(model.matrix(bw_lm2), bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     1.13687e-13
-> #> age         1.81899e-11
-> #> sexmale:age 6.36646e-12
+> #> sexmale     8.52651e-14
+> #> age         1.45519e-11
+> #> sexmale:age 3.63798e-12
 > sum(bw_resid)
-> #> [1] 2.45137e-13
+> #> [1] 2.61124e-13
 > sum(fitted(bw_lm2) * bw_resid)
-> #> [1] -5.09317e-10
+> #> [1] -5.02041e-10
 > ```
 >
 > All three are zero up to floating-point rounding error, as [Theorem 2](#thm-ols-resid-orthogonal) guarantees. Because the model includes an indicator for male babies, the entry of ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.
@@ -508,7 +510,7 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > sum(resid(bw_lm0))
 > #> [1] -75.7726
 > sum(bw$age * resid(bw_lm0))
-> #> [1] -1.03171e-11
+> #> [1] -6.96332e-12
 > ```
 >
 > The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.

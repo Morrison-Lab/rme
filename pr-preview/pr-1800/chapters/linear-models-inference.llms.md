@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 9:42:10 (UTC)
+Last modified: 2026-12-25: 17:35:55 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -208,7 +210,7 @@ For Gaussian linear regression, the covariance formula holds exactly rather than
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 2.65427e-08
+> #> [1] 3.31085e-07
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.

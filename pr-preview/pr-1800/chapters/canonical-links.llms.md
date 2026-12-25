@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-25: 9:42:10 (UTC)
+Last modified: 2026-12-25: 17:35:55 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -101,10 +103,13 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Definition 1 (Exponential dispersion family)** A distribution belongs to the **exponential dispersion family** if its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) (or [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)) can be written as
+> **Definition 1 (Exponential dispersion family)**  
 >
-> $$f(y; \theta, \phi)
-> = {\operatorname{exp}\mathopen{}\left\{\frac{y\,\theta - b(\theta)}{\phi} + c(y, \phi)\right\}\mathclose{}}$$
+> A distribution belongs to the **exponential dispersion family** if its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) (or [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)) can be written as
+>
+> $$\mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
+> = {\operatorname{exp}\mathopen{}\left\{\frac{y\,\theta- b(\theta)}{\phi} + c(y, \phi)\right\}\mathclose{}}
+> \tag{1}$$
 >
 > for some functions $b(\cdot)$ and $c(\cdot, \cdot)$ [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized).
 
@@ -120,21 +125,25 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Example 1 (Poisson and Bernoulli distributions in exponential dispersion form)** For a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) outcome with mean $\mu$,
+> **Example 1 (Poisson and Bernoulli distributions in exponential dispersion form)**  
 >
-> $$f(y; \mu)
-> = \frac{\mu^y e^{-\mu}}{y!}
-> = {\operatorname{exp}\mathopen{}\left\{y {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} - \mu - {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}\right\}\mathclose{}},$$
+> For a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) with mean $\mu$,
 >
-> so $\theta \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$, $b(\theta) \stackrel{\text{def}}{=}e^\theta$, and $\phi \stackrel{\text{def}}{=}1$. For a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) outcome with success probability $\pi$,
+> $$\mathbb{f}\mathopen{}\left(y; \mu\right)\mathclose{}
+> = \frac{\mu^y{\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{y!}
+> = {\operatorname{exp}\mathopen{}\left\{y{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} - \mu- {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}\right\}\mathclose{}},
+> \tag{2}$$
 >
-> $$f(y; \pi)
-> = \pi^y (1 - \pi)^{1 - y}
-> = {\operatorname{exp}\mathopen{}\left\{y {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}\right\}\mathclose{}},$$
+> so $\theta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$, $b(\theta) \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}$, and the [dispersion parameter](#def-dispersion-parameter) is $\phi \stackrel{\text{def}}{=}1$. For a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) outcome with success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$,
 >
-> so $\theta \stackrel{\text{def}}{=}\operatorname{logit}(\pi)$, $b(\theta) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{1 + e^\theta\right\}\mathclose{}}$, and $\phi \stackrel{\text{def}}{=}1$.
+> $$\mathbb{f}\mathopen{}\left(y; \pi\right)\mathclose{}
+> = \pi^y(1 - \pi)^{1 - y}
+> = {\operatorname{exp}\mathopen{}\left\{y{\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}\right\}\mathclose{}},
+> \tag{3}$$
 >
-> The code below checks both forms against R’s built-in densities, at $\mu = 3$, $y = 2$ and at $\pi = 0.25$, $y = 1$.
+> so $\theta\stackrel{\text{def}}{=}{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}$, $b(\theta) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right\}\mathclose{}}$, and $\phi \stackrel{\text{def}}{=}1$.
+>
+> The code evaluates each form at one outcome value, and compares the result with R’s built-in [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf).
 >
 > Show R code
 >
@@ -154,51 +163,56 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > bern_check <- isTRUE(all.equal(bern_exp_form, dbinom(y_bern, 1, pi_bern)))
 > ```
 >
-> - For the Poisson distribution with $\mu = 3$, the natural parameter is $\theta = \log(3) =$ 1.0986, and the exponential-family form gives $f(2) =$ 0.224, which matches `dpois(2, 3)`: TRUE.
+> - For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with $\mu=$ 3, the [natural parameter](#def-natural-parameter) is $\theta= {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} =$ 1.0986, and the exponential-family form gives $\mathbb{f}\mathopen{}\left(2\right)\mathclose{} =$ 0.224, which matches `dpois(2, 3)`: TRUE.
 >
-> - For the Bernoulli distribution with $\pi = 0.25$, the natural parameter is $\theta = \operatorname{logit}(0.25) =$ -1.0986, and the exponential-family form gives $f(1) =$ 0.25, which matches `dbinom(1, 1, 0.25)`: TRUE.
+> - For the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) with $\pi=$ 0.25, the natural parameter is $\theta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} =$ -1.0986, and the exponential-family form gives $\mathbb{f}\mathopen{}\left(1\right)\mathclose{} =$ 0.25, which matches `dbinom(1, 1, 0.25)`: TRUE.
 
 > **NOTE:**
 >
-> **Example 2 (The Gaussian distribution in exponential dispersion form)** For a Gaussian outcome $Y \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$:
+> **Example 2 (The Gaussian distribution in exponential dispersion form)**  
+>
+> For a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
-> f(y; \mu, \sigma^2)
-> &= \frac{1}{\sqrt{2\pi\sigma^2}} {\operatorname{exp}\mathopen{}\left\{-\frac{(y - \mu)^2}{2\sigma^2}\right\}\mathclose{}}
+> \mathbb{f}\mathopen{}\left(y; \mu, \sigma^2\right)\mathclose{}
+> &= \frac{1}{\sqrt{2\pi\sigma^2}} {\operatorname{exp}\mathopen{}\left\{-\frac{(y- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
 > && \text{(Gaussian density)}
-> \\ &= {\operatorname{exp}\mathopen{}\left\{-\frac{(y - \mu)^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{-\frac{(y- \mu)^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 > && \text{(write the constant as the exponential of its log)}
-> \\ &= {\operatorname{exp}\mathopen{}\left\{-\frac{y^2 - 2y\mu + \mu^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{-\frac{y^2 - 2y\mu+ \mu^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 > && \text{(expand the square)}
-> \\ &= {\operatorname{exp}\mathopen{}\left\{\frac{y\mu - \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{\frac{y\mu- \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 > && \text{(distribute the division over the sum, and simplify each term)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4}$$
 >
-> Matching this last line to [Definition 1](#def-exponential-dispersion-family) gives $\theta \stackrel{\text{def}}{=}\mu$, $b(\theta) \stackrel{\text{def}}{=}\theta^2/2$, $\phi \stackrel{\text{def}}{=}\sigma^2$, and $c(y, \phi) \stackrel{\text{def}}{=}-\frac{y^2}{2\phi} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\phi\right\}\mathclose{}}$.
+> Matching this last line to [Definition 1](#def-exponential-dispersion-family) gives $\theta\stackrel{\text{def}}{=}\mu$, $b(\theta) \stackrel{\text{def}}{=}\theta^2/2$, $\phi \stackrel{\text{def}}{=}\sigma^2$, and $c(y, \phi) \stackrel{\text{def}}{=}-\frac{y^2}{2\phi} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\phi\right\}\mathclose{}}$.
 >
-> For instance, take $\mu = 2$, $\sigma^2 = 4$, and $y = 3$. The first term of the exponent is
+> For instance, take a mean of 2, a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of 4, and the outcome $y= 3$. The first term of the exponent is
 >
 > $$\begin{aligned}
-> \frac{y\theta - b(\theta)}{\phi}
+> \frac{y\theta- b(\theta)}{\phi}
 > &= \frac{3 \cdot 2 - 2^2/2}{4}
-> && \text{(substitute } y = 3,\ \theta = 2,\ \phi = 4\text{)}
+> && \text{(substitute } y= 3,\ \theta= 2,\ \phi = 4\text{)}
 > \\ &= \frac{6 - 2}{4}
 > && \text{(multiply and square)}
 > \\ &= 1
 > && \text{(subtract and divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{5}$$
 >
-> and the second term is $c(3, 4) = -\frac{9}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}$, so the exponent is $-\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}$. The Gaussian density’s own exponent is also $-\frac{(3 - 2)^2}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}} = -\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}$, and both forms give $f(3) \approx 0.1760$.
+> and the second term is $c(3, 4) = -\frac{9}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}$, so the exponent is $-\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}$. The Gaussian density’s own exponent is also $-\frac{(3 - 2)^2}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}} = -\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}$, and both forms give $\mathbb{f}\mathopen{}\left(3\right)\mathclose{} \approx 0.1760$.
 
 > **NOTE:**
 >
-> **Theorem 1 (Mean and variance in an exponential dispersion family)** Let $Y$ have the density $f(y; \theta, \phi)$ of [Definition 1](#def-exponential-dispersion-family), and suppose that the support of $Y$ does not depend on $\theta$ and that $b$ is twice differentiable. Then
+> **Theorem 1 (Mean and variance in an exponential dispersion family)** Let $Y$ have the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}$ of [Definition 1](#def-exponential-dispersion-family), and suppose that the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $Y$ does not depend on $\theta$ and that $b$ is twice differentiable. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$ is the first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $b$, and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$ is the [dispersion parameter](#def-dispersion-parameter) times the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $b$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &= b'(\theta)
 > \\
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= \phi\, b''(\theta)
-> \end{aligned}$$
+> \end{aligned}
+> \tag{6}$$
 >
 > [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized).
 
@@ -209,56 +223,56 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) with respect to $\theta$ is
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \theta} f(y; \theta, \phi)
-> &= f(y; \theta, \phi)
+> \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
+> &= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > \frac{\partial}{\partial \theta}\mathopen{}\left[\frac{y\theta- b(\theta)}{\phi} + c(y, \phi)\right]\mathclose{}
 > && \text{(chain rule for the exponential)}
-> \\ &= f(y; \theta, \phi) \frac{y- b'(\theta)}{\phi}
+> \\ &= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{} \frac{y- b'(\theta)}{\phi}
 > && \text{(differentiate term by term)}
 > \end{aligned}
-> \tag{1}$$
+> \tag{7}$$
 >
 > Every density function [integrates](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) to 1, for every value of $\theta$, so differentiating that identity once gives the mean:
 >
 > $$\begin{aligned}
-> 0 &= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} f(y; \theta, \phi)\, dy
+> 0 &= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
 > && \text{(derivative of the constant 1)}
-> \\ &= \int_{y\in \mathcal{R}(Y)} \frac{\partial}{\partial \theta} f(y; \theta, \phi)\, dy
+> \\ &= \int_{y\in \mathcal{R}(Y)} \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
 > && \text{(differentiate under the integral)}
-> \\ &= \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
+> \\ &= \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
 > && \text{(derivative of the density function)}
 > \\ &= \frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - b'(\theta)}{\phi}
 > && \text{(definition of expectation)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{8}$$
 >
 > The last step also uses the fact that the density function integrates to 1. Multiply both sides by $\phi > 0$ and rearrange:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = b'(\theta)
-> \tag{3}$$
+> \tag{9}$$
 >
 > Differentiating the same identity a second time gives the variance:
 >
 > $$\begin{aligned}
-> 0 &= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
+> 0 &= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
 > && \text{(derivative of 0)}
-> \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi} f(y; \theta, \phi)
-> + \frac{y- b'(\theta)}{\phi} \frac{\partial}{\partial \theta} f(y; \theta, \phi)\right]\mathclose{}\, dy
+> \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
+> + \frac{y- b'(\theta)}{\phi} \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\right]\mathclose{}\, dy
 > && \text{(product rule)}
 > \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi}
-> + \frac{{\mathopen{}\left(y - b'(\theta)\right)\mathclose{}}^2}{\phi^2}\right]\mathclose{} f(y; \theta, \phi)\, dy
-> && \text{(derivative of } f \text{)}
+> + \frac{{\mathopen{}\left(y - b'(\theta)\right)\mathclose{}}^2}{\phi^2}\right]\mathclose{} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
+> && \text{(derivative of } \mathbb{f}\text{)}
 > \\ &= -\frac{b''(\theta)}{\phi} + \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - b'(\theta)\right)\mathclose{}}^2\right]\mathclose{}}}{\phi^2}
 > && \text{(def. of expectation)}
 > \\ &= -\frac{b''(\theta)}{\phi} + \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi^2}
 > && \text{(def. of variance)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{10}$$
 >
 > The last step holds because $b'(\theta)$ is the mean of $Y$. Multiply both sides by $\phi^2$ and rearrange:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, b''(\theta)
-> \tag{5}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -422,7 +436,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > = \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \mu_i)}_{1 \times 1}
-> \tag{6}$$
+> \tag{12}$$
 >
 > [\[1, Ch. 4\]](#ref-dobson4e), [\[2, Ch. 6\]](#ref-dunn2018generalized).
 
@@ -478,7 +492,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 
 > **NOTE:**
 >
-> **Example 7 (Score of a logistic model)** Logistic regression uses the canonical link for a Bernoulli outcome ([Example 5](#exm-canonical-links)), with $\phi = 1$, so [Equation 6](#eq-canonical-score) applies. Take $n = 3$ observations with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}$, $x = (0, 1, 2)$ and $y = (0, 1, 1)$, and evaluate the score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. The fitted means are $\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)$:
+> **Example 7 (Score of a logistic model)** Logistic regression uses the canonical link for a Bernoulli outcome ([Example 5](#exm-canonical-links)), with $\phi = 1$, so [Equation 12](#eq-canonical-score) applies. Take $n = 3$ observations with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}$, $x = (0, 1, 2)$ and $y = (0, 1, 1)$, and evaluate the score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. The fitted means are $\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)$:
 >
 > | $i$ | $x_i$ | $y_i$ | $\mu_i$ | $y_i - \mu_i$ |
 > |-----|-------|-------|---------|---------------|
@@ -504,7 +518,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> **Example 8 (Score of a Poisson model with the identity link (counterexample))** With a non-canonical link, [Equation 6](#eq-canonical-score) need not hold. Take a Poisson outcome with the identity link, so $\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The log-likelihood contribution is $\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}$, so:
+> **Example 8 (Score of a Poisson model with the identity link (counterexample))** With a non-canonical link, [Equation 12](#eq-canonical-score) need not hold. Take a Poisson outcome with the identity link, so $\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The log-likelihood contribution is $\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}$, so:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
@@ -516,7 +530,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > && \text{(common denominator)}
 > \end{aligned}$$
 >
-> Each residual is divided by $\mu_i$. For instance, take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$, $x = (0, 1)$, and $y = (2, 1)$, so $\mu = (1, 2)$. The correct score is ${(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}$, whereas [Equation 6](#eq-canonical-score) would give ${(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}$.
+> Each residual is divided by $\mu_i$. For instance, take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$, $x = (0, 1)$, and $y = (2, 1)$, so $\mu = (1, 2)$. The correct score is ${(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}$, whereas [Equation 12](#eq-canonical-score) would give ${(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}$.
 
 # 4 Residuals under a canonical link
 
@@ -525,16 +539,16 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > **Corollary 1 (With a canonical link and an intercept term, the residuals add up to zero)** Fit a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) that satisfies the conditions of [Theorem 3](#thm-canonical-score), and suppose that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation). Let $\hat{\mu}_i$ be the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) of $Y_i$, and let $x_{ij}$ be entry $j$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$. Then every [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_i - \hat{\mu}_i$:
 >
 > $$\sum_{i=1}^nx_{ij} (y_i - \hat{\mu}_i) = 0
-> \tag{7}$$
+> \tag{13}$$
 >
 > If the model also has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), then the residuals add up to zero: the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) equals the sum of the fitted means.
 >
 > $$\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i
-> \tag{8}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. Set the score in [Equation 6](#eq-canonical-score) to zero at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> *Proof*. Set the score in [Equation 12](#eq-canonical-score) to zero at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 >
 > $$\begin{aligned}
 > \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \hat{\mu}_i)}_{1 \times 1}
@@ -544,9 +558,9 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > && \text{(multiply by } \phi\text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{15}$$
 >
-> Entry $j$ of [Equation 9](#eq-canonical-score-zero) is [Equation 7](#eq-canonical-resid-orthogonal). An [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) has $x_{i0} = 1$ for every $i$, so entry $j = 0$ gives:
+> Entry $j$ of [Equation 15](#eq-canonical-score-zero) is [Equation 13](#eq-canonical-resid-orthogonal). An [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) has $x_{i0} = 1$ for every $i$, so entry $j = 0$ gives:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^n1 \cdot (y_i - \hat{\mu}_i) &= 0
@@ -558,7 +572,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > \\ \sum_{i=1}^ny_i &= \sum_{i=1}^n\hat{\mu}_i
 > && \text{(add } \textstyle\sum_{i=1}^n\hat{\mu}_i\text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
