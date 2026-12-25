@@ -83,7 +83,7 @@ By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2
 
 {{< slidebreak >}}
 
-In R, `deviance()` applied to an `lm` object returns **RSS**.
+In R, `deviance()` applied to an `lm` object returns the **[RSS](@sds:def-rss)**.
 It does not subtract $\RSS_{\text{sat}}$ or divide by $\es^2$:
 
 ```{r}
