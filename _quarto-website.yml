@@ -53,6 +53,14 @@ project:
     - chapters/package-versions.qmd
     - chapters/concept-map.qmd
     - 404.qmd
+    # Old pages that the site does not publish. They are named here so that
+    # `cross-page-refs.lua` does not send a short link such as `#def-foo` to them.
+    - "!chapters/binary-outcome-examples.qmd"
+    - "!chapters/coxph-model-building.qmd"
+    - "!chapters/def-bernoulli.qmd"
+    - "!chapters/exr-needle-sharing-extensions.qmd"
+    - "!chapters/exr-needle-sharing.qmd"
+    - "!chapters/practice-exam-mle-linreg.qmd"
 
 website:
   title: "Regression Models for Epidemiology"
