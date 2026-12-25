@@ -14,7 +14,7 @@ as in [Exercise @exr-prac-canonical-link].
 ::: {.solution}
 
 <!-- check-literal-math-letters: allow -->
-The canonical link is $\linkf{\mean} = -1/\mean$ (inverse), and the variance function is $V(\mean) = \mean^2$. <!-- check-term-links: allow: "inverse" here means the reciprocal -->
+The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = -1/\mean$ (inverse), and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = \mean^2$. <!-- check-term-links: allow: "inverse" here means the reciprocal -->
 
 <!-- check-literal-math-letters: allow -->
 The [variance](@pds:def-variance) is $\Varf{\Outvar} = \phi\mean^2$.
