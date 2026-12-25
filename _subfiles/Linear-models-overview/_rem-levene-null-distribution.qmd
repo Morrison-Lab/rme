@@ -2,7 +2,7 @@
 #### The F distribution is an approximation
 
 <!-- one-point-remark-ok: the one point is how far to trust the p-value -->
-<!-- The next comment is there because the equation restates how the test is used. -->
+<!-- Reason for the next comment: the equation restates how the test is used. -->
 <!-- check-results-in-remarks: allow -->
 
 Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
