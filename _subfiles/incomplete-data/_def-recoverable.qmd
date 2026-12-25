@@ -8,7 +8,7 @@ such as a [missingness graph](#def-m-graph).
 An [estimand](@sds:def-estimand) $\estimand$ is **recoverable** under those assumptions
 if a single function $g$ computes it from the [joint distribution](@pds:def-joint-distribution) of the recorded variables,
 whichever [distribution](@pds:def-distribution) that fits the assumptions generated the [data](@sds:def-data-set),
-as long as every possible combination of their values has a positive [probability](@pds:def-probability)
+as long as every possible combination of their values has [probability](@pds:def-probability) $\pf{\Predvar, \starf{\Outvar}, R} > 0$
 [@mohan2021graphical, Section 3]:
 
 $$
