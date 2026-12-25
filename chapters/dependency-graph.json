@@ -104,6 +104,10 @@
      "title": "Predictor Selection"
     },
     {
+     "page": "automated-predictor-selection",
+     "title": "Automated Predictor Selection"
+    },
+    {
      "page": "intro-multilevel-models",
      "title": "Introduction to Multi-level Models"
     },
@@ -1403,6 +1407,76 @@
    "title": "The difference between two hazards is linear in the covariates",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "rme/automated-predictor-selection#def-grouped-binomial-data",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "def-grouped-binomial-data",
+   "kind": "def",
+   "title": "Grouped binomial data",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/automated-predictor-selection#def-lasso",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "def-lasso",
+   "kind": "def",
+   "title": "LASSO estimate",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "rme/automated-predictor-selection#def-press",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "def-press",
+   "kind": "def",
+   "title": "Prediction sum of squares (predicted residual sum of squares, PRESS)",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/automated-predictor-selection#thm-aic-lrt",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-aic-lrt",
+   "kind": "thm",
+   "title": "Information criteria as likelihood ratio thresholds",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-grouped-binomial-loglik",
+   "kind": "thm",
+   "title": "Grouping binary data adds a constant to the log-likelihood",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/automated-predictor-selection#thm-lasso-soft-threshold",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-lasso-soft-threshold",
+   "kind": "thm",
+   "title": "The LASSO with one predictor soft-thresholds",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/automated-predictor-selection#thm-press-shortcut",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-press-shortcut",
+   "kind": "thm",
+   "title": "PRESS shortcut: each left-out error is the residual divided by one minus the leverage",
+   "external": false,
+   "position": 4
   },
   {
    "id": "rme/binary-outcome-associations#cor-inverse-odds-nonevent",
@@ -3115,6 +3189,16 @@
    "position": 2
   },
   {
+   "id": "rme/generalized-additive-models#def-deviance-explained",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-deviance-explained",
+   "kind": "def",
+   "title": "Deviance explained",
+   "external": false,
+   "position": 13
+  },
+  {
    "id": "rme/generalized-additive-models#def-distributional-regression",
    "site": "rme",
    "page": "generalized-additive-models",
@@ -3232,7 +3316,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3242,7 +3326,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -5312,7 +5396,7 @@
    "kind": "def",
    "title": "Collinearity",
    "external": false,
-   "position": 10
+   "position": 5
   },
   {
    "id": "rme/predictor-selection#def-descriptive-modeling",
@@ -5335,34 +5419,24 @@
    "position": 0
   },
   {
-   "id": "rme/predictor-selection#def-grouped-binomial-data",
+   "id": "rme/predictor-selection#def-instrumental-variable",
    "site": "rme",
    "page": "predictor-selection",
-   "div": "def-grouped-binomial-data",
+   "div": "def-instrumental-variable",
    "kind": "def",
-   "title": "Grouped binomial data",
+   "title": "Instrumental variable",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/predictor-selection#def-modified-disjunctive-cause",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "def-modified-disjunctive-cause",
+   "kind": "def",
+   "title": "Modified disjunctive cause criterion",
    "external": false,
    "position": 4
-  },
-  {
-   "id": "rme/predictor-selection#def-lasso",
-   "site": "rme",
-   "page": "predictor-selection",
-   "div": "def-lasso",
-   "kind": "def",
-   "title": "LASSO estimate",
-   "external": false,
-   "position": 8
-  },
-  {
-   "id": "rme/predictor-selection#def-press",
-   "site": "rme",
-   "page": "predictor-selection",
-   "div": "def-press",
-   "kind": "def",
-   "title": "Prediction sum of squares (predicted residual sum of squares, PRESS)",
-   "external": false,
-   "position": 6
   },
   {
    "id": "rme/predictor-selection#def-vif",
@@ -5372,37 +5446,7 @@
    "kind": "def",
    "title": "Variance inflation factor, VIF",
    "external": false,
-   "position": 11
-  },
-  {
-   "id": "rme/predictor-selection#thm-aic-lrt",
-   "site": "rme",
-   "page": "predictor-selection",
-   "div": "thm-aic-lrt",
-   "kind": "thm",
-   "title": "Information criteria as likelihood ratio thresholds",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "site": "rme",
-   "page": "predictor-selection",
-   "div": "thm-grouped-binomial-loglik",
-   "kind": "thm",
-   "title": "Grouping binary data adds a constant to the log-likelihood",
-   "external": false,
-   "position": 5
-  },
-  {
-   "id": "rme/predictor-selection#thm-lasso-soft-threshold",
-   "site": "rme",
-   "page": "predictor-selection",
-   "div": "thm-lasso-soft-threshold",
-   "kind": "thm",
-   "title": "The LASSO with one predictor soft-thresholds",
-   "external": false,
-   "position": 9
+   "position": 6
   },
   {
    "id": "rme/predictor-selection#thm-omit-weak-covariate",
@@ -5415,16 +5459,6 @@
    "position": 2
   },
   {
-   "id": "rme/predictor-selection#thm-press-shortcut",
-   "site": "rme",
-   "page": "predictor-selection",
-   "div": "thm-press-shortcut",
-   "kind": "thm",
-   "title": "PRESS shortcut: each left-out error is the residual divided by one minus the leverage",
-   "external": false,
-   "position": 7
-  },
-  {
    "id": "rme/predictor-selection#thm-vif-variance",
    "site": "rme",
    "page": "predictor-selection",
@@ -5432,7 +5466,7 @@
    "kind": "thm",
    "title": "Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor",
    "external": false,
-   "position": 12
+   "position": 7
   },
   {
    "id": "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
@@ -6953,6 +6987,182 @@
    "sds/logistic-inference#def-covariate-pattern"
   ],
   [
+   "rme/automated-predictor-selection#def-grouped-binomial-data",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "rme/automated-predictor-selection#def-grouped-binomial-data",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/automated-predictor-selection#def-grouped-binomial-data",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/automated-predictor-selection#def-grouped-binomial-data",
+   "sds/logistic-inference#def-covariate-pattern"
+  ],
+  [
+   "rme/automated-predictor-selection#def-lasso",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "rme/automated-predictor-selection#def-lasso",
+   "sds/model-validation#def-tuning-parameter"
+  ],
+  [
+   "rme/automated-predictor-selection#def-press",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "rme/automated-predictor-selection#def-press",
+   "rme/Linear-models-overview#def-predicted-value"
+  ],
+  [
+   "rme/automated-predictor-selection#def-press",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/automated-predictor-selection#def-press",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "rme/automated-predictor-selection#def-press",
+   "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-aic-lrt",
+   "rme/multiple-logistic-regression#def-lrt-statistic"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "pds/distributions#def-binomial"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "pds/random-variables#def-bernoulli"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "sds/data#def-count"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
+   "sds/logistic-inference#def-covariate-pattern"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-lasso-soft-threshold",
+   "rme/automated-predictor-selection#def-lasso"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-lasso-soft-threshold",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "rme/Linear-models-overview#def-predicted-value"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "rme/automated-predictor-selection#def-press"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "rme/linear-model-diagnostics#def-hat-matrix"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/model-validation#def-covariate"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-press-shortcut",
+   "sds/model-validation#def-leverage"
+  ],
+  [
    "rme/binary-outcome-associations#cor-logodds-logit",
    "rme/binary-outcome-associations#def-logodds"
   ],
@@ -8269,6 +8479,14 @@
    "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
+   "rme/generalized-additive-models#def-deviance-explained",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/generalized-additive-models#def-deviance-explained",
+   "rme/linear-models-fit-and-selection#def-null-deviance"
+  ],
+  [
    "rme/generalized-additive-models#def-distributional-regression",
    "mds/calculus-derivatives#def-smooth-function"
   ],
@@ -8731,10 +8949,6 @@
   [
    "rme/intro-multilevel-models#def-random-effect",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "rme/intro-multilevel-models#def-random-effect",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "rme/intro-multilevel-models#def-shrinkage",
@@ -9973,48 +10187,20 @@
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
-   "rme/predictor-selection#def-grouped-binomial-data",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "rme/predictor-selection#def-grouped-binomial-data",
+   "rme/predictor-selection#def-instrumental-variable",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
-   "rme/predictor-selection#def-grouped-binomial-data",
-   "sds/exploratory-descriptive#def-observation"
+   "rme/predictor-selection#def-modified-disjunctive-cause",
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
-   "rme/predictor-selection#def-grouped-binomial-data",
-   "sds/logistic-inference#def-covariate-pattern"
+   "rme/predictor-selection#def-modified-disjunctive-cause",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
-   "rme/predictor-selection#def-lasso",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/predictor-selection#def-lasso",
-   "sds/model-validation#def-tuning-parameter"
-  ],
-  [
-   "rme/predictor-selection#def-press",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "rme/predictor-selection#def-press",
-   "rme/Linear-models-overview#def-predicted-value"
-  ],
-  [
-   "rme/predictor-selection#def-press",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/predictor-selection#def-press",
-   "sds/model-validation#def-data-set"
-  ],
-  [
-   "rme/predictor-selection#def-press",
-   "sds/model-validation#def-fitted-model"
+   "rme/predictor-selection#def-modified-disjunctive-cause",
+   "rme/predictor-selection#def-instrumental-variable"
   ],
   [
    "rme/predictor-selection#def-vif",
@@ -10031,66 +10217,6 @@
   [
    "rme/predictor-selection#def-vif",
    "sds/r-squared-nested-models#def-r-squared"
-  ],
-  [
-   "rme/predictor-selection#thm-aic-lrt",
-   "rme/multiple-logistic-regression#def-lrt-statistic"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "mds/algebra-basics#def-power-exponent"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "pds/distributions#def-binomial"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "pds/random-variables#def-bernoulli"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "sds/data#def-count"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/predictor-selection#thm-grouped-binomial-loglik",
-   "sds/logistic-inference#def-covariate-pattern"
-  ],
-  [
-   "rme/predictor-selection#thm-lasso-soft-threshold",
-   "rme/predictor-selection#def-lasso"
-  ],
-  [
-   "rme/predictor-selection#thm-lasso-soft-threshold",
-   "sds/correlation-regression#def-ols"
   ],
   [
    "rme/predictor-selection#thm-omit-weak-covariate",
@@ -10151,78 +10277,6 @@
   [
    "rme/predictor-selection#thm-omit-weak-covariate",
    "sds/model-validation#def-epe"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-subspaces#def-linearly-independent"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "rme/Linear-models-overview#def-fitted-value"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "rme/Linear-models-overview#def-predicted-value"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "rme/linear-model-diagnostics#def-hat-matrix"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "rme/linear-model-diagnostics#def-resid-fitted"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "rme/predictor-selection#def-press"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/correlation-regression#def-design-matrix"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/correlation-regression#def-ols"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-data-set"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-fitted-model"
-  ],
-  [
-   "rme/predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-leverage"
   ],
   [
    "rme/predictor-selection#thm-vif-variance",
