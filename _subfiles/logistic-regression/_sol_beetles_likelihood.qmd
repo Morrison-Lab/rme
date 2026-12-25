@@ -1,66 +1,123 @@
 :::{#sol-beetles-likelihood}
 
+#### Likelihood of the `beetles` data
+
+`lik_beetles()` multiplies the [likelihood](@sds:def-lik) contributions of the dose groups
+at each pair of [coefficients](#def-linear-predictor).
+Its `x` [argument](@mcs:def-argument) holds the doses,
+so that a later solution can pass centered doses to it:
+
 ```{r}
-odds_inv <- function(omega) (1 + omega^-1)^-1
-lik_beetles0 <- function(beta_0, beta_1) {
-  beetles |>
-    mutate(
-      eta = beta_0 + beta_1 * dose,
-      omega = exp(eta),
-      pi = odds_inv(omega),
-      Lik = pi^died * (1 - pi)^survived,
-      # llik = died*eta + n*log(1 - pi)
-    ) |>
-    pull(Lik) |>
-    prod()
+#| label: beetles-lik-function
+#| code-fold: show
+lik_beetles <- function(beta_0, beta_1, x = beetles$dose) {
+  purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
+    pi <- plogis(b0 + b1 * x)
+    prod(pi^beetles$died * (1 - pi)^beetles$survived)
+  })
 }
-
-lik_beetles <- Vectorize(lik_beetles0)
-
 ```
 
-::: {.content-visible when-format="html"}
+Two more [functions](@mcs:def-function) make a grid of coefficients around the [maximum likelihood estimates](@sds:def-mle)
+and draw a function of the coefficients over that grid:
+
+```{r}
+#| label: beetles-surface-functions
+#| code-fold: true
+library(ggplot2)
+
+# Every pair of 25 intercepts and 25 slopes from a model's confidence intervals
+coef_grid <- function(model, level, n_points = 25) {
+  ranges <- confint.default(model, level = level)
+  tidyr::expand_grid(
+    beta_0 = seq(ranges[1, 1], ranges[1, 2], length.out = n_points),
+    beta_1 = seq(ranges[2, 1], ranges[2, 2], length.out = n_points)
+  )
+}
+
+# plotly draws a surface from a matrix with one row for each slope
+surface_matrix <- function(grid, value) {
+  matrix(grid[[value]], nrow = n_distinct(grid$beta_1))
+}
+
+# Axis titles, and a first view that keeps the whole box in the frame
+coef_scene <- function(title) {
+  list(
+    xaxis = list(title = "intercept"),
+    yaxis = list(title = "slope"),
+    zaxis = list(title = title),
+    camera = list(
+      eye = list(x = 0.9, y = -2, z = 0.9),
+      center = list(x = 0, y = 0, z = -0.2)
+    )
+  )
+}
+
+# A surface that the reader can rotate
+plot_coef_surface <- function(grid, model, value, title) {
+  plotly::plot_ly(x = unique(grid$beta_0), y = unique(grid$beta_1)) |>
+    plotly::add_surface(
+      z = surface_matrix(grid, value),
+      colorscale = "Viridis",
+      colorbar = list(title = title)
+    ) |>
+    plotly::add_markers(
+      x = coef(model)[[1]],
+      y = coef(model)[[2]],
+      z = max(grid[[value]]),
+      marker = list(color = "black", size = 5),
+      name = "estimate",
+      showlegend = FALSE
+    ) |>
+    plotly::layout(scene = c(coef_scene(title), aspectmode = "cube"))
+}
+
+# The same function as contours, for the PDF
+plot_coef_contours <- function(grid, model, value, title) {
+  mle <- tibble(beta_0 = coef(model)[[1]], beta_1 = coef(model)[[2]])
+  ggplot(grid) +
+    aes(x = beta_0, y = beta_1) +
+    geom_contour_filled(aes(z = .data[[value]])) +
+    geom_point(data = mle, size = 3) +
+    labs(x = "intercept", y = "slope", fill = title) +
+    theme_bw() +
+    theme(legend.key.height = unit(0.4, "cm"))
+}
+
+plot_coef <- if (knitr::is_html_output()) {
+  plot_coef_surface
+} else {
+  plot_coef_contours
+}
+```
+
+In @fig-beetles-likelihood, the likelihood forms a ridge.
+A steeper [slope](@mds:def-slope) fits almost as well
+when the [intercept term](@mds:def-intercept-term) is smaller to match,
+since every dose in the [data](@sds:def-data-set) is far from 0.
+The ridge is narrow compared with the 95% [confidence intervals](@sds:def-confidence-interval) of the coefficients,
+and a 25 by 25 grid that covered them would have only a few places on the ridge.
+So the figure covers the 5% confidence intervals instead.
+The small bumps along the top of the ridge come from the grid,
+not from the likelihood.
 
 :::{#fig-beetles-likelihood}
 
 ```{r}
 #| label: beetles-likelihood-plot
-
-ranges <- beetles_glm |> confint.default(level = 0.05)
-
-n_points <- 25
-beta_0s <- seq(
-  ranges["(Intercept)", 1],
-  ranges["(Intercept)", 2],
-  length.out = n_points
-)
-beta_1s <- seq(
-  ranges["dose", 1],
-  ranges["dose", 2],
-  length.out = n_points
-)
-names(beta_0s) <- round(beta_0s, 2)
-names(beta_1s) <- round(beta_1s, 2)
-
-if (run_graphs) {
-  lik_mat_beetles <- outer(beta_0s, beta_1s, lik_beetles)
-  plotly::plot_ly(
-    type = "surface",
-    x = ~beta_0s,
-    y = ~beta_1s,
-    z = ~ t(lik_mat_beetles)
-  )
-  # see https://stackoverflow.com/questions/69472185/correct-use-of-coordinates-to-plot-surface-data-with-plotly 
-  # for explanation of why transpose `t()` is needed
-  
-}
+#| fig-alt: >-
+#|   Plot of the likelihood of the beetles data against the intercept and the
+#|   slope. The likelihood is highest along a narrow diagonal ridge, where
+#|   lower intercepts go with higher slopes, and falls to nearly zero on both
+#|   sides of it. A black dot marks the maximum likelihood estimate.
+beetles_glm |>
+  coef_grid(level = 0.05) |>
+  mutate(lik = lik_beetles(beta_0, beta_1)) |>
+  plot_coef(beetles_glm, "lik", "likelihood")
 ```
 
-**Likelihood of `beetles` data.**
-Bumps on ridge are artifacts of render;
-increase `n_points` to improve render quality.
-
-:::
+[Likelihood](@sds:def-lik) of the `beetles` [data](@sds:def-data-set) as a function of the [coefficients](#def-linear-predictor),
+with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::
 
