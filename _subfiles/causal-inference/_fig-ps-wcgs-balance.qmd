@@ -28,7 +28,8 @@ wcgs_balance <-
     `After weighting` = wcgs_gap(value, dibpat_A, ipw),
     .by = covariate
   ) |>
-  tidyr::pivot_longer(-covariate, names_to = "when", values_to = "gap")
+  tidyr::pivot_longer(-covariate, names_to = "when", values_to = "gap") |>
+  mutate(when = factor(when, c("Before weighting", "After weighting")))
 
 ggplot(wcgs_balance, aes(x = gap, y = covariate, color = when, shape = when)) +
   geom_vline(xintercept = 0, linetype = "dashed") +

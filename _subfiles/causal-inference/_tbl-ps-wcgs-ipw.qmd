@@ -46,7 +46,7 @@ wcgs_ipw_or <- function(set, fits = wcgs_ipw_fits) {
 }
 ```
 
-[Inverse probability weighted](#def-ipw) [logistic regression](#def-logistic-regression) for the effect of Type A behavior on CHD in WCGS,
+[Inverse probability weighted](#def-ipw) [logistic regression](#def-logistic-regression) for CHD and Type A behavior in WCGS,
 with four choices of [covariates](#def-predictors).
 
 :::

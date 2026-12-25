@@ -67,7 +67,7 @@ the [propensity scores](#def-propensity-score) of the two behavior types overlap
 If the model is right,
 the weighted groups have about the same [mean](@sds:def-sample-mean) of each [covariate](#def-predictors) in it.
 In @fig-ps-wcgs-balance,
-Type A men are older and heavier, and have higher blood pressure and cholesterol, before weighting.
+Type A men are older and have a slightly higher BMI, higher blood pressure, and higher cholesterol before weighting.
 After weighting, those gaps almost disappear.
 The gap in smoking stays,
 because we did not adjust for smoking.
@@ -85,6 +85,7 @@ In @tbl-ps-wcgs-ipw:
 - Weighting by age, the only [confounder](#def-confounder) in @fig-wcgs-dag,
   moves the [odds ratio](#def-OR) from `r wcgs_ipw_or("None")` to `r wcgs_ipw_or("Age")`.
 - Adding BMI, blood pressure, and cholesterol moves it to `r wcgs_ipw_or("Age, BMI, blood pressure, cholesterol")`.
+  If the diagram is right, this number and the one for age alone both estimate the total effect.
 - Adding smoking moves it to `r wcgs_ipw_or("The same, and smoking")`.
   If smoking is a [mediator](#def-mediator),
   that number leaves out the part of the effect that works through smoking.
@@ -108,18 +109,19 @@ anova(ps_age, ps_model, test = "Chisq")
 ```
 
 The [likelihood ratio test](#def-lrt) rejects it,
-so the diagram is probably missing an arrow.
-There are two ways to add one, and they call for different analyses:
+so the diagram probably leaves something out.
+For blood pressure, there are three possibilities:
 
-- If Type A behavior raises blood pressure, blood pressure is a [mediator](#def-mediator),
-  and the model should leave it out.
-- If something else, such as family history, affects both of them,
-  blood pressure helps to block that path,
-  and the model should include it.
+- Type A behavior raises blood pressure.
+  Then blood pressure is a [mediator](#def-mediator), and the model should leave it out.
+- Blood pressure affects Type A behavior.
+  Then blood pressure is a [confounder](#def-confounder), and the model should include it.
+- Something that we didn't measure affects both of them.
+  Then including blood pressure helps to block that path.
 
 This check can't tell us which one is right.
 That choice needs knowledge about the subject,
-so a report should show the [odds ratio](#def-OR) under both.
+so a report should show the [odds ratio](#def-OR) with and without blood pressure.
 
 ::: notes
 
