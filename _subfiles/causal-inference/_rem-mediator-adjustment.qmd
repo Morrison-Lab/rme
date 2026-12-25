@@ -12,6 +12,5 @@ do **not** adjust for $M$.
 adjust for $M$,
 and also for every variable that affects both $M$ and $Y$ [@cole2002fallibility].
 If such a variable is left out,
-$M$ is also a [collider](#def-collider),
-and adjusting for it opens a non-causal path from $X$ to $Y$.
+the [estimate](@sds:def-estimate) of the direct effect is [biased](@sds:def-bias).
 :::
