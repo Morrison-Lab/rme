@@ -1,0 +1,11 @@
+:::{#exm-resid-vs-leverage-point}
+#### One point of a residuals-versus-leverage plot
+
+<!-- no-figure: the example computes one point by hand. -->
+
+In the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+the first baby has [leverage](@sds:def-leverage) $\leverage{11} = `r round(hatvalues(bw_lm2)[[1]], 2)`$
+and [standardized residual](#def-stred) $\stdresid_1 = `r round(rstandard(bw_lm2)[[1]], 2)`$.
+So its point in the [residuals-versus-leverage plot](#def-resid-vs-leverage-plot) is
+$(`r round(hatvalues(bw_lm2)[[1]], 2)`, `r round(rstandard(bw_lm2)[[1]], 2)`)$.
+:::

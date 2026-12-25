@@ -202,6 +202,10 @@ hers <- hers |>
 
 {{< include _subfiles/Linear-models-overview/_def-resid-vs-fitted-plot.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-vs-fitted-point.qmd >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-2.qmd >}}
 
 

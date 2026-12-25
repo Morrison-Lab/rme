@@ -2,7 +2,7 @@
 #### Scale-location plot for the HERS model
 
 @fig-hers-scale-loc shows the [scale-location plot](#def-scale-location-plot)
-for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an intercept (@fig-hers-with-intercept).
+for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
 
 :::{#fig-hers-scale-loc}
 

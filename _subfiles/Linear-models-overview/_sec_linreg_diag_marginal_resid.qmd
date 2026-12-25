@@ -124,13 +124,16 @@ hers_std_resid <- rstandard(hers_lm_diag)
 n_hers_diag <- length(hers_std_resid)
 ```
 
-@fig-hers-marg-stresd shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an intercept (@fig-hers-with-intercept).
+@fig-hers-marg-stresd shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
 With `r format(n_hers_diag, big.mark = ",")` women,
 the shape is much easier to see:
 the [distribution](@pds:def-distribution) has one peak and a long right tail.
 For `r sum(hers_std_resid > 3)` women, the [standardized residual](#def-stred) is larger than 3,
 and for `r sum(hers_std_resid < -3)` it is smaller than -3.
 A [Gaussian distribution](@pds:def-normal) would give about `r round(n_hers_diag * pnorm(-3))` on each side.
+Each bar covers a quarter of a standard deviation:
+wider bars would hide the tail,
+and narrower bars would hold too few women to show a clear shape.
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-marg-stresd.qmd >}}
 

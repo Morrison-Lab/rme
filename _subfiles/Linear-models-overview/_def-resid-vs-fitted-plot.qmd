@@ -2,8 +2,8 @@
 #### Residuals-versus-fitted plot
 
 A **residuals-versus-fitted plot** is a [scatterplot](@sds:def-scatterplot) with one point for each observation:
-the [fitted value](Linear-models-overview.qmd#def-fitted-value) on the horizontal axis
-and the [residual](#def-resid-fitted) on the vertical axis:
+the [fitted value](Linear-models-overview.qmd#def-fitted-value) $\fitted_i$ on the horizontal axis
+and the [residual](#def-resid-fitted) $\resid_i$ on the vertical axis:
 
 $$
 \paren{\fitted_i, \resid_i}, \quad i = 1, \ldots, \nobs

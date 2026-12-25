@@ -48,6 +48,10 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 
 {{< include _subfiles/Linear-models-overview/_def-resid-vs-leverage-plot.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-vs-leverage-point.qmd >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-3.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_fig-bw_lm2_resid-vs-leverage.qmd >}}
@@ -63,7 +67,7 @@ hers_cooks <- cooks.distance(hers_lm_diag)
 hers_top <- names(which.max(hers_cooks))
 ```
 
-@fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept](@mds:def-intercept).
+@fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
 Every [leverage](@sds:def-leverage) is small:
 the largest is `r round(max(hers_leverage), 3)`,
 compared with `r round(max(hatvalues(bw_lm2)), 2)` in the birthweight model,
