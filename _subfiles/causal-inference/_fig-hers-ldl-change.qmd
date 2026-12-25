@@ -1,0 +1,38 @@
+::: {#fig-hers-ldl-change}
+
+```{r}
+#| label: hers-ldl-change-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Mean LDL cholesterol at baseline and at year 1, one line for each
+#|   assigned treatment. Both lines start near 145 milligrams per
+#|   deciliter. At year 1 the placebo line is near 140 and the hormone
+#|   therapy line is near 125.
+hers_ldl_means <-
+  hers_ldl |>
+  tidyr::pivot_longer(c(LDL, LDL1), names_to = "when", values_to = "ldl") |>
+  mutate(when = factor(when, c("LDL", "LDL1"), c("Baseline", "Year 1"))) |>
+  summarize(
+    mean = mean(ldl),
+    se = sd(ldl) / sqrt(n()),
+    .by = c(HT, when)
+  )
+
+ggplot2::ggplot(hers_ldl_means) +
+  ggplot2::aes(x = when, y = mean, color = HT, shape = HT, group = HT) +
+  ggplot2::geom_line() +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(ymin = mean - 1.96 * se, ymax = mean + 1.96 * se)
+  ) +
+  ggplot2::labs(
+    x = NULL, y = "Mean LDL (mg/dL)", color = NULL, shape = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Mean](@sds:def-sample-mean) LDL in HERS at baseline and after one year, with 95% [confidence intervals](@sds:def-confidence-interval).
+Randomization made the two groups alike at baseline,
+and treatment separated them.
+
+:::

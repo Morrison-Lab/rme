@@ -1,0 +1,32 @@
+The HERS diagram in @fig-hers-dag
+shows that `LDL` and `HDL` during the trial are [mediators](#def-mediator) of the HT → CHD pathway.
+To estimate the total causal effect of HT on CHD,
+we should not adjust for them.
+
+To [estimate](@sds:def-estimate) the causal effect of HT on LDL itself,
+we use a separate [regression model](#def-regression-model)
+with year 1 LDL as the [outcome](#def-outcome), as in @tbl-hers-ldl-adj.
+[G-computation](#sec-causal-g-computation) uses that model
+to [predict](@pds:def-prediction) each woman's year 1 LDL twice,
+once with HT and once with placebo:
+
+```{r}
+#| label: causal-hers-ldl-gcomp
+#| code-fold: show
+ldl_gcomp <- sapply(
+  c(HT = "HT", Placebo = "Placebo"),
+  \(treatment, model, data) {
+    data$HT <- treatment
+    mean(predict(model, data))
+  },
+  model = model_ldl_adj,
+  data = hers_ldl
+)
+ldl_gcomp
+```
+
+Subtracting the second [mean](@sds:def-sample-mean) from the first gives
+`r sprintf("%.2f", ldl_gcomp[["HT"]] - ldl_gcomp[["Placebo"]])` mg/dL.
+The HT [coefficient](#def-linear-predictor) in @tbl-hers-ldl-adj is the same number,
+`r sprintf("%.2f", coef(model_ldl_adj)[["HTHT"]])` mg/dL,
+because the model is linear and has no [interactions](#def-interaction) with treatment.

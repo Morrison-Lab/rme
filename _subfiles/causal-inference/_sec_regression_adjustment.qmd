@@ -87,37 +87,3 @@ G-computation and regression adjustment can give different estimates.
 G-computation is preferred in that case.
 
 :::
-
-## Example: regression adjustment for LDL in HERS {#sec-causal-hers-ldl-adj}
-
-The HERS study DAG (see @sec-pred-sel-hers-dag)
-shows that `LDL` and `HDL` are [mediators](#def-mediator) of the HT → CHD pathway.
-For estimating the total causal effect of HT on CHD,
-we should not adjust for `LDL` or `HDL`.
-
-However, to estimate the causal effect of **HT on LDL** itself,
-we use a separate [regression model](#def-regression-model)
-with year 1 LDL as the [outcome](#def-outcome).
-
-@sec-pred-sel-hers-ldl fits that model with and without baseline [covariates](#def-predictors).
-Since HT was randomized in HERS,
-no adjustment is needed to identify the effect of HT on LDL,
-and the covariates only improve [precision](@pds:def-precision).
-
-[G-computation](#sec-causal-g-computation) uses the adjusted model
-to predict each woman's year 1 LDL twice,
-once with HT and once with placebo:
-
-```{r}
-#| label: causal-hers-ldl-gcomp
-#| code-fold: show
-ldl_if <- function(treatment) {
-  mean(predict(model_ldl_adj, mutate(hers_ldl, HT = treatment)))
-}
-ldl_gcomp <- c(HT = ldl_if("HT"), Placebo = ldl_if("Placebo"))
-ldl_gcomp
-```
-
-The difference between the two means is `r sprintf("%.2f", ldl_gcomp[["HT"]] - ldl_gcomp[["Placebo"]])` mg/dL.
-The HT coefficient in @tbl-hers-ldl-adj is also `r sprintf("%.2f", coef(model_ldl_adj)[["HTHT"]])` mg/dL,
-because this model is linear and has no [interactions](#def-interaction) with treatment.
