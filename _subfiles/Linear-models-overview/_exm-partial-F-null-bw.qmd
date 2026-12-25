@@ -3,7 +3,7 @@
 
 We repeat the [simulation](@sds:def-simulation-study) in @exm-rss-rotated-bw 10,000 times.
 The [reduced model](#def-nested-lm) holds in every simulated [sample](@sds:def-sample),
-so each rejection of $H_0$ is a [false positive](@sds:def-false-positive).
+so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](@sds:def-null-hypothesis) that is true. <!-- check-term-links: allow: defined in this sentence -->
 
 ```{r}
 #| label: partial-F-null-sim

@@ -12,7 +12,7 @@ $$
 \vY = \mX_0 \vb + \veps
 $$ {#eq-reduced-model-holds}
 
-where $\veps$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with [variance](@pds:def-variance) $\ss$.
+where $\veps$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with positive [variance](@pds:def-variance) $\ss$.
 Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
 such that both [residual sums of squares](@sds:def-rss) are sums of squares of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\veps}$.
 For either model, with $r$ [coefficients](#def-linear-predictor) ($p_1$ or $p_2$ of them):

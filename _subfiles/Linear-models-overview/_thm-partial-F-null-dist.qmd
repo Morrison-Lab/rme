@@ -1,7 +1,7 @@
 :::{#thm-partial-F-null-dist}
 #### If the reduced model holds, the partial F-statistic has an F-distribution
 
-Suppose that the [errors](@sds:def-noise) $\eps_i$ are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal), with [mean](@pds:def-expectation) 0 and the same [variance](@pds:def-variance) $\ss$.
+Suppose that the [errors](@sds:def-noise) $\eps_i$ are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal), with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
 Suppose that the [rank](@lads:def-rank) of the [design matrix](@sds:def-design-matrix) of the [full model](#def-nested-lm) is $p_2$,
 which is less than the number $\nobs$ of [observations](@sds:def-observation).
 If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds,
@@ -55,7 +55,9 @@ So each of these sums has a [chi-square distribution](@sds:thm-chi-square-sum-sq
 with as many [degrees of freedom](@sds:def-chi-square-dist) as it has terms:
 $p_2 - p_1 = q$ for $V_1$, and $\nobs - p_2$ for $V_2$.
 No $Z_j$ appears in both sums,
-so [$V_1$ and $V_2$ are independent](@pds:thm-indpt-groups).
+so $V_1$ and $V_2$ are functions of separate groups of [independent](@pds:def-indpt) variables,
+and such functions are [independent](@pds:thm-indpt-groups),
+also [for continuous variables](@pds:rem-indpt-groups).
 
 Then:
 
