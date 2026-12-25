@@ -40,7 +40,8 @@ stopifnot(
 ```
 
 The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](@sds:def-estimate) is `r sprintf("%.3f", cox_four_ratio)`.
-Subject B fails while B, C, and D are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+Subject B fails
+while B, C, and D are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
 Only C is exposed,
 so the [weighted average](@lads:def-weighted-average) of exposure at year 4 is
 

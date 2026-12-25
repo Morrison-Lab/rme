@@ -63,11 +63,13 @@ stopifnot(
 In @fig-dfbeta-refit, the [dfbeta](#def-dfbeta) values of `hodg_cox2` are close to the changes that we get by refitting the model without each patient, for most patients.
 Two patients show why the approximation can be too small:
 
-- Without patient 16, the long-wait [coefficient](@lads:def-linear-combination) falls by `r sprintf("%.2f", wt2_sixteen[[1]])`, and the dfbeta is `r sprintf("%.2f", wt2_sixteen[[2]])`.
+- Without patient 16, the long-wait [coefficient](@lads:def-linear-combination) falls by `r sprintf("%.2f", wt2_sixteen[[1]])`,
+  and the dfbeta is `r sprintf("%.2f", wt2_sixteen[[2]])`.
   Removing this patient changes the [partial Hessian](fitting-proportional-hazards-models.qmd#thm-ph-partial-hessian).
   With the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) recomputed without this patient,
   one step of [Newton's method](@sds:def-newton-raphson) gives a fall of `r sprintf("%.2f", wt2_steps[1])` with the old Hessian and `r sprintf("%.2f", wt2_steps[2])` with the new one.
-- Without patient 12, the Hodgkin's disease coefficient falls by `r sprintf("%.2f", twelve[1])`, and the dfbeta is `r sprintf("%.2f", twelve[2])`.
+- Without patient 12, the Hodgkin's disease coefficient falls by `r sprintf("%.2f", twelve[1])`,
+  and the dfbeta is `r sprintf("%.2f", twelve[2])`.
   This patient was the first to fail,
   and has `r round(100 * top_share)`% of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) then.
   @thm-dfbeta-score needs a small share.

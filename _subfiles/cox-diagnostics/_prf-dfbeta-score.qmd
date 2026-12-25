@@ -2,7 +2,8 @@
 Let $\Outvar_j$ be the [follow-up](@mds:def-follow-up) time of subject $j$.
 Remove this subject from the [data](@sds:def-data-set),
 and evaluate everything at $\evb$.
-Let $t_i$ be a failure time when subject $j$ was in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set),
+Let $t_i$ be a failure time
+when subject $j$ was in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set),
 and let $\samplemean{\vx}{i}^{(-j)}$ be the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean) without $j$.
 The [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) without $j$ is $\est{S}_i - \ehazfactorf{\vx_j}$.
 Multiply the change in the mean by $\est{S}_i - \ehazfactorf{\vx_j}$:
