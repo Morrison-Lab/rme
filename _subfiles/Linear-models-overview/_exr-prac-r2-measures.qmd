@@ -11,7 +11,7 @@ $$
 R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}.
 $$
 
-Explain in words what $\text{TSS}$, $\text{RSS}$, and $R^2$ measure.
+Explain in words what $\text{TSS}$, $\text{RSS}$, and $R^2$ measure. <!-- check-term-links: allow: "measure" is a verb here -->
 :::
 
 {{< slidebreak >}}
