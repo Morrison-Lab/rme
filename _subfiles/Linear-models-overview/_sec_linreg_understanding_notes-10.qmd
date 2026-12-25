@@ -1,5 +1,5 @@
 ::: notes
-Now, the slope of mean birthweight $\condE{\Outvar}{M, A}$
-with respect to gestational age $A$ 
-depends on sex, through the indicator $M$ for male.
+Now, the [slope of](#def-coef-interp-procedure) mean birthweight $\condE{\Outvar}{M, A}$
+with respect to gestational age $A$
+depends on sex, through the [indicator](@sds:def-indicator-variable) $M$ for male.
 :::

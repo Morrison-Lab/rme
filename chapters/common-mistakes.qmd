@@ -32,8 +32,8 @@ $$\hat{\lambda}_{ML} \rightarrow_D N(\lambda, \lambda/n)$$
 
 
 
-[Expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are means, not sums, despite the similarity of $\Sigma$ and $\Expp$.
-Really, we should use $\mu$ instead of $\Expp$.
+[Expectations are means](@pds:def-expectation), not [sums](@mds:def-summation), despite the similarity of $\Sigma$ and $\Expp$.
+Really, we should use $\mean$ instead of $\Expp$.
 
 # Regression modeling
 

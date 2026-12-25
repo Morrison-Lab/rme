@@ -167,7 +167,7 @@ $$
 + \paren{`r coef(bw_lm1)["age"]` \cdot 36} \\
 &=  `r pred_female`
 \ea
-$$
+$$ {#eq-pred-parallel-female-36}
 :::
 
 {{< slidebreak >}}
@@ -203,7 +203,7 @@ $$
 &= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 \\
 &=  `r pred_male`
 \ea
-$$
+$$ {#eq-pred-parallel-male-36}
 
 :::
 
@@ -227,7 +227,7 @@ $$
 &=
 `r pred_male - pred_female`
 \end{aligned}
-$$
+$$ {#eq-pred-parallel-sex-diff-36}
 
 Shortcut:
 
@@ -239,7 +239,7 @@ $$
 &= \beta_M \\ 
 &=  `r coef(bw_lm1)["sexmale"]`
 \end{aligned}
-$$
+$$ {#eq-pred-parallel-sex-diff-36-short}
 
 :::
 
@@ -255,7 +255,7 @@ $$
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-9.qmd >}}
 
-$$\condE{\Outvar}{M=m, A=a} = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m)$$ {#eq-BW-lm-interact}
+$$\condE{\Outvar}{M=m, A=a} = \regcoef_0 + \regcoef_A a+ \regcoef_M m + \regcoef_{AM} (a \cdot m)$$ {#eq-BW-lm-interact}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-10.qmd >}}
 
@@ -272,8 +272,8 @@ $$\condE{\Outvar}{M=m, A=a} = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cd
 Here's another way we could rewrite this model (by collecting terms involving $M$):
 
 $$
-\condE{\Outvar}{M, A} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
-$$
+\condE{\Outvar}{M, A} = \regcoef_0 + \regcoef_M M+ (\regcoef_A + \regcoef_{AM} M) A
+$$ {#eq-BW-lm-interact-by-sex}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-12.qmd >}}
 
@@ -323,7 +323,7 @@ $$
 \condE{\Outvar}{M=0, A=36} = 
 \beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot (0 * 36) 
 =  `r pred_female`
-$$ 
+$$ {#eq-pred-interact-female-36} 
 
 :::
 
@@ -361,7 +361,7 @@ $$
 &= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36\\
 &= `r pred_male`
 \ea
-$$
+$$ {#eq-pred-interact-male-36}
 
 :::
 
@@ -381,7 +381,7 @@ $$
 &= \beta_M + \beta_{AM}\cdot 36\\
 &=  `r pred_male - pred_female`
 \end{aligned}
-$$
+$$ {#eq-pred-interact-sex-diff-36}
 :::
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-14.qmd >}}

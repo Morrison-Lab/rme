@@ -1,7 +1,7 @@
 :::{.notes}
 Recall [Model @eq-lm-parallel]:
 :::
-$$ \condE{\Outvar}{M=m, A=a} = \mu(m,a) = \beta_0 + \beta_M m + \beta_A a $$
+$$ \condE{\Outvar}{M=m, A=a} = \mean(m,a) = \regcoef_0 + \regcoef_M m + \regcoef_A a $$ {#eq-lm-parallel-mean}
 
 Slope (of the mean with respect to age) for males:
 $$
@@ -26,35 +26,14 @@ $$
 
 {{< slidebreak >}}
 
-:::{#exr-interpret-age-slope}
-What is the interpretation of $\beta_A$ in [Model @eq-lm-parallel]?
-:::
-
----
-
-:::{.solution}
-
-$$
-\begin{aligned}
-\frac{d}{da}\mu(m,a) &= \frac{d}{da}(\b_0 + \b_M \cdot m + \red{\b_A} \cdot a)\\
-&= \paren{\frac{d}{da}\b_0 + \frac{d}{da}\b_M \cdot m + \frac{d}{da}(\red{\b_A} \cdot a)}\\
-&= (0 + 0 + \red{\b_A}) \\
-&= \red{\b_A}
-\end{aligned}
-$$
-
-Conclusion:
-
-$$\b_A = \frac{d}{da}\mu(m,a)$$
-:::
-
+{{< include _subfiles/Linear-models-overview/_exr-interpret-age-slope.qmd >}}
 
 :::{.notes}
 $\beta_A$ is the slope of mean birthweight with respect to gestational age, adjusting for sex.
 
 Or we can plug in the definition of slope:
 :::
-$$\beta_A = \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}$$
+$$\regcoef_A = \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}$$ {#eq-lm-parallel-age-slope-diff}
 
 
 :::{.notes}
@@ -63,71 +42,8 @@ Exchangeability and consistency have not been assessed; so we are not discussing
 
 {{< slidebreak >}}
 
-:::{#exr-beta-m-interpretation}
-What is the interpretation of $\b_M$ in [Model @eq-lm-parallel]?
-:::
-
----
-
-:::{.solution}
-
-:::{.notes}
-More precisely written:
-$$
-\E{Y|M=m,A=a} = \mu(m,a) = \begin{cases}
-\beta_0 + \beta_M m +\beta_A a, & \text{for } m\in \set{0,1} \\
-\text{undefined}, & \text{for } m \notin \set{0,1}
-\end{cases}
-$$
-The model is undefined for $m \notin \set{0,1}$, so the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $m$ doesn't exist.
-:::
-
-$$
-\begin{aligned}
-\condE{\Outvar}{M=1, A=a} &= \beta_0 + \red{\beta_M} 1 + \beta_A a \\
-& = \beta_0 + \red{\beta_M} + \beta_A a \\
-\condE{\Outvar}{M=0, A=a} &= \beta_0 + \red{\beta_M} 0 + \beta_A a \\
-& = \beta_0 + \beta_A a
-\end{aligned}
-$$
-So:
-$$
-\begin{aligned}
-\condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a} &= (\beta_0 + \red{\beta_M} + \beta_A a) - (\beta_0 + \beta_A a) \\
-&= \red{\beta_M}
-\end{aligned}
-$$
-Therefore:
-$$
-\ba
-\beta_M &= \condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a}\\
-& =\mu(1,a) - \mu(0,a)\\
-\ea
-$$
-
-In words: $\beta_M$ is the difference in mean birthweight between males and females adjusting for age.
-:::
+{{< include _subfiles/Linear-models-overview/_exr-beta-m-interpretation.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-interpret-intercept}
-$\beta_0 = ?$
-:::
-
----
-
-:::{.solution}
-$$
-\begin{aligned}
-\E{Y|M = 0,A = 0} &= \mu(0,0)\\
-&= \red{\beta_0} + \beta_M 0 + \beta_A 0\\
-&= \red{\beta_0}\\
-\red{\beta_0} &= \E{Y|M = 0,A = 0} = \mu(0,0)
-\end{aligned}
-$$
-
-::: notes
-$\beta_0$ is the mean birthweight for a female with gestational age 0 weeks.
-:::
-
-:::
+{{< include _subfiles/Linear-models-overview/_exr-interpret-intercept.qmd >}}

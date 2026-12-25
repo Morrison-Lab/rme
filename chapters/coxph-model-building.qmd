@@ -350,7 +350,7 @@ $$
 
 $$
 \eE{T \given \vX = \vx} = \int_{t=0}^{\infty} \esurv(t \given \vx) \, dt
-$$
+$$ {#eq-expected-event-time}
 
 ### Wide prediction intervals
 
