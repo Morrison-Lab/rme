@@ -1,9 +1,13 @@
 title: qwx
 author: Morrison Lab
-version: 0.5.1
+version: 0.10.0
 quarto-required: ">=1.4.0"
 contributes:
   filters:
     - cross-site-xrefs.lua
     - cross-page-refs.lua
+    - math-xrefs.lua
     - a11y.lua
+    - fit-equations.lua
+    - apostrophes.lua
+    - collapse-all.lua
