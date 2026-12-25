@@ -121,66 +121,16 @@ Recall from calculus:
 
 -   It is implemented by the `gamma()` function in R.
 
-```{r, echo = FALSE}
-library(ggplot2)
-ggplot() + 
-  geom_function(fun = gamma) +
-  geom_point(aes(x = 1:5, y = gamma(1:5))) +
-  xlim(1, 5) +
-  xlab("Argument, t") +
-  ylab("Gamma function,\nΓ(t)") +
-  theme_bw() + 
-  theme(axis.title.y = element_text(angle = 0)) +
-  expand_limits(y = 0)
+@fig-gamma-function plots it.
 
-```
+{{< include _subfiles/parametric-survival-models/_fig-gamma-function.qmd >}}
 :::
 
-Here are some Weibull [density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with $\lambda = 1$ and $p$
-varying:
+@fig-weibull-densities shows how the shape $p$ changes the [density](@pds:def-pdf).
+For $p > 1$, the density rises from 0 to a peak and then falls.
+For $p \leq 1$, it falls from the start.
 
-```{r}
-#| fig-cap: "Density functions for Weibull distribution"
-library(ggplot2)
-lambda <- 1
-ggplot() +
-  geom_function(
-    aes(col = "0.25"),
-    fun = \(x) dweibull(x, shape = 0.25, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "0.5"),
-    fun = \(x) dweibull(x, shape = 0.5, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "1"),
-    fun = \(x) dweibull(x, shape = 1, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "1.5"),
-    fun = \(x) dweibull(x, shape = 1.5, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "2"),
-    fun = \(x) dweibull(x, shape = 2, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "5"),
-    fun = \(x) dweibull(x, shape = 5, scale = 1 / lambda)
-  ) +
-  theme_bw() +
-  xlim(0, 2.5) +
-  ylab("Density,\nf(t)") +
-  theme(axis.title.y = element_text(angle = 0)) +
-  theme(legend.position = "bottom") +
-  guides(
-    col =
-      guide_legend(
-        title = "p",
-        label.theme = element_text(size = 12)
-      )
-  )
-```
+{{< include _subfiles/parametric-survival-models/_fig-weibull-densities.qmd >}}
 
 ### Properties of Weibull hazard functions
 
