@@ -11,7 +11,10 @@ assumes that:
   $\probs_+(\vx) = \expitf{\g_0 + \g_1 \predvar_1 + \dots + \g_p \predvar_p}$;
 - given that $\Outvar > 0$,
   the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson)
-  with parameter $\mean_0(\vx, t) \eqdef t \expf{\eta(\vx)}$.
+  with parameter $\mean_0(\vx, t) \eqdef t \expf{\eta(\vx)}$
+  [@wiktionary_hurdle;
+  @wikipedia_poisson_regression;
+  @wiktionary_model].
 
 $$
 \probs_+(\vx) \eqdef \condPr{\Outvar > 0}{\vX = \vx, T = t}
