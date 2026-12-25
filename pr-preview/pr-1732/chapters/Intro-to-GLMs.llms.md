@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:37:10 (UTC)
+Last modified: 2026-12-25: 7:35:50 (UTC)
 
 # 1 Introduction
 
@@ -101,7 +101,7 @@ Epi 204 is a course on **regression modeling**.
 >
 > Epi 202, Epi 203, and Sta 108 are prerequisites for this course. If you haven’t passed one of these courses, talk to me ASAP.
 
-### 3.0.1 Epi 202: probability models
+## 3.1 Epi 202: probability models
 
 - Probability distributions
   - [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)
@@ -113,7 +113,7 @@ Epi 204 is a course on **regression modeling**.
 
 - Characteristics of probability distributions
   - [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), median, mode, [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
-  - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](../chapters/count-regression.llms.md#def-overdispersion)
+  - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion)
 
 ------------------------------------------------------------------------
 
@@ -124,7 +124,7 @@ Epi 204 is a course on **regression modeling**.
   - Laws of Large Numbers
   - [Central Limit Theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) for the mean of an iid sample
 
-### 3.0.2 Epi 203: inference for one or several homogenous populations
+## 3.2 Epi 203: inference for one or several homogenous populations
 
 - the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) inference framework:
   - [likelihood functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
@@ -156,9 +156,7 @@ For all of these prerequisite concepts and quantities, and especially for confid
 - how to compute them
 - how to interpret them
 
-------------------------------------------------------------------------
-
-### 3.0.3 Stat 108: linear regression models
+## 3.3 Stat 108: linear regression models
 
 - building models for Gaussian outcomes
   - multiple predictors
@@ -395,6 +393,8 @@ ggpenguins |> print()
 
 ## 6.6 Modeling non-Gaussian outcomes
 
+[Figure 5](#fig-beetles-mortality) shows an [outcome](#def-outcome) that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
+
 > **NOTE:**
 >
 > Show R code
@@ -542,17 +542,93 @@ ggpenguins |> print()
 >
 > **Definition 2 (Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label))**  
 >
-> The **outcome variable** in a regression model is the variable whose distribution is being described; in other words, the variable on the left-hand side of the “\|” (“pipe”) symbol.
+> The **outcome variable** in a regression model is the variable whose [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is being described. It is the variable on the left-hand side of the “\|” (“pipe”) symbol.
 >
-> It is also called the **response variable**, **regressand**, **predicted variable**, **explained variable**, **experimental variable**, **output variable**, **dependent variable**, **endogenous variable**, **target**, or **label**.
->
-> and is typically denoted $Y$.
+> It is also called the **response variable**, **regressand**, **predicted variable**, **explained variable**, **experimental variable**, **output variable**, **dependent variable**, **endogenous variable**, **target**, or **label**, and is typically denoted $Y$.
 
 > **NOTE:**
 >
-> **Definition 3 (Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features))** The **predictor variables** in a regression model are the conditioning variables defining subpopulations among which the outcome distribution might vary.
+> **Definition 3 (Outcome event)**  
 >
-> Predictors are also called **regressors**, **covariates**, **independent variables**, **explanatory variables**, **risk factors**, **exposure variables**, **input variables**, **exogenous variables**, **candidate variables** (Dunn and Smyth [\[9\]](#ref-dunn2018generalized)), **carriers** (Dunn and Smyth [\[9\]](#ref-dunn2018generalized)), **manipulated variables**, or **features** and are typically denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. [^2]
+> An **outcome event** is something that can happen to a person (or to another unit) during a study, such as a diagnosis, an injury, or a death, and whose occurrence, number, or timing we record in an [outcome variable](#def-outcome) [\[9\]](#ref-wiktionary_outcome), [\[10\]](#ref-wiktionary_event).
+
+> **NOTE:**
+>
+> **Example 4 (Three outcome variables from one outcome event)**  
+>
+> Show R code
+>
+> ``` downlit
+> wcgs_events <- readRDS(here::here("inst/extdata/wcgs.rds"))
+> n_chd <- sum(wcgs_events$chd69 == "Yes")
+> ```
+>
+> The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) [\[11\]](#ref-rosenman1975coronary). The [outcome event](#def-outcome-event) is the first appearance of CHD, such as a heart attack. It happened to 257 of the men during the study.
+>
+> The study’s [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records this one [event](#def-outcome-event) in three [outcome variables](#def-outcome):
+>
+> - `chd69`, a [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var): whether the event happened
+> - `typchd69`, a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var): which type of event happened, if any
+> - `time169`, a number of days: the time until the event, or until the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) for a man without one
+>
+> [Table 3](#tbl-outcome-event-wcgs) shows three of the men. The method that we need depends on which outcome variable we choose. For instance, we could use:
+>
+> - [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) for `chd69`
+> - [survival analysis](../chapters/intro-to-survival-analysis.llms.md) for `time169`, with `chd69` to say whether each time ends in an event
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > wcgs_events |>
+> >   dplyr::filter(typchd69 %in% c("None", "infdeath", "angina")) |>
+> >   dplyr::slice_head(n = 1, by = typchd69) |>
+> >   dplyr::mutate(
+> >     typchd69 = dplyr::case_when(
+> >       typchd69 == "None" ~ "none",
+> >       typchd69 == "infdeath" ~ "heart attack or CHD death",
+> >       typchd69 == "angina" ~ "angina"
+> >     )
+> >   ) |>
+> >   dplyr::select(id, chd69, typchd69, time169) |>
+> >   knitr::kable()
+> > ```
+> >
+> > |    id | chd69 | typchd69                  | time169 |
+> > |------:|:------|:--------------------------|--------:|
+> > |  2343 | No    | none                      |    1367 |
+> > | 12191 | Yes   | heart attack or CHD death |    2550 |
+> > |  2014 | Yes   | angina                    |    1528 |
+> >
+> > Table 3: Three [outcome variables](#def-outcome) that record one [outcome event](#def-outcome-event), CHD, for three men in the Western Collaborative Group Study.
+
+> **NOTE:**
+>
+> **Example 5 (An outcome variable with no outcome event (counterexample))**  
+>
+> In a study of birthweight, the [outcome variable](#def-outcome) is the weight of each baby in grams. This variable records how heavy a baby is, not whether, how often, or when something happened, so the study has no [outcome event](#def-outcome-event).
+>
+> We could make one by choosing a cutoff, such as 2,500 grams. Being born below that weight is an outcome event, and the [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) that records it is a second outcome variable.
+
+> **NOTE:**
+>
+> *Remark 1* (“Outcome” can mean the variable or the event).
+>
+> An [outcome event](#def-outcome-event) happens to a person. An [outcome variable](#def-outcome) takes a value for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records those values. People use “outcome” alone for both:
+>
+> - “The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of the outcome” refers to the [event](#def-outcome-event), because a risk is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that something happens.
+> - “The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the outcome” refers to the variable, because only a numeric variable has a mean.
+>
+> If an [outcome variable](#def-outcome) $Y$ is a [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var), coded 1 for people who have the event during the study and 0 for everyone else, the two phrases describe the same number. The [mean of the variable is the risk of the event](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean) over the time that the study covers: ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \Pr(Y= 1)$.
+>
+> When you read “outcome” alone, use the sentence around it to decide which one it refers to: a “rare outcome” is an event, and an “outcome of 2,500 grams” is a value of a variable. In probability, the word has a third meaning: [one way that a random procedure can end](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+
+> **NOTE:**
+>
+> **Definition 4 (Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features))** The **predictor variables** in a regression model are the conditioning variables defining subpopulations among which the outcome distribution might vary.
+>
+> Predictors are also called **regressors**, **covariates**, **independent variables**, **explanatory variables**, **risk factors**, **exposure variables**, **input variables**, **exogenous variables**, **candidate variables** (Dunn and Smyth [\[12\]](#ref-dunn2018generalized)), **carriers** (Dunn and Smyth [\[12\]](#ref-dunn2018generalized)), **manipulated variables**, or **features** and are typically denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. [^2]
 
 ------------------------------------------------------------------------
 
@@ -569,7 +645,7 @@ ggpenguins |> print()
 > | exposure | outcome | epidemiology |
 > | feature | label or target | machine learning |
 >
-> Table 3: Common pairings of terms for variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $Y$ in regression models $P(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ [^3]
+> Table 4: Common pairings of terms for variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $Y$ in regression models $P(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ [^3]
 
 > **NOTE:**
 >
@@ -614,21 +690,21 @@ ggpenguins |> print()
 >
 > Later in this chapter, [Figure 14](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
 >
-> Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[9\]](#ref-dunn2018generalized)).
+> Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[12\]](#ref-dunn2018generalized)).
 
 > **NOTE:**
 >
-> **Definition 4 (Linear predictor (linear component))** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be a covariate vector, with a leading 1 for the intercept, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}$ be a vector of regression coefficients. The **linear predictor** (or **linear component**) of a regression model is the function
+> **Definition 5 (Linear predictor (linear component))** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be a covariate vector, with a leading 1 for the intercept, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}$ be a vector of regression coefficients. The **linear predictor** (or **linear component**) of a regression model is the function
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > \stackrel{\text{def}}{=}\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
 > = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p$$
 >
-> [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e).
+> [\[12, Ch. 5\]](#ref-dunn2018generalized), [\[13, Ch. 3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
-> **Example 4 (Computing a linear predictor)** Suppose a model has one covariate, dose $x$, with coefficients $\beta_0 = -60$ and $\beta_1 = 34$. At dose $x = 1.8$:
+> **Example 6 (Computing a linear predictor)** Suppose a model has one covariate, dose $x$, with coefficients $\beta_0 = -60$ and $\beta_1 = 34$. At dose $x = 1.8$:
 >
 > $$\begin{aligned}
 > \eta(1.8)
@@ -646,33 +722,33 @@ ggpenguins |> print()
 
 > **NOTE:**
 >
-> *Remark 1* (Linear in the coefficients, not in the covariates). The linear predictor must be linear in the **coefficients** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$; it need not be linear in the original covariates, because each $x_j$ can itself be a transformation of the data, such as ${\operatorname{log}\mathopen{}\left\{\text{dose}\right\}\mathclose{}}$, $\text{age}^2$, or a product of two covariates.
+> *Remark 2* (Linear in the coefficients, not in the covariates). The linear predictor must be linear in the **coefficients** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$; it need not be linear in the original covariates, because each $x_j$ can itself be a transformation of the data, such as ${\operatorname{log}\mathopen{}\left\{\text{dose}\right\}\mathclose{}}$, $\text{age}^2$, or a product of two covariates.
 
 > **NOTE:**
 >
-> **Example 5 (A function that is not a linear predictor)** The function $\eta(x) = \beta_0 + x^{\beta_1}$ is not a linear predictor, because $\beta_1$ enters as an exponent rather than as a multiplier of a covariate. For example, at $x = 2$, increasing $\beta_1$ from 1 to 2 changes $x^{\beta_1}$ from $2$ to $4$, an increase of 2, but increasing $\beta_1$ from 2 to 3 changes $x^{\beta_1}$ from $4$ to $8$, an increase of 4. A linear function of $\beta_1$ would change by the same amount for each equal step in $\beta_1$.
+> **Example 7 (A function that is not a linear predictor)** The function $\eta(x) = \beta_0 + x^{\beta_1}$ is not a linear predictor, because $\beta_1$ enters as an exponent rather than as a multiplier of a covariate. For example, at $x = 2$, increasing $\beta_1$ from 1 to 2 changes $x^{\beta_1}$ from $2$ to $4$, an increase of 2, but increasing $\beta_1$ from 2 to 3 changes $x^{\beta_1}$ from $4$ to $8$, an increase of 4. A linear function of $\beta_1$ would change by the same amount for each equal step in $\beta_1$.
 
 > **NOTE:**
 >
-> **Definition 5 (Link function)**  
+> **Definition 6 (Link function)**  
 >
-> Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$ be the conditional mean of the outcome. A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $g(\cdot)$ that relates the mean to the linear predictor ([Definition 4](#def-linear-predictor)):
+> Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$ be the conditional mean of the outcome. A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $g(\cdot)$ that relates the mean to the linear predictor ([Definition 5](#def-linear-predictor)):
 >
 > $$g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} \stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$$
 >
-> [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e), [\[11\]](#ref-wikipedia_link_function).
+> [\[12, Ch. 5\]](#ref-dunn2018generalized), [\[13, Ch. 3\]](#ref-dobson4e), [\[14\]](#ref-wikipedia_link_function).
 
 > **NOTE:**
 >
-> **Definition 6 (Inverse link)**  
+> **Definition 7 (Inverse link)**  
 >
-> When $g$ is strictly monotone on the range of possible means, it has an inverse, the **inverse link** $g^{-1}(\cdot)$, which maps the [linear predictor](#def-linear-predictor) back to the mean [\[12\]](#ref-wiktionary_inverse), [\[13\]](#ref-wiktionary_link):
+> When $g$ is strictly monotone on the range of possible means, it has an inverse, the **inverse link** $g^{-1}(\cdot)$, which maps the [linear predictor](#def-linear-predictor) back to the mean [\[15\]](#ref-wiktionary_inverse), [\[16\]](#ref-wiktionary_link):
 >
 > $$\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 6 (Logit and log links)** Take $\eta = 1.2$ from [Example 4](#exm-linear-predictor). With the logit link $g(\mu) = \operatorname{logit}(\mu) = {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1-\mu}\right\}\mathclose{}}$, the inverse link is $g^{-1}(\eta) = \operatorname{expit}(\eta) = \frac{1}{1 + e^{-\eta}}$, so:
+> **Example 8 (Logit and log links)** Take $\eta = 1.2$ from [Example 6](#exm-linear-predictor). With the logit link $g(\mu) = \operatorname{logit}(\mu) = {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1-\mu}\right\}\mathclose{}}$, the inverse link is $g^{-1}(\eta) = \operatorname{expit}(\eta) = \frac{1}{1 + e^{-\eta}}$, so:
 >
 > $$\begin{aligned}
 > \mu
@@ -709,72 +785,72 @@ ggpenguins |> print()
 
 > **NOTE:**
 >
-> **Example 7 (A function that is not a link function)** For a Gaussian outcome, whose mean can be any real number, $g(\mu) = \mu^2$ is not a valid link function, because it is not monotone on $(-\infty, \infty)$. Both $\mu = -1$ and $\mu = 1$ give $g(\mu) = 1$, so a linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$ does not determine the mean, and $g$ has no inverse link.
+> **Example 9 (A function that is not a link function)** For a Gaussian outcome, whose mean can be any real number, $g(\mu) = \mu^2$ is not a valid link function, because it is not monotone on $(-\infty, \infty)$. Both $\mu = -1$ and $\mu = 1$ give $g(\mu) = 1$, so a linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$ does not determine the mean, and $g$ has no inverse link.
 
 > **NOTE:**
 >
-> **Definition 7 (Outcome distribution (random component))** In a regression model ([Definition 1](#def-regression-model)) for an outcome $Y$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **outcome distribution** family (the **random component**) is the specified distribution family that $Y$ follows given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, such as Gaussian, Bernoulli, or Poisson, with conditional mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$, where observations are independent given their covariates [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e).
+> **Definition 8 (Outcome distribution (random component))** In a regression model ([Definition 1](#def-regression-model)) for an outcome $Y$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **outcome distribution** family (the **random component**) is the specified distribution family that $Y$ follows given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, such as Gaussian, Bernoulli, or Poisson, with conditional mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$, where observations are independent given their covariates [\[12, Ch. 5\]](#ref-dunn2018generalized), [\[13, Ch. 3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
-> **Definition 8 (Generalized linear model)**  
+> **Definition 9 (Generalized linear model)**  
 >
-> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm) (GLM)** is a [regression model](#def-regression-model) for an outcome $Y$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[9, Ch. 5\]](#ref-dunn2018generalized), [\[10, Ch. 3\]](#ref-dobson4e), [\[14\]](#ref-wiktionary_glm), [\[15\]](#ref-wikipedia_generalized_linear_model):
+> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm) (GLM)** is a [regression model](#def-regression-model) for an outcome $Y$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[12, Ch. 5\]](#ref-dunn2018generalized), [\[13, Ch. 3\]](#ref-dobson4e), [\[17\]](#ref-wiktionary_glm), [\[18\]](#ref-wikipedia_generalized_linear_model):
 >
-> 1.  an outcome distribution family (the random component): given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $Y$ follows a specified distribution family, such as Gaussian, Bernoulli, or Poisson, with conditional mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$, and observations are independent given their covariates ([Definition 7](#def-outcome-distribution));
+> 1.  an outcome distribution family (the random component): given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $Y$ follows a specified distribution family, such as Gaussian, Bernoulli, or Poisson, with conditional mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$, and observations are independent given their covariates ([Definition 8](#def-outcome-distribution));
 >
-> 2.  a linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ ([Definition 4](#def-linear-predictor));
+> 2.  a linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ ([Definition 5](#def-linear-predictor));
 >
-> 3.  a link function $g$ connecting the two, $g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ ([Definition 5](#def-link-function)).
+> 3.  a link function $g$ connecting the two, $g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ ([Definition 6](#def-link-function)).
 
 A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ can be estimated by maximum likelihood, by Bayesian methods, or by other inference methods.
 
 > **NOTE:**
 >
-> **Example 8 (Logistic and linear regression as GLMs)** Let $Y \in \{0, 1\}$ indicate death of a beetle exposed to dose $x$. The model with
+> **Example 10 (Logistic and linear regression as GLMs)** Let $Y \in \{0, 1\}$ indicate death of a beetle exposed to dose $x$. The model with
 >
 > 1.  outcome distribution $Y|X=x \sim \operatorname{Bernoulli}\mathopen{}\left(\mu(x)\right)\mathclose{}$,
 > 2.  linear predictor $\eta(x) = \beta_0 + \beta_1 x$,
 > 3.  logit link $\operatorname{logit}\mathopen{}\left(\mu(x)\right)\mathclose{} = \eta(x)$
 >
-> is a GLM: logistic regression. With $\beta_0 = -60$ and $\beta_1 = 34$, [Example 4](#exm-linear-predictor) and [Example 6](#exm-link-function) give $\eta(1.8) = 1.2$ and $\mathbb{P}(Y=1|X=1.8) = \mu(1.8) \approx 0.7685$.
+> is a GLM: logistic regression. With $\beta_0 = -60$ and $\beta_1 = 34$, [Example 6](#exm-linear-predictor) and [Example 8](#exm-link-function) give $\eta(1.8) = 1.2$ and $\mathbb{P}(Y=1|X=1.8) = \mu(1.8) \approx 0.7685$.
 >
 > The Gaussian linear regression model $Y|X=x \sim {\operatorname{N}\mathopen{}\left(\beta_0 + \beta_1 x, \sigma^2\right)\mathclose{}}$ is also a GLM, with a Gaussian outcome distribution and the identity link $g(\mu) = \mu$, so that $\mu(x) = \eta(x)$.
 
 > **NOTE:**
 >
-> **Definition 9 (Interaction)**  
+> **Definition 10 (Interaction)**  
 >
-> Consider a regression model whose linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two covariates $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the difference in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[10, Ch. 6\]](#ref-dobson4e), [\[16\]](#ref-wiktionary_interaction).
+> Consider a regression model whose linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two covariates $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the difference in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[13, Ch. 6\]](#ref-dobson4e), [\[19\]](#ref-wiktionary_interaction).
 
-[Definition 9](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 9](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+[Definition 10](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 10](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> **Definition 10 (Interaction term)**  
+> **Definition 11 (Interaction term)**  
 >
 > An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in the [linear predictor](#def-linear-predictor) formed by multiplying two (or more) covariates together, such as $\beta_{jk} x_j x_k$. A linear predictor with two covariates and their interaction term has the form:
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k$$
 >
-> Source: [\[17\]](#ref-wikipedia_interaction_term).
+> Source: [\[20\]](#ref-wikipedia_interaction_term).
 
 > **NOTE:**
 >
-> **Definition 11 (Interaction coefficient)**  
+> **Definition 12 (Interaction coefficient)**  
 >
-> The **interaction coefficient** of an [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ is its [coefficient](#def-linear-predictor) $\beta_{jk}$, the number multiplied by the product $x_j x_k$ [\[16\]](#ref-wiktionary_interaction), [\[18\]](#ref-wiktionary_coefficient).
+> The **interaction coefficient** of an [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ is its [coefficient](#def-linear-predictor) $\beta_{jk}$, the number multiplied by the product $x_j x_k$ [\[19\]](#ref-wiktionary_interaction), [\[21\]](#ref-wiktionary_coefficient).
 
 > **NOTE:**
 >
-> **Example 9 (An interaction coefficient of 0.25)**  
+> **Example 11 (An interaction coefficient of 0.25)**  
 >
 > In the [linear predictor](#def-linear-predictor) $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + 1 x_k + 0.25 x_j x_k,
 > \tag{1}$$ the [interaction term](#def-interaction-term) is $0.25 x_j x_k$, so the [interaction coefficient](#def-interaction-coefficient) is $\beta_{jk} = 0.25$. Collecting the terms in $x_k$ gives $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k$, so the $x_k$ [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $1 + 0.25 x_j$: it grows by $0.25$ for each one-unit increase in $x_j$.
 
 > **NOTE:**
 >
-> **Example 10 (A linear predictor with an interaction term)** Suppose a model has a numeric covariate $x$, a binary covariate $z \in \{0, 1\}$, and linear predictor
+> **Example 12 (A linear predictor with an interaction term)** Suppose a model has a numeric covariate $x$, a binary covariate $z \in \{0, 1\}$, and linear predictor
 >
 > $$\eta(x, z) = 1 + 2x + 3z + 4xz.$$
 >
@@ -799,7 +875,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 
 > **NOTE:**
 >
-> **Example 11 (A linear predictor without an interaction term (counterexample))** Now drop the interaction term, so that $\eta(x, z) = 1 + 2x + 3z$. Then:
+> **Example 13 (A linear predictor without an interaction term (counterexample))** Now drop the interaction term, so that $\eta(x, z) = 1 + 2x + 3z$. Then:
 >
 > $$\begin{aligned}
 > \eta(x + 1, z) - \eta(x, z)
@@ -815,7 +891,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > The difference per unit of $x$ is $2$ at both $z = 0$ and $z = 1$, so this model has no interaction between $x$ and $z$: the lines for $z = 0$ and $z = 1$ are parallel on the scale of $\eta$.
 
-When the [linear predictor](#def-linear-predictor) is a straight line in $x$, that line’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: the rise divided by the run. [Figure 10](#fig-interaction-slopes) draws the linear predictors from [Example 11](#exm-no-interaction) and [Example 10](#exm-interaction). Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel. With it, one line rises by $2$ and the other by $6$, so they are not parallel.
+When the [linear predictor](#def-linear-predictor) is a straight line in $x$, that line’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: the rise divided by the run. [Figure 10](#fig-interaction-slopes) draws the linear predictors from [Example 13](#exm-no-interaction) and [Example 12](#exm-interaction). Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel. With it, one line rises by $2$ and the other by $6$, so they are not parallel.
 
 Show R code
 
@@ -891,7 +967,7 @@ slope_plot <- ggplot2::ggplot(line_data) +
 
 > **NOTE:**
 >
-> **Example 12 (Curves that are parallel at only one point)** The [linear predictor](#def-linear-predictor) can also be a curve in $x$. Suppose $z \in \{0, 1\}$ and
+> **Example 14 (Curves that are parallel at only one point)** The [linear predictor](#def-linear-predictor) can also be a curve in $x$. Suppose $z \in \{0, 1\}$ and
 >
 > $$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{2}$$
 >
@@ -970,13 +1046,13 @@ slope_plot <- ggplot2::ggplot(line_data) +
 
 > **NOTE:**
 >
-> *Remark 2* (An interaction is not the same as an interaction term). An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor): a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient.
+> *Remark 3* (An interaction is not the same as an interaction term). An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor): a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient.
 >
-> An [interaction](#def-interaction), as defined here, is a property of how $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ changes: it is present when the change in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit change in $x_j$ depends on $x_k$. With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, so the two ideas coincide. With any other [link function](#def-link-function), the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the change in that mean per unit change in $x_j$ can depend on $x_k$ even when the linear predictor has no interaction term (see [Example 13](#exm-interaction-mean-scale)).
+> An [interaction](#def-interaction), as defined here, is a property of how $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ changes: it is present when the change in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit change in $x_j$ depends on $x_k$. With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, so the two ideas coincide. With any other [link function](#def-link-function), the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the change in that mean per unit change in $x_j$ can depend on $x_k$ even when the linear predictor has no interaction term (see [Example 15](#exm-interaction-mean-scale)).
 
 > **NOTE:**
 >
-> **Example 13 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
+> **Example 15 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
 >
 > $$\eta(x, z) = -2 + x + z, \tag{3}$$
 >
@@ -1011,7 +1087,7 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> *Solution 3*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 9](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
+> *Solution 3*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 10](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
 >
 > The link function offers a simpler route. We add all the covariate terms together first, to get the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and then transform once, with the inverse link $g^{-1}$. The link $g$ relates the mean to the linear predictor: $g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Applying $g^{-1}$ to both sides gives:
 >
@@ -1024,11 +1100,11 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> *Remark 3* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 9](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
+> *Remark 4* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 10](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
 
 > **NOTE:**
 >
-> **Example 14 (A logistic model with no interaction)** Suppose the mean $\mu$ of a binary outcome, which is its probability, satisfies $\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z$, with $z \in \{0, 1\}$. The coefficient of $x$ is the same at both values of $z$, so the odds ratio for a one-unit increase in $x$ is $e^1$ at both values of $z$. The code below computes the change in probability for the same increase in $x$, from $x = 0$ to $x = 1$.
+> **Example 16 (A logistic model with no interaction)** Suppose the mean $\mu$ of a binary outcome, which is its probability, satisfies $\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z$, with $z \in \{0, 1\}$. The coefficient of $x$ is the same at both values of $z$, so the odds ratio for a one-unit increase in $x$ is $e^1$ at both values of $z$. The code below computes the change in probability for the same increase in $x$, from $x = 0$ to $x = 1$.
 >
 > Show R code
 >
@@ -1046,9 +1122,9 @@ Each [outcome distribution](#def-outcome-distribution) also singles out one [lin
 
 # 9 The model fitting process
 
-The rest of this chapter is adapted from Dobson and Barnett [\[10, Ch. 2\]](#ref-dobson4e).
+The rest of this chapter is adapted from Dobson and Barnett [\[13, Ch. 2\]](#ref-dobson4e).
 
-Dobson and Barnett [\[10, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
+Dobson and Barnett [\[13, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
 
 > The model fitting process described in this book involves four steps:
 >
@@ -1060,11 +1136,11 @@ Dobson and Barnett [\[10, Sec. 2.1\]](#ref-dobson4e) describes the model fitting
 >
 > 4.  Inference—for classical or frequentist inference this involves calculating confidence intervals, testing hypotheses about the parameters in the model and interpreting the results.
 
-Note that Dobson and Barnett [\[10\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[10, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
+Note that Dobson and Barnett [\[13\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[13, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
 
 ## 9.1 Step 0: Exploratory data analysis
 
-Dobson and Barnett [\[10, Sec. 2.3.1\]](#ref-dobson4e):
+Dobson and Barnett [\[13, Sec. 2.3.1\]](#ref-dobson4e):
 
 > Any analysis of data should begin with a consideration of each variable separately, both to check on data quality (for example, are the values plausible?) and to help with model formulation.
 >
@@ -1076,7 +1152,7 @@ Dobson and Barnett [\[10, Sec. 2.3.1\]](#ref-dobson4e):
 
 > **NOTE:**
 >
-> **Example 15 (Exploring the chronic medical conditions data)** Dobson and Barnett [\[10, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1 reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
+> **Example 17 (Exploring the chronic medical conditions data)** Dobson and Barnett [\[13, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1 reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
 >
 > | Symbol | Meaning | Column in [`dobson::chronic`](https://rdrr.io/pkg/dobson/man/chronic.html) |
 > |----|----|----|
@@ -1092,11 +1168,11 @@ Dobson and Barnett [\[10, Sec. 2.3.1\]](#ref-dobson4e):
 > chronic$residence <- chronic$place
 > ```
 >
-> Following the three questions of Dobson and Barnett [\[10, Sec. 2.3.1\]](#ref-dobson4e):
+> Following the three questions of Dobson and Barnett [\[13, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > 1.  The outcome $Y$ is a count, so its scale of measurement is discrete and non-negative; the predictor $x$ is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([nominal](https://morrison-lab.github.io/sds/data.html#def-nominal-var)) [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable).
 >
-> 2.  [Table 4](#tbl-chronic-counts) shows the frequency distribution of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
+> 2.  [Table 5](#tbl-chronic-counts) shows the frequency distribution of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
 >
 > 3.  The mean number of conditions among all women might differ between town and country. In these data, the town women report more conditions on average ([sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 1.423) than the country women (sample mean 0.913), so residence might be associated with the outcome.
 >
@@ -1115,15 +1191,15 @@ Dobson and Barnett [\[10, Sec. 2.3.1\]](#ref-dobson4e):
 > > #>   country  9  8  5  1  0
 > > ```
 > >
-> > Table 4: Frequency distribution of the number of chronic medical conditions, by residence [\[10, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1
+> > Table 5: Frequency distribution of the number of chronic medical conditions, by residence [\[13, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1
 
 ## 9.2 Step 1: Model specification
 
-Dobson and Barnett [\[10, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g(\cdot)$ with $g(\mu) = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
+Dobson and Barnett [\[13, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g(\cdot)$ with $g(\mu) = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
 
 > **NOTE:**
 >
-> **Example 16 (Specifying a model for the chronic medical conditions data)** The outcome in [Example 15](#exm-chronic-eda) is a count with no fixed upper limit, so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log [link](#def-link-function) (which is also its [canonical link](../chapters/canonical-links.llms.md#def-canonical-link)):
+> **Example 18 (Specifying a model for the chronic medical conditions data)** The outcome in [Example 17](#exm-chronic-eda) is a count with no fixed upper limit, so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log [link](#def-link-function) (which is also its [canonical link](../chapters/canonical-links.llms.md#def-canonical-link)):
 >
 > $$\begin{aligned}
 > Y_i \mid x_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i = 1, \ldots, 49
@@ -1149,11 +1225,11 @@ Dobson and Barnett [\[10, Sec. 2.3.2\]](#ref-dobson4e) describes model specifica
 
 ## 9.3 Step 2: Parameter estimation
 
-Dobson and Barnett [\[10, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
+Dobson and Barnett [\[13, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
 
 > **NOTE:**
 >
-> **Example 17 (Maximum likelihood estimates for the chronic medical conditions model)** Write $n_{\text{town}} \stackrel{\text{def}}{=}26$ and $n_{\text{country}} \stackrel{\text{def}}{=}23$ for the group sizes, and $\bar{y}_{\text{town}}$ and $\bar{y}_{\text{country}}$ for the group sample means. For the model in [Example 16](#exm-chronic-spec), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+> **Example 19 (Maximum likelihood estimates for the chronic medical conditions model)** Write $n_{\text{town}} \stackrel{\text{def}}{=}26$ and $n_{\text{country}} \stackrel{\text{def}}{=}23$ for the group sizes, and $\bar{y}_{\text{town}}$ and $\bar{y}_{\text{country}}$ for the group sample means. For the model in [Example 18](#exm-chronic-spec), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 >
 > $$\begin{aligned}
 > {\ell\mathopen{}\left(\beta_0, \beta_1\right)\mathclose{}}
@@ -1254,7 +1330,7 @@ Dobson and Barnett [\[10, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 
 > **NOTE:**
 >
-> **Example 18 (Checking that the chronic medical conditions estimates are a maximum)** To confirm that the estimates in [Example 17](#exm-chronic-mle) maximize the log-likelihood, differentiate the score components once more, using $\partial \mu_i / \partial \beta_0 = \mu_i$ and $\partial \mu_i / \partial \beta_1 = x_i \mu_i$ ([chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = e^{\beta_0 + \beta_1 x_i}$):
+> **Example 20 (Checking that the chronic medical conditions estimates are a maximum)** To confirm that the estimates in [Example 19](#exm-chronic-mle) maximize the log-likelihood, differentiate the score components once more, using $\partial \mu_i / \partial \beta_0 = \mu_i$ and $\partial \mu_i / \partial \beta_1 = x_i \mu_i$ ([chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = e^{\beta_0 + \beta_1 x_i}$):
 >
 > $$\begin{aligned}
 > \frac{\partial^2 \ell}{\partial \beta_0^2}
@@ -1282,7 +1358,7 @@ Dobson and Barnett [\[10, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 
 ## 9.4 Step 3: Checking model adequacy
 
-Dobson and Barnett [\[10, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw differences $y_i - \hat{\mu}_i$ are not on a common scale; dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
+Dobson and Barnett [\[13, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw differences $y_i - \hat{\mu}_i$ are not on a common scale; dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
 
 For many of these models, the outcome [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a function of the mean, its [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$:
 
@@ -1291,24 +1367,24 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Definition 12 (Pearson residual)**  
+> **Definition 13 (Pearson residual)**  
 >
 > For [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm) with [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$ and [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) $\phi = 1$, the **Pearson residual** is
 >
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 > \tag{4}$$
 >
-> [\[9, Ch. 7\]](#ref-dunn2018generalized) and 8
+> [\[12, Ch. 7\]](#ref-dunn2018generalized) and 8
 
 > **NOTE:**
 >
-> **Definition 13 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 12](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[9, Ch. 7\]](#ref-dunn2018generalized) and 8.
+> **Definition 14 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 13](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[12, Ch. 7\]](#ref-dunn2018generalized) and 8.
 
-If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1; a ratio well above 1 suggests [overdispersion](../chapters/count-regression.llms.md#def-overdispersion) [\[9, Ch. 7\]](#ref-dunn2018generalized). The [count regression chapter](../chapters/count-regression.llms.md) returns to overdispersion.
+If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[12, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
 > **NOTE:**
 >
-> **Example 19 (Pearson residuals for the chronic medical conditions model)** The town woman who reports 4 conditions has fitted mean $\hat{\mu}_i = \bar{y}_{\text{town}} = 37/26$ ([Example 17](#exm-chronic-mle)), so her Pearson residual is
+> **Example 21 (Pearson residuals for the chronic medical conditions model)** The town woman who reports 4 conditions has fitted mean $\hat{\mu}_i = \bar{y}_{\text{town}} = 37/26$ ([Example 19](#exm-chronic-mle)), so her Pearson residual is
 >
 > $$\begin{aligned}
 > r_i
@@ -1355,11 +1431,11 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 
 ## 9.5 Step 4: Inference
 
-The final step is inference: Dobson and Barnett [\[10, Sec. 2.3.5\]](#ref-dobson4e) lists [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) about the parameters, and interpretation of the results. By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large samples $\hat{\beta}$ is approximately Gaussian, with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$. A 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_j$ is then $\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$, and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ tests $H_0: \beta_j = 0$.
+The final step is inference: Dobson and Barnett [\[13, Sec. 2.3.5\]](#ref-dobson4e) lists [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) about the parameters, and interpretation of the results. By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large samples $\hat{\beta}$ is approximately Gaussian, with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$. A 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_j$ is then $\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$, and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ tests $H_0: \beta_j = 0$.
 
 > **NOTE:**
 >
-> **Example 20 (Comparing town and country women)** In [Example 17](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} \bar{y}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} \bar{y}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 18](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
+> **Example 22 (Comparing town and country women)** In [Example 19](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} \bar{y}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} \bar{y}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 20](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
 >
 > $$\begin{aligned}
 > \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
@@ -1422,7 +1498,7 @@ The final step is inference: Dobson and Barnett [\[10, Sec. 2.3.5\]](#ref-dobson
 
 ## 9.6 The parts of an analysis
 
-Every statistical analysis combines several separate choices. [Table 5](#tbl-analysis-parts) lists the main ones, from the scientific question down to the arithmetic.
+Every statistical analysis combines several separate choices. [Table 6](#tbl-analysis-parts) lists the main ones, from the scientific question down to the arithmetic.
 
 > **NOTE:**
 >
@@ -1437,7 +1513,7 @@ Every statistical analysis combines several separate choices. [Table 5](#tbl-an
 > | computation | Which steps produce the estimate? | [Newton-Raphson](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson), [Gibbs sampler](https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler) |
 > | numerical implementation | How does the computer do each step? | [QR](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) or [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization |
 >
-> Table 5: The parts of a statistical analysis
+> Table 6: The parts of a statistical analysis
 
 The two choices that are easiest to confuse are the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) and the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework. The model says how the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) depend on the parameters. The estimation framework says how we use the data to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) those parameters. We can fit one model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or with [Bayesian](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) methods, and we can use either framework for many models.
 
@@ -1445,9 +1521,9 @@ When two analyses of the same data disagree, comparing them part by part shows w
 
 > **NOTE:**
 >
-> **Example 21 (The parts of the beetle analysis)**  
+> **Example 23 (The parts of the beetle analysis)**  
 >
-> Here are the parts of the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) analysis in [Figure 9](#fig-beetles4b), which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from Bliss [\[19\]](#ref-bliss1935beetles):
+> Here are the parts of the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) analysis in [Figure 9](#fig-beetles4b), which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from Bliss [\[22\]](#ref-bliss1935beetles):
 >
 > - **[Estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand)**: the dose that kills half of the beetles.
 > - **Study design**: an experiment in which each of 8 groups of beetles got one dose of carbon disulphide for five hours.
@@ -1460,9 +1536,9 @@ When two analyses of the same data disagree, comparing them part by part shows w
 
 > **NOTE:**
 >
-> **Example 22 (Changing one part of the beetle analysis at a time)**  
+> **Example 24 (Changing one part of the beetle analysis at a time)**  
 >
-> We start from the analysis in [Example 21](#exm-analysis-parts) and change one part at a time.
+> We start from the analysis in [Example 23](#exm-analysis-parts) and change one part at a time.
 >
 > If the [link function](#def-link-function) is $g$, then the dose that kills a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) $p$ of the beetles is $10^x$ mg/L, where $x$ solves $g(p) = \beta_0 + \beta_1 x$:
 >
@@ -1531,12 +1607,12 @@ When two analyses of the same data disagree, comparing them part by part shows w
 > > | numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | 59.12 |
 > > | computation | general-purpose optimizer, [`optim()`](https://rdrr.io/r/stats/optim.html) | 59.12 |
 > > | [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | 59.73 |
-> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 8](#tbl-glm-links)) | 60.08 |
+> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 9](#tbl-glm-links)) | 60.08 |
 > > | [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | 68.52 |
 > >
-> > Table 6: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
+> > Table 7: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
 >
-> In [Table 6](#tbl-change-analysis-part), changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) does not change its first two decimal places. Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does. Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
+> In [Table 7](#tbl-change-analysis-part), changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) does not change its first two decimal places. Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does. Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
 
 # 10 Choosing a model
 
@@ -1550,7 +1626,7 @@ The choice of statistical model depends on several considerations, primary among
 
 - If the outcome is a [count](https://morrison-lab.github.io/sds/data.html#def-count), we can use [Poisson regression](../chapters/count-regression.llms.md).
 
-- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/count-regression.llms.md#def-overdispersion) Poisson models.
+- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
 
 - Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
@@ -1566,7 +1642,7 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 
 - An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
 
-[Table 7](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function, together with the link functions each family accepts (the default link for each family is in bold), and [Table 8](#tbl-glm-links) defines each link function.
+[Table 8](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function, together with the link functions each family accepts (the default link for each family is in bold), and [Table 9](#tbl-glm-links) defines each link function.
 
 > **NOTE:**
 >
@@ -1581,7 +1657,7 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > | quasibinomial | **logit**, probit, identity, cloglog, inverse, log, 1/mu^2 and sqrt |
 > | quasipoisson | **log**, identity, logit, probit, cloglog, inverse, 1/mu^2 and sqrt |
 >
-> Table 7: Families and link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html)
+> Table 8: Families and link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html)
 
 > **NOTE:**
 >
@@ -1596,20 +1672,20 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > | 1/mu^2 | $(0,\infty)$ | $(0, \infty)$ | $\eta = 1/\mu^2$ | $\mu = 1/\sqrt{\eta}$ |
 > | sqrt | $(0,\infty)$ | $(0,\infty)$ | $\eta = \sqrt{\mu}$ | $\mu = \eta^2$ |
 >
-> Table 8: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
+> Table 9: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
 
 > **NOTE:**
 >
-> **Example 23 (Matching outcomes to families and links)** Each of the following outcomes calls for a different choice of family and link:
+> **Example 25 (Matching outcomes to families and links)** Each of the following outcomes calls for a different choice of family and link:
 >
 > | Outcome | Data type | Family | Link |
 > |----|----|----|----|
 > | systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
 > | whether a participant develops diabetes during follow-up | binary | binomial | logit |
-> | number of chronic medical conditions ([Example 16](#exm-chronic-spec)) | count | Poisson | log |
+> | number of chronic medical conditions ([Example 18](#exm-chronic-spec)) | count | Poisson | log |
 > | hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
 >
-> For the last outcome, the canonical inverse link of the gamma family would also be allowed, but the log link keeps the fitted means positive for every value of the linear predictor and makes ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ a ratio of means, just as in [Example 16](#exm-chronic-spec).
+> For the last outcome, the canonical inverse link of the gamma family would also be allowed, but the log link keeps the fitted means positive for every value of the linear predictor and makes ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ a ratio of means, just as in [Example 18](#exm-chronic-spec).
 
 Show R code
 
@@ -1644,11 +1720,11 @@ stopifnot(
 )
 ```
 
-[Figure 14](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 8](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+[Figure 14](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 9](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
 - *Any mean.* The `identity` link leaves the linear predictor unchanged, so the mean can be negative.
 - *A mean between 0 and 1.* All three curves stay between 0 and 1. The `logit` and `probit` curves have the same shape on both sides of their middle, where the linear predictor is 0 and the mean is 0.5. The `cloglog` curve does not: its mean at $\eta = 0$ is 0.63, and it approaches 1 faster than it approaches 0.
-- *A positive mean.* The `log` link allows every value of $\eta$, including negative ones. The other three curves are drawn only for $\eta > 0$, as [Table 8](#tbl-glm-links) requires. The `inverse` and `1/mu^2` curves fall as $\eta$ increases, so a larger linear predictor gives a smaller mean.
+- *A positive mean.* The `log` link allows every value of $\eta$, including negative ones. The other three curves are drawn only for $\eta > 0$, as [Table 9](#tbl-glm-links) requires. The `inverse` and `1/mu^2` curves fall as $\eta$ increases, so a larger linear predictor gives a smaller mean.
 
 > **NOTE:**
 >
@@ -1680,41 +1756,55 @@ stopifnot(
 
 > **NOTE:**
 >
-> **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[10\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[9\]](#ref-dunn2018generalized), Chapter 5)
+> **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[13\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[12\]](#ref-dunn2018generalized), Chapter 5)
 >
-> For each of the following scenarios, identify the three components of the GLM: (1) the outcome distribution, (2) the link function $g(\cdot)$, and (3) the linear predictor $\eta = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+> A [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) has three components: the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution), the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g$, and the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 >
-> **(a)** Modeling the probability of a binary outcome (disease/no disease) as a function of continuous predictors, using the logit link.
+> Consider modeling the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (disease/no disease) as a function of continuous predictors, using the logit link.
 >
-> **(b)** Modeling count data (number of events per person-year) as a function of continuous predictors, using the log link.
->
-> **(c)** Modeling a continuous, strictly positive outcome using a gamma distribution and log link.
+> Identify the three components of the GLM.
 
 > **NOTE:**
 >
-> *Solution*. **(a)** Logistic regression:
+> *Solution*. Logistic regression:
 >
-> 1.  **Outcome distribution**: $Y_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Bernoulli}(\pi_i)$
-> 2.  **Link function**: logit link, $g(\pi) = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}$
-> 3.  **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi_i)$
+> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: logit link, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}$
+> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
-> The mean function (inverse link) is: $\pi_i = \operatorname{expit}(\eta_i) = \frac{e^{\eta_i}}{1 + e^{\eta_i}}$.
+> The mean function (inverse link) is: $\pi_i = \operatorname{expit}(\eta_i) = \frac{\text{e}^{\eta_i}}{1 + \text{e}^{\eta_i}}$.
+
+> **NOTE:**
 >
-> **(b)** Poisson (log-linear) regression:
+> **Exercise 7 (Identifying GLM components for count data)** Consider modeling [count data](https://morrison-lab.github.io/sds/data.html#def-count) ([number of events](https://morrison-lab.github.io/sds/data.html#def-count) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years)) as a function of continuous predictors, using the log link.
 >
-> 1.  **Outcome distribution**: $Y_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$
-> 2.  **Link function**: log link, $g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
-> 3.  **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> Identify the three components of the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+
+> **NOTE:**
 >
-> The mean function (inverse link) is: $\mu_i = e^{\eta_i}$.
+> *Solution*. [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) (log-linear) regression:
 >
-> **(c)** Gamma regression with log link:
+> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$
+> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
+> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
-> 1.  **Outcome distribution**: $Y_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)$
-> 2.  **Link function**: log link, $g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
-> 3.  **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) applied to the linear predictor: $\mu_i = \text{e}^{\eta_i}$.
+
+> **NOTE:**
 >
-> The mean function is: $\mu_i = e^{\eta_i}$.
+> **Exercise 8 (Identifying GLM components for a positive outcome)** Consider modeling a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), strictly positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) using a gamma distribution and [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+>
+> Identify the three components of the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+
+> **NOTE:**
+>
+> *Solution*. Gamma regression with log link:
+>
+> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)$
+> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
+> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+>
+> The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is: $\mu_i = \text{e}^{\eta_i}$.
 
 # References
 
@@ -1752,45 +1842,57 @@ M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC,
 
 \[9\]
 
-P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
+Wiktionary contributors, “Outcome — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/outcome>
 
 \[10\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+Wiktionary contributors, “Event — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/event>
 
 \[11\]
 
-Wikipedia contributors, “Link function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Link_function>
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[12\]
 
-Wiktionary contributors, “Inverse — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/inverse>
+P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
 \[13\]
 
-Wiktionary contributors, “Link — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/link>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[14\]
 
-Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/GLM>
+Wikipedia contributors, “Link function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Link_function>
 
 \[15\]
 
-Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
+Wiktionary contributors, “Inverse — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/inverse>
 
 \[16\]
 
-Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
+Wiktionary contributors, “Link — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/link>
 
 \[17\]
 
-Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_term>
+Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/GLM>
 
 \[18\]
 
-Wiktionary contributors, “Coefficient — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/coefficient>
+Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
 
 \[19\]
+
+Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
+
+\[20\]
+
+Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_term>
+
+\[21\]
+
+Wiktionary contributors, “Coefficient — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/coefficient>
+
+\[22\]
 
 C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of Applied Biology*, vol. 22, no. 1, pp. 134–167, 1935, doi: [10.1111/j.1744-7348.1935.tb07713.x](https://doi.org/10.1111/j.1744-7348.1935.tb07713.x).
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:37:10 (UTC)
+Last modified: 2026-12-25: 7:35:50 (UTC)
 
 # 1 Online R learning resources
 
@@ -22,7 +22,7 @@ There are an overwhelming number of great resources for learning R; here are som
 - *R Packages* (Wickham and Bryan [\[7\]](#ref-rpkgs))
 - Nahhas [\[8\]](#ref-NahhasIntroR) (same author as Nahhas [\[9\]](#ref-NahhasIRMPHR))
 - Myatt [\[3\]](#ref-practicalr4epi)
-- Aragon [\[10\]](#ref-phdswR) (previously Aragon [\[11\]](#ref-appliedepiusingR)): Author is State Public Health Officer and Director, California Department of Public Health, <https://drtomasaragon.github.io/>)
+- Aragon [\[10\]](#ref-phdswR) (previously Aragon [\[11\]](#ref-appliedepiusingR)), by a former director of the California Department of Public Health
 - *SAS and R* (Kleinman and Horton [\[12\]](#ref-kleinman2009sas))
 - The [“sassy system”](https://r-sassy.org/) is “an integrated set of packages designed to make programmers more productive in R, particularly those with a background in SAS® software. The system leverages useful concepts and thought patterns to create a more efficient and satisfactory R programming experience.”
   - In particular, the [procs](https://cran.r-project.org/web/packages/procs/) package in R provides versions of common SAS procedures, such as ‘proc freq’, ‘proc means’, ‘proc ttest’, ‘proc reg’, ‘proc transpose’, ‘proc sort’, and ‘proc print’
@@ -258,7 +258,7 @@ Over time, explore all the tabs and menus; there are a lot of great quality-of-l
 
 # 17 Contributing to R
 
-Many modern R packages are developed on Github, and welcome bug reports and pull requests (suggested edits to source code) through the Github interface.
+Many modern R packages are developed on GitHub, and welcome bug reports and pull requests (suggested edits to source code) through the GitHub interface.
 
 To contribute to “base R” (the core systems), see <https://contributor.r-project.org/>
 

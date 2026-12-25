@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 2:37:10 (UTC)
+Last modified: 2026-12-25: 7:35:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -329,7 +329,7 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 > > plot_observed(pr_mar)
 > > ```
 > >
-> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132.](incomplete-data_files/figure-html/mar-plot-1.png)](incomplete-data_files/figure-html/mar-plot-1.png "Figure 2: Year 1 LDL cholesterol when values are missing at random given baseline LDL. Vertical lines mark the means.")
+> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132.](incomplete-data_files/figure-html/mar-plot-1.png)](incomplete-data_files/figure-html/mar-plot-1.png "Figure 2: Year 1 LDL cholesterol when values are missing at random given baseline LDL.  Vertical lines mark the means.")
 > >
 > > Figure 2: Year 1 LDL cholesterol when values are [missing at random](#def-mar) given baseline LDL. Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
@@ -443,7 +443,7 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 >
 > **Definition 8 (Recoverable)**  
 >
-> Fix a set of assumptions about why values are missing, such as a [missingness graph](#def-m-graph). An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ is **recoverable** under those assumptions if a single function $g$ computes it from the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of the recorded variables, whichever [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that fits the assumptions generated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as long as every value has some chance of being recorded [\[2, Sec. 3\]](#ref-mohan2021graphical):
+> Fix a set of assumptions about why values are missing, such as a [missingness graph](#def-m-graph). An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ is **recoverable** under those assumptions if a single function $g$ computes it from the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of the recorded variables, whichever [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that fits the assumptions generated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as long as every possible combination of their values has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathbb{p}\mathopen{}\left(X, Y^*, R\right)\mathclose{}} > 0$ [\[2, Sec. 3\]](#ref-mohan2021graphical):
 >
 > $$\Delta= g\mathopen{}\left({\mathbb{p}\mathopen{}\left(X, Y^*, R\right)\mathclose{}}\right)\mathclose{}
 > \tag{8}$$
@@ -668,7 +668,7 @@ The simplest way to handle missing values is to leave out the people who have th
 > >   ggplot2::guides(colour = ggplot2::guide_legend(nrow = 3))
 > > ```
 > >
-> > [![Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140.](incomplete-data_files/figure-html/cc-conditional-plot-1.png)](incomplete-data_files/figure-html/cc-conditional-plot-1.png "Figure 7: Mean year 1 LDL by baseline LDL, among all women and among the complete cases under two missing-data mechanisms.")
+> > [![Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140.](incomplete-data_files/figure-html/cc-conditional-plot-1.png)](incomplete-data_files/figure-html/cc-conditional-plot-1.png "Figure 7: Mean year 1 LDL by baseline LDL,  among all women and among the complete cases under two missing-data mechanisms.")
 > >
 > > Figure 7: Mean year 1 LDL by baseline LDL, among all women and among the [complete cases](#def-complete-case) under two [missing-data mechanisms](#def-missing-data-mechanism).
 
@@ -1052,7 +1052,7 @@ Another approach fills in the missing values and then analyzes everyone.
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Scatter plot of year 1 LDL against baseline LDL. Recorded values form a wide cloud that rises from left to right. Imputed values all lie on a straight line through the middle of the cloud.](incomplete-data_files/figure-html/single-imputation-plot-1.png)](incomplete-data_files/figure-html/single-imputation-plot-1.png "Figure 10: Year 1 LDL against baseline LDL, with each missing value imputed by its predicted value from a linear regression.")
+> > [![Scatter plot of year 1 LDL against baseline LDL. Recorded values form a wide cloud that rises from left to right. Imputed values all lie on a straight line through the middle of the cloud.](incomplete-data_files/figure-html/single-imputation-plot-1.png)](incomplete-data_files/figure-html/single-imputation-plot-1.png "Figure 10: Year 1 LDL against baseline LDL,  with each missing value imputed by its predicted value from a linear regression.")
 > >
 > > Figure 10: Year 1 LDL against baseline LDL, with each missing value [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
 
@@ -1339,7 +1339,7 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-html/delta-adjustment-plot-1.png)](incomplete-data_files/figure-html/delta-adjustment-plot-1.png "Figure 12: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")
+> > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-html/delta-adjustment-plot-1.png)](incomplete-data_files/figure-html/delta-adjustment-plot-1.png "Figure 12: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")
 > >
 > > Figure 12: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
 

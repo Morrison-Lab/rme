@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:37:10 (UTC)
+Last modified: 2026-12-25: 7:35:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -135,7 +135,7 @@ However, these outcome observations are not *entirely* missing. We know that tho
 
 # 2 Module roadmap
 
-The [time-to-event models](../chapters/time-to-event-models.llms.md) module has six chapters.
+The [time-to-event models](../chapters/time-to-event-models.llms.md) module has eight chapters.
 
 1.  The [Introduction to Survival Analysis](../chapters/intro-to-survival-analysis.llms.md) chapter defines the basic quantities for time-to-event data: [right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), the [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard), and the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz).
 
@@ -149,7 +149,9 @@ The [time-to-event models](../chapters/time-to-event-models.llms.md) module has 
 
 6.  The [Additive Hazards Models](../chapters/additive-hazards-models.llms.md) chapter compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) by their difference instead of their ratio.
 
-7.  The [Parametric Survival Models](../chapters/parametric-survival-models.llms.md) chapter assumes a specific distributional family for the event times, such as the [exponential regression model](../chapters/parametric-survival-models.llms.md#def-exp-reg) and the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), and introduces [accelerated failure time models](../chapters/parametric-survival-models.llms.md#def-aft).
+7.  The [Causal Effects and Hazards](../chapters/causal-hazard-contrasts.llms.md) chapter asks when a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) describes the effect of a treatment.
+
+8.  The [Parametric Survival Models](../chapters/parametric-survival-models.llms.md) chapter assumes a specific distributional family for the event times, such as the [exponential regression model](../chapters/parametric-survival-models.llms.md#def-exp-reg) and the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), and introduces [accelerated failure time models](../chapters/parametric-survival-models.llms.md#def-aft).
 
 Back to top
 
