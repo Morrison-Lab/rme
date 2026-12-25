@@ -8,9 +8,9 @@ through $M$.
 
 Whether to adjust for mediators depends on the research question:
 
-- If you want the **total causal effect** of $\Predvar$ on $\Outvar$,
+- If you want the **total causal effect** of $X$ on $Y$,
 do **not** adjust for $M$.
-- If you want the **direct effect** of $\Predvar$ on $\Outvar$ not through $M$,
+- If you want the **direct effect** of $X$ on $Y$ not through $M$,
 adjust for $M$,
 and also for every variable that affects both $M$ and $\Outvar$ [@cole2002fallibility].
 If such a variable is left out,
