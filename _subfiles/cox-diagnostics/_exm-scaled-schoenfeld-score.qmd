@@ -53,7 +53,7 @@ so @fig-scaled-schoenfeld-score shows a smaller change in the same direction,
 without the second model.
 @thm-scaled-schoenfeld is only approximate here,
 because the [risk-set covariance matrices](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov) change as patients leave.
-In both, a high score protects patients more after day `r half_time` than before it.
+In both, the value after day `r half_time` is farther from 0 than the value before it.
 A few patients with high scores died or relapsed early,
 and their scaled values are the largest.
 

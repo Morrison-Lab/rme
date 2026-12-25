@@ -11,7 +11,8 @@ $$ {#eq-cox-varying-coef}
 Suppose also that there are no tied event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 that $\vb(t_i)$ is close to the [estimate](@sds:def-estimate) $\evb$ from a model with constant coefficients,
 and that the [risk-set covariance matrices](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov) $\mat{V}_i(\evb)$ are nearly the same at every event time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Then, if we treat $\evb$ as a [constant](@mcs:def-constant), the [expected](@pds:def-expectation) [scaled Schoenfeld residual](#def-scaled-schoenfeld) at $t_i$, given the [risk set](nonparametric-survival-analysis.qmd#def-risk-set), is approximately the coefficient at $t_i$
+Then, if we treat $\evb$ as a [constant](@mcs:def-constant),
+the [expected](@pds:def-expectation) [scaled Schoenfeld residual](#def-scaled-schoenfeld) at $t_i$, given the [risk set](nonparametric-survival-analysis.qmd#def-risk-set), is approximately the coefficient at $t_i$
 [@grambsch1994proportional]:
 
 $$
