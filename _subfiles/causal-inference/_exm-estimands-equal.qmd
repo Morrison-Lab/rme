@@ -7,7 +7,7 @@ Every patient has the same chance of treatment,
 so the treatment is [independent](@pds:def-indpt) of the [potential outcomes](#def-potential-outcomes),
 and @thm-estimands-equal says that the [ATE](#def-ate), [ATT](#def-att), and [ATU](#def-atu) are equal.
 
-The numbers agree.
+The ATE, ATT, and ATU agree.
 The treated and the untreated each have
 300 patients with mild hypertension and 200 with severe hypertension,
 so the average effect in both groups is the ATE:

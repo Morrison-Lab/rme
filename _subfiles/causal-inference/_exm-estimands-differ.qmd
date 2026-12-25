@@ -47,7 +47,9 @@ as @fig-estimands-differ shows:
 - The [ATU](#def-atu) is over the untreated patients:
   $(480 \cdot 4 + 120 \cdot 12) / 600 = `r estimand_atu`$ mmHg.
 
-The three differ because severity affects both who is treated and how much the treatment helps.
+The three differ
+because severity affects both who is treated
+and how much the treatment helps.
 As @thm-ate-weighted says,
 $`r share_treated` \cdot `r estimand_att` + `r 1 - share_treated` \cdot `r estimand_atu` = `r share_treated * estimand_att + (1 - share_treated) * estimand_atu`$.
 
