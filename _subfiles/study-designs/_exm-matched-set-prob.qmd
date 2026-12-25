@@ -1,0 +1,13 @@
+:::{#exm-matched-set-prob}
+#### A set with one exposed person
+
+A [matched set](#def-matched-set) has one exposed person and two unexposed people.
+Suppose that exposure multiplies the [odds](binary-outcome-associations.qmd#def-odds) of being a case by 4.
+By @thm-matched-set-prob,
+the [probability](@pds:def-probability) that the exposed person is the case is $4 / (4 + 1 + 1) = 2/3$.
+The probability is the same in a set of young women and in a set of older women,
+even if the two sets have very different [intercept terms](@sds:def-slr-intercept).
+
+<!-- no-figure: the example is one probability from three numbers -->
+
+:::
