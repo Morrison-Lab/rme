@@ -18,5 +18,5 @@ rmb::hers |>
 ```
 
 HDL cholesterol against triglycerides in HERS,
-with the [fitted](@sds:def-fitted-model) model whose [covariate](@sds:def-covariate) is the [natural logarithm](@mds:def-natural-log) of triglycerides
+with the [fitted model](@sds:def-fitted-model) whose [covariate](@sds:def-covariate) is the [natural logarithm](@mds:def-natural-log) of triglycerides
 :::

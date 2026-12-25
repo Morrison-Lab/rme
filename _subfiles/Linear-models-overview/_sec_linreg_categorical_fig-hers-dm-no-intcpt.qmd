@@ -1,7 +1,5 @@
 ::: {#fig-hers-dm-no-intcpt}
 
-<!-- check-unexplained-choices: allow: the three breaks are the only values that X takes -->
-
 ```{r}
 #| code-fold: true
 #| fig-alt: "The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills."
@@ -27,5 +25,7 @@ print(hers_dm_plot2)
 ```
 
 [Estimated](@sds:def-estimate) mean fasting glucose from the model with treatment as a [categorical variable](@sds:def-categorical-var) (red)
-and from the numeric coding of diabetes treatment (black)
+and from the numeric coding of diabetes treatment (black).
+The horizontal axis marks only 1, 2, and 3,
+because $\Predvar$ takes no other values.
 :::

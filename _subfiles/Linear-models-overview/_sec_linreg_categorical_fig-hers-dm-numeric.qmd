@@ -1,7 +1,5 @@
 ::: {#fig-hers-dm-numeric}
 
-<!-- check-unexplained-choices: allow: the three breaks are the only values that X takes -->
-
 ```{r}
 #| code-fold: true
 #| fig-alt: "Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second."
@@ -28,5 +26,7 @@ print(hers_dm_plot1)
 
 Fasting glucose by numeric coding of diabetes treatment:
 women (gray dots), group [means](@sds:def-sample-mean) (red triangles),
-and the [fitted](@sds:def-fitted-model) straight line (black)
+and the [fitted](@sds:def-fitted-model) straight line (black).
+The horizontal axis marks only 1, 2, and 3,
+because $\Predvar$ takes no other values.
 :::
