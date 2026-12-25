@@ -13,9 +13,9 @@ f_bw_wrong <- dev_drop_bw / (dev_bw[["Interaction"]] / df_bw)
 stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
 ```
 
-For the birthweight models without and with the [interaction term](Intro-to-GLMs.qmd#def-interaction-term),
+For the birthweight models without and with the [interaction term](#def-interaction-term),
 the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`. <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
-The [larger model](@sds:def-nested-regression-models) has one extra [coefficient](Intro-to-GLMs.qmd#def-linear-predictor).
+The [larger model](@sds:def-nested-regression-models) has one extra [coefficient](#def-linear-predictor).
 Here $\nobs - p_2 = `r nobs(bw_lm2)` - `r length(coef(bw_lm2))` = `r df_bw`$.
 Substituting into @eq-gaussian-f-from-deviances:
 
