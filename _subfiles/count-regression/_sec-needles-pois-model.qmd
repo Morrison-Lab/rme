@@ -1,4 +1,4 @@
-The model for the [expected](@pds:def-expectation) number of shared syringes $\Outvar$ is:
+The [Poisson regression model](#def-poisson-reg) for the [expected](@pds:def-expectation) number of shared syringes $\Outvar$ is:
 
 $$
 \ba
