@@ -122,7 +122,7 @@ for both continuous and [categorical predictors](https://morrison-lab.github.io/
 
 # Exercises {.unnumbered}
 
-{{< slidebreak >}}
+<!-- No slidebreak here: the heading shares its slide with the exr-link-function-choice div. -->
 
 {{< include _subfiles/logistic-regression/_exr-link-function-choice.qmd >}}
 
