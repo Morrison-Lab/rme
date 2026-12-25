@@ -93,13 +93,26 @@ Regression splines fit via `splines::ns()` + `lm()` / `glm()` use the usual line
 smoothing splines fit via `mgcv::s()` + `mgcv::gam()` use Bayesian posterior intervals.
 A regression spline fit through `mgcv::gam()` with a fixed penalty (`sp = 0`) gets the Bayesian intervals too --- the table is about software defaults, not the underlying bases.
 
-The two approaches **span the same function space** (piecewise cubic polynomials with continuity constraints) and often produce very similar fitted curves.
+Both approaches fit cubic [splines](#def-spline), and they often produce very similar fitted curves. <!-- check-term-links: allow: "fitted" here says that both methods produce such curves, not the fitted values -->
+They choose from different sets of [functions](@mcs:def-function), though:
+a regression spline has knots at a few places,
+and a smoothing spline has a knot at every distinct $\predvari$.
 The practical difference is who picks the smoothness:
 
 - **Regression splines**: the modeler picks `df` (or `k`), then OLS
   picks the best fit at that complexity.
 - **Smoothing splines**: the basis is intentionally over-large, and
   the smoothness parameter is data-adaptive.
+
+A smooth from `mgcv::s()` is a compromise between the two.
+It has the penalty of a smoothing spline,
+but its basis is smaller:
+the default basis has "far fewer [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) than there are data to smooth"
+([`mgcv` manual, `smooth.terms`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
+If `k` is large enough,
+the penalty controls the smoothness,
+so the fit is close to that of a smoothing spline.
+This chapter calls both of them smoothing splines.
 
 For routine work, **smoothing splines via `mgcv::s()` are the
 default recommendation**: REML smoothness selection just works,

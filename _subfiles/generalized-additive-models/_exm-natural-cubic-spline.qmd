@@ -1,0 +1,57 @@
+::::{#exm-natural-cubic-spline}
+#### Two splines beyond the ages in the WCGS data
+
+Men aged 39 to 59 took part in the Western Collaborative Group Study (WCGS).
+@fig-natural-cubic-spline shows a [cubic spline](#def-spline)
+and a [natural cubic spline](#def-natural-cubic-spline) of cholesterol on age,
+both drawn from age 30 to age 70.
+
+:::{#fig-natural-cubic-spline}
+
+```{r}
+#| label: natural-cubic-spline-tails
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Two panels of mean cholesterol against age from 30 to 70 years, each with a curve and a confidence band. Between ages 39 and 59 the two curves are nearly the same, close to 225 mg/dL, with narrow bands. Past age 59 the cubic spline climbs steeply and its band widens until it leaves the panel, and before age 39 its band also widens quickly. The natural cubic spline stays nearly flat on both sides, and its band widens slowly."
+inner_knots <- c(45, 50, 55)
+fit_cubic <- lm(
+  chol ~ bs(age, knots = inner_knots, Boundary.knots = c(30, 70)),
+  data = wcgs
+)
+fit_natural <- lm(chol ~ ns(age, knots = inner_knots), data = wcgs)
+wide_ages <- data.frame(age = seq(30, 70, by = 0.25))
+spline_tails <- rbind(
+  data.frame(
+    wide_ages,
+    predict(fit_cubic, wide_ages, interval = "confidence"),
+    spline = "Cubic spline"
+  ),
+  data.frame(
+    wide_ages,
+    predict(fit_natural, wide_ages, interval = "confidence"),
+    spline = "Natural cubic spline"
+  )
+)
+ggplot(spline_tails) +
+  aes(x = age, y = fit) +
+  annotate(
+    "rect", xmin = 39, xmax = 59, ymin = -Inf, ymax = Inf,
+    fill = "gray85"
+  ) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr), fill = "#0072B2", alpha = 0.25) +
+  geom_line(color = "#0072B2", linewidth = 0.9) +
+  facet_wrap(~spline) +
+  coord_cartesian(ylim = c(100, 400)) +
+  labs(x = "Age (years)", y = "Mean cholesterol (mg/dL)") +
+  theme_bw()
+```
+
+A [cubic spline](#def-spline) swings away beyond the [data](@sds:def-data-set),
+and a [natural cubic spline](#def-natural-cubic-spline) continues in a straight line.
+The gray region holds the ages in the [data](@sds:def-data-set).
+The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off.
+The blue bands are 95% [confidence bands](@sds:def-confidence-interval).
+
+:::
+
+::::

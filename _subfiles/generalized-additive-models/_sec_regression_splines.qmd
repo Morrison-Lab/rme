@@ -65,19 +65,33 @@ The basis has $K + d + 1$ columns --- one for the intercept, $d$ for the global 
 {{< slidebreak >}}
 
 The truncated power basis is conceptually clean --- every basis function has an obvious geometric meaning --- but **numerically poorly conditioned** when knots are close together or far from zero.
-The design matrix $\tp{\mat{B}} \mat{B}$ can be nearly singular, so OLS estimates are unstable.
+The [matrix](@lads:def-matrix) $\gram{\mat{B}}$ can be nearly singular, so [OLS estimates](@sds:def-ols) are unstable.
 For numerical work, the **B-spline basis** (equivalent space of splines, locally supported basis functions) is the standard choice.
 R's `splines::bs()` returns a B-spline basis.
 
 ## Natural cubic splines
 
 Cubic splines often **misbehave at the boundary**: with no data beyond the outermost knots, the cubic terms can swing wildly past the last observed $x$.
-The **natural cubic spline** fixes this by adding four more constraints --- the function is required to be **linear** beyond the outermost knots, which is equivalent to forcing the second and third derivatives to vanish at each boundary knot:
+Requiring straight lines in the tails prevents these swings.
 
-$$f''(\xi_1) = f'''(\xi_1) = f''(\xi_K) = f'''(\xi_K) = 0.$$
+{{< slidebreak >}}
 
-These four boundary constraints (linearity past each end of the data) reduce the effective parameter count from $K + 4$ to $K$.
-The fit is identical to a cubic spline in the *interior* but is forced to be linear in the tails --- almost always a better-behaved extrapolation than an unconstrained cubic.
+{{< include _subfiles/generalized-additive-models/_def-natural-cubic-spline.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-natural-cubic-spline.qmd >}}
+
+{{< slidebreak >}}
+
+Each of the two outer pieces of a [natural cubic spline](#def-natural-cubic-spline) has no [quadratic or cubic term](@mds:def-cubic-polynomial).
+These four constraints reduce the effective parameter count from $K + 4$ to $K$. <!-- check-term-links: allow: "parameter count" is the number of parameters, not a count variable -->
+Between the outermost knots,
+the function is still a cubic spline.
+The constraints change the [least-squares](@sds:def-ols) fit there too,
+so the curve is not the same as the unconstrained one.
+Beyond the outermost knots,
+the straight line is almost always a better-behaved extrapolation than an unconstrained cubic.
 
 R provides natural cubic splines via `splines::ns()`.
 For routine work, **natural cubic splines are the default recommendation** over unconstrained cubic splines.

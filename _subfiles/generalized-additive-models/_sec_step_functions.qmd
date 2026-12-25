@@ -45,11 +45,18 @@ The base-R function `cut()` produces a factor coding the bins:
 
 ```{r}
 # Clinical (WHO) BMI categories.
+# right = FALSE puts each cutpoint in the upper bin: a BMI of 25 is overweight.
 wcgs$bmi_cat <- cut(wcgs$bmi, breaks = c(-Inf, 18.5, 25, 30, Inf),
-                    labels = c("underweight", "normal", "overweight", "obese"))
+                    labels = c("underweight", "normal", "overweight", "obese"),
+                    right = FALSE)
 table(wcgs$bmi_cat)
+# Make normal weight the reference category.
+wcgs$bmi_cat <- relevel(wcgs$bmi_cat, ref = "normal")
 lm(chol ~ bmi_cat, data = wcgs)
 ```
 
 The factor is automatically expanded into $K$ contrast indicators by `model.matrix`, with the first level as the reference.
+Without `relevel()`,
+the reference would be the underweight category,
+which has only `r sum(wcgs$bmi_cat == "underweight")` men.
 The fitted coefficients are the contrasts relative to that reference category.
