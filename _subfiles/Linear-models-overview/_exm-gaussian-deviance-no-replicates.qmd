@@ -3,8 +3,8 @@
 
 <!-- no-figure: the example is a hand calculation with three points -->
 
-Fit a line to the [observations](@sds:def-observation) $(x, y) = (0, 1), (1, 3), (2, 2)$, which have no [replicates](#def-replicates).
-The [least squares](@sds:def-ols) line is $\hat{y} = 1.5 + 0.5x$,
+Fit a line to the [observations](@sds:def-observation) $(\predvar, \outvar) = (0, 1), (1, 3), (2, 2)$, which have no [replicates](#def-replicates).
+The [least squares](@sds:def-ols) line is $\est{\outvar} = 1.5 + 0.5\predvar$,
 so the [fitted values](#def-fitted-value) are $1.5$, $2$, and $2.5$, and:
 
 $$

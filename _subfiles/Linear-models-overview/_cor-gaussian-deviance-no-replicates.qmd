@@ -2,7 +2,7 @@
 #### Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance
 
 If no two [observations](@sds:def-observation) in @thm-gaussian-deviance have the same [covariate pattern](@sds:def-covariate-pattern),
-then the [deviance](#def-deviance) of the [linear regression model](Linear-models-overview.qmd#def-lm-general-form) is its [residual sum of squares](@sds:def-rss) divided by the [variance](@pds:def-variance):
+then the [deviance](#def-deviance) of the [linear regression model](Linear-models-overview.qmd#def-lm-general-form) is its [residual sum of squares](@sds:def-rss) divided by the [variance](@pds:def-variance) $\es^2$:
 
 $$
 D = \frac{\RSS}{\es^2}

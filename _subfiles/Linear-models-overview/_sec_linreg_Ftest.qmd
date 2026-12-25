@@ -120,7 +120,7 @@ $$
 #### Connection to deviance {#sec-F-test-deviance}
 
 When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
-@cor-gaussian-deviance-no-replicates gives the Gaussian [deviance](#def-deviance) of model $k$ as
+@cor-gaussian-deviance-no-replicates gives the [deviance](#def-deviance) of model $k$ as
 $D_k = \RSS_k / \es^2$,
 where $\es^2$ is an [estimate](@sds:def-estimate) of $\ss$.
 With replicates, @exm-gaussian-deviance-f-bw shows what changes.

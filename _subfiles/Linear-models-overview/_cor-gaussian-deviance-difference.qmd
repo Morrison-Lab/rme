@@ -2,10 +2,10 @@
 :::{#cor-gaussian-deviance-difference}
 #### The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance
 
-Let two Gaussian [linear regression models](Linear-models-overview.qmd#def-lm-general-form) for the same [observations](@sds:def-observation)
+Let two [Gaussian linear regression models](Linear-models-overview.qmd#def-lm-general-form) for the same [observations](@sds:def-observation)
 have [residual sums of squares](@sds:def-rss) $\RSS_1$ and $\RSS_2$,
 and let their [deviances](#def-deviance) $D_1$ and $D_2$ use the same [variance](@pds:def-variance) $\es^2$.
-By @thm-gaussian-deviance, the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](@sds:def-rss), divided by the [variance](@pds:def-variance): <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
+By @thm-gaussian-deviance, the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](@sds:def-rss), divided by the [variance](@pds:def-variance) $\es^2$: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 
 $$
 D_1 - D_2 = \frac{\RSS_1 - \RSS_2}{\es^2}

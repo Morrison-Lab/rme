@@ -1,10 +1,10 @@
 :::{#thm-gaussian-deviance}
 #### The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model's, divided by the variance
 
-Take a Gaussian [linear regression model](Linear-models-overview.qmd#def-lm-general-form) with [residual sum of squares](@sds:def-rss) $\RSS$,
+Take a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) with [residual sum of squares](@sds:def-rss) $\RSS$,
 and let $\RSS_{\text{sat}}$ be the residual sum of squares of the [saturated model](#def-saturated-model) for the same [observations](@sds:def-observation).
 Evaluate both [log-likelihoods](@sds:def-loglik) at the same value $\es^2$ of the [residual variance](@sds:def-irreducible-error).
-Then the [deviance](#def-deviance) of the [linear regression model](Linear-models-overview.qmd#def-lm-general-form) is its [residual sum of squares](@sds:def-rss) in excess of the [saturated model](#def-saturated-model)'s, divided by the [variance](@pds:def-variance):
+Then the [deviance](#def-deviance) of the [linear regression model](Linear-models-overview.qmd#def-lm-general-form) is its [residual sum of squares](@sds:def-rss) in excess of the [saturated model](#def-saturated-model)'s, divided by the [variance](@pds:def-variance) $\es^2$:
 
 $$
 D = \frac{\RSS - \RSS_{\text{sat}}}{\es^2}
