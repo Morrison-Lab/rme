@@ -92,7 +92,8 @@ plot_coef <- if (knitr::is_html_output()) {
 ```
 
 In @fig-beetles-likelihood, the likelihood forms a ridge.
-A steeper [slope](@mds:def-slope) fits almost as well when the [intercept term](@mds:def-intercept-term) is smaller to match,
+A steeper [slope](@mds:def-slope) fits almost as well
+when the [intercept term](@mds:def-intercept-term) is smaller to match,
 since every dose in the [data](@sds:def-data-set) is far from 0.
 The ridge is narrow compared with the 95% [confidence intervals](@sds:def-confidence-interval) of the coefficients,
 and a 25 by 25 grid that covered them would have only a few places on the ridge.
