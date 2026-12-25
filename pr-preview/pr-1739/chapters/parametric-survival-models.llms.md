@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:24:52 (UTC)
+Last modified: 2026-12-25: 5:21:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -847,15 +847,16 @@ The variables in this dataset include:
 - `sex`: Patient sex (`female` vs `male`).
 - `surv`: Survival outcome object created with `Surv(time = survt, event = (status == "relapse"))`.
 
+The code reads the copy of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
+
 Show R code
 
 ``` downlit
 library(haven)
 library(survival)
 anderson <-
-  paste0(
-    "http://web1.sph.emory.edu/dkleinb/allDatasets",
-    "/surv2datasets/anderson.dta"
+  fs::path_package(
+    "rme", "extdata/anderson.dta"
   ) |>
   read_dta() |>
   mutate(
@@ -880,6 +881,20 @@ anderson <-
   )
 
 print(anderson)
+#> # A tibble: 42 × 7
+#>    survt status   sex    logwbc rx    lwbc3   surv
+#>    <dbl> <chr>    <chr>   <dbl> <chr> <dbl> <Surv>
+#>  1    35 censored male     1.45 new       1    35+
+#>  2    34 censored male     1.47 new       1    34+
+#>  3    32 censored male     2.2  new       1    32+
+#>  4    32 censored male     2.53 new       2    32+
+#>  5    25 censored male     1.78 new       1    25+
+#>  6    23 relapse  male     2.57 new       2    23 
+#>  7    22 relapse  male     2.32 new       2    22 
+#>  8    20 censored male     2.01 new       1    20+
+#>  9    19 censored female   2.05 new       1    19+
+#> 10    17 censored female   2.16 new       1    17+
+#> # ℹ 32 more rows
 ```
 
 ### 1.5.1 Cox semi-parametric model
@@ -1442,7 +1457,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png "Figure 6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
+> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png "Figure 6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
 > >
 > > Figure 6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
 
@@ -1537,7 +1552,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png "Figure 7: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
+> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png "Figure 7: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
 > >
 > > Figure 7: The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean. The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
 
@@ -1607,7 +1622,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   )
 > > ```
 > >
-> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-html/unnamed-chunk-10-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-10-1.png "Figure 8: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
+> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png "Figure 8: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
 > >
 > > Figure 8: [Gamma regression](#def-gamma-regression) describes the mean of urinary copper, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
 
