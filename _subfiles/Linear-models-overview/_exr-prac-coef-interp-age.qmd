@@ -8,7 +8,7 @@ Interpret $\ecoef{A}$.
 
 ::: {.solution}
 
-$\ecoef{A} = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure
+$\ecoef{A} = 0.4$ mmHg/year is the [estimated](@sds:def-estimate) mean increase in diastolic blood pressure
 per one-year increase in age,
 holding smoking status constant.
 Or equivalently:
