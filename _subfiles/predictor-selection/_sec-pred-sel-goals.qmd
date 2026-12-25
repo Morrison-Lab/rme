@@ -9,19 +9,16 @@ the inferential goal of the analysis.
 The primary aim is to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error) for new observations.
 The predictors' individual causal interpretations are secondary.
 
-:::{#exm-pred-sel-goal-pred}
-*Example*: @Walter2001 developed a model to identify
-older adults at high risk of death following hospitalization,
-using backward selection on a development set
-and validating predictions in an independent hospital.
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-pred-sel-goal-pred.qmd >}}
 
 For this goal, we use measures of **prediction error** (PE)
 to choose among candidate models.
 [Overfitting](#def-overfitting) --- the tendency of flexible models to fit noise --- is
 the central concern.
 Strategies such as [cross-validation](#def-kfold) and penalized regression
-(see @sec-pred-sel-prediction and @sec-pred-sel-lasso)
+(see @sec-pred-sel-prediction and [the LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso)) <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 protect against overfitting.
 
 ### Goal 2: Evaluating a predictor of primary interest {#sec-pred-sel-goal-eval}
@@ -29,12 +26,9 @@ protect against overfitting.
 The aim is to obtain a valid, minimally confounded estimate of
 the association between a specific exposure and the outcome.
 
-:::{#exm-pred-sel-goal-eval}
-*Example*: @Grodstein2001 estimated the effect of hormone
-therapy on CHD risk in the Nurses' Health Study (NHS),
-controlling for a wide range of known CHD risk factors
-to minimize confounding.
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-pred-sel-goal-eval.qmd >}}
 
 In observational studies, [confounding](causal-inference.qmd#def-confounding-obs) is the primary concern.
 In randomized trials (like HERS), treatment is already unconfounded
@@ -47,12 +41,9 @@ DAGs (see the [causal inference chapter](causal-inference.qmd#sec-pred-sel-dag))
 The aim is to discover which predictors are independently associated
 with the outcome.
 
-:::{#exm-pred-sel-goal-id}
-*Example*: @Orwoll1996 examined independent predictors of
-bone mass in the Study of Osteoporotic Fractures (SOF),
-including all predictors [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) at $p < 0.05$
-in age-adjusted models.
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-pred-sel-goal-id.qmd >}}
 
 Identifying important predictors is the most challenging goal because inferences about
 multiple predictors are of direct interest,
