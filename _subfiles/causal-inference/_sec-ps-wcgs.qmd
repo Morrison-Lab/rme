@@ -127,6 +127,6 @@ The [confidence intervals](@sds:def-confidence-interval) in @tbl-ps-wcgs-ipw use
 which allow for the [weights](#def-ipw)
 [@hernan2020causal, Chapter 12].
 The standard errors that a weighted `glm()` prints are for a different kind of weight,
-such as the number of people that a row stands for.
+such as the number of people who share the same values.
 
 :::
