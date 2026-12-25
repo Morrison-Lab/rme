@@ -1,0 +1,15 @@
+If there are only a few distinct $X_i$ values, we can model $\pi_i$
+separately for each value of $X_i$.
+
+Otherwise, we need regression.
+
+$$
+\begin{aligned}
+\prob(\vx) &= \condPr{\Outvar = 1}{\vX = \vx}\\
+&= f(\vx \cdot \vb)
+\end{aligned}
+$$ {#eq-prob-fn-general}
+
+Typically, we use the $\expit$ inverse-link:
+
+$$\prob(\vx) = \expit(\vx \cdot \vb)$$ {#eq-logistic-link}
