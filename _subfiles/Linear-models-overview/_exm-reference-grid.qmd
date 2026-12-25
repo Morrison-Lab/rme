@@ -29,7 +29,9 @@ hers_grid$fitted <- predict(hers_ht_lm, newdata = hers_grid)
 knitr::kable(
   hers_grid,
   digits = 1,
-  col.names = c("Hormone therapy", "Statins", "Age", "Fitted year 1 LDL (mg/dL)")
+  col.names = c(
+    "Hormone therapy", "Statins", "Age", "Fitted year 1 LDL (mg/dL)"
+  )
 )
 ```
 
