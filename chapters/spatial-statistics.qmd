@@ -29,9 +29,18 @@ as @thm-correlated-mean shows for the mean.
 The main sources are @wood2017generalized and @me4 [Chapter 30].
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Linear Models Overview](Linear-models-overview.qmd) chapter:
+
+- the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+
 From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
 
+- [random effects](intro-multilevel-models.qmd#def-random-effect)
 - the [radon data](intro-multilevel-models.qmd#exm-radon-data)
+
+From the [Generalized Additive Models](generalized-additive-models.qmd) chapter:
+
+- [generalized additive models](generalized-additive-models.qmd#def-gam)
 
 From [Probability for Data Science](https://morrison-lab.github.io/pds/):
 
@@ -127,6 +136,73 @@ Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) u
 {{< slidebreak >}}
 
 {{< include _subfiles/spatial-statistics/_exm-correlated-mean.qmd >}}
+
+# Modeling the correlation {#sec-correlation-by-distance}
+
+One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to let the [errors](@pds:def-deviation-pop-mean) of a [regression model](Intro-to-GLMs.qmd#def-regression-model) be [correlated](@pds:def-correlation),
+more strongly for nearby places than for distant ones.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_def-exponential-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-exponential-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_def-nugget.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-nugget.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_def-gls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-gls-radon.qmd >}}
+
+# Explaining the pattern {#sec-explaining-the-pattern}
+
+A second way is to find out why nearby places are alike,
+and to put the reason in the model.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-uranium-pattern.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-uranium-gls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_rem-missing-predictor.qmd >}}
+
+# Smooth terms for location {#sec-location-smooth}
+
+A third way is to let the mean [outcome](Intro-to-GLMs.qmd#def-outcome) vary smoothly over the map.
+A [generalized additive model](generalized-additive-models.qmd#def-gam) can include a smooth term in two variables,
+such as a place's east and north coordinates.
+The `mgcv` package fits one with the term `s(east, north, bs = "gp")`,
+a method also known as [Gaussian](@pds:def-normal) process regression or kriging
+[@wood2017generalized, Section 5.8.2].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-location-smooth.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-spatial-confounding.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_rem-spatial-confounding.qmd >}}
 
 # Further reading {#sec-spatial-further-reading}
 

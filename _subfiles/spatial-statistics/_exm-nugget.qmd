@@ -1,0 +1,54 @@
+:::{#exm-nugget}
+#### Two causes of variation
+
+```{r}
+#| label: nugget-correlation
+#| code-fold: show
+nugget_correlation <- function(distance, range, nugget) {
+  (1 - nugget) * exp(-distance / range)
+}
+nugget_correlation(distance = c(0.1, 10, 50), range = 50, nugget = 0.4)
+```
+
+With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4,
+even places 100 meters apart have a [correlation](@pds:def-correlation) of only `r sprintf("%.2f", nugget_correlation(0.1, 50, 0.4))`.
+A nugget fits when part of the variation is particular to each place,
+such as the variation from one reading to the next,
+and the rest is shared with the places around it.
+@fig-nugget compares the curves with and without this nugget.
+
+:::{#fig-nugget}
+
+```{r}
+#| label: nugget-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two curves of correlation against distance from 0 to 200 kilometers. The
+#|   curve without a nugget starts at 1. The curve with a nugget of 0.4
+#|   starts at 0.6. Both fall toward zero, and the curve with a nugget stays
+#|   under the other.
+nugget_grid <- expand.grid(distance = 0:200, nugget = c(0, 0.4))
+nugget_grid$correlation <- nugget_correlation(
+  nugget_grid$distance, 50, nugget_grid$nugget
+)
+ggplot2::ggplot(nugget_grid) +
+  ggplot2::aes(
+    x = distance, y = correlation,
+    colour = factor(nugget), linetype = factor(nugget)
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00")) +
+  ggplot2::coord_cartesian(ylim = c(0, 1)) +
+  ggplot2::labs(
+    x = "Distance (km)", y = "Correlation",
+    colour = "Nugget", linetype = "Nugget"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Exponential correlation functions](#def-exponential-correlation) with $\rho = 50$ km,
+without and with a [nugget](#def-nugget).
+
+:::
+:::

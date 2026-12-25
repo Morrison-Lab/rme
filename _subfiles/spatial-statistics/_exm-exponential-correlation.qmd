@@ -1,0 +1,49 @@
+:::{#exm-exponential-correlation}
+#### Correlation at three distances
+
+```{r}
+#| label: exponential-correlation
+#| code-fold: show
+exponential_correlation <- function(distance, range) exp(-distance / range)
+exponential_correlation(distance = c(10, 50, 150), range = 50)
+```
+
+With $\rho = 50$ km,
+places 10 km apart have a [correlation](@pds:def-correlation) of `r sprintf("%.2f", exponential_correlation(10, 50))`,
+and places 150 km apart have a correlation of `r sprintf("%.2f", exponential_correlation(150, 50))`.
+@fig-exponential-correlation compares three values of $\rho$.
+
+:::{#fig-exponential-correlation}
+
+```{r}
+#| label: exponential-correlation-plot
+#| code-fold: true
+#| fig-height: 3.2
+#| fig-alt: >
+#|   Three curves of correlation against distance from 0 to 300 kilometers.
+#|   All start at 1. The curve for a range of 20 kilometers is close to
+#|   zero by 100 kilometers, the curve for 50 by 250, and the curve for 150
+#|   is still near 0.14 at 300.
+correlation_grid <- expand.grid(distance = 0:300, range = c(20, 50, 150))
+correlation_grid$correlation <- exponential_correlation(
+  correlation_grid$distance, correlation_grid$range
+)
+ggplot2::ggplot(correlation_grid) +
+  ggplot2::aes(
+    x = distance, y = correlation,
+    colour = factor(range), linetype = factor(range)
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00", "#009E73")) +
+  ggplot2::labs(
+    x = "Distance (km)", y = "Correlation",
+    colour = expression(rho ~ "(km)"), linetype = expression(rho ~ "(km)")
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Exponential correlation functions](#def-exponential-correlation) for three values of $\rho$.
+
+:::
+:::
