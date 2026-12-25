@@ -2,6 +2,7 @@
 
 #### Hosmer-Lemeshow statistic
 
+<!-- wiktionary-link: no-entry: Hosmer-Lemeshow -->
 @hosmer1980goodness proposed that we group the [observations](@sds:def-observation) by their
 [predicted probabilities](@sds:def-predicted-probability) according to the model of interest.
 Typically,
@@ -19,7 +20,8 @@ For each group $c$, let:
   so that $\nobs_c - \est{\nevents}_c$ is the expected number of non-events
 
 The **Hosmer-Lemeshow statistic** compares
-the observed and expected numbers of both the events and the non-events: <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes -->
+the observed and expected numbers of both the events and the non-events <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes -->
+[@wiktionary_statistic]:
 
 <!-- check-literal-math-letters: allow -->
 $$X^2 \eqdef \sumto{c}{g} \sb{\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}}$$ {#eq-hosmer-lemeshow}
