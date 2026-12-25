@@ -1,35 +1,12 @@
 ### Partial F-test for nested linear models {#sec-partial-F-test}
 
-::: notes
-See @vittinghoff2e [§4.3] and @dobson4e [§6.3] for further discussion.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-1.qmd >}}
 
 #### Setup {#sec-partial-F-test-setup}
 
 Suppose we have two **nested** [linear regression models](Linear-models-overview.qmd#def-lm-general-form):
 
-::: {#def-nested-lm}
-#### Nested linear models
-
-$$
-\E{Y \mid \vx}
-= \tp{\vx}\vb
-= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
-$${#eq-lm-reduced}
-
-$$
-\E{Y \mid \vx, \vec{z}}
-= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
-= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
-  + \gamma_1 z_1 + \cdots + \gamma_q z_q
-$${#eq-lm-full}
-
-The **reduced model** (@eq-lm-reduced) has $p_1$ parameters.
-The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors)
-and has $p_2 = p_1 + q$ parameters.
-The reduced model is a special case of the full model
-with the constraint $\vec{\g} = \vec 0$.
-:::
+{{< include _subfiles/Linear-models-overview/_def-nested-lm.qmd >}}
 
 ---
 
@@ -40,49 +17,18 @@ $$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
 
 {{< slidebreak >}}
 
-::: {#exm-nested-lm-bw}
-#### Nested models: `birthweight` data
-
-In the `birthweight` example, the **reduced model** has $p_1 = 3$ parameters:
-
-$$\E{\text{weight} \mid \text{sex}, \text{age}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age}$$
-
-The **full model** adds an [interaction term](Intro-to-GLMs.qmd#def-interaction-term) ($q = 1$ extra parameter, $p_2 = 4$):
-
-$$\E{\text{weight} \mid \text{sex}, \text{age}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} + \beta_{AM} \cdot \text{sex} \cdot \text{age}$$
-
-$H_0: \beta_{AM} = 0$ vs. $H_A: \beta_{AM} \neq 0$.
-:::
+{{< include _subfiles/Linear-models-overview/_exm-nested-lm-bw.qmd >}}
 
 ---
 
 #### F-statistic {#sec-F-statistic}
 
-::: {#def-partial-F-statistic}
-#### Partial F-statistic
-
-Let $\text{RSS}_0$ and $\text{RSS}_1$ denote the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)
-from the reduced and full models, respectively.
-The **partial F-statistic** is:
-
-$$
-F
-= \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}
-       {\text{RSS}_1 \,/\, (n - p_2)}
-$${#eq-partial-F}
-
-where:
-
--   $\text{RSS}_0 = \sumin (y_i - \hat{y}_i^{(0)})^2$ is the residual SS under $H_0$
--   $\text{RSS}_1 = \sumin (y_i - \hat{y}_i^{(1)})^2$ is the residual SS under $H_A$
--   $q = p_2 - p_1$ is the number of constraints (extra parameters in the full model)
--   $n - p_2$ is the residual degrees of freedom of the full model
-:::
+{{< include _subfiles/Linear-models-overview/_def-partial-F-statistic.qmd >}}
 
 {{< slidebreak >}}
 
-To find the [distribution](@pds:def-distribution) of this statistic when $H_0$ is true,
-we rotate the [vector](@lads:def-vector) of errors so that each model's [residual sum of squares](@sds:def-rss) becomes a simple sum.
+To find the [distribution](@pds:def-distribution) of the [partial F-statistic](#def-partial-F-statistic) when $H_0$ is true,
+we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so that each model's [residual sum of squares](@sds:def-rss) becomes a [sum](@mds:def-summation) of squared terms.
 
 {{< slidebreak >}}
 
@@ -233,12 +179,7 @@ is performed with `anova()`:
 anova(bw_lm1, bw_lm2)
 ```
 
-::: notes
-`anova(bw_lm1, bw_lm2)` performs the partial F-test comparing
-the reduced model `bw_lm1` (parallel slopes, no interaction)
-against the full model `bw_lm2` (with sex-age interaction).
-The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-2.qmd >}}
 
 ---
 
@@ -250,13 +191,7 @@ For comparison, the approximate likelihood ratio test using the `lmtest` package
 lmtest::lrtest(bw_lm1, bw_lm2)
 ```
 
-::: notes
-Compare the p-values from `anova()` (exact F-test) and `lmtest::lrtest()` (approximate LRT).
-They are similar but not identical:
-the F-test uses the $F_{1, n-4}$ distribution,
-while the LRT uses the asymptotic $\chi^2_1$ distribution.
-For large $n$, these p-values converge.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-3.qmd >}}
 
 ---
 
@@ -285,10 +220,7 @@ cat("F     =", F_stat, "\n")
 cat("p-val =", p_val,  "\n")
 ```
 
-::: notes
-The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot F$
-for large $n$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-4.qmd >}}
 
 ```{r}
 #| label: tbl-LRT-manual
@@ -299,7 +231,4 @@ cat("q * F               =", q * F_stat, "\n")
 cat("LRT p-val (chi^2)   =", pchisq(lambda, df = q, lower.tail = FALSE), "\n")
 ```
 
-::: notes
-The LRT statistic $\lambda$ and $q \cdot F$ are close in value,
-illustrating the asymptotic equivalence @eq-F-LRT-approx.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-5.qmd >}}

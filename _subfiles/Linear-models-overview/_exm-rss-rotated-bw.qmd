@@ -3,9 +3,9 @@
 
 In @exm-nested-lm-bw,
 the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$.
-We [simulate](@sds:def-simulation) `r nobs(bw_lm2)` birthweights for which the reduced model holds,
+We [simulate](@sds:def-simulation-study) `r nobs(bw_lm2)` birthweights for which the reduced model holds,
 because then we know the [errors](@sds:def-noise):
-the true [means](@pds:def-expectation) are the [fitted values](@sds:def-predicted-value) of `bw_lm1`, and $\s$ is its [estimate](@sds:def-estimate), `r round(sigma(bw_lm1))` grams.
+the true [means](@pds:def-expectation) are the [fitted values](#def-fitted-value) of `bw_lm1`, and $\s$ is its [estimate](@sds:def-estimate), `r round(sigma(bw_lm1))` grams.
 
 ```{r}
 #| label: rss-rotated-calc

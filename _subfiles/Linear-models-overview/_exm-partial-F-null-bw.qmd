@@ -1,9 +1,9 @@
 :::{#exm-partial-F-null-bw}
 #### Partial F-statistics in 10,000 simulated birthweight samples
 
-We repeat the [simulation](@sds:def-simulation) in @exm-rss-rotated-bw 10,000 times.
+We repeat the [simulation](@sds:def-simulation-study) in @exm-rss-rotated-bw 10,000 times.
 The [reduced model](#def-nested-lm) holds in every simulated [sample](@sds:def-sample),
-so each rejection of $H_0$ is a [false positive](@sds:def-type-1-error).
+so each rejection of $H_0$ is a [false positive](@sds:def-false-positive).
 
 ```{r}
 #| label: partial-F-null-sim
@@ -54,8 +54,8 @@ plot_null_stats(
 ```
 
 [Partial F-statistics](#def-partial-F-statistic) from 10,000 simulated birthweight [samples](@sds:def-sample) in which the [reduced model](#def-nested-lm) holds,
-with the [density](@pds:def-pdf) of the [F-distribution](@sds:def-f-dist) with 1 and `r df_full` [degrees of freedom](@sds:def-f-dist) (curve) and its 5% [critical value](@sds:def-critical-value) (dashed line).
-The [vertical axis](@mds:def-vertical-axis) stops at 0.3, to show the tail.
+with the [density](@pds:def-pdf) of the [F-distribution](@sds:def-f-dist) with 1 and `r df_full` [degrees of freedom](@sds:def-f-dist) (curve) and its 5% critical value (dashed line).
+The vertical axis stops at 0.3, to show the tail.
 
 :::
 

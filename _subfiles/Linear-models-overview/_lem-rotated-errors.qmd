@@ -1,7 +1,7 @@
 :::{#lem-rotated-errors}
 #### Rotating independent Gaussian errors gives independent standard Gaussian variables
 
-Let $\veps$ be a [vector](@lads:def-vector) of $\nobs$ [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
+Let $\veps$ be a [vector](@lads:def-column-vector) of $\nobs$ [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
 Let $\mat{U}$ be an $\nobs \times \nobs$ [orthogonal matrix](@lads:def-orthogonal-matrix),
 and let $\vZ \eqdef \frac{1}{\s} \tprod{\mat{U}}{\veps}$.
 Then the elements of $\vZ$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables:
@@ -32,7 +32,7 @@ $$
 $$ {#eq-rotated-errors-inverse}
 
 The [errors](@sds:def-noise) are [independent](@pds:def-indpt),
-so their [joint density](@pds:def-joint-density-mass) at $\vec{w} = \tp{(w_1, \ldots, w_{\nobs})}$ is the [product](@mds:def-product) of $\nobs$ [Gaussian](@pds:def-normal) [densities](@pds:def-pdf):
+so their [joint density](@pds:def-joint-density-mass) at $\vec{w} = \tp{(w_1, \ldots, w_{\nobs})}$ is the product of $\nobs$ [Gaussian](@pds:def-normal) [densities](@pds:def-pdf):
 
 $$
 \ba
@@ -52,7 +52,7 @@ $$
 $$ {#eq-errors-density}
 
 By @eq-rotated-errors-inverse, $\vZ = \vz$ exactly when $\veps = \s\mat{U}\vz$.
-This change of variables multiplies volumes by the absolute value of a [determinant](@lads:def-determinant):
+This change of variables multiplies volumes by the [absolute value](@mds:def-absolute-value) of a [determinant](@lads:def-determinant):
 
 $$
 \ba
@@ -99,8 +99,8 @@ $$
 \ea
 $$ {#eq-rotated-density}
 
-The fifth step uses the [theorem](@mcs:def-theorem) ["Orthogonal matrices preserve length"](@lads:thm-orthogonal-norm).
-The last line is a [product](@mds:def-product) of $\nobs$ [standard Gaussian](@pds:def-std-normal) [densities](@pds:def-pdf),
+The fifth step uses the theorem [Orthogonal matrices preserve length](@lads:thm-orthogonal-norm).
+The last line is a product of $\nobs$ [standard Gaussian](@pds:def-std-normal) [densities](@pds:def-pdf),
 one for each $z_j$,
 so the $Z_j$ are [independent standard Gaussian variables](@pds:thm-indpt-density).
 :::

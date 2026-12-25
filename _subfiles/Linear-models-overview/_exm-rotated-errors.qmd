@@ -2,7 +2,7 @@
 #### Two errors, rotated by 30 degrees
 
 Take two [errors](@sds:def-noise) with a [standard deviation](@pds:def-sd) of 2.
-Let the first [column](@lads:def-matrix-column) of $\mat{U}$ be the horizontal unit [vector](@lads:def-vector),
+Let the first [column](@lads:def-matrix-column) of $\mat{U}$ be the horizontal unit [vector](@lads:def-column-vector),
 and let the second be the vertical one,
 both turned by 30 degrees:
 
@@ -61,7 +61,7 @@ and the matching pairs $(Z_1, Z_2)$ (right)
 
 :::
 
-In this [simulation](@sds:def-simulation),
+In this [simulation](@sds:def-simulation-study),
 the [sample standard deviations](@sds:def-sample-sd) of $Z_1$ and $Z_2$ are `r round(sd(sim_z[, 1]), 2)` and `r round(sd(sim_z[, 2]), 2)`,
-and their [sample correlation](@sds:def-sample-correlation) is `r round(cor(sim_z[, 1], sim_z[, 2]), 2)`.
+and their [sample correlation](@sds:def-pearson-r) is `r round(cor(sim_z[, 1], sim_z[, 2]), 2)`.
 :::

@@ -1,12 +1,12 @@
 :::{#thm-partial-F-null-dist}
 #### If the reduced model holds, the partial F-statistic has an F-distribution
 
-Suppose that the [errors](@sds:def-noise) are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal), with [mean](@pds:def-expectation) 0 and the same [variance](@pds:def-variance) $\ss$.
+Suppose that the [errors](@sds:def-noise) $\eps_i$ are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal), with [mean](@pds:def-expectation) 0 and the same [variance](@pds:def-variance) $\ss$.
 Suppose that the [rank](@lads:def-rank) of the [design matrix](@sds:def-design-matrix) of the [full model](#def-nested-lm) is $p_2$,
 which is less than the number $\nobs$ of [observations](@sds:def-observation).
 If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds,
 then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](@sds:def-f-dist).
-Its [degrees of freedom](@sds:def-f-dist) are the number $q$ of extra [coefficients](#def-linear-predictor) and the residual degrees of freedom of the full model
+Its [degrees of freedom](@sds:def-f-dist) are the number $q$ of extra [coefficients](#def-linear-predictor) and the residual [degrees of freedom](@sds:def-chi-square-dist) $\nobs - p_2$ of the [full model](#def-nested-lm)
 [@hastie2009esl2e, Section 3.2, p. 49]:
 
 $$

@@ -12,7 +12,7 @@ $$
 \vY = \mX_0 \vb + \veps
 $$ {#eq-reduced-model-holds}
 
-where $\veps$ is the [vector](@lads:def-vector) of [errors](@sds:def-noise), with [variance](@pds:def-variance) $\ss$.
+where $\veps$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with [variance](@pds:def-variance) $\ss$.
 Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
 such that both [residual sums of squares](@sds:def-rss) are sums of squares of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\veps}$.
 For either model, with $r$ [coefficients](#def-linear-predictor) ($p_1$ or $p_2$ of them):
@@ -28,7 +28,7 @@ The $p_2$ [columns](@lads:def-matrix-column) of $\mX_1$ are [linearly independen
 because $\mX_1$ has [rank](@lads:def-rank) $p_2$.
 So we can [add vectors to them](@lads:thm-extend-basis) to get a [basis](@lads:def-basis) of $\reals^{\nobs}$.
 Apply the [Gram-Schmidt process](@lads:def-gram-schmidt) to this basis, in order,
-and call the results $\vec{u}_1, \ldots, \vec{u}_{\nobs}$.
+and call the resulting [vectors](@lads:def-column-vector) $\vec{u}_1, \ldots, \vec{u}_{\nobs}$.
 These vectors are [orthonormal](@lads:def-orthonormal-vectors),
 so the [matrix](@lads:def-matrix) $\mat{U}$ with these [columns](@lads:def-matrix-column) is [orthogonal](@lads:def-orthogonal-matrix).
 [At every step](@lads:thm-gram-schmidt), the vectors so far have the same [span](@lads:def-span) as the columns they came from.
@@ -36,13 +36,12 @@ Therefore,
 $\vec{u}_1, \ldots, \vec{u}_{p_1}$ span the [column space](@lads:def-column-space) of $\mX_0$,
 and $\vec{u}_1, \ldots, \vec{u}_{p_2}$ span the column space of $\mX_1$.
 
-*The [residuals](@sds:def-residual).*
-In a model with $r$ coefficients,
-the vector of [fitted values](@sds:def-predicted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its design matrix,
+*The [residuals](#def-resid-fitted).*
+In a model with $r$ [coefficients](#def-linear-predictor),
+the vector of [fitted values](#def-fitted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its [design matrix](@sds:def-design-matrix),
 and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that space.
-So we can use two [theorems](@mcs:def-theorem),
-["Projecting with an orthonormal basis"](@lads:thm-projector-onb)
-and ["Coordinates in an orthonormal basis are dot products"](@lads:thm-orthonormal-expansion):
+So we can use the theorem [Projecting with an orthonormal basis](@lads:thm-projector-onb)
+and the theorem [Coordinates in an orthonormal basis are dot products](@lads:thm-orthonormal-expansion):
 
 $$
 \ba

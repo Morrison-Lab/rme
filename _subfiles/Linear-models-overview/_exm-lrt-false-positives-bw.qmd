@@ -35,16 +35,16 @@ plot_null_stats(
 ```
 
 [Likelihood ratio statistics](@sds:def-lrt-stat) from the simulated [samples](@sds:def-sample) in @fig-partial-F-null-bw,
-with the [density](@pds:def-pdf) of the [chi-square distribution](@sds:def-chi-square-dist) with 1 [degree of freedom](@sds:def-chi-square-dist) (curve) and its 5% [critical value](@sds:def-critical-value) (dashed line).
-The [vertical axis](@mds:def-vertical-axis) stops at 0.3, to show the tail.
+with the [density](@pds:def-pdf) of the [chi-square distribution](@sds:def-chi-square-dist) with 1 [degree of freedom](@sds:def-chi-square-dist) (curve) and its 5% critical value (dashed line).
+The vertical axis stops at 0.3, to show the tail.
 
 :::
 
 The [likelihood ratio test](@sds:def-lrt-stat) rejects $H_0$ in `r round(100 * lrt_false_pos, 1)`% of the simulated [samples](@sds:def-sample),
 instead of the intended 5%.
 
-We can also find this [probability](@pds:def-probability) without a [simulation](@sds:def-simulation).
-Let $c$ be the [critical value](@sds:def-critical-value), `r round(lrt_crit, 2)`.
+We can also find this [probability](@pds:def-probability) without a [simulation](@sds:def-simulation-study).
+Let $c$ be the critical value, `r round(lrt_crit, 2)`.
 By @eq-partial-F, the [ratio](@mds:def-ratio) $\RSS_0/\RSS_1$ equals $1 + \frac{q}{\nobs - p_2} F$, so:
 
 $$
