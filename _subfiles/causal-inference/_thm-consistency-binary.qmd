@@ -1,5 +1,5 @@
 :::{#thm-consistency-binary}
-#### Treatment selects which potential outcome is observed
+#### The observed outcome is the potential outcome that the treatment selects
 
 If [consistency](#def-consistency) holds and $\Trtvar_i \in \{0, 1\}$,
 then the treatment that unit $i$ receives selects
