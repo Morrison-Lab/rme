@@ -1,0 +1,16 @@
+:::{#exm-structural-zero}
+#### Structural zeros among 1000 observations
+
+Suppose that 1000 [observations](@sds:def-observation) share a [covariate pattern](@sds:def-covariate-pattern) and exposure
+at which a [zero-inflated Poisson regression model](#def-zip-reg)
+<!-- check-literal-math-letters: allow: pi and mu_0 are the notation of def-zip-reg -->
+has $\pi = 0.3$ and $\mu_0 = 2$.
+<!-- check-literal-math-letters: allow: Z is the latent variable of def-zip-reg -->
+About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$,
+so they are [structural zeros](#def-structural-zero).
+The other $0.7 \cdot 1000 = 700$ observations follow the [Poisson model](#def-poisson-reg) with mean $2$,
+and about $700 \cdot \expf{-2} \approx 700 \cdot 0.135 \approx 95$ of them are zero by chance.
+So about $300 + 95 = 395$ of the 1000 observations are zero,
+and only the first 300 are structural zeros.
+
+:::

@@ -1,0 +1,11 @@
+:::{#def-structural-zero}
+#### Structural zero
+<!-- def-prose-ok: the defining condition is the single equality Z = 1, stated inline -->
+
+In a [zero-inflated Poisson regression model](#def-zip-reg),
+an [observation](@sds:def-observation) is a **structural zero**
+if its latent [binary variable](@sds:def-binary-var) equals 1:
+<!-- check-literal-math-letters: allow: Z is the latent variable of def-zip-reg -->
+$Z = 1$.
+
+:::
