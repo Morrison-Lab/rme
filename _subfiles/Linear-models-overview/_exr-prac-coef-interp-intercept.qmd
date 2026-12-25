@@ -7,7 +7,7 @@ Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general
 
 $$
 \mean(a, c) = \regcoef_0 + \regcoef_A a + \regcoef_C c,
-$$ {#eq-prac-coef-interp}
+$$ {#eq-prac-coef-interp-model}
 
 where:
 

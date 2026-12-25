@@ -18,6 +18,6 @@ $$
 \\ &= 55 + 20 + 6 && \text{(multiply)}
 \\ &= 81 \text{ mmHg} && \text{(add)}
 \ea
-$$ {#eq-prac-coef-interp-predict}
+$$ {#eq-prac-coef-interp-predict-solution}
 
 :::

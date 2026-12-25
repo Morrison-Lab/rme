@@ -10,7 +10,7 @@ Explain briefly whether a large $R^2$ is sufficient to conclude the model is cor
 
 ::: {.solution}
 
-No.
+No: a large $R^2$ is not sufficient to conclude the model is correct. <!-- check-term-links: allow: "sufficient" is ordinary English here -->
 A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained,
 but does not guarantee the model is correctly specified.
 For example:

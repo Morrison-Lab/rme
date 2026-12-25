@@ -2,7 +2,15 @@
 #### Computing the residual sum of squares
 
 Consider the quantities of [Exercise @exr-prac-r2]
-with $\nobs = 20$, $\TSS = 400$, and $R^2 = 0.75$.
+with
+
+$$
+\ba
+\nobs &= 20 \\
+\TSS &= 400 \\
+R^2 &= 0.75.
+\ea
+$$ {#eq-prac-r2-rss-given}
 
 Compute the [residual sum of squares](@sds:def-rss) $\RSS$.
 :::
