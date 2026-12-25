@@ -1,0 +1,3 @@
+::: proof
+@sol-count-sample-size derives this result.
+:::
