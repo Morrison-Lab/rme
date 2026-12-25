@@ -1,0 +1,13 @@
+:::{#sol-matched-pair-prob}
+#### The probability of being the case
+
+[Odds](binary-outcome-associations.qmd#def-odds) of 1/4 are a [probability](@pds:def-probability) of 1/5,
+and odds of 3/4 are a probability of 3/7.
+
+- Only the first person is a case with probability $\frac{1}{5} \cdot \frac{4}{7} = \frac{4}{35}$.
+- Only the second person is a case with probability $\frac{4}{5} \cdot \frac{3}{7} = \frac{12}{35}$.
+
+The [conditional probability](@pds:def-conditional-prob) is $\frac{4/35}{4/35 + 12/35} = \frac{4}{16} = \frac{1}{4}$.
+This answer is the first person's odds divided by the [sum](@mds:def-summation) of the two odds:
+$\frac{1/4}{1/4 + 3/4} = \frac{1}{4}$.
+:::
