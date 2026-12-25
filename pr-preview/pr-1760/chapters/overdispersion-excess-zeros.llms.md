@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-25: 19:01:04 (UTC)
+Last modified: 2026-12-25: 20:45:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -899,8 +899,8 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >   2 * dispersion * (1 / mean0 + 1 / mean1) * z_sum^2 / log(mean1 / mean0)^2
 > }
 > even_size <- function(n) 2 * ceiling(n / 2)
-> n_trial <- even_size(size_two_counts(10, 5, dispersion = 30))
-> n_poisson <- even_size(size_two_counts(10, 5, dispersion = 1))
+> n_trial <- size_two_counts(10, 5, dispersion = 30) |> even_size()
+> n_poisson <- size_two_counts(10, 5, dispersion = 1) |> even_size()
 > c(quasipoisson = n_trial, poisson = n_poisson)
 > #> quasipoisson      poisson 
 > #>          394           14
@@ -915,25 +915,36 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > ``` downlit
 > simulate_power <- function(n, mean0, mean1, size0, size1, n_sims = 2000) {
 >   draw <- function(mean, size) {
->     matrix(rnbinom(n / 2 * n_sims, mu = mean, size = size), ncol = n_sims)
+>     rnbinom(n / 2 * n_sims, mu = mean, size = size) |>
+>       matrix(ncol = n_sims)
 >   }
->   squares <- function(y) colSums(sweep(y, 2, colMeans(y))^2)
+>   squares <- function(y) {
+>     group_means <- colMeans(y)
+>     deviations <- sweep(y, 2, group_means)
+>     colSums(deviations^2)
+>   }
 >   y0 <- draw(mean0, size0)
 >   y1 <- draw(mean1, size1)
 >   total0 <- colSums(y0)
 >   total1 <- colSums(y1)
 >   theta_hat <- (squares(y0) / colMeans(y0) + squares(y1) / colMeans(y1)) / (n - 2)
 >   se <- sqrt(theta_hat * (1 / total0 + 1 / total1))
->   mean(abs(log(total1 / total0)) / se > qnorm(0.975))
+>   log_ratio <- log(total1 / total0)
+>   rejected <- abs(log_ratio) / se > qnorm(0.975)
+>   mean(rejected)
 > }
 > approx_power <- function(n, mean0, mean1, dispersion) {
 >   se <- planned_se(n, mean0, mean1, dispersion)
->   pnorm(abs(log(mean1 / mean0)) / se - qnorm(0.975))
+>   log_ratio <- log(mean1 / mean0)
+>   z <- abs(log_ratio) / se - qnorm(0.975)
+>   pnorm(z)
 > }
 > set.seed(204)
-> power_grid <- data.frame(n = c(100, 200, 300, n_trial, 500, 600))
+> trial_sizes <- c(100, 200, 300, n_trial, 500, 600)
+> power_grid <- data.frame(n = trial_sizes)
 > power_grid$simulated <- vapply(
->   power_grid$n, simulate_power, numeric(1),
+>   power_grid$n, simulate_power,
+>   FUN.VALUE = 0,
 >   mean0 = 10, mean1 = 5, size0 = 10 / 29, size1 = 5 / 29
 > )
 > power_trial <- power_grid$simulated[power_grid$n == n_trial]
@@ -955,7 +966,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > >   geom_vline(xintercept = n_trial, linetype = "dashed") +
 > >   geom_hline(yintercept = 0.9, linetype = "dashed") +
 > >   expand_limits(x = 0) +
-> >   scale_y_continuous(limits = c(0, 1)) +
+> >   ylim(0, 1) +
 > >   labs(x = "Number of people in the trial", y = "Power") +
 > >   theme_bw()
 > > ```
@@ -2069,6 +2080,324 @@ Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a 
 
 Zeileis et al. [\[7, Sec. 2.2\]](#ref-pscl08) and 2.3 make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
 
+## 3.4 Fitting the two parts of a hurdle model
+
+The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separate [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and their [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) separates too. We can therefore fit each part by itself.
+
+> **NOTE:**
+>
+> **Exercise 9 (Log-likelihood of a hurdle Poisson model)** Suppose that $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_{n}$ follow a [hurdle Poisson regression model](#def-hurdle-reg). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ be the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the first part and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ the coefficients of the second part. For each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, let $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive count, and let $\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the probability of $y_{i}$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i) = t_i{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$.
+>
+> Express the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one term that depends only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ and one that depends only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+
+> **NOTE:**
+>
+> *Solution 9*. By [Theorem 8](#thm-hurdle-pmf), a zero contributes $1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ to the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), and a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) contributes $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$. The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the likelihood is the [product](https://morrison-lab.github.io/mds/#def-product) of these contributions:
+>
+> $$\begin{aligned}
+> {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> &= \prod_{i=1}^{n} {{\Pr\mathopen{}\left(Y_i= y_{i} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, T_i= t_i\right)\mathclose{}}}
+> \\ &\quad \text{(independence)}
+> \\ &= \mathopen{}\left[\prod_{i: y_{i}= 0} \mathopen{}\left[1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right]\mathclose{}\right]\mathclose{}
+> \cdot \mathopen{}\left[\prod_{i: y_{i}> 0} \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right]\mathclose{}
+> \\ &\quad \text{(zeros, then positive counts)}
+> \end{aligned}
+> \tag{45}$$
+>
+> Its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the log-likelihood)}
+> \\ &= \sum_{i: y_{i}= 0} {\operatorname{log}\mathopen{}\left\{1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}}
+> \\ &\quad + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of the products over } i\text{)}
+> \\ &= \sum_{i: y_{i}= 0} {\operatorname{log}\mathopen{}\left\{1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}}
+> \\ &\quad + \sum_{i: y_{i}> 0} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(logarithm of a product of two factors)}
+> \\ &= \sum_{i: y_{i}= 0} {\operatorname{log}\mathopen{}\left\{1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}}
+> \\ &\quad + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}}
+> \\ &\quad + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
+> \\ &\quad \text{(split the sum)}
+> \end{aligned}
+> \tag{46}$$
+>
+> The first two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) depend only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, and the third depends only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+
+> **NOTE:**
+>
+> **Theorem 13 (The two parts of a hurdle Poisson model can be fitted separately)** Suppose that $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_{n}$ follow a [hurdle Poisson regression model](#def-hurdle-reg) with first-part [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ and second-part coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that count $i$ is positive, and let $\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the probability of $y_{i}$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i) = t_i{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is the log-likelihood of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for whether each count is positive, plus the log-likelihood of the positive counts under their zero-truncated Poisson distributions:
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> &= \mathopen{}\left[\sum_{i: y_{i}= 0} {\operatorname{log}\mathopen{}\left\{1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}} + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}}\right]\mathclose{}
+> \\ &\quad + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
+> \end{aligned}
+> \tag{47}$$
+
+> **NOTE:**
+>
+> *Proof*. [Solution 9](#sol-hurdle-loglik) derives this result.
+
+> **NOTE:**
+>
+> **Example 21 (Fitting the two parts for the needle-sharing data)**  
+>
+> For the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), the code fits a [hurdle Poisson regression model](#def-hurdle-reg) in one call, and then fits its two parts separately. In [`glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html), `ziformula` describes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero, not of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), so the signs of its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are the reverse of the signs in [Definition 8](#def-hurdle-reg).
+>
+> Show R code
+>
+> ``` downlit
+> hurdle_formula <- shared_syr ~ homeless +
+>   age + sex + ethn + polydrug + hivstat + sexabuse + hplsns
+> hurdle_pois <- glmmTMB::glmmTMB(
+>   hurdle_formula,
+>   ziformula = ~ homeless,
+>   family = glmmTMB::truncated_poisson,
+>   data = needles
+> )
+> stopifnot(hurdle_pois$fit$convergence == 0, hurdle_pois$sdr$pdHess)
+>
+> # the same participants, without missing covariates
+> needles_used <- model.frame(hurdle_pois)
+> part1 <- glm(
+>   shared_syr > 0 ~ homeless,
+>   family = stats::binomial,
+>   data = needles_used
+> )
+> part2 <- glmmTMB::glmmTMB(
+>   hurdle_formula,
+>   family = glmmTMB::truncated_poisson,
+>   data = subset(needles_used, shared_syr > 0)
+> )
+> stopifnot(part1$converged, part2$fit$convergence == 0, part2$sdr$pdHess)
+> ```
+>
+> The [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) and the zero-truncated model have [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) -53.71 and -80.18, which add up to -133.89. The single call gives -133.89. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) coefficient of homelessness in the first part is 0.721 in the separate fit, and 0.721 in the single call after we reverse its sign.
+
+## 3.5 Hurdle models for needle-sharing
+
+The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count) of shared syringes in [Example 21](#exm-hurdle-loglik) have [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 10 and [variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) 252.2. A [zero-truncated Poisson distribution](#def-zero-truncated-poisson) has a variance smaller than its mean, as in [Example 18](#exm-hurdle-dispersion), because it has no zeros at all. The participants’ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can explain some of the extra variance. A second part that allows [overdispersion](#def-overdispersion) can take up the rest.
+
+> **NOTE:**
+>
+> **Definition 9 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[10\]](#ref-wiktionary_hurdle), [\[12\]](#ref-wiktionary_model), [\[13\]](#ref-wikipedia_negative_binomial_distribution), [\[14\]](#ref-wikipedia_negative_binomial_regression). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
+>
+> $${{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
+> \tag{48}$$
+
+> **NOTE:**
+>
+> **Example 22 (Two second parts with the same untruncated mean)**  
+>
+> Show R code
+>
+> ``` downlit
+> hnb_mean0 <- 2
+> hnb_rho <- 1
+> hnb_y <- 1:12
+> hnb_pmf <- dnbinom(hnb_y, size = hnb_rho, mu = hnb_mean0) /
+>   (1 - dnbinom(0, size = hnb_rho, mu = hnb_mean0))
+> hpois_pmf <- dpois(hnb_y, hnb_mean0) / (1 - dpois(0, hnb_mean0))
+> c(
+>   negative_binomial = 1 - sum(hnb_pmf[1:5]),
+>   poisson = 1 - sum(hpois_pmf[1:5])
+> )
+> #> negative_binomial           poisson 
+> #>         0.1316872         0.0191561
+> ```
+>
+> Take $\mu_0 = 2$ in both second parts, and $\rho = 1$ in the [hurdle negative binomial regression model](#def-hurdle-nb-reg). [Figure 9](#fig-hurdle-nb) compares the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count). A count of 6 or more has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.132 in the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) version, and only 0.019 in the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) version.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > hnb_data <- data.frame(
+> >   y = rep(hnb_y, times = 2),
+> >   model = rep(
+> >     c("Negative binomial", "Poisson"),
+> >     each = length(hnb_y)
+> >   ),
+> >   probability = c(hnb_pmf, hpois_pmf)
+> > )
+> > ggplot(hnb_data) +
+> >   aes(x = factor(y), y = probability, fill = model) +
+> >   geom_col(position = "dodge") +
+> >   labs(x = "Positive count", y = "Probability", fill = "Second part") +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Paired bars for positive counts 1 to 12. The zero-truncated negative binomial distribution starts higher, at about 0.33 against 0.31 for a count of 1, is lower at 2, 3, and 4, and has a longer tail: its bars from 5 on are taller, and still visible at 12, while the Poisson bars vanish by 8.](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-19-1.png)](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-19-1.png "Figure 9: Distribution of a positive count in a hurdle negative binomial regression model and in a hurdle Poisson regression model with the same untruncated mean")
+> >
+> > Figure 9: [Distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) in a [hurdle negative binomial regression model](#def-hurdle-nb-reg) and in a [hurdle Poisson regression model](#def-hurdle-reg) with the same untruncated [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation)
+
+[Table 6](#tbl-hurdle-nb) gives the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a [hurdle negative binomial regression model](#def-hurdle-nb-reg) for the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing). The first block of the table describes the second part of the model. The “Zero-Inflation” block describes the first part. `glmmTMB` uses that name for hurdle models too.
+
+Show R code
+
+``` downlit
+hurdle_nb <- glmmTMB::glmmTMB(
+  hurdle_formula,
+  ziformula = ~ homeless,
+  family = glmmTMB::truncated_nbinom2,
+  data = needles
+)
+stopifnot(hurdle_nb$fit$convergence == 0, hurdle_nb$sdr$pdHess)
+
+hurdle_nb |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+> **NOTE:**
+>
+> | Parameter | IRR | SE | 95% CI | z | p |
+> |:---|:--:|:--:|:--:|:--:|:--:|
+> | (Intercept) | 2.05 | 6.56 | (3.93e-03, 1072.16) | 0.23 | 0.822 |
+> | homeless \[homeless\] | 3.03 | 1.82 | (0.94, 9.82) | 1.85 | 0.064 |
+> | age | 1.00 | 0.06 | (0.89, 1.13) | 0.03 | 0.976 |
+> | sex \[F\] | 5.99 | 6.34 | (0.75, 47.72) | 1.69 | 0.091 |
+> | ethn \[AA\] | 5.49 | 5.50 | (0.77, 39.09) | 1.70 | 0.089 |
+> | ethn \[Hispanic\] | 0.66 | 0.85 | (0.05, 8.40) | -0.32 | 0.745 |
+> | ethn \[Other\] | 1.00 | 1.40 | (0.06, 15.47) | 1.12e-03 | \> .999 |
+> | polydrug \[multiple drugs used\] | 0.69 | 1.12 | (0.03, 16.72) | -0.23 | 0.821 |
+> | hivstat \[HIV+\] | 0.26 | 0.28 | (0.03, 2.09) | -1.26 | 0.206 |
+> | sexabuse \[yes\] | 0.13 | 0.13 | (0.02, 0.96) | -2.00 | 0.045 |
+> | hplsns | 1.00 | 0.08 | (0.85, 1.17) | -0.05 | 0.958 |
+>
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> | Parameter             | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
+> |:----------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)           |    5.88    | 2.25 | (2.78, 12.43) | 4.63  | \< .001 |
+> | homeless \[homeless\] |    0.49    | 0.24 | (0.19, 1.28)  | -1.46 |  0.143  |
+>
+> \# Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> | Parameter   | Coefficient |    95% CI    |
+> |:------------|:-----------:|:------------:|
+> | (Intercept) |    1.26     | (0.40, 4.00) |
+>
+> \# Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> Table 6: Hurdle negative binomial model for the needle-sharing data
+
+Only 22 participants in this fit shared any syringes, and the second part has 11 [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so its [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are imprecise.
+
+> **NOTE:**
+>
+> *Remark 9* (Reading the odds ratio in the first part). The “Zero-Inflation” block of [Table 6](#tbl-hurdle-nb) models the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero. Its [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for homelessness is therefore 1 divided by the odds ratio for sharing at least one syringe. Turned around, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of sharing are 2.06 times as high for homeless participants as for the others. That odds ratio is not adjusted for the other [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), because homelessness is the only one in the first part. Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) includes 1, so the study does not rule out equal odds.
+
+> **NOTE:**
+>
+> *Remark 10* (Reading the count ratio in the second part). The first block of [Table 6](#tbl-hurdle-nb) gives a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of 3.03 for homelessness, at the same values of the other [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) includes 1. That number compares two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) *before* truncation. It is not the ratio of the mean numbers of syringes among people who shared: truncation raises a small mean by a larger factor than a large one, so the ratio after truncation is closer to 1.
+
+[Table 7](#tbl-needles-count-aic) compares the six [count](https://morrison-lab.github.io/sds/data.html#def-count) models on this page by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). Each one uses the same participants and the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) for the counts. The zero-inflated and hurdle models use homelessness alone for the zeros.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> count_fits <- list(
+>   "Poisson" = glm1,
+>   "Negative binomial" = glm1_nb,
+>   "Zero-inflated Poisson" = zinf_pois,
+>   "Zero-inflated negative binomial" = zinf_nb,
+>   "Hurdle Poisson" = hurdle_pois,
+>   "Hurdle negative binomial" = hurdle_nb
+> )
+> stopifnot(length(unique(sapply(count_fits, nobs))) == 1)
+> data.frame(
+>   Model = names(count_fits),
+>   Parameters = sapply(count_fits, \(fit) attr(logLik(fit), "df")),
+>   AIC = sapply(count_fits, AIC)
+> ) |>
+>   dplyr::arrange(AIC) |>
+>   knitr::kable(digits = 1, row.names = FALSE)
+> ```
+>
+> | Model                           | Parameters |   AIC |
+> |:--------------------------------|-----------:|------:|
+> | Zero-inflated negative binomial |         14 | 256.2 |
+> | Hurdle negative binomial        |         14 | 256.8 |
+> | Negative binomial               |         12 | 257.0 |
+> | Zero-inflated Poisson           |         13 | 291.4 |
+> | Hurdle Poisson                  |         13 | 293.8 |
+> | Poisson                         |         11 | 914.8 |
+>
+> Table 7: [Count](https://morrison-lab.github.io/sds/data.html#def-count) models for the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), from smallest to largest [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
+
+In [Table 7](#tbl-needles-count-aic), the three [negative binomial models](#def-nb-reg) have nearly equal [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) values, and all three fit much better than the three [Poisson models](../chapters/count-regression.llms.md#def-poisson-reg). These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) therefore do not favor either account of the zeros: the plain [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model already allows enough of them. The choice between them has to come from the question that we want to answer.
+
+[Figure 10](#fig-needles-count-fit) shows the same pattern in the [counts](https://morrison-lab.github.io/sds/data.html#def-count) themselves.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+> # expected number of participants at one count, from a fitted model
+> expected_at <- function(fit, count) {
+>   # the mean of the count part, before any truncation or zero-inflation
+>   mu <- exp(predict(fit, type = "link"))
+>   fam <- family(fit)$family
+>   pmf <- if (grepl("nbinom", fam)) {
+>     \(k) dnbinom(k, size = sigma(fit), mu = mu)
+>   } else {
+>     \(k) dpois(k, mu)
+>   }
+>   if (inherits(fit, "glm")) {
+>     return(sum(pmf(count)))
+>   }
+>   p_zero <- predict(fit, type = "zprob")
+>   if (grepl("truncated", fam)) {
+>     positive <- (1 - p_zero) * pmf(count) / (1 - pmf(0))
+>     return(sum(if (count == 0) p_zero else positive))
+>   }
+>   sum(p_zero * (count == 0) + (1 - p_zero) * pmf(count))
+> }
+> shown <- c(
+>   "Poisson", "Negative binomial",
+>   "Zero-inflated negative binomial", "Hurdle negative binomial"
+> )
+> expected <- expand.grid(count = 0:10, model = shown)
+> expected$n <- mapply(
+>   \(count, model) expected_at(count_fits[[as.character(model)]], count),
+>   expected$count, expected$model
+> )
+> observed <- data.frame(
+>   count = 0:10,
+>   n = sapply(0:10, \(k) sum(needles_used$shared_syr == k))
+> )
+> ggplot(expected) +
+>   aes(x = factor(count), y = n) +
+>   geom_col(data = observed, fill = "gray80") +
+>   geom_point(
+>     aes(color = model, shape = model),
+>     position = position_dodge(width = 0.6), size = 2
+>   ) +
+>   scale_y_sqrt() +
+>   labs(
+>     x = "Number of shared syringes",
+>     y = "Participants (square-root scale)",
+>     color = NULL, shape = NULL
+>   ) +
+>   theme_bw() +
+>   theme(legend.position = "bottom") +
+>   guides(color = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))
+> ```
+>
+> [![Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere.](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-24-1.png)](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-24-1.png "Figure 10: Number of participants at each number of shared syringes up to 10: observed in the needle-sharing study (gray bars), and expected under four of the models in Table 7 (colored markers)")
+>
+> Figure 10: Number of participants at each number of shared syringes up to 10: observed in the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing) (gray bars), and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) under four of the models in [Table 7](#tbl-needles-count-aic) (colored markers)
+
 # References
 
 \[1\]
@@ -2118,5 +2447,13 @@ Wikipedia contributors, “Poisson regression — Wikipedia, the free encycloped
 \[12\]
 
 Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+
+\[13\]
+
+Wikipedia contributors, “Negative binomial distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_distribution>
+
+\[14\]
+
+Wikipedia contributors, “Negative binomial regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_regression>
 
 Back to top

@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-25: 19:01:04 (UTC)
+Last modified: 2026-12-25: 20:45:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -152,13 +152,14 @@ Show R code
 # Quarto does not pass `fig-alt` on to an interactive plot,
 # so this function puts the text on the plot itself.
 add_alt_text <- function(widget) {
+  alt_text <- knitr::opts_current$get("fig.alt")
   htmlwidgets::onRender(
     widget,
     "function(el, x, text) {
       el.setAttribute('role', 'img');
       el.setAttribute('aria-label', text);
     }",
-    data = knitr::opts_current$get("fig.alt")
+    data = alt_text
   )
 }
 ```
@@ -180,56 +181,65 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 > # because they filter the rows separately.
 > hers_scatter_ranges <-
 >   lapply(hers_scatter_data[c("age", "BMI", "LDL")], extendrange)
+> hers_scatter_eye <- list(x = 1.8, y = 1.8, z = 0.9)
+> hers_scatter_camera <- list(eye = hers_scatter_eye)
+> hers_scatter_x <- list(
+>   title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
+> )
+> hers_scatter_y <- list(
+>   title = "BMI (kg/m²)", range = hers_scatter_ranges$BMI, nticks = 5
+> )
+> hers_scatter_z <- list(title = "LDL (mg/dL)", range = hers_scatter_ranges$LDL)
 > hers_scatter_axes <- list(
->   aspectmode = "cube",
->   camera = list(eye = list(x = 1.8, y = 1.8, z = 0.9)),
->   xaxis = list(
->     title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
->   ),
->   yaxis = list(
->     title = "BMI (kg/m²)", range = hers_scatter_ranges$BMI, nticks = 5
->   ),
->   zaxis = list(title = "LDL (mg/dL)", range = hers_scatter_ranges$LDL)
+>   aspectmode = "cube", camera = hers_scatter_camera,
+>   xaxis = hers_scatter_x, yaxis = hers_scatter_y, zaxis = hers_scatter_z
 > )
 >
 > # The panels are stacked, because the axis titles of two panels
 > # side by side do not fit when the window is narrow.
+> hers_scatter_width <- c(0, 1)
+> hers_scatter_top <- c(0.51, 0.98)
+> hers_scatter_bottom <- c(0, 0.47)
+> hers_scatter_scene_no <- hers_scatter_axes
+> hers_scatter_scene_no$domain <-
+>   list(x = hers_scatter_width, y = hers_scatter_top)
+> hers_scatter_scene_yes <- hers_scatter_axes
+> hers_scatter_scene_yes$domain <-
+>   list(x = hers_scatter_width, y = hers_scatter_bottom)
+> hers_scatter_title_no <- list(
+>   text = "No statins", x = 0.5, y = 1,
+>   xref = "paper", yref = "paper", showarrow = FALSE
+> )
+> hers_scatter_title_yes <- list(
+>   text = "Yes statins", x = 0.5, y = 0.49,
+>   xref = "paper", yref = "paper", showarrow = FALSE
+> )
+> hers_scatter_titles <- list(hers_scatter_title_no, hers_scatter_title_yes)
+> hers_scatter_margin <- list(l = 0, r = 0, t = 0, b = 0)
+> hers_scatter_marker_no <- list(size = 3, opacity = 0.5, color = "steelblue")
+> hers_scatter_marker_yes <- list(size = 3, opacity = 0.5, color = "darkorange")
+>
 > plotly::plot_ly() |>
 >   plotly::add_trace(
 >     data = hers_scatter_no,
 >     x = ~age, y = ~BMI, z = ~LDL,
 >     type = "scatter3d", mode = "markers",
 >     name = "No statins", scene = "scene",
->     marker = list(size = 3, opacity = 0.5, color = "steelblue")
+>     marker = hers_scatter_marker_no
 >   ) |>
 >   plotly::add_trace(
 >     data = hers_scatter_yes,
 >     x = ~age, y = ~BMI, z = ~LDL,
 >     type = "scatter3d", mode = "markers",
 >     name = "Yes statins", scene = "scene2",
->     marker = list(size = 3, opacity = 0.5, color = "darkorange")
+>     marker = hers_scatter_marker_yes
 >   ) |>
 >   plotly::layout(
 >     showlegend = FALSE, # each panel has its own title
->     margin = list(l = 0, r = 0, t = 0, b = 0),
->     annotations = list(
->       list(
->         text = "No statins", x = 0.5, y = 1,
->         xref = "paper", yref = "paper", showarrow = FALSE
->       ),
->       list(
->         text = "Yes statins", x = 0.5, y = 0.49,
->         xref = "paper", yref = "paper", showarrow = FALSE
->       )
->     ),
->     scene = c(
->       hers_scatter_axes,
->       list(domain = list(x = c(0, 1), y = c(0.51, 0.98)))
->     ),
->     scene2 = c(
->       hers_scatter_axes,
->       list(domain = list(x = c(0, 1), y = c(0, 0.47)))
->     )
+>     margin = hers_scatter_margin,
+>     annotations = hers_scatter_titles,
+>     scene = hers_scatter_scene_no,
+>     scene2 = hers_scatter_scene_yes
 >   ) |>
 >   add_alt_text()
 > ```
@@ -1174,7 +1184,7 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 >
 > In an [estimated marginal mean](#def-emmean), the weights decide which [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) the mean describes. Equal weights describe a population in which every combination of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) is equally common. That population suits a balanced experiment [\[5\]](#ref-emmeans). In an observational study, shares that match the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) or a population of interest are usually easier to interpret.
 >
-> [Predictive margins](../chapters/logistic-regression.llms.md#def-predictive-margins) go one step further: they average the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) over the people in the sample, using each person’s own [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> [Predictive margins](../chapters/odds-ratio-alternatives.llms.md#def-predictive-margins) go one step further: they average the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) over the people in the sample, using each person’s own [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
 > **NOTE:**
 >

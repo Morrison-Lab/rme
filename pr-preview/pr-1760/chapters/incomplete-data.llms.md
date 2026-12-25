@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 19:01:04 (UTC)
+Last modified: 2026-12-25: 20:45:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -811,6 +811,570 @@ The recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def
 
 Mohan and Pearl [\[2, Sec. 4.2\]](#ref-mohan2021graphical) show that [missing at random](#def-mar) has consequences that data can contradict only if two or more variables have missing values. Data can contradict the assumption in that case, but they can never confirm it. Defending it takes knowledge of why values went missing, and a [missingness graph](#def-m-graph) puts that knowledge where readers can question it.
 
+# 6 Correcting for missing values
+
+[Theorem 2](#thm-cc-mean-bias) says that the [complete cases](#def-complete-case) can give the wrong [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [missing at random](#def-mar) given [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that are recorded for everyone, those predictors can correct it. In this section, $Y$ is again the variable with missing values, $R$ is its [observation indicator](#def-observation-indicator), and $X$ stands for the predictors that are recorded for everyone.
+
+The examples in [Section 2](#sec-missing-data-mechanisms) treat the HERS women as a whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). In this section, we treat them as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a larger population, so even the mean of all their values has a [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error).
+
+To compare a correction with the truth, the examples hide some year 1 LDL values on purpose. Each woman’s value stays recorded with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in [Example 4](#exm-mar). `LDL1_full` keeps the hidden values, only to check the corrections:
+
+Show R code
+
+``` downlit
+set.seed(1291)
+hers_sim <- hers_ldl |>
+  dplyr::mutate(
+    observed = rbinom(dplyr::n(), size = 1, prob = pr_mar) == 1,
+    LDL1_full = LDL1,
+    LDL1 = ifelse(observed, LDL1_full, NA)
+  )
+dplyr::count(hers_sim, observed)
+```
+
+## 6.1 Averaging over the predictors
+
+> **NOTE:**
+>
+> **Exercise 3 (A mean from two groups)** A study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has 60% women and 40% men, and everyone’s sex is recorded. Height is recorded for only some of the people, and is [missing at random](#def-mar) given sex. Among people with a recorded height, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 162 cm in women and 176 cm in men.
+>
+> Find the mean height in the whole population.
+
+> **NOTE:**
+>
+> *Solution 3* (A mean from two groups). By [Theorem 1](#thm-cc-conditional), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) recorded height in each group is also the mean height of everyone in that group. Multiply each mean by its group’s share of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and add:
+>
+> $$\begin{aligned}
+> 0.6 \cdot 162 + 0.4 \cdot 176
+> &= 97.2 + 70.4
+> \\ &\quad \text{(multiply)}
+> \\ &= 167.6 \text{ cm}
+> \\ &\quad \text{(add)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (Averaging the recorded means over everyone’s predictors gives the population mean)** Suppose $Y$ is [missing at random](#def-mar) given $X$, and every value $x$ of $X$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}$ of a recorded [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Let $m(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X= x, R = 1\right]\mathclose{}}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) among the recorded values at $x$. Then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the average of $m(X)$ over the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}
+> \tag{17}$$
+
+> **NOTE:**
+>
+> *Proof*. [Definition 5](#def-mar) says that $R$ and $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $X$. [Theorem 1](#thm-cc-conditional) with $C = R$ therefore gives $m(x) = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ for every $x$. Then
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \\ &= {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}
+> \\ &\quad \text{(the two conditional means are equal)}
+> \end{aligned}
+> \tag{18}$$
+
+> **NOTE:**
+>
+> **Example 14 (Year 1 LDL from the recorded values)**  
+>
+> Show R code
+>
+> ``` downlit
+> group_size <- table(hers_sim$high_ldl)
+> group_share <- prop.table(group_size)
+> group_mean <- tapply(hers_sim$LDL1, hers_sim$high_ldl, mean, na.rm = TRUE)
+> mean_recorded <- mean(hers_sim$LDL1, na.rm = TRUE)
+> mean_standardized <- sum(group_share * group_mean)
+> c(recorded = mean_recorded, standardized = mean_standardized)
+> #>     recorded standardized 
+> #>      126.514      132.013
+> ```
+>
+> The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the recorded year 1 values is 126.5 mg/dL, and the mean of all the values is 132.3 mg/dL. Averaging the two group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) over everyone’s baseline group gives 132.0 mg/dL, as [Theorem 3](#thm-standardize-missing) suggests.
+
+## 6.2 Weighting the recorded values
+
+Each recorded person can also stand for the people like them whose values are missing. The same idea adjusts for [confounders](../chapters/causal-inference.llms.md#def-confounder) in [inverse probability weighting](../chapters/causal-inference.llms.md#def-ipw) [\[1, Sec. 11.9.3\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Exercise 4 (The people that a recorded person stands for)** A group has 100 people. Each person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is recorded with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.25, whatever the outcome is.
+>
+> On average, how many people in the group does each recorded person stand for?
+
+> **NOTE:**
+>
+> *Solution 4* (The people that a recorded person stands for). We [expect](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to record $100 \cdot 0.25 = 25$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). The 25 recorded people stand for 100 people, so each one stands for $100 / 25 = 4$ people. That number is $1 / 0.25$, one divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being recorded.
+
+> **NOTE:**
+>
+> **Theorem 4 (Weighting each recorded value by one over its probability of being recorded gives the population mean)** Suppose $Y$ is [missing at random](#def-mar) given $X$, and every value $x$ of $X$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(x) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}$ of a recorded [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the mean of $Y/ \pi(X)$, with missing values counted as zero:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)}\right]\mathclose{}}
+> \tag{19}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)} \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[R Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
+> \\ &\quad \text{(} \pi(X) \text{ is fixed given } X\text{)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[R \mid X\right]\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
+> \\ &\quad \text{(missing at random)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\frac{\pi(X) \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
+> \\ &\quad \text{(mean of an indicator)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(cancel)}
+> \\ &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \end{aligned}
+> \tag{20}$$
+
+> **NOTE:**
+>
+> **Example 15 (Weighting the recorded LDL values)** We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a recorded value by the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) recorded in each baseline group, and give each recorded woman an [inverse probability weight](../chapters/causal-inference.llms.md#def-ipw), one divided by that proportion.
+>
+> Show R code
+>
+> ``` downlit
+> recorded <- as.numeric(hers_sim$observed)
+> pr_recorded <- ave(recorded, hers_sim$high_ldl)
+> ipw <- hers_sim$observed / pr_recorded
+> mean_ipw <- weighted.mean(hers_sim$LDL1_full, w = ipw)
+> mean_ipw
+> #> [1] 132.013
+> ```
+>
+> The code multiplies each hidden value by 0, so none of them enters the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). The result is 132.0 mg/dL, the same as in [Example 14](#exm-standardize-missing). [Figure 9](#fig-ipw-missing) shows that these [weights](../chapters/causal-inference.llms.md#def-ipw) also bring the whole curve close to the curve of all the values.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ipw_groups <- c("all women", "recorded", "recorded, weighted")
+> > ipw_colours <- c("#1F82C0", "#D55E00", "#009E73")
+> > n_sim <- nrow(hers_sim)
+> > weight_all <- rep(1 / n_sim, n_sim)
+> > weight_recorded <- hers_sim$observed / sum(hers_sim$observed)
+> > weight_ipw <- ipw / sum(ipw)
+> > ldl_repeated <- rep(hers_sim$LDL1_full, times = 3)
+> > group_repeated <- rep(ipw_groups, each = n_sim)
+> > weight_stacked <- c(weight_all, weight_recorded, weight_ipw)
+> > data.frame(
+> >   ldl = ldl_repeated,
+> >   values = group_repeated,
+> >   weight = weight_stacked
+> > ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = ldl, weight = weight, colour = values, linetype = values) +
+> >   ggplot2::geom_density(linewidth = 0.8) +
+> >   ggplot2::scale_colour_manual(values = ipw_colours) +
+> >   ggplot2::labs(
+> >     x = "LDL cholesterol at year 1 (mg/dL)",
+> >     y = "Density",
+> >     colour = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three density curves of year 1 LDL cholesterol. The curve for recorded women is shifted to the left of the curve for all women. The curve for recorded women with weights nearly covers the curve for all women.](incomplete-data_files/figure-html/ipw-plot-1.png)](incomplete-data_files/figure-html/ipw-plot-1.png "Figure 9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their probability of being recorded.")
+> >
+> > Figure 9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being recorded.
+
+## 6.3 Single imputation
+
+Another approach fills in the missing values and then analyzes everyone.
+
+> **NOTE:**
+>
+> **Definition 11 (Imputation)** An **imputation** replaces a missing value of $Y$ with a substitute value $Z$, worked out from the recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Sec. 11.3.2\]](#ref-vittinghoff2e), [\[8\]](#ref-wiktionary_imputation), [\[9\]](#ref-wikipedia_imputation). The completed variable is
+>
+> $$\tilde{Y} \stackrel{\text{def}}{=}
+> \begin{cases}
+> Y& \text{if } R = 1 \\
+> Z & \text{if } R = 0
+> \end{cases}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> **Example 16 (Carrying the baseline value forward)**  
+>
+> One woman in [Table 1](#tbl-proxy-variable) has a baseline LDL of 229 mg/dL and no year 1 value. We could [impute](#def-imputation) her baseline value, so $Z = 229$. That choice assumes that LDL doesn’t change in a year. In HERS, the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) fell by 12.4 mg/dL among women with both values, so her imputed value is probably too high.
+
+> **NOTE:**
+>
+> **Definition 12 (Single imputation)**  
+>
+> A **single imputation** [imputes](#def-imputation) each missing value once, and then analyzes the completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as if every value had been recorded [\[1, Sec. 11.3.2.1\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Example 17 (Imputing the predicted LDL value)** We fit a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of year 1 LDL on baseline LDL to the recorded values, and [impute](#def-single-imputation) each missing value by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value).
+>
+> Show R code
+>
+> ``` downlit
+> impute_fit <- lm(LDL1 ~ LDL, data = hers_sim)
+> ldl_predicted <- predict(impute_fit, newdata = hers_sim)
+> ldl_single <- ifelse(hers_sim$observed, hers_sim$LDL1, ldl_predicted)
+> mean_and_sd <- function(y) {
+>   y_mean <- mean(y)
+>   y_sd <- sd(y)
+>   c(mean = y_mean, sd = y_sd)
+> }
+> mean_and_sd(ldl_single)
+> #>    mean      sd 
+> #> 131.989  31.613
+> mean_and_sd(hers_sim$LDL1_full)
+> #>     mean       sd 
+> #> 132.3248  39.0456
+> ```
+>
+> The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is close to the mean of all the values. The [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) is too small, because [Figure 10](#fig-single-imputation) shows every imputed value on the line, and the recorded values scatter around it. A [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) computed from the completed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is then too small as well [\[1, Sec. 11.3.2.1\]](#ref-vittinghoff2e).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > value_colours <- c("#D55E00", "#1F82C0")
+> > hers_sim |>
+> >   dplyr::mutate(
+> >     value = ifelse(observed, "recorded", "imputed"),
+> >     ldl_single = ldl_single
+> >   ) |>
+> >   dplyr::arrange(dplyr::desc(value)) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = LDL, y = ldl_single, colour = value) +
+> >   ggplot2::geom_point(size = 0.8, alpha = 0.6) +
+> >   ggplot2::scale_colour_manual(values = value_colours) +
+> >   ggplot2::labs(
+> >     x = "Baseline LDL cholesterol (mg/dL)",
+> >     y = "Year 1 LDL cholesterol (mg/dL)",
+> >     colour = NULL
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Scatter plot of year 1 LDL against baseline LDL. Recorded values form a wide cloud that rises from left to right. Imputed values all lie on a straight line through the middle of the cloud.](incomplete-data_files/figure-html/single-imputation-plot-1.png)](incomplete-data_files/figure-html/single-imputation-plot-1.png "Figure 10: Year 1 LDL against baseline LDL,  with each missing value imputed by its predicted value from a linear regression.")
+> >
+> > Figure 10: Year 1 LDL against baseline LDL, with each missing value [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
+
+## 6.4 Multiple imputation
+
+Repeating the [imputation](#def-imputation) shows how much the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depend on the values that were filled in.
+
+> **NOTE:**
+>
+> **Definition 13 (Multiple imputation)**  
+>
+> A **multiple imputation** [imputes](#def-imputation) every missing value $M$ times, with new [random](https://morrison-lab.github.io/pds/notation.html#def-random) values each time, so it makes $M$ completed [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). It analyzes each completed data set in the usual way, and combines the $M$ [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [\[1, Sec. 11.5\]](#ref-vittinghoff2e), [\[9\]](#ref-wikipedia_imputation).
+
+### 6.4.1 Combining the results
+
+> **NOTE:**
+>
+> **Definition 14 (Pooled estimate)**  
+>
+> Let $\hat{\Delta}_1, \ldots, \hat{\Delta}_M$ be the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ from the $M$ completed [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of a [multiple imputation](#def-multiple-imputation). The **pooled estimate** is their average [\[10, Sec. 3.8\]](#ref-rms2e):
+>
+> $$\bar{\Delta} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} \hat{\Delta}_k
+> \tag{22}$$
+
+> **NOTE:**
+>
+> **Example 18 (Body mass index and blood pressure in HERS)**  
+>
+> Vittinghoff et al. [\[1, Sec. 11.5\]](#ref-vittinghoff2e) model blood pressure in HERS. They use $M = 5$ [imputations](#def-multiple-imputation) of missing glucose values, and report five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for body mass index with their [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
+>
+> Show R code
+>
+> ``` downlit
+> bmi_coef <- c(0.145, 0.149, 0.138, 0.150, 0.152)
+> bmi_se <- c(0.083, 0.083, 0.084, 0.083, 0.084)
+> bmi_pooled <- mean(bmi_coef)
+> bmi_pooled
+> #> [1] 0.1468
+> ```
+>
+> The [pooled estimate](#def-pooled-estimate) is $\bar{\Delta} = 0.147$ mmHg per kg/m².
+
+> **NOTE:**
+>
+> **Definition 15 (Within-imputation variance)**  
+>
+> Let ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}$ be the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) from completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $k$ of a [multiple imputation](#def-multiple-imputation). The **within-imputation variance** is the average of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [\[10, Sec. 3.8\]](#ref-rms2e):
+>
+> $$W \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}^2
+> \tag{23}$$
+
+> **NOTE:**
+>
+> **Example 19 (Within-imputation variance for body mass index)**  
+>
+> For the five analyses in [Example 18](#exm-pooled-estimate),
+>
+> Show R code
+>
+> ``` downlit
+> bmi_within <- mean(bmi_se^2)
+> bmi_within
+> #> [1] 0.0069558
+> ```
+>
+> so the [within-imputation variance](#def-within-variance) is $W = 0.006956$. Its [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is 0.0834, a typical [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) from one completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+> **NOTE:**
+>
+> **Definition 16 (Between-imputation variance)**  
+>
+> The **between-imputation variance** is the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $M$ [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) around the [pooled estimate](#def-pooled-estimate) $\bar{\Delta}$ [\[10, Sec. 3.8\]](#ref-rms2e):
+>
+> $$B \stackrel{\text{def}}{=}\frac{1}{M - 1} {\sum_{k=1}^{M} \mathopen{}\left(\hat{\Delta}_k - \bar{\Delta}\right)\mathclose{}}^2
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 20 (Between-imputation variance for body mass index)**  
+>
+> For the five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Example 18](#exm-pooled-estimate),
+>
+> Show R code
+>
+> ``` downlit
+> bmi_between <- var(bmi_coef)
+> bmi_between
+> #> [1] 3.07e-05
+> ```
+>
+> so the [between-imputation variance](#def-between-variance) is $B = 0.000031$. It is much smaller than the [within-imputation variance](#def-within-variance) in [Example 19](#exm-within-variance), so not knowing the missing glucose values adds little uncertainty to this coefficient.
+
+> **NOTE:**
+>
+> **Definition 17 (Total variance of a pooled estimate)**  
+>
+> Let $\bar{\Delta}$ be the [pooled estimate](#def-pooled-estimate) from $M$ [imputations](#def-imputation). The **total variance of a pooled estimate** combines the [within-imputation variance](#def-within-variance) $W$ and the [between-imputation variance](#def-between-variance) $B$ [\[10, Sec. 3.8\]](#ref-rms2e):
+>
+> $$T \stackrel{\text{def}}{=}W + \frac{M + 1}{M} B
+> \tag{25}$$
+>
+> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) $\sqrt{T}$ is the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\bar{\Delta}$.
+
+> **NOTE:**
+>
+> **Example 21 (Standard error for body mass index)**  
+>
+> From [Example 19](#exm-within-variance) and [Example 20](#exm-between-variance),
+>
+> Show R code
+>
+> ``` downlit
+> bmi_total <- bmi_within + (5 + 1) / 5 * bmi_between
+> bmi_total
+> #> [1] 0.00699264
+> ```
+>
+> so the [total variance](#def-pooled-total-variance) is $T = 0.006993$, and the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is $\sqrt{T} = 0.084$. Vittinghoff et al. [\[1, Sec. 11.5\]](#ref-vittinghoff2e) report the same value.
+
+### 6.4.2 Imputing in practice
+
+> **NOTE:**
+>
+> **Example 22 (Multiple imputation of year 1 LDL)** We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in [Example 17](#exm-single-imputation). Each [imputation](#def-imputation) draws two kinds of [random values](https://morrison-lab.github.io/pds/notation.html#def-random):
+>
+> - new values of the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error) and the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), because we only have [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of them
+> - a [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) for each woman, because her value wouldn’t fall exactly on the line
+>
+> Show R code
+>
+> ``` downlit
+> draw_imputation <- function(fit, data) {
+>   df <- df.residual(fit)
+>   chisq_draw <- rchisq(1, df)
+>   sigma_draw <- sigma(fit) * sqrt(df / chisq_draw)
+>   coef_estimates <- coef(fit)
+>   fit_summary <- summary(fit)
+>   coef_variance <- sigma_draw^2 * fit_summary$cov.unscaled
+>   coef_draw <- MASS::mvrnorm(n = 1, mu = coef_estimates, Sigma = coef_variance)
+>   x <- terms(fit) |>
+>     delete.response() |>
+>     model.matrix(data = data)
+>   fitted_draw <- drop(x %*% coef_draw)
+>   n_rows <- nrow(x)
+>   fitted_draw + rnorm(n_rows, sd = sigma_draw)
+> }
+>
+> pool_estimates <- function(estimates, std_errors) {
+>   within <- mean(std_errors^2)
+>   between <- var(estimates)
+>   total <- within + (1 + 1 / length(estimates)) * between
+>   pooled <- mean(estimates)
+>   pooled_se <- sqrt(total)
+>   c(estimate = pooled, se = pooled_se)
+> }
+>
+> n_imputations <- 20
+> completed <- replicate(n_imputations, {
+>   ldl_draw <- draw_imputation(impute_fit, hers_sim)
+>   ifelse(hers_sim$observed, hers_sim$LDL1, ldl_draw)
+> })
+> std_error <- function(y) {
+>   n <- length(y)
+>   sd(y) / sqrt(n)
+> }
+> completed_means <- colMeans(completed)
+> completed_ses <- apply(completed, 2, std_error)
+> ldl_pooled <- pool_estimates(completed_means, completed_ses)
+> ldl_pooled
+> #>   estimate         se 
+> #> 131.917211   0.874394
+> ```
+>
+> [Figure 11](#fig-multiple-imputation) compares four analyses of [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) year 1 LDL. The [single imputation](#def-single-imputation) has a shorter [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) than the analysis of all the values, as if we knew more after losing [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [multiple imputation](#def-multiple-imputation) has a longer confidence interval, because it includes the uncertainty from the missing values.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ldl_recorded <- hers_sim$LDL1[hers_sim$observed]
+> > analyses <- c(
+> >   "all values", "complete cases", "single imputation", "multiple imputation"
+> > )
+> > plot_order <- rev(analyses)
+> > ldl_versions <- list(hers_sim$LDL1_full, ldl_recorded, ldl_single)
+> > version_means <- purrr::map_dbl(ldl_versions, mean)
+> > version_ses <- purrr::map_dbl(ldl_versions, std_error)
+> > analysis_factor <- factor(analyses, levels = plot_order)
+> > analysis_means <- c(version_means, ldl_pooled[["estimate"]])
+> > analysis_ses <- c(version_ses, ldl_pooled[["se"]])
+> > data.frame(
+> >   analysis = analysis_factor,
+> >   mean = analysis_means,
+> >   se = analysis_ses
+> > ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = mean, y = analysis) +
+> >   ggplot2::geom_vline(xintercept = version_means[1], colour = "grey60") +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(x = mean - 1.96 * se, xend = mean + 1.96 * se)
+> >   ) +
+> >   ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
+> >   ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Four estimates of mean year 1 LDL with intervals. All values, single imputation and multiple imputation are near 132, with the longest interval of the three for multiple imputation and the shortest for single imputation. Complete cases are lower, near 126.5.](incomplete-data_files/figure-html/multiple-imputation-plot-1.png)](incomplete-data_files/figure-html/multiple-imputation-plot-1.png "Figure 11: Estimates of mean year 1 LDL with 95% confidence intervals. The vertical line marks the mean of all the values.")
+> >
+> > Figure 11: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of mean year 1 LDL with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The vertical line marks the mean of all the values.
+
+> **NOTE:**
+>
+> *Remark 4* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, Sec. 11.5.1\]](#ref-vittinghoff2e).
+
+When several variables have missing values, each one can have its own [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) that [imputes](#def-imputation) it from the others. The models take turns until the imputed values settle down [\[1, Sec. 11.5.2.1\]](#ref-vittinghoff2e). The R package [`mice`](https://cran.r-project.org/package=mice) does this [multiple imputation](#def-multiple-imputation) by chained equations, and computes the [pooled estimate](#def-pooled-estimate).
+
+## 6.5 Sensitivity analysis
+
+The corrections so far assume that values are [missing at random](#def-mar), and the recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can’t confirm that assumption.
+
+> **NOTE:**
+>
+> **Definition 18 (Missing at random sensitivity analysis)**  
+>
+> A **missing at random sensitivity analysis** repeats an analysis under assumptions that depart from [missing at random](#def-mar) by different amounts, to see how much the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) change [\[11\]](#ref-leacy2017delta).
+
+> **NOTE:**
+>
+> **Definition 19 (Delta adjustment)**  
+>
+> For a numeric $Y$, a **delta adjustment** adds a chosen number $\delta$ to each value $Z$ that a [multiple imputation](#def-multiple-imputation) draws under the [missing at random](#def-mar) assumption. The equation shows one group: the number $\delta$ can differ between groups, such as treatment arms, if everyone’s group is recorded [\[11\]](#ref-leacy2017delta):
+>
+> $$\tilde{Y}_{\delta} \stackrel{\text{def}}{=}
+> \begin{cases}
+> Y& \text{if } R = 1 \\
+> Z + \delta & \text{if } R = 0
+> \end{cases}
+> \tag{26}$$
+
+> **NOTE:**
+>
+> **Example 23 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
+>
+> Show R code
+>
+> ``` downlit
+> hers_trial <- dplyr::filter(hers_all, !is.na(LDL))
+> missing_ht <- is.na(hers_trial$LDL1[hers_trial$HT == 1])
+> trial_fit <- lm(LDL1 ~ HT + LDL, data = hers_trial)
+> trial_draws <- replicate(n_imputations, {
+>   draw_imputation(trial_fit, hers_trial)
+> })
+> trial_effect <- function(draw, delta) {
+>   completed_trial <- hers_trial
+>   missing <- is.na(hers_trial$LDL1)
+>   completed_trial$LDL1[missing] <- (draw + delta * hers_trial$HT)[missing]
+>   fit <- lm(LDL1 ~ HT + LDL, data = completed_trial)
+>   fit_summary <- summary(fit)
+>   fit_summary$coefficients["HT", 1:2]
+> }
+> effect_at_delta <- function(delta) {
+>   fits <- apply(trial_draws, 2, trial_effect, delta = delta)
+>   # pool_estimates() is defined in an earlier example
+>   pooled <- pool_estimates(fits[1, ], fits[2, ]) # nolint: object_usage_linter
+>   data.frame(
+>     delta = delta,
+>     estimate = pooled[["estimate"]],
+>     se = pooled[["se"]]
+>   )
+> }
+> effects <- seq(0, 50, by = 10) |>
+>   lapply(effect_at_delta) |>
+>   dplyr::bind_rows()
+> effects
+> ```
+>
+> [Figure 12](#fig-delta-adjustment) shows an effect of -15.4 mg/dL when the values are [missing at random](#def-mar), $\delta = 0$. With $\delta = 50$ mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(effects) +
+> >   ggplot2::aes(x = delta, y = estimate) +
+> >   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(y = estimate - 1.96 * se, yend = estimate + 1.96 * se)
+> >   ) +
+> >   ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
+> >   ggplot2::labs(
+> >     x = "Added to imputed values in the hormone therapy arm (mg/dL)",
+> >     y = "Difference in mean LDL (mg/dL)"
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-html/delta-adjustment-plot-1.png)](incomplete-data_files/figure-html/delta-adjustment-plot-1.png "Figure 12: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")
+> >
+> > Figure 12: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
+
+> **NOTE:**
+>
+> *Remark 5* (Binary variables shift on the log-odds scale). If $Y$ is 0 or 1, adding $\delta$ to an [imputed](#def-imputation) value would give values other than 0 and 1. The [delta adjustment](#def-delta-adjustment) then adds $\delta$ to the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) that $Y= 1$, before each value is drawn [\[11\]](#ref-leacy2017delta).
+
+# 7 Further reading
+
+- [*Flexible Imputation of Missing Data*](https://stefvanbuuren.name/fimd/) by Stef van Buuren [\[12\]](#ref-van2018flexible) is a free online book about [multiple imputation](#def-multiple-imputation), by an author of the `mice` package.
+- Mohan and Pearl [\[2\]](#ref-mohan2021graphical) cover recovery of other quantities from [missingness graphs](#def-m-graph), including some that are [recoverable](#def-recoverable) when values are [missing not at random](#def-mnar).
+
 # References
 
 \[1\]
@@ -840,5 +1404,25 @@ Wiktionary contributors, “MNAR — Wiktionary, the free dictionary.” 2026. A
 \[7\]
 
 Wikipedia contributors, “Listwise deletion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Listwise_deletion>
+
+\[8\]
+
+Wiktionary contributors, “Imputation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/imputation>
+
+\[9\]
+
+Wikipedia contributors, “Imputation (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Imputation_(statistics)>
+
+\[10\]
+
+F. E. Harrell, *Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis*, 2nd ed. Springer, 2015. doi: [10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7).
+
+\[11\]
+
+F. P. Leacy, S. Floyd, T. A. Yates, and I. R. White, “Analyses of sensitivity to the missing-at-random assumption using multiple imputation with delta adjustment: Application to a tuberculosis/HIV prevalence survey with incomplete HIV-status data,” *American Journal of Epidemiology*, vol. 185, no. 4, pp. 304–315, 2017, doi: [10.1093/aje/kww107](https://doi.org/10.1093/aje/kww107).
+
+\[12\]
+
+S. Van Buuren, *Flexible imputation of missing data*. CRC press, 2018. Available: <https://stefvanbuuren.name/fimd/>
 
 Back to top
