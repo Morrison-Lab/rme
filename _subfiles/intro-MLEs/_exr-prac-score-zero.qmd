@@ -1,97 +1,19 @@
 {{< include latex-macros/macros.qmd >}}
 
-::: {#exr-prac-score-zero}
-#### Score at the MLE (adapted from @dobson4e, Chapter 3)
+{{< include _subfiles/intro-MLEs/_exr-prac-score-zero-loglik.qmd >}}
 
-Let $X_1, \ldots, X_n \siid \Pois(\rate)$.
+{{< slidebreak >}}
 
-**(a)** Write the log-likelihood $\llik(\rate; \vx)$.
+{{< include _subfiles/intro-MLEs/_exr-prac-score-zero-score.qmd >}}
 
-**(b)** Derive the score function $\score(\rate; \vx)$.
+{{< slidebreak >}}
 
-**(c)** Show that $\hat\rate_{ML} = \bar{x}$,
-and verify that the score equals zero at the MLE.
+{{< include _subfiles/intro-MLEs/_exr-prac-score-zero-mle.qmd >}}
 
-**(d)** Provide an intuitive interpretation:
-why does the score being zero at $\hat\rate_{ML}$ make sense?
-:::
+{{< slidebreak >}}
 
-::: {.solution}
+{{< include _subfiles/intro-MLEs/_exr-prac-score-zero-zero.qmd >}}
 
-**(a)**
+{{< slidebreak >}}
 
-$$
-\ba
-\llik(\rate; \vx)
-&= \logf{\prod_{i=1}^n \frac{\rate^{x_i} e^{-\rate}}{x_i!}}
-\\
-&= \sum_{i=1}^n \paren{x_i \logf{\rate} - \rate - \logf{x_i!}}
-\\
-&= \paren{\sum_{i=1}^n x_i}\logf{\rate} - n\rate - \sum_{i=1}^n \logf{x_i!}
-\ea
-$$
-
-**(b)**
-
-$$
-\ba
-\score(\rate; \vx)
-&= \deriv{\rate}\sb{\paren{\sum_{i=1}^n x_i}\logf{\rate} - n\rate}
-\\
-&= \frac{\sum_{i=1}^n x_i}{\rate} - n
-\\
-&= \frac{n\bar{x}}{\rate} - n
-\ea
-$$
-
-**(c)**
-
-Setting $\score(\rate; \vx) = 0$:
-
-$$
-\ba
-\frac{n\bar{x}}{\rate} &= n
-\\
-\hat\rate_{ML} &= \bar{x}
-\ea
-$$
-
-If $\bar{x} > 0$
-(equivalently,
-at least one $x_i > 0$),
-then
-
-$$
-\ba
-\score(\bar{x}; \vx)
-&= \frac{n\bar{x}}{\bar{x}} - n
-\\
-&= n - n
-\\
-&= 0.
-\ea
-$$
-
-If instead all $x_i = 0$,
-then $\bar{x} = 0$ and $\hat\rate_{ML} = 0$ is a boundary value.
-In that case,
-the score formula
-$\score(\rate; \vx) = \frac{n\bar{x}}{\rate} - n$
-is not defined at $\rate = 0$,
-so the usual interior verification
-$\score(\hat\rate_{ML}; \vx) = 0$
-does not apply.
-
-**(d)**
-
-The score measures the rate of change of the log-likelihood.
-When it equals zero,
-increasing or decreasing $\rate$ slightly would not improve the fit;
-we are at a "flat" point.
-Intuitively,
-$\hat\rate_{ML} = \bar{x}$ is the value of $\rate$ that makes
-the expected count per observation ($\rate$) exactly equal to
-the sample mean count ($\bar{x}$),
-the best possible match between model and data.
-
-:::
+{{< include _subfiles/intro-MLEs/_exr-prac-score-zero-interpretation.qmd >}}

@@ -1,0 +1,8 @@
+::::{#def-basis-expansion}
+#### Basis expansion
+
+A **basis expansion** of $X$ is a fixed (data-free) set of functions $b_1(X), \ldots, b_K(X)$.
+The basis-expansion regression model replaces $X$ with these transformations:
+
+$$y_i = \b_0 + \b_1 b_1(x_i) + \b_2 b_2(x_i) + \cdots + \b_K b_K(x_i) + \eps_i.$$
+::::

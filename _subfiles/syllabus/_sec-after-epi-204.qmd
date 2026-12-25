@@ -1,0 +1,19 @@
+Congratulations on finishing Epi 204!
+Here is what we suggest next:
+
+1. Pass the written pre-qualifying exam (PQE).
+   This exam is the first goal for PhD students.
+   Make a summer study schedule that starts by early July
+   and continues steadily until the exam.
+2. Take Epi 208, "Analysis and Interpretation of Epidemiologic Data", <!-- check-term-links: allow: a course title -->
+   if you have not taken it already.
+3. Take the statistics courses that your research needs. <!-- check-term-links: allow: the academic field, not a function of the data -->
+
+You should be well prepared for many of the undergraduate STA courses numbered 100 to 199.
+Look for the ones whose prerequisites include nothing more advanced than STA 130B.
+You may also be ready for some of the graduate courses (numbered 200 and above) in STA and BST.
+
+STA 130A and STA 130B cover more than Epi 202 and Epi 203 do,
+so you may need to study some topics on your own first.
+Check each course's prerequisites in the [UC Davis catalog](https://catalog.ucdavis.edu/courses-subject-code/sta/),
+and ask the instructor if you are not sure that you are ready.

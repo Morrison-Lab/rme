@@ -1,0 +1,31 @@
+::: {#exr-prac-binom-lik-hessian}
+#### Second derivative of the binomial log-likelihood
+
+Consider the [score function](@sds:def-score) $\score(\prob; \outvar)$ of [Exercise @exr-prac-binom-lik-score]
+and the [estimate](@sds:def-estimate) $\eprob_{\text{ML}} = \outvar/\nobs$ of [Exercise @exr-prac-binom-lik-mle].
+
+Show that the second derivative $\hess(\prob; \outvar)$ of the [log-likelihood](@sds:def-loglik) is negative, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+confirming a maximum.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\hess(\prob; \outvar)
+&= \deriv{\prob}\sb{\frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}}
+\\
+&= -\frac{\outvar}{\prob^2} - \frac{\nobs-\outvar}{(1-\prob)^2}
+\ea
+$$ {#eq-prac-binom-lik-hessian}
+
+Under the assumption of [Exercise @exr-prac-binom-lik],
+the number of successes and the number of failures are both positive,
+and the probability lies strictly between zero and one, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+so each term is negative.
+The second derivative is therefore negative at $\eprob_{\text{ML}}$, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+confirming that $\eprob_{\text{ML}} = \outvar/\nobs$ is a maximum. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+:::
