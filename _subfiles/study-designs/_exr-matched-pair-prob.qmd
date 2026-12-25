@@ -1,0 +1,12 @@
+:::{#exr-matched-pair-prob}
+#### The probability of being the case
+
+A [matched set](#def-matched-set) has two people.
+Before we know who is the case,
+the first person has [odds](binary-outcome-associations.qmd#def-odds) 1/4 of being a case,
+and the second person has odds 3/4.
+Their [outcomes](Intro-to-GLMs.qmd#def-outcome) are [independent](@pds:def-indpt).
+
+Find the [probability](@pds:def-probability) that the first person is the case,
+given that exactly one of them is a case.
+:::
