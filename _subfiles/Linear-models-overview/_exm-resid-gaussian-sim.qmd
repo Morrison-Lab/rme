@@ -1,7 +1,8 @@
 ::::{#exm-resid-gaussian-sim}
 #### Distribution of one residual
 
-The first baby in the birthweight [data](@sds:def-data-set) is a girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
+In the birthweight [data](@sds:def-data-set), sorted by sex (girls first) and then by gestational age,
+the first baby is the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
 @fig-resid-gaussian-sim compares her 10,000 simulated [residuals](#def-resid-fitted) from @exm-resid-moments-sim
 with the [Gaussian distribution](@pds:def-normal) from @eq-resid-dist-exact.
 The two curves nearly coincide.

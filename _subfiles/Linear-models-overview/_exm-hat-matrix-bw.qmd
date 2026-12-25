@@ -12,7 +12,8 @@ hat_bw <- hat_x %*% solve(crossprod(hat_x)) %*% t(hat_x)
 hat_fit_1 <- sum(hat_bw[1, ] * bw$weight)
 ```
 
-The first baby is the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
+Here the babies are sorted by sex (girls first) and then by gestational age.
+The first baby in this order is the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
 Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted [sum](@mds:def-summation) of all the birthweights,
 with the first [row of](@lads:def-matrix-row) $\hatmat$ as the [weights](@lads:def-weight):
 
