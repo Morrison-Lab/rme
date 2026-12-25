@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 19:23:44 (UTC)
+Last modified: 2026-12-25: 20:08:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -880,7 +880,8 @@ dplyr::count(hers_sim, observed)
 > Show R code
 >
 > ``` downlit
-> group_share <- prop.table(table(hers_sim$high_ldl))
+> group_size <- table(hers_sim$high_ldl)
+> group_share <- prop.table(group_size)
 > group_mean <- tapply(hers_sim$LDL1, hers_sim$high_ldl, mean, na.rm = TRUE)
 > mean_recorded <- mean(hers_sim$LDL1, na.rm = TRUE)
 > mean_standardized <- sum(group_share * group_mean)
@@ -938,7 +939,8 @@ Each recorded person can also stand for the people like them whose values are mi
 > Show R code
 >
 > ``` downlit
-> pr_recorded <- ave(as.numeric(hers_sim$observed), hers_sim$high_ldl)
+> recorded <- as.numeric(hers_sim$observed)
+> pr_recorded <- ave(recorded, hers_sim$high_ldl)
 > ipw <- hers_sim$observed / pr_recorded
 > mean_ipw <- weighted.mean(hers_sim$LDL1_full, w = ipw)
 > mean_ipw
@@ -953,20 +955,23 @@ Each recorded person can also stand for the people like them whose values are mi
 > >
 > > ``` downlit
 > > ipw_groups <- c("all women", "recorded", "recorded, weighted")
+> > ipw_colours <- c("#1F82C0", "#D55E00", "#009E73")
 > > n_sim <- nrow(hers_sim)
+> > weight_all <- rep(1 / n_sim, n_sim)
+> > weight_recorded <- hers_sim$observed / sum(hers_sim$observed)
+> > weight_ipw <- ipw / sum(ipw)
+> > ldl_repeated <- rep(hers_sim$LDL1_full, times = 3)
+> > group_repeated <- rep(ipw_groups, each = n_sim)
+> > weight_stacked <- c(weight_all, weight_recorded, weight_ipw)
 > > data.frame(
-> >   ldl = rep(hers_sim$LDL1_full, times = 3),
-> >   values = rep(ipw_groups, each = n_sim),
-> >   weight = c(
-> >     rep(1 / n_sim, n_sim),
-> >     hers_sim$observed / sum(hers_sim$observed),
-> >     ipw / sum(ipw)
-> >   )
+> >   ldl = ldl_repeated,
+> >   values = group_repeated,
+> >   weight = weight_stacked
 > > ) |>
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = ldl, weight = weight, colour = values, linetype = values) +
 > >   ggplot2::geom_density(linewidth = 0.8) +
-> >   ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00", "#009E73")) +
+> >   ggplot2::scale_colour_manual(values = ipw_colours) +
 > >   ggplot2::labs(
 > >     x = "LDL cholesterol at year 1 (mg/dL)",
 > >     y = "Density",
@@ -1016,15 +1021,17 @@ Another approach fills in the missing values and then analyzes everyone.
 >
 > ``` downlit
 > impute_fit <- lm(LDL1 ~ LDL, data = hers_sim)
-> ldl_single <- ifelse(
->   hers_sim$observed,
->   hers_sim$LDL1,
->   predict(impute_fit, newdata = hers_sim)
-> )
-> c(mean = mean(ldl_single), sd = sd(ldl_single))
+> ldl_predicted <- predict(impute_fit, newdata = hers_sim)
+> ldl_single <- ifelse(hers_sim$observed, hers_sim$LDL1, ldl_predicted)
+> mean_and_sd <- function(y) {
+>   y_mean <- mean(y)
+>   y_sd <- sd(y)
+>   c(mean = y_mean, sd = y_sd)
+> }
+> mean_and_sd(ldl_single)
 > #>    mean      sd 
 > #> 131.989  31.613
-> c(mean = mean(hers_sim$LDL1_full), sd = sd(hers_sim$LDL1_full))
+> mean_and_sd(hers_sim$LDL1_full)
 > #>     mean       sd 
 > #> 132.3248  39.0456
 > ```
@@ -1036,6 +1043,7 @@ Another approach fills in the missing values and then analyzes everyone.
 > > Show R code
 > >
 > > ``` downlit
+> > value_colours <- c("#D55E00", "#1F82C0")
 > > hers_sim |>
 > >   dplyr::mutate(
 > >     value = ifelse(observed, "recorded", "imputed"),
@@ -1045,7 +1053,7 @@ Another approach fills in the missing values and then analyzes everyone.
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = LDL, y = ldl_single, colour = value) +
 > >   ggplot2::geom_point(size = 0.8, alpha = 0.6) +
-> >   ggplot2::scale_colour_manual(values = c("#D55E00", "#1F82C0")) +
+> >   ggplot2::scale_colour_manual(values = value_colours) +
 > >   ggplot2::labs(
 > >     x = "Baseline LDL cholesterol (mg/dL)",
 > >     y = "Year 1 LDL cholesterol (mg/dL)",
@@ -1189,37 +1197,41 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > ``` downlit
 > draw_imputation <- function(fit, data) {
 >   df <- df.residual(fit)
->   sigma_draw <- sigma(fit) * sqrt(df / rchisq(1, df))
->   coef_draw <- MASS::mvrnorm(
->     n = 1,
->     mu = coef(fit),
->     Sigma = sigma_draw^2 * summary(fit)$cov.unscaled
->   )
->   x <- model.matrix(delete.response(terms(fit)), data = data)
->   drop(x %*% coef_draw) + rnorm(nrow(x), sd = sigma_draw)
+>   chisq_draw <- rchisq(1, df)
+>   sigma_draw <- sigma(fit) * sqrt(df / chisq_draw)
+>   coef_estimates <- coef(fit)
+>   fit_summary <- summary(fit)
+>   coef_variance <- sigma_draw^2 * fit_summary$cov.unscaled
+>   coef_draw <- MASS::mvrnorm(n = 1, mu = coef_estimates, Sigma = coef_variance)
+>   x <- terms(fit) |>
+>     delete.response() |>
+>     model.matrix(data = data)
+>   fitted_draw <- drop(x %*% coef_draw)
+>   n_rows <- nrow(x)
+>   fitted_draw + rnorm(n_rows, sd = sigma_draw)
 > }
 >
 > pool_estimates <- function(estimates, std_errors) {
 >   within <- mean(std_errors^2)
 >   between <- var(estimates)
 >   total <- within + (1 + 1 / length(estimates)) * between
->   c(estimate = mean(estimates), se = sqrt(total))
+>   pooled <- mean(estimates)
+>   pooled_se <- sqrt(total)
+>   c(estimate = pooled, se = pooled_se)
 > }
 >
 > n_imputations <- 20
-> completed <- replicate(
->   n_imputations,
->   ifelse(
->     hers_sim$observed,
->     hers_sim$LDL1,
->     draw_imputation(impute_fit, hers_sim)
->   )
-> )
-> std_error <- function(y) sd(y) / sqrt(length(y))
-> ldl_pooled <- pool_estimates(
->   apply(completed, 2, mean),
->   apply(completed, 2, std_error)
-> )
+> completed <- replicate(n_imputations, {
+>   ldl_draw <- draw_imputation(impute_fit, hers_sim)
+>   ifelse(hers_sim$observed, hers_sim$LDL1, ldl_draw)
+> })
+> std_error <- function(y) {
+>   n <- length(y)
+>   sd(y) / sqrt(n)
+> }
+> completed_means <- colMeans(completed)
+> completed_ses <- apply(completed, 2, std_error)
+> ldl_pooled <- pool_estimates(completed_means, completed_ses)
 > ldl_pooled
 > #>   estimate         se 
 > #> 131.917211   0.874394
@@ -1236,22 +1248,21 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > > analyses <- c(
 > >   "all values", "complete cases", "single imputation", "multiple imputation"
 > > )
+> > plot_order <- rev(analyses)
+> > ldl_versions <- list(hers_sim$LDL1_full, ldl_recorded, ldl_single)
+> > version_means <- purrr::map_dbl(ldl_versions, mean)
+> > version_ses <- purrr::map_dbl(ldl_versions, std_error)
+> > analysis_factor <- factor(analyses, levels = plot_order)
+> > analysis_means <- c(version_means, ldl_pooled[["estimate"]])
+> > analysis_ses <- c(version_ses, ldl_pooled[["se"]])
 > > data.frame(
-> >   analysis = factor(analyses, levels = rev(analyses)),
-> >   mean = c(
-> >     mean(hers_sim$LDL1_full), mean(ldl_recorded),
-> >     mean(ldl_single), ldl_pooled[["estimate"]]
-> >   ),
-> >   se = c(
-> >     std_error(hers_sim$LDL1_full), std_error(ldl_recorded),
-> >     std_error(ldl_single), ldl_pooled[["se"]]
-> >   )
+> >   analysis = analysis_factor,
+> >   mean = analysis_means,
+> >   se = analysis_ses
 > > ) |>
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = mean, y = analysis) +
-> >   ggplot2::geom_vline(
-> >     xintercept = mean(hers_sim$LDL1_full), colour = "grey60"
-> >   ) +
+> >   ggplot2::geom_vline(xintercept = version_means[1], colour = "grey60") +
 > >   ggplot2::geom_segment(
 > >     ggplot2::aes(x = mean - 1.96 * se, xend = mean + 1.96 * se)
 > >   ) +
@@ -1303,30 +1314,30 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > hers_trial <- dplyr::filter(hers_all, !is.na(LDL))
 > missing_ht <- is.na(hers_trial$LDL1[hers_trial$HT == 1])
 > trial_fit <- lm(LDL1 ~ HT + LDL, data = hers_trial)
-> trial_draws <- replicate(
->   n_imputations,
+> trial_draws <- replicate(n_imputations, {
 >   draw_imputation(trial_fit, hers_trial)
-> )
-> effect_at_delta <- function(delta) {
->   fits <- apply(
->     trial_draws,
->     2,
->     function(draw) {
->       completed_trial <- hers_trial
->       missing <- is.na(hers_trial$LDL1)
->       completed_trial$LDL1[missing] <- (draw + delta * hers_trial$HT)[missing]
->       fit <- lm(LDL1 ~ HT + LDL, data = completed_trial)
->       summary(fit)$coefficients["HT", 1:2]
->     }
->   )
->   data.frame(delta = delta, estimate = fits[1, ], se = fits[2, ])
+> })
+> trial_effect <- function(draw, delta) {
+>   completed_trial <- hers_trial
+>   missing <- is.na(hers_trial$LDL1)
+>   completed_trial$LDL1[missing] <- (draw + delta * hers_trial$HT)[missing]
+>   fit <- lm(LDL1 ~ HT + LDL, data = completed_trial)
+>   fit_summary <- summary(fit)
+>   fit_summary$coefficients["HT", 1:2]
 > }
-> effects <- lapply(seq(0, 50, by = 10), effect_at_delta) |>
->   dplyr::bind_rows() |>
->   dplyr::reframe(
->     dplyr::bind_rows(pool_estimates(estimate, se)),
->     .by = delta
+> effect_at_delta <- function(delta) {
+>   fits <- apply(trial_draws, 2, trial_effect, delta = delta)
+>   # pool_estimates() is defined in an earlier example
+>   pooled <- pool_estimates(fits[1, ], fits[2, ]) # nolint: object_usage_linter
+>   data.frame(
+>     delta = delta,
+>     estimate = pooled[["estimate"]],
+>     se = pooled[["se"]]
 >   )
+> }
+> effects <- seq(0, 50, by = 10) |>
+>   lapply(effect_at_delta) |>
+>   dplyr::bind_rows()
 > effects
 > ```
 >
