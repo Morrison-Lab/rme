@@ -5,8 +5,11 @@
 Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
 
 $$
-\condE{\Outvar}{A=a, C=c}
-= \regcoef_0 + \regcoef_A a + \regcoef_C c,
+\ba
+\mean(a, c)
+&= \condE{\Outvar}{A=a, C=c}
+\\ &= \regcoef_0 + \regcoef_A a + \regcoef_C c,
+\ea
 $$ {#eq-prac-coef-interp}
 
 where:

@@ -13,10 +13,10 @@ Use the model and [estimates](@sds:def-estimate) in @exr-prac-coef-interp.
 $$
 \ba
 \estmeanf{a = 50, c = 1}
-&= \ecoef{0} + \ecoef{A} \cdot 50 + \ecoef{C} \cdot 1
-\\ &= 55 + 0.4 \cdot 50 + 6 \cdot 1
-\\ &= 55 + 20 + 6
-\\ &= 81 \text{ mmHg}
+&= \ecoef{0} + \ecoef{A} \cdot 50 + \ecoef{C} \cdot 1 && \text{(fitted model)}
+\\ &= 55 + 0.4 \cdot 50 + 6 \cdot 1 && \text{(substitute the estimates)}
+\\ &= 55 + 20 + 6 && \text{(multiply)}
+\\ &= 81 \text{ mmHg} && \text{(add)}
 \ea
 $$ {#eq-prac-coef-interp-predict}
 
