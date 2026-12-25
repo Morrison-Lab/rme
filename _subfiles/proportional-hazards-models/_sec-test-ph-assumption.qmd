@@ -1,25 +1,25 @@
-If the hazards of several groups are [proportional](#def-pha),
+If the [hazards](intro-to-survival-analysis.qmd#def-hazard) of several groups are [proportional](#def-pha),
 their [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) stay constant over time.
-This section checks that assumption with graphs, in three ways:
+This section checks that assumption with [graphs](@mcs:def-graph), in three ways:
 
 1. @thm-ph-cuhaz says that the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) are proportional too,
-   so their ratios should also be constant.
-2. @thm-log-cuhaz-parallel says that the logarithms of the cumulative hazards should be parallel.
-3. The [hazards](intro-to-survival-analysis.qmd#def-hazard) themselves should keep the same ratio,
+   so their [ratios](@mds:def-ratio) should also be constant.
+2. @thm-log-cuhaz-parallel says that the [logarithms](@mds:def-logarithm) of the cumulative hazards should be parallel.
+3. The hazards themselves should keep the same ratio,
    once we smooth them enough to see them.
 
-The example is disease-free survival after a bone marrow transplant in the `bmt` [data](@sds:def-data-set).
-The variable `t2` is the time in days until relapse, death, or the end of follow-up,
+The example is the `bmt` [data](@sds:def-data-set) on people who had a bone marrow transplant for leukemia.
+The variable `t2` is the time in days until relapse, death, or the end of [follow-up](@mds:def-follow-up),
 and `d3` is 1 for a relapse or death.
 The three groups are:
 
 - acute lymphoblastic leukemia (ALL);
-- acute myeloid leukemia (AML) with a low risk of relapse;
+- acute myeloid leukemia (AML) with a low [risk](@sds:def-outcome-risk) of relapse;
 - AML with a high risk of relapse.
 
 ### Ratios of cumulative hazards
 
-The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) gives each group's cumulative hazard:
+The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) gives each group's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz):
 
 ```{r}
 #| label: bmt-cuhaz-ratios
@@ -56,9 +56,9 @@ bmt_ratio_at <- function(day) {
 
 {{< include _subfiles/proportional-hazards-models/_fig-HR-bmt.qmd >}}
 
-In @fig-HR-bmt, the ratios jump up and down for the first few months,
+In @fig-HR-bmt, the [ratios](@mds:def-ratio) jump up and down for the first few months,
 when each group has had only a few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Then they settle, but they don't become flat.
+Then they settle, but they keep changing.
 The ratio of high-risk to low-risk AML is
 `r bmt_ratio_at(200)` at day 200, `r bmt_ratio_at(500)` at day 500, and `r bmt_ratio_at(1000)` at day 1000.
 
@@ -70,15 +70,15 @@ The ratio of high-risk to low-risk AML is
 
 {{< slidebreak >}}
 
-### Cumulative hazards on two scales
+### Cumulative hazards on ordinary and logarithmic axes
 
-Proportional curves on an ordinary scale are hard to judge by eye, as in @fig-cuhaz-bmt.
+It is hard to judge by eye whether curves are [proportional](@mds:def-proportional) on ordinary axes, as in @fig-cuhaz-bmt.
 
 {{< include _subfiles/proportional-hazards-models/_fig-cuhaz-bmt.qmd >}}
 
 {{< slidebreak >}}
 
-On logarithmic axes, proportional curves are the same vertical distance apart at every time.
+On logarithmic axes, proportional curves have the same vertical gap at every time.
 
 {{< include _subfiles/proportional-hazards-models/_fig-cuhaz-bmt-loglog.qmd >}}
 
@@ -90,8 +90,8 @@ After that, they are roughly parallel.
 
 ### Smoothed hazard functions
 
-The [hazard](intro-to-survival-analysis.qmd#def-hazard) is the [derivative](@mds:def-derivative) of the cumulative hazard,
-but the Nelson-Aalen estimate is a step function,
+The [hazard](intro-to-survival-analysis.qmd#def-hazard) is the [derivative](@mds:def-derivative) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz),
+but the [Nelson-Aalen estimate](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) is a step function,
 so we have to smooth it first.
 The `muhaz` package does this smoothing.
 
@@ -128,7 +128,7 @@ smooth_ratio_at <- function(day) {
 In @fig-smoothed-hazard-bmt,
 all three hazards fall over time, after an early rise for high-risk AML.
 The groups keep the same order until about day 800.
-The ratio of high-risk to low-risk AML shrinks, though:
+The [ratio](@mds:def-ratio) of high-risk to low-risk AML shrinks, though:
 it is `r smooth_ratio_at(100)` at day 100 and `r smooth_ratio_at(600)` at day 600.
 The estimates after day 800 rest on few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
@@ -136,8 +136,8 @@ The estimates after day 800 rest on few events. <!-- check-term-links: allow: th
 
 ### Conclusion
 
-The three graphs agree.
-The hazards are roughly proportional,
+The three kinds of [graph](@mcs:def-graph) agree.
+The [hazards](intro-to-survival-analysis.qmd#def-hazard) are roughly [proportional](#def-pha),
 and the clearest departure is that the high-risk group's disadvantage shrinks over time.
 Graphs can't tell us whether a departure this large could be due to chance.
 The [Building Cox Models](building-cox-models.qmd#sec-schoenfeld) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model.

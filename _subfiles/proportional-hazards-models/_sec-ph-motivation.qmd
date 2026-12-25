@@ -8,11 +8,11 @@ We have two kinds of tools for such questions so far, and each has a gap:
 - A model such as the [exponential distribution](@pds:def-exponential) can include many covariates,
   but it assumes that the hazard never changes over time.
 
-A proportional hazards model fills the gap.
+A [proportional hazards model](#def-ph-model) fills the gap. <!-- check-forward-crossrefs: allow: says why the chapter needs the model that it goes on to define -->
 It lets the hazard rise and fall over time in any way,
 and it assumes that each covariate multiplies the hazard by a factor that stays the same over time.
 
-This chapter defines the model, derives its properties, and checks its main assumption with graphs.
+This chapter defines the model, derives its properties, and checks its main assumption with [graphs](@mcs:def-graph).
 It then shows what can go wrong when we read a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
 and it ends with a summary that needs no such assumption.
 We begin with a review of the exponential distribution.

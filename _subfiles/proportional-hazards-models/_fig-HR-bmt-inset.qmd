@@ -12,6 +12,6 @@
 bmt_ratio_plot + coord_cartesian(xlim = c(0, 300))
 ```
 
-The first 300 days of the ratios of [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) in the `bmt` [data](@sds:def-data-set).
+The first 300 days of the [ratios](@mds:def-ratio) of [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) in the `bmt` [data](@sds:def-data-set).
 
 :::

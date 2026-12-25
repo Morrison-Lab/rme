@@ -26,8 +26,8 @@ bmt_ratio_plot <- ggplot(bmt_curves) +
 bmt_ratio_plot
 ```
 
-Ratios of the [estimated](@sds:def-estimate) [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) of relapse or death in the `bmt` [data](@sds:def-data-set).
+[Ratios](@mds:def-ratio) of the [estimated](@sds:def-estimate) [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) of relapse or death in the `bmt` [data](@sds:def-data-set).
 If the [hazards](intro-to-survival-analysis.qmd#def-hazard) were [proportional](#def-pha),
-each curve would be flat apart from chance.
+each curve would be level apart from chance.
 
 :::

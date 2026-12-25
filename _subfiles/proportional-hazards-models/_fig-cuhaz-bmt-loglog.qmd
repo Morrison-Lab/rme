@@ -12,7 +12,7 @@ plot_cuhaz_bmt +
   scale_x_log10()
 ```
 
-The [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) in the `bmt` [data](@sds:def-data-set) with both axes on a logarithmic scale.
+The [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) in the `bmt` [data](@sds:def-data-set) with logarithmic axes.
 If the [hazards](intro-to-survival-analysis.qmd#def-hazard) were [proportional](#def-pha),
 the curves would be parallel apart from chance.
 
