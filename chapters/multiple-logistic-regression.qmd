@@ -72,6 +72,44 @@ and the [likelihood ratio test](#def-lrt) of the fitted model against the interc
 [@starmer-statquest].
 :::
 
+## Deviance test
+
+{{< include _subfiles/logistic-regression/_sec_logistic_gof_deviance.qmd >}}
+
+## Hosmer-Lemeshow test
+
+If our covariate patterns produce groups that are too small, a
+reasonable solution is to make bigger groups by merging some of the
+covariate-pattern groups together.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_def-hosmer-lemeshow-stat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_def-hosmer-lemeshow.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-hosmer-lemeshow-one-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-hosmer-lemeshow-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-hosmer-lemeshow-limits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-hosmer-lemeshow-groups.qmd >}}
+
+<!-- removed-content-ok: the Hosmer-Lemeshow text is rewritten in its new subfiles, since the old statistic left out the non-events -->
+
+## Comparing models
+
 {{< include _subfiles/logistic-regression/_sec_logistic_gof.qmd >}}
 
 # Residual-based diagnostics

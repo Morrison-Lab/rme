@@ -1,0 +1,32 @@
+:::{#exm-hurdle-variance}
+#### Variance of the number of shared syringes
+
+<!-- no-figure: the result is one variance, computed from two means -->
+
+In @exm-hurdle-reg, $\mean_0 = `r hurdle_mean0`$,
+and @exm-hurdle-mean found that $\mean \approx `r round(hurdle_overall_mean, 2)`$.
+By @thm-hurdle-variance:
+
+```{r}
+#| include: false
+hurdle_m <- round(hurdle_overall_mean, 2)
+```
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\condVar{\Outvar}{\vX = \vx, T = t}
+&= \mean \paren{1 + \mean_0 - \mean}
+&& \text{(hurdle variance)} \\
+&\approx `r hurdle_m` \cdot \paren{1 + `r hurdle_mean0` - `r hurdle_m`}
+&& \text{(substitute)} \\
+&= `r hurdle_m` \cdot `r 1 + hurdle_mean0 - hurdle_m`
+&& \text{(simplify)} \\
+&\approx `r round(hurdle_m * (1 + hurdle_mean0 - hurdle_m), 2)`
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-hurdle-variance}
+
+A [Poisson distribution](@pds:def-poisson) with the same [mean](@pds:def-expectation) has [variance](@pds:def-variance) `r hurdle_m`,
+so the [counts](@sds:def-count) in this example are [overdispersed](#def-overdispersion).
+:::

@@ -1,0 +1,44 @@
+:::{#exr-beta-m-interpretation}
+What is the interpretation of $\b_M$ in [Model @eq-lm-parallel]?
+:::
+
+---
+
+:::{.solution}
+
+:::{.notes}
+More precisely written:
+$$
+\E{Y|M=m,A=a} = \mu(m,a) = \begin{cases}
+\beta_0 + \beta_M m +\beta_A a, & \text{for } m\in \set{0,1} \\
+\text{undefined}, & \text{for } m \notin \set{0,1}
+\end{cases}
+$$ {#eq-lm-parallel-mean-cases}
+The model is undefined for $m \notin \set{0,1}$, so the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $m$ doesn't exist.
+:::
+
+$$
+\begin{aligned}
+\condE{\Outvar}{M=1, A=a} &= \regcoef_0 + \red{\regcoef_M} 1 + \regcoef_A a \\
+& = \beta_0 + \red{\beta_M} + \beta_A a \\
+\condE{\Outvar}{M=0, A=a} &= \regcoef_0 + \red{\regcoef_M} 0 + \regcoef_A a \\
+& = \beta_0 + \beta_A a
+\end{aligned}
+$$ {#eq-lm-parallel-sex-means}
+So:
+$$
+\begin{aligned}
+\condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a} &= (\regcoef_0 + \red{\regcoef_M} + \regcoef_A a) - (\regcoef_0 + \regcoef_A a) \\
+&= \red{\beta_M}
+\end{aligned}
+$$ {#eq-lm-parallel-sex-diff}
+Therefore:
+$$
+\ba
+\regcoef_M &= \condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a}\\
+& =\mu(1,a) - \mu(0,a)\\
+\ea
+$$ {#eq-lm-parallel-sex-coef}
+
+In words: $\beta_M$ is the difference in mean birthweight between males and females adjusting for age.
+:::

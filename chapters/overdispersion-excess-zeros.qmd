@@ -210,6 +210,84 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_exm-hurdle-mean.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-variance.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_cor-hurdle-dispersion.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+## Hurdle and zero-inflated models compared
+
+{{< include _subfiles/count-regression/_sec-hurdle-vs-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-zip-as-hurdle.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-as-zip.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-as-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-as-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-hurdle-zip-covariates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-hurdle-or-zip.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

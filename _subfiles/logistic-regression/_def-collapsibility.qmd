@@ -1,0 +1,12 @@
+:::{#def-collapsibility}
+
+#### Collapsibility
+
+An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is **collapsible** with respect to a covariate $Z$
+if the population-level estimand equals the marginal-distribution-weighted average
+of stratum-specific estimands:
+
+$$
+\theta \eqdef \E{\theta(Z)}.
+$$ {#eq-def-collapsibility}
+:::

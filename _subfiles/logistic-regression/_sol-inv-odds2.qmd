@@ -1,0 +1,35 @@
+:::{#sol-inv-odds2}
+
+Let $\odds > 0$,
+so that $\odds$ has a [reciprocal](@mds:def-reciprocal), $\invn{\odds}$.
+Starting from @def-inv-odds:
+
+$$
+\ba
+\invoddsf{\odds} &\eqdef \frac{\odds}{1 + \odds}
+&& \text{(definition of the inverse-odds function)}
+\\
+&= \frac{\odds}{1 + \odds} \cdot \frac{\invn{\odds}}{\invn{\odds}}
+&& \text{(multiply numerator and denominator by } \invn{\odds} \text{)}
+\\
+&= \frac{\odds \invn{\odds}}{(1 + \odds) \invn{\odds}}
+&& \text{(multiply the fractions)}
+\\
+&= \frac{1}{(1 + \odds) \invn{\odds}}
+&& \text{(simplify the numerator: } \odds \invn{\odds} = 1 \text{)}
+\\
+&= \frac{1}{\invn{\odds} + \odds \invn{\odds}}
+&& \text{(distribute } \invn{\odds} \text{ in the denominator)}
+\\
+&= \frac{1}{\invn{\odds} + 1}
+&& \text{(simplify the denominator: } \odds \invn{\odds} = 1 \text{)}
+\\
+&= \frac{1}{1 + \invn{\odds}}
+&& \text{(reorder the sum)}
+\\
+&= \invf{1 + \invn{\odds}}
+&& \text{(write the reciprocal as a power)}
+\ea
+$$ {#eq-inv-odds-reduced-proof}
+
+:::

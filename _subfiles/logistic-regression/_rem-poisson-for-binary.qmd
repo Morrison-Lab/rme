@@ -1,0 +1,13 @@
+:::{#rem-poisson-for-binary}
+
+#### A Poisson model as the fallback
+
+If a [log-binomial model](#def-log-binomial-model) does not [converge](@mds:def-convergent-sequence),
+a common fallback keeps the [log link](#def-link-function)
+and changes the [outcome distribution](#def-outcome-distribution) to [Poisson](@pds:def-poisson).
+A Poisson [mean](@pds:def-expectation) can be any positive number,
+so a [fitted](@sds:def-fitted-model) [risk](#def-risk-epi) can exceed 1 without a warning.
+This substitution changes the model's *structure*,
+not only the way we fit the model.
+
+:::

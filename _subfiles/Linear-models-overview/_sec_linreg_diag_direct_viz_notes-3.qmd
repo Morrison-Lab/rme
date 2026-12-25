@@ -1,4 +1,7 @@
 ::: notes
-Suppose we consider models with and without intercept terms (i.e.,
-possibly forcing the intercept to go through 0):
+We fit two models, one with an [intercept term](@mds:def-intercept) and one without.
+Leaving out the intercept term forces every [fitted](@sds:def-fitted-model) line through 0 at age 0,
+which makes no sense for LDL cholesterol.
+We fit that model on purpose,
+to see what a wrong model looks like in the diagnostic plots.
 :::

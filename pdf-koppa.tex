@@ -14,3 +14,10 @@
   BoldItalicFont = NewCM10-BoldItalic.otf]
 \newunicodechar{ϙ}{{\koppafont\symbol{"03D9}}}
 \newunicodechar{Ϙ}{{\koppafont\symbol{"03D8}}}
+
+% Latin Modern also lacks these letters and signs, in text and in code listings,
+% so print each one as math.
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
