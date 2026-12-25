@@ -16,7 +16,7 @@ we can use [Poisson regression](count-regression.qmd).
 
 * If count data exhibit greater variance than assumed under the Poisson model,
 we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression
-or [overdispersed](count-regression.qmd#def-overdispersion) Poisson models.
+or [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion) Poisson models. <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover -->
 
 * Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
@@ -55,59 +55,12 @@ together with the link functions each family accepts
 (the default link for each family is in bold),
 and @tbl-glm-links defines each link function.
 
-::: {#tbl-glm-families}
-
-Family | Links
------- | ------
-gaussian | **identity**, log, inverse
-binomial | **logit**, probit, cauchit, log, cloglog
-gamma | **inverse**, identity, log
-inverse.gaussian | **1/mu^2**, inverse, identity, log
-Poisson | **log**, identity, sqrt
-quasi | **identity**, logit, probit, cloglog, inverse, log, 1/mu^2 and sqrt
-quasibinomial | **logit**, probit, identity, cloglog, inverse, log, 1/mu^2 and sqrt
-quasipoisson | **log**, identity, logit, probit, cloglog, inverse, 1/mu^2 and sqrt
-
-Families and link functions available in R's `glm()`
-
-:::
+{{< include _subfiles/glms/_tbl-glm-families.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#tbl-glm-links}
-
-Name     | Domain              | Range               | Link Function               | Inverse Link Function
----------| ------------------- | ------------------- | --------------------------- | --------------------------------
-identity | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $\eta = \mu$                | $\mu = \eta$
-log      | $(0,\infty)$        | $(-\infty, \infty)$ | $\eta = \logf{\mu}$          | $\mu = \exp{\eta}$
-inverse  | $(0, \infty)$       | $(0,\infty)$        | $\eta = 1/\mu$              | $\mu = 1/\eta$
-logit    | $(0,1)$             | $(-\infty, \infty)$ | $\eta = \logf{\mu/(1-\mu)}$ | $\mu = \exp{\eta}/(1+\exp{\eta})$
-probit   | $(0,1)$             | $(-\infty, \infty)$ | $\eta = \Phi^{-1}(\mu)$     | $\mu = \Phi(\eta)$
-cloglog  | $(0,1)$             | $(-\infty, \infty)$ | $\eta = \logf{-\logf{1-\mu}}$ | $\mu = {1-\exp{-\exp{\eta}}}$
-1/mu^2   | $(0,\infty)$        | $(0, \infty)$       | $\eta = 1/\mu^2$            | $\mu = 1/\sqrt{\eta}$
-sqrt     | $(0,\infty)$        | $(0,\infty)$        | $\eta = \sqrt{\mu}$         | $\mu = \eta^2$
-
-Link functions available in R's `glm()`, where $\eta \eqdef \reglincomb = g(\mu)$
-
-:::
+{{< include _subfiles/glms/_tbl-glm-links.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#exm-choose-family}
-#### Matching outcomes to families and links
-
-Each of the following outcomes calls for a different choice of family and link:
-
-| Outcome | Data type | Family | Link |
-|---------|-----------|--------|------|
-| systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
-| whether a participant develops diabetes during follow-up | binary | binomial | logit |
-| number of chronic medical conditions (@exm-chronic-spec) | count | Poisson | log |
-| hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
-
-For the last outcome,
-the canonical inverse link of the gamma family would also be allowed,
-but the log link keeps the fitted means positive for every value of the linear predictor
-and makes $\expf{\beta_j}$ a ratio of means,
-just as in @exm-chronic-spec.
-:::
+{{< include _subfiles/glms/_exm-choose-family.qmd >}}

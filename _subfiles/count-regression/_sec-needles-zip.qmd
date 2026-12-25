@@ -1,0 +1,31 @@
+Because many participants report zero shared syringes in the past 30 days,
+we fit a [zero-inflated Poisson (ZIP) model](#def-zip-reg)
+to distinguish structural non-sharers from [count](@sds:def-count) variability.
+@tbl-zeroinf-poisson gives the [estimates](@sds:def-estimate).
+
+```{r}
+#| tbl-cap: "Zero-inflated Poisson model"
+#| label: tbl-zeroinf-poisson
+library(glmmTMB)
+zinf_pois <- glmmTMB(
+  family = "poisson",
+  data = needles,
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  # the zero-inflation submodel uses the exposure, matching Vittinghoff's
+  # `inflate(i.homeless)` (@vittinghoff2e, §8.3.1)
+  ziformula = ~ homeless
+)
+stopifnot(zinf_pois$fit$convergence == 0, zinf_pois$sdr$pdHess)
+
+zinf_pois |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+::: notes
+
+Another R package for zero-inflated models is
+[`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (@pscl08).
+
+:::

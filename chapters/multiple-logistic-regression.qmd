@@ -78,7 +78,7 @@ David Rocke's Epi 204 lecture
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf))
 covers residuals, [leverage](#def-leverage-glm), and influence diagnostics
 for grouped and ungrouped logistic models,
-and [overdispersion](count-regression.qmd#def-overdispersion)
+and [overdispersion](overdispersion-excess-zeros.qmd#def-overdispersion) <!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture -->
 [@rocke2021epi204].
 :::
 
