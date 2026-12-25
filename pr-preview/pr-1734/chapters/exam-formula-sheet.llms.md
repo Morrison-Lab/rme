@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:35:07 (UTC)
+Last modified: 2026-12-25: 9:24:03 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -366,7 +366,7 @@ Details in [sec](../chapters/multiple-logistic-regression.llms.md#sec-gof); here
 **Deviance test** ([def](../chapters/multiple-logistic-regression.llms.md#def-deviance-test)) $$D \stackrel{\text{def}}{=}2(\ell_{\text{full}} - \ell(\hat{\beta}; \mathbf x)),
 \qquad D \ \dot{\sim} \ \chi^2(q - p)$$
 
-**Hosmer-Lemeshow test** ([def](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^g \frac{(o_c - e_c)^2}{e_c} \ \dot{\sim} \ \chi^2(g-2)$$
+**Hosmer-Lemeshow test** ([def](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{2}$$
 
 **Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](../chapters/multiple-logistic-regression.llms.md#def-pearson-residual)) $$X^2 = \sum_{k=1}^q X_k^2 \ \dot{\sim} \ \chi^2(q-p)$$
 
@@ -496,7 +496,7 @@ $$\hat{\kappa}_i = 1 - \hat{{\mathbb{h}}}_i = \frac{r_i - d_i}{r_i}$$
 
 $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
 
-$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{2}$$
+$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{3}$$
 
 ### 4.2.5 Proportional hazards model structure
 

@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-25: 7:35:07 (UTC)
+Last modified: 2026-12-25: 9:24:03 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -180,7 +180,7 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >   lapply(hers_scatter_data[c("age", "BMI", "LDL")], extendrange)
 > hers_scatter_axes <- list(
 >   aspectmode = "cube",
->   camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
+>   camera = list(eye = list(x = 1.8, y = 1.8, z = 0.9)),
 >   xaxis = list(
 >     title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
 >   ),
@@ -190,6 +190,8 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >   zaxis = list(title = "LDL (mg/dL)", range = hers_scatter_ranges$LDL)
 > )
 >
+> # The panels are stacked, because the axis titles of two panels
+> # side by side do not fit when the window is narrow.
 > plotly::plot_ly() |>
 >   plotly::add_trace(
 >     data = hers_scatter_no,
@@ -206,31 +208,31 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >     marker = list(size = 3, opacity = 0.5, color = "darkorange")
 >   ) |>
 >   plotly::layout(
->     legend = list(orientation = "h"),
+>     showlegend = FALSE, # each panel has its own title
 >     margin = list(l = 0, r = 0, t = 0, b = 0),
 >     annotations = list(
 >       list(
->         text = "No statins", x = 0.22, y = 0.95,
+>         text = "No statins", x = 0.5, y = 1,
 >         xref = "paper", yref = "paper", showarrow = FALSE
 >       ),
 >       list(
->         text = "Yes statins", x = 0.78, y = 0.95,
+>         text = "Yes statins", x = 0.5, y = 0.49,
 >         xref = "paper", yref = "paper", showarrow = FALSE
 >       )
 >     ),
 >     scene = c(
 >       hers_scatter_axes,
->       list(domain = list(x = c(0, 0.48), y = c(0, 1)))
+>       list(domain = list(x = c(0, 1), y = c(0.51, 0.98)))
 >     ),
 >     scene2 = c(
 >       hers_scatter_axes,
->       list(domain = list(x = c(0.52, 1), y = c(0, 1)))
+>       list(domain = list(x = c(0, 1), y = c(0, 0.47)))
 >     )
 >   ) |>
 >   add_alt_text()
 > ```
 >
-> Figure 1: `hers` data (Vittinghoff et al. [\[1\]](#ref-vittinghoff2e)): age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL), split by statin use (left: no statins; right: statins).
+> Figure 1: `hers` data (Vittinghoff et al. [\[1\]](#ref-vittinghoff2e)): age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL), split by statin use (top: no statins; bottom: statins).
 
 ### 1.1.3 Key variables
 
