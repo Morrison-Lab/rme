@@ -18,6 +18,6 @@ wcgs_events |>
   knitr::kable()
 ```
 
-One CHD [event](#def-outcome-event), recorded in three columns, for three men in the Western Collaborative Group Study.
+One CHD [event](#def-outcome-event), recorded in three [columns](@lads:def-matrix-column), for three men in the Western Collaborative Group Study.
 
 ::::
