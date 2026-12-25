@@ -1,0 +1,48 @@
+:::{#sol-hess-logistic}
+
+The components of the Hessian are:
+
+$$
+\ba
+\ub{\hess(\beta)}_{(p+1) \times (p+1)}
+&= \xderiv{\beta\'}{\beta}{\llik}
+&& \text{(definition of the Hessian)}
+\\
+&= \deriv{\beta\'}\ub{\score}_{(p+1) \times 1}
+&& \text{(the Hessian is the derivative of the score)}
+\\
+&= \sbmat{
+\ub{\derivf{\score}{\beta_0}}_{(p+1) \times 1}
+& \ub{\derivf{\score}{\beta_1}}_{(p+1) \times 1}
+& \cdots
+& \ub{\derivf{\score}{\beta_p}}_{(p+1) \times 1}
+}
+&& \text{(differentiate column-by-column w.r.t. } \beta\' \text{)}
+\\
+&=
+\ub{\sbmat{
+\dderivf{\llik}{\beta_0}
+& \xderivf{\llik}{\beta_0}{\beta_1}
+& \cdots
+& \xderivf{\llik}{\beta_0}{\beta_p}
+\\
+\xderivf{\llik}{\beta_1}{\beta_0}
+& \dderivf{\llik}{\beta_1}
+& \cdots
+& \xderivf{\llik}{\beta_1}{\beta_p}
+\\
+\vdots
+& \ddots
+& \ddots
+& \vdots
+\\
+\xderivf{\llik}{\beta_p}{\beta_0}
+& \xderivf{\llik}{\beta_p}{\beta_1}
+& \cdots
+& \dderivf{\llik}{\beta_p}
+}}_{(p+1) \times (p+1)}
+&& \text{(each score entry is itself a partial derivative of } \llik \text{)}
+\ea
+$$
+
+:::

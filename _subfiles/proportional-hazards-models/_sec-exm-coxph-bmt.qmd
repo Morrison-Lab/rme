@@ -1,5 +1,5 @@
 
-### Fit the model
+## Fit the model
 
 {{< include _subfiles/proportional-hazards-models/_load-bmt.qmd >}}
 
@@ -33,7 +33,7 @@ non-informative pairs.
 The Rsquare value is Cox and Snell's pseudo R-squared and is not very
 useful.
 
-### Tests for nested models
+## Tests for nested models
 
 `summary()` prints three tests for whether the model with the group
 covariate is better than the one without
@@ -45,7 +45,7 @@ covariate is better than the one without
 The [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt) is probably best in smaller samples, followed
 by the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
 
-### Survival Curves from the Cox Model
+## Survival Curves from the Cox Model
 
 We can take a look at the resulting group-specific curves:
 
@@ -97,7 +97,7 @@ From `?survfit.coxph`:
 > Suppose one were studying interspecies transmission of a virus, and the data set has a factor variable with levels ("pig", "chicken") and about equal numbers of observations for each.
 > The "mean" covariate level will be 0.5 -- is this a flying pig?
 
-### Examining `survfit`
+## Examining `survfit`
 
 ```{r}
 #| label: survfit-bmt

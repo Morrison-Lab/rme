@@ -2,16 +2,27 @@
 
 #### Derivative of log-odds with respect to coefficients
 
-By [the derivative of a linear combination](https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom):
+The [derivative](@mds:def-derivative) of the [log-odds](#def-logodds) $\logodds$ with respect to the [coefficients](#def-linear-predictor) $\vb$
+is the [covariate vector](#def-predictors) $\vx$:
 
 $$
-\ba
-\red{\derivf{\eta}{\vb}} &= \deriv{\vb}(\vx \cdot \vb)
-\\
-&= \red{\vx}
-\ea
+\ubf{\red{\derivf{\logodds}{\vb}}}{(p+1) \times 1} = \ubf{\red{\vx}}{(p+1) \times 1}
 $${#eq-d_eta_d_vb}
 
+:::
+
+::: proof
+$$
+\ba
+\red{\derivf{\logodds}{\vb}} &= \deriv{\vb}(\vx \cdot \vb)
+&& \text{(the log-odds is a linear combination: } \logodds = \vx \cdot \vb \text{)}
+\\
+&= \red{\vx}
+&& \text{(derivative of a linear combination)}
+\ea
+$$ {#eq-d_eta_d_vb-proof}
+
+The second step is [the derivative of a linear combination](@mds:thm-deriv-lincom).
 :::
 
 {{< include _subfiles/logistic-regression/_lem_d_logodds_d_vb_notes-1.qmd >}}

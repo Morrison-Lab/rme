@@ -1,0 +1,20 @@
+:::{#thm-stred-parameter-free}
+#### Standardized residuals do not depend on the parameters
+
+Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-general-form) is correct:
+
+$$
+\dims{\vY}{\nobs \times 1} \given \mX
+\sim \Normal\paren{
+\dims{\mX}{\nobs \times p}\dims{\vb}{p \times 1},
+\ss \dims{\idmat_{\nobs}}{\nobs \times \nobs}
+}
+$$ {#eq-gaussian-lm-vector}
+
+where the [noise](@sds:def-noise) [standard deviation](@pds:def-sd) $\s$ is positive,
+the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ [linearly independent](@lads:def-linearly-independent) [columns](@lads:def-matrix-column),
+and every [leverage](@sds:def-leverage) $\leverage{ii}$ is less than 1.
+
+Then the [joint distribution](@pds:def-joint-distribution) of the [standardized residuals](#def-stred) $\stdresid_1, \ldots, \stdresid_{\nobs}$ given $\mX$
+is the same for every value of $\vb$ and $\s$.
+:::

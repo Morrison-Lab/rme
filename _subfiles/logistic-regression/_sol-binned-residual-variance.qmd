@@ -1,0 +1,24 @@
+:::{#sol-binned-residual-variance}
+#### Two people in a bin
+
+The [variance](@pds:def-variance) is
+
+$$
+\ba
+\Var{\frac{\devof{\Outvar_1}{0.1} + \devof{\Outvar_2}{0.3}}{2}}
+&= \frac{1}{4} \Var{\devof{\Outvar_1}{0.1} + \devof{\Outvar_2}{0.3}}
+\\ &\quad \text{(factor out the square of 1/2)}
+\\ &= \frac{1}{4} \Var{\Outvar_1 + \Outvar_2}
+\\ &\quad \text{(subtracting constants doesn't change a variance)}
+\\ &= \frac{1}{4} \paren{\Var{\Outvar_1} + \Var{\Outvar_2}}
+\\ &\quad \text{(independent outcomes)}
+\\ &= \frac{1}{4} \paren{0.1 \times 0.9 + 0.3 \times 0.7}
+\\ &\quad \text{(variance of a Bernoulli outcome)}
+\\ &= \frac{1}{4} \times 0.3
+\\ &\quad \text{(multiply and add)}
+\\ &= 0.075
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-binned-pair-variance}
+
+:::

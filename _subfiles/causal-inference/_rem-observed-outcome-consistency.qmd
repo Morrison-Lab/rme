@@ -1,0 +1,9 @@
+:::{#rem-observed-outcome-consistency}
+#### Observed and potential outcomes: the consistency assumption
+
+@def-observed-outcome does not say
+how the recorded value relates to the [potential outcomes](#def-potential-outcomes).
+That relationship is the **[consistency](#def-consistency)** assumption:
+the observed outcome under the observed treatment
+equals the potential outcome under that treatment.
+:::

@@ -1,0 +1,16 @@
+:::{#thm-cc-conditional}
+#### Complete cases have the right conditional distribution when completeness doesn't depend on the outcome
+
+Let $C$ indicate a [complete case](#def-complete-case),
+and suppose that $C$ and the [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar$ are [conditionally independent given](@pds:def-cind) the [predictors](Intro-to-GLMs.qmd#def-predictors) $\Predvar$.
+Consider a predictor value $\predvar$ for which a complete case has a positive [probability](@pds:def-probability),
+$\condPr{C = 1}{\Predvar = \predvar} > 0$.
+Given that value,
+the outcome has the same [conditional distribution](@pds:def-cond-distribution) among the complete cases as in the whole [population](@sds:def-population)
+[@mohan2021graphical, Corollary 1]:
+
+$$
+\condp{\Outvar = \outvar}{\Predvar = \predvar, C = 1} = \condp{\Outvar = \outvar}{\Predvar = \predvar}
+$$ {#eq-cc-conditional}
+
+:::

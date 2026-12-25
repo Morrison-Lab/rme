@@ -1,0 +1,16 @@
+:::{#rem-spatial-confounding}
+#### Decide what the smooth is for
+
+A [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) that changes when location enters the model may show [confounding](causal-inference.qmd#def-confounding-obs) by location,
+which @me4 [Chapter 30] discuss for studies of regions.
+If the goal is to [predict](Linear-models-overview.qmd#def-predicted-value) radon,
+the smooth of location helps,
+because nearby counties are alike.
+If the goal is the effect of an exposure,
+the smooth can adjust for unmeasured causes with a spatial pattern.
+The smooth can also absorb part of the exposure's own effect,
+if the exposure has the same pattern.
+Report the [estimate](@sds:def-estimate) with and without the smooth,
+say which one answers the question,
+and give the reason.
+:::

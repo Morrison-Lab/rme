@@ -1,0 +1,10 @@
+:::{#def-outcome-event}
+#### Outcome event
+
+<!-- def-prose-ok: each study names its outcome event in words; the variables made from it carry the math -->
+
+An **outcome event** is something that can happen to a person (or to another unit) during a study,
+such as a diagnosis, an injury, or a death,
+and whose occurrence, number, or timing we record in an [outcome variable](#def-outcome)
+[@wiktionary_outcome; @wiktionary_event].
+:::

@@ -1,0 +1,14 @@
+:::{#def-m-graph}
+#### Missingness graph, m-graph
+
+<!-- wiktionary-link: allow: neither dictionary has an entry for this graph, so the definition cites the paper that reviews it -->
+<!-- def-prose-ok: the term names a kind of diagram, which no equation states -->
+
+A **missingness graph**,
+also called an **m-graph**,
+is a [directed acyclic graph](causal-inference.qmd#sec-pred-sel-dag) of a study's variables.
+For each variable with missing values,
+it also shows the [observation indicator](#def-observation-indicator) and the [proxy variable](#def-proxy-variable),
+with an arrow into the proxy variable from the variable itself and from the observation indicator
+[@mohan2021graphical, Section 2.1].
+:::

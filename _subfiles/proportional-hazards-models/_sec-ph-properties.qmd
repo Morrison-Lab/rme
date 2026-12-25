@@ -50,7 +50,7 @@ Hence on the log scale, we have:
 
 {{< include _subfiles/proportional-hazards-models/_sec-ph-coef-interp.qmd >}}
 
-### Additional properties of the proportional hazards model
+## Additional properties of the proportional hazards model
 
 <!-- No slidebreak here: the heading shares its slide with the thm-ph-cuhaz div. -->
 {{< include _subfiles/proportional-hazards-models/_thm-ph-cuhaz.qmd >}}
@@ -71,6 +71,6 @@ Hence on the log scale, we have:
 
 {{< include _subfiles/proportional-hazards-models/_thm-ph-surv.qmd >}}
 
-### Summary of proportional hazards model structure and assumptions
+## Summary of proportional hazards model structure and assumptions
 
 {{< include _subfiles/proportional-hazards-models/_coxph-model-structure.qmd >}}

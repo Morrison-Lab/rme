@@ -1,0 +1,12 @@
+:::{#def-consistency}
+#### Consistency
+
+<!-- wiktionary-link: wrong-sense: consistency -->
+<!-- wiktionary-link: no-entry: consistency -->
+
+The **consistency** assumption states that
+the [observed outcome](#def-observed-outcome) for a treated unit equals
+that unit's [potential outcome](#def-potential-outcomes) under treatment,
+and similarly for control:
+$$\Outvar_i = \Outvar_i(\Trtvar_i)$$ {#eq-consistency}
+:::
