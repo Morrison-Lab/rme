@@ -110,7 +110,7 @@ and there are `r nrow(result_edges)` direct dependency links in all. <!-- check-
 @fig-concept-map shows the [results](@mcs:def-theorem) that at least one other result uses,
 laid out so that connected results sit near each other.
 Color encodes the type of result,
-and the prerequisites on other sites are grey.
+and the prerequisites on other sites are gray.
 Results that nothing else uses are omitted from the diagram.
 Node labels are larger for results with more total descendants,
 so the most foundational results are visually prominent.
@@ -118,7 +118,7 @@ The most foundational results (most descendants) appear near the center.
 Long names are abbreviated in the diagram;
 @tbl-descendants gives each result's full name.
 Labels are shifted to avoid overlap;
-a grey line connects a shifted label to its node position.
+a gray line connects a shifted label to its node position.
 Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.
 
 :::{#fig-concept-map}
@@ -132,10 +132,10 @@ Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.
 #|   and thin arrows run from the center outward.
 #|   Predictors, linear predictor, regression model, and outcome
 #|   are in the middle, with the largest labels,
-#|   next to grey boxes for random variable, conditional expectation,
+#|   next to gray boxes for random variable, conditional expectation,
 #|   linear combination, and probability,
 #|   which are prerequisites on other sites.
-#|   About half of the boxes are grey.
+#|   About half of the boxes are gray.
 #| message: false
 #| warning: false
 #| fig-width: 50
