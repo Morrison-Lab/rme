@@ -13,6 +13,6 @@ Predict mean blood pressure for this smoker. <!-- check-term-links: allow: "Pred
 
 $$
 \est{\mean} = 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
-$$
+$$ {#eq-prac-coef-interp-predict-solution}
 
 :::

@@ -9,7 +9,7 @@ $$
 \TSS = \sumto{i}{\nobs} (\outvar_i - \bar{\outvar})^2, \qquad
 \RSS = \sumto{i}{\nobs} (\outvar_i - \est{\outvar}_i)^2, \qquad
 R^2 = 1 - \frac{\RSS}{\TSS}.
-$$
+$$ {#eq-prac-r2-definitions}
 
 Explain in words what $\TSS$, $\RSS$, and $R^2$ measure. <!-- check-term-links: allow: "measure" is a verb here -->
 :::
