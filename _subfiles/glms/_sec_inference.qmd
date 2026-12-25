@@ -32,7 +32,7 @@ $$
 && \text{(Hessian of the log-likelihood)}
 \\
 &= \pmat{
-  \sum_{i} \est{\mu}_i & \sum_{i:\, x_i = 1} \est{\mu}_i \\
+  \sumto{i}{49} \est{\mu}_i & \sum_{i:\, x_i = 1} \est{\mu}_i \\
   \sum_{i:\, x_i = 1} \est{\mu}_i & \sum_{i:\, x_i = 1} \est{\mu}_i
 }
 && \text{(} x_i \in \{0, 1\} \text{, so } x_i^2 = x_i \text{)}

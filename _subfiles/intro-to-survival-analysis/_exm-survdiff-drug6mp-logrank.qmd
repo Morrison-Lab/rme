@@ -71,9 +71,7 @@ Sums of observed and expected events for the 6-MP data.
 
 {{< slidebreak >}}
 
-The Pearson-style approximation to @eq-logrank-stat-2grp is
-
-$$X^2 \;\approx\; \sum_{g} \frac{(O_g - E_g)^2}{E_g}$$
+{{< include _subfiles/intro-to-survival-analysis/_eq-logrank-pearson-two-group.qmd >}}
 
 which we compute directly from @tbl-sum-obs-exp:
 

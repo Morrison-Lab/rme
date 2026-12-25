@@ -56,9 +56,9 @@ Next, we multiply the outcomes by the $u_{ij}$ and add them up:
 $$
 \ba
 \sumin u_{ij} \outvar_i
-&= \sumin u_{ij} \paren{\eb_0 + \sum_k \eb_k \predvar_{ik} + \resid_i} && \text{(fitted model)}
+&= \sumin u_{ij} \paren{\eb_0 + \sumto{k}{p} \eb_k \predvar_{ik} + \resid_i} && \text{(fitted model)}
 \\
-&= \eb_0 \sumin u_{ij} + \sum_k \eb_k \sumin u_{ij} \predvar_{ik} + \sumin u_{ij} \resid_i && \text{(distribute)}
+&= \eb_0 \sumin u_{ij} + \sumto{k}{p} \eb_k \sumin u_{ij} \predvar_{ik} + \sumin u_{ij} \resid_i && \text{(distribute)}
 \\
 &= \eb_j \sumin u_{ij} \predvar_{ij} && \text{(zero sums)}
 \\

@@ -22,16 +22,16 @@ so differentiating that identity once gives the mean:
 
 $$
 \ba
-0 &= \deriv{\theta} \int f(y; \theta, \phi)\, dy
+0 &= \deriv{\theta} \int_{y \in \rangef{Y}} f(y; \theta, \phi)\, dy
 && \text{(derivative of the constant 1)}
-\\ &= \int \deriv{\theta} f(y; \theta, \phi)\, dy
+\\ &= \int_{y \in \rangef{Y}} \deriv{\theta} f(y; \theta, \phi)\, dy
 && \text{(differentiate under the integral)}
-\\ &= \int \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
+\\ &= \int_{y \in \rangef{Y}} \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
 && \text{(derivative of the density)}
 \\ &= \frac{\E{Y} - b'(\theta)}{\phi}
-&& \text{(definition of expectation, and } \textstyle\int f = 1\text{)}
+&& \text{(definition of expectation; the density integrates to 1)}
 \ea
-$$
+$$ {#eq-edf-mean-derivation}
 
 Multiplying both sides by $\phi > 0$ gives $\E{Y} = b'(\theta)$.
 
@@ -41,20 +41,20 @@ Differentiating the same identity a second time gives the variance:
 
 $$
 \ba
-0 &= \deriv{\theta} \int \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
+0 &= \deriv{\theta} \int_{y \in \rangef{Y}} \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
 && \text{(derivative of the constant 0)}
-\\ &= \int \sb{-\frac{b''(\theta)}{\phi} f(y; \theta, \phi)
+\\ &= \int_{y \in \rangef{Y}} \sb{-\frac{b''(\theta)}{\phi} f(y; \theta, \phi)
 + \frac{y - b'(\theta)}{\phi} \deriv{\theta} f(y; \theta, \phi)} dy
 && \text{(product rule)}
-\\ &= \int \sb{-\frac{b''(\theta)}{\phi}
+\\ &= \int_{y \in \rangef{Y}} \sb{-\frac{b''(\theta)}{\phi}
 + \frac{\paren{y - b'(\theta)}^2}{\phi^2}} f(y; \theta, \phi)\, dy
 && \text{(derivative of the density)}
 \\ &= -\frac{b''(\theta)}{\phi} + \frac{\E{\paren{Y - b'(\theta)}^2}}{\phi^2}
-&& \text{(definition of expectation, and } \textstyle\int f = 1\text{)}
+&& \text{(definition of expectation; the density integrates to 1)}
 \\ &= -\frac{b''(\theta)}{\phi} + \frac{\Varf{Y}}{\phi^2}
 && \text{(} b'(\theta) = \E{Y}\text{, so this is the variance)}
 \ea
-$$
+$$ {#eq-edf-variance-derivation}
 
 Multiplying both sides by $\phi^2$ and rearranging gives
 $\Varf{Y} = \phi\, b''(\theta)$.
