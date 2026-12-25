@@ -13,11 +13,13 @@ D &= 2 \sumto{\iobs}{\nobs} \sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb;
 \\ &\quad \text{(formula for the deviance residual)}
 \\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - 2 \paren{\sumto{\iobs}{\nobs} \outvar_\iobs - \sumto{\iobs}{\nobs} \emean_\iobs}
 \\ &\quad \text{(split the sum)}
-\\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}}
+\\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - 2 \paren{\sumto{\iobs}{\nobs} \outvar_\iobs - \sumto{\iobs}{\nobs} \outvar_\iobs}
 \\ &\quad \text{(the fitted counts add up to the observed counts)}
+\\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}}
+\\ &\quad \text{(the difference is 0)}
 \ea
 $$ {#eq-sol-pois-deviance}
 
 The third step uses @eq-pois-deviance-residual.
-The last step uses @eq-pois-fitted-totals for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
+The step before the last uses @eq-pois-fitted-totals for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
 :::
