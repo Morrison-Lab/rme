@@ -2,7 +2,11 @@
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Two step curves for hip fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6."
+#| fig-alt: >
+#|   Two step curves for fracture that rise from zero over six years,
+#|   each with a shaded band.
+#|   The naive Kaplan-Meier curve separates slowly from the cumulative
+#|   incidence curve and is above it by year 6.
 # Naive KM estimate for fracture (treating death as censored)
 naive_df <- survfit(Surv(years, status == 1) ~ 1, data = mros_data) |>
   broom::tidy() |>

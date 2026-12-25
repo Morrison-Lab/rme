@@ -115,7 +115,7 @@ mros_data <- mros
 cif_df <- survfit(Surv(years, factor(status)) ~ 1, data = mros_data) |>
   broom::tidy() |>
   filter(state != "(s0)") |>
-  mutate(event = if_else(state == "1", "Hip fracture", "Death without fracture"))
+  mutate(event = if_else(state == "1", "Fracture", "Death without fracture"))
 
 # 5-year CIF: last time point <= 5 (right-continuous step function)
 cif_five_yr <- cif_df |>
@@ -137,7 +137,7 @@ cif_five_yr_ci <- function(k) {
 In the MrOS study,
 at 5 years of follow-up:
 
-- `r round(fracture_cif_five_yr * 100, 1)`% of men had experienced a hip fracture
+- `r round(fracture_cif_five_yr * 100, 1)`% of men had experienced a fracture
 - `r round(death_cif_five_yr * 100, 1)`% had died without a fracture
 - `r round((1 - fracture_cif_five_yr - death_cif_five_yr) * 100, 1)`%
   remained alive without fracture
@@ -176,17 +176,17 @@ The `mros` dataset from the `rmb` package
 contains data from the
 Osteoporotic Fractures in Men (MrOS) study [@orwoll2005design],
 a prospective cohort study of older men.
-The outcome variable is coded as:
+The [outcome variable](#def-outcome) is coded as follows [@vittinghoff2e, p. 240]:
 
 - 0: censored (no fracture or death during follow-up)
-- 1: hip fracture (event of interest)
+- 1: fracture ([event](#def-outcome-event) of interest)
 - 2: death without fracture (competing event)
 
 {{< include _subfiles/proportional-hazards-models/_fig-mros-cif.qmd >}}
 
 In @fig-mros-cif, the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at 5 years of follow-up are:
 
-- `r cif_five_yr_ci("1")` for hip fracture
+- `r cif_five_yr_ci("1")` for fracture
 - `r cif_five_yr_ci("2")` for death without fracture
 
 These two cumulative incidences sum to less than the overall

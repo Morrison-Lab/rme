@@ -2,7 +2,11 @@
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for hip fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher."
+#| fig-alt: >
+#|   Two step curves that rise from zero over six years of follow-up,
+#|   each with a shaded band.
+#|   The curves for fracture and death without fracture cross near year 3.
+#|   By year 6 the death curve is clearly higher.
 ggplot(cif_df) +
   aes(x = time, y = estimate, color = event, fill = event) +
   geom_ribbon(
