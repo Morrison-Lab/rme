@@ -16,8 +16,8 @@ Gamma regression with log link: <!-- check-term-links: allow: this is the gamma 
 
 1. **[Outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution)**: $\Outvar_i \given \vx_i \simind \text{Gamma}(\text{mean} = \mean_i)$
 2. **[Link function](Intro-to-GLMs.qmd#def-link-function)**: [log link](Intro-to-GLMs.qmd#def-link-function), $\linkf{\mean} = \logf{\mean}$
-3. **[Linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)**: $\eta_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}$
+3. **[Linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)**: $\lincomp_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}$
 
-The [mean function](@sds:def-mean-function) is: $\mean_i = \e{\eta_i}$.
+The [mean function](@sds:def-mean-function) is: $\mean_i = \e{\lincomp_i}$.
 
 :::
