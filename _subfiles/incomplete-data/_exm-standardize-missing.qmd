@@ -1,0 +1,21 @@
+:::{#exm-standardize-missing}
+#### Year 1 LDL from the recorded values
+
+<!-- no-figure: the example averages two group means, which the text states -->
+
+```{r}
+#| label: standardize-ldl
+#| code-fold: show
+group_size <- table(hers_sim$high_ldl)
+group_share <- prop.table(group_size)
+group_mean <- tapply(hers_sim$LDL1, hers_sim$high_ldl, mean, na.rm = TRUE)
+mean_recorded <- mean(hers_sim$LDL1, na.rm = TRUE)
+mean_standardized <- sum(group_share * group_mean)
+c(recorded = mean_recorded, standardized = mean_standardized)
+```
+
+The [mean](@sds:def-sample-mean) of the recorded year 1 values is `r sprintf("%.1f", mean_recorded)` mg/dL,
+and the mean of all the values is `r mean_all` mg/dL.
+Averaging the two group [means](@sds:def-sample-mean) over everyone's baseline group gives `r sprintf("%.1f", mean_standardized)` mg/dL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+as @thm-standardize-missing suggests.
+:::

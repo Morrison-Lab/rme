@@ -34,6 +34,15 @@ entries:
     about: Course notes from Carnegie Mellon University.
     chapters: [Linear-models-overview]
 
+  - title: Flexible Imputation of Missing Data
+    url: https://stefvanbuuren.name/fimd/
+    by: Stef van Buuren
+    topic: regression
+    about: >-
+      A free online book about multiple imputation,
+      by an author of the R package `mice`.
+    chapters: [incomplete-data]
+
   - title: "Applied Statistical Methods: Regression Analysis"
     url: https://chenshizhe.github.io/STA108_UCD/
     by: Shizhe Chen

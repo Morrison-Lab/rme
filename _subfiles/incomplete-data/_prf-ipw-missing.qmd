@@ -1,0 +1,21 @@
+:::{.proof}
+
+$$
+\ba
+\E{\frac{R \Outvar}{\pi(\Predvar)}}
+&= \E{\condE{\frac{R \Outvar}{\pi(\Predvar)}}{\Predvar}}
+\\ &\quad \text{(law of iterated expectations)}
+\\ &= \E{\frac{\condE{R \Outvar}{\Predvar}}{\pi(\Predvar)}}
+\\ &\quad \text{(} \pi(\Predvar) \text{ is fixed given } \Predvar \text{)}
+\\ &= \E{\frac{\condE{R}{\Predvar} \, \condE{\Outvar}{\Predvar}}{\pi(\Predvar)}}
+\\ &\quad \text{(missing at random)}
+\\ &= \E{\frac{\pi(\Predvar) \, \condE{\Outvar}{\Predvar}}{\pi(\Predvar)}}
+\\ &\quad \text{(mean of an indicator)}
+\\ &= \E{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(cancel)}
+\\ &= \E{\Outvar}
+\\ &\quad \text{(law of iterated expectations)}
+\ea
+$$ {#eq-ipw-missing-steps}
+
+:::

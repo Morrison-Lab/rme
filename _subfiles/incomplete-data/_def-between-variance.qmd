@@ -1,0 +1,13 @@
+:::{#def-between-variance}
+#### Between-imputation variance
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section describes the quantity -->
+
+The **between-imputation variance** is the [sample variance](@sds:def-sample-variance) of the $M$ [estimates](@sds:def-estimate) around the [pooled estimate](#def-pooled-estimate) $\bar{\estimand}$
+[@rms2e, Section 3.8]:
+
+$$
+B \eqdef \frac{1}{M - 1} \sumtof{k}{M}{\est{\estimand}_k - \bar{\estimand}}^2
+$$ {#eq-between-variance}
+
+:::
