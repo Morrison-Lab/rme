@@ -31,11 +31,21 @@ Suppose that losing 5 kg reduces a person's blood pressure by 5 mmHg,
 that exercise reduces it by another 10 mmHg,
 and that the program does nothing else.
 The program then has no direct effect.
-It acts only by helping people lose 5 kg:
+It acts only by helping people lose 5 kg.
+@fig-rct-mediator compares the mean reductions:
+
+:::{#fig-rct-mediator}
 
 ```{r}
-#| label: rct-mediator-values
+#| label: rct-mediator-plot
 #| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Bar charts of the mean blood pressure reduction by group, in three
+#|   panels. Among everyone, the program group has the larger reduction,
+#|   8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people
+#|   who did not, the program group has the smaller reduction: 11.4 against
+#|   13.3 mmHg, and 1.7 against 3.6 mmHg.
 diet_groups <-
   diet_trial |>
   dplyr::mutate(stayed = people - lost) |>
@@ -57,6 +67,27 @@ diet_means <-
     .by = c(panel, program)
   )
 
+diet_means |>
+  dplyr::mutate(panel = factor(panel, levels = unique(panel))) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = program, y = reduction) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::labs(
+    x = "Diet program",
+    y = "Mean reduction (mmHg)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Mean blood pressure reduction with and without the diet program in @exm-rct-mediator,
+among everyone, among people who lost 5 kg, and among people who did not.
+
+:::
+
+```{r}
+#| label: rct-mediator-helpers
+#| include: false
 diet_diff <- function(panel) {
   rows <- diet_means[diet_means$panel == panel, ]
   rows$reduction[rows$program == "Yes"] - rows$reduction[rows$program == "No"]
@@ -75,8 +106,7 @@ diet_exercisers <- function(panel, program) {
 - Among the people who did not, that reduction is also
   `r round(-diet_diff("Did not lose 5 kg"), 1)` mmHg smaller.
 
-So adjusting for whether people lost 5 kg makes the program look harmful,
-as @fig-rct-mediator shows.
+So adjusting for whether people lost 5 kg makes the program look harmful.
 The reason is that exercise is more common
 among people who lose 5 kg without the program
 than among people who lose it with the program.
@@ -97,35 +127,5 @@ and who all lost 5 kg (or all did not),
 blood pressure falls by the same amount with and without the program,
 so the comparison gives 0,
 which is the direct effect.
-
-:::{#fig-rct-mediator}
-
-```{r}
-#| label: rct-mediator-plot
-#| code-fold: true
-#| fig-height: 3.5
-#| fig-alt: >
-#|   Bar charts of the mean blood pressure reduction by group, in three
-#|   panels. Among everyone, the program group has the larger reduction,
-#|   8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people
-#|   who did not, the program group has the smaller reduction: 11.4 against
-#|   13.3 mmHg, and 1.7 against 3.6 mmHg.
-diet_means |>
-  dplyr::mutate(panel = factor(panel, levels = unique(panel))) |>
-  ggplot2::ggplot() +
-  ggplot2::aes(x = program, y = reduction) +
-  ggplot2::geom_col(width = 0.6) +
-  ggplot2::facet_wrap(ggplot2::vars(panel)) +
-  ggplot2::labs(
-    x = "Diet program",
-    y = "Mean reduction (mmHg)"
-  ) +
-  ggplot2::theme_bw()
-```
-
-Mean blood pressure reduction with and without the diet program in @exm-rct-mediator,
-among everyone, among people who lost 5 kg, and among people who did not.
-
-:::
 
 :::
