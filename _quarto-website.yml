@@ -31,10 +31,13 @@ project:
     - chapters/multiple-logistic-regression.qmd
     - chapters/odds-ratio-alternatives.qmd
     - chapters/count-regression.qmd
+    - chapters/overdispersion-excess-zeros.qmd
     - chapters/causal-inference.qmd
     - chapters/predictor-selection.qmd
+    - chapters/automated-predictor-selection.qmd
     - chapters/intro-multilevel-models.qmd
     - chapters/generalized-additive-models.qmd
+    - chapters/spatial-statistics.qmd
     - chapters/time-to-event-models.qmd
     - chapters/intro-to-survival-analysis.qmd
     - chapters/nonparametric-survival-analysis.qmd
@@ -54,6 +57,14 @@ project:
     - chapters/package-versions.qmd
     - chapters/concept-map.qmd
     - 404.qmd
+    # Old pages that the site does not publish. They are named here so that
+    # `cross-page-refs.lua` does not send a short link such as `#def-foo` to them.
+    - "!chapters/binary-outcome-examples.qmd"
+    - "!chapters/coxph-model-building.qmd"
+    - "!chapters/def-bernoulli.qmd"
+    - "!chapters/exr-needle-sharing-extensions.qmd"
+    - "!chapters/exr-needle-sharing.qmd"
+    - "!chapters/practice-exam-mle-linreg.qmd"
 
 website:
   title: "Regression Models for Epidemiology"
@@ -131,16 +142,22 @@ website:
             href: chapters/odds-ratio-alternatives.qmd
           - text: "Count Regression"
             href: chapters/count-regression.qmd
+          - text: "Overdispersion and Excess Zeros"
+            href: chapters/overdispersion-excess-zeros.qmd
           - text: "---"
           - text: "Model Building and Extensions"
           - text: "Causal Inference"
             href: chapters/causal-inference.qmd
           - text: "Predictor Selection"
             href: chapters/predictor-selection.qmd
+          - text: "Automated Predictor Selection"
+            href: chapters/automated-predictor-selection.qmd
           - text: "Multilevel Models"
             href: chapters/intro-multilevel-models.qmd
           - text: "Generalized Additive Models"
             href: chapters/generalized-additive-models.qmd
+          - text: "Spatial Statistics"
+            href: chapters/spatial-statistics.qmd
           - text: "---"
           - text: "Survival Analysis"
           - text: "Time to Event Models"
@@ -226,12 +243,15 @@ website:
           - chapters/multiple-logistic-regression.qmd
           - chapters/odds-ratio-alternatives.qmd
           - chapters/count-regression.qmd
+          - chapters/overdispersion-excess-zeros.qmd
       - section: "Model Building and Extensions"
         contents:
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd
+          - chapters/automated-predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
           - chapters/generalized-additive-models.qmd
+          - chapters/spatial-statistics.qmd
       - section: "Survival Analysis"
         contents:
           - chapters/time-to-event-models.qmd

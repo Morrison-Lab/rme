@@ -18,208 +18,151 @@ demo_data <- data.frame(
 )
 demo_data$y <- truth(demo_data$x) + rnorm(n, sd = 0.4)
 
-grid <- data.frame(x = seq(x_lim[1], x_lim[2], length.out = 400))
+# loess() doesn't extrapolate, so the grid stays inside the data.
+grid <- data.frame(
+  x = seq(min(demo_data$x), max(demo_data$x), length.out = 400)
+)
 grid$truth <- truth(grid$x)
 
-predict_with <- function(model) {
-  predict(model, newdata = grid)
+# The fitted curve and its 95% pointwise confidence band on `grid`.
+predict_band <- function(model, method) {
+  pred <- predict(model, newdata = grid, se.fit = TRUE, se = TRUE)
+  df_resid <- if (inherits(model, "loess")) pred$df else df.residual(model)
+  half_width <- qt(0.975, df_resid) * pred$se.fit
+  data.frame(
+    x = grid$x, truth = grid$truth, method = method,
+    fit = pred$fit, lower = pred$fit - half_width, upper = pred$fit + half_width
+  )
 }
 
 theme_set(theme_minimal())
 ```
 
-We generate $n = `r n`$ noisy observations from a smooth nonlinear
-function
+We generate $n = `r n`$ noisy [observations](@sds:def-observation) from a smooth nonlinear
+[function](@mcs:def-function)
 
-$$f(x) = \sin(x) + 0.3 \sin(3 x), \quad x \in [0, 2\pi],$$
+$$f(\predvar) = \sinf{\predvar} + 0.3 \sinf{3 \predvar}, \quad \predvar \in [0, 2\pi]$$ {#eq-method-comparison-truth}
 
-with additive Gaussian noise ($\s = 0.4$).
-The truth is bumpy enough to expose differences between the methods but not so wild that any one of them obviously breaks.
+with additive [Gaussian](@pds:def-normal) noise ($\s = 0.4$).
+The truth is bumpy enough to show how the methods differ.
+
+We fit seven models.
+We chose 5 [bins](@sds:def-bin) with equal [counts](@sds:def-count) for the step function,
+so that each bin mean is an [average](@sds:def-sample-mean) of `r n / 5` observations.
+To compare a stiff curve with a flexible one,
+we gave the natural [cubic spline](#def-spline) 6 [degrees of freedom](#def-effective-degrees-of-freedom)
+and the [polynomial](@mds:def-polynomial) twice as many
+(not counting the [intercept term](@sds:def-slr-intercept)).
+@fig-method-comparison-overlay shows the fits with their 95% bands.
 
 ```{r}
 #| label: method-comparison-data-fits
-#| include: false
-# Fit each method on the same demo_data; predictions on `grid` for
-# overlay. Comments on each fit explain the design choice.
-
-# (1) Linear baseline.
-fit_lin <- lm(y ~ x, data = demo_data)
-grid$linear <- predict_with(fit_lin)
-
-# (2) Quadratic polynomial.
-fit_poly2 <- lm(y ~ poly(x, 2), data = demo_data)
-grid$poly2 <- predict_with(fit_poly2)
-
-# (3) Degree-12 polynomial --- deliberately high degree to surface
-# Runge-style boundary swinging.
-fit_poly12 <- lm(y ~ poly(x, 12), data = demo_data)
-grid$poly12 <- predict_with(fit_poly12)
-
-# (4) Step function with 5 bins on equal-quantile cuts. Pin the
-# outer breakpoints to x_lim so the grid endpoints don't fall
-# outside breaks[1] / breaks[length(breaks)] --- otherwise cut()
-# returns NA at the boundaries, leaving the step line truncated.
+#| code-fold: true
+# Natural cubic spline, 6 df: interior knots at quantiles of x.
+# Step function: 5 bins with equal counts. The outer breaks are the limits
+# of x, so that every grid point falls in a bin.
 breaks <- quantile(demo_data$x, probs = seq(0, 1, length.out = 6))
 breaks[c(1L, length(breaks))] <- x_lim
-demo_data$bin <- cut(demo_data$x, breaks = breaks,
-                     include.lowest = TRUE)
-grid$bin <- cut(grid$x, breaks = breaks, include.lowest = TRUE)
-fit_step <- lm(y ~ bin, data = demo_data)
-grid$step <- predict_with(fit_step)
 
-# (5) Natural cubic spline, 6 df (knots at internal quantiles).
-fit_ns <- lm(y ~ splines::ns(x, df = 6), data = demo_data)
-grid$ns <- predict_with(fit_ns)
-
-# (6) Smoothing spline via mgcv::gam, REML smoothness selection.
-fit_gam <- mgcv::gam(
-  y ~ s(x, bs = "tp", k = 20),
-  data = demo_data,
-  method = "REML"
+fits <- list(
+  "Linear" = lm(y ~ x, data = demo_data),
+  "Quadratic" = lm(y ~ poly(x, 2), data = demo_data),
+  "Degree-12 polynomial" = lm(y ~ poly(x, 12), data = demo_data),
+  "Step function (5 bins)" = lm(
+    y ~ cut(x, breaks = breaks, include.lowest = TRUE), data = demo_data
+  ),
+  "Natural cubic spline (6 df)" = lm(
+    y ~ splines::ns(x, df = 6), data = demo_data
+  ),
+  "Smoothing spline (REML)" = mgcv::gam(
+    y ~ s(x, bs = "tp", k = 20), data = demo_data, method = "REML"
+  ),
+  "LOESS (span = 0.5)" = loess(y ~ x, data = demo_data, span = 0.5)
 )
-grid$gam <- predict_with(fit_gam)
-
-# (7) LOESS, default span.
-fit_loess <- loess(y ~ x, data = demo_data, span = 0.5)
-grid$loess <- predict_with(fit_loess)
+stopifnot(fits[["Smoothing spline (REML)"]]$converged)
+bands <- do.call(rbind, Map(predict_band, fits, names(fits)))
+bands$method <- factor(bands$method, levels = names(fits))
 ```
 
-The fitted curves are shown in @fig-method-comparison-overlay.
+{{< slidebreak >}}
 
-::::{#fig-method-comparison-overlay layout-ncol="2"}
+{{< include _subfiles/generalized-additive-models/_fig-method-comparison.qmd >}}
 
-:::{#fig-method-comparison-poly}
+{{< slidebreak >}}
+
+To put a number on each fit,
+we use the [root mean squared error](@sds:def-prediction-rmse) (RMSE) over $m = `r nrow(grid)`$ equally spaced values $\predvar_1, \ldots, \predvar_m$
+from the smallest to the largest [observed value](@pds:def-realization) of $\predvar$:
+
+$$\text{RMSE} = \sqrt{\avgto{j}{m} \devof{\est{f}(\predvar_j)}{f(\predvar_j)}^2}$$ {#eq-method-comparison-rmse}
+
+Here the RMSE compares each fit with the true curve,
+which we know
+because we simulated the [data](@sds:def-data-set).
+@tbl-method-comparison reports it,
+with the share of those values at which the band contains the true curve.
+
+{{< include _subfiles/generalized-additive-models/_tbl-method-comparison.qmd >}}
 
 ```{r}
-#| label: method-comparison-poly-plot
-#| code-fold: true
-ggplot(grid, aes(x = x)) +
-  geom_point(
-    data = demo_data, aes(y = y),
-    alpha = 0.3, size = 0.8
-  ) +
-  geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
-  geom_line(aes(y = linear, color = "Linear"),
-            linewidth = 0.7, linetype = "longdash") +
-  geom_line(aes(y = poly2, color = "Quadratic"), linewidth = 0.7) +
-  geom_line(aes(y = poly12, color = "Degree 12"),
-            linewidth = 0.7) +
-  scale_color_manual(
-    name = NULL,
-    values = c("Truth" = "black", "Linear" = "grey50",
-               "Quadratic" = "tomato", "Degree 12" = "steelblue")
-  ) +
-  labs(x = "Predictor, x", y = "Response, y") +
-  theme(legend.position = "bottom")
+#| label: method-comparison-claims
+#| include: false
+rmse <- setNames(comparison$rmse, comparison$method)
+coverage <- setNames(comparison$coverage, comparison$method)
+band_width <- function(m, at) {
+  b <- bands[bands$method == m, ]
+  w <- b$upper - b$lower
+  w[which.min(abs(b$x - at))]
+}
+fmt2 <- function(x) sprintf("%.2f", x)
+# not counting the intercept, like `df` in ns():
+edf_reml <- sum(fits[["Smoothing spline (REML)"]]$edf) - 1
+end_ratio <- function(m) band_width(m, min(grid$x)) / band_width(m, pi)
+width_ratio <- end_ratio("Degree-12 polynomial")
+reml_ratio <- end_ratio("Smoothing spline (REML)")
+# The takeaways depend on these facts:
+stopifnot(
+  names(which.min(rmse)) == "Smoothing spline (REML)",
+  setequal(names(sort(rmse, decreasing = TRUE))[1:2], c("Linear", "Quadratic")),
+  rmse[["Degree-12 polynomial"]] < rmse[["Natural cubic spline (6 df)"]],
+  rmse[["LOESS (span = 0.5)"]] < rmse[["Natural cubic spline (6 df)"]],
+  coverage[["Linear"]] < 0.2, coverage[["Natural cubic spline (6 df)"]] < 0.6,
+  width_ratio > 1.5 * reml_ratio, edf_reml > 7
+)
 ```
-
-Polynomial fits.
-Quadratic underfits the central inflection;
-the degree-12 polynomial chases the noise and swings wildly near the boundaries (Runge's phenomenon).
-:::
-
-:::{#fig-method-comparison-step}
-
-```{r}
-#| label: method-comparison-step-plot
-#| code-fold: true
-ggplot(grid, aes(x = x)) +
-  geom_point(
-    data = demo_data, aes(y = y),
-    alpha = 0.3, size = 0.8
-  ) +
-  geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
-  geom_step(aes(y = step, color = "Step (5 bins)"),
-            linewidth = 0.7) +
-  scale_color_manual(
-    name = NULL,
-    values = c("Truth" = "black", "Step (5 bins)" = "tomato")
-  ) +
-  labs(x = "Predictor, x", y = "Response, y") +
-  theme(legend.position = "bottom")
-```
-
-Step function with 5 quantile-spaced bins.
-Captures the broad shape but is discontinuous at each cutpoint --- almost never the right model for a continuous exposure.
-:::
-
-:::{#fig-method-comparison-splines}
-
-```{r}
-#| label: method-comparison-splines-plot
-#| code-fold: true
-ggplot(grid, aes(x = x)) +
-  geom_point(
-    data = demo_data, aes(y = y),
-    alpha = 0.3, size = 0.8
-  ) +
-  geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
-  geom_line(
-    aes(y = ns, color = "Natural cubic spline (df = 6)"),
-    linewidth = 0.7
-  ) +
-  geom_line(
-    aes(y = gam, color = "Smoothing spline (REML, k = 20)"),
-    linewidth = 0.7
-  ) +
-  scale_color_manual(
-    name = NULL,
-    values = c(
-      "Truth" = "black",
-      "Natural cubic spline (df = 6)" = "tomato",
-      "Smoothing spline (REML, k = 20)" = "steelblue"
-    )
-  ) +
-  labs(x = "Predictor, x", y = "Response, y") +
-  theme(legend.position = "bottom")
-```
-
-Splines.
-Both spline fits track the truth closely without the boundary swings of the degree-12 polynomial.
-The smoothing spline (REML-selected $\l$) has slightly less peak-to-peak amplitude because the penalty shrinks toward a straight line.
-:::
-
-:::{#fig-method-comparison-loess}
-
-```{r}
-#| label: method-comparison-loess-plot
-#| code-fold: true
-ggplot(grid, aes(x = x)) +
-  geom_point(
-    data = demo_data, aes(y = y),
-    alpha = 0.3, size = 0.8
-  ) +
-  geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
-  geom_line(aes(y = loess, color = "LOESS (span = 0.5)"),
-            linewidth = 0.7) +
-  scale_color_manual(
-    name = NULL,
-    values = c("Truth" = "black", "LOESS (span = 0.5)" = "tomato")
-  ) +
-  labs(x = "Predictor, x", y = "Response, y") +
-  theme(legend.position = "bottom")
-```
-
-LOESS with the default 50% span.
-Similar shape to the splines but without a global closed-form parametric representation --- the curve is computed on demand at any evaluation point rather than stored as a parametric formula.
-:::
-
-Comparison of nonlinear regression methods on synthetic data $y = \sin(x) + 0.3\sin(3x) + \eps$, $\eps \sim \ndist{0, 0.4^2}$, $n = `r n`$.
-Splines (both regression and smoothing) and LOESS track the truth closely;
-quadratic polynomial underfits the multi- modal structure;
-degree-12 polynomial overfits and swings at boundaries.
-::::
 
 ## Takeaways
 
-- **Polynomials beyond degree 3--4 are usually a bad idea.**
-  The degree-12 fit is a clean illustration: it's interpolating noise in the middle of the data and swinging beyond the data range.
-  With 13 parameters (intercept + 12 polynomial terms) it has more flexibility than the natural cubic spline (`df = 6`), yet uses that flexibility on noise rather than on the curve's shape --- a reminder that global polynomials concentrate their degrees of freedom in the wrong places.
-- **Splines and LOESS are essentially indistinguishable on this example.**
-  Both produce smooth curves close to the truth.
-  The practical differences are in how easily they extend to multi- predictor settings (splines do, LOESS doesn't beyond 2-D) and in how inference works (splines have full Wald/Bayesian machinery, LOESS doesn't).
-- **REML-selected smoothing spline doesn't require a degrees-of- freedom choice.**
-  The `df = 6` for the natural cubic spline was a modeler choice;
-  the REML smoothing spline picked its own smoothness from the data.
+- **A band is only as good as the shape of its curve.**
+  The band around the straight line is narrow,
+  yet it contains the truth at only `r round(100 * coverage[["Linear"]])`% of the values.
+  A pointwise [confidence band](@sds:def-confidence-interval) describes the variability of the [fitted curve](Linear-models-overview.qmd#def-fitted-value).
+  It says nothing about the [bias](@sds:def-bias) from choosing too stiff a shape.
+- **Too few [degrees of freedom](#def-effective-degrees-of-freedom) leave bias, in [splines](#def-spline) too.**
+  The natural [cubic spline](#def-spline) with 6 degrees of freedom is too stiff for this curve.
+  It misses the bends near both ends,
+  and its RMSE (`r fmt2(rmse[["Natural cubic spline (6 df)"]])`) is larger than that of the degree-12 [polynomial](@mds:def-polynomial) (`r fmt2(rmse[["Degree-12 polynomial"]])`).
+- **High-degree polynomials are least certain at the ends.**
+  At the smallest [observed value](@pds:def-realization) of $\predvar$, the band of the degree-12 polynomial is `r sprintf("%.1f", width_ratio)` times as wide as it is at $\predvar = \pi$.
+  For the [smoothing spline](#def-smoothing-spline), that [ratio](@mds:def-ratio) is `r sprintf("%.1f", reml_ratio)`.
+  This polynomial does well here
+  because `r n` [observations](@sds:def-observation) cover the whole [interval](@mcs:def-interval).
+  Polynomials beyond [degree](@mds:def-polynomial-degree) 3 or 4 can take strange shapes near the ends [@james2021islr2e, §7.1],
+  and sparser [data](@sds:def-data-set) would make those shapes worse.
+- **A REML-selected [smoothing spline](#def-smoothing-spline) doesn't require a degrees-of-freedom choice.**
+  The `df = 6` for the natural cubic spline was a modeler choice.
+  The REML smoothing spline picked its own smoothness from the data.
+  It uses `r sprintf("%.1f", edf_reml)` [effective degrees of freedom](#def-effective-degrees-of-freedom) without the [intercept term](@sds:def-slr-intercept),
+  and it has the smallest RMSE here.
+- **LOESS follows the same broad shape as the smoothing spline.**
+  With this [span](@lds:def-span) it flattens the humps,
+  so its RMSE is larger (`r fmt2(rmse[["LOESS (span = 0.5)"]])`).
+  In practice, the two methods differ most in how a model can grow.
+  `loess()` accepts at most four [predictors](Intro-to-GLMs.qmd#def-predictors)
+  ([R manual, `loess`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/loess.html))
+  and has no way to add other terms.
+  A spline is one more set of [columns](@lads:def-matrix-column) in a [regression model](Intro-to-GLMs.qmd#def-regression-model).
 - **Step functions are for categorization, not smoothing.**
-  The 5- bin step function is the worst fit on a smooth-truth dataset, but on real epidemiologic data where bins have substantive meaning (clinical BMI categories, age groups), the interpretability benefit can outweigh the within-bin information loss.
+  The 5-bin step function follows the broad shape but jumps at each cutpoint.
+  In epidemiologic data where [bins](@sds:def-bin) have substantive meaning (clinical BMI categories, age groups),
+  the interpretability benefit can outweigh what is lost within each bin.

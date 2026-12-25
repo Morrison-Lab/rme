@@ -1,0 +1,132 @@
+:::::{#exm-fine-gray-mros}
+#### Low bone density, hip fracture, and death in the MrOS study
+
+```{r}
+#| label: mros-fine-gray-fits
+#| code-fold: show
+library(cmprsk)
+mros_bmd <- mros_data |>
+  mutate(low_bmd = as.numeric(bmd3 == 1))
+
+# cause-specific hazards: a Cox model that censors the other event type
+cause_fits <- lapply(
+  c(fracture = 1, death = 2),
+  \(k) coxph(Surv(years, status == k) ~ low_bmd, data = mros_bmd)
+)
+
+# subdistribution hazards: one Fine-Gray model for each event type
+fine_gray_fits <- lapply(
+  c(fracture = 1, death = 2),
+  \(k) {
+    crr(
+      ftime = mros_bmd$years,
+      fstatus = mros_bmd$status,
+      cov1 = cbind(low_bmd = mros_bmd$low_bmd),
+      failcode = k,
+      cencode = 0
+    )
+  }
+)
+stopifnot(vapply(fine_gray_fits, \(fit) fit$converged, logical(1)))
+```
+
+```{r}
+#| label: mros-fine-gray-text
+#| include: false
+# "ratio (95% CI: low, high)" from an estimate and its standard error
+ratio_ci <- function(coef, se) {
+  x <- sprintf("%.2f", exp(coef + c(0, -1, 1) * qnorm(0.975) * se))
+  paste0(x[1], " (95% CI: ", x[2], ", ", x[3], ")")
+}
+cause_ratio <- function(event) {
+  fit <- cause_fits[[event]]
+  ratio_ci(coef(fit)[[1]], sqrt(vcov(fit)[1, 1]))
+}
+subdist_ratio <- function(event) {
+  fit <- fine_gray_fits[[event]]
+  ratio_ci(fit$coef[[1]], sqrt(fit$var[1, 1]))
+}
+```
+
+Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men. <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
+The `crr()` function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray).
+The [ratios](@mds:def-ratio) for hip fracture are:
+
+- `r cause_ratio("fracture")` for the [cause-specific hazard](#def-cause-specific-hazard);
+- `r subdist_ratio("fracture")` for the [subdistribution hazard](#def-subdist-hazard).
+
+The ratios for death without fracture are:
+
+- `r cause_ratio("death")` for the cause-specific hazard;
+- `r subdist_ratio("death")` for the subdistribution hazard.
+
+@fig-fine-gray-mros compares the Fine-Gray models with the [cumulative incidences](#def-cumulative-incidence) from `survfit()`.
+For hip fracture, the model's curve for each group nearly covers the curve without a model.
+For death without fracture, the model's two curves are closer together in the first few years than the curves without a model.
+
+::::{#fig-fine-gray-mros}
+
+```{r}
+#| label: fine-gray-mros-plot
+#| code-fold: true
+#| fig-width: 8
+#| fig-alt: >
+#|   Two panels of rising step curves over six years of follow-up.
+#|   In the hip fracture panel, the curves for the lowest third of bone
+#|   density rise more than twice as high as the curves for the other men,
+#|   and each solid line nearly covers its dashed line.
+#|   In the panel for death without fracture, the two groups are close,
+#|   with the lowest third a little higher. There the dashed lines are
+#|   further apart than the solid lines in the first few years.
+event_names <- c(fracture = "Hip fracture", death = "Death without fracture")
+bmd_names <- c("Other men", "Lowest third of bone density")
+
+model_cif <- lapply(names(fine_gray_fits), \(event) {
+  # one column of times, then one column for each group
+  p <- predict(fine_gray_fits[[event]], cbind(low_bmd = c(0, 1)))
+  tibble(
+    time = rep(p[, 1], 2),
+    estimate = c(p[, 2], p[, 3]),
+    group = rep(bmd_names, each = nrow(p)),
+    event = event_names[[event]],
+    method = "Fine-Gray model"
+  )
+}) |>
+  bind_rows()
+
+direct_cif <- survfit(
+  Surv(years, factor(status)) ~ low_bmd,
+  data = mros_bmd
+) |>
+  broom::tidy() |>
+  filter(state != "(s0)") |>
+  mutate(
+    group = if_else(strata == "low_bmd=1", bmd_names[2], bmd_names[1]),
+    event = event_names[as.integer(state)],
+    method = "No model"
+  )
+
+bind_rows(model_cif, direct_cif) |>
+  mutate(event = factor(event, levels = event_names)) |>
+  ggplot() +
+  aes(x = time, y = estimate, color = group, linetype = method) +
+  geom_step() +
+  facet_wrap(~event) +
+  coord_cartesian(xlim = c(0, 6), ylim = c(0, 0.18)) +
+  labs(
+    x = "Years of follow-up",
+    y = "Cumulative incidence",
+    color = NULL, linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+[Cumulative incidences](#def-cumulative-incidence) of hip fracture and of death without fracture in the MrOS study,
+by bone mineral density. <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
+Solid lines come from the two [Fine-Gray models](#def-fine-gray).
+Dashed lines are [estimates](@sds:def-estimate) without a model.
+
+::::
+
+:::::
