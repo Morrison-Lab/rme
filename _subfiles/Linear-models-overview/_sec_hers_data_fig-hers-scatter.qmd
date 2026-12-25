@@ -4,6 +4,7 @@
 
 ```{r}
 #| code-fold: true
+#| fig-height: 8.5
 #| fig-alt: "Two three-dimensional scatterplots of LDL against age and BMI, one above the other, for patients not taking statins and patients taking statins. In both, the points form one wide cloud over ages from about 45 to 80 and BMI values from about 15 to 55, with no clear trend in LDL."
 hers_scatter_data <- hers |>
   dplyr::filter(!is.na(age), !is.na(BMI), !is.na(LDL), !is.na(statins))
@@ -29,7 +30,7 @@ hers_scatter_axes <- list(
 
 # The panels are stacked, because the axis titles of two panels
 # side by side do not fit when the window is narrow.
-plotly::plot_ly(height = 800) |>
+plotly::plot_ly() |>
   plotly::add_trace(
     data = hers_scatter_no,
     x = ~age, y = ~BMI, z = ~LDL,
