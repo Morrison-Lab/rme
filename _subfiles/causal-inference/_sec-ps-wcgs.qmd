@@ -93,6 +93,13 @@ In @tbl-ps-wcgs-ipw:
 
 ### Question the diagram
 
+In @fig-wcgs-dag,
+age is the only common cause that Type A behavior shares with BMI, blood pressure, or cholesterol,
+and Type A behavior does not affect the three or depend on them.
+So among men of the same age,
+Type A and Type B men should not differ in those three.
+We can check that claim by adding the three to a model that has only age:
+
 ```{r}
 #| label: ps-wcgs-diagram-check
 #| code-fold: show
@@ -100,12 +107,7 @@ ps_age <- glm(dibpat_A ~ age, data = wcgs_ps, family = binomial())
 anova(ps_age, ps_model, test = "Chisq")
 ```
 
-In @fig-wcgs-dag,
-age is the only common cause that Type A behavior shares with BMI, blood pressure, or cholesterol,
-and Type A behavior does not affect the three or depend on them.
-So among men of the same age,
-Type A and Type B men should not differ in those three.
-The [likelihood ratio test](#def-lrt) rejects that claim,
+The [likelihood ratio test](#def-lrt) rejects it,
 so the diagram is probably missing an arrow.
 There are two ways to add one, and they call for different analyses:
 
@@ -115,7 +117,7 @@ There are two ways to add one, and they call for different analyses:
   blood pressure helps to block that path,
   and the model should include it.
 
-The data can't tell us which one is right.
+This check can't tell us which one is right.
 That choice needs knowledge about the subject,
 so a report should show the [odds ratio](#def-OR) under both.
 
@@ -124,6 +126,8 @@ so a report should show the [odds ratio](#def-OR) under both.
 The [confidence intervals](@sds:def-confidence-interval) in @tbl-ps-wcgs-ipw use robust [standard errors](@sds:def-SE),
 which allow for the [weights](#def-ipw)
 [@hernan2020causal, Chapter 12].
-The usual standard errors for a weighted `glm()` treat the weights as if they counted people.
+The standard errors that a weighted `glm()` prints assume
+that each weight counts people or measures [precision](@pds:def-precision),
+and these weights do neither.
 
 :::
