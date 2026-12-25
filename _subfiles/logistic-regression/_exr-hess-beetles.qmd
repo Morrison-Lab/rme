@@ -1,0 +1,5 @@
+:::{#exr-hess-beetles}
+
+Determine the Hessian for the `beetles` model.
+
+:::

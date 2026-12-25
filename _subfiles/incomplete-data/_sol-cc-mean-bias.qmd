@@ -1,0 +1,20 @@
+:::{#sol-cc-mean-bias}
+#### The proportion among the complete cases
+
+$$
+\ba
+\condPr{\Outvar = 1}{C = 1}
+&= \frac{\Prf{\Outvar = 1, C = 1}}{\Prf{C = 1}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{0.5 \cdot 0.4}{0.5 \cdot 0.4 + 0.5 \cdot 0.8}
+\\ &\quad \text{(law of total probability)}
+\\ &= \frac{0.2}{0.2 + 0.4}
+\\ &\quad \text{(multiply)}
+\\ &= \frac{1}{3}
+\\ &\quad \text{(add and divide)}
+\ea
+$$ {#eq-sol-cc-mean-bias}
+
+One third of the [complete cases](#def-complete-case) are diseased,
+compared with half of the [population](@sds:def-population).
+:::

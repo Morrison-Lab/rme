@@ -1,0 +1,35 @@
+:::{#exm-proxy-variable}
+#### Year 1 LDL cholesterol in HERS
+
+<!-- no-figure: the example shows how six rows of data are coded, which the table lists -->
+
+HERS measured LDL cholesterol when each woman enrolled and again a year later.
+In R, a missing value is `NA`,
+so the `LDL1` [column](@lads:def-matrix-column) holds the [proxy variable](#def-proxy-variable),
+and `!is.na(LDL1)` computes the [observation indicator](#def-observation-indicator).
+
+:::{#tbl-proxy-variable}
+
+```{r}
+#| label: proxy-variable-table
+#| code-fold: true
+hers_all |>
+  dplyr::slice(4:9) |>
+  dplyr::mutate(observed = as.integer(!is.na(LDL1))) |>
+  dplyr::select(age, LDL, LDL1, observed) |>
+  knitr::kable(
+    digits = 0,
+    col.names = c(
+      "Age (years)", "Baseline LDL", "Year 1 LDL", "Observation indicator"
+    )
+  )
+```
+
+LDL cholesterol (mg/dL) for six women in HERS.
+The year 1 value is missing for one of them.
+
+:::
+
+In the whole study,
+the year 1 value is missing for `r sum(is.na(hers_all$LDL1))` of `r format(nrow(hers_all), big.mark = ",")` women.
+:::

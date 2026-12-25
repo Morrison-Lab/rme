@@ -1,0 +1,16 @@
+:::{#thm-cc-mean-bias}
+#### The complete-case mean is off by a covariance divided by the chance of a complete case
+
+Let $C$ indicate a [complete case](#def-complete-case),
+and suppose that a complete case has a positive [probability](@pds:def-probability),
+$\Prf{C = 1} > 0$.
+The mean [outcome](Intro-to-GLMs.qmd#def-outcome) among the complete cases, $\condE{\Outvar}{C = 1}$,
+differs from the [population mean](@pds:def-expectation) $\E{\Outvar}$
+by the [covariance](@pds:def-cov) $\Covs{\Outvar}{C}$ between the outcome and $C$,
+divided by the probability $\Prf{C = 1}$ of a complete case:
+
+$$
+\condE{\Outvar}{C = 1} - \E{\Outvar} = \frac{\Covs{\Outvar}{C}}{\Prf{C = 1}}
+$$ {#eq-cc-mean-bias}
+
+:::

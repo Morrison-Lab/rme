@@ -1,0 +1,60 @@
+```{r}
+#| label: setup-hers-ldl
+#| code-fold: true
+hers_all <- rmb::hers |>
+  haven::zap_labels() |>
+  haven::zap_label()
+
+# the women with both LDL measurements,
+# whom the examples treat as a whole population
+hers_ldl <- hers_all |>
+  dplyr::filter(!is.na(LDL), !is.na(LDL1)) |>
+  dplyr::mutate(high_ldl = as.integer(LDL > median(LDL)))
+
+ldl_median <- median(hers_ldl$LDL)
+
+# the mean of `y` among the women whose value is observed,
+# when each woman's value is observed with probability `pr_obs`
+mean_observed <- function(y, pr_obs) {
+  sum(y * pr_obs) / sum(pr_obs)
+}
+
+# year 1 LDL in the whole population and among the women
+# whose value is observed
+plot_observed <- function(pr_obs) {
+  groups <- c("all women", "women with an observed value")
+  curves <- data.frame(
+    ldl = rep(hers_ldl$LDL1, times = 2),
+    women = factor(rep(groups, each = nrow(hers_ldl)), levels = groups),
+    weight = c(
+      rep(1 / nrow(hers_ldl), nrow(hers_ldl)),
+      pr_obs / sum(pr_obs)
+    )
+  )
+  means <- data.frame(
+    women = factor(groups, levels = groups),
+    mean = c(mean(hers_ldl$LDL1), mean_observed(hers_ldl$LDL1, pr_obs))
+  )
+  ggplot2::ggplot(curves) +
+    ggplot2::aes(
+      x = ldl, # nolint: object_usage_linter.
+      colour = women,
+      linetype = women
+    ) +
+    ggplot2::geom_density(
+      ggplot2::aes(weight = weight), # nolint: object_usage_linter.
+      linewidth = 0.8
+    ) +
+    ggplot2::geom_vline(
+      data = means,
+      ggplot2::aes(xintercept = mean, colour = women, linetype = women),
+      show.legend = FALSE
+    ) +
+    ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00")) +
+    ggplot2::labs(x = "LDL cholesterol at year 1 (mg/dL)", y = "Density") +
+    ggplot2::theme_bw() +
+    ggplot2::theme(
+      legend.position = "bottom", legend.title = ggplot2::element_blank()
+    )
+}
+```

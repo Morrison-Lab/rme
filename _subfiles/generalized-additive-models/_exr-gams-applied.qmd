@@ -33,3 +33,7 @@ heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
 {{< include _subfiles/generalized-additive-models/_exr-backfitting.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exr-backfitting-lm-agreement.qmd >}}

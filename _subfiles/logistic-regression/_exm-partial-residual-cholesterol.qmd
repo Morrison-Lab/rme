@@ -1,0 +1,59 @@
+:::{#exm-partial-residual-cholesterol}
+#### The cholesterol term can stay straight
+
+```{r}
+#| label: partial-residuals
+#| code-fold: show
+partial_residuals <- function(fit, predictor) {
+  coef(fit)[[predictor]] * model.frame(fit)[[predictor]] +
+    residuals(fit, type = "working")
+}
+cholesterol <- data.frame(
+  chol = wcgs_complete$chol,
+  partial = partial_residuals(chd_individual, "chol"),
+  weight = chd_individual$weights
+)
+```
+
+A plot of [partial residuals](#def-partial-residual) against a [predictor](Intro-to-GLMs.qmd#def-predictors) shows
+what shape the predictor's term should have,
+given the other terms in the model.
+With yes-or-no [outcomes](Intro-to-GLMs.qmd#def-outcome) the single dots are hard to read,
+so @fig-partial-residual-cholesterol shows a smooth curve through them.
+Men with a larger $\eprob_i \devof{1}{\eprob_i}$ have more pull on the curve,
+because partial residuals vary most where this product is small.
+We left the `span` of the curve at 0.75, its default.
+
+:::{#fig-partial-residual-cholesterol}
+
+```{r}
+#| label: partial-residual-cholesterol-plot
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-alt: >
+#|   A smooth curve of partial residuals against cholesterol from 150 to 330,
+#|   with a grey band. A dashed straight line with the slope of the model
+#|   stays inside the band over the whole range.
+ggplot2::ggplot(cholesterol) +
+  ggplot2::aes(x = chol, y = partial, weight = weight) +
+  ggplot2::geom_smooth(
+    method = "loess", formula = y ~ x, span = 0.75, colour = "#1F82C0"
+  ) +
+  ggplot2::geom_abline(
+    intercept = 0, slope = coef(chd_individual)[["chol"]],
+    linetype = "dashed"
+  ) +
+  ggplot2::coord_cartesian(xlim = c(150, 330), ylim = c(0, 5)) +
+  ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Partial residual") +
+  ggplot2::theme_bw()
+```
+
+Loess curve through the [partial residuals](#def-partial-residual) for cholesterol,
+with a 95% [confidence interval](@sds:def-confidence-interval) at each cholesterol value.
+The dashed line is the straight term in the model.
+
+:::
+
+The curve stays close to the straight line,
+so the plot gives no reason to bend the cholesterol term.
+:::

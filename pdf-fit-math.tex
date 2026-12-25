@@ -1,0 +1,14 @@
+% \fitmath{<equation>}: print a displayed equation, shrunk to the width of the
+% text if it is wider. filters/pdf-fit-math.lua wraps each equation in it.
+% An equation that already fits prints exactly as it would without \fitmath.
+\usepackage{graphicx}
+\newsavebox{\fitmathbox}
+% <!-- check-local-macros: allow: page layout for the PDFs, which no page types; not math notation -->
+\newcommand{\fitmath}[1]{%
+  \sbox{\fitmathbox}{$\displaystyle #1$}%
+  \ifdim\wd\fitmathbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\fitmathbox}}%
+  \else
+    #1%
+  \fi
+}

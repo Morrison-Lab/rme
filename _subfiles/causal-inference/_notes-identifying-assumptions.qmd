@@ -1,0 +1,16 @@
+::: notes
+
+These three assumptions ---
+consistency, exchangeability, and positivity ---
+are collectively sufficient to identify causal effects
+from observed [data](@sds:def-data-set),
+when there is no [interference](#def-interference).
+
+The observed data alone cannot show that [consistency](#def-consistency)
+or [exchangeability](#def-exchangeability) holds.
+These two assumptions must be justified using subject-matter knowledge.
+[Positivity](#def-positivity) can be checked in part,
+by counting the treated and the untreated units at each [covariate](#def-predictors) value.
+A small study can still have no treated units at some value by chance.
+
+:::

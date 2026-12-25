@@ -1,0 +1,9 @@
+:::{#def-exchangeability}
+#### Exchangeability (no unmeasured confounding, ignorability)
+
+**Exchangeability** (also called **no unmeasured [confounding](#def-confounding-obs)**
+or **ignorability**) states that,
+conditional on observed covariates $\vec{L}$,
+treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of [potential outcomes](#def-potential-outcomes):
+$$A \perp\!\!\!\perp (Y(0), Y(1)) \mid \vec{L}$$
+:::

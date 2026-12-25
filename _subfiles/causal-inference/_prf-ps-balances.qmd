@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+
+::: proof
+Treatment is binary,
+so it is enough to show that the [probability](@pds:def-probability) of treatment given both $\vec{L}$ and $e(\vec{L})$
+is the same as the probability of treatment given $e(\vec{L})$ alone.
+The first of these probabilities is:
+
+$$
+\ba
+\condPr{\Trtvar = 1}{\vec{L}, e(\vec{L})}
+&= \condPr{\Trtvar = 1}{\vec{L}}
+&& \text{($e(\vec{L})$ is a function of $\vec{L}$)} \\
+&= e(\vec{L})
+&& \text{(definition of the propensity score)}
+\ea
+$$ {#eq-ps-given-both}
+
+The second is:
+
+$$
+\ba
+\condPr{\Trtvar = 1}{e(\vec{L})}
+&= \condE{\condPr{\Trtvar = 1}{\vec{L}, e(\vec{L})}}{e(\vec{L})}
+&& \text{(law of iterated expectations)} \\
+&= \condE{e(\vec{L})}{e(\vec{L})}
+&& \text{(substitute the first result)} \\
+&= e(\vec{L})
+&& \text{($e(\vec{L})$ is known, given itself)}
+\ea
+$$ {#eq-ps-given-score}
+
+The two are equal.
+:::

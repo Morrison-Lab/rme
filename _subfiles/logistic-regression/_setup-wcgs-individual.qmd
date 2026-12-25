@@ -1,0 +1,12 @@
+```{r}
+#| label: setup-wcgs-individual
+#| code-fold: show
+wcgs_complete <- wcgs[!is.na(wcgs$chol), ]
+wcgs_complete$chd <- as.integer(wcgs_complete$chd69 == "Yes")
+chd_individual <- glm(
+  chd ~ dibpat + age + chol + sbp + bmi + ncigs,
+  data = wcgs_complete,
+  family = binomial(link = "logit")
+)
+stopifnot(chd_individual$converged)
+```
