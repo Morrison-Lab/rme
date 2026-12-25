@@ -4,7 +4,8 @@
 <!-- one-point-remark-ok: the one point is which sense of the word applies -->
 
 An [outcome event](#def-outcome-event) happens to a person.
-An [outcome variable](#def-outcome) is a [column of the data](@sds:def-data-set).
+An [outcome variable](#def-outcome) takes a value for each observation,
+and the [data set](@sds:def-data-set) records those values.
 People use "outcome" alone for both: <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 
 - "The [risk](binary-outcome-associations.qmd#def-risk-epi) of the outcome" refers to the [event](#def-outcome-event), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
