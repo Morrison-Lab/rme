@@ -66,7 +66,7 @@ Two patients show why the approximation can be too small:
 - Without patient 16, the long-wait [coefficient](@lads:def-linear-combination) falls by `r sprintf("%.2f", wt2_sixteen[[1]])`, and the dfbeta is `r sprintf("%.2f", wt2_sixteen[[2]])`.
   Removing this patient changes the [partial Hessian](fitting-proportional-hazards-models.qmd#thm-ph-partial-hessian).
   With the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) recomputed without this patient,
-  one step of [Newton's method](@sds:def-newton-raphson) gives `r sprintf("%.2f", wt2_steps[1])` with the old Hessian and `r sprintf("%.2f", wt2_steps[2])` with the new one.
+  one step of [Newton's method](@sds:def-newton-raphson) gives a fall of `r sprintf("%.2f", wt2_steps[1])` with the old Hessian and `r sprintf("%.2f", wt2_steps[2])` with the new one.
 - Without patient 12, the Hodgkin's disease coefficient falls by `r sprintf("%.2f", twelve[1])`, and the dfbeta is `r sprintf("%.2f", twelve[2])`.
   This patient was the first to fail,
   and has `r round(100 * top_share)`% of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) then.
@@ -122,7 +122,7 @@ and patient 15 is the only one of them who died or relapsed.
 Without this patient, the long-wait group has no failures,
 and the [estimated](@sds:def-estimate) [coefficient](@lads:def-linear-combination) goes to $-\infty$.
 The [dfbeta](#def-dfbeta) of patient 15 is only `r sprintf("%.2f", wt2_dfbeta)`,
-or `r sprintf("%.2f", wt2_dfbeta)` / `r sprintf("%.2f", wt2_se)` = `r sprintf("%.2f", wt2_dfbetas)` [standard errors](@sds:def-SE) as a [dfbetas](#def-dfbetas).
+or `r sprintf("%.3f", wt2_dfbeta)` / `r sprintf("%.3f", wt2_se)` = `r sprintf("%.2f", wt2_dfbetas)` [standard errors](@sds:def-SE) as a [dfbetas](#def-dfbetas).
 Patient 15 breaks two conditions in @thm-dfbeta-score:
 removing this patient changes the partial Hessian a lot,
 and one step of Newton's method can't land close to an infinite value.

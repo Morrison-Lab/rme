@@ -35,7 +35,8 @@ From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
 From the [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter:
 
 - the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)
-- the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean)
+- the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score),
+  the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean),
   and the [risk-set covariance matrix](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov)
 - the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score),
   the [partial Hessian](fitting-proportional-hazards-models.qmd#thm-ph-partial-hessian),
