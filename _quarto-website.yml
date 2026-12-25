@@ -457,6 +457,7 @@ format:
     include-in-header:
       - file: pdf-koppa.tex
       - file: pdf-tables.tex
+      - file: pdf-fit-math.tex
       - text: |
           \newcounter{chapter}
           \renewcommand{\thechapter}{\arabic{section}}
