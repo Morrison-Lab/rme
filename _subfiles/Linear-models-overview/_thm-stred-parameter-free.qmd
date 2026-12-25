@@ -4,10 +4,10 @@
 Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-general-form) is correct:
 
 $$
-\underbrace{\vY}_{\nobs \times 1} \given \mX
+\dims{\vY}{\nobs \times 1} \given \mX
 \sim \Normal\paren{
-\underbrace{\mX}_{\nobs \times p}\underbrace{\vb}_{p \times 1},
-\ss \underbrace{\idmat_{\nobs}}_{\nobs \times \nobs}
+\dims{\mX}{\nobs \times p}\dims{\vb}{p \times 1},
+\ss \dims{\idmat_{\nobs}}{\nobs \times \nobs}
 }
 $$ {#eq-gaussian-lm-vector}
 

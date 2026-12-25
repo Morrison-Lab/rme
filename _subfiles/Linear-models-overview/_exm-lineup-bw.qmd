@@ -3,8 +3,8 @@
 
 @fig-lineup-bw hides the [standardized residuals](#def-stred) of the birthweight model with an [interaction](Intro-to-GLMs.qmd#def-interaction) between sex and gestational age
 among 19 simulated sets.
-Earlier figures on this page already show the residuals of this model,
-so treat this lineup as practice and not as a test.
+Earlier figures on this page already show the [residuals](#def-resid-fitted) of this model,
+so treat this [lineup](#def-residual-lineup) as practice: a pick gives no [p-value](@sds:def-p-value).
 Pick the panel that looks most different before you open the answer.
 
 {{< include _subfiles/Linear-models-overview/_fig-lineup-bw.qmd >}}
@@ -12,7 +12,7 @@ Pick the panel that looks most different before you open the answer.
 :::: {.callout-tip collapse="true" title="Answer"}
 Panel `r bw_lineup$position` shows the [data](@sds:def-data-set).
 Its [points](@sds:def-scatterplot) have no curve or change in spread that the other panels lack,
-so the [lineup](#def-residual-lineup) gives no evidence against the model. <!-- check-term-links: allow: evidence in the everyday sense, not a marginal likelihood -->
+so the lineup gives no evidence against the model. <!-- check-term-links: allow: evidence in the everyday sense, not a marginal likelihood -->
 With only `r nobs(bw_lm2)` babies, chance makes many patterns:
 several simulated panels look more unusual than the data.
 ::::

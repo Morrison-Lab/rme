@@ -10,10 +10,10 @@ The [residuals](#def-resid-fitted) are then:
 
 $$
 \ba
-\underbrace{\vresid}_{\nobs \times 1}
-&= \underbrace{(\idmat_{\nobs} - \hatmat)}_{\nobs \times \nobs}\underbrace{\vY}_{\nobs \times 1}
+\dims{\vresid}{\nobs \times 1}
+&= \dims{(\idmat_{\nobs} - \hatmat)}{\nobs \times \nobs}\dims{\vY}{\nobs \times 1}
 && \text{(residuals in terms of the hat matrix)}
-\\ &= (\idmat_{\nobs} - \hatmat)(\underbrace{\mX}_{\nobs \times p}\underbrace{\vb}_{p \times 1} + \s\underbrace{\vec{z}}_{\nobs \times 1})
+\\ &= (\idmat_{\nobs} - \hatmat)(\dims{\mX}{\nobs \times p}\dims{\vb}{p \times 1} + \s\dims{\vec{z}}{\nobs \times 1})
 && \text{(substitute } \vY \text{)}
 \\ &= (\idmat_{\nobs} - \hatmat)\mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
 && \text{(distribute over the sum)}
@@ -34,7 +34,7 @@ The $i$th entry of each side of @eq-resid-scaled-noise gives:
 
 $$\resid_i = \s w_i$$ {#eq-resid-entry-scaled-noise}
 
-The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) $\es$ divides the sum of squared residuals by $\nobs - p$,
+The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) $\es$ divides the [sum](@mds:def-summation) of squared residuals by $\nobs - p$,
 the residual degrees of freedom, <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
 as R's `rstandard()` and `simulate()` do:
 
@@ -76,5 +76,5 @@ The third line uses @eq-sigma-hat-scaled-noise.
 The last line contains only $\vec{w}$, $\nobs$, $p$, and the [leverages](@sds:def-leverage).
 All of them are [measurable functions](@mds:def-measurable-function) of $\mX$ and $\vec{z}$,
 and the distribution of $\vec{z}$ does not involve $\vb$ or $\s$.
-Therefore the joint distribution of $\stdresid_1, \ldots, \stdresid_{\nobs}$ given $\mX$ is the same for every value of $\vb$ and $\s$.
+Therefore the [joint distribution](@pds:def-joint-distribution) of $\stdresid_1, \ldots, \stdresid_{\nobs}$ given $\mX$ is the same for every value of $\vb$ and $\s$.
 :::
