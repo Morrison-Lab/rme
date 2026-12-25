@@ -272,7 +272,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 
 The Fine-Gray model:
 
-- Models the cumulative incidence through its subdistribution hazard
+- Models the [cumulative incidence](#def-cumulative-incidence) through its [subdistribution hazard](#def-subdist-hazard)
 - Keeps participants who experience competing events in the risk set
 - Requires specialized software (e.g., `cmprsk` package in R)
 
