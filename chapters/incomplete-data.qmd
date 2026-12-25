@@ -66,7 +66,7 @@ An analysis of incomplete [data](@sds:def-data-set) needs a variable that says w
 
 # Missing-data mechanisms {#sec-missing-data-mechanisms}
 
-In the rest of this chapter,
+In this section and the next,
 $\Outvar$ is a variable with missing values and [observation indicator](#def-observation-indicator) $R$,
 and $\Predvar$ is a variable that is recorded for everyone.
 $\Predvar$ can stand for several variables together.
@@ -254,6 +254,9 @@ and a [missingness graph](#def-m-graph) puts that knowledge where readers can qu
 @thm-cc-mean-bias says that the [complete cases](#def-complete-case) can give the wrong [population mean](@pds:def-expectation).
 When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [missing at random](#def-mar) given [predictors](Intro-to-GLMs.qmd#def-predictors) that are recorded for everyone,
 those predictors can correct it.
+In this section, $\Outvar$ is again the variable with missing values,
+$R$ is its [observation indicator](#def-observation-indicator),
+and $\Predvar$ stands for the predictors that are recorded for everyone.
 
 From here on,
 we treat the HERS women as a [sample](@sds:def-sample) from a larger [population](@sds:def-population),
@@ -395,7 +398,7 @@ and the recorded [data](@sds:def-data-set) can't confirm that assumption.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/incomplete-data/_def-sensitivity-analysis.qmd >}}
+{{< include _subfiles/incomplete-data/_def-mar-sensitivity-analysis.qmd >}}
 
 {{< slidebreak >}}
 

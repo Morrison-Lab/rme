@@ -7,7 +7,7 @@ adjusted for baseline LDL,
 among the women with a baseline value.
 Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills,
 so their year 1 LDL was higher than the model [predicts](Linear-models-overview.qmd#def-predicted-value).
-This [sensitivity analysis](#def-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm,
+This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm,
 and 0 to the imputed values in the placebo arm.
 
 ```{r}
