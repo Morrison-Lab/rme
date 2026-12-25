@@ -29,7 +29,7 @@ $$
 \\ &\quad \text{(logarithm of a product of two factors)}
 \\ &= \sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})}
 \\ &\quad + \sumover{\iobs : \outvari > 0} \logf{\probs_{+\iobs}(\vecf{\g})}
-+ \sumover{\iobs : \outvari > 0} \logf{\Lik_{+\iobs}(\vb)}
+\\ &\quad + \sumover{\iobs : \outvari > 0} \logf{\Lik_{+\iobs}(\vb)}
 \\ &\quad \text{(split the sum)}
 \ea
 $$ {#eq-sol-hurdle-loglik}

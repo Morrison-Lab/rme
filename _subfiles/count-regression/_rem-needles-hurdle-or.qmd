@@ -10,7 +10,8 @@ The "Zero-Inflation" block of @tbl-hurdle-nb models the [probability](@pds:def-p
 Its [odds ratio](binary-outcome-associations.qmd#def-OR) for homelessness is therefore 1 divided by the odds ratio for sharing at least one syringe.
 Turned around,
 the [estimated](@sds:def-estimate) [odds](@pds:def-odds) of sharing are `r round(hurdle_or, 2)` times as high for homeless participants as for the others.
-That odds ratio is not adjusted for the other [covariates](@sds:def-covariate), because homelessness is the only one in the first part.
+That odds ratio is not adjusted for the other [covariates](@sds:def-covariate),
+because homelessness is the only one in the first part.
 Its [confidence interval](@sds:def-confidence-interval) includes 1,
 so the study does not rule out equal odds.
 :::

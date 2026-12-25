@@ -6,6 +6,7 @@
 library(ggplot2)
 # expected number of participants at one count, from a fitted model
 expected_at <- function(fit, count) {
+  # the mean of the count part, before any truncation or zero-inflation
   mu <- exp(predict(fit, type = "link"))
   fam <- family(fit)$family
   pmf <- if (grepl("nbinom", fam)) {
