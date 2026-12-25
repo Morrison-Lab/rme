@@ -2,7 +2,10 @@ If our [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-gene
 
 -   an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
 -   a mean of 0
--   a [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)
+-   a [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked):
+    exactly $\ss(1-\leverage{ii})$ for $\resid_i$ (@eq-var-resid-leverage),
+    which is close to $\ss$ when the [leverage](@sds:def-leverage) is small,
+    and approximately 1 for $\stdresid_i$
 
 This mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) structure should be true **for every** value of $x$.
 

@@ -1,6 +1,6 @@
 :::{#def-stred}
 
-#### Standardized residuals
+#### Standardized residual, internally studentized residual
 
 For an ordinary linear model,
 the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $i$th residual is
@@ -9,10 +9,11 @@ $$
 \eSD{\resid_i} = \hat{\sigma}\sqrt{1-\leverage{ii}}
 $$
 
-so the standardized residual is
+so the **standardized residual**,
+also called the **internally studentized residual**, is
 
 $$
-\stdresid_i = \frac{\resid_i}{\eSD{\resid_i}}
+\stdresid_i \eqdef \frac{\resid_i}{\eSD{\resid_i}}
 = \frac{\resid_i}{\hat{\sigma}\sqrt{1-\leverage{ii}}}
 $$
 :::

@@ -28,7 +28,7 @@ for example by a [categorical predictor](https://morrison-lab.github.io/sds/data
 
 The test starts from absolute deviations from each group median:
 $$
-d_{gi} = |e_{gi} - \text{median}(e_{g1}, \ldots, e_{g,n_g})|.
+d_{gi} \eqdef \abs{\resid_{gi} - \text{median}(\resid_{g1}, \ldots, \resid_{g,\nobs_g})}.
 $$
 
 After ranking the pooled $d_{gi}$ values,
@@ -44,7 +44,7 @@ Small [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) 
 
 Levene's test transforms residuals to within-group absolute deviations:
 $$
-z_{gi} = |e_{gi} - c_g|,
+z_{gi} \eqdef \abs{\resid_{gi} - c_g},
 $$
 where $c_g$ is the group center.
 
@@ -70,11 +70,11 @@ computing absolute deviations from each group median,
 and applying a two-sample pooled-variance t test:
 let
 $$
-z_{ij} = |e_{ij} - \tilde e_i|,
+z_{ij} \eqdef \abs{\resid_{ij} - m_i},
 $$
 where
 $j$ indexes observations within group $i$,
-and $\tilde e_i$ is the median residual in group $i$.
+and $m_i$ is the median residual in group $i$.
 Then:
 $$
 t_{\text{BF}} =
@@ -103,16 +103,17 @@ indicates nonconstant residual variance.
 
 #### Shapiro--Wilk test (normality of standardized residuals)
 
-For ordered [standardized residuals](#def-stred)
-$r_{(1)} \le \cdots \le r_{(n)}$,
-the Shapiro--Wilk statistic is:
+Sort the [standardized residuals](#def-stred) from the smallest, $\stdresid_{(1)}$,
+to the largest, $\stdresid_{(\nobs)}$.
+The Shapiro--Wilk statistic is:
 $$
 W =
-\frac{\paren{\sum_{i=1}^n a_i r_{(i)}}^2}
-{\sum_{i=1}^n (r_i - \bar r)^2},
+\frac{\paren{\sumin a_i \stdresid_{(i)}}^2}
+{\sumin \paren{\stdresid_i - \bar{\stdresid}}^2},
 $$
-where $a_i$ are constants from normal-order-statistic moments.
-The numerator uses ordered residuals $r_{(i)}$,
+where $a_i$ are constants from normal-order-statistic moments,
+and $\bar{\stdresid}$ is the sample mean of the standardized residuals.
+The numerator uses the ordered residuals $\stdresid_{(i)}$,
 while the denominator uses the original (unordered) residuals.
 
 If residuals are Gaussian,
