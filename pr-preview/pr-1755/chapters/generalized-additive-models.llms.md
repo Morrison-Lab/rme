@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:34:20 (UTC)
+Last modified: 2026-12-25: 7:38:01 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2288,53 +2288,196 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 >
 > **Exercise 1** A cubic polynomial with one interior knot at $\xi$ uses the truncated power basis:
 >
-> $$f(X) = \beta_0 + \beta_1 X + \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)_+^3$$
+> $$f(X) = \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)_+^3  \tag{10}$$
 >
-> where $(u)_+ = \max(u,0)$.
+> Here $(u)_+ = \max(u,0)$ is the positive part of $u$.
 >
-> **(a)** Write $f(X)$ as two cubics: $f_1(X)$ for $X < \xi$ and $f_2(X)$ for $X \ge \xi$.
->
-> **(b)** Show $f_1(\xi) = f_2(\xi)$ (continuity).
->
-> **(c)** Show the first derivatives match at $\xi$.
->
-> **(d)** Show the second derivatives match at $\xi$.
->
-> **(e)** Do the third derivatives match? What order of smoothness does this cubic spline achieve?
+> Express $f(X)$ as two [cubics](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial), $f_1(X)$ for $X< \xi$ and $f_2(X)$ for $X\ge \xi$.
 
 > **NOTE:**
 >
-> *Solution 1*. **(a)** For $X < \xi$: $(X-\xi)_+ = 0$, giving $f_1(X) = \beta_0 + \beta_1 X + \beta_2 X^2 + \beta_3 X^3$. For $X \ge \xi$: $f_2(X) = f_1(X) + \beta_4(X-\xi)^3$.
+> *Solution 1*.
 >
-> **(b)** At $X=\xi$: $(X-\xi)_+^3 = 0$, so $f_2(\xi) = f_1(\xi)$. $\checkmark$
+> For $X< \xi$, the positive part is zero. Substituting that value into [Equation 10](#eq-spline-truncated-basis) leaves the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$:
 >
-> **(c)** $f_2^{\prime}(X) = f_1^{\prime}(X) + 3\beta_4(X-\xi)_+^2$. At $X=\xi$: $(X-\xi)_+^2 = 0$, so the derivatives agree. $\checkmark$
+> $$\begin{aligned}
+> f_1(X)
+> &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 \cdot 0^3
+> && \text{(for } X< \xi \text{, } (X-\xi)_+ = 0 \text{)} \\
+> &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3
+> && \text{(} 0^3 = 0 \text{, so the last term drops out)}
+> \end{aligned}
+> \tag{11}$$
 >
-> **(d)** $f_2^{\prime\prime}(X) = f_1^{\prime\prime}(X) + 6\beta_4(X-\xi)_+$. At $X=\xi$: $(X-\xi)_+ = 0$. $\checkmark$
+> For $X\ge \xi$, the positive part is $X- \xi$. Substituting that value into [Equation 10](#eq-spline-truncated-basis) adds one cubic term to $f_1$:
 >
-> **(e)** $f_1^{\prime\prime\prime} = 6\beta_3$ and $f_2^{\prime\prime\prime} = 6\beta_3 + 6\beta_4$ for $X > \xi$. These differ (unless $\beta_4=0$). The truncated power basis gives a **cubic spline**: continuous with continuous 1st and 2nd derivatives, but a jump in the 3rd derivative at each knot.
+> $$\begin{aligned}
+> f_2(X)
+> &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)^3
+> && \text{(for } X\ge \xi \text{, } (X-\xi)_+ = X-\xi \text{)} \\
+> &= f_1(X) + \beta_4 (X-\xi)^3
+> && \text{(the first four terms are } f_1(X) \text{)}
+> \end{aligned}
+> \tag{12}$$
+
+> **NOTE:**
+>
+> **Exercise 2** Use the truncated power basis and the two [cubics](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise 1](#exr-spline-continuity).
+>
+> Show that $f_1$ and $f_2$ take the same value at the knot $\xi$.
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> Evaluate the difference between the two [cubics](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) at the knot:
+>
+> $$\begin{aligned}
+> f_2(\xi) - f_1(\xi)
+> &= \beta_4 (\xi-\xi)^3
+> && \text{(} f_2 = f_1 + \beta_4 (X-\xi)^3 \text{ at } X= \xi \text{)} \\
+> &= \beta_4 \cdot 0^3
+> && \text{(} \xi - \xi = 0 \text{)} \\
+> &= 0
+> && \text{(} 0^3 = 0 \text{)}
+> \end{aligned}
+> \tag{13}$$
+>
+> Adding $f_1(\xi)$ to both sides of [Equation 13](#eq-spline-continuity-value-diff) gives $f_2(\xi) = f_1(\xi)$. The function $f$ is therefore [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot.
+
+> **NOTE:**
+>
+> **Exercise 3** Use the truncated power basis and the two [cubics](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise 1](#exr-spline-continuity).
+>
+> Show that the first [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $f_1$ and $f_2$ agree at the knot $\xi$.
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Differentiate $f_2(X) = f_1(X) + \beta_4 (X-\xi)^3$ term by term, then evaluate the difference at the knot:
+>
+> $$\begin{aligned}
+> f_2^{\prime}(X)
+> &= f_1^{\prime}(X) + \beta_4 \cdot 3 (X-\xi)^2
+> && \text{(power rule applied to } (X-\xi)^3 \text{)} \\
+> f_2^{\prime}(\xi) - f_1^{\prime}(\xi)
+> &= 3 \beta_4 (\xi-\xi)^2
+> && \text{(subtract } f_1^{\prime}(\xi) \text{ and set } X= \xi \text{)} \\
+> &= 3 \beta_4 \cdot 0^2
+> && \text{(} \xi - \xi = 0 \text{)} \\
+> &= 0
+> && \text{(} 0^2 = 0 \text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> Adding $f_1^{\prime}(\xi)$ to both sides of [Equation 14](#eq-spline-continuity-first-derivative-diff) gives $f_2^{\prime}(\xi) = f_1^{\prime}(\xi)$.
+
+> **NOTE:**
+>
+> **Exercise 4** Use the truncated power basis and the two [cubics](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise 1](#exr-spline-continuity).
+>
+> Show that the [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $f_1$ and $f_2$ agree at the knot $\xi$.
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> Differentiate $f_2^{\prime}(X) = f_1^{\prime}(X) + 3 \beta_4 (X-\xi)^2$ term by term, then evaluate the difference at the knot:
+>
+> $$\begin{aligned}
+> f_2^{\prime\prime}(X)
+> &= f_1^{\prime\prime}(X) + 3 \beta_4 \cdot 2 (X-\xi)
+> && \text{(power rule applied to } (X-\xi)^2 \text{)} \\
+> &= f_1^{\prime\prime}(X) + 6 \beta_4 (X-\xi)
+> && \text{(} 3 \cdot 2 = 6 \text{)} \\
+> f_2^{\prime\prime}(\xi) - f_1^{\prime\prime}(\xi)
+> &= 6 \beta_4 (\xi-\xi)
+> && \text{(subtract } f_1^{\prime\prime}(\xi) \text{ and set } X= \xi \text{)} \\
+> &= 6 \beta_4 \cdot 0
+> && \text{(} \xi - \xi = 0 \text{)} \\
+> &= 0
+> && \text{(anything times zero is zero)}
+> \end{aligned}
+> \tag{15}$$
+>
+> Adding $f_1^{\prime\prime}(\xi)$ to both sides of [Equation 15](#eq-spline-continuity-second-derivative-diff) gives $f_2^{\prime\prime}(\xi) = f_1^{\prime\prime}(\xi)$.
+
+> **NOTE:**
+>
+> **Exercise 5** Use the truncated power basis and the two [cubics](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise 1](#exr-spline-continuity).
+>
+> State the highest order of [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) that is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot $\xi$, by comparing the third derivatives of $f_1$ and $f_2$.
+
+> **NOTE:**
+>
+> *Solution 5*. Differentiate $f_2^{\prime\prime}(X) = f_1^{\prime\prime}(X) + 6 \beta_4 (X-\xi)$ and $f_1^{\prime\prime}(X)$ once more:
+>
+> $$\begin{aligned}
+> f_1^{\prime\prime\prime}(X)
+> &= 6 \beta_3
+> && \text{(the third derivative of } \beta_3 X^3 \text{; lower powers vanish)} \\
+> f_2^{\prime\prime\prime}(X)
+> &= f_1^{\prime\prime\prime}(X) + 6 \beta_4
+> && \text{(derivative of } 6 \beta_4 (X-\xi) \text{)} \\
+> &= 6 \beta_3 + 6 \beta_4
+> && \text{(substitute } f_1^{\prime\prime\prime} = 6 \beta_3 \text{)} \\
+> f_2^{\prime\prime\prime}(\xi) - f_1^{\prime\prime\prime}(\xi)
+> &= 6 \beta_4
+> && \text{(subtract } 6 \beta_3 \text{)}
+> \end{aligned}
+> \tag{16}$$
+>
+> The difference in [Equation 16](#eq-spline-continuity-third-derivative-diff) is nonzero whenever $\beta_4 \ne 0$. So the third [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) jumps at the knot. The function and its first and [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot. Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot.
 
 ### 14.1.2 Smoothing spline penalty behavior (ISLRv2 Conceptual 2)
 
 > **NOTE:**
 >
-> **Exercise 2** The smoothing spline minimizes
+> **Exercise 6** The [smoothing spline](#def-smoothing-spline) minimizes the penalized [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss):
 >
-> $$\hat{g} = \arg\min_g \left\{ \sum_{i=1}^n (y_i - g(x_i))^2 + \lambda\int g^{\prime\prime}(t)^2 \, dt \right\}.$$
+> $$\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n(y_i - g(x_i))^2 + \lambda\int g^{\prime\prime}(t)^2 \, dt\right\}\mathclose{} \tag{17}$$
 >
-> **(a)** What is the limiting form of $\hat{g}$ as $\lambda\to \infty$?
+> Here $\lambda\ge 0$ is the penalty weight, and $g^{\prime\prime}$ is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $g$.
 >
-> **(b)** What is the limiting form as $\lambda\to 0$?
->
-> **(c)** For $\lambda\to 0$, is the training RSS equal to zero?
+> Determine the limiting form of $\hat{g}$ as $\lambda\to \infty$.
 
 > **NOTE:**
 >
-> *Solution 2*. **(a)** As $\lambda\to \infty$ the roughness penalty dominates. The only $g$ with $\int g^{\prime\prime}(t)^2\,dt = 0$ is a linear function $g(x) = a + bx$. So $\hat{g}$ converges to the ordinary least-squares line.
+> *Solution 6*. As $\lambda\to \infty$, the roughness penalty in [Equation 17](#eq-smoothing-spline-objective) dominates the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss). The penalty is zero only when $g^{\prime\prime}(t) = 0$ for all $t$. The only functions with a zero [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) everywhere are [linear functions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), $g(x) = a + b x$. So $\hat{g}$ converges to the ordinary least-squares line.
+
+> **NOTE:**
 >
-> **(b)** As $\lambda\to 0$ there is no penalty; the minimizer interpolates every training point: $g(x_i) = y_i$ for all $i$.
+> **Exercise 7** Use the [smoothing spline](#def-smoothing-spline) in [Equation 17](#eq-smoothing-spline-objective), defined in [Exercise 6](#exr-smoothing-penalty).
 >
-> **(c)** Yes. Interpolation means training RSS $= 0$ – the overfit extreme.
+> Determine the limiting form of $\hat{g}$ as $\lambda\to 0$.
+
+> **NOTE:**
+>
+> *Solution 7*. As $\lambda\to 0$, the roughness penalty in [Equation 17](#eq-smoothing-spline-objective) vanishes. Only the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is left to minimize. That sum is smallest when $g(x_i) = y_i$ for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). So $\hat{g}$ becomes a function that interpolates every training point.
+
+> **NOTE:**
+>
+> **Exercise 8** Use the [smoothing spline](#def-smoothing-spline) in [Equation 17](#eq-smoothing-spline-objective), defined in [Exercise 6](#exr-smoothing-penalty).
+>
+> Determine the training [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of $\hat{g}$ as $\lambda\to 0$.
+
+> **NOTE:**
+>
+> *Solution 8*. As $\lambda\to 0$, the [spline](#def-spline) interpolates every training point, so $\hat{g}(x_i) = y_i$ for each $i$. Each residual is then zero:
+>
+> $$\begin{aligned}
+> \operatorname{RSS}
+> &= \sum_{i=1}^n(y_i - \hat{g}(x_i))^2
+> && \text{(definition of the training residual sum of squares)} \\
+> &= \sum_{i=1}^n0^2
+> && \text{(each residual is zero under interpolation)} \\
+> &= 0
+> && \text{(a sum of zeros is zero)}
+> \end{aligned}
+> \tag{18}$$
+>
+> So the training [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is zero, which is the overfit extreme.
 
 > **NOTE:**
 >
@@ -2355,7 +2498,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > \\ &= \operatorname{RSS}(g_{\text{line}})
 > && \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{19}$$
 >
 > Neither term on the left is negative, so each is at most $\operatorname{RSS}(g_{\text{line}})$. Therefore $\operatorname{RSS}(\hat{g}_\lambda) \le \operatorname{RSS}(g_{\text{line}})$, and $\text{Rough}(\hat{g}_\lambda) \le \operatorname{RSS}(g_{\text{line}}) / \lambda$, which goes to 0 as $\lambda\to \infty$.
 >
@@ -2383,7 +2526,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 > **NOTE:**
 >
-> *Proof*. Write $\operatorname{RSS}(g) \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2$ and $\text{Rough}(g) \stackrel{\text{def}}{=}\int g^{\prime\prime}(t)^2 \, dt$. Let $g_0$ be the [natural cubic spline](#def-natural-cubic-spline) that has its [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) at the $x_{i}$ and passes through every [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). There is such a [spline](#def-spline) because the $x_{i}$ are distinct, and its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is 0. For every $\lambda> 0$:
+> *Proof*. This proof combines the solutions to [Exercise 7](#exr-smoothing-penalty-zero) and [Exercise 8](#exr-smoothing-penalty-training-rss). Write $\operatorname{RSS}(g) \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2$ and $\text{Rough}(g) \stackrel{\text{def}}{=}\int g^{\prime\prime}(t)^2 \, dt$. Let $g_0$ be the [natural cubic spline](#def-natural-cubic-spline) that has its [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) at the $x_{i}$ and passes through every [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). There is such a [spline](#def-spline) because the $x_{i}$ are distinct, and its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is 0. For every $\lambda> 0$:
 >
 > $$\begin{aligned}
 > \operatorname{RSS}(\hat{g}_\lambda)
@@ -2394,7 +2537,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > \\ &= \lambda\text{Rough}(g_0)
 > && \text{(} \operatorname{RSS}(g_0) = 0 \text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{20}$$
 >
 > The number $\text{Rough}(g_0)$ does not depend on $\lambda$, so $\operatorname{RSS}(\hat{g}_\lambda) \to 0$ as $\lambda\to 0$. Every squared [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) then goes to 0 too, so $\hat{g}_\lambda(x_{i}) \to y_{i}$ for every $i$. By [Remark 4](#rem-smoothing-spline-natural-cubic), $\hat{g}_\lambda$ is a natural cubic spline with knots at the $x_{i}$. At any $x$, $\hat{g}_\lambda(x)$ is a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of the values of $\hat{g}_\lambda$ at the knots. Those values approach the $y_{i}$, which are the values of $g_0$, so $\hat{g}_\lambda$ approaches $g_0$.
 
@@ -2422,13 +2565,13 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 3** Use the `Wage` dataset from the `ISLR2` package [\[1\]](#ref-james2021islr2e), with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) `wage` and [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) `age`.
+> **Exercise 9** Use the `Wage` dataset from the `ISLR2` package [\[1\]](#ref-james2021islr2e), with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) `wage` and [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) `age`.
 >
 > Use [10-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$ for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) `wage` from `age`, and plot the [CV errors](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) for degrees 1 through 10.
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 9*.
 >
 > ## R
 >
@@ -2486,13 +2629,13 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 4** Use the `Wage` data and the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$ that [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chose in [Exercise 3](#exr-wage-polynomial-cv).
+> **Exercise 10** Use the `Wage` data and the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$ that [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chose in [Exercise 9](#exr-wage-polynomial-cv).
 >
 > Fit the degree-$d^*$ [polynomial regression](#def-polynomial-regression) of `wage` on `age`, and plot it with a 95% confidence band.
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 10*.
 >
 > ## R
 >
@@ -2537,13 +2680,13 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 5** Use the `Wage` data from [Exercise 3](#exr-wage-polynomial-cv), with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) `wage` and [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) `age`.
+> **Exercise 11** Use the `Wage` data from [Exercise 9](#exr-wage-polynomial-cv), with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) `wage` and [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) `age`.
 >
 > Use [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the number of cut-points $K^*$ for a step-function model of `wage` on `age`, and plot the chosen step-function fit.
 
 > **NOTE:**
 >
-> *Solution 5*. A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so `cut(age, K + 1)` makes it.
+> *Solution 11*. A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so `cut(age, K + 1)` makes it.
 >
 > ## R
 >
@@ -2619,24 +2762,33 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 6** The **backfitting algorithm** [\[7, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model $Y = \alpha+ \sum_j f_j(X_j) + \varepsilon$ by iteratively smoothing partial residuals.
+> **Exercise 12** The **backfitting algorithm** [\[7, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model $Y= \alpha+ \sum_j f_j(X_j) + \varepsilon$ by iteratively smoothing partial residuals. Consider $p=2$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with linear component smoothers $\hat{f_j}(X_j) = \hat{\beta}_j X_j$. The backfitting algorithm starts from $\hat{\alpha} = {\bar{y}}$ and $\hat{f_1} = \hat{f_2} = 0$.
 >
-> For $p=2$ predictors with linear component smoothers $\hat{f_j}(X_j) = \hat{\beta}_j X_j$:
+> It then repeats two updates until convergence, in Gauss–Seidel order. Each update re-centers the new $\hat{f_j}$ immediately, so the centered $\hat{f_1}$ is used when computing $r_2$.
 >
-> 1.  Initialise: $\hat{\alpha} = \bar{y}$, $\hat{f_1} = \hat{f_2} = 0$.
-> 2.  Repeat until convergence (Gauss–Seidel order — re-centre each $\hat{f_j}$ immediately, so the centred $\hat{f_1}$ is used when computing $r_2$):
->     1.  $r_1 \leftarrow y - \hat{\alpha} - \hat{f_2}(x_2)$; regress $r_1$ on $x_1$ to update $\hat{f_1}$; $\hat{f_1} \leftarrow \hat{f_1} -
->         \overline{\hat{f_1}}$.
->     2.  $r_2 \leftarrow y - \hat{\alpha} - \hat{f_1}(x_1)$; regress $r_2$ on $x_2$ to update $\hat{f_2}$; $\hat{f_2} \leftarrow \hat{f_2} -
->         \overline{\hat{f_2}}$.
+> The first update computes the partial residuals $r_1$ and regresses them on $x_1$:
 >
-> **(a)** Implement this on simulated data with known true coefficients.
+> $$\begin{aligned}
+> r_1 &\gets y- \hat{\alpha} - \hat{f_2}(x_2), \\
+> \hat{f_1} &\gets \text{linear fit of } r_1 \text{ on } x_1, \\
+> \hat{f_1} &\gets \hat{f_1} - \overline{\hat{f_1}}.
+> \end{aligned}
+> \tag{21}$$
 >
-> **(b)** Verify the coefficients match `lm(y ~ x1 + x2)`.
+> The second update computes the partial residuals $r_2$ and regresses them on $x_2$:
+>
+> $$\begin{aligned}
+> r_2 &\gets y- \hat{\alpha} - \hat{f_1}(x_1), \\
+> \hat{f_2} &\gets \text{linear fit of } r_2 \text{ on } x_2, \\
+> \hat{f_2} &\gets \hat{f_2} - \overline{\hat{f_2}}.
+> \end{aligned}
+> \tag{22}$$
+>
+> Implement this algorithm on simulated data with known true coefficients.
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 12*.
 >
 > ## R
 >
@@ -2660,12 +2812,8 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 >   f2 <- b2 * x2
 >   f2 <- f2 - mean(f2)
 > }
-> lm_fit <- lm(y ~ x1 + x2)
 > cat(sprintf("Backfitting: b1=%.4f, b2=%.4f\n", b1, b2))
 > #> Backfitting: b1=3.0106, b2=-1.5267
-> cat(sprintf("lm():        b1=%.4f, b2=%.4f\n",
->             coef(lm_fit)[2], coef(lm_fit)[3]))
-> #> lm():        b1=3.0106, b2=-1.5267
 > ```
 >
 > ## Python
@@ -2686,6 +2834,40 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 >     r2 = y - alpha_hat - f1
 >     b2 = float(np.cov(x2, r2)[0, 1] / np.var(x2, ddof=1))
 >     f2 = b2*x2 - (b2*x2).mean()
+> print(f"Backfitting: b1={b1:.4f}, b2={b2:.4f}")
+> ```
+>
+> The data were simulated with true coefficients $3$ and $-1.5$, and the backfitting [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) land close to them.
+
+> **NOTE:**
+>
+> **Exercise 13** Use the simulated data and the backfitting [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Exercise 12](#exr-backfitting).
+>
+> Verify that the backfitting coefficients match the coefficients from `lm(y ~ x1 + x2)`.
+
+> **NOTE:**
+>
+> *Solution 13*. The code reuses the data and the fitted objects from [Solution 12](#sol-backfitting), so the two solutions must stay on one page.
+>
+> ## R
+>
+> Show R code
+>
+> ``` downlit
+> lm_fit <- lm(y ~ x1 + x2)
+> cat(sprintf("Backfitting: b1=%.4f, b2=%.4f\n", b1, b2))
+> #> Backfitting: b1=3.0106, b2=-1.5267
+> cat(sprintf("lm():        b1=%.4f, b2=%.4f\n",
+>             coef(lm_fit)[2], coef(lm_fit)[3]))
+> #> lm():        b1=3.0106, b2=-1.5267
+> ```
+>
+> ## Python
+>
+> Show R code
+>
+> ``` python
+> # Not run: the rme render has no Python environment.
 > X_ols = np.column_stack([np.ones(n), x1, x2])
 > b_ols = np.linalg.lstsq(X_ols, y, rcond=None)[0]
 > print(f"Backfitting: b1={b1:.4f}, b2={b2:.4f}")
