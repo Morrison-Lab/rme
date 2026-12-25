@@ -14,7 +14,8 @@ $$ {#eq-est-sd-resid}
 The **standardized residual**,
 also called the **internally studentized residual**,
 is the [residual](#def-resid-fitted) $\resid_i$ divided by its [estimated](@sds:def-estimate)
-[standard deviation](@pds:def-sd) $\eSD{\resid_i}$ (@eq-est-sd-resid):
+[standard deviation](@pds:def-sd) $\eSD{\resid_i}$ (@eq-est-sd-resid)
+[@wikipedia_standardized_residual; @wikipedia_internally_studentized_residual]:
 
 $$
 \stdresid_i \eqdef \frac{\resid_i}{\eSD{\resid_i}}
