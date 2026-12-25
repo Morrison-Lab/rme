@@ -19,8 +19,8 @@ The [mean of the variable is the risk of the event](@pds:thm-bernoulli-mean)
 over the time that the study covers:
 $\E{\Outvar} = \Pr(\Outvar = 1)$.
 
-When you read "outcome" alone,
-use the sentence around it to decide which one it refers to: <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+When you read "outcome" alone, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+use the sentence around it to decide which one it refers to:
 a "rare outcome" is an event,
 and an "outcome of 2,500 grams" is a value of a variable. <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 In probability, the word has a third meaning:
