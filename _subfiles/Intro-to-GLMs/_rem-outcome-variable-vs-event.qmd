@@ -9,7 +9,7 @@ People use "outcome" alone for both: <!-- check-term-links: allow: the word itse
 
 - "The [risk](logistic-regression.qmd#def-risk-epi) of the outcome" refers to the [event](#def-outcome-event), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
   because a risk is the [probability](@pds:def-probability) that something happens.
-- "The [mean](@pds:def-expectation) of the outcome" refers to the variable,
+- "The [mean](@pds:def-expectation) of the outcome" refers to the variable, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
   because only a number has a mean.
 
 If a [binary outcome](@sds:def-binary-var) variable is coded 1 for people with the event and 0 for everyone else,

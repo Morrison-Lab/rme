@@ -9,6 +9,6 @@ Every baby has a weight, <!-- check-term-links: allow: how heavy a baby is, not 
 so there is no [event](#def-outcome-event) that happens to some babies and not to others.
 
 We could make one by choosing a cutoff: <!-- check-term-links: allow: a number that splits the weights, not a rejection cutoff -->
-low birthweight, a weight below 2,500 grams, is an [outcome event](#def-outcome-event),
+low birthweight, a weight below 2,500 grams, is an [outcome event](#def-outcome-event), <!-- check-term-links: allow: how heavy a baby is, not a weight in a weighted average -->
 and the [binary variable](@sds:def-binary-var) that records it is a second outcome variable.
 :::
