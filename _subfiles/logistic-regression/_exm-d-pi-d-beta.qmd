@@ -25,6 +25,6 @@ $$
 \ea
 $$ {#eq-d-pi-d-beta-exm}
 
-To a first-order approximation,
+To first order,
 an increase of 0.01 in the coefficient of the covariate raises this person's [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) by $0.01 \cdot 1/2 = 0.005$.
 :::

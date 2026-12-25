@@ -13,8 +13,8 @@ $$\llik_i(\prob_i) = \outvar_i \logodds_i - \logf{1+\odds_i}$$ {#eq-logistic-log
 :::
 
 ::: proof
-Using [log-odds as a function of probability](#thm-logodds-pi)
-and [one plus odds in terms of non-event probability](#cor-inverse-odds-nonevent):
+Using the [log-odds as a function of probability](#thm-logodds-pi) theorem
+and the [one plus odds in terms of non-event probability](#cor-inverse-odds-nonevent) corollary:
 
 $$
 \ba
