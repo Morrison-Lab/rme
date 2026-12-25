@@ -10,6 +10,7 @@ where the treatment has an [interaction](#def-interaction) with severity.
 We compare its treatment [coefficient](#def-linear-predictor)
 with the result of [G-computation](#sec-causal-g-computation):
 
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
 ```{r}
 #| label: linear-adjustment-omitted
 #| code-fold: show
@@ -57,7 +58,7 @@ the treatment coefficient and G-computation agree with each other,
 but both are wrong.
 The model without the interaction makes the lines parallel,
 as @fig-linear-adjustment-omitted shows,
-so it cannot fit all four means.
+so it cannot fit all four [means](@sds:def-sample-mean).
 
 :::{#fig-linear-adjustment-omitted}
 
@@ -79,7 +80,8 @@ plot_severity_lines(fitted(fit_without)) +
   )
 ```
 
-Fitted means without the interaction (lines) and true means (open circles)
+[Fitted means](#def-fitted-value) without the [interaction](#def-interaction) (lines)
+and true [means](@sds:def-sample-mean) (rings)
 in @exm-linear-adjustment-omitted.
 
 :::

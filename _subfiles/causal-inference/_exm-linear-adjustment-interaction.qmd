@@ -12,7 +12,7 @@ The model needs an [interaction](#def-interaction) between treatment and severit
 $$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l + 10 a l$$ {#eq-linear-adjustment-severe}
 
 The [coefficient](#def-linear-predictor) of the treatment, 2, is now the effect in mild patients only.
-A proportion 0.4 of the patients are severe,
+A [proportion](@mds:def-proportion) 0.4 of the patients are severe,
 so $\E{L} = 0.4$.
 By @thm-linear-adjustment-interaction:
 
@@ -47,8 +47,8 @@ plot_severity_lines(c(8, 18, 10, 30)) +
   ggplot2::annotate("text", x = 0.42, y = 15, label = "ATE = 6", hjust = 0)
 ```
 
-Mean outcome by severity and treatment in @exm-linear-adjustment-interaction.
-The average treatment effect is the gap between the lines at the mean severity, 0.4.
+Mean [outcome](#def-outcome) by severity and treatment in @exm-linear-adjustment-interaction.
+The [average treatment effect](#def-ate) is the gap between the lines at the mean severity, 0.4.
 
 :::
 

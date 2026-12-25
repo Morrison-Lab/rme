@@ -7,7 +7,7 @@
 In the [population](@sds:def-population) of @exm-exchangeability-strata,
 the [mean](@sds:def-sample-mean) [outcomes](#def-outcome) of the untreated patients are 8 (mild) and 18 (severe).
 Those of the treated patients are 10 (mild) and 20 (severe).
-One linear model with no [interaction](#def-interaction) gives all four means:
+One linear model with no [interaction](#def-interaction) gives all four [means](@sds:def-sample-mean):
 
 $$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l$$ {#eq-linear-adjustment-example}
 
@@ -46,7 +46,7 @@ plot_severity_lines <- function(outcome) {
 plot_severity_lines(c(8, 18, 10, 20))
 ```
 
-Mean outcome by severity and treatment in @exm-linear-adjustment.
+Mean [outcome](#def-outcome) by severity and treatment in @exm-linear-adjustment.
 The treated line is 2 higher than the untreated line at both severities.
 
 :::
