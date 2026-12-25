@@ -4,7 +4,7 @@
 :::{#exm-linear-adjustment-omitted}
 #### Leaving out an interaction that the model needs
 
-Suppose that we fit the model of @thm-linear-adjustment
+Suppose that we fit the model in @eq-linear-adjustment
 to the [population](@sds:def-population) of @exm-linear-adjustment-interaction,
 where the treatment has an [interaction](#def-interaction) with severity.
 We compare its treatment [coefficient](#def-linear-predictor)

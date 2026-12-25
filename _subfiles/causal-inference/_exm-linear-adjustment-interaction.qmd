@@ -10,7 +10,7 @@ instead of 20.
 The treatment now adds 2 in mild patients and 12 in severe patients.
 The model needs an [interaction](#def-interaction) between treatment and severity:
 
-$$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l + 10 a l$$ {#eq-linear-adjustment-severe}
+$$\condE{\Outvar}{\Trtvar = \trtvar, L = l} = 8 + 2 \trtvar + 10 l + 10 \trtvar l$$ {#eq-linear-adjustment-severe}
 
 The [coefficient](#def-linear-predictor) of the treatment, 2, is now the effect in mild patients only.
 A [proportion](@mds:def-proportion) 0.4 of the patients are severe,

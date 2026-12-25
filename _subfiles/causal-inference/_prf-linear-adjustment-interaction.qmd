@@ -3,15 +3,21 @@
 
 ::: proof
 
-The first five lines of @eq-linear-adjustment-steps
-do not use the model for the [outcome](#def-outcome),
-so they hold here too:
+The steps before the model for the [outcome](#def-outcome) are the same as in @eq-linear-adjustment-steps:
 
 $$
 \ba
 \text{ATE}
-&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
-&& \text{(consistency and exchangeability)}
+&\eqdef \E{\Outvar(1) - \Outvar(0)}
+&& \text{(definition of ATE)}
+\\&= \E{\Outvar(1)} - \E{\Outvar(0)}
+&& \text{(linearity of expectation)}
+\\&= \E{\condE{\Outvar(1)}{\vec{L}}} - \E{\condE{\Outvar(0)}{\vec{L}}}
+&& \text{(law of iterated expectations)}
+\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vec{L}}}
+&& \text{(conditional exchangeability)}
+\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
+&& \text{(consistency)}
 \\&= \E{\regcoef_0 + \regcoef_A \cdot 1 + \tprod{\vbeta_L}{\vec{L}} + 1 \cdot \tprod{\vbeta_{AL}}{\vec{L}}}
 \\&\quad - \E{\regcoef_0 + \regcoef_A \cdot 0 + \tprod{\vbeta_L}{\vec{L}} + 0 \cdot \tprod{\vbeta_{AL}}{\vec{L}}}
 && \text{(outcome model with interactions)}
@@ -23,5 +29,8 @@ $$
 && \text{(subtract the shared terms)}
 \ea
 $$ {#eq-linear-adjustment-interaction-steps}
+
+[Positivity](#def-positivity) makes both
+[conditional means](@pds:def-cond-expectation) in the fourth line defined.
 
 :::

@@ -9,7 +9,7 @@ the [mean](@sds:def-sample-mean) [outcomes](#def-outcome) of the untreated patie
 Those of the treated patients are 10 (mild) and 20 (severe).
 One linear model with no [interaction](#def-interaction) gives all four [means](@sds:def-sample-mean):
 
-$$\condE{\Outvar}{\Trtvar = a, L = l} = 8 + 2 a + 10 l$$ {#eq-linear-adjustment-example}
+$$\condE{\Outvar}{\Trtvar = \trtvar, L = l} = 8 + 2 \trtvar + 10 l$$ {#eq-linear-adjustment-example}
 
 By @thm-linear-adjustment, the [ATE](#def-ate) is the [coefficient](#def-linear-predictor) of the treatment, 2.
 It is the constant gap between the two lines in @fig-linear-adjustment.

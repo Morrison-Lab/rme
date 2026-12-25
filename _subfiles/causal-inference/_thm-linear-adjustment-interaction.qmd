@@ -12,13 +12,13 @@ and [positivity](#def-positivity) hold.
 Suppose also that the true [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar, \vec{L}}$
 of the [outcome](#def-outcome) is linear,
 with an [interaction](#def-interaction) between the treatment and each [covariate](#def-predictors),
-for $a \in \{0, 1\}$ and every possible $\vec{l}$:
+for $\trtvar \in \{0, 1\}$ and every possible $\vec{l}$:
 
 $$
-\condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}
-= \regcoef_0 + \regcoef_A a
+\condE{\Outvar}{\Trtvar = \trtvar, \vec{L} = \vec{l}}
+= \regcoef_0 + \regcoef_A \trtvar
 + \underbrace{\tp{\vbeta_L}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
-+ a \underbrace{\tp{\vbeta_{AL}}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
++ \trtvar \underbrace{\tp{\vbeta_{AL}}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
 $$ {#eq-linear-adjustment-interaction}
 
 Then the [ATE](#def-ate) is the treatment effect at the covariates' [mean](@pds:def-expectation) $\E{\vec{L}}$:
