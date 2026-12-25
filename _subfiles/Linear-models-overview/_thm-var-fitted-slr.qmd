@@ -42,7 +42,7 @@ The [rows](@lads:def-matrix-row) of $\mX$ are $(1, a_i)$, so:
 $$
 \ba
 \stprod{\mX}
-&= \sumin \pmat{1 \\ a_i}\pmat{1 & a_i}
+&= \sumin \pmat{1 \\ a_i}\pmat{1 & a_i} % <!-- check-macro-expansions: allow: a column times a row, with age values as entries -->
 && \text{(sum over the rows of } \mX \text{)}
 \\
 &= \sumin \pmat{1 & a_i \\ a_i & a_i^2}
