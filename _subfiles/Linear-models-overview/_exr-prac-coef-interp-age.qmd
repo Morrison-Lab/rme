@@ -1,0 +1,18 @@
+::: {#exr-prac-coef-interp-age}
+#### Interpreting the coefficient of a continuous covariate
+
+In the setting of @exr-prac-coef-interp,
+interpret $\ecoef{A}$.
+:::
+
+::: {.solution}
+
+$\ecoef{A} = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure
+per one-year increase in age,
+holding smoking status constant.
+Or equivalently:
+among people of the same smoking status,
+those who are one year older have,
+on average, 0.4 mmHg higher diastolic blood pressure.
+
+:::

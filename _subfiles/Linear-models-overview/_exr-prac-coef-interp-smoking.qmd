@@ -1,0 +1,15 @@
+::: {#exr-prac-coef-interp-smoking}
+#### Interpreting the coefficient of an indicator variable
+
+In the setting of @exr-prac-coef-interp,
+interpret $\ecoef{C}$.
+:::
+
+::: {.solution}
+
+$\ecoef{C} = 6$ mmHg is the estimated mean difference in diastolic blood pressure
+between current smokers and non-smokers of the same age.
+Smokers have, on average, 6 mmHg higher diastolic blood pressure
+than non-smokers of the same age.
+
+:::

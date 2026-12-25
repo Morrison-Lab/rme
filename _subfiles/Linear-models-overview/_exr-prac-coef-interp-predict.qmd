@@ -1,0 +1,20 @@
+::: {#exr-prac-coef-interp-predict}
+#### Predicting a mean from the coefficients
+
+In the setting of @exr-prac-coef-interp,
+predict mean diastolic blood pressure for a 50-year-old smoker.
+:::
+
+::: {.solution}
+
+$$
+\ba
+\estmeanf{a = 50, c = 1}
+&= \ecoef{0} + \ecoef{A} \cdot 50 + \ecoef{C} \cdot 1
+\\ &= 55 + 0.4 \cdot 50 + 6 \cdot 1
+\\ &= 55 + 20 + 6
+\\ &= 81 \text{ mmHg}
+\ea
+$$ {#eq-prac-coef-interp-predict}
+
+:::
