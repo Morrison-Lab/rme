@@ -50,7 +50,7 @@ We fit seven models.
 We chose 5 [bins](@sds:def-bin) with equal [counts](@sds:def-count) for the step function,
 so that each bin mean is an [average](@sds:def-sample-mean) of `r n / 5` observations.
 We gave the natural [cubic spline](#def-spline) 6 [degrees of freedom](#def-effective-degrees-of-freedom)
-and the [polynomial](@mds:def-polynomial) twice as many, to compare a stiff curve with a flexible one.
+and the [polynomial](@mds:def-polynomial) twice as many (not counting the [intercept term](@sds:def-slr-intercept)), to compare a stiff curve with a flexible one.
 @fig-method-comparison-overlay shows the fits with their 95% bands.
 
 ```{r}
@@ -94,6 +94,8 @@ from the smallest to the largest [observed value](@pds:def-realization) of $\pre
 
 $$\text{RMSE} = \sqrt{\avgto{j}{m} \devof{\est{f}(\predvar_j)}{f(\predvar_j)}^2}$$ {#eq-method-comparison-rmse}
 
+Here the RMSE compares each fit with the true curve,
+which we know because we simulated the [data](@sds:def-data-set).
 @tbl-method-comparison reports it,
 with the share of those values at which the band contains the true curve.
 
@@ -109,10 +111,12 @@ band_width <- function(m, at) {
   w <- b$upper - b$lower
   w[which.min(abs(b$x - at))]
 }
-width_ratio <- band_width("Degree-12 polynomial", min(grid$x)) /
-  band_width("Degree-12 polynomial", pi)
 fmt2 <- function(x) sprintf("%.2f", x)
-edf_reml <- sum(fits[["Smoothing spline (REML)"]]$edf)
+# not counting the intercept, like `df` in ns():
+edf_reml <- sum(fits[["Smoothing spline (REML)"]]$edf) - 1
+end_ratio <- function(m) band_width(m, min(grid$x)) / band_width(m, pi)
+width_ratio <- end_ratio("Degree-12 polynomial")
+reml_ratio <- end_ratio("Smoothing spline (REML)")
 # The takeaways depend on these facts:
 stopifnot(
   names(which.min(rmse)) == "Smoothing spline (REML)",
@@ -120,7 +124,7 @@ stopifnot(
   rmse[["Degree-12 polynomial"]] < rmse[["Natural cubic spline (6 df)"]],
   rmse[["LOESS (span = 0.5)"]] < rmse[["Natural cubic spline (6 df)"]],
   coverage[["Linear"]] < 0.2, coverage[["Natural cubic spline (6 df)"]] < 0.6,
-  width_ratio > 2, edf_reml > 7
+  width_ratio > 1.5 * reml_ratio, edf_reml > 7
 )
 ```
 
@@ -137,15 +141,17 @@ stopifnot(
   and its RMSE (`r fmt2(rmse[["Natural cubic spline (6 df)"]])`) is larger than that of the degree-12 [polynomial](@mds:def-polynomial) (`r fmt2(rmse[["Degree-12 polynomial"]])`).
 - **High-degree polynomials are least certain at the ends.**
   At the smallest [observed value](@pds:def-realization) of $\predvar$, the band of the degree-12 polynomial is `r sprintf("%.1f", width_ratio)` times as wide as it is at $\predvar = \pi$.
+  For the [smoothing spline](#def-smoothing-spline), that [ratio](@mds:def-ratio) is `r sprintf("%.1f", reml_ratio)`.
   This polynomial does well here because `r n` [observations](@sds:def-observation) cover the whole [interval](@mcs:def-interval).
-  With sparser [data](@sds:def-data-set), polynomials beyond [degree](@mds:def-polynomial-degree) 3 or 4 can take strange shapes near the ends [@james2021islr2e, §7.1].
+  Polynomials beyond [degree](@mds:def-polynomial-degree) 3 or 4 can take strange shapes near the ends [@james2021islr2e, §7.1],
+  and sparser [data](@sds:def-data-set) would make those shapes worse.
 - **A REML-selected [smoothing spline](#def-smoothing-spline) doesn't require a degrees-of-freedom choice.**
   The `df = 6` for the natural cubic spline was a modeler choice.
-  The REML smoothing spline picked its own smoothness from the data, `r sprintf("%.1f", edf_reml)` [effective degrees of freedom](#def-effective-degrees-of-freedom),
+  The REML smoothing spline picked its own smoothness from the data, `r sprintf("%.1f", edf_reml)` [effective degrees of freedom](#def-effective-degrees-of-freedom) without the [intercept term](@sds:def-slr-intercept),
   and it has the smallest RMSE here.
 - **LOESS follows the same broad shape as the smoothing spline.**
   With this [span](@lds:def-span) it flattens the humps, so its RMSE is larger (`r fmt2(rmse[["LOESS (span = 0.5)"]])`).
-  In practice, they matter for how a model can grow.
+  In practice, the two methods differ most in how a model can grow.
   `loess()` accepts at most four [predictors](Intro-to-GLMs.qmd#def-predictors) and has no way to add other terms.
   A spline is one more set of [columns](@lads:def-matrix-column) in a [regression model](Intro-to-GLMs.qmd#def-regression-model).
 - **Step functions are for categorization, not smoothing.**
