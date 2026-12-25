@@ -17,7 +17,6 @@ It is also called the
 **endogenous variable**,
 **target**,
 or
-**label**.
-
-and is typically denoted $Y$.
+**label**,
+and is typically denoted $\Outvar$.
 :::
