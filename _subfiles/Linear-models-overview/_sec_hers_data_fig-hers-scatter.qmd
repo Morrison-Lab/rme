@@ -1,5 +1,7 @@
 :::{#fig-hers-scatter}
 
+<!-- local-definition-ok: this figure plots LDL against age and BMI in 3D; the sds figure with this id plots glucose against BMI -->
+
 ```{r}
 #| code-fold: true
 #| fig-alt: "Two three-dimensional scatterplots of LDL against age and BMI, side by side, for patients not taking statins and patients taking statins. In both, the points form one wide cloud over ages from about 45 to 80 and BMI values from about 15 to 55, with no clear trend in LDL."
