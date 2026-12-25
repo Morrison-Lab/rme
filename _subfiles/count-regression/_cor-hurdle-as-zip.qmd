@@ -4,8 +4,8 @@
 At one [covariate pattern](@sds:def-covariate-pattern) and [exposure magnitude](@pds:def-exposure),
 consider a [hurdle Poisson regression model](#def-hurdle-reg) with parameters $\probs_+$ and $\mean_0$.
 By @thm-zip-as-hurdle,
-some [zero-inflated Poisson regression model](#def-zip-reg) with the same $\mean_0$ gives every [count](@sds:def-count) the same probability
-[if and only if](@mds:def-iff) the [probability](@pds:def-probability) $\probs_+$ of a positive count
+some [zero-inflated Poisson regression model](#def-zip-reg) with the same $\mean_0$ gives every [count](@sds:def-count) the same [probability](@pds:def-probability)
+[if and only if](@mds:def-iff) the probability $\probs_+$ of a positive count
 is smaller than it is under $\Pois(\mean_0)$:
 
 $$
