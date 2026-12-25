@@ -28,7 +28,7 @@ as in a standard Poisson regression model.
 
 Throughout this section, abbreviate
 $\pi \eqdef \pi(\vx)$
-and $\mean_0 \eqdef \E{Y \mid Z=0, \vX=\vx, T=t}$.
+and $\mu_0 \eqdef \E{Y \mid Z=0, \vX=\vx, T=t}$.
 Since the $Z=0$ arm is an ordinary Poisson regression model,
 $\mean_0 = t \exp{\eta(\vx)}$ by the [Poisson regression mean](count-regression.qmd#eq-mean-poisson),
 which is strictly positive whenever $t > 0$.
@@ -60,7 +60,7 @@ $$
 ::: {#exr-zinf-pmf}
 Expand $\P(Y=0 \mid \vX=\vx, T=t)$, $\P(Y=1 \mid \vX=\vx, T=t)$,
 and $\P(Y=y \mid \vX=\vx, T=t)$
-into expressions involving $\pi$ and $\mean_0$.
+into expressions involving $\pi$ and $\mu_0$.
 :::
 
 ::: {#sol-zinf-pmf .solution}
@@ -74,9 +74,9 @@ $$
 &= \pi \, \P(Y=0 \mid Z=1, \vX=\vx, T=t) \\
 &\phantom{={}} + (1-\pi) \, \P(Y=0 \mid Z=0, \vX=\vx, T=t) \\
 &\quad \text{(by Law of Total Probability; } Z \ind T \mid \vX\text{)} \\
-&= \pi \cdot 1 + (1-\pi) \exp{-\mean_0} \\
+&= \pi \cdot 1 + (1-\pi) \exp{-\mu_0} \\
 &\quad \text{(substituting the two conditional PMFs)} \\
-&= \pi + (1-\pi) \exp{-\mean_0} \\
+&= \pi + (1-\pi) \exp{-\mu_0} \\
 &\quad \text{(simplifying arithmetic)}
 \ea
 $$
@@ -89,9 +89,9 @@ $$
 &= \pi \, \P(Y=1 \mid Z=1, \vX=\vx, T=t) \\
 &\phantom{={}} + (1-\pi) \, \P(Y=1 \mid Z=0, \vX=\vx, T=t) \\
 &\quad \text{(by Law of Total Probability; } Z \ind T \mid \vX\text{)} \\
-&= \pi \cdot 0 + (1-\pi) \mean_0 \exp{-\mean_0} \\
+&= \pi \cdot 0 + (1-\pi) \mu_0 \exp{-\mu_0} \\
 &\quad \text{(since } \P(Y=1 \mid Z=1, \vX=\vx, T=t)=0\text{)} \\
-&= (1-\pi) \mean_0 \exp{-\mean_0} \\
+&= (1-\pi) \mu_0 \exp{-\mu_0} \\
 &\quad \text{(simplifying arithmetic)}
 \ea
 $$
@@ -104,9 +104,9 @@ $$
 &= \pi \, \P(Y=y \mid Z=1, \vX=\vx, T=t) \\
 &\phantom{={}} + (1-\pi) \, \P(Y=y \mid Z=0, \vX=\vx, T=t) \\
 &\quad \text{(by Law of Total Probability; } Z \ind T \mid \vX\text{)} \\
-&= \pi \cdot 0 + (1-\pi) \frac{\mean_0^y \exp{-\mean_0}}{y!} \\
+&= \pi \cdot 0 + (1-\pi) \frac{\mu_0^y \exp{-\mu_0}}{y!} \\
 &\quad \text{(since } \P(Y=y \mid Z=1, \vX=\vx, T=t)=0 \text{ for } y \geq 1\text{)} \\
-&= (1-\pi) \frac{\mean_0^y \exp{-\mean_0}}{y!} \\
+&= (1-\pi) \frac{\mu_0^y \exp{-\mu_0}}{y!} \\
 &\quad \text{(simplifying arithmetic)}
 \ea
 $$
