@@ -3,7 +3,7 @@
 
 Suppose that the conditions of @thm-prediction-error-mean hold.
 Then the [variance](@pds:def-variance) $\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}$ of the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^*$ is the [variance of the noise](@sds:def-irreducible-error)
-plus the variance of the [predicted value](Linear-models-overview.qmd#def-predicted-value):
+plus the variance of the [predicted value](Linear-models-overview.qmd#def-predicted-value) $\hat{\Outvar}^*$:
 
 $$
 \condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}

@@ -2,12 +2,12 @@
 #### Simulated prediction errors average about zero
 
 To see @thm-prediction-error-mean at work,
-we treat the fitted birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the truth.
+we treat the [fitted](@sds:def-fitted-model) birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the truth.
 We [simulate](@sds:def-simulation-study) the whole process 10,000 times:
 generate new [training data](@sds:def-training-set) with the same babies' ages and sexes,
 refit the model,
 [predict](@pds:def-prediction) the birthweight of a new boy born at 40 weeks,
-and compare the prediction with a birthweight generated for that boy.
+and compare the [prediction](@pds:def-prediction) with a birthweight generated for that boy.
 
 ```{r}
 #| label: prediction-error-mean-sim
@@ -34,16 +34,20 @@ c(mean = mean(sim_errors), sd = sd(sim_errors))
 #|   It is bell-shaped and centered at a dashed vertical line at zero,
 #|   and nearly all errors are between -600 and 600.
 ggplot2::ggplot(data.frame(error = sim_errors), ggplot2::aes(x = error)) +
-  ggplot2::geom_histogram(bins = 50, fill = "grey70", color = "white") +
+  ggplot2::geom_histogram(
+    binwidth = 50, boundary = 0, fill = "grey70", color = "white"
+  ) +
   ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
   ggplot2::labs(x = "Prediction error (g)", y = "Number of simulations")
 ```
 
-Simulated [prediction errors](@pds:def-prediction-error) for a new boy born at 40 weeks, with a dashed line at zero
+Simulated [prediction errors](@pds:def-prediction-error) for a new boy born at 40 weeks, with a dashed line at zero.
+Each bar covers 50 g, about a quarter of the [standard deviation](@pds:def-sd):
+wide enough that neighboring bars differ little by chance, and narrow enough to show the shape.
 
 :::
 
-A single prediction error is often a few hundred grams,
-but the errors [average](@sds:def-sample-mean) `r round(mean(sim_errors), 1)` g,
+A single [prediction error](@pds:def-prediction-error) is often a few hundred grams,
+but the [prediction errors](@pds:def-prediction-error) [average](@sds:def-sample-mean) `r round(mean(sim_errors), 1)` g,
 close to zero (@fig-prediction-error-sim).
 :::
