@@ -10,9 +10,9 @@ so each rejection of $H_0$ is a [false positive](@sds:def-false-positive).
 #| code-fold: true
 set.seed(204)
 n_sim <- 10000
-y_null <- fitted(bw_lm1) +
+y_null <- mean_sim +
   matrix(rnorm(n_bw * n_sim, sd = sigma_sim), nrow = n_bw)
-rss0_null <- colSums(qr.resid(qr(model.matrix(bw_lm1)), y_null)^2)
+rss0_null <- colSums(qr.resid(qr(x_full[, 1:3]), y_null)^2)
 rss1_null <- colSums(qr.resid(qr(x_full), y_null)^2)
 df_full <- n_bw - ncol(x_full)
 f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
