@@ -6,6 +6,7 @@ where $T_k > 0$ is the [exposure](@pds:def-exposure) of group $k$,
 and $\rate_k > 0$ is its [event rate](@pds:def-event-rate).
 Let $m$ be a [positive integer](@mcs:def-positive-integer).
 
-Derive the [conditional probability](@pds:def-conditional-prob) that $D_1 = d$ given $D_0 + D_1 = m$,
+Derive the [conditional probability](@pds:def-conditional-prob)
+that $D_1 = d$ given $D_0 + D_1 = m$,
 for $d = 0, 1, \lds, m$.
 :::

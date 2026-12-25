@@ -52,7 +52,8 @@ data.frame(d = 0:m_young, p = p_null) |>
   theme(legend.position = "bottom")
 ```
 
-[Probability](@pds:def-probability) of each number of smokers' deaths, if both groups have the same [event rate](@pds:def-event-rate)
+[Probability](@pds:def-probability) of each number of smokers' deaths,
+if both groups have the same [event rate](@pds:def-event-rate)
 
 :::
 
@@ -67,7 +68,11 @@ We compare it with the [Wald interval](@sds:def-wald-ci):
 fit_young <- glm(
   deaths ~ smoker + offset(log(years)),
   family = stats::poisson,
-  data = data.frame(deaths = deaths_young, years = years_young, smoker = c(1, 0))
+  data = data.frame(
+    deaths = deaths_young,
+    years = years_young,
+    smoker = as.integer(names(deaths_young) == "smoker")
+  )
 )
 stopifnot(fit_young$converged)
 wald_young <- exp(confint.default(fit_young, parm = "smoker"))
@@ -98,5 +103,6 @@ data.frame(
 In @tbl-exact-rate-test, both methods find a higher event rate among smokers.
 The Clopper-Pearson interval reaches about twice as high as the Wald one.
 The Wald interval treats the [log](@mds:def-natural-log) rate ratio as [Gaussian](@pds:def-normal),
-which is a poor approximation if one of the two [counts](@sds:def-count) is only 2.
+which is a poor approximation
+if one of the two [counts](@sds:def-count) is only 2.
 :::
