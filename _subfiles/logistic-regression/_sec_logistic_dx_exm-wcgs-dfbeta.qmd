@@ -1,0 +1,100 @@
+:::{#exm-wcgs-dfbeta}
+
+#### Influence on the BMI coefficient in the WCGS model
+
+@fig-wcgs-dfbetas shows
+how much each participant changes the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of body mass index (BMI).
+
+```{r}
+#| code-fold: true
+wcgs_influence <-
+  wcgs_individual |>
+  dplyr::mutate(
+    fitted_prob = fitted(chd_glm_individual),
+    dfbetas_bmi = dfbetas(chd_glm_individual)[, "bmi"]
+  )
+
+most_influential <-
+  wcgs_influence |>
+  dplyr::slice_max(abs(dfbetas_bmi), n = 1)
+
+chd_glm_without <-
+  chd_glm_individual |>
+  update(data = dplyr::filter(wcgs_individual, id != most_influential$id))
+stopifnot(chd_glm_without$converged)
+```
+
+:::{#fig-wcgs-dfbetas}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >-
+#|   Scatterplot of standardized dfbeta for body mass index against fitted
+#|   probability. Most points lie close to zero. Participants with coronary
+#|   heart disease are more spread out than those without, and one of them, at
+#|   a low fitted probability, lies far above all of the others.
+wcgs_influence |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = fitted_prob,
+    y = dfbetas_bmi,
+    shape = chd69,
+    colour = chd69
+  ) +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::geom_point() +
+  ggplot2::scale_shape_manual(values = c(No = 1, Yes = 16)) +
+  ggplot2::labs(
+    x = "Fitted probability of CHD",
+    y = "Standardized dfbeta for BMI",
+    colour = "CHD",
+    shape = "CHD"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Change in the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) from leaving out each participant,
+in [standard errors](@sds:def-SE), for the model in @tbl-chd-model-individual
+:::
+
+One participant stands out.
+This participant had CHD,
+did not smoke,
+and had a BMI of `r round(most_influential$bmi)` kg/m²
+and a cholesterol of `r most_influential$chol` mg/dL.
+
+@tbl-wcgs-dfbeta-refit compares the [approximate](#rem-dfbeta-one-step) [dfbeta](#def-dfbeta-logistic)
+with the change when we refit the model without this participant.
+
+:::{#tbl-wcgs-dfbeta-refit}
+
+```{r}
+#| code-fold: true
+most_influential_row <- which(wcgs_individual$id == most_influential$id)
+
+tibble::tibble(
+  Coefficient = names(coef(chd_glm_individual)),
+  `All participants` = coef(chd_glm_individual),
+  `Without this one` = coef(chd_glm_without),
+  Change = `All participants` - `Without this one`,
+  `Approximate dfbeta` = dfbeta(chd_glm_individual)[most_influential_row, ]
+) |>
+  knitr::kable(digits = 4)
+```
+
+[Coefficients](Intro-to-GLMs.qmd#def-linear-predictor) with and without the most influential participant
+:::
+
+The approximation is close to the change from refitting for every coefficient.
+Leaving out this participant reduces the BMI coefficient by
+`r round(100 * (1 - coef(chd_glm_without)[["bmi"]] / coef(chd_glm_individual)[["bmi"]]))`%,
+and the other coefficients of the [predictors](Intro-to-GLMs.qmd#def-predictors) change by at most
+`r round(100 * max(abs(1 - coef(chd_glm_without) / coef(chd_glm_individual))[c("age", "chol", "sbp", "smokeYes", "dibpatType A")]))`%.
+
+@vittinghoff2e [Section 5.4.2, pp. 175-176] studied a model
+that also had [interactions](Intro-to-GLMs.qmd#def-interaction) of BMI with cholesterol and with systolic blood pressure.
+The same participant stood out,
+and they stayed in the analysis,
+since nothing suggested that their measurements were wrong.
+:::

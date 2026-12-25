@@ -1,0 +1,14 @@
+:::{#def-partial-residual-logistic}
+
+#### Partial residual
+
+<!-- wiktionary-link: no-entry: partial residual -->
+
+The [**partial residual**](https://en.wikipedia.org/wiki/Partial_residual_plot) $\resid^{(p)}_{ij}$ of [observation](@sds:def-observation) $i$
+for [predictor](Intro-to-GLMs.qmd#def-predictors) $j$
+adds that predictor's term in the [fitted](@sds:def-fitted-model) [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+to the [working residual](#def-working-residual-logistic) $\resid^{(w)}_i$:
+
+$$\resid^{(p)}_{ij} \eqdef \ecoef{j} \predvar_{ij} + \resid^{(w)}_i$$ {#eq-partial-residual-logistic}
+
+:::

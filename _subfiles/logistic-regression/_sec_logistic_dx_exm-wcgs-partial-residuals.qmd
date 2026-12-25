@@ -1,0 +1,92 @@
+:::{#exm-wcgs-partial-residuals}
+
+#### Partial residuals for the WCGS model
+
+@fig-wcgs-partial-residuals compares a smooth curve through the [partial residuals](#def-partial-residual-logistic)
+with the straight line that the model assumes,
+for each of the four [continuous predictors](@sds:def-continuous-var).
+
+:::{#fig-wcgs-partial-residuals}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >-
+#|   Four panels, for age, body mass index, cholesterol, and systolic blood
+#|   pressure. In each panel a smooth curve with a shaded confidence band
+#|   rises from left to right close to a dashed straight line. The bands are
+#|   widest at the ends, where the curves bend away from the lines.
+continuous_predictors <- c(
+  age = "Age (years)",
+  bmi = "Body mass index (kg/m²)",
+  chol = "Cholesterol (mg/dL)",
+  sbp = "Systolic blood pressure (mmHg)"
+)
+
+# resid() centers each predictor's contribution at 0
+wcgs_partial <-
+  resid(chd_glm_individual, type = "partial") |>
+  tibble::as_tibble() |>
+  dplyr::select(dplyr::all_of(names(continuous_predictors))) |>
+  dplyr::mutate(
+    id = wcgs_individual$id,
+    working_weight = chd_glm_individual$weights
+  ) |>
+  tidyr::pivot_longer(
+    cols = dplyr::all_of(names(continuous_predictors)),
+    names_to = "predictor",
+    values_to = "partial_resid"
+  )
+
+wcgs_contribution <-
+  wcgs_individual |>
+  dplyr::select(id, dplyr::all_of(names(continuous_predictors))) |>
+  dplyr::mutate(dplyr::across(-id, as.numeric)) |>
+  tidyr::pivot_longer(
+    cols = -id,
+    names_to = "predictor",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(
+    .by = predictor,
+    line = coef(chd_glm_individual)[predictor] * (value - mean(value))
+  )
+
+wcgs_partial |>
+  dplyr::left_join(wcgs_contribution, by = c("id", "predictor")) |>
+  dplyr::mutate(predictor = continuous_predictors[predictor]) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = value) +
+  ggplot2::geom_smooth(
+    ggplot2::aes(y = partial_resid, weight = working_weight),
+    method = "loess",
+    formula = y ~ x
+  ) +
+  ggplot2::geom_line(ggplot2::aes(y = line), linetype = "dashed") +
+  ggplot2::facet_wrap(ggplot2::vars(predictor), scales = "free_x") +
+  ggplot2::coord_cartesian(ylim = c(-3, 3)) +
+  ggplot2::labs(
+    x = "Value of the predictor",
+    y = "Partial residual (log-odds)"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(panel.spacing = ggplot2::unit(1.5, "lines"))
+```
+
+Smoothed [partial residuals](#def-partial-residual-logistic) for the model in @tbl-chd-model-individual.
+The solid curves are weighted loess smooths with 95% [confidence bands](@sds:def-confidence-interval),
+and the dashed lines have the [slopes](@mds:def-slope) [estimated](@sds:def-estimate) by the model.
+:::
+
+Each curve stays close to its line in the middle of the panel,
+where most of the participants are.
+At the ends the curves bend more,
+but few participants are there and the bands are wide.
+The clearest departure is for age,
+where the curve falls until the early forties before it rises.
+@vittinghoff2e [Section 5.4.1] saw the same dip in a model with age alone,
+and a [quadratic](@mds:def-quadratic-polynomial) term for age did not [significantly](@sds:def-statistically-significant) improve the fit of that model.
+
+The individual partial residuals are left out of the figure,
+because they fall in two widely separated groups,
+one for participants with CHD and one for the others.
+:::

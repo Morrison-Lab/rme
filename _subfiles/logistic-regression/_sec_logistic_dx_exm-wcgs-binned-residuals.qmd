@@ -1,0 +1,91 @@
+:::{#exm-wcgs-binned-residuals}
+
+#### Binned residuals for the WCGS model
+
+@fig-wcgs-binned-residuals sorts the participants in two ways:
+by [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) and by cholesterol.
+
+```{r}
+#| code-fold: true
+n_bins <- 40
+
+wcgs_individual_dx <-
+  wcgs_individual |>
+  dplyr::mutate(
+    fitted_prob = fitted(chd_glm_individual),
+    response_resid = resid(chd_glm_individual, type = "response")
+  )
+
+wcgs_binned <-
+  wcgs_individual_dx |>
+  dplyr::select(
+    response_resid,
+    `Fitted probability` = fitted_prob,
+    `Cholesterol (mg/dL)` = chol
+  ) |>
+  dplyr::mutate(prob_for_se = `Fitted probability`) |>
+  tidyr::pivot_longer(
+    cols = c(`Fitted probability`, `Cholesterol (mg/dL)`),
+    names_to = "sorted_by",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(.by = sorted_by, bin = dplyr::ntile(value, n_bins)) |>
+  dplyr::summarize(
+    .by = c(sorted_by, bin),
+    value = mean(value),
+    binned_resid = mean(response_resid),
+    std_error = sqrt(sum(prob_for_se * (1 - prob_for_se))) / dplyr::n()
+  ) |>
+  dplyr::mutate(
+    outside = dplyr::if_else(abs(binned_resid) > 2 * std_error, "Yes", "No")
+  )
+
+n_outside <- wcgs_binned |> dplyr::count(sorted_by, wt = outside == "Yes")
+```
+
+:::{#fig-wcgs-binned-residuals}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels of binned residuals. In both the points scatter on both sides
+#|   of zero with no trend. Most lie between the two error-bound lines, and a
+#|   few lie outside them. The bounds widen as the fitted probability rises.
+wcgs_binned |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = value, y = binned_resid) +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::geom_line(ggplot2::aes(y = 2 * std_error), linetype = "dashed") +
+  ggplot2::geom_line(ggplot2::aes(y = -2 * std_error), linetype = "dashed") +
+  ggplot2::geom_point(ggplot2::aes(shape = outside), size = 2) +
+  ggplot2::scale_shape_manual(values = c(No = 1, Yes = 16)) +
+  ggplot2::facet_wrap(ggplot2::vars(sorted_by), scales = "free_x") +
+  ggplot2::labs(
+    x = "Mean value in the bin",
+    y = "Binned residual",
+    shape = "Outside the bounds"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    panel.spacing = ggplot2::unit(1.5, "lines")
+  )
+```
+
+[Binned residuals](#def-binned-residual) for the model in @tbl-chd-model-individual.
+Each marker stands for about `r round(nrow(wcgs_individual) / n_bins)` participants,
+and the dashed lines are 2 [standard errors](@sds:def-SE) from 0.
+:::
+
+Neither panel shows a trend.
+The number of [bins](@sds:def-bin) outside the dashed lines is
+`r n_outside$n[n_outside$sorted_by == "Fitted probability"]` of `r n_bins`
+when we sort by fitted probability,
+and `r n_outside$n[n_outside$sorted_by == "Cholesterol (mg/dL)"]` of `r n_bins`
+when we sort by cholesterol.
+If the model is correct, we expect about `r 0.05 * n_bins`,
+so these plots show no clear lack of fit.
+
+`performance::binned_residuals()` makes the same kind of plot,
+with [bounds from the exact binomial distribution](https://easystats.github.io/performance/reference/binned_residuals.html) by default.
+:::

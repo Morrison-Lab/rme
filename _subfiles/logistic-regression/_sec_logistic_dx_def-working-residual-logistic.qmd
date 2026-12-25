@@ -1,0 +1,14 @@
+:::{#def-working-residual-logistic}
+
+#### Working residual
+
+<!-- wiktionary-link: no-entry: working residual -->
+
+The **working residual** of [observation](@sds:def-observation) $i$ in a [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+is the [response residual](#def-response-residual-logistic) $\devof{\outvar_i}{\eprob(\vx_i)}$
+divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\eprob(\vx_i) \devof{1}{\eprob(\vx_i)}$
+of the [outcome](Intro-to-GLMs.qmd#def-outcome):
+
+$$\resid^{(w)}_i \eqdef \frac{\outvar_i - \eprob(\vx_i)}{\eprob(\vx_i) \devof{1}{\eprob(\vx_i)}}$$ {#eq-working-residual-logistic}
+
+:::

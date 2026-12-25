@@ -1,0 +1,18 @@
+:::{#def-binned-residual}
+
+#### Binned residual
+
+<!-- wiktionary-link: no-entry: binned residual -->
+
+Sort the [observations](@sds:def-observation) by their [fitted](@sds:def-fitted-model) [probabilities](@pds:def-probability),
+or by one [predictor](Intro-to-GLMs.qmd#def-predictors),
+and divide them into [bins](@sds:def-bin) of about equal size.
+The **binned residual** for bin $b$
+is the mean of the [response residuals](#def-response-residual-logistic) $\resid_i = \devof{\outvar_i}{\eprob(\vx_i)}$ in that bin:
+
+$$\samplemean{\resid}{b} \eqdef \frac{1}{m_b} \sum_{i \in b} \resid_i$$ {#eq-binned-residual}
+
+where $m_b$ is the number of observations in bin $b$,
+$\outvar_i$ is the [binary outcome](@sds:def-binary-var) of observation $i$,
+and $\eprob(\vx_i)$ is its fitted probability.
+:::

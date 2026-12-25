@@ -1,0 +1,84 @@
+[Residual](#def-response-residual-logistic) plots for grouped [data](@sds:def-data-set)
+need several participants in each [covariate pattern](@sds:def-covariate-pattern).
+Once a model has several [continuous predictors](@sds:def-continuous-var),
+nearly every participant has a covariate pattern of their own.
+
+The diagnostics in this section still work for such data.
+Two of them combine the residuals of many participants,
+and the third shows
+how much each participant changes the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+
+{{< slidebreak >}}
+
+The examples use the main-effects model in @tbl-chd-model-individual,
+[fitted](@sds:def-fitted-model) to individual-level data from the WCGS study.
+Following @vittinghoff2e [Section 5.2],
+the model leaves out one participant whose cholesterol was 645 mg/dL,
+and it can't use the `r sum(is.na(wcgs$chol))` participants with no cholesterol measurement.
+
+:::{#tbl-chd-model-individual}
+
+```{r}
+#| code-fold: show
+wcgs_individual <- wcgs |> dplyr::filter(chol < 645)
+
+chd_glm_individual <- glm(
+  chd69 == "Yes" ~ age + chol + bmi + sbp + smoke + dibpat,
+  data = wcgs_individual,
+  family = binomial(link = "logit")
+)
+stopifnot(chd_glm_individual$converged)
+
+chd_glm_individual |>
+  parameters::parameters() |>
+  parameters::print_md()
+```
+
+Main-effects model of CHD, with one record per WCGS participant
+:::
+
+### Binned residuals
+
+<!-- No slidebreak here: the heading shares its slide with the def-binned-residual div. -->
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-binned-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-binned-residual-bounds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-wcgs-binned-residuals.qmd >}}
+
+### Partial residuals
+
+<!-- No slidebreak here: the heading shares its slide with the def-working-residual-logistic div. -->
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-working-residual-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-partial-residual-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-partial-residual-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-wcgs-partial-residuals.qmd >}}
+
+### Influence on each coefficient
+
+<!-- No slidebreak here: the heading shares its slide with the def-dfbeta-logistic div. -->
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-dfbeta-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-dfbeta-one-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-wcgs-dfbeta.qmd >}}

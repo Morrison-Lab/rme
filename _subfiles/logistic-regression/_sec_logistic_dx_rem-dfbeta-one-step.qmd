@@ -1,0 +1,25 @@
+:::{#rem-dfbeta-one-step}
+
+#### A one-step approximation to dfbeta
+
+<!-- one-point-remark-ok: the last paragraph says which R functions compute the approximation -->
+
+Refitting the model once per [observation](@sds:def-observation) would be slow,
+so software approximates the [dfbeta](#def-dfbeta-logistic) from the fit with every observation [@pregibon1981logistic]:
+
+$$
+\dims{\Delta_i \evb}{p \times 1}
+\approx
+\dims{\inv{\qform{\matr{W}}{\mX}}}{p \times p}
+\dims{\vx_i}{p \times 1}
+\dims{\frac{\outvar_i - \eprob(\vx_i)}{1 - h_i}}{1 \times 1}
+$$ {#eq-dfbeta-one-step}
+
+where $\matr{W}$ is defined in @def-weighted-hat-matrix-glm,
+and $h_i$ is the [leverage](#def-leverage-glm) of observation $i$.
+
+In R, `dfbeta()` returns this approximation,
+and `dfbetas()` divides each change by a [standard error](@sds:def-SE) of the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor).
+The R manual [warns](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/influence.measures.html)
+that the approximation may be inadequate for an observation with high influence.
+:::

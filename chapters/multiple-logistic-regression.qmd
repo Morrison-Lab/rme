@@ -93,6 +93,10 @@ explains how [deviance residuals](#def-deviance-residual-logistic) are computed 
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx.qmd >}}
 
+## Diagnostics for individual-level data
+
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_individual.qmd >}}
+
 # Summary of definitions and results {.unnumbered}
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_comparison.qmd >}}
