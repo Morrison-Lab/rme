@@ -2,7 +2,7 @@
 
 #### Modified Poisson regression
 
-<!-- wiktionary-link: wrong-sense: modified -->
+<!-- wiktionary-link: no-entry: Modified -->
 **Modified Poisson regression** fits a [Poisson regression model](@sds:def-poisson-regression)
 to a [binary outcome](@sds:def-binary-var),
 and reports robust ("sandwich") [standard errors](@sds:def-SE)
