@@ -232,7 +232,7 @@ treating other event types as censored:
 
 #### Subdistribution Hazards Models (Fine-Gray Model)
 
-An alternative approach directly models the cumulative incidence function [@fine1999proportional].
+An alternative approach directly models the [cumulative incidence function](#def-cumulative-incidence) [@fine1999proportional].
 
 {{< slidebreak >}}
 

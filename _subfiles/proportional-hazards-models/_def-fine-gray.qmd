@@ -3,6 +3,8 @@
 
 <!-- no-graph: the definition covers every baseline and every set of coefficients -->
 
+<!-- check-example-placement: allow: @exm-fine-gray-mros follows, after a short list of the model's properties -->
+
 <!-- wiktionary-link: no-entry: Fine-Gray -->
 
 <!-- wiktionary-link: no-entry: proportional subdistribution hazards -->
