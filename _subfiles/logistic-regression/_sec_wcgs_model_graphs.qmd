@@ -1,12 +1,59 @@
-
 ### Models superimposed on data
 
-We can graph our fitted models on each scale (probability, [odds](binary-outcome-associations.qmd#def-odds),
-[log-odds](binary-outcome-associations.qmd#def-logodds)).
+We can graph our fitted models on each scale (probability, [odds](#def-odds),
+[log-odds](#def-logodds)).
+
+The code below computes the fitted log-odds and its standard error at each age.
+It takes a [95% interval on the log-odds scale](#thm-ci-logodds),
+then [converts both limits to probabilities](#thm-ci-prob).
+
+```{r}
+#| label: chd-fit-layers
+#| code-fold: true
+stopifnot(chd_glm_contrasts$converged)
+
+chd_fit_grid <- tidyr::expand_grid(
+  age = seq(min(wcgs$age), max(wcgs$age), by = 0.25),
+  dibpat = factor(levels(wcgs$dibpat), levels = levels(wcgs$dibpat))
+)
+chd_fit_link <- predict(
+  chd_glm_contrasts,
+  newdata = chd_fit_grid,
+  type = "link",
+  se.fit = TRUE
+)
+chd_fit_bands <- chd_fit_grid |>
+  mutate(
+    fitted = plogis(chd_fit_link$fit),
+    lower = plogis(chd_fit_link$fit - qnorm(0.975) * chd_fit_link$se.fit),
+    upper = plogis(chd_fit_link$fit + qnorm(0.975) * chd_fit_link$se.fit)
+  )
+
+# the same two layers go on all three figures
+chd_fit_layers <- list(
+  geom_ribbon(
+    data = chd_fit_bands,
+    aes(x = age, ymin = lower, ymax = upper, fill = dibpat),
+    alpha = 0.25,
+    inherit.aes = FALSE,
+    show.legend = FALSE
+  ),
+  geom_line(
+    data = chd_fit_bands,
+    aes(x = age, y = fitted, col = dibpat),
+    linewidth = 1,
+    inherit.aes = FALSE
+  )
+)
+```
 
 {{< slidebreak >}}
 
 #### probability scale
+
+@fig-fitted-probs-chd shows the fitted risks.
+Both bands are widest at the oldest ages,
+where the fitted risks are highest and the men are fewest.
 
 {{< include _subfiles/logistic-regression/_fig-fitted-probs-chd.qmd >}}
 
@@ -14,10 +61,15 @@ We can graph our fitted models on each scale (probability, [odds](binary-outcome
 
 #### odds scale
 
+@fig-fitted-odds-chd shows the same curves and bands on the odds scale.
+
 {{< include _subfiles/logistic-regression/_fig-fitted-odds-chd.qmd >}}
 
 {{< slidebreak >}}
 
 #### log-odds (logit) scale
+
+@fig-fitted-log-odds shows them on the log-odds scale,
+where the fitted model is a pair of straight lines.
 
 {{< include _subfiles/logistic-regression/_fig-fitted-log-odds.qmd >}}

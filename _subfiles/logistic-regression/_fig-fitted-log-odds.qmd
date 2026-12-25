@@ -1,21 +1,19 @@
 :::{#fig-fitted-log-odds}
 
 ```{r}
-
-chd_plot_logit_2 <-
-  chd_plot_logit +
-  geom_function(
-    fun = curve_type_A,
-    aes(col = "Type A")
-  ) +
-  geom_function(
-    fun = curve_type_B,
-    aes(col = "Type B")
-  )
-
+#| label: fitted-log-odds-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the probability of a CHD event against age,
+#|   with the vertical axis spaced in proportion to the log-odds.
+#|   The two fitted models are straight lines.
+#|   Each shaded band is narrowest near the middle ages and widens toward both ends.
+#|   Jagged thin lines and points show the observed proportions.
+chd_plot_logit_2 <- chd_plot_logit + chd_fit_layers
 print(chd_plot_logit_2)
 ```
 
-Fitted CHD [log-odds](binary-outcome-associations.qmd#def-logodds) by age and behavior pattern (log-odds scale)
+Fitted CHD [log-odds](#def-logodds) by age and behavior pattern (log-odds scale),
+with pointwise 95% confidence bands
 
 :::

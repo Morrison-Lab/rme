@@ -1,20 +1,19 @@
 :::{#fig-fitted-odds-chd}
 
 ```{r}
-
-chd_plot_odds_2 <-
-  chd_plot_odds +
-  geom_function(
-    fun = curve_type_A,
-    aes(col = "Type A")
-  ) +
-  geom_function(
-    fun = curve_type_B,
-    aes(col = "Type B")
-  )
+#| label: fitted-odds-chd-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the probability of a CHD event against age,
+#|   with the vertical axis spaced in proportion to the odds.
+#|   The fitted Type A curve and its shaded band
+#|   rise faster than the fitted Type B curve and its band.
+#|   Jagged thin lines and points show the observed proportions.
+chd_plot_odds_2 <- chd_plot_odds + chd_fit_layers
 print(chd_plot_odds_2)
 ```
 
-Fitted CHD [odds](binary-outcome-associations.qmd#def-odds) by age and behavior pattern (odds scale)
+Fitted CHD [odds](#def-odds) by age and behavior pattern (odds scale),
+with pointwise 95% confidence bands
 
 :::
