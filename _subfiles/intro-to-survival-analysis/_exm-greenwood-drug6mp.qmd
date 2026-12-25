@@ -1,0 +1,89 @@
+:::{#exm-greenwood-drug6mp}
+#### Greenwood's formula for the 6-MP patients
+
+@fig-greenwood-drug6mp shows the [Kaplan-Meier estimate](#def-KM-estimator) for the patients who received 6-MP,
+with a band of 1.96 [standard errors](@sds:def-SE) from Greenwood's formula (@thm-greenwood) on each side.
+
+::::{#fig-greenwood-drug6mp}
+
+```{r}
+#| label: greenwood-drug6mp-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Decreasing step function of time in weeks, from 1 at week 0,
+#|   with a shaded band around it.
+#|   The band starts with no width, appears at the first event in week 6,
+#|   and is widest after the last event in week 23.
+data("drug6mp", package = "KMsurv")
+km_6mp <- survival::survfit(
+  survival::Surv(t2, relapse) ~ 1,
+  data = drug6mp,
+  conf.type = "plain"
+)
+km_6mp_steps <- with(
+  summary(km_6mp, censored = TRUE),
+  tibble::tibble(
+    from = c(0, time),
+    to = c(time, max(time)),
+    estimate = c(1, surv),
+    se = c(0, std.err)
+  )
+)
+ggplot2::ggplot(km_6mp_steps) +
+  ggplot2::geom_rect(
+    ggplot2::aes(
+      xmin = from, xmax = to,
+      ymin = pmax(estimate - 1.96 * se, 0),
+      ymax = pmin(estimate + 1.96 * se, 1)
+    ),
+    alpha = 0.25
+  ) +
+  ggplot2::geom_step(
+    ggplot2::aes(x = from, y = estimate),
+    linewidth = 1
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "Time in remission (weeks)", y = "Survival probability") +
+  ggplot2::theme_bw()
+```
+
+[Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients,
+with pointwise bands of 1.96 Greenwood [standard errors](@sds:def-SE), cut off at 0 and 1.
+
+::::
+
+```{r}
+#| label: greenwood-drug6mp-counts
+#| code-fold: true
+events_6mp <- with(
+  summary(km_6mp),
+  tibble::tibble(time, d = n.event, r = n.risk, surv, se = std.err)
+)
+first_two <- events_6mp[1:2, ]
+greenwood_sum <- sum(first_two$d / (first_two$r * (first_two$r - first_two$d)))
+stopifnot(all.equal(first_two$surv[2] * sqrt(greenwood_sum), first_two$se[2]))
+```
+
+At week `r first_two$time[2]`, two event times have passed.
+At week `r first_two$time[1]`, `r first_two$d[1]` of the `r first_two$r[1]` patients at risk relapsed,
+and at week `r first_two$time[2]`, `r first_two$d[2]` of `r first_two$r[2]` did.
+The [sum](@mds:def-summation) in Greenwood's formula is:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\sum_{t_i \le `r first_two$time[2]`}\frac{d_i}{r_i(r_i-d_i)}
+&= \frac{`r first_two$d[1]`}{`r first_two$r[1]` \cdot `r first_two$r[1] - first_two$d[1]`}
++ \frac{`r first_two$d[2]`}{`r first_two$r[2]` \cdot `r first_two$r[2] - first_two$d[2]`}
+&& \text{(substitute the counts)}
+\\
+&\approx `r sprintf("%.5f", greenwood_sum)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-greenwood-drug6mp-sum}
+
+The estimate at that week is $\esurv(`r first_two$time[2]`) \approx `r sprintf("%.3f", first_two$surv[2])`$,
+so its standard error is about
+$`r sprintf("%.3f", first_two$surv[2])` \cdot \sqrt{`r sprintf("%.5f", greenwood_sum)`} \approx `r sprintf("%.3f", first_two$se[2])`$.
+The `survfit()` function reports the same standard error.
+:::

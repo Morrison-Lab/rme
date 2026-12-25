@@ -4,6 +4,10 @@
 
 {{< include _subfiles/intro-to-survival-analysis/_thm-var-NA-est.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-var-NA-drug6mp.qmd >}}
+
 ---
 
 Since $\surv(t)=\expf{-\cuhaz(t)}$, the Nelson-Aalen cumulative

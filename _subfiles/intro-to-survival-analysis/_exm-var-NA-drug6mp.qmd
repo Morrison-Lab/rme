@@ -1,0 +1,62 @@
+:::{#exm-var-NA-drug6mp}
+#### Two variance estimates for the 6-MP patients
+
+@fig-var-NA-drug6mp compares the [standard errors](@sds:def-SE) from the two lines of @eq-var-NA-cuhaz-est
+for the patients who received 6-MP.
+
+::::{#fig-var-NA-drug6mp}
+
+```{r}
+#| label: var-NA-drug6mp-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two increasing step functions of time in weeks, both starting at 0.
+#|   The one for the second line of the formula lies a little higher at every time,
+#|   and both rise most steeply at the last two events, in weeks 22 and 23.
+data("drug6mp", package = "KMsurv")
+na_6mp <- survival::survfit(survival::Surv(t2, relapse) ~ 1, data = drug6mp)
+na_6mp_se <- with(
+  summary(na_6mp),
+  tibble::tibble(
+    time,
+    reported = std.chaz,
+    `First line` = sqrt(
+      cumsum((n.event / n.risk) * (1 - n.event / n.risk) / n.risk)
+    ),
+    `Second line` = sqrt(cumsum(n.event / n.risk^2))
+  )
+)
+stopifnot(all.equal(na_6mp_se$reported, na_6mp_se$`Second line`))
+na_6mp_last <- tail(na_6mp_se, 1)
+
+na_6mp_se |>
+  tibble::add_row(time = 0, `First line` = 0, `Second line` = 0, .before = 1) |>
+  tidyr::pivot_longer(
+    c("First line", "Second line"),
+    names_to = "formula",
+    values_to = "se"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = time, y = se, color = formula, linetype = formula) +
+  ggplot2::geom_step(linewidth = 1) +
+  ggplot2::labs(
+    x = "Time in remission (weeks)",
+    y = "Standard error of the cumulative hazard",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Standard errors](@sds:def-SE) of the [Nelson-Aalen estimate](#def-na-cuhaz-est) for the 6-MP patients,
+from the two lines of @eq-var-NA-cuhaz-est.
+
+::::
+
+After the last [event](@pds:def-event), in week `r na_6mp_last$time`,
+the two standard errors are `r sprintf("%.3f", na_6mp_last[["First line"]])` and `r sprintf("%.3f", na_6mp_last[["Second line"]])`.
+The second line is always the larger one,
+because it leaves out a factor that is less than 1.
+The `survfit()` function reports the second line.
+:::

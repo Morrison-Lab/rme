@@ -2,9 +2,10 @@
 
 #### Variance of Nelson-Aalen estimator
 
-:::: notes
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is approximately:
-::::
+Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
+the numbers of [events](@pds:def-event) $d_i$ are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$,
+where $\haz_i$ is the [discrete-time hazard](#def-discrete-haz-risk) at event time $t_i$.
+Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is approximately:
 
 $$
 \begin{aligned}
@@ -14,4 +15,46 @@ $$
 \end{aligned}
 $${#eq-var-NA-cuhaz-est}
 
+The second line is close to the first when few of the people at risk have the event at any one time.
+
+:::
+
+::: proof
+The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the estimated hazards $\ehaz_i = d_i/r_i$:
+
+$$
+\ba
+\Varf{\ecuhaz_{NA}(t)}
+&= \Varf{\sum_{t_i \le t} \frac{d_i}{r_i}}
+&& \text{(definition of the estimator)}
+\\
+&= \sum_{t_i \le t} \Varf{\frac{d_i}{r_i}}
+&& \text{(independence)}
+\\
+&= \sum_{t_i \le t} \frac{1}{r_i^2} \Varf{d_i}
+&& \text{(variance of a constant times a variable)}
+\\
+&= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i \haz_i (1-\haz_i)
+&& \text{(binomial variance)}
+\\
+&= \sum_{t_i \le t} \frac{\haz_i (1-\haz_i)}{r_i}
+&& \text{(cancel } r_i \text{)}
+\ea
+$$ {#eq-var-NA-proof}
+
+Replacing each unknown $\haz_i$ with its [estimate](@sds:def-estimate) $d_i/r_i$ gives the first line of @eq-var-NA-cuhaz-est.
+When $d_i$ is small compared with $r_i$,
+the factor $1-d_i/r_i$ is close to 1,
+and leaving it out gives the second line:
+
+$$
+\ba
+\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}
+&\approx \frac{d_i/r_i}{r_i}
+&& \text{(} 1-d_i/r_i \approx 1 \text{)}
+\\
+&= \frac{d_i}{r_i^2}
+&& \text{(simplify the fraction)}
+\ea
+$$ {#eq-var-NA-approx}
 :::

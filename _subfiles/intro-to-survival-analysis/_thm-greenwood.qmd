@@ -1,0 +1,113 @@
+:::{#thm-greenwood}
+#### Greenwood's estimator for variance of Kaplan-Meier survival estimator
+
+Let $\cs_i \eqdef \Pr(T > t_i \mid T \ge t_i)$ be the [conditional probability](@pds:def-conditional-prob) of surviving past [event](@pds:def-event) time $t_i$.
+Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
+the numbers of people who survive past the event times, $r_i - d_i$,
+are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \cs_i}$.
+Then in large samples,
+Greenwood's formula [estimates](@sds:def-estimate) the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$:
+
+$$
+\varhf{\esurv(t)} = \esurv(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)}
+$$ {#eq-var-est-surv}
+
+[@klein2003survival, Section 4.2, eq. (4.2.2)]
+:::
+
+::: {.proof #understanding-greenwoods-formula-optional}
+Let $x_i \eqdef r_i - d_i$ be the number of people who survive past $t_i$,
+so that $\hat{\cs}_i = x_i/r_i$.
+Its [variance](@pds:def-variance) is:
+
+$$
+\ba
+\Varf{\hat{\cs}_i}
+&= \Varf{\frac{x_i}{r_i}}
+&& \text{(definition of } \hat{\cs}_i \text{)}
+\\
+&= \frac{1}{r_i^2} \Varf{x_i}
+&& \text{(variance of a constant times a variable)}
+\\
+&= \frac{1}{r_i^2}\, r_i \cs_i (1-\cs_i)
+&& \text{(binomial variance)}
+\\
+&= \frac{\cs_i (1-\cs_i)}{r_i}
+&& \text{(cancel } r_i \text{)}
+\ea
+$$ {#eq-var-cond-surv-est}
+
+The estimator and the [survival function](#def-surv-fn) are products over the event times,
+$\esurv(t) = \prod_{t_i \le t} \hat{\cs}_i$ and $\surv(t) = \prod_{t_i \le t} \cs_i$,
+so their ratio is:
+
+$$
+\ba
+\frac{\esurv(t)}{\surv(t)}
+&= \prod_{t_i \le t} \frac{\hat{\cs}_i}{\cs_i}
+&& \text{(ratio of the two products)}
+\\
+&= \prod_{t_i \le t} \paren{1+\frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&& \text{(add and subtract } \cs_i \text{ in the numerator)}
+\\
+&\approx 1+\sum_{t_i \le t} \frac{\hat{\cs}_i-\cs_i}{\cs_i}
+&& \text{(drop products of two or more deviations)}
+\ea
+$$ {#eq-km-ratio-approx}
+
+In large samples each deviation $\hat{\cs}_i-\cs_i$ is small,
+so a product of two or more of them is much smaller than the [sum](@mds:def-summation).
+The variance of the ratio is then:
+
+$$
+\ba
+\Varf{\frac{\esurv(t)}{\surv(t)}}
+&\approx \Varf{1+\sum_{t_i \le t} \frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&& \text{(@eq-km-ratio-approx)}
+\\
+&= \Varf{\sum_{t_i \le t} \frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&& \text{(adding a constant does not change a variance)}
+\\
+&= \sum_{t_i \le t} \Varf{\frac{\hat{\cs}_i-\cs_i}{\cs_i}}
+&& \text{(independence)}
+\\
+&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\hat{\cs}_i}
+&& \text{(} \cs_i \text{ is a constant)}
+\\
+&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\frac{\cs_i(1-\cs_i)}{r_i}
+&& \text{(@eq-var-cond-surv-est)}
+\\
+&= \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
+&& \text{(cancel } \cs_i \text{)}
+\ea
+$$ {#eq-var-km-ratio}
+
+Multiplying the ratio by the constant $\surv(t)$ multiplies its variance by $\surv(t)^2$:
+
+$$
+\Varf{\esurv(t)}
+= \surv(t)^2\, \Varf{\frac{\esurv(t)}{\surv(t)}}
+\approx \surv(t)^2 \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
+$$ {#eq-var-km-approx}
+
+To estimate this variance,
+replace $\surv(t)$ with $\esurv(t)$ and each $\cs_i$ with $\hat{\cs}_i = x_i/r_i$.
+Each term of the sum becomes:
+
+$$
+\ba
+\frac{1-\hat{\cs}_i}{\hat{\cs}_i r_i}
+&= \frac{1-x_i/r_i}{(x_i/r_i)\, r_i}
+&& \text{(definition of } \hat{\cs}_i \text{)}
+\\
+&= \frac{1-x_i/r_i}{x_i}
+&& \text{(cancel } r_i \text{)}
+\\
+&= \frac{r_i-x_i}{r_i x_i}
+&& \text{(multiply numerator and denominator by } r_i \text{)}
+\\
+&= \frac{d_i}{r_i(r_i-d_i)}
+&& \text{(definition: } x_i \eqdef r_i-d_i \text{)}
+\ea
+$$ {#eq-greenwood-term}
+:::
