@@ -49,9 +49,8 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
     Put a content page under the topic heading it belongs to in the "Chapters" menu, such as "Linear Models".
     Add every navbar page to `website.sidebar` too, in the same position,
     because the sidebar order sets the previous/next page links.
+    The sidebar sections use the same topics as the "Chapters" menu, so add the page to the matching one.
     Home stays out of the sidebar unless the opt-in `page-navigation.html` include is on (see the comments in `_quarto-website.yml`).
-  - `_quarto-book.yml` --- the book/PDF TOC: add to `book.chapters:` (directly or inside a `part:` grouping)
-    The sidebar sections and the book's parts use the same topics as the "Chapters" menu, so add the page to the matching one.
   - `_quarto-handout.yml` --- a curated PDF-handout subset with its own `render:` list;
     add the page here too if it belongs in the handouts
 - Word (`docx`) handouts are rendered only on request (`publish.yml`'s `word` dispatch input, or the repository variable `RME_RENDER_WORD=true`);
@@ -59,7 +58,7 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
 - `_quarto.yml` repeats the website profile's format names (`html`, `revealjs`, `pdf`, `docx`) so that Quarto can reuse its cached chapter indexes when it resolves cross-chapter `.qmd` links.
   Without that list, the site render runs out of memory.
   When adding or removing a format in `_quarto-website.yml`, change the list in `_quarto.yml` to match.
-  The book and handout profiles inherit those formats, so render them with `--to pdf` (or `--to html`).
+  The handout profile inherits those formats, so render it with `--to pdf` (or `--to html`).
 
 ### Quarto
 - Use `{{< slidebreak >}}` instead of `---` for slide breaks
@@ -70,7 +69,7 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
     A comment written to instruct a bot goes stale when the bot changes;
     a comment stating the reason stays true regardless.
     (Decided 2026-09-28; `Morrison-Lab/pds` and `Morrison-Lab/sds` made the same change.)
-  - `{{< slidebreak >}}` and `---` are **not equivalent** and must not be combined: per `_extensions/slidebreak/slidebreak.lua`, the shortcode only renders a rule in the `revealjs` profile and is a no-op everywhere else, while a bare `---` renders a visible `<hr>` in *every* profile (book, website, PDF handout).
+  - `{{< slidebreak >}}` and `---` are **not equivalent** and must not be combined: per `_extensions/slidebreak/slidebreak.lua`, the shortcode only renders a rule in the `revealjs` profile and is a no-op everywhere else, while a bare `---` renders a visible `<hr>` in *every* profile (website, PDF handout).
     When relocating an example/theorem div next to an existing `---` separator, replace that `---` with `{{< slidebreak >}}` rather than adding the shortcode alongside it --- leaving both introduces a stray `<hr>` in the non-slide renders.
 - Default to `#| code-fold: true` for figure/table chunks
 - Check that every model fit a chapter shows has converged, not only that the chunk ran:
@@ -86,7 +85,7 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
 - One source line per major phrase in prose --- keeps git diffs readable and review easier
 - **Theorem-div headings** (`:::{#exm-...}`, `:::{#def-...}`, etc.): use `####` (level 4) or deeper for the name heading inside the div --- using `##` or `###` creates numbered section headings that disrupt document structure and break example/definition numbering.
 - **Parenthetical notes and asides** --- meta-commentary that isn't core to the main definition/derivation (e.g. "this doesn't actually need theorem X" or "note that X and Y aren't independent here") --- should usually go in a `::: notes` div rather than sitting inline in the main prose.
-  `::: notes` renders as a plain aside in the book/website profiles and doubles as [Reveal.js speaker notes](https://quarto.org/docs/presentations/revealjs/presenting.html#speaker-view) in slide profiles, so writing the aside there rather than inline keeps the main text focused and gets slide-mode support for free.
+  `::: notes` renders as a plain aside in the website profile and doubles as [Reveal.js speaker notes](https://quarto.org/docs/presentations/revealjs/presenting.html#speaker-view) in slide profiles, so writing the aside there rather than inline keeps the main text focused and gets slide-mode support for free.
   See `thm-lotus`'s existing `::: notes` div for precedent.
 
 ### Cross-references
