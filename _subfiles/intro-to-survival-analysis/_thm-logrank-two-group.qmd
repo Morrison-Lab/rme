@@ -89,7 +89,7 @@ $$ {#eq-logrank-cov-indicator}
 
 The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 so its mean is $r_{gi}\ehaz_i$ with $\ehaz_i \eqdef d_i/r_i$,
-the same expected number as in @eq-logrank-expected.
+the same [expected](@pds:def-expectation) number as in @eq-logrank-expected.
 Its [variance](@pds:def-variance) adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
 
 $$
@@ -130,7 +130,7 @@ $O_g - E_g$ is a sum of uncorrelated terms with mean 0.
 Dividing it by its [standard deviation](@pds:def-sd) gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large samples,
 by the martingale version of the [central limit theorem](@pds:thm-clt) [@klein2003survival, Section 3.6, p. 85].
 Its proof is beyond these notes.
-In large samples the estimated variance is close to the true one,
+In large samples the [estimated](@sds:def-estimate) variance is close to the true one,
 so dividing by the [square root](@mds:def-square-root) of the estimate gives the same approximate [distribution](@pds:def-distribution).
 The [square](@mds:def-square) of a standard Gaussian variable has the $\chi^2_1$ distribution.
 :::
