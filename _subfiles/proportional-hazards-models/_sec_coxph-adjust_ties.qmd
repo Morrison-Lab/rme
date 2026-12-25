@@ -21,7 +21,7 @@ $$
 \ea
 $$
 
-#### Breslow's method for ties
+## Breslow's method for ties
 
 Breslow's method estimates the [partial likelihood](#def-ph-partial-lik) as
 
@@ -37,7 +37,7 @@ This method is equivalent to treating each event as distinct and using the non-t
 It works best when the number of ties is small.
 It is the default in many statistical packages, including PROC PHREG in SAS.
 
-#### Efron's method for ties
+## Efron's method for ties
 
 The other common method is Efron's, which is the default in R.
 
@@ -50,7 +50,7 @@ The third option in R (and an option also in SAS as `discrete`) is the
 "exact" method, which is the same one used for matched logistic
 regression.
 
-#### Example: Breslow's method
+## Example: Breslow's method
 
 Suppose as an example we have a time $t$ where there are 20 individuals
 at risk and three failures.
@@ -81,7 +81,7 @@ $$
 as the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) got smaller with each failure.
 The exact method roughly averages the results for the six possible orderings of the failures.
 
-#### Example: Efron's method
+## Example: Efron's method
 
 Because the exact failure order among tied event times is unobserved,
 rather than reducing the denominator by one risk coefficient at each step,
