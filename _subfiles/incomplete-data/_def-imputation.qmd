@@ -3,7 +3,9 @@
 
 An **imputation** replaces a missing value of $\Outvar$ with a substitute value $Z$,
 worked out from the recorded [data](@sds:def-data-set)
-[@wiktionary_imputation; @wikipedia_imputation; @vittinghoff2e, Section 11.3.2].
+[@wiktionary_imputation;
+@wikipedia_imputation;
+@vittinghoff2e, Section 11.3.2].
 The completed variable is
 
 $$
