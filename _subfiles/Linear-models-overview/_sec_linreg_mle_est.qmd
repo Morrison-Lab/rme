@@ -479,4 +479,4 @@ $$
 $$
 
 For the birthweight [model with interactions](#eq-BW-lm-interact),
-this estimate is `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)` g$^2$ (@exm-linreg-loglik).
+this [estimate](@sds:def-estimate) is `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)` g$^2$ (@exm-linreg-loglik).

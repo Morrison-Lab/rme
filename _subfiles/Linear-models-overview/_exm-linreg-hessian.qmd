@@ -5,7 +5,7 @@
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 we replace $\ss$ in the [Hessian](@mds:def-hessian) by $\es^2 = `r format(round(sigma(bw_lm2)^2), scientific = FALSE)`$ g$^2$.
-This [estimate](@sds:def-estimate) divides the sum of the squares $\eps_i^2$ by $`r nrow(bw)` - `r length(coef(bw_lm2))` = `r df.residual(bw_lm2)`$,
+This [estimate](@sds:def-estimate) divides the [sum](@mds:def-summation) of the $\eps_i^2$ by $`r nrow(bw)` - `r length(coef(bw_lm2))` = `r df.residual(bw_lm2)`$,
 not by `r nrow(bw)` as in @exm-linreg-loglik,
 because R uses it for [standard errors](@sds:def-standard-error):
 
