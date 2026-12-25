@@ -68,7 +68,11 @@
     bar.className = "qwx-zoom-bar";
     bar.appendChild(button("Smaller", "\u2212", function () { setScale(scale / STEP); }));
     bar.appendChild(button("Larger", "+", function () { setScale(scale * STEP); }));
-    var close = button("Close", "\u00d7", function () { dialog.close(); });
+    // Here and below, a click with a detail over 1 is the rest of a double-click
+    // that may have opened the view, so it closes nothing.
+    var close = button("Close", "\u00d7", function (event) {
+      if (event.detail < 2) dialog.close();
+    });
     close.autofocus = true;
     bar.appendChild(close);
     scroller = document.createElement("div");
@@ -82,7 +86,9 @@
     // on a link, which the reader could not see followed behind the view.
     dialog.addEventListener("click", function (event) {
       var target = event.target;
-      if (target === dialog || target === scroller || target.closest("a")) dialog.close();
+      if (target !== dialog && target !== scroller && !target.closest("a")) return;
+      if (event.detail > 1) event.preventDefault();
+      else dialog.close();
     });
     dialog.addEventListener("close", function () { stage.textContent = ""; });
     document.body.appendChild(dialog);
@@ -144,12 +150,9 @@
     document.querySelectorAll(EQUATION).forEach(function (container) {
       var host = container.parentElement;
       if (host.querySelector(":scope > .qwx-zoom-open")) return;
-      // MathJax replaces the container when a reader changes its settings, so
-      // look for it when the button is used.
-      var el = button("Zoom equation", "\u2922", function () {
-        var now = host.querySelector(":scope > mjx-container");
-        if (now) open(now);
-      });
+      // The document's listener works the button, so that a copy of it, as in
+      // a hover preview of the equation, works too.
+      var el = button("Zoom equation", "\u2922", function () {});
       el.classList.add("qwx-zoom-open");
       host.classList.add("qwx-zoom-host");
       host.appendChild(el);
@@ -160,6 +163,14 @@
     document.addEventListener("click", function (event) {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var zoomButton = event.target.closest && event.target.closest(".qwx-zoom-open");
+      if (zoomButton) {
+        // MathJax replaces the container when a reader changes its settings, so
+        // look for it when the button is used.
+        var now = zoomButton.parentElement.querySelector(":scope > mjx-container");
+        if (now) open(now);
+        return;
+      }
       var container = event.target.closest && event.target.closest(EQUATION);
       if (!container) return;
       // A link inside the equation, such as a cited theorem, keeps its click.
