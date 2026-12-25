@@ -1,0 +1,53 @@
+:::{#exm-location-smooth}
+#### A smooth map of radon
+
+```{r}
+#| label: location-smooth
+#| code-fold: show
+radon$east <- counties$east[radon$county]
+radon$north <- counties$north[radon$county]
+location_gam <- mgcv::gam(
+  log_radon ~ floor +
+    s(east, north, bs = "gp", k = 40) +
+    s(county, bs = "re"),
+  data = radon,
+  method = "REML"
+)
+stopifnot(location_gam$converged)
+```
+
+This model has a smooth term for the location of the county's center,
+and a [random effect](intro-multilevel-models.qmd#def-random-effect) for the county.
+The random effect lets a county differ from the counties around it,
+however many houses it has.
+@fig-location-smooth maps the smooth term.
+
+:::{#fig-location-smooth}
+
+```{r}
+#| label: location-smooth-map
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: >
+#|   Map of Minnesota with one color per county, for the smooth term of the
+#|   model. The color changes gradually, from orange in the south and west
+#|   to blue in the northeast.
+smooth_of_location <- predict(
+  location_gam,
+  newdata = data.frame(
+    floor = 0,
+    county = counties$county,
+    east = counties$east,
+    north = counties$north
+  ),
+  type = "terms"
+)[, "s(east,north)"]
+plot_counties(smooth_of_location, "Smooth\nterm")
+```
+
+[Estimated](@sds:def-estimate) smooth term for location in Minnesota,
+at the center of each county,
+in [natural log](@mds:def-natural-log) units of radon.
+
+:::
+:::

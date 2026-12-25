@@ -1,0 +1,7 @@
+:::{#rem-individual-causal-effect-identification}
+#### Individual causal effects are not identified
+
+Because of the fundamental problem of causal inference,
+we can never observe both $Y_i(1)$ and $Y_i(0)$ for the same unit,
+so individual causal effects are generally not identified.
+:::

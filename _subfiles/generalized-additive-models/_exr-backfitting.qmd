@@ -1,24 +1,36 @@
 ::::{#exr-backfitting}
 
 The **backfitting algorithm** [@hastie2009esl2e, §9.1.1] fits an additive model
-$Y = \a + \sum_j f_j(X_j) + \eps$ by iteratively smoothing partial residuals.
+$\Outvar = \a + \sum_j f_j(\Predvar_j) + \eps$ by iteratively smoothing partial residuals. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+Consider $p=2$ [predictors](#def-predictors) with linear component smoothers $\est{f_j}(\Predvar_j) = \eb_j \Predvar_j$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+The backfitting algorithm starts from $\est{\a} = \outbar$ and $\est{f_1} = \est{f_2} = 0$.
 
-For $p=2$ predictors with linear component smoothers $\est{f_j}(X_j) = \eb_j X_j$:
+It then repeats two updates until convergence, in Gauss--Seidel order. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+Each update re-centers the new $\est{f_j}$ immediately,
+so the centered $\est{f_1}$ is used
+when computing $r_2$.
 
-1. Initialise: $\est{\a} = \bar{y}$, $\est{f_1} = \est{f_2} = 0$.
-2. Repeat until convergence (Gauss--Seidel order --- re-centre each
-   $\est{f_j}$ immediately, so the centred $\est{f_1}$ is used when
-   computing $r_2$):
-   a. $r_1 \leftarrow y - \est{\a} - \est{f_2}(x_2)$; regress $r_1$ on
-      $x_1$ to update $\est{f_1}$; $\est{f_1} \leftarrow \est{f_1} -
-      \overline{\est{f_1}}$.
-   b. $r_2 \leftarrow y - \est{\a} - \est{f_1}(x_1)$; regress $r_2$ on
-      $x_2$ to update $\est{f_2}$; $\est{f_2} \leftarrow \est{f_2} -
-      \overline{\est{f_2}}$.
+The first update computes the partial residuals $r_1$ and regresses them on $\predvar_1$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
-**(a)** Implement this on simulated data with known true coefficients.
+$$
+\begin{aligned}
+r_1 &\gets \outvar - \est{\a} - \est{f_2}(\predvar_2), \\
+\est{f_1} &\gets \text{linear fit of } r_1 \text{ on } \predvar_1, \\
+\est{f_1} &\gets \est{f_1} - \overline{\est{f_1}}.
+\end{aligned}
+$$ {#eq-backfitting-update-1}
 
-**(b)** Verify the coefficients match `lm(y ~ x1 + x2)`.
+The second update computes the partial residuals $r_2$ and regresses them on $\predvar_2$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\begin{aligned}
+r_2 &\gets \outvar - \est{\a} - \est{f_1}(\predvar_1), \\
+\est{f_2} &\gets \text{linear fit of } r_2 \text{ on } \predvar_2, \\
+\est{f_2} &\gets \est{f_2} - \overline{\est{f_2}}.
+\end{aligned}
+$$ {#eq-backfitting-update-2}
+
+Implement this algorithm on simulated data with known true coefficients. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 ::::
 
@@ -50,10 +62,7 @@ for (iter in seq_len(500)) {
   f2 <- b2 * x2
   f2 <- f2 - mean(f2)
 }
-lm_fit <- lm(y ~ x1 + x2)
 cat(sprintf("Backfitting: b1=%.4f, b2=%.4f\n", b1, b2))
-cat(sprintf("lm():        b1=%.4f, b2=%.4f\n",
-            coef(lm_fit)[2], coef(lm_fit)[3]))
 ```
 
 #### Python
@@ -74,15 +83,12 @@ for _ in range(500):
     r2 = y - alpha_hat - f1
     b2 = float(np.cov(x2, r2)[0, 1] / np.var(x2, ddof=1))
     f2 = b2*x2 - (b2*x2).mean()
-X_ols = np.column_stack([np.ones(n), x1, x2])
-b_ols = np.linalg.lstsq(X_ols, y, rcond=None)[0]
 print(f"Backfitting: b1={b1:.4f}, b2={b2:.4f}")
-print(f"OLS:         b1={b_ols[1]:.4f}, b2={b_ols[2]:.4f}")
 ```
 
 :::
 
-The coefficients agree, confirming backfitting converges to OLS when
-all component smoothers are linear [@hastie2009esl2e, §9.1.1].
+The data were simulated with true coefficients $3$ and $-1.5$, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+and the backfitting [estimates](@sds:def-estimate) land close to them.
 
 ::::

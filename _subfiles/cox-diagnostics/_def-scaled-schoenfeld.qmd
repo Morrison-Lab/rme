@@ -1,0 +1,17 @@
+:::{#def-scaled-schoenfeld}
+#### Scaled Schoenfeld residual
+
+<!-- wiktionary-link: no-entry: Schoenfeld -->
+
+Let $\vec{r}^S_i$ be the [vector](@lads:def-column-vector) of [Schoenfeld residuals](#def-schoenfeld-residual) of the subject who fails at $t_i$,
+and let $K$ be the number of failures.
+The **scaled Schoenfeld residuals** multiply $\vec{r}^S_i$ by $K$ and by the [inverse](@lads:def-matrix-inverse) of minus the [partial Hessian](#thm-ph-partial-hessian),
+and then add the [estimated](@sds:def-estimate) [coefficients](@lads:def-linear-combination), $\evb$
+[@therneau2026survival; @grambsch1994proportional]:
+
+$$
+\dims{\vec{r}^{SS}_i}{p \times 1} \eqdef
+\dims{\evb}{p \times 1}
++ K \underbrace{\inv{-\hess^*(\evb)}}_{p \times p} \dims{\vec{r}^S_i}{p \times 1}
+$$ {#eq-scaled-schoenfeld}
+:::

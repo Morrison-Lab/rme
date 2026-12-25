@@ -1,0 +1,30 @@
+:::{#exm-mcar}
+#### Blood tubes lost by accident
+
+Suppose the laboratory drops some of the year 1 blood tubes,
+so each woman's LDL value is observed with [probability](@pds:def-probability) `r pr_mcar`,
+whatever her LDL is.
+The values are [missing completely at random](#def-mcar).
+
+@fig-mcar compares the women whose value is observed with the whole [population](@sds:def-population).
+The two curves match,
+and so do the two [means](@pds:def-expectation).
+
+:::{#fig-mcar}
+
+```{r}
+#| label: mcar-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two density curves of year 1 LDL cholesterol, for all women and for
+#|   women with an observed value. The curves lie on top of each other,
+#|   and so do the two vertical lines at their means, near 132.
+plot_observed(rep(pr_mcar, nrow(hers_ldl)))
+```
+
+Year 1 LDL cholesterol when values are [missing completely at random](#def-mcar).
+Vertical lines mark the [means](@pds:def-expectation).
+
+:::
+:::

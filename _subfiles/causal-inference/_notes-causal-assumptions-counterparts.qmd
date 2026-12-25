@@ -25,4 +25,8 @@ Counterparts in the lab's other notes:
   and [positivity in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-positivity-ch2),
   which also cover treatments with more than two levels.
 
+- [Interference](#def-interference):
+  [no interference in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-no-interference),
+  which defines its absence.
+
 :::

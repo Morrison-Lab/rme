@@ -1,0 +1,26 @@
+:::{#exm-hurdle-mean}
+#### Mean number of shared syringes in a hurdle model
+
+<!-- no-figure: the result is one mean, computed from two parameter values -->
+
+In @exm-hurdle-reg,
+$\probs_+ = `r hurdle_pi`$ and $\mean_0 = `r hurdle_mean0`$.
+By @thm-hurdle-mean:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\condE{\Outvar}{\vX = \vx, T = t}
+&= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
+&& \text{(hurdle mean)} \\
+&= `r hurdle_pi` \cdot \frac{`r hurdle_mean0`}{1 - \expf{-`r hurdle_mean0`}}
+&& \text{(substitute)} \\
+&\approx `r hurdle_pi` \cdot `r round(hurdle_mean0 / (1 - exp(-hurdle_mean0)), 2)`
+&& \text{(evaluate)} \\
+&\approx `r round(hurdle_overall_mean, 2)`
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-hurdle-mean}
+
+People with this [covariate pattern](@sds:def-covariate-pattern) shared about `r round(hurdle_overall_mean, 2)` syringes on average.
+:::
