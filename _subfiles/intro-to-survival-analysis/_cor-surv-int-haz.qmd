@@ -8,11 +8,13 @@ $$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
 
 :::{.proof}
 
-Consider a time $t$ with $\survf{t} > 0$,
-and suppose that nobody has the event at time 0,
-so $\survf{0} = 1$.
+Suppose that everyone survives past time 0,
+and that some people survive past time $t$:
+
+$$\survf{0} = 1, \quad \survf{t} > 0$$ {#eq-prf-surv-int-haz-start}
+
 @thm-h-logS holds at every time $u$ from 0 to $t$,
-so we can integrate both sides:
+so we can [integrate](@mds:def-riemann-integral) both sides:
 
 $$
 \ba
@@ -44,6 +46,6 @@ $$
 \\ \survf{t} &= \expf{-\int_{u=0}^t \haz(u) du}
 \\ &\quad \text{(exponentiate both sides)}
 \ea
-$$
+$$ {#eq-prf-surv-int-haz-solve}
 
 :::

@@ -1,3 +1,4 @@
+<!-- check-example-placement: allow: the next item on the page, exm-exp-survfn, is the example -->
 :::{#thm-survival-expressions-1}
 #### Equivalent expressions for the survival function
 
@@ -16,7 +17,7 @@ $$
 
 Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
 
-The first expression integrates the density over the times after $t$:
+The first [expression](@mcs:def-expression) [integrates](@mds:def-riemann-integral) the density function over the times after $t$:
 
 $$
 \ba
@@ -26,7 +27,7 @@ $$
 \\ &= \int_{u=t}^\infty p(u) du
 \\ &\quad \text{(a density integrates to probabilities)}
 \ea
-$$
+$$ {#eq-prf-surv-density}
 
 The second expression uses the [complement rule](@pds:cor-p-neg):
 
@@ -40,6 +41,6 @@ $$
 \\ &= 1 - F(t)
 \\ &\quad \text{(definition of } F \text{)}
 \ea
-$$
+$$ {#eq-prf-surv-cdf}
 
 :::

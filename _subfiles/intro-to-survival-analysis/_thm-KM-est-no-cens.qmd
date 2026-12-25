@@ -23,56 +23,56 @@ where $\ecdf(t)$ is the usual empirical CDF estimate.
 
 :::{.proof}
 
-The proof covers any time $t$, not only times just after the third event time.
-Let $t_1 < t_2 < \cdots$ be the distinct event times,
-and let $m$ be the number of them that are at most $t$.
+For any time $t$,
+let $m$ be the number of distinct event times that are at most $t$. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+Write the distinct event times in increasing order as $t_1, t_2, \ldots$
+
+Everyone is [at risk](#def-number-at-risk) at the first event time:
+
+$$r_1 = \nobs$$ {#eq-km-no-cens-start}
 
 Without censoring, people leave the [risk set](#def-risk-set) only by having the event.
-Everyone is at risk at the first event time,
-so $r_1 = n$,
-and the [number at risk](#def-number-at-risk) then falls by the number of events:
+The number at risk therefore falls by the [number of events](@sds:def-count) at each event time:
 
 $$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
 
-If $t_i$ is the last event time,
-let $r_{i+1} \eqdef 0$,
-which also satisfies @eq-km-no-cens-risk,
-because everyone still at risk has the event at that time.
+At the last event time, everyone still at risk has the event,
+so @eq-km-no-cens-risk also holds there if we count nobody at risk afterward.
 
-Applying @eq-km-no-cens-risk $m$ times, starting from $r_1 = n$, gives:
+Applying @eq-km-no-cens-risk $m$ times, starting from @eq-km-no-cens-start, gives:
 
-$$r_{m+1} = n - \sum_{i=1}^m d_i$$ {#eq-km-no-cens-risk-sum}
+$$r_{m+1} = \nobs - \sumto{i}{m} d_i$$ {#eq-km-no-cens-risk-sum}
 
-In the [Kaplan-Meier estimate](#def-KM-estimator), each numerator then cancels the next denominator:
+In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](@mds:def-numerator) then cancels the next [denominator](@mds:def-denominator):
 
+<!-- check-macro-expansions: allow: genentd is a matrix entry, and d_i / r_i is a fraction -->
 $$
 \ba
 \esurv(t)
 &= \prod_{t_i \le t} \sb{1 - \frac{d_i}{r_i}}
 \\ &\quad \text{(definition of the Kaplan-Meier estimate)}
-\\ &= \prod_{i=1}^m \sb{1 - \frac{d_i}{r_i}}
+\\ &= \prodto{i}{m} \sb{1 - \frac{d_i}{r_i}}
 \\ &\quad \text{(definition of } m \text{)}
-\\ &= \prod_{i=1}^m \frac{r_i - d_i}{r_i}
+\\ &= \prodto{i}{m} \frac{r_i - d_i}{r_i}
 \\ &\quad \text{(common denominator)}
-\\ &= \prod_{i=1}^m \frac{r_{i+1}}{r_i}
+\\ &= \prodto{i}{m} \frac{r_{i+1}}{r_i}
 \\ &\quad \text{(number at risk falls by } d_i \text{)}
 \\ &= \frac{r_2}{r_1} \cdot \frac{r_3}{r_2} \cdots \frac{r_{m+1}}{r_m}
 \\ &\quad \text{(write out the product)}
 \\ &= \frac{r_{m+1}}{r_1}
 \\ &\quad \text{(cancel } r_2, \ldots, r_m \text{)}
-\\ &= \frac{n - \sum_{i=1}^m d_i}{n}
-\\ &\quad \text{(substitute } r_{m+1} \text{ and } r_1 = n \text{)}
-\\ &= \frac{n}{n} - \frac{\sum_{i=1}^m d_i}{n}
+\\ &= \frac{\nobs - \sumto{i}{m} d_i}{\nobs}
+\\ &\quad \text{(substitute } r_{m+1} \text{ and } r_1 = \nobs \text{)}
+\\ &= \frac{\nobs}{\nobs} - \frac{\sumto{i}{m} d_i}{\nobs}
 \\ &\quad \text{(split the fraction)}
-\\ &= 1 - \frac{\sum_{i=1}^m d_i}{n}
-\\ &\quad \text{(} n/n = 1 \text{)}
+\\ &= 1 - \frac{\sumto{i}{m} d_i}{\nobs}
+\\ &\quad \text{(} \nobs / \nobs = 1 \text{)}
 \\ &= 1 - \ecdf(t)
 \\ &\quad \text{(} \ecdf(t) \text{ is the share of event times up to } t \text{)}
 \ea
-$$
+$$ {#eq-prf-km-no-cens}
 
-If $m = 0$, no events have happened by time $t$,
-so the product is empty and equals 1,
-and $\ecdf(t) = 0$.
+Before the first event time, $m$ is 0 and the product is empty,
+so both sides of @eq-prf-km-no-cens equal 1.
 
 :::

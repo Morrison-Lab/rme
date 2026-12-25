@@ -11,7 +11,7 @@ $$\surv(t) = \P(A_t=1) = \E{A_t}$$
 
 :::{.proof}
 
-A person is alive at time $t$ exactly when their event time is later than $t$,
+A person is alive at time $t$ exactly when their event time is later than $t$, <!-- check-term-links: allow: "event time" is the time-to-event variable T, not a probability event -->
 so $A_t = 1$ and $T > t$ are the same [event](@pds:def-event):
 
 $$
@@ -22,7 +22,7 @@ $$
 \\ &= \Pf{A_t = 1}
 \\ &\quad \text{(same event)}
 \ea
-$$
+$$ {#eq-prf-surv-status-prob}
 
 $A_t$ is either 0 or 1,
 so its [expectation](@pds:def-expectation) has two terms:
@@ -39,6 +39,6 @@ $$
 \\ &= \Pf{A_t = 1}
 \\ &\quad \text{(add 0)}
 \ea
-$$
+$$ {#eq-prf-surv-status-mean}
 
 :::
