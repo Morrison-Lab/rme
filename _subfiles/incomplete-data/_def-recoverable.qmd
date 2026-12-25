@@ -7,7 +7,7 @@ Fix a set of assumptions about why values are missing,
 such as a [missingness graph](#def-m-graph).
 An [estimand](@sds:def-estimand) $\estimand$ is **recoverable** under those assumptions
 if a single function $g$ computes it from the [joint distribution](@pds:def-joint-distribution) of the recorded variables,
-whichever distribution that fits the assumptions generated the [data](@sds:def-data-set)
+whichever [distribution](@pds:def-distribution) that fits the assumptions generated the [data](@sds:def-data-set)
 [@mohan2021graphical, Section 3]:
 
 $$

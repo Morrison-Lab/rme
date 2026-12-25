@@ -66,7 +66,7 @@ lapply(
 ```
 
 Mean year 1 LDL by baseline LDL,
-for all women and for the [complete cases](#def-complete-case) under two missing-data mechanisms.
+among all women and among the [complete cases](#def-complete-case) under two missing-data mechanisms.
 
 :::
 :::
