@@ -3,13 +3,14 @@
 (adapted from @dobson4e, Chapter 3, and @dunn2018generalized, Chapter 5)
 
 The *canonical link* for a distribution in the exponential family
-is the link $g(\cdot)$ such that
-$g(\mu) = \theta$,
-where $\theta$ is the natural parameter
+is the [link](Intro-to-GLMs.qmd#def-link-function) $\linkf{\cdot}$ such that
+$\linkf{\mean} = \param$,
+where $\param$ is the [natural parameter](@sds:def-natural-parameter)
 (see [Canonical links](canonical-links.qmd#sec-canonical-link)).
 
-<!-- check-literal-math-letters: allow -->
-The [variance](@pds:def-variance) of the distribution has the form $\Varf{\Outvar} = \phi\, V(\mean)$, where $V$ is the [variance function](canonical-links.qmd#def-variance-function) and $\phi$ is the [dispersion parameter](canonical-links.qmd#def-dispersion-parameter).
+The [variance](@pds:def-variance) of the distribution has the form $\Varf{\Outvar} = \phi\, V(\mean)$,
+where $V$ is the [variance function](canonical-links.qmd#def-variance-function)
+and $\phi$ is the [dispersion parameter](canonical-links.qmd#def-dispersion-parameter).
 
 Consider $\Outvar \sim \Pois(\mean)$.
 
@@ -21,10 +22,9 @@ and the corresponding variance function.
 
 ::: {.solution}
 
-<!-- check-literal-math-letters: allow -->
-The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = \logf{\mean}$, and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = \mean$.
+The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = \logf{\mean}$,
+and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = \mean$.
 
-<!-- check-literal-math-letters: allow -->
 The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = 1$ (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect -->
 
 For the [Poisson distribution](@pds:def-poisson),

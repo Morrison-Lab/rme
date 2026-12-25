@@ -20,11 +20,11 @@ Identify the three components of the GLM. <!-- check-term-links: allow: "Identif
 
 Logistic regression: <!-- check-term-links: allow: logistic regression is defined in a later chapter, which this exercise anticipates -->
 
-1. **Outcome distribution**: $Y_i \mid \vx_i \simind \text{Bernoulli}(\pi_i)$
-2. **Link function**: logit link, $g(\pi) = \logf{\pi/(1-\pi)}$
-3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+1. **[Outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution)**: $\Outvar_i \given \vx_i \simind \Bernoulli(\prob_i)$
+2. **[Link function](Intro-to-GLMs.qmd#def-link-function)**: logit link, $\linkf{\prob} = \logf{\prob/(1-\prob)}$ <!-- check-term-links: allow: the logit link is defined in a later chapter, which this exercise anticipates -->
+3. **[Linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)**: $\eta_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}$
 
 The mean function (inverse link) is:
-$\pi_i = \expit(\eta_i) = \frac{e^{\eta_i}}{1 + e^{\eta_i}}$.
+$\prob_i = \expit(\eta_i) = \frac{\e{\eta_i}}{1 + \e{\eta_i}}$.
 
 :::

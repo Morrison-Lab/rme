@@ -1,7 +1,6 @@
 ::: {#exr-prac-canonical-link-normal}
 #### Canonical link of the Gaussian distribution
 
-<!-- check-literal-math-letters: allow -->
 Consider $\Outvar \sim \Normal(\mean, \sigma^2)$.
 
 State the [canonical link function](canonical-links.qmd#def-canonical-link)
@@ -13,11 +12,11 @@ as in [Exercise @exr-prac-canonical-link].
 
 ::: {.solution}
 
-<!-- check-literal-math-letters: allow -->
-The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = \mean$ (identity), and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = 1$. <!-- check-term-links: allow: "identity" names the identity link, not an algebraic identity -->
+The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = \mean$ (identity), <!-- check-term-links: allow: "identity" names the identity link, not an algebraic identity -->
+and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = 1$.
 
-<!-- check-literal-math-letters: allow -->
-The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = \sigma^2$, so $\Varf{\Outvar} = \sigma^2$.
+The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = \sigma^2$,
+so $\Varf{\Outvar} = \sigma^2$.
 
 For the [Gaussian distribution](@pds:def-normal),
 the [variance](@pds:def-variance) does not depend on the mean.

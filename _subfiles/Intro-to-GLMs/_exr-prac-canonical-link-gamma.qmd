@@ -1,7 +1,6 @@
 ::: {#exr-prac-canonical-link-gamma}
 #### Canonical link of the gamma distribution
 
-<!-- check-literal-math-letters: allow -->
 Consider $\Outvar \sim \text{Gamma}(\mean, \phi)$ with mean $\mean$ and shape $1/\phi$. <!-- check-term-links: allow: "and shape" is ordinary English here -->
 
 State the [canonical link function](canonical-links.qmd#def-canonical-link)
@@ -13,17 +12,16 @@ as in [Exercise @exr-prac-canonical-link].
 
 ::: {.solution}
 
-<!-- check-literal-math-letters: allow -->
-The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = -1/\mean$ (inverse), and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = \mean^2$. <!-- check-term-links: allow: "inverse" here means the reciprocal -->
+The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = -1/\mean$ (inverse), <!-- check-term-links: allow: "inverse" here means the reciprocal -->
+and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = \mean^2$.
 
-<!-- check-literal-math-letters: allow -->
 The [variance](@pds:def-variance) is $\Varf{\Outvar} = \phi\mean^2$.
 
 For the [Gamma distribution](@pds:def-gamma),
 the coefficient of variation $\SD{\Outvar}/\E{\Outvar}$ is constant. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient -->
 
-<!-- check-literal-math-letters: allow -->
-The sign of the [Gamma](@pds:def-gamma) [canonical link](canonical-links.qmd#def-canonical-link) is a convention: $\theta = -1/\mean$ in the [density](@pds:def-pdf)'s natural parameterization,
+The sign of the [Gamma](@pds:def-gamma) [canonical link](canonical-links.qmd#def-canonical-link) is a convention:
+$\param = -1/\mean$ in the [density](@pds:def-pdf)'s natural parameterization,
 while R's `Gamma()` family uses $1/\mean$ as its default [inverse link](Intro-to-GLMs.qmd#def-inverse-link).
 Either way, the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) can produce a negative $\mean$.
 
