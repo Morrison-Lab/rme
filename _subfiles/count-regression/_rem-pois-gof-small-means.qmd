@@ -1,0 +1,26 @@
+:::{#rem-pois-gof-small-means}
+#### These tests need large enough fitted counts
+
+```{r}
+#| code-fold: true
+smallest_one <- min(fitted(doctors_adjusted))
+smallest_age <- min(fitted(doctors_interaction))
+needles_small <- sum(fitted(glm1) < 1)
+```
+
+The [chi-squared distribution](@sds:def-chi-square-dist) of the two [statistics](@sds:def-test-statistic) in @tbl-doctors-gof is an approximation,
+so their [p-values](@sds:def-p-value) are approximate too.
+The approximation is likely to be poor
+if [fitted](Linear-models-overview.qmd#def-fitted-value) [counts](@sds:def-count) are less than 1 [@dobson4e, §7.5].
+In the British doctors [data](@sds:def-data-set), the smallest fitted count is `r round(smallest_one, 1)` deaths in the model with one [rate ratio](#def-rate-ratio-patterns),
+and `r round(smallest_age, 1)` in the other.
+Both are well over 1.
+A stricter guideline asks for observed counts of at least 3 in every group [@dunn2018generalized, §7.5],
+and one group has only `r min(doctors$deaths)` deaths,
+so we read these p-values as rough ones.
+In the needle-sharing model, `r needles_small` of the `r nobs(glm1)` participants have a fitted count under 1,
+because each [row](@lads:def-matrix-row) there is one person and not a group.
+So we do not read a p-value from the [deviance](linear-models-fit-and-selection.qmd#def-deviance) of that model.
+Its [Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm) in @exm-needle-sharing-dx still show that it fits badly.
+
+:::

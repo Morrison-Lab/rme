@@ -8,14 +8,14 @@ Its Pearson residual is
 $$
 \ba
 r_i
-&\approx \frac{y_i - \ey_i}{\sqrt{\ey_i}}
+&= \frac{\outvar_i - \emean_i}{\sqrt{\emean_i}}
 && \text{(Pearson residual)} \\
 &= \frac{5 - 2.5}{\sqrt{2.5}}
 && \text{(substitute)} \\
 &\approx 1.581
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-exm-pois-pearson-residual}
 
 and by @thm-pois-deviance-residual its deviance residual is
 
@@ -57,5 +57,43 @@ The saturated model predicts an observed zero with probability 1,
 so the fitted model loses more log-likelihood on the zero
 than on the count of 5,
 and the deviance residual of the zero is larger in magnitude.
+
+@fig-pois-residual-curves draws the [Pearson residual](#def-pois-pearson-residual) and the [deviance residual](#thm-pois-deviance-residual) for every [count](@sds:def-count) from 0 to 10.
+
+:::{#fig-pois-residual-curves}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3."
+library(ggplot2)
+residual_mean <- 2.5
+residual_y <- 0:10
+log_term <- ifelse(
+  residual_y == 0, 0, residual_y * log(residual_y / residual_mean)
+)
+residual_curves <- rbind(
+  data.frame(
+    y = residual_y, type = "Pearson",
+    r = (residual_y - residual_mean) / sqrt(residual_mean)
+  ),
+  data.frame(
+    y = residual_y, type = "Deviance",
+    r = sign(residual_y - residual_mean) *
+      sqrt(2 * (log_term - (residual_y - residual_mean)))
+  )
+)
+ggplot(residual_curves) +
+  aes(x = factor(y), y = r, color = type, shape = type) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_point(size = 2.5) +
+  labs(x = "Observed count", y = "Residual", color = NULL, shape = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Pearson residuals](#def-pois-pearson-residual) and [deviance residuals](#thm-pois-deviance-residual)
+of a [Poisson](@pds:def-poisson) [observation](@sds:def-observation) with [fitted value](Linear-models-overview.qmd#def-fitted-value) `r residual_mean`
+
+:::
 
 :::

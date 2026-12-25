@@ -1,0 +1,21 @@
+:::{#fig-gamma-factorials}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "The Gamma function for t from 1 to 5. The curve is nearly flat at about 1 between t = 1 and t = 2, and then climbs steeply to 24 at t = 5. Points mark the values 1, 1, 2, 6, and 24 at the whole numbers."
+library(ggplot2)
+gamma_points <- tibble::tibble(t = 1:5, value = gamma(t))
+ggplot(gamma_points) +
+  aes(x = t, y = value) +
+  geom_function(fun = gamma) +
+  geom_point() +
+  expand_limits(y = 0) +
+  labs(x = "Argument, t", y = "Gamma function,\nΓ(t)") +
+  theme_bw() +
+  theme(axis.title.y = element_text(angle = 0))
+```
+
+The [Gamma function](@mds:def-gamma-function),
+with dots at $(t-1)!$ for each [positive integer](@mcs:def-positive-integer) $t$.
+
+:::

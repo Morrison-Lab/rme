@@ -40,7 +40,8 @@ $$
 
 ---
 
-Combining @eq-var-mean and the Gauss-Markov theorem:
+We do not know $\Sigma$,
+so we replace it in @eq-var-mean with its [estimate](@sds:def-estimate) $\hat{\Sigma}$:
 
 $$
 \ba

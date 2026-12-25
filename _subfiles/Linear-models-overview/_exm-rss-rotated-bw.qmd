@@ -1,0 +1,75 @@
+:::{#exm-rss-rotated-bw}
+#### Splitting the squared errors of a simulated birthweight sample
+
+In @exm-nested-lm-bw,
+the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$.
+We [simulate](@sds:def-simulation-study) `r nobs(bw_lm2)` birthweights for which the reduced model holds,
+because then we know the [errors](@sds:def-noise):
+the true [means](@pds:def-expectation) are the [fitted values](#def-fitted-value) of `bw_lm1`, and $\s$ is its [estimate](@sds:def-estimate), `r round(sigma(bw_lm1))` grams.
+
+```{r}
+#| label: rss-rotated-calc
+#| code-fold: show
+x_full <- model.matrix(bw_lm2)
+n_bw <- nrow(x_full)
+sigma_sim <- sigma(bw_lm1)
+u_mat <- qr.Q(qr(x_full), complete = TRUE)
+set.seed(204)
+err_sim <- rnorm(n_bw, sd = sigma_sim)
+# predict() follows the rows of bw, which was sorted after fitting bw_lm1
+mean_sim <- predict(bw_lm1, newdata = bw)
+y_sim <- mean_sim + err_sim
+z_sim <- drop(t(u_mat) %*% err_sim) / sigma_sim
+rss_sim <- data.frame(
+  model = c("reduced", "full"),
+  by_lm = c(
+    deviance(lm(y_sim ~ sex + age, data = bw)),
+    deviance(lm(y_sim ~ sex + age + sex:age, data = bw))
+  ),
+  by_rotation = sigma_sim^2 * c(sum(z_sim[4:n_bw]^2), sum(z_sim[5:n_bw]^2))
+)
+stopifnot(isTRUE(all.equal(rss_sim$by_lm, rss_sim$by_rotation)))
+rss_sim
+```
+
+The two calculations agree, as @lem-rss-rotated says.
+@fig-rss-rotated-bw shows every term $\ss Z_j^2$.
+The two [residual sums of squares](@sds:def-rss) differ by exactly one term, the one with $j = 4$.
+
+::: {#fig-rss-rotated-bw}
+
+```{r}
+#| label: rss-rotated-plot
+#| fig-height: 3.5
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "Bar chart of ", n_bw, " squared rotated errors, in thousands of ",
+#|     "squared grams, in the order of the rotated coordinates. ",
+#|     "Bars 1 to 3 are in neither residual sum of squares, ",
+#|     "bar 4, with height ", round(sigma_sim^2 * z_sim[4]^2 / 1000),
+#|     ", is only in that of the reduced model, ",
+#|     "and bars 5 to ", n_bw, " are in both."
+#|   )
+rot_groups <- c("neither", "reduced model only", "both models")
+data.frame(
+  j = seq_len(n_bw),
+  term = sigma_sim^2 * z_sim^2 / 1000,
+  included = factor(
+    rep(rot_groups, times = c(3, 1, n_bw - 4)),
+    levels = rot_groups
+  )
+) |>
+  ggplot2::ggplot(ggplot2::aes(x = j, y = term, fill = included)) +
+  ggplot2::geom_col() +
+  ggplot2::labs(
+    x = "Rotated coordinate, j",
+    y = "Squared rotated error\n(thousands of squared grams)",
+    fill = "In the RSS of"
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Squared rotated [errors](@sds:def-noise) $\ss Z_j^2$ in one simulated birthweight [sample](@sds:def-sample), by the [residual sums of squares](@sds:def-rss) that contain them
+
+:::
+:::

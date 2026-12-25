@@ -1,0 +1,41 @@
+{{< include _subfiles/logistic-regression/_fig-beetles-rates.qmd >}}
+
+{{< slidebreak >}}
+
+#### Why don't we use linear regression? <!-- check-heading-titles: allow -->
+
+{{< include _subfiles/logistic-regression/_fig-beetles-straight-line.qmd >}}
+
+{{< slidebreak >}}
+
+#### Zoom out
+
+{{< include _subfiles/logistic-regression/_fig-beetles-zoom-out.qmd >}}
+
+{{< slidebreak >}}
+
+#### log transformation of dose? <!-- check-heading-titles: allow -->
+
+{{< include _subfiles/logistic-regression/_fig-beetles-log-dose.qmd >}}
+
+{{< slidebreak >}}
+
+#### Logistic regression
+
+{{< include _subfiles/logistic-regression/_fig-beetles-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+### Three parts to regression models
+
+-   What distribution does the outcome have for a specific subpopulation
+defined by covariates? (outcome model)
+
+-   How does the combination of covariates relate to the mean? (link
+function)
+
+-   How do the covariates combine? ([linear predictor](Intro-to-GLMs.qmd#def-linear-predictor), [interactions](Intro-to-GLMs.qmd#def-interaction))
+
+### Fitting and manipulating logistic regression models in R
+
+{{< include _subfiles/logistic-regression/_sec_logreg_in_R.qmd >}}

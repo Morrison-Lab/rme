@@ -1,0 +1,9 @@
+:::{#fig-beetles_3}
+
+```{r}
+(plot2 + expand_limits(x = c(40, 100))) |> print()
+```
+
+Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles]
+
+:::

@@ -1,0 +1,25 @@
+:::{#rem-hosmer-lemeshow-limits}
+
+#### Limitations of the Hosmer-Lemeshow test
+
+@vittinghoff2e [Section 5.4.3.2, p. 178] list several limitations
+of the [Hosmer-Lemeshow test](#def-hosmer-lemeshow):
+
+- **Low [power](@sds:def-power)**:
+  it often misses a misspecified model,
+  so a large [p-value](@sds:def-p-value) does not show that the model fits well.
+- **Dependence on the grouping**:
+  changing the number of groups $g$,
+  or the values that separate them,
+  can change the [statistic](#def-hosmer-lemeshow-stat) and its p-value for the same [fitted model](@sds:def-fitted-model).
+  An analyst could pick the grouping that gives the most favorable p-value,
+  so ten groups are generally recommended.
+- **Small discrepancies in large studies**:
+  with enough participants,
+  a small p-value can come from a lack of fit too small to matter.
+
+They recommend it only as a crude screen,
+alongside an examination of [residuals](linear-model-diagnostics.qmd#def-resid-fitted) and influential [observations](@sds:def-observation).
+@hosmer1997comparison compare the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) with several alternatives.
+
+:::

@@ -1,0 +1,31 @@
+:::{#cor-gaussian-deviance-no-replicates}
+#### Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance
+
+If no two [observations](@sds:def-observation) in @thm-gaussian-deviance have the same [covariate pattern](@sds:def-covariate-pattern),
+then the [deviance](#def-deviance) of the [linear regression model](#def-lm-general-form) is its [residual sum of squares](@sds:def-rss) divided by the [variance](@pds:def-variance) $\es^2$:
+
+$$
+D = \frac{\RSS}{\es^2}
+$$ {#eq-gaussian-deviance-no-replicates}
+:::
+
+::: proof
+The [saturated model](#def-saturated-model) then has one [mean](@pds:def-expectation) for each [observation](@sds:def-observation),
+so it fits every [outcome](@pds:def-outcome) exactly.
+Its [residual sum of squares](@sds:def-rss) is therefore zero.
+Substituting this value into @eq-gaussian-deviance:
+
+$$
+\ba
+D
+&= \frac{\RSS - \RSS_{\text{sat}}}{\es^2}
+&& \text{(deviance of a Gaussian linear model)}
+\\
+&= \frac{\RSS - 0}{\es^2}
+&& \text{(substitute } \RSS_{\text{sat}} = 0 \text{)}
+\\
+&= \frac{\RSS}{\es^2}
+&& \text{(subtract zero)}
+\ea
+$$ {#eq-gaussian-deviance-no-replicates-steps}
+:::

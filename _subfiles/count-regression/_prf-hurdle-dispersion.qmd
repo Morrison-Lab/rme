@@ -1,0 +1,3 @@
+::: proof
+@sol-hurdle-dispersion derives this result.
+:::

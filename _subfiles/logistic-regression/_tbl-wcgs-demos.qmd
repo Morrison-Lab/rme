@@ -1,0 +1,21 @@
+:::{#tbl-wcgs-demos}
+
+```{r}
+library(gtsummary)
+wcgs |>
+  dplyr::select(
+    -dplyr::all_of(c("id", "uni", "t1"))
+  ) |>
+  gtsummary::tbl_summary(
+    by = "chd69",
+    missing_text = "Missing"
+  ) |>
+  gtsummary::add_p() |>
+  gtsummary::add_overall() |>
+  gtsummary::bold_labels() |> 
+  gtsummary::separate_p_footnotes()
+```
+
+Baseline characteristics by CHD status at end of follow-up
+
+:::

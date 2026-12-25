@@ -188,9 +188,33 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 
 {{< include _subfiles/count-regression/_exm-pois-deviance-residual.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_exm-needle-sharing-dx.qmd >}}
+
+## Goodness of fit
+
+<!-- No slidebreak here: the heading shares its slide with the exr-pois-deviance div. -->
+
+{{< include _subfiles/count-regression/_exr-pois-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-pois-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-pois-deviance.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-pois-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-doctors-gof.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-pois-gof-small-means.qmd >}}
 
 # More on count regression
 

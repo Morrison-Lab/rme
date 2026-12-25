@@ -52,7 +52,7 @@ We estimate the coefficients $\vb$ of the [logistic regression model](logistic-r
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_sec_score_graph.qmd >}}
+{{< include _subfiles/logistic-regression/_sol_beetles_score.qmd >}}
 
 
 ## Hessian function
