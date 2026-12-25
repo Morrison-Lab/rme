@@ -1,7 +1,38 @@
+:::{#exm-needle-sharing-dx}
+#### Residuals of the needle-sharing model
+
+@fig-pois-model-diagnostics shows four diagnostic plots of the needle-sharing model.
+
+:::{#fig-pois-model-diagnostics}
 
 ```{r}
-#| tbl-cap: "Diagnostics for Poisson model"
-#| label: tbl-pois-model-diagnostics
+#| code-fold: true
+#| fig-width: 8.5
+#| fig-height: 7
+#| fig-alt: "Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7."
 library(ggfortify)
+stopifnot(glm1$converged)
 autoplot(glm1)
 ```
+
+Diagnostic plots for the [Poisson regression model](#def-poisson-reg) of needle sharing
+
+:::
+
+```{r}
+#| code-fold: true
+needles_std_resid <- rstandard(glm1, type = "pearson")
+```
+
+In the top left panel, the points on the smooth curve are the participants who shared no syringes. <!-- check-term-links: allow: the points of a plot, not the points of a vector space -->
+Their [deviance residuals](#thm-pois-deviance-residual) depend only on the [fitted value](Linear-models-overview.qmd#def-fitted-value):
+when $\outvar_i = 0$, the [residual](linear-model-diagnostics.qmd#def-resid-fitted) is $-\sqrt{2 \emean_i}$.
+
+If the model were right,
+the [standardized Pearson residuals](multiple-logistic-regression.qmd#def-standardized-pearson-residual) would have a [variance](@pds:def-variance) of about 1.
+Here their [sample variance](@sds:def-sample-variance) is `r round(var(needles_std_resid), 1)`,
+and `r sum(needles_std_resid > 10)` of the `r length(needles_std_resid)` participants have a residual above 10.
+So the [counts](@sds:def-count) vary more than this model allows,
+and the [Overdispersion and Excess Zeros](overdispersion-excess-zeros.qmd) page fits other models to them. <!-- check-forward-crossrefs: allow: the sentence says where the example continues -->
+
+:::
