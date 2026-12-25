@@ -4,9 +4,41 @@
 Two people share a home.
 If one of them is vaccinated against influenza,
 the other is less likely to be exposed to the virus.
-The second person's outcome then depends on two treatments,
-their own and that of the first person,
+Each person's [outcome](#def-outcome) can then depend on both people's vaccination,
+as the crossing arrows in @fig-interference show,
 so there is [interference](#def-interference).
-"The outcome that the second person would have without a vaccine" is not one value:
-it can differ according to whether the first person is vaccinated.
+"Person 2's outcome without a vaccine" is not a single value here,
+because it can differ according to whether person 1 is vaccinated.
+
+:::{#fig-interference}
+
+```{r}
+#| label: interference-dag
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: >
+#|   Diagram with two vaccination nodes on the left and two influenza nodes
+#|   on the right. An arrow goes from each person's vaccination to that
+#|   person's influenza and to the other person's influenza.
+household_dag <- dagitty::dagitty(
+  'dag {
+    "Vaccine, person 1" [pos="0,0"]
+    "Vaccine, person 2" [pos="0,1"]
+    "Influenza, person 1" [pos="2,0"]
+    "Influenza, person 2" [pos="2,1"]
+
+    "Vaccine, person 1" -> "Influenza, person 1"
+    "Vaccine, person 1" -> "Influenza, person 2"
+    "Vaccine, person 2" -> "Influenza, person 1"
+    "Vaccine, person 2" -> "Influenza, person 2"
+  }'
+)
+plot(household_dag)
+```
+
+Effects of vaccination on influenza for the two people in @exm-interference.
+
+:::
+
 :::

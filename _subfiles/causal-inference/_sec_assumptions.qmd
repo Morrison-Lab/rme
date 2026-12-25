@@ -6,6 +6,14 @@ from observed data [@hernan2020causal]:
 <!-- No slidebreak here: the heading shares its slide with the def-consistency div. -->
 {{< include _subfiles/causal-inference/_def-consistency.qmd >}}
 
+{{< include _subfiles/causal-inference/_notes-consistency-equals.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_cor-consistency-binary.qmd >}}
+
+{{< include _subfiles/causal-inference/_prf-consistency-binary.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_exm-consistency.qmd >}}
@@ -21,6 +29,8 @@ from observed data [@hernan2020causal]:
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_def-interference.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-no-interference.qmd >}}
 
 {{< slidebreak >}}
 

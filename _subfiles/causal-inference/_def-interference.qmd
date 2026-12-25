@@ -2,14 +2,7 @@
 #### Interference
 
 <!-- def-prose-ok: the definition describes a relationship between units in words -->
-**Interference** occurs when the treatment of one unit
+There is **interference** between units when the treatment of one unit
 affects the [outcome](#def-outcome) of another unit
 [@hernan2020causal, Chapter 1].
-:::
-
-::: notes
-
-Writing a [potential outcome](#def-potential-outcomes) as $Y_i(a)$ already assumes that there is no interference,
-because that notation mentions only the treatment of unit $i$.
-
 :::

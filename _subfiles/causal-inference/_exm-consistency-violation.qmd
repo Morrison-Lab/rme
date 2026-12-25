@@ -13,9 +13,9 @@ two_doses <- tibble::tribble(
 )
 ```
 
-Suppose that $Y_i(1)$ means the blood pressure reduction (mmHg)
+Let $\Outvar_i(1)$ be the blood pressure reduction (mmHg)
 that patient $i$ would have on a 20 mg tablet each day.
-Four patients are all recorded as treated ($A_i = 1$),
+Four patients are all recorded as treated ($\Trtvar_i = 1$),
 but two of them took 10 mg tablets:
 
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
@@ -24,13 +24,51 @@ but two of them took 10 mg tablets:
 #| echo: false
 knitr::kable(
   two_doses,
-  col.names = c("Patient $i$", "$Y_i(1)$", "Dose taken", "Observed $Y_i$"),
+  col.names = c("Patient", "Reduction on 20 mg", "Dose taken", "Recorded reduction"),
   align = "cccc"
 )
 ```
 
-For patients 3 and 4, the [observed outcome](#def-observed-outcome) is not $Y_i(1)$,
+For patients 3 and 4, the [observed outcome](#def-observed-outcome) is not $\Outvar_i(1)$,
+as @fig-consistency-violation shows,
 so [consistency](#def-consistency) fails.
-The mean observed outcome of the treated patients is `r mean(two_doses$recorded)` mmHg,
-which is smaller than the mean of their $Y_i(1)$, `r mean(two_doses$y1)` mmHg.
+The [mean](@sds:def-sample-mean) observed outcome of the treated patients is `r mean(two_doses$recorded)` mmHg,
+which is smaller than the mean of their $\Outvar_i(1)$, `r mean(two_doses$y1)` mmHg.
+
+:::{#fig-consistency-violation}
+
+```{r}
+#| label: consistency-doses-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Dot plot for four treated patients. The recorded reduction, drawn as a
+#|   ring, surrounds the reduction on 20 mg for patients 1 and 2. It is
+#|   about 4 to 5 mmHg smaller for patients 3 and 4, who took 10 mg.
+ggplot2::ggplot(two_doses) +
+  ggplot2::aes(y = factor(patient)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = recorded, xend = y1, yend = factor(patient)),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(ggplot2::aes(x = y1), size = 3) +
+  ggplot2::geom_point(
+    ggplot2::aes(x = recorded, colour = dose),
+    shape = 1,
+    size = 7,
+    stroke = 1
+  ) +
+  ggplot2::labs(
+    x = "Blood pressure reduction (mmHg)",
+    y = "Patient",
+    colour = "Dose taken"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings)
+in @exm-consistency-violation.
+
+:::
+
 :::
