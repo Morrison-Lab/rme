@@ -1,4 +1,5 @@
-The choice between the two models depends on what a zero stands for.
+Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg)
+depends on what a zero stands for.
 
 - Use a [zero-inflated Poisson regression model](#def-zip-reg)
   when some people could not have had a positive [count](@sds:def-count),

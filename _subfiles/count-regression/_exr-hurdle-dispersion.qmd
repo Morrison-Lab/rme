@@ -4,6 +4,7 @@
 In a [hurdle Poisson regression model](#def-hurdle-reg),
 let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
 
-Find the values of $\probs_+$ for which the [variance](@pds:def-variance) of $\Outvar$
+Find the values of $\probs_+$ for which $\Outvar$ is [overdispersed](#def-overdispersion),
+meaning that the [variance](@pds:def-variance) of $\Outvar$
 is larger than the variance of a [Poisson distribution](@pds:def-poisson) that has the same [mean](@pds:def-expectation).
 :::

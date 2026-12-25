@@ -12,8 +12,8 @@ $$
 \ea
 $$ {#eq-prf-hurdle-as-zip}
 
-A [zero-inflated Poisson regression model](#def-zip-reg) needs $0 < \probs < 1$.
+In a [zero-inflated Poisson regression model](#def-zip-reg), $\probs$ is strictly between 0 and 1.
 Since $\probs_+ > 0$, this $\probs$ is always less than 1.
-It is positive [if and only if](@mds:def-iff) the fraction is less than 1,
+It is positive [if and only if](@mds:def-iff) $\probs_+$ is less than $1 - \expf{-\mean_0}$,
 which is the condition in @eq-hurdle-as-zip.
 :::
