@@ -60,7 +60,7 @@ F
 $$ {#eq-gaussian-f-from-deviances}
 
 The [denominator](@mds:def-denominator) uses $\RSS_2$ and not $D_2$.
-By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ only when the [data](@sds:def-data-set) have no [replicates](#def-replicates).
+By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ when the [data](@sds:def-data-set) have no [replicates](#def-replicates).
 
 {{< slidebreak >}}
 

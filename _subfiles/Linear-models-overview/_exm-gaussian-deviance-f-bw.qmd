@@ -1,5 +1,5 @@
 :::{#exm-gaussian-deviance-f-bw}
-#### The partial F-statistic of the birthweight interaction, from deviances
+#### The F-statistic of the birthweight interaction, from deviances
 
 <!-- no-figure: the example compares two calculations of one number -->
 
@@ -17,7 +17,7 @@ For the birthweight models without and with the [interaction term](Intro-to-GLMs
 the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`. <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 The [larger model](@sds:def-nested-regression-models) has one extra [coefficient](Intro-to-GLMs.qmd#def-linear-predictor).
 Here $\nobs - p_2 = `r nobs(bw_lm2)` - `r length(coef(bw_lm2))` = `r df_bw`$.
-So the [partial F-statistic](#def-partial-F-statistic) is:
+Substituting into @eq-gaussian-f-from-deviances:
 
 $$
 F
