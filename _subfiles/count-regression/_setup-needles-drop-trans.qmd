@@ -1,0 +1,5 @@
+```{r}
+#| label: remove-trans-obs
+#| code-summary: 'remove singleton observation with sex == Trans'
+needles <- needles |> filter(sex != "Trans")
+```

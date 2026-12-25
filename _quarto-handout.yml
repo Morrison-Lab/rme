@@ -17,6 +17,7 @@ project:
     - "chapters/multiple-logistic-regression.qmd"
     - "chapters/odds-ratio-alternatives.qmd"
     - "chapters/count-regression.qmd"
+    - "chapters/overdispersion-excess-zeros.qmd"
     - "chapters/intro-multilevel-models.qmd"
     - "chapters/time-to-event-models.qmd"
     - "chapters/intro-to-survival-analysis.qmd"
@@ -25,6 +26,7 @@ project:
     - "chapters/fitting-proportional-hazards-models.qmd"
     - "chapters/building-cox-models.qmd"
     - "chapters/additive-hazards-models.qmd"
+    - "chapters/causal-hazard-contrasts.qmd"
     - "chapters/parametric-survival-models.qmd"
     - "chapters/top-ten-concepts.qmd"
     - "chapters/appendices-are-prereqs.qmd"
@@ -56,6 +58,7 @@ format:
     include-in-header:
       - file: pdf-koppa.tex
       - file: pdf-tables.tex
+      - file: pdf-fit-math.tex
 
 execute:
   warning: false

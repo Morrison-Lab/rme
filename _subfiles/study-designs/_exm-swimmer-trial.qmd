@@ -1,0 +1,60 @@
+:::{#exm-swimmer-trial}
+#### Time in remission in the 6-MP trial
+
+@freireich1963effect studied children whose acute leukemia was in remission.
+In each of `r nrow(drug6mp)` pairs of children, <!-- check-term-links: allow: a pair here is two matched children, not an ordered pair of a Cartesian product -->
+a [random choice](@pds:def-random-choice) assigned one child to the drug 6-mercaptopurine (6-MP),
+and the other to a placebo.
+Each child was followed until the leukemia came back (a relapse) or the study ended.
+
+@fig-swimmer-trial shows every child.
+All `r nrow(drug6mp)` children in the placebo arm relapsed,
+compared with `r sum(drug6mp$relapse)` in the 6-MP arm.
+The bars that end in a triangle belong to children who were still in remission when they were last seen,
+so their remissions lasted longer than the bars show.
+
+::::{#fig-swimmer-trial}
+
+```{r}
+#| label: swimmer-trial
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: >
+#|   Two panels of horizontal bars, one bar per child, sorted by length.
+#|   In the placebo panel every bar ends in a relapse, and only two pass 20
+#|   weeks. In the 6-MP panel the bars are longer, up to 35 weeks, and more
+#|   than half end in a triangle for a child still in remission.
+children <- bind_rows(
+  "Placebo" = tibble(weeks = drug6mp$t1, relapsed = TRUE),
+  "6-MP" = tibble(weeks = drug6mp$t2, relapsed = drug6mp$relapse == 1),
+  .id = "arm"
+) |>
+  arrange(weeks, desc(relapsed)) |>
+  mutate(
+    child = row_number(),
+    arm = factor(arm, levels = c("Placebo", "6-MP")),
+    last_seen = ifelse(relapsed, "Relapse", "Still in remission")
+  )
+ggplot(children) +
+  aes(x = weeks, y = factor(child)) +
+  geom_col(aes(fill = arm), width = 0.7, show.legend = FALSE) +
+  geom_point(aes(shape = last_seen), size = 2) +
+  facet_wrap(vars(arm), scales = "free_y") +
+  scale_shape_manual(values = c("Relapse" = 4, "Still in remission" = 17)) +
+  scale_fill_manual(values = c("Placebo" = "#E69F00", "6-MP" = "#56B4E9")) +
+  labs(x = "Weeks since the start of follow-up", y = "Child", shape = NULL) +
+  theme_bw() +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    panel.grid.major.y = element_blank(),
+    legend.position = "bottom"
+  )
+```
+
+[Swimmer plot](#def-swimmer-plot) of the 6-MP trial.
+Each bar is one child's time in remission.
+
+::::
+
+:::

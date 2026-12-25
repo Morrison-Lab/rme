@@ -1,0 +1,29 @@
+::: proof
+Apply @thm-subdist-cif to people with [covariate vector](@sds:def-slr-covariate-vector) $\vx$:
+
+$$
+\ba
+1 - F_k(t \given \vx)
+&= \expf{-\int_0^t \haz_k^*(u \given \vx) \, du}
+\\ &\quad \text{(cumulative incidence from the subdistribution hazard)}
+\\
+&= \expf{-\int_0^t \haz_{k,0}^*(u) \cdot \expf{\reglincomb} \, du}
+\\ &\quad \text{(Fine-Gray model)}
+\\
+&= \expf{-\expf{\reglincomb} \cdot \int_0^t \haz_{k,0}^*(u) \, du}
+\\ &\quad \text{(factor out what doesn't depend on } u)
+\\
+&= \cb{\expf{-\int_0^t \haz_{k,0}^*(u) \, du}}^{\expf{\reglincomb}}
+\\ &\quad \text{(power of a power)}
+\\
+&= \cb{1 - F_{k,0}(t)}^{\expf{\reglincomb}}
+\\ &\quad \text{(the same theorem, for } \vx = \vzero)
+\ea
+$$ {#eq-fine-gray-cif-steps}
+
+Subtract both sides from 1 to get @eq-fine-gray-cif.
+Because $1 - F_{k,0}(t)$ is at most 1,
+raising it to a [power](@mds:def-power) above 1 makes it no larger,
+and so makes $F_k(t \given \vx)$ no smaller.
+A power below 1 does the opposite.
+:::

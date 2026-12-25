@@ -1,0 +1,75 @@
+:::{#exm-morans-i}
+#### Two arrangements of the same four values
+
+```{r}
+#| label: morans-i-function
+#| code-fold: show
+morans_i <- function(y, w) {
+  d <- y - mean(y)
+  length(y) / sum(w) * sum(w * outer(d, d)) / sum(d^2)
+}
+sorted <- c(8, 6, 4, 2)
+alternating <- c(8, 2, 6, 4)
+c(
+  sorted = morans_i(sorted, district_weights),
+  alternating = morans_i(alternating, district_weights)
+)
+```
+
+@fig-morans-i shows two ways to give the values 2, 4, 6, and 8 to the districts of @exm-spatial-weights.
+When the values are sorted,
+bordering districts are alike,
+and [Moran's I](#def-morans-i) is positive.
+When high and low values alternate,
+bordering districts are unlike each other,
+and Moran's I is negative.
+
+:::{#fig-morans-i}
+
+```{r}
+#| label: morans-i-plot
+#| code-fold: true
+#| fig-height: 2.4
+#| fig-alt: >
+#|   Two rows of four squares, for districts A to D. In the first row, the
+#|   squares hold 8, 6, 4 and 2 and the color fades from left to right. In
+#|   the second row, the squares hold 8, 2, 6 and 4 and dark and light
+#|   squares alternate.
+arrangements <- data.frame(
+  district = rep(districts, times = 2),
+  value = c(sorted, alternating),
+  arrangement = rep(
+    c(
+      sprintf("Sorted: I = %.2f", morans_i(sorted, district_weights)),
+      sprintf(
+        "Alternating: I = %.2f",
+        morans_i(alternating, district_weights)
+      )
+    ),
+    each = 4
+  )
+)
+arrangements$arrangement <- factor(
+  arrangements$arrangement,
+  levels = unique(arrangements$arrangement)
+)
+ggplot2::ggplot(arrangements) +
+  ggplot2::aes(x = district, y = 1, fill = value) +
+  ggplot2::geom_tile(colour = "white", show.legend = FALSE) +
+  ggplot2::geom_text(ggplot2::aes(label = value)) +
+  ggplot2::scale_fill_gradient(low = "grey95", high = "#D55E00") +
+  ggplot2::facet_wrap(ggplot2::vars(arrangement), ncol = 1) +
+  ggplot2::labs(x = "District", y = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(
+    axis.text.y = ggplot2::element_blank(),
+    axis.ticks.y = ggplot2::element_blank(),
+    panel.grid = ggplot2::element_blank()
+  )
+```
+
+Two arrangements of the values 2, 4, 6, and 8 in the four districts,
+with [Moran's I](#def-morans-i) for each arrangement.
+
+:::
+:::

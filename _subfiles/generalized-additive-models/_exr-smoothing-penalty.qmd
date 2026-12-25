@@ -1,0 +1,25 @@
+::::{#exr-smoothing-penalty}
+
+The [smoothing spline](#def-smoothing-spline) minimizes the penalized [residual sum of squares](@sds:def-rss):
+
+$$\est{g} = \argmin_g \cb{\sumin (\outvar_i - g(\predvar_i))^2 + \l \int g^{\prime\prime}(t)^2 \, dt}$$ {#eq-smoothing-spline-objective}
+
+Here $\l \ge 0$ is the penalty weight, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+and $g^{\prime\prime}$ is the [second derivative](@mds:def-second-derivative) of $g$.
+
+Determine the limiting form of $\est{g}$ as $\l \to \infty$.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-smoothing-penalty}
+
+As $\l \to \infty$, the roughness penalty in @eq-smoothing-spline-objective dominates the [residual sum of squares](@sds:def-rss).
+The penalty is zero
+only when $g^{\prime\prime}(t) = 0$ for all $t$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+The only functions with a zero [second derivative](@mds:def-second-derivative) everywhere are [linear functions](@mds:def-linear-function), $g(\predvar) = a + b \predvar$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+So $\est{g}$ converges to the ordinary least-squares line.
+
+::::

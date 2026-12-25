@@ -1,0 +1,18 @@
+:::{#thm-causal-hr-frailty}
+#### The causal hazard ratio is the hazard ratio at a fixed frailty
+
+<!-- check-example-placement: allow: @exm-hr-becomes-one, after the next theorem, uses both -->
+
+Suppose that each person has a [frailty](#def-frailty) $Z$,
+and that the [potential](causal-inference.qmd#def-potential-outcomes) event times $T(0)$ and $T(1)$ are [conditionally independent](@pds:def-cind) given $Z$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Suppose also that $g_0(t) > 0$,
+that some people are [always-survivors](#def-always-survivors) at time $t$,
+and that their [mean](@pds:def-expectation) frailty is a number, not infinity.
+Then the [causal hazard ratio](#def-causal-hazard-ratio) is the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) among people who have the same frailty
+[@martinussen2020subtleties]:
+
+$$
+\hazratio^*(t) = \frac{g_1(t)}{g_0(t)}
+$$ {#eq-causal-hr-frailty}
+
+:::
