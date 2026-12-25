@@ -8,7 +8,8 @@ smallest_age <- min(fitted(doctors_interaction))
 needles_small <- sum(fitted(glm1) < 1)
 ```
 
-The [chi-squared distribution](@sds:def-chi-square-dist) of the two [statistics](@sds:def-test-statistic) in @tbl-doctors-gof is an approximation, so their [p-values](@sds:def-p-value) are approximate too.
+The [chi-squared distribution](@sds:def-chi-square-dist) of the two [statistics](@sds:def-test-statistic) in @tbl-doctors-gof is an approximation,
+so their [p-values](@sds:def-p-value) are approximate too.
 The approximation is likely to be poor
 if [fitted](Linear-models-overview.qmd#def-fitted-value) [counts](@sds:def-count) are less than 1 [@dobson4e, §7.5].
 In the British doctors [data](@sds:def-data-set), the smallest fitted count is `r round(smallest_one, 1)` deaths in the model with one [rate ratio](#def-rate-ratio-patterns),
