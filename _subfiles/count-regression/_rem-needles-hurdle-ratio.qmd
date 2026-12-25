@@ -1,0 +1,15 @@
+:::{#rem-needles-hurdle-ratio}
+#### Reading the count ratio in the second part
+
+```{r}
+#| include: false
+hurdle_ratio <- exp(glmmTMB::fixef(hurdle_nb)$cond[["homelesshomeless"]])
+```
+
+The [count](@sds:def-count) half of @tbl-hurdle-nb gives a [ratio](@mds:def-ratio) of `r round(hurdle_ratio, 2)` for homelessness,
+at the same values of the other [covariates](@sds:def-covariate).
+That number compares two [means](@pds:def-expectation) *before* truncation.
+It is not the ratio of the mean numbers of syringes among people who shared:
+truncation raises a small mean by a larger factor than a large one,
+so the ratio after truncation is closer to 1.
+:::

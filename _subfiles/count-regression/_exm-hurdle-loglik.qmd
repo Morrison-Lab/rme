@@ -37,7 +37,7 @@ part2 <- glmmTMB::glmmTMB(
 stopifnot(part1$converged, part2$fit$convergence == 0, part2$sdr$pdHess)
 ```
 
-The logistic and zero-truncated fits have log-likelihoods `r round(as.numeric(logLik(part1)), 2)` and `r round(as.numeric(logLik(part2)), 2)`,
+The [logistic regression model](logistic-regression.qmd#def-logistic-regression) and the zero-truncated model have [log-likelihoods](@sds:def-loglik) `r round(as.numeric(logLik(part1)), 2)` and `r round(as.numeric(logLik(part2)), 2)`,
 which add up to `r round(as.numeric(logLik(part1)) + as.numeric(logLik(part2)), 2)`.
 The single call gives `r round(as.numeric(logLik(hurdle_pois)), 2)`.
 The [estimated](@sds:def-estimate) coefficient of homelessness in the first part

@@ -1,4 +1,4 @@
-Overdispersion remains among the positive [counts](@sds:def-count) of shared syringes,
+[Overdispersion](#def-overdispersion) remains among the positive [counts](@sds:def-count) of shared syringes,
 so we also fit a hurdle model whose second part is a zero-truncated [negative binomial distribution](@pds:def-nb).
 @tbl-hurdle-nb gives the [estimates](@sds:def-estimate).
 

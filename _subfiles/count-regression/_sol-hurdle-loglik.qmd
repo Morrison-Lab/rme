@@ -1,7 +1,7 @@
 :::{#sol-hurdle-loglik}
 By @thm-hurdle-pmf, a zero contributes $1 - \probs_{+\iobs}(\vecf{\g})$ to the [likelihood](@sds:def-lik),
 and a positive [count](@sds:def-count) contributes $\probs_{+\iobs}(\vecf{\g}) \, \Lik_{+\iobs}(\vb)$.
-The [observations](@sds:def-observation) are [independent](@pds:def-indpt), so the [log-likelihood](@sds:def-loglik) adds up the logarithms:
+The [observations](@sds:def-observation) are [independent](@pds:def-indpt), so the [log-likelihood](@sds:def-loglik) adds up the [logarithms](@mds:def-natural-log):
 
 $$
 \ba
@@ -16,5 +16,5 @@ $$
 \ea
 $$ {#eq-sol-hurdle-loglik}
 
-The first two sums depend only on $\vecf{\g}$, and the third depends only on $\vb$.
+The first two [sums](@mds:def-summation) depend only on $\vecf{\g}$, and the third depends only on $\vb$.
 :::

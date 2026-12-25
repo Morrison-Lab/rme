@@ -318,9 +318,15 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_sec-needles-hurdle.qmd >}}
 
+{{< include _subfiles/count-regression/_notes-needles-hurdle-size.qmd >}}
+
 {{< slidebreak >}}
 
-{{< include _subfiles/count-regression/_rem-needles-hurdle-interp.qmd >}}
+{{< include _subfiles/count-regression/_rem-needles-hurdle-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-hurdle-ratio.qmd >}}
 
 {{< slidebreak >}}
 

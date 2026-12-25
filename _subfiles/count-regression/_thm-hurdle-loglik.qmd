@@ -5,13 +5,15 @@ Suppose that $\nobs$ [independent](@pds:def-indpt) [counts](@sds:def-count) $\ou
 follow a [hurdle Poisson regression model](#def-hurdle-reg)
 with first-part [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vecf{\g}$ and second-part coefficients $\vb$.
 Let $\probs_{+\iobs}(\vecf{\g})$ be the [probability](@pds:def-probability) that count $\iobs$ is positive,
-and let $\Lik_{+\iobs}(\vb)$ be the [zero-truncated Poisson](#def-zero-truncated-poisson) probability of $\outvari$.
+and let $\Lik_{+\iobs}(\vb)$ be the probability of $\outvari$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson).
 Then the [log-likelihood](@sds:def-loglik) is the log-likelihood of a [logistic regression model](logistic-regression.qmd#def-logistic-regression) for whether each count is positive,
 plus the log-likelihood of a zero-truncated Poisson model for the positive counts:
 
 $$
+\ba
 \llikf{\vecf{\g}, \vb}
-= \sb{\sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})} + \sumover{\iobs : \outvari > 0} \logf{\probs_{+\iobs}(\vecf{\g})}}
-+ \sumover{\iobs : \outvari > 0} \logf{\Lik_{+\iobs}(\vb)}
+&= \sb{\sumover{\iobs : \outvari = 0} \logf{1 - \probs_{+\iobs}(\vecf{\g})} + \sumover{\iobs : \outvari > 0} \logf{\probs_{+\iobs}(\vecf{\g})}}
+\\ &\quad + \sumover{\iobs : \outvari > 0} \logf{\Lik_{+\iobs}(\vb)}
+\ea
 $$ {#eq-hurdle-loglik}
 :::
