@@ -22,10 +22,10 @@ This [quadratic form](@lads:def-quadratic-form) is zero only if $\matr{D}^{1/2}\
 
 Each $\pi_i = \expitf{\vx_i \cdot \vb}$ is strictly between 0 and 1,
 so every [diagonal entry](@lads:def-diagonal-entry) $\sqrt{\pi_i(1-\pi_i)}$ of $\matr{D}^{1/2}$ is positive.
-Hence $\matr{D}^{1/2}\mX\vv = \vzero$
-only if $\mX\vv = \vzero$.
+If $\matr{D}^{1/2}\mX\vv = \vzero$,
+then $\mX\vv = \vzero$ too.
 Because $\mX$ has [full column rank](@lads:def-full-column-rank),
-$\mX\vv = \vzero$ only if $\vv = \vzero$.
+the only such [vector](@lads:def-column-vector) is $\vv = \vzero$ itself.
 
 So $\qform{\llik''(\vb)}{\vv} < 0$ for every $\vv \neq \vzero$,
 which makes $-\llik''(\vb)$ [positive definite](@lads:def-positive-definite) for every $\vb$.
