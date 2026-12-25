@@ -154,7 +154,7 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< slidebreak >}}
 
-{{< include _subfiles/count-regression/_thm-ztp-pmf.qmd >}}
+{{< include _subfiles/count-regression/_prp-ztp-pmf.qmd >}}
 
 {{< include _subfiles/count-regression/_prf-ztp-pmf.qmd >}}
 

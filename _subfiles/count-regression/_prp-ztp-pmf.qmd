@@ -1,4 +1,4 @@
-:::{#thm-ztp-pmf}
+:::{#prp-ztp-pmf}
 #### A zero-truncated Poisson probability is the Poisson probability divided by the probability of a positive count
 
 Let $\Outvar$ have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mean_0$.

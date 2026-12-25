@@ -4,7 +4,7 @@
 <!-- no-figure: the result is a single probability -->
 
 In @exm-zero-truncated-poisson, $\mean_0 = `r ztp_mean0`$.
-By @thm-ztp-pmf:
+By @prp-ztp-pmf:
 
 <!-- check-tautological-equations: allow -->
 $$
