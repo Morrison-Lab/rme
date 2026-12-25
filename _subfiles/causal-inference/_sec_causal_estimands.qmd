@@ -4,99 +4,30 @@ averages of [potential outcomes](#def-potential-outcomes) over a [population](ht
 
 {{< slidebreak >}}
 
-:::{#def-ate}
-#### Average Treatment Effect (ATE)
-
-The **Average Treatment Effect** is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) difference
-in potential outcomes in the study population:
-$$\text{ATE} \eqdef \E{Y(1) - Y(0)} = \E{Y(1)} - \E{Y(0)}$$
-:::
+{{< include _subfiles/causal-inference/_def-ate.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-ate-interpretation}
-#### Interpretation of the ATE
-
-The ATE represents the average causal effect of treatment
-compared with control,
-averaged over all units in the population
-(both those who would and would not actually receive treatment).
-:::
+{{< include _subfiles/causal-inference/_rem-ate-interpretation.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-att}
-#### Average Treatment Effect on the Treated (ATT)
-
-The **Average Treatment Effect on the Treated** is the expected
-difference in potential outcomes
-among units who actually received treatment:
-$$\text{ATT} \eqdef \E{Y(1) - Y(0) \mid A = 1} = \E{Y(1) \mid A = 1} - \E{Y(0) \mid A = 1}$$
-:::
+{{< include _subfiles/causal-inference/_def-att.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-att-interpretation}
-#### Interpretation of the ATT
-
-The ATT answers the question:
-"On average, how much did treatment help the people who received it?"
-:::
+{{< include _subfiles/causal-inference/_rem-att-interpretation.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-atu}
-#### Average Treatment Effect on the Untreated (ATU)
-
-The **Average Treatment Effect on the Untreated** is the expected
-difference in potential outcomes
-among units who did not receive treatment:
-$$\text{ATU} \eqdef \E{Y(1) - Y(0) \mid A = 0} = \E{Y(1) \mid A = 0} - \E{Y(0) \mid A = 0}$$
-:::
+{{< include _subfiles/causal-inference/_def-atu.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-causal-estimands-toy}
-#### Calculating population-level causal estimands in a toy population
-
-Revisiting the three-unit population from @exm-potential-outcomes-toy:
-
-- Individual 1 ($A_1 = 1$): $Y_1(0) = 5$, $Y_1(1) = 15$, $\tau_1 = +10$.
-- Individual 2 ($A_2 = 0$): $Y_2(0) = 2$, $Y_2(1) = 8$, $\tau_2 = +6$.
-- Individual 3 ($A_3 = 1$): $Y_3(0) = 10$, $Y_3(1) = 12$, $\tau_3 = +2$.
-
-We calculate the population-level estimands across all three units:
-
-1. **ATE**: $\frac{\tau_1 + \tau_2 + \tau_3}{3} = \frac{10 + 6 + 2}{3} = +6.0$.
-2. **ATT**: Average over treated units ($i = 1, 3$): $\frac{\tau_1 + \tau_3}{2} = \frac{10 + 2}{2} = +6.0$.
-3. **ATU**: Average over untreated units ($i = 2$): $\frac{\tau_2}{1} = +6.0$.
-
-In this toy population, treatment effect heterogeneity exists ($\tau_i$ varies across units),
-but because average gains happen to balance across treatment groups, ATE = ATT = ATU.
-In general observational datasets with selection bias,
-ATT and ATU often differ markedly from ATE.
-:::
+{{< include _subfiles/causal-inference/_exm-causal-estimands-toy.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-atu-interpretation}
-#### Interpretation of the ATU
+{{< include _subfiles/causal-inference/_rem-atu-interpretation.qmd >}}
 
-The ATU answers the question:
-"On average, how much would treatment have helped
-the people who did not receive it?"
-:::
-
-::: notes
-
-The ATE, ATT, and ATU are equal
-when treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of potential outcomes
-(e.g., in a perfectly conducted [randomized trial](#sec-causal-rct)):
-$$\text{ATE} = \text{ATT} = \text{ATU}
-\quad \text{when } A \perp\!\!\!\perp (Y(0), Y(1))$$
-
-In observational studies,
-these three estimands can differ substantially.
-The choice of estimand depends on the research question.
-
-:::
+{{< include _subfiles/causal-inference/_notes-estimands-equal.qmd >}}

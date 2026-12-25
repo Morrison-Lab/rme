@@ -1,0 +1,13 @@
+::: notes
+
+The ATE, ATT, and ATU are equal
+when treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of potential outcomes
+(e.g., in a perfectly conducted [randomized trial](#sec-causal-rct)):
+$$\text{ATE} = \text{ATT} = \text{ATU}
+\quad \text{when } A \perp\!\!\!\perp (Y(0), Y(1))$$
+
+In observational studies,
+these three estimands can differ substantially.
+The choice of estimand depends on the research question.
+
+:::
