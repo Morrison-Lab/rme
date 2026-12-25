@@ -2,9 +2,16 @@
 # Run it on a merge commit whose first parent is the base branch,
 # as actions/checkout gives for a pull_request event.
 # To try it on a branch: LINT_BASE=origin/main Rscript <this file>
+#
+# A call is reported on the line where the inner call starts.
+# So a new outer call wrapped around an unchanged line is not found.
+
+# A model in the BUGS language, which R can't parse.
+not_r_code <- "inst/extdata/stroke.bugs.R"
 
 git_lines <- function(args) {
-  out <- system2("git", args, stdout = TRUE)
+  quoted_args <- shQuote(args)
+  out <- system2("git", quoted_args, stdout = TRUE)
   exit_status <- attr(out, "status")
   failed <- !is.null(exit_status)
   if (failed) {
@@ -14,16 +21,8 @@ git_lines <- function(args) {
   out
 }
 
-base_branch <- Sys.getenv("LINT_BASE", unset = "HEAD^1")
-merge_base_args <- c("merge-base", base_branch, "HEAD")
-lint_base <- shQuote(merge_base_args) |> git_lines()
-
-# Line numbers, in the new version of `path`, of the lines the diff adds.
-added_lines <- function(path) {
-  diff_args <- c("diff", "--unified=0", lint_base, "HEAD", "--", path)
-  hunks <- shQuote(diff_args) |>
-    git_lines() |>
-    grep(pattern = "^@@ ", value = TRUE)
+# Line numbers, in the new version of a file, of the lines that hunks add.
+added_lines <- function(hunks) {
   n_hunks <- length(hunks)
   new_side <- sub("^@@ [^+]*\\+([0-9,]+) @@.*$", "\\1", hunks)
   first <- sub(",.*$", "", new_side) |> as.integer()
@@ -34,29 +33,55 @@ added_lines <- function(path) {
   Map(seq, from = first, length.out = count) |> unlist()
 }
 
-nested_call_lints <- function(path) {
-  new_lines <- added_lines(path)
+# The added line numbers of each changed file, as a list named by path.
+# One diff of everything lets git recognize renamed files.
+changed_lines <- function(base) {
+  diff_args <- c(
+    "-c", "core.quotePath=false", "diff", "--unified=0", "--find-renames",
+    "--diff-filter=d", "--no-color", "--no-ext-diff",
+    "--src-prefix=a/", "--dst-prefix=b/", base, "HEAD"
+  )
+  diff_lines <- git_lines(diff_args)
+  is_path <- startsWith(diff_lines, "+++ b/")
+  is_hunk <- startsWith(diff_lines, "@@ ")
+  paths <- sub("^\\+\\+\\+ b/", "", diff_lines[is_path])
+  # git ends a path that holds a space with a tab
+  paths <- sub("\t$", "", paths)
+  path_index <- cumsum(is_path)[is_hunk]
+  hunk_paths <- paths[path_index]
+  split(diff_lines[is_hunk], hunk_paths) |> lapply(added_lines)
+}
+
+nested_call_lints <- function(path, new_lines) {
   linter <- lms::nested_call_linter()
   all_lints <- lintr::lint(path, linters = linter, parse_settings = FALSE)
+  # lintr reports code that it can't parse as a lint named "error"
   Filter(
-    \(x) x$linter == "nested_call_linter" && x$line_number %in% new_lines,
+    \(x) x$linter == "error" || x$line_number %in% new_lines,
     all_lints
   )
 }
 
-changed_files <-
-  c("diff", "--name-only", "--diff-filter=d", lint_base, "HEAD") |>
-  git_lines() |>
-  grep(pattern = "[.]([Rr]|[Rr]md|[Qq]md)$", value = TRUE) |>
-  grep(pattern = "^(renv|_extensions)/", value = TRUE, invert = TRUE)
+base_branch <- Sys.getenv("LINT_BASE", unset = "HEAD^1")
+merge_base_args <- c("merge-base", base_branch, "HEAD")
+lint_base <- git_lines(merge_base_args)
 
-lints <- lapply(changed_files, nested_call_lints) |>
+changed <- changed_lines(lint_base)
+all_paths <- names(changed)
+is_r_file <- grepl("[.]([Rr]|[Rr]md|[Qq]md)$", all_paths)
+is_vendored <- grepl("^(renv|_extensions)/", all_paths)
+is_exempt <- all_paths %in% not_r_code
+to_lint <- changed[is_r_file & !is_vendored & !is_exempt]
+lint_paths <- names(to_lint)
+
+lints <- Map(nested_call_lints, lint_paths, to_lint) |>
+  unname() |>
   do.call(what = c)
-n_files <- length(changed_files)
+n_files <- length(lint_paths)
 n_lints <- length(lints)
 message(
   "Files checked: ", n_files,
-  "; nested calls on new or changed lines: ", n_lints
+  "; nested calls on new or changed lines, or parse errors: ", n_lints
 )
 found_some <- n_lints > 0
 if (found_some) {

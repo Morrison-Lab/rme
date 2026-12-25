@@ -2,8 +2,9 @@
 # in an R file or in an R chunk of a .qmd or .Rmd file.
 # The rule: name the intermediate result, or chain the steps with a pipe
 # (https://github.com/Morrison-Lab/ai-config/blob/main/shared/coding/avoid-nesting.md).
-# It reports only lines that the pull request adds or changes,
-# so older code can be cleaned up when it is next edited.
+# It reports only calls on lines that the pull request adds or changes,
+# or code that R cannot parse.
+# Older code can be cleaned up when it is next edited.
 # lint-changed-files.yaml can't do this: it lints whole files.
 # To check all of the lab's rules instead of this one, call
 # Morrison-Lab/gha's lint-changed-lines.yml with its `lms-ref` input.
