@@ -40,7 +40,7 @@ and $\vec{u}_1, \ldots, \vec{u}_{p_2}$ span the column space of $\mX_1$.
 In a model with $r$ [coefficients](#def-linear-predictor),
 the vector of [fitted values](#def-fitted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its [design matrix](@sds:def-design-matrix),
 and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that [column space](@lads:def-column-space).
-So we can use the [theorem](@mcs:def-theorem) [Projecting with an orthonormal basis](@lads:thm-projector-onb)
+So we can use the [theorem](@mcs:def-theorem) [Projecting with an orthonormal basis](@lads:thm-projector-onb) <!-- check-title-references: allow -->
 and the theorem [Coordinates in an orthonormal basis are dot products](@lads:thm-orthonormal-expansion):
 
 $$
