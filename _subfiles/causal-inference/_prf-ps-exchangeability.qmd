@@ -21,5 +21,6 @@ $$
 $$ {#eq-ps-given-outcomes}
 
 By @eq-ps-given-score,
-the probability of treatment given the score alone is also $e(\vec{L})$.
+the probability of treatment given the score alone is also $e(\vec{L})$,
+so the two are equal.
 :::

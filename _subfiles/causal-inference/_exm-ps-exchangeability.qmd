@@ -23,8 +23,8 @@ the mean outcome without treatment would then be the same in both groups:
 - `r y0_mean(balance_half, "treated")` for the treated;
 - `r y0_mean(balance_half, "untreated")` for the untreated.
 
-So the untreated patients with that score show
-what would have happened to the treated ones.
+So the mean outcome of the untreated patients with that score
+shows what the mean would have been for the treated ones without treatment.
 
 The whole groups are not comparable in that way.
 Suppose that mean is `r balance_patients$mean_y0[1]` for mild patients under 65

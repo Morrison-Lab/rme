@@ -2,7 +2,7 @@
 <!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
 
 :::{#thm-ps-exchangeability}
-#### Adjusting for the propensity score is enough
+#### Exchangeability holds given the propensity score
 
 If the treated and the untreated are [exchangeable](#def-exchangeability) given $\vec{L}$,
 then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\vec{L})$

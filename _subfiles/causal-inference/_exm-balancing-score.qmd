@@ -35,11 +35,11 @@ knitr::kable(
 Mild patients aged 65 or over and severe patients under 65 both have a [propensity score](#def-propensity-score) of 0.5.
 Among the patients with that score,
 `r balance_pct(balance_half$treated[1], sum(balance_half$treated))` of the treated are mild,
-and so are `r balance_pct(balance_half$untreated[1], sum(balance_half$untreated))` of the untreated.
+and so are `r balance_pct(balance_half$untreated[1], sum(balance_half$untreated))` of the untreated,
+as the right panel of @fig-balancing-score shows.
 Each of the other two scores belongs to a single [covariate pattern](@sds:def-covariate-pattern),
 so the treated and the untreated patients with that score are alike too.
-The propensity score is therefore a [balancing score](#def-balancing-score) in this population,
-as the right panel of @fig-balancing-score shows.
+The propensity score is therefore a [balancing score](#def-balancing-score) in this population.
 
 :::{#fig-balancing-score}
 

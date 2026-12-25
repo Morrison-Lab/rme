@@ -1,7 +1,7 @@
 In the WCGS study,
 we can use propensity score methods
 to estimate the causal effect of Type A behavior on CHD.
-We first fit a [logistic regression](logistic-regression.qmd#def-logistic-regression) model
+We first fit a [logistic regression](#def-logistic-regression) model
 predicting Type A behavior from the [confounders](#def-confounder)
 identified by the DAG (@sec-pred-sel-wcgs-dag):
 
