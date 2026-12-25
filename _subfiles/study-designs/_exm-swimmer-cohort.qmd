@@ -16,7 +16,9 @@ and `r n_early` of them died within `r early_days` days of acceptance.
 A patient who died early had little chance to get a transplant,
 so many early deaths fall in the group without one.
 Comparing patients by whether they ever got a transplant
-would make transplants look better than they are.
+would make transplants look better than they are,
+a problem known as immortal time bias
+[@andersen2020intensity, Section 3.4].
 
 ::::{#fig-swimmer-cohort}
 
@@ -62,7 +64,8 @@ ggplot(shown) +
 ```
 
 [Swimmer plot](#def-swimmer-plot) of `r n_shown` patients in the Stanford heart transplant program.
-A bar without a cross belongs to a patient who was alive when last seen.
+A bar without a cross belongs to a patient
+who was alive when last seen.
 
 ::::
 

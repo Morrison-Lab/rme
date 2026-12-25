@@ -59,7 +59,8 @@ the investigators record exposures that they didn't assign.
 {{< slidebreak >}}
 
 The R package [`swimplot`](https://cran.r-project.org/package=swimplot) also draws [swimmer plots](#def-swimmer-plot).
-It is built on `ggplot2`, which draws the plots on this page.
+It is built on `ggplot2`,
+which draws the plots on this page.
 
 # Case-control studies {#sec-control-sampling}
 
