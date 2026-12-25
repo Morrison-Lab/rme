@@ -17,7 +17,8 @@ lrt_false_pos_exact <- pf(
 ```
 
 @fig-lrt-false-positives-bw compares them with the [chi-square distribution](@sds:def-chi-square-dist) that the approximate [test](@sds:def-lrt-stat) uses.
-The bars are 0.5 wide, because @fig-partial-F-null-bw uses the same width.
+The bars are 0.5 wide,
+because @fig-partial-F-null-bw uses the same width.
 
 ::: {#fig-lrt-false-positives-bw}
 

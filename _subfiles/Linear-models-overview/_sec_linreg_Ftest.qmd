@@ -23,6 +23,7 @@ $$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
 
 #### F-statistic {#sec-F-statistic}
 
+<!-- No slidebreak here: the heading shares its slide with the def-partial-F-statistic div. -->
 {{< include _subfiles/Linear-models-overview/_def-partial-F-statistic.qmd >}}
 
 {{< slidebreak >}}
@@ -60,8 +61,8 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 
 #### Connection to deviance {#sec-F-test-deviance}
 
-From @sec-compare-lm-glm-deviance,
-the Gaussian [deviance](#def-deviance) of model $k$ is
+When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
+the [deviance](#def-deviance) of Gaussian model $k$ is
 $D_k = \text{RSS}_k / \hat\sigma^2$,
 where $\hat\sigma^2$ is an estimate of $\sigma^2$.
 Because $\hat\sigma^2$ appears in both the numerator and denominator
@@ -158,11 +159,11 @@ So $\lambda \approx q \cdot F$ for large $n$,
 and both statistics have the same asymptotic null distribution $\chi^2_q$
 (since $q \cdot F_{q, n-p_2} \dot \sim \chi^2_q$ as $n \to \infty$).
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-lrt-false-positives-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_callout-why-F.qmd >}}
 
