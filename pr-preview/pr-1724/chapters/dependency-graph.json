@@ -120,6 +120,10 @@
      "title": "Generalized Additive Models"
     },
     {
+     "page": "incomplete-data",
+     "title": "Incomplete Data"
+    },
+    {
      "page": "spatial-statistics",
      "title": "Spatial Statistics"
     }
@@ -1948,7 +1952,7 @@
    "kind": "cor",
    "title": "A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "rme/building-cox-models#def-CS-resid",
@@ -1958,7 +1962,7 @@
    "kind": "def",
    "title": "Cox-Snell generalized residuals",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "rme/building-cox-models#def-cause-specific-hazard",
@@ -1968,7 +1972,7 @@
    "kind": "def",
    "title": "Cause-Specific Hazard Function",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/building-cox-models#def-competing-risks",
@@ -1978,7 +1982,7 @@
    "kind": "def",
    "title": "Competing Risks Data",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/building-cox-models#def-cumulative-incidence",
@@ -1988,7 +1992,7 @@
    "kind": "def",
    "title": "Cumulative Incidence Function",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/building-cox-models#def-deviance-residual",
@@ -1998,7 +2002,7 @@
    "kind": "def",
    "title": "Deviance Residual",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/building-cox-models#def-dfbeta",
@@ -2008,7 +2012,7 @@
    "kind": "def",
    "title": "dfbeta",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/building-cox-models#def-dfbetas",
@@ -2018,7 +2022,7 @@
    "kind": "def",
    "title": "dfbetas",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/building-cox-models#def-estimated-risk-score",
@@ -2038,7 +2042,7 @@
    "kind": "def",
    "title": "Fine-Gray model, proportional subdistribution hazards model",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "rme/building-cox-models#def-martingale-residual",
@@ -2048,7 +2052,7 @@
    "kind": "def",
    "title": "Martingale Residual",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "rme/building-cox-models#def-ph-time-interaction",
@@ -2058,7 +2062,17 @@
    "kind": "def",
    "title": "Covariate-by-time interaction in a Cox model",
    "external": false,
-   "position": 14
+   "position": 16
+  },
+  {
+   "id": "rme/building-cox-models#def-scaled-schoenfeld",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "def-scaled-schoenfeld",
+   "kind": "def",
+   "title": "Scaled Schoenfeld residual",
+   "external": false,
+   "position": 3
   },
   {
    "id": "rme/building-cox-models#def-schoenfeld-residual",
@@ -2078,7 +2092,7 @@
    "kind": "def",
    "title": "Score residual",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/building-cox-models#def-subdist-hazard",
@@ -2088,7 +2102,7 @@
    "kind": "def",
    "title": "Subdistribution hazard",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/building-cox-models#lem-nlog-uniform",
@@ -2098,7 +2112,7 @@
    "kind": "lem",
    "title": "Minus the log of a uniform random variable has an exponential distribution with rate 1",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "rme/building-cox-models#lem-surv-uniform",
@@ -2108,7 +2122,7 @@
    "kind": "lem",
    "title": "The survival function at the event time has a uniform distribution",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "rme/building-cox-models#thm-cuhaz-exponential",
@@ -2118,7 +2132,7 @@
    "kind": "thm",
    "title": "The cumulative hazard at the event time has an exponential distribution with rate 1",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "rme/building-cox-models#thm-dfbeta-score",
@@ -2128,7 +2142,7 @@
    "kind": "thm",
    "title": "The change from removing one subject is approximately the score residual times the estimated covariance matrix",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/building-cox-models#thm-martingale-sum",
@@ -2138,7 +2152,7 @@
    "kind": "thm",
    "title": "The sum of the martingale residuals is zero",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "rme/building-cox-models#thm-ph-time-interaction-hr",
@@ -2148,7 +2162,17 @@
    "kind": "thm",
    "title": "A covariate-by-time interaction makes the hazard ratio depend on time",
    "external": false,
-   "position": 15
+   "position": 17
+  },
+  {
+   "id": "rme/building-cox-models#thm-scaled-schoenfeld",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-scaled-schoenfeld",
+   "kind": "thm",
+   "title": "Scaled Schoenfeld residuals follow a coefficient that changes over time",
+   "external": false,
+   "position": 4
   },
   {
    "id": "rme/building-cox-models#thm-schoenfeld-sum",
@@ -2168,7 +2192,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cif",
@@ -2178,7 +2202,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard determines the cumulative incidence",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "rme/canonical-links#cor-canonical-resid-sum",
@@ -2478,7 +2502,7 @@
    "kind": "def",
    "title": "Inverse probability weighting (IPW)",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2558,7 +2582,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2618,7 +2642,7 @@
    "kind": "thm",
    "title": "Identification by inverse probability weighting",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2629,6 +2653,26 @@
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
    "position": 27
+  },
+  {
+   "id": "rme/causal-inference#thm-ps-balances",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-ps-balances",
+   "kind": "thm",
+   "title": "The propensity score is a balancing score",
+   "external": false,
+   "position": 31
+  },
+  {
+   "id": "rme/causal-inference#thm-ps-exchangeability",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-ps-exchangeability",
+   "kind": "thm",
+   "title": "Exchangeability holds given the propensity score",
+   "external": false,
+   "position": 32
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2751,166 +2795,6 @@
    "position": 2
   },
   {
-   "id": "rme/coxph-model-building#def-CS-resid",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-CS-resid",
-   "kind": "def",
-   "title": "Cox-Snell generalized residuals",
-   "external": false,
-   "position": 6
-  },
-  {
-   "id": "rme/coxph-model-building#def-deviance-residual",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-deviance-residual",
-   "kind": "def",
-   "title": "Deviance Residual",
-   "external": false,
-   "position": 9
-  },
-  {
-   "id": "rme/coxph-model-building#def-dfbeta",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-dfbeta",
-   "kind": "def",
-   "title": "dfbeta",
-   "external": false,
-   "position": 10
-  },
-  {
-   "id": "rme/coxph-model-building#def-dfbetas",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-dfbetas",
-   "kind": "def",
-   "title": "dfbetas",
-   "external": false,
-   "position": 11
-  },
-  {
-   "id": "rme/coxph-model-building#def-estimated-risk-score",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-estimated-risk-score",
-   "kind": "def",
-   "title": "Estimated Risk Score",
-   "external": false,
-   "position": 0
-  },
-  {
-   "id": "rme/coxph-model-building#def-martingale-residual",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-martingale-residual",
-   "kind": "def",
-   "title": "Martingale Residual",
-   "external": false,
-   "position": 7
-  },
-  {
-   "id": "rme/coxph-model-building#def-ph-time-interaction",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-ph-time-interaction",
-   "kind": "def",
-   "title": "Covariate-by-time interaction in a Cox model",
-   "external": false,
-   "position": 14
-  },
-  {
-   "id": "rme/coxph-model-building#def-schoenfeld-residual",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-schoenfeld-residual",
-   "kind": "def",
-   "title": "Schoenfeld Residual",
-   "external": false,
-   "position": 1
-  },
-  {
-   "id": "rme/coxph-model-building#def-score-residual",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "def-score-residual",
-   "kind": "def",
-   "title": "Score residual",
-   "external": false,
-   "position": 12
-  },
-  {
-   "id": "rme/coxph-model-building#lem-nlog-uniform",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "lem-nlog-uniform",
-   "kind": "lem",
-   "title": "Minus the log of a uniform random variable has an exponential distribution with rate 1",
-   "external": false,
-   "position": 4
-  },
-  {
-   "id": "rme/coxph-model-building#lem-surv-uniform",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "lem-surv-uniform",
-   "kind": "lem",
-   "title": "The survival function at the event time has a uniform distribution",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "rme/coxph-model-building#thm-cuhaz-exponential",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "thm-cuhaz-exponential",
-   "kind": "thm",
-   "title": "The cumulative hazard at the event time has an exponential distribution with rate 1",
-   "external": false,
-   "position": 5
-  },
-  {
-   "id": "rme/coxph-model-building#thm-dfbeta-score",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "thm-dfbeta-score",
-   "kind": "thm",
-   "title": "The change from removing one subject is approximately the score residual times the estimated covariance matrix",
-   "external": false,
-   "position": 13
-  },
-  {
-   "id": "rme/coxph-model-building#thm-martingale-sum",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "thm-martingale-sum",
-   "kind": "thm",
-   "title": "The sum of the martingale residuals is zero",
-   "external": false,
-   "position": 8
-  },
-  {
-   "id": "rme/coxph-model-building#thm-ph-time-interaction-hr",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "thm-ph-time-interaction-hr",
-   "kind": "thm",
-   "title": "A covariate-by-time interaction makes the hazard ratio depend on time",
-   "external": false,
-   "position": 15
-  },
-  {
-   "id": "rme/coxph-model-building#thm-schoenfeld-sum",
-   "site": "rme",
-   "page": "coxph-model-building",
-   "div": "thm-schoenfeld-sum",
-   "kind": "thm",
-   "title": "The sum of the Schoenfeld residuals of each predictor is zero",
-   "external": false,
-   "position": 2
-  },
-  {
    "id": "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
    "site": "rme",
    "page": "exam-formula-sheet",
@@ -2939,6 +2823,26 @@
    "title": "Gradient of odds w.r.t. coefficients in terms of probability",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-logistic-mle-unique",
+   "kind": "cor",
+   "title": "A logistic model with full column rank has at most one maximum likelihood estimate",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-logistic-score-global-max",
+   "kind": "cor",
+   "title": "Every solution of the logistic score equation is a global maximum",
+   "external": false,
+   "position": 10
   },
   {
    "id": "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
@@ -2988,7 +2892,7 @@
    "kind": "thm",
    "title": "Confidence interval for an odds ratio",
    "external": false,
-   "position": 13
+   "position": 16
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -2998,7 +2902,7 @@
    "kind": "thm",
    "title": "Confidence interval for a log odds ratio",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-logodds",
@@ -3008,7 +2912,7 @@
    "kind": "thm",
    "title": "Confidence interval for the log-odds",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -3018,7 +2922,7 @@
    "kind": "thm",
    "title": "Confidence interval for a predicted probability",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -3048,7 +2952,7 @@
    "kind": "thm",
    "title": "Estimated variance and standard error of difference in log-odds",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-logodds",
@@ -3058,7 +2962,17 @@
    "kind": "thm",
    "title": "Estimated variance and standard error of log-odds",
    "external": false,
-   "position": 12
+   "position": 15
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-logistic-loglik-concave",
+   "kind": "thm",
+   "title": "The logistic log-likelihood is concave",
+   "external": false,
+   "position": 9
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-score-comp",
@@ -3088,7 +3002,7 @@
    "kind": "thm",
    "title": "Variance of the estimated difference in log-odds",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -3098,7 +3012,7 @@
    "kind": "thm",
    "title": "Variance of the estimated log-odds",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -3569,6 +3483,126 @@
    "title": "An estimated marginal mean is the fitted mean at the average covariate pattern",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "rme/incomplete-data#def-complete-case",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-complete-case",
+   "kind": "def",
+   "title": "Complete case",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "rme/incomplete-data#def-complete-case-analysis",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-complete-case-analysis",
+   "kind": "def",
+   "title": "Complete-case analysis, listwise deletion",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "rme/incomplete-data#def-m-graph",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-m-graph",
+   "kind": "def",
+   "title": "Missingness graph, m-graph",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/incomplete-data#def-mar",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-mar",
+   "kind": "def",
+   "title": "Missing at random, MAR",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "rme/incomplete-data#def-mcar",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-mcar",
+   "kind": "def",
+   "title": "Missing completely at random, MCAR",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/incomplete-data#def-missing-data-mechanism",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-missing-data-mechanism",
+   "kind": "def",
+   "title": "Missing-data mechanism",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/incomplete-data#def-mnar",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-mnar",
+   "kind": "def",
+   "title": "Missing not at random, MNAR",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "rme/incomplete-data#def-observation-indicator",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-observation-indicator",
+   "kind": "def",
+   "title": "Observation indicator, response indicator",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/incomplete-data#def-proxy-variable",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-proxy-variable",
+   "kind": "def",
+   "title": "Proxy variable",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/incomplete-data#def-recoverable",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "def-recoverable",
+   "kind": "def",
+   "title": "Recoverable",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/incomplete-data#thm-cc-conditional",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-cc-conditional",
+   "kind": "thm",
+   "title": "Complete cases have the right conditional distribution when completeness doesn't depend on the outcome",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "rme/incomplete-data#thm-cc-mean-bias",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-cc-mean-bias",
+   "kind": "thm",
+   "title": "The complete-case mean is off by a covariance divided by the chance of a complete case",
+   "external": false,
+   "position": 11
   },
   {
    "id": "rme/independence-diagnostics#def-autoregressive-errors",
@@ -4248,7 +4282,7 @@
    "kind": "def",
    "title": "Cook's distance",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -4268,7 +4302,7 @@
    "kind": "def",
    "title": "Externally studentized residual",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/linear-model-diagnostics#def-hat-matrix",
@@ -4288,7 +4322,7 @@
    "kind": "def",
    "title": "Outlier in a regression model",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-fitted",
@@ -4299,6 +4333,16 @@
    "title": "Residuals",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "rme/linear-model-diagnostics#def-residual-lineup",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "def-residual-lineup",
+   "kind": "def",
+   "title": "Lineup",
+   "external": false,
+   "position": 14
   },
   {
    "id": "rme/linear-model-diagnostics#def-scale-location-plot",
@@ -4326,7 +4370,7 @@
    "page": "linear-model-diagnostics",
    "div": "def-stred",
    "kind": "def",
-   "title": "Standardized residuals",
+   "title": "Standardized residual, internally studentized residual",
    "external": false,
    "position": 8
   },
@@ -4379,6 +4423,16 @@
    "title": "Mean and variance of residuals",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "thm-stred-parameter-free",
+   "kind": "thm",
+   "title": "Standardized residuals do not depend on the parameters",
+   "external": false,
+   "position": 15
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-deviance",
@@ -7779,6 +7833,14 @@
    "sds/model-validation#def-covariate"
   ],
   [
+   "rme/building-cox-models#def-scaled-schoenfeld",
+   "rme/building-cox-models#def-schoenfeld-residual"
+  ],
+  [
+   "rme/building-cox-models#def-scaled-schoenfeld",
+   "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian"
+  ],
+  [
    "rme/building-cox-models#def-schoenfeld-residual",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -7925,6 +7987,46 @@
   [
    "rme/building-cox-models#thm-ph-time-interaction-hr",
    "sds/model-validation#def-covariate"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/building-cox-models#def-scaled-schoenfeld"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/fitting-proportional-hazards-models#lem-ph-which-subject"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/building-cox-models#thm-scaled-schoenfeld",
+   "rme/proportional-hazards-models#def-risk-score"
   ],
   [
    "rme/building-cox-models#thm-schoenfeld-sum",
@@ -8220,7 +8322,7 @@
   ],
   [
    "rme/causal-inference#def-balancing-score",
-   "rme/causal-inference#def-propensity-score"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/causal-inference#def-classical-error",
@@ -8419,6 +8521,22 @@
    "rme/causal-inference#def-population-slope"
   ],
   [
+   "rme/causal-inference#thm-ps-balances",
+   "rme/causal-inference#def-balancing-score"
+  ],
+  [
+   "rme/causal-inference#thm-ps-balances",
+   "rme/causal-inference#def-propensity-score"
+  ],
+  [
+   "rme/causal-inference#thm-ps-exchangeability",
+   "rme/causal-inference#def-exchangeability"
+  ],
+  [
+   "rme/causal-inference#thm-ps-exchangeability",
+   "rme/causal-inference#def-propensity-score"
+  ],
+  [
    "rme/causal-inference#thm-rct-identification",
    "rme/causal-inference#def-ate"
   ],
@@ -8591,202 +8709,6 @@
    "rme/count-regression#def-poisson-reg"
   ],
   [
-   "rme/coxph-model-building#def-deviance-residual",
-   "rme/coxph-model-building#def-martingale-residual"
-  ],
-  [
-   "rme/coxph-model-building#def-dfbeta",
-   "sds/mle-data-examples#def-newton-raphson"
-  ],
-  [
-   "rme/coxph-model-building#def-dfbetas",
-   "rme/coxph-model-building#def-dfbeta"
-  ],
-  [
-   "rme/coxph-model-building#def-dfbetas",
-   "sds/estimation#def-SE"
-  ],
-  [
-   "rme/coxph-model-building#def-estimated-risk-score",
-   "rme/proportional-hazards-models#def-risk-score"
-  ],
-  [
-   "rme/coxph-model-building#def-martingale-residual",
-   "rme/coxph-model-building#def-CS-resid"
-  ],
-  [
-   "rme/coxph-model-building#def-ph-time-interaction",
-   "mds/algebra-basics#def-power-exponent"
-  ],
-  [
-   "rme/coxph-model-building#def-ph-time-interaction",
-   "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/coxph-model-building#def-ph-time-interaction",
-   "rme/proportional-hazards-models#def-ph-model"
-  ],
-  [
-   "rme/coxph-model-building#def-ph-time-interaction",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "rme/coxph-model-building#def-schoenfeld-residual",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/coxph-model-building#def-schoenfeld-residual",
-   "rme/coxph-model-building#def-estimated-risk-score"
-  ],
-  [
-   "rme/coxph-model-building#def-schoenfeld-residual",
-   "rme/nonparametric-survival-analysis#def-risk-set"
-  ],
-  [
-   "rme/coxph-model-building#def-score-residual",
-   "rme/coxph-model-building#def-estimated-risk-score"
-  ],
-  [
-   "rme/coxph-model-building#def-score-residual",
-   "rme/coxph-model-building#def-schoenfeld-residual"
-  ],
-  [
-   "rme/coxph-model-building#def-score-residual",
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean"
-  ],
-  [
-   "rme/coxph-model-building#def-score-residual",
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
-  ],
-  [
-   "rme/coxph-model-building#def-score-residual",
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-score"
-  ],
-  [
-   "rme/coxph-model-building#def-score-residual",
-   "rme/nonparametric-survival-analysis#def-number-at-risk"
-  ],
-  [
-   "rme/coxph-model-building#lem-surv-uniform",
-   "rme/intro-to-survival-analysis#def-surv-fn"
-  ],
-  [
-   "rme/coxph-model-building#thm-cuhaz-exponential",
-   "rme/coxph-model-building#lem-nlog-uniform"
-  ],
-  [
-   "rme/coxph-model-building#thm-cuhaz-exponential",
-   "rme/coxph-model-building#lem-surv-uniform"
-  ],
-  [
-   "rme/coxph-model-building#thm-cuhaz-exponential",
-   "rme/intro-to-survival-analysis#cor-surv-int-haz"
-  ],
-  [
-   "rme/coxph-model-building#thm-cuhaz-exponential",
-   "rme/intro-to-survival-analysis#def-cuhaz"
-  ],
-  [
-   "rme/coxph-model-building#thm-cuhaz-exponential",
-   "rme/intro-to-survival-analysis#def-hazard"
-  ],
-  [
-   "rme/coxph-model-building#thm-cuhaz-exponential",
-   "rme/intro-to-survival-analysis#def-surv-fn"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/coxph-model-building#def-dfbeta"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/coxph-model-building#def-score-residual"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-score"
-  ],
-  [
-   "rme/coxph-model-building#thm-dfbeta-score",
-   "rme/nonparametric-survival-analysis#def-risk-set"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/coxph-model-building#def-CS-resid"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/coxph-model-building#def-estimated-risk-score"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/coxph-model-building#def-martingale-residual"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/nonparametric-survival-analysis#def-risk-set"
-  ],
-  [
-   "rme/coxph-model-building#thm-martingale-sum",
-   "rme/proportional-hazards-models#def-base-cuhaz"
-  ],
-  [
-   "rme/coxph-model-building#thm-ph-time-interaction-hr",
-   "rme/coxph-model-building#def-ph-time-interaction"
-  ],
-  [
-   "rme/coxph-model-building#thm-ph-time-interaction-hr",
-   "rme/intro-to-survival-analysis#def-hazard-ratio"
-  ],
-  [
-   "rme/coxph-model-building#thm-ph-time-interaction-hr",
-   "rme/proportional-hazards-models#def-ph-model"
-  ],
-  [
-   "rme/coxph-model-building#thm-ph-time-interaction-hr",
-   "sds/logistic-inference#def-covariate-pattern"
-  ],
-  [
-   "rme/coxph-model-building#thm-ph-time-interaction-hr",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "rme/coxph-model-building#thm-schoenfeld-sum",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/coxph-model-building#thm-schoenfeld-sum",
-   "rme/coxph-model-building#def-schoenfeld-residual"
-  ],
-  [
-   "rme/coxph-model-building#thm-schoenfeld-sum",
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean"
-  ],
-  [
-   "rme/coxph-model-building#thm-schoenfeld-sum",
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-score"
-  ],
-  [
    "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
    "rme/nonparametric-survival-analysis#def-risk-set"
   ],
@@ -8809,6 +8731,26 @@
   [
    "rme/fitting-logistic-regression-models#cor-d_odds_d_beta",
    "rme/fitting-logistic-regression-models#thm-d_odds_d_beta"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
@@ -8905,6 +8847,14 @@
   [
    "rme/fitting-logistic-regression-models#thm-est-se-logodds",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-var-diff-logodds",
@@ -9359,6 +9309,50 @@
    "sds/logistic-inference#def-covariate-pattern"
   ],
   [
+   "rme/incomplete-data#def-complete-case",
+   "rme/incomplete-data#def-observation-indicator"
+  ],
+  [
+   "rme/incomplete-data#def-complete-case-analysis",
+   "rme/incomplete-data#def-complete-case"
+  ],
+  [
+   "rme/incomplete-data#def-m-graph",
+   "rme/incomplete-data#def-observation-indicator"
+  ],
+  [
+   "rme/incomplete-data#def-m-graph",
+   "rme/incomplete-data#def-proxy-variable"
+  ],
+  [
+   "rme/incomplete-data#def-proxy-variable",
+   "rme/incomplete-data#def-observation-indicator"
+  ],
+  [
+   "rme/incomplete-data#def-recoverable",
+   "rme/incomplete-data#def-m-graph"
+  ],
+  [
+   "rme/incomplete-data#thm-cc-conditional",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-cc-conditional",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/incomplete-data#thm-cc-conditional",
+   "rme/incomplete-data#def-complete-case"
+  ],
+  [
+   "rme/incomplete-data#thm-cc-mean-bias",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-cc-mean-bias",
+   "rme/incomplete-data#def-complete-case"
+  ],
+  [
    "rme/independence-diagnostics#def-autoregressive-errors",
    "lads/linear-algebra-vectors#def-linear-combination"
   ],
@@ -9787,6 +9781,18 @@
    "sds/intro-MLEs#def-mle"
   ],
   [
+   "rme/intro-to-survival-analysis#cor-surv-int-haz",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-surv-int-haz",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-surv-int-haz",
+   "rme/intro-to-survival-analysis#thm-h-logS"
+  ],
+  [
    "rme/intro-to-survival-analysis#def-cuhaz",
    "pds/random-variables#def-cuhaz"
   ],
@@ -9911,6 +9917,10 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "rme/intro-to-survival-analysis#thm-survival-expressions-1",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
    "rme/linear-model-diagnostics#def-auxiliary-regression",
    "rme/Linear-models-overview#def-lm-general-form"
   ],
@@ -9979,6 +9989,14 @@
    "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
+   "rme/linear-model-diagnostics#def-residual-lineup",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-residual-lineup",
+   "rme/linear-model-diagnostics#def-stred"
+  ],
+  [
    "rme/linear-model-diagnostics#def-scale-location-plot",
    "rme/Linear-models-overview#def-fitted-value"
   ],
@@ -9996,7 +10014,7 @@
   ],
   [
    "rme/linear-model-diagnostics#def-stred",
-   "pds/variance-covariance#def-sd"
+   "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
    "rme/linear-model-diagnostics#thm-breusch-pagan-null",
@@ -10045,6 +10063,26 @@
   [
    "rme/linear-model-diagnostics#thm-resid-unbiased",
    "sds/model-validation#def-leverage"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/linear-model-diagnostics#def-hat-matrix"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/linear-model-diagnostics#def-stred"
   ],
   [
    "rme/linear-models-fit-and-selection#def-deviance",

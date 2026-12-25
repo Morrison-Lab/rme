@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-25: 5:36:53 (UTC)
+Last modified: 2026-12-25: 7:33:49 (UTC)
 
 # Acknowledgements
 
@@ -1543,47 +1543,126 @@ autoplot(glm1)
 >
 > **Exercise 5 (Interpreting Poisson regression coefficients)** (adapted from Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 5, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9)
 >
-> Consider a Poisson log-linear model for the expected number of events $\mu_i$:
+> Consider a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model for the expected number of events $\mu_i$:
 >
-> $${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i,$$
+> $${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i,
+> \tag{11}$$
 >
 > where $x_i$ is a [binary indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) ($x_i = 0$ or $x_i = 1$).
 >
-> **(a)** Express $\mu_i$ as a function of $x_i$.
->
-> **(b)** Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$.
->
-> **(c)** Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$.
->
-> **(d)** If $\hat{\beta}_0 = 1.2$ and $\hat{\beta}_1 = 0.5$, compute the estimated mean event count for $x_i = 0$ and $x_i = 1$.
+> Express $\mu_i$ as a function of $x_i$.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
+> *Solution*. The [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) is inverted by the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function):
 >
-> $$\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^{x_i}$$
+> $$\begin{aligned}
+> \mu_i
+> &= {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(the exponential function undoes the log)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}
+> && \text{(substitute the model for the log mean)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{\beta_1 x_i\right\}\mathclose{}}
+> && \text{(the exponential of a sum is a product)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^{x_i}
+> && \text{(the exponential of a product is a power)}
+> \end{aligned}
+> \tag{12}$$
 >
-> For $x_i = 0$: $\mu_0 = {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. For $x_i = 1$: $\mu_1 = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$.
+> Write $\mu_0$ and $\mu_1$ for the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) when $x_i = 0$ and when $x_i = 1$. Substituting each value into [Equation 12](#eq-prac-glm-interp-mean) gives:
 >
-> **(b)**
+> $$\begin{aligned}
+> \mu_0
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^0
+> && \text{(set } x_i = 0 \text{)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
+> && \text{(any number to the power 0 is 1)}
+> \\
+> \mu_1
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^1
+> && \text{(set } x_i = 1 \text{)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
+> && \text{(the product of exponentials is the exponential of a sum)}
+> \end{aligned}
+> \tag{13}$$
+
+> **NOTE:**
 >
-> ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the expected mean count when $x_i = 0$ (the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level)).
+> **Exercise 6 (Interpreting the exponentiated intercept of a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 11](#eq-prac-glm-interp-model) from [Exercise 5](#exr-prac-glm-interp).
 >
-> **(c)**
+> Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$.
+
+> **NOTE:**
 >
-> $${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
-> = \frac{\mu_1}{\mu_0}
-> = \frac{{\operatorname{exp}\mathopen{}\left\{\beta_0+\beta_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}}$$
+> *Solution*. By [Equation 13](#eq-prac-glm-interp-means), ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) $\mu_0$ when $x_i = 0$. So ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the expected number of events in the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level).
+
+> **NOTE:**
 >
-> ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the **rate ratio** (or count ratio): the multiplicative factor by which the expected count changes when $x_i$ increases from 0 to 1.
+> **Exercise 7 (Interpreting the exponentiated slope of a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 11](#eq-prac-glm-interp-model) from [Exercise 5](#exr-prac-glm-interp).
+>
+> Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution*. Divide the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) at $x_i = 1$ by the expected count at $x_i = 0$:
+>
+> $$\begin{aligned}
+> \frac{\mu_1}{\mu_0}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}}
+> && \text{(substitute the two expected counts)}
+> \\
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}}
+> && \text{(the exponential of a sum is a product)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
+> && \text{(cancel the common factor } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> So ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** (or count ratio): the multiplicative factor by which the expected count changes when $x_i$ increases from 0 to 1.
 >
 > If $\beta_1 > 0$, the group with $x_i = 1$ has a higher expected count.
+
+> **NOTE:**
 >
-> **(d)**
+> **Exercise 8 (Estimated mean counts from a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 11](#eq-prac-glm-interp-model) from [Exercise 5](#exr-prac-glm-interp). Suppose the estimated coefficients are $\hat{\beta}_{0} = 1.2$ and $\hat{\beta}_{1} = 0.5$.
 >
-> For $x_i = 0$: $$\hat{\mu}_0 = {\operatorname{exp}\mathopen{}\left\{1.2\right\}\mathclose{}} \approx 3.32$$
+> Compute the estimated mean event count at each value of the binary indicator $x_i$.
+
+> **NOTE:**
 >
-> For $x_i = 1$: $$\hat{\mu}_1 = {\operatorname{exp}\mathopen{}\left\{1.2 + 0.5\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{1.7\right\}\mathclose{}} \approx 5.47$$
+> *Solution*. Substitute the estimated coefficients into [Equation 13](#eq-prac-glm-interp-means):
+>
+> $$\begin{aligned}
+> \hat{\mu}_0
+> &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{0}\right\}\mathclose{}}
+> && \text{(mean count at } x_i = 0 \text{)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{1.2\right\}\mathclose{}}
+> && \text{(substitute } \hat{\beta}_{0} = 1.2 \text{)}
+> \\
+> &\approx 3.32
+> && \text{(evaluate the exponential)}
+> \\
+> \hat{\mu}_1
+> &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{0} + \hat{\beta}_{1}\right\}\mathclose{}}
+> && \text{(mean count at } x_i = 1 \text{)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{1.2 + 0.5\right\}\mathclose{}}
+> && \text{(substitute the estimated coefficients)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{1.7\right\}\mathclose{}}
+> && \text{(add the exponents)}
+> \\
+> &\approx 5.47
+> && \text{(evaluate the exponential)}
+> \end{aligned}
+> \tag{15}$$
 >
 > The estimated rate ratio is ${\operatorname{exp}\mathopen{}\left\{0.5\right\}\mathclose{}} \approx 1.65$, meaning the group with $x_i = 1$ has about 65% more events on average.
 
@@ -1591,56 +1670,108 @@ autoplot(glm1)
 
 > **NOTE:**
 >
-> **Exercise 6 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 4)
+> **Exercise 9 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[10\]](#ref-dunn2018generalized), Chapter 4)
 >
 > Consider the Poisson log-linear model ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i$, with $Y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$.
 >
-> **(a)** Write the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
->
-> **(b)** Derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial}{\partial \beta_0}\ell= 0$ and $\frac{\partial}{\partial \beta_1}\ell= 0$.
->
-> **(c)** Interpret the score equations: what condition on the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i$ do they imply?
+> Derive the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
+> *Solution*. Observations are independent, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is the sum of the log [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf):
 >
 > $$\begin{aligned}
 > \ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> &= \sum_{i=1}^n \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> &= {\sum_{i=1}^{n} \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}}
+> && \text{(sum of Poisson log pmfs)}
 > \\
-> &\propto \sum_{i=1}^n \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i\right)\mathclose{}
-> \end{aligned}$$
+> &\propto {\sum_{i=1}^{n} \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i\right)\mathclose{}}
+> && \text{(drop } {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}} \text{, which does not depend on the parameters)}
+> \\
+> &= {\sum_{i=1}^{n} \mathopen{}\left(y_i (\beta_0 + \beta_1 x_i) - {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}\right)\mathclose{}}
+> && \text{(substitute the model for } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{ and } \mu_i \text{)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
 >
-> where ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i$, so $\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$.
+> **Exercise 10 (Score equations of a Poisson regression)** Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of [Exercise 9](#exr-prac-glm-score).
 >
-> **(b)**
+> Derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial}{\partial \beta_0}\ell= 0$ and $\frac{\partial}{\partial \beta_1}\ell= 0$.
+
+> **NOTE:**
 >
-> Using the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) with $\frac{\partial}{\partial \beta_j}\mu_i = \mu_i x_{ij}$ (where $x_{i0} = 1$ and $x_{i1} = x_i$):
->
-> $$\frac{\partial}{\partial \beta_j}\ell
-> = \sum_{i=1}^n \mathopen{}\left(\frac{y_i}{\mu_i} - 1\right)\mathclose{}\mu_i x_{ij}
-> = \sum_{i=1}^n (y_i - \mu_i) x_{ij}$$
->
-> Setting the score equations to zero:
+> *Solution*. Let $x_{i0} = 1$ and $x_{i1} = x_i$, so that ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 x_{i0} + \beta_1 x_{i1}$. The [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) gives the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of each mean with respect to each coefficient:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \beta_0}\ell= 0
-> &\;\Rightarrow\; \sum_{i=1}^n (y_i - \mu_i) = 0
+> \frac{\partial}{\partial \beta_j}\mu_i
+> &= \frac{\partial}{\partial \beta_j}{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}
+> && \text{(substitute the model for } \mu_i \text{)}
 > \\
-> \frac{\partial}{\partial \beta_1}\ell= 0
-> &\;\Rightarrow\; \sum_{i=1}^n x_i(y_i - \mu_i) = 0
-> \end{aligned}$$
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}} \cdot x_{ij}
+> && \text{(chain rule: the inner derivative is } x_{ij} \text{)}
+> \\
+> &= \mu_i x_{ij}
+> && \text{(the exponential is } \mu_i \text{)}
+> \end{aligned}
+> \tag{17}$$
 >
-> **(c)**
+> Apply the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) to the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) with [Equation 17](#eq-prac-glm-score-dmean):
 >
-> These equations hold at the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, where $\mu_i$ takes its fitted value $\hat{\mu}_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1 x_i\right\}\mathclose{}}$.
+> $$\begin{aligned}
+> \frac{\partial}{\partial \beta_j}\ell
+> &= \sum_{i=1}^{n} \mathopen{}\left[\frac{y_i}{\mu_i} - 1\right]\mathclose{} \frac{\partial}{\partial \beta_j}\mu_i
+> && \text{(differentiate } y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i \text{ with respect to } \mu_i \text{)}
+> \\
+> &= \sum_{i=1}^{n} \mathopen{}\left[\frac{y_i}{\mu_i} - 1\right]\mathclose{} \mu_i x_{ij}
+> && \text{(substitute the derivative of the mean)}
+> \\
+> &= \sum_{i=1}^{n} (y_i - \mu_i) x_{ij}
+> && \text{(distribute } \mu_i \text{ over the parenthesis)}
+> \end{aligned}
+> \tag{18}$$
 >
-> The first equation says $\sum_i y_i = \sum_i \hat{\mu}_i$: the total fitted count equals the total observed count.
+> Setting [Equation 18](#eq-prac-glm-score-derivative) to zero for $j = 0$ and $j = 1$ gives the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 >
-> The second equation says $\sum_i x_i y_i = \sum_i x_i \hat{\mu}_i$: the fitted counts are balanced against observed counts, weighted by $x_i$.
+> $$\begin{aligned}
+> \frac{\partial}{\partial \beta_0}\ell
+> &= \sum_{i=1}^{n} (y_i - \mu_i)
+> && \text{(set } j = 0 \text{, where } x_{i0} = 1 \text{)}
+> \\
+> 0
+> &= \sum_{i=1}^{n} (y_i - \mu_i)
+> && \text{(set the score to zero)}
+> \\
+> \frac{\partial}{\partial \beta_1}\ell
+> &= \sum_{i=1}^{n} x_i (y_i - \mu_i)
+> && \text{(set } j = 1 \text{, where } x_{i1} = x_i \text{)}
+> \\
+> 0
+> &= \sum_{i=1}^{n} x_i (y_i - \mu_i)
+> && \text{(set the score to zero)}
+> \end{aligned}
+> \tag{19}$$
+
+> **NOTE:**
 >
-> More generally, these score equations say that the **[residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted)** $(y_i - \hat{\mu}_i)$ are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors) to each predictor column: for each predictor $j$, the residual vector $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}})$ satisfies ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(j)}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}) = 0$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(j)} \stackrel{\text{def}}{=}{(x_{1j}, \ldots, x_{nj})}^{\top} \in \mathbb{R}^n$ is the column of $j$-th predictor values across observations. This system of equations is the GLM analogue of the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
+> **Exercise 11 (Interpreting the Poisson regression score equations)** Consider the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) of [Equation 19](#eq-prac-glm-score-equations) from [Exercise 10](#exr-prac-glm-score-equations).
+>
+> State the condition that the score equations imply on the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i$.
+
+> **NOTE:**
+>
+> *Solution*. These equations hold at the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, where $\mu_i$ takes its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{0} + \hat{\beta}_{1} x_i\right\}\mathclose{}}$.
+>
+> The first equation says $\sum_{i=1}^{n} y_i = \sum_{i=1}^{n} \hat{\mu}_i$: the total fitted count equals the total observed count.
+>
+> The second equation says $\sum_{i=1}^{n} x_i y_i = \sum_{i=1}^{n} x_i \hat{\mu}_i$: the fitted counts are balanced against observed counts, weighted by $x_i$.
+>
+> More generally, these [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) say that the **[residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted)** $(y_i - \hat{\mu}_i)$ are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors) to each predictor column: for each predictor $j$, the residual vector $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}})$ satisfies
+>
+> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}) = 0,
+> \tag{20}$$
+>
+> where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \stackrel{\text{def}}{=}{(x_{1j}, \ldots, x_{nj})}^{\top} \in \mathbb{R}^n$ is the column of $j$-th predictor values across observations. This system of equations is the GLM analogue of the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
 
 # References
 
