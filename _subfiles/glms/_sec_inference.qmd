@@ -42,7 +42,7 @@ $$
 &= \underbrace{\pmat{58 & 21 \\ 21 & 21}}_{2 \times 2}
 && \text{(} 37 + 21 = 58 \text{)}
 \ea
-$$
+$$ {#eq-chronic-observed-information}
 
 Its [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$,
 so its inverse is
