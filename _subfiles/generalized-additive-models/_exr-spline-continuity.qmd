@@ -1,0 +1,46 @@
+::::{#exr-spline-continuity}
+
+A cubic polynomial with one interior knot at $\xi$ uses the truncated power basis:
+
+$$f(\Predvar) = \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3 + \b_4 (\Predvar-\xi)_+^3 $$ {#eq-spline-truncated-basis}
+
+Here $(u)_+ = \max(u,0)$ is the positive part of $u$.
+
+Express $f(\Predvar)$ as two cubics, $f_1(\Predvar)$ for $\Predvar < \xi$ and $f_2(\Predvar)$ for $\Predvar \ge \xi$.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-spline-continuity}
+
+<!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
+
+For $\Predvar < \xi$, the positive part is zero.
+Substituting that value into @eq-spline-truncated-basis leaves the [cubic](@mds:def-cubic-polynomial) $f_1$:
+
+$$
+\begin{aligned}
+f_1(\Predvar)
+&= \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3 + \b_4 \cdot 0^3
+&& \text{(for } \Predvar < \xi \text{, } (\Predvar-\xi)_+ = 0 \text{)} \\
+&= \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3
+&& \text{(} 0^3 = 0 \text{, so the last term drops out)}
+\end{aligned}
+$$ {#eq-spline-continuity-f1}
+
+For $\Predvar \ge \xi$, the positive part is $\Predvar - \xi$.
+Substituting that value into @eq-spline-truncated-basis adds one cubic term to $f_1$:
+
+$$
+\begin{aligned}
+f_2(\Predvar)
+&= \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3 + \b_4 (\Predvar-\xi)^3
+&& \text{(for } \Predvar \ge \xi \text{, } (\Predvar-\xi)_+ = \Predvar-\xi \text{)} \\
+&= f_1(\Predvar) + \b_4 (\Predvar-\xi)^3
+&& \text{(the first four terms are } f_1(\Predvar) \text{)}
+\end{aligned}
+$$ {#eq-spline-continuity-f2}
+
+::::

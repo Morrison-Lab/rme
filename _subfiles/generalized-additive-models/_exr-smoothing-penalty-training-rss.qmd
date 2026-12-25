@@ -1,0 +1,31 @@
+::::{#exr-smoothing-penalty-training-rss}
+
+Use the [smoothing spline](#def-smoothing-spline) in @eq-smoothing-spline-objective, defined in [Exercise @exr-smoothing-penalty].
+
+Determine the training [residual sum of squares](@sds:def-rss) of $\est{g}$ as $\l \to 0$.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-smoothing-penalty-training-rss}
+
+As $\l \to 0$, the [spline](#def-spline) interpolates every training point, so $\est{g}(\predvar_i) = \outvar_i$ for each $i$.
+Each residual is then zero: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\begin{aligned}
+\RSS
+&= \sumin (\outvar_i - \est{g}(\predvar_i))^2
+&& \text{(definition of the training residual sum of squares)} \\
+&= \sumin 0^2
+&& \text{(each residual is zero under interpolation)} \\
+&= 0
+&& \text{(a sum of zeros is zero)}
+\end{aligned}
+$$ {#eq-smoothing-penalty-training-rss}
+
+So the training [residual sum of squares](@sds:def-rss) is zero, which is the overfit extreme.
+
+::::

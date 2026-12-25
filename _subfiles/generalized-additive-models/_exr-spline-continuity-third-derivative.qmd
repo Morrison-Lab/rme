@@ -1,0 +1,37 @@
+::::{#exr-spline-continuity-third-derivative}
+
+Use the truncated power basis and the two [cubics](@mds:def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise @exr-spline-continuity]. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+State the highest order of [derivative](@mds:def-derivative) that is [continuous](@mds:def-continuous) at the knot $\xi$, by comparing the third derivatives of $f_1$ and $f_2$.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-spline-continuity-third-derivative}
+
+Differentiate $f_2^{\prime\prime}(\Predvar) = f_1^{\prime\prime}(\Predvar) + 6 \b_4 (\Predvar-\xi)$ and $f_1^{\prime\prime}(\Predvar)$ once more: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\begin{aligned}
+f_1^{\prime\prime\prime}(\Predvar)
+&= 6 \b_3
+&& \text{(the third derivative of } \b_3 \Predvar^3 \text{; lower powers vanish)} \\
+f_2^{\prime\prime\prime}(\Predvar)
+&= f_1^{\prime\prime\prime}(\Predvar) + 6 \b_4
+&& \text{(derivative of } 6 \b_4 (\Predvar-\xi) \text{)} \\
+&= 6 \b_3 + 6 \b_4
+&& \text{(substitute } f_1^{\prime\prime\prime} = 6 \b_3 \text{)} \\
+f_2^{\prime\prime\prime}(\xi) - f_1^{\prime\prime\prime}(\xi)
+&= 6 \b_4
+&& \text{(subtract } 6 \b_3 \text{)}
+\end{aligned}
+$$ {#eq-spline-continuity-third-derivative-diff}
+
+The difference in @eq-spline-continuity-third-derivative-diff is nonzero whenever $\b_4 \ne 0$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+So the third [derivative](@mds:def-derivative) jumps at the knot.
+The function and its first and [second derivatives](@mds:def-second-derivative) are [continuous](@mds:def-continuous) at the knot.
+Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+::::

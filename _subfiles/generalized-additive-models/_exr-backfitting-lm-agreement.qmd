@@ -1,0 +1,43 @@
+::::{#exr-backfitting-lm-agreement}
+
+Use the simulated data and the backfitting [estimates](@sds:def-estimate) from [Exercise @exr-backfitting]. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+Verify that the backfitting coefficients match the coefficients from `lm(y ~ x1 + x2)`. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-backfitting-lm-agreement}
+
+::: {.panel-tabset}
+
+#### R
+
+```{r}
+#| code-fold: true
+lm_fit <- lm(y ~ x1 + x2)
+cat(sprintf("Backfitting: b1=%.4f, b2=%.4f\n", b1, b2))
+cat(sprintf("lm():        b1=%.4f, b2=%.4f\n",
+            coef(lm_fit)[2], coef(lm_fit)[3]))
+```
+
+#### Python
+
+```{python}
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+X_ols = np.column_stack([np.ones(n), x1, x2])
+b_ols = np.linalg.lstsq(X_ols, y, rcond=None)[0]
+print(f"Backfitting: b1={b1:.4f}, b2={b2:.4f}")
+print(f"OLS:         b1={b_ols[1]:.4f}, b2={b_ols[2]:.4f}")
+```
+
+:::
+
+The coefficients agree, confirming backfitting converges to OLS when
+all component smoothers are linear [@hastie2009esl2e, §9.1.1].
+
+::::

@@ -1,0 +1,35 @@
+::::{#exr-spline-continuity-first-derivative}
+
+Use the truncated power basis and the two [cubics](@mds:def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise @exr-spline-continuity]. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+Show that the first [derivatives](@mds:def-derivative) of $f_1$ and $f_2$ agree at the knot $\xi$.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-spline-continuity-first-derivative}
+
+<!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
+
+Differentiate $f_2(\Predvar) = f_1(\Predvar) + \b_4 (\Predvar-\xi)^3$ term by term, then evaluate the difference at the knot: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\begin{aligned}
+f_2^{\prime}(\Predvar)
+&= f_1^{\prime}(\Predvar) + \b_4 \cdot 3 (\Predvar-\xi)^2
+&& \text{(power rule applied to } (\Predvar-\xi)^3 \text{)} \\
+f_2^{\prime}(\xi) - f_1^{\prime}(\xi)
+&= 3 \b_4 (\xi-\xi)^2
+&& \text{(subtract } f_1^{\prime}(\xi) \text{ and set } \Predvar = \xi \text{)} \\
+&= 3 \b_4 \cdot 0^2
+&& \text{(} \xi - \xi = 0 \text{)} \\
+&= 0
+&& \text{(} 0^2 = 0 \text{)}
+\end{aligned}
+$$ {#eq-spline-continuity-first-derivative-diff}
+
+Adding $f_1^{\prime}(\xi)$ to both sides of @eq-spline-continuity-first-derivative-diff gives $f_2^{\prime}(\xi) = f_1^{\prime}(\xi)$.
+
+::::
