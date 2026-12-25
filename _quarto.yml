@@ -11,8 +11,8 @@ profile:
 # hundred cross-chapter links.
 # The settings for each format stay in _quarto-website.yml.
 # Keep these names, and their order, in sync with its `format:` block.
-# The book and handout profiles inherit these formats too,
-# so render them with `--to pdf` (or `--to html`) to skip the others.
+# The handout profile inherits these formats too,
+# so render it with `--to pdf` (or `--to html`) to skip the others.
 format:
   html: default
   revealjs: default
@@ -36,6 +36,7 @@ filters:
   - d-morrison/equation-anchors
   - d-morrison/code-language-labels
   - filters/pdf-breakable-code.lua
+  - filters/pdf-fit-math.lua
   - latex-macros/citations/numeric-citations.lua
 
 # Numbered citations: `[@key]` prints `[n]`, in-text `@key` prints `Author [n]`.

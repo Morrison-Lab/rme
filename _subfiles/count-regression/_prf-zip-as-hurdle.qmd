@@ -1,0 +1,3 @@
+::: proof
+@sol-zip-as-hurdle derives this result.
+:::

@@ -14,78 +14,24 @@ This unobservability of counterfactual outcomes is called the **fundamental prob
 
 {{< slidebreak >}}
 
-:::{#def-potential-outcomes}
-#### Potential outcomes (counterfactual outcomes)
-
-For a binary treatment $A \in \{0, 1\}$,
-the **potential outcomes** for unit $i$ are:
-
-- $Y_i(1)$: the outcome that would be observed if unit $i$ received treatment ($A_i = 1$)
-- $Y_i(0)$: the outcome that would be observed if unit $i$ received control ($A_i = 0$)
-
-These potential outcomes are also called **counterfactual outcomes**,
-because for each unit,
-one of them is necessarily counterfactual
-(it corresponds to a treatment that did not occur).
-
-:::
+{{< include _subfiles/causal-inference/_def-potential-outcomes.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-observed-outcome}
-#### Observed outcome
-
-The **observed outcome** for unit $i$ is the potential outcome
-corresponding to the treatment actually received:
-$$Y_i \eqdef Y_i(A_i) = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)$$
-:::
+{{< include _subfiles/causal-inference/_def-observed-outcome.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-observed-outcome-consistency}
-#### Observed and potential outcomes: the consistency assumption
-
-This relationship between observed and potential outcomes is sometimes called the **[consistency](#def-consistency)** assumption:
-the observed outcome under the observed treatment
-equals the potential outcome under that treatment.
-:::
+{{< include _subfiles/causal-inference/_rem-observed-outcome-consistency.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-individual-causal-effect}
-#### Individual causal effect
-
-The **individual causal effect** for unit $i$ is the difference
-between that unit's two potential outcomes:
-$$\tau_i \eqdef Y_i(1) - Y_i(0)$$
-:::
+{{< include _subfiles/causal-inference/_def-individual-causal-effect.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-potential-outcomes-toy}
-#### Potential outcomes and observed outcomes in a toy sample
-
-Consider a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of three individuals being evaluated for a medication ($A \in \{0, 1\}$)
-where the [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ is blood pressure reduction (mmHg):
-
-| Unit $i$ | $Y_i(0)$ | $Y_i(1)$ | $\tau_i = Y_i(1) - Y_i(0)$ | Observed $A_i$ | Observed $Y_i$ |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | 5 | 15 | +10 | 1 | 15 |
-| 2 | 2 | 8 | +6 | 0 | 2 |
-| 3 | 10 | 12 | +2 | 1 | 12 |
-
-For unit 1 ($A_1 = 1$), we observe $Y_1 = Y_1(1) = 15$, while $Y_1(0) = 5$ is unobserved (counterfactual).
-For unit 2 ($A_2 = 0$), we observe $Y_2 = Y_2(0) = 2$, while $Y_2(1) = 8$ is counterfactual.
-Because only one potential outcome is observed per unit,
-we cannot directly calculate $\tau_i$ for any individual in real data.
-:::
+{{< include _subfiles/causal-inference/_exm-potential-outcomes-toy.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-individual-causal-effect-identification}
-#### Individual causal effects are not identified
-
-Because of the fundamental problem of causal inference,
-we can never observe both $Y_i(1)$ and $Y_i(0)$ for the same unit,
-so individual causal effects are generally not identified.
-:::
+{{< include _subfiles/causal-inference/_rem-individual-causal-effect-identification.qmd >}}

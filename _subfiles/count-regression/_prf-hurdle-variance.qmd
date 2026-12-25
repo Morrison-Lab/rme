@@ -1,0 +1,3 @@
+::: proof
+@sol-hurdle-variance derives this result.
+:::

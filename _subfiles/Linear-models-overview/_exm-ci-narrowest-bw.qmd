@@ -1,0 +1,58 @@
+:::{#exm-ci-narrowest-bw}
+#### The birthweight confidence bands are narrowest at the average gestational age
+
+@fig-ci-narrowest-bw shows the regression of birthweight on gestational age alone.
+Its [confidence band](@sds:def-confidence-interval) is narrowest at the average age, `r round(age_mean, 1)` weeks:
+
+::: {#fig-ci-narrowest-bw}
+
+```{r}
+#| label: ci-narrowest-bw-plot
+#| fig-alt: >-
+#|   Scatterplot of birthweight in grams against gestational age in weeks,
+#|   with a rising fitted line and its 95% confidence band.
+#|   The band is narrowest at a dashed vertical line
+#|   at the average age, and widens toward both ends.
+ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, level = 0.95) +
+  ggplot2::geom_vline(xintercept = age_mean, linetype = "dashed") +
+  ggplot2::labs(x = "Gestational age (weeks)", y = "Birthweight (g)")
+```
+
+[Fitted](@sds:def-fitted-model) line of birthweight on gestational age, with its 95% [confidence band](@sds:def-confidence-interval) and a dashed line at the average age
+
+:::
+
+The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) in @fig-pred-int gives each sex its own [intercept term](@sds:def-slr-intercept) and [slope](@sds:def-slr-slope),
+so its [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) for one sex come only from the babies of that sex.
+The two sexes share only the [estimate](@sds:def-estimate) $\es$.
+For sex $s$, with $\nobs_s$ babies, average age $\samplemean{a}{s}$, and [centered sum of squares](@sds:def-centered-sums) $S_{AA}^{(s)}$,
+the [estimated standard error](@sds:def-estimated-standard-error) is therefore:
+
+$$
+\HSE{\emean_s(a)}
+= \es \sqrt{\frac{1}{\nobs_s} + \frac{\sqf{a - \samplemean{a}{s}}}{S_{AA}^{(s)}}}
+$$ {#eq-se-fitted-by-sex}
+
+For boys born at 40 weeks, @eq-se-fitted-by-sex and `predict()` give the same value:
+
+```{r}
+#| label: ci-narrowest-by-sex
+#| code-fold: show
+boys_ages <- bw$age[bw$sex == "male"]
+boys_saa <- sum((boys_ages - mean(boys_ages))^2)
+c(
+  by_formula = sigma(bw_lm2) *
+    sqrt(1 / length(boys_ages) + (40 - mean(boys_ages))^2 / boys_saa),
+  by_predict = predict(
+    bw_lm2,
+    newdata = data.frame(sex = "male", age = 40),
+    se.fit = TRUE
+  )$se.fit
+)
+```
+
+So each of the two bands is narrowest at the average age for its own sex:
+`r round(mean(boys_ages), 1)` weeks for boys and `r round(mean(bw$age[bw$sex == "female"]), 1)` weeks for girls.
+:::

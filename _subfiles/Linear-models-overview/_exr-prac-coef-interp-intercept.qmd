@@ -2,25 +2,25 @@
 #### Interpreting regression coefficients
 (adapted from @kleinbaum2014applied, Chapters 5--6, and @vittinghoff2e, Chapter 4)
 
+Let $\mean(a, c) \eqdef \condE{\Outvar}{A=a, C=c}$.
 Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
 
 $$
-\condE{\Outvar}{\predvar_1, \predvar_2}
-= \regcoef_0 + \regcoef_1 \predvar_1 + \regcoef_2 \predvar_2,
+\mean(a, c) = \regcoef_0 + \regcoef_A a + \regcoef_C c,
 $$ {#eq-prac-coef-interp-model}
 
-where $\Outvar$ is diastolic blood pressure (mmHg),
-$\predvar_1$ is age (years),
-and $\predvar_2$ is an indicator for current smoking ($\predvar_2 = 1$ for smoker, $\predvar_2 = 0$ for non-smoker). <!-- check-term-links: allow: carried over unchanged from the original exercise -->
-Suppose the estimates are <!-- check-term-links: allow: ordinary English in the setup -->
+where:
 
-$$
-\ba
-\ecoef{0} &= 55 \\
-\ecoef{1} &= 0.4 \\
-\ecoef{2} &= 6.
-\ea
-$$ {#eq-prac-coef-interp-estimates}
+- $\Outvar$ is diastolic blood pressure (mmHg)
+- $A$ is age (years)
+- $C$ is an [indicator](@sds:def-indicator-variable) for current smoking:
+  $C = 1$ for smokers and $C = 0$ for non-smokers
+
+Suppose the [estimates](@sds:def-estimate) are:
+
+- $\ecoef{0} = 55$
+- $\ecoef{A} = 0.4$
+- $\ecoef{C} = 6$
 
 Interpret $\ecoef{0}$.
 :::
@@ -29,8 +29,8 @@ Interpret $\ecoef{0}$.
 
 ::: {.solution}
 
-$\ecoef{0} = 55$ mmHg is the estimated mean diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation -->
-among non-smokers ($\predvar_2 = 0$) aged zero ($\predvar_1 = 0$).
+$\ecoef{0} = 55$ mmHg is the [estimated](@sds:def-estimate) mean diastolic blood pressure
+among non-smokers ($C = 0$) aged zero ($A = 0$).
 This prediction is an extrapolation beyond the observed range of ages
 and may not be a meaningful quantity on its own.
 

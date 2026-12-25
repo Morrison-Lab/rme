@@ -52,12 +52,60 @@ We estimate the coefficients $\vb$ of the [logistic regression model](logistic-r
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_sec_score_graph.qmd >}}
+{{< include _subfiles/logistic-regression/_sol_beetles_score.qmd >}}
 
 
 ## Hessian function
 
 {{< include _subfiles/logistic-regression/_sec_derive_logistic_hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-logistic-loglik-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-concave-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-logistic-score-global-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-global-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-logistic-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-redundant-dose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-newton-raphson-global.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_hessian_linear_vs_logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-hess-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-hess-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-hess-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-hess-beetles.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,57 @@
+:::{#exm-partial-residual-beetles}
+#### Counterexample: the beetles need a curve
+
+```{r}
+#| label: partial-residuals-beetles
+#| code-fold: show
+beetles_logit <- glm(
+  cbind(died, survived) ~ dose, data = beetles, family = binomial
+)
+beetles_curved <- update(beetles_logit, . ~ . + I(dose^2))
+stopifnot(beetles_logit$converged, beetles_curved$converged)
+curve_p <- anova(beetles_logit, beetles_curved, test = "LRT")$`Pr(>Chi)`[2]
+beetles_partial <- data.frame(
+  dose = beetles$dose,
+  partial = partial_residuals(beetles_logit, "dose")
+)
+```
+
+The beetle [data](@sds:def-data-set) have several beetles at each dose.
+For such groups,
+the [proportion](@mds:def-proportion) of deaths at a dose takes the place of the yes-or-no [outcome](Intro-to-GLMs.qmd#def-outcome) in @def-partial-residual.
+
+:::{#fig-partial-residual-beetles}
+
+```{r}
+#| label: partial-residual-beetles-plot
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-alt: >
+#|   Eight dots of partial residual against dose, joined by a line. The dots
+#|   lie over the dashed straight line at the two lowest doses, under it at
+#|   the next two, close to it at the fifth and sixth, and over it at the two
+#|   highest.
+ggplot2::ggplot(beetles_partial) +
+  ggplot2::aes(x = dose, y = partial) +
+  ggplot2::geom_abline(
+    intercept = 0, slope = coef(beetles_logit)[["dose"]],
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(colour = "#1F82C0") +
+  ggplot2::geom_point(colour = "#1F82C0", size = 2) +
+  ggplot2::labs(x = "Dose", y = "Partial residual") +
+  ggplot2::theme_bw()
+```
+
+[Partial residuals](#def-partial-residual) for dose, one dot per dose given to the beetles.
+The dashed line is the straight term in the model.
+
+:::
+
+In @fig-partial-residual-beetles,
+the dots bend around the line.
+The [log-odds](binary-outcome-associations.qmd#def-logodds) of death doesn't look like a straight function of dose,
+as @exm-beetles-pearson-resid also found.
+A [likelihood ratio test](#def-lrt) agrees:
+adding the [square](@mds:def-square) of dose to the model gives $p = `r sprintf("%.3f", curve_p)`$.
+:::

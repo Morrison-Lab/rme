@@ -1,0 +1,12 @@
+:::{#cor-invodds-pi}
+
+#### Probability via the inverse-odds function
+
+$$\prob = \invoddsf{\odds}$$
+:::
+
+{{< slidebreak >}}
+
+::: proof
+By @def-inv-odds and @thm-odds-to-prob.
+:::

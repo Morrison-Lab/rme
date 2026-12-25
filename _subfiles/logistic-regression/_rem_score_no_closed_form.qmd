@@ -2,6 +2,8 @@
 
 #### Why the logistic score equation has no closed-form solution
 
+<!-- one-point-remark-ok: every paragraph is about whether the score equation can be solved in closed form -->
+
 In [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is [linear in $\vb$](Linear-models-overview.qmd#eq-scorefun-linreg).
 Rearranging a linear system isolates $\vb$, which gives the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
 
@@ -10,7 +12,8 @@ The equations are therefore non-linear in $\vb$.
 No rearrangement isolates $\vb$ on one side.
 A system of $p+1$ non-linear equations in $p+1$ unknowns has no general solution formula.
 
-The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](#rem-hessian-nsd), so every solution of the score equation is a global maximum.
+The [log-likelihood](@sds:def-loglik) is [concave](#thm-logistic-loglik-concave),
+so every [solution of](@mds:def-equation-solution) the score equation is a [global maximum](#cor-logistic-score-global-max).
 Concavity does not give a formula for such a solution.
 
 Some models do have closed-form solutions.

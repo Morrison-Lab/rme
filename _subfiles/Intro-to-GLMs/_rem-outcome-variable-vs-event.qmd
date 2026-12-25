@@ -1,0 +1,29 @@
+:::{#rem-outcome-variable-vs-event}
+#### "Outcome" can mean the variable or the event
+
+<!-- one-point-remark-ok: the one point is which sense of the word applies -->
+
+An [outcome event](#def-outcome-event) happens to a person.
+An [outcome variable](#def-outcome) takes a value for each [observation](@sds:def-observation),
+and the [data set](@sds:def-data-set) records those values.
+People use "outcome" alone for both: <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+
+- "The [risk](binary-outcome-associations.qmd#def-risk-epi) of the outcome" refers to the [event](#def-outcome-event), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+  because a risk is the [probability](@pds:def-probability) that something happens.
+- "The [mean](@pds:def-expectation) of the outcome" refers to the variable, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+  because only a numeric variable has a mean.
+
+If an [outcome variable](#def-outcome) $\Outvar$ is a [binary variable](@sds:def-binary-var),
+coded 1 for people who have the event during the study and 0 for everyone else,
+the two phrases describe the same number.
+The [mean of the variable is the risk of the event](@pds:thm-bernoulli-mean)
+over the time that the study covers:
+$\E{\Outvar} = \Pr(\Outvar = 1)$.
+
+When you read "outcome" alone, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+use the sentence around it to decide which one it refers to:
+a "rare outcome" is an event, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+and an "outcome of 2,500 grams" is a value of a variable. <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+In probability, the word has a third meaning:
+[one way that a random procedure can end](@pds:def-experiment-outcome).
+:::
