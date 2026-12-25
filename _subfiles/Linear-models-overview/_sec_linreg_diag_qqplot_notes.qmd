@@ -7,7 +7,7 @@ Each point corresponds to one observation:
 
 - The **x-axis** (Theoretical Quantiles) shows the $N(0,1)$ quantile
   corresponding to the plotting position $p_i$
-  used for the $i$th ordered residual.
+  used for the $i$th ordered standardized residual.
   In R, `qqnorm()` obtains these plotting positions
   from `ppoints(n)`.
 - The **y-axis** (Standardized Residuals) shows the observed standardized residuals,
@@ -21,7 +21,7 @@ Each point corresponds to one observation:
   For the common midpoint choice $p_i=(i-0.5)/n$,
   the sample quantile at $p_i$ equals $\stdresid_{(i)}$. <!-- check-index-parens: allow: an order statistic -->
   More generally,
-  `qqnorm()` pairs the $i$th ordered residual
+  `qqnorm()` pairs the $i$th ordered standardized residual
   with the corresponding theoretical quantile
   computed from its plotting position.
   So both labels are correct:
