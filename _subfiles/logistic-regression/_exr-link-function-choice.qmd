@@ -6,7 +6,7 @@ Two researchers are modeling the probability
 that a patient experiences a side effect,
 a [binary outcome](@sds:def-binary-var),
 as a function of dose.
-Define:
+The notation is:
 
 - $x$: the dose administered to the patient ($x > 0$)
 - $\pi(x)$: the probability that a patient given dose $x$ experiences the side effect
@@ -19,6 +19,7 @@ The two models are:
 - Researcher B uses the **log** link:
   $\logf{\pi} = \beta_0 + \beta_1 x$
 
+<!-- check-literal-math-letters: allow -->
 Write $\pi(x)$ as an explicit function of $x$
 for each model.
 :::
