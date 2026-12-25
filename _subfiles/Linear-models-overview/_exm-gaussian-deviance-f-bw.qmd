@@ -14,8 +14,8 @@ stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
 ```
 
 For the birthweight models without and with the [interaction term](Intro-to-GLMs.qmd#def-interaction-term),
-the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`.
-There is one extra [coefficient](Intro-to-GLMs.qmd#def-linear-predictor), and the larger model has `r df_bw` residual [degrees of freedom](@sds:def-chi-square-dist), so:
+the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`. <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
+There is one extra [coefficient](Intro-to-GLMs.qmd#def-linear-predictor), and the [larger model](@sds:def-nested-regression-models) has `r df_bw` [residual](linear-model-diagnostics.qmd#def-resid-fitted) [degrees of freedom](@sds:def-chi-square-dist), so:
 
 $$
 F
@@ -25,5 +25,5 @@ $$ {#eq-f-from-deviance-bw}
 
 `anova(bw_lm1, bw_lm2)` gives the same value.
 If we put $D_2$ in the [denominator](@mds:def-denominator) instead of $\RSS_2/\es^2$, we get `r round(f_bw_wrong, 3)`, which is wrong,
-because these data have [replicates](#def-replicates).
+because these [data](@sds:def-data-set) have [replicates](#def-replicates).
 :::

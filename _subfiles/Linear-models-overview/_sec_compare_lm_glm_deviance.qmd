@@ -38,6 +38,10 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_cor-gaussian-deviance-difference.qmd >}}
 
 {{< slidebreak >}}
@@ -45,7 +49,7 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 Because $\sigma^2$ is unknown and must be estimated,
 comparing deviances between two nested Gaussian models uses an **F-test**,
 which is exact under Gaussian assumptions.
-By @eq-gaussian-deviance-difference, the [numerator](@mds:def-numerator) of the [partial F-statistic](#def-partial-F-statistic) is a difference of [deviances](#def-deviance),
+By @eq-gaussian-deviance-difference, the [numerator](@mds:def-numerator) of the [partial F-statistic](#def-partial-F-statistic) is a difference of [deviances](#def-deviance), <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 and $\es^2$ cancels:
 
 $$
@@ -56,7 +60,7 @@ F
 $$ {#eq-gaussian-f-from-deviances}
 
 The [denominator](@mds:def-denominator) uses $\RSS_2$ and not $D_2$.
-By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ only when the data have no [replicates](#def-replicates).
+By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ only when the [data](@sds:def-data-set) have no [replicates](#def-replicates).
 
 {{< slidebreak >}}
 
@@ -183,7 +187,7 @@ $$
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with
 different response values.
-This within-group sum is the part that @thm-gaussian-deviance subtracts from the model's own [residual sum of squares](@sds:def-rss).
+This within-group [sum](@mds:def-summation) is the part that @thm-gaussian-deviance subtracts from the model's own [residual sum of squares](@sds:def-rss).
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note.qmd >}}
 

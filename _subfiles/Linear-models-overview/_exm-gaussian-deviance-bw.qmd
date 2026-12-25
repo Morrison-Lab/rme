@@ -13,22 +13,23 @@ rss_bw <- c(
 rss_bw_sat <- rss_bw[["Saturated"]]
 var_bw <- sigma(bw_lm2)^2
 dev_bw <- (rss_bw - rss_bw_sat) / var_bw
+tex_num <- function(x) format(round(x), big.mark = "{,}", scientific = FALSE)
 ```
 
-In the birthweight data, some babies have the same sex and gestational age,
+In the birthweight [data](@sds:def-data-set), some babies have the same sex and gestational age,
 so the [saturated model](#def-saturated-model) does not fit every baby exactly:
 its [residual sum of squares](@sds:def-rss) is `r format(round(rss_bw_sat), big.mark = ",")` squared grams.
-The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) has a residual sum of squares of `r format(round(rss_bw[["Interaction"]]), big.mark = ",")`
+The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) has a [residual sum of squares](@sds:def-rss) of `r format(round(rss_bw[["Interaction"]]), big.mark = ",")`
 and a [residual variance](@sds:def-irreducible-error) [estimate](@sds:def-estimate) of `r format(round(var_bw), big.mark = ",")`.
 By @eq-gaussian-deviance, its [deviance](#def-deviance) is:
 
 $$
 D
-= \frac{`r round(rss_bw[["Interaction"]])` - `r round(rss_bw_sat)`}{`r round(var_bw)`}
+= \frac{`r tex_num(rss_bw[["Interaction"]])` - `r tex_num(rss_bw_sat)`}{`r tex_num(var_bw)`}
 = `r round(dev_bw[["Interaction"]], 2)`
 $$ {#eq-gaussian-deviance-bw}
 
-@fig-gaussian-deviance-bw splits the residual sums of squares of four models into the two parts in @thm-gaussian-deviance.
+@fig-gaussian-deviance-bw splits the [residual sums of squares](@sds:def-rss) of four models into the two parts in @thm-gaussian-deviance.
 Only the upper part, which is $\es^2 D$, differs between the models.
 
 ::: {#fig-gaussian-deviance-bw}
@@ -61,7 +62,7 @@ data.frame(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Residual sums of squares](@sds:def-rss) of four birthweight models, split into the [saturated model](#def-saturated-model)'s residual sum of squares and the excess over it
+[Residual sums of squares](@sds:def-rss) of four birthweight models, split into the [saturated model](#def-saturated-model)'s [residual sum of squares](@sds:def-rss) and the excess over it
 
 :::
 :::

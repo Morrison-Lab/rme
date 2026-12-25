@@ -1,0 +1,25 @@
+:::{#exm-gaussian-deviance-no-replicates}
+#### The deviance of a line fitted to three points
+
+<!-- no-figure: the example is a hand calculation with three points -->
+
+Fit a line to the [observations](@sds:def-observation) $(x, y) = (0, 1), (1, 3), (2, 2)$, which have no [replicates](#def-replicates).
+The [least squares](@sds:def-ols) line is $\hat{y} = 1.5 + 0.5x$,
+so the [fitted values](#def-fitted-value) are $1.5$, $2$, and $2.5$, and:
+
+$$
+\ba
+\RSS
+&= (1 - 1.5)^2 + (3 - 2)^2 + (2 - 2.5)^2
+&& \text{(square and add the residuals)}
+\\
+&= 0.25 + 1 + 0.25
+&& \text{(square each residual)}
+\\
+&= 1.5
+&& \text{(add)}
+\ea
+$$ {#eq-gaussian-deviance-three-points}
+
+If the known [variance](@pds:def-variance) is $\ss = 1$, the [deviance](#def-deviance) is $D = 1.5/1 = 1.5$.
+:::
