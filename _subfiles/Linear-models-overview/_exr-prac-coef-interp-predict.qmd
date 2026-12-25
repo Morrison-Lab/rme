@@ -1,8 +1,9 @@
 ::: {#exr-prac-coef-interp-predict}
 #### Predicting a mean from the coefficients
 
-In the setting of @exr-prac-coef-interp,
-predict mean diastolic blood pressure for a 50-year-old smoker.
+Use the model and estimates in @exr-prac-coef-interp.
+
+[Predict](@pds:def-prediction) mean diastolic blood pressure for a 50-year-old smoker.
 :::
 
 ::: {.solution}

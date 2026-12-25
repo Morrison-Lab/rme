@@ -1,5 +1,5 @@
 ::: {#exr-prac-coef-interp}
-#### Interpreting an intercept
+#### Interpreting an intercept term
 (adapted from @kleinbaum2014applied, Chapters 5--6, and @vittinghoff2e, Chapter 4)
 
 Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
@@ -16,14 +16,18 @@ where:
 - $C$ is an [indicator](@sds:def-indicator-variable) for current smoking:
   $C = 1$ for smokers and $C = 0$ for non-smokers
 
-Suppose the [estimates](@sds:def-estimate) are $\ecoef{0} = 55$, $\ecoef{A} = 0.4$, and $\ecoef{C} = 6$.
+Suppose the [estimates](@sds:def-estimate) are:
+
+- $\ecoef{0} = 55$
+- $\ecoef{A} = 0.4$
+- $\ecoef{C} = 6$
 
 Interpret $\ecoef{0}$.
 :::
 
 ::: {.solution}
 
-$\ecoef{0} = 55$ mmHg is the estimated mean diastolic blood pressure
+$\ecoef{0} = 55$ mmHg is the [estimated](@sds:def-estimate) mean diastolic blood pressure
 among non-smokers ($C = 0$) aged zero ($A = 0$).
 This prediction is an extrapolation beyond the observed range of ages
 and may not be a meaningful quantity on its own.
