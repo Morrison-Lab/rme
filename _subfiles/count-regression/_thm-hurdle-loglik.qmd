@@ -7,7 +7,7 @@ with first-part [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vecf{\g
 Let $\probs_{+\iobs}(\vecf{\g})$ be the [probability](@pds:def-probability) that count $\iobs$ is positive,
 and let $\Lik_{+\iobs}(\vb)$ be the probability of $\outvari$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson).
 Then the [log-likelihood](@sds:def-loglik) is the log-likelihood of a [logistic regression model](logistic-regression.qmd#def-logistic-regression) for whether each count is positive,
-plus the log-likelihood of a zero-truncated Poisson model for the positive counts:
+plus the log-likelihood of the positive counts under their zero-truncated Poisson distributions:
 
 $$
 \ba

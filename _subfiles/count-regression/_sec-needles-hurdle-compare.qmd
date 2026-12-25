@@ -1,7 +1,6 @@
 @tbl-needles-count-aic compares the six [count](@sds:def-count) models on this page by [AIC](@sds:def-aic).
-Each one uses the same participants,
-the same [covariates](@sds:def-covariate) for the counts,
-and homelessness alone for the zeros.
+Each one uses the same participants and the same [covariates](@sds:def-covariate) for the counts.
+The zero-inflated and hurdle models use homelessness alone for the zeros.
 
 ```{r}
 #| tbl-cap: "Count models for the needle-sharing data, from smallest to largest AIC"
@@ -27,7 +26,7 @@ data.frame(
 The three [negative binomial models](#def-nb-reg) have nearly equal AIC values,
 and all three fit much better than the three [Poisson models](count-regression.qmd#def-poisson-reg).
 These [data](@sds:def-data-set) therefore do not favor either account of the zeros:
-the plain negative binomial model already allows enough of them.
+the plain [negative binomial](@pds:def-nb) model already allows enough of them.
 The choice between them has to come from the question that we want to answer.
 
 @fig-needles-count-fit shows the same pattern in the counts themselves.
@@ -90,6 +89,6 @@ ggplot(expected) +
 
 Number of participants at each number of shared syringes up to 10:
 observed in the [needle-sharing study](count-regression.qmd#example-needle-sharing) (gray bars),
-and [expected](@pds:def-expectation) under four fitted models (colored markers)
+and [expected](@pds:def-expectation) under four of the models in @tbl-needles-count-aic (colored markers)
 
 :::
