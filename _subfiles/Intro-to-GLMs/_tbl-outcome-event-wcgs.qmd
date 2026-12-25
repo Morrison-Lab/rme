@@ -17,6 +17,6 @@ wcgs_events |>
   knitr::kable()
 ```
 
-CHD, one [outcome event](#def-outcome-event), as three [outcome variables](#def-outcome) record it for three men in the Western Collaborative Group Study.
+Three [outcome variables](#def-outcome) that record one [outcome event](#def-outcome-event), CHD, for three men in the Western Collaborative Group Study.
 
 ::::

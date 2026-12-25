@@ -25,7 +25,8 @@ The [data set](@sds:def-data-set) records this one [event](#def-outcome-event) i
   the time until the event, or until the end of [follow-up](@mds:def-follow-up) for a man without one
 
 @tbl-outcome-event-wcgs shows three of the men.
-The outcome variable that we choose decides which method we need:
+The method that we need depends on which outcome variable we choose.
+For instance, we could use:
 
 - [logistic regression](logistic-regression.qmd#def-logistic-regression) for `chd69` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 - [survival analysis](intro-to-survival-analysis.qmd) for `time169`, <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
