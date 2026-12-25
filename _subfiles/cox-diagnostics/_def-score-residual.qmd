@@ -1,14 +1,14 @@
 :::{#def-score-residual}
 #### Score residual
 
-<!-- wiktionary-link: wrong-sense: score -->
+<!-- wiktionary-link: no-entry: score -->
 
 Suppose that there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 The **score residual** of subject $j$ is the [vector](@lads:def-column-vector) of that subject's contributions to the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score).
 If the subject fails, it starts with the subject's own [Schoenfeld residual](#def-schoenfeld-residual).
 Then it subtracts a term for each failure
 while the subject is [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk)
-[@therneau2026survival]:
+[@therneau2026survival; @wiktionary_residual]:
 
 $$
 \dims{\vec{r}^U_j}{p \times 1} \eqdef
