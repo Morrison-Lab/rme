@@ -1,0 +1,34 @@
+:::{#sol-inv-odds2}
+
+Let $\odds > 0$, so that $\odds^{-1}$ exists.
+Starting from @def-inv-odds:
+
+$$
+\ba
+\invoddsf{\odds} &\eqdef \frac{\odds}{1 + \odds}
+&& \text{(definition of the inverse-odds function)}
+\\
+&= \frac{\odds}{1 + \odds} \cdot \frac{\odds^{-1}}{\odds^{-1}}
+&& \text{(multiply numerator and denominator by } \odds^{-1} \text{)}
+\\
+&= \frac{\odds \odds^{-1}}{(1 + \odds) \odds^{-1}}
+&& \text{(multiply the fractions)}
+\\
+&= \frac{1}{(1 + \odds) \odds^{-1}}
+&& \text{(simplify the numerator: } \odds \odds^{-1} = 1 \text{)}
+\\
+&= \frac{1}{\odds^{-1} + \odds \odds^{-1}}
+&& \text{(distribute } \odds^{-1} \text{ in the denominator)}
+\\
+&= \frac{1}{\odds^{-1} + 1}
+&& \text{(simplify the denominator: } \odds \odds^{-1} = 1 \text{)}
+\\
+&= \frac{1}{1 + \odds^{-1}}
+&& \text{(reorder the sum)}
+\\
+&= (1 + \odds^{-1})^{-1}
+&& \text{(write the reciprocal as a power)}
+\ea
+$$ {#eq-inv-odds-reduced-proof}
+
+:::

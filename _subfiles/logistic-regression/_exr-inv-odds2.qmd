@@ -1,0 +1,3 @@
+:::{#exr-inv-odds2}
+Prove that @eq-inv-odds-reduced is equivalent to @def-inv-odds.
+:::

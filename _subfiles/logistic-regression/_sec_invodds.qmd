@@ -100,37 +100,7 @@ By @def-inv-odds and @thm-odds-to-prob.
 {{< slidebreak >}}
 
 
-:::{#cor-invodds-odds-inv}
-
-#### Inverse-odds function inverts the odds function
-
-$$\invoddsf{\odds} = \oddsinvf{\odds}$$
-
-:::
-
-{{< slidebreak >}}
-
-::: proof
-
-Using @cor-oddsf-to-odds and @thm-odds-to-prob:
-
-$$
-\ba
-\invoddsf{\oddsf{\prob}}
-&= \invoddsf{\odds}
-\\
-&= \frac
-{\odds}
-{1 + \odds}
-\\
-&= \prob
-\ea
-$$
-
-Likewise (not shown):
-
-$$\oddsf{\invoddsf{\odds}} = \odds$$
-:::
+{{< include _subfiles/logistic-regression/_cor-invodds-odds-inv.qmd >}}
 
 {{< slidebreak >}}
 
@@ -194,41 +164,21 @@ $$
 
 {{< slidebreak >}}
 
-:::{#lem-invodds-simplified}
-
-##### Simplified expression for inverse odds function
-
-::: notes
-Equivalent expressions for the [inverse odds function](#def-inv-odds) are:
-:::
-
-$$
-\ba
-\invoddsf{\odds}
-&= \frac{1}{1+\odds^{-1}}
-\\
-&= (1+\odds^{-1})^{-1}
-\ea
-$$ {#eq-inv-odds-reduced}
-
-:::
+{{< include _subfiles/logistic-regression/_lem-invodds-simplified.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-inv-odds2}
-Prove that @eq-inv-odds-reduced is equivalent to @def-inv-odds.
-:::
+{{< include _subfiles/logistic-regression/_exr-inv-odds2.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-inv-odds2}
-
-Analogous to @sol-odds2.
-
-:::
+{{< include _subfiles/logistic-regression/_sol-inv-odds2.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exm-invodds-simplified.qmd >}}
+
+{{< slidebreak >}}
 
 :::{#lem-one-minus-odds-inv}
 #### One minus inverse-odds
@@ -257,9 +207,10 @@ $$
 
 {{< slidebreak >}}
 
-:::{#cor-inverse-odds-nonevent}
-#### One plus odds in terms of non-event probability
-$$1+\odds = \frac{1}{1-\prob}$$
-:::
+{{< include _subfiles/logistic-regression/_cor-inverse-odds-nonevent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-inverse-odds-nonevent.qmd >}}
 
 <!-- include _cor_prob-nonevent.qmd -->

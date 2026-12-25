@@ -1,0 +1,25 @@
+:::{#cor-inverse-odds-nonevent}
+#### One plus odds in terms of non-event probability
+
+For $0 \leq \prob < 1$,
+
+$$1+\odds = \frac{1}{1-\prob}$$ {#eq-one-plus-odds}
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+By @lem-one-minus-odds-inv:
+
+$$
+\ba
+\frac{1}{1 - \prob} &= \frac{1}{\frac{1}{1 + \odds}}
+&& \text{(one minus inverse-odds)}
+\\
+&= 1 + \odds
+&& \text{(reciprocal of a reciprocal)}
+\ea
+$$ {#eq-one-plus-odds-proof}
+
+:::

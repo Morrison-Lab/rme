@@ -1,0 +1,62 @@
+:::{#cor-invodds-odds-inv}
+
+#### Inverse-odds function inverts the odds function
+
+$$\invoddsf{\odds} = \oddsinvf{\odds}$$ {#eq-invodds-is-odds-inv}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Two compositions have to give back their inputs.
+
+For $0 \leq \prob < 1$, let $\odds = \oddsf{\prob}$.
+Using @cor-oddsf-to-odds and @thm-odds-to-prob:
+
+$$
+\ba
+\invoddsf{\oddsf{\prob}}
+&= \invoddsf{\odds}
+&& \text{(substitute } \odds = \oddsf{\prob} \text{)}
+\\
+&= \frac
+{\odds}
+{1 + \odds}
+&& \text{(definition of the inverse-odds function)}
+\\
+&= \prob
+&& \text{(probability as a function of odds)}
+\ea
+$$ {#eq-invodds-of-odds}
+
+For $\odds \geq 0$:
+
+$$
+\ba
+\oddsf{\invoddsf{\odds}}
+&= \frac{\invoddsf{\odds}}{1 - \invoddsf{\odds}}
+&& \text{(definition of the odds function)}
+\\
+&= \frac{\frac{\odds}{1 + \odds}}{1 - \frac{\odds}{1 + \odds}}
+&& \text{(definition of the inverse-odds function)}
+\\
+&= \frac{\frac{\odds}{1 + \odds}}{\frac{1 + \odds}{1 + \odds} - \frac{\odds}{1 + \odds}}
+&& \text{(write 1 over the common denominator)}
+\\
+&= \frac{\frac{\odds}{1 + \odds}}{\frac{(1 + \odds) - \odds}{1 + \odds}}
+&& \text{(subtract the fractions)}
+\\
+&= \frac{\frac{\odds}{1 + \odds}}{\frac{1}{1 + \odds}}
+&& \text{(cancel } \odds \text{)}
+\\
+&= \frac{\odds}{1 + \odds} \cdot (1 + \odds)
+&& \text{(divide by a fraction)}
+\\
+&= \odds
+&& \text{(cancel } 1 + \odds \text{)}
+\ea
+$$ {#eq-odds-of-invodds}
+
+:::

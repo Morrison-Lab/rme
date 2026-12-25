@@ -1,0 +1,25 @@
+<!-- no-figure: one odds value put into a formula -->
+
+:::{#exm-invodds-simplified}
+
+#### Computing a probability using the simplified expression
+
+If the [odds](#def-odds) of an event are $\odds = 3/2$, then by @lem-invodds-simplified:
+
+$$
+\ba
+\invoddsf{3/2} &= \frac{1}{1 + (3/2)^{-1}}
+&& \text{(simplified inverse-odds expression)}
+\\
+&= \frac{1}{1 + 2/3}
+&& \text{(reciprocal)}
+\\
+&= \frac{1}{5/3}
+&& \text{(addition)}
+\\
+&= \frac{3}{5}
+&& \text{(reciprocal)}
+\ea
+$$ {#eq-invodds-simplified-example}
+
+:::
