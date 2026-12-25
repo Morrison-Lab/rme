@@ -1,8 +1,9 @@
 :::{#thm-logrank-two-group}
 #### Log-rank statistic, two groups
 
-The log-rank statistic is the squared difference between the observed and expected numbers of failures in one group,
-divided by the estimated [variance](@pds:def-variance) of that difference.
+With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in one group, $(O_g - E_g)^2$,
+divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) of that gap,
+is approximately [chi-squared](@sds:def-chi-square-dist) with one [degree of freedom](@sds:def-df) when the groups have the same [survival function](#def-surv-fn).
 For either $g \in \{1, 2\}$,
 
 $$
@@ -13,17 +14,17 @@ $$ {#eq-logrank-stat-2grp}
 
 where $r_{1i}$ and $r_{2i}$ are the at-risk counts for groups 1 and 2
 at time $t_i$ (i.e., $r_{gi}$ from @sec-logrank-notation for $g = 1, 2$),
-and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate is
+and the [variance](@pds:def-variance) estimate is
 
 $$
 \widehat{\Varf{O_g - E_g}}
 \;=\; \sum_{i=1}^{k}
-   \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}.
+   \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}. % <!-- check-macro-expansions: allow: d_i counts failures here -->
 $$ {#eq-logrank-var-2grp}
 
 For two groups, the variance is the same whether computed for group 1 or
 group 2.
-The [chi-squared](@sds:def-chi-square-dist) [distribution](@pds:def-distribution) is an approximation for large samples
+The [chi-squared](@sds:def-chi-square-dist) [distribution](@pds:def-distribution) is an approximation for large [samples](@sds:def-sample)
 when the [null hypothesis](@sds:def-null-hypothesis) $H_0$ is true.
 
 [@kleinbaum2012survival, pp. 69--70, two-group variance formula]
@@ -32,22 +33,22 @@ when the [null hypothesis](@sds:def-null-hypothesis) $H_0$ is true.
 
 ::: proof
 **One failure time.**
-Fix a failure time $t_i$ with $r_i \ge 2$,
-and take the counts $d_i$, $r_{1i}$, and $r_{2i}$ as given.
+Consider a failure time $t_i$ when at least two people are [at risk](#def-number-at-risk),
+and take the [counts](@sds:def-count) $d_i$, $r_{1i}$, and $r_{2i}$ as given.
 For each person $j$ at risk,
 let $F_j$ be 1 if that person fails at $t_i$ and 0 otherwise.
 Under $H_0$, every set of $d_i$ people among the $r_i$ people at risk is equally likely to be the set that fails.
-One person is then among the failures with probability $d_i/r_i$,
+One person is then among the failures with [probability](@pds:def-probability) $d_i/r_i$,
 and two particular people both are with probability $\frac{d_i(d_i-1)}{r_i(r_i-1)}$.
 So $F_j$ is a [Bernoulli](@pds:def-bernoulli) variable with [mean](@pds:def-expectation) $d_i/r_i$ and:
 
 $$
 \ba
 \Varf{F_j}
-&= \frac{d_i}{r_i}\paren{1-\frac{d_i}{r_i}}
+&= \frac{d_i}{r_i}\paren{1-\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(Bernoulli variance)}
 \\
-&= \frac{d_i(r_i-d_i)}{r_i^2}
+&= \frac{d_i(r_i-d_i)}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(common denominator)}
 \ea
 $$ {#eq-logrank-var-indicator}
@@ -60,37 +61,38 @@ $$
 &= \E{F_j F_l} - \E{F_j}\E{F_l}
 && \text{(covariance identity)}
 \\
-&= \frac{d_i(d_i-1)}{r_i(r_i-1)} - \frac{d_i^2}{r_i^2}
+&= \frac{d_i(d_i-1)}{r_i(r_i-1)} - \frac{d_i^2}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(probabilities that both fail, and that each fails)}
 \\
-&= \frac{d_i\sb{r_i(d_i-1) - d_i(r_i-1)}}{r_i^2(r_i-1)}
+&= \frac{d_i\sb{r_i(d_i-1) - d_i(r_i-1)}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(common denominator, and factor out } d_i \text{)}
 \\
-&= \frac{d_i\sb{r_i d_i - r_i - d_i r_i + d_i}}{r_i^2(r_i-1)}
+&= \frac{d_i\sb{r_i d_i - r_i - d_i r_i + d_i}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(distribute)}
 \\
-&= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)}
+&= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(cancel } r_i d_i \text{, and factor out } -1 \text{)}
 \ea
 $$ {#eq-logrank-cov-indicator}
 
-The number of failures in group $g$ is the [sum](@mds:def-summation) of $F_j$ over the $r_{gi}$ people of that group at risk,
-so its mean is $r_{gi} d_i/r_i = e_{gi}$, the expected count (@eq-logrank-expected).
-Its variance adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
+The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk,
+so its mean is $r_{gi}\ehaz_i$ with $\ehaz_i = d_i/r_i$,
+the same [expected](@pds:def-expectation) number as in @eq-logrank-expected.
+Its [variance](@pds:def-variance) adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
 
 $$
 \ba
-\Varf{d_{gi} - e_{gi}}
-&= \Varf{d_{gi}}
-&& \text{(} e_{gi} \text{ is a constant, given the counts)}
+\Varf{d_{gi} - r_{gi}\ehaz_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&= \Varf{d_{gi}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(} r_{gi}\ehaz_i \text{ is a constant, given the counts)}
 \\
-&= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} - r_{gi}(r_{gi}-1)\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)}
+&= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} - r_{gi}(r_{gi}-1)\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(variance of a sum)}
 \\
-&= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \paren{1 - \frac{r_{gi}-1}{r_i-1}}
+&= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \paren{1 - \frac{r_{gi}-1}{r_i-1}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(factor)}
 \\
-&= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \cdot \frac{r_i-r_{gi}}{r_i-1}
+&= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \cdot \frac{r_i-r_{gi}}{r_i-1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(common denominator)}
 \\
 &= \frac{r_{1i}\, r_{2i}\, d_i (r_i-d_i)}{r_i^2 (r_i-1)}
@@ -98,23 +100,18 @@ $$
 \ea
 $$ {#eq-logrank-var-one-time}
 
-If only one person is at risk, then $d_{gi} = e_{gi}$ for certain, and that failure time adds 0 to the variance.
+If only one person is at risk, then that person is the one who fails,
+so $d_{gi} - r_{gi}\ehaz_i$ is 0 for certain and that failure time adds nothing to the variance.
 
 **All failure times.**
-Given everything that happened before $t_i$ and the counts at $t_i$, the difference $d_{gi} - e_{gi}$ has mean 0 under $H_0$.
-It is therefore uncorrelated with the differences at earlier failure times,
-so the variance of $O_g - E_g = \sum_{i=1}^k (d_{gi} - e_{gi})$ is the sum of the variances at the separate times,
+Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\ehaz_i$ has mean 0 under $H_0$.
+It is therefore uncorrelated with the same quantity at every earlier failure time,
+so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the sum of the variances at the separate times,
 which @eq-logrank-var-2grp estimates.
 
 **Large samples.**
 $O_g - E_g$ is a sum of uncorrelated terms with mean 0.
-Dividing it by its standard deviation gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large samples,
+Dividing it by its standard deviation gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large [samples](@sds:def-sample),
 by a central limit theorem for such sums [the martingale central limit theorem, @klein2003survival, Section 3.6, p. 85].
 The square of a standard Gaussian variable has the $\chi^2_1$ distribution.
-:::
-
-::: notes
-@eq-logrank-var-one-time is the hypergeometric variance for the count of
-failures from group $g$ at $t_i$ conditional on $(d_i, r_{1i}, r_{2i})$,
-and @eq-logrank-var-2grp is its sum over the failure times.
 :::

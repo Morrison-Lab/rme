@@ -1,8 +1,8 @@
 :::{#exm-greenwood-drug6mp}
-#### Greenwood's formula for the 6-MP patients
+#### Greenwood standard errors for the 6-MP patients
 
 @fig-greenwood-drug6mp shows the [Kaplan-Meier estimate](#def-KM-estimator) for the patients who received 6-MP,
-with a band of 1.96 [standard errors](@sds:def-SE) from Greenwood's formula (@thm-greenwood) on each side.
+with a band of 1.96 [Greenwood](#thm-greenwood) [standard errors](@sds:def-SE) on each side.
 
 ::::{#fig-greenwood-drug6mp}
 
@@ -47,8 +47,8 @@ ggplot2::ggplot(km_6mp_steps) +
   ggplot2::theme_bw()
 ```
 
-[Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients,
-with pointwise bands of 1.96 Greenwood [standard errors](@sds:def-SE), cut off at 0 and 1.
+[Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients.
+The band extends 1.96 Greenwood [standard errors](@sds:def-SE) to each side and is cut off at the limits of a probability.
 
 ::::
 
@@ -64,15 +64,15 @@ greenwood_sum <- sum(first_two$d / (first_two$r * (first_two$r - first_two$d)))
 stopifnot(all.equal(first_two$surv[2] * sqrt(greenwood_sum), first_two$se[2]))
 ```
 
-At week `r first_two$time[2]`, two event times have passed.
-At week `r first_two$time[1]`, `r first_two$d[1]` of the `r first_two$r[1]` patients at risk relapsed,
+At week `r first_two$time[2]`, two [event](@pds:def-event) times have passed.
+At week `r first_two$time[1]`, `r first_two$d[1]` of the `r first_two$r[1]` patients [at risk](#def-number-at-risk) relapsed,
 and at week `r first_two$time[2]`, `r first_two$d[2]` of `r first_two$r[2]` did.
-The [sum](@mds:def-summation) in Greenwood's formula is:
+The [sum](@mds:def-summation) in @eq-var-est-surv is:
 
 <!-- check-tautological-equations: allow -->
 $$
 \ba
-\sum_{t_i \le `r first_two$time[2]`}\frac{d_i}{r_i(r_i-d_i)}
+\sum_{t_i \le `r first_two$time[2]`}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 &= \frac{`r first_two$d[1]`}{`r first_two$r[1]` \cdot `r first_two$r[1] - first_two$d[1]`}
 + \frac{`r first_two$d[2]`}{`r first_two$r[2]` \cdot `r first_two$r[2] - first_two$d[2]`}
 && \text{(substitute the counts)}
@@ -82,7 +82,7 @@ $$
 \ea
 $$ {#eq-greenwood-drug6mp-sum}
 
-The estimate at that week is $\esurv(`r first_two$time[2]`) \approx `r sprintf("%.3f", first_two$surv[2])`$,
+The [estimate](@sds:def-estimate) at that week is $\esurv(`r first_two$time[2]`) \approx `r sprintf("%.3f", first_two$surv[2])`$,
 so its standard error is about
 $`r sprintf("%.3f", first_two$surv[2])` \cdot \sqrt{`r sprintf("%.5f", greenwood_sum)`} \approx `r sprintf("%.3f", first_two$se[2])`$.
 The `survfit()` function reports the same standard error.

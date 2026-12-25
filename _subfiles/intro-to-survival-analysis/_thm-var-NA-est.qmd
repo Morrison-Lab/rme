@@ -5,13 +5,13 @@
 Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
 the numbers of [events](@pds:def-event) $d_i$ are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$,
 where $\haz_i$ is the [discrete-time hazard](#def-discrete-haz-risk) at event time $t_i$.
-Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is approximately:
+Then the [variance](@pds:def-variance) of the Nelson-Aalen [estimator](@sds:def-estimator), $\Varf{\ecuhaz_{NA}(t)}$, is approximately:
 
 $$
 \begin{aligned}
 \hat{\text{Var}}\paren{\hat{\cuhaz}_{NA} (t)}
-&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\
-&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2}
+&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \end{aligned}
 $${#eq-var-NA-cuhaz-est}
 
@@ -25,13 +25,13 @@ The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation)
 $$
 \ba
 \Varf{\ecuhaz_{NA}(t)}
-&= \Varf{\sum_{t_i \le t} \frac{d_i}{r_i}}
+&= \Varf{\sum_{t_i \le t} \frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(definition of the estimator)}
 \\
-&= \sum_{t_i \le t} \Varf{\frac{d_i}{r_i}}
+&= \sum_{t_i \le t} \Varf{\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(independence)}
 \\
-&= \sum_{t_i \le t} \frac{1}{r_i^2} \Varf{d_i}
+&= \sum_{t_i \le t} \frac{1}{r_i^2} \Varf{d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(variance of a constant times a variable)}
 \\
 &= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i \haz_i (1-\haz_i)
@@ -49,11 +49,11 @@ and leaving it out gives the second line:
 
 $$
 \ba
-\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}
-&\approx \frac{d_i/r_i}{r_i}
-&& \text{(} 1-d_i/r_i \approx 1 \text{)}
+\frac{(d_i/r_i)(1-d_i/r_i)}{r_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&\approx \frac{d_i/r_i}{r_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(} 1-d_i/r_i \approx 1 \text{)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\
-&= \frac{d_i}{r_i^2}
+&= \frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(simplify the fraction)}
 \ea
 $$ {#eq-var-NA-approx}

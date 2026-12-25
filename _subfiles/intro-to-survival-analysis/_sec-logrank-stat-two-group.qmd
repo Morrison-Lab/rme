@@ -8,6 +8,13 @@ which group we use to form the [test statistic](https://morrison-lab.github.io/s
 
 {{< include _subfiles/intro-to-survival-analysis/_thm-logrank-two-group.qmd >}}
 
+::: notes
+@eq-logrank-var-2grp is the hypergeometric variance for the count of
+failures from group 1 at $t_i$ conditional on $(d_i, r_{1i}, r_{2i})$,
+summed over failure times. Each summand has the form
+$r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]$.
+:::
+
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_def-logrank-test.qmd >}}
