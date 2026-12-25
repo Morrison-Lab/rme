@@ -12,7 +12,8 @@ nugget_correlation(distance = c(0.1, 10, 50), range = 50, nugget = 0.4)
 
 With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4,
 even places 100 meters apart have a [correlation](@pds:def-correlation) of only `r sprintf("%.2f", nugget_correlation(0.1, 50, 0.4))`.
-A nugget fits when part of the variation is particular to each place,
+A nugget fits
+when part of the variation is particular to each place,
 such as the variation from one reading to the next,
 and the rest is shared with the places around it.
 @fig-nugget compares the curves with and without this nugget.
