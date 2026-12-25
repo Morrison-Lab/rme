@@ -4,7 +4,7 @@
 In a [hurdle Poisson regression model](#def-hurdle-reg),
 let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
 Then the [probability](@pds:def-probability) of a zero is $1 - \probs_+$,
-and the probability of a positive count is $\probs_+$ times its zero-truncated Poisson probability:
+and the probability of a positive [count](@sds:def-count) is $\probs_+$ times its zero-truncated [Poisson](@pds:def-poisson) probability:
 
 $$
 \condPr{\Outvar = \outvar}{\vX = \vx, T = t}

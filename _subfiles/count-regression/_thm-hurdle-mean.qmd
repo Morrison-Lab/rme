@@ -3,7 +3,7 @@
 
 In a [hurdle Poisson regression model](#def-hurdle-reg),
 let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
-Then the [mean](@pds:def-expectation) of $\Outvar$ is $\probs_+$ times the zero-truncated Poisson mean:
+Then the [mean](@pds:def-expectation) of $\Outvar$ is $\probs_+$ times the zero-truncated [Poisson](@pds:def-poisson) mean:
 
 $$
 \condE{\Outvar}{\vX = \vx, T = t}

@@ -5,7 +5,7 @@ Let $W$ be a [Poisson](@pds:def-poisson) [random variable](@pds:def-random-varia
 $W \sim \Pois(\mean_0)$.
 The **zero-truncated Poisson distribution** with parameter $\mean_0$
 is the [conditional distribution](@pds:def-cond-distribution) of $W$ given that $W > 0$.
-If $\Outvar$ has this distribution,
+If $\Outvar$ has this [distribution](@pds:def-distribution),
 then for every $\outvar$:
 
 $$

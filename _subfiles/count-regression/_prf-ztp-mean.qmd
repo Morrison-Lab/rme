@@ -33,6 +33,6 @@ $$
 \ea
 $$ {#eq-ztp-mean-proof}
 
-Since $\mean_0 > 0$, the denominator $1 - \expf{-\mean_0}$ is between 0 and 1,
-so dividing $\mean_0$ by it gives a larger value.
+Since $\mean_0 > 0$, $1 - \expf{-\mean_0}$ is between 0 and 1,
+so dividing $\mean_0$ by $1 - \expf{-\mean_0}$ gives a larger value.
 :::
