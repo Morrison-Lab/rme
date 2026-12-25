@@ -46,7 +46,10 @@ coef_scene <- function(title) {
     xaxis = list(title = "intercept"),
     yaxis = list(title = "slope"),
     zaxis = list(title = title),
-    camera = list(eye = list(x = 0.9, y = -2, z = 0.9))
+    camera = list(
+      eye = list(x = 0.9, y = -2, z = 0.9),
+      center = list(x = 0, y = 0, z = -0.2)
+    )
   )
 }
 
