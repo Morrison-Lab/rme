@@ -65,12 +65,16 @@ $$
 &= \frac{37 + 21}{37 \cdot 21}
 && \text{(} 58 = 37 + 21 \text{, } 777 = 37 \cdot 21 \text{)}
 \\
+&= \frac{37}{37 \cdot 21} + \frac{21}{37 \cdot 21}
+&& \text{(split the fraction over the sum)}
+\\
 &= \frac{1}{21} + \frac{1}{37}
-&& \text{(distribute the division over the sum, then cancel the common factors)}
+&& \text{(cancel the common factors)}
 \\
 &\approx 0.0746
+&& \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-chronic-slope-variance}
 
 so $\eSEf{\eb_1} \approx \sqrt{0.0746} \approx 0.2732$.
 
