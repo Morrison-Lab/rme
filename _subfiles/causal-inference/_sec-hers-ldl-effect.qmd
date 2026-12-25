@@ -1,0 +1,169 @@
+HERS measured each woman's low-density lipoprotein (LDL) cholesterol twice:
+
+- the column `LDL` holds the baseline value, measured before treatment started;
+- the column `LDL1` holds the value after one year of treatment.
+
+Only `LDL1` can show an effect of hormone therapy (HT).
+Treatment cannot change a value that was measured before it started,
+so the two groups should have about the same baseline LDL.
+
+```{r}
+#| label: hers-data-setup
+#| code-fold: show
+
+library(dplyr)
+
+hers <- rmb::hers |> haven::zap_labels()
+
+hers_ldl <-
+  hers |>
+  filter(!is.na(LDL), !is.na(LDL1), !is.na(BMI)) |>
+  mutate(
+    HT = factor(HT, levels = c(0, 1), labels = c("Placebo", "HT")),
+    statins = factor(statins, levels = c(0, 1), labels = c("No", "Yes")),
+    diabetes = factor(diabetes, levels = c(0, 1), labels = c("No", "Yes")),
+    smoking = factor(smoking, levels = c(0, 1), labels = c("No", "Yes"))
+  )
+```
+
+::: {#tbl-hers-ldl-full}
+
+```{r}
+#| code-fold: true
+
+library(gtsummary)
+
+hers_ldl |>
+  dplyr::select(HT, LDL, LDL1, age, BMI, diabetes, smoking, statins) |>
+  tbl_summary(
+    by = HT,
+    label = list(LDL ~ "Baseline LDL (mg/dL)", LDL1 ~ "Year 1 LDL (mg/dL)")
+  ) |>
+  add_overall() |>
+  bold_labels()
+```
+
+Baseline variables and year 1 LDL in HERS, by treatment group.
+
+:::
+
+{{< slidebreak >}}
+
+::: {#fig-hers-ldl-change}
+
+```{r}
+#| label: hers-ldl-change-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Mean LDL cholesterol at baseline and at year 1, one line per
+#|   treatment group. Both groups start near 145 milligrams per deciliter.
+#|   At year 1 the placebo group is near 140 and the hormone therapy group
+#|   is near 125.
+hers_ldl_means <-
+  hers_ldl |>
+  tidyr::pivot_longer(c(LDL, LDL1), names_to = "when", values_to = "ldl") |>
+  mutate(when = factor(when, c("LDL", "LDL1"), c("Baseline", "Year 1"))) |>
+  summarize(
+    mean = mean(ldl),
+    se = sd(ldl) / sqrt(n()),
+    .by = c(HT, when)
+  )
+
+ggplot2::ggplot(hers_ldl_means) +
+  ggplot2::aes(x = when, y = mean, color = HT, shape = HT, group = HT) +
+  ggplot2::geom_line() +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(ymin = mean - 1.96 * se, ymax = mean + 1.96 * se)
+  ) +
+  ggplot2::labs(
+    x = NULL, y = "Mean LDL (mg/dL)", color = NULL, shape = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+Mean LDL in HERS at baseline and after one year, with 95% [confidence intervals](@sds:def-confidence-interval).
+Randomization made the two groups alike at baseline,
+and treatment separated them.
+
+:::
+
+::: notes
+
+`r sum(is.na(hers$LDL1))` of the `r format(nrow(hers), big.mark = ",")` women have no year 1 value,
+and this analysis leaves them out.
+Randomization made the two whole groups [exchangeable](#def-exchangeability).
+It does not guarantee that the women with a year 1 value are exchangeable too.
+
+:::
+
+{{< slidebreak >}}
+
+### Unadjusted model
+
+::: {#tbl-hers-ldl-unadj}
+
+```{r}
+#| code-fold: true
+model_ldl_unadj <-
+  lm(LDL1 ~ HT, data = hers_ldl)
+
+model_ldl_unadj |>
+  tbl_regression() |>
+  bold_labels()
+```
+
+Unadjusted linear regression for year 1 LDL in HERS.
+
+:::
+
+```{r}
+#| label: hers-ldl-text
+#| include: false
+ldl_effect <- function(model) sprintf("%.1f", abs(coef(model)[["HTHT"]]))
+ldl_ci_width <- function(model) diff(confint(model)["HTHT", ])
+ldl_arm_means <- tapply(hers_ldl$LDL1, hers_ldl$HT, mean)
+ldl_pct_lower <- 100 * (1 - ldl_arm_means[["HT"]] / ldl_arm_means[["Placebo"]])
+```
+
+After one year,
+mean LDL is `r ldl_effect(model_ldl_unadj)` mg/dL lower with hormone therapy than with placebo.
+That difference is `r round(ldl_pct_lower)`% of the placebo mean,
+which agrees with the 11% that the HERS investigators reported [@HulleyStephen1998RToE].
+
+{{< slidebreak >}}
+
+### Adjusted model
+
+In a [randomized trial](#sec-causal-rct),
+treatment assignment is [independent](@pds:def-indpt) of pre-treatment [covariates](#def-predictors),
+so we do not need to adjust for them to estimate the causal effect.
+Adjusting for strong [predictors](#def-predictors) of the [outcome](#def-outcome)
+can still improve [precision](@pds:def-precision).
+Baseline LDL is the strongest one here.
+It is not a [mediator](#def-mediator),
+because it was measured before treatment started.
+
+::: {#tbl-hers-ldl-adj}
+
+```{r}
+#| code-fold: true
+model_ldl_adj <-
+  lm(LDL1 ~ HT + LDL + age + BMI + diabetes + statins, data = hers_ldl)
+```
+
+```{r}
+#| code-fold: true
+model_ldl_adj |>
+  tbl_regression(label = list(LDL ~ "Baseline LDL (mg/dL)")) |>
+  bold_labels()
+```
+
+Linear regression for year 1 LDL in HERS, adjusted for baseline variables.
+
+:::
+
+Adjustment barely moves the [estimate](@sds:def-estimate),
+from `r ldl_effect(model_ldl_unadj)` to `r ldl_effect(model_ldl_adj)` mg/dL lower with hormone therapy,
+as we expect in a randomized trial.
+It makes the confidence interval `r round(100 * (1 - ldl_ci_width(model_ldl_adj) / ldl_ci_width(model_ldl_unadj)))`% narrower.

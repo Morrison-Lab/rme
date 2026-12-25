@@ -96,54 +96,28 @@ For estimating the total causal effect of HT on CHD,
 we should not adjust for `LDL` or `HDL`.
 
 However, to estimate the causal effect of **HT on LDL** itself,
-we use a separate regression model
-with `LDL` as the outcome.
-In this model,
-`LDL` is no longer a mediator but the outcome of interest.
+we use a separate [regression model](#def-regression-model)
+with year 1 LDL as the [outcome](#def-outcome).
 
+@sec-pred-sel-hers-ldl fits that model with and without baseline [covariates](#def-predictors).
 Since HT was randomized in HERS,
-no adjustment is needed for causal identification of HT → LDL.
-However, adjusting for strong [predictors](Intro-to-GLMs.qmd#def-predictors) of LDL
-improves [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision):
+no adjustment is needed to identify the effect of HT on LDL,
+and the covariates only improve [precision](@pds:def-precision).
+
+[G-computation](#sec-causal-g-computation) uses the adjusted model
+to predict each woman's year 1 LDL twice,
+once with HT and once with placebo:
 
 ```{r}
-#| label: causal-hers-ldl-setup
-#| code-fold: true
-
-library(dplyr)
-
-hers <- rmb::hers |> haven::zap_labels()
-
-hers_ldl <-
-  hers |>
-  filter(!is.na(LDL)) |>
-  mutate(
-    HT = factor(HT, levels = c(0, 1), labels = c("Placebo", "HT")),
-    statins = factor(statins, levels = c(0, 1), labels = c("No", "Yes")),
-    diabetes = factor(diabetes, levels = c(0, 1), labels = c("No", "Yes"))
-  )
+#| label: causal-hers-ldl-gcomp
+#| code-fold: show
+ldl_if <- function(treatment) {
+  mean(predict(model_ldl_adj, mutate(hers_ldl, HT = treatment)))
+}
+ldl_gcomp <- c(HT = ldl_if("HT"), Placebo = ldl_if("Placebo"))
+ldl_gcomp
 ```
 
-::: {#tbl-causal-hers-ldl-adj}
-
-```{r}
-#| code-fold: true
-
-library(gtsummary)
-
-model_ldl_adj <-
-  lm(LDL ~ HT + age + BMI + diabetes + statins, data = hers_ldl)
-
-model_ldl_adj |>
-  tbl_regression() |>
-  bold_labels()
-```
-
-Adjusted regression for the causal effect of HT on LDL in HERS.
-Since HT was randomized, adjustment is for precision only.
-
-:::
-
-The estimated causal effect of HT on LDL
-is approximately −11 mg/dL (negative = lower LDL on HT),
-with narrower [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) than the unadjusted estimate.
+The difference between the two means is `r sprintf("%.2f", ldl_gcomp[["HT"]] - ldl_gcomp[["Placebo"]])` mg/dL.
+The HT coefficient in @tbl-hers-ldl-adj is also `r sprintf("%.2f", coef(model_ldl_adj)[["HTHT"]])` mg/dL,
+because this model is linear and has no [interactions](#def-interaction) with treatment.

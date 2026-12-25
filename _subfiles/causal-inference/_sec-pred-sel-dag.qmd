@@ -140,8 +140,8 @@ Data dictionary for key HERS variables used in the DAG and examples.
 | `smoking` | Baseline smoking status | Binary categorical |
 | `diabetes` | Baseline diabetes status | Binary categorical |
 | `BMI` | Body mass index | Continuous |
-| `LDL` | Low-density lipoprotein cholesterol | Continuous |
-| `HDL` | High-density lipoprotein cholesterol | Continuous |
+| `LDL` | Low-density lipoprotein cholesterol during the trial | Continuous |
+| `HDL` | High-density lipoprotein cholesterol during the trial | Continuous |
 | `statins` | Baseline statin use | Binary categorical |
 | `SBP` | Systolic blood pressure | Continuous |
 
@@ -186,102 +186,7 @@ giving us only the *direct* effect of HT on CHD
 
 ## Analyzing LDL in the HERS study {#sec-pred-sel-hers-ldl}
 
-::: notes
-
-The HERS baseline dataset includes LDL and HDL cholesterol,
-allowing us to examine the effect of hormone therapy on lipid levels.
-
-Here we build models to predict LDL cholesterol,
-illustrating how DAG thinking guides [predictor selection](predictor-selection.qmd#sec-pred-sel-strategies).
-
-:::
-
-```{r}
-#| label: hers-data-setup
-
-library(dplyr)
-
-hers <- rmb::hers |> haven::zap_labels()
-
-hers_ldl <-
-  hers |>
-  filter(!is.na(LDL)) |>
-  mutate(
-    HT = factor(HT, levels = c(0, 1), labels = c("Placebo", "HT")),
-    statins = factor(statins, levels = c(0, 1), labels = c("No", "Yes")),
-    diabetes = factor(diabetes, levels = c(0, 1), labels = c("No", "Yes")),
-    smoking = factor(smoking, levels = c(0, 1), labels = c("No", "Yes"))
-  )
-```
-
-::: {#tbl-hers-ldl-full}
-
-```{r}
-
-library(gtsummary)
-
-hers_ldl |>
-  dplyr::select(LDL, HT, age, BMI, diabetes, smoking, statins) |>
-  tbl_summary(by = HT) |>
-  add_overall() |>
-  bold_labels()
-```
-
-Summary table for LDL analysis variables in HERS
-
-:::
-
-### Unadjusted model
-
-::: {#tbl-hers-ldl-unadj}
-
-```{r}
-
-model_ldl_unadj <-
-  lm(LDL ~ HT, data = hers_ldl)
-
-model_ldl_unadj |>
-  tbl_regression() |>
-  bold_labels()
-```
-
-Unadjusted linear regression for LDL in HERS
-
-:::
-
-### Adjusted model
-
-Based on the DAG in @fig-hers-dag,
-BMI is a common cause of LDL and other outcomes
-(but age does not confound the HT → LDL relationship,
-since HT was randomized).
-
-In a [randomized trial](#sec-causal-rct),
-treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of pre-treatment [covariates](Intro-to-GLMs.qmd#def-predictors),
-so [confounding](#def-confounding-obs) adjustment is not required to estimate the causal effect.
-However, adjusting for strong [predictors](Intro-to-GLMs.qmd#def-predictors) of the [outcome](Intro-to-GLMs.qmd#def-outcome)
-can improve [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision).
-
-::: {#tbl-hers-ldl-adj}
-
-```{r}
-
-model_ldl_adj <-
-  lm(LDL ~ HT + age + BMI + diabetes + statins, data = hers_ldl)
-
-model_ldl_adj |>
-  tbl_regression() |>
-  bold_labels()
-```
-
-Adjusted linear regression for LDL in HERS
-
-:::
-
-Note that `statins` is a strong predictor of LDL
-(statin medications are prescribed specifically to lower LDL).
-Including `statins` substantially reduces residual variability,
-improving precision of the HT coefficient.
+{{< include _subfiles/causal-inference/_sec-hers-ldl-effect.qmd >}}
 
 ## An observational study example: WCGS {#sec-pred-sel-wcgs-dag}
 
