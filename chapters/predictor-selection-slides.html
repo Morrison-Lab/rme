@@ -359,15 +359,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -1901,13 +1903,13 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 <p><span id="eq-vif-orthogonal-outcome"><span class="math display">\[
 \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i = 0
 \tag{21}\]</span></span></p>
-<p>Next, we multiply the outcomes by the <span class="math inline">\(u_{ij}\)</span> and add them up:</p>
+<p>Let <span class="math inline">\(p\)</span> be the number of predictors in the outcome model. Next, we multiply the outcomes by the <span class="math inline">\(u_{ij}\)</span> and add them up:</p>
 <p><span id="eq-vif-coef"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^nu_{ij} y_i
-&amp;= \sum_{i=1}^nu_{ij} \mathopen{}\left(\hat{\beta}_0 + \sum_k \hat{\beta}_k x_{ik} + \hat{\varepsilon}_i\right)\mathclose{} &amp;&amp; \text{(fitted model)}
+&amp;= \sum_{i=1}^nu_{ij} \mathopen{}\left(\hat{\beta}_0 + \sum_{k=1}^{p} \hat{\beta}_k x_{ik} + \hat{\varepsilon}_i\right)\mathclose{} &amp;&amp; \text{(fitted model)}
 \\
-&amp;= \hat{\beta}_0 \sum_{i=1}^nu_{ij} + \sum_k \hat{\beta}_k \sum_{i=1}^nu_{ij} x_{ik} + \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i &amp;&amp; \text{(distribute)}
+&amp;= \hat{\beta}_0 \sum_{i=1}^nu_{ij} + \sum_{k=1}^{p} \hat{\beta}_k \sum_{i=1}^nu_{ij} x_{ik} + \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i &amp;&amp; \text{(distribute)}
 \\
 &amp;= \hat{\beta}_j \sum_{i=1}^nu_{ij} x_{ij} &amp;&amp; \text{(zero sums)}
 \\

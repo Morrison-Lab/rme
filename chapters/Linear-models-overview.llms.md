@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 6:52:49 (UTC)
+Last modified: 2026-12-25: 18:38:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -2777,31 +2779,34 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Solution*. From the first normal equation, dividing both sides by $n$:
+> *Solution*. Start from the two [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) in [Exercise 18](#exr-prac-linreg-score). Divide both sides of the first one by $n$:
 >
-> $$\bar{y} = \hat\beta_0 + \hat\beta_1\bar{x}
+> $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
-> \hat\beta_0 = \bar{y} - \hat\beta_1\bar{x}$$
+> \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+> \tag{21}$$
 >
 > Substituting into the second normal equation:
 >
 > $$\begin{aligned}
-> \sum_{i=1}^n x_i y_i
-> &= (\bar{y} - \hat\beta_1\bar{x})\sum_{i=1}^n x_i
->    + \hat\beta_1\sum_{i=1}^n x_i^2
+> \sum_{i=1}^{n} x_i y_i
+> &= ({\bar{y}}- \hat{\beta}_{1}{\bar{x}})\sum_{i=1}^{n} x_i
+>    + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
 > \\
-> \sum_{i=1}^n x_i y_i - \bar{y}\sum_{i=1}^n x_i
-> &= \hat\beta_1\mathopen{}\left(\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i\right)\mathclose{}
+> \sum_{i=1}^{n} x_i y_i - {\bar{y}}\sum_{i=1}^{n} x_i
+> &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - {\bar{x}}\sum_{i=1}^{n} x_i\right)\mathclose{}
 > \\
-> \sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}
-> &= \hat\beta_1\mathopen{}\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right)\mathclose{}
-> \end{aligned}$$
+> \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
+> &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
+> \end{aligned}
+> \tag{22}$$
 >
-> Using the identities $\sum_i x_i y_i - n\bar{x}\bar{y} = \sum_i (x_i - \bar{x})(y_i - \bar{y})$ and $\sum_i x_i^2 - n\bar{x}^2 = \sum_i (x_i - \bar{x})^2$:
+> Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
-> $$\hat\beta_1
-> = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
->        {\sum_{i=1}^n (x_i - \bar{x})^2}$$
+> $$\hat{\beta}_{1}
+> = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
+>        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
+> \tag{23}$$
 
 ------------------------------------------------------------------------
 
@@ -2809,67 +2814,75 @@ $$\begin{aligned}
 >
 > **Exercise 20 (Interpreting regression coefficients)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapters 5–6, and Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4)
 >
-> Consider the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form)
+> Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form)
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid x_1, x_2\right]\mathclose{}}}
-> = \beta_0 + \beta_1 x_1 + \beta_2 x_2,
-> \tag{21}$$
+> $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
+> \tag{24}$$
 >
-> where $Y$ is diastolic blood pressure (mmHg), $x_1$ is age (years), and $x_2$ is an indicator for current smoking ($x_2 = 1$ for smoker, $x_2 = 0$ for non-smoker). Suppose the estimates are
+> where:
 >
-> $$\begin{aligned}
-> \hat{\beta}_{0} &= 55 \\
-> \hat{\beta}_{1} &= 0.4 \\
-> \hat{\beta}_{2} &= 6.
-> \end{aligned}
-> \tag{22}$$
+> - $Y$ is diastolic blood pressure (mmHg)
+> - $A$ is age (years)
+> - $C$ is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for current smoking: $C = 1$ for smokers and $C = 0$ for non-smokers
+>
+> Suppose the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are:
+>
+> - $\hat{\beta}_{0} = 55$
+> - $\hat{\beta}_{A} = 0.4$
+> - $\hat{\beta}_{C} = 6$
 >
 > Interpret $\hat{\beta}_{0}$.
 
 > **NOTE:**
 >
-> *Solution*. $\hat{\beta}_{0} = 55$ mmHg is the estimated mean diastolic blood pressure among non-smokers ($x_2 = 0$) aged zero ($x_1 = 0$). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.
+> *Solution*. $\hat{\beta}_{0} = 55$ mmHg is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean diastolic blood pressure among non-smokers ($C = 0$) aged zero ($A = 0$). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.
 
 > **NOTE:**
 >
-> **Exercise 21 (Interpreting the age coefficient)** Consider the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{1}$ of the model in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 21 (Interpreting the age coefficient)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 20](#exr-prac-coef-interp).
 >
-> Interpret $\hat{\beta}_{1}$.
+> Interpret $\hat{\beta}_{A}$.
 
 > **NOTE:**
 >
-> *Solution*. $\hat{\beta}_{1} = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.
+> *Solution*. $\hat{\beta}_{A} = 0.4$ mmHg/year is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.
 
 > **NOTE:**
 >
-> **Exercise 22 (Interpreting the smoking coefficient)** Consider the smoking [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{2}$ of the model in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 22 (Interpreting the smoking coefficient)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 20](#exr-prac-coef-interp).
 >
-> Interpret $\hat{\beta}_{2}$.
+> Interpret $\hat{\beta}_{C}$.
 
 > **NOTE:**
 >
-> *Solution*. $\hat{\beta}_{2} = 6$ mmHg is the estimated mean difference in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.
+> *Solution*. $\hat{\beta}_{C} = 6$ mmHg is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.
 
 > **NOTE:**
 >
-> **Exercise 23 (Predicting mean blood pressure)** Consider a 50-year-old smoker and the model in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 23 (Predicting mean blood pressure)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 20](#exr-prac-coef-interp).
 >
-> Predict mean blood pressure for this smoker.
+> [Predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) mean diastolic blood pressure for a 50-year-old smoker.
 
 > **NOTE:**
 >
-> *Solution*. $$\hat{\mu}= 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
-> \tag{23}$$
+> *Solution*. $$\begin{aligned}
+> {\hat{\mu}\mathopen{}\left(a = 50, c = 1\right)\mathclose{}}
+> &= \hat{\beta}_{0} + \hat{\beta}_{A} \cdot 50 + \hat{\beta}_{C} \cdot 1 && \text{(fitted model)}
+> \\ &= 55 + 0.4 \cdot 50 + 6 \cdot 1 && \text{(substitute the estimates)}
+> \\ &= 55 + 20 + 6 && \text{(multiply)}
+> \\ &= 81 \text{ mmHg} && \text{(add)}
+> \end{aligned}
+> \tag{25}$$
 
 > **NOTE:**
 >
 > **Exercise 24 (Assumption about age and smoking)** Consider the model in [Exercise 20](#exr-prac-coef-interp).
 >
-> What assumption does this model make about the relationship between age and blood pressure for smokers versus non-smokers?
+> What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?
 
 > **NOTE:**
 >
-> *Solution*. The [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) assumes that the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of mean blood pressure with respect to age is the same ($\hat{\beta}_{1} = 0.4$ mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An interaction term $\beta_3 x_1 x_2$ would be needed to allow different slopes.
+> *Solution*. The [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) assumes that the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean blood pressure with respect to age is the same ($\beta_A$, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as 0.4 mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) $a \cdot c$, with its own [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{AC}$, would be needed to allow different slopes.
 
 # References
 

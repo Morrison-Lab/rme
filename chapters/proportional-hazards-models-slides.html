@@ -358,15 +358,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -1194,7 +1196,8 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/random-variables.
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><h3 id="additional-properties-of-the-proportional-hazards-model">Additional properties of the proportional hazards model</h3>
+      }</style></aside></section><section id="additional-properties-of-the-proportional-hazards-model" class="slide level2" data-number="2.1"><h2>
+<span class="header-section-number">2.1</span> Additional properties of the proportional hazards model</h2>
 <!-- No slidebreak here: the heading shares its slide with the thm-ph-cuhaz div. -->
 <div id="thm-ph-cuhaz" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (Cumulative hazards are also proportional to <span class="math inline">\({\mathbb{H}}_0(t)\)</span>)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, then:</p>
@@ -1314,7 +1317,8 @@ Figure&nbsp;3: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 \end{aligned}
 \tag{38}\]</span></span></p>
 </div>
-<h3 id="summary-of-proportional-hazards-model-structure-and-assumptions">Summary of proportional hazards model structure and assumptions</h3>
+</section><section id="summary-of-proportional-hazards-model-structure-and-assumptions" class="slide level2" data-number="2.2"><h2>
+<span class="header-section-number">2.2</span> Summary of proportional hazards model structure and assumptions</h2>
 <p><strong>Joint <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a> of data set</strong>: <span class="math inline">\(\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}| \mathbf{X}= \mathbf{x})\)</span></p>
 <p><strong>Marginal likelihood contribution of obs. <em>i</em> </strong>: <span class="math inline">\(\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i= y_i, D_i = d_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\)</span></p>
 <p><em><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independent</a> Observations Assumption:</em> <span class="math inline">\(\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i\)</span></p>

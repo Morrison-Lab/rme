@@ -358,15 +358,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -1777,7 +1779,8 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 </section></section><section><section id="example-proportional-hazards-model-for-the-bmt-data" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Example: Proportional hazards model for the <code>bmt</code> data</h1>
 
-</section><section class="slide level2"><h3 id="fit-the-model">Fit the model</h3>
+</section><section id="fit-the-model" class="slide level2" data-number="3.1"><h2>
+<span class="header-section-number">3.1</span> Fit the model</h2>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(KMsurv)</span>
 <span id="cb10-2"><a aria-label="2"></a><span class="fu">library</span>(survival)</span>
@@ -1824,7 +1827,8 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 <p>Inference on all coefficients and combinations can be constructed using <code>coef(bmt.cox)</code> and <code>vcov(bmt.cox)</code> as with <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic</a> and poisson regression.</p>
 <p><strong>Concordance</strong> is agreement of first failure between pairs of subjects and higher predicted risk between those subjects, omitting non-informative pairs.</p>
 <p>The Rsquare value is Cox and Snell’s pseudo R-squared and is not very useful.</p>
-<h3 id="tests-for-nested-models">Tests for nested models</h3>
+</section><section id="tests-for-nested-models" class="slide level2" data-number="3.2"><h2>
+<span class="header-section-number">3.2</span> Tests for nested models</h2>
 <p><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> prints three tests for whether the model with the group covariate is better than the one without</p>
 <ul>
 <li>
@@ -1835,7 +1839,8 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 <code>Score</code> = <a href="../chapters/nonparametric-survival-analysis.html#thm-logrank-two-group">log-rank test</a>, as with comparison of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</li>
 </ul>
 <p>The <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a> is probably best in smaller samples, followed by the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald test</a>.</p>
-<h3 id="survival-curves-from-the-cox-model">Survival Curves from the Cox Model</h3>
+</section><section id="survival-curves-from-the-cox-model" class="slide level2" data-number="3.3"><h2>
+<span class="header-section-number">3.3</span> Survival Curves from the Cox Model</h2>
 <p>We can take a look at the resulting group-specific curves:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>km_fit <span class="ot">=</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> <span class="fu">as.data.frame</span>(bmt))</span>
 <span id="cb12-2"><a aria-label="2"></a></span>
@@ -1880,8 +1885,9 @@ Figure&nbsp;3: Survival Functions for Three Groups by KM and Cox Model
 <blockquote>
 <p>If the <code>newdata</code> argument is missing, a curve is produced for a single “pseudo” subject with covariate values equal to the means component of the fit. The resulting curve(s) almost never make sense, but the default remains due to an unwarranted attachment to the option shown by some users and by other packages. Two particularly egregious examples are factor variables and interactions. Suppose one were studying interspecies transmission of a virus, and the data set has a factor variable with levels (“pig”, “chicken”) and about equal numbers of observations for each. The “mean” covariate level will be 0.5 – is this a flying pig?</p>
 </blockquote>
-<h3 id="examining-survfit">Examining <code>survfit</code>
-</h3>
+</section><section id="examining-survfit" class="slide level2" data-number="3.4"><h2>
+<span class="header-section-number">3.4</span> Examining <code>survfit</code>
+</h2>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">survfit</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> bmt)</span>
 <span id="cb13-2"><a aria-label="2"></a><span class="co">#&gt; Call: survfit(formula = Surv(t2, d3) ~ group, data = bmt)</span></span>

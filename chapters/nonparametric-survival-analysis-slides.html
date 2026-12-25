@@ -358,15 +358,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -1670,16 +1672,73 @@ Table&nbsp;9: Step 5: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> at 
 \]</span></span></p>
 <p>where <span class="math inline">\(\mathop{\hat{\mathbb{F}}}\nolimits(t)\)</span> is the usual empirical CDF estimate.</p>
 </div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(t\)</span> be any time, not only a time just after the third event. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> As in <a href="#/def-KM-estimator" class="quarto-xref">Definition&nbsp;5</a>, let <span class="math inline">\(t_1, \ldots, t_k\)</span> be the distinct event times in increasing order, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> let <span class="math inline">\(d_i\)</span> be the <a href="#/def-KM-estimator">number of events</a> at time <span class="math inline">\(t_i\)</span>, and let <span class="math inline">\(r_i\)</span> be the <a href="#/def-number-at-risk">number at risk at time</a> <span class="math inline">\(t_i\)</span>. Let <span class="math inline">\(m\)</span> be the number of these times that are at most <span class="math inline">\(t\)</span>.</p>
+<p>At the first of the <span class="math inline">\(k\)</span> times, everyone is <a href="#/def-risk-set">at risk</a>:</p>
+<p><span id="eq-km-no-cens-start"><span class="math display">\[r_1 = n \tag{10}\]</span></span></p>
+<p>Without censoring, people leave the <a href="#/def-risk-set">risk set</a> only by having the event, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> so from each of these times to the next, the <a href="#/def-number-at-risk">number at risk</a> falls by <span class="math inline">\(d_i\)</span>:</p>
+<p><span id="eq-km-no-cens-risk"><span class="math display">\[r_{i+1} = r_i - d_i \tag{11}\]</span></span></p>
+<p>At the last of these times, <span class="math inline">\(t_k\)</span>, everyone still at risk leaves, so <span class="math inline">\(d_k = r_k\)</span>. <!-- inline-ok --> We also define <span class="math inline">\(r_{k+1}\)</span>, which comes after all <span class="math inline">\(k\)</span> times:</p>
+<p><span id="eq-km-no-cens-last"><span class="math display">\[r_{k+1} \stackrel{\text{def}}{=}0 \tag{12}\]</span></span></p>
+<p>With <a href="#/eq-km-no-cens-last" class="quarto-xref">Equation&nbsp;12</a>, <a href="#/eq-km-no-cens-risk" class="quarto-xref">Equation&nbsp;11</a> holds for every <span class="math inline">\(i\)</span> from 1 to <span class="math inline">\(k\)</span>. Applying it <span class="math inline">\(m\)</span> times, starting from <a href="#/eq-km-no-cens-start" class="quarto-xref">Equation&nbsp;10</a>, gives:</p>
+<p><span id="eq-km-no-cens-risk-sum"><span class="math display">\[
+\begin{aligned}
+r_2 &amp;= n- d_1
+\\ r_3 &amp;= r_2 - d_2
+\\ &amp;= n- d_1 - d_2
+\\ &amp;\;\;\vdots
+\\ r_{m+1} &amp;= n- \sum_{i=1}^{m} d_i
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>At least one person has the event at each <span class="math inline">\(t_i\)</span>, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> so none of <span class="math inline">\(r_1, \ldots, r_k\)</span> is 0, and we can divide by them. In the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a>, each <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> then equals the next <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a>, so all but the last numerator cancel:</p>
+<p><span id="eq-prf-km-no-cens"><span class="math display">\[
+\begin{aligned}
+\mathop{\hat{\mathbb{S}}}\nolimits(t)
+&amp;= \prod_{t_i \le t} \hat{\kappa}_i
+\\ &amp;\quad \text{(definition of the Kaplan-Meier estimate)}
+\\ &amp;= \prod_{i=1}^{m} \hat{\kappa}_i
+\\ &amp;\quad \text{(definition of } m \text{)}
+\\ &amp;= \prod_{i=1}^{m} \frac{(r_i - d_i)}{r_i}
+\\ &amp;\quad \text{(definition of } \hat{\kappa}_i \text{)}
+\\ &amp;= \prod_{i=1}^{m} \frac{r_{i+1}}{r_i}
+\\ &amp;\quad \text{(number at risk falls by } d_i \text{)}
+\\ &amp;= \frac{r_2}{r_1} \cdot \frac{r_3}{r_2} \cdots \frac{r_{m+1}}{r_m}
+\\ &amp;\quad \text{(write out the product)}
+\\ &amp;= \frac{r_{m+1}}{r_1}
+\\ &amp;\quad \text{(cancel } r_2, \ldots, r_m \text{)}
+\\ &amp;= \frac{r_{m+1}}{n}
+\\ &amp;\quad \text{(everyone is at risk at } t_1 \text{)}
+\\ &amp;= \frac{1}{n} \mathopen{}\left[n- \sum_{i=1}^{m} d_i\right]\mathclose{}
+\\ &amp;\quad \text{(substitute } r_{m+1} \text{)}
+\\ &amp;= \frac{n}{n} - \frac{1}{n} \sum_{i=1}^{m} d_i
+\\ &amp;\quad \text{(distribute } 1 / n\text{)}
+\\ &amp;= 1 - \frac{1}{n} \sum_{i=1}^{m} d_i
+\\ &amp;\quad \text{(} n/ n= 1 \text{)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-prf-km-no-cens" class="quarto-xref">Equation&nbsp;14</a> <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> the people who have had the event by time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> Dividing it by <span class="math inline">\(n\)</span> gives the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf" class="cross-site-xref">empirical CDF</a>:</p>
+<p><span id="eq-prf-km-no-cens-ecdf"><span class="math display">\[
+\begin{aligned}
+\mathop{\hat{\mathbb{S}}}\nolimits(t)
+&amp;= 1 - \frac{1}{n} \sum_{i=1}^{m} d_i
+\\ &amp;\quad \text{(previous result)}
+\\ &amp;= 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
+\\ &amp;\quad \text{(definition of the empirical CDF)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>Before the first of the <span class="math inline">\(k\)</span> times, <span class="math inline">\(m\)</span> is 0 and the product is empty, so both sides of <a href="#/eq-prf-km-no-cens" class="quarto-xref">Equation&nbsp;14</a> equal 1.</p>
+<p>Just after the third event time, <span class="math inline">\(m\)</span> is 3, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> and these steps give the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expressions</a> in <a href="#/thm-KM-est-no-cens" class="quarto-xref">Theorem&nbsp;3</a>.</p>
+</div>
 </section><section id="variance-of-the-kaplan-meier-estimator" class="slide level2" data-number="1.3"><h2>
 <span class="header-section-number">1.3</span> Variance of the Kaplan-Meier estimator</h2>
 <p>The estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> at a single time point <span class="math inline">\(t\)</span> is given by <strong>Greenwood’s formula</strong>:</p>
 <div id="thm-greenwood" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)</strong></span> <span id="eq-var-est-surv"><span class="math display">\[
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)}
-\tag{10}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 4.2]</a>, eq. (4.2.2)</span></p>
 </div>
-<p>We can use <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;10</a> for <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a> for a survival function or a difference of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</p>
+<p>We can use <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;16</a> for <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a> for a survival function or a difference of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</p>
 </section><section class="slide level2"><h3 id="understanding-greenwoods-formula-optional">Understanding Greenwood’s formula (optional)</h3>
 <aside class="notes"><p>To see where Greenwood’s formula comes from, let <span class="math inline">\(x_i = r_i - d_i\)</span>. We approximate the solution treating each time as <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, with <span class="math inline">\(r_i\)</span> fixed and ignore randomness in times of failure and we treat <span class="math inline">\(x_i\)</span> as independent <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomials</a> <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(r_i, p_i\right)\mathclose{}}\)</span>. Letting <span class="math inline">\(\mathbb{S}(t)\)</span> be the “true” survival function</p>
 <style type="text/css">
@@ -2428,7 +2487,7 @@ e_{gi}
 \;=\; r_{gi}\,\hat{{\mathbb{h}}}_i
 \;=\; \underbrace{\frac{r_{gi}}{r_i}}_{\text{fraction at risk}}\;\cdot\;
       \underbrace{d_i}_{\text{total failures}}
-\tag{11}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>The <strong>summed observed minus expected score</strong> for group <span class="math inline">\(g\)</span> over all failure times is:</p>
 <p><span id="eqn-cb05ac1c" class="equation-anchor-auto"><span class="math display">\[O_g - E_g \;\stackrel{\text{def}}{=}\; \sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{}.\]</span></span></p>
 </section><section id="log-rank-statistic-two-groups" class="slide level2" data-number="3.3"><h2>
@@ -2440,17 +2499,17 @@ e_{gi}
 \chi^2_{\text{LR}}
 \;=\; \frac{(O_g - E_g)^2}{\widehat{{\operatorname{Var}\mathopen{}\left(O_g - E_g\right)\mathclose{}}}}
 \;\stackrel{H_0}{\sim}\; \chi^2_1
-\tag{12}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>where <span class="math inline">\(r_{1i}\)</span> and <span class="math inline">\(r_{2i}\)</span> are the at-risk counts for groups 1 and 2 at time <span class="math inline">\(t_i\)</span> (i.e., <span class="math inline">\(r_{gi}\)</span> from <a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;3.1</a> for <span class="math inline">\(g = 1, 2\)</span>), and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> estimate is</p>
 <p><span id="eq-logrank-var-2grp"><span class="math display">\[
 \widehat{{\operatorname{Var}\mathopen{}\left(O_g - E_g\right)\mathclose{}}}
 \;=\; \sum_{i=1}^{k}
    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}.
-\tag{13}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>For two groups, the variance is the same whether computed for group 1 or group 2.</p>
 <p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[4, pp. 69–70]</a>, two-group variance formula</span></p>
 </div>
-<aside class="notes"><p><a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;13</a> is the hypergeometric variance for the count of failures from group 1 at <span class="math inline">\(t_i\)</span> conditional on <span class="math inline">\((d_i, r_{1i}, r_{2i})\)</span>, summed over failure times. Each summand has the form <span class="math inline">\(r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]\)</span>.</p>
+<aside class="notes"><p><a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;19</a> is the hypergeometric variance for the count of failures from group 1 at <span class="math inline">\(t_i\)</span> conditional on <span class="math inline">\((d_i, r_{1i}, r_{2i})\)</span>, summed over failure times. Each summand has the form <span class="math inline">\(r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2464,7 +2523,7 @@ e_{gi}
       }</style></aside></section><section class="slide level2"><div id="def-logrank-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Log-rank test (Mantel-Cox test))</strong></span> The <strong>log-rank test</strong> (also called the <strong>Mantel-Cox test</strong>) for two groups is the hypothesis test of</p>
 <p><span id="eqn-03bf9bff" class="equation-anchor-auto"><span class="math display">\[H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t) \text{ for all } t \ge 0,\]</span></span></p>
-<p>where <span class="math inline">\(\mathbb{S}_g(t)\)</span> is the survival function of group <span class="math inline">\(g\)</span> (the <span class="math inline">\(G = 2\)</span> case of the null hypothesis in <a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;3.1</a>), that uses the log-rank statistic <span class="math inline">\(\chi^2_{\text{LR}}\)</span> (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;12</a>) as its test statistic and the <span class="math inline">\(\chi^2_1\)</span> distribution (<a href="#/thm-logrank-two-group" class="quarto-xref">Theorem&nbsp;5</a>) as its large-sample reference distribution. Its p-value is</p>
+<p>where <span class="math inline">\(\mathbb{S}_g(t)\)</span> is the survival function of group <span class="math inline">\(g\)</span> (the <span class="math inline">\(G = 2\)</span> case of the null hypothesis in <a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;3.1</a>), that uses the log-rank statistic <span class="math inline">\(\chi^2_{\text{LR}}\)</span> (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;18</a>) as its test statistic and the <span class="math inline">\(\chi^2_1\)</span> distribution (<a href="#/thm-logrank-two-group" class="quarto-xref">Theorem&nbsp;5</a>) as its large-sample reference distribution. Its p-value is</p>
 <p><span id="eqn-7a695e55" class="equation-anchor-auto"><span class="math display">\[p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X \ge \chi^2_{\text{LR}}\right)\mathclose{}}, \quad X \sim \chi^2_1,\]</span></span></p>
 <p>and at significance level <span class="math inline">\(\alpha\)</span> the test rejects <span class="math inline">\(H_0\)</span> when <span class="math inline">\(\chi^2_{\text{LR}}\)</span> exceeds the <span class="math inline">\((1 - \alpha)\)</span> quantile of <span class="math inline">\(\chi^2_1\)</span>.</p>
 <p><span class="citation" data-cites="kleinbaum2012survival klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4, Ch. 2]</a></span></p>
@@ -2518,7 +2577,7 @@ Table&nbsp;10: Risk-set and failure counts for the hand-computed <a href="#/def-
 </div>
 </figure>
 </div>
-<p>Using group <span class="math inline">\(g = 1\)</span>, the observed count is <span class="math inline">\(O_1 = 1 + 1 + 0 = 2\)</span>, and the expected count (<a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;11</a>) is</p>
+<p>Using group <span class="math inline">\(g = 1\)</span>, the observed count is <span class="math inline">\(O_1 = 1 + 1 + 0 = 2\)</span>, and the expected count (<a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;17</a>) is</p>
 <p><span id="eqn-ecd3515b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 E_1
@@ -2535,7 +2594,7 @@ E_1
 &amp;&amp; \text{(common denominator 6)}
 \end{aligned}
 \]</span></span></p>
-<p>so <span class="math inline">\(O_1 - E_1 = 2 - 5/6 = 7/6\)</span>. The variance estimate (<a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;13</a>) is</p>
+<p>so <span class="math inline">\(O_1 - E_1 = 2 - 5/6 = 7/6\)</span>. The variance estimate (<a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;19</a>) is</p>
 <p><span id="eqn-0c5636bf" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}
@@ -2558,7 +2617,7 @@ E_1
 &amp;&amp; \text{(common denominator 36)}
 \end{aligned}
 \]</span></span></p>
-<p>The log-rank statistic (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;12</a>) is then</p>
+<p>The log-rank statistic (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;18</a>) is then</p>
 <p><span id="eqn-a499f12a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \chi^2_{\text{LR}}
@@ -2582,7 +2641,7 @@ E_1
 </div>
 </section><section id="log-rank-statistic-more-than-two-groups" class="slide level2" data-number="3.4"><h2>
 <span class="header-section-number">3.4</span> Log-rank statistic (more than two groups)</h2>
-<p>For <span class="math inline">\(G \ge 2\)</span> groups, the log-rank statistic still uses the observed-minus-expected scores <span class="math inline">\(O_g - E_g\)</span>, but the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">variance–covariance</a> matrix of the vector <span class="math inline">\(\mathbf{O} - \mathbf{E} \stackrel{\text{def}}{=}(O_1 - E_1, \ldots, O_G - E_G)'\)</span> is nontrivial because the scores are <a href="https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-linearly-independent">linearly dependent</a> (<span class="math inline">\(\sum_g (O_g - E_g) = 0\)</span>). The statistic takes the matrix-quadratic form</p>
+<p>For <span class="math inline">\(G \ge 2\)</span> groups, the log-rank statistic still uses the observed-minus-expected scores <span class="math inline">\(O_g - E_g\)</span>, but the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">variance–covariance</a> matrix of the vector <span class="math inline">\(\mathbf{O} - \mathbf{E} \stackrel{\text{def}}{=}(O_1 - E_1, \ldots, O_G - E_G)'\)</span> is nontrivial because the scores are <a href="https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-linearly-independent">linearly dependent</a> (<span class="math inline">\(\sum_{g=1}^{G} (O_g - E_g) = 0\)</span>). The statistic takes the matrix-quadratic form</p>
 <p><span id="eqn-ca758108" class="equation-anchor-auto"><span class="math display">\[
 \chi^2_{\text{LR}}
 \;=\; (\mathbf{O} - \mathbf{E})'\,\widehat{\Sigma}^{-}\,(\mathbf{O} - \mathbf{E})
@@ -2667,7 +2726,7 @@ E_1
 </div>
 </div>
 <hr>
-<p>We can also perform something like a <a href="https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test">t-test</a>, where the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> is that the curves are the same. <a href="#/tbl-logrank-6mp" class="quarto-xref">Table&nbsp;11</a> shows the per-time <span class="math inline">\((d_{gi}, r_{gi})\)</span> counts and the expected counts <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;11</a>:</p>
+<p>We can also perform something like a <a href="https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test">t-test</a>, where the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> is that the curves are the same. <a href="#/tbl-logrank-6mp" class="quarto-xref">Table&nbsp;11</a> shows the per-time <span class="math inline">\((d_{gi}, r_{gi})\)</span> counts and the expected counts <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;17</a>:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>o_e <span class="ot">&lt;-</span> data_v4 <span class="sc">|&gt;</span></span>
 <span id="cb37-2"><a aria-label="2"></a>  <span class="fu">arrange</span>(exit_time) <span class="sc">|&gt;</span></span>
 <span id="cb37-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
@@ -2704,7 +2763,7 @@ E_1
 <span id="cb37-34"><a aria-label="34"></a>o_e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-logrank-6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logrank-6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: <code>exit_time</code> is <span class="math inline">\(t_i\)</span>; <code>n_at_risk_placebo</code>/<code>n_at_risk_6-MP</code> are <span class="math inline">\(r_{gi}\)</span>; <code>n_events_placebo</code>/<code>n_events_6-MP</code> are <span class="math inline">\(d_{gi}\)</span>; <code>n_at_risk</code>/<code>n_events</code> are pooled <span class="math inline">\(r_i\)</span>, <span class="math inline">\(d_i\)</span>; <code>marginal_hazard</code> is <span class="math inline">\(\hat{{\mathbb{h}}}_i = d_i / r_i\)</span>; <code>expected_*</code> are <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;11</a>; <code>diff_*</code> are the per-time contributions <span class="math inline">\(d_{gi} - e_{gi}\)</span> to <span class="math inline">\(O_g - E_g\)</span>.
+Table&nbsp;11: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: <code>exit_time</code> is <span class="math inline">\(t_i\)</span>; <code>n_at_risk_placebo</code>/<code>n_at_risk_6-MP</code> are <span class="math inline">\(r_{gi}\)</span>; <code>n_events_placebo</code>/<code>n_events_6-MP</code> are <span class="math inline">\(d_{gi}\)</span>; <code>n_at_risk</code>/<code>n_events</code> are pooled <span class="math inline">\(r_i\)</span>, <span class="math inline">\(d_i\)</span>; <code>marginal_hazard</code> is <span class="math inline">\(\hat{{\mathbb{h}}}_i = d_i / r_i\)</span>; <code>expected_*</code> are <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;17</a>; <code>diff_*</code> are the per-time contributions <span class="math inline">\(d_{gi} - e_{gi}\)</span> to <span class="math inline">\(O_g - E_g\)</span>.
 </figcaption><div aria-describedby="tbl-logrank-6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2757,7 +2816,7 @@ Table&nbsp;12: Sums of observed and expected events for the 6-MP data.
 </figure>
 </div>
 <hr>
-<p>The Pearson-style approximation to <a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;12</a> is</p>
+<p>The Pearson-style approximation to <a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;18</a> is</p>
 <p><span id="eqn-84c1f645" class="equation-anchor-auto"><span class="math display">\[X^2 \;\approx\; \sum_{g} \frac{(O_g - E_g)^2}{E_g}\]</span></span></p>
 <p>which we compute directly from <a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;12</a>:</p>
 <div class="cell">
@@ -3013,7 +3072,7 @@ Figure&nbsp;8: Disease-Free Cumulative Hazard by Disease Group
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{14}\]</span></span></p>
+      }</style></aside><p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-var-NA-est" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Variance of Nelson-Aalen estimator)</strong></span> &nbsp;</p>
@@ -3034,7 +3093,7 @@ Figure&nbsp;8: Disease-Free Cumulative Hazard by Disease Group
 &amp;= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\
 &amp;\approx \sum_{t_i \le t}\frac{d_i}{r_i^2}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>Since <span class="math inline">\(\mathbb{S}(t)={\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}\)</span>, the Nelson-Aalen cumulative hazard estimate can be converted into an alternate estimate of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>:</p>
 <p><span id="eqn-68597433" class="equation-anchor-auto"><span class="math display">\[
@@ -3140,7 +3199,7 @@ Figure&nbsp;8: Disease-Free Cumulative Hazard by Disease Group
 </details>
 </div>
 <p><strong>Step 4: add up the values of <span class="math inline">\(\hat{{\mathbb{h}}}(y)\)</span>.</strong> Let <span class="math inline">\(\hat{{\mathbb{H}}}_{NA}(y) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} \hat{{\mathbb{h}}}(y_j)\)</span> be the <a href="#/def-na-cuhaz-est">Nelson-Aalen cumulative hazard estimate</a>. It starts at 0: let <span class="math inline">\(y_0 \stackrel{\text{def}}{=}0\)</span> and <span class="math inline">\(\hat{{\mathbb{H}}}_{NA}(y_0) \stackrel{\text{def}}{=}0\)</span>. At each exit time <span class="math inline">\(y_k\)</span>, add the new value of <span class="math inline">\(\hat{{\mathbb{h}}}\)</span> to the previous result:</p>
-<p><span id="eq-na-steps-cuhaz"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{16}\]</span></span></p>
+<p><span id="eq-na-steps-cuhaz"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{22}\]</span></span></p>
 <p><a href="#/tbl-na-cuhaz" class="quarto-xref">Table&nbsp;13</a> adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at <span class="math inline">\(y = 10\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">8</span>)], na_columns[, <span class="dv">1</span>]), <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-na-cuhaz" class="quarto-float quarto-figure quarto-figure-center">
@@ -3222,9 +3281,9 @@ Table&nbsp;13: Step 4: <a href="#/def-na-cuhaz-est">Nelson-Aalen cumulative haza
 </figure>
 </div>
 <p><strong>Step 5: convert the result.</strong> The <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> is:</p>
-<p><span id="eq-na-steps-survival"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{17}\]</span></span></p>
+<p><span id="eq-na-steps-survival"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{23}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum">product of the exponentials</a>, so this <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is also a product over the exit times up to <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-na-steps-product"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{18}\]</span></span></p>
+<p><span id="eq-na-steps-product"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{24}\]</span></span></p>
 <p><a href="#/tbl-na-curve" class="quarto-xref">Table&nbsp;14</a> adds this quantity, and leaves out <span class="math inline">\({{\color{red}{d(y)}}}\)</span> and <span class="math inline">\({{\color{teal}{r(y)}}}\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">8</span>)], na_columns), <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-na-curve" class="quarto-float quarto-figure quarto-figure-center">

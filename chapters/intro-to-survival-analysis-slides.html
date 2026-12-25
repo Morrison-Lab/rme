@@ -358,15 +358,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -572,14 +574,41 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/cumulative-distributi
           display:block!important;
       }</style></aside><p><span id="eqn-a8c5d823" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T &gt; t)\]</span></span></p>
 </div>
-</section><section class="slide level2"><div id="thm-survival-expressions-1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Equivalent expressions for the survival function)</strong></span> <span id="eqn-2f5b4faa" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><!-- check-example-placement: allow: the next item on the page, exm-exp-survfn, is the example --><div id="thm-survival-expressions-1" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Equivalent expressions for the survival function)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: this chapter already stated this result for a time-to-event variable, in one chain with both expressions; rme#767 asks for a proof beside each such result, and pds proves the version for any random variable -->
+<p>Suppose <span class="math inline">\(T\)</span> has <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(p(u)\)</span> and <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf" class="cross-site-xref">cumulative distribution function</a> <span class="math inline">\(F(t)\)</span>. Then the <a href="#/def-surv-fn">survival function</a> is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a> of the density after <span class="math inline">\(t\)</span>, and it is also 1 minus the cumulative distribution function:</p>
+<p><span id="eqn-2f5b4faa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t) &amp;\stackrel{\text{def}}{=}\Pr(T &gt; t)\\
 &amp;=\int_{u=t}^\infty p(u) du\\
 &amp;=1-F(t)\\
 \end{aligned}
 \]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The first <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integrates</a> the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> over the times after <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-prf-surv-density"><span class="math display">\[
+\begin{aligned}
+{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}
+&amp;\stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T &gt; t\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of the survival function)}
+\\ &amp;= \int_{u=t}^\infty p(u) du
+\\ &amp;\quad \text{(a density integrates to probabilities)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>The second expression uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0" class="cross-site-xref">complement rule</a>:</p>
+<p><span id="eq-prf-surv-cdf"><span class="math display">\[
+\begin{aligned}
+{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}
+&amp;\stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T &gt; t\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of the survival function)}
+\\ &amp;= 1 - {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+\\ &amp;\quad \text{(complement rule)}
+\\ &amp;= 1 - F(t)
+\\ &amp;\quad \text{(definition of } F \text{)}
+\end{aligned}
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-survfn" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (exponential distribution)</strong></span> Since <span class="math inline">\(\mathbb{S}(t) = 1 - F(t)\)</span>, the survival function of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a> distribution family of models is:</p>
@@ -589,7 +618,7 @@ P(T&gt; t) =
 \text{e}^{-{\lambda}t}, &amp; t \ge 0 \\
 1, &amp; t \le 0
 \end{cases}
-\tag{3}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>where <span class="math inline">\({\lambda}&gt; 0\)</span>.</p>
 <p><a href="#/fig-exp-survfuns" class="quarto-xref">Figure&nbsp;3</a> shows some examples of exponential survival functions.</p>
 </div>
@@ -650,6 +679,34 @@ Figure&nbsp;3: Exponential Survival Functions
 </section><section class="slide level2"><div id="thm-surv-fn-as-mean-status" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Survival function as expected survival status)</strong></span> If <span class="math inline">\(A_t\)</span> represents survival status at time <span class="math inline">\(t\)</span>, with <span class="math inline">\(A_t = 1\)</span> denoting alive at time <span class="math inline">\(t\)</span> and <span class="math inline">\(A_t = 0\)</span> denoting deceased at time <span class="math inline">\(t\)</span>, then:</p>
 <p><span id="eqn-e94416c5" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = \mathbb{P}(A_t=1) = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>A person is alive at time <span class="math inline">\(t\)</span> exactly when their event time is later than <span class="math inline">\(t\)</span>, <!-- check-term-links: allow: "event time" is the time-to-event variable T, not a probability event --> so <span class="math inline">\(A_t = 1\)</span> and <span class="math inline">\(T &gt; t\)</span> are the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>:</p>
+<p><span id="eq-prf-surv-status-prob"><span class="math display">\[
+\begin{aligned}
+{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}
+&amp;\stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(T &gt; t\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of the survival function)}
+\\ &amp;= {\mathbb{P}\mathopen{}\left(A_t = 1\right)\mathclose{}}
+\\ &amp;\quad \text{(same event)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p><span class="math inline">\(A_t\)</span> is either 0 or 1, so its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> is a <a href="https://morrison-lab.github.io/pds/expectation.html#cor-expectation-pmf-pdf" class="cross-site-xref">sum over those two values</a>:</p>
+<p><span id="eq-prf-surv-status-mean"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}
+&amp;= 0 \cdot {\mathbb{P}\mathopen{}\left(A_t = 0\right)\mathclose{}} + 1 \cdot {\mathbb{P}\mathopen{}\left(A_t = 1\right)\mathclose{}}
+\\ &amp;\quad \text{(expectation as a sum)}
+\\ &amp;= 0 + 1 \cdot {\mathbb{P}\mathopen{}\left(A_t = 1\right)\mathclose{}}
+\\ &amp;\quad \text{(multiply by 0)}
+\\ &amp;= 0 + {\mathbb{P}\mathopen{}\left(A_t = 1\right)\mathclose{}}
+\\ &amp;\quad \text{(multiply by 1)}
+\\ &amp;= {\mathbb{P}\mathopen{}\left(A_t = 1\right)\mathclose{}}
+\\ &amp;\quad \text{(add 0)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p><a href="#/eq-prf-surv-status-prob" class="quarto-xref">Equation&nbsp;6</a> and <a href="#/eq-prf-surv-status-mean" class="quarto-xref">Equation&nbsp;7</a> end in the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>, so their left sides are equal:</p>
+<p><span id="eq-prf-surv-status-both"><span class="math display">\[{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}} \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-surv-and-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Mean as the integral of the survival function)</strong></span> If <span class="math inline">\(T\)</span> is a nonnegative <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, then:</p>
@@ -760,10 +817,10 @@ Figure&nbsp;4: The same triangular region in the <span class="math inline">\((t,
 -{\lambda}t &amp;= {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\\
 t &amp;= \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}},
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>so the inverse survival function of the exponential distribution is:</p>
 <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
-<p><span id="eq-exp-inv-surv"><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}. \tag{5}\]</span></span></p>
+<p><span id="eq-exp-inv-surv"><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}. \tag{10}\]</span></span></p>
 <p><a href="#/fig-isf-exp-rates" class="quarto-xref">Figure&nbsp;5</a> plots this function for four rates. A larger rate gives an earlier time at every <span class="math inline">\(p\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb5-2"><a aria-label="2"></a></span>
@@ -843,7 +900,7 @@ t_{\text{med}}
 &amp;\approx 0.347 \text{ years.}
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p><a href="#/fig-isf-exp-median" class="quarto-xref">Figure&nbsp;6</a> has two panels. <a href="#/fig-isf-surv-exp-median" class="quarto-xref">Figure&nbsp;6 (a)</a> and <a href="#/fig-isf-isf-exp-median" class="quarto-xref">Figure&nbsp;6 (b)</a> show the survival function <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-2t}\)</span> and the inverse survival function <span class="math inline">\(\mathbb{S}^{-1}(p) = -\log(p)/2\)</span>, each with the median survival point highlighted.</p>
 <div id="fig-isf-exp-median" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-isf-exp-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1032,7 +1089,7 @@ Figure&nbsp;7: <a href="#/def-surv-fn">Survival function</a> of the <a href="htt
 <p>This rate is not a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>: its value depends on the unit of time, and it can be larger than 1. Multiplying the rate <!-- check-term-links: allow: "multiplying" here is ordinary arithmetic on two numbers --> by a small <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> width <span class="math inline">\(\Delta t &gt; 0\)</span> gives an approximate probability:</p>
 <p><span id="eq-hazard-times-width"><span class="math display">\[
 {{\Pr\mathopen{}\left(T \in [t, t + \Delta t) \mid T \ge t\right)\mathclose{}}} \approx {\mathbb{h}}(t)\,\Delta t
-\tag{7}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-hazard-larger-than-one" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (A hazard larger than 1)</strong></span> Let <span class="math inline">\(T\)</span> be the time at which a person catches their first cold of the year. Suppose that at time <span class="math inline">\(t\)</span>, the <a href="#/def-hazard">hazard</a> of that first cold is <span class="math inline">\({\mathbb{h}}(t) = 3\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">events</a> per <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years">person-year</a>. A <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> cannot equal 3, but a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a> can.</p>
@@ -1049,7 +1106,7 @@ Figure&nbsp;7: <a href="#/def-surv-fn">Survival function</a> of the <a href="htt
 &amp;\approx 0.0082
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>The approximation needs a small <span class="math inline">\(\Delta t\)</span>: for half a year, <span class="math inline">\({\mathbb{h}}(t)\,\Delta t = 3 \times 0.5 = 1.5\)</span>, which cannot be a probability.</p>
 <p><a href="#/fig-hazard-larger-than-one" class="quarto-xref">Figure&nbsp;8</a> compares the approximation with the exact probability, <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test or an exact sequence --> for a hazard that stays at 3 per year.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>hazard_per_year <span class="ot">&lt;-</span> <span class="dv">3</span></span>
@@ -1100,12 +1157,12 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <p><span class="proof-title"><em>Remark 2</em> (The hazard function is not a density function). </span>At one fixed time <span class="math inline">\(t\)</span>, <!-- check-term-links: allow: "fixed" here means "held at one value", not a fixed effect or a fixed point --> the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-density">conditional density</a> of <span class="math inline">\(T\)</span> given <span class="math inline">\(T \ge t\)</span> is a function of a second time <span class="math inline">\(u\)</span>. For <span class="math inline">\(u \ge t\)</span>, it is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(u\)</span>, divided by the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the condition:</p>
 <p><span id="eq-hazard-cond-density"><span class="math display">\[
 \mathbb{p}(T = u \mid T \ge t) = \frac{\mathbb{p}(T = u)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
-\tag{9}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>For <span class="math inline">\(u &lt; t\)</span>, it is 0.</p>
 <p>The <a href="#/def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}(t)\)</span> is the value of this conditional density at <span class="math inline">\(u = t\)</span>:</p>
 <p><span id="eq-hazard-cond-density-at-t"><span class="math display">\[
 {\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t) = \frac{\mathbb{p}(T = t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
-\tag{10}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>Like any density value, it can be larger than 1.</p>
 <p>The <a href="#/def-hazard">hazard function</a> as a whole is not a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density function</a>, because the condition <span class="math inline">\(T \ge t\)</span> changes with <span class="math inline">\(t\)</span>. Each value <span class="math inline">\({\mathbb{h}}(t)\)</span> comes from a different conditional density, so the hazard values need not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integrate</a> to 1. For example, if the hazard in <a href="#/exm-hazard-larger-than-one" class="quarto-xref">Example&nbsp;10</a> stays at 3 per year, its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over one year is already 3.</p>
 </div>
@@ -1130,7 +1187,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 &amp;= \frac{1}{N} \cdot N {\mathbb{h}}(t) &amp;&amp; \text{(summing } N \text{ identical terms)} \\
 &amp;= {\mathbb{h}}(t) &amp;&amp; \text{(simplifying)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-homogenous-incidence" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Incidence rate in a homogenous population)</strong></span> Suppose a population has <span class="math inline">\(N = 3\)</span> individuals, each with hazard rate <span class="math inline">\({\mathbb{h}}_i(t) = 0.02\)</span> events per <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years">person-year</a>. By <a href="#/def-incidence-rate" class="quarto-xref">Definition&nbsp;7</a>:</p>
@@ -1141,7 +1198,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 &amp;= \frac{1}{3} \cdot 0.06 &amp;&amp; \text{(add)} \\
 &amp;= 0.02 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>which equals the common hazard rate, as <a href="#/thm-homogenous-incidence" class="quarto-xref">Theorem&nbsp;5</a> says.</p>
 </div>
 </section><section class="slide level2"><div id="exm-heterogeneous-incidence" class="theorem example">
@@ -1153,7 +1210,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 &amp;= \frac{1}{3} \cdot 0.09 &amp;&amp; \text{(add)} \\
 &amp;= 0.03 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>which differs from every individual’s hazard rate, so the conclusion of <a href="#/thm-homogenous-incidence" class="quarto-xref">Theorem&nbsp;5</a> needs its assumption of identical hazards.</p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>The hazard function has an important relationship to the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> and <a href="#/def-surv-fn">survival functions</a>, which we can use to derive the hazard function for a given probability distribution (<a href="#/thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;6</a>).</p>
@@ -1211,7 +1268,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 &amp;= {\lambda}
 &amp;&amp; \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>The first step uses <a href="#/thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;6</a>. The <a href="#/def-hazard">hazard</a> is the same at every time <span class="math inline">\(t \ge 0\)</span>. <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;9</a> shows some examples of exponential hazard functions.</p>
 </div>
 </section><section class="slide level2"><p>In <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;9</a>, each line is horizontal, because the <a href="#/def-hazard">hazard</a> is the same at every time.</p>
@@ -1246,7 +1303,7 @@ Figure&nbsp;9: Examples of hazard functions for exponential distributions
 </section><section class="slide level2"><div id="def-hazard-ratio" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Hazard ratio)</strong></span> Let <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="#/def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> among people with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, and suppose that <span class="math inline">\({\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) &gt; 0\)</span>. The <strong>hazard ratio</strong> at time <span class="math inline">\(t\)</span>, comparing covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>, is the hazard at time <span class="math inline">\(t\)</span> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> divided by the hazard at the same time <span class="math inline">\(t\)</span> for <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
 <!-- check-macro-expansions: allow: the definition spells out both sides, so a reader of the source sees the defined symbol -->
-<p><span id="eq-def-hazard-ratio"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{15}\]</span></span></p>
+<p><span id="eq-def-hazard-ratio"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-hazard-ratio-values" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Reading a hazard ratio). </span>Among people who have not had the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> before time <span class="math inline">\(t\)</span>, the <a href="#/def-hazard-ratio">hazard ratio</a> says how the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">event rates</a> at time <span class="math inline">\(t\)</span> compare:</p>
@@ -1284,7 +1341,7 @@ Figure&nbsp;9: Examples of hazard functions for exponential distributions
 &amp;\approx 3.02
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>Among people who reach age 22 in this population, males die at about 3 times the rate of females at that age.</p>
 <p><a href="#/fig-hazard-ratio-us-sex" class="quarto-xref">Figure&nbsp;10</a> shows that this hazard ratio changes with age. Between ages 1 and 109, it is largest at age 22, and it falls to 1.45 at age 80. At age 10 it is 0.91, so the hazard is slightly lower for males than for females at that age. <!-- check-term-links: allow: "lower" here is an ordinary comparison of two numbers --></p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(us_hazard_ratios) <span class="sc">+</span></span>
@@ -1424,10 +1481,50 @@ Figure&nbsp;13: Survival Curve in 2004 for US Females
 </section><section id="the-cumulative-hazard-function" class="slide level2" data-number="4.6"><h2>
 <span class="header-section-number">4.6</span> The Cumulative Hazard Function</h2>
 <p>Since <span class="math inline">\({\mathbb{h}}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}\)</span> (see <a href="#/thm-h-logS" class="quarto-xref">Theorem&nbsp;7</a>), we also have:</p>
-<div id="cor-surv-int-haz" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (Survival function from the cumulative hazard)</strong></span> <span id="eq-surv-int-haz"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{17}\]</span></span></p>
+</section><section class="slide level2"><div id="cor-surv-int-haz" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (Survival function from the cumulative hazard)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: rme integrates the hazard from 0, for a time-to-event variable that everyone survives past 0; pds integrates from minus infinity -->
+<p>Suppose that <span class="math inline">\(T\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> whose <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> times. Suppose also that everyone survives past time 0, and that some people survive past time <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-surv-int-haz-start"><span class="math display">\[{\mathbb{S}\mathopen{}\left(0\right)\mathclose{}} = 1, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} &gt; 0 \tag{22}\]</span></span></p>
+<p>Then, by <a href="#/thm-h-logS" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="#/def-surv-fn">survival function</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of minus the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a> of the <a href="#/def-hazard">hazard function</a>:</p>
+<p><span id="eq-surv-int-haz"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{23}\]</span></span></p>
 </div>
-</section><section class="slide level2 scrollable"><aside class="notes"><p>The <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> in <a href="#/eq-surv-int-haz" class="quarto-xref">Equation&nbsp;17</a> is important enough to have its own name: <strong>cumulative hazard</strong>.</p>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Surviving past time <span class="math inline">\(t\)</span> requires surviving past every earlier time <span class="math inline">\(u\)</span>, so the <a href="#/def-surv-fn">survival function</a> is positive all the way from 0 to <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-prf-surv-int-haz-positive"><span class="math display">\[{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}} \ge {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} &gt; 0 \tag{24}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <span class="math inline">\({\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}\)</span> is therefore defined at these times. It is also <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, because a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> has no single time with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>. By <a href="#/thm-h-logS" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}\)</span> is <span class="math inline">\({\mathbb{h}}(u)\)</span>, except at the <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> times where the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> isn’t <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. Those times split the period from 0 to <span class="math inline">\(t\)</span> into stretches. On every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval" class="cross-site-xref">closed interval</a> inside a stretch, the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2" class="cross-site-xref">fundamental theorem of calculus</a> gives the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a> of the <a href="#/def-hazard">hazard</a> as the change in <span class="math inline">\(-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}\)</span>. Now let the ends of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> approach the ends of the stretch. The change in <span class="math inline">\(-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}\)</span> approaches its change over the whole stretch, because <span class="math inline">\(-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}\)</span> is continuous. The integral approaches the integral over the whole stretch, because the pieces left out shrink to zero width. If the hazard has no <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound" class="cross-site-xref">upper bound</a> near an end, this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> defines the integral there. Adding the stretches cancels the values where they meet:</p>
+<p><span id="eq-prf-surv-int-haz"><span class="math display">\[
+\begin{aligned}
+\int_{u=0}^t {\mathbb{h}}(u) du
+&amp;= \int_{u=0}^t \frac{\partial}{\partial u}\mathopen{}\left\{-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}\right\}\mathclose{} du
+\\ &amp;\quad \text{(hazard from the survival function)}
+\\ &amp;= \mathopen{}\left\{-\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}}\right\}\mathclose{} - \mathopen{}\left\{-\log{{\mathbb{S}\mathopen{}\left(0\right)\mathclose{}}}\right\}\mathclose{}
+\\ &amp;\quad \text{(fundamental theorem of calculus)}
+\\ &amp;= -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} + \log{{\mathbb{S}\mathopen{}\left(0\right)\mathclose{}}}
+\\ &amp;\quad \text{(subtracting a negative)}
+\\ &amp;= -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} + \log{1}
+\\ &amp;\quad \text{(} {\mathbb{S}\mathopen{}\left(0\right)\mathclose{}} = 1 \text{)}
+\\ &amp;= -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} + 0
+\\ &amp;\quad \text{(} \log{1} = 0 \text{)}
+\\ &amp;= -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}}
+\\ &amp;\quad \text{(add 0)}
+\end{aligned}
+\tag{25}\]</span></span></p>
+<p>Now solve <a href="#/eq-prf-surv-int-haz" class="quarto-xref">Equation&nbsp;25</a> for <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span>:</p>
+<p><span id="eq-prf-surv-int-haz-solve"><span class="math display">\[
+\begin{aligned}
+-\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} &amp;= \int_{u=0}^t {\mathbb{h}}(u) du
+\\ &amp;\quad \text{(swap sides)}
+\\ \log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} &amp;= -\int_{u=0}^t {\mathbb{h}}(u) du
+\\ &amp;\quad \text{(multiply by } -1 \text{)}
+\\ {\operatorname{exp}\mathopen{}\left\{\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}}\right\}\mathclose{}} &amp;= {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u) du\right\}\mathclose{}}
+\\ &amp;\quad \text{(exponentiate both sides)}
+\\ {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} &amp;= {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u) du\right\}\mathclose{}}
+\\ &amp;\quad \text{(exponentiating undoes the logarithm)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+</div>
+</section><section class="slide level2 scrollable"><aside class="notes"><p>The <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> in <a href="#/eq-surv-int-haz" class="quarto-xref">Equation&nbsp;23</a> is important enough to have its own name: <strong>cumulative hazard</strong>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1449,7 +1546,7 @@ Figure&nbsp;13: Survival Curve in 2004 for US Females
 <p><span class="theorem-title"><strong>Example 16</strong></span> The cumulative hazard function for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate parameter</a> <span class="math inline">\({\lambda}\)</span> is:</p>
 <p><span id="eq-exp-cuhaz"><span class="math display">\[
 {\mathbb{H}}(t) = \mathbb{1}_{t \ge 0}\cdot {\lambda}t
-\tag{18}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p><a href="#/fig-cuhaz-exp" class="quarto-xref">Figure&nbsp;14</a> shows some examples of exponential cumulative hazard functions.</p>
 </div>
 </section><section class="slide level2"><p>In <a href="#/fig-cuhaz-exp" class="quarto-xref">Figure&nbsp;14</a>, each line has a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> equal to its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>.</p>
@@ -1613,7 +1710,7 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 <p><span class="theorem-title"><strong>Theorem 8 (Risk in terms of discrete-time hazards)</strong></span> Under <a href="#/def-discrete-risk" class="quarto-xref">Definition&nbsp;10</a> and <a href="#/def-discrete-haz-risk" class="quarto-xref">Definition&nbsp;11</a>, for each <span class="math inline">\(k\)</span> with <span class="math inline">\(\Pr(T \ge k) &gt; 0\)</span>,</p>
 <p><span id="eq-risk-from-haz"><span class="math display">\[
 \pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
-\tag{19}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>Since each factor <span class="math inline">\(1 - {\mathbb{h}}_j\)</span> lies in <span class="math inline">\([0, 1]\)</span>, the product can only shrink as <span class="math inline">\(k\)</span> grows, so <span class="math inline">\(\pi(k)\)</span> never decreases as <span class="math inline">\(k\)</span> grows.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -1636,8 +1733,8 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 &amp;= (1 - {\mathbb{h}}_j)\Pr(T &gt; j - 1)
 &amp;&amp; \text{(definition of } {\mathbb{h}}_j\text{)}
 \end{aligned}
-\tag{20}\]</span></span></p>
-<p>Applying <a href="#/eq-surv-recursion-haz" class="quarto-xref">Equation&nbsp;20</a> for <span class="math inline">\(j = k, k - 1, \ldots, 1\)</span>, and using <span class="math inline">\(\Pr(T &gt; 0) = 1\)</span>:</p>
+\tag{29}\]</span></span></p>
+<p>Applying <a href="#/eq-surv-recursion-haz" class="quarto-xref">Equation&nbsp;29</a> for <span class="math inline">\(j = k, k - 1, \ldots, 1\)</span>, and using <span class="math inline">\(\Pr(T &gt; 0) = 1\)</span>:</p>
 <p><span id="eq-risk-from-haz-proof"><span class="math display">\[
 \begin{aligned}
 \pi(k)
@@ -1650,7 +1747,7 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 &amp;= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
 &amp;&amp; \text{(}\Pr(T &gt; 0) = 1\text{)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-risk-from-haz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Recovering the risk from the hazards)</strong></span> Using the hazards from <a href="#/exm-haz-vs-risk" class="quarto-xref">Example&nbsp;17</a>, <a href="#/thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;8</a> gives the four-year risk:</p>
@@ -1669,7 +1766,7 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 &amp;= 0.25
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p>which matches the 250 events out of 1000 people in <a href="#/exm-haz-vs-risk" class="quarto-xref">Example&nbsp;17</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-kappa" class="theorem definition">
@@ -1814,7 +1911,7 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 &amp;= 1,
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>which overstates the true value <span class="math inline">\(0.5\)</span>.</p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>Typically, survival analyses assume that censoring is non-informative (<a href="#/def-noninformative-censoring" class="quarto-xref">Definition&nbsp;13</a>); in particular, <span class="math inline">\(C\)</span> and <span class="math inline">\(T\)</span> are mutually <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
@@ -2060,7 +2157,7 @@ F(t) &amp;= 1-\text{e}^{-{\lambda}t}\\
 &amp;= -\varepsilon
 &amp;&amp; \text{(where } \varepsilon= t - {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} \text{)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </section><section class="slide level2"><h4 id="prediction-intervals-for-time-to-event-outcomes">Prediction intervals for time-to-event outcomes</h4>
 <div id="exr-compute-surv-pred" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Construct a prediction interval)</strong></span> Suppose a cancer patient is predicted to have an <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected (mean)</a> lifetime of 7 years after diagnosis, and suppose the distribution is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>.</p>
@@ -2150,7 +2247,7 @@ Figure&nbsp;15: The <a href="https://morrison-lab.github.io/pds/random-variables
 <p><span class="theorem-title"><strong>Theorem 10 (The estimated hazard of an exponential distribution is events divided by follow-up time)</strong></span> Suppose <span class="math inline">\(n\)</span> people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> all with the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}\)</span>, so that their <a href="#/def-hazard">hazard</a> is <span class="math inline">\({\mathbb{h}}(t) = {\lambda}\)</span> at every time <span class="math inline">\(t\)</span>, that censoring is <a href="#/def-noninformative-censoring">non-informative</a>, and that at least one event is observed. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <span class="math inline">\({\lambda}\)</span> is the number of observed events divided by the follow-up time of all <span class="math inline">\(n\)</span> people together: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-mle-exp"><span class="math display">\[
 \hat{{\lambda}}= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % &lt;!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry --&gt;
-\tag{25}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With <a href="#/def-noninformative-censoring">non-informative censoring</a>, the factors of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> that involve <span class="math inline">\({\lambda}\)</span> are the ones derived in <a href="#/sec-likelihood-with-censoring" class="quarto-xref">Section&nbsp;4.9</a>. For person <span class="math inline">\(i\)</span>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <span class="math inline">\({\lambda}\)</span> is, up to a constant:</p>
@@ -2165,8 +2262,8 @@ Figure&nbsp;15: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;= d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}y_i % &lt;!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry --&gt;
 \\ &amp;\quad \text{(the logarithm undoes the exponential)}
 \end{aligned}
-\tag{26}\]</span></span></p>
-<p>The people are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, so their log-likelihoods add up, and each person’s part is <a href="#/eq-exp-loglik-i" class="quarto-xref">Equation&nbsp;26</a>:</p>
+\tag{35}\]</span></span></p>
+<p>The people are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, so their log-likelihoods add up, and each person’s part is <a href="#/eq-exp-loglik-i" class="quarto-xref">Equation&nbsp;35</a>:</p>
 <p><span id="eq-exp-loglik"><span class="math display">\[
 \begin{aligned}
 \ell({\lambda})
@@ -2178,14 +2275,14 @@ Figure&nbsp;15: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} \sum_{i=1}^nd_i - {\lambda}\sum_{i=1}^ny_i
 \\ &amp;\quad \text{(factor out what does not depend on $i$)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> with respect to <span class="math inline">\({\lambda}\)</span>:</p>
 <p><span id="eq-exp-cens-score"><span class="math display">\[
 \begin{aligned}
 \ell'({\lambda}) &amp;= \frac{1}{{\lambda}} \sum_{i=1}^nd_i - \sum_{i=1}^ny_i
 \\ &amp;\quad \text{(the derivative of ${\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$ is $1/{\lambda}$)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>Set the score to 0 and solve for <span class="math inline">\(\hat{{\lambda}}\)</span>:</p>
 <p><span id="eq-exp-cens-solve"><span class="math display">\[
 \begin{aligned}
@@ -2197,7 +2294,7 @@ Figure&nbsp;15: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ \hat{{\lambda}}&amp;= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % &lt;!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry --&gt;
 \\ &amp;\quad \text{(divide both sides by the follow-up time)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> is negative for every <span class="math inline">\({\lambda}&gt; 0\)</span>, because at least one <span class="math inline">\(d_i\)</span> is 1:</p>
 <p><span id="eq-exp-cens-hess"><span class="math display">\[
 \begin{aligned}
@@ -2205,7 +2302,7 @@ Figure&nbsp;15: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;\quad \text{(the derivative of $1/{\lambda}$ is $-1/{\lambda}^2$)}
 \\ &amp;&lt; 0
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>So the log-likelihood is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave">concave</a>, and <span class="math inline">\(\hat{{\lambda}}\)</span> is its only <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mle-exp" class="theorem example">
@@ -2228,7 +2325,7 @@ Figure&nbsp;15: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;= \frac{3}{35}
 \\ &amp;\approx 0.0857
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>The estimated hazard is 0.0857 events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> or about 8.6 events per 100 person-years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <a href="#/fig-mle-exp" class="quarto-xref">Figure&nbsp;16</a> shows that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> peaks there.</p>
 <p>The two <a href="#/def-right-censor">censored</a> people add nothing to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator">numerator</a>, but their 20 years without the event add to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Leaving them out would give <span class="math inline">\(3/15 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> which is more than twice as high.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>exp_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(haz) <span class="fu">log</span>(haz) <span class="sc">*</span> exp_events <span class="sc">-</span> haz <span class="sc">*</span> exp_time</span>
@@ -2257,17 +2354,17 @@ Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 <p><span class="theorem-title"><strong>Corollary 2 (The estimated mean survival time is follow-up time divided by events)</strong></span> Under the conditions of <a href="#/thm-mle-exp" class="quarto-xref">Theorem&nbsp;10</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the mean <a href="#/def-surv-fn">survival</a> time <span class="math inline">\(\mu\)</span> is the follow-up time of all <span class="math inline">\(n\)</span> people together divided by the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-mle-exp-mean"><span class="math display">\[
 \hat{\mu}= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
-\tag{32}\]</span></span></p>
+\tag{41}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The mean of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is <span class="math inline">\(\mu= 1/{\lambda}\)</span>. Each <span class="math inline">\({\lambda}&gt; 0\)</span> has its own <span class="math inline">\(\mu\)</span>, so the value of <span class="math inline">\(\mu\)</span> that maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the one that belongs to <span class="math inline">\(\hat{{\lambda}}\)</span> in <a href="#/eq-mle-exp" class="quarto-xref">Equation&nbsp;25</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The mean of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is <span class="math inline">\(\mu= 1/{\lambda}\)</span>. Each <span class="math inline">\({\lambda}&gt; 0\)</span> has its own <span class="math inline">\(\mu\)</span>, so the value of <span class="math inline">\(\mu\)</span> that maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the one that belongs to <span class="math inline">\(\hat{{\lambda}}\)</span> in <a href="#/eq-mle-exp" class="quarto-xref">Equation&nbsp;34</a>:</p>
 <p><span id="eq-prf-mle-exp-mean"><span class="math display">\[
 \begin{aligned}
 \hat{\mu}&amp;= \frac{1}{\hat{{\lambda}}}
 \\ &amp;= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
 \\ &amp;\quad \text{(invert the ratio)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mle-exp-mean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (The estimated mean can be longer than the study)</strong></span> &nbsp;</p>
@@ -2344,7 +2441,7 @@ Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 \\ &amp;\quad \text{(divide by 25)}
 \\ &amp;\approx 0.0277
 \end{aligned}
-\tag{34}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p><a href="#/thm-h-logS">The hazard follows from the survival function</a>:</p>
 <p><span id="eq-surv-dist-weibull-haz"><span class="math display">\[
 \begin{aligned}
@@ -2355,7 +2452,7 @@ Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 \\ &amp;\quad \text{(power rule)}
 \\ &amp;\approx 0.0555 \, t
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>The hazard is a straight line through 0, as <a href="#/fig-surv-dist-weibull" class="quarto-xref">Figure&nbsp;17</a> shows: the longer someone has gone without the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the higher their hazard is.</p>
 <aside class="notes"><p>The <a href="../chapters/parametric-survival-models.html">parametric survival chapter</a> writes a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> <a href="#/def-surv-fn">survival function</a> as <span class="math inline">\(\text{e}^{-(\lambda t)^p}\)</span>. In that form, this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> has <span class="math inline">\(p = 2\)</span> and <span class="math inline">\(\lambda = \sqrt{c} \approx 0.167\)</span>.</p>
 <style type="text/css">
@@ -2392,7 +2489,7 @@ Figure&nbsp;17: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 </div>
 </section><section class="slide level2"><div id="def-lognormal" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Log-normal distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-normal distribution</strong> if its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian (normal) distribution</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 2.5]</a></span>:</p>
-<p><span id="eq-def-lognormal"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{36}\]</span></span></p>
+<p><span id="eq-def-lognormal"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{45}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-lognormal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (A log-normal distribution has a hazard that rises and then falls)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="#/def-lognormal">log-normal distribution</a> with <span class="math inline">\(\mu = {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}\)</span> and <span class="math inline">\(\sigma = 1\)</span>. Let <span class="math inline">\(\Phi\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>. The <a href="#/def-surv-fn">survival function</a> is:</p>
@@ -2410,7 +2507,7 @@ Figure&nbsp;17: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t/5\right\}\mathclose{}}\right)\mathclose{}
 \\ &amp;\quad \text{(difference of logarithms)}
 \end{aligned}
-\tag{37}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <p>The <a href="#/def-median-survival">median</a> is 5 years, because <span class="math inline">\(\mathbb{S}(5) = 1 - \Phi(0) = 1/2\)</span>. <a href="#/thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>. That <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> has no simpler form here, but R can compute both parts. <a href="#/fig-surv-dist-lognormal" class="quarto-xref">Figure&nbsp;18</a> shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, those who get past the early years have a smaller and smaller hazard.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>lognormal_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
 <span id="cb21-2"><a aria-label="2"></a>  <span class="fu">plnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
@@ -2437,7 +2534,7 @@ Figure&nbsp;18: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 </div>
 </section><section class="slide level2"><div id="def-loglogistic" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Log-logistic distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-logistic distribution</strong> with <a href="#/def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span> and shape <span class="math inline">\(\alpha &gt; 0\)</span> if its <a href="#/def-surv-fn">survival function</a> is <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 2.5]</a></span>:</p>
-<p><span id="eq-def-loglogistic"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{38}\]</span></span></p>
+<p><span id="eq-def-loglogistic"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{47}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-loglogistic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 25 (A log-logistic distribution can have its highest hazard at the median)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="#/def-loglogistic">log-logistic distribution</a> with <a href="#/def-median-survival">median</a> <span class="math inline">\(m = 5\)</span> and shape <span class="math inline">\(\alpha = 2\)</span>. Its <a href="#/def-surv-fn">survival function</a> is:</p>
@@ -2447,7 +2544,7 @@ Figure&nbsp;18: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{25}{25 + t^2}
 \\ &amp;\quad \text{(multiply the top and bottom by 25)}
 \end{aligned}
-\tag{39}\]</span></span></p>
+\tag{48}\]</span></span></p>
 <p><a href="#/thm-h-logS">The hazard follows from the survival function</a>:</p>
 <p><span id="eq-surv-dist-loglogistic-haz"><span class="math display">\[
 \begin{aligned}
@@ -2459,7 +2556,7 @@ Figure&nbsp;18: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{2t}{25 + t^2}
 \\ &amp;\quad \text{(chain rule)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> shows where the hazard peaks:</p>
 <p><span id="eq-surv-dist-loglogistic-peak"><span class="math display">\[
 \begin{aligned}
@@ -2470,7 +2567,7 @@ Figure&nbsp;18: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{50 - 2t^2}{(25 + t^2)^2}
 \\ &amp;\quad \text{(collect terms)}
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where <span class="math inline">\({\mathbb{h}}(5) = 10/50 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> as <a href="#/fig-surv-dist-loglogistic" class="quarto-xref">Figure&nbsp;19</a> shows.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">plot_surv_dist</span>(</span>
 <span id="cb22-2"><a aria-label="2"></a>  <span class="at">surv =</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
@@ -2507,7 +2604,7 @@ Figure&nbsp;19: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= (1 + ct) \text{e}^{-ct}
 \\ &amp;\quad \text{(factor out $\text{e}^{-ct}$)}
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p><a href="#/thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>:</p>
 <p><span id="eq-surv-dist-gamma-haz"><span class="math display">\[
 \begin{aligned}
@@ -2515,7 +2612,7 @@ Figure&nbsp;19: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{c^2 t}{1 + ct}
 \\ &amp;\quad \text{(cancel the exponentials)}
 \end{aligned}
-\tag{43}\]</span></span></p>
+\tag{52}\]</span></span></p>
 <p>A <a href="#/def-median-survival">median</a> of 5 years needs <span class="math inline">\((1 + 5c) \text{e}^{-5c} = 1/2\)</span>. This equation has no solution in closed form; R gives <span class="math inline">\(c =\)</span> <code>qgamma(0.5, shape = 2) / 5</code> <span class="math inline">\(\approx 0.336\)</span>. As <span class="math inline">\(t\)</span> grows, the 1 in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> matters less and less, and the hazard levels off at <span class="math inline">\(c^2 t / (ct) = c\)</span>, as <a href="#/fig-surv-dist-gamma" class="quarto-xref">Figure&nbsp;20</a> shows.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>gamma_rate <span class="ot">&lt;-</span> <span class="fu">qgamma</span>(<span class="fl">0.5</span>, <span class="at">shape =</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
 <span id="cb23-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>

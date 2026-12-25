@@ -359,15 +359,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -398,11 +400,13 @@ text-align: center;
 <span class="header-section-number">1</span> Exponential dispersion families</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-exponential-dispersion-family div. --><div id="def-exponential-dispersion-family" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Exponential dispersion family)</strong></span> A distribution belongs to the <strong>exponential dispersion family</strong> if its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> (or <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a>) can be written as</p>
-<p><span id="eqn-28a21015" class="equation-anchor-auto"><span class="math display">\[
-f(y; \theta, \phi)
-= {\operatorname{exp}\mathopen{}\left\{\frac{y\,\theta - b(\theta)}{\phi} + c(y, \phi)\right\}\mathclose{}}
-\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 1 (Exponential dispersion family)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the three words together name a class of distributions, which their separate dictionary entries do not describe -->
+<p>A distribution belongs to the <strong>exponential dispersion family</strong> if its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> (or <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a>) can be written as</p>
+<p><span id="eq-edf-density"><span class="math display">\[
+\mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
+= {\operatorname{exp}\mathopen{}\left\{\frac{y\,\theta- b(\theta)}{\phi} + c(y, \phi)\right\}\mathclose{}}
+\tag{1}\]</span></span></p>
 <p>for some functions <span class="math inline">\(b(\cdot)\)</span> and <span class="math inline">\(c(\cdot, \cdot)\)</span> <span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-natural-parameter" class="theorem definition">
@@ -414,20 +418,22 @@ f(y; \theta, \phi)
 <p><span class="theorem-title"><strong>Definition 3 (Dispersion parameter)</strong></span> In an exponential dispersion family (<a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a>), the parameter <span class="math inline">\(\phi &gt; 0\)</span> is the <strong>dispersion parameter</strong> <span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-edf-poisson-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Poisson and Bernoulli distributions in exponential dispersion form)</strong></span> For a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a> outcome with mean <span class="math inline">\(\mu\)</span>,</p>
-<p><span id="eqn-c1cd6258" class="equation-anchor-auto"><span class="math display">\[
-f(y; \mu)
-= \frac{\mu^y e^{-\mu}}{y!}
-= {\operatorname{exp}\mathopen{}\left\{y {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} - \mu - {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}\right\}\mathclose{}},
-\]</span></span></p>
-<p>so <span class="math inline">\(\theta \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}e^\theta\)</span>, and <span class="math inline">\(\phi \stackrel{\text{def}}{=}1\)</span>. For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> outcome with success probability <span class="math inline">\(\pi\)</span>,</p>
-<p><span id="eqn-25993fe6" class="equation-anchor-auto"><span class="math display">\[
-f(y; \pi)
-= \pi^y (1 - \pi)^{1 - y}
-= {\operatorname{exp}\mathopen{}\left\{y {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}\right\}\mathclose{}},
-\]</span></span></p>
-<p>so <span class="math inline">\(\theta \stackrel{\text{def}}{=}\operatorname{logit}(\pi)\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{1 + e^\theta\right\}\mathclose{}}\)</span>, and <span class="math inline">\(\phi \stackrel{\text{def}}{=}1\)</span>.</p>
-<p>The code below checks both forms against R’s built-in densities, at <span class="math inline">\(\mu = 3\)</span>, <span class="math inline">\(y = 2\)</span> and at <span class="math inline">\(\pi = 0.25\)</span>, <span class="math inline">\(y = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1 (Poisson and Bernoulli distributions in exponential dispersion form)</strong></span> &nbsp;</p>
+<!-- no-figure: the example rewrites two formulas and checks each at one point -->
+<p>For a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> with mean <span class="math inline">\(\mu\)</span>,</p>
+<p><span id="eq-edf-poisson-form"><span class="math display">\[
+\mathbb{f}\mathopen{}\left(y; \mu\right)\mathclose{}
+= \frac{\mu^y{\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{y!}
+= {\operatorname{exp}\mathopen{}\left\{y{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} - \mu- {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}\right\}\mathclose{}},
+\tag{2}\]</span></span></p>
+<p>so <span class="math inline">\(\theta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\)</span>, and the <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi \stackrel{\text{def}}{=}1\)</span>. For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> outcome with success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>,</p>
+<p><span id="eq-edf-bernoulli-form"><span class="math display">\[
+\mathbb{f}\mathopen{}\left(y; \pi\right)\mathclose{}
+= \pi^y(1 - \pi)^{1 - y}
+= {\operatorname{exp}\mathopen{}\left\{y{\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}\right\}\mathclose{}},
+\tag{3}\]</span></span></p>
+<p>so <span class="math inline">\(\theta\stackrel{\text{def}}{=}{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right\}\mathclose{}}\)</span>, and <span class="math inline">\(\phi \stackrel{\text{def}}{=}1\)</span>.</p>
+<p>The code evaluates each form at one outcome value, and compares the result with R’s built-in <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>mu <span class="ot">&lt;-</span> <span class="dv">3</span></span>
 <span id="cb3-2"><a aria-label="2"></a>theta_pois <span class="ot">&lt;-</span> <span class="fu">log</span>(mu)</span>
@@ -445,97 +451,105 @@ f(y; \pi)
 </details>
 </div>
 <ul>
-<li><p>For the Poisson distribution with <span class="math inline">\(\mu = 3\)</span>, the natural parameter is <span class="math inline">\(\theta = \log(3) =\)</span> 1.0986, and the exponential-family form gives <span class="math inline">\(f(2) =\)</span> 0.224, which matches <code>dpois(2, 3)</code>: TRUE.</p></li>
-<li><p>For the Bernoulli distribution with <span class="math inline">\(\pi = 0.25\)</span>, the natural parameter is <span class="math inline">\(\theta = \operatorname{logit}(0.25) =\)</span> -1.0986, and the exponential-family form gives <span class="math inline">\(f(1) =\)</span> 0.25, which matches <code>dbinom(1, 1, 0.25)</code>: TRUE.</p></li>
+<li><p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> with <span class="math inline">\(\mu=\)</span> 3, the <a href="#/def-natural-parameter">natural parameter</a> is <span class="math inline">\(\theta= {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}} =\)</span> 1.0986, and the exponential-family form gives <span class="math inline">\(\mathbb{f}\mathopen{}\left(2\right)\mathclose{} =\)</span> 0.224, which matches <code>dpois(2, 3)</code>: TRUE.</p></li>
+<li><p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> with <span class="math inline">\(\pi=\)</span> 0.25, the natural parameter is <span class="math inline">\(\theta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} =\)</span> -1.0986, and the exponential-family form gives <span class="math inline">\(\mathbb{f}\mathopen{}\left(1\right)\mathclose{} =\)</span> 0.25, which matches <code>dbinom(1, 1, 0.25)</code>: TRUE.</p></li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-edf-gaussian" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The Gaussian distribution in exponential dispersion form)</strong></span> For a Gaussian outcome <span class="math inline">\(Y \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>:</p>
-<p><span id="eqn-c02ba03c" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 2 (The Gaussian distribution in exponential dispersion form)</strong></span> &nbsp;</p>
+<!-- no-figure: the example rewrites one formula and checks it at one point -->
+<p>For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>:</p>
+<p><span id="eq-edf-gaussian-form"><span class="math display">\[
 \begin{aligned}
-f(y; \mu, \sigma^2)
-&amp;= \frac{1}{\sqrt{2\pi\sigma^2}} {\operatorname{exp}\mathopen{}\left\{-\frac{(y - \mu)^2}{2\sigma^2}\right\}\mathclose{}}
+\mathbb{f}\mathopen{}\left(y; \mu, \sigma^2\right)\mathclose{}
+&amp;= \frac{1}{\sqrt{2\pi\sigma^2}} {\operatorname{exp}\mathopen{}\left\{-\frac{(y- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
 &amp;&amp; \text{(Gaussian density)}
-\\ &amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{(y - \mu)^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
+\\ &amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{(y- \mu)^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; \text{(write the constant as the exponential of its log)}
-\\ &amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{y^2 - 2y\mu + \mu^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
+\\ &amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{y^2 - 2y\mu+ \mu^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; \text{(expand the square)}
-\\ &amp;= {\operatorname{exp}\mathopen{}\left\{\frac{y\mu - \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
+\\ &amp;= {\operatorname{exp}\mathopen{}\left\{\frac{y\mu- \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; \text{(distribute the division over the sum, and simplify each term)}
 \end{aligned}
-\]</span></span></p>
-<p>Matching this last line to <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a> gives <span class="math inline">\(\theta \stackrel{\text{def}}{=}\mu\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}\theta^2/2\)</span>, <span class="math inline">\(\phi \stackrel{\text{def}}{=}\sigma^2\)</span>, and <span class="math inline">\(c(y, \phi) \stackrel{\text{def}}{=}-\frac{y^2}{2\phi} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\phi\right\}\mathclose{}}\)</span>.</p>
-<p>For instance, take <span class="math inline">\(\mu = 2\)</span>, <span class="math inline">\(\sigma^2 = 4\)</span>, and <span class="math inline">\(y = 3\)</span>. The first term of the exponent is</p>
-<p><span id="eqn-3d43b581" class="equation-anchor-auto"><span class="math display">\[
+\tag{4}\]</span></span></p>
+<p>Matching this last line to <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a> gives <span class="math inline">\(\theta\stackrel{\text{def}}{=}\mu\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}\theta^2/2\)</span>, <span class="math inline">\(\phi \stackrel{\text{def}}{=}\sigma^2\)</span>, and <span class="math inline">\(c(y, \phi) \stackrel{\text{def}}{=}-\frac{y^2}{2\phi} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\phi\right\}\mathclose{}}\)</span>.</p>
+<p>For instance, take a mean of 2, a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of 4, and the outcome <span class="math inline">\(y= 3\)</span>. The first term of the exponent is</p>
+<p><span id="eq-edf-gaussian-exponent"><span class="math display">\[
 \begin{aligned}
-\frac{y\theta - b(\theta)}{\phi}
+\frac{y\theta- b(\theta)}{\phi}
 &amp;= \frac{3 \cdot 2 - 2^2/2}{4}
-&amp;&amp; \text{(substitute } y = 3,\ \theta = 2,\ \phi = 4\text{)}
+&amp;&amp; \text{(substitute } y= 3,\ \theta= 2,\ \phi = 4\text{)}
 \\ &amp;= \frac{6 - 2}{4}
 &amp;&amp; \text{(multiply and square)}
 \\ &amp;= 1
 &amp;&amp; \text{(subtract and divide)}
 \end{aligned}
-\]</span></span></p>
-<p>and the second term is <span class="math inline">\(c(3, 4) = -\frac{9}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>, so the exponent is <span class="math inline">\(-\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>. The Gaussian density’s own exponent is also <span class="math inline">\(-\frac{(3 - 2)^2}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}} = -\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>, and both forms give <span class="math inline">\(f(3) \approx 0.1760\)</span>.</p>
+\tag{5}\]</span></span></p>
+<p>and the second term is <span class="math inline">\(c(3, 4) = -\frac{9}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>, so the exponent is <span class="math inline">\(-\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>. The Gaussian density’s own exponent is also <span class="math inline">\(-\frac{(3 - 2)^2}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}} = -\frac{1}{8} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{8\pi\right\}\mathclose{}}\)</span>, and both forms give <span class="math inline">\(\mathbb{f}\mathopen{}\left(3\right)\mathclose{} \approx 0.1760\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-edf-mean-variance" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Mean and variance in an exponential dispersion family)</strong></span> Let <span class="math inline">\(Y\)</span> have the density <span class="math inline">\(f(y; \theta, \phi)\)</span> of <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a>, and suppose that the support of <span class="math inline">\(Y\)</span> does not depend on <span class="math inline">\(\theta\)</span> and that <span class="math inline">\(b\)</span> is twice differentiable. Then</p>
-<p><span id="eqn-71a8b742" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 1 (Mean and variance in an exponential dispersion family)</strong></span> Let <span class="math inline">\(Y\)</span> have the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(\mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\)</span> of <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a>, and suppose that the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of <span class="math inline">\(Y\)</span> does not depend on <span class="math inline">\(\theta\)</span> and that <span class="math inline">\(b\)</span> is twice differentiable. Then the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of <span class="math inline">\(Y\)</span> is the first <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(b\)</span>, and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(Y\)</span> is the <a href="#/def-dispersion-parameter">dispersion parameter</a> times the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> of <span class="math inline">\(b\)</span>:</p>
+<p><span id="eq-edf-mean-and-variance"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;= b'(\theta)
 \\
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &amp;= \phi\, b''(\theta)
 \end{aligned}
-\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a></span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>We write the proof with integrals; for a probability mass function, replace each integral with a sum. Because the support does not depend on <span class="math inline">\(\theta\)</span>, we can differentiate under the integral sign.</p>
-<p>The derivative of the density with respect to <span class="math inline">\(\theta\)</span> is</p>
-<p><span id="eqn-69c66fdc" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>We write the proof with <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integrals</a>. For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf" class="cross-site-xref">probability mass function</a>, replace each integral with a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>. Because the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> does not depend on <span class="math inline">\(\theta\)</span>, we can differentiate under the integral sign.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> with respect to <span class="math inline">\(\theta\)</span> is</p>
+<p><span id="eq-edf-density-derivative"><span class="math display">\[
 \begin{aligned}
-\frac{\partial}{\partial \theta} f(y; \theta, \phi)
-&amp;= f(y; \theta, \phi)
-\frac{\partial}{\partial \theta}\mathopen{}\left[\frac{y\theta - b(\theta)}{\phi} + c(y, \phi)\right]\mathclose{}
+\frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
+&amp;= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
+\frac{\partial}{\partial \theta}\mathopen{}\left[\frac{y\theta- b(\theta)}{\phi} + c(y, \phi)\right]\mathclose{}
 &amp;&amp; \text{(chain rule for the exponential)}
-\\ &amp;= f(y; \theta, \phi) \frac{y - b'(\theta)}{\phi}
+\\ &amp;= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{} \frac{y- b'(\theta)}{\phi}
 &amp;&amp; \text{(differentiate term by term)}
 \end{aligned}
-\]</span></span></p>
-<p>Every density integrates to 1, for every value of <span class="math inline">\(\theta\)</span>, so differentiating that identity once gives the mean:</p>
-<p><span id="eqn-9d3680d0" class="equation-anchor-auto"><span class="math display">\[
+\tag{7}\]</span></span></p>
+<p>Every density function <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integrates</a> to 1, for every value of <span class="math inline">\(\theta\)</span>, so differentiating that identity once gives the mean:</p>
+<p><span id="eq-edf-mean-derivation"><span class="math display">\[
 \begin{aligned}
-0 &amp;= \frac{\partial}{\partial \theta} \int f(y; \theta, \phi)\, dy
+0 &amp;= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
 &amp;&amp; \text{(derivative of the constant 1)}
-\\ &amp;= \int \frac{\partial}{\partial \theta} f(y; \theta, \phi)\, dy
+\\ &amp;= \int_{y\in \mathcal{R}(Y)} \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
 &amp;&amp; \text{(differentiate under the integral)}
-\\ &amp;= \int \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
-&amp;&amp; \text{(derivative of the density)}
+\\ &amp;= \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
+&amp;&amp; \text{(derivative of the density function)}
 \\ &amp;= \frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - b'(\theta)}{\phi}
-&amp;&amp; \text{(definition of expectation, and } \textstyle\int f = 1\text{)}
+&amp;&amp; \text{(definition of expectation)}
 \end{aligned}
-\]</span></span></p>
-<p>Multiplying both sides by <span class="math inline">\(\phi &gt; 0\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = b'(\theta)\)</span>.</p>
+\tag{8}\]</span></span></p>
+<p>The last step also uses the fact that the density function integrates to 1. Multiply both sides by <span class="math inline">\(\phi &gt; 0\)</span> and rearrange:</p>
+<p><span id="eq-edf-mean-result"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = b'(\theta)
+\tag{9}\]</span></span></p>
 <hr>
 <p>Differentiating the same identity a second time gives the variance:</p>
-<p><span id="eqn-02610a1d" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-edf-variance-derivation"><span class="math display">\[
 \begin{aligned}
-0 &amp;= \frac{\partial}{\partial \theta} \int \frac{y - b'(\theta)}{\phi} f(y; \theta, \phi)\, dy
-&amp;&amp; \text{(derivative of the constant 0)}
-\\ &amp;= \int \mathopen{}\left[-\frac{b''(\theta)}{\phi} f(y; \theta, \phi)
-+ \frac{y - b'(\theta)}{\phi} \frac{\partial}{\partial \theta} f(y; \theta, \phi)\right]\mathclose{} dy
+0 &amp;= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
+&amp;&amp; \text{(derivative of 0)}
+\\ &amp;= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
++ \frac{y- b'(\theta)}{\phi} \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\right]\mathclose{}\, dy
 &amp;&amp; \text{(product rule)}
-\\ &amp;= \int \mathopen{}\left[-\frac{b''(\theta)}{\phi}
-+ \frac{\mathopen{}\left(y - b'(\theta)\right)\mathclose{}^2}{\phi^2}\right]\mathclose{} f(y; \theta, \phi)\, dy
-&amp;&amp; \text{(derivative of the density)}
-\\ &amp;= -\frac{b''(\theta)}{\phi} + \frac{{\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - b'(\theta)\right)\mathclose{}^2\right]\mathclose{}}}{\phi^2}
-&amp;&amp; \text{(definition of expectation, and } \textstyle\int f = 1\text{)}
+\\ &amp;= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi}
++ \frac{{\mathopen{}\left(y - b'(\theta)\right)\mathclose{}}^2}{\phi^2}\right]\mathclose{} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
+&amp;&amp; \text{(derivative of } \mathbb{f}\text{)}
+\\ &amp;= -\frac{b''(\theta)}{\phi} + \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - b'(\theta)\right)\mathclose{}}^2\right]\mathclose{}}}{\phi^2}
+&amp;&amp; \text{(def. of expectation)}
 \\ &amp;= -\frac{b''(\theta)}{\phi} + \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi^2}
-&amp;&amp; \text{(} b'(\theta) = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\text{, so this is the variance)}
+&amp;&amp; \text{(def. of variance)}
 \end{aligned}
-\]</span></span></p>
-<p>Multiplying both sides by <span class="math inline">\(\phi^2\)</span> and rearranging gives <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, b''(\theta)\)</span>.</p>
+\tag{10}\]</span></span></p>
+<p>The last step holds because <span class="math inline">\(b'(\theta)\)</span> is the mean of <span class="math inline">\(Y\)</span>. <!-- check-prose-symbols: allow: @eq-edf-mean-result shows it --> Multiply both sides by <span class="math inline">\(\phi^2\)</span> and rearrange:</p>
+<p><span id="eq-edf-variance-result"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, b''(\theta)
+\tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-edf-mean-variance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Means and variances from <span class="math inline">\(b(\theta)\)</span>)</strong></span> We apply <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a> to the distributions in <a href="#/exm-edf-poisson-bernoulli" class="quarto-xref">Example&nbsp;1</a> and <a href="#/exm-edf-gaussian" class="quarto-xref">Example&nbsp;2</a>.</p>
@@ -746,7 +760,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 <p><span id="eq-canonical-score"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 = \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \mu_i)}_{1 \times 1}
-\tag{1}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 6]</a></span>.</p>
 </div>
 <div class="proof">
@@ -801,7 +815,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-score" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Score of a logistic model)</strong></span> Logistic regression uses the canonical link for a Bernoulli outcome (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;5</a>), with <span class="math inline">\(\phi = 1\)</span>, so <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> applies. Take <span class="math inline">\(n = 3\)</span> observations with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}\)</span>, <span class="math inline">\(x = (0, 1, 2)\)</span> and <span class="math inline">\(y = (0, 1, 1)\)</span>, and evaluate the score at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. The fitted means are <span class="math inline">\(\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 7 (Score of a logistic model)</strong></span> Logistic regression uses the canonical link for a Bernoulli outcome (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;5</a>), with <span class="math inline">\(\phi = 1\)</span>, so <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;12</a> applies. Take <span class="math inline">\(n = 3\)</span> observations with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}\)</span>, <span class="math inline">\(x = (0, 1, 2)\)</span> and <span class="math inline">\(y = (0, 1, 1)\)</span>, and evaluate the score at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. The fitted means are <span class="math inline">\(\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)\)</span>:</p>
 <table class="caption-top">
 <thead><tr class="header">
 <th><span class="math inline">\(i\)</span></th>
@@ -860,7 +874,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-noncanonical-score" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Score of a Poisson model with the identity link (counterexample))</strong></span> With a non-canonical link, <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> need not hold. Take a Poisson outcome with the identity link, so <span class="math inline">\(\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The log-likelihood contribution is <span class="math inline">\(\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\)</span>, so:</p>
+<p><span class="theorem-title"><strong>Example 8 (Score of a Poisson model with the identity link (counterexample))</strong></span> With a non-canonical link, <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;12</a> need not hold. Take a Poisson outcome with the identity link, so <span class="math inline">\(\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The log-likelihood contribution is <span class="math inline">\(\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\)</span>, so:</p>
 <p><span id="eqn-fc776e01" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
@@ -872,7 +886,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 &amp;&amp; \text{(common denominator)}
 \end{aligned}
 \]</span></span></p>
-<p>Each residual is divided by <span class="math inline">\(\mu_i\)</span>. For instance, take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}\)</span>, <span class="math inline">\(x = (0, 1)\)</span>, and <span class="math inline">\(y = (2, 1)\)</span>, so <span class="math inline">\(\mu = (1, 2)\)</span>. The correct score is <span class="math inline">\({(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}\)</span>, whereas <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> would give <span class="math inline">\({(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}\)</span>.</p>
+<p>Each residual is divided by <span class="math inline">\(\mu_i\)</span>. For instance, take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}\)</span>, <span class="math inline">\(x = (0, 1)\)</span>, and <span class="math inline">\(y = (2, 1)\)</span>, so <span class="math inline">\(\mu = (1, 2)\)</span>. The correct score is <span class="math inline">\({(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}\)</span>, whereas <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;12</a> would give <span class="math inline">\({(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}\)</span>.</p>
 </div>
 </section></section><section><section id="residuals-under-a-canonical-link" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Residuals under a canonical link</h1>
@@ -881,14 +895,14 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 <p><span class="theorem-title"><strong>Corollary 1 (With a canonical link and an intercept term, the residuals add up to zero)</strong></span> Fit a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> that satisfies the conditions of <a href="#/thm-canonical-score" class="quarto-xref">Theorem&nbsp;3</a>, and suppose that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> solves the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation">score equation</a>. Let <span class="math inline">\(\hat{\mu}_i\)</span> be the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted mean</a> of <span class="math inline">\(Y_i\)</span>, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> and let <span class="math inline">\(x_{ij}\)</span> be entry <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>. Then every <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> is <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(y_i - \hat{\mu}_i\)</span>: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --></p>
 <p><span id="eq-canonical-resid-orthogonal"><span class="math display">\[
 \sum_{i=1}^nx_{ij} (y_i - \hat{\mu}_i) = 0
-\tag{2}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>If the model also has an <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a>, then the residuals add up to zero: the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> equals the sum of the fitted means.</p>
 <p><span id="eq-canonical-fitted-total"><span class="math display">\[
 \sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i
-\tag{3}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Set the score in <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;1</a> to zero at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Set the score in <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;12</a> to zero at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eq-canonical-score-zero"><span class="math display">\[
 \begin{aligned}
 \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \hat{\mu}_i)}_{1 \times 1}
@@ -898,8 +912,8 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 &amp;&amp; \text{(multiply by } \phi\text{)}
 \end{aligned}
-\tag{4}\]</span></span></p>
-<p>Entry <span class="math inline">\(j\)</span> of <a href="#/eq-canonical-score-zero" class="quarto-xref">Equation&nbsp;4</a> is <a href="#/eq-canonical-resid-orthogonal" class="quarto-xref">Equation&nbsp;2</a>. An <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> has <span class="math inline">\(x_{i0} = 1\)</span> for every <span class="math inline">\(i\)</span>, so entry <span class="math inline">\(j = 0\)</span> gives:</p>
+\tag{15}\]</span></span></p>
+<p>Entry <span class="math inline">\(j\)</span> of <a href="#/eq-canonical-score-zero" class="quarto-xref">Equation&nbsp;15</a> is <a href="#/eq-canonical-resid-orthogonal" class="quarto-xref">Equation&nbsp;13</a>. An <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> has <span class="math inline">\(x_{i0} = 1\)</span> for every <span class="math inline">\(i\)</span>, so entry <span class="math inline">\(j = 0\)</span> gives:</p>
 <p><span id="eq-canonical-fitted-total-steps"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^n1 \cdot (y_i - \hat{\mu}_i) &amp;= 0
@@ -911,7 +925,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \\ \sum_{i=1}^ny_i &amp;= \sum_{i=1}^n\hat{\mu}_i
 &amp;&amp; \text{(add } \textstyle\sum_{i=1}^n\hat{\mu}_i\text{)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-resid-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Expected and observed deaths in the logistic beetle model)</strong></span> &nbsp;</p>

@@ -359,15 +359,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -3928,82 +3930,94 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \]</span></span></p>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>From the first normal equation, dividing both sides by <span class="math inline">\(n\)</span>:</p>
-<p><span id="eqn-31dfbade" class="equation-anchor-auto"><span class="math display">\[
-\bar{y} = \hat\beta_0 + \hat\beta_1\bar{x}
+<p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;18</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-slr-intercept-from-normal-eq"><span class="math display">\[
+{\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
-\hat\beta_0 = \bar{y} - \hat\beta_1\bar{x}
-\]</span></span></p>
+\hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+\tag{21}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
-<p><span id="eqn-765bf35d" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
-\sum_{i=1}^n x_i y_i
-&amp;= (\bar{y} - \hat\beta_1\bar{x})\sum_{i=1}^n x_i
-   + \hat\beta_1\sum_{i=1}^n x_i^2
+\sum_{i=1}^{n} x_i y_i
+&amp;= ({\bar{y}}- \hat{\beta}_{1}{\bar{x}})\sum_{i=1}^{n} x_i
+   + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
 \\
-\sum_{i=1}^n x_i y_i - \bar{y}\sum_{i=1}^n x_i
-&amp;= \hat\beta_1\mathopen{}\left(\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i\right)\mathclose{}
+\sum_{i=1}^{n} x_i y_i - {\bar{y}}\sum_{i=1}^{n} x_i
+&amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - {\bar{x}}\sum_{i=1}^{n} x_i\right)\mathclose{}
 \\
-\sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}
-&amp;= \hat\beta_1\mathopen{}\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right)\mathclose{}
+\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
+&amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\]</span></span></p>
-<p>Using the identities <span class="math inline">\(\sum_i x_i y_i - n\bar{x}\bar{y} = \sum_i (x_i - \bar{x})(y_i - \bar{y})\)</span> and <span class="math inline">\(\sum_i x_i^2 - n\bar{x}^2 = \sum_i (x_i - \bar{x})^2\)</span>:</p>
-<p><span id="eqn-55d278d4" class="equation-anchor-auto"><span class="math display">\[
-\hat\beta_1
-= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
-       {\sum_{i=1}^n (x_i - \bar{x})^2}
-\]</span></span></p>
+\tag{22}\]</span></span></p>
+<p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
+<p><span id="eq-slr-slope-closed-form"><span class="math display">\[
+\hat{\beta}_{1}
+= \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
+       {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
+\tag{23}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 20 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
-<p>Consider the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a></p>
+<p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
-{{\mathbb{E}\mathopen{}\left[Y \mid x_1, x_2\right]\mathclose{}}}
-= \beta_0 + \beta_1 x_1 + \beta_2 x_2,
-\tag{21}\]</span></span></p>
-<p>where <span class="math inline">\(Y\)</span> is diastolic blood pressure (mmHg), <span class="math inline">\(x_1\)</span> is age (years), and <span class="math inline">\(x_2\)</span> is an indicator for current smoking (<span class="math inline">\(x_2 = 1\)</span> for smoker, <span class="math inline">\(x_2 = 0\)</span> for non-smoker). <!-- check-term-links: allow: carried over unchanged from the original exercise --> Suppose the estimates are <!-- check-term-links: allow: ordinary English in the setup --></p>
-<p><span id="eq-prac-coef-interp-estimates"><span class="math display">\[
-\begin{aligned}
-\hat{\beta}_{0} &amp;= 55 \\
-\hat{\beta}_{1} &amp;= 0.4 \\
-\hat{\beta}_{2} &amp;= 6.
-\end{aligned}
-\tag{22}\]</span></span></p>
+\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
+\tag{24}\]</span></span></p>
+<p>where:</p>
+<ul>
+<li>
+<span class="math inline">\(Y\)</span> is diastolic blood pressure (mmHg)</li>
+<li>
+<span class="math inline">\(A\)</span> is age (years)</li>
+<li>
+<span class="math inline">\(C\)</span> is an <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> for current smoking: <span class="math inline">\(C = 1\)</span> for smokers and <span class="math inline">\(C = 0\)</span> for non-smokers</li>
+</ul>
+<p>Suppose the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are:</p>
+<ul>
+<li><span class="math inline">\(\hat{\beta}_{0} = 55\)</span></li>
+<li><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span></li>
+<li><span class="math inline">\(\hat{\beta}_{C} = 6\)</span></li>
+</ul>
 <p>Interpret <span class="math inline">\(\hat{\beta}_{0}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the estimated mean diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation --> among non-smokers (<span class="math inline">\(x_2 = 0\)</span>) aged zero (<span class="math inline">\(x_1 = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean diastolic blood pressure among non-smokers (<span class="math inline">\(C = 0\)</span>) aged zero (<span class="math inline">\(A = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-age" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Interpreting the age coefficient)</strong></span> Consider the age <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_{1}\)</span> of the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>Interpret <span class="math inline">\(\hat{\beta}_{1}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 21 (Interpreting the age coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p>Interpret <span class="math inline">\(\hat{\beta}_{A}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{1} = 0.4\)</span> mmHg/year is the estimated mean increase in diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation --> per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span> mmHg/year is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-smoking" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 22 (Interpreting the smoking coefficient)</strong></span> Consider the smoking <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_{2}\)</span> of the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>Interpret <span class="math inline">\(\hat{\beta}_{2}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 22 (Interpreting the smoking coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p>Interpret <span class="math inline">\(\hat{\beta}_{C}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{2} = 6\)</span> mmHg is the estimated mean difference in diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation --> between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{C} = 6\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">difference</a> in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-predict" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 23 (Predicting mean blood pressure)</strong></span> Consider a 50-year-old smoker and the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>Predict mean blood pressure for this smoker. <!-- check-term-links: allow: "Predict" is an instruction here --></p>
+<p><span class="theorem-title"><strong>Exercise 23 (Predicting mean blood pressure)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">Predict</a> mean diastolic blood pressure for a 50-year-old smoker.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-coef-interp-predict-solution"><span class="math display">\[
-\hat{\mu}= 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
-\tag{23}\]</span></span></p>
+\begin{aligned}
+{\hat{\mu}\mathopen{}\left(a = 50, c = 1\right)\mathclose{}}
+&amp;= \hat{\beta}_{0} + \hat{\beta}_{A} \cdot 50 + \hat{\beta}_{C} \cdot 1 &amp;&amp; \text{(fitted model)}
+\\ &amp;= 55 + 0.4 \cdot 50 + 6 \cdot 1 &amp;&amp; \text{(substitute the estimates)}
+\\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
+\\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
+\end{aligned}
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 24 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>What assumption does this model make about the relationship between age and blood pressure for smokers versus non-smokers?</p>
+<p>What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> assumes that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of mean blood pressure with respect to age <!-- check-term-links: allow: "slope of" is linked at the term "slope" --> is the same (<span class="math inline">\(\hat{\beta}_{1} = 0.4\)</span> mmHg/year) for both smokers and non-smokers (<em>parallel slopes</em> or <em>no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a></em>). An interaction term <span class="math inline">\(\beta_3 x_1 x_2\)</span> would be needed to allow different slopes. <!-- check-term-links: allow: carried over unchanged from the original exercise --></p>
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> assumes that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope of</a> mean blood pressure with respect to age is the same (<span class="math inline">\(\beta_A\)</span>, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> as 0.4 mmHg/year) for both smokers and non-smokers (<em>parallel slopes</em> or <em>no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a></em>). An <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a> <span class="math inline">\(a \cdot c\)</span>, with its own <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> <span class="math inline">\(\beta_{AC}\)</span>, would be needed to allow different slopes.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

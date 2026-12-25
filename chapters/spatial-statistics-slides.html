@@ -359,15 +359,17 @@
 <span id="cb2-11"><a aria-label="11"></a>)</span>
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">message =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
-<span id="cb2-17"><a aria-label="17"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
-<span id="cb2-21"><a aria-label="21"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
-<span id="cb2-22"><a aria-label="22"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-14"><a aria-label="14"></a><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="cf">if</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>()) knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"cairo_pdf"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">panderOptions</span>(<span class="st">"big.mark"</span>, <span class="st">","</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.emphasize.rownames"</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>pander<span class="sc">::</span><span class="fu">panderOptions</span>(<span class="st">"table.split.table"</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co"># use the `filter()` function from dplyr() by default</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span>
+<span id="cb2-23"><a aria-label="23"></a>legend_text_size <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb2-24"><a aria-label="24"></a>run_graphs <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- ::: -->
@@ -387,10 +389,20 @@ text-align: center;
 <p><strong>Prerequisites</strong></p>
 </div>
 <div class="callout-content">
+<p>From the <a href="../chapters/Linear-models-overview.html">Linear Models Overview</a> chapter:</p>
+<ul>
+<li>the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a>
+</li>
+</ul>
 <p>From the <a href="../chapters/intro-multilevel-models.html">Multilevel Models</a> chapter:</p>
 <ul>
+<li><a href="../chapters/intro-multilevel-models.html#def-random-effect">random effects</a></li>
 <li>the <a href="../chapters/intro-multilevel-models.html#exm-radon-data">radon data</a>
 </li>
+</ul>
+<p>From the <a href="../chapters/generalized-additive-models.html">Generalized Additive Models</a> chapter:</p>
+<ul>
+<li><a href="../chapters/generalized-additive-models.html#def-gam">generalized additive models</a></li>
 </ul>
 <p>From <a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a>:</p>
 <ul>
@@ -884,14 +896,533 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 </figure>
 </div>
 </div>
-</section></section><section><section id="sec-spatial-further-reading" class="title-slide slide level1 center" data-number="4"><h1>
-<span class="header-section-number">4</span> Further reading</h1>
+</section></section><section><section id="sec-correlation-by-distance" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Modeling the correlation</h1>
+
+</section><section class="slide level2"><p>One way to handle <a href="#/def-spatial-autocorrelation">spatial autocorrelation</a> is to let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> of a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> be <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a>, more strongly for nearby places than for distant ones.</p>
+</section><section class="slide level2"><div id="def-exponential-correlation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Exponential correlation function)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article gives this function -->
+<p>The <strong>exponential correlation function</strong> makes the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}}\)</span> between two <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> fall with the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> <span class="math inline">\({d_{i j}}\)</span> between their places <span class="citation" data-cites="wikipedia_covariance_function rms2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
+<p><span id="eq-exponential-correlation"><span class="math display">\[
+{\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
+\tag{10}\]</span></span></p>
+<p>The parameter <span class="math inline">\(\rho &gt; 0\)</span> is a distance. The larger it is, the farther the correlation reaches.</p>
+</div>
+</section><section class="slide level2"><div id="exm-exponential-correlation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Correlation at three distances)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>exponential_correlation <span class="ot">&lt;-</span> <span class="cf">function</span>(distance, range) <span class="fu">exp</span>(<span class="sc">-</span>distance <span class="sc">/</span> range)</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="fu">exponential_correlation</span>(<span class="at">distance =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">150</span>), <span class="at">range =</span> <span class="dv">50</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.8187308 0.3678794 0.0497871</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>With <span class="math inline">\(\rho = 50\)</span> km, places 10 km apart have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> of 0.82, and places 150 km apart have a correlation of 0.05. <a href="#/fig-exponential-correlation" class="quarto-xref">Figure&nbsp;7</a> compares three values of <span class="math inline">\(\rho\)</span>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>correlation_grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">distance =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">300</span>, <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">150</span>))</span>
+<span id="cb17-2"><a aria-label="2"></a>correlation_grid<span class="sc">$</span>correlation <span class="ot">&lt;-</span> <span class="fu">exponential_correlation</span>(</span>
+<span id="cb17-3"><a aria-label="3"></a>  correlation_grid<span class="sc">$</span>distance, correlation_grid<span class="sc">$</span>range</span>
+<span id="cb17-4"><a aria-label="4"></a>)</span>
+<span id="cb17-5"><a aria-label="5"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(correlation_grid) <span class="sc">+</span></span>
+<span id="cb17-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb17-7"><a aria-label="7"></a>    <span class="at">x =</span> distance, <span class="at">y =</span> correlation,</span>
+<span id="cb17-8"><a aria-label="8"></a>    <span class="at">colour =</span> <span class="fu">factor</span>(range), <span class="at">linetype =</span> <span class="fu">factor</span>(range)</span>
+<span id="cb17-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb17-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#1F82C0"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)) <span class="sc">+</span></span>
+<span id="cb17-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb17-13"><a aria-label="13"></a>    <span class="at">x =</span> <span class="st">"Distance (km)"</span>, <span class="at">y =</span> <span class="st">"Correlation"</span>,</span>
+<span id="cb17-14"><a aria-label="14"></a>    <span class="at">colour =</span> <span class="fu">expression</span>(rho <span class="sc">~</span> <span class="st">"(km)"</span>), <span class="at">linetype =</span> <span class="fu">expression</span>(rho <span class="sc">~</span> <span class="st">"(km)"</span>)</span>
+<span id="cb17-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb17-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-exponential-correlation" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exponential-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: <a href="#/def-exponential-correlation">Exponential correlation functions</a> for three values of <span class="math inline">\(\rho\)</span>.
+</figcaption><div aria-describedby="fig-exponential-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="spatial-statistics_files/figure-revealjs/exponential-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Exponential correlation functions for three values of \rho."><img data-src="spatial-statistics_files/figure-revealjs/exponential-correlation-plot-1.png" alt="Three curves of correlation against distance from 0 to 300 kilometers. All start at 1. The curve for a range of 20 kilometers is close to zero by 100 kilometers, the curve for 50 by 250, and the curve for 150 is still near 0.14 at 300." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-nugget" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Nugget)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the statistical sense has no dictionary entry, and the cited Wikipedia article defines it -->
+<p>The <strong>nugget</strong> <span class="math inline">\(\nu\)</span> of a spatial <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> function is the amount by which it falls short of 1 for two places that are almost next to each other <span class="citation" data-cites="wikipedia_variogram"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. For <span class="math inline">\(\nu \in [0, 1)\)</span>, the <a href="#/def-exponential-correlation">exponential correlation function</a> for two different places becomes <span class="citation" data-cites="pinheiro2026nlme"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span></p>
+<p><span id="eq-nugget"><span class="math display">\[
+{\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left(1 - \nu\right)\mathclose{}} {\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
+\tag{11}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-nugget" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Two causes of variation)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>nugget_correlation <span class="ot">&lt;-</span> <span class="cf">function</span>(distance, range, nugget) {</span>
+<span id="cb18-2"><a aria-label="2"></a>  (<span class="dv">1</span> <span class="sc">-</span> nugget) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>distance <span class="sc">/</span> range)</span>
+<span id="cb18-3"><a aria-label="3"></a>}</span>
+<span id="cb18-4"><a aria-label="4"></a><span class="fu">nugget_correlation</span>(<span class="at">distance =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="dv">10</span>, <span class="dv">50</span>), <span class="at">range =</span> <span class="dv">50</span>, <span class="at">nugget =</span> <span class="fl">0.4</span>)</span>
+<span id="cb18-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.598801 0.491238 0.220728</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>With <span class="math inline">\(\rho = 50\)</span> km and a <a href="#/def-nugget">nugget</a> of 0.4, even places 100 meters apart have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> of only 0.60. A nugget fits when part of the variation is particular to each place, such as the variation from one reading to the next, and the rest is shared with the places around it. <a href="#/fig-nugget" class="quarto-xref">Figure&nbsp;8</a> compares the curves with and without this nugget.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>nugget_grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">distance =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">200</span>, <span class="at">nugget =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.4</span>))</span>
+<span id="cb19-2"><a aria-label="2"></a>nugget_grid<span class="sc">$</span>correlation <span class="ot">&lt;-</span> <span class="fu">nugget_correlation</span>(</span>
+<span id="cb19-3"><a aria-label="3"></a>  nugget_grid<span class="sc">$</span>distance, <span class="dv">50</span>, nugget_grid<span class="sc">$</span>nugget</span>
+<span id="cb19-4"><a aria-label="4"></a>)</span>
+<span id="cb19-5"><a aria-label="5"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(nugget_grid) <span class="sc">+</span></span>
+<span id="cb19-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb19-7"><a aria-label="7"></a>    <span class="at">x =</span> distance, <span class="at">y =</span> correlation,</span>
+<span id="cb19-8"><a aria-label="8"></a>    <span class="at">colour =</span> <span class="fu">factor</span>(nugget), <span class="at">linetype =</span> <span class="fu">factor</span>(nugget)</span>
+<span id="cb19-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb19-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#1F82C0"</span>, <span class="st">"#D55E00"</span>)) <span class="sc">+</span></span>
+<span id="cb19-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb19-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb19-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"Distance (km)"</span>, <span class="at">y =</span> <span class="st">"Correlation"</span>,</span>
+<span id="cb19-15"><a aria-label="15"></a>    <span class="at">colour =</span> <span class="st">"Nugget"</span>, <span class="at">linetype =</span> <span class="st">"Nugget"</span></span>
+<span id="cb19-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-nugget" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-nugget-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: <a href="#/def-exponential-correlation">Exponential correlation functions</a> with <span class="math inline">\(\rho = 50\)</span> km, without and with a <a href="#/def-nugget">nugget</a>.
+</figcaption><div aria-describedby="fig-nugget-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="spatial-statistics_files/figure-revealjs/nugget-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Exponential correlation functions with \rho = 50 km, without and with a nugget."><img data-src="spatial-statistics_files/figure-revealjs/nugget-plot-1.png" alt="Two curves of correlation against distance from 0 to 200 kilometers. The curve without a nugget starts at 1. The curve with a nugget of 0.4 starts at 0.6. Both fall toward zero, and the curve with a nugget stays under the other." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-gls" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Generalized least squares, GLS)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article defines the estimator -->
+<p>Take <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\)</span> with mean <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, as in a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a>, where the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> holds the <span class="math inline">\(p + 1\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>. Let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\)</span> have any <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> <span class="math inline">\(\Sigma\)</span> with an <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a>, so they need not be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> or have equal <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a>. <strong>Generalized least squares</strong> (<strong>GLS</strong>) <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> by <span class="citation" data-cites="wikipedia_generalized_least_squares rms2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span></p>
+<!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
+<p><span id="eq-gls"><span class="math display">\[
+\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}}_{(p+1) \times 1} \stackrel{\text{def}}{=}
+\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
+\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n}
+\underbrace{{\Sigma^{-1}}}_{n\times n}
+\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{n\times 1}
+\tag{12}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-gls-radon" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Mean radon with and without correlated errors)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>fit_counties <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, data, <span class="at">correlation =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb20-2"><a aria-label="2"></a>  nlme<span class="sc">::</span><span class="fu">gls</span>(</span>
+<span id="cb20-3"><a aria-label="3"></a>    formula,</span>
+<span id="cb20-4"><a aria-label="4"></a>    <span class="at">data =</span> data,</span>
+<span id="cb20-5"><a aria-label="5"></a>    <span class="at">weights =</span> nlme<span class="sc">::</span><span class="fu">varFixed</span>(<span class="sc">~</span> <span class="dv">1</span> <span class="sc">/</span> houses),</span>
+<span id="cb20-6"><a aria-label="6"></a>    <span class="at">correlation =</span> correlation,</span>
+<span id="cb20-7"><a aria-label="7"></a>    <span class="at">method =</span> <span class="st">"ML"</span></span>
+<span id="cb20-8"><a aria-label="8"></a>  )</span>
+<span id="cb20-9"><a aria-label="9"></a>}</span>
+<span id="cb20-10"><a aria-label="10"></a>by_distance <span class="ot">&lt;-</span> nlme<span class="sc">::</span><span class="fu">corExp</span>(<span class="at">value =</span> <span class="dv">50</span>, <span class="at">form =</span> <span class="sc">~</span> east <span class="sc">+</span> north)</span>
+<span id="cb20-11"><a aria-label="11"></a>mean_uncorrelated <span class="ot">&lt;-</span> <span class="fu">fit_counties</span>(log_radon <span class="sc">~</span> <span class="dv">1</span>, counties)</span>
+<span id="cb20-12"><a aria-label="12"></a>mean_correlated <span class="ot">&lt;-</span> <span class="fu">fit_counties</span>(log_radon <span class="sc">~</span> <span class="dv">1</span>, counties, by_distance)</span>
+<span id="cb20-13"><a aria-label="13"></a>by_distance_nugget <span class="ot">&lt;-</span> nlme<span class="sc">::</span><span class="fu">corExp</span>(</span>
+<span id="cb20-14"><a aria-label="14"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="fl">0.5</span>), <span class="at">form =</span> <span class="sc">~</span> east <span class="sc">+</span> north, <span class="at">nugget =</span> <span class="cn">TRUE</span></span>
+<span id="cb20-15"><a aria-label="15"></a>)</span>
+<span id="cb20-16"><a aria-label="16"></a>mean_nugget <span class="ot">&lt;-</span> <span class="fu">fit_counties</span>(log_radon <span class="sc">~</span> <span class="dv">1</span>, counties, by_distance_nugget)</span>
+<span id="cb20-17"><a aria-label="17"></a>fitted_range <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
+<span id="cb20-18"><a aria-label="18"></a>  <span class="fu">coef</span>(fit<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>)[[<span class="st">"range"</span>]]</span>
+<span id="cb20-19"><a aria-label="19"></a>}</span>
+<span id="cb20-20"><a aria-label="20"></a>fitted_nugget <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
+<span id="cb20-21"><a aria-label="21"></a>  <span class="fu">coef</span>(fit<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>)[[<span class="st">"nugget"</span>]]</span>
+<span id="cb20-22"><a aria-label="22"></a>}</span>
+<span id="cb20-23"><a aria-label="23"></a>se_ratio <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(</span>
+<span id="cb20-24"><a aria-label="24"></a>  <span class="fu">as.vector</span>(<span class="fu">vcov</span>(mean_correlated)) <span class="sc">/</span> <span class="fu">as.vector</span>(<span class="fu">vcov</span>(mean_uncorrelated))</span>
+<span id="cb20-25"><a aria-label="25"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>We <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the mean county value by <a href="#/def-gls">generalized least squares</a> three times: with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a>, with the <a href="#/def-exponential-correlation">exponential correlation function</a>, and with that function and a <a href="#/def-nugget">nugget</a>. The <code>gls()</code> function in the <code>nlme</code> package first estimates the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of the errors, here by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a> <span class="citation" data-cites="pinheiro2026nlme"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+<p>A county’s value is a mean over its houses, so all three models make the error <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> to 1 divided by the number of houses. That choice is a simplification, because counties also vary for reasons that more houses wouldn’t remove.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="at">knitr.kable.NA =</span> <span class="st">""</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a>gls_row <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, errors, <span class="at">range =</span> <span class="cn">NA</span>, <span class="at">nugget =</span> <span class="cn">NA</span>) {</span>
+<span id="cb21-3"><a aria-label="3"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb21-4"><a aria-label="4"></a>    <span class="at">errors =</span> errors,</span>
+<span id="cb21-5"><a aria-label="5"></a>    <span class="at">mean =</span> <span class="fu">coef</span>(fit)[[<span class="st">"(Intercept)"</span>]],</span>
+<span id="cb21-6"><a aria-label="6"></a>    <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">vcov</span>(fit)[<span class="dv">1</span>, <span class="dv">1</span>]),</span>
+<span id="cb21-7"><a aria-label="7"></a>    <span class="at">range =</span> range,</span>
+<span id="cb21-8"><a aria-label="8"></a>    <span class="at">nugget =</span> nugget,</span>
+<span id="cb21-9"><a aria-label="9"></a>    <span class="at">aic =</span> <span class="fu">AIC</span>(fit)</span>
+<span id="cb21-10"><a aria-label="10"></a>  )</span>
+<span id="cb21-11"><a aria-label="11"></a>}</span>
+<span id="cb21-12"><a aria-label="12"></a><span class="fu">rbind</span>(</span>
+<span id="cb21-13"><a aria-label="13"></a>  <span class="fu">gls_row</span>(mean_uncorrelated, <span class="st">"uncorrelated"</span>),</span>
+<span id="cb21-14"><a aria-label="14"></a>  <span class="fu">gls_row</span>(mean_correlated, <span class="st">"exponential"</span>, <span class="fu">fitted_range</span>(mean_correlated)),</span>
+<span id="cb21-15"><a aria-label="15"></a>  <span class="fu">gls_row</span>(</span>
+<span id="cb21-16"><a aria-label="16"></a>    mean_nugget, <span class="st">"exponential, nugget"</span>,</span>
+<span id="cb21-17"><a aria-label="17"></a>    <span class="fu">fitted_range</span>(mean_nugget), <span class="fu">fitted_nugget</span>(mean_nugget)</span>
+<span id="cb21-18"><a aria-label="18"></a>  )</span>
+<span id="cb21-19"><a aria-label="19"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb21-20"><a aria-label="20"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb21-21"><a aria-label="21"></a>    <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>),</span>
+<span id="cb21-22"><a aria-label="22"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Errors"</span>, <span class="st">"Mean"</span>, <span class="st">"SE"</span>, <span class="st">"$</span><span class="sc">\\</span><span class="st">rho$ (km)"</span>, <span class="st">"Nugget"</span>, <span class="st">"AIC"</span>)</span>
+<span id="cb21-23"><a aria-label="23"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-gls-radon" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gls-radon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean of the county radon values, in <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural log</a> units, with its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> (SE), the parameters of the <a href="#/def-exponential-correlation">exponential correlation function</a>, and the model’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>.
+</figcaption><div aria-describedby="tbl-gls-radon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Errors</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">
+<span class="math inline">\(\rho\)</span> (km)</th>
+<th style="text-align: right;">Nugget</th>
+<th style="text-align: right;">AIC</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">uncorrelated</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">129.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exponential</td>
+<td style="text-align: right;">-0.080</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">114.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exponential, nugget</td>
+<td style="text-align: right;">-0.141</td>
+<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">453</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">102.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>In <a href="#/tbl-gls-radon" class="quarto-xref">Table&nbsp;1</a>, both models with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a> errors have a smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> than the model without, and the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> is 1.6 times as large with the <a href="#/def-exponential-correlation">exponential correlation function</a>. The mean for uncorrelated errors is 0, because weighting each county by its houses gives the average over all houses.</p>
+<p>The <a href="#/def-nugget">nugget</a> makes the AIC smaller still, and changes the picture. Without it, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of <span class="math inline">\(\rho\)</span> is 53 km. With it, the estimate is 453 km: the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> starts at a smaller value and reaches much farther. This estimate is very uncertain: much smaller and much larger values fit nearly as well. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean also moves, from -0.08 to -0.14.</p>
+<p><a href="#/fig-gls-radon" class="quarto-xref">Figure&nbsp;9</a> shows what the curve without a nugget misses. Counties about 75 to 225 km apart look more alike than the curve without a nugget says.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>county_distance <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(counties[<span class="fu">c</span>(<span class="st">"east"</span>, <span class="st">"north"</span>)]))</span>
+<span id="cb22-2"><a aria-label="2"></a>scaled <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">residuals</span>(mean_correlated, <span class="at">type =</span> <span class="st">"pearson"</span>))</span>
+<span id="cb22-3"><a aria-label="3"></a>products <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb22-4"><a aria-label="4"></a>  <span class="at">distance =</span> county_distance[<span class="fu">upper.tri</span>(county_distance)],</span>
+<span id="cb22-5"><a aria-label="5"></a>  <span class="at">product =</span> <span class="fu">outer</span>(scaled, scaled)[<span class="fu">upper.tri</span>(county_distance)]</span>
+<span id="cb22-6"><a aria-label="6"></a>)</span>
+<span id="cb22-7"><a aria-label="7"></a>products <span class="ot">&lt;-</span> products[products<span class="sc">$</span>distance <span class="sc">&lt;</span> <span class="dv">300</span>, ]</span>
+<span id="cb22-8"><a aria-label="8"></a>band <span class="ot">&lt;-</span> <span class="fu">cut</span>(products<span class="sc">$</span>distance, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">30</span>))</span>
+<span id="cb22-9"><a aria-label="9"></a>bands <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb22-10"><a aria-label="10"></a>  <span class="at">distance =</span> <span class="fu">as.vector</span>(<span class="fu">tapply</span>(products<span class="sc">$</span>distance, band, mean)),</span>
+<span id="cb22-11"><a aria-label="11"></a>  <span class="at">product =</span> <span class="fu">as.vector</span>(<span class="fu">tapply</span>(products<span class="sc">$</span>product, band, mean)),</span>
+<span id="cb22-12"><a aria-label="12"></a>  <span class="at">pairs =</span> <span class="fu">as.vector</span>(<span class="fu">table</span>(band))</span>
+<span id="cb22-13"><a aria-label="13"></a>)</span>
+<span id="cb22-14"><a aria-label="14"></a>curve <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">300</span>)</span>
+<span id="cb22-15"><a aria-label="15"></a>curve<span class="sc">$</span>product <span class="ot">&lt;-</span> <span class="fu">exponential_correlation</span>(</span>
+<span id="cb22-16"><a aria-label="16"></a>  curve<span class="sc">$</span>distance, <span class="fu">fitted_range</span>(mean_correlated)</span>
+<span id="cb22-17"><a aria-label="17"></a>)</span>
+<span id="cb22-18"><a aria-label="18"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(bands) <span class="sc">+</span></span>
+<span id="cb22-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> distance, <span class="at">y =</span> product) <span class="sc">+</span></span>
+<span id="cb22-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb22-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">data =</span> curve, <span class="at">colour =</span> <span class="st">"#1F82C0"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb22-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">size =</span> pairs)) <span class="sc">+</span></span>
+<span id="cb22-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_size_area</span>(<span class="at">max_size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb22-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb22-25"><a aria-label="25"></a>    <span class="at">x =</span> <span class="st">"Distance between two counties (km)"</span>,</span>
+<span id="cb22-26"><a aria-label="26"></a>    <span class="at">y =</span> <span class="st">"Average product of</span><span class="sc">\n</span><span class="st">scaled residuals"</span>,</span>
+<span id="cb22-27"><a aria-label="27"></a>    <span class="at">size =</span> <span class="st">"Pairs of</span><span class="sc">\n</span><span class="st">counties"</span></span>
+<span id="cb22-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-gls-radon" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gls-radon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Average product of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> of two counties, each divided by the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a>, grouped by the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> between the counties (dots). The curve is the estimated <a href="#/def-exponential-correlation">exponential correlation function</a> without a <a href="#/def-nugget">nugget</a>.
+</figcaption><div aria-describedby="fig-gls-radon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Average product of the residuals of two counties, each divided by the estimated standard deviation of its error, grouped by the distance between the counties (dots). The curve is the estimated exponential correlation function without a nugget."><img data-src="spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png" alt="Points show the average product of two counties' scaled residuals in bands of distance up to 300 kilometers. A small point for the few closest pairs is near zero. The other points fall slowly from about 0.35 near 50 kilometers to about 0.05 near 280. The fitted exponential curve falls faster, and the points from about 75 kilometers on lie over it." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section><section id="sec-explaining-the-pattern" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Explaining the pattern</h1>
+
+</section><section class="slide level2"><p>A second way is to find out why nearby places are alike, and to put the reason in the model.</p>
+</section><section class="slide level2"><div id="exm-uranium-pattern" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Uranium explains most of the pattern in radon)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>uranium_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(log_radon <span class="sc">~</span> floor <span class="sc">+</span> log_uranium, <span class="at">data =</span> radon)</span>
+<span id="cb23-2"><a aria-label="2"></a>counties<span class="sc">$</span>after_uranium <span class="ot">&lt;-</span> <span class="fu">county_mean</span>(</span>
+<span id="cb23-3"><a aria-label="3"></a>  <span class="fu">resid</span>(uranium_fit), radon<span class="sc">$</span>county</span>
+<span id="cb23-4"><a aria-label="4"></a>)</span>
+<span id="cb23-5"><a aria-label="5"></a>uranium_i <span class="ot">&lt;-</span> <span class="fu">morans_i</span>(counties<span class="sc">$</span>after_uranium, neighbors)</span>
+<span id="cb23-6"><a aria-label="6"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
+<span id="cb23-7"><a aria-label="7"></a>uranium_p <span class="ot">&lt;-</span> <span class="fu">permutation_p</span>(</span>
+<span id="cb23-8"><a aria-label="8"></a>  uranium_i,</span>
+<span id="cb23-9"><a aria-label="9"></a>  <span class="fu">replicate</span>(<span class="dv">999</span>, <span class="fu">morans_i</span>(<span class="fu">sample</span>(counties<span class="sc">$</span>after_uranium), neighbors))</span>
+<span id="cb23-10"><a aria-label="10"></a>)</span>
+<span id="cb23-11"><a aria-label="11"></a><span class="fu">c</span>(</span>
+<span id="cb23-12"><a aria-label="12"></a>  <span class="at">before =</span> radon_i,</span>
+<span id="cb23-13"><a aria-label="13"></a>  <span class="at">after =</span> uranium_i,</span>
+<span id="cb23-14"><a aria-label="14"></a>  <span class="at">p_after =</span> uranium_p</span>
+<span id="cb23-15"><a aria-label="15"></a>)</span>
+<span id="cb23-16"><a aria-label="16"></a><span class="co">#&gt;     before      after    p_after </span></span>
+<span id="cb23-17"><a aria-label="17"></a><span class="co">#&gt;  0.2330273 -0.0353167  0.6400000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Radon comes from the decay of uranium in soil and rock <span class="citation" data-cites="wikipedia_radon"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>, and uranium in the soil has strong <a href="#/def-spatial-autocorrelation">spatial autocorrelation</a>: <a href="#/def-morans-i">Moran’s I</a> of the counties’ <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural log</a> uranium is 0.76. We add this uranium variable to the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a>, and average the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> over each county.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">plot_counties</span>(counties<span class="sc">$</span>after_uranium, <span class="st">"Mean</span><span class="sc">\n</span><span class="st">residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-uranium-pattern" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-uranium-pattern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Mean <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.
+</figcaption><div aria-describedby="fig-uranium-pattern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="spatial-statistics_files/figure-revealjs/uranium-pattern-map-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Mean residual in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium."><img data-src="spatial-statistics_files/figure-revealjs/uranium-pattern-map-1.png" alt="Map of Minnesota with one color per county, for the mean residual after adjusting for uranium. Orange and blue counties are mixed over most of the state. The far northeast is still blue, but paler than before." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>High and low counties are more mixed in <a href="#/fig-uranium-pattern" class="quarto-xref">Figure&nbsp;10</a> than in <a href="#/fig-radon-map" class="quarto-xref">Figure&nbsp;1</a>. Moran’s I falls from 0.23 to -0.04, and the <a href="https://morrison-lab.github.io/sds/permutation-tests.html#def-monte-carlo-p-value" class="cross-site-xref">Monte Carlo <span class="math inline">\(p\)</span>-value</a> is 0.64. So we have no sign that neighboring counties are still alike after adjusting for uranium.</p>
+</div>
+</section><section class="slide level2"><div id="exm-uranium-gls" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Correlated errors add nothing once uranium is in the model)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two fits in one small table -->
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>uranium_uncorrelated <span class="ot">&lt;-</span> <span class="fu">fit_counties</span>(log_radon <span class="sc">~</span> log_uranium, counties)</span>
+<span id="cb25-2"><a aria-label="2"></a>uranium_correlated <span class="ot">&lt;-</span> <span class="fu">fit_counties</span>(</span>
+<span id="cb25-3"><a aria-label="3"></a>  log_radon <span class="sc">~</span> log_uranium, counties, by_distance</span>
+<span id="cb25-4"><a aria-label="4"></a>)</span>
+<span id="cb25-5"><a aria-label="5"></a>uranium_nugget <span class="ot">&lt;-</span> <span class="fu">fit_counties</span>(</span>
+<span id="cb25-6"><a aria-label="6"></a>  log_radon <span class="sc">~</span> log_uranium, counties, by_distance_nugget</span>
+<span id="cb25-7"><a aria-label="7"></a>)</span>
+<span id="cb25-8"><a aria-label="8"></a>closest <span class="ot">&lt;-</span> <span class="fu">min</span>(county_distance[<span class="fu">upper.tri</span>(county_distance)])</span>
+<span id="cb25-9"><a aria-label="9"></a>largest_correlation <span class="ot">&lt;-</span> <span class="fu">max</span>(</span>
+<span id="cb25-10"><a aria-label="10"></a>  <span class="fu">exponential_correlation</span>(closest, <span class="fu">fitted_range</span>(uranium_correlated)),</span>
+<span id="cb25-11"><a aria-label="11"></a>  <span class="fu">nugget_correlation</span>(</span>
+<span id="cb25-12"><a aria-label="12"></a>    closest, <span class="fu">fitted_range</span>(uranium_nugget), <span class="fu">fitted_nugget</span>(uranium_nugget)</span>
+<span id="cb25-13"><a aria-label="13"></a>  )</span>
+<span id="cb25-14"><a aria-label="14"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>We repeat the comparison of <a href="#/exm-gls-radon" class="quarto-xref">Example&nbsp;10</a> with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural log</a> of uranium in the model.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>slope_row <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, errors) {</span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb26-3"><a aria-label="3"></a>    <span class="at">errors =</span> errors,</span>
+<span id="cb26-4"><a aria-label="4"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(fit)[[<span class="st">"log_uranium"</span>]],</span>
+<span id="cb26-5"><a aria-label="5"></a>    <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">vcov</span>(fit)[<span class="st">"log_uranium"</span>, <span class="st">"log_uranium"</span>]),</span>
+<span id="cb26-6"><a aria-label="6"></a>    <span class="at">aic =</span> <span class="fu">AIC</span>(fit)</span>
+<span id="cb26-7"><a aria-label="7"></a>  )</span>
+<span id="cb26-8"><a aria-label="8"></a>}</span>
+<span id="cb26-9"><a aria-label="9"></a><span class="fu">rbind</span>(</span>
+<span id="cb26-10"><a aria-label="10"></a>  <span class="fu">slope_row</span>(uranium_uncorrelated, <span class="st">"uncorrelated"</span>),</span>
+<span id="cb26-11"><a aria-label="11"></a>  <span class="fu">slope_row</span>(uranium_correlated, <span class="st">"exponential"</span>),</span>
+<span id="cb26-12"><a aria-label="12"></a>  <span class="fu">slope_row</span>(uranium_nugget, <span class="st">"exponential, nugget"</span>)</span>
+<span id="cb26-13"><a aria-label="13"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb26-14"><a aria-label="14"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb26-15"><a aria-label="15"></a>    <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">1</span>),</span>
+<span id="cb26-16"><a aria-label="16"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Errors"</span>, <span class="st">"Uranium coefficient"</span>, <span class="st">"SE"</span>, <span class="st">"AIC"</span>)</span>
+<span id="cb26-17"><a aria-label="17"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-uranium-gls" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-uranium-gls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> uranium <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> over the counties of Minnesota, with its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> (SE) and the model’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>.
+</figcaption><div aria-describedby="tbl-uranium-gls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Errors</th>
+<th style="text-align: right;">Uranium coefficient</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">AIC</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">uncorrelated</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">68.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exponential</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">70.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exponential, nugget</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">72.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>In <a href="#/tbl-uranium-gls" class="quarto-xref">Table&nbsp;2</a>, the three fits agree on the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> and its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a>. The models with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> have the higher <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, because they fit no better and have more parameters. Their largest <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two counties is 0.000, so they treat the counties as <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-missing-predictor" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Look for the predictor first). </span><a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residuals</a> with <a href="#/def-spatial-autocorrelation">spatial autocorrelation</a> often mean that the model lacks a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> with a spatial pattern. <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 30]</a></span> name unmeasured <a href="../chapters/Intro-to-GLMs.html#def-predictors">risk factors</a> as the reason why nearby regions tend to have similar disease <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a>. A plot of residuals against <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> doesn’t show the problem, because it leaves out the locations <span class="citation" data-cites="wood2017generalized"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 7.6]</a>, p.&nbsp;364</span>. Map the residuals, or compute <a href="#/def-morans-i">Moran’s I</a> from them.</p>
+</div>
+</section></section><section><section id="sec-location-smooth" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Smooth terms for location</h1>
+
+</section><section class="slide level2"><p>A third way is to let the mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> vary smoothly over the map. A <a href="../chapters/generalized-additive-models.html#def-gam">generalized additive model</a> can include a smooth term in two variables, such as a place’s east and north coordinates. The <code>mgcv</code> package fits one with the term <code>s(east, north, bs = "gp")</code>, a method also known as <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> process regression or kriging <span class="citation" data-cites="wood2017generalized"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 5.8.2]</a></span>.</p>
+</section><section class="slide level2"><div id="exm-location-smooth" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (A smooth map of radon)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>radon<span class="sc">$</span>east <span class="ot">&lt;-</span> counties<span class="sc">$</span>east[radon<span class="sc">$</span>county]</span>
+<span id="cb27-2"><a aria-label="2"></a>radon<span class="sc">$</span>north <span class="ot">&lt;-</span> counties<span class="sc">$</span>north[radon<span class="sc">$</span>county]</span>
+<span id="cb27-3"><a aria-label="3"></a>location_gam <span class="ot">&lt;-</span> mgcv<span class="sc">::</span><span class="fu">gam</span>(</span>
+<span id="cb27-4"><a aria-label="4"></a>  log_radon <span class="sc">~</span> floor <span class="sc">+</span></span>
+<span id="cb27-5"><a aria-label="5"></a>    <span class="fu">s</span>(east, north, <span class="at">bs =</span> <span class="st">"gp"</span>, <span class="at">k =</span> <span class="dv">40</span>) <span class="sc">+</span></span>
+<span id="cb27-6"><a aria-label="6"></a>    <span class="fu">s</span>(county, <span class="at">bs =</span> <span class="st">"re"</span>),</span>
+<span id="cb27-7"><a aria-label="7"></a>  <span class="at">data =</span> radon,</span>
+<span id="cb27-8"><a aria-label="8"></a>  <span class="at">method =</span> <span class="st">"REML"</span></span>
+<span id="cb27-9"><a aria-label="9"></a>)</span>
+<span id="cb27-10"><a aria-label="10"></a><span class="fu">stopifnot</span>(location_gam<span class="sc">$</span>converged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>This model has a smooth term for the location of the county’s center, and a <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effect</a> for the county. The random effect lets a county differ from the counties around it, however many houses it has. <a href="#/fig-location-smooth" class="quarto-xref">Figure&nbsp;11</a> maps the smooth term.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>smooth_of_location <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb28-2"><a aria-label="2"></a>  location_gam,</span>
+<span id="cb28-3"><a aria-label="3"></a>  <span class="at">newdata =</span> <span class="fu">data.frame</span>(</span>
+<span id="cb28-4"><a aria-label="4"></a>    <span class="at">floor =</span> <span class="dv">0</span>,</span>
+<span id="cb28-5"><a aria-label="5"></a>    <span class="at">county =</span> counties<span class="sc">$</span>county,</span>
+<span id="cb28-6"><a aria-label="6"></a>    <span class="at">east =</span> counties<span class="sc">$</span>east,</span>
+<span id="cb28-7"><a aria-label="7"></a>    <span class="at">north =</span> counties<span class="sc">$</span>north</span>
+<span id="cb28-8"><a aria-label="8"></a>  ),</span>
+<span id="cb28-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"terms"</span></span>
+<span id="cb28-10"><a aria-label="10"></a>)[, <span class="st">"s(east,north)"</span>]</span>
+<span id="cb28-11"><a aria-label="11"></a><span class="fu">plot_counties</span>(smooth_of_location, <span class="st">"Smooth</span><span class="sc">\n</span><span class="st">term"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-location-smooth" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-location-smooth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> smooth term for location in Minnesota, at the center of each county, in <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural log</a> units of radon.
+</figcaption><div aria-describedby="fig-location-smooth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="spatial-statistics_files/figure-revealjs/location-smooth-map-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Estimated smooth term for location in Minnesota, at the center of each county, in natural log units of radon."><img data-src="spatial-statistics_files/figure-revealjs/location-smooth-map-1.png" alt="Map of Minnesota with one color per county, for the smooth term of the model. The color changes gradually, from orange in the south and west to blue in the northeast." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-spatial-confounding" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (The uranium coefficient with and without location)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares one coefficient between two fits -->
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>uranium_gam <span class="ot">&lt;-</span> mgcv<span class="sc">::</span><span class="fu">gam</span>(</span>
+<span id="cb29-2"><a aria-label="2"></a>  log_radon <span class="sc">~</span> floor <span class="sc">+</span> log_uranium <span class="sc">+</span> <span class="fu">s</span>(county, <span class="at">bs =</span> <span class="st">"re"</span>),</span>
+<span id="cb29-3"><a aria-label="3"></a>  <span class="at">data =</span> radon,</span>
+<span id="cb29-4"><a aria-label="4"></a>  <span class="at">method =</span> <span class="st">"REML"</span></span>
+<span id="cb29-5"><a aria-label="5"></a>)</span>
+<span id="cb29-6"><a aria-label="6"></a>uranium_location_gam <span class="ot">&lt;-</span> mgcv<span class="sc">::</span><span class="fu">gam</span>(</span>
+<span id="cb29-7"><a aria-label="7"></a>  log_radon <span class="sc">~</span> floor <span class="sc">+</span> log_uranium <span class="sc">+</span></span>
+<span id="cb29-8"><a aria-label="8"></a>    <span class="fu">s</span>(east, north, <span class="at">bs =</span> <span class="st">"gp"</span>, <span class="at">k =</span> <span class="dv">40</span>) <span class="sc">+</span></span>
+<span id="cb29-9"><a aria-label="9"></a>    <span class="fu">s</span>(county, <span class="at">bs =</span> <span class="st">"re"</span>),</span>
+<span id="cb29-10"><a aria-label="10"></a>  <span class="at">data =</span> radon,</span>
+<span id="cb29-11"><a aria-label="11"></a>  <span class="at">method =</span> <span class="st">"REML"</span></span>
+<span id="cb29-12"><a aria-label="12"></a>)</span>
+<span id="cb29-13"><a aria-label="13"></a><span class="fu">stopifnot</span>(uranium_gam<span class="sc">$</span>converged, uranium_location_gam<span class="sc">$</span>converged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Uranium and location compete to explain the same pattern.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>uranium_row <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, terms) {</span>
+<span id="cb30-2"><a aria-label="2"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb30-3"><a aria-label="3"></a>    <span class="at">terms =</span> terms,</span>
+<span id="cb30-4"><a aria-label="4"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(fit)[[<span class="st">"log_uranium"</span>]],</span>
+<span id="cb30-5"><a aria-label="5"></a>    <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">vcov</span>(fit)[<span class="st">"log_uranium"</span>, <span class="st">"log_uranium"</span>])</span>
+<span id="cb30-6"><a aria-label="6"></a>  )</span>
+<span id="cb30-7"><a aria-label="7"></a>}</span>
+<span id="cb30-8"><a aria-label="8"></a>uranium_slopes <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb30-9"><a aria-label="9"></a>  <span class="fu">uranium_row</span>(uranium_gam, <span class="st">"uranium"</span>),</span>
+<span id="cb30-10"><a aria-label="10"></a>  <span class="fu">uranium_row</span>(uranium_location_gam, <span class="st">"uranium and location"</span>)</span>
+<span id="cb30-11"><a aria-label="11"></a>)</span>
+<span id="cb30-12"><a aria-label="12"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb30-13"><a aria-label="13"></a>  uranium_slopes,</span>
+<span id="cb30-14"><a aria-label="14"></a>  <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb30-15"><a aria-label="15"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Model includes"</span>, <span class="st">"Uranium coefficient"</span>, <span class="st">"SE"</span>)</span>
+<span id="cb30-16"><a aria-label="16"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-spatial-confounding" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spatial-confounding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> uranium <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>, with its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> (SE), in two models with the floor of the measurement and a <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effect</a> for the county.
+</figcaption><div aria-describedby="tbl-spatial-confounding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Model includes</th>
+<th style="text-align: right;">Uranium coefficient</th>
+<th style="text-align: right;">SE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">uranium</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">uranium and location</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>In <a href="#/tbl-spatial-confounding" class="quarto-xref">Table&nbsp;3</a>, adding location changes the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> from 0.70 to 0.49, and its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> grows. These two fits can’t say why. The smooth term may stand for causes of radon other than uranium, or it may take over part of the pattern that uranium itself makes: the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> between the counties’ uranium and the smooth term of <a href="#/exm-location-smooth" class="quarto-xref">Example&nbsp;13</a> is 0.81.</p>
+<p>The model with location also has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, 2045.9 against 2053.8. Some broad pattern therefore remains after adjusting for uranium, although neither the comparison of neighbors in <a href="#/exm-uranium-pattern" class="quarto-xref">Example&nbsp;11</a> nor the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> in <a href="#/exm-uranium-gls" class="quarto-xref">Example&nbsp;12</a> showed it.</p>
+</div>
+</section><section class="slide level2"><div id="rem-spatial-confounding" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Decide what the smooth is for). </span>A <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> that changes when location enters the model may show <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a> by location, which <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 30]</a></span> discuss for studies of regions. If the goal is to <a href="../chapters/Linear-models-overview.html#def-predicted-value">predict</a> radon, the smooth of location helps, because nearby counties are alike. If the goal is the effect of an exposure, the smooth can adjust for unmeasured causes with a spatial pattern. The smooth can also absorb part of the exposure’s own effect, if the exposure has the same pattern. Report the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> with and without the smooth, say which one answers the question, and give the reason.</p>
+</div>
+</section></section><section><section id="sec-spatial-further-reading" class="title-slide slide level1 center" data-number="7"><h1>
+<span class="header-section-number">7</span> Further reading</h1>
 
 </section><section class="slide level2"><ul>
 <li>
 <span class="citation" data-cites="wood2017generalized">Wood <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 5.8]</a></span> covers smooths for areas such as counties and for locations such as wells.</li>
 <li>
 <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 30]</a></span> cover studies that compare groups of people in different places, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">bias</a> of those studies.</li>
+<li>
+<span class="citation" data-cites="bunn2026spatial">Bunn <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is a <a href="https://spatial.andybunn.org/">free online textbook</a> with worked examples in R. It covers point patterns, <!-- check-term-links: allow: a point pattern is a set of locations, not a point estimate --> <a href="#/def-spatial-autocorrelation">spatial autocorrelation</a>, kriging, and spatial regression, mostly with environmental <a href="https://morrison-lab.github.io/sds/#def-data" class="cross-site-xref">data</a>.</li>
 </ul></section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -930,6 +1461,34 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 <div id="ref-moran1950notes" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">P. A. P. Moran, <span>“Notes on continuous stochastic phenomena,”</span> <em>Biometrika</em>, vol. 37, no. 1–2, pp. 17–23, 1950, doi: <a href="https://doi.org/10.1093/biomet/37.1-2.17">10.1093/biomet/37.1-2.17</a>.</div>
+</div>
+<div id="ref-wikipedia_covariance_function" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Covariance function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Covariance_function">https://en.wikipedia.org/wiki/Covariance_function</a>
+</div>
+</div>
+<div id="ref-wikipedia_variogram" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Variogram — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Variogram">https://en.wikipedia.org/wiki/Variogram</a>
+</div>
+</div>
+<div id="ref-pinheiro2026nlme" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">J. Pinheiro, D. Bates, and R Core Team, <em>Nlme: Linear and nonlinear mixed effects models</em>. 2026. doi: <a href="https://doi.org/10.32614/CRAN.package.nlme">10.32614/CRAN.package.nlme</a>.</div>
+</div>
+<div id="ref-wikipedia_generalized_least_squares" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Generalized least squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Generalized_least_squares">https://en.wikipedia.org/wiki/Generalized_least_squares</a>
+</div>
+</div>
+<div id="ref-wikipedia_radon" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Radon — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Radon">https://en.wikipedia.org/wiki/Radon</a>
+</div>
+</div>
+<div id="ref-bunn2026spatial" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">A. G. Bunn, <em>Spatial analysis for environmental data: An <span>R</span>-based introduction</em>. 2026. doi: <a href="https://doi.org/10.5281/zenodo.20651828">10.5281/zenodo.20651828</a>.</div>
 </div>
 </div>
 
