@@ -111,7 +111,8 @@ ggplot2::ggplot(radon_three_long) +
 
 [Partial pooling](#def-partial-pooling) moves the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a county with few houses
 much more than the estimate of a county with many houses.
-Each symbol is an estimate, and the line through it is its 95% [interval](@mcs:def-interval).
+Each symbol is an estimate,
+and the line through it is its 95% [interval](@mcs:def-interval).
 
 ::::
 
@@ -124,6 +125,6 @@ If the counties differ,
 it is too narrow even for the overall mean,
 and it does not describe any one county's mean.
 The partial-pooling interval treats $\emean$, $\evarpar$, and $\est\sigma_\alpha^2$ as known,
-so it is a little too narrow.
+so it leaves out the uncertainty from [estimating](@sds:def-estimate) them.
 
 :::
