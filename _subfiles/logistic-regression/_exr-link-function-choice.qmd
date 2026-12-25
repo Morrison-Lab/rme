@@ -4,6 +4,7 @@
 
 Two researchers are modeling the probability
 that a patient experiences a side effect,
+a [binary outcome](@sds:def-binary-var),
 as a function of dose.
 Define:
 
@@ -18,8 +19,8 @@ The two models are:
 - Researcher B uses the **log** link:
   $\logf{\pi} = \beta_0 + \beta_1 x$
 
-For each model,
-write $\pi(x)$ as an explicit function of $x$.
+Write $\pi(x)$ as an explicit function of $x$
+for each model.
 :::
 
 {{< slidebreak >}}
