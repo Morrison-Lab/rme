@@ -1,0 +1,16 @@
+:::{#exm-outcome-without-event}
+#### An outcome variable with no outcome event (counterexample)
+
+<!-- no-figure: the example contrasts two words, not two quantities -->
+
+In a study of birthweight,
+the [outcome variable](#def-outcome) is the weight of each baby in grams. <!-- check-term-links: allow: how heavy a baby is, not a weight in a weighted average -->
+This variable records how heavy a baby is,
+not whether, how often, or when something happened,
+so the study has no [outcome event](#def-outcome-event).
+
+We could make one by choosing a cutoff, <!-- check-term-links: allow: a number that splits the weights, not a rejection cutoff -->
+such as 2,500 grams.
+Being born below that weight is an outcome event, <!-- check-term-links: allow: how heavy a baby is, not a weight in a weighted average -->
+and the [binary variable](@sds:def-binary-var) that records it is a second outcome variable.
+:::

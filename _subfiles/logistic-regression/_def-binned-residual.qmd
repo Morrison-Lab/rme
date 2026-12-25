@@ -1,0 +1,21 @@
+:::{#def-binned-residual}
+#### Binned residual
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited manual and slides define it -->
+
+Sort the [observations](@sds:def-observation) by their [predicted probability](@sds:def-predicted-probability) or by a [predictor](Intro-to-GLMs.qmd#def-predictors),
+and cut the sorted list into [bins](@sds:def-bin).
+A **binned residual** $\smean{\resid}$ is the [mean](@sds:def-sample-mean) of the [response residuals](#def-response-residual-logistic) $\resid_i$ in one bin
+[@gelman2026arm; @rocke2021epi204].
+For a bin with $m$ observations,
+numbered 1 to $m$,
+
+$$
+\smean{\resid} \eqdef \avgto{i}{m} \resid_i
+$$ {#eq-binned-residual}
+
+With one observation per person,
+$\resid_i = \devof{\outvar_i}{\eprob_i}$,
+where $\outvar_i$ is the [outcome](Intro-to-GLMs.qmd#def-outcome) (coded 0 for no and 1 for yes)
+and $\eprob_i$ is the [predicted probability](@sds:def-predicted-probability).
+:::

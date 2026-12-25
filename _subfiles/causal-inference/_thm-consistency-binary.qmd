@@ -1,0 +1,8 @@
+:::{#thm-consistency-binary}
+#### The observed outcome is the potential outcome that the treatment selects
+
+If [consistency](#def-consistency) holds and $\Trtvar_i \in \{0, 1\}$,
+then the treatment that unit $i$ receives selects
+which of its two [potential outcomes](#def-potential-outcomes) is observed:
+$$\Outvar_i = \Trtvar_i \cdot \Outvar_i(1) + (1 - \Trtvar_i) \cdot \Outvar_i(0)$$ {#eq-consistency-binary}
+:::

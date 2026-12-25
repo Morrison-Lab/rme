@@ -1,0 +1,26 @@
+:::{#exm-ztp-pmf}
+#### Probability of sharing exactly one syringe, among people who shared
+
+<!-- no-figure: the result is a single probability -->
+
+In @exm-zero-truncated-poisson, $\mean_0 = `r ztp_mean0`$.
+By @prp-ztp-pmf:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\Prf{\Outvar = 1}
+&= \frac{\mean_0^{1} \expf{-\mean_0}}{\factorial{1}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+&& \text{(set } \outvar = 1 \text{)} \\
+&= \frac{`r ztp_mean0` \cdot \expf{-`r ztp_mean0`}}{1 - \expf{-`r ztp_mean0`}}
+&& \text{(substitute)} \\
+&\approx \frac{`r ztp_mean0` \cdot `r round(exp(-ztp_mean0), 4)`}{1 - `r round(exp(-ztp_mean0), 4)`}
+&& \text{(evaluate)} \\
+&\approx `r round(ztp_mean0 * exp(-ztp_mean0) / (1 - exp(-ztp_mean0)), 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ztp-pmf}
+
+Among all people, the [probability](@pds:def-probability) of sharing exactly one syringe is only
+`r round(dpois(1, ztp_mean0), 3)`.
+:::

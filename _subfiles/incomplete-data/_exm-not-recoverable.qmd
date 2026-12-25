@@ -1,0 +1,72 @@
+:::{#exm-not-recoverable}
+#### Two populations with the same data (counterexample)
+
+```{r}
+#| label: not-recoverable-values
+#| code-fold: true
+p_high_a <- round(mean(hers_ldl$LDL1 > ldl_median), 2)
+seen_high <- p_high_a * pr_high
+seen_low <- (1 - p_high_a) * pr_low
+pr_seen <- seen_high + seen_low
+p_high_b <- seen_high / pr_seen
+```
+
+Let $\Outvar = 1$ for a woman whose year 1 LDL is over `r ldl_median` mg/dL.
+Two [populations](@sds:def-population) could give the same recorded [data](@sds:def-data-set):
+
+- In population A, `r 100 * p_high_a`% of women have $\Outvar = 1$.
+  Their values are observed with [probability](@pds:def-probability) `r pr_high`,
+  and the other women's values with probability `r pr_low`.
+  Values are [missing not at random](#def-mnar).
+- In population B, `r sprintf("%.1f", 100 * p_high_b)`% of women have $\Outvar = 1$.
+  Every woman's value is observed with probability `r pr_seen`.
+  Values are [missing completely at random](#def-mcar).
+
+@fig-not-recoverable shows that both populations give `r sprintf("%.1f", 100 * seen_high)`% observed high values,
+`r sprintf("%.1f", 100 * seen_low)`% observed low values,
+and `r sprintf("%.1f", 100 * (1 - pr_seen))`% missing values.
+No function of the recorded data can return a different answer for each population,
+so the [proportion](@mds:def-proportion) with $\Outvar = 1$ isn't [recoverable](#def-recoverable) when the [mechanism](#def-missing-data-mechanism) could be either one.
+
+:::{#fig-not-recoverable}
+
+```{r}
+#| label: not-recoverable-plot
+#| code-fold: true
+#| fig-height: 3.2
+#| fig-alt: >
+#|   Two stacked horizontal bars, for populations A and B. The observed
+#|   high and observed low segments have the same lengths in both bars.
+#|   The missing part has the same total length but splits differently:
+#|   population A has more missing high values than population B.
+not_recoverable_levels <- c(
+  "observed, high", "observed, low", "missing, low", "missing, high"
+)
+data.frame(
+  population = rep(c("A", "B"), each = 4),
+  value = factor(
+    rep(not_recoverable_levels, times = 2),
+    levels = rev(not_recoverable_levels)
+  ),
+  percent = 100 * c(
+    seen_high, seen_low, 1 - p_high_a - seen_low, p_high_a - seen_high,
+    seen_high, seen_low, 1 - p_high_b - seen_low, p_high_b - seen_high
+  )
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = percent, y = population, fill = value) +
+  ggplot2::geom_col(colour = "black", width = 0.6) +
+  ggplot2::scale_fill_manual(
+    values = c("#F4C09A", "#B5D6EA", "#1F82C0", "#D55E00"),
+    guide = ggplot2::guide_legend(reverse = TRUE, nrow = 2)
+  ) +
+  ggplot2::labs(x = "Percent of women", y = "Population", fill = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Year 1 LDL in two [populations](@sds:def-population) that give the same recorded [data](@sds:def-data-set).
+The lighter segments are values that the study doesn't see.
+
+:::
+:::

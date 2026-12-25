@@ -1,0 +1,68 @@
+:::{#exm-spatial-confounding}
+#### The uranium coefficient with and without location
+
+<!-- no-figure: the example compares one coefficient between two fits -->
+
+```{r}
+#| label: spatial-confounding
+#| code-fold: show
+uranium_gam <- mgcv::gam(
+  log_radon ~ floor + log_uranium + s(county, bs = "re"),
+  data = radon,
+  method = "REML"
+)
+uranium_location_gam <- mgcv::gam(
+  log_radon ~ floor + log_uranium +
+    s(east, north, bs = "gp", k = 40) +
+    s(county, bs = "re"),
+  data = radon,
+  method = "REML"
+)
+stopifnot(uranium_gam$converged, uranium_location_gam$converged)
+```
+
+Uranium and location compete to explain the same pattern.
+
+:::{#tbl-spatial-confounding}
+
+```{r}
+#| label: spatial-confounding-table
+#| code-fold: true
+uranium_row <- function(fit, terms) {
+  data.frame(
+    terms = terms,
+    slope = coef(fit)[["log_uranium"]],
+    se = sqrt(vcov(fit)["log_uranium", "log_uranium"])
+  )
+}
+uranium_slopes <- rbind(
+  uranium_row(uranium_gam, "uranium"),
+  uranium_row(uranium_location_gam, "uranium and location")
+)
+knitr::kable(
+  uranium_slopes,
+  digits = 2,
+  col.names = c("Model includes", "Uranium coefficient", "SE")
+)
+```
+
+[Estimated](@sds:def-estimate) uranium [coefficient](Intro-to-GLMs.qmd#def-linear-predictor),
+with its [standard error](@sds:def-standard-error) (SE),
+in two models with the floor of the measurement and a [random effect](intro-multilevel-models.qmd#def-random-effect) for the county.
+
+:::
+
+In @tbl-spatial-confounding,
+adding location changes the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) from `r sprintf("%.2f", uranium_slopes$slope[1])` to `r sprintf("%.2f", uranium_slopes$slope[2])`,
+and its [standard error](@sds:def-standard-error) grows.
+These two fits can't say why.
+The smooth term may stand for causes of radon other than uranium,
+or it may take over part of the pattern that uranium itself makes:
+the [correlation](@pds:def-correlation) between the counties' uranium and the smooth term of @exm-location-smooth is `r sprintf("%.2f", cor(counties$log_uranium, smooth_of_location))`.
+
+The model with location also has the smaller [AIC](@sds:def-aic),
+`r sprintf("%.1f", AIC(uranium_location_gam))` against `r sprintf("%.1f", AIC(uranium_gam))`.
+Some broad pattern therefore remains after adjusting for uranium,
+although neither the comparison of neighbors in @exm-uranium-pattern
+nor the [correlated](@pds:def-correlation) [errors](@pds:def-deviation-pop-mean) in @exm-uranium-gls showed it.
+:::

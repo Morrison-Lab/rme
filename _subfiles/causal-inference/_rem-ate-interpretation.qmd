@@ -1,0 +1,8 @@
+:::{#rem-ate-interpretation}
+#### Interpretation of the ATE
+
+The ATE represents the average causal effect of treatment
+compared with control,
+averaged over all units in the population
+(both those who would and would not actually receive treatment).
+:::

@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+
+<!-- check-example-placement: allow: the two examples right before this theorem show the claim and what fails without it -->
+
+:::{#thm-ps-balances}
+#### The propensity score is a balancing score
+
+The [propensity score](#def-propensity-score) $e(\vec{L})$ is a [balancing score](#def-balancing-score)
+[@rosenbaum1983central]:
+
+$$\Trtvar \ind \vec{L} \given e(\vec{L})$$ {#eq-ps-balances}
+
+:::
