@@ -1,0 +1,15 @@
+:::{#fig-beetles_4}
+
+```{r}
+lm2 <- beetles_long |> lm(formula = outcome ~ log(dose))
+f_linearlog <- function(x) predict(lm2, newdata = data.frame(dose = log10(x)))
+
+plot3 <- plot2 +
+  expand_limits(x = c(40, 100)) +
+  geom_function(fun = f_linearlog, aes(col = "Log-transform dose"))
+(plot3 + expand_limits(x = c(40, 100))) |> print()
+```
+
+Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles]
+
+:::
