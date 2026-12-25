@@ -1,0 +1,23 @@
+:::{#def-modified-disjunctive-cause}
+#### Modified disjunctive cause criterion
+
+<!-- def-prose-ok: a procedure for choosing covariates -->
+
+The **modified disjunctive cause criterion** chooses the [covariates](Intro-to-GLMs.qmd#def-predictors) to adjust for
+from what we know about causes, in three steps
+[@vanderweele2019principles;
+@wiktionary_modified;
+@wiktionary_disjunctive;
+@wiktionary_cause;
+@wiktionary_criterion]:
+
+1. Include each covariate
+   that causes the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), or both.
+2. Leave out any variable
+   that we know is an [instrumental variable](#def-instrumental-variable).
+3. Include any proxy (a measured stand-in)
+   for an unmeasured variable
+   that causes both the exposure and the outcome.
+
+All of the candidates must come before the exposure.
+:::
