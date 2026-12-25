@@ -1,0 +1,23 @@
+::: {#exr-prac-glm-components-gamma}
+#### Identifying GLM components for a positive outcome
+
+Consider modeling a [continuous](@sds:def-continuous-var), strictly positive [outcome](Intro-to-GLMs.qmd#def-outcome)
+using a gamma distribution and [log link](Intro-to-GLMs.qmd#def-link-function).
+
+Identify the three components of the [GLM](Intro-to-GLMs.qmd#def-glm), <!-- check-term-links: allow: "Identify" is an instruction here -->
+as in [Exercise @exr-prac-glm-components].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Gamma regression with log link: <!-- check-term-links: allow: this is the gamma GLM, not the gamma AFT model of the survival chapters -->
+
+1. **[Outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution)**: $\Outvar_i \given \vx_i \simind \text{Gamma}(\text{mean} = \mean_i)$
+2. **[Link function](Intro-to-GLMs.qmd#def-link-function)**: [log link](Intro-to-GLMs.qmd#def-link-function), $\linkf{\mean} = \logf{\mean}$
+3. **[Linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)**: $\lincomp_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}$
+
+The [mean function](@sds:def-mean-function) is: $\mean_i = \e{\lincomp_i}$.
+
+:::
