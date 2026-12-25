@@ -49,6 +49,8 @@
         navContainer.appendChild(button);
       }
       header.appendChild(panel);
+
+      copyTypesetMath(list, panel);
     }
 
     function buildToggleButton() {
@@ -78,13 +80,48 @@
       panel.id = "mobile-toc-panel";
       panel.className = "mobile-toc-panel";
 
-      // Clone only the list (not the heading) so no element ids are duplicated.
+      // Clone only the list (not the heading), and drop the ids of its links,
+      // so no element ids are duplicated.
+      var copy = list.cloneNode(true);
+      copy.querySelectorAll("[id]").forEach(function (el) {
+        el.removeAttribute("id");
+      });
+
+      // Quarto opens a collapsed sublist in the original as the reader scrolls,
+      // but it doesn't know about this copy, so open every sublist here.
+      copy.querySelectorAll("ul.collapse").forEach(function (el) {
+        el.classList.remove("collapse");
+      });
+
       var nav = document.createElement("nav");
       nav.setAttribute("aria-label", label);
-      nav.appendChild(list.cloneNode(true));
+      nav.appendChild(copy);
       panel.appendChild(nav);
 
       return panel;
+    }
+
+    // MathJax collects the page's formulas before this panel exists, so it
+    // never typesets the panel's copies and they stay raw TeX. Once it has
+    // typeset the page, copy each finished formula over from the original list.
+    // A copy has none of MathJax's event handlers, so drop its tab stop: the
+    // link around it is what a keyboard user needs to reach.
+    function copyTypesetMath(list, panel) {
+      var startup = window.MathJax && window.MathJax.startup;
+      if (!startup || !startup.promise) {
+        return;
+      }
+
+      startup.promise.then(function () {
+        var copies = panel.querySelectorAll("span.math");
+        list.querySelectorAll("span.math").forEach(function (original, i) {
+          var typeset = original.cloneNode(true);
+          typeset.querySelectorAll("[tabindex]").forEach(function (el) {
+            el.removeAttribute("tabindex");
+          });
+          copies[i].replaceWith(typeset);
+        });
+      });
     }
 
     function wireToggle(button, panel) {

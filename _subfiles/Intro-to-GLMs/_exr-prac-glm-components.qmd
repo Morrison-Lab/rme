@@ -1,50 +1,9 @@
-::: {#exr-prac-glm-components}
-#### Identifying GLM components
-(adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 5)
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-glm-components-binary.qmd >}}
 
-For each of the following scenarios,
-identify the three components of the GLM:
-(1) the outcome distribution,
-(2) the link function $g(\cdot)$,
-and (3) the linear predictor $\eta = \vx \cdot \vb$.
+{{< slidebreak >}}
 
-**(a)** Modeling the probability of a binary outcome (disease/no disease)
-as a function of continuous predictors,
-using the logit link.
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-glm-components-count.qmd >}}
 
-**(b)** Modeling count data (number of events per person-year)
-as a function of continuous predictors,
-using the log link.
+{{< slidebreak >}}
 
-**(c)** Modeling a continuous, strictly positive outcome
-using a gamma distribution and log link.
-:::
-
-::: {.solution}
-
-**(a)** Logistic regression:
-
-1. **Outcome distribution**: $Y_i \mid \vx_i \simind \text{Bernoulli}(\pi_i)$
-2. **Link function**: logit link, $g(\pi) = \logf{\pi/(1-\pi)}$
-3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
-
-The mean function (inverse link) is:
-$\pi_i = \expit(\eta_i) = \frac{e^{\eta_i}}{1 + e^{\eta_i}}$.
-
-**(b)** Poisson (log-linear) regression:
-
-1. **Outcome distribution**: $Y_i \mid \vx_i \simind \Pois(\mu_i)$
-2. **Link function**: log link, $g(\mu) = \logf{\mu}$
-3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
-
-The mean function (inverse link) is: $\mu_i = e^{\eta_i}$.
-
-**(c)** Gamma regression with log link:
-
-1. **Outcome distribution**: $Y_i \mid \vx_i \simind \text{Gamma}(\text{mean} = \mu_i)$
-2. **Link function**: log link, $g(\mu) = \logf{\mu}$
-3. **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
-
-The mean function is: $\mu_i = e^{\eta_i}$.
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-glm-components-gamma.qmd >}}

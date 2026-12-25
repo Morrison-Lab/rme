@@ -1,0 +1,12 @@
+::: {#def-semi-parametric-model}
+#### Semi-parametric model
+
+<!-- def-prose-ok: a class of models, described by its two parts -->
+
+A **semi-parametric model** is a family of [probability distributions](@pds:def-distribution)
+whose description has two parts [@wikipedia_semi-parametric_model]:
+
+- one or more parameters
+- an unknown function, whose shape the model leaves unspecified
+
+:::
