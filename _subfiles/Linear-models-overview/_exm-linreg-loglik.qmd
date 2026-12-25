@@ -4,9 +4,9 @@
 <!-- no-figure: the example evaluates one number from the data. -->
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-we evaluate the [log-likelihood](@sds:def-loglik) at the fitted coefficients $\evb$
+we evaluate the [log-likelihood](@sds:def-loglik) at the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\evb$
 and at $\ss = `r round(mean(resid(bw_lm2)^2))`$ g$^2$,
-the average of the squared deviations from the fitted means:
+the average of the squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted):
 
 ```{r}
 #| label: exm-linreg-loglik-calc
@@ -19,7 +19,7 @@ sum(ll_i)
 logLik(bw_lm2)
 ```
 
-The first baby has $\eps_1 = `r round(ll_eps[[1]], 1)`$ g,
+At these values, the first baby has $\eps_1 = `r round(ll_eps[[1]], 1)`$ g,
 so it contributes $\llik_1 = `r round(ll_i[[1]], 2)`$.
 The `r length(ll_i)` contributions add up to $\llik = `r round(sum(ll_i), 2)`$,
 which is the value that `logLik()` reports.

@@ -4,8 +4,8 @@
 <!-- no-figure: the example evaluates the mean function at one age. -->
 
 Suppose that the mean birthweight of boys born at $\predvar$ weeks is
-$\E{\outcomevar | \Predvar = \predvar} = 120 \predvar - 1700$ g.
-This [mean function](@sds:def-mean-function) is the signal.
+$\E{\Outvar | \Predvar = \predvar} = 120 \predvar - 1700$ g.
+The signal is this [mean function](@sds:def-mean-function).
 At 38 weeks it equals $120 \times 38 - 1700 = `r 120 * 38 - 1700`$ g for every boy.
 The difference between one boy's weight and `r 120 * 38 - 1700` g is his [deviation](#def-deviation-subpop-mean),
 which is not part of the signal.

@@ -14,10 +14,10 @@ hat_fit_1 <- sum(hat_bw[1, ] * bw$weight)
 
 The first baby is a girl born at `r bw$age[[1]]` weeks.
 Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted sum of all the birthweights,
-with the first row of $\hatmat$ as the weights:
+with the first [row](@lads:def-matrix-row) of $\hatmat$ as the [weights](@lads:def-weight):
 
 $$
-\fitted_1 = \sum_{j=1}^{`r nrow(bw)`} \leverage{1j} \outcome_j = `r round(hat_fit_1)` \text{ g}
+\fitted_1 = \sumto{j}{`r nrow(bw)`} \leverage{1j} \outvar_j = `r round(hat_fit_1)` \text{ g}
 $$ {#eq-hat-matrix-bw-fitted}
 
 `fitted(bw_lm2)` gives the same value, `r round(fitted(bw_lm2)[[1]])` g.
@@ -46,7 +46,7 @@ bw |>
   theme(legend.position = "bottom")
 ```
 
-Weight of each baby in the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the first baby
+[Weight](@lads:def-weight) of each baby in the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the first baby
 
 :::
 

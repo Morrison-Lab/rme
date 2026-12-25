@@ -1,12 +1,4 @@
-:::{.notes}
-
-In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs),
-we learned how to fit outcome-only models of the form $p(X=x|\theta)$
-to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) data $\vx = (x_1,…,x_n)$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
-
-Now, we apply the same procedure to [linear regression models](#def-lm-general-form):
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-1.qmd >}}
 
 ---
 
@@ -363,9 +355,7 @@ $$ {#eq-linreg-score}
 
 ---
 
-::: notes
-Let's switch to matrix-vector notation:
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-2.qmd >}}
 
 The sum of squared deviations can be rewritten in vector notation using the inner product:
 
@@ -393,9 +383,7 @@ $$
 
 ---
 
-::: notes
-We will use some results from [vector calculus](https://morrison-lab.github.io/mds/vector-calculus.html):
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-3.qmd >}}
 
 Differentiating each term in the expanded sum-of-squared-deviations quadratic form with respect to $\vb$:
 

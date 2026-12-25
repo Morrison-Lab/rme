@@ -4,7 +4,7 @@
 <!-- no-figure: the example solves one linear system. -->
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-the solution of $\paren{\tp{\mX}\mX}\evb = \tp{\mX}\vy$ is the same as the output of `lm()`:
+$\inv{\stprod{\mX}} \ccprod{\mX}{\vy}$ gives the same coefficients as `lm()`:
 
 ```{r}
 #| label: exm-linreg-ols-calc
@@ -15,5 +15,5 @@ cbind(by_hand = ols_by_hand, lm = coef(bw_lm2))
 ```
 
 For example,
-the [estimated](@sds:def-estimate) slope for girls is `r round(ols_by_hand[["age"]], 1)` g per week either way.
+the [estimated](@sds:def-estimate) [slope](@mds:def-slope) for girls is `r round(ols_by_hand[["age"]], 1)` g per week either way.
 :::

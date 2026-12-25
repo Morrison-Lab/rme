@@ -17,7 +17,7 @@ sqrt(diag(vcov(bw_lm2)))
 
 The entry for the [intercept term](@mds:def-intercept) is
 $-`r nrow(bw)` / `r round(sigma(bw_lm2)^2)` = `r signif(hess_bw[1, 1], 3)`$.
-The square roots of the diagonal of $\inv{-\hess}$ are the [standard errors](@sds:def-standard-error) that R reports:
-for the slope for girls,
+The [square roots](@mds:def-square-root) of the diagonal of $\inv{-\hess}$ are the [standard errors](@sds:def-standard-error) that R reports:
+for the [slope](@mds:def-slope) for girls,
 both are `r round(sqrt(diag(vcov(bw_lm2)))[["age"]], 1)` g per week.
 :::

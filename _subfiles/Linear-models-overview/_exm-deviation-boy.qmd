@@ -3,16 +3,15 @@
 
 <!-- no-figure: the example is one subtraction. -->
 
-We never know the true mean of a subpopulation in real [data](@sds:def-data-set),
-so suppose that boys born at 38 weeks weigh 2,860 g on average.
-
 ```{r}
 #| label: exm-deviation-boy-calc
-#| code-fold: true
+#| include: false
 boy_mean <- 2860
 boy_weight <- bw$weight[bw$sex == "male" & bw$age == 38][[1]]
 ```
 
+We never know the true mean of a subpopulation in real [data](@sds:def-data-set),
+so suppose that boys born at 38 weeks weigh `r boy_mean` g on average.
 One boy in the birthweight data was born at 38 weeks and weighed `r boy_weight` g.
 His deviation is
 $`r boy_weight` - `r boy_mean` = `r boy_weight - boy_mean`$ g:

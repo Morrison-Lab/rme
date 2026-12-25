@@ -12,15 +12,15 @@ the [intercept term](@mds:def-intercept), male, age, and their product.
 #| code-fold: show
 se_mean_x <- c(1, 1, 40, 40)
 se_mean_var <- drop(t(se_mean_x) %*% vcov(bw_lm2) %*% se_mean_x)
-se_mean_r <- predict(
+se_mean_predict <- predict(
   bw_lm2,
   newdata = data.frame(sex = "male", age = 40),
   se.fit = TRUE
 )$se.fit
 ```
 
-The estimated [variance](@pds:def-variance) $\tp{\vx}\hat{\Sigma}\vx$ is `r round(se_mean_var)` g$^2$,
+The estimated [variance](@pds:def-variance) $\qform{\hat{\Sigma}}{\vx}$ is `r round(se_mean_var)` g$^2$,
 so the [standard error](@sds:def-standard-error) is
 $\sqrt{`r round(se_mean_var)`} = `r round(sqrt(se_mean_var), 1)`$ g.
-`predict()` reports the same value, `r round(se_mean_r, 1)` g.
+`predict()` reports the same value, `r round(se_mean_predict, 1)` g.
 :::

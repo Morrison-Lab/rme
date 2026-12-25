@@ -1,7 +1,7 @@
 ::::{#exm-lm-general-form}
 #### Birthweights of girls
 
-The Dobson `birthweight` [data](@sds:def-data-set) [@dobson4e, Example 2.2.2] hold the birthweights $\outcomevar_i$ (in grams)
+The Dobson `birthweight` [data](@sds:def-data-set) [@dobson4e, Example 2.2.2] hold the birthweights $\outvar_i$ (in grams)
 and gestational ages $\predvar_i$ (in weeks) of 12 girls.
 
 ```{r}
@@ -17,7 +17,7 @@ girls_mean_38 <- coef(girls_lm)[[1]] + coef(girls_lm)[[2]] * 38
 
 A straight line [fitted](@sds:def-fitted-model) to these data gives a model with $p = 1$ [covariate](@sds:def-covariate):
 
-- the random part is $\outcomevar_i | \predvar_i \simind \Normal(\mean_i, `r round(sigma(girls_lm))`^2)$;
+- the random part is $\Outvar_i | \predvar_i \simind \Normal(\mean_i, `r round(sigma(girls_lm))`^2)$;
 - the systematic part is $\mean_i = `r round(coef(girls_lm)[[1]])` + `r round(coef(girls_lm)[[2]], 1)` \predvar_i$.
 
 At 38 weeks,
