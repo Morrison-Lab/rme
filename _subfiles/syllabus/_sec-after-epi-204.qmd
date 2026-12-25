@@ -1,10 +1,12 @@
 Congratulations on finishing Epi 204!
 Here is what we suggest next:
 
-1. Pass the written pre-qualifying exam (PQE), which is the first goal for PhD students.
+1. Pass the written pre-qualifying exam (PQE).
+   This exam is the first goal for PhD students.
    Make a summer study schedule that starts by early July
    and continues steadily until the exam.
-2. Take Epi 208, "Analysis and Interpretation of Epidemiologic Data", if you have not taken it already. <!-- check-term-links: allow: a course title -->
+2. Take Epi 208, "Analysis and Interpretation of Epidemiologic Data", <!-- check-term-links: allow: a course title -->
+   if you have not taken it already.
 3. Take the statistics courses that your research needs. <!-- check-term-links: allow: the academic field, not a function of the data -->
 
 You should be well prepared for many of the undergraduate STA courses numbered 100 to 199.
