@@ -1,9 +1,18 @@
-As usual, by [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt), we have:
-
 :::{#lem-score-logistic}
 
 #### Score function decomposes over observations
 
+If the observations are [independent](@pds:def-indpt),
+then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of the score components of the observations:
+
+$$
+\brown{\vec{\llik'}(\vb)} = \sumin \magenta{\vec{\llik'_i}(\vb)},
+\qquad \magenta{\vec{\llik'_i}(\vb)} \eqdef \deriv{\vb} \llik_i(\vb)
+$$ {#eq-score-logistic-sum}
+
+:::
+
+::: proof
 $$
 \ba
 \brown{\vec{\llik'}(\vb)}
@@ -14,7 +23,7 @@ $$
 \\ &=      \sumin \deriv{\vb} \llik_i(\vb)
 && \text{(linearity of differentiation)}
 \\ &=      \sumin \magenta{\vec{\llik'_i}(\vb)}
-&& \text{(definition: } \magenta{\vec{\llik'_i}} \eqdef \deriv{\vb} \llik_i \text{)}
+&& \text{(definition of the score component)}
 \ea
-$$
+$$ {#eq-score-logistic-sum-proof}
 :::

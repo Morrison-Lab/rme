@@ -1,0 +1,47 @@
+:::{#exm-logistic-score-comp}
+#### Score components of two observations
+
+<!-- no-figure: arithmetic with two observations, which has no curve or data to plot -->
+
+Suppose that a model has an [intercept](#def-linear-predictor) and one covariate,
+and that we evaluate the score at $\vb = \mathbf{0}_{2 \times 1}$.
+Then each [log-odds](#def-logodds) is $\logodds_i = \vx_i \cdot \vb = 0$,
+so each fitted probability is $\mean_i = \prob_i = \expitf{0} = 1/2$.
+
+Observation 1 has covariate vector $\vx_1 = \tp{(1, 2)}$ and an event ($\outvar_1 = 1$).
+Its error is $\err_1 = 1 - 1/2 = 1/2$, and @thm-logistic-score-comp gives:
+
+$$
+\ba
+\vec{\llik_1'}(\vb)
+&= \vx_1 \err_1
+&& \text{(score component for one observation)}
+\\
+&= \ub{\pmat{1 \\ 2}}_{2 \times 1} \cdot \frac{1}{2}
+&& \text{(substitute } \vx_1 \text{ and } \err_1 \text{)}
+\\
+&= \ub{\pmat{1/2 \\ 1}}_{2 \times 1}
+&& \text{(scalar multiplication)}
+\ea
+$$ {#eq-logistic-score-comp-exm-1}
+
+Observation 2 has covariate vector $\vx_2 = \tp{(1, 3)}$ and no event ($\outvar_2 = 0$).
+Its error is $\err_2 = 0 - 1/2 = -1/2$, so:
+
+$$
+\ba
+\vec{\llik_2'}(\vb)
+&= \vx_2 \err_2
+&& \text{(score component for one observation)}
+\\
+&= \ub{\pmat{1 \\ 3}}_{2 \times 1} \cdot \paren{-\frac{1}{2}}
+&& \text{(substitute } \vx_2 \text{ and } \err_2 \text{)}
+\\
+&= \ub{\pmat{-1/2 \\ -3/2}}_{2 \times 1}
+&& \text{(scalar multiplication)}
+\ea
+$$ {#eq-logistic-score-comp-exm-2}
+
+The event pulls both coefficients up,
+and the non-event pulls both down.
+:::

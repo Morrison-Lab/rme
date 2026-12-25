@@ -48,14 +48,10 @@ $$
 \\ &= y_i \eta_i - \logf{1+\odds_i}
 && \text{(log of a reciprocal)}
 \ea
-$$
+$$ {#eq-logistic-loglik-component-steps}
 
 :::
 
-:::{#lem-logistic-loglik-component}
+{{< slidebreak >}}
 
-#### Per-observation log-likelihood component
-
-$$\llik_i(\pi_i) = y_i \eta_i - \logf{1+\odds_i}$$
-
-:::
+{{< include _subfiles/logistic-regression/_lem-logistic-loglik-component.qmd >}}

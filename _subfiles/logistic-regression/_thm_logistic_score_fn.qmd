@@ -1,22 +1,39 @@
-Finally, 
-combining @lem-score-logistic and @thm-logistic-score-comp, 
-we have:
-
 :::{#thm-logistic-score-fn}
 
 #### Logistic-model score function
 
+Let $\ub{\mX}_{n \times (p+1)}$ be the [design matrix](@sds:def-design-matrix), whose $i^{th}$ row is $\tp{\vx_i}$,
+and let $\ub{\veps}_{n \times 1}$ be the vector of the errors $\eps_i$.
+Then:
+
+$$
+\brown{\vec{\llik'}(\vb)}
+= \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{\eps_i}_{1 \times 1}
+= \brown{\ub{\tp{\mX}}_{(p+1) \times n} \ub{\veps}_{n \times 1}}
+$${#eq-logit-score}
+
+:::
+
+::: proof
+Combine @lem-score-logistic and @thm-logistic-score-comp:
+
 $$
 \ba
-\brown{\vec{\llik'}(\vb)} &= \sumin \magenta{\llik_i'(\vb)}
+\brown{\vec{\llik'}(\vb)} &= \sumin \magenta{\vec{\llik_i'}(\vb)}
 && \text{(the score decomposes over observations)}
 \\
 &= \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{\eps_i}_{1 \times 1}
 && \text{(score component for one observation)}
 \\
-&= \brown{\ub{\mX\'}_{(p+1) \times n} \ub{\veps}_{n \times 1}}
-&& \text{(matrix form: } \sumin \vx_i \eps_i = \mX\'\veps \text{)}
+&= \ub{\pmat{\vx_1 & \cdots & \vx_n}}_{(p+1) \times n} \ub{\pmat{\eps_1 \\ \vdots \\ \eps_n}}_{n \times 1}
+&& \text{(definition of matrix-vector multiplication)}
+\\
+&= \brown{\ub{\tp{\mX}}_{(p+1) \times n} \ub{\veps}_{n \times 1}}
+&& \text{(the columns of } \tp{\mX} \text{ are the rows of } \mX \text{)}
 \ea
-$${#eq-logit-score}
-
+$$ {#eq-logit-score-proof}
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-fn.qmd >}}
