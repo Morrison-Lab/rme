@@ -1,0 +1,11 @@
+:::{#thm-schoenfeld-sum}
+#### The sum of the Schoenfeld residuals of each predictor is zero
+
+Suppose that there are no tied event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and that the [estimated](@sds:def-estimate) [coefficients](@lads:def-linear-combination) $\evb$ make the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) zero, $\score^*(\evb) = \mathbf{0}_{p \times 1}$. <!-- check-prose-symbols: allow: the display equation shows it -->
+Then the [sum](@mds:def-summation) of the [Schoenfeld residuals](#def-schoenfeld-residual) over the $K$ subjects who fail is zero for each [predictor](Intro-to-GLMs.qmd#def-predictors) $k$:
+
+$$
+\sumto{i}{K} r^S_{ik} = 0
+$$ {#eq-schoenfeld-sum}
+:::

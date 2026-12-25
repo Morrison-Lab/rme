@@ -11,6 +11,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing -->
+
 # Acknowledgements {.unnumbered}
 
 This chapter is adapted from [@vittinghoff2e, Chapter 9]
@@ -195,6 +197,10 @@ and should not adjust for
 :::
 
 {{< include _subfiles/causal-inference/_sec_regression_adjustment.qmd >}}
+
+## Example: regression adjustment for LDL in HERS {#sec-causal-hers-ldl-adj}
+
+{{< include _subfiles/causal-inference/_exm-hers-ldl-gcomp.qmd >}}
 
 ## Measurement error {#sec-causal-measurement-error}
 

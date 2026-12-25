@@ -1,0 +1,60 @@
+:::{#exm-schoenfeld-four}
+#### Schoenfeld residuals for four subjects
+
+<!-- no-figure: three subtractions -->
+
+The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd#tbl-cox-four) chapter fits a [Cox model](proportional-hazards-models.qmd#def-ph-model) to four subjects.
+Subjects A, B, and C fail at years 2, 4, and 5,
+and subject D leaves at year 7 without failing.
+A and C are exposed.
+
+```{r}
+#| label: cox-four-residuals
+cox_four <- data.frame(
+  subject = c("A", "B", "C", "D"),
+  years = c(2, 4, 5, 7),
+  event = c(1, 1, 1, 0),
+  exposed = c(1, 0, 1, 0)
+)
+cox_four_fit <- survival::coxph(
+  survival::Surv(years, event) ~ exposed,
+  data = cox_four
+)
+residuals(cox_four_fit, type = "schoenfeld")
+```
+
+```{r}
+#| label: cox-four-schoenfeld-values
+#| code-fold: true
+stopifnot(cox_four_fit$iter < 20)
+cox_four_ratio <- exp(coef(cox_four_fit)[["exposed"]])
+# exposed subjects' share of the risk scores at each event time:
+cox_four_share <- cox_four_ratio / (c(1, 2, 1) + cox_four_ratio)
+cox_four_schoenfeld <- c(1, 0, 1) - round(cox_four_share, 3)
+stopifnot(
+  all.equal(
+    c(1, 0, 1) - cox_four_share,
+    unname(residuals(cox_four_fit, type = "schoenfeld"))
+  )
+)
+```
+
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](@sds:def-estimate) is `r sprintf("%.3f", cox_four_ratio)`.
+Subject B fails
+while B, C, and D are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+Only C is exposed,
+so the [weighted average](@lads:def-weighted-average) of exposure at year 4 is
+
+$$
+\samplemean{\predvar}{2}
+= \frac{`r sprintf("%.3f", cox_four_ratio)`}{1 + `r sprintf("%.3f", cox_four_ratio)` + 1}
+\approx `r sprintf("%.3f", cox_four_share[2])`
+$$ {#eq-cox-four-schoenfeld-mean}
+
+B is unexposed,
+so the [Schoenfeld residual](#def-schoenfeld-residual) of B is $0 - `r sprintf("%.3f", cox_four_share[2])` = `r sprintf("%.3f", cox_four_schoenfeld[2])`$.
+The same steps give $1 - `r sprintf("%.3f", cox_four_share[1])` = `r sprintf("%.3f", cox_four_schoenfeld[1])`$ for A,
+and $1 - `r sprintf("%.3f", cox_four_share[3])` = `r sprintf("%.3f", cox_four_schoenfeld[3])`$ for C.
+Subject D didn't fail,
+so D has no Schoenfeld residual.
+:::

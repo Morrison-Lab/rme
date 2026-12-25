@@ -1,0 +1,16 @@
+::: {#tbl-glm-families}
+
+Family | Links
+------ | ------
+gaussian | **identity**, log, inverse
+binomial | **logit**, probit, cauchit, log, cloglog
+gamma | **inverse**, identity, log
+inverse.gaussian | **1/mu^2**, inverse, identity, log
+Poisson | **log**, identity, sqrt
+quasi | **identity**, logit, probit, cloglog, inverse, log, 1/mu^2 and sqrt
+quasibinomial | **logit**, probit, identity, cloglog, inverse, log, 1/mu^2 and sqrt
+quasipoisson | **log**, identity, logit, probit, cloglog, inverse, 1/mu^2 and sqrt
+
+Families and link functions available in R's `glm()`
+
+:::

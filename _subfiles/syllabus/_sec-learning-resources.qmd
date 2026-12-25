@@ -14,7 +14,7 @@ Guides to learning R:
   package such as SPSS or SAS, RStudio's [Thomas
   Mock](https://twitter.com/thomas_mock) has created a free video
   webinar titled [A Gentle Introduction to Tidy Statistics In
-  R](https://resources.rstudio.com/webinars/a-gentle-introduction-to-tidy-statistics-in-r). 
+  R](https://cloud.rstudio.com/resources/webinars/a-gentle-introduction-to-tidy-statistics-in-r/). 
 
 - "What They Forgot to Teach You About R": <https://rstats.wtf/>
 

@@ -1,0 +1,18 @@
+```{r}
+#| label: hers-data-setup
+#| include: false
+
+library(dplyr)
+
+hers <- rmb::hers |> haven::zap_labels()
+
+hers_ldl <-
+  hers |>
+  filter(!is.na(LDL)) |>
+  mutate(
+    HT = factor(HT, levels = c(0, 1), labels = c("Placebo", "HT")),
+    statins = factor(statins, levels = c(0, 1), labels = c("No", "Yes")),
+    diabetes = factor(diabetes, levels = c(0, 1), labels = c("No", "Yes")),
+    smoking = factor(smoking, levels = c(0, 1), labels = c("No", "Yes"))
+  )
+```
