@@ -1,0 +1,16 @@
+:::{#def-spatial-weights}
+#### Spatial weight
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article explains it -->
+
+The **spatial weight** $w_{ij}$ says how strongly place $i$ is connected to place $j$
+[@wikipedia_spatial_weight_matrix].
+A place isn't its own neighbor,
+so $w_{ii} = 0$.
+One common choice is the [indicator](@sds:def-indicator-variable) of a shared border:
+
+$$
+w_{ij} \eqdef \indicp{i \text{ and } j \text{ share a border}}
+$$ {#eq-spatial-weights}
+
+:::

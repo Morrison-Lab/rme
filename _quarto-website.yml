@@ -36,6 +36,7 @@ project:
     - chapters/automated-predictor-selection.qmd
     - chapters/intro-multilevel-models.qmd
     - chapters/generalized-additive-models.qmd
+    - chapters/spatial-statistics.qmd
     - chapters/time-to-event-models.qmd
     - chapters/intro-to-survival-analysis.qmd
     - chapters/nonparametric-survival-analysis.qmd
@@ -152,6 +153,8 @@ website:
             href: chapters/intro-multilevel-models.qmd
           - text: "Generalized Additive Models"
             href: chapters/generalized-additive-models.qmd
+          - text: "Spatial Statistics"
+            href: chapters/spatial-statistics.qmd
           - text: "---"
           - text: "Survival Analysis"
           - text: "Time to Event Models"
@@ -244,6 +247,7 @@ website:
           - chapters/automated-predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
           - chapters/generalized-additive-models.qmd
+          - chapters/spatial-statistics.qmd
       - section: "Survival Analysis"
         contents:
           - chapters/time-to-event-models.qmd

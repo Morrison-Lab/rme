@@ -1,0 +1,140 @@
+---
+title: "Spatial Statistics"
+subtitle: "When nearby observations are alike"
+format:
+  html: default
+  revealjs:
+    output-file: spatial-statistics-slides.html
+  pdf:
+    output-file: spatial-statistics-handout.pdf
+  docx:
+    output-file: spatial-statistics-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: R loads every CSV file in data/ as a data set, so a sources record there breaks the package build; the pull request description lists the sources surveyed -->
+
+Much epidemiologic [data](@sds:def-data-set) comes with locations:
+a patient's county,
+a sampled well,
+a clinic with a reported case.
+Nearby places often have similar [outcomes](Intro-to-GLMs.qmd#def-outcome),
+because they share soil, weather, laws, and neighbors.
+Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) can then make [standard errors](@sds:def-standard-error) too small
+[@rms2e, Section 7.4],
+as @thm-correlated-mean shows for the mean.
+
+The main sources are @wood2017generalized and @me4 [Chapter 30].
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
+
+- the [radon data](intro-multilevel-models.qmd#exm-radon-data)
+
+From [Probability for Data Science](https://morrison-lab.github.io/pds/):
+
+- [covariance](@pds:def-cov) and [correlation](@pds:def-correlation)
+:::
+
+{{< include _subfiles/spatial-statistics/_setup-minnesota.qmd >}}
+
+# Patterns on a map {#sec-spatial-patterns}
+
+<!-- No slidebreak here: the heading shares its slide with the exm-radon-map div. -->
+
+{{< include _subfiles/spatial-statistics/_exm-radon-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_def-spatial-autocorrelation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-spatial-autocorrelation.qmd >}}
+
+# Measuring spatial autocorrelation {#sec-measuring-spatial-autocorrelation}
+
+A single number for the pattern on a map lets us ask
+whether the pattern could be due to chance.
+First we need a rule for
+which places are near each other.
+
+## Neighbors and Moran's I {#sec-neighbors-morans-i}
+
+<!-- No slidebreak here: the heading shares its slide with the def-spatial-weights div. -->
+
+{{< include _subfiles/spatial-statistics/_def-spatial-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-spatial-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_def-morans-i.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-morans-i.qmd >}}
+
+## Moran's I without a pattern {#sec-morans-i-null}
+
+To judge [Moran's I](#def-morans-i) for a map,
+we need its usual values for maps without a pattern.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exr-shuffled-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_sol-shuffled-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_thm-morans-i-mean.qmd >}}
+
+{{< include _subfiles/spatial-statistics/_prf-morans-i-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-morans-i-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-morans-i-radon.qmd >}}
+
+# Positively correlated observations carry less information {#sec-correlated-observations}
+
+Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) use the wrong [variance](@pds:def-variance) for the mean of [correlated](@pds:def-correlation) ones.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exr-correlated-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_sol-correlated-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_thm-correlated-mean.qmd >}}
+
+{{< include _subfiles/spatial-statistics/_prf-correlated-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-correlated-mean.qmd >}}
+
+# Further reading {#sec-spatial-further-reading}
+
+- @wood2017generalized [Section 5.8] covers smooths for areas such as counties and for locations such as wells.
+- @me4 [Chapter 30] cover studies that compare groups of people in different places,
+  and the [bias](@sds:def-bias) of those studies.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
