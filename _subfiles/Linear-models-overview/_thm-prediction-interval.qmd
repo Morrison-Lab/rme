@@ -1,9 +1,9 @@
 :::{#thm-prediction-interval}
-#### Prediction interval: the predicted value plus or minus a $t$ quantile times its standard error covers a new observation with the chosen probability
+#### Prediction interval: a new observation is within a $t$ quantile times the standard error of its predicted value with probability $1 - \alpha$
 
-Under the conditions of @thm-prediction-error-moments,
-suppose also that there are more [observations](@sds:def-observation) than [coefficients](Intro-to-GLMs.qmd#def-linear-predictor), $\nobs > p$,
-and choose a miss [probability](@pds:def-probability) $\alpha \in (0, 1)$.
+Suppose that the conditions of @thm-prediction-error-moments hold,
+and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+Choose a miss [probability](@pds:def-probability) $\alpha \in (0, 1)$.
 Let $\HSE{\Outvar^* - \hat{\Outvar}^*}$ be the [estimated](@sds:def-estimate) [standard error](@sds:def-SE) in @eq-prediction-se.
 Let $t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ be the $1 - \frac{\alpha}{2}$ [quantile](@pds:def-quantile-function) <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
@@ -29,7 +29,7 @@ and its [estimated](@sds:def-estimate) [standard error](@sds:def-SE) in @eq-pred
 *Standard Gaussian part.*
 Since $\eps^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\stprod{\mX}}}$
 are both [Gaussian](@pds:def-normal) and are [independent](@pds:def-indpt),
-their [difference](@mds:def-difference) $\Outvar^* - \hat{\Outvar}^* = \eps^* - \tp{(\vxs)}\devof{\evb}{\vb}$
+their difference $\Outvar^* - \hat{\Outvar}^* = \eps^* - \tp{(\vxs)}\devof{\evb}{\vb}$
 is also Gaussian,
 with [mean](@pds:def-expectation) 0 and variance $\ss(1 + h^*)$.
 Dividing by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) [random variable](@pds:def-random-variable):
@@ -40,7 +40,7 @@ $$ {#eq-prediction-z}
 
 *Chi-square part.*
 In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
-the [residual variance](@sds:def-irreducible-error) estimate $\es^2$ is [independent](@pds:def-indpt) of $\evb$.
+the [estimate](@sds:def-estimate) $\es^2$ of the [residual variance](@sds:def-irreducible-error) is [independent](@pds:def-indpt) of $\evb$.
 Multiplied by $(\nobs - p)/\ss$,
 it has a [chi-square distribution](@sds:def-chi-square-dist)
 [@hastie2009esl2e, Section 3.2, p. 47]:
@@ -54,7 +54,7 @@ it is also independent of $\eps^*$,
 so $V$ is independent of $Z$.
 
 *Ratio.*
-Dividing a [standard Gaussian](@pds:def-std-normal) variable by the square root of an [independent](@pds:def-indpt) [chi-square](@sds:def-chi-square-dist) variable over its [degrees of freedom](@sds:def-t-dist)
+Dividing a [standard Gaussian](@pds:def-std-normal) variable by the [square root](@mds:def-square-root) of an [independent](@pds:def-indpt) [chi-square](@sds:def-chi-square-dist) variable over its [degrees of freedom](@sds:def-t-dist)
 gives a variable with a [$t$ distribution](@sds:def-t-dist),
 so $Z / \sqrt{V/(\nobs-p)} \sim t_{\nobs-p}$.
 The unknown $\s$ cancels from this [ratio](@mds:def-ratio):
@@ -84,7 +84,7 @@ $$ {#eq-prediction-t}
 
 *Interval.*
 Write $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
-The [$t$ distribution](@sds:def-t-dist) is symmetric around 0,
+The [density](@pds:def-pdf) of the [$t$ distribution](@sds:def-t-dist) is the same at $-u$ as at $u$,
 so the [ratio](@mds:def-ratio) in @eq-prediction-t is between $-q$ and $q$ with [probability](@pds:def-probability) $1 - \alpha$:
 
 $$
