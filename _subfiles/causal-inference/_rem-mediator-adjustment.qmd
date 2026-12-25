@@ -1,0 +1,16 @@
+:::{#rem-mediator-adjustment}
+#### Adjusting for a mediator
+
+Adjusting for a [mediator](#def-mediator) blocks the indirect causal pathway
+through $M$.
+
+Whether to adjust for mediators depends on the research question:
+
+- If you want the **total causal effect** of $X$ on $Y$,
+do **not** adjust for $M$.
+- If you want the **direct effect** of $X$ on $Y$ not through $M$,
+adjust for $M$,
+and also for every variable that affects both $M$ and $Y$
+[@cole2002fallibility].
+@exm-rct-mediator shows what can happen without that second step.
+:::

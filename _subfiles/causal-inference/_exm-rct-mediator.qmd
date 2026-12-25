@@ -75,10 +75,14 @@ diet_exercisers <- function(panel, program) {
 
 So adjusting for whether people lost 5 kg makes the program look harmful,
 as @fig-rct-mediator shows.
-The reason is that people who lose 5 kg without the program are mostly people who exercise.
+The reason is that people who lose 5 kg without the program
+are more often people who exercise than those who lose it with the program.
 Among those who lost 5 kg,
 `r diet_exercisers("Lost 5 kg", "No")` of the people without the program exercise,
 compared with `r diet_exercisers("Lost 5 kg", "Yes")` of the people with it.
+Among those who did not lose 5 kg,
+the shares are `r diet_exercisers("Did not lose 5 kg", "No")`
+and `r diet_exercisers("Did not lose 5 kg", "Yes")`.
 Losing 5 kg is a [mediator](#def-mediator), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 but it is also a [collider](#def-collider), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 because both the program and exercise affect it.
@@ -98,7 +102,8 @@ so the comparison gives 0, which is the direct effect.
 #|   Bar charts of the mean blood pressure reduction by group, in three
 #|   panels. Among everyone, the program group has the larger reduction,
 #|   8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people
-#|   who did not, the program group has the smaller reduction.
+#|   who did not, the program group has the smaller reduction: 11.4 against
+#|   13.3 mmHg, and 1.7 against 3.6 mmHg.
 diet_means |>
   dplyr::mutate(panel = factor(panel, levels = unique(panel))) |>
   ggplot2::ggplot() +

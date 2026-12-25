@@ -11,6 +11,17 @@ only if nothing that we leave out affects both the mediator and the [outcome](#d
 Randomizing the treatment does not ensure that condition,
 because the mediator is not randomized.
 
+::: notes
+
+Two complications can remain even when we adjust for what affects both.
+If the treatment works differently at different values of the mediator,
+there is one direct effect for each value,
+so the model needs an [interaction](#def-interaction).
+If the treatment itself affects one of the variables that we adjust for,
+adjusting removes part of the direct effect too.
+
+:::
+
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_exm-rct-mediator.qmd >}}
