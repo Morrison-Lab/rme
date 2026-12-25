@@ -13,7 +13,8 @@ because the mediator is not randomized.
 
 ::: notes
 
-Two complications can remain even when we adjust for what affects both.
+Two complications can remain
+even when we adjust for the variables that affect both.
 If the treatment works differently at different values of the [mediator](#def-mediator),
 there is one direct effect for each value,
 so the model needs an [interaction](#def-interaction).
