@@ -1,0 +1,43 @@
+:::{#sol-hess-beetles}
+
+In the `beetles` model, the Hessian is:
+
+$$
+\ba
+\ub{\hess(\beta)}_{2 \times 2} &=
+\sbmat{
+\ub{\derivf{\score}{\beta_0}}_{2 \times 1}
+& \ub{\derivf{\score}{\beta_1}}_{2 \times 1}
+}
+&& \text{(differentiate column-by-column; here } p+1 = 2 \text{)}
+\\
+&=
+\sbmat{
+\dderivf{\llik}{\beta_0}
+& \xderivf{\llik}{\beta_0}{\beta_1}
+\\
+\xderivf{\llik}{\beta_1}{\beta_0}
+& \dderivf{\llik}{\beta_1}
+}
+&& \text{(each score entry is a partial derivative of } \llik \text{)}
+\\
+&=
+-\sumin
+\ub{\pmat{1 \\ c_i}}_{2 \times 1}
+\ub{\pi_i(1-\pi_i)}_{1 \times 1}
+\ub{\pmat{1 & c_i}}_{1 \times 2}
+&& \text{(logistic Hessian with } \vx_i = (1, c_i)\' \text{)}
+\\
+&=
+\sbmat{
+-\sumin\pi_i(1-\pi_i)
+& -\sumin c_i \pi_i(1-\pi_i)
+\\
+-\sumin c_i \pi_i(1-\pi_i)
+& -\sumin c_i^2 \pi_i(1-\pi_i)
+}
+&& \text{(multiply out the outer products, entry by entry)}
+\ea
+$$
+
+:::

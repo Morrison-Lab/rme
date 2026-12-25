@@ -1,67 +1,13 @@
-::: {#exr-prac-glm-interp}
-#### Interpreting Poisson regression coefficients
-(adapted from @dunn2018generalized, Chapter 5, and @dobson4e, Chapter 9)
+{{< include _subfiles/count-regression/_exr-prac-glm-interp-mean.qmd >}}
 
-Consider a Poisson log-linear model for the expected number of events $\mu_i$:
+{{< slidebreak >}}
 
-$$
-\logf{\mu_i} = \beta_0 + \beta_1 x_i,
-$$
+{{< include _subfiles/count-regression/_exr-prac-glm-interp-baseline.qmd >}}
 
-where $x_i$ is a [binary indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) ($x_i = 0$ or $x_i = 1$).
+{{< slidebreak >}}
 
-**(a)** Express $\mu_i$ as a function of $x_i$.
+{{< include _subfiles/count-regression/_exr-prac-glm-interp-ratio.qmd >}}
 
-**(b)** Interpret $\exp{\beta_0}$.
+{{< slidebreak >}}
 
-**(c)** Interpret $\exp{\beta_1}$.
-
-**(d)** If $\eb_0 = 1.2$ and $\eb_1 = 0.5$,
-compute the estimated mean event count for $x_i = 0$ and $x_i = 1$.
-:::
-
-::: {.solution}
-
-**(a)**
-
-$$
-\mu_i = \exp{\beta_0 + \beta_1 x_i} = \exp{\beta_0} \cdot (\exp{\beta_1})^{x_i}
-$$
-
-For $x_i = 0$: $\mu_0 = \exp{\beta_0}$.
-For $x_i = 1$: $\mu_1 = \exp{\beta_0 + \beta_1}$.
-
-**(b)**
-
-$\exp{\beta_0}$ is the expected mean count when $x_i = 0$ (the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level)).
-
-**(c)**
-
-$$
-\exp{\beta_1}
-= \frac{\mu_1}{\mu_0}
-= \frac{\exp{\beta_0+\beta_1}}{\exp{\beta_0}}
-$$
-
-$\exp{\beta_1}$ is the **rate ratio** (or count ratio):
-the multiplicative factor by which the expected count changes
-when $x_i$ increases from 0 to 1.
-
-If $\beta_1 > 0$, the group with $x_i = 1$ has a higher expected count.
-
-**(d)**
-
-For $x_i = 0$:
-$$
-\emu_0 = \exp{1.2} \approx 3.32
-$$
-
-For $x_i = 1$:
-$$
-\emu_1 = \exp{1.2 + 0.5} = \exp{1.7} \approx 5.47
-$$
-
-The estimated rate ratio is $\exp{0.5} \approx 1.65$,
-meaning the group with $x_i = 1$ has about 65% more events on average.
-
-:::
+{{< include _subfiles/count-regression/_exr-prac-glm-interp-fitted.qmd >}}

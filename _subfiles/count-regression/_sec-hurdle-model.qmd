@@ -1,0 +1,3 @@
+The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](@sds:def-count),
+so any count [distribution](@pds:def-distribution) can take the place of the [Poisson distribution](@pds:def-poisson)
+once its zeros are removed [@pscl08, section 2.2].

@@ -1,0 +1,34 @@
+:::{#exm-mar}
+#### Women with high baseline LDL skip the visit
+
+Let $\Predvar = 1$ for a woman whose baseline LDL is over the [median](@sds:def-sample-median), `r ldl_median` mg/dL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+and let $\Predvar = 0$ for the other women.
+Suppose the year 1 value is observed with [probability](@pds:def-probability) `r pr_low` when $\Predvar = 0$
+and with probability `r pr_high` when $\Predvar = 1$.
+Baseline LDL is recorded for every woman, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+so the year 1 values are [missing at random](#def-mar) given $\Predvar$.
+@vittinghoff2e [Section 11.2.1.2] call this special case
+*covariate-dependent [missing completely at random](#def-mcar)*.
+
+@fig-mar shows that the recorded values are too low as a group.
+Their mean is `r mean_mar` mg/dL,
+and the [population mean](@pds:def-expectation) is `r mean_all` mg/dL.
+
+:::{#fig-mar}
+
+```{r}
+#| label: mar-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two density curves of year 1 LDL cholesterol. The curve for women
+#|   with an observed value is shifted to the left of the curve for all
+#|   women, with a mean near 127 instead of 132.
+plot_observed(pr_mar)
+```
+
+Year 1 LDL cholesterol when values are [missing at random](#def-mar) given baseline LDL. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+Vertical lines mark the [means](@pds:def-expectation).
+
+:::
+:::
