@@ -1,0 +1,29 @@
+:::{#exm-gaussian-deviance-f-bw}
+#### The partial F-statistic of the birthweight interaction, from deviances
+
+<!-- no-figure: the example compares two calculations of one number -->
+
+```{r}
+#| label: gaussian-deviance-f-bw
+#| code-fold: true
+df_bw <- df.residual(bw_lm2)
+dev_drop_bw <- dev_bw[["No interaction"]] - dev_bw[["Interaction"]]
+f_bw_right <- dev_drop_bw / (rss_bw[["Interaction"]] / var_bw / df_bw)
+f_bw_wrong <- dev_drop_bw / (dev_bw[["Interaction"]] / df_bw)
+stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
+```
+
+For the birthweight models without and with the [interaction term](Intro-to-GLMs.qmd#def-interaction-term),
+the difference of the [deviances](#def-deviance) is `r round(dev_drop_bw, 3)`.
+There is one extra [coefficient](Intro-to-GLMs.qmd#def-linear-predictor), and the larger model has `r df_bw` residual [degrees of freedom](@sds:def-chi-square-dist), so:
+
+$$
+F
+= \frac{(D_1 - D_2)/1}{\RSS_2/(`r df_bw`\,\es^2)}
+= `r round(f_bw_right, 3)`
+$$ {#eq-f-from-deviance-bw}
+
+`anova(bw_lm1, bw_lm2)` gives the same value.
+If we put $D_2$ in the [denominator](@mds:def-denominator) instead of $\RSS_2/\es^2$, we get `r round(f_bw_wrong, 3)`, which is wrong,
+because these data have [replicates](#def-replicates).
+:::

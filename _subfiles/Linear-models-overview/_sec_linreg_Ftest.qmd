@@ -119,10 +119,11 @@ $$
 
 #### Connection to deviance {#sec-F-test-deviance}
 
-From @sec-compare-lm-glm-deviance,
+When the data have no [replicates](#def-replicates),
 the Gaussian [deviance](#def-deviance) of model $k$ is
-$D_k = \text{RSS}_k / \hat\sigma^2$,
-where $\hat\sigma^2$ is an estimate of $\sigma^2$.
+$D_k = \RSS_k / \es^2$ (@cor-gaussian-deviance-no-replicates),
+where $\es^2$ is an [estimate](@sds:def-estimate) of $\ss$.
+With replicates, @exm-gaussian-deviance-f-bw shows what changes.
 Because $\hat\sigma^2$ appears in both the numerator and denominator
 of @eq-partial-F, it cancels:
 

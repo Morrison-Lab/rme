@@ -1,0 +1,48 @@
+:::{#thm-gaussian-deviance}
+#### The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model's, divided by the variance
+
+Take a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) with [residual sum of squares](@sds:def-rss) $\RSS$,
+and let $\RSS_{\text{sat}}$ be the residual sum of squares of the [saturated model](#def-saturated-model) for the same [observations](@sds:def-observation).
+Evaluate both [log-likelihoods](@sds:def-loglik) at the same value $\es^2$ of the [residual variance](@sds:def-irreducible-error).
+Then the [deviance](#def-deviance) of the linear regression model is:
+
+$$
+D = \frac{\RSS - \RSS_{\text{sat}}}{\es^2}
+$$ {#eq-gaussian-deviance}
+:::
+
+::: proof
+For a fixed [variance](@pds:def-variance),
+the [log-likelihood](@sds:def-loglik) is a [decreasing linear function of the residual sum of squares](@sds:thm-gaussian-loglik-rss).
+So the [maximum likelihood estimates](@sds:def-mle) of the [means](@pds:def-expectation) in each model are its [least squares](@sds:def-ols) estimates,
+and the two maximized log-likelihoods contain $\RSS$ and $\RSS_{\text{sat}}$:
+
+$$
+\ba
+D
+&= 2\paren{\llik_{\text{sat}} - \llik(\evb)}
+&& \text{(definition of deviance)}
+\\
+&= 2\paren{
+\sb{-\frac{\nobs}{2}\logf{2\pi\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}}
+- \sb{-\frac{\nobs}{2}\logf{2\pi\es^2} - \frac{\RSS}{2\es^2}}
+}
+&& \text{(substitute both log-likelihoods)}
+\\
+&= 2\paren{
+-\frac{\nobs}{2}\logf{2\pi\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}
++ \frac{\nobs}{2}\logf{2\pi\es^2} + \frac{\RSS}{2\es^2}
+}
+&& \text{(distribute the minus sign)}
+\\
+&= 2\paren{\frac{\RSS}{2\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}}
+&& \text{(cancel the logarithms)}
+\\
+&= \frac{\RSS}{\es^2} - \frac{\RSS_{\text{sat}}}{\es^2}
+&& \text{(distribute the 2)}
+\\
+&= \frac{\RSS - \RSS_{\text{sat}}}{\es^2}
+&& \text{(combine the fractions)}
+\ea
+$$ {#eq-gaussian-deviance-steps}
+:::
