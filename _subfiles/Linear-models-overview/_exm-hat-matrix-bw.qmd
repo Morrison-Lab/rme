@@ -2,7 +2,7 @@
 #### Hat matrix of the birthweight model
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-the hat matrix has `r nrow(bw)` rows and `r nrow(bw)` columns.
+the [hat matrix](#def-hat-matrix) has `r nrow(bw)` [rows](@lads:def-matrix-row) and `r nrow(bw)` [columns](@lads:def-matrix-column).
 
 ```{r}
 #| label: exm-hat-matrix-bw-calc
@@ -13,7 +13,7 @@ hat_fit_1 <- sum(hat_bw[1, ] * bw$weight)
 ```
 
 The first baby is a girl born at `r bw$age[[1]]` weeks.
-Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted sum of all the birthweights,
+Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted [sum](@mds:def-summation) of all the birthweights,
 with the first [row of](@lads:def-matrix-row) $\hatmat$ as the [weights](@lads:def-weight):
 
 $$

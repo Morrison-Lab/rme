@@ -7,7 +7,7 @@ The two curves nearly coincide.
 According to @eq-resid-dist-exact,
 the first baby's residual exceeds 200 g in size with [probability](@pds:def-probability)
 `r round(2 * pnorm(-200, sd = sim_sd * sqrt(1 - sim_h[[1]])), 2)`,
-and the proportion of the simulated residuals that do is `r round(mean(abs(sim_resid[1, ]) > 200), 2)`.
+and the [proportion](@mds:def-proportion) of the simulated residuals that do is `r round(mean(abs(sim_resid[1, ]) > 200), 2)`.
 
 :::{#fig-resid-gaussian-sim}
 
@@ -37,7 +37,7 @@ tibble::tibble(resid = sim_resid[1, ]) |>
 ```
 
 Simulated [distribution](@pds:def-distribution) of the first baby's [residual](#def-resid-fitted),
-and the Gaussian distribution from @eq-resid-dist-exact
+and the [Gaussian distribution](@pds:def-normal) from @eq-resid-dist-exact
 
 :::
 

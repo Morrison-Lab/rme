@@ -5,7 +5,7 @@
 
 Suppose that the birthweights of boys born at 38 weeks have a [Gaussian distribution](@pds:def-normal)
 with mean `r boy_mean` g and [standard deviation](@pds:def-sd) 180 g.
-Then their deviations have a Gaussian distribution
+Then their [deviations](#def-deviation-subpop-mean) have a Gaussian distribution
 with mean 0 g and standard deviation 180 g.
 
 ```{r}
