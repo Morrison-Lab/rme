@@ -39,13 +39,15 @@ which goes to 0 as $\l \to \infty$.
 
 By @rem-smoothing-spline-natural-cubic,
 each $\est{g}_\l$ is a [natural cubic spline](#def-natural-cubic-spline) with [knots](@lds:def-knot) at the distinct $\predvari$.
-Its values at the knots determine it,
-and the [bound](@mds:def-upper-bound) on $\RSS(\est{g}_\l)$ keeps those values in a [bounded](@mds:def-bounded) set.
+At any $\predvar$, it is a [linear function](@mds:def-linear-function) of its values at the knots,
+so when those values [converge](@mds:def-convergent-sequence), the whole curve converges.
+The [bound](@mds:def-upper-bound) on $\RSS(\est{g}_\l)$ keeps those values in a [bounded](@mds:def-bounded) set.
 So every [sequence](@mcs:def-sequence) of penalties that goes to $\infty$ has a subsequence
 along which $\est{g}_\l$ [converges](@mds:def-convergent-sequence) to some natural cubic spline $g^*$.
 
-Both $\text{Rough}$ and $\RSS$ are [continuous functions](@mds:def-continuous) of the values at the knots,
-so $\text{Rough}(g^*) = 0$ and $\RSS(g^*) \le \RSS(g_{\text{line}})$.
+$\text{Rough}$ and $\RSS$ are [quadratic polynomials](@mds:def-quadratic-polynomial) in the values at the knots,
+so they are [continuous functions](@mds:def-continuous) of those values,
+and therefore $\text{Rough}(g^*) = 0$ and $\RSS(g^*) \le \RSS(g_{\text{line}})$.
 The first fact makes $g^*$ a line,
 and the second makes it the least-squares line, $g_{\text{line}}$.
 Every such subsequence has the same [limit](@mds:def-sequence-limit),

@@ -9,7 +9,8 @@ indicators
 
 $$b_k(\Predvar) = \indicp{\Predvar \in (c_k, c_{k+1}]}, \quad k = 1, \ldots, K,$$ {#eq-basis-step}
 
-where $c_{K+1} = \infty$.
+where $c_{K+1} = \infty$,
+so $b_k$ is the indicator $C_{k+1}$ of @def-step-function-regression.
 The first bin is the [reference category](@sds:def-reference-level),
 so it has no basis function.
 If it had one,

@@ -85,7 +85,11 @@ Requiring straight lines in the tails prevents these swings.
 {{< slidebreak >}}
 
 Each of the two outer pieces of a [natural cubic spline](#def-natural-cubic-spline) has no [quadratic or cubic term](@mds:def-cubic-polynomial).
-These four constraints reduce the effective parameter count from $K + 4$ to $K$. <!-- check-term-links: allow: "parameter count" is the number of parameters, not a count variable -->
+These four constraints reduce the effective parameter count from $K + 4$ to $K$, when $\xi_1$ and $\xi_K$ are the outermost knots of both splines. <!-- check-term-links: allow: "parameter count" is the number of parameters, not a count variable -->
+In R, `ns()` adds two boundary knots to the ones it is given,
+by default at the smallest and largest [observed values](@pds:def-realization).
+So the natural [spline](#def-spline) in @exm-natural-cubic-spline has $K = 5$ knots (39, 45, 50, 55, and 59)
+and 5 [coefficients](Intro-to-GLMs.qmd#def-linear-predictor), counting the [intercept term](@sds:def-slr-intercept).
 Between the outermost knots,
 the function is still a cubic spline.
 The constraints change the [least-squares](@sds:def-ols) fit there too,

@@ -5,6 +5,9 @@ Men aged 39 to 59 took part in the Western Collaborative Group Study (WCGS).
 @fig-natural-cubic-spline shows a [cubic spline](#def-spline)
 and a [natural cubic spline](#def-natural-cubic-spline) of cholesterol on age,
 both drawn from age 30 to age 70.
+Both [splines](#def-spline) have [knots](@lds:def-knot) at ages 45, 50, and 55.
+The natural spline has two more knots, at 39 and 59.
+They are the smallest and largest ages in the [data](@sds:def-data-set).
 
 :::{#fig-natural-cubic-spline}
 
@@ -12,7 +15,7 @@ both drawn from age 30 to age 70.
 #| label: natural-cubic-spline-tails
 #| code-fold: true
 #| fig-height: 4
-#| fig-alt: "Two panels of mean cholesterol against age from 30 to 70 years, each with a curve and a confidence band. Between ages 39 and 59 the two curves are nearly the same, close to 225 mg/dL, with narrow bands. Past age 59 the cubic spline climbs steeply and its band widens until it leaves the panel, and before age 39 its band also widens quickly. The natural cubic spline stays nearly flat on both sides, and its band widens slowly."
+#| fig-alt: "Two panels of mean cholesterol against age from 30 to 70 years, each with a curve and a confidence band. Between ages 39 and 59 the two curves are nearly the same, close to 225 mg/dL, with narrow bands. Past age 59 the cubic spline climbs steeply and its band widens until it leaves the panel, and before age 39 its band also widens quickly. At age 30 the cubic curve has dropped to about 190 mg/dL. The natural cubic spline stays nearly flat on both sides, and its band widens slowly. A gray region marks ages 39 to 59."
 inner_knots <- c(45, 50, 55)
 fit_cubic <- lm(
   chol ~ bs(age, knots = inner_knots, Boundary.knots = c(30, 70)),

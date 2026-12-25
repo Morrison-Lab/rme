@@ -37,7 +37,8 @@ Every squared [residual](linear-model-diagnostics.qmd#def-resid-fitted) then goe
 so $\est{g}_\l(\predvari) \to \outvari$ for every $i$.
 By @rem-smoothing-spline-natural-cubic,
 $\est{g}_\l$ is a natural cubic spline with knots at the $\predvari$,
-and its values at the knots determine it,
+and at any $\predvar$ it is a [linear function](@mds:def-linear-function) of its values at the knots.
+Those values approach the $\outvari$, which are the values of $g_0$,
 so $\est{g}_\l$ approaches $g_0$.
 
 :::

@@ -40,7 +40,7 @@ title-only slide. -->
 
 - **Conceptually simple.**
   No basis functions, no penalty matrices.
-  Just "fit a line through the nearby points, and call that the curve at this $x$."
+  The idea is to "fit a line or a [parabola](@mds:def-parabola) through the nearby [points](@lads:def-real-coordinate-space), and call that the curve at this $\predvar$."
 - **Adaptive to local structure.**
   Regions with rapid change get their own local polynomial, just like flat regions do.
 - Robust to [outliers](linear-model-diagnostics.qmd#def-lm-outlier), if asked.

@@ -55,6 +55,9 @@ wcgs$bmi_cat <- relevel(wcgs$bmi_cat, ref = "normal")
 lm(chol ~ bmi_cat, data = wcgs)
 ```
 
+Like the WHO categories, these bins include the cutpoint on their left.
+The bins in @def-step-function-regression include the cutpoint on their right instead.
+
 The factor is automatically expanded into $K$ contrast indicators by `model.matrix`, with the first level as the reference.
 Without `relevel()`,
 the reference would be the underweight category,
