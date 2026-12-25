@@ -1,0 +1,37 @@
+How much pattern in a [residual](#def-resid-fitted) plot is too much?
+Even when the model is right, the points form some pattern by chance.
+A lineup shows how much pattern chance alone makes.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-residual-lineup.qmd >}}
+
+The simulated panels come from the fitted model,
+so they use the [estimates](@sds:def-estimate) $\evb$ and $\es$ and not the unknown true values.
+The next theorem shows why that substitution does no harm to a lineup of [standardized residuals](#def-stred).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-stred-parameter-free.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_prf-stred-parameter-free.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-stred-parameter-free.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-lineup-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-lineup-ozone.qmd >}}
+
+::: notes
+A lineup gives a valid [p-value](@sds:def-p-value) only to a viewer who has not yet seen the plot of the data [@buja2009statistical, p. 4370].
+Make the lineup before the ordinary residual plot, or show it to a colleague.
+
+The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lineups for `lm()` and `glm()` fits with its function `model_lineup()`,
+and keeps the position of the data secret until you ask for it.
+:::

@@ -1,0 +1,17 @@
+:::{#exm-lineup-bw}
+#### A lineup where the data do not stand out
+
+@fig-lineup-bw hides the [standardized residuals](#def-stred) of the birthweight model with an interaction between sex and gestational age
+among 19 simulated sets.
+Pick the panel that looks most different before you open the answer.
+
+{{< include _subfiles/Linear-models-overview/_fig-lineup-bw.qmd >}}
+
+:::: {.callout-tip collapse="true" title="Which panel shows the data?"}
+Panel `r bw_lineup$position` shows the data.
+Its points have no curve or change in spread that the other panels lack,
+so the lineup gives no evidence against the model.
+With only `r nobs(bw_lm2)` babies, chance makes many patterns:
+several simulated panels look more unusual than the data.
+::::
+:::

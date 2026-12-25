@@ -1,0 +1,17 @@
+:::{#def-residual-lineup}
+#### Lineup
+
+A **lineup** of a [residual](#def-resid-fitted) plot is a set of panels in random order.
+One panel shows the residuals of the data,
+and each other panel shows the residuals of a new set of outcomes,
+simulated from the [fitted model](@sds:def-fitted-model) at the same [covariate](@sds:def-covariate) values and then refitted with the same model.
+The viewer is asked which panel looks most different from the others [@buja2009statistical, p. 4369].
+<!-- def-prose-ok: a lineup is a display and a viewing procedure, with no equation -->
+<!-- wiktionary-link: allow: the statistical sense is cited to the paper that introduced it -->
+:::
+
+If the model is right, the panel of the data is one more draw from the same process,
+so a viewer picks it by chance with [probability](@pds:def-probability) 1 divided by the number of panels.
+With 20 panels, that probability is $1/20 = 0.05$.
+If the viewer does pick the data,
+the pick is evidence against the model, with a [p-value](@sds:def-p-value) of 0.05 [@buja2009statistical, p. 4369].

@@ -1,0 +1,70 @@
+:::{.proof}
+
+Write the outcomes as $\vY = \mX\vb + \s\vec{z}$,
+where $\vec{z} \sim \Normal(\vec{0}, \idmat_{\nobs})$ is a vector of [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
+Let $\vec{w} \eqdef (\idmat_{\nobs} - \hatmat)\vec{z}$,
+where $\hatmat$ is the [hat matrix](#def-hat-matrix).
+
+The [residuals](#def-resid-fitted) are then:
+
+$$
+\ba
+\vresid
+&= (\idmat_{\nobs} - \hatmat)\vY
+&& \text{(residuals in terms of the hat matrix)}
+\\ &= (\idmat_{\nobs} - \hatmat)(\mX\vb + \s\vec{z})
+&& \text{(substitute } \vY \text{)}
+\\ &= (\idmat_{\nobs} - \hatmat)\mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
+&& \text{(distribute over the sum)}
+\\ &= \mX\vb - \hatmat\mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
+&& \text{(distribute over the difference)}
+\\ &= \mX\vb - \mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
+&& \text{(} \hatmat\mX = \mX \text{)}
+\\ &= (\idmat_{\nobs} - \hatmat)\s\vec{z}
+&& \text{(cancel)}
+\\ &= \s(\idmat_{\nobs} - \hatmat)\vec{z}
+&& \text{(move the scalar } \s \text{ to the front)}
+\\ &= \s\vec{w}
+&& \text{(definition of } \vec{w} \text{)}
+\ea
+$$
+
+so $\resid_i = \s w_i$ for each $i$.
+The estimated [standard deviation](@pds:def-sd) is:
+
+$$
+\ba
+\es
+&= \sqrt{\frac{1}{\nobs - p}\sumin \resid_i^2}
+&& \text{(estimator of } \s \text{)}
+\\ &= \sqrt{\frac{1}{\nobs - p}\sumin (\s w_i)^2}
+&& \text{(substitute } \resid_i = \s w_i \text{)}
+\\ &= \sqrt{\frac{1}{\nobs - p}\sumin \ss w_i^2}
+&& \text{(square the product)}
+\\ &= \sqrt{\ss\frac{1}{\nobs - p}\sumin w_i^2}
+&& \text{(factor out } \ss \text{)}
+\\ &= \s\sqrt{\frac{1}{\nobs - p}\sumin w_i^2}
+&& \text{(} \sqrt{\ss} = \s \text{ because } \s > 0 \text{)}
+\ea
+$$
+
+Therefore:
+
+$$
+\ba
+\stdresid_i
+&= \frac{\resid_i}{\es\sqrt{1 - \leverage{ii}}}
+&& \text{(definition of } \stdresid_i \text{)}
+\\ &= \frac{\s w_i}{\es\sqrt{1 - \leverage{ii}}}
+&& \text{(substitute } \resid_i \text{)}
+\\ &= \frac{\s w_i}{\s\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
+&& \text{(substitute } \es \text{)}
+\\ &= \frac{w_i}{\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
+&& \text{(cancel } \s \text{)}
+\ea
+$$
+
+The last line contains only $\vec{w}$, $\nobs$, $p$ and the leverages.
+All of them are functions of $\mX$ and $\vec{z}$,
+and the distribution of $\vec{z}$ does not involve $\vb$ or $\s$.
+:::

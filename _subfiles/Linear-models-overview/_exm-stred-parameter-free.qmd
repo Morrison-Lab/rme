@@ -1,0 +1,27 @@
+:::{#exm-stred-parameter-free}
+#### Two true lines, one set of standardized residuals
+
+<!-- no-figure: the example compares numbers row by row, which a table shows directly -->
+
+```{r}
+#| label: stred-parameter-free-calc
+#| code-fold: true
+toy_noise <- data.frame(
+  x = 1:5,
+  z = c(0.4, -1.1, 0.9, 0.6, -0.8)
+)
+toy_fit_a <- lm(2 + 3 * x + 1 * z ~ x, data = toy_noise)
+toy_fit_b <- lm(-10 + 0 * x + 20 * z ~ x, data = toy_noise)
+```
+
+We take five noise values $z_i$ and make two sets of outcomes from them:
+
+- set A has a true line with intercept 2 and slope 3, and $\s = 1$
+- set B has a true line with intercept $-10$ and slope 0, and $\s = 20$
+
+Then we fit a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) to each set.
+In @tbl-stred-parameter-free, the [residuals](#def-resid-fitted) of set B are 20 times those of set A,
+but the [standardized residuals](#def-stred) are equal, as @thm-stred-parameter-free says.
+
+{{< include _subfiles/Linear-models-overview/_tbl-stred-parameter-free.qmd >}}
+:::

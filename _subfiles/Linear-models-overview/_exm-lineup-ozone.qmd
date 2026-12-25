@@ -1,0 +1,29 @@
+:::{#exm-lineup-ozone}
+#### A lineup where the data stand out
+
+```{r}
+#| label: lineup-ozone-fit
+#| code-fold: true
+ozone_days <- subset(airquality, !is.na(Ozone))
+ozone_lm <- lm(Ozone ~ Wind, data = ozone_days)
+```
+
+The `airquality` [data set](@sds:def-data-set) in R has daily air measurements in New York from May to September 1973.
+We fit a straight line for the ozone level (parts per billion) against the wind speed (miles per hour),
+using the `r nobs(ozone_lm)` days with an ozone measurement.
+Pick the most different panel of @fig-lineup-ozone before you open the answer.
+
+{{< include _subfiles/Linear-models-overview/_fig-lineup-ozone.qmd >}}
+
+:::: {.callout-tip collapse="true" title="Which panel shows the data?"}
+Panel `r ozone_lineup$position` shows the data.
+Its points follow a curve:
+most are above 0 on the calmest days, below 0 at middle wind speeds, and above 0 again on the windiest days.
+Its lower edge is also sharp, because ozone can't be negative.
+No simulated panel has either pattern.
+
+A viewer who picks this panel has evidence against the model, with a [p-value](@sds:def-p-value) of 0.05.
+The curve suggests what to change:
+the [mean](@pds:def-cond-expectation) of ozone is not a straight line in wind speed.
+::::
+:::

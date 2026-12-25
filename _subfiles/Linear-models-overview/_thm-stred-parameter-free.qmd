@@ -1,0 +1,13 @@
+:::{#thm-stred-parameter-free}
+#### Standardized residuals do not depend on the parameters
+
+Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-general-form) is correct:
+
+$$\vY \mid \mX \sim \Normal(\mX\vb, \ss \idmat_{\nobs})$$
+
+where $\s > 0$, the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ linearly independent columns,
+and every [leverage](@sds:def-leverage) $\leverage{ii}$ is less than 1.
+
+Then the [joint distribution](@pds:def-joint-distribution) of the [standardized residuals](#def-stred) $\stdresid_1, \ldots, \stdresid_{\nobs}$ given $\mX$
+is the same for every value of $\vb$ and $\s$.
+:::
