@@ -36,7 +36,7 @@ and smallest for the babies with the largest leverage.
 ```{r}
 #| label: resid-moments-sim-plot
 #| code-fold: true
-#| fig-alt: "ALT"
+#| fig-alt: "Standard deviation of the residual against leverage. The 24 points lie close to a falling curve, from about 173 grams at leverage 0.09 to about 143 grams at leverage 0.37. A dashed horizontal line at about 181 grams lies above all of them."
 tibble::tibble(leverage = sim_h, sd = sim_resid_sd) |>
   ggplot(aes(x = leverage, y = sd)) +
   stat_function(

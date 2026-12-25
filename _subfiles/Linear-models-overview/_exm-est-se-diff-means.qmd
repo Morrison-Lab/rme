@@ -24,5 +24,6 @@ so the [standard error](@sds:def-standard-error) is
 $\sqrt{`r round(se_diff_var)`} = `r round(sqrt(se_diff_var), 1)`$ g.
 It is larger than the standard error of either mean
 (`r round(se_each[[1]], 1)` g for boys and `r round(se_each[[2]], 1)` g for girls),
-because the difference carries the uncertainty of both.
+because this model estimates each mean from different babies,
+so the variances of the two means add up.
 :::

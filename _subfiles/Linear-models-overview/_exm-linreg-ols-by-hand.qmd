@@ -4,7 +4,7 @@
 <!-- no-figure: the example solves one linear system. -->
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-$\inv{\stprod{\mX}} \ccprod{\mX}{\vy}$ gives the same coefficients as `lm()`:
+$\inv{\stprod{\mX}} \ccprod{\mX}{\vy}$ gives the same [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) as `lm()`:
 
 ```{r}
 #| label: exm-linreg-ols-calc

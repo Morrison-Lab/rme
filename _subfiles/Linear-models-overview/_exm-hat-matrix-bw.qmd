@@ -14,7 +14,7 @@ hat_fit_1 <- sum(hat_bw[1, ] * bw$weight)
 
 The first baby is a girl born at `r bw$age[[1]]` weeks.
 Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted sum of all the birthweights,
-with the first [row](@lads:def-matrix-row) of $\hatmat$ as the [weights](@lads:def-weight):
+with the first [row of](@lads:def-matrix-row) $\hatmat$ as the [weights](@lads:def-weight):
 
 $$
 \fitted_1 = \sumto{j}{`r nrow(bw)`} \leverage{1j} \outvar_j = `r round(hat_fit_1)` \text{ g}
@@ -32,7 +32,7 @@ and girls born much later get negative weights.
 ```{r}
 #| label: hat-matrix-bw-plot
 #| code-fold: true
-#| fig-alt: "ALT"
+#| fig-alt: "Weight of each baby against gestational age. All the boys have weight 0. The weights of the girls fall in a straight line from about 0.29 at 36 weeks to about -0.16 at 42 weeks."
 bw |>
   mutate(hat_weight = hat_bw[1, ]) |>
   ggplot(aes(x = age, y = hat_weight, colour = sex, shape = sex)) +

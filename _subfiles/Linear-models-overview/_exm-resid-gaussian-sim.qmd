@@ -1,22 +1,26 @@
 ::::{#exm-resid-gaussian-sim}
 #### Distribution of one residual
 
-@fig-resid-gaussian-sim compares the first baby's 10,000 simulated residuals from @exm-resid-moments-sim
+@fig-resid-gaussian-sim compares the first baby's 10,000 simulated [residuals](#def-resid-fitted) from @exm-resid-moments-sim
 with the [Gaussian distribution](@pds:def-normal) from @eq-resid-dist-exact.
 The two curves nearly coincide.
-The exact distribution says that the first baby's residual exceeds 200 g in size with [probability](@pds:def-probability)
+According to @eq-resid-dist-exact,
+the first baby's residual exceeds 200 g in size with [probability](@pds:def-probability)
 `r round(2 * pnorm(-200, sd = sim_sd * sqrt(1 - sim_h[[1]])), 2)`,
-and `r round(100 * mean(abs(sim_resid[1, ]) > 200))`% of the simulated residuals do.
+and the proportion of the simulated residuals that do is `r round(mean(abs(sim_resid[1, ]) > 200), 2)`.
 
 :::{#fig-resid-gaussian-sim}
 
 ```{r}
 #| label: resid-gaussian-sim-plot
 #| code-fold: true
-#| fig-alt: "ALT"
+#| fig-alt: "Two bell-shaped density curves centered at 0 grams, one for the simulated residuals and one for the exact Gaussian distribution. They nearly coincide, and both are close to 0 beyond 500 grams on each side."
 tibble::tibble(resid = sim_resid[1, ]) |>
   ggplot(aes(x = resid)) +
-  geom_density(aes(colour = "Simulated residuals", linetype = "Simulated residuals")) +
+  geom_density(
+    aes(colour = "Simulated residuals", linetype = "Simulated residuals"),
+    key_glyph = "path"
+  ) +
   stat_function(
     aes(colour = "Exact Gaussian", linetype = "Exact Gaussian"),
     fun = dnorm,
@@ -32,7 +36,7 @@ tibble::tibble(resid = sim_resid[1, ]) |>
   theme(legend.position = "bottom")
 ```
 
-Simulated and exact distributions of the first baby's residual
+Simulated and exact [distributions](@pds:def-distribution) of the first baby's residual
 
 :::
 

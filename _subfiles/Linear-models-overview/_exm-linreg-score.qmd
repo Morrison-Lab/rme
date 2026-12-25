@@ -23,11 +23,11 @@ cbind(
 ```
 
 At the fitted coefficients,
-every entry is zero up to rounding error.
+every entry rounds to zero.
 After the shift,
 every predicted mean is 100 g higher,
 so the first entry is
-$`r nrow(bw)` \times (-100) / `r round(score_var)` = `r round(score_shifted[[1]], 3)`$.
+$`r nrow(bw)` \times (-100) / `r format(round(score_var), scientific = FALSE)` = `r round(score_shifted[[1]], 3)`$.
 It is negative,
-so lowering the intercept term would raise the log-likelihood.
+so lowering the intercept term would raise the [log-likelihood](@sds:def-loglik).
 :::
