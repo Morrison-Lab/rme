@@ -53,6 +53,7 @@ site_libs/
 *.aux
 *.log
 *.tex
+!/pdf-box-footnotes.tex
 !/pdf-fit-math.tex
 !/pdf-koppa.tex
 !/pdf-tables.tex

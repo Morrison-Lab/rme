@@ -1,0 +1,7 @@
+% In the PDF, every outside link becomes a footnote.
+% Footnotes inside a box (a definition, theorem, or proof) use letters,
+% and LaTeX stops with "Counter too large" at the 27th,
+% so a page with one long, well-linked proof did not render.
+% The alphalph package continues after z with aa, ab, and so on.
+\usepackage{alphalph}
+\renewcommand{\thempfootnote}{{\itshape\alphalph{\value{mpfootnote}}}}
