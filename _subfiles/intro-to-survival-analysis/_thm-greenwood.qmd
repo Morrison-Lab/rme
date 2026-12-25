@@ -1,10 +1,13 @@
 :::{#thm-greenwood}
 #### Greenwood's estimator for variance of Kaplan-Meier survival estimator
 
-Let $\cs_i \eqdef \condPr{T > t_i}{T \ge t_i}$ be the [conditional probability](@pds:def-conditional-prob) of surviving past [event](@pds:def-event) time $t_i$.
-Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
-the numbers of people who survive past the event times, $r_i - d_i$,
-are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \cs_i}$.
+Suppose that events can happen only at the times $t_1 < t_2 < \cdots$,
+and let $\cs_i$ be the [conditional survival probability](#def-kappa) at $t_i$.
+As a working simplification,
+treat the [numbers at risk](#def-number-at-risk) $r_i$ as fixed,
+and treat the numbers of people who survive past each time, $r_i - d_i$,
+as [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \cs_i}$.
+Suppose also that some of the people at risk survive past each $t_i$ up to $t$, so that $d_i < r_i$.
 Then in large [samples](@sds:def-sample),
 the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$ is [estimated](@sds:def-estimate) by the squared [estimate](@sds:def-estimate) times a [sum](@mds:def-summation) over the event times up to $t$:
 
@@ -17,6 +20,10 @@ $$ {#eq-var-est-surv}
 
 ::: proof
 []{#understanding-greenwoods-formula-optional}This proof is optional reading.
+The numbers at risk are not really fixed,
+because each one depends on how many people had the event or were censored earlier.
+Treating them as fixed ignores that dependence.
+
 The [estimate](@sds:def-estimate) of $\cs_i$ is the [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
 Its [variance](@pds:def-variance) is:
 
@@ -71,8 +78,11 @@ $$
 &= \sum_{t_i \le t} \Varf{\frac{\hat{\cs}_i-\cs_i}{\cs_i}}
 && \text{(independence)}
 \\
+&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\hat{\cs}_i-\cs_i}
+&& \text{(variance of a constant times a variable)}
+\\
 &= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\hat{\cs}_i}
-&& \text{(} \cs_i \text{ is a constant)}
+&& \text{(subtracting a constant does not change a variance)}
 \\
 &= \sum_{t_i \le t} \frac{1}{\cs_i^2}\frac{\cs_i(1-\cs_i)}{r_i}
 && \text{(variance of } \hat{\cs}_i \text{)}
@@ -86,9 +96,17 @@ The estimator is the constant $\surv(t)$ times that ratio,
 so its variance is $\surv(t)^2$ times the variance of the ratio:
 
 $$
+\ba
 \Varf{\esurv(t)}
-= \surv(t)^2\, \Varf{\frac{\esurv(t)}{\surv(t)}}
-\approx \surv(t)^2 \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
+&= \Varf{\surv(t)\, \frac{\esurv(t)}{\surv(t)}}
+&& \text{(multiply and divide by } \surv(t) \text{)}
+\\
+&= \surv(t)^2\, \Varf{\frac{\esurv(t)}{\surv(t)}}
+&& \text{(variance of a constant times a variable)}
+\\
+&\approx \surv(t)^2 \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
+&& \text{(variance of the ratio)}
+\ea
 $$ {#eq-var-km-approx}
 
 To [estimate](@sds:def-estimate) this variance,

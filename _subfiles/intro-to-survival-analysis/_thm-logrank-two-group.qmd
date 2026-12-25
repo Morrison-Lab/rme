@@ -3,7 +3,9 @@
 
 With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in one group, $(O_g - E_g)^2$,
 divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\widehat{\Varf{O_g - E_g}}$ of that gap,
-approximately has the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$ when the groups have the same [survival function](#def-surv-fn).
+approximately has the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$ when the groups have the same [survival function](#def-surv-fn),
+the people are [independent](@pds:def-indpt),
+and censoring is [non-informative](#def-noninformative-censoring).
 For either $g \in \{1, 2\}$,
 
 $$
@@ -14,7 +16,7 @@ $$ {#eq-logrank-stat-2grp}
 
 where $r_{1i}$ and $r_{2i}$ are the at-risk counts for groups 1 and 2
 at time $t_i$ (i.e., $r_{gi}$ from @sec-logrank-notation for $g = 1, 2$),
-and the [variance](@pds:def-variance) estimate is
+and the [variance](@pds:def-variance) estimate, summed over the failure times with more than one person at risk, is
 
 $$
 \widehat{\Varf{O_g - E_g}}
@@ -37,7 +39,9 @@ Consider a failure time $t_i$ when at least two people are [at risk](#def-number
 and take the [counts](@sds:def-count) $d_i$, $r_{1i}$, and $r_{2i}$ as given.
 For each person $j$ at risk,
 let $F_j$ be 1 if that person fails at $t_i$ and 0 otherwise.
-Under $H_0$, every set of $d_i$ people among the $r_i$ people at risk is equally likely to be the set that fails.
+Under $H_0$, with [independent](@pds:def-indpt) people and [non-informative](#def-noninformative-censoring) censoring,
+each person at risk has the same chance of failing at $t_i$.
+Every set of $d_i$ people among the $r_i$ people at risk is equally likely to be the set that fails.
 One person is then among the failures with [probability](@pds:def-probability) $d_i/r_i$,
 and two particular people both are with probability $\frac{d_i(d_i-1)}{r_i(r_i-1)}$.
 So $F_j$ is a [Bernoulli](@pds:def-bernoulli) variable with [mean](@pds:def-expectation) $d_i/r_i$ and:
@@ -64,19 +68,25 @@ $$
 &= \frac{d_i(d_i-1)}{r_i(r_i-1)} - \frac{d_i^2}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(probabilities that both fail, and that each fails)}
 \\
+&= \frac{r_i d_i(d_i-1) - d_i^2(r_i-1)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(common denominator)}
+\\
 &= \frac{d_i\sb{r_i(d_i-1) - d_i(r_i-1)}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(common denominator, and factor out } d_i \text{)}
+&& \text{(factor out } d_i \text{)}
 \\
 &= \frac{d_i\sb{r_i d_i - r_i - d_i r_i + d_i}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(distribute)}
 \\
+&= \frac{d_i(d_i - r_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(cancel } r_i d_i \text{)}
+\\
 &= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(cancel } r_i d_i \text{, and factor out } -1 \text{)}
+&& \text{(factor out } -1 \text{)}
 \ea
 $$ {#eq-logrank-cov-indicator}
 
 The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
-so its mean is $r_{gi}\ehaz_i$ with $\ehaz_i = d_i/r_i$,
+so its mean is $r_{gi}\ehaz_i$ with $\ehaz_i \eqdef d_i/r_i$,
 the same [expected](@pds:def-expectation) number as in @eq-logrank-expected.
 Its [variance](@pds:def-variance) adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
 
@@ -106,12 +116,18 @@ so $d_{gi} - r_{gi}\ehaz_i$ is 0 for certain and that failure time adds nothing 
 **All failure times.**
 Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\ehaz_i$ has mean 0 under $H_0$. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 It is therefore [uncorrelated](@pds:def-uncorrelated) with the same quantity at every earlier failure time,
-so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the [sum](@mds:def-summation) of the variances at the separate times, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
-which @eq-logrank-var-2grp [estimates](@sds:def-estimate).
+so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the [sum](@mds:def-summation) of the variances at the separate times. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
+Each of those variances is the [mean](@pds:def-expectation) of @eq-logrank-var-one-time over the possible counts,
+because the [mean](@pds:def-expectation) given the counts is always 0.
+So the [sum](@mds:def-summation) of @eq-logrank-var-one-time at the observed counts, which is @eq-logrank-var-2grp,
+[estimates](@sds:def-estimate) the variance of $O_g - E_g$.
 
 **Large [samples](@sds:def-sample).**
 $O_g - E_g$ is a [sum](@mds:def-summation) of [uncorrelated](@pds:def-uncorrelated) terms with mean 0.
 Dividing it by its [standard deviation](@pds:def-sd) gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large [samples](@sds:def-sample),
-by a [central limit theorem](@pds:thm-clt) for such sums [the martingale central limit theorem, @klein2003survival, Section 3.6, p. 85].
+by the martingale version of the [central limit theorem](@pds:thm-clt) [@klein2003survival, Section 3.6, p. 85].
+Its proof is beyond these notes.
+In large [samples](@sds:def-sample) the [estimated](@sds:def-estimate) variance is close to the true one,
+so dividing by the square root of the estimate gives the same approximate [distribution](@pds:def-distribution).
 The [square](@mds:def-square) of a [standard Gaussian](@pds:def-std-normal) variable has the $\chi^2_1$ [distribution](@pds:def-distribution).
 :::

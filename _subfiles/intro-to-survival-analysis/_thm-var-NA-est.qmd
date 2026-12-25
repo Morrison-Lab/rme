@@ -2,14 +2,16 @@
 
 #### Variance of Nelson-Aalen estimator
 
-Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
-the numbers of [events](@pds:def-event) $d_i$ are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$,
-where $\haz_i$ is the [discrete-time hazard](#def-discrete-haz-risk) at event time $t_i$.
-Then the [variance](@pds:def-variance) of the [Nelson-Aalen estimator](#def-na-cuhaz-est), $\Varf{\ecuhaz_{NA}(t)}$, is approximately:
+Suppose that [events](@pds:def-event) can happen only at the times $t_1 < t_2 < \cdots$,
+and let $\haz_i$ be the [discrete-time hazard](#def-discrete-haz-risk) at $t_i$.
+As in [Greenwood's estimator](#thm-greenwood),
+treat the [numbers at risk](#def-number-at-risk) $r_i$ as fixed,
+and treat the numbers of [events](@pds:def-event) $d_i$ as [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$.
+Then the [variance](@pds:def-variance) of the [Nelson-Aalen estimator](#def-na-cuhaz-est), $\Varf{\ecuhaz_{NA}(t)}$, is [estimated](@sds:def-estimate) by:
 
 $$
 \begin{aligned}
-\hat{\text{Var}}\paren{\hat{\cuhaz}_{NA} (t)}
+\varhf{\ecuhaz_{NA}(t)}
 &= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % <!-- check-macro-expansions: allow: d_i counts failures here -->
 &\approx \sum_{t_i \le t}\frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \end{aligned}
@@ -20,7 +22,7 @@ The second line is close to the first when few of the people [at risk](#def-numb
 :::
 
 ::: proof
-The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the [hazard](#def-discrete-haz-risk) [estimates](@sds:def-estimate) $\ehaz_i = d_i/r_i$:
+The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the [hazard](#def-discrete-haz-risk) [estimates](@sds:def-estimate) $\ehaz_i \eqdef d_i/r_i$:
 
 $$
 \ba

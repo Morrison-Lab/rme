@@ -12,8 +12,9 @@ for the patients who received 6-MP.
 #| fig-alt: >-
 #|   Two increasing step functions of time in weeks, both starting at 0.
 #|   The one for the second line of the formula lies a little higher
-#|   from the first event on,
-#|   and both rise most steeply at the last two events, in weeks 22 and 23.
+#|   from the first event on.
+#|   Both jump most at the first event, in week 6,
+#|   and then rise in smaller steps, the largest in weeks 22 and 23.
 data("drug6mp", package = "KMsurv")
 na_drug_arm <- survival::survfit(
   survival::Surv(t2, relapse) ~ 1,
@@ -63,7 +64,7 @@ from the two lines of @eq-var-NA-cuhaz-est.
 
 After the last [event](@pds:def-event), in week `r na_drug_arm_last$time`,
 the two standard errors are `r sprintf("%.3f", na_drug_arm_last[["First line"]])` and `r sprintf("%.3f", na_drug_arm_last[["Second line"]])`.
-The second line is always the larger one,
+From the first event on, the second line is the larger one,
 because it leaves out a factor that is less than 1.
-The `survfit()` function reports the second line.
+By default, the `survfit()` function reports the second line.
 :::
