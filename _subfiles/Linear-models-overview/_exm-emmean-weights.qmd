@@ -40,7 +40,7 @@ emmeans::emmeans(hers_ht_lm, specs = "HT", weights = "proportional")
 #| label: hers-emm-weights-plot
 #| code-fold: true
 #| fig-height: 3
-#| fig-alt: "Estimated mean LDL for the hormone therapy and placebo groups, each with two points and 95% confidence intervals. In both groups the mean with proportional weights is slightly higher than the mean with equal weights. With either weighting, the mean is about 124 in the hormone therapy group and about 139 in the placebo group, and the intervals of the two groups do not overlap."
+#| fig-alt: "Estimated mean LDL for the hormone therapy and placebo groups, each with two points and 95% confidence intervals. In both groups the mean with proportional weights is slightly higher than the mean with equal weights. The mean is about 124 to 125 in the hormone therapy group and about 138 to 140 in the placebo group, and the intervals of the two groups do not overlap."
 hers_emm_weights |>
   ggplot2::ggplot() +
   ggplot2::aes(

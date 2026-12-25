@@ -2,6 +2,7 @@
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end."
 ggplot(hers_diag2, aes(sample = .resid)) +
   stat_qq() +
   stat_qq_line() +

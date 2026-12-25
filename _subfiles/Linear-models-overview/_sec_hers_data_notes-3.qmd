@@ -6,6 +6,6 @@ it only affects the interpretation of the intercept and corresponding indicator 
 
 Since LDL is measured at **baseline** (before the hormone therapy was administered),
 $H$ is not included as a [predictor](Intro-to-GLMs.qmd#def-predictors) in our [regression models](Intro-to-GLMs.qmd#def-regression-model) for baseline LDL.
+In those models, we instead focus on statin use $U$ (and its indicator $V$) as the key grouping variable.
 We use $H$ only in models for LDL after one year.
-We instead focus on statin use $U$ (and its indicator $V$) as the key grouping variable.
 :::

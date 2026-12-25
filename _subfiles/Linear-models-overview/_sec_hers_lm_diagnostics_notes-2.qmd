@@ -7,7 +7,8 @@ The QQ plot (@fig-hers-qq) bends above the reference line in the upper tail,
 reflecting the right skew of LDL --- a mild departure from normality.
 With several thousand observations,
 the central limit theorem makes inference about the model coefficients robust to this mild non-normality.
-Both statin groups show the same skewness.
+Both statin groups are right-skewed,
+and the group taking statins is more so.
 
 The two groups differ in their centers.
 The mean residual is `r round(hers_resid_means[["no"]], 1)` mg/dL among patients not taking statins
