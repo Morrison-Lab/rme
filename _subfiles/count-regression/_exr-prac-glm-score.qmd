@@ -27,12 +27,16 @@ $$
 \llik(\beta_0, \beta_1; \vy, \vx)
 &= \sum_{i=1}^n \paren{y_i \logf{\mu_i} - \mu_i - \logf{y_i!}}
 \\
-&\propto \sum_{i=1}^n \paren{y_i \logf{\mu_i} - \mu_i}
+&= \sumin \paren{\outvar_i \logf{\mean_i} - \mean_i} - \sumin \logf{\outvar_i!}
+&& \text{(split the sum)}
 \ea
-$$
+$$ {#eq-prac-glm-loglik}
 
 where $\logf{\mu_i} = \beta_0 + \beta_1 x_i$,
 so $\mu_i = \exp{\beta_0 + \beta_1 x_i}$.
+
+The last [sum](@mds:def-summation) does not depend on the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+so it drops out of the [derivatives](@mds:def-derivative).
 
 **(b)**
 
