@@ -1,0 +1,62 @@
+::: {#exm-semi-parametric-cox}
+#### The Cox model is semi-parametric
+
+In a clinical trial, 42 children with leukemia
+received either 6-MP or a placebo [@freireich1963effect].
+The [outcome](Intro-to-GLMs.qmd#def-outcome) is the time to relapse.
+Let $\predvar = 1$ for the 6-MP group and $\predvar = 0$ for the placebo group.
+The [Cox proportional hazards model](#def-ph-model) for these [data](@sds:def-data-set) is:
+
+$$\haz(t|\predvar) = \haz_0(t) \expf{\regcoef \predvar}$$ {#eq-semi-parametric-cox}
+
+It has one parameter, $\regcoef$.
+Its unspecified function is the [baseline hazard](#def-base-hazard) $\haz_0(t)$.
+
+```{r}
+#| label: semi-parametric-cox-fit
+#| code-fold: show
+library(survival)
+data(drug6mp, package = "KMsurv")
+relapse_data <- data.frame(
+  time = c(drug6mp$t1, drug6mp$t2),
+  relapse = c(rep(1, nrow(drug6mp)), drug6mp$relapse),
+  on_6mp = rep(c(0, 1), each = nrow(drug6mp))
+)
+relapse_cox <- coxph(
+  Surv(time, relapse) ~ on_6mp,
+  data = relapse_data
+)
+stopifnot(relapse_cox$iter < coxph.control()$iter.max)
+relapse_base <- basehaz(relapse_cox, centered = FALSE)
+```
+
+The [estimated](@sds:def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is $\eb = `r round(coef(relapse_cox), 2)`$.
+@fig-semi-parametric-cox shows the estimated [baseline cumulative hazard](#def-base-cuhaz).
+The model leaves the shape of this curve unspecified,
+so the shape comes from the data.
+
+:::: {#fig-semi-parametric-cox}
+
+```{r}
+#| fig-alt: >-
+#|   Step function of the estimated baseline cumulative hazard
+#|   against weeks since the start of treatment.
+#|   It rises from 0 to about 3.9 in steps of unequal height and width.
+#|   Its longest flat stretches are from week 17 to week 22
+#|   and from week 23 to week 35.
+library(ggplot2)
+cox_step <- rbind(data.frame(hazard = 0, time = 0), relapse_base)
+cox_step_plot <- ggplot(cox_step) +
+  aes(x = time, y = hazard) +
+  geom_step() +
+  labs(x = "Time (weeks)", y = "Baseline cumulative hazard") +
+  theme_bw()
+cox_step_plot
+```
+
+The [baseline cumulative hazard](#def-base-cuhaz) [estimated](@sds:def-estimate) with the [Cox model](#def-ph-model) rises
+only at the observed relapse times.
+
+::::
+
+:::
