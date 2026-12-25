@@ -18,3 +18,61 @@ $$
 where $\ecdf(t)$ is the usual empirical CDF estimate.
 
 :::
+
+---
+
+:::{.proof}
+
+The proof covers any time $t$, not only times just after the third event time.
+Let $t_1 < t_2 < \cdots$ be the distinct event times,
+and let $m$ be the number of them that are at most $t$.
+
+Without censoring, people leave the [risk set](#def-risk-set) only by having the event.
+Everyone is at risk at the first event time,
+so $r_1 = n$,
+and the [number at risk](#def-number-at-risk) then falls by the number of events:
+
+$$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
+
+If $t_i$ is the last event time,
+let $r_{i+1} \eqdef 0$,
+which also satisfies @eq-km-no-cens-risk,
+because everyone still at risk has the event at that time.
+
+Applying @eq-km-no-cens-risk $m$ times, starting from $r_1 = n$, gives:
+
+$$r_{m+1} = n - \sum_{i=1}^m d_i$$ {#eq-km-no-cens-risk-sum}
+
+In the [Kaplan-Meier estimate](#def-KM-estimator), each numerator then cancels the next denominator:
+
+$$
+\ba
+\esurv(t)
+&= \prod_{t_i \le t} \sb{1 - \frac{d_i}{r_i}}
+\\ &\quad \text{(definition of the Kaplan-Meier estimate)}
+\\ &= \prod_{i=1}^m \sb{1 - \frac{d_i}{r_i}}
+\\ &\quad \text{(definition of } m \text{)}
+\\ &= \prod_{i=1}^m \frac{r_i - d_i}{r_i}
+\\ &\quad \text{(common denominator)}
+\\ &= \prod_{i=1}^m \frac{r_{i+1}}{r_i}
+\\ &\quad \text{(number at risk falls by } d_i \text{)}
+\\ &= \frac{r_2}{r_1} \cdot \frac{r_3}{r_2} \cdots \frac{r_{m+1}}{r_m}
+\\ &\quad \text{(write out the product)}
+\\ &= \frac{r_{m+1}}{r_1}
+\\ &\quad \text{(cancel } r_2, \ldots, r_m \text{)}
+\\ &= \frac{n - \sum_{i=1}^m d_i}{n}
+\\ &\quad \text{(substitute } r_{m+1} \text{ and } r_1 = n \text{)}
+\\ &= \frac{n}{n} - \frac{\sum_{i=1}^m d_i}{n}
+\\ &\quad \text{(split the fraction)}
+\\ &= 1 - \frac{\sum_{i=1}^m d_i}{n}
+\\ &\quad \text{(} n/n = 1 \text{)}
+\\ &= 1 - \ecdf(t)
+\\ &\quad \text{(} \ecdf(t) \text{ is the share of event times up to } t \text{)}
+\ea
+$$
+
+If $m = 0$, no events have happened by time $t$,
+so the product is empty and equals 1,
+and $\ecdf(t) = 0$.
+
+:::

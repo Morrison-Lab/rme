@@ -9,3 +9,37 @@ $$
 \end{aligned}
 $$
 :::
+
+---
+
+:::{.proof}
+
+Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
+
+The first expression integrates the density over the times after $t$:
+
+$$
+\ba
+\survf{t}
+&\eqdef \Prf{T > t}
+\\ &\quad \text{(definition of the survival function)}
+\\ &= \int_{u=t}^\infty p(u) du
+\\ &\quad \text{(a density integrates to probabilities)}
+\ea
+$$
+
+The second expression uses the [complement rule](@pds:cor-p-neg):
+
+$$
+\ba
+\survf{t}
+&\eqdef \Prf{T > t}
+\\ &\quad \text{(definition of the survival function)}
+\\ &= 1 - \Prf{T \le t}
+\\ &\quad \text{(complement rule)}
+\\ &= 1 - F(t)
+\\ &\quad \text{(definition of } F \text{)}
+\ea
+$$
+
+:::

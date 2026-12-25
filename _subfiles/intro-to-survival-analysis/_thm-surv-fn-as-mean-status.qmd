@@ -6,3 +6,39 @@ If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive a
 $$\surv(t) = \P(A_t=1) = \E{A_t}$$
 
 :::
+
+---
+
+:::{.proof}
+
+A person is alive at time $t$ exactly when their event time is later than $t$,
+so $A_t = 1$ and $T > t$ are the same [event](@pds:def-event):
+
+$$
+\ba
+\survf{t}
+&\eqdef \Prf{T > t}
+\\ &\quad \text{(definition of the survival function)}
+\\ &= \Pf{A_t = 1}
+\\ &\quad \text{(same event)}
+\ea
+$$
+
+$A_t$ is either 0 or 1,
+so its [expectation](@pds:def-expectation) has two terms:
+
+$$
+\ba
+\E{A_t}
+&= 0 \cdot \Pf{A_t = 0} + 1 \cdot \Pf{A_t = 1}
+\\ &\quad \text{(definition of expectation)}
+\\ &= 0 + 1 \cdot \Pf{A_t = 1}
+\\ &\quad \text{(multiply by 0)}
+\\ &= 0 + \Pf{A_t = 1}
+\\ &\quad \text{(multiply by 1)}
+\\ &= \Pf{A_t = 1}
+\\ &\quad \text{(add 0)}
+\ea
+$$
+
+:::

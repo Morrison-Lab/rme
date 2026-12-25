@@ -1,0 +1,49 @@
+:::{#cor-surv-int-haz}
+#### Survival function from the cumulative hazard
+
+$$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
+:::
+
+---
+
+:::{.proof}
+
+Consider a time $t$ with $\survf{t} > 0$,
+and suppose that nobody has the event at time 0,
+so $\survf{0} = 1$.
+@thm-h-logS holds at every time $u$ from 0 to $t$,
+so we can integrate both sides:
+
+$$
+\ba
+\int_{u=0}^t \haz(u) du
+&= \int_{u=0}^t \deriv{u}\cb{-\log{\survf{u}}} du
+\\ &\quad \text{(hazard from the survival function)}
+\\ &= \cb{-\log{\survf{t}}} - \cb{-\log{\survf{0}}}
+\\ &\quad \text{(fundamental theorem of calculus)}
+\\ &= -\log{\survf{t}} + \log{\survf{0}}
+\\ &\quad \text{(subtracting a negative)}
+\\ &= -\log{\survf{t}} + \log{1}
+\\ &\quad \text{(} \survf{0} = 1 \text{)}
+\\ &= -\log{\survf{t}} + 0
+\\ &\quad \text{(} \log{1} = 0 \text{)}
+\\ &= -\log{\survf{t}}
+\\ &\quad \text{(add 0)}
+\ea
+$$ {#eq-prf-surv-int-haz}
+
+The second step uses the [fundamental theorem of calculus](@mds:thm-ftc-part2).
+Now solve @eq-prf-surv-int-haz for $\survf{t}$:
+
+$$
+\ba
+-\log{\survf{t}} &= \int_{u=0}^t \haz(u) du
+\\ &\quad \text{(swap sides)}
+\\ \log{\survf{t}} &= -\int_{u=0}^t \haz(u) du
+\\ &\quad \text{(multiply by } -1 \text{)}
+\\ \survf{t} &= \expf{-\int_{u=0}^t \haz(u) du}
+\\ &\quad \text{(exponentiate both sides)}
+\ea
+$$
+
+:::
