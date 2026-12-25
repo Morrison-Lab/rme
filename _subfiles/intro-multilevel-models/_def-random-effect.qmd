@@ -3,7 +3,7 @@
 
 A **random effect** is a model term
 that treats the groups in the data
-as a sample from a larger population of groups
+as a [sample](@sds:def-sample) from a larger [population](@sds:def-population) of groups
 [@wikipedia_random_effect]:
 each group's effect is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
 and the groups' effects are drawn from a common distribution,
