@@ -14,37 +14,41 @@ Each [imputation](#def-imputation) draws two kinds of [random values](@pds:def-r
 #| code-fold: show
 draw_imputation <- function(fit, data) {
   df <- df.residual(fit)
-  sigma_draw <- sigma(fit) * sqrt(df / rchisq(1, df))
-  coef_draw <- MASS::mvrnorm(
-    n = 1,
-    mu = coef(fit),
-    Sigma = sigma_draw^2 * summary(fit)$cov.unscaled
-  )
-  x <- model.matrix(delete.response(terms(fit)), data = data)
-  drop(x %*% coef_draw) + rnorm(nrow(x), sd = sigma_draw)
+  chisq_draw <- rchisq(1, df)
+  sigma_draw <- sigma(fit) * sqrt(df / chisq_draw)
+  coef_estimates <- coef(fit)
+  fit_summary <- summary(fit)
+  coef_variance <- sigma_draw^2 * fit_summary$cov.unscaled
+  coef_draw <- MASS::mvrnorm(n = 1, mu = coef_estimates, Sigma = coef_variance)
+  x <- terms(fit) |>
+    delete.response() |>
+    model.matrix(data = data)
+  fitted_draw <- drop(x %*% coef_draw)
+  n_rows <- nrow(x)
+  fitted_draw + rnorm(n_rows, sd = sigma_draw)
 }
 
 pool_estimates <- function(estimates, std_errors) {
   within <- mean(std_errors^2)
   between <- var(estimates)
   total <- within + (1 + 1 / length(estimates)) * between
-  c(estimate = mean(estimates), se = sqrt(total))
+  pooled <- mean(estimates)
+  pooled_se <- sqrt(total)
+  c(estimate = pooled, se = pooled_se)
 }
 
 n_imputations <- 20
-completed <- replicate(
-  n_imputations,
-  ifelse(
-    hers_sim$observed,
-    hers_sim$LDL1,
-    draw_imputation(impute_fit, hers_sim)
-  )
-)
-std_error <- function(y) sd(y) / sqrt(length(y))
-ldl_pooled <- pool_estimates(
-  apply(completed, 2, mean),
-  apply(completed, 2, std_error)
-)
+completed <- replicate(n_imputations, {
+  ldl_draw <- draw_imputation(impute_fit, hers_sim)
+  ifelse(hers_sim$observed, hers_sim$LDL1, ldl_draw)
+})
+std_error <- function(y) {
+  n <- length(y)
+  sd(y) / sqrt(n)
+}
+completed_means <- colMeans(completed)
+completed_ses <- apply(completed, 2, std_error)
+ldl_pooled <- pool_estimates(completed_means, completed_ses)
 ldl_pooled
 ```
 
@@ -69,22 +73,21 @@ ldl_recorded <- hers_sim$LDL1[hers_sim$observed]
 analyses <- c(
   "all values", "complete cases", "single imputation", "multiple imputation"
 )
+plot_order <- rev(analyses)
+ldl_versions <- list(hers_sim$LDL1_full, ldl_recorded, ldl_single)
+version_means <- purrr::map_dbl(ldl_versions, mean)
+version_ses <- purrr::map_dbl(ldl_versions, std_error)
+analysis_factor <- factor(analyses, levels = plot_order)
+analysis_means <- c(version_means, ldl_pooled[["estimate"]])
+analysis_ses <- c(version_ses, ldl_pooled[["se"]])
 data.frame(
-  analysis = factor(analyses, levels = rev(analyses)),
-  mean = c(
-    mean(hers_sim$LDL1_full), mean(ldl_recorded),
-    mean(ldl_single), ldl_pooled[["estimate"]]
-  ),
-  se = c(
-    std_error(hers_sim$LDL1_full), std_error(ldl_recorded),
-    std_error(ldl_single), ldl_pooled[["se"]]
-  )
+  analysis = analysis_factor,
+  mean = analysis_means,
+  se = analysis_ses
 ) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = mean, y = analysis) +
-  ggplot2::geom_vline(
-    xintercept = mean(hers_sim$LDL1_full), colour = "grey60"
-  ) +
+  ggplot2::geom_vline(xintercept = version_means[1], colour = "grey60") +
   ggplot2::geom_segment(
     ggplot2::aes(x = mean - 1.96 * se, xend = mean + 1.96 * se)
   ) +

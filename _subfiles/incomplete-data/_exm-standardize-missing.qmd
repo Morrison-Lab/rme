@@ -6,7 +6,8 @@
 ```{r}
 #| label: standardize-ldl
 #| code-fold: show
-group_share <- prop.table(table(hers_sim$high_ldl))
+group_size <- table(hers_sim$high_ldl)
+group_share <- prop.table(group_size)
 group_mean <- tapply(hers_sim$LDL1, hers_sim$high_ldl, mean, na.rm = TRUE)
 mean_recorded <- mean(hers_sim$LDL1, na.rm = TRUE)
 mean_standardized <- sum(group_share * group_mean)

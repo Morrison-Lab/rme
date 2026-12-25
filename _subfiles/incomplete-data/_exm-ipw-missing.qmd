@@ -8,7 +8,8 @@ one divided by that proportion.
 ```{r}
 #| label: ipw-ldl
 #| code-fold: show
-pr_recorded <- ave(as.numeric(hers_sim$observed), hers_sim$high_ldl)
+recorded <- as.numeric(hers_sim$observed)
+pr_recorded <- ave(recorded, hers_sim$high_ldl)
 ipw <- hers_sim$observed / pr_recorded
 mean_ipw <- weighted.mean(hers_sim$LDL1_full, w = ipw)
 mean_ipw
@@ -32,20 +33,23 @@ that these [weights](causal-inference.qmd#def-ipw) also bring the whole curve cl
 #|   women is shifted to the left of the curve for all women. The curve for
 #|   recorded women with weights nearly covers the curve for all women.
 ipw_groups <- c("all women", "recorded", "recorded, weighted")
+ipw_colours <- c("#1F82C0", "#D55E00", "#009E73")
 n_sim <- nrow(hers_sim)
+weight_all <- rep(1 / n_sim, n_sim)
+weight_recorded <- hers_sim$observed / sum(hers_sim$observed)
+weight_ipw <- ipw / sum(ipw)
+ldl_repeated <- rep(hers_sim$LDL1_full, times = 3)
+group_repeated <- rep(ipw_groups, each = n_sim)
+weight_stacked <- c(weight_all, weight_recorded, weight_ipw)
 data.frame(
-  ldl = rep(hers_sim$LDL1_full, times = 3),
-  values = rep(ipw_groups, each = n_sim),
-  weight = c(
-    rep(1 / n_sim, n_sim),
-    hers_sim$observed / sum(hers_sim$observed),
-    ipw / sum(ipw)
-  )
+  ldl = ldl_repeated,
+  values = group_repeated,
+  weight = weight_stacked
 ) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = ldl, weight = weight, colour = values, linetype = values) +
   ggplot2::geom_density(linewidth = 0.8) +
-  ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00", "#009E73")) +
+  ggplot2::scale_colour_manual(values = ipw_colours) +
   ggplot2::labs(
     x = "LDL cholesterol at year 1 (mg/dL)",
     y = "Density",
