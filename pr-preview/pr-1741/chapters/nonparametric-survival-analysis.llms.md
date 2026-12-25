@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 4:09:39 (UTC)
+Last modified: 2026-12-25: 5:13:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1384,7 +1384,7 @@ Several packages extend the modeling capabilities beyond the core `survival` pac
 
 - **[`flexsurv`](https://cran.r-project.org/web/packages/flexsurv/index.html)**: Flexible parametric survival models with a wide range of distributions
 - **[`rms`](https://cran.r-project.org/web/packages/rms/index.html)** (Regression Modeling Strategies): Advanced regression modeling including survival models with tools for model validation and calibration
-- **[`cmprsk`](https://cran.r-project.org/web/packages/cmprsk/index.html)**: Competing risks regression using the Fine-Gray model
+- **[`cmprsk`](https://cran.r-project.org/web/packages/cmprsk/index.html)**: [Competing risks](../chapters/building-cox-models.llms.md#def-competing-risks) regression using the [Fine-Gray model](../chapters/building-cox-models.llms.md#def-fine-gray)
 - **[`mstate`](https://cran.r-project.org/web/packages/mstate/index.html)**: Multi-state survival models for complex event histories
 - **[`timereg`](https://cran.r-project.org/web/packages/timereg/index.html)**: Flexible regression models for survival data, including [additive hazards models](../chapters/additive-hazards-models.llms.md#def-additive-haz)
 - **[`frailtypack`](https://cran.r-project.org/web/packages/frailtypack/index.html)**: Frailty models for clustered or recurrent event data
