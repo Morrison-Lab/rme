@@ -7,7 +7,7 @@ define:
 
 $$
 \TSS = \sumto{i}{\nobs} (\outvar_i - \bar{\outvar})^2, \qquad
-\RSS = \sumto{i}{\nobs} (\outvar_i - \est{\outvar}_i)^2, \qquad
+\RSS = \sumto{i}{\nobs} (\outvar_i - \eoutvar_i)^2, \qquad
 R^2 = 1 - \frac{\RSS}{\TSS}.
 $$ {#eq-prac-r2-definitions}
 
@@ -18,9 +18,9 @@ Explain in words what $\TSS$, $\RSS$, and $R^2$ measure. <!-- check-term-links: 
 
 ::: {.solution}
 
-- $\TSS$ ([total sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-tss)): the total variability in $\Outvar$ around its sample mean $\bar{\outvar}$, <!-- check-term-links: allow: ordinary English in the explanation -->
+- The [total sum of squares](@sds:def-tss) $\TSS$ is the total variability in $\Outvar$ around its sample mean $\bar{\outvar}$, <!-- check-term-links: allow: ordinary English in the explanation -->
   ignoring the predictor $X$.
-- $\RSS$ ([residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)): the residual variability in $\Outvar$ remaining <!-- check-term-links: allow: ordinary English in the explanation -->
+- The [residual sum of squares](@sds:def-rss) $\RSS$ is the residual variability in $\Outvar$ remaining <!-- check-term-links: allow: ordinary English in the explanation -->
   after accounting for the linear regression on $X$.
   Smaller values indicate a better-fitting model.
 - $R^2$: the proportion of the total variability in $Y$ explained by

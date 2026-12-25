@@ -12,7 +12,15 @@ $$
 where $Y$ is diastolic blood pressure (mmHg),
 $X_1$ is age (years),
 and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker).
-Suppose the estimates are $\ecoef{0} = 55$, $\ecoef{1} = 0.4$, $\ecoef{2} = 6$. <!-- check-term-links: allow: ordinary English in the setup -->
+Suppose the estimates are <!-- check-term-links: allow: ordinary English in the setup -->
+
+$$
+\ba
+\ecoef{0} &= 55 \\
+\ecoef{1} &= 0.4 \\
+\ecoef{2} &= 6.
+\ea
+$$ {#eq-prac-coef-interp-estimates}
 
 Interpret $\ecoef{0}$.
 :::
