@@ -52,6 +52,8 @@ For more recommendations, see the discussion on [Reddit](https://www.reddit.com/
 
 :::
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 # Overview
 
 ::: {.callout-tip title="Video lecture"}

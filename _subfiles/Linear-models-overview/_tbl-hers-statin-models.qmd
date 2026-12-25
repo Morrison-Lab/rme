@@ -1,0 +1,26 @@
+::: {#tbl-hers-statin-models}
+
+```{r}
+#| code-fold: true
+hers_lm3 <- update(hers_lm1, . ~ . + statins)
+hers_lm4 <- update(hers_lm3, . ~ . + BMI:statins)
+hers_statin_models <- list(
+  "Age, BMI" = hers_lm1,
+  "Age, BMI, statins" = hers_lm3,
+  "Age, BMI, statins, BMI x statins" = hers_lm4
+)
+hers_statin_table <- data.frame(
+  sd = sapply(hers_statin_models, sigma),
+  aic = sapply(hers_statin_models, AIC),
+  bic = sapply(hers_statin_models, BIC)
+)
+knitr::kable(
+  hers_statin_table,
+  digits = 1,
+  col.names = c("Residual SD (mg/dL)", "AIC", "BIC")
+)
+```
+
+Adding statin use improves the `hers` parallel-planes model much more than adding the [interaction](Intro-to-GLMs.qmd#def-interaction) does.
+
+:::
