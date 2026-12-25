@@ -22,9 +22,9 @@ $$
 $$ {#eq-prac-binom-lik-hessian}
 
 The number of successes and the number of failures are non-negative,
-and the probability lies strictly between zero and one,
+and the probability lies strictly between zero and one, <!-- check-term-links: allow: ordinary English in an exercise statement -->
 so each term is non-positive.
-The second derivative is therefore negative at $\eprob_{\text{ML}}$
+The second derivative is therefore negative at $\eprob_{\text{ML}}$ <!-- check-term-links: allow: ordinary English in an exercise statement -->
 whenever $\outvar \in (0, \nobs)$,
 confirming that $\eprob_{\text{ML}} = \outvar/\nobs$ is a maximum. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
