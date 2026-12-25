@@ -1,5 +1,6 @@
 ::: {#exr-prac-binom-lik}
 #### Log-likelihood for a binomial observation
+<!-- local-definition-ok: this is the rme practice-exam copy of the sds exercise, and the id was already shared before the exercise was split -->
 (adapted from @dobson4e, Chapter 3)
 
 Let $\Outvar \sim \dBinf{\nobs, \prob}$

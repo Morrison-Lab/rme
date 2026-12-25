@@ -1,5 +1,6 @@
 ::: {#exr-prac-gauss-iid-lik}
 #### Likelihood for a Gaussian sample
+<!-- local-definition-ok: this is the rme practice-exam copy of the sds exercise, and the id was already shared before the exercise was split -->
 (adapted from @kleinbaum2014applied, Chapter 5)
 
 Let $\Outvar_1, \ldots, \Outvar_{\nobs} \siid \Normal(\mean, \sigma^2)$.
