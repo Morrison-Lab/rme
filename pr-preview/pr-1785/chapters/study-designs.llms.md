@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-25: 18:44:20 (UTC)
+Last modified: 2026-12-25: 19:27:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -221,7 +221,7 @@ The R package [`swimplot`](https://cran.r-project.org/package=swimplot) also dra
 
 In a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study), investigators find people who developed a disease (the *[cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case)*) and choose a comparison group (the *[controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control)*). They then compare the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of a past exposure in the two groups.
 
-We can think of the study as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a cohort: a group of people who were all [at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk) of the disease, and who were followed over some period. The investigators have the cases from this cohort, but only some of the other people.
+We can think of the study as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a cohort: a group of people who were all [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) of the disease, and who were followed over some period. The investigators have the cases from this cohort, but only some of the other people.
 
 Investigators can choose the controls in three ways:
 
@@ -364,11 +364,11 @@ The examples use the Western Collaborative Group Study (WCGS) [\[6\]](#ref-rosen
 >
 > **Definition 4 (Incidence-density sampling)**  
 >
-> In **incidence-density sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the cohort’s [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk): each person’s chance of selection is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the time that they spent at risk of the disease [\[5\]](#ref-labrecque2021casecontrol), [\[7\]](#ref-wiktionary_sampling).
+> In **incidence-density sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the cohort’s [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk): each person’s chance of selection is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the time that they spent at risk of the disease [\[5\]](#ref-labrecque2021casecontrol), [\[7\]](#ref-wiktionary_sampling).
 
 > **NOTE:**
 >
-> *Remark 1* (Sampling controls when each case occurs). One way to do [incidence-density sampling](#def-incidence-density-sampling) is to choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) whenever a case [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs), from the people who are still [at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk) at that time. A person can then be a control early in the study and a case later.
+> *Remark 1* (Sampling controls when each case occurs). One way to do [incidence-density sampling](#def-incidence-density-sampling) is to choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) whenever a case [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs), from the people who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at that time. A person can then be a control early in the study and a case later.
 
 > **NOTE:**
 >
@@ -380,7 +380,7 @@ The examples use the Western Collaborative Group Study (WCGS) [\[6\]](#ref-rosen
 
 > **NOTE:**
 >
-> **Theorem 2 (Incidence-density sampling gives the rate ratio)** Suppose that a cohort has $d_1$ exposed [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and $d_0$ unexposed cases, and that its exposed and unexposed members spend $T_1$ and $T_0$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk). Then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the cases, divided by the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of exposed to unexposed [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
+> **Theorem 2 (Incidence-density sampling gives the rate ratio)** Suppose that a cohort has $d_1$ exposed [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and $d_0$ unexposed cases, and that its exposed and unexposed members spend $T_1$ and $T_0$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk). Then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the cases, divided by the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of exposed to unexposed [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
 >
 > $$\frac{d_1 / d_0}{T_1 / T_0} = \frac{d_1 / T_1}{d_0 / T_0}
 > \tag{6}$$
@@ -794,7 +794,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 >
 > *Remark 4* (Links to the Cox model, and limits of matching).
 >
-> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/intro-to-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[16\]](#ref-therneau2024survival).
+> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[16\]](#ref-therneau2024survival).
 >
 > A matching variable has the same value for everyone in a set, so its term cancels in [Equation 10](#eq-matched-set-prob) just as the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) does. A matched study therefore can’t [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the association between a matching variable and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 

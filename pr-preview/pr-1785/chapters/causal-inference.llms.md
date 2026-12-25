@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-25: 18:44:20 (UTC)
+Last modified: 2026-12-25: 19:27:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1126,55 +1126,34 @@ Two complications can remain even when we adjust for the variables that affect b
 > | No      | Yes       |    100 |        50 |
 > | No      | No        |    100 |        10 |
 >
-> Suppose that losing 5 kg reduces a person’s blood pressure by 5 mmHg, that exercise reduces it by another 10 mmHg, and that the program does nothing else. The program then has no direct effect. It acts only by helping people lose 5 kg:
->
-> Show R code
->
-> ``` downlit
-> diet_groups <-
->   diet_trial |>
->   dplyr::mutate(stayed = people - lost) |>
->   tidyr::pivot_longer(c(lost, stayed), names_to = "result", values_to = "n") |>
->   dplyr::mutate(
->     reduction = 5 * (result == "lost") + 10 * (exercise == "Yes")
->   )
->
-> diet_means <-
->   dplyr::bind_rows(
->     "Everyone" = diet_groups,
->     "Lost 5 kg" = diet_groups[diet_groups$result == "lost", ],
->     "Did not lose 5 kg" = diet_groups[diet_groups$result == "stayed", ],
->     .id = "panel"
->   ) |>
->   dplyr::summarize(
->     exercisers = sum(n[exercise == "Yes"]) / sum(n),
->     reduction = weighted.mean(reduction, n),
->     .by = c(panel, program)
->   )
->
-> diet_diff <- function(panel) {
->   rows <- diet_means[diet_means$panel == panel, ]
->   rows$reduction[rows$program == "Yes"] - rows$reduction[rows$program == "No"]
-> }
-> diet_exercisers <- function(panel, program) {
->   rows <- diet_means$panel == panel & diet_means$program == program
->   paste0(round(100 * diet_means$exercisers[rows]), "%")
-> }
-> ```
->
-> - Among everyone, the program group’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) reduction is 2 mmHg larger. That benefit is the whole effect of the program.
-> - Among the people who lost 5 kg, the program group’s mean reduction is 1.9 mmHg *smaller*.
-> - Among the people who did not, that reduction is also 1.9 mmHg smaller.
->
-> So adjusting for whether people lost 5 kg makes the program look harmful, as [Figure 7](#fig-rct-mediator) shows. The reason is that exercise is more common among people who lose 5 kg without the program than among people who lose it with the program. Among those who lost 5 kg, 83% of the people without the program exercise, compared with 64% of the people with it. Among those who did not lose 5 kg, the shares are 36% and 17%. Losing 5 kg is a [mediator](#def-mediator), but it is also a [collider](#def-collider), because both the program and exercise affect it.
->
-> If we also adjust for exercise, the problem goes away. Among people who exercise alike and who all lost 5 kg (or all did not), blood pressure falls by the same amount with and without the program, so the comparison gives 0, which is the direct effect.
+> Suppose that losing 5 kg reduces a person’s blood pressure by 5 mmHg, that exercise reduces it by another 10 mmHg, and that the program does nothing else. The program then has no direct effect. It acts only by helping people lose 5 kg. [Figure 7](#fig-rct-mediator) compares the mean reductions:
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
+> > diet_groups <-
+> >   diet_trial |>
+> >   dplyr::mutate(stayed = people - lost) |>
+> >   tidyr::pivot_longer(c(lost, stayed), names_to = "result", values_to = "n") |>
+> >   dplyr::mutate(
+> >     reduction = 5 * (result == "lost") + 10 * (exercise == "Yes")
+> >   )
+> >
+> > diet_means <-
+> >   dplyr::bind_rows(
+> >     "Everyone" = diet_groups,
+> >     "Lost 5 kg" = diet_groups[diet_groups$result == "lost", ],
+> >     "Did not lose 5 kg" = diet_groups[diet_groups$result == "stayed", ],
+> >     .id = "panel"
+> >   ) |>
+> >   dplyr::summarize(
+> >     exercisers = sum(n[exercise == "Yes"]) / sum(n),
+> >     reduction = weighted.mean(reduction, n),
+> >     .by = c(panel, program)
+> >   )
+> >
 > > diet_means |>
 > >   dplyr::mutate(panel = factor(panel, levels = unique(panel))) |>
 > >   ggplot2::ggplot() +
@@ -1191,6 +1170,14 @@ Two complications can remain even when we adjust for the variables that affect b
 > > [![Bar charts of the mean blood pressure reduction by group, in three panels. Among everyone, the program group has the larger reduction, 8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people who did not, the program group has the smaller reduction: 11.4 against 13.3 mmHg, and 1.7 against 3.6 mmHg.](causal-inference_files/figure-html/rct-mediator-plot-1.png)](causal-inference_files/figure-html/rct-mediator-plot-1.png "Figure 7: Mean blood pressure reduction with and without the diet program in Example 17, among everyone, among people who lost 5 kg, and among people who did not.")
 > >
 > > Figure 7: Mean blood pressure reduction with and without the diet program in [Example 17](#exm-rct-mediator), among everyone, among people who lost 5 kg, and among people who did not.
+>
+> - Among everyone, the program group’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) reduction is 2 mmHg larger. That benefit is the whole effect of the program.
+> - Among the people who lost 5 kg, the program group’s mean reduction is 1.9 mmHg *smaller*.
+> - Among the people who did not, that reduction is also 1.9 mmHg smaller.
+>
+> So adjusting for whether people lost 5 kg makes the program look harmful. The reason is that exercise is more common among people who lose 5 kg without the program than among people who lose it with the program. Among those who lost 5 kg, 83% of the people without the program exercise, compared with 64% of the people with it. Among those who did not lose 5 kg, the shares are 36% and 17%. Losing 5 kg is a [mediator](#def-mediator), but it is also a [collider](#def-collider), because both the program and exercise affect it.
+>
+> If we also adjust for exercise, the problem goes away. Among people who exercise alike and who all lost 5 kg (or all did not), blood pressure falls by the same amount with and without the program, so the comparison gives 0, which is the direct effect.
 
 # 4 Observational Studies
 
