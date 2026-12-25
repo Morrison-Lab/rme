@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:33:06 (UTC)
+Last modified: 2026-12-25: 7:38:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -103,7 +103,7 @@ This chapter measures how well a [fitted](https://morrison-lab.github.io/sds/mod
 
 # 1 Goodness of fit
 
-### 1.0.1 AIC and BIC
+## 1.1 AIC and BIC
 
 This section is adapted from Vittinghoff et al. [\[1, Sec. 4.5\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[2, Sec. 15\]](#ref-kleinbaum2014applied).
 
@@ -115,7 +115,7 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 
 ------------------------------------------------------------------------
 
-### 1.0.2 Formulas
+### 1.1.1 Formulas
 
 The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
 
@@ -129,7 +129,7 @@ where $\ell(\hat{\theta})$ is the [log-likelihood](https://morrison-lab.github.i
 
 ------------------------------------------------------------------------
 
-### 1.0.3 Conceptual basis
+### 1.1.2 Conceptual basis
 
 Each criterion has two components:
 
@@ -143,7 +143,7 @@ The AIC was introduced by Akaike [\[3\]](#ref-akaike1974new) and is grounded in 
 
 ------------------------------------------------------------------------
 
-### 1.0.4 AIC vs. BIC
+### 1.1.3 AIC vs. BIC
 
 | Criterion | Penalty per parameter | Tends to select |
 |-----------|-----------------------|-----------------|
@@ -182,7 +182,7 @@ BIC(bw_lm2)
 
 ------------------------------------------------------------------------
 
-### 1.0.5 Interpretation
+### 1.1.4 Interpretation
 
 - **Lower values are better.** There are no [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) or [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) associated with these criteria.
 
@@ -192,7 +192,7 @@ BIC(bw_lm2)
 
 - BIC tends to favor simpler models than AIC, especially when the sample size is large.
 
-### 1.0.6 (Residual) Deviance
+## 1.2 (Residual) Deviance
 
 Let $q$ be the number of distinct covariate combinations in a data set.
 
@@ -244,7 +244,7 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 
 ------------------------------------------------------------------------
 
-#### Saturated models
+### 1.2.1 Saturated models
 
 The most complicated model we could fit would have one parameter (a mean) for each covariate pattern, plus a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) parameter. For the `birthweight` data, each covariate pattern is a combination $(s, a)$ of sex $S$ and gestational age $A$ that appears in the data, so this model has the structure:
 
@@ -460,7 +460,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 >
 > The linear model’s residual deviance ($3$) is much smaller than the null deviance ($28$): the linear model captures most of the variation in pattern means that the null model misses.
 
-### 1.0.7 Null Deviance
+### 1.2.2 Null Deviance
 
 Similarly, the *least* complicated model we could fit would have only one mean parameter, an intercept:
 
@@ -592,7 +592,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 >
 > Figure 3: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
 
-### 1.0.8 Gaussian Deviance vs. GLM Deviance
+### 1.2.3 Gaussian Deviance vs. GLM Deviance
 
 The residual deviance is a general concept that applies to all [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm), including Gaussian linear regression. For any GLM, the residual deviance ([Definition 3](#def-deviance)) is:
 
@@ -1826,7 +1826,7 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 #### Connection to deviance
 
-From [Section 1.0.8](#sec-compare-lm-glm-deviance), the Gaussian [deviance](#def-deviance) of model $k$ is $D_k = \text{RSS}_k / \hat\sigma^2$, where $\hat\sigma^2$ is an estimate of $\sigma^2$. Because $\hat\sigma^2$ appears in both the numerator and denominator of [Equation 9](#eq-partial-F), it cancels:
+From [Section 1.2.3](#sec-compare-lm-glm-deviance), the Gaussian [deviance](#def-deviance) of model $k$ is $D_k = \text{RSS}_k / \hat\sigma^2$, where $\hat\sigma^2$ is an estimate of $\sigma^2$. Because $\hat\sigma^2$ appears in both the numerator and denominator of [Equation 9](#eq-partial-F), it cancels:
 
 $$F
 = \frac{(D_0 - D_1) \,/\, q}{D_1 \,/\, (n - p_2)}
@@ -1839,7 +1839,7 @@ The denominator $s^2 \stackrel{\text{def}}{=}\text{RSS}_1/(n - p_2)$ is an [unbi
 
 #### Connection to the likelihood ratio test
 
-The **approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests) and [Section 1.0.8](#sec-compare-lm-glm-deviance)) uses the statistic:
+The **approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests) and [Section 1.2.3](#sec-compare-lm-glm-deviance)) uses the statistic:
 
 $$\lambda = 2(\ell_1 - \ell_0) \dot \sim \chi^2_q
 \quad \text{under } H_0 \text{ (asymptotically)}

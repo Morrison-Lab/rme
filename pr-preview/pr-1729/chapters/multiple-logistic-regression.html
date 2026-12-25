@@ -233,36 +233,6 @@ cookieconsent.run({
 <script src="../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="../site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
 <script src="../site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -272,26 +242,6 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -303,6 +253,16 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -313,15 +273,15 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -333,6 +293,36 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-fig.callout {
   border-left-color: #757575;
 }
@@ -343,15 +333,25 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -681,6 +681,10 @@ window.Quarto = {
  <span class="dropdown-text">Generalized Additive Models</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../chapters/incomplete-data.html">
+ <span class="dropdown-text">Incomplete Data</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/spatial-statistics.html">
  <span class="dropdown-text">Spatial Statistics</span></a>
   </li>  
@@ -987,6 +991,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/incomplete-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incomplete Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Spatial Statistics</span></a>
   </div>
@@ -1188,6 +1198,14 @@ window.Quarto = {
   </ul>
 </li>
   <li>
+<a href="#sec-individual-diagnostics" id="toc-sec-individual-diagnostics" class="nav-link" data-scroll-target="#sec-individual-diagnostics"><span class="header-section-number">4</span> Diagnostics for individual-level data</a>
+  <ul class="collapse">
+<li><a href="#sec-binned-residuals" id="toc-sec-binned-residuals" class="nav-link" data-scroll-target="#sec-binned-residuals"><span class="header-section-number">4.1</span> Binned residuals</a></li>
+  <li><a href="#sec-partial-residuals" id="toc-sec-partial-residuals" class="nav-link" data-scroll-target="#sec-partial-residuals"><span class="header-section-number">4.2</span> Partial residuals</a></li>
+  <li><a href="#sec-dfbetas" id="toc-sec-dfbetas" class="nav-link" data-scroll-target="#sec-dfbetas"><span class="header-section-number">4.3</span> Influence on each coefficient</a></li>
+  </ul>
+</li>
+  <li>
 <a href="#summary-of-definitions-and-results" id="toc-summary-of-definitions-and-results" class="nav-link" data-scroll-target="#summary-of-definitions-and-results">Summary of definitions and results</a>
   <ul class="collapse">
 <li><a href="#model-fit-and-comparison" id="toc-model-fit-and-comparison" class="nav-link" data-scroll-target="#model-fit-and-comparison">Model fit and comparison</a></li>
@@ -1210,7 +1228,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 5:33:06 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 7:38:13 (UTC)</p>
     </div>
   </div>
   
@@ -1288,7 +1306,7 @@ window.Quarto = {
 text-align: center;
 }
 </style>
-<!-- check-sources-record: allow: this page holds the WCGS example, model comparison and diagnostics sections of the logistic regression chapter and adds no topic --><div class="cell">
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing --><!-- check-sources-record: allow: this page holds the WCGS example, model comparison and diagnostics sections of the logistic regression chapter and adds no topic --><div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -1524,23 +1542,23 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
 </figcaption><div aria-describedby="tbl-wcgs-demos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="zcszlbrfms" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zcszlbrfms table {
+<div id="kjmsimrqbr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kjmsimrqbr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zcszlbrfms thead, #zcszlbrfms tbody, #zcszlbrfms tfoot, #zcszlbrfms tr, #zcszlbrfms td, #zcszlbrfms th {
+#kjmsimrqbr thead, #kjmsimrqbr tbody, #kjmsimrqbr tfoot, #kjmsimrqbr tr, #kjmsimrqbr td, #kjmsimrqbr th {
   border-style: none;
 }
 
-#zcszlbrfms p {
+#kjmsimrqbr p {
   margin: 0;
   padding: 0;
 }
 
-#zcszlbrfms .gt_table {
+#kjmsimrqbr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1566,12 +1584,12 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-left-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_caption {
+#kjmsimrqbr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zcszlbrfms .gt_title {
+#kjmsimrqbr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1583,7 +1601,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-width: 0;
 }
 
-#zcszlbrfms .gt_subtitle {
+#kjmsimrqbr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1595,7 +1613,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-top-width: 0;
 }
 
-#zcszlbrfms .gt_heading {
+#kjmsimrqbr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1607,13 +1625,13 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_bottom_border {
+#kjmsimrqbr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_col_headings {
+#kjmsimrqbr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1628,7 +1646,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_col_heading {
+#kjmsimrqbr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1648,7 +1666,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   overflow-x: hidden;
 }
 
-#zcszlbrfms .gt_column_spanner_outer {
+#kjmsimrqbr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1660,15 +1678,15 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 4px;
 }
 
-#zcszlbrfms .gt_column_spanner_outer:first-child {
+#kjmsimrqbr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zcszlbrfms .gt_column_spanner_outer:last-child {
+#kjmsimrqbr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zcszlbrfms .gt_column_spanner {
+#kjmsimrqbr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1680,11 +1698,11 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   width: 100%;
 }
 
-#zcszlbrfms .gt_spanner_row {
+#kjmsimrqbr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zcszlbrfms .gt_group_heading {
+#kjmsimrqbr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1710,7 +1728,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   text-align: left;
 }
 
-#zcszlbrfms .gt_empty_group_heading {
+#kjmsimrqbr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1725,15 +1743,15 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   vertical-align: middle;
 }
 
-#zcszlbrfms .gt_from_md > :first-child {
+#kjmsimrqbr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zcszlbrfms .gt_from_md > :last-child {
+#kjmsimrqbr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zcszlbrfms .gt_row {
+#kjmsimrqbr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1752,7 +1770,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   overflow-x: hidden;
 }
 
-#zcszlbrfms .gt_stub {
+#kjmsimrqbr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1765,7 +1783,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#zcszlbrfms .gt_stub_row_group {
+#kjmsimrqbr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1779,15 +1797,15 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   vertical-align: top;
 }
 
-#zcszlbrfms .gt_row_group_first td {
+#kjmsimrqbr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zcszlbrfms .gt_row_group_first th {
+#kjmsimrqbr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zcszlbrfms .gt_summary_row {
+#kjmsimrqbr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1797,16 +1815,16 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#zcszlbrfms .gt_first_summary_row {
+#kjmsimrqbr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_first_summary_row.thick {
+#kjmsimrqbr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zcszlbrfms .gt_last_summary_row {
+#kjmsimrqbr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1816,7 +1834,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_grand_summary_row {
+#kjmsimrqbr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1826,7 +1844,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#zcszlbrfms .gt_first_grand_summary_row {
+#kjmsimrqbr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1836,7 +1854,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-top-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_last_grand_summary_row_top {
+#kjmsimrqbr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1846,11 +1864,11 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_striped {
+#kjmsimrqbr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zcszlbrfms .gt_table_body {
+#kjmsimrqbr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1859,7 +1877,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_footnotes {
+#kjmsimrqbr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1873,7 +1891,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_footnote {
+#kjmsimrqbr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1882,7 +1900,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#zcszlbrfms .gt_sourcenotes {
+#kjmsimrqbr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1896,7 +1914,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#zcszlbrfms .gt_sourcenote {
+#kjmsimrqbr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1904,72 +1922,72 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#zcszlbrfms .gt_left {
+#kjmsimrqbr .gt_left {
   text-align: left;
 }
 
-#zcszlbrfms .gt_center {
+#kjmsimrqbr .gt_center {
   text-align: center;
 }
 
-#zcszlbrfms .gt_right {
+#kjmsimrqbr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zcszlbrfms .gt_font_normal {
+#kjmsimrqbr .gt_font_normal {
   font-weight: normal;
 }
 
-#zcszlbrfms .gt_font_bold {
+#kjmsimrqbr .gt_font_bold {
   font-weight: bold;
 }
 
-#zcszlbrfms .gt_font_italic {
+#kjmsimrqbr .gt_font_italic {
   font-style: italic;
 }
 
-#zcszlbrfms .gt_super {
+#kjmsimrqbr .gt_super {
   font-size: 65%;
 }
 
-#zcszlbrfms .gt_footnote_marks {
+#kjmsimrqbr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zcszlbrfms .gt_asterisk {
+#kjmsimrqbr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zcszlbrfms .gt_indent_1 {
+#kjmsimrqbr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zcszlbrfms .gt_indent_2 {
+#kjmsimrqbr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zcszlbrfms .gt_indent_3 {
+#kjmsimrqbr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zcszlbrfms .gt_indent_4 {
+#kjmsimrqbr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zcszlbrfms .gt_indent_5 {
+#kjmsimrqbr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zcszlbrfms .katex-display {
+#kjmsimrqbr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zcszlbrfms div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kjmsimrqbr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3784,7 +3802,7 @@ Table&nbsp;6: Odds ratio estimates for CHD model
 <span><span class="va">ex_max_gap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">ex_converted</span> <span class="op">-</span> <span class="va">ex_direct</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.</p>
+<p>The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.</p>
 </div>
 </div>
 </div>
@@ -4189,8 +4207,8 @@ Note
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/plotly/man/ggplotly.html">ggplotly</a></span><span class="op">(</span><span class="va">HL_plot</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-14d972fca23725978ded" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-14d972fca23725978ded">{"x":{"data":[{"x":[1,2,3,4,5,6,7,8,9,10],"y":[13.908463615435268,9.4804170060421669,14.147082276064992,24.097195841138692,15.965627048323677,22.950027038870292,32.564120451984707,29.888840721911723,36.812443563295446,57.185782436933223],"text":["pred_prob_cats1: [0.0322,0.0363]<br />e: 13.90846<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0363,0.0409]<br />e:  9.48042<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0409,0.0487]<br />e: 14.14708<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0487,0.0633]<br />e: 24.09720<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0633,0.069]<br />e: 15.96563<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.069,0.0774]<br />e: 22.95003<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0774,0.0942]<br />e: 32.56412<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0942,0.114]<br />e: 29.88884<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.114,0.147]<br />e: 36.81244<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.147,0.222]<br />e: 57.18578<br />group: Expected<br />colour: Expected"],"type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Expected","legendgroup":"Expected","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[9,10,7,8,5,6,4,3,1,2],"y":[36.812443563295446,57.185782436933223,32.564120451984707,29.888840721911723,15.965627048323677,22.950027038870292,24.097195841138692,14.147082276064992,13.908463615435268,9.4804170060421669],"text":["pred_prob_cats1: (0.114,0.147]<br />e: 36.81244<br />n: 275<br />colour: Expected","pred_prob_cats1: (0.147,0.222]<br />e: 57.18578<br />n: 314<br />colour: Expected","pred_prob_cats1: (0.0774,0.0942]<br />e: 32.56412<br />n: 371<br />colour: Expected","pred_prob_cats1: (0.0942,0.114]<br />e: 29.88884<br />n: 282<br />colour: Expected","pred_prob_cats1: (0.0633,0.069]<br />e: 15.96563<br />n: 237<br />colour: Expected","pred_prob_cats1: (0.069,0.0774]<br />e: 22.95003<br />n: 306<br />colour: Expected","pred_prob_cats1: (0.0487,0.0633]<br />e: 24.09720<br />n: 413<br />colour: Expected","pred_prob_cats1: (0.0409,0.0487]<br />e: 14.14708<br />n: 310<br />colour: Expected","pred_prob_cats1: [0.0322,0.0363]<br />e: 13.90846<br />n: 407<br />colour: Expected","pred_prob_cats1: (0.0363,0.0409]<br />e:  9.48042<br />n: 239<br />colour: Expected"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":[9.0481155247630038,11.279295054986243,13.673138690569633,9.5128807201598544,3.7795275590551185,10.879014793162673,15.118110236220474,11.081898115260863,14.923163051908769,4.9882245336696025],"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"hoveron":"points","name":"Expected","legendgroup":"Expected","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[9,10,7,8,5,6,4,3,1,2],"y":[48,51,27,30,17,20,27,14,16,7],"text":["pred_prob_cats1: (0.114,0.147]<br />o: 48<br />n: 275<br />colour: Observed","pred_prob_cats1: (0.147,0.222]<br />o: 51<br />n: 314<br />colour: Observed","pred_prob_cats1: (0.0774,0.0942]<br />o: 27<br />n: 371<br />colour: Observed","pred_prob_cats1: (0.0942,0.114]<br />o: 30<br />n: 282<br />colour: Observed","pred_prob_cats1: (0.0633,0.069]<br />o: 17<br />n: 237<br />colour: Observed","pred_prob_cats1: (0.069,0.0774]<br />o: 20<br />n: 306<br />colour: Observed","pred_prob_cats1: (0.0487,0.0633]<br />o: 27<br />n: 413<br />colour: Observed","pred_prob_cats1: (0.0409,0.0487]<br />o: 14<br />n: 310<br />colour: Observed","pred_prob_cats1: [0.0322,0.0363]<br />o: 16<br />n: 407<br />colour: Observed","pred_prob_cats1: (0.0363,0.0409]<br />o:  7<br />n: 239<br />colour: Observed"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":[9.0481155247630038,11.279295054986243,13.673138690569633,9.5128807201598544,3.7795275590551185,10.879014793162673,15.118110236220474,11.081898115260863,14.923163051908769,4.9882245336696025],"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"hoveron":"points","name":"Observed","legendgroup":"Observed","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,2,3,4,5,6,7,8,9,10],"y":[16,7,14,27,17,20,27,30,48,51],"text":["pred_prob_cats1: [0.0322,0.0363]<br />o: 16<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0363,0.0409]<br />o:  7<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0409,0.0487]<br />o: 14<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0487,0.0633]<br />o: 27<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0633,0.069]<br />o: 17<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.069,0.0774]<br />o: 20<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0774,0.0942]<br />o: 27<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0942,0.114]<br />o: 30<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.114,0.147]<br />o: 48<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.147,0.222]<br />o: 51<br />colour: Observed<br />group: Observed"],"type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Observed","legendgroup":"Observed","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":72.03398253266937,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,10.6],"tickmode":"array","ticktext":["[0.0322,0.0363]","(0.0363,0.0409]","(0.0409,0.0487]","(0.0487,0.0633]","(0.0633,0.069]","(0.069,0.0774]","(0.0774,0.0942]","(0.0942,0.114]","(0.114,0.147]","(0.147,0.222]"],"tickvals":[1,2,3,4,5,6.0000000000000009,7,8,9,10],"categoryorder":"array","categoryarray":["[0.0322,0.0363]","(0.0363,0.0409]","(0.0409,0.0487]","(0.0487,0.0633]","(0.0633,0.069]","(0.069,0.0774]","(0.0774,0.0942]","(0.0942,0.114]","(0.114,0.147]","(0.147,0.222]"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-45,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"pred_prob_cats1","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[4.4907108781533385,59.695071558779887],"tickmode":"array","ticktext":["10","20","30","40","50"],"tickvals":[10,20,30,40,50],"categoryorder":"array","categoryarray":["10","20","30","40","50"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"number of CHD events","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.66417600664176002,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"colour<br />n","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"29247d4480cc":{"x":{},"y":{},"colour":{},"type":"scatter"},"292458abac7f":{"x":{},"y":{},"size":{},"colour":{}},"29245fcfed4c":{"x":{},"y":{},"size":{},"colour":{}},"29242c2d3f32":{"x":{},"y":{},"colour":{}}},"cur_data":"29247d4480cc","visdat":{"29247d4480cc":["function (y) ","x"],"292458abac7f":["function (y) ","x"],"29245fcfed4c":["function (y) ","x"],"29242c2d3f32":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-3cc86a0e18c05e2e9e64" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3cc86a0e18c05e2e9e64">{"x":{"data":[{"x":[1,2,3,4,5,6,7,8,9,10],"y":[13.908463615435286,9.4804170060421811,14.147082276065014,24.097195841138738,15.965627048323711,22.950027038870342,32.564120451984778,29.888840721911777,36.81244356329551,57.185782436933295],"text":["pred_prob_cats1: [0.0322,0.0363]<br />e: 13.90846<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0363,0.0409]<br />e:  9.48042<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0409,0.0487]<br />e: 14.14708<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0487,0.0633]<br />e: 24.09720<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0633,0.069]<br />e: 15.96563<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.069,0.0774]<br />e: 22.95003<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0774,0.0942]<br />e: 32.56412<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.0942,0.114]<br />e: 29.88884<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.114,0.147]<br />e: 36.81244<br />group: Expected<br />colour: Expected","pred_prob_cats1: (0.147,0.222]<br />e: 57.18578<br />group: Expected<br />colour: Expected"],"type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"Expected","legendgroup":"Expected","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[9,10,7,8,5,6,4,3,1,2],"y":[36.81244356329551,57.185782436933295,32.564120451984778,29.888840721911777,15.965627048323711,22.950027038870342,24.097195841138738,14.147082276065014,13.908463615435286,9.4804170060421811],"text":["pred_prob_cats1: (0.114,0.147]<br />e: 36.81244<br />n: 275<br />colour: Expected","pred_prob_cats1: (0.147,0.222]<br />e: 57.18578<br />n: 314<br />colour: Expected","pred_prob_cats1: (0.0774,0.0942]<br />e: 32.56412<br />n: 371<br />colour: Expected","pred_prob_cats1: (0.0942,0.114]<br />e: 29.88884<br />n: 282<br />colour: Expected","pred_prob_cats1: (0.0633,0.069]<br />e: 15.96563<br />n: 237<br />colour: Expected","pred_prob_cats1: (0.069,0.0774]<br />e: 22.95003<br />n: 306<br />colour: Expected","pred_prob_cats1: (0.0487,0.0633]<br />e: 24.09720<br />n: 413<br />colour: Expected","pred_prob_cats1: (0.0409,0.0487]<br />e: 14.14708<br />n: 310<br />colour: Expected","pred_prob_cats1: [0.0322,0.0363]<br />e: 13.90846<br />n: 407<br />colour: Expected","pred_prob_cats1: (0.0363,0.0409]<br />e:  9.48042<br />n: 239<br />colour: Expected"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":[9.0481155247630038,11.279295054986243,13.673138690569633,9.5128807201598544,3.7795275590551185,10.879014793162673,15.118110236220474,11.081898115260863,14.923163051908769,4.9882245336696025],"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"hoveron":"points","name":"Expected","legendgroup":"Expected","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[9,10,7,8,5,6,4,3,1,2],"y":[48,51,27,30,17,20,27,14,16,7],"text":["pred_prob_cats1: (0.114,0.147]<br />o: 48<br />n: 275<br />colour: Observed","pred_prob_cats1: (0.147,0.222]<br />o: 51<br />n: 314<br />colour: Observed","pred_prob_cats1: (0.0774,0.0942]<br />o: 27<br />n: 371<br />colour: Observed","pred_prob_cats1: (0.0942,0.114]<br />o: 30<br />n: 282<br />colour: Observed","pred_prob_cats1: (0.0633,0.069]<br />o: 17<br />n: 237<br />colour: Observed","pred_prob_cats1: (0.069,0.0774]<br />o: 20<br />n: 306<br />colour: Observed","pred_prob_cats1: (0.0487,0.0633]<br />o: 27<br />n: 413<br />colour: Observed","pred_prob_cats1: (0.0409,0.0487]<br />o: 14<br />n: 310<br />colour: Observed","pred_prob_cats1: [0.0322,0.0363]<br />o: 16<br />n: 407<br />colour: Observed","pred_prob_cats1: (0.0363,0.0409]<br />o:  7<br />n: 239<br />colour: Observed"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,191,196,1)","opacity":1,"size":[9.0481155247630038,11.279295054986243,13.673138690569633,9.5128807201598544,3.7795275590551185,10.879014793162673,15.118110236220474,11.081898115260863,14.923163051908769,4.9882245336696025],"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)"}},"hoveron":"points","name":"Observed","legendgroup":"Observed","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,2,3,4,5,6,7,8,9,10],"y":[16,7,14,27,17,20,27,30,48,51],"text":["pred_prob_cats1: [0.0322,0.0363]<br />o: 16<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0363,0.0409]<br />o:  7<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0409,0.0487]<br />o: 14<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0487,0.0633]<br />o: 27<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0633,0.069]<br />o: 17<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.069,0.0774]<br />o: 20<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0774,0.0942]<br />o: 27<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.0942,0.114]<br />o: 30<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.114,0.147]<br />o: 48<br />colour: Observed<br />group: Observed","pred_prob_cats1: (0.147,0.222]<br />o: 51<br />colour: Observed<br />group: Observed"],"type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,191,196,1)","dash":"solid"},"hoveron":"points","name":"Observed","legendgroup":"Observed","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":72.03398253266937,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,10.6],"tickmode":"array","ticktext":["[0.0322,0.0363]","(0.0363,0.0409]","(0.0409,0.0487]","(0.0487,0.0633]","(0.0633,0.069]","(0.069,0.0774]","(0.0774,0.0942]","(0.0942,0.114]","(0.114,0.147]","(0.147,0.222]"],"tickvals":[1,2,3,4,5,6.0000000000000009,7,8,9,10],"categoryorder":"array","categoryarray":["[0.0322,0.0363]","(0.0363,0.0409]","(0.0409,0.0487]","(0.0487,0.0633]","(0.0633,0.069]","(0.069,0.0774]","(0.0774,0.0942]","(0.0942,0.114]","(0.114,0.147]","(0.147,0.222]"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-45,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"pred_prob_cats1","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[4.4907108781533349,59.695071558779958],"tickmode":"array","ticktext":["10","20","30","40","50"],"tickvals":[10,20,30,40,50],"categoryorder":"array","categoryarray":["10","20","30","40","50"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"number of CHD events","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.66417600664176002,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"colour<br />n","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"267f7c50dfe9":{"x":{},"y":{},"colour":{},"type":"scatter"},"267f36ea8ff0":{"x":{},"y":{},"size":{},"colour":{}},"267f679c469c":{"x":{},"y":{},"size":{},"colour":{}},"267f22fe7d51":{"x":{},"y":{},"colour":{}}},"cur_data":"267f7c50dfe9","visdat":{"267f7c50dfe9":["function (y) ","x"],"267f36ea8ff0":["function (y) ","x"],"267f679c469c":["function (y) ","x"],"267f22fe7d51":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </div>
@@ -4588,7 +4606,7 @@ Figure&nbsp;8: CHD model with grouped <code>wcgs</code> data
 <div id="exm-response-resid-wcgs" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Response residuals for the WCGS CHD model)</strong></span> We can graph these residuals <span class="math inline">\(e_k\)</span> (<a href="#def-response-residual-logistic" class="quarto-xref">Definition&nbsp;5</a>) against the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> <span class="math inline">\(\hat\pi(x_k)\)</span>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-48" data-llms-code-original="odds <- function(pi) pi/(1-pi)
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-49" data-llms-code-original="odds <- function(pi) pi/(1-pi)
 logit <- function(pi) log(odds(pi))
 wcgs_grouped <-
   wcgs_grouped |>
@@ -4653,9 +4671,9 @@ wcgs_response_resid_plot <-
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-annotation">
 <dl>
-<dt data-target-cell="annotated-cell-48" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-49" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-48" data-code-lines="23,24,25,26,27,28,30,32" data-code-annotation="1">Don’t worry about these options for now; I chose them to match <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html">autoplot()</a></code> as closely as I can. <code>plot.glm</code> and <code>autoplot</code> use <code><a href="https://rdrr.io/r/stats/lowess.html">stats::lowess</a></code> instead of <code><a href="https://rdrr.io/r/stats/loess.html">stats::loess</a></code>; <code><a href="https://rdrr.io/r/stats/lowess.html">stats::lowess</a></code> is older, hard to use with <code>geom_smooth</code>, and hard to match exactly with <code><a href="https://rdrr.io/r/stats/loess.html">stats::loess</a></code>; see https://support.bioconductor.org/p/2323/.]</span>
+<span data-code-cell="annotated-cell-49" data-code-lines="23,24,25,26,27,28,30,32" data-code-annotation="1">Don’t worry about these options for now; I chose them to match <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html">autoplot()</a></code> as closely as I can. <code>plot.glm</code> and <code>autoplot</code> use <code><a href="https://rdrr.io/r/stats/lowess.html">stats::lowess</a></code> instead of <code><a href="https://rdrr.io/r/stats/loess.html">stats::loess</a></code>; <code><a href="https://rdrr.io/r/stats/lowess.html">stats::lowess</a></code> is older, hard to use with <code>geom_smooth</code>, and hard to match exactly with <code><a href="https://rdrr.io/r/stats/loess.html">stats::loess</a></code>; see https://support.bioconductor.org/p/2323/.]</span>
 </dd>
 </dl>
 </div>
@@ -5157,6 +5175,643 @@ Figure&nbsp;11: Diagnostics for logistic model of <code>BeetleMortality</code> d
 </div>
 </div>
 </div>
+</section></section><section id="sec-individual-diagnostics" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Diagnostics for individual-level data</h1>
+<p>Single <a href="#def-response-residual-logistic">response residuals</a> say little about the fit of a model when each <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> has one yes-or-no <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. A model with several numeric <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> usually has such patterns. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">Means</a> and smooth curves over many people still help, and so does the influence of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> on the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wcgs_complete</span> <span class="op">&lt;-</span> <span class="va">wcgs</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wcgs</span><span class="op">$</span><span class="va">chol</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chd69</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">)</span></span>
+<span><span class="va">chd_individual</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<span>  <span class="va">chd</span> <span class="op">~</span> <span class="va">dibpat</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">chol</span> <span class="op">+</span> <span class="va">sbp</span> <span class="op">+</span> <span class="va">bmi</span> <span class="op">+</span> <span class="va">ncigs</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">wcgs_complete</span>,</span>
+<span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span>link <span class="op">=</span> <span class="st">"logit"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">$</span><span class="va">converged</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="sec-binned-residuals" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="sec-binned-residuals">
+<span class="header-section-number">4.1</span> Binned residuals</h2>
+<!-- No slidebreak here: the heading shares its slide with the def-binned-residual div. -->
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-binned-residual" class="quarto-xref">Definition&nbsp;12</a> (Binned residual)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-53" class="callout-53-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-binned-residual" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Binned residual)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited manual and slides define it -->
+<p>Sort the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> by their <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a> or by a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, and cut the sorted list into <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a>. A <strong>binned residual</strong> <span class="math inline">\({\bar{\hat{\varepsilon}}}\)</span> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> of the <a href="#def-response-residual-logistic">response residuals</a> <span class="math inline">\(\hat{\varepsilon}_i\)</span> in one bin <span class="citation" data-cites="gelman2026arm rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a>, <a href="#ref-gelman2026arm" role="doc-biblioref">[11]</a></span>. For a bin with <span class="math inline">\(m\)</span> observations, numbered 1 to <span class="math inline">\(m\)</span>,</p>
+<p><span id="eq-binned-residual"><span class="math display">\[
+{\bar{\hat{\varepsilon}}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} \hat{\varepsilon}_i
+\tag{9}\]</span></span></p>
+<p>With one observation per person, <span class="math inline">\(\hat{\varepsilon}_i = {\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}\)</span>, where <span class="math inline">\(y_i\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> (coded 0 for no and 1 for yes) and <span class="math inline">\(\hat{\pi}_i\)</span> is the <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-binned-residual-variance" class="quarto-xref">Exercise&nbsp;4</a> (Two people in a bin)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-binned-residual-variance" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Two people in a bin)</strong></span> Two people have <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(Y_1\)</span> and <span class="math inline">\(Y_2\)</span>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> 0.1 and 0.3.</p>
+<p>Find the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> of <span class="math inline">\(Y_1 - 0.1\)</span> and <span class="math inline">\(Y_2 - 0.3\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-binned-residual-variance" class="quarto-xref">Solution&nbsp;4</a> (Two people in a bin)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-55" class="callout-55-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-binned-residual-variance" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em> (Two people in a bin). </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is</p>
+<p><span id="eq-binned-pair-variance"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(\frac{{\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}}{2}\right)\mathclose{}}
+&amp;= \frac{1}{4} {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(factor out the square of 1/2)}
+\\ &amp;= \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_1 + Y_2\right)\mathclose{}}
+\\ &amp;\quad \text{(subtracting constants doesn't change a variance)}
+\\ &amp;= \frac{1}{4} \mathopen{}\left({\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(Y_2\right)\mathclose{}}\right)\mathclose{}
+\\ &amp;\quad \text{(independent outcomes)}
+\\ &amp;= \frac{1}{4} \mathopen{}\left(0.1 \times 0.9 + 0.3 \times 0.7\right)\mathclose{}
+\\ &amp;\quad \text{(variance of a Bernoulli outcome)}
+\\ &amp;= \frac{1}{4} \times 0.3
+\\ &amp;\quad \text{(multiply and add)}
+\\ &amp;= 0.075
+\\ &amp;\quad \text{(multiply)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-binned-residual-variance" class="quarto-xref">Theorem&nbsp;6</a> (The variance of a binned residual is the sum of the outcomes’ variances over the squared bin size)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-binned-residual-variance" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (The variance of a binned residual is the sum of the outcomes’ variances over the squared bin size)</strong></span> Let <span class="math inline">\(Y_1, \ldots, Y_m\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> <span class="math inline">\(\pi_1, \ldots, \pi_m\)</span>. Let <span class="math inline">\({\bar{\Delta}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} {\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}\)</span> be the <a href="#def-binned-residual">binned residual</a> with the true probabilities in place of the predicted ones. Its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the outcomes’ variances divided by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of <span class="math inline">\(m\)</span>:</p>
+<p><span id="eq-binned-residual-variance"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}} = \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} \pi_i {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}
+\tag{11}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-57" class="callout-57-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-binned-residual-variance-steps"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}}
+&amp;= {\operatorname{Var}\mathopen{}\left(\frac{1}{m}\sum_{i=1}^{m} {\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of } {\bar{\Delta}} \text{)}
+\\ &amp;= \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} {\operatorname{Var}\mathopen{}\left(\sum_{i=1}^{m} {\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(factor out the square of } 1/m \text{)}
+\\ &amp;= \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(independent outcomes)}
+\\ &amp;= \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}
+\\ &amp;\quad \text{(subtracting a constant doesn't change a variance)}
+\\ &amp;= \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} \pi_i {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}
+\\ &amp;\quad \text{(variance of a Bernoulli outcome)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-binned-residuals-wcgs" class="quarto-xref">Example&nbsp;14</a> (Binned residuals for heart disease)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-binned-residuals-wcgs" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Binned residuals for heart disease)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">binned_residuals</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span>, <span class="va">sort_by</span>, <span class="va">bins</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">bin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rank.html">rank</a></span><span class="op">(</span><span class="va">sort_by</span>, ties.method <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span>, <span class="va">bins</span>, labels <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="va">fitted_prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span>  <span class="va">size</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">sort_by</span>, <span class="va">bin</span>, <span class="va">length</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>    size <span class="op">=</span> <span class="va">size</span>,</span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">sort_by</span>, <span class="va">bin</span>, <span class="va">mean</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    residual <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">fit</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span>, <span class="va">bin</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">fitted_prob</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">fitted_prob</span><span class="op">)</span>, <span class="va">bin</span>, <span class="va">sum</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">size</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">chd_binned</span> <span class="op">&lt;-</span> <span class="fu">binned_residuals</span><span class="op">(</span></span>
+<span>  <span class="va">chd_individual</span>, <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">)</span>, bins <span class="op">=</span> <span class="fl">40</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">outside</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">chd_binned</span><span class="op">$</span><span class="va">residual</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">chd_binned</span><span class="op">$</span><span class="va">se</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the longest run of neighboring bins on one side of 0</span></span>
+<span><span class="va">side</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rle.html">rle</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sign.html">sign</a></span><span class="op">(</span><span class="va">chd_binned</span><span class="op">$</span><span class="va">residual</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">last</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cumsum.html">cumsum</a></span><span class="op">(</span><span class="va">side</span><span class="op">$</span><span class="va">lengths</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">side</span><span class="op">$</span><span class="va">lengths</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">run</span> <span class="op">&lt;-</span> <span class="va">chd_binned</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span>to <span class="op">=</span> <span class="va">last</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">side</span><span class="op">$</span><span class="va">lengths</span><span class="op">)</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">run_expected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">run</span><span class="op">$</span><span class="va">size</span> <span class="op">*</span> <span class="va">run</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">run_observed</span> <span class="op">&lt;-</span> <span class="va">run_expected</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">run</span><span class="op">$</span><span class="va">size</span> <span class="op">*</span> <span class="va">run</span><span class="op">$</span><span class="va">residual</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The model <code>chd_individual</code> has 6 <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> and 3142 men, and no two of them share a <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a>. <a href="#fig-binned-residuals-wcgs" class="quarto-xref">Figure&nbsp;12</a> sorts the men by <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a>, and shows the <a href="#def-binned-residual">binned residuals</a>. We chose 40 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a> of about equal size, nearly 80 men each, because fewer bins could hide a trend and more would make each dot noisier.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plot_binned</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">binned</span>, <span class="va">x_label</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">binned</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">residual</span><span class="op">)</span> <span class="op">+</span> <span class="co"># nolint: object_usage_linter.</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span></span>
+<span>      <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">se</span><span class="op">)</span>, <span class="co"># nolint: object_usage_linter.</span></span>
+<span>      linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>    <span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span></span>
+<span>      <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="op">-</span><span class="fl">2</span> <span class="op">*</span> <span class="va">se</span><span class="op">)</span>, <span class="co"># nolint: object_usage_linter.</span></span>
+<span>      linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>    <span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#1F82C0"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x_label</span>, y <span class="op">=</span> <span class="st">"Mean residual in the bin"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">plot_binned</span><span class="op">(</span><span class="va">chd_binned</span>, <span class="st">"Mean fitted probability in the bin"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-binned-residuals-wcgs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-binned-residuals-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: <a href="#def-binned-residual">Binned residuals</a> of the <code>chd_individual</code> model, with the men sorted by <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a>. The dashed lines are 2 <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a> from 0.
+</figcaption><div aria-describedby="fig-binned-residuals-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="multiple-logistic-regression_files/figure-html/binned-residuals-wcgs-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;12: Binned residuals of the chd_individual model, with the men sorted by predicted probability. The dashed lines are 2 standard errors from 0."><img src="multiple-logistic-regression_files/figure-html/binned-residuals-wcgs-plot-1.png" class="img-fluid figure-img" alt="Dots for 40 bins of mean residual against mean fitted probability, from 0.01 to 0.38. Two dashed lines mark two standard errors on each side of zero, and widen as the probability grows. Nearly all dots lie between them. The first six dots lie under zero, and ten dots in a row lie over it, between about 0.08 and 0.15." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>If the model is right, each <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> has its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> as its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a>, so a <a href="#def-binned-residual">binned residual</a> should be near 0. The <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a> come from <a href="#thm-binned-residual-variance" class="quarto-xref">Theorem&nbsp;6</a>, with each <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a> in place of the true one. About 95% of the dots should then lie between the dashed lines, although that percentage is rough for bins with little heart disease. Here 1 of the 40 dots lies outside.</p>
+<p>Look at the pattern as well as the lines. A run of 10 neighboring dots lies over 0, at predicted probabilities from 0.08 to 0.15. The model expects 85 of those men to develop heart disease, and 103 did. Such a run is a hint of a poor fit there, but not proof.</p>
+<div class="notes">
+<p>In R, <code><a href="https://rdrr.io/pkg/arm/man/binnedplot.html">arm::binnedplot()</a></code> can draw its lines from the spread of the <a href="#def-response-residual-logistic">response residuals</a> within each <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a> instead <span class="citation" data-cites="gelman2026arm"><a href="#ref-gelman2026arm" role="doc-biblioref">[11]</a></span>. Such lines are too narrow in a bin where few men developed heart disease, so more dots fall outside.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-binned-residuals-age" class="quarto-xref">Example&nbsp;15</a> (Counterexample: a model without age)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-binned-residuals-age" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Counterexample: a model without age)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">chd_without_age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">chd_individual</span>, <span class="va">.</span> <span class="op">~</span> <span class="va">.</span> <span class="op">-</span> <span class="va">age</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">chd_without_age</span><span class="op">$</span><span class="va">converged</span><span class="op">)</span></span>
+<span><span class="va">age_binned</span> <span class="op">&lt;-</span> <span class="fu">binned_residuals</span><span class="op">(</span></span>
+<span>  <span class="va">chd_without_age</span>, <span class="va">wcgs_complete</span><span class="op">$</span><span class="va">age</span>, bins <span class="op">=</span> <span class="fl">10</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>This model leaves out age. <a href="#fig-binned-residuals-age" class="quarto-xref">Figure&nbsp;13</a> sorts the men by age instead. We chose 10 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a>, because age is in whole years and with 20 bins some would be empty. For the same reason, the bins differ in size.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_binned</span><span class="op">(</span><span class="va">age_binned</span>, <span class="st">"Mean age in the bin (years)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-binned-residuals-age" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-binned-residuals-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: <a href="#def-binned-residual">Binned residuals</a> of a model without age, with the men sorted by age. The dashed lines are 2 <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a> from 0.
+</figcaption><div aria-describedby="fig-binned-residuals-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="multiple-logistic-regression_files/figure-html/binned-residuals-age-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;13: Binned residuals of a model without age, with the men sorted by age. The dashed lines are 2 standard errors from 0."><img src="multiple-logistic-regression_files/figure-html/binned-residuals-age-plot-1.png" class="img-fluid figure-img" alt="Dots for bins of mean residual against mean age, from 39 to 57. The dots under age 47 lie under zero, and the dots over age 48 lie over it. Dashed lines mark two standard errors on each side of zero." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>The <a href="#def-binned-residual">binned residual</a> rises with age, from negative for the youngest men to positive for the oldest. The model gives the young men too high a <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a> of heart disease and the old men too low a one, so age belongs in the model.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="sec-partial-residuals" class="level2" data-number="4.2"><h2 data-number="4.2" class="anchored" data-anchor-id="sec-partial-residuals">
+<span class="header-section-number">4.2</span> Partial residuals</h2>
+<!-- No slidebreak here: the heading shares its slide with the def-partial-residual div. -->
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-partial-residual" class="quarto-xref">Definition&nbsp;13</a> (Partial residual)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-partial-residual" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Partial residual)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited book gives this formula -->
+<p>The <strong>partial residual</strong> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> is <span class="citation" data-cites="rms2e rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a>, <a href="#ref-rms2e" role="doc-biblioref">[12, Sec. 10.4]</a></span></p>
+<p><span id="eq-partial-residual"><span class="math display">\[
+\hat{\varepsilon}_{ij}^{\text{partial}} \stackrel{\text{def}}{=}\hat{\beta}_j x_{ij} + \frac{{\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}}{\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}}
+\tag{13}\]</span></span></p>
+<p>where <span class="math inline">\(\hat{\beta}_j\)</span> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>, <span class="math inline">\(x_{ij}\)</span> is the value of the predictor, <span class="math inline">\(y_i\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> (coded 0 for no and 1 for yes), and <span class="math inline">\(\hat{\pi}_i\)</span> is the <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-partial-residual-cholesterol" class="quarto-xref">Example&nbsp;16</a> (The cholesterol term can stay straight)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-61" class="callout-61-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-partial-residual-cholesterol" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (The cholesterol term can stay straight)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">partial_residuals</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span>, <span class="va">predictor</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[[</span><span class="va">predictor</span><span class="op">]</span><span class="op">]</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.frame.html">model.frame</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[[</span><span class="va">predictor</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">fit</span>, type <span class="op">=</span> <span class="st">"working"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">cholesterol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  chol <span class="op">=</span> <span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chol</span>,</span>
+<span>  partial <span class="op">=</span> <span class="fu">partial_residuals</span><span class="op">(</span><span class="va">chd_individual</span>, <span class="st">"chol"</span><span class="op">)</span>,</span>
+<span>  weight <span class="op">=</span> <span class="va">chd_individual</span><span class="op">$</span><span class="va">weights</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A plot of <a href="#def-partial-residual">partial residuals</a> against a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> shows what shape the predictor’s term should have, given the other terms in the model. With yes-or-no <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> the single dots are hard to read, so <a href="#fig-partial-residual-cholesterol" class="quarto-xref">Figure&nbsp;14</a> shows a smooth curve through them. Men with a larger <span class="math inline">\(\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}\)</span> have more pull on the curve, because partial residuals vary most where this product is small. We left the <code>span</code> of the curve at 0.75, its default.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cholesterol</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">chol</span>, y <span class="op">=</span> <span class="va">partial</span>, weight <span class="op">=</span> <span class="va">weight</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span></span>
+<span>    method <span class="op">=</span> <span class="st">"loess"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, span <span class="op">=</span> <span class="fl">0.75</span>, colour <span class="op">=</span> <span class="st">"#1F82C0"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span></span>
+<span>    intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">)</span><span class="op">[[</span><span class="st">"chol"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">150</span>, <span class="fl">330</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Cholesterol (mg/dL)"</span>, y <span class="op">=</span> <span class="st">"Partial residual"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-partial-residual-cholesterol" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-residual-cholesterol-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Loess curve through the <a href="#def-partial-residual">partial residuals</a> for cholesterol, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> at each cholesterol value. The dashed line is the straight term in the model.
+</figcaption><div aria-describedby="fig-partial-residual-cholesterol-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="multiple-logistic-regression_files/figure-html/partial-residual-cholesterol-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Figure&nbsp;14: Loess curve through the partial residuals for cholesterol, with a 95% confidence interval at each cholesterol value. The dashed line is the straight term in the model."><img src="multiple-logistic-regression_files/figure-html/partial-residual-cholesterol-plot-1.png" class="img-fluid figure-img" alt="A smooth curve of partial residuals against cholesterol from 150 to 330, with a grey band. A dashed straight line with the slope of the model stays inside the band over the whole range." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>The curve stays close to the straight line, so the plot gives no reason to bend the cholesterol term.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-partial-residual-beetles" class="quarto-xref">Example&nbsp;17</a> (Counterexample: the beetles need a curve)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-partial-residual-beetles" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (Counterexample: the beetles need a curve)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">beetles_logit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">died</span>, <span class="va">survived</span><span class="op">)</span> <span class="op">~</span> <span class="va">dose</span>, data <span class="op">=</span> <span class="va">beetles</span>, family <span class="op">=</span> <span class="va">binomial</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">beetles_curved</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">beetles_logit</span>, <span class="va">.</span> <span class="op">~</span> <span class="va">.</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">dose</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">beetles_logit</span><span class="op">$</span><span class="va">converged</span>, <span class="va">beetles_curved</span><span class="op">$</span><span class="va">converged</span><span class="op">)</span></span>
+<span><span class="va">curve_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">beetles_logit</span>, <span class="va">beetles_curved</span>, test <span class="op">=</span> <span class="st">"LRT"</span><span class="op">)</span><span class="op">$</span><span class="va">`Pr(&gt;Chi)`</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
+<span><span class="va">beetles_partial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  dose <span class="op">=</span> <span class="va">beetles</span><span class="op">$</span><span class="va">dose</span>,</span>
+<span>  partial <span class="op">=</span> <span class="fu">partial_residuals</span><span class="op">(</span><span class="va">beetles_logit</span>, <span class="st">"dose"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have several beetles at each dose. For such groups, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of deaths at a dose takes the place of the yes-or-no <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> in <a href="#def-partial-residual" class="quarto-xref">Definition&nbsp;13</a>.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">beetles_partial</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">dose</span>, y <span class="op">=</span> <span class="va">partial</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span></span>
+<span>    intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">beetles_logit</span><span class="op">)</span><span class="op">[[</span><span class="st">"dose"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#1F82C0"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#1F82C0"</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Dose"</span>, y <span class="op">=</span> <span class="st">"Partial residual"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-partial-residual-beetles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-residual-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: <a href="#def-partial-residual">Partial residuals</a> for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.
+</figcaption><div aria-describedby="fig-partial-residual-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="multiple-logistic-regression_files/figure-html/partial-residual-beetles-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;15: Partial residuals for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model."><img src="multiple-logistic-regression_files/figure-html/partial-residual-beetles-plot-1.png" class="img-fluid figure-img" alt="Eight dots of partial residual against dose, joined by a line. The dots lie over the dashed straight line at the two lowest doses, under it at the next two, close to it at the fifth and sixth, and over it at the two highest." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>In <a href="#fig-partial-residual-beetles" class="quarto-xref">Figure&nbsp;15</a>, the dots bend around the line. The <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> of death doesn’t look like a straight function of dose, as <a href="#exm-beetles-pearson-resid" class="quarto-xref">Example&nbsp;11</a> also found. A <a href="#def-lrt">likelihood ratio test</a> agrees: adding the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of dose to the model gives <span class="math inline">\(p = 0.005\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="sec-dfbetas" class="level2" data-number="4.3"><h2 data-number="4.3" class="anchored" data-anchor-id="sec-dfbetas">
+<span class="header-section-number">4.3</span> Influence on each coefficient</h2>
+<!-- No slidebreak here: the heading shares its slide with the def-dfbeta div. -->
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-dfbeta" class="quarto-xref">Definition&nbsp;14</a> (dfbeta)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-63" class="callout-63-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-dfbeta" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14 (dfbeta)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited book describes it -->
+<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
+<p>The <strong>dfbeta</strong> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the change in its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\beta}_j\)</span> when the model is refitted without observation <span class="math inline">\(i\)</span> <span class="citation" data-cites="rms2e rocke2021epi204"><a href="#ref-rms2e" role="doc-biblioref">[12]</a>, Equation 20.29, <a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a></span>:</p>
+<p><span id="eq-dfbeta"><span class="math display">\[
+\text{dfbeta}_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}
+\tag{14}\]</span></span></p>
+<p>where <span class="math inline">\(\hat{\beta}_{j(-i)}\)</span> is the estimate from the other observations.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-dfbetas" class="quarto-xref">Definition&nbsp;15</a> (Standardized dfbeta, dfbetas)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-dfbetas" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Standardized dfbeta, dfbetas)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited book describes it -->
+<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
+<p>The <strong>standardized dfbeta</strong> (<strong>dfbetas</strong>) of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the <a href="#def-dfbeta">dfbeta</a> <!-- check-term-links: allow: "dfbetas" here is the name being defined, not the plural of dfbeta --> divided by the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> <span class="math inline">\({\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> from the fit to all observations <span class="citation" data-cites="rms2e"><a href="#ref-rms2e" role="doc-biblioref">[12]</a>, Equation 20.29</span>:</p>
+<p><span id="eq-dfbetas"><span class="math display">\[
+\text{dfbetas}_{ij} \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
+\tag{15}\]</span></span></p>
+<p>The division lets us compare coefficients that have different units.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-dfbetas-bmi" class="quarto-xref">Example&nbsp;18</a> (One man and the BMI coefficient)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-65" class="callout-65-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-dfbetas-bmi" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (One man and the BMI coefficient)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">standardized_dfbeta</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span>, <span class="va">predictor</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html">dfbeta</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="va">predictor</span><span class="op">]</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="va">predictor</span>, <span class="va">predictor</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">influence_bmi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  bmi <span class="op">=</span> <span class="va">wcgs_complete</span><span class="op">$</span><span class="va">bmi</span>,</span>
+<span>  chd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chd</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span><span class="op">)</span>,</span>
+<span>  dfbeta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html">dfbeta</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">)</span><span class="op">[</span>, <span class="st">"bmi"</span><span class="op">]</span>,</span>
+<span>  dfbetas <span class="op">=</span> <span class="fu">standardized_dfbeta</span><span class="op">(</span><span class="va">chd_individual</span>, <span class="st">"bmi"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">most_influential</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">influence_bmi</span><span class="op">$</span><span class="va">dfbetas</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">chd_without_one</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span></span>
+<span>  <span class="va">chd_individual</span>, data <span class="op">=</span> <span class="va">wcgs_complete</span><span class="op">[</span><span class="op">-</span><span class="va">most_influential</span>, <span class="op">]</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">chd_without_one</span><span class="op">$</span><span class="va">converged</span><span class="op">)</span></span>
+<span><span class="va">bmi_coefs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  with <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">)</span><span class="op">[[</span><span class="st">"bmi"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  without <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">chd_without_one</span><span class="op">)</span><span class="op">[[</span><span class="st">"bmi"</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>In R, <code><a href="https://rdrr.io/r/stats/influence.measures.html">dfbeta()</a></code> doesn’t refit the model for each <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>. It takes one step toward the new <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> instead, which is much faster and usually close.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">influence_bmi</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">bmi</span>, y <span class="op">=</span> <span class="va">dfbetas</span>, colour <span class="op">=</span> <span class="va">chd</span>, shape <span class="op">=</span> <span class="va">chd</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>No <span class="op">=</span> <span class="st">"grey50"</span>, Yes <span class="op">=</span> <span class="st">"#D55E00"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"BMI (kg per square meter)"</span>, y <span class="op">=</span> <span class="st">"dfbetas for BMI"</span>,</span>
+<span>    colour <span class="op">=</span> <span class="st">"Heart\ndisease"</span>, shape <span class="op">=</span> <span class="st">"Heart\ndisease"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-dfbetas-bmi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dfbetas-bmi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16: The <a href="#def-dfbetas">dfbetas</a> for the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of the <code>chd_individual</code> model, one dot per man.
+</figcaption><div aria-describedby="fig-dfbetas-bmi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="multiple-logistic-regression_files/figure-html/dfbetas-bmi-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Figure&nbsp;16: The dfbetas for the BMI coefficient of the chd_individual model, one dot per man."><img src="multiple-logistic-regression_files/figure-html/dfbetas-bmi-plot-1.png" class="img-fluid figure-img" alt="Values of dfbetas for the BMI coefficient against BMI, one dot per man. Most dots for men without heart disease lie near zero, and they spread down to -0.1 at high BMI. Dots for men with heart disease rise with BMI, from about -0.14 at a BMI near 20 to 0.31 for one man with a BMI near 39." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>In <a href="#fig-dfbetas-bmi" class="quarto-xref">Figure&nbsp;16</a>, one man stands out. He has the largest BMI of all the men, 38.9, and he developed heart disease. With him, the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is 0.053, and without him it is 0.045. His <a href="#def-dfbeta">dfbeta</a> from <code><a href="https://rdrr.io/r/stats/influence.measures.html">dfbeta()</a></code> is 0.008, about the same as this change. One of 3142 men accounts for 15% of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-dfbetas-cholesterol" class="quarto-xref">Example&nbsp;19</a> (Counterexample: extreme but not influential)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-66" class="callout-66-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-dfbetas-cholesterol" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Counterexample: extreme but not influential)</strong></span> &nbsp;</p>
+<!-- no-figure: the example reads five numbers for one man -->
+<div class="cell">
+<details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">highest_chol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chol</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  chol <span class="op">=</span> <span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chol</span><span class="op">[</span><span class="va">highest_chol</span><span class="op">]</span>,</span>
+<span>  chd <span class="op">=</span> <span class="va">wcgs_complete</span><span class="op">$</span><span class="va">chd</span><span class="op">[</span><span class="va">highest_chol</span><span class="op">]</span>,</span>
+<span>  fitted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">)</span><span class="op">[[</span><span class="va">highest_chol</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  leverage_rank <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rank.html">rank</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html">hatvalues</a></span><span class="op">(</span><span class="va">chd_individual</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="va">highest_chol</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  dfbetas <span class="op">=</span> <span class="fu">standardized_dfbeta</span><span class="op">(</span><span class="va">chd_individual</span>, <span class="st">"chol"</span><span class="op">)</span><span class="op">[</span><span class="va">highest_chol</span><span class="op">]</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;          chol           chd        fitted leverage_rank  dfbetas.1351 </span></span>
+<span><span class="co">#&gt;   645.0000000     1.0000000     0.9154859     4.0000000     0.0520645</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The man with the highest cholesterol is far from the others, and his <a href="#def-leverage-glm">leverage</a> is among the five largest. Yet his <a href="#def-dfbetas">dfbetas</a> for cholesterol is only 0.05. The model gives him a high <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probability</a> of heart disease, and he developed it, so taking him out changes the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> little.</p>
+<p>His cholesterol may still be a recording mistake, and the <a href="../chapters/generalized-additive-models.html">Generalized Additive Models</a> chapter leaves him out.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Remark</span><a href="#rem-influential-observation" class="quarto-xref">Remark&nbsp;5</a> (Check an influential observation, don’t delete it)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="rem-influential-observation" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Check an influential observation, don’t delete it). </span>A large <a href="#def-dfbetas">dfbetas</a> is a reason to look, not a reason to delete. First check the record for mistakes. If the values are correct, keep the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>, and report how the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> changes without it.</p>
+</div>
+</div>
+</div>
+</div>
 </section></section><section id="summary-of-definitions-and-results" class="level1 unnumbered"><h1 class="unnumbered">Summary of definitions and results</h1>
 <section id="model-fit-and-comparison" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="model-fit-and-comparison">Model fit and comparison</h2>
 <p>Details in <a href="../chapters/multiple-logistic-regression.html#sec-gof">sec</a>; here <span class="math inline">\(q\)</span> is the number of distinct covariate patterns, <span class="math inline">\(p\)</span> is the number of <span class="math inline">\(\beta\)</span> parameters, and <span class="math inline">\(\ell_{\text{full}}\)</span> is the saturated-model log-likelihood.</p>
@@ -5239,6 +5894,14 @@ Figure&nbsp;11: Diagnostics for logistic model of <code>BeetleMortality</code> d
 <div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">D. Pregibon, <span>“Logistic regression diagnostics,”</span> <em>The Annals of Statistics</em>, vol. 9, no. 4, pp. 705–724, 1981, Available: <a href="https://doi.org/10.1214/aos/1176345513">https://doi.org/10.1214/aos/1176345513</a>
 </div>
+</div>
+<div id="ref-gelman2026arm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">A. Gelman and Y.-S. Su, <em><span class="nocase">arm</span>: Data analysis using regression and multilevel/hierarchical models</em>. 2026. doi: <a href="https://doi.org/10.32614/CRAN.package.arm">10.32614/CRAN.package.arm</a>.</div>
+</div>
+<div id="ref-rms2e" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">F. E. Harrell, <em>Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis</em>, 2nd ed. Springer, 2015. doi: <a href="https://doi.org/10.1007/978-3-319-19425-7">10.1007/978-3-319-19425-7</a>.</div>
 </div>
 </div>
 
@@ -6413,109 +7076,185 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Multiple Logistic Regression"</span></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: multiple-logistic-regression-slides.html</span></span>
-<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: multiple-logistic-regression-handout.pdf</span></span>
-<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="co">    df-print: tibble</span></span>
-<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: multiple-logistic-regression-handout.docx</span></span>
-<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include shared-config.qmd &gt;}}</span>
-<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- check-sources-record: allow: this page holds the WCGS example, model comparison and diagnostics sections of the logistic regression chapter and adds no topic --&gt;</span></span>
-<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
-<span id="cb57-23"><a href="#cb57-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-24"><a href="#cb57-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-25"><a href="#cb57-25" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_setup-beetles-data.qmd &gt;}}</span>
-<span id="cb57-26"><a href="#cb57-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-27"><a href="#cb57-27" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span> can have several <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span>.</span>
-<span id="cb57-28"><a href="#cb57-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Likelihood ratio tests</span><span class="co">](#def-lrt)</span> compare such models,</span>
-<span id="cb57-29"><a href="#cb57-29" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">Pearson residuals</span><span class="co">](#def-pearson-residual)</span> show where a model fits poorly.</span>
-<span id="cb57-30"><a href="#cb57-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-31"><a href="#cb57-31" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" title="Prerequisites"}</span>
-<span id="cb57-32"><a href="#cb57-32" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Models for Binary Outcomes</span><span class="co">](logistic-regression.qmd)</span> chapter:</span>
-<span id="cb57-33"><a href="#cb57-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-34"><a href="#cb57-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span></span>
-<span id="cb57-35"><a href="#cb57-35" aria-hidden="true" tabindex="-1"></a>  and how to interpret its <span class="co">[</span><span class="ot">coefficients</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span></span>
-<span id="cb57-36"><a href="#cb57-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-37"><a href="#cb57-37" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Fitting Logistic Regression Models</span><span class="co">](fitting-logistic-regression-models.qmd)</span> chapter:</span>
-<span id="cb57-38"><a href="#cb57-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-39"><a href="#cb57-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">estimation</span><span class="co">](fitting-logistic-regression-models.qmd#estimating-logistic-regression-models)</span></span>
-<span id="cb57-40"><a href="#cb57-40" aria-hidden="true" tabindex="-1"></a>  and <span class="co">[</span><span class="ot">inference</span><span class="co">](fitting-logistic-regression-models.qmd#inference-for-logistic-regression-models)</span></span>
-<span id="cb57-41"><a href="#cb57-41" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb57-42"><a href="#cb57-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-43"><a href="#cb57-43" aria-hidden="true" tabindex="-1"></a><span class="fu"># Multiple logistic regression</span></span>
-<span id="cb57-44"><a href="#cb57-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-45"><a href="#cb57-45" aria-hidden="true" tabindex="-1"></a><span class="fu">## Example: coronary heart disease in the WCGS study</span></span>
-<span id="cb57-46"><a href="#cb57-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-47"><a href="#cb57-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_exm_wcgs.qmd &gt;}}</span>
-<span id="cb57-48"><a href="#cb57-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-49"><a href="#cb57-49" aria-hidden="true" tabindex="-1"></a><span class="fu"># Model comparisons for logistic models {#sec-gof}</span></span>
-<span id="cb57-50"><a href="#cb57-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-51"><a href="#cb57-51" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
-<span id="cb57-52"><a href="#cb57-52" aria-hidden="true" tabindex="-1"></a>David Rocke's Epi 204 lecture</span>
-<span id="cb57-53"><a href="#cb57-53" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Diagnostics and Goodness of Fit*</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4)</span></span>
-<span id="cb57-54"><a href="#cb57-54" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">slides</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)</span>)</span>
-<span id="cb57-55"><a href="#cb57-55" aria-hidden="true" tabindex="-1"></a>covers the <span class="co">[</span><span class="ot">deviance goodness-of-fit test</span><span class="co">](#def-deviance-test)</span></span>
-<span id="cb57-56"><a href="#cb57-56" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">Hosmer-Lemeshow test</span><span class="co">](#def-hosmer-lemeshow)</span></span>
-<span id="cb57-57"><a href="#cb57-57" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rocke2021epi204</span><span class="co">]</span>.</span>
-<span id="cb57-58"><a href="#cb57-58" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb57-59"><a href="#cb57-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-60"><a href="#cb57-60" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
-<span id="cb57-61"><a href="#cb57-61" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
-<span id="cb57-62"><a href="#cb57-62" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Saturated Models and Deviance*</span><span class="co">](https://www.youtube.com/watch?v=9T0wlKdew6I)</span></span>
-<span id="cb57-63"><a href="#cb57-63" aria-hidden="true" tabindex="-1"></a>explains <span class="co">[</span><span class="ot">saturated models</span><span class="co">](linear-models-fit-and-selection.qmd#def-saturated-model)</span>, <span class="co">[</span><span class="ot">null deviance</span><span class="co">](linear-models-fit-and-selection.qmd#def-null-deviance)</span>, and residual deviance</span>
-<span id="cb57-64"><a href="#cb57-64" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
-<span id="cb57-65"><a href="#cb57-65" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb57-66"><a href="#cb57-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-67"><a href="#cb57-67" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
-<span id="cb57-68"><a href="#cb57-68" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
-<span id="cb57-69"><a href="#cb57-69" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Logistic Regression Details Pt 3: R-squared and p-value*</span><span class="co">](https://www.youtube.com/watch?v=xxFYro8QuXA)</span></span>
-<span id="cb57-70"><a href="#cb57-70" aria-hidden="true" tabindex="-1"></a>explains a likelihood-based pseudo-$R^2$ for <span class="co">[</span><span class="ot">logistic regression</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span></span>
-<span id="cb57-71"><a href="#cb57-71" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">likelihood ratio test</span><span class="co">](#def-lrt)</span> of the fitted model against the intercept-only model</span>
-<span id="cb57-72"><a href="#cb57-72" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
-<span id="cb57-73"><a href="#cb57-73" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb57-74"><a href="#cb57-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-75"><a href="#cb57-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_logistic_gof.qmd &gt;}}</span>
-<span id="cb57-76"><a href="#cb57-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-77"><a href="#cb57-77" aria-hidden="true" tabindex="-1"></a><span class="fu"># Residual-based diagnostics</span></span>
-<span id="cb57-78"><a href="#cb57-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-79"><a href="#cb57-79" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
-<span id="cb57-80"><a href="#cb57-80" aria-hidden="true" tabindex="-1"></a>David Rocke's Epi 204 lecture</span>
-<span id="cb57-81"><a href="#cb57-81" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Diagnostics and Goodness of Fit*</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4)</span></span>
-<span id="cb57-82"><a href="#cb57-82" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">slides</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)</span>)</span>
-<span id="cb57-83"><a href="#cb57-83" aria-hidden="true" tabindex="-1"></a>covers residuals, <span class="co">[</span><span class="ot">leverage</span><span class="co">](#def-leverage-glm)</span>, and influence diagnostics</span>
-<span id="cb57-84"><a href="#cb57-84" aria-hidden="true" tabindex="-1"></a>for grouped and ungrouped logistic models,</span>
-<span id="cb57-85"><a href="#cb57-85" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">overdispersion</span><span class="co">](overdispersion-excess-zeros.qmd#def-overdispersion)</span> <span class="co">&lt;!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture --&gt;</span></span>
-<span id="cb57-86"><a href="#cb57-86" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rocke2021epi204</span><span class="co">]</span>.</span>
-<span id="cb57-87"><a href="#cb57-87" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb57-88"><a href="#cb57-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-89"><a href="#cb57-89" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
-<span id="cb57-90"><a href="#cb57-90" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
-<span id="cb57-91"><a href="#cb57-91" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Deviance Residuals*</span><span class="co">](https://www.youtube.com/watch?v=JC56jS2gVUE)</span></span>
-<span id="cb57-92"><a href="#cb57-92" aria-hidden="true" tabindex="-1"></a>explains how <span class="co">[</span><span class="ot">deviance residuals</span><span class="co">](#def-deviance-residual-logistic)</span> are computed and used</span>
-<span id="cb57-93"><a href="#cb57-93" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
-<span id="cb57-94"><a href="#cb57-94" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb57-95"><a href="#cb57-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-96"><a href="#cb57-96" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_logistic_dx.qmd &gt;}}</span>
-<span id="cb57-97"><a href="#cb57-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-98"><a href="#cb57-98" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary of definitions and results {.unnumbered}</span></span>
-<span id="cb57-99"><a href="#cb57-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-100"><a href="#cb57-100" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_logistic_summary_comparison.qmd &gt;}}</span>
-<span id="cb57-101"><a href="#cb57-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-102"><a href="#cb57-102" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb57-103"><a href="#cb57-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-104"><a href="#cb57-104" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb57-105"><a href="#cb57-105" aria-hidden="true" tabindex="-1"></a>:::</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Multiple Logistic Regression"</span></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: multiple-logistic-regression-slides.html</span></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: multiple-logistic-regression-handout.pdf</span></span>
+<span id="cb69-9"><a href="#cb69-9" aria-hidden="true" tabindex="-1"></a><span class="co">    df-print: tibble</span></span>
+<span id="cb69-10"><a href="#cb69-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb69-11"><a href="#cb69-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: multiple-logistic-regression-handout.docx</span></span>
+<span id="cb69-12"><a href="#cb69-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-13"><a href="#cb69-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb69-14"><a href="#cb69-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-15"><a href="#cb69-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include shared-config.qmd &gt;}}</span>
+<span id="cb69-16"><a href="#cb69-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-17"><a href="#cb69-17" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing --&gt;</span></span>
+<span id="cb69-18"><a href="#cb69-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-19"><a href="#cb69-19" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- check-sources-record: allow: this page holds the WCGS example, model comparison and diagnostics sections of the logistic regression chapter and adds no topic --&gt;</span></span>
+<span id="cb69-20"><a href="#cb69-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-23"><a href="#cb69-23" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb69-24"><a href="#cb69-24" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">6</span>)</span>
+<span id="cb69-25"><a href="#cb69-25" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb69-26"><a href="#cb69-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-27"><a href="#cb69-27" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_setup-beetles-data.qmd &gt;}}</span>
+<span id="cb69-28"><a href="#cb69-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-29"><a href="#cb69-29" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span> can have several <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span>.</span>
+<span id="cb69-30"><a href="#cb69-30" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Likelihood ratio tests</span><span class="co">](#def-lrt)</span> compare such models,</span>
+<span id="cb69-31"><a href="#cb69-31" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">Pearson residuals</span><span class="co">](#def-pearson-residual)</span> show where a model fits poorly.</span>
+<span id="cb69-32"><a href="#cb69-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-33"><a href="#cb69-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" title="Prerequisites"}</span>
+<span id="cb69-34"><a href="#cb69-34" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Models for Binary Outcomes</span><span class="co">](logistic-regression.qmd)</span> chapter:</span>
+<span id="cb69-35"><a href="#cb69-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-36"><a href="#cb69-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span></span>
+<span id="cb69-37"><a href="#cb69-37" aria-hidden="true" tabindex="-1"></a>  and how to interpret its <span class="co">[</span><span class="ot">coefficients</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span></span>
+<span id="cb69-38"><a href="#cb69-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-39"><a href="#cb69-39" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Fitting Logistic Regression Models</span><span class="co">](fitting-logistic-regression-models.qmd)</span> chapter:</span>
+<span id="cb69-40"><a href="#cb69-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-41"><a href="#cb69-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">estimation</span><span class="co">](fitting-logistic-regression-models.qmd#estimating-logistic-regression-models)</span></span>
+<span id="cb69-42"><a href="#cb69-42" aria-hidden="true" tabindex="-1"></a>  and <span class="co">[</span><span class="ot">inference</span><span class="co">](fitting-logistic-regression-models.qmd#inference-for-logistic-regression-models)</span></span>
+<span id="cb69-43"><a href="#cb69-43" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb69-44"><a href="#cb69-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-45"><a href="#cb69-45" aria-hidden="true" tabindex="-1"></a><span class="fu"># Multiple logistic regression</span></span>
+<span id="cb69-46"><a href="#cb69-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-47"><a href="#cb69-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## Example: coronary heart disease in the WCGS study</span></span>
+<span id="cb69-48"><a href="#cb69-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-49"><a href="#cb69-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_exm_wcgs.qmd &gt;}}</span>
+<span id="cb69-50"><a href="#cb69-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-51"><a href="#cb69-51" aria-hidden="true" tabindex="-1"></a><span class="fu"># Model comparisons for logistic models {#sec-gof}</span></span>
+<span id="cb69-52"><a href="#cb69-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-53"><a href="#cb69-53" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
+<span id="cb69-54"><a href="#cb69-54" aria-hidden="true" tabindex="-1"></a>David Rocke's Epi 204 lecture</span>
+<span id="cb69-55"><a href="#cb69-55" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Diagnostics and Goodness of Fit*</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4)</span></span>
+<span id="cb69-56"><a href="#cb69-56" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">slides</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)</span>)</span>
+<span id="cb69-57"><a href="#cb69-57" aria-hidden="true" tabindex="-1"></a>covers the <span class="co">[</span><span class="ot">deviance goodness-of-fit test</span><span class="co">](#def-deviance-test)</span></span>
+<span id="cb69-58"><a href="#cb69-58" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">Hosmer-Lemeshow test</span><span class="co">](#def-hosmer-lemeshow)</span></span>
+<span id="cb69-59"><a href="#cb69-59" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rocke2021epi204</span><span class="co">]</span>.</span>
+<span id="cb69-60"><a href="#cb69-60" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb69-61"><a href="#cb69-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-62"><a href="#cb69-62" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
+<span id="cb69-63"><a href="#cb69-63" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
+<span id="cb69-64"><a href="#cb69-64" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Saturated Models and Deviance*</span><span class="co">](https://www.youtube.com/watch?v=9T0wlKdew6I)</span></span>
+<span id="cb69-65"><a href="#cb69-65" aria-hidden="true" tabindex="-1"></a>explains <span class="co">[</span><span class="ot">saturated models</span><span class="co">](linear-models-fit-and-selection.qmd#def-saturated-model)</span>, <span class="co">[</span><span class="ot">null deviance</span><span class="co">](linear-models-fit-and-selection.qmd#def-null-deviance)</span>, and residual deviance</span>
+<span id="cb69-66"><a href="#cb69-66" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
+<span id="cb69-67"><a href="#cb69-67" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb69-68"><a href="#cb69-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-69"><a href="#cb69-69" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
+<span id="cb69-70"><a href="#cb69-70" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
+<span id="cb69-71"><a href="#cb69-71" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Logistic Regression Details Pt 3: R-squared and p-value*</span><span class="co">](https://www.youtube.com/watch?v=xxFYro8QuXA)</span></span>
+<span id="cb69-72"><a href="#cb69-72" aria-hidden="true" tabindex="-1"></a>explains a likelihood-based pseudo-$R^2$ for <span class="co">[</span><span class="ot">logistic regression</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span></span>
+<span id="cb69-73"><a href="#cb69-73" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">likelihood ratio test</span><span class="co">](#def-lrt)</span> of the fitted model against the intercept-only model</span>
+<span id="cb69-74"><a href="#cb69-74" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
+<span id="cb69-75"><a href="#cb69-75" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb69-76"><a href="#cb69-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-77"><a href="#cb69-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_logistic_gof.qmd &gt;}}</span>
+<span id="cb69-78"><a href="#cb69-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-79"><a href="#cb69-79" aria-hidden="true" tabindex="-1"></a><span class="fu"># Residual-based diagnostics</span></span>
+<span id="cb69-80"><a href="#cb69-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-81"><a href="#cb69-81" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
+<span id="cb69-82"><a href="#cb69-82" aria-hidden="true" tabindex="-1"></a>David Rocke's Epi 204 lecture</span>
+<span id="cb69-83"><a href="#cb69-83" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Diagnostics and Goodness of Fit*</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4)</span></span>
+<span id="cb69-84"><a href="#cb69-84" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">slides</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)</span>)</span>
+<span id="cb69-85"><a href="#cb69-85" aria-hidden="true" tabindex="-1"></a>covers residuals, <span class="co">[</span><span class="ot">leverage</span><span class="co">](#def-leverage-glm)</span>, and influence diagnostics</span>
+<span id="cb69-86"><a href="#cb69-86" aria-hidden="true" tabindex="-1"></a>for grouped and ungrouped logistic models,</span>
+<span id="cb69-87"><a href="#cb69-87" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">overdispersion</span><span class="co">](overdispersion-excess-zeros.qmd#def-overdispersion)</span> <span class="co">&lt;!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture --&gt;</span></span>
+<span id="cb69-88"><a href="#cb69-88" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rocke2021epi204</span><span class="co">]</span>.</span>
+<span id="cb69-89"><a href="#cb69-89" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb69-90"><a href="#cb69-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-91"><a href="#cb69-91" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
+<span id="cb69-92"><a href="#cb69-92" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
+<span id="cb69-93"><a href="#cb69-93" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Deviance Residuals*</span><span class="co">](https://www.youtube.com/watch?v=JC56jS2gVUE)</span></span>
+<span id="cb69-94"><a href="#cb69-94" aria-hidden="true" tabindex="-1"></a>explains how <span class="co">[</span><span class="ot">deviance residuals</span><span class="co">](#def-deviance-residual-logistic)</span> are computed and used</span>
+<span id="cb69-95"><a href="#cb69-95" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
+<span id="cb69-96"><a href="#cb69-96" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb69-97"><a href="#cb69-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-98"><a href="#cb69-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_logistic_dx.qmd &gt;}}</span>
+<span id="cb69-99"><a href="#cb69-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-100"><a href="#cb69-100" aria-hidden="true" tabindex="-1"></a><span class="fu"># Diagnostics for individual-level data {#sec-individual-diagnostics}</span></span>
+<span id="cb69-101"><a href="#cb69-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-102"><a href="#cb69-102" aria-hidden="true" tabindex="-1"></a>Single <span class="co">[</span><span class="ot">response residuals</span><span class="co">](#def-response-residual-logistic)</span> say little about the fit of a model</span>
+<span id="cb69-103"><a href="#cb69-103" aria-hidden="true" tabindex="-1"></a>when each <span class="co">[</span><span class="ot">covariate pattern</span><span class="co">](@sds:def-covariate-pattern)</span> has one yes-or-no <span class="co">[</span><span class="ot">outcome</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span>.</span>
+<span id="cb69-104"><a href="#cb69-104" aria-hidden="true" tabindex="-1"></a>A model with several numeric <span class="co">[</span><span class="ot">predictors</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span> usually has such patterns.</span>
+<span id="cb69-105"><a href="#cb69-105" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Means</span><span class="co">](@sds:def-sample-mean)</span> and smooth curves over many people still help,</span>
+<span id="cb69-106"><a href="#cb69-106" aria-hidden="true" tabindex="-1"></a>and so does the influence of one <span class="co">[</span><span class="ot">observation</span><span class="co">](@sds:def-observation)</span> on the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span>.</span>
+<span id="cb69-107"><a href="#cb69-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-108"><a href="#cb69-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_setup-wcgs-individual.qmd &gt;}}</span>
+<span id="cb69-109"><a href="#cb69-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-110"><a href="#cb69-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Binned residuals {#sec-binned-residuals}</span></span>
+<span id="cb69-111"><a href="#cb69-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-112"><a href="#cb69-112" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-binned-residual div. --&gt;</span></span>
+<span id="cb69-113"><a href="#cb69-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-114"><a href="#cb69-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_def-binned-residual.qmd &gt;}}</span>
+<span id="cb69-115"><a href="#cb69-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-116"><a href="#cb69-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-117"><a href="#cb69-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-118"><a href="#cb69-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exr-binned-residual-variance.qmd &gt;}}</span>
+<span id="cb69-119"><a href="#cb69-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-120"><a href="#cb69-120" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-121"><a href="#cb69-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-122"><a href="#cb69-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sol-binned-residual-variance.qmd &gt;}}</span>
+<span id="cb69-123"><a href="#cb69-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-124"><a href="#cb69-124" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-125"><a href="#cb69-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-126"><a href="#cb69-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_thm-binned-residual-variance.qmd &gt;}}</span>
+<span id="cb69-127"><a href="#cb69-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-128"><a href="#cb69-128" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_prf-binned-residual-variance.qmd &gt;}}</span>
+<span id="cb69-129"><a href="#cb69-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-130"><a href="#cb69-130" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-131"><a href="#cb69-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-132"><a href="#cb69-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exm-binned-residuals-wcgs.qmd &gt;}}</span>
+<span id="cb69-133"><a href="#cb69-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-134"><a href="#cb69-134" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-135"><a href="#cb69-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-136"><a href="#cb69-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exm-binned-residuals-age.qmd &gt;}}</span>
+<span id="cb69-137"><a href="#cb69-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-138"><a href="#cb69-138" aria-hidden="true" tabindex="-1"></a><span class="fu">## Partial residuals {#sec-partial-residuals}</span></span>
+<span id="cb69-139"><a href="#cb69-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-140"><a href="#cb69-140" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-partial-residual div. --&gt;</span></span>
+<span id="cb69-141"><a href="#cb69-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-142"><a href="#cb69-142" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_def-partial-residual.qmd &gt;}}</span>
+<span id="cb69-143"><a href="#cb69-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-144"><a href="#cb69-144" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-145"><a href="#cb69-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-146"><a href="#cb69-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exm-partial-residual-cholesterol.qmd &gt;}}</span>
+<span id="cb69-147"><a href="#cb69-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-148"><a href="#cb69-148" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-149"><a href="#cb69-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-150"><a href="#cb69-150" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exm-partial-residual-beetles.qmd &gt;}}</span>
+<span id="cb69-151"><a href="#cb69-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-152"><a href="#cb69-152" aria-hidden="true" tabindex="-1"></a><span class="fu">## Influence on each coefficient {#sec-dfbetas}</span></span>
+<span id="cb69-153"><a href="#cb69-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-154"><a href="#cb69-154" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-dfbeta div. --&gt;</span></span>
+<span id="cb69-155"><a href="#cb69-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-156"><a href="#cb69-156" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_def-dfbeta.qmd &gt;}}</span>
+<span id="cb69-157"><a href="#cb69-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-158"><a href="#cb69-158" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-159"><a href="#cb69-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-160"><a href="#cb69-160" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_def-dfbetas.qmd &gt;}}</span>
+<span id="cb69-161"><a href="#cb69-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-162"><a href="#cb69-162" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-163"><a href="#cb69-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-164"><a href="#cb69-164" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exm-dfbetas-bmi.qmd &gt;}}</span>
+<span id="cb69-165"><a href="#cb69-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-166"><a href="#cb69-166" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-167"><a href="#cb69-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-168"><a href="#cb69-168" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_exm-dfbetas-cholesterol.qmd &gt;}}</span>
+<span id="cb69-169"><a href="#cb69-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-170"><a href="#cb69-170" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb69-171"><a href="#cb69-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-172"><a href="#cb69-172" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_rem-influential-observation.qmd &gt;}}</span>
+<span id="cb69-173"><a href="#cb69-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-174"><a href="#cb69-174" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary of definitions and results {.unnumbered}</span></span>
+<span id="cb69-175"><a href="#cb69-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-176"><a href="#cb69-176" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_sec_logistic_summary_comparison.qmd &gt;}}</span>
+<span id="cb69-177"><a href="#cb69-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-178"><a href="#cb69-178" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb69-179"><a href="#cb69-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-180"><a href="#cb69-180" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb69-181"><a href="#cb69-181" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
