@@ -200,6 +200,10 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_rem-count-sample-size-dispersion.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-count-sample-size-nb.qmd >}}
+
 # Zero-inflation
 
 ## Models for zero-inflated counts

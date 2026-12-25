@@ -7,7 +7,8 @@ In a large trial, the standard error in the [Wald test](@sds:def-wald-test) is c
 Then $\eb_1 / s$ is approximately [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\b_1 / s$ and [variance](@pds:def-variance) 1.
 This [Wald test](@sds:def-wald-test) rejects the [null hypothesis](@sds:def-null-hypothesis)
 if $\eb_1 / s$ is above $z_{1 - \alpha/2}$ or below $-z_{1 - \alpha/2}$.
-If the [power](@sds:def-power) is well above $\alpha$, the second case is rare compared with the first,
+If the [power](@sds:def-power) is well above $\alpha$,
+the second case is rare compared with the first,
 and we ignore it:
 
 $$
