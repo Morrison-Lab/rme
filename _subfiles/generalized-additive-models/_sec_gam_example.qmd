@@ -171,8 +171,9 @@ when one or more smooths show clear curvature
 and the curve plots reveal a substantively interesting shape.
 If they do, the GAM is the better report.
 
-Don't compare the two models by their REML *criterion*:
-REML scores are not comparable between models with different unpenalized terms.
+Make this comparison with AIC, not with the REML *criterion*.
+`glm()` reports no REML score,
+and in general REML scores are not comparable between models with different unpenalized terms.
 The AIC that `mgcv` reports does not use that score
 ([`mgcv` manual, `logLik.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 

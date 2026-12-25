@@ -57,7 +57,8 @@ The two standard escape hatches are:
   is fit via `s(age, by = dibpat)` in `mgcv`.
   This term gives each level its own smooth:
   $f_A(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type A}} + f_B(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type B}}$.
-  When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability
+  When `dibpat` is a factor,
+  this syntax requires an accompanying parametric main effect for identifiability
   (each level's smooth is centered to have mean zero over all the [data](@sds:def-data-set),
   so the level-specific [intercept terms](@sds:def-slr-intercept) have to come from somewhere else).
   The correct idiom is:
