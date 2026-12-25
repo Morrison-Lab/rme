@@ -1,0 +1,9 @@
+:::{#def-consistency}
+#### Consistency
+
+The **consistency** assumption states that
+the [observed outcome](#def-observed-outcome) for a treated unit equals
+that unit's [potential outcome](#def-potential-outcomes) under treatment,
+and similarly for control:
+$$Y_i \eqdef Y_i(A_i)$$
+:::

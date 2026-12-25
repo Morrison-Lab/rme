@@ -1,0 +1,7 @@
+:::{#rem-observed-outcome-consistency}
+#### Observed and potential outcomes: the consistency assumption
+
+This relationship between observed and potential outcomes is sometimes called the **[consistency](#def-consistency)** assumption:
+the observed outcome under the observed treatment
+equals the potential outcome under that treatment.
+:::

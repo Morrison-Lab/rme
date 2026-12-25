@@ -1,0 +1,7 @@
+:::{#def-observed-outcome}
+#### Observed outcome
+
+The **observed outcome** for unit $i$ is the potential outcome
+corresponding to the treatment actually received:
+$$Y_i \eqdef Y_i(A_i) = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)$$
+:::
