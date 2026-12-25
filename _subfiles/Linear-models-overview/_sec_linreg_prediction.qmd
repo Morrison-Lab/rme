@@ -11,7 +11,7 @@ $$ {#eq-new-observation}
 where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the training data
 (and therefore independent of $\evb$).
 
-The [predicted value](#def-predicted-value) of $\Outvar^*$ is:
+By its definition, the [predicted value](#def-predicted-value) of $\Outvar^*$ is the estimated mean at $\vxs$:
 
 $$
 \hat{\Outvar}^* = \emean(\vxs) = \tp{(\vxs)}\evb
@@ -64,8 +64,11 @@ $$
 &= \sqrt{\ss \paren{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}}
 && \text{(factor out } \ss \text{)}
 \\
+&= \sqrt{\ss}\,\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
+&& \text{(square root of a product)}
+\\
 &= \s\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
-&& \text{(take } \s \text{ out of the square root)}
+&& \text{(} \s > 0 \text{)}
 \ea
 $$ {#eq-prediction-se-true}
 
