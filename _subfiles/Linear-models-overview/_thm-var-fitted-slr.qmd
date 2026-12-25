@@ -1,0 +1,127 @@
+:::{#thm-var-fitted-slr}
+#### In simple linear regression, the variance of the estimated mean grows with the squared distance from the average covariate value
+
+Suppose that a [simple linear regression](@sds:def-slr) model with an [intercept](@sds:def-slr-intercept) holds for $\nobs$ [observations](@sds:def-observation)
+with [covariate](@sds:def-covariate) values $a_1, \ldots, a_{\nobs}$ that are not all equal.
+Let $\smean{a} \eqdef \frac{1}{\nobs}\sumin a_i$ be the [sample mean](@sds:def-sample-mean) of these values,
+and let $S_{AA} \eqdef \sumin \sqf{a_i - \smean{a}}$ be their [centered sum of squares](@sds:def-centered-sums).
+Let $\hat\mu(a) = \tp{\vx}\evb$ be the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the [covariate vector](@sds:def-slr-covariate-vector) $\vx = \tp{(1, a)}$.
+Then, given the [design matrix](@sds:def-design-matrix) $\mX$,
+the [variance](@pds:def-variance) $\condVar{\hat\mu(a)}{\mX}$ of this estimated mean is:
+
+$$
+\condVar{\hat\mu(a)}{\mX}
+= \red{\ss \paren{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}}
+$$ {#eq-var-fitted-slr}
+:::
+
+::: proof
+First we write the [variance](@pds:def-variance) as a [quadratic form](@mds:def-quadratic-form) in $\vx$,
+using the [covariance matrix](@pds:def-cov-vec-x) of $\evb$ from @thm-ols-mean-cov:
+
+$$
+\ba
+\condVar{\hat\mu(a)}{\mX}
+&= \condVar{\tp{\vx}\evb}{\mX}
+&& \text{(definition of } \hat\mu(a) \text{)}
+\\
+&= \qform{\Cov{\evb \given \mX}}{\vx}
+&& \text{(variance of a linear combination)}
+\\
+&= \qform{\paren{\ss\inv{\stprod{\mX}}}}{\vx}
+&& \text{(covariance matrix of } \evb \text{)}
+\\
+&= \ss\,\dims{\tp{\vx}}{1 \times 2}\dims{\inv{\stprod{\mX}}}{2 \times 2}\dims{\vx}{2 \times 1}
+&& \text{(move the scalar } \ss \text{ to the front)}
+\ea
+$$ {#eq-var-fitted-slr-qform}
+
+*The matrix.*
+The [rows](@mds:def-matrix-row) of $\mX$ are $(1, a_i)$, so:
+
+$$
+\ba
+\stprod{\mX}
+&= \pmat{\nobs & \sumin a_i \\ \sumin a_i & \sumin a_i^2}
+&& \text{(multiply)}
+\\
+&= \pmat{\nobs & \nobs\smean{a} \\ \nobs\smean{a} & \sumin a_i^2}
+&& \text{(} \textstyle\sumin a_i = \nobs\smean{a} \text{)}
+\ea
+$$ {#eq-slr-xtx}
+
+*Its determinant.*
+
+$$
+\ba
+\detf{\stprod{\mX}}
+&= \nobs \sumin a_i^2 - \sqf{\nobs\smean{a}}
+&& \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&= \nobs \sumin a_i^2 - \nobs^2\smean{a}^2
+&& \text{(square the product)}
+\\
+&= \nobs \paren{\sumin a_i^2 - \nobs\smean{a}^2}
+&& \text{(factor out } \nobs \text{)}
+\\
+&= \nobs\, S_{AA}
+&& \text{(expanded centered sum of squares)}
+\ea
+$$ {#eq-slr-xtx-det}
+
+The last step is the [expansion of the centered sum of squares](@sds:lem-sxx-expand).
+Since the $a_i$ are not all equal, $S_{AA} > 0$, so the inverse exists:
+
+$$
+\inv{\stprod{\mX}}
+= \frac{1}{\nobs\, S_{AA}}
+\pmat{\sumin a_i^2 & -\nobs\smean{a} \\ -\nobs\smean{a} & \nobs}
+$$ {#eq-slr-xtx-inv}
+
+*The [quadratic form](@mds:def-quadratic-form).*
+
+$$
+\ba
+\qform{\inv{\stprod{\mX}}}{\vx}
+&= \frac{1}{\nobs\, S_{AA}}
+\pmat{1 & a}
+\pmat{\sumin a_i^2 & -\nobs\smean{a} \\ -\nobs\smean{a} & \nobs}
+\pmat{1 \\ a}
+&& \text{(substitute)}
+\\
+&= \frac{1}{\nobs\, S_{AA}}
+\pmat{1 & a}
+\pmat{\sumin a_i^2 - \nobs\smean{a}a \\ -\nobs\smean{a} + \nobs a}
+&& \text{(multiply the matrix by } \vx \text{)}
+\\
+&= \frac{\sumin a_i^2 - \nobs\smean{a}a + a\paren{-\nobs\smean{a} + \nobs a}}{\nobs\, S_{AA}}
+&& \text{(multiply by } \tp{\vx} \text{)}
+\\
+&= \frac{\sumin a_i^2 - \nobs\smean{a}a - \nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
+&& \text{(distribute } a \text{)}
+\\
+&= \frac{\sumin a_i^2 - 2\nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
+&& \text{(combine like terms)}
+\\
+&= \frac{\sumin a_i^2 - \nobs\smean{a}^2 + \nobs\smean{a}^2 - 2\nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
+&& \text{(subtract and add } \nobs\smean{a}^2 \text{)}
+\\
+&= \frac{S_{AA} + \nobs\smean{a}^2 - 2\nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
+&& \text{(expanded centered sum of squares)}
+\\
+&= \frac{S_{AA} + \nobs\paren{a^2 - 2\smean{a}a + \smean{a}^2}}{\nobs\, S_{AA}}
+&& \text{(factor out } \nobs \text{)}
+\\
+&= \frac{S_{AA} + \nobs\sqf{a - \smean{a}}}{\nobs\, S_{AA}}
+&& \text{(square of a difference)}
+\\
+&= \frac{S_{AA}}{\nobs\, S_{AA}} + \frac{\nobs\sqf{a - \smean{a}}}{\nobs\, S_{AA}}
+&& \text{(split the fraction)}
+\\
+&= \frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}
+&& \text{(cancel)}
+\ea
+$$ {#eq-slr-qform}
+
+Substituting @eq-slr-qform into @eq-var-fitted-slr-qform gives @eq-var-fitted-slr.
+:::

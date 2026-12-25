@@ -85,77 +85,21 @@ bw_lm2 |>
 The confidence bands in @fig-pred-int are visibly narrower
 near the center of the gestational age range.
 To understand why,
-consider a [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) with one predictor $a$ (gestational age)
-and an intercept.
-The covariate vector for a new observation at age $a$ is $\vx = \tp{(1, a)}$,
-and the general [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) formula for the predicted mean specializes to:
+we first look at a model with gestational age $a$ as its only covariate.
 
-$$
-\ba
-\Var{\hat\mu(a)}
-&= \sigma^2\, \tp{\vx}(\tp{\mX}\mX)^{-1}\vx \\
-&= \red{\sigma^2 \paren{\frac{1}{n} + \frac{(a - \bar{a})^2}{S_{AA}}}}
-\ea
-$${#eq-var-fitted-slr}
+{{< slidebreak >}}
 
-where $\bar{a} = \frac{1}{n}\sumin a_i$ is the sample mean gestational age
-and $S_{AA} = \sumin (a_i - \bar{a})^2$ is the total variation in gestational age.
+{{< include _subfiles/Linear-models-overview/_thm-var-fitted-slr.qmd >}}
 
-To derive @eq-var-fitted-slr,
-first note that for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) [rows](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $(1, a_i)$:
+{{< slidebreak >}}
 
-$$
-\tp{\mX}\mX
-= \begin{pmatrix} n & n\bar{a} \\ n\bar{a} & \sumin a_i^2 \end{pmatrix}
-$$
+{{< include _subfiles/Linear-models-overview/_cor-se-fitted-slr-min.qmd >}}
 
-The determinant of $\tp{\mX}\mX$ is:
+{{< slidebreak >}}
 
-$$
-\ba
-\det(\tp{\mX}\mX)
-&= n \cdot \sumin a_i^2 - (n\bar{a})^2 \\
-&= n\paren{\sumin a_i^2 - n\bar{a}^2} \\
-&= n\, S_{AA}
-\ea
-$$
+{{< include _subfiles/Linear-models-overview/_exm-se-fitted-slr-bw.qmd >}}
 
-so its inverse is:
-
-$$
-(\tp{\mX}\mX)^{-1}
-= \frac{1}{n\, S_{AA}}
-  \begin{pmatrix} \sumin a_i^2 & -n\bar{a} \\ -n\bar{a} & n \end{pmatrix}
-$$
-
-Substituting $\vx = \tp{(1, a)}$ into the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form):
-
-$$
-\ba
-\tp{\vx}(\tp{\mX}\mX)^{-1}\vx
-&= \frac{1}{n\, S_{AA}}
-  (1,\; a)
-  \begin{pmatrix} \sumin a_i^2 & -n\bar{a} \\ -n\bar{a} & n \end{pmatrix}
-  \begin{pmatrix} 1 \\ a \end{pmatrix} \\
-&= \frac{\sumin a_i^2 - 2n\bar{a}\,a + n\,a^2}{n\, S_{AA}} \\
-&= \frac{\paren{\sumin a_i^2 - n\bar{a}^2} + n(a - \bar{a})^2}{n\, S_{AA}} \\
-&= \frac{S_{AA} + n(a - \bar{a})^2}{n\, S_{AA}} \\
-&= \frac{1}{n} + \frac{(a - \bar{a})^2}{S_{AA}}
-\ea
-$$
-
-Therefore the estimated standard error of the predicted mean at age $a$ is:
-
-$$
-\HSE{\hat\mu(a)}
-= \es \sqrt{\frac{1}{n} + \frac{(a - \bar{a})^2}{S_{AA}}}
-$${#eq-se-fitted-slr}
-
-Since $(a - \bar{a})^2 \geq 0$ and equals zero when $a = \bar{a}$,
-the standard error is minimized at the sample mean gestational age $\bar{a}$
-and increases as $a$ moves away from $\bar{a}$ in either direction.
-Consequently, confidence intervals are narrowest at $\bar{a}$
-and widen toward the extremes of the gestational age range.
+{{< slidebreak >}}
 
 Intuitively, the fitted line is "anchored" at the center of the data:
 in simple linear regression with an intercept,

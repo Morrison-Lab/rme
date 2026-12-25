@@ -1,0 +1,42 @@
+:::{#exm-se-fitted-slr-bw}
+#### Standard errors at three gestational ages
+
+We regress birthweight on gestational age alone,
+and compute the [standard error](@sds:def-SE) of the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) from @eq-se-fitted-slr at the average age,
+two weeks before it, and four weeks before it:
+
+```{r}
+#| label: se-fitted-slr-bw
+#| code-fold: show
+bw_slr <- lm(weight ~ age, data = bw)
+age_mean <- mean(bw$age)
+s_aa <- sum((bw$age - age_mean)^2)
+se_ages <- tibble(age = age_mean - c(0, 2, 4))
+se_ages |>
+  dplyr::mutate(
+    formula =
+      sigma(bw_slr) * sqrt(1 / nrow(bw) + (age - age_mean)^2 / s_aa),
+    predict = predict(bw_slr, newdata = se_ages, se.fit = TRUE)$se.fit
+  )
+```
+
+::: {#fig-se-fitted-slr-bw}
+
+```{r}
+#| label: se-fitted-slr-bw-plot
+#| fig-alt: >-
+#|   Scatterplot of birthweight in grams against gestational age in weeks
+#|   with a rising fitted line and its 95% confidence band.
+#|   The band is narrowest at a dashed vertical line
+#|   at the average age, and widens toward both ends.
+ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, level = 0.95) +
+  ggplot2::geom_vline(xintercept = age_mean, linetype = "dashed") +
+  ggplot2::labs(x = "Gestational age (weeks)", y = "Birthweight (g)")
+```
+
+Fitted line of birthweight on gestational age, with its 95% [confidence band](@sds:def-confidence-interval) and a dashed line at the average age
+
+:::
+:::
