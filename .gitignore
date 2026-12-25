@@ -23,7 +23,6 @@
 
 # Quarto and render artifacts
 /.quarto/
-/_book/
 /_site/
 /_slides/*
 !/_slides/images/
