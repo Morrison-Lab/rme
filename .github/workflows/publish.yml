@@ -31,8 +31,15 @@ name: Quarto Publish
 #
 # A pending run that gets replaced never starts a job, so the report-failure
 # job below is unaffected.
+#
+# The group holds only this workflow. Until rme#1700 it was `gh-pages`, which
+# the preview cleanup also uses. GitHub keeps one waiting run per group, so the
+# cleanup and a waiting site build cancelled each other for as long as another
+# build ran. Both can write gh-pages at once safely: the deploy step below
+# rebases and retries, and the cleanup pushes with --force-with-lease and
+# starts over when the branch has moved.
 concurrency:
-  group: gh-pages
+  group: quarto-publish-site
   cancel-in-progress: false
 
 jobs:
@@ -172,8 +179,8 @@ jobs:
         with:
           folder: _site
           clean-exclude: pr-preview/
-          # Preview deploys push to gh-pages too, outside this workflow's
-          # concurrency group. With the default `force: true`, a preview pushed
+          # Preview deploys and the preview cleanup push to gh-pages too, outside
+          # this workflow's concurrency group. With the default `force: true`, a preview pushed
           # during this step makes GitHub refuse the push, and the whole run's
           # render is lost. With false, the action fetches, rebases and retries.
           force: false
