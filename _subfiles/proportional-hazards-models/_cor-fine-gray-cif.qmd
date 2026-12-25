@@ -10,6 +10,6 @@ $$
 F_k(t \given \vx) = 1 - \cb{1 - F_{k,0}(t)}^{\expf{\reglincomb}}
 $$ {#eq-fine-gray-cif}
 
-Someone whose [subdistribution hazard](#def-subdist-hazard) is higher than the baseline has a cumulative incidence at least as high as the baseline at every time,
-and someone whose subdistribution hazard is lower has one at most as high.
+Someone whose [subdistribution hazard](#def-subdist-hazard) is above the [baseline](proportional-hazards-models.qmd#def-base-hazard) has a cumulative incidence of at least $F_{k,0}(t)$ at every time,
+and someone whose subdistribution hazard is below it has one of at most $F_{k,0}(t)$.
 :::

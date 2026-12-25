@@ -1,7 +1,7 @@
 :::{#exm-fine-gray-cif}
 #### The model's 5-year fracture incidence for men with low bone density
 
-<!-- no-figure: one calculation, from the curves in @fig-fine-gray-mros -->
+<!-- no-figure: one calculation at one time -->
 
 ```{r}
 #| label: fine-gray-cif-by-hand

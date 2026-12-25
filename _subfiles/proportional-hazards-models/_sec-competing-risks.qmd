@@ -232,14 +232,7 @@ treating other event types as censored:
 
 #### Subdistribution Hazards Models (Fine-Gray Model)
 
-An alternative approach directly models the cumulative incidence function
-using subdistribution hazards [@fine1999proportional].
-
-The Fine-Gray model:
-
-- Directly estimates the effect on cumulative incidence
-- Keeps participants who experience competing events in the risk set
-- Requires specialized software (e.g., `cmprsk` package in R)
+An alternative approach directly models the cumulative incidence function [@fine1999proportional].
 
 {{< slidebreak >}}
 
@@ -276,6 +269,12 @@ The Fine-Gray model:
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_def-fine-gray.qmd >}}
+
+The Fine-Gray model:
+
+- Directly estimates the effect on cumulative incidence
+- Keeps participants who experience competing events in the risk set
+- Requires specialized software (e.g., `cmprsk` package in R)
 
 {{< slidebreak >}}
 

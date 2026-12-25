@@ -6,13 +6,13 @@
   and may suit questions of etiology better [@austin2016introduction].
 - *To predict, or to describe who will have the event, model the [cumulative incidence](#def-cumulative-incidence).* <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
   The [Fine-Gray model](#def-fine-gray) is recommended for these questions [@austin2016introduction].
-- *Don't read a ratio of [subdistribution hazards](#def-subdist-hazard) as a [risk ratio](@sds:def-risk-ratio).*
+- *Don't read a [ratio](@mds:def-ratio) of [subdistribution hazards](#def-subdist-hazard) as a [risk ratio](@sds:def-risk-ratio).*
   By @cor-fine-gray-cif, it gives the direction of the change in cumulative incidence.
-  The size of that change also depends on the baseline.
+  The size of that change also depends on the [baseline](proportional-hazards-models.qmd#def-base-hazard).
 - *If one kind of [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is constant over time, the other usually isn't.*
-  By @thm-subdist-cause, the two hazards differ by a share that changes over time,
+  By @thm-subdist-cause, the two [hazards](intro-to-survival-analysis.qmd#def-hazard) differ by a share that changes over time,
   and usually by different amounts in different groups.
 
-In either case, fit a model for each event type,
+In either case, fit a model for each event type, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 because a [covariate](@sds:def-covariate) can change one cumulative incidence through its effect on the other event. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 :::

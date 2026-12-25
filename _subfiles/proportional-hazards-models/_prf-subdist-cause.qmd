@@ -37,7 +37,7 @@ $$
 \ea
 $$ {#eq-subdist-cause-steps}
 
-The people who are event-free are among those who haven't had an event of type $k$.
-So the numerator of the last [fraction](@mds:def-fraction) is at most its denominator,
+The people who are event-free are among those who haven't had an event of type $k$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+So the [numerator](@mds:def-numerator) of the last [fraction](@mds:def-fraction) is at most its [denominator](@mds:def-denominator),
 and the fraction is at most 1.
 :::

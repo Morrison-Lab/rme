@@ -1,7 +1,7 @@
 :::{#exm-subdist-death-ratio}
 #### Fractures pull the subdistribution ratio for death toward 1
 
-<!-- no-figure: two fractions, from the curves in @fig-fine-gray-mros -->
+<!-- no-figure: two fractions and their ratio -->
 
 ```{r}
 #| label: mros-event-free-share
@@ -31,9 +31,9 @@ At 5 years, this share is:
 - `r share_low` for the men with low bone density; <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
 - `r share_other` for the other men.
 
-The men with low bone density have more fractures,
+The men with low bone density have more fractures, <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
 so fewer of them can still die without one.
 The share is smaller for them,
 and the ratio of the two shares is `r round(share_low / share_other, 2)`.
-Multiplying by a number below 1 makes the ratio for death smaller.
+This factor is below 1, so it makes the ratio for death smaller.
 :::
