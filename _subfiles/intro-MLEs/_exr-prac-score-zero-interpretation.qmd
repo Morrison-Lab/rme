@@ -13,8 +13,8 @@ Explain intuitively why the score equals zero at $\est{\rate}_{\text{ML}}$.
 
 The score measures the rate of change of the log-likelihood.
 When it equals zero,
-increasing or decreasing $\rate$ slightly would not improve the fit;
-we are at a "flat" point.
+increasing or decreasing $\rate$ slightly would not improve the fit.
+We are at a "flat" point.
 Intuitively,
 $\est{\rate}_{\text{ML}} = \outbar$ is the value of $\rate$ that makes
 the expected count per observation ($\rate$) exactly equal to

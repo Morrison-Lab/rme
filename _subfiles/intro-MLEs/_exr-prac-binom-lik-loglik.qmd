@@ -13,7 +13,7 @@ $$
 \quad \outvar \in \{0, 1, \ldots, \nobs\}.
 $$ {#eq-prac-binom-lik-pmf}
 
-Assume $0 < \outvar < \nobs$,
+Assume $\outvar \in (0, \nobs)$,
 so the [MLE](@sds:def-mle) lies in the interior of $(0, 1)$.
 
 State the [log-likelihood](@sds:def-loglik) $\llik(\prob; \outvar)$ for a single [observation](@sds:def-observation) $\outvar$.

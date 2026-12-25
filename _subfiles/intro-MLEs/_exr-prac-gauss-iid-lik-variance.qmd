@@ -2,7 +2,7 @@
 #### Maximum likelihood estimator of a Gaussian variance
 
 Consider the [log-likelihood](@sds:def-loglik) $\llik(\mean, \sigma^2; \vy)$ of [Exercise @exr-prac-gauss-iid-lik-loglik]
-and the [estimator](@sds:def-estimator) $\est{\mean}_{\text{ML}} = \outbar$ of [Exercise @exr-prac-gauss-iid-lik-mean].
+and the [estimator](@sds:def-estimator) $\emean_{\text{ML}} = \outbar$ of [Exercise @exr-prac-gauss-iid-lik-mean].
 
 Derive the [maximum likelihood estimator](@sds:def-mle) $\est{\sigma}^2_{\text{ML}}$.
 :::
@@ -28,13 +28,13 @@ $$
 \ea
 $$ {#eq-prac-gauss-iid-lik-variance-solve}
 
-Substituting $\est{\mean}_{\text{ML}} = \outbar$ gives
+Substituting $\emean_{\text{ML}} = \outbar$ gives
 
 $$
 \est{\sigma}^2_{\text{ML}} = \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \outbar)^2.
 $$ {#eq-prac-gauss-iid-lik-variance}
 
-This [maximum likelihood estimator](@sds:def-mle) is a [biased estimator](@sds:def-biased) of $\sigma^2$;
-the [unbiased](@sds:def-unbiased) [sample variance](@sds:def-sample-variance) divides by $\nobs - 1$.
+This [maximum likelihood estimator](@sds:def-mle) is a [biased estimator](@sds:def-biased) of $\sigma^2$.
+The [unbiased](@sds:def-unbiased) [sample variance](@sds:def-sample-variance) divides by $\nobs - 1$.
 
 :::

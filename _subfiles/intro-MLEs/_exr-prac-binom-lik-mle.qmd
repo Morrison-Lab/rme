@@ -3,7 +3,7 @@
 
 Consider the [score function](@sds:def-score) $\score(\prob; \outvar)$ of [Exercise @exr-prac-binom-lik-score].
 
-Show that setting the score equal to zero gives $\est{\prob}_{\text{ML}} = \outvar/\nobs$.
+Show that setting the score equal to zero gives $\eprob_{\text{ML}} = \outvar/\nobs$.
 :::
 
 {{< slidebreak >}}
@@ -18,7 +18,7 @@ $$
 \\
 \outvar &= \nobs\prob
 \\
-\est{\prob}_{\text{ML}} &= \frac{\outvar}{\nobs}
+\eprob_{\text{ML}} &= \frac{\outvar}{\nobs}
 \ea
 $$ {#eq-prac-binom-lik-mle}
 

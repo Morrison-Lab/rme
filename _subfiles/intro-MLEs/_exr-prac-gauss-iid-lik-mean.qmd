@@ -3,7 +3,7 @@
 
 Consider the [log-likelihood](@sds:def-loglik) $\llik(\mean, \sigma^2; \vy)$ of [Exercise @exr-prac-gauss-iid-lik-loglik].
 
-Derive the [maximum likelihood estimator](@sds:def-mle) $\est{\mean}_{\text{ML}}$.
+Derive the [maximum likelihood estimator](@sds:def-mle) $\emean_{\text{ML}}$.
 :::
 
 {{< slidebreak >}}
@@ -17,14 +17,14 @@ $$
 \\
 &= \frac{1}{\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean)
 \\
-&= \frac{1}{\sigma^2}\paren{\sumto{i}{\nobs} \outvar_i - \nobs\mean}
+&= \frac{\sumto{i}{\nobs} \outvar_i - \nobs\mean}{\sigma^2}
 \ea
 $$ {#eq-prac-gauss-iid-lik-mean-score}
 
 Setting this derivative to zero gives <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 $$
-\est{\mean}_{\text{ML}} = \outbar \eqdef \frac{1}{\nobs}\sumto{i}{\nobs} \outvar_i.
+\emean_{\text{ML}} = \outbar \eqdef \frac{1}{\nobs}\sumto{i}{\nobs} \outvar_i.
 $$ {#eq-prac-gauss-iid-lik-mean}
 
 :::
