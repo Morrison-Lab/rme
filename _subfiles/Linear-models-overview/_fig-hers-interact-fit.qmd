@@ -1,11 +1,10 @@
-::::: {.panel-tabset}
-
-### Statins: No
+::::: {#fig-hers-interact-fit layout-ncol=2}
 
 :::{#fig-hers-interact-fit-no}
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients not taking statins, with the fitted surface of the interaction model. The surface is a slightly twisted surface through the middle of a wide cloud of points."
 plotly::plot_ly(
   x = hers_no[["age"]],
   y = hers_no[["BMI"]],
@@ -34,12 +33,11 @@ Fitted regression surface from [Model @eq-hers-interact]
 
 :::
 
-### Statins: Yes
-
 :::{#fig-hers-interact-fit-yes}
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients taking statins, with the fitted surface of the interaction model. The surface is a slightly twisted surface through the middle of a wide cloud of points."
 plotly::plot_ly(
   x = hers_yes[["age"]],
   y = hers_yes[["BMI"]],
@@ -67,5 +65,9 @@ Fitted regression surface from [Model @eq-hers-interact]
 (patients taking statins)
 
 :::
+
+Fitted regression surface from [Model @eq-hers-interact],
+drawn over the patients in each statin group.
+The surface is the same in both panels.
 
 :::::

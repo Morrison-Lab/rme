@@ -1,11 +1,10 @@
-::::: {.panel-tabset}
-
-### Statins: No
+::::: {#fig-hers-parallel-fit layout-ncol=2}
 
 :::{#fig-hers-parallel-fit-no}
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients not taking statins, with the fitted surface of the parallel-planes model. The surface is a flat, slightly tilted plane through the middle of a wide cloud of points."
 hers_no <- hers_plot_data |> dplyr::filter(statins == "no")
 
 plotly::plot_ly(
@@ -36,12 +35,11 @@ Fitted regression surface from [Model @eq-hers-parallel]
 
 :::
 
-### Statins: Yes
-
 :::{#fig-hers-parallel-fit-yes}
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients taking statins, with the fitted surface of the parallel-planes model. The surface is a flat, slightly tilted plane through the middle of a wide cloud of points."
 hers_yes <- hers_plot_data |> dplyr::filter(statins == "yes")
 
 plotly::plot_ly(
@@ -71,5 +69,9 @@ Fitted regression surface from [Model @eq-hers-parallel]
 (patients taking statins)
 
 :::
+
+Fitted regression surface from [Model @eq-hers-parallel],
+drawn over the patients in each statin group.
+The surface is the same in both panels.
 
 :::::

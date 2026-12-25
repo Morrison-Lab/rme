@@ -20,7 +20,7 @@ $$
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_tbl-hers-lm2.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_panel-tabset-1.qmd >}}
+{{< include _subfiles/Linear-models-overview/_fig-hers-interact-fit.qmd >}}
 
 Unlike the flat parallel-planes surface, the interaction model produces a twisted regression surface.
 The BMI slope changes with age: at any given age, the BMI slope equals the base BMI coefficient plus the interaction coefficient times that age.
