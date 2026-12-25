@@ -41,9 +41,9 @@ five common tests are:
 
 {{< include _subfiles/Linear-models-overview/_def-fligner-killeen-test.qmd >}}
 
-Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
-$X^2_{\text{FK}}$ has approximately a $\chi^2_{G-1}$ distribution.
-Small [p-values](@sds:def-p-value) suggest [heteroskedasticity](@pds:def-heterosked).
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-fligner-null-distribution.qmd >}}
 
 {{< slidebreak >}}
 
@@ -61,13 +61,9 @@ Small [p-values](@sds:def-p-value) suggest [heteroskedasticity](@pds:def-heteros
 
 {{< include _subfiles/Linear-models-overview/_def-shapiro-wilk-test.qmd >}}
 
-The [numerator](@mds:def-numerator) uses the ordered [standardized residuals](#def-stred) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
-while the [denominator](@mds:def-denominator) uses the original (unordered) standardized residuals.
+{{< slidebreak >}}
 
-If the standardized residuals are [Gaussian](@pds:def-normal),
-$W$ tends to be close to 1.
-Small $W$ (and small [p-value](@sds:def-p-value))
-indicates departure from normality.
+{{< include _subfiles/Linear-models-overview/_rem-shapiro-wilk-reading.qmd >}}
 
 {{< slidebreak >}}
 

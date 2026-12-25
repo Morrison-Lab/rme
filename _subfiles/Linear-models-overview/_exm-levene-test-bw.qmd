@@ -3,7 +3,7 @@
 
 <!-- no-figure: the residuals of both groups are plotted in the section on conditional distributions -->
 
-We test whether the [residual](#def-resid-fitted) [variance](@pds:def-variance) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact)
+We test whether the [residual variance](@sds:def-irreducible-error) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
 is the same for girls and boys:
 
 ```{r}
@@ -34,9 +34,9 @@ levene_F <- levene_tab[["F value"]][1]
 levene_p <- levene_tab[["Pr(>F)"]][1]
 ```
 
-The [mean](@sds:def-sample-mean) distance is
+The [mean](@sds:def-sample-mean) absolute [deviation](@pds:def-deviation) is
 `r round(mean(levene_bw$abs_dev[levene_bw$sex == "male"]))` grams for the boys and
 `r round(mean(levene_bw$abs_dev[levene_bw$sex == "female"]))` grams for the girls.
 With $F = `r round(levene_F, 2)`$ and $p = `r round(levene_p, 2)`$,
-the test finds little evidence that the two variances differ.
+the data are compatible with equal residual variances.
 :::

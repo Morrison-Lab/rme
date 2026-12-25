@@ -1,20 +1,22 @@
 :::{#rem-brown-forsythe-two-groups}
 #### The Brown--Forsythe test as a two-sample t-test
 
+<!-- one-point-remark-ok: the one point is the two-group form of the test -->
+
 For [simple linear regression](@sds:def-slr),
-@kutner2005applied [pp. 116--117] splits the observations into two groups,
-one with low values of the predictor and one with high values,
+@kutner2005applied [pp. 116--117] splits the [observations](@sds:def-observation) into two groups,
+one with low values of the [predictor](Intro-to-GLMs.qmd#def-predictors) and one with high values,
 and applies the [pooled two-sample t-test](@sds:def-pooled-t-test)
-to the distances $z_{gi}$ from the group medians:
+to the absolute [deviations](@pds:def-deviation) $z_{gi}$ from the group [medians](@sds:def-sample-median):
 
 $$
 t_{\text{BF}} \eqdef
-\frac{\smean{z}_{1} - \smean{z}_{2}}
+\frac{\samplemean{z}{1} - \samplemean{z}{2}}
 {s_p \sqrt{1/\nobs_{1} + 1/\nobs_{2}}}
 $$ {#eq-brown-forsythe-t}
 
 Here,
-$\smean{z}_{1}$ and $\smean{z}_{2}$
+$\samplemean{z}{1}$ and $\samplemean{z}{2}$
 are the [sample means](@sds:def-sample-mean) of the $z_{gi}$ values in the two groups,
 $s_p$ is their pooled [standard deviation](@pds:def-sd),
 and $\nobs_{1}$ and $\nobs_{2}$ are the two group sizes.

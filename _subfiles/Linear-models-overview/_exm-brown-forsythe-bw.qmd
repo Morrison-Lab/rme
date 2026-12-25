@@ -3,7 +3,7 @@
 
 <!-- no-figure: the residuals of both groups are plotted in the section on conditional distributions -->
 
-We repeat the calculation of @exm-levene-test-bw with the median of each group:
+We repeat the calculation of @exm-levene-test-bw with the [median](@sds:def-sample-median) of each group:
 
 ```{r}
 #| label: brown-forsythe-bw
@@ -26,9 +26,10 @@ bf_p <- bf_tab[["Pr(>F)"]][1]
 ```
 
 The conclusion is the same as in @exm-levene-test-bw:
-$F = `r round(bf_F, 2)`$ and $p = `r round(bf_p, 2)`$.
+$F = `r round(bf_F, 2)`$ and $p = `r round(bf_p, 2)`$,
+so the data are compatible with equal [residual variances](@sds:def-irreducible-error).
 
-Two package functions do this test in one step:
+Two packages have this test ready-made: <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
 `car::leveneTest()` and
 [`rstatix::levene_test()`](https://rpkgs.datanovia.com/rstatix/reference/levene_test.html).
 Both use the median unless you ask for the mean.

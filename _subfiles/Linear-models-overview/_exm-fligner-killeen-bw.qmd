@@ -3,7 +3,7 @@
 
 <!-- no-figure: the residuals of both groups are plotted in the section on conditional distributions -->
 
-We calculate @eq-fligner-statistic from the distances of @exm-brown-forsythe-bw,
+We calculate @eq-fligner-statistic from the absolute [deviations](@pds:def-deviation) of @exm-brown-forsythe-bw,
 and compare it with `fligner.test()`:
 
 ```{r}
@@ -13,23 +13,23 @@ fligner_scores <-
   brown_forsythe_bw |>
   mutate(score = qnorm((1 + rank(abs_dev) / (n() + 1)) / 2))
 
-fligner_scores |>
-  mutate(
-    overall_mean = mean(score),
-    overall_var = var(score)
-  ) |>
-  summarize(
-    group_part = n() * (mean(score) - first(overall_mean))^2 /
-      first(overall_var),
-    .by = sex
-  ) |>
-  summarize(statistic = sum(group_part))
+group_scores <-
+  fligner_scores |>
+  summarize(n_g = n(), mean_g = mean(score), .by = sex)
+
+score_mean <- mean(fligner_scores$score)
+score_var <- var(fligner_scores$score)
+fk_stat <- sum(group_scores$n_g * (group_scores$mean_g - score_mean)^2) /
+  score_var
+round(fk_stat, 4)
 
 fligner_bw <- fligner.test(resid_lm2 ~ sex, data = diag_bw)
 fligner_bw
 ```
 
-The two statistics match.
+The two [statistics](@sds:def-test-statistic) agree to four decimal places.
+(They can differ after that,
+because rounding inside the computer can break a tie between two values.)
 With $p = `r round(fligner_bw$p.value, 2)`$,
-this test also finds little evidence that the residual [variances](@pds:def-variance) of girls and boys differ.
+the data are again compatible with equal [residual variances](@sds:def-irreducible-error).
 :::

@@ -1,12 +1,15 @@
 :::{#rem-levene-null-distribution}
 #### The F distribution is an approximation
 
+<!-- one-point-remark-ok: the one point is how far to trust the p-value -->
+<!-- check-results-in-remarks: allow -->
+
 Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
 the $F$ [statistic](@sds:def-test-statistic) of either test is compared with an F distribution:
 
 $$
 F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}}
-\ \dot\sim\  F_{G-1, \nobs-G}
+\dsim F_{G-1, \nobs-G}
 $$ {#eq-levene-null}
 
 This distribution is not exact,

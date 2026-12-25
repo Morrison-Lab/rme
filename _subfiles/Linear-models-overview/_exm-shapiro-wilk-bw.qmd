@@ -3,6 +3,8 @@
 
 <!-- no-figure: the QQ plot of these residuals is in its own section, which the section on tests and plots links -->
 
+We test whether the [standardized residuals](#def-stred) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) are [Gaussian](@pds:def-normal): <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
+
 ```{r}
 #| label: shapiro-wilk-bw
 #| code-fold: show
@@ -10,7 +12,10 @@ shapiro_bw <- shapiro.test(diag_bw$std_resid_lm2)
 shapiro_bw
 ```
 
-With $W = `r round(unname(shapiro_bw$statistic), 3)`$ and $p = `r round(shapiro_bw$p.value, 3)`$,
-there is weak evidence that the [standardized residuals](#def-stred) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact)
-are not [Gaussian](@pds:def-normal).
+Here $W = `r round(unname(shapiro_bw$statistic), 3)`$ and $p = `r round(shapiro_bw$p.value, 3)`$.
+If the standardized residuals were a Gaussian sample,
+$W$ would be this small or smaller
+in about `r round(100 * shapiro_bw$p.value, 1)`% of samples.
+That result is close to the usual 5% cutoff, <!-- check-term-links: allow: a significance level, not a classification cutoff -->
+so it is worth looking at the shape of the QQ plot (@fig-qqplot-autoplot).
 :::
