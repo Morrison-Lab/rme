@@ -9,7 +9,7 @@ where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](
 Let $\hat{\Outvar}^* = \tp{(\vxs)}\evb$ be its [predicted value](Linear-models-overview.qmd#def-predicted-value).
 
 Then, given $\mX$,
-the [mean](@pds:def-expectation) $\condE{\Outvar^* - \hat{\Outvar}^*}{\mX}$ of the [prediction error](@pds:def-prediction-error) is zero:
+the [mean](@pds:def-expectation) $\condE{\Outvar^* - \hat{\Outvar}^*}{\mX}$ of the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^*$ is zero:
 
 $$
 \condE{\Outvar^* - \hat{\Outvar}^*}{\mX} = 0

@@ -34,10 +34,13 @@ The 95% [confidence interval](@sds:def-confidence-interval) for the *[mean](@pds
 ```{r}
 #| label: prediction-interval-bw-plot
 #| fig-alt: >-
-#|   Birthweights in grams of the boys in the data against gestational age in weeks, as points.
-#|   At 40 weeks, a wide vertical bar shows the 95% prediction interval
-#|   and a much shorter bar inside it shows the 95% confidence interval for the mean.
-intervals_40 <- rbind(
+#|   Birthweights in grams of the boys in the data
+#|   against gestational age in weeks, as points.
+#|   At 40 weeks, a long thin vertical bar
+#|   shows the 95% prediction interval,
+#|   and a thick bar less than half as long, with the same center,
+#|   shows the 95% confidence interval for the mean.
+bw_intervals <- rbind(
   predict(bw_lm2, newdata = x, interval = "prediction"),
   predict(bw_lm2, newdata = x, interval = "confidence")
 ) |>
@@ -49,7 +52,7 @@ ggplot2::ggplot() +
     ggplot2::aes(x = age, y = weight)
   ) +
   ggplot2::geom_linerange(
-    data = intervals_40,
+    data = bw_intervals,
     ggplot2::aes(
       x = 40, ymin = lwr, ymax = upr,
       color = interval, linewidth = interval
