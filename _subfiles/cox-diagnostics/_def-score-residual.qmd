@@ -1,6 +1,7 @@
 :::{#def-score-residual}
 #### Score residual
 
+<!-- wiktionary-link: wrong-sense: score -->
 <!-- wiktionary-link: no-entry: score -->
 
 Suppose that there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
