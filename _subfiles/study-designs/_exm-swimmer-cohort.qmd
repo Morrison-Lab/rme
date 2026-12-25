@@ -14,7 +14,7 @@ Among these `r n_shown` patients,
 `r n_never` never got a transplant,
 and `r n_early` of them died within `r early_days` days of acceptance.
 A patient who died early had little chance to get a transplant,
-so early deaths collect in the group without one.
+so many early deaths fall in the group without one.
 Comparing patients by whether they ever got a transplant
 would make transplants look better than they are.
 
