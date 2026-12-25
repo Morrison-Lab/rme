@@ -15,7 +15,8 @@ As $\l \to \infty$, $\est{g}_\l$ converges to the ordinary least-squares line $g
 
 Write $\RSS(g) \eqdef \sumin \devof{\outvari}{g(\predvari)}^2$ and $\text{Rough}(g) \eqdef \int g^{\prime\prime}(t)^2 \, dt$,
 and let $g_{\text{line}}$ be the [least-squares](@sds:def-ols) line,
-which is unique because at least two of the $\predvari$ are different.
+which is unique
+because at least two of the $\predvari$ are different.
 A line has $\text{Rough}(g_{\text{line}}) = 0$.
 For every $\l > 0$:
 
@@ -39,8 +40,10 @@ which goes to 0 as $\l \to \infty$.
 
 By @rem-smoothing-spline-natural-cubic,
 each $\est{g}_\l$ is a [natural cubic spline](#def-natural-cubic-spline) with [knots](@lds:def-knot) at the distinct $\predvari$.
-At any $\predvar$, it is a [linear function](@mds:def-linear-function) of its values at the knots,
-so when those values [converge](@mds:def-convergent-sequence), the whole curve converges.
+At any $\predvar$, $\est{g}_\l(\predvar)$ is a [linear function](@mds:def-linear-function) of the values of $\est{g}_\l$ at the knots.
+Therefore,
+when those values [converge](@mds:def-convergent-sequence),
+the whole curve converges.
 The [bound](@mds:def-upper-bound) on $\RSS(\est{g}_\l)$ keeps those values in a [bounded](@mds:def-bounded) set.
 So every [sequence](@mcs:def-sequence) of penalties that goes to $\infty$ has a subsequence
 along which $\est{g}_\l$ [converges](@mds:def-convergent-sequence) to some natural cubic spline $g^*$.

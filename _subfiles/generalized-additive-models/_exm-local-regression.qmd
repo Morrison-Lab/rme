@@ -56,7 +56,8 @@ ggplot(mean_by_age) +
 
 LOESS [predicts](Linear-models-overview.qmd#def-predicted-value) cholesterol at age 50 from a curve fit to the nearby ages.
 Each dot is the mean cholesterol at one age.
-The solid curve is the local fit for age 50, and the diamond is its value there.
+The solid curve is the local fit for age 50,
+and the diamond is its value there.
 The dashed curve joins the LOESS [predictions](Linear-models-overview.qmd#def-predicted-value) at all the ages.
 
 :::

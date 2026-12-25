@@ -52,7 +52,8 @@ ggplot(spline_tails) +
 A [cubic spline](#def-spline) swings away beyond the [data](@sds:def-data-set),
 and a [natural cubic spline](#def-natural-cubic-spline) continues in a straight line.
 The gray region holds the ages in the [data](@sds:def-data-set).
-The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off.
+The vertical axis stops at 400 mg/dL,
+so part of the cubic spline and its band is cut off.
 The blue bands are 95% [confidence bands](@sds:def-confidence-interval).
 
 :::

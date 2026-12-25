@@ -6,7 +6,8 @@ A **[natural cubic spline](@lds:def-natural-spline)** with [knots](@lds:def-knot
 is a [cubic spline](#def-spline)
 that is a straight line below $\xi_1$ and a straight line above $\xi_K$,
 so its [second derivative](@mds:def-second-derivative) $f''$ is 0 there
-[@james2021islr2e, §7.4]:
+[@james2021islr2e, §7.4;
+@wikipedia_natural_cubic_spline]:
 
 $$f''(\predvar) = 0 \quad \text{for } \predvar \notin [\xi_1, \xi_K]$$ {#eq-natural-cubic-spline}
 ::::
