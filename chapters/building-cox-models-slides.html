@@ -4045,7 +4045,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/inference.html#def-p-v
 <p><strong>Interpretation (MrOS study):</strong></p>
 <p>In the MrOS study, at 5 years of follow-up:</p>
 <ul>
-<li>8% of men had experienced a hip fracture</li>
+<li>8% of men had experienced a fracture</li>
 <li>9.3% had died without a fracture</li>
 <li>82.7% remained alive without fracture</li>
 </ul>
@@ -4080,10 +4080,10 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/inference.html#def-p-v
 <li>The cumulative incidence is the cumulative sum of these time-specific probabilities</li>
 </ol>
 <h4 id="numerical-example-mros-study">Numerical Example: MrOS Study</h4>
-<p>The <code>mros</code> dataset from the <code>rmb</code> package contains data from the Osteoporotic Fractures in Men (MrOS) study <span class="citation" data-cites="orwoll2005design"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>, a prospective cohort study of older men. The outcome variable is coded as:</p>
+<p>The <code>mros</code> dataset from the <code>rmb</code> package contains data from the Osteoporotic Fractures in Men (MrOS) study <span class="citation" data-cites="orwoll2005design"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>, a prospective cohort study of older men. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome variable</a> is coded as follows <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[11, p. 240]</a></span>:</p>
 <ul>
 <li>0: censored (no fracture or death during follow-up)</li>
-<li>1: hip fracture (event of interest)</li>
+<li>1: fracture (<a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> of interest)</li>
 <li>2: death without fracture (competing event)</li>
 </ul>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a aria-label="1"></a><span class="fu">ggplot</span>(cif_df) <span class="sc">+</span></span>
@@ -4109,7 +4109,7 @@ Figure&nbsp;24: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33" title="Figure&nbsp;24: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals."><img data-src="building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png" alt="Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for hip fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher." width="672"></a></p>
+<figure><p><a href="building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33" title="Figure&nbsp;24: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals."><img data-src="building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png" alt="Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4119,7 +4119,7 @@ Figure&nbsp;24: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 </div>
 <p>In <a href="#/fig-mros-cif" class="quarto-xref">Figure&nbsp;24</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> at 5 years of follow-up are:</p>
 <ul>
-<li>8.0% (95% CI: 7.4%, 8.8%) for hip fracture</li>
+<li>8.0% (95% CI: 7.4%, 8.8%) for fracture</li>
 <li>9.3% (95% CI: 8.6%, 10.1%) for death without fracture</li>
 </ul>
 <p>These two cumulative incidences sum to less than the overall event probability because many men are still event-free at 5 years.</p>
@@ -4160,7 +4160,7 @@ Figure&nbsp;25: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34" title="Figure&nbsp;25: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals."><img data-src="building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png" alt="Two step curves for hip fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6." width="672"></a></p>
+<figure><p><a href="building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34" title="Figure&nbsp;25: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals."><img data-src="building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png" alt="Two step curves for fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4206,7 +4206,7 @@ Figure&nbsp;25: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <span id="cb107-4"><a aria-label="4"></a>still_event_free <span class="ot">&lt;-</span> men <span class="sc">-</span> year1_deaths</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Follow 10 men with nobody <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>. In year 1, 2 men die without a fracture. In year 2, 1 man has a hip fracture. For year 2:</p>
+<p>Follow 10 men with nobody <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>. In year 1, 2 men die without a fracture. In year 2, 1 man has a fracture. For year 2:</p>
 <ul>
 <li>the <a href="#/def-cause-specific-hazard">cause-specific hazard</a> of fracture is <span class="math inline">\(1/8 = 0.125\)</span> per year, because 8 men are still alive without a fracture;</li>
 <li>the <a href="#/def-subdist-hazard">subdistribution hazard</a> of fracture is <span class="math inline">\(1/10 = 0.1\)</span> per year, because the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> still includes the 2 men who died.</li>
@@ -4269,7 +4269,7 @@ F_k(t) &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^
 <span id="cb108-2"><a aria-label="2"></a>average_subdist <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> fracture_pct <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">/</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>At 5 years, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-incidence">cumulative incidence</a> of hip fracture is 8%. By <a href="#/thm-subdist-cif" class="quarto-xref">Theorem&nbsp;7</a>, the average <a href="#/def-subdist-hazard">subdistribution hazard</a> over those 5 years is <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167\)</span> per year.</p>
+<p>At 5 years, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-incidence">cumulative incidence</a> of fracture is 8%. By <a href="#/thm-subdist-cif" class="quarto-xref">Theorem&nbsp;7</a>, the average <a href="#/def-subdist-hazard">subdistribution hazard</a> over those 5 years is <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167\)</span> per year.</p>
 <p>Putting the <a href="#/def-cause-specific-hazard">cause-specific hazard</a> in place of the subdistribution hazard in <a href="#/eq-subdist-cif" class="quarto-xref">Equation&nbsp;41</a> would give the naive curve in <a href="#/fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;25</a>, which is too high.</p>
 </div>
 </section><section class="slide level2"><div id="thm-subdist-cause" class="theorem">
@@ -4339,7 +4339,7 @@ f_k(t)
 <li>Keeps participants who experience competing events in the risk set</li>
 <li>Requires specialized software (e.g., <code>cmprsk</code> package in R)</li>
 </ul></section><section class="slide level2"><div id="exm-fine-gray-mros" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Low bone density, hip fracture, and death in the MrOS study)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 17 (Low bone density, fracture, and death in the MrOS study)</strong></span> &nbsp;</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a aria-label="1"></a><span class="fu">library</span>(cmprsk)</span>
 <span id="cb109-2"><a aria-label="2"></a>mros_bmd <span class="ot">&lt;-</span> mros_data <span class="sc">|&gt;</span></span>
@@ -4367,7 +4367,7 @@ f_k(t)
 <span id="cb109-24"><a aria-label="24"></a><span class="fu">stopifnot</span>(<span class="fu">vapply</span>(fine_gray_fits, \(fit) fit<span class="sc">$</span>converged, <span class="fu">logical</span>(<span class="dv">1</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Compare the men in the lowest third of bone mineral density (<code>bmd3 == 1</code>) with the other men. <!-- check-term-links: allow: bone density is a mass per area, not a probability density --> The <code>crr()</code> function in the <code>cmprsk</code> package fits the <a href="#/def-fine-gray">Fine-Gray model</a>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratios</a> for hip fracture are:</p>
+<p>Compare the men in the lowest third of bone mineral density (<code>bmd3 == 1</code>) with the other men. <!-- check-term-links: allow: bone density is a mass per area, not a probability density --> Men in that third had less than 0.895 g/cm<sup>2</sup> at enrollment <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[11, p. 245]</a></span>. <!-- check-hardcoded-values: allow: the book gives this cutoff, and the data hold only the thirds --> The <code>crr()</code> function in the <code>cmprsk</code> package fits the <a href="#/def-fine-gray">Fine-Gray model</a>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratios</a> for fracture are:</p>
 <ul>
 <li>2.58 (95% CI: 2.18, 3.06) for the <a href="#/def-cause-specific-hazard">cause-specific hazard</a>;</li>
 <li>2.53 (95% CI: 2.14, 3.00) for the <a href="#/def-subdist-hazard">subdistribution hazard</a>.</li>
@@ -4377,8 +4377,8 @@ f_k(t)
 <li>1.26 (95% CI: 1.07, 1.47) for the cause-specific hazard;</li>
 <li>1.18 (95% CI: 1.00, 1.38) for the subdistribution hazard.</li>
 </ul>
-<p><a href="#/fig-fine-gray-mros" class="quarto-xref">Figure&nbsp;26</a> compares the Fine-Gray models with the <a href="#/def-cumulative-incidence">cumulative incidences</a> from <code>survfit()</code>. For hip fracture, the model’s curve for each group nearly covers the curve without a model. For death without fracture, the model’s two curves are closer together in the first few years than the curves without a model.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a aria-label="1"></a>event_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">fracture =</span> <span class="st">"Hip fracture"</span>, <span class="at">death =</span> <span class="st">"Death without fracture"</span>)</span>
+<p><a href="#/fig-fine-gray-mros" class="quarto-xref">Figure&nbsp;26</a> compares the Fine-Gray models with the <a href="#/def-cumulative-incidence">cumulative incidences</a> from <code>survfit()</code>. For fracture, the model’s curve for each group nearly covers the curve without a model. For death without fracture, the model’s two curves are closer together in the first few years than the curves without a model.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a aria-label="1"></a>event_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">fracture =</span> <span class="st">"Fracture"</span>, <span class="at">death =</span> <span class="st">"Death without fracture"</span>)</span>
 <span id="cb110-2"><a aria-label="2"></a>bmd_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Other men"</span>, <span class="st">"Lowest third of bone density"</span>)</span>
 <span id="cb110-3"><a aria-label="3"></a></span>
 <span id="cb110-4"><a aria-label="4"></a>model_cif <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(fine_gray_fits), \(event) {</span>
@@ -4422,12 +4422,12 @@ f_k(t)
 <span id="cb110-42"><a aria-label="42"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-fine-gray-mros" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fine-gray-mros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;26: <a href="#/def-cumulative-incidence">Cumulative incidences</a> of hip fracture and of death without fracture in the MrOS study, by bone mineral density. <!-- check-term-links: allow: bone density is a mass per area, not a probability density --> Solid lines come from the two <a href="#/def-fine-gray">Fine-Gray models</a>. Dashed lines are <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> without a model.
+Figure&nbsp;26: <a href="#/def-cumulative-incidence">Cumulative incidences</a> of fracture and of death without fracture in the MrOS study, by bone mineral density. <!-- check-term-links: allow: bone density is a mass per area, not a probability density --> Solid lines come from the two <a href="#/def-fine-gray">Fine-Gray models</a>. Dashed lines are <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> without a model.
 </figcaption><div aria-describedby="fig-fine-gray-mros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35" title="Figure&nbsp;26: Cumulative incidences of hip fracture and of death without fracture in the MrOS study, by bone mineral density.  Solid lines come from the two Fine-Gray models. Dashed lines are estimates without a model."><img data-src="building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png" alt="Two panels of rising step curves over six years of follow-up. In the hip fracture panel, the curves for the lowest third of bone density rise more than twice as high as the curves for the other men, and each solid line nearly covers its dashed line. In the panel for death without fracture, the two groups are close, with the lowest third a little higher. There the dashed lines are further apart than the solid lines in the first few years." width="768"></a></p>
+<figure><p><a href="building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35" title="Figure&nbsp;26: Cumulative incidences of fracture and of death without fracture in the MrOS study, by bone mineral density.  Solid lines come from the two Fine-Gray models. Dashed lines are estimates without a model."><img data-src="building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png" alt="Two panels of rising step curves over six years of follow-up. In the fracture panel, the curves for the lowest third of bone density rise more than twice as high as the curves for the other men, and each solid line nearly covers its dashed line. In the panel for death without fracture, the two groups are close, with the lowest third a little higher. There the dashed lines are further apart than the solid lines in the first few years." width="768"></a></p>
 </figure>
 </div>
 </div>
@@ -4471,7 +4471,7 @@ F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\
 <!-- no-figure: one calculation at one time -->
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a aria-label="1"></a>base_five <span class="ot">&lt;-</span> model_cif <span class="sc">|&gt;</span></span>
-<span id="cb111-2"><a aria-label="2"></a>  <span class="fu">filter</span>(event <span class="sc">==</span> <span class="st">"Hip fracture"</span>, group <span class="sc">==</span> <span class="st">"Other men"</span>, time <span class="sc">&lt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb111-2"><a aria-label="2"></a>  <span class="fu">filter</span>(event <span class="sc">==</span> <span class="st">"Fracture"</span>, group <span class="sc">==</span> <span class="st">"Other men"</span>, time <span class="sc">&lt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
 <span id="cb111-3"><a aria-label="3"></a>  <span class="fu">slice_max</span>(time)</span>
 <span id="cb111-4"><a aria-label="4"></a>base_cif <span class="ot">&lt;-</span> <span class="fu">round</span>(base_five<span class="sc">$</span>estimate, <span class="dv">3</span>)</span>
 <span id="cb111-5"><a aria-label="5"></a>fracture_ratio <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">exp</span>(fine_gray_fits<span class="sc">$</span>fracture<span class="sc">$</span>coef[[<span class="dv">1</span>]]), <span class="dv">2</span>)</span>
@@ -4480,7 +4480,7 @@ F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\
 <span id="cb111-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(low_cif <span class="sc">/</span> base_cif <span class="sc">&lt;</span> fracture_ratio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In <a href="#/exm-fine-gray-mros" class="quarto-xref">Example&nbsp;17</a>, the <a href="#/def-fine-gray">Fine-Gray model</a> gives the other men a 5-year <a href="#/def-cumulative-incidence">cumulative incidence</a> of hip fracture of 0.055, and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="#/def-subdist-hazard">subdistribution hazards</a> is 2.53. By <a href="#/cor-fine-gray-cif" class="quarto-xref">Corollary&nbsp;1</a>, the men with low bone density have <!-- check-term-links: allow: bone density is a mass per area, not a probability density --></p>
+<p>In <a href="#/exm-fine-gray-mros" class="quarto-xref">Example&nbsp;17</a>, the <a href="#/def-fine-gray">Fine-Gray model</a> gives the other men a 5-year <a href="#/def-cumulative-incidence">cumulative incidence</a> of fracture of 0.055, and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="#/def-subdist-hazard">subdistribution hazards</a> is 2.53. By <a href="#/cor-fine-gray-cif" class="quarto-xref">Corollary&nbsp;1</a>, the men with low bone density have <!-- check-term-links: allow: bone density is a mass per area, not a probability density --></p>
 <p><span id="eq-fine-gray-cif-example"><span class="math display">\[
 \begin{aligned}
 F_1(5)

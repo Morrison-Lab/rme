@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 21:16:26 (UTC)
+Last modified: 2026-12-25: 22:16:52 (UTC)
 
 # Preface
 
@@ -45,7 +45,7 @@ The three courses overlap with undergraduate courses at UC Davis:
 - Epi 202 and Epi 203 were designed as simplified versions of STA 130A and STA 130B.
 - Epi 204 shares some topics with STA 108 and STA 138, but it was not derived from either one.
 
-The [syllabus](../chapters/syllabus.llms.md#sec-after-epi-204) suggests what to do after Epi 204.
+The [syllabus](https://morrison-lab.github.io/epi204/chapters/syllabus.html#sec-after-epi-204) suggests what to do after Epi 204.
 
 ## Using these lecture notes
 

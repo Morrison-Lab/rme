@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-25: 21:16:26 (UTC)
+Last modified: 2026-12-25: 22:16:52 (UTC)
 
 ------------------------------------------------------------------------
 

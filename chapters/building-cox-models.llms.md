@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 21:16:26 (UTC)
+Last modified: 2026-12-25: 22:16:52 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3595,7 +3595,7 @@ The cumulative incidence function:
 
 In the MrOS study, at 5 years of follow-up:
 
-- 8% of men had experienced a hip fracture
+- 8% of men had experienced a fracture
 - 9.3% had died without a fracture
 - 82.7% remained alive without fracture
 
@@ -3622,10 +3622,10 @@ The estimation proceeds in steps:
 
 #### Numerical Example: MrOS Study
 
-The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fractures in Men (MrOS) study [\[13\]](#ref-orwoll2005design), a prospective cohort study of older men. The outcome variable is coded as:
+The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fractures in Men (MrOS) study [\[13\]](#ref-orwoll2005design), a prospective cohort study of older men. The [outcome variable](../chapters/Intro-to-GLMs.llms.md#def-outcome) is coded as follows [\[11, p. 240\]](#ref-vittinghoff2e):
 
 - 0: censored (no fracture or death during follow-up)
-- 1: hip fracture (event of interest)
+- 1: fracture ([event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) of interest)
 - 2: death without fracture (competing event)
 
 > **NOTE:**
@@ -3651,13 +3651,13 @@ The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fr
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for hip fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher.](building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png "Figure 24: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals.")
+> [![Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher.](building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-49-1.png "Figure 24: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals.")
 >
 > Figure 24: Both [cumulative incidences](#def-cumulative-incidence) in the MrOS study rise steadily over six years. Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 In [Figure 24](#fig-mros-cif), the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at 5 years of follow-up are:
 
-- 8.0% (95% CI: 7.4%, 8.8%) for hip fracture
+- 8.0% (95% CI: 7.4%, 8.8%) for fracture
 - 9.3% (95% CI: 8.6%, 10.1%) for death without fracture
 
 These two cumulative incidences sum to less than the overall event probability because many men are still event-free at 5 years.
@@ -3701,7 +3701,7 @@ A naive approach treats competing events as censored and uses the standard Kapla
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Two step curves for hip fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6.](building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png "Figure 25: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals.")
+> [![Two step curves for fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6.](building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-50-1.png "Figure 25: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals.")
 >
 > Figure 25: The naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of fracture [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence). Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
@@ -3754,7 +3754,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > still_event_free <- men - year1_deaths
 > ```
 >
-> Follow 10 men with nobody [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor). In year 1, 2 men die without a fracture. In year 2, 1 man has a hip fracture. For year 2:
+> Follow 10 men with nobody [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor). In year 1, 2 men die without a fracture. In year 2, 1 man has a fracture. For year 2:
 >
 > - the [cause-specific hazard](#def-cause-specific-hazard) of fracture is $1/8 = 0.125$ per year, because 8 men are still alive without a fracture;
 > - the [subdistribution hazard](#def-subdist-hazard) of fracture is $1/10 = 0.1$ per year, because the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) still includes the 2 men who died.
@@ -3823,7 +3823,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > average_subdist <- -log(1 - fracture_pct / 100) / 5
 > ```
 >
-> At 5 years, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) of hip fracture is 8%. By [Theorem 7](#thm-subdist-cif), the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is $-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167$ per year.
+> At 5 years, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) of fracture is 8%. By [Theorem 7](#thm-subdist-cif), the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is $-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167$ per year.
 >
 > Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 41](#eq-subdist-cif) would give the naive curve in [Figure 25](#fig-mros-cif-vs-naive), which is too high.
 
@@ -3901,7 +3901,7 @@ The Fine-Gray model:
 
 > **NOTE:**
 >
-> **Example 17 (Low bone density, hip fracture, and death in the MrOS study)**  
+> **Example 17 (Low bone density, fracture, and death in the MrOS study)**  
 >
 > Show R code
 >
@@ -3932,7 +3932,7 @@ The Fine-Gray model:
 > stopifnot(vapply(fine_gray_fits, \(fit) fit$converged, logical(1)))
 > ```
 >
-> Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men. The [`crr()`](https://rdrr.io/pkg/cmprsk/man/crr.html) function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray). The [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for hip fracture are:
+> Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men. Men in that third had less than 0.895 g/cm² at enrollment [\[11, p. 245\]](#ref-vittinghoff2e). The [`crr()`](https://rdrr.io/pkg/cmprsk/man/crr.html) function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray). The [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for fracture are:
 >
 > - 2.58 (95% CI: 2.18, 3.06) for the [cause-specific hazard](#def-cause-specific-hazard);
 > - 2.53 (95% CI: 2.14, 3.00) for the [subdistribution hazard](#def-subdist-hazard).
@@ -3942,14 +3942,14 @@ The Fine-Gray model:
 > - 1.26 (95% CI: 1.07, 1.47) for the cause-specific hazard;
 > - 1.18 (95% CI: 1.00, 1.38) for the subdistribution hazard.
 >
-> [Figure 26](#fig-fine-gray-mros) compares the Fine-Gray models with the [cumulative incidences](#def-cumulative-incidence) from [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html). For hip fracture, the model’s curve for each group nearly covers the curve without a model. For death without fracture, the model’s two curves are closer together in the first few years than the curves without a model.
+> [Figure 26](#fig-fine-gray-mros) compares the Fine-Gray models with the [cumulative incidences](#def-cumulative-incidence) from [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html). For fracture, the model’s curve for each group nearly covers the curve without a model. For death without fracture, the model’s two curves are closer together in the first few years than the curves without a model.
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
-> > event_names <- c(fracture = "Hip fracture", death = "Death without fracture")
+> > event_names <- c(fracture = "Fracture", death = "Death without fracture")
 > > bmd_names <- c("Other men", "Lowest third of bone density")
 > >
 > > model_cif <- lapply(names(fine_gray_fits), \(event) {
@@ -3993,9 +3993,9 @@ The Fine-Gray model:
 > >   theme(legend.position = "bottom", legend.box = "vertical")
 > > ```
 > >
-> > [![Two panels of rising step curves over six years of follow-up. In the hip fracture panel, the curves for the lowest third of bone density rise more than twice as high as the curves for the other men, and each solid line nearly covers its dashed line. In the panel for death without fracture, the two groups are close, with the lowest third a little higher. There the dashed lines are further apart than the solid lines in the first few years.](building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png)](building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png "Figure 26: Cumulative incidences of hip fracture and of death without fracture in the MrOS study, by bone mineral density.  Solid lines come from the two Fine-Gray models. Dashed lines are estimates without a model.")
+> > [![Two panels of rising step curves over six years of follow-up. In the fracture panel, the curves for the lowest third of bone density rise more than twice as high as the curves for the other men, and each solid line nearly covers its dashed line. In the panel for death without fracture, the two groups are close, with the lowest third a little higher. There the dashed lines are further apart than the solid lines in the first few years.](building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png)](building-cox-models_files/figure-revealjs/fine-gray-mros-plot-1.png "Figure 26: Cumulative incidences of fracture and of death without fracture in the MrOS study, by bone mineral density.  Solid lines come from the two Fine-Gray models. Dashed lines are estimates without a model.")
 > >
-> > Figure 26: [Cumulative incidences](#def-cumulative-incidence) of hip fracture and of death without fracture in the MrOS study, by bone mineral density. Solid lines come from the two [Fine-Gray models](#def-fine-gray). Dashed lines are [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without a model.
+> > Figure 26: [Cumulative incidences](#def-cumulative-incidence) of fracture and of death without fracture in the MrOS study, by bone mineral density. Solid lines come from the two [Fine-Gray models](#def-fine-gray). Dashed lines are [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without a model.
 
 > **NOTE:**
 >
@@ -4039,7 +4039,7 @@ The Fine-Gray model:
 >
 > ``` downlit
 > base_five <- model_cif |>
->   filter(event == "Hip fracture", group == "Other men", time <= 5) |>
+>   filter(event == "Fracture", group == "Other men", time <= 5) |>
 >   slice_max(time)
 > base_cif <- round(base_five$estimate, 3)
 > fracture_ratio <- round(exp(fine_gray_fits$fracture$coef[[1]]), 2)
@@ -4048,7 +4048,7 @@ The Fine-Gray model:
 > stopifnot(low_cif / base_cif < fracture_ratio)
 > ```
 >
-> In [Example 17](#exm-fine-gray-mros), the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of hip fracture of 0.055, and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [subdistribution hazards](#def-subdist-hazard) is 2.53. By [Corollary 1](#cor-fine-gray-cif), the men with low bone density have
+> In [Example 17](#exm-fine-gray-mros), the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of fracture of 0.055, and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [subdistribution hazards](#def-subdist-hazard) is 2.53. By [Corollary 1](#cor-fine-gray-cif), the men with low bone density have
 >
 > $$\begin{aligned}
 > F_1(5)
