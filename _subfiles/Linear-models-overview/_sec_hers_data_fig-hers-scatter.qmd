@@ -17,7 +17,8 @@ hers_scatter_ranges <-
   lapply(hers_scatter_data[c("age", "BMI", "LDL")], extendrange)
 hers_scatter_axes <- list(
   aspectmode = "cube",
-  camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
+  # Far enough away that the axis titles fit when the window is narrow.
+  camera = list(eye = list(x = 2.8, y = 2.8, z = 1.5)),
   xaxis = list(
     title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
   ),
