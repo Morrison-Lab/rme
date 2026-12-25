@@ -6,6 +6,7 @@ In a [zero-inflated Poisson regression model](#def-zip-reg),
 an [observation](@sds:def-observation) is a **structural zero**
 if its latent [binary variable](@sds:def-binary-var) equals 1:
 <!-- check-literal-math-letters: allow: Z is the latent variable of def-zip-reg -->
-$Z = 1$.
+$Z = 1$
+[@wiktionary_structural; @wiktionary_zero].
 
 :::

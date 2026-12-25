@@ -1,5 +1,6 @@
 :::{#exm-structural-zero}
 #### Structural zeros among 1000 observations
+<!-- no-figure: the example is a three-number tally of expected zeros -->
 
 Suppose that 1000 [observations](@sds:def-observation) share a [covariate pattern](@sds:def-covariate-pattern) and exposure
 at which a [zero-inflated Poisson regression model](#def-zip-reg)
