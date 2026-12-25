@@ -62,7 +62,7 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 #### Connection to deviance {#sec-F-test-deviance}
 
 When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
-the [deviance](#def-deviance) of Gaussian model $k$ is
+the [deviance](#def-deviance) of [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) $k$ is
 $D_k = \text{RSS}_k / \hat\sigma^2$,
 where $\hat\sigma^2$ is an estimate of $\sigma^2$.
 Because $\hat\sigma^2$ appears in both the numerator and denominator
