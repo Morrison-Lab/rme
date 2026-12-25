@@ -3,7 +3,8 @@
 
 We now [impute](#def-multiple-imputation) the values that HERS really failed to record.
 We [estimate](@sds:def-estimate) the [difference](Linear-models-overview.qmd#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm,
-adjusted for baseline LDL.
+adjusted for baseline LDL,
+among the women with a baseline value.
 Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills,
 so their year 1 LDL was higher than the model [predicts](Linear-models-overview.qmd#def-predicted-value).
 We therefore add $\delta$ to their [imputed](#def-imputation) values only.

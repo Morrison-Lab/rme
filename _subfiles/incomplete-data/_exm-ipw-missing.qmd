@@ -1,9 +1,9 @@
 :::{#exm-ipw-missing}
 #### Weighting the recorded LDL values
 
-We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the fraction recorded in each baseline group,
+We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the [proportion](@mds:def-proportion) recorded in each baseline group,
 and give each recorded woman an [inverse probability weight](causal-inference.qmd#def-ipw),
-one divided by that fraction.
+one divided by that proportion.
 
 ```{r}
 #| label: ipw-ldl
@@ -17,7 +17,7 @@ mean_ipw
 The code multiplies each hidden value by 0, so none of them enters the [mean](@sds:def-sample-mean).
 The result is `r sprintf("%.1f", mean_ipw)` mg/dL,
 the same as in @exm-standardize.
-@fig-ipw-missing shows that the weights also bring the whole curve close to the curve for all women.
+@fig-ipw-missing shows that these [weights](causal-inference.qmd#def-ipw) also bring the whole curve close to the curve of all the values.
 
 :::{#fig-ipw-missing}
 
@@ -54,9 +54,9 @@ data.frame(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Year 1 LDL cholesterol for all women,
-for the recorded women,
-and for the recorded women weighted by one over their [probability](@pds:def-probability) of being recorded.
+Year 1 LDL cholesterol of all women,
+of the recorded women,
+and of the recorded women weighted by one over their [probability](@pds:def-probability) of being recorded.
 
 :::
 :::
