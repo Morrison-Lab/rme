@@ -61,8 +61,8 @@ The ratios for death without fracture are:
 - `r subdist_ratio("death")` for the subdistribution hazard.
 
 @fig-fine-gray-mros compares the Fine-Gray models with the [cumulative incidences](#def-cumulative-incidence) from `survfit()`.
-The curves for hip fracture nearly coincide.
-For death without fracture, the model's two curves are too close together in the first few years.
+For hip fracture, the model's curve for each group nearly covers the curve without a model.
+For death without fracture, the model's two curves are closer together in the first few years than the curves without a model.
 
 ::::{#fig-fine-gray-mros}
 

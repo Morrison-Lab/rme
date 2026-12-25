@@ -1,7 +1,8 @@
 :::{#cor-fine-gray-cif}
 #### A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence
 
-This result follows from @thm-subdist-cif.
+This result follows from @thm-subdist-cif,
+and needs the same conditions.
 In the [Fine-Gray model](#def-fine-gray),
 let $F_{k,0}(t)$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\vx = \vzero$.
 Then for every [covariate vector](@sds:def-slr-covariate-vector) $\vx$:

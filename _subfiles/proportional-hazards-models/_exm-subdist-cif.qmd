@@ -15,6 +15,6 @@ By @thm-subdist-cif,
 the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is
 $-\logf{1 - `r fracture_pct / 100`} / 5 = `r round(average_subdist, 4)`$ per year.
 
-The same calculation with the [cause-specific hazard](#def-cause-specific-hazard) would give the naive curve in @fig-mros-cif-vs-naive,
+Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in @eq-subdist-cif would give the naive curve in @fig-mros-cif-vs-naive,
 which is too high.
 :::

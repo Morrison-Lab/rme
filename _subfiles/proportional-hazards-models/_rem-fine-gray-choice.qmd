@@ -13,6 +13,8 @@
   By @thm-subdist-cause, the two [hazards](intro-to-survival-analysis.qmd#def-hazard) differ by a share that changes over time,
   and usually by different amounts in different groups.
 
-In either case, fit a model for each event type, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-because a [covariate](@sds:def-covariate) can change one cumulative incidence through its effect on the other event. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+In either case, fit a model for each event type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+A [covariate](@sds:def-covariate) can change one cumulative incidence through its effect on the other event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so cause-specific models for all the event types are needed to explain a change.
+A second Fine-Gray model shows what happens to the incidence of the other event. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 :::
