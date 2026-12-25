@@ -1,13 +1,14 @@
 :::{#thm-greenwood}
 #### Greenwood's estimator for variance of Kaplan-Meier survival estimator
 
-Suppose that events can happen only at the times $t_1 < t_2 < \cdots$,
+Suppose that [events](@pds:def-event) can happen only at particular times.
+Call those times $t_1, t_2, \ldots$ in increasing order,
 and let $\cs_i$ be the [conditional survival probability](#def-kappa) at $t_i$.
 As a working simplification,
-treat the [numbers at risk](#def-number-at-risk) $r_i$ as fixed,
+treat the [numbers at risk](#def-number-at-risk) $r_i$ as constants,
 and treat the numbers of people who survive past each time, $r_i - d_i$,
 as [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \cs_i}$.
-Suppose also that some of the people at risk survive past each $t_i$ up to $t$, so that $d_i < r_i$.
+Suppose also that some of the people [at risk](#def-number-at-risk) survive past each $t_i$ up to $t$, so that $d_i < r_i$.
 Then in large [samples](@sds:def-sample),
 the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$ is [estimated](@sds:def-estimate) by the squared [estimate](@sds:def-estimate) times a [sum](@mds:def-summation) over the event times up to $t$:
 
@@ -20,9 +21,9 @@ $$ {#eq-var-est-surv}
 
 ::: proof
 []{#understanding-greenwoods-formula-optional}This proof is optional reading.
-The numbers at risk are not really fixed,
-because each one depends on how many people had the event or were censored earlier.
-Treating them as fixed ignores that dependence.
+The [numbers at risk](#def-number-at-risk) are not really constants,
+because each one depends on how many people had the [event](@pds:def-event) or were [censored](#def-right-censor) earlier.
+Treating them as constants ignores that dependence.
 
 The [estimate](@sds:def-estimate) of $\cs_i$ is the [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
 Its [variance](@pds:def-variance) is:

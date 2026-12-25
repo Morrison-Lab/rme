@@ -2,10 +2,11 @@
 
 #### Variance of Nelson-Aalen estimator
 
-Suppose that [events](@pds:def-event) can happen only at the times $t_1 < t_2 < \cdots$,
+Suppose that [events](@pds:def-event) can happen only at particular times.
+Call those times $t_1, t_2, \ldots$ in increasing order,
 and let $\haz_i$ be the [discrete-time hazard](#def-discrete-haz-risk) at $t_i$.
 As in [Greenwood's estimator](#thm-greenwood),
-treat the [numbers at risk](#def-number-at-risk) $r_i$ as fixed,
+treat the [numbers at risk](#def-number-at-risk) $r_i$ as constants,
 and treat the numbers of [events](@pds:def-event) $d_i$ as [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$.
 Then the [variance](@pds:def-variance) of the [Nelson-Aalen estimator](#def-na-cuhaz-est), $\Varf{\ecuhaz_{NA}(t)}$, is [estimated](@sds:def-estimate) by:
 
