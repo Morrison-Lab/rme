@@ -93,11 +93,15 @@ we first look at a model with gestational age $a$ as its only covariate.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-var-fitted-slr-bw.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_cor-se-fitted-slr-min.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_exm-se-fitted-slr-bw.qmd >}}
+{{< include _subfiles/Linear-models-overview/_exm-ci-narrowest-bw.qmd >}}
 
 {{< slidebreak >}}
 

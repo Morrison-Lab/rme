@@ -1,0 +1,37 @@
+:::{#exm-ci-narrowest-bw}
+#### Where the birthweight confidence bands are narrowest
+
+@fig-ci-narrowest-bw shows the regression of birthweight on gestational age alone.
+Its [confidence band](@sds:def-confidence-interval) is narrowest at the average age, `r round(age_mean, 1)` weeks:
+
+::: {#fig-ci-narrowest-bw}
+
+```{r}
+#| label: ci-narrowest-bw-plot
+#| fig-alt: >-
+#|   Scatterplot of birthweight in grams against gestational age in weeks,
+#|   with a rising fitted line and its 95% confidence band.
+#|   The band is narrowest at a dashed vertical line
+#|   at the average age, and widens toward both ends.
+ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, level = 0.95) +
+  ggplot2::geom_vline(xintercept = age_mean, linetype = "dashed") +
+  ggplot2::labs(x = "Gestational age (weeks)", y = "Birthweight (g)")
+```
+
+Fitted line of birthweight on gestational age, with its 95% [confidence band](@sds:def-confidence-interval) and a dashed line at the average age
+
+:::
+
+```{r}
+#| label: ci-narrowest-by-sex
+#| include: false
+age_mean_by_sex <- tapply(bw$age, bw$sex, mean)
+```
+
+The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) in @fig-pred-int fits a separate line for each sex,
+and each line depends only on the babies of that sex.
+So each of its two bands is narrowest at the average age for that sex:
+`r round(age_mean_by_sex[["male"]], 1)` weeks for boys and `r round(age_mean_by_sex[["female"]], 1)` weeks for girls.
+:::
