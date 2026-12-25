@@ -6,7 +6,8 @@
 #| fig-alt: >
 #|   The same three step curves on logarithmic axes. They cross between
 #|   about day 15 and day 110. After that, high-risk AML is highest,
-#|   then ALL, then low-risk AML, at nearly constant distances.
+#|   then ALL, then low-risk AML, and the gap between the highest and
+#|   the lowest curve narrows slowly.
 plot_cuhaz_bmt +
   scale_y_log10() +
   scale_x_log10()
