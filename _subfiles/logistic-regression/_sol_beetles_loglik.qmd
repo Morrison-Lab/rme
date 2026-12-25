@@ -1,47 +1,53 @@
 :::{#sol-beetles-loglik}
 
+#### Log-likelihood of the `beetles` data
+
+`llik_beetles()` adds up the [log-likelihood](@sds:def-loglik) contributions of the dose groups.
+It has the same arguments as `lik_beetles()`:
+
 ```{r}
-llik_beetles0 <- function(beta_0, beta_1) {
-  beetles |>
-    mutate(
-      eta = beta_0 + beta_1 * dose,
-      omega = exp(eta),
-      pi = odds_inv(omega), # need for next line:
-      llik = died*eta + n*log(1 - pi)
-    ) |>
-    pull(llik) |>
-    sum()
+#| label: beetles-llik-function
+#| code-fold: show
+llik_beetles <- function(beta_0, beta_1, x = beetles$dose) {
+  purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
+    eta <- b0 + b1 * x
+    sum(beetles$died * eta - beetles$n * log(1 + exp(eta)))
+  })
 }
-
-llik_beetles <- Vectorize(llik_beetles0)
-
-# to check that we implemented it correctly:
-# ests = coef(beetles_glm_ungrouped)
-# logLik(beetles_glm_ungrouped)
-# llik_beetles(ests[1], ests[2])
 ```
 
-::: {.content-visible when-format="html"}
+At the [maximum likelihood estimates](@sds:def-mle),
+it agrees with R's log-likelihood for the model with one row for each beetle:
+
+```{r}
+#| label: beetles-llik-check
+#| code-fold: show
+beetles_glm_long <- glm(outcome ~ dose, family = binomial, data = beetles_long)
+stopifnot(beetles_glm_long$converged)
+llik_beetles(coef(beetles_glm)[[1]], coef(beetles_glm)[[2]])
+logLik(beetles_glm_long)
+```
 
 :::{#fig-beetles-llik}
 
 ```{r}
 #| label: beetles-llik-fig1
-if (run_graphs) {
-  llik_mat_beetles <- outer(beta_0s, beta_1s, llik_beetles)
-  plotly::plot_ly(
-    type = "surface",
-    x = ~beta_0s,
-    y = ~beta_1s,
-    z = ~ t(llik_mat_beetles)
-  )
-}
+#| fig-alt: >-
+#|   Plot of the log-likelihood of the beetles data against the intercept and
+#|   the slope. The log-likelihood is highest along a diagonal ridge, where
+#|   lower intercepts go with higher slopes, and curves downward on both sides
+#|   of it. A black dot marks the maximum likelihood estimate.
+beetles_glm |>
+  coef_grid(level = 0.05) |>
+  mutate(llik = llik_beetles(beta_0, beta_1)) |>
+  plot_coef(beetles_glm, "llik", "log-likelihood")
 ```
 
-log-likelihood of `beetles` data
+[Log-likelihood](@sds:def-loglik) of the `beetles` data as a function of the [coefficients](#def-linear-predictor),
+with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::
 
-:::
+@fig-beetles-llik shows the same ridge as @fig-beetles-likelihood.
 
 :::

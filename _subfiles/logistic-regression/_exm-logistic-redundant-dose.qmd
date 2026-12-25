@@ -34,7 +34,7 @@ ridge_beetles <-
   ) |>
   mutate(
     slope = beta_1 + log(10) * beta_2,
-    llik = llik_beetles(beta_mle[["(Intercept)"]], slope)
+    llik = llik_beetles(beta_mle[[1]], slope, x = beetles$dose_c)
   )
 
 ggplot(ridge_beetles) +
