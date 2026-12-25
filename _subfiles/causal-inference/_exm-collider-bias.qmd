@@ -2,16 +2,19 @@
 #### A regression coefficient that comes only from collider bias
 
 Let the exposure $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third variable $\eps$
-be [independent](@pds:def-indpt) standard [normal](@pds:def-normal) variables.
+be [independent](@pds:def-indpt) [standard normal](@pds:def-normal) variables.
+Then $\Predvar$ has no effect on $\Outvar$.
+Their total,
 <!-- check-literal-math-letters: allow -->
-Let $L \eqdef \Predvar + \Outvar + \eps$.
-Then $\Predvar$ has no effect on $\Outvar$,
-and $L$ is a [collider](#def-collider) on the path $\Predvar \to L \leftarrow \Outvar$.
+$L \eqdef \Predvar + \Outvar + \eps$,
+is a [collider](#def-collider),
+because $\Predvar$ and $\Outvar$ both affect it.
 
 A regression of $\Outvar$ on $\Predvar$ alone has [slope](@mds:def-slope) 0,
 because the mean of $\Outvar$ is 0 at every value of $\Predvar$.
 
-Now adjust for $L$.
+Now adjust for the collider.
+<!-- check-literal-math-letters: allow -->
 Given $\Predvar = \predvar$ and $L = l$,
 the [sum](@mds:def-summation) $\Outvar + \eps$ equals $l - \predvar$:
 
@@ -34,8 +37,8 @@ $$
 $$ {#eq-collider-bias-slope}
 
 The symmetry step holds because $\Outvar$ and $\eps$ are independent with the same [distribution](@pds:def-prob-dist),
-so they have the same mean given their sum.
-Those two means add up to the sum,
+so they have the same [mean](@pds:def-expectation) given their sum.
+Those two [means](@pds:def-expectation) add up to the sum,
 so each is half of it.
 
 In the adjusted regression,
@@ -56,7 +59,7 @@ All of that coefficient is [collider bias](#def-collider-bias).
 #|   which rises from the lower left corner to the upper right corner.
 #|   A dashed line for the regression without the collider is nearly flat.
 #|   Three parallel solid lines slope down,
-#|   for collider values of -2, 0 and 2 from lowest to highest.
+#|   for collider values of -2, 0, and 2 from lowest to highest.
 set.seed(343)
 collider_data <-
   tibble::tibble(
@@ -95,7 +98,7 @@ ggplot2::ggplot(collider_data) +
 
 Simulated values of the exposure and the [outcome](#def-outcome), which are [independent](@pds:def-indpt).
 The dashed line is the [least squares](@sds:def-ols) fit without the [collider](#def-collider).
-The solid lines are the fit that adjusts for it, at collider values of -2, 0 and 2.
+The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2.
 
 ::::
 

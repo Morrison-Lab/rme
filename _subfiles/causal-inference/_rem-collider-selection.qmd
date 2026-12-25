@@ -1,20 +1,14 @@
 :::{#rem-collider-selection}
 #### Selecting on a collider
 
-A study can also condition on a collider through its design,
+A study can also condition on a [collider](#def-collider) through its design,
 by enrolling only people with one value of it.
 Restricting a study to hospitalized patients conditions on hospital admission,
 so two diseases can be associated among the patients
-when they are not associated in the population
+when they are not associated in the [population](@sds:def-population)
 [@me4, Chapter 14, "Berksonian Bias"].
-
-Sackett found this pattern for the two diseases of @exm-collider
-[@catalogofbias_collider].
-The odds ratio was 4.06 among 257 hospitalized people
-and 1.06 among 2,783 people from the general population.
-
-No choice of covariates in the regression model can undo such a selection,
-because the data hold no one who was left out.
+No choice of [covariates](#def-predictors) in the [regression model](#def-regression-model) can undo such a selection,
+because the [data](@sds:def-data-set) hold no one who was left out.
 The lab's causal inference notes give
 [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
 :::
