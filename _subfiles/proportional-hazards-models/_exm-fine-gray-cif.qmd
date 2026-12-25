@@ -12,6 +12,8 @@ base_five <- model_cif |>
 base_cif <- round(base_five$estimate, 3)
 fracture_ratio <- round(exp(fine_gray_fits$fracture$coef[[1]]), 2)
 low_cif <- 1 - (1 - base_cif)^fracture_ratio
+# the text says that the risk ratio is the smaller of the two
+stopifnot(low_cif / base_cif < fracture_ratio)
 ```
 
 In @exm-fine-gray-mros,

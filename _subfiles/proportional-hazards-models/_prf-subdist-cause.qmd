@@ -1,5 +1,5 @@
 ::: proof
-First, write the [density](@pds:def-pdf) $f_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard): <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+First, express the [density](@pds:def-pdf) $f_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard): <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$
 \ba
@@ -10,10 +10,10 @@ f_k(t)
 &= \p(T = t, \text{ type } k, T \ge t)
 && (T = t \text{ gives } T \ge t)
 \\
-&= \condp{T = t, \text{ type } k}{T \ge t} \cdot \Pr(T \ge t)
+&= \condp{T = t, \text{ type } k}{T \ge t} \cdot \Prf{T \ge t}
 && \text{(multiplication rule)}
 \\
-&= \haz_k(t) \cdot \Pr(T \ge t)
+&= \haz_k(t) \cdot \Prf{T \ge t}
 && \text{(cause-specific hazard)}
 \\
 &= \haz_k(t) \cdot \surv(t)

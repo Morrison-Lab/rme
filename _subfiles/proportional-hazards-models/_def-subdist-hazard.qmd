@@ -3,14 +3,13 @@
 
 <!-- no-graph: the definition covers every event type, and no one formula fits them all -->
 
-<!-- wiktionary-link: no-entry: subdistribution -->
-
 Let $T$ be the time of a participant's first event of any type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Let $T_k^*$ equal $T$ if that event has type $k$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and $\infty$ if it has any other type.
 The **subdistribution hazard** for event type $k$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 denoted $\haz_k^*(t)$,
-is the [hazard](intro-to-survival-analysis.qmd#def-hazard) of $T_k^*$ [@fine1999proportional; @wiktionary_hazard]:
+is the [hazard](intro-to-survival-analysis.qmd#def-hazard) of $T_k^*$ [@fine1999proportional;
+@wiktionary_subdistribution; @wiktionary_hazard]:
 
 $$
 \haz_k^*(t) \eqdef \condp{T_k^* = t}{T_k^* \ge t}

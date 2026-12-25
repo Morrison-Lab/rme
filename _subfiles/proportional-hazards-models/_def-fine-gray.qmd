@@ -7,13 +7,11 @@
 
 <!-- wiktionary-link: no-entry: Fine-Gray -->
 
-<!-- wiktionary-link: no-entry: subdistribution -->
-
 The **Fine-Gray model**,
 also called the **proportional subdistribution hazards model**,
 for event type $k$ is a [Cox model](proportional-hazards-models.qmd#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard) <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 [@fine1999proportional;
-@wiktionary_model; @wiktionary_proportional; @wiktionary_hazards]:
+@wiktionary_model; @wiktionary_proportional; @wiktionary_subdistribution; @wiktionary_hazards]:
 
 $$
 \haz_k^*(t \given \vx) \eqdef \haz_{k,0}^*(t) \cdot \expf{\reglincomb}
