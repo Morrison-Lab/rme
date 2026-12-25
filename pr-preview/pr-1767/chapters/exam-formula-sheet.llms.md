@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:20:51 (UTC)
+Last modified: 2026-12-25: 8:07:22 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -331,7 +331,7 @@ This estimating equation has no closed-form solution in general; $\hat{\mathord{
 
 **Hessian** ([eq](../chapters/fitting-logistic-regression-models.llms.md#eq-logistic-hess)) $$\underbrace{\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{(p+1) \times (p+1)} = -\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{D}}_{n \times n} \underbrace{\mathbf{X}}_{n \times (p+1)}, \qquad \mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathopen{}\left(Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}) = \text{diag}(\pi_i(1-\pi_i))$$
 
-**Concavity** ([rem](../chapters/fitting-logistic-regression-models.llms.md#rem-hessian-nsd)): the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is negative semi-definite for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (negative definite when $\mathbf{X}$ has full column rank), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex) and every solution of the score equation is a global maximum.
+**[Concavity](../chapters/fitting-logistic-regression-models.llms.md#thm-logistic-loglik-concave)**: the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is negative semi-definite for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (negative definite when $\mathbf{X}$ has full column rank), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex) and every solution of the score equation is a [global maximum](../chapters/fitting-logistic-regression-models.llms.md#cor-logistic-score-global-max). When $\mathbf{X}$ has full column rank, there is [at most one](../chapters/fitting-logistic-regression-models.llms.md#cor-logistic-mle-unique) solution.
 
 **Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson)) $$\underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1} \leftarrow \underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1} - \underbrace{{\mathopen{}\left({\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}; {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*\right)\mathclose{}}\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)} \underbrace{{\ell'\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}; {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*\right)\mathclose{}}}_{(p+1) \times 1}$$
 
@@ -366,7 +366,7 @@ Details in [sec](../chapters/multiple-logistic-regression.llms.md#sec-gof); here
 **Deviance test** ([def](../chapters/multiple-logistic-regression.llms.md#def-deviance-test)) $$D \stackrel{\text{def}}{=}2(\ell_{\text{full}} - \ell(\hat{\beta}; \mathbf x)),
 \qquad D \ \dot{\sim} \ \chi^2(q - p)$$
 
-**Hosmer-Lemeshow test** ([def](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^g \frac{(o_c - e_c)^2}{e_c} \ \dot{\sim} \ \chi^2(g-2)$$
+**Hosmer-Lemeshow test** ([def](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{2}$$
 
 **Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](../chapters/multiple-logistic-regression.llms.md#def-pearson-residual)) $$X^2 = \sum_{k=1}^q X_k^2 \ \dot{\sim} \ \chi^2(q-p)$$
 
@@ -496,7 +496,7 @@ $$\hat{\kappa}_i = 1 - \hat{{\mathbb{h}}}_i = \frac{r_i - d_i}{r_i}$$
 
 $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
 
-$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{2}$$
+$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{3}$$
 
 ### 4.2.5 Proportional hazards model structure
 
