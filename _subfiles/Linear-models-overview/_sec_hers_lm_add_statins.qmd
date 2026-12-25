@@ -23,6 +23,6 @@ and the [BIC](@sds:def-bic) barely changes.
 The [likelihood ratio test](@sds:sec-lrt-mles) of the interaction <!-- check-forward-crossrefs: allow: sds defines this test, and this page already uses it to compare the first two models -->
 gives a [p-value](@sds:def-p-value) of `r signif(hers_statin_lrt[["Pr(>Chisq)"]][2], 1)`.
 We prefer @eq-hers-age-bmi-statins,
-because the AIC and the likelihood ratio test both favor keeping the interaction.
+because the AIC and this test both favor keeping the interaction.
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_add_statins_notes-1.qmd >}}
