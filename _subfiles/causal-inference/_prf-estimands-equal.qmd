@@ -6,7 +6,7 @@ $$
 &\eqdef \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 1}
 && \text{(definition of ATT)} \\
 &= \E{\Outvar(1) - \Outvar(0)}
-&& \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{)} \\
+&& \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{, so } \Trtvar \ind \Outvar(1) - \Outvar(0) \text{)} \\
 &= \text{ATE}
 && \text{(definition of ATE)}
 \ea
@@ -19,7 +19,7 @@ $$
 &\eqdef \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 0}
 && \text{(definition of ATU)} \\
 &= \E{\Outvar(1) - \Outvar(0)}
-&& \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{)} \\
+&& \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{, so } \Trtvar \ind \Outvar(1) - \Outvar(0) \text{)} \\
 &= \text{ATE}
 && \text{(definition of ATE)}
 \ea

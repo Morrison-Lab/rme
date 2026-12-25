@@ -2,7 +2,9 @@
 #### A treatment given mostly to those it helps most
 
 Suppose that a medication reduces blood pressure more in severe than in mild hypertension,
-and that doctors prescribe it more often to patients with severe hypertension:
+and that doctors prescribe it more often to patients with severe hypertension.
+Suppose also that among patients with the same severity,
+the average effect is the same for the treated and the untreated:
 
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
 ```{r}

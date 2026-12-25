@@ -3,11 +3,14 @@
 
 Suppose instead that half of the patients with each severity in @exm-estimands-differ get the medication,
 and that a lottery picks them.
-The treated group and the untreated group then each have
-300 patients with mild hypertension and 200 with severe hypertension.
-Both groups have the same mix,
-so both have the same average effect,
-which is also the [ATE](#def-ate):
+Every patient has the same chance of treatment,
+so the treatment is [independent](@pds:def-indpt) of the [potential outcomes](#def-potential-outcomes),
+and @thm-estimands-equal says that the three estimands are equal.
+
+The numbers agree.
+The treated and the untreated each have
+300 patients with mild hypertension and 200 with severe hypertension,
+so the average effect in both groups is the [ATE](#def-ate):
 $(300 \cdot 4 + 200 \cdot 12) / 500 = `r (300 * 4 + 200 * 12) / 500`$ mmHg.
 
 <!-- no-figure: both groups have one common value, so a plot would show the same dot three times -->

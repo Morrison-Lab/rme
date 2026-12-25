@@ -50,4 +50,4 @@ averages of [potential outcomes](#def-potential-outcomes) over a [population](ht
 
 {{< include _subfiles/causal-inference/_exm-estimands-equal.qmd >}}
 
-{{< include _subfiles/causal-inference/_notes-estimands-equal.qmd >}}
+{{< include _subfiles/causal-inference/_notes-estimand-choice.qmd >}}
