@@ -6,7 +6,7 @@ Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
 the numbers of people who survive past the event times, $r_i - d_i$,
 are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \cs_i}$.
 Then in large [samples](@sds:def-sample),
-the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$ is [estimated](@sds:def-estimate) by the squared estimate times a [sum](@mds:def-summation) over the event times up to $t$:
+the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$ is [estimated](@sds:def-estimate) by the squared [estimate](@sds:def-estimate) times a [sum](@mds:def-summation) over the event times up to $t$:
 
 $$
 \varhf{\esurv(t)} = \esurv(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
@@ -17,7 +17,7 @@ $$ {#eq-var-est-surv}
 
 ::: proof
 []{#understanding-greenwoods-formula-optional}This proof is optional reading.
-The [estimate](@sds:def-estimate) of $\cs_i$ is the fraction of the people at risk who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
+The [estimate](@sds:def-estimate) of $\cs_i$ is the proportion of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
 Its [variance](@pds:def-variance) is:
 
 $$
@@ -37,7 +37,7 @@ $$
 \ea
 $$ {#eq-var-cond-surv-est}
 
-The [estimator](@sds:def-estimator), and the [survival function](#def-surv-fn), are products over the [event](@pds:def-event) times,
+Both the [estimator](@sds:def-estimator) and the [survival function](#def-surv-fn) are products over the [event](@pds:def-event) times: <!-- check-serial-comma: allow -->
 $\esurv(t) = \prod_{t_i \le t} \hat{\cs}_i$ and $\surv(t) = \prod_{t_i \le t} \cs_i$,
 so their [ratio](@mds:def-ratio) is:
 

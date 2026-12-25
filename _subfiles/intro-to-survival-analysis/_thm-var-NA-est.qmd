@@ -5,7 +5,7 @@
 Suppose that, given the [numbers at risk](#def-number-at-risk) $r_i$,
 the numbers of [events](@pds:def-event) $d_i$ are [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$,
 where $\haz_i$ is the [discrete-time hazard](#def-discrete-haz-risk) at event time $t_i$.
-Then the [variance](@pds:def-variance) of the Nelson-Aalen [estimator](@sds:def-estimator), $\Varf{\ecuhaz_{NA}(t)}$, is approximately:
+Then the [variance](@pds:def-variance) of the [Nelson-Aalen estimator](#def-na-cuhaz-est), $\Varf{\ecuhaz_{NA}(t)}$, is approximately:
 
 $$
 \begin{aligned}
@@ -15,12 +15,12 @@ $$
 \end{aligned}
 $${#eq-var-NA-cuhaz-est}
 
-The second line is close to the first when few of the people at risk have the event at any one time.
+The second line is close to the first when few of the people [at risk](#def-number-at-risk) have the event at any one time.
 
 :::
 
 ::: proof
-The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the estimated hazards $\ehaz_i = d_i/r_i$:
+The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the hazard [estimates](@sds:def-estimate) $\ehaz_i = d_i/r_i$:
 
 $$
 \ba

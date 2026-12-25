@@ -15,13 +15,13 @@ with a band of 1.96 [Greenwood](#thm-greenwood) [standard errors](@sds:def-SE) o
 #|   The band starts with no width, appears at the first event in week 6,
 #|   and is widest after the last event in week 23.
 data("drug6mp", package = "KMsurv")
-km_6mp <- survival::survfit(
+km_drug_arm <- survival::survfit(
   survival::Surv(t2, relapse) ~ 1,
   data = drug6mp,
   conf.type = "plain"
 )
-km_6mp_steps <- with(
-  summary(km_6mp, censored = TRUE),
+km_drug_arm_steps <- with(
+  summary(km_drug_arm, censored = TRUE),
   tibble::tibble(
     from = c(0, time),
     to = c(time, max(time)),
@@ -29,7 +29,7 @@ km_6mp_steps <- with(
     se = c(0, std.err)
   )
 )
-ggplot2::ggplot(km_6mp_steps) +
+ggplot2::ggplot(km_drug_arm_steps) +
   ggplot2::geom_rect(
     ggplot2::aes(
       xmin = from, xmax = to,
@@ -48,18 +48,18 @@ ggplot2::ggplot(km_6mp_steps) +
 ```
 
 [Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients.
-The band extends 1.96 Greenwood [standard errors](@sds:def-SE) to each side and is cut off at the limits of a probability.
+The band extends 1.96 Greenwood [standard errors](@sds:def-SE) to each side, but never below 0 or over 1.
 
 ::::
 
 ```{r}
 #| label: greenwood-drug6mp-counts
 #| code-fold: true
-events_6mp <- with(
-  summary(km_6mp),
+events_drug_arm <- with(
+  summary(km_drug_arm),
   tibble::tibble(time, d = n.event, r = n.risk, surv, se = std.err)
 )
-first_two <- events_6mp[1:2, ]
+first_two <- events_drug_arm[1:2, ]
 greenwood_sum <- sum(first_two$d / (first_two$r * (first_two$r - first_two$d)))
 stopifnot(all.equal(first_two$surv[2] * sqrt(greenwood_sum), first_two$se[2]))
 ```

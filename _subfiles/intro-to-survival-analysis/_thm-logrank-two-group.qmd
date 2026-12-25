@@ -2,7 +2,7 @@
 #### Log-rank statistic, two groups
 
 With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in one group, $(O_g - E_g)^2$,
-divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) of that gap,
+divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) of that gap, $\widehat{\Varf{O_g - E_g}}$,
 is approximately [chi-squared](@sds:def-chi-square-dist) with one [degree of freedom](@sds:def-df) when the groups have the same [survival function](#def-surv-fn).
 For either $g \in \{1, 2\}$,
 
@@ -75,7 +75,7 @@ $$
 \ea
 $$ {#eq-logrank-cov-indicator}
 
-The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk,
+The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 so its mean is $r_{gi}\ehaz_i$ with $\ehaz_i = d_i/r_i$,
 the same [expected](@pds:def-expectation) number as in @eq-logrank-expected.
 Its [variance](@pds:def-variance) adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
@@ -101,17 +101,17 @@ $$
 $$ {#eq-logrank-var-one-time}
 
 If only one person is at risk, then that person is the one who fails,
-so $d_{gi} - r_{gi}\ehaz_i$ is 0 for certain and that failure time adds nothing to the variance.
+so $d_{gi} - r_{gi}\ehaz_i$ is 0 for certain and that failure time adds nothing to the variance. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 
 **All failure times.**
-Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\ehaz_i$ has mean 0 under $H_0$.
-It is therefore uncorrelated with the same quantity at every earlier failure time,
-so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the sum of the variances at the separate times,
-which @eq-logrank-var-2grp estimates.
+Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\ehaz_i$ has mean 0 under $H_0$. <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
+It is therefore [uncorrelated](@pds:def-uncorrelated) with the same quantity at every earlier failure time,
+so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the [sum](@mds:def-summation) of the variances at the separate times, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
+which @eq-logrank-var-2grp [estimates](@sds:def-estimate).
 
 **Large samples.**
-$O_g - E_g$ is a sum of uncorrelated terms with mean 0.
-Dividing it by its standard deviation gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large [samples](@sds:def-sample),
-by a central limit theorem for such sums [the martingale central limit theorem, @klein2003survival, Section 3.6, p. 85].
-The square of a standard Gaussian variable has the $\chi^2_1$ distribution.
+$O_g - E_g$ is a [sum](@mds:def-summation) of [uncorrelated](@pds:def-uncorrelated) terms with mean 0.
+Dividing it by its [standard deviation](@pds:def-sd) gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large [samples](@sds:def-sample),
+by a [central limit theorem](@pds:thm-clt) for such sums [the martingale central limit theorem, @klein2003survival, Section 3.6, p. 85].
+The [square](@mds:def-square) of a [standard Gaussian](@pds:def-std-normal) variable has the $\chi^2_1$ [distribution](@pds:def-distribution).
 :::
