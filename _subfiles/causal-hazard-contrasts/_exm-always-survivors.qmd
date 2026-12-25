@@ -16,7 +16,8 @@ who <- function(keep) paste(potential$person[keep], collapse = ", ")
 ```
 
 Suppose that we knew both [potential](causal-inference.qmd#def-potential-outcomes) event times for five people. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-We never do, because each person gets only one of the two treatments.
+We never do,
+because each person gets only one of the two treatments.
 
 ::::{#tbl-always-survivors}
 

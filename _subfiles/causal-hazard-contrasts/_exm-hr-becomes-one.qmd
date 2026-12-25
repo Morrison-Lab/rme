@@ -20,8 +20,9 @@ hr_one$late <- hr_one$causal(6, phi = 1)
 stopifnot(all.equal(hr_one$late, hr_one$causal(8, phi = 1)))
 ```
 
-@martinussen2020subtleties study a trial like this one, with hypothetical numbers.
-The untreated group has a constant [hazard](intro-to-survival-analysis.qmd#def-hazard) of `r hr_one$control` deaths per year.
+@martinussen2020subtleties study a trial like this one.
+The numbers here are our own.
+The untreated group has a constant [hazard](intro-to-survival-analysis.qmd#def-hazard) of `r hr_one$control` deaths per [person-year](@mds:def-person-years).
 The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r hr_one$early` for the first `r hr_one$change` years,
 and 1 from then on.
 It is tempting to conclude that the treatment stops working after year `r hr_one$change`.

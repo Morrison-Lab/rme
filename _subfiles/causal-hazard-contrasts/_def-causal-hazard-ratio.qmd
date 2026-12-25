@@ -6,7 +6,8 @@
 For $a \in \cb{0, 1}$, let $\haz_a^*(t)$ be the [hazard](intro-to-survival-analysis.qmd#def-hazard) of the [potential](causal-inference.qmd#def-potential-outcomes) event time $T(a)$ among the [always-survivors](#def-always-survivors) at time $t$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 The **causal hazard ratio** at time $t$ compares these two hazards,
 which belong to the same people
-[@martinussen2020subtleties; @wikipedia_hazard_ratio]:
+[@martinussen2020subtleties; @wiktionary_causal;
+@wiktionary_hazard_ratio]:
 
 $$
 \hazratio^*(t) \eqdef \frac{\haz_1^*(t)}{\haz_0^*(t)}

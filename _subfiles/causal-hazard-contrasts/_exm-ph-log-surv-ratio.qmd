@@ -31,6 +31,8 @@ sixmp_logs <- sprintf("%.3f", log(round(sixmp_at_ten, 3)))
 @freireich1963effect randomized children in remission from acute leukemia
 to the drug 6-mercaptopurine (6-MP) or to a placebo.
 The [outcome](Intro-to-GLMs.qmd#def-outcome) is the number of weeks until relapse.
+The children were randomized in pairs,
+and this example ignores the pairing to keep the model simple.
 A [Cox model](proportional-hazards-models.qmd#def-ph-model) [estimates](@sds:def-estimate) that the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r round(sixmp_hr, 2)`, 6-MP versus placebo.
 
 By @thm-ph-log-surv-ratio, we can read this number without conditioning on who is still in remission.
@@ -44,7 +46,7 @@ $$
 \approx `r round(sixmp_hr, 2)`
 $$ {#eq-sixmp-log-ratio}
 
-The ratio of the logs is the same at every week.
+In this model, the ratio of the logs is the same at every week after the first relapse.
 The difference in remission probabilities is not, <!-- check-term-links: allow: a plain subtraction of two probabilities -->
 as @fig-sixmp-surv shows,
 so the figure tells a patient more than the hazard ratio does.

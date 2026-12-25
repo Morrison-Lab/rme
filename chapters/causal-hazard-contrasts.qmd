@@ -24,7 +24,7 @@ So can a hazard ratio from a [randomized experiment](causal-inference.qmd#sec-ca
 - A constant hazard ratio does describe a causal effect,
   but the effect is on the [log](@mds:def-natural-log) of the [survival probability](intro-to-survival-analysis.qmd#def-surv-fn).
 - A hazard ratio at one time doesn't show the effect of treatment at that time,
-  unless we make assumptions that no [data](@sds:def-data-set) can check.
+  unless we make assumptions that the trial's [data](@sds:def-data-set) can't check.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:

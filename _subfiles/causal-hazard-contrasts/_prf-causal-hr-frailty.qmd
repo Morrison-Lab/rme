@@ -4,7 +4,7 @@ Given $Z$, the event time $T(a)$ is independent of the other [potential](causal-
 so also conditioning on the other time doesn't change the [hazard](intro-to-survival-analysis.qmd#def-hazard) of $T(a)$.
 For an always-survivor with [frailty](#def-frailty) $z$, that hazard is therefore $z \, g_a(t)$.
 The hazard of $T(a)$ among all the always-survivors is the mean of these hazards.
-[The theorem on the hazard of a mixed population](proportional-hazards-models.qmd#thm-population-hazard) shows why when there are $K$ groups,
+[The theorem on the hazard of a mixed population](proportional-hazards-models.qmd#thm-population-hazard) gives the reason for $K$ groups,
 and the same steps work for a [continuous](@pds:def-continuous-rv) frailty,
 with an [integral](@mds:def-integral) over $z$ in place of the [sum](@mds:def-summation):
 
