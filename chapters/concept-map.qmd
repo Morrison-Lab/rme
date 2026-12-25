@@ -80,6 +80,16 @@ Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.
 ```{r}
 #| label: concept-map-ggraph
 #| code-fold: true
+#| fig-alt: >-
+#|   Network diagram of several hundred labeled boxes in a disc.
+#|   The box for each result is colored by its type,
+#|   and thin arrows run from the center outward.
+#|   Predictors, linear predictor, odds, hazard, outcome, regression model,
+#|   and the Cox proportional hazards model are in the middle,
+#|   with the largest labels.
+#|   Survival results are mostly on the left,
+#|   odds and risk results at the top and right,
+#|   and linear and generalized linear model results at the bottom.
 #| message: false
 #| warning: false
 #| fig-width: 50
@@ -113,11 +123,18 @@ layout$y <- target_r * sin(fr_angle)
 
 # Abbreviate long node labels for the diagram only (the descendants table
 # keeps the full titles). First drop synonym lists -- the text after the first
-# comma -- so e.g. "Expectation, expected value, population mean" becomes
-# "Expectation". Then apply curated short forms for the few names that are
-# still long; extend this map as needed.
-layout$label <- sub(",.*$", "", layout$title)
-short_forms <- c("def-hazard" = "Hazard")
+# comma or parenthesis -- so e.g. "Hazard function, hazard rate" becomes
+# "Hazard function". Then apply curated short forms for the few names that hold
+# math, which the diagram can't show; extend this map as needed.
+layout$label <- sub(" ?[,(].*$", "", layout$title)
+short_forms <- c(
+  "def-hazard" = "Hazard",
+  "def-local-regression" = "Local regression",
+  "thm-canonical-link-inverse" = "The canonical link is an inverse",
+  "thm-ols-mean-cov" = "Mean and covariance of the OLS estimate",
+  "thm-ph-cuhaz" = "Cumulative hazards are proportional",
+  "thm-ph-surv" = "Survival under proportional hazards"
+)
 hit <- match(layout$name, names(short_forms))
 layout$label <- ifelse(is.na(hit), layout$label, short_forms[hit])
 layout$label <- stringr::str_wrap(layout$label, width = 15)
@@ -138,10 +155,13 @@ ggraph(layout) +
     color = "white",
     fontface = "bold",
     max.overlaps = Inf,
+    # Stop on iterations, not on time, so every computer gives the same layout.
+    max.time = Inf,
+    max.iter = 6000,
     force = 3,
     force_pull = 1,
     box.padding = unit(0.15, "lines"),
-    label.padding = unit(0.1, "lines"),
+    label.padding = unit(0.2, "lines"),
     label.r = unit(0.05, "lines"),
     label.size = 0.1,
     alpha = 0.88,
@@ -154,7 +174,7 @@ ggraph(layout) +
   scale_fill_manual(
     values = type_palette, labels = type_labels, name = "Type", drop = FALSE
   ) +
-  scale_size_continuous(range = c(8.0, 16.0), guide = "none") +
+  scale_size_continuous(range = c(7, 15), guide = "none") +
   theme_void() +
   theme(legend.position = "bottom")
 ```

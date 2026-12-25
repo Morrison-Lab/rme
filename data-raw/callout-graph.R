@@ -1,9 +1,10 @@
 # Build the dependency graph of definitions and results in the lecture notes.
 #
 # This scans every `.qmd` for `def`/`thm`/`lem`/`cor`/`prp` callout divs and the
-# cross-references (`@type-id`) inside each one, then saves the resulting graph
-# to `inst/extdata/callout-graph.rds`. The `concept-map.qmd` appendix reads that
-# saved artifact, so the scan does NOT re-run on every render.
+# cross-references (`@type-id` or `[text](#type-id)`) inside each one, then saves
+# the resulting graph to `inst/extdata/callout-graph.rds`. The `concept-map.qmd`
+# appendix reads that saved artifact, so the scan does NOT re-run on every
+# render.
 #
 # Re-run this script (from the repo root) whenever divs are added, removed, or
 # re-titled:
@@ -32,7 +33,12 @@ extract_callout_graph <- function(root) {
 
   open_re <- "^:::+\\s*\\{#(def|thm|lem|cor|prp)-([A-Za-z0-9_-]+)([^}]*)\\}\\s*$"
   head_re <- "^#{2,6}\\s+(.*\\S)\\s*$"
-  ref_re  <- "@((?:def|thm|lem|cor|prp)-[A-Za-z0-9_-]+)"
+  # `@def-x`, `[text](#def-x)`, or `[text](chapter.qmd#def-x)`; links to other
+  # sites, such as `@sds:def-x`, don't match.
+  ref_re  <- paste0(
+    "(?:@|\\]\\((?:[A-Za-z0-9_./-]+[.]qmd)?#)",
+    "((?:def|thm|lem|cor|prp)-[A-Za-z0-9_-]+)"
+  )
   sep_re  <- "^(-{3,}|\\{\\{< *slidebreak *>\\}\\})$"  # adjacency-preserving lines
 
   nodes <- list()
@@ -50,13 +56,16 @@ extract_callout_graph <- function(root) {
       if (!is.na(mo[1, 1])) {
         type <- mo[1, 2]
         full <- paste0(type, "-", mo[1, 3])
-        # The title is the heading on the first non-blank line inside the div.
+        # The title is the heading on the first line inside the div that is
+        # neither blank nor an HTML comment.
         title <- NA_character_
-        for (j in seq(i + 1, min(i + 5, n))) {
-          if (j > n || str_trim(lines[j]) != "") {
+        # `head()` also covers a div that opens on the last line of the file.
+        for (j in head(seq_len(n)[-seq_len(i)], 5)) {
+          if (!grepl("^\\s*(<!--.*-->\\s*)?$", lines[j])) {
             hm <- str_match(lines[j], head_re)
             if (!is.na(hm[1, 1])) {
               title <- str_trim(gsub("\\\\index\\{[^}]*\\}", "", hm[1, 2]))
+              title <- gsub("--", "-", title, fixed = TRUE)
             }
             break
           }
@@ -193,7 +202,7 @@ cg$nodes$n_desc <- vapply(
 cg$nodes$n_direct <- as.integer(degree(ig, mode = "out")[cg$nodes$id])
 
 cg$descendants <- lapply(stats::setNames(cg$nodes$id, cg$nodes$id), function(v) {
-  direct <- setdiff(names(which(distances(ig, v, mode = "out")[1, ] == 1)), v)
+  direct <- setdiff(names(neighbors(ig, v, mode = "out")), v)
   reach  <- setdiff(names(bfs(ig, v, mode = "out", unreachable = FALSE)$order), v)
   list(direct = sort(direct), indirect = sort(setdiff(reach, direct)))
 })
