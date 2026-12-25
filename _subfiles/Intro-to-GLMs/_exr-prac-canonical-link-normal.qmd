@@ -14,7 +14,7 @@ as in [Exercise @exr-prac-canonical-link].
 ::: {.solution}
 
 <!-- check-literal-math-letters: allow -->
-The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = \mean$ (identity), and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = 1$.
+The [canonical link](canonical-links.qmd#def-canonical-link) is $\linkf{\mean} = \mean$ (identity), and the [variance function](canonical-links.qmd#def-variance-function) is $V(\mean) = 1$. <!-- check-term-links: allow: "identity" names the identity link, not an algebraic identity -->
 
 <!-- check-literal-math-letters: allow -->
 The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = \sigma^2$, so $\Varf{\Outvar} = \sigma^2$.

@@ -2,7 +2,7 @@
 #### Identifying GLM components
 (adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 5)
 
-A [GLM](Intro-to-GLMs.qmd#def-glm) has three components:
+A [GLM](Intro-to-GLMs.qmd#def-glm) has three components: <!-- check-term-links: allow: "components" is ordinary English here -->
 the [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution),
 the [link function](Intro-to-GLMs.qmd#def-link-function) $\link$,
 and the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\lp{\vx}$.
