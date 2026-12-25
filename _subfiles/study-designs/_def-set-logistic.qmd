@@ -1,0 +1,20 @@
+:::{#def-set-logistic}
+#### Logistic model for matched sets
+
+Let $\Outvar_{sj}$ be 1 if person $j$ in [matched set](#def-matched-set) $s$ is a case, and 0 otherwise.
+Let $\vx_{sj}$ be that person's [covariate vector](@sds:def-slr-covariate-vector),
+and let $\risk_{sj} \eqdef \Prf{\Outvar_{sj} = 1 \given \vx_{sj}}$.
+
+The **logistic model for matched sets** gives each set its own [intercept term](@sds:def-slr-intercept) $\alpha_s$,
+and uses the same [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$ in every set
+[@wiktionary_logistic;
+@wiktionary_model;
+@wiktionary_matched;
+@wiktionary_sets]:
+
+$$
+\logitf{\risk_{sj}} = \alpha_s + \vx_{sj} \cdot \vb
+$$ {#eq-set-logistic}
+
+The [outcomes](Intro-to-GLMs.qmd#def-outcome) are [independent](@pds:def-indpt), given the [covariates](Intro-to-GLMs.qmd#def-predictors).
+:::
