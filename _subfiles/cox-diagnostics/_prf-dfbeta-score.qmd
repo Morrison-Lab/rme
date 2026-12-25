@@ -1,0 +1,92 @@
+::: proof
+Let $\Outvar_j$ be the [follow-up](@mds:def-follow-up) time of subject $j$.
+Remove this subject from the [data](@sds:def-data-set),
+and evaluate everything at $\evb$.
+Let $t_i$ be a failure time
+when subject $j$ was in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set),
+and let $\samplemean{\vx}{i}^{(-j)}$ be the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean) without $j$.
+The [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) without $j$ is $\est{S}_i - \ehazfactorf{\vx_j}$.
+Multiply the change in the mean by $\est{S}_i - \ehazfactorf{\vx_j}$:
+
+$$
+\ba
+\paren{\est{S}_i - \ehazfactorf{\vx_j}} \devof{\samplemean{\vx}{i}^{(-j)}}{\samplemean{\vx}{i}}
+&= \paren{\est{S}_i - \ehazfactorf{\vx_j}} \samplemean{\vx}{i}^{(-j)} - \paren{\est{S}_i - \ehazfactorf{\vx_j}} \samplemean{\vx}{i}
+\\ &\quad \text{(distribute)}
+\\
+&= \est{S}_i \samplemean{\vx}{i} - \ehazfactorf{\vx_j} \vx_j - \paren{\est{S}_i - \ehazfactorf{\vx_j}} \samplemean{\vx}{i}
+\\ &\quad \text{(the weighted sum without } j \text{)}
+\\
+&= \est{S}_i \samplemean{\vx}{i} - \ehazfactorf{\vx_j} \vx_j - \est{S}_i \samplemean{\vx}{i} + \ehazfactorf{\vx_j} \samplemean{\vx}{i}
+\\ &\quad \text{(distribute)}
+\\
+&= -\ehazfactorf{\vx_j} \vx_j + \ehazfactorf{\vx_j} \samplemean{\vx}{i}
+\\ &\quad \text{(cancel)}
+\\
+&= -\ehazfactorf{\vx_j} \devof{\vx_j}{\samplemean{\vx}{i}}
+\\ &\quad \text{(factor out)}
+\ea
+$$ {#eq-mean-without-j}
+
+Divide by the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) without $j$,
+and use the small share of subject $j$ in $\est{S}_i$:
+
+$$
+\ba
+\samplemean{\vx}{i}^{(-j)} - \samplemean{\vx}{i}
+&= -\frac{\ehazfactorf{\vx_j}}{\est{S}_i - \ehazfactorf{\vx_j}} \devof{\vx_j}{\samplemean{\vx}{i}}
+\\ &\quad \text{(divide)}
+\\
+&\approx -\frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
+\\ &\quad \text{(small share of the total)}
+\ea
+$$ {#eq-mean-change-without-j}
+
+The [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) without $j$ has no term for $j$'s own failure,
+and it uses the risk-set covariate means without $j$ in the other terms.
+If $j$ fails, let $t_{i(j)}$ be that failure time:
+
+$$
+\ba
+\score^*_{(-j)}(\evb)
+&= \sum_{i : (i) \ne j} \devof{\vx_{(i)}}{\samplemean{\vx}{i}^{(-j)}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\\ &\quad \text{(partial score without } j \text{)}
+\\
+&\approx \sum_{i : (i) \ne j} \devof{\vx_{(i)}}{\samplemean{\vx}{i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
++ \sum_{i : (i) \ne j, \, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
+\\ &\quad \text{(change in the means)}
+\\
+&= \score^*(\evb) - \delta_j \devof{\vx_j}{\samplemean{\vx}{i(j)}}
++ \sum_{i : (i) \ne j, \, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
+\\ &\quad \text{(the full score also has } j \text{'s own term)}
+\\
+&\approx \score^*(\evb) - \delta_j \devof{\vx_j}{\samplemean{\vx}{i(j)}}
++ \sum_{i : t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
+\\ &\quad \text{(one more term with a small share)}
+\\
+&= \score^*(\evb) - \vec{r}^U_j
+\\ &\quad \text{(definition of the score residual)}
+\\
+&= -\vec{r}^U_j
+\\ &\quad \text{(} \evb \text{ solves the score equation)}
+\ea
+$$ {#eq-score-without-j}
+
+One step of [Newton's method](@sds:def-newton-raphson) from $\evb$ toward the [estimate](@sds:def-estimate) without $j$ is
+
+$$
+\ba
+\evb_{(-j)}
+&\approx \evb + \inv{-\hess^*_{(-j)}(\evb)} \score^*_{(-j)}(\evb)
+\\ &\quad \text{(one Newton step)}
+\\
+&\approx \evb + \inv{-\hess^*(\evb)} \score^*_{(-j)}(\evb)
+\\ &\quad \text{(the Hessian changes little)}
+\\
+&\approx \evb - \inv{-\hess^*(\evb)} \vec{r}^U_j
+\\ &\quad \text{(substitute the score without } j \text{)}
+\ea
+$$ {#eq-dfbeta-newton}
+
+Subtract both sides from $\evb$ to get @eq-dfbeta-score.
+:::
