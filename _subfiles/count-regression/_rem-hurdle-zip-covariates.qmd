@@ -12,5 +12,5 @@ When $\probs(\vx)$ follows a logistic regression model,
 so it does not usually follow one.
 An exception is a single binary covariate in both parts, with everyone's exposure equal:
 a logistic regression model can fit any two probabilities,
-so the two models then describe the same counts whenever a match exists.
+so the two models then describe the same counts whenever there is a match.
 :::
