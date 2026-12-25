@@ -24,7 +24,7 @@ $$
 \ea
 $$ {#eq-logistic-score-fn-exm}
 
-The [sum](@mds:def-summation) of the two vectors in @exm-logistic-score-comp is the same vector.
+The [sum](@mds:def-summation) of the two [vectors](@lads:def-column-vector) in @exm-logistic-score-comp is the same vector.
 The second element is negative,
 so lowering the [coefficient](#def-linear-predictor) of the [covariate](#def-predictors) a little increases the [log-likelihood](@sds:def-loglik).
 :::
