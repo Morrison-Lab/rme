@@ -3,8 +3,8 @@
 #### Score function of the centered `beetles` data
 
 By @exm-score-beetles, the [score function](@sds:def-score) holds two [partial derivatives](@vcods:def-partial-derivative):
-the [sum](@mds:def-summation) of the [errors](@pds:def-deviation-pop-mean) for the intercept,
-and the sum of the errors times the doses for the slope.
+the [sum](@mds:def-summation) of the [errors](@pds:def-deviation-pop-mean) for the [intercept](@mds:def-intercept-term),
+and the sum of the errors times the doses for the [slope](@mds:def-slope).
 Each error in this code is the observed number of deaths in a dose group
 minus the [expected](@pds:def-expectation) number:
 
