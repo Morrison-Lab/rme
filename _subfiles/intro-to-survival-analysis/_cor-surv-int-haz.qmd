@@ -43,8 +43,10 @@ $$
 \\ &\quad \text{(swap sides)}
 \\ \log{\survf{t}} &= -\int_{u=0}^t \haz(u) du
 \\ &\quad \text{(multiply by } -1 \text{)}
-\\ \survf{t} &= \expf{-\int_{u=0}^t \haz(u) du}
+\\ \expf{\log{\survf{t}}} &= \expf{-\int_{u=0}^t \haz(u) du}
 \\ &\quad \text{(exponentiate both sides)}
+\\ \survf{t} &= \expf{-\int_{u=0}^t \haz(u) du}
+\\ &\quad \text{(exponentiating undoes the logarithm)}
 \ea
 $$ {#eq-prf-surv-int-haz-solve}
 

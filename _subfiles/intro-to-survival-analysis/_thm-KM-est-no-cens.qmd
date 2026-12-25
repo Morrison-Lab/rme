@@ -38,7 +38,7 @@ The number at risk therefore falls by the [number of events](@sds:def-count) eac
 $$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
 
 At the last of these times, everyone still at risk leaves,
-so @eq-km-no-cens-risk also holds there if the number at risk afterward is 0.
+so @eq-km-no-cens-risk holds there too, with 0 people at risk afterward.
 
 Applying @eq-km-no-cens-risk $m$ times, starting from @eq-km-no-cens-start, gives:
 
@@ -64,7 +64,7 @@ $$
 \\ &= \frac{1}{\nobs} \sb{\nobs - \sumto{i}{m} d_i}
 \\ &\quad \text{(substitute } r_{m+1} \text{ and } r_1 = \nobs \text{)}
 \\ &= \frac{\nobs}{\nobs} - \frac{1}{\nobs} \sumto{i}{m} d_i
-\\ &\quad \text{(split the fraction)}
+\\ &\quad \text{(distribute } 1 / \nobs \text{)}
 \\ &= 1 - \frac{1}{\nobs} \sumto{i}{m} d_i
 \\ &\quad \text{(} \nobs / \nobs = 1 \text{)}
 \\ &= 1 - \ecdf(t)
