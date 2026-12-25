@@ -3,16 +3,19 @@
 
 ```{r}
 #| code-fold: true
-smallest_doctors <- min(fitted(doctors_adjusted))
+smallest_one <- min(fitted(doctors_adjusted))
+smallest_age <- min(fitted(doctors_interaction))
 needles_small <- sum(fitted(glm1) < 1)
 ```
 
-The [chi-squared distribution](@sds:def-chi-square-dist) of the two [statistics](@sds:def-test-statistic) in @tbl-doctors-gof is an approximation,
-and it is poor when many [fitted](Linear-models-overview.qmd#def-fitted-value) [counts](@sds:def-count) are small [@dunn2018generalized, Chapter 7].
-In the British doctors [data](@sds:def-data-set), the smallest fitted count is `r round(smallest_doctors, 1)` deaths.
+The [chi-squared distribution](@sds:def-chi-square-dist) of the two [statistics](@sds:def-test-statistic) in @tbl-doctors-gof is an approximation, so their [p-values](@sds:def-p-value) are approximate too.
+It is poor when many [fitted](Linear-models-overview.qmd#def-fitted-value) [counts](@sds:def-count) are small [@dunn2018generalized, Chapter 7].
+In the British doctors [data](@sds:def-data-set), the smallest fitted count is `r round(smallest_one, 1)` deaths in the model with one [rate ratio](#def-rate-ratio-patterns),
+and `r round(smallest_age, 1)` in the other.
+Both meet the guideline for the [deviance test](multiple-logistic-regression.qmd#def-deviance-test) that every fitted count is at least 1 [@dobson4e, Chapter 5].
 In the needle-sharing model, `r needles_small` of the `r nobs(glm1)` participants have a fitted count under 1,
 because each [row](@lads:def-matrix-row) there is one person and not a group.
-So we do not read a [p-value](@sds:def-p-value) from the [deviance](linear-models-fit-and-selection.qmd#def-deviance) of that model.
+So we do not read a p-value from the [deviance](linear-models-fit-and-selection.qmd#def-deviance) of that model.
 Its [Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm) in @exm-needle-sharing-dx still show that it fits badly.
 
 :::
