@@ -91,7 +91,7 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
 
 ### Cross-references
 - **Within-chapter** (`@id`): use Pandoc `@id` syntax for any element in the same rendered `.html` file --- includes the parent chapter and all its `{{< include >}}`d subfiles.
-- **Cross-chapter**: write `[text](#def-foo)`, or `@def-foo` for a reference with no text of its own.
+- **Cross-chapter**: write `[text](#def-foo)`, or `@def-foo` for a reference with no text of its own. <!-- removed-content-ok: the filter now resolves ids across chapters, so the old rule no longer holds -->
   Quarto alone resolves an id only within its own page,
   so `cross-page-refs.lua` (from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx)) points the link at the chapter that defines the id.
   The longer `[text](other-chapter.qmd#def-foo)` still works on the website, but it is a dead link in the PDF handouts.
