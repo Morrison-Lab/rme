@@ -1,0 +1,7 @@
+:::{#def-propensity-score}
+#### Propensity score
+
+The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of treatment
+given the observed [covariates](#def-predictors):
+$$e(\vec{L}) \eqdef \Pf{A = 1 \mid \vec{L}}$$
+:::
