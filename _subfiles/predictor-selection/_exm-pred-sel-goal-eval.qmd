@@ -1,0 +1,6 @@
+:::{#exm-pred-sel-goal-eval}
+*Example*: @Grodstein2001 estimated the effect of hormone
+therapy on CHD risk in the Nurses' Health Study (NHS),
+controlling for a wide range of known CHD risk factors
+to minimize confounding.
+:::
