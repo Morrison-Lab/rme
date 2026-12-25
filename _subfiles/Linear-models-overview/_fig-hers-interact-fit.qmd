@@ -1,3 +1,5 @@
+<!-- `hers_no`, `hers_yes`, `hers_ranges` and `add_alt_text()` come from _sec_hers_lm_parallel.qmd, which the page includes first. -->
+
 ::::: {#fig-hers-interact-fit layout-ncol=2}
 
 :::{#fig-hers-interact-fit-no}
