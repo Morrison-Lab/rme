@@ -1,0 +1,10 @@
+:::{#fig-hers-cooks-distance}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Cook's distance for each of the HERS observations. Almost all are below 0.01. The three largest, labeled 1526, 1020 and 778, are about 0.047, 0.031 and 0.029."
+autoplot(hers_lm_diag, which = 4, ncol = 1) |> print()
+```
+
+[Cook's distance](#def-cooks-distance) for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model
+:::

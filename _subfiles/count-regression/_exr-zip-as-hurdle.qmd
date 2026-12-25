@@ -1,0 +1,10 @@
+:::{#exr-zip-as-hurdle}
+#### A zero-inflated Poisson distribution, written as a hurdle model
+
+Consider a [zero-inflated Poisson regression model](#def-zip-reg)
+at one [covariate pattern](@sds:def-covariate-pattern) and [exposure magnitude](@pds:def-exposure).
+Let $\probs$ be its [probability](@pds:def-probability) of a [structural zero](#def-zip-reg),
+and let $\mean_0$ be the [mean](@pds:def-expectation) of its [Poisson](@pds:def-poisson) part.
+
+Find a [hurdle Poisson regression model](#def-hurdle-reg) that gives every [count](@sds:def-count) the same probability.
+:::

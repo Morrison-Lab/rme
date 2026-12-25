@@ -41,7 +41,8 @@ $$
 
 ---
 
-Combining @eq-var-diff-means and the Gauss-Markov theorem:
+We do not know $\Sigma$,
+so we replace it in @eq-var-diff-means with its [estimate](@sds:def-estimate) $\hat{\Sigma}$:
 
 $$
 \ba

@@ -2,16 +2,62 @@
 
 #### Variance of Nelson-Aalen estimator
 
-:::: notes
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is approximately:
-::::
+Suppose that [events](@pds:def-event) can happen only at particular times.
+Call those times $t_1, t_2, \ldots$ in increasing order,
+and let $\haz_i$ be the [discrete-time hazard](#def-discrete-haz-risk) at $t_i$.
+As in [Greenwood's estimator](#thm-greenwood),
+treat the [numbers at risk](#def-number-at-risk) $r_i$ as constants,
+and treat the numbers of [events](@pds:def-event) $d_i$ as [independent](@pds:def-indpt) [binomial](@pds:def-binomial) variables $\dBinf{r_i, \haz_i}$.
+Then the [variance](@pds:def-variance) of the [Nelson-Aalen estimator](#def-na-cuhaz-est), $\Varf{\ecuhaz_{NA}(t)}$, is [estimated](@sds:def-estimate) by:
 
 $$
 \begin{aligned}
-\hat{\text{Var}}\paren{\hat{\cuhaz}_{NA} (t)}
-&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\
-&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2}
+\varhf{\ecuhaz_{NA}(t)}
+&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \end{aligned}
 $${#eq-var-NA-cuhaz-est}
 
+The second line is close to the first when few of the people [at risk](#def-number-at-risk) have the event at any one time.
+
+:::
+
+::: proof
+The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the [hazard](#def-discrete-haz-risk) [estimates](@sds:def-estimate) $\ehaz_i \eqdef d_i/r_i$:
+
+$$
+\ba
+\Varf{\ecuhaz_{NA}(t)}
+&= \Varf{\sum_{t_i \le t} \frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(definition of the estimator)}
+\\
+&= \sum_{t_i \le t} \Varf{\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(independence)}
+\\
+&= \sum_{t_i \le t} \frac{1}{r_i^2} \Varf{d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(variance of a constant times a variable)}
+\\
+&= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i \haz_i (1-\haz_i)
+&& \text{(binomial variance)}
+\\
+&= \sum_{t_i \le t} \frac{\haz_i (1-\haz_i)}{r_i}
+&& \text{(cancel } r_i \text{)}
+\ea
+$$ {#eq-var-NA-proof}
+
+Replacing each unknown $\haz_i$ with its [estimate](@sds:def-estimate) $d_i/r_i$ gives the first line of @eq-var-NA-cuhaz-est.
+When $d_i$ is small compared with $r_i$,
+the factor $1-d_i/r_i$ is close to 1,
+and leaving it out gives the second line:
+
+$$
+\ba
+\frac{(d_i/r_i)(1-d_i/r_i)}{r_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&\approx \frac{d_i/r_i}{r_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(} 1-d_i/r_i \approx 1 \text{)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\
+&= \frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&& \text{(simplify the fraction)}
+\ea
+$$ {#eq-var-NA-approx}
 :::

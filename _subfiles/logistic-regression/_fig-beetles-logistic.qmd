@@ -1,0 +1,18 @@
+:::{#fig-beetles_5}
+
+```{r}
+beetles_glm_grouped <- beetles |>
+  glm(formula = cbind(died, survived) ~ dose, family = "binomial")
+f <- function(x) {
+  beetles_glm_grouped |>
+    predict(newdata = data.frame(dose = log10(x)), type = "response")
+}
+
+plot4 <- plot3 + geom_function(fun = f, aes(col = "Logistic regression"))
+plot4 |> print()
+```
+
+Mortality rates of adult flour beetles
+after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles].
+
+:::

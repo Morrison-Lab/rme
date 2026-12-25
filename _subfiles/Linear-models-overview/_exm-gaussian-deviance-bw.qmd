@@ -1,0 +1,68 @@
+:::{#exm-gaussian-deviance-bw}
+#### Deviances of the birthweight models
+
+```{r}
+#| label: gaussian-deviance-bw-calc
+#| code-fold: true
+rss_bw <- c(
+  "Null" = deviance(lm0),
+  "No interaction" = deviance(bw_lm1),
+  "Interaction" = deviance(bw_lm2),
+  "Saturated" = deviance(lm_max)
+)
+rss_bw_sat <- rss_bw[["Saturated"]]
+var_bw <- sigma(bw_lm2)^2
+dev_bw <- (rss_bw - rss_bw_sat) / var_bw
+tex_num <- function(x) format(round(x), big.mark = "{,}", scientific = FALSE)
+```
+
+In the birthweight [data](@sds:def-data-set), some babies have the same sex and gestational age,
+so the [saturated model](#def-saturated-model) does not fit every baby exactly:
+its [residual sum of squares](@sds:def-rss) is `r format(round(rss_bw_sat), big.mark = ",")` squared grams.
+The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) has a [residual sum of squares](@sds:def-rss) of `r format(round(rss_bw[["Interaction"]]), big.mark = ",")`
+and a [residual variance](@sds:def-irreducible-error) [estimate](@sds:def-estimate) of `r format(round(var_bw), big.mark = ",")`.
+By @eq-gaussian-deviance, its [deviance](#def-deviance) is:
+
+$$
+D
+= \frac{`r tex_num(rss_bw[["Interaction"]])` - `r tex_num(rss_bw_sat)`}{`r tex_num(var_bw)`}
+= `r round(dev_bw[["Interaction"]], 2)`
+$$ {#eq-gaussian-deviance-bw}
+
+@fig-gaussian-deviance-bw splits the [residual sums of squares](@sds:def-rss) of four models into the two parts in @thm-gaussian-deviance.
+Only the upper part, which is $\es^2 D$, differs between the models.
+
+::: {#fig-gaussian-deviance-bw}
+
+```{r}
+#| label: gaussian-deviance-bw-plot
+#| fig-height: 3.8
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "Stacked bar chart of the residual sum of squares of four ",
+#|     "birthweight models, in thousands of squared grams. ",
+#|     "Each bar has the same lower part, ", round(rss_bw_sat / 1000),
+#|     ", for the saturated model. The whole bars are ",
+#|     paste(round(rss_bw / 1000), collapse = ", "),
+#|     " for the null, no-interaction, interaction and saturated models."
+#|   )
+rss_parts <- c("Saturated model's RSS", "Excess over the saturated model")
+data.frame(
+  model = factor(rep(names(rss_bw), 2), levels = names(rss_bw)),
+  part = factor(rep(rss_parts, each = 4), levels = rev(rss_parts)),
+  rss = c(rep(rss_bw_sat, 4), rss_bw - rss_bw_sat) / 1000
+) |>
+  ggplot2::ggplot(ggplot2::aes(x = model, y = rss, fill = part)) +
+  ggplot2::geom_col() +
+  ggplot2::labs(
+    x = "Model",
+    y = "Residual sum of squares\n(thousands of squared grams)",
+    fill = ""
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Residual sums of squares](@sds:def-rss) of four birthweight models, split into the [saturated model](#def-saturated-model)'s [residual sum of squares](@sds:def-rss) and the excess over it
+
+:::
+:::

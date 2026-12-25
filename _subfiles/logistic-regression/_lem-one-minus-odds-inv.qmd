@@ -1,0 +1,24 @@
+:::{#lem-one-minus-odds-inv}
+#### One minus inverse-odds
+
+$$1 - \prob = \frac{1}{1+\odds}$$
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+By @thm-odds-to-prob:
+
+$$
+\ba
+1 - \prob &= 1 - \frac{\odds}{1 + \odds}
+\\ &= \frac{\red{1+\odds}}{1 + \odds} - \frac{\teal{\odds}}{1 + \odds}
+\\ &= \frac{\red{(1+\odds)} - \teal{\odds}}{1 + \odds}
+\\ &= \frac{1 + \odds - \odds}{1 + \odds}
+\\ &= \frac{1}{1 + \odds}
+\ea
+$$
+
+:::

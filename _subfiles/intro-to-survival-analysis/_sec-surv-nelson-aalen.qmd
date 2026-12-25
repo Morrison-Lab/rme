@@ -4,7 +4,11 @@
 
 {{< include _subfiles/intro-to-survival-analysis/_thm-var-NA-est.qmd >}}
 
----
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-var-NA-drug6mp.qmd >}}
+
+{{< slidebreak >}}
 
 Since $\surv(t)=\expf{-\cuhaz(t)}$, the Nelson-Aalen cumulative
 hazard estimate can be converted into an alternate estimate of the

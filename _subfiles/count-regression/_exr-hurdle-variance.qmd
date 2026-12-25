@@ -1,0 +1,9 @@
+:::{#exr-hurdle-variance}
+#### Variance of a hurdle Poisson model
+
+In a [hurdle Poisson regression model](#def-hurdle-reg),
+let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$,
+and let $\mean \eqdef \condE{\Outvar}{\vX = \vx, T = t}$ be the [mean](@pds:def-expectation) of $\Outvar$.
+
+Derive the [variance](@pds:def-variance) $\condVar{\Outvar}{\vX = \vx, T = t}$ in terms of $\mean$ and $\mean_0$.
+:::

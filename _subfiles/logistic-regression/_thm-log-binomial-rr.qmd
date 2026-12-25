@@ -1,0 +1,36 @@
+:::{#thm-log-binomial-rr}
+
+#### In a log-binomial model, exponentiated coefficients are risk ratios
+
+In a [log-binomial model](#def-log-binomial-model),
+the [risk ratio](#def-RR) that compares [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$ is:
+
+$$
+\riskratio(\vx,\vxs) = \expf{\dprodf{(\vx - \vxs)}{\vb}}
+$$ {#eq-log-binomial-rr}
+
+:::
+
+::: {.proof}
+
+$$
+\ba
+\riskratio(\vx,\vxs)
+&= \frac{\risk(\vx)}{\risk(\vxs)}
+&& \text{(definition)}
+\\
+&= \frac{\expf{\dprodf{\vx}{\vb}}}{\expf{\dprodf{\vxs}{\vb}}}
+&& \text{(exponentiate the model equation)}
+\\
+&= \expf{\dprodf{\vx}{\vb} - \dprodf{\vxs}{\vb}}
+&& \text{(quotient of exponentials)}
+\\
+&= \expf{\dprodf{(\vx - \vxs)}{\vb}}
+&& \text{(factor out } \vb \text{)}
+\ea
+$$ {#eq-log-binomial-rr-steps}
+
+If $\vx$ and $\vxs$ differ only by one unit of [covariate](#def-predictors) $\predvar_j$,
+the last line is $\expf{\b_j}$.
+
+:::

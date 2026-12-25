@@ -1,0 +1,32 @@
+:::{#fig-weibull-densities}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Six Weibull density curves for t from 0 to 2.5, one for each shape p. The curves for p = 0.25, 0.5, and 1 fall from the start, and the first two shoot up near t = 0. The curves for p = 1.5, 2, and 5 start at 0, rise to a peak, and fall. The curve for p = 5 has the tallest and narrowest peak, near t = 1."
+library(ggplot2)
+weibull_densities <-
+  expand.grid(
+    t = seq(0.01, 2.5, by = 0.01),
+    p = c(0.25, 0.5, 1, 1.5, 2, 5)
+  ) |>
+  dplyr::mutate(
+    density = dweibull(t, shape = p, scale = 1),
+    p = factor(p)
+  )
+ggplot(weibull_densities) +
+  aes(x = t, y = density, color = p) +
+  geom_line() +
+  coord_cartesian(ylim = c(0, 3)) +
+  labs(x = "Time, t", y = "Density,\nf(t)", color = "p") +
+  theme_bw() +
+  theme(
+    axis.title.y = element_text(angle = 0),
+    legend.position = "bottom"
+  )
+```
+
+[Density functions](@pds:def-pdf) of six [Weibull distributions](@pds:def-weibull) with $\lambda = 1$ and different shapes $p$.
+The vertical axis stops at 3,
+because the [density](@pds:def-pdf) grows without [bound](@mds:def-bounded) near $t = 0$ if $p < 1$.
+
+:::

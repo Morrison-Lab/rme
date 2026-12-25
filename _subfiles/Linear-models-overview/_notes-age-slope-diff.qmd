@@ -1,0 +1,6 @@
+:::{.notes}
+$\beta_A$ is the slope of mean birthweight with respect to gestational age, adjusting for sex.
+
+Or we can plug in the definition of slope:
+:::
+$$\regcoef_A = \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}$$ {#eq-lm-parallel-age-slope-diff}

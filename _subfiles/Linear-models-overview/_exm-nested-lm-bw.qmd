@@ -1,0 +1,15 @@
+::: {#exm-nested-lm-bw}
+#### Nested models: `birthweight` data
+
+<!-- no-figure: this example only writes out two model formulas, with no data or results to plot -->
+
+In the `birthweight` example, the **reduced model** has $p_1 = 3$ parameters:
+
+$$\condE{\text{weight}}{\text{sex}, \text{age}} = \b_0 + \b_{\text{sex}} \cdot \text{sex} + \b_A \cdot \text{age}$$ {#eq-nested-bw-reduced}
+
+The **full model** adds an [interaction term](Intro-to-GLMs.qmd#def-interaction-term) ($q = 1$ extra parameter, $p_2 = 4$):
+
+$$\condE{\text{weight}}{\text{sex}, \text{age}} = \b_0 + \b_{\text{sex}} \cdot \text{sex} + \b_A \cdot \text{age} + \b_{AM} \cdot \text{sex} \cdot \text{age}$$ {#eq-nested-bw-full}
+
+$H_0: \b_{AM} = 0$ vs. $H_A: \b_{AM} \neq 0$.
+:::

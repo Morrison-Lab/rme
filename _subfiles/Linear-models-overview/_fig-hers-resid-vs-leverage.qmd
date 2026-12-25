@@ -1,0 +1,10 @@
+:::{#fig-hers-resid-vs-leverage}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Standardized residuals against leverage. Most points have leverage below 0.005 and standardized residuals between about -3 and 7. A few points reach leverages near 0.02. One of them, observation 1526, has a standardized residual near 3, and another, observation 778, has one near -2.2. The blue trend line starts near 0 and falls to about -0.7 at the right end."
+autoplot(hers_lm_diag, which = 5, ncol = 1) |> print()
+```
+
+HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model: [standardized residuals](#def-stred) versus [leverage](@sds:def-leverage)
+:::

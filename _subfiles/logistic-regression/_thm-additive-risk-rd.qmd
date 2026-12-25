@@ -1,0 +1,30 @@
+:::{#thm-additive-risk-rd}
+
+#### In an additive risk model, coefficients are risk differences
+
+In an [additive risk model](#def-additive-risk-model),
+the [risk difference](#def-RD) between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$ is:
+
+$$
+\risk(\vx) - \risk(\vxs) = \dprodf{(\vx - \vxs)}{\vb}
+$$ {#eq-additive-risk-rd}
+
+:::
+
+::: {.proof}
+
+$$
+\ba
+\risk(\vx) - \risk(\vxs)
+&= \dprodf{\vx}{\vb} - \dprodf{\vxs}{\vb}
+&& \text{(model equation)}
+\\
+&= \dprodf{(\vx - \vxs)}{\vb}
+&& \text{(factor out } \vb \text{)}
+\ea
+$$ {#eq-additive-risk-rd-steps}
+
+If $\vx$ and $\vxs$ differ only by one unit of [covariate](#def-predictors) $\predvar_j$,
+the last line is $\b_j$.
+
+:::

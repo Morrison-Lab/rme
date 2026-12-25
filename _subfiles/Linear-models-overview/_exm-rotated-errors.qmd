@@ -1,0 +1,67 @@
+:::{#exm-rotated-errors}
+#### Two errors, rotated by 30 degrees
+
+Take two [errors](@sds:def-noise) with a [standard deviation](@pds:def-sd) of 2.
+Let the first [column of](@lads:def-matrix-column) $\mat{U}$ be the horizontal unit [vector](@lads:def-column-vector),
+and let the second be the vertical one,
+both turned by 30 degrees: <!-- check-term-links: allow: degrees of an angle, not of a polynomial -->
+
+$$
+\mat{U} = \pmat{\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ}
+$$ {#eq-rotation-30}
+
+@fig-rotated-errors shows 1,000 simulated [pairs](@mcs:def-ordered-pair) of [errors](@sds:def-noise), before and after the rotation.
+The cloud on the left has no preferred direction,
+so turning it changes nothing about its shape.
+Dividing by $\s$ then gives each coordinate a [standard deviation](@pds:def-sd) of about 1.
+
+::: {#fig-rotated-errors}
+
+```{r}
+#| label: rotated-errors-plot
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two scatterplots of the same 1,000 simulated points.
+#|   On the left, the two errors form a round cloud around zero,
+#|   mostly within 6 units, with two arrows at a right angle,
+#|   turned 30 degrees counterclockwise from the axes.
+#|   On the right, the rotated and rescaled errors form a round cloud
+#|   mostly within 3 units.
+set.seed(204)
+angle <- pi / 6
+rot <- cbind(c(cos(angle), sin(angle)), c(-sin(angle), cos(angle)))
+sim_errors <- matrix(rnorm(2000, sd = 2), ncol = 2)
+sim_z <- sim_errors %*% rot / 2
+panels <- c("Errors", "Rotated and divided by \u03c3")
+rot_data <- data.frame(
+  x = c(sim_errors[, 1], sim_z[, 1]),
+  y = c(sim_errors[, 2], sim_z[, 2]),
+  panel = factor(rep(panels, each = 1000), levels = panels)
+)
+arrows <- data.frame(
+  xend = 4 * rot[1, ],
+  yend = 4 * rot[2, ],
+  panel = factor(panels[1], levels = panels)
+)
+ggplot2::ggplot(rot_data, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_point(alpha = 0.25) +
+  ggplot2::geom_segment(
+    data = arrows,
+    ggplot2::aes(x = 0, y = 0, xend = xend, yend = yend),
+    arrow = grid::arrow(length = grid::unit(0.1, "inches")),
+    color = "red", linewidth = 1
+  ) +
+  ggplot2::facet_wrap(~panel) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "First coordinate", y = "Second coordinate")
+```
+
+1,000 simulated [pairs](@mcs:def-ordered-pair) of [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) (left, with arrows along the [columns of](@lads:def-matrix-column) $\mat{U}$)
+and the matching pairs $(Z_1, Z_2)$ (right)
+
+:::
+
+In this [simulation](@sds:def-simulation-study),
+the [sample standard deviations](@sds:def-sample-sd) of $Z_1$ and $Z_2$ are `r round(sd(sim_z[, 1]), 2)` and `r round(sd(sim_z[, 2]), 2)`,
+and their [sample correlation](@sds:def-pearson-r) is `r round(cor(sim_z[, 1], sim_z[, 2]), 2)`.
+:::

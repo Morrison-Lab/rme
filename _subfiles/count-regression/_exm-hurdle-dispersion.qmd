@@ -1,0 +1,55 @@
+:::{#exm-hurdle-dispersion}
+#### A hurdle model with too few zeros
+
+```{r}
+#| label: exm-hurdle-few-zeros
+#| code-fold: show
+few_pi <- 0.95
+few_mean0 <- 2
+few_zero <- 1 - few_pi
+few_mean <- few_pi * few_mean0 / (1 - exp(-few_mean0))
+few_var <- few_mean * (1 + few_mean0 - few_mean)
+```
+
+Suppose that $\probs_+ = `r few_pi`$ and $\mean_0 = `r few_mean0`$ at some [covariate pattern](@sds:def-covariate-pattern).
+The [probability](@pds:def-probability) of a zero is `r few_zero`,
+which is smaller than the $\Pois(`r few_mean0`)$ probability, `r round(exp(-few_mean0), 3)`.
+By @cor-hurdle-dispersion, the [variance](@pds:def-variance) is smaller than the [mean](@pds:def-expectation).
+The code gives a mean of `r round(few_mean, 2)` and a variance of `r round(few_var, 2)`.
+@fig-hurdle-few-zeros shows the missing zeros.
+
+::: {#fig-hurdle-few-zeros}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.05 and the Poisson distribution about 0.14. At every count from one up the hurdle bar is about 10 percent taller than the Poisson bar beside it."
+library(ggplot2)
+few_y <- 0:8
+few_data <- data.frame(
+  y = rep(few_y, times = 2),
+  model = rep(
+    c("Hurdle Poisson", "Untruncated Poisson"),
+    each = length(few_y)
+  ),
+  probability = c(
+    ifelse(
+      few_y == 0,
+      few_zero,
+      few_pi * dpois(few_y, few_mean0) / (1 - exp(-few_mean0))
+    ),
+    dpois(few_y, few_mean0)
+  )
+)
+ggplot(few_data) +
+  aes(x = factor(y), y = probability, fill = model) +
+  geom_col(position = "dodge") +
+  labs(x = "Count", y = "Probability", fill = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+A [hurdle Poisson regression model](#def-hurdle-reg) with fewer zeros than its untruncated [Poisson distribution](@pds:def-poisson)
+
+:::
+
+:::

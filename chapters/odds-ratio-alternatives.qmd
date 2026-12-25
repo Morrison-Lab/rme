@@ -76,7 +76,24 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 ### Estimating risk ratios with a log link
 
-{{< include _subfiles/logistic-regression/_sec-non-logistic-bernoulli-models.qmd >}}
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
+{{< include _subfiles/logistic-regression/_def-log-binomial-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-log-binomial-rr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-log-binomial-anthers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-log-binomial-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-poisson-for-binary.qmd >}}
 
 ### Modified Poisson regression
 
@@ -90,6 +107,23 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm-modified-poisson-wcgs.qmd >}}
+
+### Estimating risk differences with an identity link
+
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
+{{< include _subfiles/logistic-regression/_def-additive-risk-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-additive-risk-rd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-additive-risk-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-additive-risk-beetles.qmd >}}
 
 # Quasibinomial
 

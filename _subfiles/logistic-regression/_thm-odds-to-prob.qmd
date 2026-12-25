@@ -1,0 +1,19 @@
+:::{#thm-odds-to-prob}
+
+#### Probability as a function of odds
+
+If $\pi$ is the probability of an event
+and $\omega$ is the corresponding [odds](#def-odds) of that event,
+then:
+
+$$\pi = \frac{\odds}{1+\odds}$${#eq-prob-from-odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+By @thm-prob-to-odds and @sol-odds-to-prob. <!-- check-solution-citations: allow -->
+
+:::
