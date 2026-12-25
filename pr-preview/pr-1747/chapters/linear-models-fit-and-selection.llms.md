@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:44:40 (UTC)
+Last modified: 2026-12-25: 4:47:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2272,33 +2272,50 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 >
 > **Exercise 2 (Coefficient of determination)** (adapted from Kleinbaum et al. [\[2\]](#ref-kleinbaum2014applied), Chapter 7)
 >
-> In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $Y$ on $X$, define:
+> In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $Y$ on $x$, define:
 >
-> $$\text{TSS} = \sum_{i=1}^n (y_i - \bar{y})^2, \qquad
-> \text{RSS} = \sum_{i=1}^n (y_i - \hat{y}_i)^2, \qquad
-> R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}.$$
+> $$\operatorname{TSS}= \sum_{i=1}^{n} (y_i - {\bar{y}})^2, \qquad
+> \operatorname{RSS}= \sum_{i=1}^{n} (y_i - \hat{y}_i)^2, \qquad
+> R^2 = 1 - \frac{\operatorname{RSS}}{\operatorname{TSS}}.
+> \tag{22}$$
 >
-> **(a)** Explain in words what $\text{TSS}$, $\text{RSS}$, and $R^2$ measure.
->
-> **(b)** If $n = 20$, $\text{TSS} = 400$, and $R^2 = 0.75$, compute $\text{RSS}$.
->
-> **(c)** Is a large $R^2$ sufficient to conclude the model is correct? Briefly explain.
+> Explain in words what $\operatorname{TSS}$, $\operatorname{RSS}$, and $R^2$ measure.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
+> *Solution*.
 >
-> - $\text{TSS}$ ([total sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-tss)): the total variability in $Y$ around its sample mean $\bar{y}$, ignoring the predictor $X$.
-> - $\text{RSS}$ ([residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)): the residual variability in $Y$ remaining after accounting for the linear regression on $X$. Smaller values indicate a better-fitting model.
-> - $R^2$: the proportion of the total variability in $Y$ explained by the linear regression on $X$. $R^2 = 0$ means $X$ explains none of the variation; $R^2 = 1$ means $X$ perfectly predicts $Y$.
+> - The [total sum of squares](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-tss) $\operatorname{TSS}$ is the total variability in $Y$ around its sample mean ${\bar{y}}$, ignoring the predictor $x$.
+> - The [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$ is the residual variability in $Y$ remaining after accounting for the linear regression on $x$. Smaller values indicate a better-fitting model.
+> - $R^2$: the proportion of the total variability in $Y$ explained by the linear regression on $x$. $R^2 = 0$ means $x$ explains none of the variation. $R^2 = 1$ means $x$ perfectly predicts $Y$.
+
+> **NOTE:**
 >
-> **(b)**
+> **Exercise 3 (Computing the residual sum of squares)** Consider the quantities of [Exercise 2](#exr-prac-r2) with
 >
-> $$\text{RSS} = \text{TSS} \times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100$$
+> $$\begin{aligned}
+> n&= 20 \\
+> \operatorname{TSS}&= 400 \\
+> R^2 &= 0.75.
+> \end{aligned}
+> \tag{23}$$
 >
-> **(c)**
+> Compute the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$.
+
+> **NOTE:**
 >
-> No. A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained, but does not guarantee the model is correctly specified. For example:
+> *Solution*. $$\operatorname{RSS}= \operatorname{TSS}\times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (Interpreting a large coefficient of determination)** Consider the [coefficient of determination](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) $R^2$ of [Exercise 2](#exr-prac-r2).
+>
+> Explain briefly whether a large $R^2$ is sufficient to conclude the model is correct.
+
+> **NOTE:**
+>
+> *Solution*. No: a large $R^2$ is not sufficient to conclude the model is correct. A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained, but does not guarantee the model is correctly specified. For example:
 >
 > - The true relationship may be nonlinear, and a high $R^2$ can still be achieved with a linear model over a limited range.
 > - Important [confounders](../chapters/causal-inference.llms.md#def-confounder) or interaction terms may be omitted.

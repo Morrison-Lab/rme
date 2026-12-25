@@ -3189,6 +3189,16 @@
    "position": 2
   },
   {
+   "id": "rme/generalized-additive-models#def-deviance-explained",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-deviance-explained",
+   "kind": "def",
+   "title": "Deviance explained",
+   "external": false,
+   "position": 13
+  },
+  {
    "id": "rme/generalized-additive-models#def-distributional-regression",
    "site": "rme",
    "page": "generalized-additive-models",
@@ -3306,7 +3316,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3316,7 +3326,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -5406,7 +5416,7 @@
    "kind": "def",
    "title": "Collinearity",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "rme/predictor-selection#def-descriptive-modeling",
@@ -5429,6 +5439,26 @@
    "position": 0
   },
   {
+   "id": "rme/predictor-selection#def-instrumental-variable",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "def-instrumental-variable",
+   "kind": "def",
+   "title": "Instrumental variable",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/predictor-selection#def-modified-disjunctive-cause",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "def-modified-disjunctive-cause",
+   "kind": "def",
+   "title": "Modified disjunctive cause criterion",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/predictor-selection#def-vif",
    "site": "rme",
    "page": "predictor-selection",
@@ -5436,7 +5466,7 @@
    "kind": "def",
    "title": "Variance inflation factor, VIF",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "rme/predictor-selection#thm-omit-weak-covariate",
@@ -5456,7 +5486,7 @@
    "kind": "thm",
    "title": "Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
@@ -8469,6 +8499,14 @@
    "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
+   "rme/generalized-additive-models#def-deviance-explained",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/generalized-additive-models#def-deviance-explained",
+   "rme/linear-models-fit-and-selection#def-null-deviance"
+  ],
+  [
    "rme/generalized-additive-models#def-distributional-regression",
    "mds/calculus-derivatives#def-smooth-function"
   ],
@@ -8931,10 +8969,6 @@
   [
    "rme/intro-multilevel-models#def-random-effect",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "rme/intro-multilevel-models#def-random-effect",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "rme/intro-multilevel-models#def-shrinkage",
@@ -10199,6 +10233,22 @@
   [
    "rme/predictor-selection#def-explanatory-modeling",
    "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/predictor-selection#def-instrumental-variable",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/predictor-selection#def-modified-disjunctive-cause",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/predictor-selection#def-modified-disjunctive-cause",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/predictor-selection#def-modified-disjunctive-cause",
+   "rme/predictor-selection#def-instrumental-variable"
   ],
   [
    "rme/predictor-selection#def-vif",
