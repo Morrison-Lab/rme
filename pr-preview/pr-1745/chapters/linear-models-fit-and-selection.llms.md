@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:19:17 (UTC)
+Last modified: 2026-12-25: 5:16:29 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -676,7 +676,7 @@ $$D = 2\sum_{i=1}^n
 
 > **NOTE:**
 >
-> **Example 5 (Binomial deviance for the beetle mortality data)** In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the [beetle mortality data](../chapters/Intro-to-GLMs.llms.md#fig-beetles_1a). [Figure 4](#fig-binomial-deviance) shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. We compute the [deviance](#def-deviance) from [Equation 4](#eq-binomial-deviance), and compare it with the deviance that R reports:
+> **Example 5 (Binomial deviance for the beetle mortality data)** In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the [beetle mortality data](../chapters/Intro-to-GLMs.llms.md#fig-beetles-mortality). [Figure 4](#fig-binomial-deviance) shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. We compute the [deviance](#def-deviance) from [Equation 4](#eq-binomial-deviance), and compare it with the deviance that R reports:
 >
 > Show R code
 >
@@ -911,7 +911,7 @@ For explanatory models, variable inclusion should not rely on automated algorith
 
 In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.
 
-In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -1450,7 +1450,7 @@ anova(full_model, reduced_model)
 
 When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) is modest, we can use **best subset selection**. For each model size $k = 0, 1, \ldots, p$, we fit all $\binom{p}{k}$ models and keep the best model of size $k$ (e.g., by lowest RSS in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)).
 
-Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), $C_p$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise).
+Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), $C_p$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise).
 
 For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[13\]](#ref-james2013introduction).
 
@@ -1477,18 +1477,18 @@ hers_best_subset$metrics |>
 
 ## 2.4 Stepwise regression
 
-[Stepwise](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
+[Stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
 
 > **WARNING:**
 >
-> [Stepwise regression](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise) has several known problems:
+> [Stepwise regression](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) has several known problems:
 >
 > - It tends to select too many variables ([overfitting](../chapters/predictor-selection.llms.md#def-overfitting))
 > - [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are biased after selection
 > - It ignores model uncertainty
 > - Results can be unstable across different samples
 >
-> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/predictor-selection.llms.md#sec-pred-sel-lasso) (like Lasso), or subject-matter knowledge instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
+> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) (like [Lasso](../chapters/automated-predictor-selection.llms.md#def-lasso)), or subject-matter knowledge instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
 
 Show R code
 
@@ -1546,7 +1546,7 @@ olsrr::ols_step_both_aic(full_model)
 
 ## 2.5 Lasso
 
-[Lasso](../chapters/predictor-selection.llms.md#sec-pred-sel-lasso) is a penalized regression method that shrinks coefficient estimates toward zero. It adds an $L_1$ penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.
+[Lasso](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) is a penalized regression method that shrinks coefficient estimates toward zero. It adds an $L_1$ penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.
 
 As the tuning parameter $\lambda$ increases, more coefficients are shrunken strongly, and some become exactly zero. So lasso both regularizes the model and performs variable selection. In practice, $\lambda$ is usually chosen by [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv) to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error).
 
@@ -2272,33 +2272,50 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 >
 > **Exercise 2 (Coefficient of determination)** (adapted from Kleinbaum et al. [\[2\]](#ref-kleinbaum2014applied), Chapter 7)
 >
-> In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $Y$ on $X$, define:
+> In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $Y$ on $x$, define:
 >
-> $$\text{TSS} = \sum_{i=1}^n (y_i - \bar{y})^2, \qquad
-> \text{RSS} = \sum_{i=1}^n (y_i - \hat{y}_i)^2, \qquad
-> R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}.$$
+> $$\operatorname{TSS}= \sum_{i=1}^{n} (y_i - {\bar{y}})^2, \qquad
+> \operatorname{RSS}= \sum_{i=1}^{n} (y_i - \hat{y}_i)^2, \qquad
+> R^2 = 1 - \frac{\operatorname{RSS}}{\operatorname{TSS}}.
+> \tag{22}$$
 >
-> **(a)** Explain in words what $\text{TSS}$, $\text{RSS}$, and $R^2$ measure.
->
-> **(b)** If $n = 20$, $\text{TSS} = 400$, and $R^2 = 0.75$, compute $\text{RSS}$.
->
-> **(c)** Is a large $R^2$ sufficient to conclude the model is correct? Briefly explain.
+> Explain in words what $\operatorname{TSS}$, $\operatorname{RSS}$, and $R^2$ measure.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
+> *Solution*.
 >
-> - $\text{TSS}$ ([total sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-tss)): the total variability in $Y$ around its sample mean $\bar{y}$, ignoring the predictor $X$.
-> - $\text{RSS}$ ([residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)): the residual variability in $Y$ remaining after accounting for the linear regression on $X$. Smaller values indicate a better-fitting model.
-> - $R^2$: the proportion of the total variability in $Y$ explained by the linear regression on $X$. $R^2 = 0$ means $X$ explains none of the variation; $R^2 = 1$ means $X$ perfectly predicts $Y$.
+> - The [total sum of squares](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-tss) $\operatorname{TSS}$ is the total variability in $Y$ around its sample mean ${\bar{y}}$, ignoring the predictor $x$.
+> - The [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$ is the residual variability in $Y$ remaining after accounting for the linear regression on $x$. Smaller values indicate a better-fitting model.
+> - $R^2$: the proportion of the total variability in $Y$ explained by the linear regression on $x$. $R^2 = 0$ means $x$ explains none of the variation. $R^2 = 1$ means $x$ perfectly predicts $Y$.
+
+> **NOTE:**
 >
-> **(b)**
+> **Exercise 3 (Computing the residual sum of squares)** Consider the quantities of [Exercise 2](#exr-prac-r2) with
 >
-> $$\text{RSS} = \text{TSS} \times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100$$
+> $$\begin{aligned}
+> n&= 20 \\
+> \operatorname{TSS}&= 400 \\
+> R^2 &= 0.75.
+> \end{aligned}
+> \tag{23}$$
 >
-> **(c)**
+> Compute the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$.
+
+> **NOTE:**
 >
-> No. A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained, but does not guarantee the model is correctly specified. For example:
+> *Solution*. $$\operatorname{RSS}= \operatorname{TSS}\times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (Interpreting a large coefficient of determination)** Consider the [coefficient of determination](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) $R^2$ of [Exercise 2](#exr-prac-r2).
+>
+> Explain briefly whether a large $R^2$ is sufficient to conclude the model is correct.
+
+> **NOTE:**
+>
+> *Solution*. No: a large $R^2$ is not sufficient to conclude the model is correct. A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained, but does not guarantee the model is correctly specified. For example:
 >
 > - The true relationship may be nonlinear, and a high $R^2$ can still be achieved with a linear model over a limited range.
 > - Important [confounders](../chapters/causal-inference.llms.md#def-confounder) or interaction terms may be omitted.
