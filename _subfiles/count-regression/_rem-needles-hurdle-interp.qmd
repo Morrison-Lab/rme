@@ -1,0 +1,23 @@
+:::{#rem-needles-hurdle-interp}
+#### Reading the two homelessness estimates
+
+```{r}
+#| include: false
+hurdle_or <- exp(-glmmTMB::fixef(hurdle_nb)$zi[["homelesshomeless"]])
+hurdle_ratio <- exp(glmmTMB::fixef(hurdle_nb)$cond[["homelesshomeless"]])
+hurdle_n_pos <- sum(needles_used$shared_syr > 0)
+```
+
+The zero-inflation half of @tbl-hurdle-nb models the [probability](@pds:def-probability) of a zero.
+Its [odds ratio](binary-outcome-associations.qmd#def-OR) for homelessness is therefore the inverse of the one for sharing at least one syringe:
+the estimated [odds](@sds:def-odds) of sharing are `r round(hurdle_or, 2)` times as high for homeless participants as for the others.
+
+The count half gives a ratio of `r round(hurdle_ratio, 2)` for homelessness, with the other [covariates](@sds:def-covariate) held fixed.
+That number compares the two [means](@pds:def-expectation) *before* truncation.
+It is not the ratio of the mean number of syringes among people who shared,
+because truncation raises a small mean by a larger factor than a large one (@thm-ztp-mean).
+
+Only `r hurdle_n_pos` participants in the fit shared any syringes,
+and the count half has `r length(glmmTMB::fixef(hurdle_nb)$cond)` coefficients,
+so its estimates are imprecise.
+:::

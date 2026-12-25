@@ -1,0 +1,3 @@
+The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separate [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+and their [log-likelihood](@sds:def-loglik) separates too.
+We can therefore fit each part by itself.

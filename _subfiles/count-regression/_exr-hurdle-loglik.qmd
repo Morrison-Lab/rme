@@ -1,0 +1,11 @@
+:::{#exr-hurdle-loglik}
+#### Log-likelihood of a hurdle Poisson model
+
+Suppose that $\nobs$ [independent](@pds:def-indpt) [counts](@sds:def-count) $\outvar_1, \ldots, \outvar_{\nobs}$
+follow a [hurdle Poisson regression model](#def-hurdle-reg).
+Let $\vecf{\g}$ be the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) of the first part and $\vb$ the coefficients of the second part.
+For each observation $\iobs$, let $\probs_{+\iobs}(\vecf{\g})$ be the [probability](@pds:def-probability) of a positive count,
+and let $\Lik_{+\iobs}(\vb)$ be the [zero-truncated Poisson](#def-zero-truncated-poisson) probability of $\outvari$.
+
+Write the [log-likelihood](@sds:def-loglik) as a sum of one term that depends only on $\vecf{\g}$ and one that depends only on $\vb$.
+:::

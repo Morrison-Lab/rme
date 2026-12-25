@@ -1,0 +1,46 @@
+:::{#exm-hurdle-loglik}
+#### Fitting the two parts for the needle-sharing data
+
+<!-- no-figure: the result is two pairs of log-likelihoods and estimates that agree -->
+
+For the [needle-sharing study](count-regression.qmd#example-needle-sharing),
+the code fits a [hurdle Poisson regression model](#def-hurdle-reg) in one call,
+and then fits its two parts separately.
+In `glmmTMB()`, `ziformula` describes the [probability](@pds:def-probability) of a zero, not of a positive [count](@sds:def-count),
+so the signs of its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) are the reverse of the signs in @def-hurdle-reg.
+
+```{r}
+#| label: exm-hurdle-loglik-fit
+#| code-fold: show
+hurdle_formula <- shared_syr ~ homeless +
+  age + sex + ethn + polydrug + hivstat + sexabuse + hplsns
+hurdle_pois <- glmmTMB::glmmTMB(
+  hurdle_formula,
+  ziformula = ~ homeless,
+  family = glmmTMB::truncated_poisson,
+  data = needles
+)
+stopifnot(hurdle_pois$fit$convergence == 0, hurdle_pois$sdr$pdHess)
+
+# the same participants, without missing covariates
+needles_used <- model.frame(hurdle_pois)
+part1 <- glm(
+  shared_syr > 0 ~ homeless,
+  family = stats::binomial,
+  data = needles_used
+)
+part2 <- glmmTMB::glmmTMB(
+  hurdle_formula,
+  family = glmmTMB::truncated_poisson,
+  data = subset(needles_used, shared_syr > 0)
+)
+stopifnot(part1$converged, part2$fit$convergence == 0, part2$sdr$pdHess)
+```
+
+The logistic and zero-truncated fits have log-likelihoods `r round(as.numeric(logLik(part1)), 2)` and `r round(as.numeric(logLik(part2)), 2)`,
+which add up to `r round(as.numeric(logLik(part1)) + as.numeric(logLik(part2)), 2)`.
+The single call gives `r round(as.numeric(logLik(hurdle_pois)), 2)`.
+The [estimated](@sds:def-estimate) coefficient of homelessness in the first part
+is `r round(coef(part1)[["homelesshomeless"]], 3)` in the separate fit,
+and `r round(-glmmTMB::fixef(hurdle_pois)$zi[["homelesshomeless"]], 3)` in the single call after we reverse its sign.
+:::

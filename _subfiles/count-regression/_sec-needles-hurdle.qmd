@@ -1,0 +1,19 @@
+Overdispersion remains among the positive [counts](@sds:def-count) of shared syringes,
+so we also fit a hurdle model whose second part is a zero-truncated [negative binomial distribution](@pds:def-nb).
+@tbl-hurdle-nb gives the [estimates](@sds:def-estimate).
+
+```{r}
+#| tbl-cap: "Hurdle negative binomial model for the needle-sharing data"
+#| label: tbl-hurdle-nb
+hurdle_nb <- glmmTMB::glmmTMB(
+  hurdle_formula,
+  ziformula = ~ homeless,
+  family = glmmTMB::truncated_nbinom2,
+  data = needles
+)
+stopifnot(hurdle_nb$fit$convergence == 0, hurdle_nb$sdr$pdHess)
+
+hurdle_nb |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
