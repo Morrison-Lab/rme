@@ -1,7 +1,7 @@
 :::{.notes}
 Recall [Model @eq-lm-parallel]:
 :::
-$$ E[Y|M=m,A=a] = \mu(m,a) = \beta_0 + \beta_M m + \beta_A a $$
+$$ \condE{\Outvar}{M=m, A=a} = \mu(m,a) = \beta_0 + \beta_M m + \beta_A a $$
 
 Slope (of the mean with respect to age) for males:
 $$
@@ -54,7 +54,7 @@ $\beta_A$ is the slope of mean birthweight with respect to gestational age, adju
 
 Or we can plug in the definition of slope:
 :::
-$$\beta_A = E[Y|M = m, A = a+1] - E[Y|M = m, A = a]$$
+$$\beta_A = \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}$$
 
 
 :::{.notes}
@@ -84,23 +84,23 @@ The model is undefined for $m \notin \set{0,1}$, so the [derivative](https://mor
 
 $$
 \begin{aligned}
-E[Y|M = 1,A = a] &= \beta_0 + \red{\beta_M} 1 + \beta_A a \\
+\condE{\Outvar}{M=1, A=a} &= \beta_0 + \red{\beta_M} 1 + \beta_A a \\
 & = \beta_0 + \red{\beta_M} + \beta_A a \\
-E[Y|M = 0,A = a] &= \beta_0 + \red{\beta_M} 0 + \beta_A a \\
+\condE{\Outvar}{M=0, A=a} &= \beta_0 + \red{\beta_M} 0 + \beta_A a \\
 & = \beta_0 + \beta_A a
 \end{aligned}
 $$
 So:
 $$
 \begin{aligned}
-E[Y|M = 1,A = a] - E[Y|M = 0,A = a] &= (\beta_0 + \red{\beta_M} + \beta_A a) - (\beta_0 + \beta_A a) \\
+\condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a} &= (\beta_0 + \red{\beta_M} + \beta_A a) - (\beta_0 + \beta_A a) \\
 &= \red{\beta_M}
 \end{aligned}
 $$
 Therefore:
 $$
 \ba
-\beta_M &= E[Y|M = 1,A = a] - E[Y|M = 0,A = a]\\
+\beta_M &= \condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a}\\
 & =\mu(1,a) - \mu(0,a)\\
 \ea
 $$

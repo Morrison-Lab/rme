@@ -349,7 +349,7 @@ $$
 -   The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) event time can be tricky to calculate:
 
 $$
-\hat{\text{E}}[T|X=x] = \int_{t=0}^{\infty} \esurv(t)dt
+\eE{T \given \vX = \vx} = \int_{t=0}^{\infty} \esurv(t \given \vx) \, dt
 $$
 
 ### Wide prediction intervals

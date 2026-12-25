@@ -161,7 +161,7 @@ pred_female_alt <- predict(bw_lm1, newdata = tibble(sex = "female", age = 36))
 
 $$
 \ba
-E[Y|M = 0, A = 36] 
+\condE{\Outvar}{M=0, A=36} 
 &= \beta_0 + \paren{\beta_M \cdot 0}+ \paren{\beta_A \cdot 36} \\
 &= `r coef(bw_lm1)["(Intercept)"]` + \paren{`r coef(bw_lm1)["sexmale"]` \cdot 0} 
 + \paren{`r coef(bw_lm1)["age"]` \cdot 36} \\
@@ -199,7 +199,7 @@ pred_male <-
 
 $$
 \ba
-E[Y|M = 1, A = 36] 
+\condE{\Outvar}{M=1, A=36} 
 &= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 \\
 &=  `r pred_male`
 \ea
@@ -221,7 +221,7 @@ coef(bw_lm1)
 
 $$
 \begin{aligned}
-& E[Y|M = 1, A = 36] - E[Y|M = 0, A = 36]\\
+& \condE{\Outvar}{M=1, A=36} - \condE{\Outvar}{M=0, A=36}\\
 &= 
 `r pred_male` - `r pred_female`\\
 &=
@@ -233,7 +233,7 @@ Shortcut:
 
 $$
 \begin{aligned}
-& E[Y|M = 1, A = 36] - E[Y|M = 0, A = 36]\\
+& \condE{\Outvar}{M=1, A=36} - \condE{\Outvar}{M=0, A=36}\\
 &= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36) - 
 (\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36) \\
 &= \beta_M \\ 
@@ -255,7 +255,7 @@ $$
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-9.qmd >}}
 
-$$E[Y|S=s,A=a] = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m)$$ {#eq-BW-lm-interact}
+$$\condE{\Outvar}{M=m, A=a} = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m)$$ {#eq-BW-lm-interact}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-10.qmd >}}
 
@@ -269,10 +269,10 @@ $$E[Y|S=s,A=a] = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m)$$ {#eq-
 
 ---
 
-Here's another way we could rewrite this model (by collecting terms involving $S$):
+Here's another way we could rewrite this model (by collecting terms involving $M$):
 
 $$
-E[Y|M,A] = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
+\condE{\Outvar}{M, A} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 $$
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-12.qmd >}}
@@ -320,7 +320,7 @@ pred_female <- coef(bw_lm2)["(Intercept)"] + coef(bw_lm2)["age"] * 36
 ```
 
 $$
-E[Y|M = 0, A = 36] = 
+\condE{\Outvar}{M=0, A=36} = 
 \beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot (0 * 36) 
 =  `r pred_female`
 $$ 
@@ -357,7 +357,7 @@ pred_male <-
 
 $$
 \ba
-E[Y|M = 1, A = 36]
+\condE{\Outvar}{M=1, A=36}
 &= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36\\
 &= `r pred_male`
 \ea
@@ -375,7 +375,7 @@ $$
 
 $$
 \begin{aligned}
-& E[Y|M = 1, A = 36] - E[Y|M = 0, A = 36]\\ 
+& \condE{\Outvar}{M=1, A=36} - \condE{\Outvar}{M=0, A=36}\\ 
 &= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36)\\ 
 &\ \ \ \ \  -(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot 0 \cdot 36) \\
 &= \beta_M + \beta_{AM}\cdot 36\\

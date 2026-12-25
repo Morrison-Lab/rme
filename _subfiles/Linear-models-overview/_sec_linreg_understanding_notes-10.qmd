@@ -1,5 +1,5 @@
 ::: notes
-Now, the slope of mean birthweight $E[Y|A,S]$ 
+Now, the slope of mean birthweight $\condE{\Outvar}{M, A}$
 with respect to gestational age $A$ 
-depends on the value of sex $S$.
+depends on sex, through the indicator $M$ for male.
 :::
