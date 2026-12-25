@@ -4,9 +4,9 @@
 <!-- one-point-remark-ok: the one point is the two-group form of the test -->
 
 For [simple linear regression](@sds:def-slr),
-@kutner2005applied [pp. 116--117] splits the [observations](@sds:def-observation) into two groups,
+@kutner2005applied [pp. 116--117] split the [observations](@sds:def-observation) into two groups,
 one with low values of the [predictor](Intro-to-GLMs.qmd#def-predictors) and one with high values,
-and applies the [pooled two-sample t-test](@sds:def-pooled-t-test)
+and apply the [pooled two-sample t-test](@sds:def-pooled-t-test)
 to the absolute [deviations](@pds:def-deviation) $z_{gi}$ from the group [medians](@sds:def-sample-median):
 
 $$
