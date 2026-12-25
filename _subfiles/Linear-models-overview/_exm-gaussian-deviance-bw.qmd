@@ -17,6 +17,7 @@ dev_bw <- (rss_bw - rss_bw_sat) / var_bw
 tex_num <- function(x) {
   round(x) |> format(big.mark = "{,}", scientific = FALSE)
 }
+round(dev_bw, 2)
 ```
 
 In the birthweight [data](@sds:def-data-set), some babies have the same sex and gestational age,

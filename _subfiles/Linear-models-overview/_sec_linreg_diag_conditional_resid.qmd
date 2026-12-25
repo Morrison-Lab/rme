@@ -65,6 +65,7 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 hers_leverage <- hatvalues(hers_lm_diag)
 hers_cooks <- cooks.distance(hers_lm_diag)
 hers_top <- which.max(hers_cooks) |> names()
+hers_cooks[hers_top]
 ```
 
 @fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).

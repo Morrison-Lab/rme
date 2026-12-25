@@ -20,6 +20,7 @@ df_full <- n_bw - ncol(x_full)
 f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
 f_crit <- qf(0.95, 1, df_full)
 f_false_pos <- mean(f_null > f_crit)
+f_false_pos
 ```
 
 @fig-partial-F-null-bw compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](@sds:def-f-dist) in @thm-partial-F-null-dist.
