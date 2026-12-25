@@ -1,0 +1,15 @@
+:::{#def-observation-indicator}
+#### Observation indicator, response indicator
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section defines the indicator -->
+
+The **observation indicator** of a variable $\Outvar$,
+also called the **response indicator**,
+is the [indicator variable](@sds:def-indicator-variable) $R$ for whether $\Outvar$ was recorded
+[@vittinghoff2e, Section 11.2.1]:
+
+$$
+R \eqdef \indicp{\Outvar \text{ is observed}}
+$$ {#eq-observation-indicator}
+
+:::

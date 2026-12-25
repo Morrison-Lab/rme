@@ -58,6 +58,7 @@ book:
        - chapters/automated-predictor-selection.qmd
        - chapters/intro-multilevel-models.qmd
        - chapters/generalized-additive-models.qmd
+       - chapters/incomplete-data.qmd
        - chapters/spatial-statistics.qmd
     - part: chapters/time-to-event-models.qmd
       chapters:
