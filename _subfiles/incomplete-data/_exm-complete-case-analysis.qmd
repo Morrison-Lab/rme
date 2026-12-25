@@ -1,0 +1,62 @@
+:::{#exm-complete-case-analysis}
+#### A regression model in HERS
+
+```{r}
+#| label: complete-case-counts
+#| code-fold: true
+ldl_model_variables <- c(
+  "LDL1", "LDL", "HT", "BMI", "drinkany", "globrat"
+)
+ldl_model_data <- hers_all[ldl_model_variables]
+n_incomplete <- sum(!complete.cases(ldl_model_data))
+n_missing <- colSums(is.na(ldl_model_data))
+```
+
+Suppose we regress year 1 LDL on baseline LDL, treatment arm, BMI, alcohol use, and self-rated health. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+@fig-complete-case-counts shows how many values are missing.
+Together they leave `r n_incomplete` of `r format(nrow(hers_all), big.mark = ",")` women incomplete.
+
+By default, `lm()` does a [complete-case analysis](#def-complete-case-analysis).
+It drops those women without a warning:
+
+```{r}
+#| label: complete-case-fit
+#| code-fold: show
+ldl_fit <- lm(
+  LDL1 ~ LDL + HT + BMI + drinkany + factor(globrat),
+  data = hers_all
+)
+nobs(ldl_fit)
+```
+
+:::{#fig-complete-case-counts}
+
+```{r}
+#| label: complete-case-counts-plot
+#| code-fold: true
+#| fig-height: 3.2
+#| fig-alt: >
+#|   Horizontal bars of the number of women with a missing value. Any
+#|   variable is the longest bar, at just over 170, then year 1 LDL at
+#|   155, baseline LDL at 11, and BMI, self-rated health, and alcohol use
+#|   at 5 or fewer. Treatment arm has none.
+data.frame(
+  variable = c(
+    "year 1 LDL", "baseline LDL", "treatment arm", "BMI",
+    "alcohol use", "self-rated health", "any variable"
+  ),
+  missing = c(n_missing, n_incomplete)
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = missing, y = reorder(variable, missing)) +
+  ggplot2::geom_col(fill = "#1F82C0") +
+  ggplot2::geom_text(ggplot2::aes(label = missing), hjust = -0.2) +
+  ggplot2::scale_x_continuous(expand = c(0, 0, 0.1, 0)) +
+  ggplot2::labs(x = "Women with a missing value", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+Missing values in the variables of a [regression model](Intro-to-GLMs.qmd#def-regression-model) for year 1 LDL in HERS.
+
+:::
+:::

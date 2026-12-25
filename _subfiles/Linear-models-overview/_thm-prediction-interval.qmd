@@ -1,0 +1,144 @@
+:::{#thm-prediction-interval}
+#### Prediction interval: with probability $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error
+
+Suppose that the conditions of @thm-prediction-error-mean hold,
+and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](#def-linear-predictor).
+Choose a miss [probability](@pds:def-probability) $\alpha \in (0, 1)$.
+Let $\es^2 \eqdef \frac{\RSS}{\nobs - p}$ be the [estimate](@sds:def-estimate) of the [residual variance](@sds:def-irreducible-error) $\ss$,
+where $\RSS$ is the [residual sum of squares](@sds:def-rss) at $\evb$.
+Let $\HSE{\Outvar^* - \hat{\Outvar}^*}$ be the [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se.
+Let $t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ be the $1 - \frac{\alpha}{2}$ [quantile](@pds:def-quantile-function) <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
+Then the following [interval](@mcs:def-interval) is a $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) for the [new observation](@pds:def-new-observation) $\Outvar^*$
+[@kutner2005applied, Section 6.7, p. 230]:
+
+$$
+\paren{
+\hat{\Outvar}^*
+\pm
+t_{\nobs-p}\paren{1 - \frac{\alpha}{2}} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+\cdot
+\HSE{\Outvar^* - \hat{\Outvar}^*}
+}
+$$ {#eq-prediction-interval}
+:::
+
+::: proof
+Let $h^* \eqdef \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}$.
+Then the [variance](@pds:def-variance) of the [prediction error](@pds:def-prediction-error) in @eq-prediction-var is $\ss(1 + h^*)$,
+and its [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se is $\es\sqrt{1 + h^*}$.
+
+*The [numerator](@mds:def-numerator).*
+Since $\eps^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\stprod{\mX}}}$
+are both [Gaussian](@pds:def-normal) and are [independent](@pds:def-indpt),
+the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^* = \eps^* - \tp{(\vxs)}\devof{\evb}{\vb}$
+is also Gaussian,
+with [mean](@pds:def-expectation) 0 and variance $\ss(1 + h^*)$.
+Dividing by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) [random variable](@pds:def-random-variable):
+
+$$
+Z \eqdef \frac{\Outvar^* - \hat{\Outvar}^*}{\s\sqrt{1 + h^*}} \sim \ndist{0, 1}
+$$ {#eq-prediction-z}
+
+*The [denominator](@mds:def-denominator).*
+In a [Gaussian linear regression model](#def-lm-general-form),
+the [estimate](@sds:def-estimate) $\es^2$ of the [residual variance](@sds:def-irreducible-error) is [independent](@pds:def-indpt) of $\evb$.
+Multiplied by $(\nobs - p)/\ss$,
+it has a [chi-square distribution](@sds:def-chi-square-dist)
+[@hastie2009esl2e, Section 3.2, p. 47]:
+
+$$
+V \eqdef \frac{(\nobs-p)\,\es^2}{\ss} \sim \dchisq_{\nobs-p}
+$$ {#eq-prediction-chisq}
+
+The [noise](@sds:def-noise) $\eps^*$ is independent of the [training data](@sds:def-training-set),
+so it is independent of the pair $(\evb, \es^2)$.
+Since $\evb$ and $\es^2$ are also independent of each other,
+$\eps^*$, $\evb$, and $\es^2$ are [mutually independent](@pds:def-indpt).
+$Z$ depends only on $\eps^*$ and $\evb$, and $V$ depends only on $\es^2$,
+so $V$ is independent of $Z$.
+
+*Putting them together.*
+Dividing a [standard Gaussian](@pds:def-std-normal) variable by the [square root](@mds:def-square-root) of an [independent](@pds:def-indpt) [chi-square](@sds:def-chi-square-dist) variable over its [degrees of freedom](@sds:def-t-dist)
+gives a variable with a [$t$ distribution](@sds:def-t-dist),
+so $Z / \sqrt{V/(\nobs-p)} \sim t_{\nobs-p}$.
+The unknown $\s$ cancels from this [ratio](@mds:def-ratio):
+
+$$
+\ba
+\frac{Z}{\sqrt{V/(\nobs-p)}}
+&= \frac{Z}{\sqrt{\frac{(\nobs-p)\,\es^2}{\ss} \cdot \frac{1}{\nobs-p}}}
+&& \text{(substitute } V \text{)}
+\\
+&= \frac{Z}{\sqrt{\es^2/\ss}}
+&& \text{(cancel } \nobs - p \text{)}
+\\
+&= \frac{Z}{\es/\s}
+&& \text{(take the square root)}
+\\
+&= \frac{\s}{\es} Z
+&& \text{(divide by a fraction)}
+\\
+&= \frac{\s}{\es} \cdot \frac{\Outvar^* - \hat{\Outvar}^*}{\s\sqrt{1 + h^*}}
+&& \text{(substitute } Z \text{)}
+\\
+&= \frac{\Outvar^* - \hat{\Outvar}^*}{\es\sqrt{1 + h^*}}
+&& \text{(cancel } \s \text{)}
+\\
+&= \frac{\Outvar^* - \hat{\Outvar}^*}{\HSE{\Outvar^* - \hat{\Outvar}^*}}
+&& \text{(estimated standard error)}
+\ea
+$$ {#eq-prediction-t}
+
+*Solving for the [new observation](@pds:def-new-observation).*
+[Denote](@mcs:def-denotes) $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+Let $T$ be the [ratio](@mds:def-ratio) in @eq-prediction-t.
+It has a [$t$ distribution](@sds:def-t-dist),
+which is [continuous](@pds:def-continuous-rv) and has the same [density](@pds:def-pdf) at $-u$ as at $u$,
+so its two tails have the same [probability](@pds:def-probability):
+
+$$
+\Prf{T \le -q} = \Prf{T \ge q}
+$$ {#eq-prediction-t-tails}
+
+First we find the probability that $T$ is between $-q$ and $q$:
+
+$$
+\ba
+\Prf{T \in \sb{-q, q}}
+&= \Prf{T \le q} - \Prf{T \le -q}
+&& \text{(} T \text{ is continuous)}
+\\
+&= \Prf{T \le q} - \Prf{T \ge q}
+&& \text{(equal tails)}
+\\
+&= \Prf{T \le q} - \paren{1 - \Prf{T \le q}} % <!-- check-macro-expansions: allow: a complement, not a deviation -->
+&& \text{(complement)}
+\\
+&= \paren{1 - \frac{\alpha}{2}} - \paren{1 - \paren{1 - \frac{\alpha}{2}}} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
+&& \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
+\\
+&= \paren{1 - \frac{\alpha}{2}} - \frac{\alpha}{2} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
+&& \text{(subtract inside the parentheses)}
+\\
+&= 1 - \alpha
+&& \text{(subtract)}
+\ea
+$$ {#eq-prediction-t-prob}
+
+Then we solve for $\Outvar^*$ inside the probability:
+
+$$
+\ba
+1 - \alpha
+&= \Prf{\frac{\Outvar^* - \hat{\Outvar}^*}{\hat{s}} \in \sb{-q, q}}
+&& \text{(substitute } T \text{)}
+\\
+&= \Prf{\Outvar^* - \hat{\Outvar}^* \in \sb{-q\hat{s}, q\hat{s}}}
+&& \text{(multiply by } \hat{s} > 0 \text{)}
+\\
+&= \Prf{\Outvar^* \in \sb{\hat{\Outvar}^* - q\hat{s}, \hat{\Outvar}^* + q\hat{s}}}
+&& \text{(add } \hat{\Outvar}^* \text{)}
+\ea
+$$ {#eq-prediction-coverage}
+:::

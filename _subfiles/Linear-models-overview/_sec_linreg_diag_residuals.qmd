@@ -277,6 +277,10 @@ hers_lm_no_int |>
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_rem-stred-leverage.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_exm-stred-bw.qmd >}}
 
 Because we divide by $\eSD{\resid_i}$, with enough [data](@sds:def-data-set) and a correct model,

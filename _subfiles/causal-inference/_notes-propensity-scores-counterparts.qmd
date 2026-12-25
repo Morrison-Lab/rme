@@ -7,14 +7,8 @@ Counterparts in the lab's other notes:
   and [propensity score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-propensity-score).
 
 - [Balancing score](#def-balancing-score):
-  [balancing score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-balancing-score).
-  That definition requires the treatment to be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind)
-  of the [covariates](Intro-to-GLMs.qmd#def-predictors) given the score.
-  The one here describes a balancing score by its use, removing [confounding](#def-confounding-obs).
-  The two are not equivalent.
-  A score that balances the covariates removes confounding
-  only if adjusting for those covariates is enough to remove it,
-  and a score can remove confounding without balancing all of them.
+  [balancing score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-balancing-score),
+  which has the same meaning.
 
 - [Inverse probability weighting](#def-ipw):
   [inverse probability weight in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-ip-weights),

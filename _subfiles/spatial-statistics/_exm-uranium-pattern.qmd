@@ -1,0 +1,53 @@
+:::{#exm-uranium-pattern}
+#### Uranium explains most of the pattern in radon
+
+```{r}
+#| label: uranium-pattern
+#| code-fold: show
+uranium_fit <- lm(log_radon ~ floor + log_uranium, data = radon)
+counties$after_uranium <- county_mean(
+  resid(uranium_fit), radon$county
+)
+uranium_i <- morans_i(counties$after_uranium, neighbors)
+set.seed(204)
+uranium_p <- permutation_p(
+  uranium_i,
+  replicate(999, morans_i(sample(counties$after_uranium), neighbors))
+)
+c(
+  before = radon_i,
+  after = uranium_i,
+  p_after = uranium_p
+)
+```
+
+Radon comes from the decay of uranium in soil and rock [@wikipedia_radon],
+and uranium in the soil has strong [spatial autocorrelation](#def-spatial-autocorrelation):
+[Moran's I](#def-morans-i) of the counties' [natural log](@mds:def-natural-log) uranium is `r sprintf("%.2f", morans_i(counties$log_uranium, neighbors))`.
+We add this uranium variable to the [linear regression model](Linear-models-overview.qmd#def-lm-general-form),
+and average the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) over each county.
+
+:::{#fig-uranium-pattern}
+
+```{r}
+#| label: uranium-pattern-map
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: >
+#|   Map of Minnesota with one color per county, for the mean residual after
+#|   adjusting for uranium. Orange and blue counties are mixed over most of
+#|   the state. The far northeast is still blue, but paler than before.
+plot_counties(counties$after_uranium, "Mean\nresidual")
+```
+
+Mean [residual](linear-model-diagnostics.qmd#def-resid-fitted) in each Minnesota county,
+after adjusting for the floor of the measurement and the county's uranium.
+
+:::
+
+High and low counties are more mixed in @fig-uranium-pattern than in @fig-radon-map.
+Moran's I falls from `r sprintf("%.2f", radon_i)` to `r sprintf("%.2f", uranium_i)`,
+and the [Monte Carlo $p$-value](@sds:def-monte-carlo-p-value) is `r sprintf("%.2f", uranium_p)`.
+So we have no sign
+that neighboring counties are still alike after adjusting for uranium.
+:::

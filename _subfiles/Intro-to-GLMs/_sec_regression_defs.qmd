@@ -14,6 +14,22 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Intro-to-GLMs/_def-outcome-event.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-outcome-event-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-outcome-without-event.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-outcome-variable-vs-event.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Intro-to-GLMs/_def-predictors.qmd >}}
 
 ---

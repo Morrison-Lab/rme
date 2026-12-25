@@ -1,18 +1,10 @@
-::: {#exr-prac-glm-score}
-#### Score equations for a Poisson GLM
-(adapted from @dobson4e, Chapter 4, and @dunn2018generalized, Chapter 4)
+{{< include _subfiles/count-regression/_exr-prac-glm-score-loglik.qmd >}}
 
-Consider the Poisson log-linear model
-$\logf{\mu_i} = \beta_0 + \beta_1 x_i$,
-with $Y_i \mid x_i \simind \Pois(\mu_i)$.
+{{< slidebreak >}}
 
-**(a)** Write the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
-$\llik(\beta_0, \beta_1; \vy, \vx)$.
+{{< include _subfiles/count-regression/_exr-prac-glm-score-equations.qmd >}}
 
-**(b)** Derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation)
-$\deriv{\beta_0}\llik = 0$
-and
-$\deriv{\beta_1}\llik = 0$.
+{{< slidebreak >}}
 
 **(c)** Interpret the score equations:
 what condition on the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\emu_i$ do they imply?
@@ -85,3 +77,4 @@ predictor values across observations.
 This system of equations is the GLM analogue of the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
 
 :::
+{{< include _subfiles/count-regression/_exr-prac-glm-score-interpretation.qmd >}}

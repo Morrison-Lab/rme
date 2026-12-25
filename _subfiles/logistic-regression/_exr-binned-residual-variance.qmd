@@ -1,0 +1,8 @@
+:::{#exr-binned-residual-variance}
+#### Two people in a bin
+
+Two people have [independent](@pds:def-indpt) [Bernoulli](@pds:def-bernoulli) [outcomes](Intro-to-GLMs.qmd#def-outcome) $\Outvar_1$ and $\Outvar_2$,
+with [probabilities](@pds:def-probability) 0.1 and 0.3.
+
+Find the [variance](@pds:def-variance) of the [mean](@sds:def-sample-mean) of $\Outvar_1 - 0.1$ and $\Outvar_2 - 0.3$.
+:::

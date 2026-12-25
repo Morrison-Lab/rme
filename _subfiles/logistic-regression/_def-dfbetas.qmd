@@ -1,0 +1,17 @@
+:::{#def-dfbetas}
+#### Standardized dfbeta, dfbetas
+
+<!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited book describes it -->
+
+<!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
+
+The **standardized dfbeta** (**dfbetas**) of [observation](@sds:def-observation) $i$ for [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\b_j$ is the [dfbeta](#def-dfbeta) <!-- check-term-links: allow: "dfbetas" here is the name being defined, not the plural of dfbeta -->
+divided by the [estimated standard error](@sds:def-estimated-standard-error) $\ese{\eb_j}$ from the fit to all observations
+[@rms2e, Equation 20.29]:
+
+$$
+\text{dfbetas}_{ij} \eqdef \frac{\devof{\eb_j}{\eb_{j(-i)}}}{\ese{\eb_j}}
+$$ {#eq-dfbetas}
+
+The division lets us compare coefficients that have different units.
+:::

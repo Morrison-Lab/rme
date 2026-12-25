@@ -1,0 +1,7 @@
+:::{#def-pseudo-population}
+#### Pseudo-population
+
+Reweighting by the weights $w_i$ of @def-ipw creates a **pseudo-population**
+in which treatment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of covariates,
+effectively removing [confounding](#def-confounding-obs).
+:::
