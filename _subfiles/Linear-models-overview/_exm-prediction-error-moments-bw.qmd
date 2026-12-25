@@ -1,0 +1,26 @@
+:::{#exm-prediction-error-moments-bw}
+#### Prediction error for one new baby
+
+<!-- no-figure: the example splits one variance into two numbers -->
+
+Suppose we use the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact)
+to predict the weight of a new boy born at 40 weeks.
+We replace $\ss$ in @eq-prediction-var with its [estimate](@sds:def-estimate) $\es^2$:
+
+```{r}
+#| label: prediction-error-moments-bw
+#| code-fold: show
+new_boy <- data.frame(sex = "male", age = 40)
+new_boy_mean <- predict(bw_lm2, newdata = new_boy, se.fit = TRUE)
+var_noise <- sigma(bw_lm2)^2
+var_mean <- new_boy_mean$se.fit^2
+c(noise = var_noise, estimated_mean = var_mean, total = var_noise + var_mean)
+```
+
+- The baby's own noise has an estimated [variance](@pds:def-variance) of `r format(round(var_noise), big.mark = ",")` g².
+- Estimating the [mean](@pds:def-expectation) for boys born at 40 weeks adds `r format(round(var_mean), big.mark = ",")` g².
+
+So `r round(100 * var_noise / (var_noise + var_mean))`% of the variance of the [prediction error](@pds:def-prediction-error) comes from the noise.
+The [standard deviation](@pds:def-sd) of the prediction error is
+$\sqrt{`r format(round(var_noise + var_mean), big.mark = "{,}")`} = `r round(sqrt(var_noise + var_mean))`$ g.
+:::

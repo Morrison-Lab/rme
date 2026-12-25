@@ -1,0 +1,102 @@
+:::{#thm-prediction-interval}
+#### Prediction interval for a new observation
+
+Under the conditions of @thm-prediction-error-moments,
+suppose also that $n > p$,
+and let $0 < \alpha < 1$.
+Let $\HSE{Y^* - \hat{Y}^*}$ be the estimated [standard error](@sds:def-SE) in @eq-prediction-se,
+and let $t_{n-p}\paren{1 - \frac{\alpha}{2}}$ be the $1 - \frac{\alpha}{2}$ [quantile](@pds:def-quantile-function)
+of the [$t$ distribution](@sds:def-t-dist) with $n - p$ [degrees of freedom](@sds:def-t-dist).
+Then this interval is a $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) for $Y^*$
+[@kutner2005applied, Section 6.7, p. 230]:
+
+$$
+\paren{
+\hat{Y}^*
+\pm
+t_{n-p}\paren{1 - \frac{\alpha}{2}}
+\cdot
+\HSE{Y^* - \hat{Y}^*}
+}
+$$ {#eq-prediction-interval}
+:::
+
+::: proof
+Let $h^* \eqdef \tp{(\vxs)}\inv{\tp{\mX}\mX}\vxs$,
+so that $\Var{Y^* - \hat{Y}^* \mid \mX} = \ss(1 + h^*)$ by @thm-prediction-error-moments
+and $\HSE{Y^* - \hat{Y}^*} = \es\sqrt{1 + h^*}$ by @eq-prediction-se.
+
+*Standard Gaussian part.*
+Since $\eps^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\tp{\mX}\mX}}$
+are both [Gaussian](@pds:def-normal) and are [independent](@pds:def-indpt),
+their difference $Y^* - \hat{Y}^* = \eps^* - \tp{(\vxs)}(\evb - \vb)$
+is also Gaussian,
+with mean 0 and variance $\ss(1 + h^*)$.
+Dividing by its standard deviation gives a [standard Gaussian](@pds:def-std-normal) [random variable](@pds:def-random-variable):
+
+$$
+Z \eqdef \frac{Y^* - \hat{Y}^*}{\s\sqrt{1 + h^*}} \sim \ndist{0, 1}
+$$ {#eq-prediction-z}
+
+*Chi-square part.*
+In a Gaussian linear regression model,
+$\es^2$ is independent of $\evb$,
+and
+
+$$
+V \eqdef \frac{(n-p)\,\es^2}{\ss} \sim \dchisq_{n-p}
+$$ {#eq-prediction-chisq}
+
+[@hastie2009esl2e, Section 3.2, p. 47].
+Because $\es^2$ depends only on the training data,
+it is also independent of $\eps^*$,
+so $V$ is independent of $Z$.
+
+*Ratio.*
+A standard Gaussian random variable divided by the square root of an independent [chi-square](@sds:def-chi-square-dist) random variable over its degrees of freedom
+has a $t$ distribution with those degrees of freedom,
+so $Z / \sqrt{V/(n-p)} \sim t_{n-p}$.
+The unknown $\s$ cancels from this ratio:
+
+$$
+\ba
+\frac{Z}{\sqrt{V/(n-p)}}
+&= \frac{Z}{\sqrt{\es^2/\ss}}
+&& \text{(substitute } V \text{ and cancel } n - p \text{)}
+\\
+&= \frac{Z}{\es/\s}
+&& \text{(take the square root)}
+\\
+&= \frac{\s}{\es} Z
+&& \text{(dividing by a fraction)}
+\\
+&= \frac{\s}{\es} \cdot \frac{Y^* - \hat{Y}^*}{\s\sqrt{1 + h^*}}
+&& \text{(substitute } Z \text{)}
+\\
+&= \frac{Y^* - \hat{Y}^*}{\es\sqrt{1 + h^*}}
+&& \text{(cancel } \s \text{)}
+\\
+&= \frac{Y^* - \hat{Y}^*}{\HSE{Y^* - \hat{Y}^*}}
+&& \text{(by @eq-prediction-se)}
+\ea
+$$ {#eq-prediction-t}
+
+*Interval.*
+Write $q \eqdef t_{n-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{Y^* - \hat{Y}^*}$.
+The $t$ distribution is symmetric around 0,
+so the ratio in @eq-prediction-t is between $-q$ and $q$ with [probability](@pds:def-probability) $1 - \alpha$:
+
+$$
+\ba
+1 - \alpha
+&= \Pr\paren{-q \le \frac{Y^* - \hat{Y}^*}{\hat{s}} \le q}
+&& \text{(symmetry)}
+\\
+&= \Pr\paren{-q\hat{s} \le Y^* - \hat{Y}^* \le q\hat{s}}
+&& \text{(multiply by } \hat{s} > 0 \text{)}
+\\
+&= \Pr\paren{\hat{Y}^* - q\hat{s} \le Y^* \le \hat{Y}^* + q\hat{s}}
+&& \text{(add } \hat{Y}^* \text{)}
+\ea
+$$
+:::

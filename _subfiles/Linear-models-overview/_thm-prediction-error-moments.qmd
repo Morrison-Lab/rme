@@ -1,0 +1,104 @@
+:::{#thm-prediction-error-moments}
+#### Mean and variance of the prediction error
+
+Suppose that the [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) holds for $n$ training observations,
+with $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$
+and an $n \times p$ [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@mds:def-full-column-rank).
+Let $Y^* = \tp{(\vxs)}\vb + \eps^*$ be a new observation at [covariate pattern](Intro-to-GLMs.qmd#def-covariate-pattern) $\vxs$,
+where $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the training data.
+Let $\hat{Y}^* = \tp{(\vxs)}\evb$ be its [predicted value](Linear-models-overview.qmd#def-predicted-value).
+
+Then, given $\mX$,
+the [prediction error](@pds:def-prediction-error) $Y^* - \hat{Y}^*$ has [mean](@pds:def-expectation) zero:
+
+$$
+\E{Y^* - \hat{Y}^* \mid \mX} = 0
+$$ {#eq-prediction-error-mean}
+
+and [variance](@pds:def-variance):
+
+$$
+\Var{Y^* - \hat{Y}^* \mid \mX}
+= \ss\paren{1 + \underbrace{\tp{(\vxs)}}_{1 \times p}\underbrace{\inv{\tp{\mX}\mX}}_{p \times p}\underbrace{\vxs}_{p \times 1}}
+$$ {#eq-prediction-var}
+:::
+
+::: proof
+First we split the prediction error into the new observation's own noise and the error in the estimated coefficients:
+
+$$
+\ba
+Y^* - \hat{Y}^*
+&= \tp{(\vxs)}\vb + \eps^* - \tp{(\vxs)}\evb
+&& \text{(substitute } Y^* \text{ and } \hat{Y}^* \text{)}
+\\
+&= \eps^* - \tp{(\vxs)}\evb + \tp{(\vxs)}\vb
+&& \text{(reorder the terms)}
+\\
+&= \eps^* - \tp{(\vxs)}\paren{\evb - \vb}
+&& \text{(factor out } -\tp{(\vxs)} \text{)}
+\ea
+$$ {#eq-prediction-error-split}
+
+For the mean:
+
+$$
+\ba
+\E{Y^* - \hat{Y}^* \mid \mX}
+&= \E{\eps^* - \tp{(\vxs)}\paren{\evb - \vb} \mid \mX}
+&& \text{(by @eq-prediction-error-split)}
+\\
+&= \E{\eps^* \mid \mX} - \tp{(\vxs)}\E{\evb - \vb \mid \mX}
+&& \text{(linearity of expectation)}
+\\
+&= \E{\eps^* \mid \mX} - \tp{(\vxs)}\paren{\E{\evb \mid \mX} - \vb}
+&& \text{(} \vb \text{ is a constant)}
+\\
+&= 0 - \tp{(\vxs)}\paren{\E{\evb \mid \mX} - \vb}
+&& \text{(} \eps^* \text{ has mean 0)}
+\\
+&= 0 - \tp{(\vxs)}\paren{\vb - \vb}
+&& \text{(} \evb \text{ is unbiased)}
+\\
+&= 0
+&& \text{(subtract)}
+\ea
+$$
+
+The step that uses unbiasedness is @thm-ols-mean-cov.
+
+For the variance,
+$\evb$ depends only on the training data,
+so it is independent of $\eps^*$:
+
+$$
+\ba
+\Var{Y^* - \hat{Y}^* \mid \mX}
+&= \Var{\eps^* - \tp{(\vxs)}\paren{\evb - \vb} \mid \mX}
+&& \text{(by @eq-prediction-error-split)}
+\\
+&= \Var{\eps^* \mid \mX} + \Var{\tp{(\vxs)}\paren{\evb - \vb} \mid \mX}
+&& \text{(independent terms)}
+\\
+&= \Var{\eps^* \mid \mX} + \Var{\tp{(\vxs)}\evb \mid \mX}
+&& \text{(subtracting a constant doesn't change a variance)}
+\\
+&= \ss + \Var{\tp{(\vxs)}\evb \mid \mX}
+&& \text{(variance of } \eps^* \text{)}
+\\
+&= \ss + \tp{(\vxs)}\Cov{\evb \mid \mX}\vxs
+&& \text{(variance of a linear combination)}
+\\
+&= \ss + \tp{(\vxs)}\paren{\ss\inv{\tp{\mX}\mX}}\vxs
+&& \text{(covariance matrix of } \evb \text{)}
+\\
+&= \ss + \ss\,\tp{(\vxs)}\inv{\tp{\mX}\mX}\vxs
+&& \text{(move the scalar } \ss \text{ to the front)}
+\\
+&= \ss\paren{1 + \tp{(\vxs)}\inv{\tp{\mX}\mX}\vxs}
+&& \text{(factor out } \ss \text{)}
+\ea
+$$
+
+The covariance matrix of $\evb$ is from @thm-ols-mean-cov.
+:::

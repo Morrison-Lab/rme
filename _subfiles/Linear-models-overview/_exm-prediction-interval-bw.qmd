@@ -1,0 +1,31 @@
+:::{#exm-prediction-interval-bw}
+#### Prediction interval for one new baby
+
+For a new boy born at 40 weeks,
+we apply @thm-prediction-interval to the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+and compare the result with `predict(interval = "prediction")`.
+
+```{r}
+#| label: prediction-interval-bw
+#| code-fold: show
+x <- tibble(age = 40, sex = "male")
+x_mean <- predict(bw_lm2, newdata = x, se.fit = TRUE)
+se_pred <- sqrt(sigma(bw_lm2)^2 + x_mean$se.fit^2)
+t_crit <- qt(0.975, df = df.residual(bw_lm2))
+pi_by_hand <- x_mean$fit + c(-1, 1) * t_crit * se_pred
+pi_by_hand
+bw_lm2 |>
+  predict(newdata = x, interval = "prediction")
+```
+
+The [predicted value](Linear-models-overview.qmd#def-predicted-value) is `r format(round(x_mean$fit), big.mark = ",")` g,
+the estimated [standard error](@sds:def-SE) of the [prediction error](@pds:def-prediction-error) is `r round(se_pred)` g,
+and $t_{`r df.residual(bw_lm2)`}(0.975) = `r round(t_crit, 2)`$.
+The 95% [prediction interval](@sds:def-prediction-interval) is therefore
+`r format(round(pi_by_hand[1]), big.mark = ",")` to `r format(round(pi_by_hand[2]), big.mark = ",")` g,
+the same as from `predict()`.
+
+This interval is for the weight of one baby.
+The 95% [confidence interval](@sds:def-confidence-interval) for the *mean* weight of boys born at 40 weeks (@exm-ci-mean) is much narrower.
+@fig-pred-int-bw shows both intervals at every age.
+:::
