@@ -1,5 +1,5 @@
 :::{#thm-causal-haz-diff}
-#### If the potential event times are independent given $Z$, the always-survivors have the same hazard difference
+#### If the potential event times are independent given $Z$, the always-survivors have the same hazard difference as people with the same $Z$
 
 Let $Z$ be a [covariate](@sds:def-covariate) with values $1, \ldots, K$,
 and let the [potential](causal-inference.qmd#def-potential-outcomes) event times $T(0)$ and $T(1)$ be [continuous](@pds:def-continuous-rv). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
@@ -9,7 +9,7 @@ and that $T(0)$ and $T(1)$ are [conditionally independent given $Z$](@pds:def-ci
 Suppose also that some people are [always-survivors](#def-always-survivors) at time $t$,
 and let $\haz_a^*(t)$ be the hazard of $T(a)$ among them.
 Then the difference between these two hazards is $\psi(t)$ <!-- check-term-links: allow: a plain subtraction of two hazards -->
-[@martinussen2020subtleties, Section 3.5]:
+[@martinussen2020subtleties, Section 3.5 and Appendix A.5]:
 
 $$
 \haz_1^*(t) - \haz_0^*(t) = \psi(t)
