@@ -2,6 +2,7 @@
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Grid of plots for each pair of LDL, hormone therapy, BMI, statin use and age, colored by statin use. LDL is right-skewed, and its box plots lie lower for patients taking statins than for the others. The two hormone therapy groups look alike for every variable. LDL has correlations of 0.06 with BMI and -0.05 with age, and BMI and age have a correlation of -0.16."
 #| fig-height: 7
 #| fig-width: 8
 library(GGally)

@@ -1,35 +1,12 @@
 ### Partial F-test for nested linear models {#sec-partial-F-test}
 
-::: notes
-See @vittinghoff2e [§4.3] and @dobson4e [§6.3] for further discussion.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-1.qmd >}}
 
 #### Setup {#sec-partial-F-test-setup}
 
 Suppose we have two **nested** [linear regression models](Linear-models-overview.qmd#def-lm-general-form):
 
-::: {#def-nested-lm}
-#### Nested linear models
-
-$$
-\E{Y \mid \vx}
-= \tp{\vx}\vb
-= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
-$${#eq-lm-reduced}
-
-$$
-\E{Y \mid \vx, \vec{z}}
-= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
-= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
-  + \gamma_1 z_1 + \cdots + \gamma_q z_q
-$${#eq-lm-full}
-
-The **reduced model** (@eq-lm-reduced) has $p_1$ parameters.
-The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors)
-and has $p_2 = p_1 + q$ parameters.
-The reduced model is a special case of the full model
-with the constraint $\vec{\g} = \vec 0$.
-:::
+{{< include _subfiles/Linear-models-overview/_def-nested-lm.qmd >}}
 
 ---
 
@@ -40,87 +17,52 @@ $$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
 
 {{< slidebreak >}}
 
-::: {#exm-nested-lm-bw}
-#### Nested models: `birthweight` data
-
-In the `birthweight` example, the **reduced model** has $p_1 = 3$ parameters:
-
-$$\E{\text{weight} \mid \text{sex}, \text{age}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age}$$
-
-The **full model** adds an [interaction term](Intro-to-GLMs.qmd#def-interaction-term) ($q = 1$ extra parameter, $p_2 = 4$):
-
-$$\E{\text{weight} \mid \text{sex}, \text{age}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} + \beta_{AM} \cdot \text{sex} \cdot \text{age}$$
-
-$H_0: \beta_{AM} = 0$ vs. $H_A: \beta_{AM} \neq 0$.
-:::
+{{< include _subfiles/Linear-models-overview/_exm-nested-lm-bw.qmd >}}
 
 ---
 
 #### F-statistic {#sec-F-statistic}
 
-::: {#def-partial-F-statistic}
-#### Partial F-statistic
-
-Let $\text{RSS}_0$ and $\text{RSS}_1$ denote the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)
-from the reduced and full models, respectively.
-The **partial F-statistic** is:
-
-$$
-F
-= \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}
-       {\text{RSS}_1 \,/\, (n - p_2)}
-$${#eq-partial-F}
-
-where:
-
--   $\text{RSS}_0 = \sumin (y_i - \hat{y}_i^{(0)})^2$ is the residual SS under $H_0$
--   $\text{RSS}_1 = \sumin (y_i - \hat{y}_i^{(1)})^2$ is the residual SS under $H_A$
--   $q = p_2 - p_1$ is the number of constraints (extra parameters in the full model)
--   $n - p_2$ is the residual degrees of freedom of the full model
-:::
+<!-- No slidebreak here: the heading shares its slide with the def-partial-F-statistic div. -->
+{{< include _subfiles/Linear-models-overview/_def-partial-F-statistic.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#thm-partial-F-null-dist}
-#### Null distribution of the partial F-statistic
+To find the [distribution](@pds:def-distribution) of the [partial F-statistic](#def-partial-F-statistic) when $H_0$ is true,
+we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so that each model's [residual sum of squares](@sds:def-rss) becomes a [sum](@mds:def-summation) of squared terms.
 
-Under $H_0$ and the Gaussian linear regression assumptions,
+{{< slidebreak >}}
 
-$$
-F \dist F_{q,\; n - p_2}
-$${#eq-F-null-dist}
+{{< include _subfiles/Linear-models-overview/_lem-rotated-errors.qmd >}}
 
-This exact distribution is non-asymptotic:
-it holds for any sample size $n$ when the errors $\epsilon_i \siid N(0, \sigma^2)$.
-:::
+{{< slidebreak >}}
 
----
+{{< include _subfiles/Linear-models-overview/_exm-rotated-errors.qmd >}}
 
-::: proof
+{{< slidebreak >}}
 
-Under $H_0$, the extra predictors $\vec{z}$ contribute nothing,
-so the numerator $\text{RSS}_0 - \text{RSS}_1 \dist \sigma^2 \chi^2_q$
-and the denominator $\text{RSS}_1 \dist \sigma^2 \chi^2_{n-p_2}$
-are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) chi-squared [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
-(this independence property follows from the Gauss-Markov theorem and the properties
-of [projections](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) in the [column spaces](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) of the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)).
-Therefore,
+{{< include _subfiles/Linear-models-overview/_lem-rss-rotated.qmd >}}
 
-$$
-F
-= \frac{(\text{RSS}_0 - \text{RSS}_1)/q}{\text{RSS}_1/(n - p_2)}
-= \frac{\chi^2_q / q}{\chi^2_{n-p_2} / (n-p_2)}
-\dist F_{q,\; n-p_2}.
-$$
+{{< slidebreak >}}
 
-:::
+{{< include _subfiles/Linear-models-overview/_exm-rss-rotated-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-partial-F-null-dist.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-exact.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-F-null-bw.qmd >}}
 
 ---
 
 #### Connection to deviance {#sec-F-test-deviance}
 
-From @sec-compare-lm-glm-deviance,
-the Gaussian [deviance](#def-deviance) of model $k$ is
+When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
+the [deviance](#def-deviance) of [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) $k$ is
 $D_k = \text{RSS}_k / \hat\sigma^2$,
 where $\hat\sigma^2$ is an estimate of $\sigma^2$.
 Because $\hat\sigma^2$ appears in both the numerator and denominator
@@ -217,28 +159,13 @@ So $\lambda \approx q \cdot F$ for large $n$,
 and both statistics have the same asymptotic null distribution $\chi^2_q$
 (since $q \cdot F_{q, n-p_2} \dot \sim \chi^2_q$ as $n \to \infty$).
 
----
+{{< slidebreak >}}
 
-::: {.callout-note}
-#### Why use the F-test instead of the LRT?
+{{< include _subfiles/Linear-models-overview/_exm-lrt-false-positives-bw.qmd >}}
 
-For Gaussian linear regression:
+{{< slidebreak >}}
 
-- The **F-test** is **exact** --- it has the correct $F_{q,n-p_2}$ null distribution
-  for any sample size $n$,
-  provided the errors are Gaussian.
-  It accounts for the estimation of $\sigma^2$ via the residual degrees of freedom.
-
-- The **LRT** is **approximate** --- it relies on the asymptotic $\chi^2_q$ distribution,
-  which requires large $n$ and treats $\sigma^2$ as known (fixed at its MLE).
-
-Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$.
-For small to moderate $n$, the F-test is preferred because it is exact.
-
-For non-Gaussian GLMs (Poisson, Binomial),
-the F-test is not applicable;
-the LRT (or [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test)) is the standard approach.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_callout-why-F.qmd >}}
 
 ---
 
@@ -253,12 +180,7 @@ is performed with `anova()`:
 anova(bw_lm1, bw_lm2)
 ```
 
-::: notes
-`anova(bw_lm1, bw_lm2)` performs the partial F-test comparing
-the reduced model `bw_lm1` (parallel slopes, no interaction)
-against the full model `bw_lm2` (with sex-age interaction).
-The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-2.qmd >}}
 
 ---
 
@@ -270,13 +192,7 @@ For comparison, the approximate likelihood ratio test using the `lmtest` package
 lmtest::lrtest(bw_lm1, bw_lm2)
 ```
 
-::: notes
-Compare the p-values from `anova()` (exact F-test) and `lmtest::lrtest()` (approximate LRT).
-They are similar but not identical:
-the F-test uses the $F_{1, n-4}$ distribution,
-while the LRT uses the asymptotic $\chi^2_1$ distribution.
-For large $n$, these p-values converge.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-3.qmd >}}
 
 ---
 
@@ -305,10 +221,7 @@ cat("F     =", F_stat, "\n")
 cat("p-val =", p_val,  "\n")
 ```
 
-::: notes
-The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot F$
-for large $n$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-4.qmd >}}
 
 ```{r}
 #| label: tbl-LRT-manual
@@ -319,7 +232,4 @@ cat("q * F               =", q * F_stat, "\n")
 cat("LRT p-val (chi^2)   =", pchisq(lambda, df = q, lower.tail = FALSE), "\n")
 ```
 
-::: notes
-The LRT statistic $\lambda$ and $q \cdot F$ are close in value,
-illustrating the asymptotic equivalence @eq-F-LRT-approx.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-5.qmd >}}

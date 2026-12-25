@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
+::: proof
+
+The steps before the model for the [outcome](#def-outcome) are the same as in @eq-linear-adjustment-steps:
+
+$$
+\ba
+\text{ATE}
+&\eqdef \E{\Outvar(1) - \Outvar(0)}
+&& \text{(definition of ATE)}
+\\&= \E{\Outvar(1)} - \E{\Outvar(0)}
+&& \text{(linearity of expectation)}
+\\&= \E{\condE{\Outvar(1)}{\vec{L}}} - \E{\condE{\Outvar(0)}{\vec{L}}}
+&& \text{(law of iterated expectations)}
+\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vec{L}}}
+&& \text{(conditional exchangeability)}
+\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
+&& \text{(consistency)}
+\\&= \E{\regcoef_0 + \regcoef_A \cdot 1 + \tprod{\vbeta_L}{\vec{L}} + 1 \cdot \tprod{\vbeta_{AL}}{\vec{L}}}
+\\&\quad - \E{\regcoef_0 + \regcoef_A \cdot 0 + \tprod{\vbeta_L}{\vec{L}} + 0 \cdot \tprod{\vbeta_{AL}}{\vec{L}}}
+&& \text{(outcome model with interactions)}
+\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}} + \tprod{\vbeta_{AL}}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
+&& \text{(multiply by 1 and by 0)}
+\\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}} + \tprod{\vbeta_{AL}}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
+&& \text{(linearity of expectation)}
+\\&= \regcoef_A + \tprod{\vbeta_{AL}}{\E{\vec{L}}}
+&& \text{(subtract the shared terms)}
+\ea
+$$ {#eq-linear-adjustment-interaction-steps}
+
+[Positivity](#def-positivity) makes both
+[conditional means](@pds:def-cond-expectation) in the fourth line defined.
+
+:::

@@ -393,10 +393,7 @@ so cannot be interpreted.
 
 {{< include _subfiles/count-regression/_setup-needles-pois-fit.qmd >}}
 
-```{r}
-library(equatiomatic)
-equatiomatic::extract_eq(glm1)
-```
+{{< include _subfiles/count-regression/_sec-needles-pois-model.qmd >}}
 
 ---
 
