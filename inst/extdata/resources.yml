@@ -48,7 +48,7 @@ entries:
     by: Zhichao Jiang, Kean Ming Tan, and Shizhe Chen (editors)
     topic: regression
     about: >-
-      Notebooks in R for students at UC Davis.
+      Notebooks in R, written for students at UC Davis.
       The chapters cover linear regression, analysis of variance, GLMs, prediction,
       study design, and causal inference.
     chapters: [Linear-models-overview, Intro-to-GLMs, causal-inference]
