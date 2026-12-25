@@ -12,10 +12,11 @@ n_chd <- sum(wcgs_events$chd69 == "Yes")
 
 The Western Collaborative Group Study followed `r format(nrow(wcgs_events), big.mark = ",")` men
 for coronary heart disease (CHD) [@rosenman1975coronary].
-The [outcome event](#def-outcome-event) is a CHD [event](#def-outcome-event), such as a heart attack.
+The [outcome event](#def-outcome-event) is the first appearance of CHD,
+such as a heart attack.
 It happened to `r n_chd` of the men during the study.
 
-The [data set](@sds:def-data-set) records this one [event](#def-outcome-event) in three [outcome variables](#def-outcome):
+The study's [data set](@sds:def-data-set) records this one [event](#def-outcome-event) in three [outcome variables](#def-outcome):
 
 - `chd69`, a [binary variable](@sds:def-binary-var):
   whether the event happened
