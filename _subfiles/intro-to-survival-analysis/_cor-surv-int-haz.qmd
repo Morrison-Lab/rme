@@ -35,6 +35,8 @@ as the change in $-\log{\survf{u}}$.
 Now let the ends of the [interval](@mcs:def-interval) approach the ends of the stretch.
 The change in $-\log{\survf{u}}$ approaches its change over the whole stretch,
 because $-\log{\survf{u}}$ is continuous.
+The integral approaches the integral over the whole stretch,
+because the pieces left out shrink to zero width.
 If the hazard has no [upper bound](@mds:def-upper-bound) near an end,
 this [limit](@mds:def-limit) defines the integral there.
 Adding the stretches cancels the values where they meet:

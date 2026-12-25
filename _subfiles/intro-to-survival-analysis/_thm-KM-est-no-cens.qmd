@@ -59,7 +59,8 @@ $$ {#eq-km-no-cens-risk-sum}
 
 At least one person has the event at each $t_i$, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 so none of $r_1, \ldots, r_k$ is 0, and we can divide by them.
-In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](@mds:def-numerator) then cancels the next [denominator](@mds:def-denominator):
+In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](@mds:def-numerator) then equals the next [denominator](@mds:def-denominator),
+so all but the last numerator cancel:
 
 $$
 \ba
