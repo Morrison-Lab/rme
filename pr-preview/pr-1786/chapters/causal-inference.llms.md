@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-25: 6:14:38 (UTC)
+Last modified: 2026-12-25: 7:31:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1772,11 +1772,148 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> *Remark 16* (Propensity scores and exchangeability). Rosenbaum and Rubin [\[25\]](#ref-rosenbaum1983central) showed that if $A \perp\!\!\!\perp (Y(0), Y(1)) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ ([conditional exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$), then also: $$A \perp\!\!\!\perp (Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$$
+> **Definition 24 (Balancing score)**  
+>
+> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[25\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
 
 > **NOTE:**
 >
-> **Definition 24 (Balancing score)** In other words, the propensity score ([Definition 23](#def-propensity-score)) is a **balancing score**: conditioning on the propensity score is sufficient to remove confounding.
+> **Example 21 (Two covariate patterns with the same propensity score)** Consider a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of 1000 patients with two binary [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), severity and age:
+>
+> | Severity | Age        | Patients | Treated | Propensity score |
+> |:---------|:-----------|---------:|--------:|-----------------:|
+> | Mild     | Under 65   |      300 |      60 |              0.2 |
+> | Mild     | 65 or over |      300 |     150 |              0.5 |
+> | Severe   | Under 65   |      200 |     100 |              0.5 |
+> | Severe   | 65 or over |      200 |     160 |              0.8 |
+>
+> Mild patients aged 65 or over and severe patients under 65 both have a [propensity score](#def-propensity-score) of 0.5. Among the patients with that score, 60% of the treated are mild, and so are 60% of the untreated, as the right panel of [Figure 13](#fig-balancing-score) shows. Each of the other two scores belongs to a single [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), so the treated and the untreated patients with that score are alike too. The propensity score is therefore a [balancing score](#def-balancing-score) in this population.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > balance_panels <- list(
+> >   "All patients" = balance_patients,
+> >   "Mild patients" = balance_mild,
+> >   "Propensity score 0.5" = balance_half
+> > )
+> > balance_shares <-
+> >   dplyr::bind_rows(balance_panels, .id = "panel") |>
+> >   dplyr::mutate(pattern = paste(severity, tolower(age), sep = ", ")) |>
+> >   tidyr::pivot_longer(c(treated, untreated), names_to = "arm") |>
+> >   dplyr::mutate(share = value / sum(value), .by = c(panel, arm))
+> >
+> > balance_shares |>
+> >   dplyr::filter(panel != "Mild patients") |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = arm, y = share, fill = pattern) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::facet_wrap(ggplot2::vars(panel)) +
+> >   ggplot2::scale_y_continuous(labels = scales::percent) +
+> >   ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Stacked bars of the mix of covariate patterns among treated and untreated patients, in two panels. Among all patients, the two bars differ. Among patients with a propensity score of 0.5, the two bars are the same.](causal-inference_files/figure-html/balancing-score-plot-1.png)](causal-inference_files/figure-html/balancing-score-plot-1.png "Figure 13: Mix of severity and age among treated and untreated patients in Example 21. The two bars match in the right panel only.")
+> >
+> > Figure 13: Mix of severity and age among treated and untreated patients in [Example 21](#exm-balancing-score). The two bars match in the right panel only.
+
+> **NOTE:**
+>
+> **Example 22 (Severity alone is not a balancing score)** In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 21](#exm-balancing-score), severity is also a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). Among the mild patients in [Figure 14](#fig-not-balancing-score), though, 71% of the treated are 65 or over, compared with 38% of the untreated. Age still depends on the treatment given severity, so severity is not a [balancing score](#def-balancing-score).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > balance_shares |>
+> >   dplyr::filter(panel == "Mild patients", age == "65 or over") |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = arm, y = share) +
+> >   ggplot2::geom_col(width = 0.5) +
+> >   ggplot2::scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+> >   ggplot2::labs(x = NULL, y = "Aged 65 or over, among mild patients") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Bars of the share of mild patients who are 65 or over. The bar for treated patients is near 70 percent, and the bar for untreated patients is near 40 percent.](causal-inference_files/figure-html/not-balancing-score-plot-1.png)](causal-inference_files/figure-html/not-balancing-score-plot-1.png "Figure 14: Age of the mild patients in Example 21, by treatment. Knowing that a patient is mild does not make age independent of treatment.")
+> >
+> > Figure 14: Age of the mild patients in [Example 21](#exm-balancing-score), by treatment. Knowing that a patient is mild does not make age [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of treatment.
+
+> **NOTE:**
+>
+> **Theorem 7 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[25\]](#ref-rosenbaum1983central):
+>
+> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{22}$$
+
+> **NOTE:**
+>
+> *Proof*. Treatment is binary, so it is enough to show that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of treatment given both $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ and $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is the same as the probability of treatment given $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ alone. The first of these probabilities is:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}, e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
+> &= {{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}
+> && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
+> &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
+> && \text{(definition of the propensity score)}
+> \end{aligned}
+> \tag{23}$$
+>
+> The second is:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(A= 1 \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}, e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
+> && \text{(law of iterated expectations)} \\
+> &= {{\mathbb{E}\mathopen{}\left[e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
+> && \text{(substitute the first result)} \\
+> &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
+> && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
+> \end{aligned}
+> \tag{24}$$
+>
+> The two are equal.
+
+> **NOTE:**
+>
+> **Theorem 8 (Exchangeability holds given the propensity score)** If the treated and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[25\]](#ref-rosenbaum1983central):
+>
+> $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{25}$$
+
+> **NOTE:**
+>
+> *Proof*. As in the proof of [Theorem 7](#thm-ps-balances), it is enough to compare two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of treatment. Given the [potential outcomes](#def-potential-outcomes) and the score:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
+> && \text{(law of iterated expectations; $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
+> &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
+> && \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
+> &= {{\mathbb{E}\mathopen{}\left[e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
+> && \text{(definition of the propensity score)} \\
+> &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
+> && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
+> \end{aligned}
+> \tag{26}$$
+>
+> By [Equation 24](#eq-ps-given-score), the probability of treatment given the score alone is also $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$, so the two are equal.
+
+> **NOTE:**
+>
+> **Example 23 (Comparing patients with the same propensity score)**  
+>
+> In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 21](#exm-balancing-score), suppose that the treated and the untreated are [exchangeable](#def-exchangeability) given severity and age, and that without treatment, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) would be 14 for mild patients aged 65 or over and 18 for severe patients under 65. Among the patients whose [propensity score](#def-propensity-score) is 0.5, the mean outcome without treatment would then be the same in both groups:
+>
+> - 15.6 for the treated;
+> - 15.6 for the untreated.
+>
+> So the mean outcome of the untreated patients with that score shows what the mean would have been for the treated ones without treatment.
+>
+> The whole groups are not comparable in that way. Suppose that mean is 10 for mild patients under 65 and 20 for severe patients aged 65 or over. Then the mean outcome without treatment would be 16.4 in the whole treated group and 13.4 in the whole untreated group.
 
 ## 6.1 Propensity score estimation
 
@@ -1810,10 +1947,10 @@ There are four main ways to use the propensity score:
 
 > **NOTE:**
 >
-> **Theorem 7 (Identification by inverse probability weighting)** For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, write $\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}) \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(A = a \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}$, so that $\pi_1 = e$ and $\pi_0 = 1 - e$. If [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold, then
+> **Theorem 9 (Identification by inverse probability weighting)** For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, write $\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}) \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(A = a \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}$, so that $\pi_1 = e$ and $\pi_0 = 1 - e$. If [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold, then
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})}\right]\mathclose{}}
-> \tag{22}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -1837,7 +1974,7 @@ There are four main ways to use the propensity score:
 
 > **NOTE:**
 >
-> **Example 21 (The pseudo-population in the severity example)** In the population of [Example 8](#exm-exchangeability-strata), with the propensity scores of [Example 20](#exm-propensity-score), the weights of [Definition 25](#def-ipw) are:
+> **Example 24 (The pseudo-population in the severity example)** In the population of [Example 8](#exm-exchangeability-strata), with the propensity scores of [Example 20](#exm-propensity-score), the weights of [Definition 25](#def-ipw) are:
 >
 > | Group              | patients |     weight $w_i$     | weighted count |
 > |:-------------------|:--------:|:--------------------:|:--------------:|
@@ -1865,7 +2002,7 @@ There are four main ways to use the propensity score:
 > && \text{(add and divide)}
 > \end{aligned}$$
 >
-> These weighted means match [Example 12](#exm-standardization), as [Theorem 7](#thm-ipw-identification) says they should, and their difference recovers the ATE of 2.
+> These weighted means match [Example 12](#exm-standardization), as [Theorem 9](#thm-ipw-identification) says they should, and their difference recovers the ATE of 2.
 
 ## 6.3 Propensity score example: WCGS
 
@@ -1930,9 +2067,9 @@ wcgs_ps <- wcgs_ps |>
 >   theme_bw()
 > ```
 >
-> [![](causal-inference_files/figure-html/unnamed-chunk-6-1.png)](causal-inference_files/figure-html/unnamed-chunk-6-1.png "Figure 13: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
+> [![](causal-inference_files/figure-html/unnamed-chunk-6-1.png)](causal-inference_files/figure-html/unnamed-chunk-6-1.png "Figure 15: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
 >
-> Figure 13: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
+> Figure 15: Distribution of estimated propensity scores by personality type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
 
 > **NOTE:**
 >
@@ -1968,7 +2105,7 @@ Counterparts in the lab’s other notes:
 
 - [Propensity score](#def-propensity-score): [propensity score in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-propensity-score) and [propensity score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-propensity-score).
 
-- [Balancing score](#def-balancing-score): [balancing score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-balancing-score). That definition requires the treatment to be [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) given the score. The one here describes a balancing score by its use, removing [confounding](#def-confounding-obs). The two are not equivalent. A score that balances the covariates removes confounding only if adjusting for those covariates is enough to remove it, and a score can remove confounding without balancing all of them.
+- [Balancing score](#def-balancing-score): [balancing score in win](https://morrison-lab.github.io/win/chapters/15-outcome-regression-propensity-scores.html#def-balancing-score), which has the same meaning.
 
 - [Inverse probability weighting](#def-ipw): [inverse probability weight in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-ip-weights), [inverse probability weighting in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-ip-weighting), [Hájek estimator in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-hajek), [IP weights in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weights), [IP weighted mean in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weighted-mean), and [Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek). The estimator here is the Hájek estimator of cie, with [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [weights](#def-ipw). The Hájek estimator in win is defined with the true treatment [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), as are the separate definitions of the weights in cie and win. Inverse probability weighting in cie names the general method, and the IP weighted mean in win is a [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), not an estimator.
 
