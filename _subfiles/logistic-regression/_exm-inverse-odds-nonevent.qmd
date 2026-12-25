@@ -4,7 +4,8 @@
 
 <!-- no-figure: one probability put into a formula -->
 
-If $\prob = 3/5$, then the [odds](#def-odds) are $\odds = 3/2$ (@sol-odds-to-prob), <!-- check-solution-citations: allow -->
+If $\prob = 3/5$,
+then the [odds](#def-odds) are $\odds = 3/2$ (@sol-odds-to-prob), <!-- check-solution-citations: allow -->
 so $1 + \odds = 5/2$.
 @cor-inverse-odds-nonevent gives the same value from the [probability](@pds:def-probability):
 
