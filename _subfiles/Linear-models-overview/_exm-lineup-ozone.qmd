@@ -18,7 +18,7 @@ Pick the most different panel of @fig-lineup-ozone before you open the answer.
 :::: {.callout-tip collapse="true" title="Answer"}
 Panel `r ozone_lineup$position` shows the [data](@sds:def-data-set).
 Its [points](@sds:def-scatterplot) follow a curve:
-most are above 0 on the calmest days, below 0 at middle wind speeds, and above 0 again on the windiest days.
+on average they are above 0 on the calmest days, below 0 at middle wind speeds, and above 0 again on the windiest days.
 Its lower edge is also sharp, because ozone can't be negative. <!-- check-term-links: allow: the lower edge of a cloud of points, not a lower bound -->
 No simulated panel has either pattern.
 
