@@ -1,0 +1,19 @@
+:::{#def-hosmer-lemeshow}
+
+#### Hosmer-Lemeshow test
+
+If each group has enough [observations](@sds:def-observation) in it,
+the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat)
+approximately follows a [$\chi^2$ distribution](@sds:def-chi-square-dist).
+Simulations found that it has approximately $g-2$ degrees of freedom <!-- check-term-links: allow: degrees of freedom are not degrees of an angle -->
+[@dobson4e, Section 7.5, p. 164].
+The **Hosmer-Lemeshow test** compares the [statistic](@sds:def-test-statistic) to that distribution,
+using a [random variable](@pds:def-random-variable) $\Chisqvar$ that has it.
+The [p-value](@sds:def-p-value) is:
+
+<!-- check-literal-math-letters: allow -->
+$$\text{p-value} \eqdef \Prf{\Chisqvar \ge X^2}$$ {#eq-hosmer-lemeshow-pval}
+
+A small p-value indicates a lack of fit.
+
+:::

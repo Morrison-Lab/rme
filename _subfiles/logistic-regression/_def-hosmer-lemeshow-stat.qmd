@@ -1,0 +1,30 @@
+:::{#def-hosmer-lemeshow-stat}
+
+#### Hosmer-Lemeshow statistic
+
+@hosmer1980goodness proposed that we group the [observations](@sds:def-observation) by their
+[predicted probabilities](@sds:def-predicted-probability) according to the model of interest.
+Typically,
+we make about $g = 10$ groups
+of approximately equal size
+[@dobson4e, Section 7.5, pp. 163--164].
+For each group $c$, let:
+
+- $\nobs_c$ be the number of observations
+- $\nevents_c$ be the observed [number of events](@sds:def-count),
+  so that $\nobs_c - \nevents_c$ is the observed number of non-events
+- $\est{\nevents}_c$ be the [expected](@pds:def-expectation) number of events,
+  which is the [sum](@mds:def-summation) of the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\est{\pi}_i$
+  for the observations in the group,
+  so that $\nobs_c - \est{\nevents}_c$ is the expected number of non-events
+
+The **Hosmer-Lemeshow statistic** compares
+the observed and expected numbers of both the events and the non-events: <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes -->
+
+<!-- check-literal-math-letters: allow -->
+$$X^2 \eqdef \sumto{c}{g} \sb{\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}}$$ {#eq-hosmer-lemeshow}
+
+<!-- check-literal-math-letters: allow -->
+In @dobson4e [Section 7.8, p. 169], the observed frequencies are $o$ and the expected frequencies are $e$.
+
+:::
