@@ -110,6 +110,8 @@ div.csl-indent {
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -389,16 +391,6 @@ window.movedAnchors = {
 </script><link href="../site_libs/table1-1.0/table1_defaults.css" rel="stylesheet">
 <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -409,45 +401,25 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -469,15 +441,35 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -489,6 +481,26 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-proof.callout {
   border-left-color: #37474F;
 }
@@ -498,16 +510,6 @@ div.callout-proof.callout-style-default .callout-header {
 div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1394,7 +1396,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 7:38:01 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 18:58:41 (UTC)</p>
     </div>
   </div>
   
@@ -1455,6 +1457,8 @@ window.Quarto = {
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span>message <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="co"># print symbols such as Greek letters in PDF plots</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/output_type.html">is_latex_output</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span>dev <span class="op">=</span> <span class="st">"cairo_pdf"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/pander/man/panderOptions.html">panderOptions</a></span><span class="op">(</span><span class="st">"big.mark"</span>, <span class="st">","</span><span class="op">)</span></span>
@@ -2059,15 +2063,15 @@ Figure&nbsp;3: Graph of <a href="#eq-lm-parallel" class="quarto-xref">Model&nbsp
 <span><span class="va">pred_female_alt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">bw_lm1</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>sex <span class="op">=</span> <span class="st">"female"</span>, age <span class="op">=</span> <span class="fl">36</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><span id="eqn-184cf6c6" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-pred-parallel-female-36"><span class="math display">\[
 \begin{aligned}
-E[Y|M = 0, A = 36]
+{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}
 &amp;= \beta_0 + \mathopen{}\left(\beta_M \cdot 0\right)\mathclose{}+ \mathopen{}\left(\beta_A \cdot 36\right)\mathclose{} \\
 &amp;= -1773.321839 + \mathopen{}\left(163.039303 \cdot 0\right)\mathclose{}
 + \mathopen{}\left(120.894327 \cdot 36\right)\mathclose{} \\
 &amp;=  2578.873934
 \end{aligned}
-\]</span></span></p>
+\tag{2}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2164,13 +2168,13 @@ E[Y|M = 0, A = 36]
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">bw_lm1</span><span class="op">)</span><span class="op">[</span><span class="st">"age"</span><span class="op">]</span> <span class="op">*</span> <span class="fl">36</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><span id="eqn-57738f87" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-pred-parallel-male-36"><span class="math display">\[
 \begin{aligned}
-E[Y|M = 1, A = 36]
+{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}}
 &amp;= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 \\
 &amp;=  2741.913237
 \end{aligned}
-\]</span></span></p>
+\tag{3}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2213,25 +2217,25 @@ E[Y|M = 1, A = 36]
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eqn-f6b5722c" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-pred-parallel-sex-diff-36"><span class="math display">\[
 \begin{aligned}
-&amp; E[Y|M = 1, A = 36] - E[Y|M = 0, A = 36]\\
+&amp; {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
 &amp;=
 2741.913237 - 2578.873934\\
 &amp;=
 163.039303
 \end{aligned}
-\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>Shortcut:</p>
-<p><span id="eqn-0c95f1f7" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-pred-parallel-sex-diff-36-short"><span class="math display">\[
 \begin{aligned}
-&amp; E[Y|M = 1, A = 36] - E[Y|M = 0, A = 36]\\
+&amp; {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
 &amp;= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36) -
 (\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36) \\
 &amp;= \beta_M \\
 &amp;=  163.039303
 \end{aligned}
-\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2245,7 +2249,7 @@ E[Y|M = 1, A = 36]
 <div class="notes">
 <p>Recall <a href="#eq-lm-parallel" class="quarto-xref">Model&nbsp;1</a>:</p>
 </div>
-<p><span id="eqn-bc436daa" class="equation-anchor-auto"><span class="math display">\[ E[Y|M=m,A=a] = \mu(m,a) = \beta_0 + \beta_M m + \beta_A a \]</span></span></p>
+<p><span id="eq-lm-parallel-mean"><span class="math display">\[ {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \mu(m,a) = \beta_0 + \beta_M m + \beta_A a  \tag{6}\]</span></span></p>
 <p>Slope (of the mean with respect to age) for males: <span id="eqn-92320ebc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{d}{da}\mu(1,a) &amp;= \frac{d}{da}(\beta_0 + \beta_M \cdot 1 + {{\color{red}{\beta_A}}} \cdot a)\\
@@ -2295,16 +2299,16 @@ E[Y|M = 1, A = 36]
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eqn-453da434" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-lm-parallel-age-slope"><span class="math display">\[
 \begin{aligned}
 \frac{d}{da}\mu(m,a) &amp;= \frac{d}{da}(\beta_0 + \beta_M \cdot m + {{\color{red}{\beta_A}}} \cdot a)\\
 &amp;= \mathopen{}\left(\frac{d}{da}\beta_0 + \frac{d}{da}\beta_M \cdot m + \frac{d}{da}({{\color{red}{\beta_A}}} \cdot a)\right)\mathclose{}\\
 &amp;= (0 + 0 + {{\color{red}{\beta_A}}}) \\
 &amp;= {{\color{red}{\beta_A}}}
 \end{aligned}
-\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>Conclusion:</p>
-<p><span id="eqn-62a423f0" class="equation-anchor-auto"><span class="math display">\[\beta_A = \frac{d}{da}\mu(m,a)\]</span></span></p>
+<p><span id="eq-lm-parallel-age-coef"><span class="math display">\[\beta_A = \frac{d}{da}\mu(m,a) \tag{8}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2313,7 +2317,7 @@ E[Y|M = 1, A = 36]
 <p><span class="math inline">\(\beta_A\)</span> is the slope of mean birthweight with respect to gestational age, adjusting for sex.</p>
 <p>Or we can plug in the definition of slope:</p>
 </div>
-<p><span id="eqn-ce2ff5aa" class="equation-anchor-auto"><span class="math display">\[\beta_A = E[Y|M = m, A = a+1] - E[Y|M = m, A = a]\]</span></span></p>
+<p><span id="eq-lm-parallel-age-slope-diff"><span class="math display">\[\beta_A = {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} \tag{9}\]</span></span></p>
 <div class="notes">
 <p>Exchangeability and consistency have not been assessed; so we are not discussing potential outcomes (causality), only observed outcomes.</p>
 </div>
@@ -2351,31 +2355,31 @@ E[Y|M = 1, A = 36]
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span></p>
 <div class="notes">
-<p>More precisely written: <span id="eqn-089fb605" class="equation-anchor-auto"><span class="math display">\[
+<p>More precisely written: <span id="eq-lm-parallel-mean-cases"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y|M=m,A=a\right]\mathclose{}} = \mu(m,a) = \begin{cases}
 \beta_0 + \beta_M m +\beta_A a, &amp; \text{for } m\in {\mathopen{}\left\{0,1\right\}\mathclose{}} \\
 \text{undefined}, &amp; \text{for } m \notin {\mathopen{}\left\{0,1\right\}\mathclose{}}
 \end{cases}
-\]</span></span> The model is undefined for <span class="math inline">\(m \notin {\mathopen{}\left\{0,1\right\}\mathclose{}}\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> with respect to <span class="math inline">\(m\)</span> doesn’t exist.</p>
+\tag{10}\]</span></span> The model is undefined for <span class="math inline">\(m \notin {\mathopen{}\left\{0,1\right\}\mathclose{}}\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> with respect to <span class="math inline">\(m\)</span> doesn’t exist.</p>
 </div>
-<p><span id="eqn-afda3d04" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-lm-parallel-sex-means"><span class="math display">\[
 \begin{aligned}
-E[Y|M = 1,A = a] &amp;= \beta_0 + {{\color{red}{\beta_M}}} 1 + \beta_A a \\
+{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} &amp;= \beta_0 + {{\color{red}{\beta_M}}} 1 + \beta_A a \\
 &amp; = \beta_0 + {{\color{red}{\beta_M}}} + \beta_A a \\
-E[Y|M = 0,A = a] &amp;= \beta_0 + {{\color{red}{\beta_M}}} 0 + \beta_A a \\
+{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} &amp;= \beta_0 + {{\color{red}{\beta_M}}} 0 + \beta_A a \\
 &amp; = \beta_0 + \beta_A a
 \end{aligned}
-\]</span></span> So: <span id="eqn-325d5d37" class="equation-anchor-auto"><span class="math display">\[
+\tag{11}\]</span></span> So: <span id="eq-lm-parallel-sex-diff"><span class="math display">\[
 \begin{aligned}
-E[Y|M = 1,A = a] - E[Y|M = 0,A = a] &amp;= (\beta_0 + {{\color{red}{\beta_M}}} + \beta_A a) - (\beta_0 + \beta_A a) \\
+{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} &amp;= (\beta_0 + {{\color{red}{\beta_M}}} + \beta_A a) - (\beta_0 + \beta_A a) \\
 &amp;= {{\color{red}{\beta_M}}}
 \end{aligned}
-\]</span></span> Therefore: <span id="eqn-29579faa" class="equation-anchor-auto"><span class="math display">\[
+\tag{12}\]</span></span> Therefore: <span id="eq-lm-parallel-sex-coef"><span class="math display">\[
 \begin{aligned}
-\beta_M &amp;= E[Y|M = 1,A = a] - E[Y|M = 0,A = a]\\
+\beta_M &amp;= {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\\
 &amp; =\mu(1,a) - \mu(0,a)\\
 \end{aligned}
-\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>In words: <span class="math inline">\(\beta_M\)</span> is the difference in mean birthweight between males and females adjusting for age.</p>
 </div>
 </div>
@@ -2413,14 +2417,14 @@ E[Y|M = 1,A = a] - E[Y|M = 0,A = a] &amp;= (\beta_0 + {{\color{red}{\beta_M}}} +
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eqn-824a4bca" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-lm-parallel-intercept"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}} &amp;= \mu(0,0)\\
 &amp;= {{\color{red}{\beta_0}}} + \beta_M 0 + \beta_A 0\\
 &amp;= {{\color{red}{\beta_0}}}\\
 {{\color{red}{\beta_0}}} &amp;= {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}} = \mu(0,0)
 \end{aligned}
-\]</span></span></p>
+\tag{14}\]</span></span></p>
 <div class="notes">
 <p><span class="math inline">\(\beta_0\)</span> is the mean birthweight for a female with gestational age 0 weeks.</p>
 </div>
@@ -2434,9 +2438,9 @@ E[Y|M = 1,A = a] - E[Y|M = 0,A = a] &amp;= (\beta_0 + {{\color{red}{\beta_M}}} +
 <p>What if we don’t like that parallel lines assumption?</p>
 <p>Then we need to allow an “interaction” (<a href="../chapters/Intro-to-GLMs.html#def-interaction">definition</a>) between age <span class="math inline">\(A\)</span> and sex <span class="math inline">\(S\)</span>:</p>
 </div>
-<p><span id="eq-BW-lm-interact"><span class="math display">\[E[Y|S=s,A=a] = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m) \tag{2}\]</span></span></p>
+<p><span id="eq-BW-lm-interact"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m) \tag{15}\]</span></span></p>
 <div class="notes">
-<p>Now, the slope of mean birthweight <span class="math inline">\(E[Y|A,S]\)</span> with respect to gestational age <span class="math inline">\(A\)</span> depends on the value of sex <span class="math inline">\(S\)</span>.</p>
+<p>Now, the <a href="#def-coef-interp-procedure">slope of</a> mean birthweight <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}}\)</span> with respect to gestational age <span class="math inline">\(A\)</span> depends on sex, through the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(M\)</span> for male.</p>
 </div>
 <div class="column smaller" style="width:40%;">
 <div class="cell">
@@ -2531,10 +2535,10 @@ Figure&nbsp;4: Birthweight model with interaction term
 <p>Now we can see that the lines aren’t parallel.</p>
 </div>
 <hr>
-<p>Here’s another way we could rewrite this model (by collecting terms involving <span class="math inline">\(S\)</span>):</p>
-<p><span id="eqn-f8abc224" class="equation-anchor-auto"><span class="math display">\[
-E[Y|M,A] = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
-\]</span></span></p>
+<p>Here’s another way we could rewrite this model (by collecting terms involving <span class="math inline">\(M\)</span>):</p>
+<p><span id="eq-BW-lm-interact-by-sex"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
+\tag{16}\]</span></span></p>
 <div class="notes">
 <p>If you want to understand a coefficient in a model with interactions, collect terms for the corresponding variable, and you will see which other covariates interact with the variable whose coefficient you are interested in. In this case, the association between <span class="math inline">\(A\)</span> (age) varies between males and females (that is, by sex <span class="math inline">\(S\)</span>). <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> So the slope of <span class="math inline">\(Y\)</span> with respect to <span class="math inline">\(A\)</span> depends on the value of <span class="math inline">\(M\)</span>. According to this model, there is no such thing as “<em>the</em> slope of birthweight with respect to age”. There are two slopes, one for each sex. We can only talk about “the slope of birthweight with respect to age among males” and “the slope of birthweight with respect to age among females”. Then: each non-interaction slope coefficient is the difference in means per unit difference in its corresponding variable, when all interacting variables are set to 0.</p>
 </div>
@@ -2551,7 +2555,7 @@ E[Y|M,A] = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 <div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-interaction-restrictions" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Interactions and the number of subgroups). </span>If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an interaction (<a href="#eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;2</a> with <span class="math inline">\(\beta_{AM} = 0\)</span>) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Interactions and the number of subgroups). </span>If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an interaction (<a href="#eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;15</a> with <span class="math inline">\(\beta_{AM} = 0\)</span>) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.</p>
 <p>This relaxation is symmetric. If the slope of birthweight with respect to age differs by sex, then the difference in mean birthweight between the sexes differs by age, which is visible in <a href="#fig-bw-interaction" class="quarto-xref">Figure&nbsp;4</a> as vertical gaps that are narrower at some ages than at others.</p>
 <p>The same idea applies to two numeric covariates. The slope of the outcome with respect to one numeric covariate <span class="math inline">\(A\)</span> may depend on the value of another numeric covariate <span class="math inline">\(Z\)</span>. Then each value of <span class="math inline">\(Z\)</span> defines its own subgroup and its own slope, so there are as many subgroups as there are distinct values of <span class="math inline">\(Z\)</span>, and most of them contain no observations at all. To make progress, we have to assume a restrictive shape for how the slope changes with <span class="math inline">\(Z\)</span>; a product term <span class="math inline">\(\beta_{AZ}\, a \cdot z\)</span> assumes that the slope changes linearly with <span class="math inline">\(Z\)</span>.</p>
 </div>
@@ -2654,11 +2658,11 @@ E[Y|M,A] = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pred_female</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">bw_lm2</span><span class="op">)</span><span class="op">[</span><span class="st">"(Intercept)"</span><span class="op">]</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">bw_lm2</span><span class="op">)</span><span class="op">[</span><span class="st">"age"</span><span class="op">]</span> <span class="op">*</span> <span class="fl">36</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><span id="eqn-9da977c2" class="equation-anchor-auto"><span class="math display">\[
-E[Y|M = 0, A = 36] =
+<p><span id="eq-pred-interact-female-36"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}} =
 \beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot (0 * 36)
 =  2552.733333
-\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2760,13 +2764,13 @@ E[Y|M = 0, A = 36] =
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">bw_lm2</span><span class="op">)</span><span class="op">[</span><span class="st">"sexmale:age"</span><span class="op">]</span> <span class="op">*</span> <span class="fl">36</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><span id="eqn-72bd1920" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-pred-interact-male-36"><span class="math display">\[
 \begin{aligned}
-E[Y|M = 1, A = 36]
+{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}}
 &amp;= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36\\
 &amp;= 2762.706897
 \end{aligned}
-\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2803,15 +2807,15 @@ E[Y|M = 1, A = 36]
 <div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eqn-e43a42f2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-pred-interact-sex-diff-36"><span class="math display">\[
 \begin{aligned}
-&amp; E[Y|M = 1, A = 36] - E[Y|M = 0, A = 36]\\
+&amp; {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
 &amp;= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36)\\
 &amp;\ \ \ \ \  -(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot 0 \cdot 36) \\
 &amp;= \beta_M + \beta_{AM}\cdot 36\\
 &amp;=  209.973563
 \end{aligned}
-\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2836,7 +2840,7 @@ E[Y|M = 1, A = 36]
 <div id="callout-24" class="callout-24-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-male-coef-intxn-model" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10</strong></span> What is the interpretation of <span class="math inline">\(\beta_{M}\)</span> in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>?</p>
+<p><span class="theorem-title"><strong>Exercise 10</strong></span> What is the interpretation of <span class="math inline">\(\beta_{M}\)</span> in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>?</p>
 </div>
 </div>
 </div>
@@ -2856,25 +2860,25 @@ E[Y|M = 1, A = 36]
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>Mean birthweight among males with gestational age 0 weeks: <span id="eqn-d3d6077e" class="equation-anchor-auto"><span class="math display">\[
+<p>Mean birthweight among males with gestational age 0 weeks: <span id="eq-lm-interact-mean-males-0"><span class="math display">\[
 \begin{aligned}
 \mu(1,0) &amp;= {\mathbb{E}\mathopen{}\left[Y|M = 1,A = 0\right]\mathclose{}}\\
 &amp;= \beta_0 + {{\color{red}{\beta_M}}} \cdot 1 + \beta_A \cdot 0 + \beta_{AM}\cdot 1 \cdot 0\\
 &amp;= \beta_0 + {{\color{red}{\beta_M}}}
 \end{aligned}
-\]</span></span> Mean birthweight among females with gestational age 0 weeks: <span id="eqn-5183b101" class="equation-anchor-auto"><span class="math display">\[
+\tag{20}\]</span></span> Mean birthweight among females with gestational age 0 weeks: <span id="eq-lm-interact-mean-females-0"><span class="math display">\[
 \begin{aligned}
 \mu(0,0) &amp;= {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}}\\
 &amp;= \beta_0 + {{\color{red}{\beta_M}}} \cdot 0 + \beta_A \cdot 0 + \beta_{AM}\cdot 0 \cdot 0\\
 &amp;= \beta_0
 \end{aligned}
-\]</span></span></p>
-<p><span id="eqn-a72a4d2f" class="equation-anchor-auto"><span class="math display">\[
+\tag{21}\]</span></span></p>
+<p><span id="eq-lm-interact-male-coef"><span class="math display">\[
 \begin{aligned}
 \beta_{M} &amp;= \mu(1,0) - \mu(0,0) \\
 &amp;= {\mathbb{E}\mathopen{}\left[Y|M = 1,A = 0\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}}
 \end{aligned}
-\]</span></span> <span class="math inline">\(\beta_M\)</span> is the difference in mean birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.</p>
+\tag{22}\]</span></span> <span class="math inline">\(\beta_M\)</span> is the difference in mean birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.</p>
 </div>
 </div>
 </div>
@@ -2892,7 +2896,7 @@ E[Y|M = 1, A = 36]
 <div id="callout-26" class="callout-26-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-interaction-coef" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11</strong></span> What is the interpretation of <span class="math inline">\(\beta_{AM}\)</span> in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>?</p>
+<p><span class="theorem-title"><strong>Exercise 11</strong></span> What is the interpretation of <span class="math inline">\(\beta_{AM}\)</span> in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>?</p>
 </div>
 </div>
 </div>
@@ -2912,51 +2916,51 @@ E[Y|M = 1, A = 36]
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>Slope among males: <span id="eqn-20ae918b" class="equation-anchor-auto"><span class="math display">\[
+<p>Slope among males: <span id="eq-lm-interact-deriv-males"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial a}\mu(1,a) &amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M\cdot 1 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}}\cdot 1 \cdot a\right)\mathclose{}\\
 &amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot a\right)\mathclose{}\\
 &amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
 \end{aligned}
-\]</span></span> or <span id="eqn-a2695a22" class="equation-anchor-auto"><span class="math display">\[
+\tag{23}\]</span></span> or <span id="eq-lm-interact-slope-males"><span class="math display">\[
 \begin{aligned}
-E[Y|1,a+1] - E[Y|1,a] = &amp;\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot (a+1)\\
+{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} = &amp;\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot (a+1)\\
   &amp;- (\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a)\\
 = &amp;{{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
 \end{aligned}
-\]</span></span></p>
-<p>Slope among females: <span id="eqn-0ba43f66" class="equation-anchor-auto"><span class="math display">\[
+\tag{24}\]</span></span></p>
+<p>Slope among females: <span id="eq-lm-interact-deriv-females"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial a}\mu(0,a) &amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M\cdot 0 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}}\cdot 0 \cdot a\right)\mathclose{}\\
 &amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + {{\color{blue}{\beta_A}}}\cdot a\right)\mathclose{}\\
 &amp;= {{\color{blue}{\beta_A}}} \\
 \end{aligned}
-\]</span></span> or <span id="eqn-f2924230" class="equation-anchor-auto"><span class="math display">\[
+\tag{25}\]</span></span> or <span id="eq-lm-interact-slope-females"><span class="math display">\[
 \begin{aligned}
-E[Y|0,a+1] - E[Y|0,a] = &amp;\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot (a+1) \\
+{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} = &amp;\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot (a+1) \\
 &amp;- (\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a)\\
 = &amp;\beta_0 + {{\color{blue}{\beta_A}}}\cdot(a+1) - (\beta_0 + {{\color{blue}{\beta_A}}}\cdot a)\\
 = &amp;{{\color{blue}{\beta_A}}}
 \end{aligned}
-\]</span></span></p>
-<p>Difference in slopes: <span id="eqn-159a1c65" class="equation-anchor-auto"><span class="math display">\[
+\tag{26}\]</span></span></p>
+<p>Difference in slopes: <span id="eq-lm-interact-deriv-diff"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a) &amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
 &amp;= {{\color{red}{\beta_{AM}}}}
 \end{aligned}
-\]</span></span> or <span id="eqn-fec8d037" class="equation-anchor-auto"><span class="math display">\[
+\tag{27}\]</span></span> or <span id="eq-lm-interact-slope-diff"><span class="math display">\[
 \begin{aligned}
-(E[Y|1,a+1] - E[Y|1,a]) - (E[Y|0,a+1] - E[Y|0,a]) &amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
+({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}) - ({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}) &amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
 &amp;= {{\color{red}{\beta_{AM}}}}
 \end{aligned}
-\]</span></span></p>
-<p>Therefore <span id="eqn-3e3f3148" class="equation-anchor-auto"><span class="math display">\[
+\tag{28}\]</span></span></p>
+<p>Therefore <span id="eq-lm-interact-coef"><span class="math display">\[
 \begin{aligned}
 \beta_{AM} = &amp;\frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)\\
-= &amp;(E[Y|M = 1,A = a+1] - E[Y|M = 1,A = a])\\
-&amp;- (E[Y|M = 0,A = a+1] - E[Y|M = 0,A = a])
+= &amp;({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}})\\
+&amp;- ({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}})
 \end{aligned}
-\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p><span class="math inline">\(\beta_{AM}\)</span> is the difference in slope of mean birthweight with respect to gestational age between males and females.</p>
 </div>
 </div>
@@ -3094,12 +3098,12 @@ Table&nbsp;5: Coefficient interpretations, by model structure
 {\mathbb{E}\mathopen{}\left[Y|A=a, S=s\right]\mathclose{}} =
 \beta_M m + \beta_{AM} (a \cdot m) +
 \beta_F f + \beta_{AF} (a \cdot f)
-\tag{3}\]</span></span></p>
-<p>Compare this stratified model (<a href="#eq-model-strat" class="quarto-xref">Equation&nbsp;3</a>) with our interaction model, <a href="#eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;2</a>:</p>
-<p><span id="eqn-152f4e9a" class="equation-anchor-auto"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[Y|A=a, S=s\right]\mathclose{}} =
+\tag{30}\]</span></span></p>
+<p>Compare this stratified model (<a href="#eq-model-strat" class="quarto-xref">Equation&nbsp;30</a>) with our interaction model, <a href="#eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;15</a>:</p>
+<p><span id="eq-BW-lm-interact-again"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} =
 \beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
-\]</span></span></p>
+\tag{31}\]</span></span></p>
 <div class="notes">
 <p>In the stratified model, the intercept term <span class="math inline">\(\beta_0\)</span> has been relabeled as <span class="math inline">\(\beta_F\)</span>.</p>
 </div><div class="column" style="width:45%;">
@@ -3331,12 +3335,12 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 <div class="callout-body-container callout-body">
 <div id="exr-rescaling-interaction" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12</strong></span> Let <span class="math inline">\(A^* = A - 32\)</span> weeks.</p>
-<p>Consider a new version of <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>, with <span class="math inline">\(A^*\)</span> in place of <span class="math inline">\(A\)</span>:</p>
+<p>Consider a new version of <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>, with <span class="math inline">\(A^*\)</span> in place of <span class="math inline">\(A\)</span>:</p>
 <p><span id="eq-BW-lm-interact-rescaled"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y|M=m, A^*=a^*\right]\mathclose{}} = \gamma_0 + \gamma_M m + \gamma_{A^*} a^* + \gamma_{A^*M} (m \cdot a^*)
-\tag{4}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>Let the coefficients of this model be <span class="math inline">\(\gamma\)</span>s instead of <span class="math inline">\(\beta\)</span>s.</p>
-<p>What are the interpretations of the <span class="math inline">\(\gamma\)</span>s? How do they relate to the <span class="math inline">\(\beta\)</span>s in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>? Which have the same interpretation? Which are different, and how do they differ? What is the pattern?</p>
+<p>What are the interpretations of the <span class="math inline">\(\gamma\)</span>s? How do they relate to the <span class="math inline">\(\beta\)</span>s in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>? Which have the same interpretation? Which are different, and how do they differ? What is the pattern?</p>
 </div>
 </div>
 </div>
@@ -3356,11 +3360,11 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><strong>Interpretation of <span class="math inline">\(\gamma_0\)</span>:</strong></p>
-<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;4</a>, <span class="math inline">\(\gamma_0\)</span> is the mean birthweight among females (<span class="math inline">\(M = 0\)</span>) with <span class="math inline">\(A^* = 0\)</span> (i.e., <span class="math inline">\(A = 32\)</span> weeks):</p>
+<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;32</a>, <span class="math inline">\(\gamma_0\)</span> is the mean birthweight among females (<span class="math inline">\(M = 0\)</span>) with <span class="math inline">\(A^* = 0\)</span> (i.e., <span class="math inline">\(A = 32\)</span> weeks):</p>
 <p><span id="eqn-1e8d64cb" class="equation-anchor-auto"><span class="math display">\[
 \gamma_0 = {\mathbb{E}\mathopen{}\left[Y|M=0, A^*=0\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y|M=0, A=32\right]\mathclose{}}
 \]</span></span></p>
-<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>:</p>
+<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>:</p>
 <p><span id="eqn-71d4aaeb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_0
@@ -3370,7 +3374,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 \]</span></span></p>
 <p>This centered intercept parameter differs from <span class="math inline">\(\beta_0 = {\mathbb{E}\mathopen{}\left[Y|M=0, A=0\right]\mathclose{}}\)</span>, which is the mean birthweight among females at <span class="math inline">\(A = 0\)</span> weeks.</p>
 <p><strong>Interpretation of <span class="math inline">\(\gamma_M\)</span>:</strong></p>
-<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;4</a>, <span class="math inline">\(\gamma_M\)</span> is the sex difference in mean birthweight at <span class="math inline">\(A^* = 0\)</span> (i.e., <span class="math inline">\(A = 32\)</span> weeks):</p>
+<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;32</a>, <span class="math inline">\(\gamma_M\)</span> is the sex difference in mean birthweight at <span class="math inline">\(A^* = 0\)</span> (i.e., <span class="math inline">\(A = 32\)</span> weeks):</p>
 <p><span id="eqn-5510dac8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_M
@@ -3378,7 +3382,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 &amp;= {\mathbb{E}\mathopen{}\left[Y|M=1, A=32\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M=0, A=32\right]\mathclose{}}
 \end{aligned}
 \]</span></span></p>
-<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>:</p>
+<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>:</p>
 <p><span id="eqn-c26bd053" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_M
@@ -3388,7 +3392,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 \]</span></span></p>
 <p>This male main-effect parameter differs from <span class="math inline">\(\beta_M\)</span>, which is the sex difference at <span class="math inline">\(A = 0\)</span> weeks.</p>
 <p><strong>Interpretation of <span class="math inline">\(\gamma_{A^*}\)</span>:</strong></p>
-<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;4</a>, <span class="math inline">\(\gamma_{A^*}\)</span> is the slope of mean birthweight with respect to <span class="math inline">\(A^*\)</span> among females (<span class="math inline">\(M = 0\)</span>):</p>
+<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;32</a>, <span class="math inline">\(\gamma_{A^*}\)</span> is the slope of mean birthweight with respect to <span class="math inline">\(A^*\)</span> among females (<span class="math inline">\(M = 0\)</span>):</p>
 <p><span id="eqn-0eaeb824" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_{A^*}
@@ -3397,7 +3401,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 &amp;= \frac{d}{da}{\mathbb{E}\mathopen{}\left[Y|M=0, A=a\right]\mathclose{}}
 \end{aligned}
 \]</span></span></p>
-<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>:</p>
+<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>:</p>
 <p><span id="eqn-2badc9ab" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_{A^*}
@@ -3407,7 +3411,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 \]</span></span></p>
 <p>Since shifting <span class="math inline">\(A\)</span> by a constant does not change the slope, <span class="math inline">\(\gamma_{A^*} = \beta_A\)</span>: these two coefficients have the same value and interpretation.</p>
 <p><strong>Interpretation of <span class="math inline">\(\gamma_{A^*M}\)</span>:</strong></p>
-<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;4</a>, <span class="math inline">\(\gamma_{A^*M}\)</span> is the difference in slope with respect to <span class="math inline">\(A^*\)</span> between males and females:</p>
+<p>From <a href="#eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;32</a>, <span class="math inline">\(\gamma_{A^*M}\)</span> is the difference in slope with respect to <span class="math inline">\(A^*\)</span> between males and females:</p>
 <p><span id="eqn-57377e45" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_{A^*M}
@@ -3415,7 +3419,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 &amp;= \frac{d}{da}{\mathbb{E}\mathopen{}\left[Y|M=1, A=a\right]\mathclose{}} - \frac{d}{da}{\mathbb{E}\mathopen{}\left[Y|M=0, A=a\right]\mathclose{}}
 \end{aligned}
 \]</span></span></p>
-<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>:</p>
+<p>Substituting into <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>:</p>
 <p><span id="eqn-dd9ce111" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \gamma_{A^*M}
@@ -3444,7 +3448,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 <div id="callout-32" class="callout-32-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-rescaling-in-r" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 13</strong></span> Using R, fit the rescaled interaction model with <span class="math inline">\(A^* = A - 36\)</span> weeks in place of <span class="math inline">\(A\)</span> in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>. Compare the coefficient estimates with those from the original model. Which coefficients change, and which remain the same?</p>
+<p><span class="theorem-title"><strong>Exercise 13</strong></span> Using R, fit the rescaled interaction model with <span class="math inline">\(A^* = A - 36\)</span> weeks in place of <span class="math inline">\(A\)</span> in <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>. Compare the coefficient estimates with those from the original model. Which coefficients change, and which remain the same?</p>
 </div>
 </div>
 </div>
@@ -4544,12 +4548,12 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <div id="callout-36" class="callout-36-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-intxn-two-readings" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (The interaction coefficient is a difference of slopes and a slope of differences)</strong></span> In <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>, let <span class="math inline">\(\mu(m,a) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}}\)</span> be the mean birthweight for sex <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable">indicator</a> <span class="math inline">\(m\)</span> (<span class="math inline">\(1\)</span> for males and <span class="math inline">\(0\)</span> for females) and gestational age <span class="math inline">\(a\)</span>. Let <span class="math inline">\(\delta(a) \stackrel{\text{def}}{=}\mu(1,a) - \mu(0,a)\)</span> be the <a href="#def-coef-interp-procedure">difference</a> in mean birthweight between males and females with gestational age <span class="math inline">\(a\)</span>. Then the <a href="#def-coef-interp-procedure">slope of</a> <span class="math inline">\(\delta\)</span> is the difference between the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> for males and the slope for females, and both are equal to <span class="math inline">\(\beta_{AM}\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (The interaction coefficient is a difference of slopes and a slope of differences)</strong></span> In <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>, let <span class="math inline">\(\mu(m,a) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}}\)</span> be the mean birthweight for sex <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable">indicator</a> <span class="math inline">\(m\)</span> (<span class="math inline">\(1\)</span> for males and <span class="math inline">\(0\)</span> for females) and gestational age <span class="math inline">\(a\)</span>. Let <span class="math inline">\(\delta(a) \stackrel{\text{def}}{=}\mu(1,a) - \mu(0,a)\)</span> be the <a href="#def-coef-interp-procedure">difference</a> in mean birthweight between males and females with gestational age <span class="math inline">\(a\)</span>. Then the <a href="#def-coef-interp-procedure">slope of</a> <span class="math inline">\(\delta\)</span> is the difference between the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> for males and the slope for females, and both are equal to <span class="math inline">\(\beta_{AM}\)</span>:</p>
 <p><span id="eq-intxn-two-readings"><span class="math display">\[
 \frac{\partial}{\partial a}\delta(a)
 = \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 = \beta_{AM}
-\tag{5}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4567,7 +4571,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <div id="callout-37" class="callout-37-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of a <a href="#def-coef-interp-procedure">difference</a> is the <a href="#def-coef-interp-procedure">difference of</a> the derivatives, which gives the first equality in <a href="#eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;5</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of a <a href="#def-coef-interp-procedure">difference</a> is the <a href="#def-coef-interp-procedure">difference of</a> the derivatives, which gives the first equality in <a href="#eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;33</a>:</p>
 <p><span id="eq-intxn-swap"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial a}\delta(a)
@@ -4577,7 +4581,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 &amp;&amp; \text{(linearity)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>To show the second equality, we first simplify <span class="math inline">\(\delta(a)\)</span>:</p>
 <p><span id="eq-intxn-gap"><span class="math display">\[
 \begin{aligned}
@@ -4596,7 +4600,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \beta_M + \beta_{AM} a
 &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>Then we <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">differentiate</a>:</p>
 <p><span id="eq-intxn-gap-slope"><span class="math display">\[
 \begin{aligned}
@@ -4611,7 +4615,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 \\
 &amp;= \beta_{AM}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{36}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4645,12 +4649,12 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <p><span id="eq-bw-diff-of-slopes"><span class="math display">\[
 \hat{\beta}_{AM} = 112 - 130.4 = -18.4
 \text{ grams per week.}
-\tag{9}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p><em><a href="#def-coef-interp-procedure">Slope of differences</a></em> (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a> of</p>
 <p><span id="eq-bw-slope-of-diffs"><span class="math display">\[
 \hat{\beta}_{AM} = \frac{136.3 - 210}{40 - 36} = -18.4
 \text{ grams per week.}
-\tag{10}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <p>In this model, males are heavier than females on average at both ages, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap narrows by about 18 grams with each extra week. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> don’t settle the direction of this change: the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> for <span class="math inline">\(\beta_{AM}\)</span> runs from -106 to 69 grams per week, which includes 0 (parallel lines).</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
@@ -4707,12 +4711,12 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-intxn-two-readings" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;2</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence band</a>.
+Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence band</a>.
 </figcaption><div aria-describedby="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model&nbsp;2. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band."><img src="Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png" class="img-fluid figure-img" alt="Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages." width="672"></a></p>
+<figure class="figure"><p><a href="Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model&nbsp;15. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band."><img src="Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png" class="img-fluid figure-img" alt="Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4741,7 +4745,7 @@ Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the <
 <div class="callout-body-container callout-body">
 <div id="rem-intxn-two-readings" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Choosing a reading). </span><a href="#thm-intxn-two-readings" class="quarto-xref">Theorem&nbsp;1</a> gives two readings of one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>, and they answer different questions. The <a href="#def-coef-interp-procedure">difference of</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slopes</a> compares the association between age and birthweight across the sexes. The <a href="#def-coef-interp-procedure">slope of differences</a> describes how the <a href="#def-coef-interp-procedure">difference</a> between the sexes depends on age. Choose the reading that matches the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> you are studying.</p>
-<p>The first equality in <a href="#eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;5</a> doesn’t use the straight lines in the model, as <a href="#eq-intxn-swap" class="quarto-xref">Equation&nbsp;6</a> shows. It holds for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function">mean function</a> <span class="math inline">\(\mu(m,a)\)</span> that has a slope with respect to <span class="math inline">\(a\)</span>. The straight lines are what make the common value a single number, <span class="math inline">\(\beta_{AM}\)</span>, instead of a function of <span class="math inline">\(a\)</span>.</p>
+<p>The first equality in <a href="#eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;33</a> doesn’t use the straight lines in the model, as <a href="#eq-intxn-swap" class="quarto-xref">Equation&nbsp;34</a> shows. It holds for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function">mean function</a> <span class="math inline">\(\mu(m,a)\)</span> that has a slope with respect to <span class="math inline">\(a\)</span>. The straight lines are what make the common value a single number, <span class="math inline">\(\beta_{AM}\)</span>, instead of a function of <span class="math inline">\(a\)</span>.</p>
 </div>
 </div>
 </div>
@@ -4783,7 +4787,7 @@ Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the <
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">zero_age</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">b2</span><span class="op">[[</span><span class="st">"sexmale"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="va">b2</span><span class="op">[[</span><span class="st">"sexmale:age"</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>By <a href="#eq-intxn-gap" class="quarto-xref">Equation&nbsp;7</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap is <span class="math inline">\(\hat{\beta}_M + \hat{\beta}_{AM} a\)</span>. We set it to 0 and solve for <span class="math inline">\(a\)</span>:</p>
+<p>By <a href="#eq-intxn-gap" class="quarto-xref">Equation&nbsp;35</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap is <span class="math inline">\(\hat{\beta}_M + \hat{\beta}_{AM} a\)</span>. We set it to 0 and solve for <span class="math inline">\(a\)</span>:</p>
 <p><span id="eq-intxn-zero-gap"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_M + \hat{\beta}_{AM} a &amp;= 0
@@ -4799,7 +4803,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 &amp;= 47.4
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted lines</a> cross at 47.4 weeks. This age is an extrapolation: the gestational ages in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> run from 35 to 42 weeks.</p>
 </div>
 </div>
@@ -4861,7 +4865,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \prod_{i=1}^n\mathcal{L}_i
 &amp;&amp; \text{(product over independent observations)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <hr></section><section id="log-likelihood" class="level2" data-number="4.2"><h2 data-number="4.2" class="anchored" data-anchor-id="log-likelihood">
 <span class="header-section-number">4.2</span> Log-likelihood</h2>
 <p><span id="eqn-a902631c" class="equation-anchor-auto"><span class="math display">\[
@@ -4914,7 +4918,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2
 &amp;&amp; \text{(return to scalar summation form)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -5208,7 +5212,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 <p>Expressed as a summation, the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">Hessian matrix</a> is given by:</p>
-<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{14}\]</span></span></p>
+<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{42}\]</span></span></p>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -5259,7 +5263,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2\right)\mathclose{}
 &amp;&amp; \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <hr>
 <div class="notes">
 <p>Let’s switch to matrix-vector notation:</p>
@@ -5309,7 +5313,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 &amp;&amp; \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>Multiplying the sum-of-squared-deviations gradient by the scalar factor <span class="math inline">\(-\frac{1}{2\sigma^2}\)</span> yields the full log-likelihood score vector <span class="math inline">\(\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eqn-e380c724" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -5476,7 +5480,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
@@ -5646,7 +5650,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{18}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </div>
@@ -5670,8 +5674,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \ell
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{19}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;19</a>.</p>
+\tag{47}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;47</a>.</p>
 </div>
 </div>
 </div>
@@ -5700,7 +5704,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{\operatorname{RSS}}{2\sigma^2}
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5863,32 +5867,32 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-62" class="callout-62-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>From the first normal equation, dividing both sides by <span class="math inline">\(n\)</span>:</p>
-<p><span id="eqn-31dfbade" class="equation-anchor-auto"><span class="math display">\[
-\bar{y} = \hat\beta_0 + \hat\beta_1\bar{x}
+<p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;18</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-slr-intercept-from-normal-eq"><span class="math display">\[
+{\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
-\hat\beta_0 = \bar{y} - \hat\beta_1\bar{x}
-\]</span></span></p>
+\hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+\tag{49}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
-<p><span id="eqn-765bf35d" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
-\sum_{i=1}^n x_i y_i
-&amp;= (\bar{y} - \hat\beta_1\bar{x})\sum_{i=1}^n x_i
-   + \hat\beta_1\sum_{i=1}^n x_i^2
+\sum_{i=1}^{n} x_i y_i
+&amp;= ({\bar{y}}- \hat{\beta}_{1}{\bar{x}})\sum_{i=1}^{n} x_i
+   + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
 \\
-\sum_{i=1}^n x_i y_i - \bar{y}\sum_{i=1}^n x_i
-&amp;= \hat\beta_1\mathopen{}\left(\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i\right)\mathclose{}
+\sum_{i=1}^{n} x_i y_i - {\bar{y}}\sum_{i=1}^{n} x_i
+&amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - {\bar{x}}\sum_{i=1}^{n} x_i\right)\mathclose{}
 \\
-\sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}
-&amp;= \hat\beta_1\mathopen{}\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right)\mathclose{}
+\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
+&amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\]</span></span></p>
-<p>Using the identities <span class="math inline">\(\sum_i x_i y_i - n\bar{x}\bar{y} = \sum_i (x_i - \bar{x})(y_i - \bar{y})\)</span> and <span class="math inline">\(\sum_i x_i^2 - n\bar{x}^2 = \sum_i (x_i - \bar{x})^2\)</span>:</p>
-<p><span id="eqn-55d278d4" class="equation-anchor-auto"><span class="math display">\[
-\hat\beta_1
-= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
-       {\sum_{i=1}^n (x_i - \bar{x})^2}
-\]</span></span></p>
+\tag{50}\]</span></span></p>
+<p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
+<p><span id="eq-slr-slope-closed-form"><span class="math display">\[
+\hat{\beta}_{1}
+= \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
+       {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
+\tag{51}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5908,19 +5912,25 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div class="callout-body-container callout-body">
 <div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 20 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#ref-kleinbaum2014applied" role="doc-biblioref">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span>, Chapter 4)</p>
-<p>Consider the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a></p>
+<p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
-{{\mathbb{E}\mathopen{}\left[Y \mid x_1, x_2\right]\mathclose{}}}
-= \beta_0 + \beta_1 x_1 + \beta_2 x_2,
-\tag{21}\]</span></span></p>
-<p>where <span class="math inline">\(Y\)</span> is diastolic blood pressure (mmHg), <span class="math inline">\(x_1\)</span> is age (years), and <span class="math inline">\(x_2\)</span> is an indicator for current smoking (<span class="math inline">\(x_2 = 1\)</span> for smoker, <span class="math inline">\(x_2 = 0\)</span> for non-smoker). <!-- check-term-links: allow: carried over unchanged from the original exercise --> Suppose the estimates are <!-- check-term-links: allow: ordinary English in the setup --></p>
-<p><span id="eq-prac-coef-interp-estimates"><span class="math display">\[
-\begin{aligned}
-\hat{\beta}_{0} &amp;= 55 \\
-\hat{\beta}_{1} &amp;= 0.4 \\
-\hat{\beta}_{2} &amp;= 6.
-\end{aligned}
-\tag{22}\]</span></span></p>
+\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
+\tag{52}\]</span></span></p>
+<p>where:</p>
+<ul>
+<li>
+<span class="math inline">\(Y\)</span> is diastolic blood pressure (mmHg)</li>
+<li>
+<span class="math inline">\(A\)</span> is age (years)</li>
+<li>
+<span class="math inline">\(C\)</span> is an <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> for current smoking: <span class="math inline">\(C = 1\)</span> for smokers and <span class="math inline">\(C = 0\)</span> for non-smokers</li>
+</ul>
+<p>Suppose the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are:</p>
+<ul>
+<li><span class="math inline">\(\hat{\beta}_{0} = 55\)</span></li>
+<li><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span></li>
+<li><span class="math inline">\(\hat{\beta}_{C} = 6\)</span></li>
+</ul>
 <p>Interpret <span class="math inline">\(\hat{\beta}_{0}\)</span>.</p>
 </div>
 </div>
@@ -5939,7 +5949,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-64" class="callout-64-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the estimated mean diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation --> among non-smokers (<span class="math inline">\(x_2 = 0\)</span>) aged zero (<span class="math inline">\(x_1 = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean diastolic blood pressure among non-smokers (<span class="math inline">\(C = 0\)</span>) aged zero (<span class="math inline">\(A = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
 </div>
 </div>
 </div>
@@ -5957,8 +5967,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-65" class="callout-65-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-coef-interp-age" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Interpreting the age coefficient)</strong></span> Consider the age <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_{1}\)</span> of the model in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>Interpret <span class="math inline">\(\hat{\beta}_{1}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 21 (Interpreting the age coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p>Interpret <span class="math inline">\(\hat{\beta}_{A}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -5976,7 +5986,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-66" class="callout-66-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{1} = 0.4\)</span> mmHg/year is the estimated mean increase in diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation --> per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span> mmHg/year is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
 </div>
 </div>
 </div>
@@ -5994,8 +6004,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-67" class="callout-67-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-coef-interp-smoking" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 22 (Interpreting the smoking coefficient)</strong></span> Consider the smoking <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_{2}\)</span> of the model in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>Interpret <span class="math inline">\(\hat{\beta}_{2}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 22 (Interpreting the smoking coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p>Interpret <span class="math inline">\(\hat{\beta}_{C}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6013,7 +6023,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-68" class="callout-68-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{2} = 6\)</span> mmHg is the estimated mean difference in diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation --> between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{C} = 6\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">difference</a> in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
 </div>
 </div>
 </div>
@@ -6031,8 +6041,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-69" class="callout-69-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-coef-interp-predict" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 23 (Predicting mean blood pressure)</strong></span> Consider a 50-year-old smoker and the model in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>Predict mean blood pressure for this smoker. <!-- check-term-links: allow: "Predict" is an instruction here --></p>
+<p><span class="theorem-title"><strong>Exercise 23 (Predicting mean blood pressure)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">Predict</a> mean diastolic blood pressure for a 50-year-old smoker.</p>
 </div>
 </div>
 </div>
@@ -6051,8 +6061,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-coef-interp-predict-solution"><span class="math display">\[
-\hat{\mu}= 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
-\tag{23}\]</span></span></p>
+\begin{aligned}
+{\hat{\mu}\mathopen{}\left(a = 50, c = 1\right)\mathclose{}}
+&amp;= \hat{\beta}_{0} + \hat{\beta}_{A} \cdot 50 + \hat{\beta}_{C} \cdot 1 &amp;&amp; \text{(fitted model)}
+\\ &amp;= 55 + 0.4 \cdot 50 + 6 \cdot 1 &amp;&amp; \text{(substitute the estimates)}
+\\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
+\\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
+\end{aligned}
+\tag{53}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6071,7 +6087,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div class="callout-body-container callout-body">
 <div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 24 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
-<p>What assumption does this model make about the relationship between age and blood pressure for smokers versus non-smokers?</p>
+<p>What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?</p>
 </div>
 </div>
 </div>
@@ -6089,7 +6105,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-72" class="callout-72-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> assumes that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of mean blood pressure with respect to age <!-- check-term-links: allow: "slope of" is linked at the term "slope" --> is the same (<span class="math inline">\(\hat{\beta}_{1} = 0.4\)</span> mmHg/year) for both smokers and non-smokers (<em>parallel slopes</em> or <em>no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a></em>). An interaction term <span class="math inline">\(\beta_3 x_1 x_2\)</span> would be needed to allow different slopes. <!-- check-term-links: allow: carried over unchanged from the original exercise --></p>
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> assumes that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope of</a> mean blood pressure with respect to age is the same (<span class="math inline">\(\beta_A\)</span>, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> as 0.4 mmHg/year) for both smokers and non-smokers (<em>parallel slopes</em> or <em>no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a></em>). An <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a> <span class="math inline">\(a \cdot c\)</span>, with its own <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> <span class="math inline">\(\beta_{AC}\)</span>, would be needed to allow different slopes.</p>
 </div>
 </div>
 </div>
@@ -7456,14 +7472,16 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb57-104"><a href="#cb57-104" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb57-105"><a href="#cb57-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Linear-models-overview/_exr-prac-slr-closed-form.qmd &gt;}}</span>
 <span id="cb57-106"><a href="#cb57-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-107"><a href="#cb57-107" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb57-107"><a href="#cb57-107" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Linear-models-overview/_sol-prac-slr-closed-form.qmd &gt;}}</span>
 <span id="cb57-108"><a href="#cb57-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-109"><a href="#cb57-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Linear-models-overview/_exr-prac-coef-interp.qmd &gt;}}</span>
+<span id="cb57-109"><a href="#cb57-109" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb57-110"><a href="#cb57-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-111"><a href="#cb57-111" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb57-111"><a href="#cb57-111" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Linear-models-overview/_exr-prac-coef-interp.qmd &gt;}}</span>
 <span id="cb57-112"><a href="#cb57-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-113"><a href="#cb57-113" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb57-114"><a href="#cb57-114" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb57-113"><a href="#cb57-113" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb57-114"><a href="#cb57-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-115"><a href="#cb57-115" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb57-116"><a href="#cb57-116" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

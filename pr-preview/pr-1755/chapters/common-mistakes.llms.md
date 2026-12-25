@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 7:38:01 (UTC)
+Last modified: 2026-12-25: 18:58:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -99,7 +101,7 @@ The parameters of a probability distribution shouldn’t involve the [random var
 >
 > *Solution*. $$\hat{\lambda}_{ML} \rightarrow_D N(\lambda, \lambda/n)$$
 
-[Expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are means, not sums, despite the similarity of $\Sigma$ and $\text{E}$. Really, we should use $\mu$ instead of $\text{E}$.
+[Expectations are means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), not [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), despite the similarity of $\Sigma$ and $\mathbb{E}$. Really, we should use $\mu$ instead of $\mathbb{E}$.
 
 # 2 Regression modeling
 

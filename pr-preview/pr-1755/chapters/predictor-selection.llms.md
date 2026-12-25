@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-25: 7:38:01 (UTC)
+Last modified: 2026-12-25: 18:58:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1169,7 +1171,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 >
 > - A [mediator](../chapters/causal-inference.llms.md#def-mediator) can change the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) just as a [confounder](../chapters/causal-inference.llms.md#def-confounder) does, and the data alone cannot tell them apart.
 > - An estimate can change by 10% by chance.
-> - [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and [hazard ratios](../chapters/proportional-hazards-models.llms.md#def-hazard-ratio) can change when we add a covariate that is not a confounder, if the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is common.
+> - [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) can change when we add a covariate that is not a confounder, if the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is common.
 > - The usual [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are no longer valid after we use the same data to choose the covariates.
 
 # 5 Identifying Multiple Important Predictors
@@ -1379,13 +1381,13 @@ How we handle collinearity depends on the inferential goal:
 > $$\sum_{i=1}^nu_{ij} \hat{\varepsilon}_i = 0
 > \tag{21}$$
 >
-> Next, we multiply the outcomes by the $u_{ij}$ and add them up:
+> Let $p$ be the number of predictors in the outcome model. Next, we multiply the outcomes by the $u_{ij}$ and add them up:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^nu_{ij} y_i
-> &= \sum_{i=1}^nu_{ij} \mathopen{}\left(\hat{\beta}_0 + \sum_k \hat{\beta}_k x_{ik} + \hat{\varepsilon}_i\right)\mathclose{} && \text{(fitted model)}
+> &= \sum_{i=1}^nu_{ij} \mathopen{}\left(\hat{\beta}_0 + \sum_{k=1}^{p} \hat{\beta}_k x_{ik} + \hat{\varepsilon}_i\right)\mathclose{} && \text{(fitted model)}
 > \\
-> &= \hat{\beta}_0 \sum_{i=1}^nu_{ij} + \sum_k \hat{\beta}_k \sum_{i=1}^nu_{ij} x_{ik} + \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i && \text{(distribute)}
+> &= \hat{\beta}_0 \sum_{i=1}^nu_{ij} + \sum_{k=1}^{p} \hat{\beta}_k \sum_{i=1}^nu_{ij} x_{ik} + \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i && \text{(distribute)}
 > \\
 > &= \hat{\beta}_j \sum_{i=1}^nu_{ij} x_{ij} && \text{(zero sums)}
 > \\
