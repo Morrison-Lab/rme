@@ -1,0 +1,43 @@
+::::{#fig-lineup-bw}
+
+```{r}
+#| label: lineup-bw
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 5.5
+#| fig-alt: "Twenty small scatterplots of standardized residuals against gestational age from 35 to 42 weeks, each with 24 points. In every panel the points scatter between about -2.5 and 2.5 around a horizontal line at 0. No panel shows a clear curve or trend."
+residual_lineup <- function(fit, covariate, seed, n_panels = 20) {
+  set.seed(seed)
+  position <- sample(n_panels, 1)
+  outcomes <- simulate(fit, nsim = n_panels)
+  outcomes[[position]] <- model.response(model.frame(fit))
+  design <- model.matrix(fit)
+  residuals <- outcomes |>
+    lapply(function(y) rstandard(lm(y ~ design - 1))) |>
+    unlist(use.names = FALSE)
+  list(
+    position = position,
+    data = data.frame(
+      panel = rep(seq_len(n_panels), each = length(covariate)),
+      x = rep(covariate, times = n_panels),
+      r = residuals
+    )
+  )
+}
+
+plot_lineup <- function(lineup, x_label) {
+  ggplot(lineup$data, aes(x = x, y = r)) +
+    geom_hline(yintercept = 0, col = "red") +
+    geom_point(size = 0.7) +
+    facet_wrap(~panel, ncol = 5) +
+    labs(x = x_label, y = "Standardized residual") +
+    theme_bw()
+}
+
+bw_lineup <- residual_lineup(bw_lm2, covariate = bw$age, seed = 1)
+plot_lineup(bw_lineup, x_label = "Gestational age (weeks)")
+```
+
+[Standardized residuals](#def-stred) of the birthweight model against gestational age: one panel shows the [data](@sds:def-data-set), and 19 show [outcomes](Intro-to-GLMs.qmd#def-outcome) simulated from the [fitted model](@sds:def-fitted-model).
+
+::::
