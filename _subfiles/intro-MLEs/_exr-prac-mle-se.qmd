@@ -1,76 +1,15 @@
 {{< include latex-macros/macros.qmd >}}
 
-::: {#exr-prac-mle-se}
-#### Standard error of an MLE (adapted from @dobson4e, Chapter 5)
+{{< include _subfiles/intro-MLEs/_exr-prac-mle-se-hessian.qmd >}}
 
-Let $X_1, \ldots, X_n \siid \Pois(\rate)$.
+{{< slidebreak >}}
 
-**(a)** Derive the Hessian
-$\hess(\rate; \vx) = \deriv[2]{\rate}\llik(\rate;\vx)$.
+{{< include _subfiles/intro-MLEs/_exr-prac-mle-se-information.qmd >}}
 
-**(b)** Derive the observed information $I(\rate; \vx) = -\hess(\rate; \vx)$.
+{{< slidebreak >}}
 
-**(c)** Evaluate $I(\hat\rate_{ML}; \vx)$.
+{{< include _subfiles/intro-MLEs/_exr-prac-mle-se-at-mle.qmd >}}
 
-**(d)** Give an approximate 95% confidence interval for $\rate$
-using the asymptotic normal distribution of the MLE.
-:::
+{{< slidebreak >}}
 
-::: {.solution}
-
-**(a)**
-
-From @exr-prac-score-zero, $\score(\rate; \vx) = \frac{n\bar{x}}{\rate} - n$.
-
-$$
-\ba
-\hess(\rate; \vx)
-&= \deriv{\rate}\sb{\frac{n\bar{x}}{\rate} - n}
-\\
-&= -\frac{n\bar{x}}{\rate^2}
-\ea
-$$
-
-**(b)**
-
-$$
-I(\rate; \vx) = -\hess(\rate; \vx) = \frac{n\bar{x}}{\rate^2}
-$$
-
-**(c)**
-
-Assuming $\bar{x} > 0$
-(i.e., at least one $x_i > 0$),
-substituting $\hat\rate_{ML} = \bar{x}$:
-
-$$
-I(\hat\rate_{ML}; \vx) = \frac{n\bar{x}}{\bar{x}^2} = \frac{n}{\bar{x}}
-$$
-
-**(d)**
-
-By the asymptotic theory of MLEs:
-
-$$
-\hat\rate_{ML}
-\;\dot\sim\;
-\Normal\!\paren{\rate,\; \frac{1}{n\mathcal{I}(\rate)}}
-$$
-
-We estimate this asymptotic variance
-using the observed information
-evaluated at the MLE.
-Since $I(\hat\rate_{ML};\vx)^{-1} = \bar{x}/n$:
-
-$$
-\SE{\hat\rate_{ML}} \approx \sqrt{\frac{\bar{x}}{n}}
-$$
-
-An approximate 95% CI for $\rate$ is:
-
-$$
-\hat\rate_{ML} \pm 1.96 \times \sqrt{\frac{\bar{x}}{n}}
-= \bar{x} \pm 1.96\sqrt{\frac{\bar{x}}{n}}
-$$
-
-:::
+{{< include _subfiles/intro-MLEs/_exr-prac-mle-se-ci.qmd >}}

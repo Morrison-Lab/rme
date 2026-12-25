@@ -1,0 +1,12 @@
+::::{#def-smoothing-spline}
+#### Smoothing spline (penalized least squares)
+
+Among all twice-differentiable functions $g$, the **smoothing
+spline with smoothing parameter $\l \ge 0$** is the minimizer of
+
+$$\underbrace{\sum_{i=1}^n (y_i - g(x_i))^2}_{\text{fit to data}}
++ \l \underbrace{\int g''(t)^2 \, dt}_{\text{penalty on wiggliness}}.$$
+
+The first term rewards close fit to the data; the second term
+penalizes large second derivatives, i.e. fast changes in slope.
+::::

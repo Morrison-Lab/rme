@@ -1,0 +1,11 @@
+:::{#def-instrumental-variable}
+#### Instrumental variable
+
+<!-- def-prose-ok: a causal role, not a quantity -->
+
+An **instrumental variable** for the relationship between an exposure and an [outcome](Intro-to-GLMs.qmd#def-outcome)
+is a variable
+that causes the exposure
+and that has no relationship with the outcome except through the exposure
+[@vanderweele2019principles; @wikipedia_instrumental_variable].
+:::

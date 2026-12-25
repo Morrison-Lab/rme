@@ -1,0 +1,43 @@
+::: proof
+First, express the [density](@pds:def-pdf) $f_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard): <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+$$
+\ba
+f_k(t)
+&= \p(T = t, \text{ type } k)
+&& \text{(density of type } k)
+\\
+&= \p(T = t, \text{ type } k, T \ge t)
+&& (T = t \text{ gives } T \ge t)
+\\
+&= \condp{T = t, \text{ type } k}{T \ge t} \cdot \Prf{T \ge t}
+&& \text{(multiplication rule)}
+\\
+&= \haz_k(t) \cdot \Prf{T \ge t}
+&& \text{(cause-specific hazard)}
+\\
+&= \haz_k(t) \cdot \surv(t)
+&& (T \text{ is continuous})
+\ea
+$$ {#eq-cause-density}
+
+Then divide by the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) of $T_k^*$, as in @eq-subdist-log-deriv:
+
+$$
+\ba
+\haz_k^*(t)
+&= \frac{f_k(t)}{1 - F_k(t)}
+&& \text{(density over survival)}
+\\
+&= \frac{\haz_k(t) \cdot \surv(t)}{1 - F_k(t)}
+&& \text{(substitute)}
+\\
+&= \haz_k(t) \cdot \frac{\surv(t)}{1 - F_k(t)}
+&& \text{(regroup)}
+\ea
+$$ {#eq-subdist-cause-steps}
+
+The people who are event-free are among those who haven't had an event of type $k$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+So the [numerator](@mds:def-numerator) of the last [fraction](@mds:def-fraction) is at most its [denominator](@mds:def-denominator),
+and the fraction is at most 1.
+:::
