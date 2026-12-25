@@ -1,8 +1,8 @@
-<!-- no-figure: one probability put into a formula -->
-
 :::{#exm-inverse-odds-nonevent}
 
-#### One plus the odds of an event with probability 3/5
+<!-- no-figure: one probability put into a formula -->
+
+#### One plus the odds, when $\prob = 3/5$
 
 If $\prob = 3/5$, then the [odds](#def-odds) are $\odds = 3/2$ (@sol-odds-to-prob), <!-- check-solution-citations: allow -->
 so $1 + \odds = 5/2$.

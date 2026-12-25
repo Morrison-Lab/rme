@@ -1,7 +1,8 @@
 :::{#cor-inverse-odds-nonevent}
 #### One plus odds in terms of non-event probability
 
-For $0 \leq \prob < 1$,
+If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob \in [0, 1)$ and [odds](#def-odds) $\odds$,
+then by @lem-one-minus-odds-inv:
 
 $$1+\odds = \frac{1}{1-\prob}$$ {#eq-one-plus-odds}
 :::

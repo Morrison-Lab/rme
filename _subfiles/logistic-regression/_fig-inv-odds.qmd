@@ -1,0 +1,17 @@
+:::{#fig-inv-odds}
+```{r}
+#| code-fold: true
+
+odds_inv <- function(omega) (1 + omega^-1)^-1
+library(ggplot2)
+ggplot() +
+  geom_function(fun = odds_inv, aes(col = "inverse-odds")) +
+  xlab("Odds") +
+  ylab("Probability") +
+  xlim(0, 5) +
+  ylim(0, 1) +
+  geom_abline(aes(intercept = 0, slope = 1, col = "x=y"))
+```
+
+The inverse odds function, $\invoddsf{\odds}$
+:::

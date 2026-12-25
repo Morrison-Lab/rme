@@ -1,0 +1,6 @@
+::: notes
+The [inverse-odds function](#def-inv-odds) converts [odds](#def-odds) into their corresponding probabilities (@fig-inv-odds).
+Its domain of inputs is $\odds \in [0,\infty)$ and its range of outputs is $\prob \in [0,1]$.
+
+I haven't seen anyone give the inverse-odds function a concise name; maybe $\probt()$ or $\probt()$ or $\riskt()$?
+:::

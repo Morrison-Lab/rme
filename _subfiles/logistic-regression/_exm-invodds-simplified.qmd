@@ -1,14 +1,14 @@
-<!-- no-figure: one odds value put into a formula -->
-
 :::{#exm-invodds-simplified}
 
 #### Computing a probability using the simplified expression
 
-If the [odds](#def-odds) of an event are $\odds = 3/2$, then by @lem-invodds-simplified:
+<!-- no-figure: one odds value put into a formula -->
+
+If the [odds](#def-odds) of an [event](@pds:def-event) are $\odds = 3/2$, then by @lem-invodds-simplified:
 
 $$
 \ba
-\invoddsf{3/2} &= \frac{1}{1 + (3/2)^{-1}}
+\invoddsf{3/2} &= \frac{1}{1 + \invn{(3/2)}}
 && \text{(simplified inverse-odds expression)}
 \\
 &= \frac{1}{1 + 2/3}

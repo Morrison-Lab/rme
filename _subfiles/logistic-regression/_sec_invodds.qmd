@@ -1,166 +1,38 @@
-:::{#exr-odds-to-prob}
-
-If $\prob$ is the probability of an event $A$
-and $\odds$ is the corresponding [odds](#def-odds) of $A$,
-how can we compute $\prob$ from $\odds$?
-
-For example, if $\odds = 3/2$, what is $\prob$?
-
-:::
+{{< include _subfiles/logistic-regression/_exr-odds-to-prob.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-odds-to-prob}
-
-Starting from @thm-prob-to-odds, 
-we can solve @eq-odds-prob for $\prob$ in terms of $\odds$:
-
-$$
-\ba
-\odds &= \frac{\pi}{1-\pi}
-\\
-(1-\pi) \odds &= \pi
-\\
-\odds-\pi\odds  &= \pi
-\\
-\odds  &= \pi + \pi\odds
-\\
-\odds  &= (1 + \odds)\pi
-\\
-\pi &= \frac{\odds}{1 + \odds}
-\ea
-$$
-So if $\odds = 3/2$, 
-
-$$
-\ba
-\pi 
-&= \frac{3/2}{1 + 3/2}
-\\
-&= \frac{3/2}{5/2}
-\\
-&= \frac{3}{5}
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-odds-to-prob.qmd >}}
 
 {{< slidebreak >}}
 
-
-:::{#thm-odds-to-prob}
-
-#### Probability as a function of odds
-
-If $\pi$ is the probability of an event
-and $\omega$ is the corresponding [odds](#def-odds) of that event,
-then:
-
-$$\pi = \frac{\odds}{1+\odds}$${#eq-prob-from-odds}
-
-:::
+{{< include _subfiles/logistic-regression/_thm-odds-to-prob.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
-
-By @thm-prob-to-odds and @sol-odds-to-prob. <!-- check-solution-citations: allow -->
-
-:::
+{{< include _subfiles/logistic-regression/_def-inv-odds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-inv-odds}
-
-##### inverse odds function
-
-$$
-\invoddsf{\odds} \eqdef \frac{\odds}{1 + \odds}
-$${#eq-invodds-fn}
-
-can be called the **inverse-odds function**.
-
-:::
+{{< include _subfiles/logistic-regression/_cor-invodds-pi.qmd >}}
 
 {{< slidebreak >}}
-
-:::{#cor-invodds-pi}
-
-#### Probability via the inverse-odds function
-
-$$\prob = \invoddsf{\odds}$$
-:::
-
-{{< slidebreak >}}
-
-::: proof
-By @def-inv-odds and @thm-odds-to-prob.
-:::
-
-{{< slidebreak >}}
-
 
 {{< include _subfiles/logistic-regression/_cor-invodds-odds-inv.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-The [inverse-odds function](#def-inv-odds) converts [odds](#def-odds) into their corresponding probabilities (@fig-inv-odds).
-Its domain of inputs is $\odds \in [0,\infty)$ and its range of outputs is $\prob \in [0,1]$.
+{{< include _subfiles/logistic-regression/_note-inv-odds-range.qmd >}}
 
-I haven't seen anyone give the inverse-odds function a concise name; maybe $\probt()$ or $\probt()$ or $\riskt()$?
-:::
-
-:::{#fig-inv-odds}
-```{r}
-#| code-fold: true
-
-odds_inv <- function(omega) (1 + omega^-1)^-1
-library(ggplot2)
-ggplot() +
-  geom_function(fun = odds_inv, aes(col = "inverse-odds")) +
-  xlab("Odds") +
-  ylab("Probability") +
-  xlim(0, 5) +
-  ylim(0, 1) +
-  geom_abline(aes(intercept = 0, slope = 1, col = "x=y"))
-```
-
-The inverse odds function, $\invoddsf{\odds}$
-:::
+{{< include _subfiles/logistic-regression/_fig-inv-odds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-odds-probs}
-
-What probability corresponds to an odds of $\odds = 1$, and what is the numerical difference between these two values?
-
-:::
+{{< include _subfiles/logistic-regression/_exr-odds-probs.qmd >}}
 
 {{< slidebreak >}}
 
-::::{.solution}
-$$
-\ba
-\pi 
-&= \invoddsf{1} 
-\\
-&= \frac{1}{1+1}
-\\
-&=\frac{1}{2}
-\\
-&= .5
-\ea
-$$
-$$
-\ba
-\odds - \prob &= 1 - .5 
-\\
-&= .5
-\ea
-$$
-
-::::
+{{< include _subfiles/logistic-regression/_sol-odds-probs.qmd >}}
 
 {{< slidebreak >}}
 
@@ -180,30 +52,7 @@ $$
 
 {{< slidebreak >}}
 
-:::{#lem-one-minus-odds-inv}
-#### One minus inverse-odds
-
-$$1 - \prob = \frac{1}{1+\odds}$$
-
-:::
-
-{{< slidebreak >}}
-
-::: {.proof}
-
-By @thm-odds-to-prob:
-
-$$
-\ba
-1 - \prob &= 1 - \frac{\odds}{1 + \odds}
-\\ &= \frac{\red{1+\odds}}{1 + \odds} - \frac{\teal{\odds}}{1 + \odds}
-\\ &= \frac{\red{(1+\odds)} - \teal{\odds}}{1 + \odds}
-\\ &= \frac{1 + \odds - \odds}{1 + \odds}
-\\ &= \frac{1}{1 + \odds}
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_lem-one-minus-odds-inv.qmd >}}
 
 {{< slidebreak >}}
 

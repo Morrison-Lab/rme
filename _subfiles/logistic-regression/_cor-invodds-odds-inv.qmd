@@ -2,6 +2,8 @@
 
 #### Inverse-odds function inverts the odds function
 
+By @thm-odds-to-prob, the [inverse-odds function](#def-inv-odds) is the inverse of the [odds function](#def-odds-fn):
+
 $$\invoddsf{\odds} = \oddsinvf{\odds}$$ {#eq-invodds-is-odds-inv}
 
 :::
@@ -10,9 +12,9 @@ $$\invoddsf{\odds} = \oddsinvf{\odds}$$ {#eq-invodds-is-odds-inv}
 
 ::: proof
 
-Two compositions have to give back their inputs.
+Each function has to undo the other.
 
-For $0 \leq \prob < 1$, let $\odds = \oddsf{\prob}$.
+For $\prob \in [0, 1)$, let $\odds = \oddsf{\prob}$.
 Using @cor-oddsf-to-odds and @thm-odds-to-prob:
 
 $$

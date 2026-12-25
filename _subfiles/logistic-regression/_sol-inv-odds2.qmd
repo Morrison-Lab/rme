@@ -1,6 +1,6 @@
 :::{#sol-inv-odds2}
 
-Let $\odds > 0$, so that $\odds^{-1}$ exists.
+Let $\odds > 0$, so that $\odds$ has a [reciprocal](@mds:def-reciprocal), $\invn{\odds}$.
 Starting from @def-inv-odds:
 
 $$
@@ -8,25 +8,25 @@ $$
 \invoddsf{\odds} &\eqdef \frac{\odds}{1 + \odds}
 && \text{(definition of the inverse-odds function)}
 \\
-&= \frac{\odds}{1 + \odds} \cdot \frac{\odds^{-1}}{\odds^{-1}}
-&& \text{(multiply numerator and denominator by } \odds^{-1} \text{)}
+&= \frac{\odds}{1 + \odds} \cdot \frac{\invn{\odds}}{\invn{\odds}}
+&& \text{(multiply numerator and denominator by } \invn{\odds} \text{)}
 \\
-&= \frac{\odds \odds^{-1}}{(1 + \odds) \odds^{-1}}
+&= \frac{\odds \invn{\odds}}{(1 + \odds) \invn{\odds}}
 && \text{(multiply the fractions)}
 \\
-&= \frac{1}{(1 + \odds) \odds^{-1}}
-&& \text{(simplify the numerator: } \odds \odds^{-1} = 1 \text{)}
+&= \frac{1}{(1 + \odds) \invn{\odds}}
+&& \text{(simplify the numerator: } \odds \invn{\odds} = 1 \text{)}
 \\
-&= \frac{1}{\odds^{-1} + \odds \odds^{-1}}
-&& \text{(distribute } \odds^{-1} \text{ in the denominator)}
+&= \frac{1}{\invn{\odds} + \odds \invn{\odds}}
+&& \text{(distribute } \invn{\odds} \text{ in the denominator)}
 \\
-&= \frac{1}{\odds^{-1} + 1}
-&& \text{(simplify the denominator: } \odds \odds^{-1} = 1 \text{)}
+&= \frac{1}{\invn{\odds} + 1}
+&& \text{(simplify the denominator: } \odds \invn{\odds} = 1 \text{)}
 \\
-&= \frac{1}{1 + \odds^{-1}}
+&= \frac{1}{1 + \invn{\odds}}
 && \text{(reorder the sum)}
 \\
-&= (1 + \odds^{-1})^{-1}
+&= \invf{1 + \invn{\odds}}
 && \text{(write the reciprocal as a power)}
 \ea
 $$ {#eq-inv-odds-reduced-proof}
