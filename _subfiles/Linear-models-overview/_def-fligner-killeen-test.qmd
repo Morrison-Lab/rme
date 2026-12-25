@@ -1,0 +1,25 @@
+:::{#def-fligner-killeen-test}
+#### Fligner--Killeen test
+
+<!-- wiktionary-link: no-entry: Fligner-Killeen test -->
+
+Start with the distances $z_{gi}$ from the group medians (@eq-brown-forsythe-deviations).
+Rank all $\nobs$ of them together,
+and let $\text{rank}_{gi}$ be the rank of $z_{gi}$.
+Turn each rank into a score,
+using the standard [Gaussian](@pds:def-normal) [quantile function](@pds:def-quantile-function) $\Phi^{-1}$:
+
+$$
+a_{gi} \eqdef \Phi^{-1}\paren{\frac{1}{2}\paren{1 + \frac{\text{rank}_{gi}}{\nobs + 1}}}
+$$ {#eq-fligner-scores}
+
+Let $\smean{a}_g$ be the [mean](@sds:def-sample-mean) score in group $g$,
+and let $\smean{a}$ and $s_a^2$ be the mean and [sample variance](@sds:def-sample-variance) of all $\nobs$ scores.
+The **Fligner--Killeen test** for equal residual [variances](@pds:def-variance)
+uses the [statistic](@sds:def-test-statistic)
+[@conover1981comparative]:
+
+$$
+X^2_{\text{FK}} \eqdef \frac{1}{s_a^2} \sum_{g=1}^{G} \nobs_g \paren{\smean{a}_g - \smean{a}}^2
+$$ {#eq-fligner-statistic}
+:::

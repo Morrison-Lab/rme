@@ -1,0 +1,19 @@
+:::{#rem-levene-null-distribution}
+#### The F distribution is an approximation
+
+Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
+the $F$ [statistic](@sds:def-test-statistic) of either test is compared with an F distribution:
+
+$$
+F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}}
+\ \dot\sim\  F_{G-1, \nobs-G}
+$$ {#eq-levene-null}
+
+This distribution is not exact,
+because the $z_{gi}$ values are neither [Gaussian](@pds:def-normal) nor [independent](@pds:def-indpt).
+Small [p-values](@sds:def-p-value) suggest unequal residual variances.
+
+The [Brown--Forsythe test](#def-brown-forsythe-test) is more robust than [Levene's test](#def-levene-test):
+its p-values stay closer to correct when the errors are not Gaussian
+[@brown1974robust].
+:::

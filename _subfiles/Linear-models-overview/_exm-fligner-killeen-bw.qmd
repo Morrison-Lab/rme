@@ -1,0 +1,35 @@
+:::{#exm-fligner-killeen-bw}
+#### Fligner--Killeen test for the `birthweight` interaction model
+
+<!-- no-figure: the residuals of both groups are plotted in the section on conditional distributions -->
+
+We calculate @eq-fligner-statistic from the distances of @exm-brown-forsythe-bw,
+and compare it with `fligner.test()`:
+
+```{r}
+#| label: fligner-killeen-bw
+#| code-fold: show
+fligner_scores <-
+  brown_forsythe_bw |>
+  mutate(score = qnorm((1 + rank(abs_dev) / (n() + 1)) / 2))
+
+fligner_scores |>
+  mutate(
+    overall_mean = mean(score),
+    overall_var = var(score)
+  ) |>
+  summarize(
+    group_part = n() * (mean(score) - first(overall_mean))^2 /
+      first(overall_var),
+    .by = sex
+  ) |>
+  summarize(statistic = sum(group_part))
+
+fligner_bw <- fligner.test(resid_lm2 ~ sex, data = diag_bw)
+fligner_bw
+```
+
+The two statistics match.
+With $p = `r round(fligner_bw$p.value, 2)`$,
+this test also finds little evidence that the residual [variances](@pds:def-variance) of girls and boys differ.
+:::

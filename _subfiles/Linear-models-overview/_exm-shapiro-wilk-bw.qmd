@@ -1,0 +1,16 @@
+:::{#exm-shapiro-wilk-bw}
+#### Shapiro--Wilk test for the `birthweight` interaction model
+
+<!-- no-figure: the QQ plot of these residuals is in its own section, which the section on tests and plots links -->
+
+```{r}
+#| label: shapiro-wilk-bw
+#| code-fold: show
+shapiro_bw <- shapiro.test(diag_bw$std_resid_lm2)
+shapiro_bw
+```
+
+With $W = `r round(unname(shapiro_bw$statistic), 3)`$ and $p = `r round(shapiro_bw$p.value, 3)`$,
+there is weak evidence that the [standardized residuals](#def-stred) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact)
+are not [Gaussian](@pds:def-normal).
+:::

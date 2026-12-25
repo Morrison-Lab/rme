@@ -1,0 +1,42 @@
+:::{#exm-levene-test-bw}
+#### Levene's test for the `birthweight` interaction model
+
+<!-- no-figure: the residuals of both groups are plotted in the section on conditional distributions -->
+
+We test whether the [residual](#def-resid-fitted) [variance](@pds:def-variance) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact)
+is the same for girls and boys:
+
+```{r}
+#| label: levene-test-bw
+#| code-fold: show
+diag_bw <-
+  broom::augment(bw_lm2, data = bw) |>
+  transmute(
+    sex,
+    resid_lm2 = .resid,
+    std_resid_lm2 = .std.resid
+  )
+
+levene_bw <-
+  diag_bw |>
+  mutate(
+    abs_dev = abs(resid_lm2 - mean(resid_lm2)),
+    .by = sex
+  )
+
+levene_tab <- anova(lm(abs_dev ~ sex, data = levene_bw))
+levene_tab
+```
+
+```{r}
+#| include: false
+levene_F <- levene_tab[["F value"]][1]
+levene_p <- levene_tab[["Pr(>F)"]][1]
+```
+
+The [mean](@sds:def-sample-mean) distance is
+`r round(mean(levene_bw$abs_dev[levene_bw$sex == "male"]))` grams for the boys and
+`r round(mean(levene_bw$abs_dev[levene_bw$sex == "female"]))` grams for the girls.
+With $F = `r round(levene_F, 2)`$ and $p = `r round(levene_p, 2)`$,
+the test finds little evidence that the two variances differ.
+:::

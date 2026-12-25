@@ -1,0 +1,17 @@
+:::{#def-levene-test}
+#### Levene's test
+
+Split the [residuals](#def-resid-fitted) into $G$ groups,
+for example by a [categorical predictor](@sds:def-categorical-var).
+Let $\resid_{gi}$ be the $i$th residual in group $g$,
+and let $\smean{\resid}_g$ be the [sample mean](@sds:def-sample-mean) of group $g$.
+Measure how far each residual is from the mean of its group:
+
+$$
+z_{gi} \eqdef \abs{\resid_{gi} - \smean{\resid}_g}
+$$ {#eq-levene-deviations}
+
+**Levene's test** for equal residual [variances](@pds:def-variance) in the $G$ groups
+is the [one-way ANOVA](@sds:def-one-way-anova) F-test applied to the $z_{gi}$ values
+[@wikipedia_levene_test].
+:::

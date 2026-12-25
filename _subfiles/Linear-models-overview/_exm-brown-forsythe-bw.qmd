@@ -1,0 +1,35 @@
+:::{#exm-brown-forsythe-bw}
+#### Brown--Forsythe test for the `birthweight` interaction model
+
+<!-- no-figure: the residuals of both groups are plotted in the section on conditional distributions -->
+
+We repeat the calculation of @exm-levene-test-bw with the median of each group:
+
+```{r}
+#| label: brown-forsythe-bw
+#| code-fold: show
+brown_forsythe_bw <-
+  diag_bw |>
+  mutate(
+    abs_dev = abs(resid_lm2 - median(resid_lm2)),
+    .by = sex
+  )
+
+bf_tab <- anova(lm(abs_dev ~ sex, data = brown_forsythe_bw))
+bf_tab
+```
+
+```{r}
+#| include: false
+bf_F <- bf_tab[["F value"]][1]
+bf_p <- bf_tab[["Pr(>F)"]][1]
+```
+
+The conclusion is the same as in @exm-levene-test-bw:
+$F = `r round(bf_F, 2)`$ and $p = `r round(bf_p, 2)`$.
+
+Two package functions do this test in one step:
+`car::leveneTest()` and
+[`rstatix::levene_test()`](https://rpkgs.datanovia.com/rstatix/reference/levene_test.html).
+Both use the median unless you ask for the mean.
+:::

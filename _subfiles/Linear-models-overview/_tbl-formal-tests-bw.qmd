@@ -1,0 +1,31 @@
+::::{#tbl-formal-tests-bw}
+
+```{r}
+#| label: formal-tests-bw
+#| code-fold: true
+tibble(
+  test = c(
+    "Levene: equal variance by sex",
+    "Brown--Forsythe: equal variance by sex",
+    "Fligner--Killeen: equal variance by sex",
+    "Shapiro--Wilk: normality of standardized residuals"
+  ),
+  statistic = c(
+    levene_F,
+    bf_F,
+    unname(fligner_bw$statistic),
+    unname(shapiro_bw$statistic)
+  ),
+  p_value = c(
+    levene_p,
+    bf_p,
+    fligner_bw$p.value,
+    shapiro_bw$p.value
+  )
+) |>
+  knitr::kable(digits = 3, col.names = c("Test", "Statistic", "p-value"))
+```
+
+Four tests of the [residuals](#def-resid-fitted) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) (24 babies).
+
+::::
