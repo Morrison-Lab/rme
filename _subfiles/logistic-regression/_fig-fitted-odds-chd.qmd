@@ -1,0 +1,20 @@
+:::{#fig-fitted-odds-chd}
+
+```{r}
+
+chd_plot_odds_2 <-
+  chd_plot_odds +
+  geom_function(
+    fun = curve_type_A,
+    aes(col = "Type A")
+  ) +
+  geom_function(
+    fun = curve_type_B,
+    aes(col = "Type B")
+  )
+print(chd_plot_odds_2)
+```
+
+Fitted CHD [odds](binary-outcome-associations.qmd#def-odds) by age and behavior pattern (odds scale)
+
+:::
