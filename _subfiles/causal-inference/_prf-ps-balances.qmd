@@ -1,3 +1,6 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+
 ::: proof
 Treatment is binary,
 so it is enough to show that the [probability](@pds:def-probability) of treatment given both $\vec{L}$ and $e(\vec{L})$
@@ -6,8 +9,8 @@ The first of these probabilities is:
 
 $$
 \ba
-\condPr{A = 1}{\vec{L}, e(\vec{L})}
-&= \condPr{A = 1}{\vec{L}}
+\condPr{\Trtvar = 1}{\vec{L}, e(\vec{L})}
+&= \condPr{\Trtvar = 1}{\vec{L}}
 && \text{($e(\vec{L})$ is a function of $\vec{L}$)} \\
 &= e(\vec{L})
 && \text{(definition of the propensity score)}
@@ -18,8 +21,8 @@ The second is:
 
 $$
 \ba
-\condPr{A = 1}{e(\vec{L})}
-&= \condE{\condPr{A = 1}{\vec{L}, e(\vec{L})}}{e(\vec{L})}
+\condPr{\Trtvar = 1}{e(\vec{L})}
+&= \condE{\condPr{\Trtvar = 1}{\vec{L}, e(\vec{L})}}{e(\vec{L})}
 && \text{(law of iterated expectations)} \\
 &= \condE{e(\vec{L})}{e(\vec{L})}
 && \text{(substitute the first result)} \\

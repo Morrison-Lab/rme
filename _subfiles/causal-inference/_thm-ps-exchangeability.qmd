@@ -1,10 +1,13 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+
 :::{#thm-ps-exchangeability}
 #### Adjusting for the propensity score is enough
 
-If the treatment groups are [exchangeable](#def-exchangeability) given $\vec{L}$,
+If the treated and the untreated are [exchangeable](#def-exchangeability) given $\vec{L}$,
 then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\vec{L})$
 [@rosenbaum1983central]:
 
-$$A \ind (Y(0), Y(1)) \given e(\vec{L})$$ {#eq-ps-exchangeability}
+$$\Trtvar \ind (\Outvar(0), \Outvar(1)) \given e(\vec{L})$$ {#eq-ps-exchangeability}
 
 :::

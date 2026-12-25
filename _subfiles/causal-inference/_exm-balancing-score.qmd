@@ -23,9 +23,8 @@ Consider a hypothetical [population](@sds:def-population) of `r sum(balance_pati
 with two binary [covariates](#def-predictors), severity and age:
 
 ```{r}
-#| label: tbl-balancing-patients
+#| label: balancing-patients-table
 #| echo: false
-#| tbl-cap: "Patients by severity and age, with the [propensity score](#def-propensity-score) of each covariate pattern."
 knitr::kable(
   balance_patients[c("severity", "age", "people", "treated", "score")],
   col.names = c("Severity", "Age", "Patients", "Treated", "Propensity score")
@@ -36,7 +35,7 @@ Mild patients aged 65 or over and severe patients under 65 both have a [propensi
 Among the patients with that score,
 `r balance_pct(balance_half$treated[1], sum(balance_half$treated))` of the treated are mild,
 and so are `r balance_pct(balance_half$untreated[1], sum(balance_half$untreated))` of the untreated.
-Each of the other two scores belongs to a single covariate pattern,
+Each of the other two scores belongs to a single [covariate pattern](#def-covariate-pattern),
 so the treated and the untreated patients with that score are alike too.
 The propensity score is therefore a [balancing score](#def-balancing-score) in this population,
 as the right panel of @fig-balancing-score shows.
@@ -49,27 +48,23 @@ as the right panel of @fig-balancing-score shows.
 #| fig-height: 3.5
 #| fig-alt: >
 #|   Stacked bars of the mix of covariate patterns among treated and
-#|   untreated patients, in three panels. Among all patients, the two bars
-#|   differ. Among mild patients, most of the treated and fewer than half
-#|   of the untreated are 65 or over. Among patients with a propensity
-#|   score of 0.5, the two bars are the same.
-balance_panel <- function(rows, panel) {
-  rows |>
-    tidyr::pivot_longer(c(treated, untreated), names_to = "arm") |>
-    dplyr::mutate(
-      share = value / sum(value), panel = panel,
-      pattern = paste(severity, tolower(age), sep = ", "),
-      .by = arm
-    )
-}
-
-balance_shares <- rbind(
-  balance_panel(balance_patients, "All patients"),
-  balance_panel(balance_mild, "Mild patients"),
-  balance_panel(balance_half, "Propensity score 0.5")
+#|   untreated patients, in two panels. Among all patients, the two bars
+#|   differ. Among patients with a propensity score of 0.5, the two bars
+#|   are the same.
+balance_panels <- list(
+  "All patients" = balance_patients,
+  "Mild patients" = balance_mild,
+  "Propensity score 0.5" = balance_half
 )
+balance_shares <-
+  dplyr::bind_rows(balance_panels, .id = "panel") |>
+  dplyr::mutate(pattern = paste(severity, tolower(age), sep = ", ")) |>
+  tidyr::pivot_longer(c(treated, untreated), names_to = "arm") |>
+  dplyr::mutate(share = value / sum(value), .by = c(panel, arm))
 
-ggplot2::ggplot(balance_shares) +
+balance_shares |>
+  dplyr::filter(panel != "Mild patients") |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = arm, y = share, fill = pattern) +
   ggplot2::geom_col(width = 0.6) +
   ggplot2::facet_wrap(ggplot2::vars(panel)) +

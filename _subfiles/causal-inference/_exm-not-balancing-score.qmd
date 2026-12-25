@@ -1,8 +1,6 @@
 :::{#exm-not-balancing-score}
 #### Severity alone is not a balancing score
 
-<!-- no-figure: the middle panel of the figure in the example before this one shows these two groups. -->
-
 In the [population](@sds:def-population) of @exm-balancing-score,
 severity is also a [function](@mcs:def-function) of the [covariates](#def-predictors).
 Among the mild patients, though,
@@ -10,5 +8,30 @@ Among the mild patients, though,
 compared with `r balance_pct(balance_mild$untreated[2], sum(balance_mild$untreated))` of the untreated.
 Age still depends on the treatment given severity,
 so severity is not a [balancing score](#def-balancing-score).
+
+:::{#fig-not-balancing-score}
+
+```{r}
+#| label: not-balancing-score-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Bars of the share of mild patients who are 65 or over. The bar for
+#|   treated patients is near 70 percent, and the bar for untreated
+#|   patients is near 40 percent.
+balance_shares |>
+  dplyr::filter(panel == "Mild patients", age == "65 or over") |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = arm, y = share) +
+  ggplot2::geom_col(width = 0.5) +
+  ggplot2::scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  ggplot2::labs(x = NULL, y = "Aged 65 or over, among mild patients") +
+  ggplot2::theme_bw()
+```
+
+Age of the mild patients in @exm-balancing-score, by treatment.
+Knowing that a patient is mild does not make age independent of treatment.
+
+:::
 
 :::
