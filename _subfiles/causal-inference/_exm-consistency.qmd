@@ -45,8 +45,8 @@ ggplot2::ggplot(toy_units) +
   ggplot2::theme_bw()
 ```
 
-[Potential outcomes](#def-potential-outcomes) in @exm-potential-outcomes-toy.
-A ring marks each unit's recorded value.
+Blood pressure reduction of each unit with and without medication (dots),
+and its recorded value (rings), in @exm-potential-outcomes-toy.
 
 :::
 

@@ -24,7 +24,12 @@ but two of them took 10 mg tablets:
 #| echo: false
 knitr::kable(
   two_doses,
-  col.names = c("Patient", "Reduction on 20 mg", "Dose taken", "Recorded reduction"),
+  col.names = c(
+    "Patient",
+    "Reduction on 20 mg",
+    "Dose taken",
+    "Recorded reduction"
+  ),
   align = "cccc"
 )
 ```

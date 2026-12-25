@@ -10,7 +10,7 @@ from observed data [@hernan2020causal]:
 
 {{< slidebreak >}}
 
-{{< include _subfiles/causal-inference/_cor-consistency-binary.qmd >}}
+{{< include _subfiles/causal-inference/_thm-consistency-binary.qmd >}}
 
 {{< include _subfiles/causal-inference/_prf-consistency-binary.qmd >}}
 

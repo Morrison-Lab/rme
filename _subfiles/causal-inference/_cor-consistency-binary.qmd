@@ -1,6 +1,0 @@
-:::{#cor-consistency-binary}
-#### Consistency for a binary treatment
-
-If [consistency](#def-consistency) holds and $\Trtvar_i \in \{0, 1\}$, then:
-$$\Outvar_i = \Trtvar_i \cdot \Outvar_i(1) + (1 - \Trtvar_i) \cdot \Outvar_i(0)$$ {#eq-consistency-binary}
-:::
