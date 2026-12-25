@@ -42,8 +42,8 @@ ggplot2::ggplot(data.frame(error = sim_errors), ggplot2::aes(x = error)) +
 ```
 
 Simulated [prediction errors](@pds:def-prediction-error) for a new boy born at 40 weeks, with a dashed line at zero.
-Each bar covers 50 g, about a quarter of the [standard deviation](@pds:def-sd):
-wide enough that neighboring bars differ little by chance, and narrow enough to show the shape.
+We chose bars that cover 50 g, about a quarter of the [standard deviation](@pds:def-sd),
+because narrower bars rise and fall by chance and much wider ones hide the shape.
 
 :::
 

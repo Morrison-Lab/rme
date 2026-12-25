@@ -95,8 +95,13 @@ Write $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HS
 Let $T$ be the [ratio](@mds:def-ratio) in @eq-prediction-t.
 It has a [$t$ distribution](@sds:def-t-dist),
 which is [continuous](@pds:def-continuous-rv) and has the same [density](@pds:def-pdf) at $-u$ as at $u$,
-so $\Prf{T \le -q} = \Prf{T \ge q}$.
-First we find the [probability](@pds:def-probability) that $T$ is between $-q$ and $q$:
+so its two tails have the same [probability](@pds:def-probability):
+
+$$
+\Prf{T \le -q} = \Prf{T \ge q}
+$$ {#eq-prediction-t-tails}
+
+First we find the probability that $T$ is between $-q$ and $q$:
 
 $$
 \ba
@@ -105,7 +110,7 @@ $$
 && \text{(} T \text{ is continuous)}
 \\
 &= \Prf{T \le q} - \Prf{T \ge q}
-&& \text{(symmetry)}
+&& \text{(equal tails)}
 \\
 &= \Prf{T \le q} - \paren{1 - \Prf{T \le q}} % <!-- check-macro-expansions: allow: a complement, not a deviation -->
 && \text{(complement)}
