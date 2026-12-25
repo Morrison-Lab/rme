@@ -2,7 +2,7 @@
 #### The F distribution is an approximation
 
 <!-- one-point-remark-ok: the one point is how far to trust the p-value -->
-<!-- The next comment is there because the equation restates how the test is used, and is not a new result. -->
+<!-- The next comment is there because the equation restates how the test is used. -->
 <!-- check-results-in-remarks: allow -->
 
 Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
@@ -19,6 +19,7 @@ because the $z_{gi}$ values are neither [Gaussian](@pds:def-normal) nor [indepen
 Small [p-values](@sds:def-p-value) suggest unequal [residual variances](@sds:def-irreducible-error).
 
 The [Brown--Forsythe test](#def-brown-forsythe-test) is more robust than [Levene's test](#def-levene-test):
-its p-values stay closer to correct when the outcomes in each group are not Gaussian <!-- check-term-links: allow: the outcome variable, not a sample outcome -->
+its p-values stay closer to correct
+when the outcomes in each group are not Gaussian <!-- check-term-links: allow: the outcome variable, not a sample outcome -->
 [@brown1974robust].
 :::

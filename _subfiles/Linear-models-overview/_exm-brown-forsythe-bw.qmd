@@ -32,5 +32,6 @@ so the [data](@sds:def-data-set) are compatible with equal [residual variances](
 Two packages have this test ready-made: <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
 `car::leveneTest()` and
 [`rstatix::levene_test()`](https://rpkgs.datanovia.com/rstatix/reference/levene_test.html).
-Both use the median unless you ask for the mean.
+Both use the median
+unless you ask for the mean.
 :::

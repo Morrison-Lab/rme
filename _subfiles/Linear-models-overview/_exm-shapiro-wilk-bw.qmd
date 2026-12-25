@@ -1,9 +1,10 @@
 :::{#exm-shapiro-wilk-bw}
 #### Shapiro--Wilk test for the `birthweight` interaction model
 
-<!-- no-figure: the QQ plot of these residuals is in its own section, which the section on tests and plots links -->
+<!-- no-figure: the QQ plot of these residuals is in its own section -->
 
-We test whether the [standardized residuals](#def-stred) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) are [Gaussian](@pds:def-normal): <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
+We test whether the [standardized residuals](#def-stred) of the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact)
+are [Gaussian](@pds:def-normal): <!-- check-term-links: allow: a hypothesis test, not a diagnostic test -->
 
 ```{r}
 #| label: shapiro-wilk-bw
