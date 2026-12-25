@@ -1,0 +1,28 @@
+:::{#fig-cuhaz-bmt}
+
+```{r}
+#| label: bmt-cuhaz-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Three rising step curves with shaded bands over about 2600 days. The
+#|   curve for high-risk AML is highest and levels off near 1.4, the curve
+#|   for ALL near 1.0, and the curve for low-risk AML near 0.6 until a last
+#|   step to 0.8. The bands overlap.
+library(ggfortify)
+plot_cuhaz_bmt <- survfit(Surv(t2, d3) ~ group, data = bmt) |>
+  autoplot(fun = "cumhaz", mark.time = TRUE) +
+  labs(
+    x = "Days since transplant",
+    y = "Cumulative hazard",
+    color = NULL, fill = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+plot_cuhaz_bmt
+```
+
+[Estimated](@sds:def-estimate) [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) of relapse or death in the `bmt` [data](@sds:def-data-set),
+with 95% [confidence bands](@sds:def-confidence-interval).
+Plus signs mark [censored](intro-to-survival-analysis.qmd#def-right-censor) patients.
+
+:::

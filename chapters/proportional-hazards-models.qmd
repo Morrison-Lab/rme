@@ -19,6 +19,10 @@ format:
 
 # Introduction
 
+{{< include _subfiles/proportional-hazards-models/_sec-ph-motivation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_exr-review-exp-dist.qmd >}}
 
 {{< slidebreak >}}

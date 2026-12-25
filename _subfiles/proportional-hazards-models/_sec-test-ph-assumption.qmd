@@ -1,141 +1,143 @@
+If the hazards of several groups are [proportional](#def-pha),
+their [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) stay constant over time.
+This section checks that assumption with graphs, in three ways:
 
-::: notes
-The [Nelson-Aalen estimate](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) is usually used for estimates of the [hazard](intro-to-survival-analysis.qmd#def-hazard) and often the cumulative hazard.
+1. @thm-ph-cuhaz says that the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) are proportional too,
+   so their ratios should also be constant.
+2. @thm-log-cuhaz-parallel says that the logarithms of the cumulative hazards should be parallel.
+3. The [hazards](intro-to-survival-analysis.qmd#def-hazard) themselves should keep the same ratio,
+   once we smooth them enough to see them.
 
-If the hazards of the three groups are [proportional](#def-pha),
-the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) remains constant over $t$.
-We can test this using the ratios of the estimated cumulative hazards,
-which also would be proportional.
-:::
+The example is disease-free survival after a bone marrow transplant in the `bmt` [data](@sds:def-data-set).
+The variable `t2` is the time in days until relapse, death, or the end of follow-up,
+and `d3` is 1 for a relapse or death.
+The three groups are:
+
+- acute lymphoblastic leukemia (ALL);
+- acute myeloid leukemia (AML) with a low risk of relapse;
+- AML with a high risk of relapse.
+
+### Ratios of cumulative hazards
+
+The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) gives each group's cumulative hazard:
 
 ```{r}
-nafit = survfit(
-  formula = Surv(t2,d3) ~ group,
+#| label: bmt-cuhaz-ratios
+#| code-fold: show
+nafit <- survfit(
+  Surv(t2, d3) ~ group,
   type = "fleming-harrington",
-  data = bmt)
+  data = bmt
+)
 
-bmt_curves = tibble(timevec = 1:1000)
-sf1 <- with(nafit[1], stepfun(time,c(1,surv)))
-sf2 <- with(nafit[2], stepfun(time,c(1,surv)))
-sf3 <- with(nafit[3], stepfun(time,c(1,surv)))
+# this type of fit has survival = exp(-cumulative hazard)
+cuhaz_at <- function(group_number, days) {
+  fit <- nafit[group_number]
+  -log(stepfun(fit$time, c(1, fit$surv))(days))
+}
 
-bmt_curves =
-  bmt_curves |>
-  mutate(
-    cumhaz1 = -log(sf1(timevec)),
-    cumhaz2 = -log(sf2(timevec)),
-    cumhaz3 = -log(sf3(timevec)))
+# before day 10, one group has no events, so its cumulative hazard is 0
+bmt_curves <- tibble(
+  days = 10:1000,
+  all = cuhaz_at(1, days),
+  low = cuhaz_at(2, days),
+  high = cuhaz_at(3, days)
+)
 ```
 
-:::{#fig-HR-bmt}
 ```{r}
-#| code-fold: true
-library(ggplot2)
-bmt_rel_hazard_plot =
-  bmt_curves |>
-  ggplot(
-    aes(
-      x = timevec,
-      y = cumhaz1/cumhaz2)
-  ) +
-  geom_line(aes(col = "ALL/Low Risk AML")) +
-  ylab("Hazard Ratio") +
-  xlab("Time") +
-  ylim(0,6) +
-  geom_line(aes(y = cumhaz3/cumhaz1, col = "High Risk AML/ALL")) +
-  geom_line(aes(y = cumhaz3/cumhaz2, col = "High Risk AML/Low Risk AML")) +
-  theme_bw() +
-  labs(colour = "Comparison") +
-  theme(legend.position="bottom")
-
-print(bmt_rel_hazard_plot)
+#| label: bmt-ratio-text
+#| include: false
+bmt_ratio_at <- function(day) {
+  at <- bmt_curves[bmt_curves$days == day, ]
+  sprintf("%.1f", at$high / at$low)
+}
 ```
 
-Hazard Ratios by Disease Group for `bmt` data
-:::
+{{< include _subfiles/proportional-hazards-models/_fig-HR-bmt.qmd >}}
+
+In @fig-HR-bmt, the ratios jump up and down for the first few months,
+when each group has had only a few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then they settle, but they don't become flat.
+The ratio of high-risk to low-risk AML is
+`r bmt_ratio_at(200)` at day 200, `r bmt_ratio_at(500)` at day 500, and `r bmt_ratio_at(1000)` at day 1000.
 
 {{< slidebreak >}}
 
-We can zoom in on the first 300 days to take a closer look:
+@fig-HR-bmt-inset takes a closer look at the first 300 days.
 
-:::{#fig-HR-bmt-inset}
-```{r}
-#| code-fold: true
-bmt_rel_hazard_plot + xlim(c(0,300))
-```
-
-Hazard Ratios by Disease Group (0-300 Days)
-:::
+{{< include _subfiles/proportional-hazards-models/_fig-HR-bmt-inset.qmd >}}
 
 {{< slidebreak >}}
 
-The cumulative hazard curves should also be proportional.
+### Cumulative hazards on two scales
 
-:::{#fig-cuhaz-bmt}
-```{r}
-#| code-fold: true
-library(ggfortify)
-plot_cuhaz_bmt =
-  bmt |>
-  survfit(formula = Surv(t2, d3) ~ group) |>
-  autoplot(fun = "cumhaz",
-           mark.time = TRUE) +
-  ylab("Cumulative hazard")
+Proportional curves on an ordinary scale are hard to judge by eye, as in @fig-cuhaz-bmt.
 
-plot_cuhaz_bmt |> print()
-
-```
-
-Disease-Free Cumulative Hazard by Disease Group
-:::
+{{< include _subfiles/proportional-hazards-models/_fig-cuhaz-bmt.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#fig-cuhaz-bmt-loglog}
-```{r}
-#| code-fold: true
-plot_cuhaz_bmt +
-  scale_y_log10() +
-  scale_x_log10()
-```
+On logarithmic axes, proportional curves are the same vertical distance apart at every time.
 
-Disease-Free Cumulative Hazard by Disease Group (log-scale)
-:::
+{{< include _subfiles/proportional-hazards-models/_fig-cuhaz-bmt-loglog.qmd >}}
+
+In @fig-cuhaz-bmt-loglog, the curves cross in the first 100 days,
+where the [confidence bands](@sds:def-confidence-interval) are wide and overlap.
+After that, they are roughly parallel.
+
+{{< slidebreak >}}
 
 ### Smoothed hazard functions
 
-::: notes
-The Nelson-Aalen estimate of the cumulative hazard is usually used for
-estimates of the hazard.
-Since the hazard is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the cumulative hazard,
-we need a smooth estimate of the cumulative hazard,
-which is provided by smoothing the step-function cumulative hazard.
+The [hazard](intro-to-survival-analysis.qmd#def-hazard) is the [derivative](@mds:def-derivative) of the cumulative hazard,
+but the Nelson-Aalen estimate is a step function,
+so we have to smooth it first.
+The `muhaz` package does this smoothing.
 
-The R package `muhaz` handles this task.
-What we are looking for is whether the hazard function is more or less the same shape,
-increasing, decreasing, constant, etc.
-Are the hazards "proportional"?
-:::
-
-
-:::{#fig-smoothed-hazard-bmt}
 ```{r}
-#| code-fold: true
+#| label: bmt-smooth-hazards
+#| code-fold: show
 library(muhaz)
-
-muhaz(bmt$t2,bmt$d3,bmt$group=="High Risk AML") |> plot(lwd=2,col=3)
-muhaz(bmt$t2,bmt$d3,bmt$group=="ALL") |> lines(lwd=2,col=1)
-muhaz(bmt$t2,bmt$d3,bmt$group=="Low Risk AML") |> lines(lwd=2,col=2)
-legend("topright",c("ALL","Low Risk AML","High Risk AML"),col=1:3,lwd=2)
+bmt_smooth <- lapply(levels(bmt$group), \(g) {
+  fit <- muhaz(bmt$t2, bmt$d3, subset = bmt$group == g)
+  tibble(group = g, days = fit$est.grid, hazard = fit$haz.est)
+}) |>
+  bind_rows() |>
+  mutate(group = factor(group, levels = levels(bmt$group)))
 ```
 
-Smoothed Hazard Rate Estimates by Disease Group
-:::
+```{r}
+#| label: bmt-smooth-text
+#| include: false
+smooth_ratio_at <- function(day) {
+  at <- vapply(
+    c("High Risk AML", "Low Risk AML"),
+    \(g) {
+      curve <- bmt_smooth[bmt_smooth$group == g, ]
+      approx(curve$days, curve$hazard, day)$y
+    },
+    numeric(1)
+  )
+  sprintf("%.1f", at[1] / at[2])
+}
+```
 
-::: notes
-Group 3 was plotted first because it has the highest hazard.
+{{< include _subfiles/proportional-hazards-models/_fig-smoothed-hazard-bmt.qmd >}}
 
-Except for an initial blip in the high risk AML group,
-the hazards look roughly proportional.
-They are all strongly decreasing.
-:::
+In @fig-smoothed-hazard-bmt,
+all three hazards fall over time, after an early rise for high-risk AML.
+The groups keep the same order until about day 800.
+The ratio of high-risk to low-risk AML shrinks, though:
+it is `r smooth_ratio_at(100)` at day 100 and `r smooth_ratio_at(600)` at day 600.
+The estimates after day 800 rest on few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+{{< slidebreak >}}
+
+### Conclusion
+
+The three graphs agree.
+The hazards are roughly proportional,
+and the clearest departure is that the high-risk group's disadvantage shrinks over time.
+Graphs can't tell us whether a departure this large could be due to chance.
+The [Building Cox Models](building-cox-models.qmd#sec-schoenfeld) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model.

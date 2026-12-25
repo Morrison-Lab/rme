@@ -1,0 +1,17 @@
+:::{#fig-HR-bmt-inset}
+
+```{r}
+#| label: bmt-cuhaz-ratio-plot-early
+#| code-fold: true
+#| fig-alt: >
+#|   The three ratio curves in the first 300 days. High-risk AML over ALL
+#|   peaks above 5 near day 50 and is near 1.5 after day 130. High-risk
+#|   over low-risk AML climbs in steps to about 5 near day 200. ALL over
+#|   low-risk AML is below 1 for much of the first 100 days, and then is
+#|   above 2.
+bmt_ratio_plot + coord_cartesian(xlim = c(0, 300))
+```
+
+The first 300 days of the ratios of [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) in the `bmt` [data](@sds:def-data-set).
+
+:::

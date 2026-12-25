@@ -1,0 +1,19 @@
+:::{#fig-cuhaz-bmt-loglog}
+
+```{r}
+#| label: bmt-cuhaz-plot-loglog
+#| code-fold: true
+#| fig-alt: >
+#|   The same three step curves on logarithmic axes. They cross between
+#|   about day 30 and day 110. After that, high-risk AML is highest,
+#|   then ALL, then low-risk AML, at nearly constant distances.
+plot_cuhaz_bmt +
+  scale_y_log10() +
+  scale_x_log10()
+```
+
+The [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) in the `bmt` [data](@sds:def-data-set) with both axes on a logarithmic scale.
+If the [hazards](intro-to-survival-analysis.qmd#def-hazard) were [proportional](#def-pha),
+the curves would be parallel apart from chance.
+
+:::

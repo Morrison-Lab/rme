@@ -1,0 +1,33 @@
+:::{#fig-HR-bmt}
+
+```{r}
+#| label: bmt-cuhaz-ratio-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Three step curves of ratios over 1000 days. All three jump between
+#|   about 0.3 and 5.4 in the first 200 days. Then the curve for high-risk
+#|   over low-risk AML falls slowly from about 5 to below 3, the curve for
+#|   ALL over low-risk AML from above 3 to 2, and the curve for high-risk
+#|   AML over ALL stays near 1.5.
+library(ggplot2)
+bmt_ratio_plot <- ggplot(bmt_curves) +
+  aes(x = days) +
+  geom_step(aes(y = all / low, color = "ALL / low-risk AML")) +
+  geom_step(aes(y = high / all, color = "High-risk AML / ALL")) +
+  geom_step(aes(y = high / low, color = "High-risk / low-risk AML")) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Days since transplant",
+    y = "Ratio of cumulative hazards",
+    color = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+bmt_ratio_plot
+```
+
+Ratios of the [estimated](@sds:def-estimate) [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) of relapse or death in the `bmt` [data](@sds:def-data-set).
+If the [hazards](intro-to-survival-analysis.qmd#def-hazard) were [proportional](#def-pha),
+each curve would be flat apart from chance.
+
+:::
