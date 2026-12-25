@@ -13,6 +13,13 @@ are the simplest multilevel models.
 
 {{< include _subfiles/intro-multilevel-models/_exm-multilevel-model.qmd >}}
 
+@eq-multilevel-radon is the [one-way random-effects model](#def-one-way-re),
+with two changes in the notation.
+Here $j$ is the group (the county) and $i$ is the [observation](@sds:def-observation) (the house),
+in the opposite order from @def-one-way-re.
+The groups can also have different sizes:
+county $j$ has $\nobs_j$ houses instead of a common number $m$.
+
 Let $\mu_j \eqdef \mu + \alpha_j$ denote the true mean log radon level in county $j$.
 There are three ways to estimate it
 [@gelman2006data, Chapter 12]:

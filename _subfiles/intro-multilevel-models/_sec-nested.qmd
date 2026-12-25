@@ -31,7 +31,8 @@ not by $\text{MS}_E$.
 {{< include _subfiles/intro-multilevel-models/_exm-nested-re-cov.qmd >}}
 
 Testing whether a variance component is zero is harder than testing a [fixed effect](#def-fixed-effect),
-because $\sigma^2 = 0$ lies on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space):
+<!-- check-literal-math-letters: allow -->
+because a value such as $\sigma_L^2 = 0$ lies on the boundary of the [parameter space](@sds:def-parameter-space):
 a variance cannot be negative,
 so the usual large-sample distribution of the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) does not apply
 [@rocke2021epi204].
