@@ -9,159 +9,244 @@ unique(bw$sex)
 
 If there are more than two observed values, we can't just use a single variable with 0s and 1s.
 
-### Example: `iris`
-
-:::{.notes}
-For example, @tbl-iris-data shows the
-[(in)famous](https://www.meganstodel.com/posts/no-to-iris/) 
-`iris` data (@anderson1935irises), 
-and @tbl-iris-summary provides summary statistics. 
-The data include three species: "setosa", "versicolor", and "virginica".
-:::
+### Example: diabetes treatment in `hers`
 
 ```{r}
-#| tbl-cap: "The `iris` data"
-#| label: tbl-iris-data
-head(iris)
+#| code-fold: true
+hers_dm <-
+  rmb::hers |>
+  haven::zap_labels() |>
+  filter(diabetes == 1) |>
+  mutate(
+    treatment = case_when(
+      insulin == 1 ~ "insulin",
+      dmpills == 1 ~ "pills",
+      .default = "none"
+    ) |>
+      factor(levels = c("none", "pills", "insulin"))
+  ) |>
+  select(treatment, glucose, BMI, age)
 ```
 
-```{r}
-#| tbl-cap: "Summary statistics for the `iris` data"
-#| label: tbl-iris-summary
+:::{.notes}
+For example, consider the `r nrow(hers_dm)` women in HERS who had diabetes at baseline.
+Each of them reported whether she took insulin
+and whether she took diabetes pills.
+We put them in three groups:
 
+- "none": neither pills nor insulin
+- "pills": pills but no insulin
+- "insulin": insulin, with or without pills
+
+@tbl-hers-dm-data shows the first few women,
+and @tbl-hers-dm-summary provides summary statistics for each group.
+:::
+
+::: {#tbl-hers-dm-data}
+
+```{r}
+#| code-fold: true
+hers_dm |>
+  head()
+```
+
+Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m^2^) and age (years)
+of the first six HERS participants with diabetes
+:::
+
+::: {#tbl-hers-dm-summary}
+
+```{r}
+#| code-fold: true
 library(table1)
 table1(
-  x = ~ . | Species,
-  data = iris,
+  x = ~ glucose + BMI + age | treatment,
+  data = hers_dm,
   overall = FALSE
 )
 ```
 
----
+Summary statistics for the HERS participants with diabetes,
+by diabetes treatment
+:::
 
-If we want to model `Sepal.Length` by species, we could create a variable $X$ that represents "setosa" as $X=1$, "virginica" as $X=2$, and "versicolor" as $X=3$.
+{{< slidebreak >}}
+
+If we want to model `glucose` by treatment,
+we could create a variable $X$ that represents "none" as $X=1$, "insulin" as $X=2$, and "pills" as $X=3$.
+
+::: {#tbl-numeric-coding}
 
 ```{r}
-#| label: tbl-numeric-coding
-#| tbl-cap: "`iris` data with numeric coding of species"
-data(iris) # this step is not always necessary, but ensures you're starting
-# from the original version of a dataset stored in a loaded package
-
-iris <-
-  iris |>
-  tibble() |>
+#| code-fold: show
+hers_dm <-
+  hers_dm |>
   mutate(
     X = case_when(
-      Species == "setosa" ~ 1,
-      Species == "virginica" ~ 2,
-      Species == "versicolor" ~ 3
+      treatment == "none" ~ 1,
+      treatment == "insulin" ~ 2,
+      treatment == "pills" ~ 3
     )
   )
 
-iris |>
-  distinct(Species, X)
+hers_dm |>
+  distinct(treatment, X)
 ```
+
+Numeric coding of diabetes treatment
+:::
 
 Then we could fit a model like:
 
+::: {#tbl-hers-dm-numeric}
+
 ```{r}
-#| label: tbl-iris-numeric-species
-#| tbl-cap: "Model of `iris` data with numeric coding of `Species`"
-iris_lm1 <- lm(Sepal.Length ~ X, data = iris)
-iris_lm1 |>
+#| code-fold: show
+hers_dm_lm1 <- lm(glucose ~ X, data = hers_dm)
+hers_dm_lm1 |>
   parameters() |>
   print_md()
 ```
 
----
+Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
+:::
+
+{{< slidebreak >}}
 
 Let's see how that model looks:
 
+::: {#fig-hers-dm-numeric}
+
 ```{r}
-#| label: fig-iris-numeric-species-model
-#| fig-cap: "Model of `iris` data with numeric coding of `Species`"
-iris_plot1 <- iris |>
-  ggplot(
-    aes(
-      x = X,
-      y = Sepal.Length
-    )
-  ) +
+#| code-fold: true
+#| fig-alt: "Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second."
+hers_dm_means <-
+  hers_dm |>
+  summarize(.by = c(treatment, X), glucose = mean(glucose))
+
+hers_dm_plot1 <- hers_dm |>
+  ggplot(aes(x = X, y = glucose)) +
   geom_point(alpha = .1) +
+  geom_point(data = hers_dm_means, colour = "red", shape = 17, size = 4) +
   geom_abline(
-    intercept = coef(iris_lm1)[1],
-    slope = coef(iris_lm1)[2]
+    intercept = coef(hers_dm_lm1)[1],
+    slope = coef(hers_dm_lm1)[2]
   ) +
+  scale_x_continuous(
+    breaks = 1:3,
+    labels = c("1 (none)", "2 (insulin)", "3 (pills)")
+  ) +
+  labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
   theme_bw(base_size = 18)
-print(iris_plot1)
+print(hers_dm_plot1)
 ```
 
-In @fig-iris-numeric-species-model, the line passes above most of the "setosa" ($X=1$) and "versicolor" ($X=3$) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
-and below most of the "virginica" ($X=2$) observations.
+Fasting glucose by numeric coding of diabetes treatment:
+women (gray dots), group means (red triangles),
+and the fitted straight line (black)
+:::
+
+In @fig-hers-dm-numeric, the line passes above the sample means of the women with no treatment ($X=1$) and of the women taking pills ($X=3$),
+and below the sample mean of the women taking insulin ($X=2$).
 We have forced the model to use a straight line for the three estimated means. Maybe not a good idea?
 
 ### Let's see what R does with categorical variables by default:
 
+::: {#tbl-hers-dm-factor}
+
 ```{r}
-#| label: tbl-iris-model-factor1
-#| tbl-cap: "Model of `iris` data with `Species` as a categorical variable"
-iris_lm2 <- lm(Sepal.Length ~ Species, data = iris)
-iris_lm2 |>
+#| code-fold: show
+hers_dm_lm2 <- lm(glucose ~ treatment, data = hers_dm)
+hers_dm_lm2 |>
   parameters() |>
   print_md()
 ```
+
+Model of fasting glucose (mg/dL) with diabetes treatment as a categorical variable
+:::
+
+::: notes
+The intercept term is the estimated mean glucose of the women with no treatment,
+`r round(coef(hers_dm_lm2)[["(Intercept)"]])` mg/dL.
+The other two coefficients are differences from that group:
+estimated mean glucose is `r round(coef(hers_dm_lm2)[["treatmentpills"]])` mg/dL higher in the women taking pills
+and `r round(coef(hers_dm_lm2)[["treatmentinsulin"]])` mg/dL higher in the women taking insulin.
+These differences do not show that the medicines raise glucose.
+Diabetes treatment was not randomized in HERS,
+and the women whose glucose was harder to control may have been more likely to receive medicines.
+:::
 
 ### Re-parametrize with no intercept
 
 If you don't want the default and offset option, you can use "-1" like we've seen previously:
 
+::: {#tbl-hers-dm-no-intcpt}
+
 ```{r}
-#| label: tbl-iris-no-intcpt
-iris_lm2_no_int <- lm(Sepal.Length ~ Species - 1, data = iris)
-iris_lm2_no_int |>
+#| code-fold: show
+hers_dm_lm2_no_int <- lm(glucose ~ treatment - 1, data = hers_dm)
+hers_dm_lm2_no_int |>
   parameters() |>
   print_md()
 ```
 
+Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
+:::
+
 ### Let's see what these new models look like:
 
-In @fig-iris-no-intcpt,
+In @fig-hers-dm-no-intcpt,
 the red line connects the three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation)
-from the model with `Species` as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var).
-It rises from "setosa" ($X=1$) to "virginica" ($X=2$) and then falls to "versicolor" ($X=3$),
+from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var).
+It rises from "none" ($X=1$) to "insulin" ($X=2$) and then falls to "pills" ($X=3$),
 which the black line from the numeric coding cannot do.
 Removing the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) changes the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) but not these estimated means,
 so one red line represents both versions of the model.
 
+::: {#fig-hers-dm-no-intcpt}
+
 ```{r}
-#| label: fig-iris-no-intcpt
-iris_plot2 <-
-  iris |>
-  mutate(
-    predlm2 = predict(iris_lm2)
-  ) |>
+#| code-fold: true
+#| fig-alt: "The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills."
+hers_dm_plot2 <-
+  hers_dm |>
+  mutate(predlm2 = predict(hers_dm_lm2)) |>
   arrange(X) |>
-  ggplot(aes(x = X, y = Sepal.Length)) +
+  ggplot(aes(x = X, y = glucose)) +
   geom_point(alpha = .1) +
-  geom_line(aes(y = predlm2), col = "red") +
+  geom_line(aes(y = predlm2), colour = "red", linewidth = 1) +
   geom_abline(
-    intercept = coef(iris_lm1)[1],
-    slope = coef(iris_lm1)[2]
+    intercept = coef(hers_dm_lm1)[1],
+    slope = coef(hers_dm_lm1)[2]
   ) +
+  scale_x_continuous(
+    breaks = 1:3,
+    labels = c("1 (none)", "2 (insulin)", "3 (pills)")
+  ) +
+  labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
   theme_bw(base_size = 18)
 
-print(iris_plot2)
+print(hers_dm_plot2)
 ```
+
+Estimated mean fasting glucose from the categorical model (red)
+and from the numeric coding of diabetes treatment (black)
+:::
 
 ### Let's see how R did that:
 
+::: {#tbl-hers-dm-model-matrix}
+
 ```{r}
-#| label: tbl-iris-model-matrix-factor
-formula(iris_lm2)
-model.matrix(iris_lm2) |>
+#| code-fold: show
+formula(hers_dm_lm2)
+model.matrix(hers_dm_lm2) |>
   as_tibble() |>
   unique()
 ```
+
+Distinct rows of the design matrix with an intercept
+:::
 
 This format is called a "corner point parametrization" 
 (e.g., in @dobson4e) or "treatment coding" (e.g., in @dunn2018generalized).
@@ -174,15 +259,20 @@ options("contrasts")
 
 See `?options` for more details.
 
----
+{{< slidebreak >}}
+
+::: {#tbl-hers-dm-group-point}
 
 ```{r}
-#| label: tbl-iris-group-point-parameterization
-formula(iris_lm2_no_int)
-model.matrix(iris_lm2_no_int) |>
+#| code-fold: show
+formula(hers_dm_lm2_no_int)
+model.matrix(hers_dm_lm2_no_int) |>
   as_tibble() |>
   unique()
 ```
+
+Distinct rows of the design matrix without an intercept
+:::
 
 This format is called a "group point parametrization" (e.g., in @dobson4e).
 
