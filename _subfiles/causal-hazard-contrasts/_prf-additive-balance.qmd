@@ -53,5 +53,5 @@ $$ {#eq-additive-balance-steps}
 
 The last line doesn't contain $a$,
 so it is the same for both groups.
-The first step is [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
+The first step is [Bayes' theorem](@pds:thm-bayes).
 :::
