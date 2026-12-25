@@ -1,0 +1,13 @@
+:::{#thm-cuhaz-exponential}
+#### The cumulative hazard at the event time has an exponential distribution with rate 1
+
+Let $T_i$ be an event time <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> that has a [hazard function](intro-to-survival-analysis.qmd#def-hazard),
+and whose [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is [continuous](@mds:def-continuous) and is strictly decreasing from 1 to 0,
+and let $\cuhaz_i(t)$ be its [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz).
+Then $\cuhaz_i(T_i)$ has an [exponential distribution](@pds:def-exponential) with rate 1, <!-- check-term-links: allow: the rate is this distribution's parameter -->
+whatever the shape of the hazard function:
+
+$$
+\Prf{\cuhaz_i(T_i) \le w} = 1 - \ef{-w} \quad \text{for every } w > 0
+$$ {#eq-cuhaz-exponential}
+:::

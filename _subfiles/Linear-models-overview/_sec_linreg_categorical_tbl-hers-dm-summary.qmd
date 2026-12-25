@@ -1,0 +1,15 @@
+::: {#tbl-hers-dm-summary}
+
+```{r}
+#| code-fold: true
+library(table1)
+table1(
+  x = ~ glucose + BMI + age | treatment,
+  data = hers_dm,
+  overall = FALSE
+)
+```
+
+Summary [statistics](@sds:def-statistic) for the HERS participants with diabetes,
+by diabetes treatment
+:::

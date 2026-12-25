@@ -1,0 +1,11 @@
+:::{#exr-correlated-mean}
+#### The mean of three correlated measurements
+
+Three wells along a road are tested for arsenic.
+Each measurement has [variance](@pds:def-variance) $\varpar$.
+The [correlation](@pds:def-correlation) is 0.5 between neighboring wells,
+and 0.2 between the first and the third.
+
+How many times as large is the variance of the [mean](@sds:def-sample-mean) of the three measurements
+as it would be for three [uncorrelated](@pds:def-uncorrelated) measurements?
+:::

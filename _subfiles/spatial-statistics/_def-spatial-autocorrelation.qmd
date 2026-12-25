@@ -1,0 +1,13 @@
+:::{#def-spatial-autocorrelation}
+#### Spatial autocorrelation, spatial dependence
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article explains it -->
+<!-- def-prose-ok: the term names a kind of pattern, and the next section defines the statistic that measures it -->
+
+A variable has **spatial autocorrelation**,
+also called **spatial dependence**,
+if its values at nearby places tend to be more alike,
+or less alike,
+than [independent](@pds:def-indpt) values would be
+[@wikipedia_spatial_analysis; @me4, Chapter 30].
+:::

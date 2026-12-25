@@ -1,0 +1,23 @@
+:::{#exm-martingale-sum}
+#### Expected and observed deaths and relapses in the lymphoma data
+
+<!-- no-figure: three totals -->
+
+```{r}
+#| label: martingale-sum-hodg
+#| code-fold: true
+hodg_expected <- predict(hodg_cox1, type = "expected")
+hodg_events <- sum(hodg2$delta == "dead")
+stopifnot(all.equal(sum(hodg_expected), hodg_events))
+```
+
+In @tbl-martingale-four, the [sum](@mds:def-summation) of the [martingale residuals](#def-martingale-residual) is $2 \cdot `r sprintf("%.2f", cox_four$martingale[1])` - 2 \cdot `r sprintf("%.2f", -cox_four$martingale[3])` = 0$.
+In the lymphoma [data](@sds:def-data-set), the `r nrow(hodg2)` patients had `r hodg_events` deaths or relapses,
+and the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1` also add up to `r round(sum(hodg_expected), 2)`.
+Two of the failures were on the same day,
+and `coxph()` then uses Efron's correction instead of the plain [Breslow estimator](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est),
+but the [sum](@mds:def-summation) is the same.
+So a [Cox model](proportional-hazards-models.qmd#def-ph-model) always [expects](@pds:def-expectation) as many failures as we observed.
+We learn about its fit from which patients have positive [martingale residuals](#def-martingale-residual)
+and which have negative ones.
+:::

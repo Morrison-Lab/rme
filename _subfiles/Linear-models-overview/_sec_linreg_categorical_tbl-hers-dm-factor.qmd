@@ -1,0 +1,12 @@
+::: {#tbl-hers-dm-factor}
+
+```{r}
+#| code-fold: show
+hers_dm_lm2 <- lm(glucose ~ treatment, data = hers_dm)
+hers_dm_lm2 |>
+  parameters() |>
+  print_md()
+```
+
+Model of fasting glucose (mg/dL) with diabetes treatment as a [categorical variable](@sds:def-categorical-var)
+:::

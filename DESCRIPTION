@@ -58,6 +58,7 @@ Suggests:
     ISLR2,
     yaml,
     haven,
+    htmlwidgets,
     kableExtra,
     KMsurv,
     mgcv,

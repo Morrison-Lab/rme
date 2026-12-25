@@ -12,6 +12,36 @@ so the training residual sum of squares $\sumin (y_i - \est{g}_\l(x_i))^2$ appro
 
 ::: proof
 
-This proof is the solution to @exr-smoothing-penalty, worked in @sol-smoothing-penalty.
+Write $\RSS(g) \eqdef \sumin \devof{\outvari}{g(\predvari)}^2$ and $\text{Rough}(g) \eqdef \int g^{\prime\prime}(t)^2 \, dt$.
+Let $g_0$ be the [natural cubic spline](#def-natural-cubic-spline) that has its [knots](@lds:def-knot) at the $\predvari$
+and passes through every [data](@sds:def-data-set) [point](@lads:def-real-coordinate-space).
+There is such a [spline](#def-spline)
+because the $\predvari$ are distinct,
+and its [residual sum of squares](@sds:def-rss) is 0.
+For every $\l > 0$:
+
+$$
+\ba
+\RSS(\est{g}_\l)
+&\le \RSS(\est{g}_\l) + \l \text{Rough}(\est{g}_\l)
+&& \text{(the penalty is not negative)}
+\\ &\le \RSS(g_0) + \l \text{Rough}(g_0)
+&& \text{(} \est{g}_\l \text{ is the minimizer)}
+\\ &= \l \text{Rough}(g_0)
+&& \text{(} \RSS(g_0) = 0 \text{)}
+\ea
+$$ {#eq-smoothing-spline-zero-penalty-bound}
+
+The number $\text{Rough}(g_0)$ does not depend on $\l$,
+so $\RSS(\est{g}_\l) \to 0$ as $\l \to 0$.
+Every squared [residual](linear-model-diagnostics.qmd#def-resid-fitted) then goes to 0 too,
+so $\est{g}_\l(\predvari) \to \outvari$ for every $i$.
+By @rem-smoothing-spline-natural-cubic,
+$\est{g}_\l$ is a natural cubic spline with knots at the $\predvari$.
+At any $\predvar$,
+$\est{g}_\l(\predvar)$ is a [linear function](@mds:def-linear-function) of the values of $\est{g}_\l$ at the knots.
+Those values approach the $\outvari$,
+which are the values of $g_0$,
+so $\est{g}_\l$ approaches $g_0$.
 
 :::

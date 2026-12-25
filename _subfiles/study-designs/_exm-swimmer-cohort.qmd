@@ -1,0 +1,72 @@
+:::{#exm-swimmer-cohort}
+#### Waiting for a heart transplant
+
+@crowley1977covariance studied `r n_distinct(heart$id)` patients who were accepted into the Stanford heart transplant program.
+Each patient was followed from acceptance,
+whether or not a donor heart was found.
+@fig-swimmer-cohort shows the `r n_shown` patients with the lowest patient numbers.
+
+Exposure changes during [follow-up](@mds:def-follow-up) in this cohort,
+and a [swimmer plot](#def-swimmer-plot) shows when.
+A patient contributes time without a transplant first,
+and time with a transplant only after living long enough to get one.
+Among these `r n_shown` patients,
+`r n_never` never got a transplant,
+and `r n_early` of them died within `r early_days` days of acceptance.
+A patient who died early had little chance to get a transplant,
+so many early deaths fall in the group without one.
+Comparing patients by whether they ever got a transplant
+would make transplants look better than they are,
+a problem known as immortal time [bias](@sds:def-bias)
+[@andersen2020intensity, Section 3.4].
+
+::::{#fig-swimmer-cohort}
+
+```{r}
+#| label: swimmer-cohort
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: >
+#|   Thirty horizontal bars, one per heart transplant patient, sorted by
+#|   length. Most bars are shorter than 4 months and end in a death. Each
+#|   patient with a transplant has a short segment without one first. Of the
+#|   seven longest bars, from about 22 to 59 months, six are mostly time
+#|   after a transplant, and one has no transplant.
+ggplot(shown) +
+  aes(y = reorder(factor(id), stop, FUN = max)) +
+  geom_segment(
+    aes(x = start / 30.4, xend = stop / 30.4, colour = status),
+    linewidth = 2.5
+  ) +
+  geom_point(
+    data = filter(shown, event == 1),
+    aes(x = stop / 30.4, shape = "Death"),
+    size = 2
+  ) +
+  scale_shape_manual(values = c("Death" = 4)) +
+  scale_colour_manual(
+    limits = c("No transplant yet", "After transplant"),
+    values = c("No transplant yet" = "#E69F00", "After transplant" = "#56B4E9")
+  ) +
+  labs(
+    x = "Months since acceptance into the program",
+    y = "Patient",
+    colour = NULL,
+    shape = NULL
+  ) +
+  theme_bw() +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    panel.grid.major.y = element_blank(),
+    legend.position = "bottom"
+  )
+```
+
+[Swimmer plot](#def-swimmer-plot) of `r n_shown` patients in the Stanford heart transplant program.
+A bar without a cross belongs to a patient
+who was alive when last seen.
+
+::::
+
+:::
