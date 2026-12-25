@@ -1,0 +1,49 @@
+:::{#exm-zero-truncated-poisson}
+#### Syringes shared by people who shared at least one
+
+```{r}
+#| label: exm-ztp-params
+#| code-fold: show
+ztp_mean0 <- 2
+```
+
+Suppose that the [number](@sds:def-count) of syringes shared in a month
+has a [Poisson distribution](@pds:def-poisson) with [mean](@pds:def-expectation) $\mean_0 = `r ztp_mean0`$.
+If we keep only the people who shared at least one syringe,
+their counts have the zero-truncated Poisson distribution with parameter $\mean_0 = `r ztp_mean0`$ (@def-zero-truncated-poisson).
+@fig-zero-truncated-poisson compares the two distributions.
+Dropping the zeros leaves the shape of the rest unchanged:
+every positive count becomes more probable by the same factor.
+
+::: {#fig-zero-truncated-poisson}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Paired bars for counts 0 to 8. The Poisson distribution puts about 0.14 on zero, 0.27 on one and on two, and less on each larger count. The zero-truncated distribution has no bar at zero, and each of its other bars is about 16 percent taller than the Poisson bar beside it."
+library(ggplot2)
+ztp_y <- 0:8
+ztp_data <- data.frame(
+  y = rep(ztp_y, times = 2),
+  distribution = rep(
+    c("Poisson", "Zero-truncated Poisson"),
+    each = length(ztp_y)
+  ),
+  probability = c(
+    dpois(ztp_y, ztp_mean0),
+    ifelse(ztp_y > 0, dpois(ztp_y, ztp_mean0) / (1 - exp(-ztp_mean0)), 0)
+  )
+)
+ggplot(ztp_data) +
+  aes(x = factor(y), y = probability, fill = distribution) +
+  geom_col(position = "dodge") +
+  labs(x = "Count", y = "Probability", fill = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Poisson distribution with mean `r ztp_mean0`,
+and the zero-truncated Poisson distribution with the same parameter
+
+:::
+
+:::

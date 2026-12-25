@@ -1,0 +1,14 @@
+:::{#def-hurdle-reg}
+#### Hurdle Poisson regression model
+
+A **hurdle Poisson regression model** for a [count](@sds:def-count) [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar$
+with [covariate](@sds:def-covariate) vector $\vX$ and [exposure magnitude](@pds:def-exposure) $T$
+assumes that:
+
+- the probability of a positive count follows a [logistic regression model](logistic-regression.qmd#def-logistic-regression):
+  $\condPr{\Outvar > 0}{\vX = \vx, T = t} = \probs_+(\vx) \eqdef \expitf{\g_0 + \g_1 x_1 + \dots + \g_p x_p}$
+  for every $t$;
+- given that $\Outvar > 0$,
+  the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson)
+  with parameter $\mean_0(\vx, t) \eqdef t \expf{\eta(\vx)}$.
+:::

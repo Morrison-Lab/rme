@@ -1,0 +1,38 @@
+::: proof
+Let $W \sim \Pois(\mean_0)$.
+By the [law of total expectation](@pds:thm-lie),
+conditioning on whether $W$ is positive:
+
+$$
+\ba
+\Ef{W}
+&= \condE{W}{W > 0} \, \Prf{W > 0} + \condE{W}{W = 0} \, \Prf{W = 0}
+&& \text{(total expectation)} \\
+&= \condE{W}{W > 0} \, \Prf{W > 0} + 0 \cdot \Prf{W = 0}
+&& \text{(} W = 0 \text{)} \\
+&= \condE{W}{W > 0} \, \Prf{W > 0}
+&& \text{(drop the zero)}
+\ea
+$$ {#eq-ztp-mean-proof-total}
+
+The zero-truncated Poisson distribution is the distribution of $W$ given $W > 0$, so:
+
+$$
+\ba
+\Ef{\Outvar}
+&= \condE{W}{W > 0}
+&& \text{(definition)} \\
+&= \frac{\Ef{W}}{\Prf{W > 0}}
+&& \text{(divide by } \Prf{W > 0} \text{)} \\
+&= \frac{\mean_0}{\Prf{W > 0}}
+&& \text{(Poisson mean)} \\
+&= \frac{\mean_0}{1 - \Prf{W = 0}}
+&& \text{(complement)} \\
+&= \frac{\mean_0}{1 - \expf{-\mean_0}}
+&& \text{(Poisson PMF at 0)}
+\ea
+$$ {#eq-ztp-mean-proof}
+
+Since $\mean_0 > 0$, the denominator $1 - \expf{-\mean_0}$ is between 0 and 1,
+so dividing $\mean_0$ by it gives a larger value.
+:::

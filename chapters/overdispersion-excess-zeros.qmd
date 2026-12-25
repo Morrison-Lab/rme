@@ -135,6 +135,88 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_sec-needles-zinb.qmd >}}
 
+# Hurdle models
+
+{{< include _subfiles/count-regression/_sec-hurdle-intro.qmd >}}
+
+{{< slidebreak >}}
+
+## Zero-truncated counts
+
+<!-- No slidebreak here: the heading shares its slide with the def-zero-truncated-poisson div. -->
+
+{{< include _subfiles/count-regression/_def-zero-truncated-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-zero-truncated-poisson.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-ztp-pmf.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-ztp-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-ztp-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-ztp-mean.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-ztp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-ztp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+## The hurdle regression model
+
+<!-- No slidebreak here: the heading shares its slide with the def-hurdle-reg div. -->
+
+{{< include _subfiles/count-regression/_def-hurdle-reg.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-hurdle-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-hurdle-exposure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-pmf.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-mean.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-variance.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

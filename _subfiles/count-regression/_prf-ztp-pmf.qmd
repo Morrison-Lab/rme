@@ -1,0 +1,21 @@
+::: proof
+Let $W \sim \Pois(\mean_0)$ and let $\outvar \geq 1$.
+
+$$
+\ba
+\Prf{\Outvar = \outvar}
+&= \condPr{W = \outvar}{W > 0}
+&& \text{(definition)} \\
+&= \frac{\Prf{W = \outvar, W > 0}}{\Prf{W > 0}}
+&& \text{(conditional probability)} \\
+&= \frac{\Prf{W = \outvar}}{\Prf{W > 0}}
+&& \text{(} W = \outvar \text{ implies } W > 0 \text{)} \\
+&= \frac{\Prf{W = \outvar}}{1 - \Prf{W = 0}}
+&& \text{(complement)} \\
+&= \frac{\mean_0^{\outvar} \expf{-\mean_0} / \factorial{\outvar}}{1 - \expf{-\mean_0}}
+&& \text{(Poisson PMF)} \\
+&= \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar} \paren{1 - \expf{-\mean_0}}}
+&& \text{(simplify)}
+\ea
+$$ {#eq-ztp-pmf-proof}
+:::

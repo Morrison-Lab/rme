@@ -1,0 +1,23 @@
+:::{#exm-hurdle-reg}
+#### A hurdle model for shared syringes
+
+```{r}
+#| label: exm-hurdle-params
+#| code-fold: show
+hurdle_pi <- 0.35
+hurdle_mean0 <- 2
+```
+
+<!-- no-figure: this example only sets the two parameter values, and the next figure shows the probabilities that they give -->
+
+Let $\Outvar$ be the number of syringes that a person shared in the past 30 days.
+Suppose that at one [covariate pattern](@sds:def-covariate-pattern)
+a hurdle Poisson regression model (@def-hurdle-reg)
+has $\probs_+ = `r hurdle_pi`$ and $\mean_0 = `r hurdle_mean0`$.
+Then `r 100 * hurdle_pi`% of the people with that covariate pattern shared at least one syringe.
+The number that each of them shared
+has the zero-truncated Poisson distribution of @exm-zero-truncated-poisson.
+The other `r 100 * (1 - hurdle_pi)`% shared none,
+and the model does not say why:
+it has no second group of people who could have shared but happened not to.
+:::

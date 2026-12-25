@@ -1,0 +1,23 @@
+::: proof
+Every probability and mean in this proof is conditional on $\vX = \vx$ and $T = t$,
+which we leave out of the notation.
+By the [law of total expectation](@pds:thm-lie):
+
+$$
+\ba
+\Ef{\Outvar}
+&= \Prf{\Outvar > 0} \, \condE{\Outvar}{\Outvar > 0} + \Prf{\Outvar = 0} \, \condE{\Outvar}{\Outvar = 0}
+&& \text{(total expectation)} \\
+&= \Prf{\Outvar > 0} \, \condE{\Outvar}{\Outvar > 0} + \Prf{\Outvar = 0} \cdot 0
+&& \text{(} \Outvar = 0 \text{)} \\
+&= \Prf{\Outvar > 0} \, \condE{\Outvar}{\Outvar > 0}
+&& \text{(drop the zero)} \\
+&= \probs_+ \, \condE{\Outvar}{\Outvar > 0}
+&& \text{(first part)} \\
+&= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
+&& \text{(second part)}
+\ea
+$$ {#eq-hurdle-mean-proof}
+
+The last step uses the zero-truncated Poisson mean, @eq-ztp-mean.
+:::

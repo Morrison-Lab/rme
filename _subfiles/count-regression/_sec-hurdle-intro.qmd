@@ -1,0 +1,11 @@
+A [zero-inflated model](#def-zip-reg) draws its zeros from two sources:
+the [structural zeros](#def-zip-reg),
+and the [Poisson](@pds:def-poisson) [counts](@sds:def-count) that happen to equal zero.
+A hurdle model [@mullahy1986specification] has only one source of zeros.
+Its first part decides whether the count is positive,
+and its second part decides how large a positive count is.
+The name comes from the first part:
+a count has to clear the hurdle at zero before the second part applies.
+
+The second part needs a [distribution](@pds:def-distribution) that cannot produce a zero,
+so we start with one.

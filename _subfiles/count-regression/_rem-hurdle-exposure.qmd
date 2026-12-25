@@ -1,0 +1,11 @@
+:::{#rem-hurdle-exposure}
+#### Exposure magnitude in the first part of a hurdle model
+
+In @def-hurdle-reg,
+the probability of a positive count does not depend on the [exposure magnitude](@pds:def-exposure) $t$.
+That assumption is stronger than the matching one in the [zero-inflated Poisson model](#def-zip-reg).
+There, a longer exposure still makes a zero less probable,
+because the Poisson part can produce a zero too.
+When exposure magnitudes differ between people,
+include $\logf{t}$ as a covariate in the first part of the hurdle model.
+:::

@@ -1,0 +1,2 @@
+The second part of a hurdle model describes only the positive counts,
+so any count distribution can take the place of the Poisson distribution once its zeros are removed [@pscl08, section 2.2].

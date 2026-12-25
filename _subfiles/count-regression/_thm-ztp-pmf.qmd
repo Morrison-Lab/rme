@@ -1,0 +1,13 @@
+:::{#thm-ztp-pmf}
+#### A zero-truncated Poisson probability is the Poisson probability divided by the probability of a positive count
+
+Let $\Outvar$ have the zero-truncated Poisson distribution with parameter $\mean_0$ (@def-zero-truncated-poisson).
+Then for every $\outvar \in \set{1, 2, \ldots}$,
+the probability that $\Outvar = \outvar$ is the $\Pois(\mean_0)$ probability of $\outvar$,
+divided by the $\Pois(\mean_0)$ probability of a positive count:
+
+$$
+\Prf{\Outvar = \outvar}
+= \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar} \paren{1 - \expf{-\mean_0}}}
+$$ {#eq-ztp-pmf}
+:::

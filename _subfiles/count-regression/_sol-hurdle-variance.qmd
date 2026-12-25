@@ -1,0 +1,81 @@
+:::{#sol-hurdle-variance}
+#### Solution to @exr-hurdle-variance
+
+Every probability and moment in this solution is conditional on $\vX = \vx$ and $T = t$,
+which we leave out of the notation.
+Let $W \sim \Pois(\mean_0)$.
+
+**Part a.**
+The argument in @eq-ztp-mean-proof also holds for $W^2$,
+because $W^2 = 0$ exactly when $W = 0$:
+
+$$
+\ba
+\condE{\Outvar^2}{\Outvar > 0}
+&= \condE{W^2}{W > 0}
+&& \text{(zero-truncated Poisson)} \\
+&= \frac{\Ef{W^2}}{1 - \expf{-\mean_0}}
+&& \text{(divide by } \Prf{W > 0} \text{)} \\
+&= \frac{\Varf{W} + \paren{\Ef{W}}^2}{1 - \expf{-\mean_0}}
+&& \text{(second moment)} \\
+&= \frac{\mean_0 + \mean_0^2}{1 - \expf{-\mean_0}}
+&& \text{(Poisson moments)}
+\ea
+$$ {#eq-sol-hurdle-truncated-second-moment}
+
+So the second moment of $\Outvar$ is:
+
+$$
+\ba
+\Ef{\Outvar^2}
+&= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0}
+&& \text{(zeros add nothing)} \\
+&= \probs_+ \, \condE{\Outvar^2}{\Outvar > 0}
+&& \text{(first part)} \\
+&= \probs_+ \frac{\mean_0 + \mean_0^2}{1 - \expf{-\mean_0}}
+&& \text{(second part)} \\
+&= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}} \paren{1 + \mean_0}
+&& \text{(factor out } \mean_0 \text{)} \\
+&= \mean \paren{1 + \mean_0}
+&& \text{(hurdle mean)}
+\ea
+$$ {#eq-sol-hurdle-second-moment}
+
+and the variance is:
+
+$$
+\ba
+\Varf{\Outvar}
+&= \Ef{\Outvar^2} - \paren{\Ef{\Outvar}}^2
+&& \text{(variance identity)} \\
+&= \mean \paren{1 + \mean_0} - \mean^2
+&& \text{(substitute)} \\
+&= \mean \paren{1 + \mean_0 - \mean}
+&& \text{(factor out } \mean \text{)}
+\ea
+$$ {#eq-sol-hurdle-variance}
+
+**Part b.**
+A Poisson distribution with mean $\mean$ has variance $\mean$,
+and $\mean > 0$,
+so the count is overdispersed exactly when $1 + \mean_0 - \mean > 1$.
+Each line here is equivalent to the one before it:
+
+$$
+\ba
+1 + \mean_0 - \mean &> 1
+&& \text{(overdispersion)} \\
+\mean_0 &> \mean
+&& \text{(add } \mean - 1 \text{)} \\
+\mean_0 &> \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
+&& \text{(hurdle mean)} \\
+1 &> \frac{\probs_+}{1 - \expf{-\mean_0}}
+&& \text{(divide by } \mean_0 \text{)} \\
+1 - \expf{-\mean_0} &> \probs_+
+&& \text{(multiply by } 1 - \expf{-\mean_0} \text{)}
+\ea
+$$ {#eq-sol-hurdle-overdispersion}
+
+So a hurdle Poisson model is overdispersed exactly when zeros are more probable than under $\Pois(\mean_0)$,
+and its variance is smaller than its mean when they are less probable.
+:::
