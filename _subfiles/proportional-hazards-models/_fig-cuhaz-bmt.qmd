@@ -7,9 +7,14 @@
 #|   Three rising step curves with shaded bands over about 2600 days. The
 #|   curve for high-risk AML is highest and levels off near 1.4, the curve
 #|   for ALL near 1.0, and the curve for low-risk AML near 0.6 until a last
-#|   step to 0.8. The bands overlap.
+#|   step to 0.8. The band for ALL overlaps both others. The bands for
+#|   high-risk and low-risk AML are apart from about day 115 to day 2200.
 library(ggfortify)
-plot_cuhaz_bmt <- survfit(Surv(t2, d3) ~ group, data = bmt) |>
+plot_cuhaz_bmt <- survfit(
+  Surv(t2, d3) ~ group,
+  type = "fleming-harrington",
+  data = bmt
+) |>
   autoplot(fun = "cumhaz", mark.time = TRUE) +
   labs(
     x = "Days since transplant",

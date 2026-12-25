@@ -1,6 +1,6 @@
 How long do people with leukemia stay disease-free after a bone marrow transplant,
 and how does that time depend on their type of leukemia, their age, and their treatment?
-We have two kinds of tools for such questions so far, and each has a gap:
+Two kinds of tools could answer such questions, and each has a gap:
 
 - [Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator) make no assumption about the shape of the [hazard](intro-to-survival-analysis.qmd#def-hazard),
   but they compare a few groups at a time.
@@ -15,5 +15,5 @@ and it assumes that each covariate multiplies the hazard by a factor that stays 
 
 This chapter defines the model, derives its properties, and checks its main assumption with [graphs](@mcs:def-graph).
 It then shows what can go wrong when we read a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
-and it ends with a summary that needs no such assumption.
+and how to compare groups by their mean time without the event instead. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 We begin with a review of the exponential distribution.

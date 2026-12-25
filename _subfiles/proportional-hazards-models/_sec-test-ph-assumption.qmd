@@ -84,7 +84,8 @@ On logarithmic axes, proportional curves have the same vertical gap at every tim
 
 In @fig-cuhaz-bmt-loglog, the curves cross in the first few months,
 where the [confidence bands](@sds:def-confidence-interval) are wide and overlap.
-After that, they are roughly parallel.
+After that, they are roughly parallel,
+although the gap between high-risk and low-risk AML narrows slowly.
 
 {{< slidebreak >}}
 
@@ -110,6 +111,8 @@ bmt_smooth <- lapply(levels(bmt$group), \(g) {
 ```{r}
 #| label: bmt-smooth-text
 #| include: false
+# the last event in either of the other two groups
+last_event_day <- max(bmt$t2[bmt$d3 == 1 & bmt$group != "Low Risk AML"])
 smooth_ratio_at <- function(day) {
   at <- vapply(
     c("High Risk AML", "Low Risk AML"),
@@ -130,7 +133,8 @@ all three hazards fall over time, after an early rise for high-risk AML.
 The groups keep the same order until about day 800.
 The [ratio](@mds:def-ratio) of high-risk to low-risk AML shrinks, though:
 it is `r smooth_ratio_at(100)` at day 100 and `r smooth_ratio_at(600)` at day 600.
-The estimates after day 800 rest on few events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Only the low-risk AML group has any events after day `r last_event_day`, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so the late drops and crossings say nothing about whether the hazards are proportional.
 
 {{< slidebreak >}}
 
@@ -140,4 +144,4 @@ The three kinds of [graph](@mcs:def-graph) agree.
 The [hazards](intro-to-survival-analysis.qmd#def-hazard) are roughly [proportional](#def-pha),
 and the clearest departure is that the high-risk group's disadvantage shrinks over time.
 Graphs can't tell us whether a departure this large could be due to chance.
-The [Building Cox Models](building-cox-models.qmd#sec-schoenfeld) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model.
+The [Building Cox Models](building-cox-models.qmd#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model.
