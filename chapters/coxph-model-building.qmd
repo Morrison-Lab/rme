@@ -419,6 +419,20 @@ A trend signals non-proportionality.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/cox-diagnostics/_exm-schoenfeld-four.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-schoenfeld-sum.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-schoenfeld-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-schoenfeld-sum.qmd >}}
+
+{{< slidebreak >}}
+
 ::: notes
 We can test for such a trend
 with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time.
@@ -478,44 +492,27 @@ ggcoxzph(hodg_zph, var = "gtype:dtype")
 
 (references: @klein2003survival, §11.2, and @dobson4e, §10.6)
 
----
+<!-- No slidebreak here: the heading shares its slide with the lem-surv-uniform div. -->
 
-::: notes
-Suppose that an individual has a survival time $T$ which has [survival
-function](intro-to-survival-analysis.qmd#def-surv-fn) $\surv(t)$, meaning that $\Pr(T> t) = \surv(t)$.
-Then $S(T)$ has a
-[uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on $(0,1)$:
-:::
+{{< include _subfiles/cox-diagnostics/_lem-surv-uniform.qmd >}}
 
-$$
-\begin{aligned}
-\Pr(S(T_i) \le u)
-&= \Pr(T_i > S_i^{-1}(u))\\
-&= S_i(S_i^{-1}(u))\\
-&= u
-\end{aligned}
-$$
+{{< include _subfiles/cox-diagnostics/_prf-surv-uniform.qmd >}}
 
----
+{{< slidebreak >}}
 
-::: notes
-Also, if $U$ has a uniform distribution on $(0,1)$, then what is the
-distribution of $-\ln(U)$?
-:::
+{{< include _subfiles/cox-diagnostics/_lem-nlog-uniform.qmd >}}
 
----
+{{< include _subfiles/cox-diagnostics/_prf-nlog-uniform.qmd >}}
 
-$$
-\begin{aligned}
-\Pr(-\ln(U) < x) &= \Pr(U>\exp{-x})\\
-&= 1-e^{-x} 
-\end{aligned}
-$$
+{{< slidebreak >}}
 
-::: notes
-which is the [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with parameter
-$\lambda=1$.
-:::
+{{< include _subfiles/cox-diagnostics/_thm-cuhaz-exponential.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-cuhaz-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-cuhaz-exponential.qmd >}}
 
 {{< slidebreak >}}
 
@@ -534,13 +531,17 @@ $$
 :::
 
 ::: notes
-If the estimate $\hat S_i$ is accurate, $r^{CS}_i$
+If the [estimate](@sds:def-estimate) $\esurv_i$ is accurate, $r^{CS}_i$
 should have an [exponential distribution](@pds:def-exponential) with constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t)=1$, 
 which means that these values
 should look like a censored sample from this exponential distribution.
 :::
 
----
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-cox-snell-four.qmd >}}
+
+{{< slidebreak >}}
 
 ```{r}
 #| fig-cap: "Cumulative Hazard of Cox-Snell Residuals"
@@ -590,6 +591,22 @@ motivating the deviance residual.
 
 We will use martingale residuals to examine the functional forms of [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) covariates.
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-martingale-four.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-martingale-sum.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-martingale-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-martingale-sum.qmd >}}
+
+{{< slidebreak >}}
 
 ::: {.callout-note}
 
@@ -722,6 +739,10 @@ hodg_cox2 |> drop1(test = "Chisq")
 
 The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-wtime-form.qmd >}}
+
 ## Checking for Outliers and Influential Observations
 
 We will check for outliers using the [deviance residuals](#def-deviance-residual).
@@ -776,6 +797,10 @@ they make it equally easy to identify
 unexpectedly early events (large positive $r^D_i$)
 and unexpectedly long survival (large negative $r^D_i$).
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-deviance-four.qmd >}}
 
 ### Computing residuals
 
@@ -851,6 +876,24 @@ stand out from the rest --- those whose removal would shift a coefficient
 the most --- analogous to influence diagnostics such as [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) in
 linear regression.
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_def-score-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-score-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-dfbeta-score.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-dfbeta-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-dfbeta-refit.qmd >}}
 
 #### Graft type
 

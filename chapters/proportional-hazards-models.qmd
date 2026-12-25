@@ -80,6 +80,8 @@ to the Cox proportional hazards model and its partial likelihood
   time-varying [covariates](Intro-to-GLMs.qmd#def-predictors),
   and [competing risks](building-cox-models.qmd#def-competing-risks).
 - The [Additive Hazards Models](additive-hazards-models.qmd) chapter compares hazards by their difference. <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
+- The [Causal Effects and Hazards](causal-hazard-contrasts.qmd) chapter asks
+  when a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) describes the effect of a treatment.
 
 # References {.unnumbered}
 
