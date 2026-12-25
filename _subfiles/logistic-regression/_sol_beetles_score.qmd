@@ -31,9 +31,13 @@ score_beetles_1 <- function(beta_0, beta_1, x) {
 ```
 
 @fig-beetles-score-zero draws the [coefficients](#def-linear-predictor) that make each partial derivative 0.
+Its contour breaks are at 0 alone, rather than at evenly spaced values,
+because the [score equation](@sds:def-score-equation) sets both partial derivatives to 0.
 The two curves cross only at the [maximum likelihood estimate](@sds:def-mle).
 
 :::{#fig-beetles-score-zero}
+
+<!-- no-3d: the surfaces are in the next figure, which the PDF cannot show -->
 
 ```{r}
 #| label: beetles-score-zero
@@ -85,6 +89,8 @@ with the [maximum likelihood estimate](@sds:def-mle) in black
 Each surface has a line where it crosses 0.
 
 ::::{#fig-beetles-score-centered}
+
+<!-- static-version: the previous figure draws the lines where the surfaces cross 0, in every format -->
 
 ```{r}
 #| label: beetles-score-surfaces
@@ -138,7 +144,7 @@ plotly::plot_ly(
   ) |>
   plotly::layout(
     legend = list(orientation = "h"),
-    scene = coef_scene("partial derivative")
+    scene = c(coef_scene("partial derivative"), aspectmode = "cube")
   )
 ```
 
