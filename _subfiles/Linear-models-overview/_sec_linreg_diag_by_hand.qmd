@@ -52,7 +52,7 @@ bw |>
 
 ##### `sqrt(abs(std_resid))` vs fitted
 
-This plot shows the same points as `autoplot(bw_lm2, 3)`.
+This plot shows the same points as `autoplot(bw_lm2, 3)`. <!-- check-term-links: allow: "points" here are marks on the plot, in their everyday sense -->
 
 ```{r}
 bw |>

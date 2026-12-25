@@ -16,10 +16,10 @@ Each point corresponds to one observation:
   In QQ-plot terminology,
   these ordered values are [sample quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile).
   The QQ plot uses points
-  $$\paren{\Phi^{-1}(p_i),\, \stdresid_{(i)}}, \quad i = 1, \ldots, \nobs,$$
+  $$\paren{\Phi^{-1}(p_i),\, \stdresid_{(i)}}, \quad i = 1, \ldots, \nobs,$$ {#eq-qqplot-points} <!-- check-index-parens: allow: an order statistic --> <!-- check-macro-expansions: allow: the inverse of a function, not of a matrix -->
   where $p_i$ denotes the plotting positions returned by `ppoints(n)`.
   For the common midpoint choice $p_i=(i-0.5)/n$,
-  the sample quantile at $p_i$ equals $\stdresid_{(i)}$.
+  the sample quantile at $p_i$ equals $\stdresid_{(i)}$. <!-- check-index-parens: allow: an order statistic -->
   More generally,
   `qqnorm()` pairs the $i$th ordered residual
   with the corresponding theoretical quantile

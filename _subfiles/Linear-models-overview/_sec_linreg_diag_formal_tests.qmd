@@ -28,8 +28,8 @@ for example by a [categorical predictor](https://morrison-lab.github.io/sds/data
 
 The test starts from absolute deviations from each group median:
 $$
-d_{gi} \eqdef \abs{\resid_{gi} - \text{median}(\resid_{g1}, \ldots, \resid_{g,\nobs_g})}.
-$$
+d_{gi} = \abs{\resid_{gi} - \text{median}(\resid_{g1}, \ldots, \resid_{g,\nobs_g})}. % <!-- check-macro-expansions: allow: absolute deviations of residuals, not entries of a generic matrix -->
+$$ {#eq-fligner-deviations}
 
 After ranking the pooled $d_{gi}$ values,
 the Fligner--Killeen statistic is built from normal scores of those ranks.
@@ -44,8 +44,8 @@ Small [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) 
 
 Levene's test transforms residuals to within-group absolute deviations:
 $$
-z_{gi} \eqdef \abs{\resid_{gi} - c_g},
-$$
+z_{gi} = \abs{\resid_{gi} - c_g},
+$$ {#eq-levene-deviations}
 where $c_g$ is the group center.
 
 Classical Levene uses the group sample mean for $c_g$.
@@ -70,8 +70,8 @@ computing absolute deviations from each group median,
 and applying a two-sample pooled-variance t test:
 let
 $$
-z_{ij} \eqdef \abs{\resid_{ij} - m_i},
-$$
+z_{ij} = \abs{\resid_{ij} - m_i},
+$$ {#eq-brown-forsythe-deviations}
 where
 $j$ indexes observations within group $i$,
 and $m_i$ is the median residual in group $i$.
@@ -105,16 +105,16 @@ indicates nonconstant residual variance.
 
 Sort the [standardized residuals](#def-stred) from the smallest, $\stdresid_{(1)}$,
 to the largest, $\stdresid_{(\nobs)}$.
-The Shapiro--Wilk statistic is:
+The Shapiro--Wilk [statistic](@sds:def-test-statistic) is:
 $$
 W =
-\frac{\paren{\sumin a_i \stdresid_{(i)}}^2}
-{\sumin \paren{\stdresid_i - \bar{\stdresid}}^2},
-$$
+\frac{\paren{\sumin a_i \stdresid_{(i)}}^2} % <!-- check-index-parens: allow: an order statistic --> <!-- check-macro-expansions: allow: weights times order statistics, not entries of a generic matrix -->
+{\sumin \devof{\stdresid_i}{\smean{\stdresid}}^2},
+$$ {#eq-shapiro-wilk}
 where $a_i$ are constants from normal-order-statistic moments,
-and $\bar{\stdresid}$ is the sample mean of the standardized residuals.
-The numerator uses the ordered residuals $\stdresid_{(i)}$,
-while the denominator uses the original (unordered) residuals.
+and $\smean{\stdresid}$ is the [sample mean](@sds:def-sample-mean) of the standardized residuals.
+The [numerator](@mds:def-numerator) uses the ordered standardized [residuals](#def-resid-fitted) $\stdresid_{(i)}$, <!-- check-index-parens: allow: an order statistic -->
+while the denominator uses the original (unordered) standardized residuals.
 
 If residuals are Gaussian,
 $W$ tends to be close to 1.
