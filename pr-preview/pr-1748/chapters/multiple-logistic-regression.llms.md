@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:37:43 (UTC)
+Last modified: 2026-12-25: 5:21:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -107,7 +107,9 @@ A [logistic regression model](../chapters/logistic-regression.llms.md#def-logist
 
 # 1 Multiple logistic regression
 
-### 1.0.1 Coronary heart disease (WCGS) study data
+## 1.1 Example: coronary heart disease in the WCGS study
+
+### 1.1.1 Coronary heart disease (WCGS) study data
 
 Let’s use the data from the Western Collaborative Group Study (WCGS) (Rosenman et al. [\[1\]](#ref-rosenman1975coronary)) to explore multiple [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
 
@@ -137,7 +139,7 @@ Let’s use the data from the Western Collaborative Group Study (WCGS) (Rosenman
 
 The WCGS began in 1960 with 3,524 male volunteers who were employed by 11 California companies. Subjects were 39 to 59 years old and free of heart disease as determined by electrocardiogram. After the initial screening, the study population dropped to 3,154 and the number of companies to 10 because of various exclusions. The cohort comprised both blue- and white-collar employees.
 
-### 1.0.2 Baseline data collection
+### 1.1.2 Baseline data collection
 
 socio-demographic characteristics:
 
@@ -174,7 +176,7 @@ Later surveys added data on:
 
 The sample mean follow-up time was 8.5 years, with repeat examinations.
 
-### 1.0.3 Load the data
+### 1.1.3 Load the data
 
 Here, I load the data:
 
@@ -203,7 +205,7 @@ wcgs
 >
 > Table 1: `wcgs` data
 
-### 1.0.4 Data cleaning
+### 1.1.4 Data cleaning
 
 Now let’s do some data cleaning
 
@@ -248,7 +250,7 @@ wcgs <- wcgs |>
   )
 ```
 
-### 1.0.5 What’s in the data
+### 1.1.5 What’s in the data
 
 [Table 2](#tbl-wcgs-demos) summarizes the data.
 
@@ -276,7 +278,7 @@ wcgs <- wcgs |>
 >
 > Table 2: Baseline characteristics by CHD status at end of follow-up
 
-### 1.0.6 Data by age and personality type
+### 1.1.6 Data by age and personality type
 
 For now, we will look at the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between age and personality type (`dibpat`). To make it easier to visualize the data, we summarize the event rates for each combination of age:
 
@@ -303,7 +305,7 @@ chd_grouped_data <-
 chd_grouped_data
 ```
 
-### 1.0.7 Graphical exploration
+### 1.1.7 Graphical exploration
 
 Show R code
 
@@ -341,7 +343,7 @@ print(chd_plot_probs)
 >
 > Figure 1: CHD rates by age group, probability scale
 
-## 1.1 Odds scale
+## 1.2 Odds scale
 
 Show R code
 
@@ -372,7 +374,7 @@ print(chd_plot_odds)
 >
 > Figure 2: CHD rates by age group, odds spacing
 
-## 1.2 Log-odds (logit) scale
+## 1.3 Log-odds (logit) scale
 
 Show R code
 
@@ -407,7 +409,7 @@ print(chd_plot_logit)
 >
 > Figure 3: CHD data (logit-scale)
 
-### 1.2.1 Logistic regression models for CHD data
+### 1.3.1 Logistic regression models for CHD data
 
 For the `wcgs` dataset, let’s consider a **[logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression)** for the outcome of Coronary Heart Disease ($Y$; `chd` in computer output):
 
@@ -451,100 +453,101 @@ Y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vpha
 \end{aligned}
 \tag{1}$$
 
-### 1.2.2 Models superimposed on data
+### 1.3.2 Models superimposed on data
 
 We can graph our fitted models on each scale (probability, [odds](../chapters/binary-outcome-associations.llms.md#def-odds), [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds)).
 
+To draw a [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) around each curve, we compute the [fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) at each age. We take a [95% interval on the log-odds scale](../chapters/fitting-logistic-regression-models.llms.md#thm-ci-logodds), then [convert both limits to probabilities](../chapters/fitting-logistic-regression-models.llms.md#thm-ci-prob). The bands are pointwise: the approximate 95% [coverage](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) applies to the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at any one age, not to the whole curve at once.
+
+Show R code
+
+``` downlit
+stopifnot(chd_glm_contrasts$converged)
+
+chd_fit_grid <- tidyr::expand_grid(
+  age = seq(min(wcgs$age), max(wcgs$age), by = 0.25),
+  dibpat = factor(levels(wcgs$dibpat), levels = levels(wcgs$dibpat))
+)
+chd_fit_link <- predict(
+  chd_glm_contrasts,
+  newdata = chd_fit_grid,
+  type = "link",
+  se.fit = TRUE
+)
+chd_fit_bands <- chd_fit_grid |>
+  mutate(
+    fitted = plogis(chd_fit_link$fit),
+    lower = plogis(chd_fit_link$fit - qnorm(0.975) * chd_fit_link$se.fit),
+    upper = plogis(chd_fit_link$fit + qnorm(0.975) * chd_fit_link$se.fit)
+  )
+
+# the same two layers go on all three figures
+chd_fit_layers <- list(
+  geom_ribbon(
+    data = chd_fit_bands,
+    aes(x = age, ymin = lower, ymax = upper, fill = dibpat),
+    alpha = 0.25,
+    inherit.aes = FALSE,
+    show.legend = FALSE
+  ),
+  geom_line(
+    data = chd_fit_bands,
+    aes(x = age, y = fitted, col = dibpat),
+    linewidth = 1,
+    inherit.aes = FALSE
+  )
+)
+```
+
 #### probability scale
+
+[Figure 4](#fig-fitted-probs-chd) shows the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi). Both bands are widest at the oldest ages, where the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are highest and the men are fewest.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> curve_type_A <- function(x) { # nolint: object_name_linter
->   chd_glm_contrasts |> predict(
->     type = "response",
->     newdata = tibble(age = x, dibpat = "Type A")
->   )
-> }
->
-> curve_type_B <- function(x) { # nolint: object_name_linter
->   chd_glm_contrasts |> predict(
->     type = "response",
->     newdata = tibble(age = x, dibpat = "Type B")
->   )
-> }
->
-> chd_plot_probs_2 <-
->   chd_plot_probs +
->   geom_function(
->     fun = curve_type_A,
->     aes(col = "Type A")
->   ) +
->   geom_function(
->     fun = curve_type_B,
->     aes(col = "Type B")
->   )
-> print(chd_plot_probs_2)
+> print(chd_plot_probs + chd_fit_layers)
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-8-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-8-1.png "Figure 4: Fitted CHD risk by age and behavior pattern (probability scale)")
+> [![Line plot of the probability of a CHD event against age, from 39 to 59 years. The fitted Type A curve lies over the fitted Type B curve at every age. Each curve rises with age and has a shaded band, and the Type A band is the wider one at older ages. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-html/fitted-probs-chd-plot-1.png)](multiple-logistic-regression_files/figure-html/fitted-probs-chd-plot-1.png "Figure 4: Fitted CHD risk by age and behavior pattern, on the probability scale, with pointwise 95% confidence bands")
 >
-> Figure 4: Fitted CHD [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by age and behavior pattern (probability scale)
+> Figure 4: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by age and behavior pattern, on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 #### odds scale
 
+[Figure 5](#fig-fitted-odds-chd) shows the same curves and bands on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds).
+
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
-> chd_plot_odds_2 <-
->   chd_plot_odds +
->   geom_function(
->     fun = curve_type_A,
->     aes(col = "Type A")
->   ) +
->   geom_function(
->     fun = curve_type_B,
->     aes(col = "Type B")
->   )
-> print(chd_plot_odds_2)
+> print(chd_plot_odds + chd_fit_layers)
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-9-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-9-1.png "Figure 5: Fitted CHD odds by age and behavior pattern (odds scale)")
+> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the odds. The fitted Type A curve and its shaded band rise faster than the fitted Type B curve and its band. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-html/fitted-odds-chd-plot-1.png)](multiple-logistic-regression_files/figure-html/fitted-odds-chd-plot-1.png "Figure 5: Fitted CHD odds by age and behavior pattern, on the odds scale, with pointwise 95% confidence bands")
 >
-> Figure 5: Fitted CHD [odds](../chapters/binary-outcome-associations.llms.md#def-odds) by age and behavior pattern (odds scale)
+> Figure 5: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [odds](../chapters/binary-outcome-associations.llms.md#def-odds) by age and behavior pattern, on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 #### log-odds (logit) scale
 
+[Figure 6](#fig-fitted-log-odds) shows them on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), where the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) is a pair of straight lines.
+
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
-> chd_plot_logit_2 <-
->   chd_plot_logit +
->   geom_function(
->     fun = curve_type_A,
->     aes(col = "Type A")
->   ) +
->   geom_function(
->     fun = curve_type_B,
->     aes(col = "Type B")
->   )
->
-> print(chd_plot_logit_2)
+> print(chd_plot_logit + chd_fit_layers)
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-10-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-10-1.png "Figure 6: Fitted CHD log-odds by age and behavior pattern (log-odds scale)")
+> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the log-odds. The two fitted curves are straight lines. Each shaded band is narrowest near the middle ages and widens toward both ends. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-html/fitted-log-odds-plot-1.png)](multiple-logistic-regression_files/figure-html/fitted-log-odds-plot-1.png "Figure 6: Fitted CHD log-odds by age and behavior pattern, on the log-odds scale, with pointwise 95% confidence bands")
 >
-> Figure 6: Fitted CHD [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by age and behavior pattern (log-odds scale)
+> Figure 6: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by age and behavior pattern, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
-### 1.2.3 Interpreting the model parameters
+### 1.3.3 Interpreting the model parameters
 
 > **NOTE:**
 >
@@ -890,7 +893,7 @@ We can graph our fitted models on each scale (probability, [odds](../chapters/bi
 
 See [Section 5.1.1](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_5#Sec2_5) of Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) for another perspective, also using the `wcgs` data as an example.
 
-### 1.2.4 Interpreting the model parameter estimates
+### 1.3.4 Interpreting the model parameter estimates
 
 [Table 3](#tbl-model-corner-point) shows the fitted model.
 
@@ -935,7 +938,7 @@ chd_glm_contrasts |>
 >
 > Table 4: Odds ratio estimates for CHD model
 
-### 1.2.5 Stratified parametrization
+### 1.3.5 Stratified parametrization
 
 We could instead use a stratified parametrization:
 
@@ -1225,7 +1228,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 2 Model comparisons for logistic models
 
@@ -1560,7 +1563,7 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 >
 > Josh Starmer’s StatQuest video [*Deviance Residuals*](https://www.youtube.com/watch?v=JC56jS2gVUE) explains how [deviance residuals](#def-deviance-residual-logistic) are computed and used [\[4\]](#ref-starmer-statquest).
 
-### 3.0.1 Logistic regression residuals only work for grouped data
+## 3.1 Logistic regression residuals only work for grouped data
 
 The residual and [leverage](#def-leverage-glm) diagnostics in this section follow the logistic-regression diagnostics developed by Pregibon [\[10\]](#ref-pregibon1981logistic); see also Dobson and Barnett [\[5, Ch. 7\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Ch. 5\]](#ref-vittinghoff2e) for textbook treatments.
 
@@ -1665,9 +1668,9 @@ library(ggfortify)
 chd_glm_contrasts_grouped |> autoplot()
 ```
 
-[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)
+[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-16-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-16-1.png)
 
-### 3.0.2 (Response) residuals
+## 3.2 (Response) residuals
 
 > **NOTE:**
 >
@@ -1739,7 +1742,7 @@ chd_glm_contrasts_grouped |> autoplot()
 >
 > We can see a slight fan-shape here: observations on the right have larger [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is maximized when $\pi = 0.5$).
 
-### 3.0.3 Pearson residuals
+## 3.3 Pearson residuals
 
 The fan-shape in the [response residuals](#def-response-residual-logistic) plot isn’t necessarily a concern here, since we haven’t made an assumption of constant residual [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), as we did for linear regression.
 
@@ -1775,7 +1778,7 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > autoplot(chd_glm_contrasts_grouped, which = 1, ncol = 1) |> print()
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)
+> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)
 >
 > The fan-shape is gone, and these residuals don’t show any obvious signs of model fit issues.
 
@@ -1803,11 +1806,11 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > autoplot(beetles_glm_grouped, which = 1, ncol = 1) |> print()
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-23-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-23-1.png)
+> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-20-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-20-1.png)
 >
 > The clear pattern in the residuals signals that the straight-line [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) model does not fit the beetle-mortality data well.
 
-#### Pearson residuals with individual (ungrouped) data
+### 3.3.1 Pearson residuals with individual (ungrouped) data
 
 What happens if we try to compute residuals without grouping the data by covariate pattern?
 
@@ -1829,11 +1832,11 @@ chd_glm_strat <- glm(
 autoplot(chd_glm_strat, which = 1, ncol = 1) |> print()
 ```
 
-[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-25-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-25-1.png)
+[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)
 
 This residuals-vs-fitted plot is meaningless: with ungrouped (individual-level) data, each covariate pattern contains only one observation ($n_k = 1$), so each residual can take only one of two possible values, both determined by the fitted probability $\hat\pi(x_k)$ (one value when $y_k = 1$ and another when $y_k = 0$). With a single binary observation per covariate pattern, the residuals have no meaningful reference distribution to assess the model fit against; this lack of a reference distribution is why [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) residuals only work for grouped data, with multiple observations per covariate pattern.
 
-#### Residuals plot by hand
+### 3.3.2 Residuals plot by hand
 
 If you want to check your understanding of what these residual plots are, try building them yourself:
 
@@ -1882,9 +1885,9 @@ Show R code
 wcgs_resid_plot1 |> print()
 ```
 
-[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-27-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-27-1.png)
+[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-24-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-24-1.png)
 
-#### Pearson chi-squared goodness of fit test
+### 3.3.3 Pearson chi-squared goodness of fit test
 
 The Pearson chi-squared goodness of fit statistic is: $$X^2 = \sum_{k=1}^q X_k^2$$
 
@@ -1947,9 +1950,11 @@ For our CHD model, the [p-value](https://morrison-lab.github.io/sds/inference.ht
 >
 > *Remark 3* (Standardized Pearson residuals in R diagnostic plots). The functions [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) and `plot.lm()` use these for some of their graphs.
 
-### 3.0.4 Deviance residuals
+## 3.4 Deviance residuals
 
 For large sample sizes, the Pearson and [deviance residuals](#def-deviance-residual-logistic) will be approximately the same. For small sample sizes, the deviance residuals from covariate patterns with small sample sizes can be unreliable (high [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)).
+
+### 3.4.1 Deviance residual of a covariate pattern
 
 > **NOTE:**
 >
@@ -1962,7 +1967,7 @@ For large sample sizes, the Pearson and [deviance residuals](#def-deviance-resid
 > $$d_k \stackrel{\text{def}}{=}\operatorname{sign}(y_k - n_k \hat \pi_k)
 > {\mathopen{}\left\{\sqrt{2[\ell_{\text{full}}(x_k) - \ell(\hat\beta; x_k)]}\right\}\mathclose{}}$$
 
-#### Standardized deviance residuals
+### 3.4.2 Standardized deviance residuals
 
 Analogously to the standardized Pearson residual ([Definition 9](#def-standardized-pearson-residual)), we can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm):
 
@@ -1970,7 +1975,7 @@ $$r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1-h_k}}$$
 
 where $h_k$ is the leverage of covariate pattern $k$ ([Definition 8](#def-leverage-glm)).
 
-### 3.0.5 Diagnostic plots
+## 3.5 Diagnostic plots
 
 > **NOTE:**
 >
