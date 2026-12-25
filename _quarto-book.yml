@@ -26,10 +26,6 @@ book:
   repo-actions: [edit, issue, source]
   chapters:
     - chapters/index.qmd
-    - part: "Course Logistics"
-      chapters:
-       - chapters/syllabus.qmd
-       - chapters/schedule.qmd
     - part: chapters/Intro-to-GLMs.qmd
       chapters:
        - chapters/canonical-links.qmd
