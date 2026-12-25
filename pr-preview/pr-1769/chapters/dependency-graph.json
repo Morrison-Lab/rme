@@ -3388,7 +3388,7 @@
    "kind": "def",
    "title": "Deviance explained",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#def-distributional-regression",
@@ -3398,7 +3398,7 @@
    "kind": "def",
    "title": "Distributional regression model, GAMLSS",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/generalized-additive-models#def-effective-degrees-of-freedom",
@@ -3408,7 +3408,7 @@
    "kind": "def",
    "title": "Effective degrees of freedom",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/generalized-additive-models#def-gam",
@@ -3418,7 +3418,7 @@
    "kind": "def",
    "title": "Generalized additive model",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/generalized-additive-models#def-local-regression",
@@ -3428,7 +3428,17 @@
    "kind": "def",
    "title": "Local regression at $x_0$",
    "external": false,
-   "position": 9
+   "position": 10
+  },
+  {
+   "id": "rme/generalized-additive-models#def-natural-cubic-spline",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-natural-cubic-spline",
+   "kind": "def",
+   "title": "Natural cubic spline",
+   "external": false,
+   "position": 6
   },
   {
    "id": "rme/generalized-additive-models#def-piecewise-polynomial",
@@ -3458,7 +3468,7 @@
    "kind": "def",
    "title": "Smoothing spline (penalized least squares)",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/generalized-additive-models#def-spline",
@@ -3488,7 +3498,7 @@
    "kind": "thm",
    "title": "A local constant fit is a kernel-weighted average",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/generalized-additive-models#thm-penalized-least-squares",
@@ -3498,7 +3508,7 @@
    "kind": "thm",
    "title": "Penalized least squares has a closed-form solution",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
@@ -3508,7 +3518,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3518,7 +3528,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -5301,6 +5311,16 @@
    "position": 14
   },
   {
+   "id": "rme/odds-ratio-alternatives#def-modified-poisson",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "def-modified-poisson",
+   "kind": "def",
+   "title": "Modified Poisson regression",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5409,6 +5429,16 @@
    "title": "Consistency of g-computation",
    "external": false,
    "position": 15
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-logistic-rr-reference-risk",
+   "kind": "thm",
+   "title": "In a logistic model, the risk ratio depends on the reference risk",
+   "external": false,
+   "position": 30
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
@@ -6178,7 +6208,7 @@
    "kind": "def",
    "title": "Case-cohort sampling",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/study-designs#def-case-noncase",
@@ -6188,7 +6218,7 @@
    "kind": "def",
    "title": "Case-noncase sampling",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "rme/study-designs#def-conditional-logistic",
@@ -6198,7 +6228,7 @@
    "kind": "def",
    "title": "Conditional logistic regression",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/study-designs#def-incidence-density-sampling",
@@ -6208,7 +6238,7 @@
    "kind": "def",
    "title": "Incidence-density sampling",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/study-designs#def-matched-conditional-lik",
@@ -6218,7 +6248,7 @@
    "kind": "def",
    "title": "Conditional likelihood for matched sets",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/study-designs#def-matched-set",
@@ -6228,7 +6258,7 @@
    "kind": "def",
    "title": "Matched set",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/study-designs#def-prevalence-ratio",
@@ -6238,7 +6268,7 @@
    "kind": "def",
    "title": "Prevalence ratio",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/study-designs#def-set-logistic",
@@ -6248,7 +6278,17 @@
    "kind": "def",
    "title": "Logistic model for matched sets",
    "external": false,
-   "position": 6
+   "position": 7
+  },
+  {
+   "id": "rme/study-designs#def-swimmer-plot",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "def-swimmer-plot",
+   "kind": "def",
+   "title": "Swimmer plot, swimmer chart",
+   "external": false,
+   "position": 0
   },
   {
    "id": "rme/study-designs#thm-case-cohort",
@@ -6258,7 +6298,7 @@
    "kind": "thm",
    "title": "Case-cohort sampling gives the risk ratio",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/study-designs#thm-incidence-density-sampling",
@@ -6268,7 +6308,7 @@
    "kind": "thm",
    "title": "Incidence-density sampling gives the rate ratio",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/study-designs#thm-matched-pairs-or",
@@ -6278,7 +6318,7 @@
    "kind": "thm",
    "title": "The conditional odds ratio for matched pairs is a ratio of discordant pairs",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/study-designs#thm-matched-set-prob",
@@ -6288,7 +6328,7 @@
    "kind": "thm",
    "title": "Given one case per set, the case probabilities don't depend on the set intercept term",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/study-designs#thm-prevalence-odds",
@@ -6298,7 +6338,7 @@
    "kind": "thm",
    "title": "Prevalence odds are the rate of new cases times the mean duration",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "sds/categorical-tests#def-odds-ratio",
@@ -7616,6 +7656,10 @@
   ],
   [
    "rme/binary-outcome-associations#thm-logodds-pi",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#thm-odds-minus-probs",
    "rme/binary-outcome-associations#def-odds"
   ],
   [
@@ -9219,6 +9263,10 @@
    "pds/distributions#def-binomial"
   ],
   [
+   "rme/generalized-additive-models#def-natural-cubic-spline",
+   "rme/generalized-additive-models#def-spline"
+  ],
+  [
    "rme/generalized-additive-models#thm-local-constant",
    "rme/generalized-additive-models#def-local-regression"
   ],
@@ -9227,8 +9275,24 @@
    "rme/generalized-additive-models#def-basis-expansion"
   ],
   [
+   "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
+   "rme/generalized-additive-models#def-natural-cubic-spline"
+  ],
+  [
+   "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
+   "rme/generalized-additive-models#def-natural-cubic-spline"
+  ],
+  [
+   "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
+   "rme/generalized-additive-models#def-spline"
+  ],
+  [
    "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
    "rme/generalized-additive-models#thm-smoothing-spline-large-penalty"
+  ],
+  [
+   "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
+   "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
    "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -10543,6 +10607,10 @@
    "rme/odds-ratio-alternatives#def-causal-marginal-risk"
   ],
   [
+   "rme/odds-ratio-alternatives#def-modified-poisson",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
    "rme/odds-ratio-alternatives#def-potential-mean",
    "pds/expectation#def-expectation"
   ],
@@ -10689,6 +10757,22 @@
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk",

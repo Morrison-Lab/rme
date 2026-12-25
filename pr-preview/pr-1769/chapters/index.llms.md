@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 4:56:08 (UTC)
+Last modified: 2026-12-25: 5:40:57 (UTC)
 
 # Preface
 
@@ -231,7 +231,7 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - <https://ucla-biostat-200c-2020spring.github.io/schedule/schedule.html> provides course notes for “Biostat 200C - Methods in Biostatistics C” at UCLA, which is at the Biostatistics MS level.
 
-- <https://online.stat.psu.edu/stat504/book/> provides course notes for “STAT 504 - Analysis of Discrete Data” at Penn State University. It includes logistic regression and Poisson regression, as well as 2-way tables and other related topics, and includes SAS code.
+- <https://online.stat.psu.edu/stat504/index.html> provides course notes for “STAT 504 - Analysis of Discrete Data” at Penn State University. It includes logistic regression and Poisson regression, as well as 2-way tables and other related topics, and includes SAS code.
 
 - Nahhas [\[28\]](#ref-NahhasIRMPHR) is currently in-development
 
@@ -251,7 +251,7 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - Andrews and Herzberg [\[35\]](#ref-andrews2012data) is a classic “learn-by-example” book with many datasets amenable to GLMs
 
-- Cannell and Livingston [\[36\]](#ref-r4epi) is another open-source, online textbook like this one; it is primarily about statistical programming, but it includes full chapters on [linear regression](https://www.r4epi.com/linear-regression), [logistic regression](https://www.r4epi.com/linear-regression-1), and [Poisson regression](https://www.r4epi.com/poisson-regression). There is currently (2024/06) a placeholder chapter for [survival analysis](https://www.r4epi.com/cox-proportional-hazards-regression).
+- Cannell and Livingston [\[36\]](#ref-r4epi) is another open-source, online textbook like this one. That textbook is primarily about statistical programming, but it includes chapters on [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), and Poisson regression.
 
 - Gelman and Hill [\[37\]](#ref-gelman2006data) covers GLMs as well as hierarchical extensions of GLMs. No survival models?
 

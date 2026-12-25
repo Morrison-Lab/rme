@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 4:56:08 (UTC)
+Last modified: 2026-12-25: 5:40:57 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2027,18 +2027,15 @@ We will analyze remission survival times on 42 leukemia patients, half on new tr
 
 This dataset is the same data as the `drug6mp` data from `KMsurv`, but with two other variables and without the pairing. This version comes from Kleinbaum and Klein [\[8\]](#ref-kleinbaum2012survival) (e.g., p281):
 
-Show R code
-
-``` downlit
-anderson_raw <- haven::read_dta(paste0(
-  "http://web1.sph.emory.edu/dkleinb/allDatasets/",
-  "surv2datasets/anderson.dta"
-))
-```
+The code reads the copy of the data that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
 Show R code
 
 ``` downlit
+anderson_raw <-
+  fs::path_package("rme", "extdata/anderson.dta") |>
+  haven::read_dta()
+
 anderson <-
   anderson_raw |>
   dplyr::mutate(
@@ -2142,7 +2139,7 @@ anderson_km_model |>
   theme(legend.position = "bottom")
 ```
 
-[![](building-cox-models_files/figure-html/unnamed-chunk-25-1.png)](building-cox-models_files/figure-html/unnamed-chunk-25-1.png)
+[![](building-cox-models_files/figure-html/unnamed-chunk-23-1.png)](building-cox-models_files/figure-html/unnamed-chunk-23-1.png)
 
 The survival curves cross, which indicates a problem in the proportionality assumption by sex.
 
@@ -2859,7 +2856,7 @@ bmt1 |>
   guides(col = guide_legend(title = ""))
 ```
 
-[![Martingale residuals for Donor age](building-cox-models_files/figure-html/unnamed-chunk-39-1.png)](building-cox-models_files/figure-html/unnamed-chunk-39-1.png "Martingale residuals for Donor age")
+[![Martingale residuals for Donor age](building-cox-models_files/figure-html/unnamed-chunk-37-1.png)](building-cox-models_files/figure-html/unnamed-chunk-37-1.png "Martingale residuals for Donor age")
 
 Martingale residuals for `Donor age`
 
@@ -3107,19 +3104,34 @@ Variables in the `bladder` dataset {.caption-top .table}
 
 - What happens if I have 5 treatment and 5 control values and want to do a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#sec-two-sample-t-test) and I then duplicate the 10 values as if the sample size was 20? This falsely narrows confidence intervals by a factor of $\sqrt{2}=1.41$.
 
+The code reads the copy of the bladder cancer [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
+
 Show R code
 
 ``` downlit
 bladder <-
-  paste0(
-    "http://web1.sph.emory.edu/dkleinb/allDatasets",
-    "/surv2datasets/bladder.dta"
+  fs::path_package(
+    "rme", "extdata/bladder.dta"
   ) |>
   read_dta() |>
   as_tibble()
 
 bladder <- bladder[-1, ] # remove subject with 0 observation time
 print(bladder)
+#> # A tibble: 190 × 8
+#>       id event interval start  stop    tx   num  size
+#>    <dbl> <dbl>    <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
+#>  1     2     0        1     0     1     0     1     3
+#>  2     3     0        1     0     4     0     2     1
+#>  3     4     0        1     0     7     0     1     1
+#>  4     5     0        1     0    10     0     5     1
+#>  5     6     1        1     0     6     0     4     1
+#>  6     6     0        2     6    10     0     4     1
+#>  7     7     0        1     0    14     0     1     1
+#>  8     8     0        1     0    18     0     1     1
+#>  9     9     1        1     0     5     0     1     3
+#> 10     9     0        2     5    18     0     1     3
+#> # ℹ 180 more rows
 ```
 
 Show R code
@@ -3431,7 +3443,7 @@ The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fr
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for hip fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher.](building-cox-models_files/figure-html/unnamed-chunk-52-1.png)](building-cox-models_files/figure-html/unnamed-chunk-52-1.png "Figure 23: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals.")
+> [![Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for hip fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher.](building-cox-models_files/figure-html/unnamed-chunk-49-1.png)](building-cox-models_files/figure-html/unnamed-chunk-49-1.png "Figure 23: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals.")
 >
 > Figure 23: Both [cumulative incidences](#def-cumulative-incidence) in the MrOS study rise steadily over six years. Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
@@ -3481,7 +3493,7 @@ A naive approach treats competing events as censored and uses the standard Kapla
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Two step curves for hip fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6.](building-cox-models_files/figure-html/unnamed-chunk-53-1.png)](building-cox-models_files/figure-html/unnamed-chunk-53-1.png "Figure 24: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals.")
+> [![Two step curves for hip fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6.](building-cox-models_files/figure-html/unnamed-chunk-50-1.png)](building-cox-models_files/figure-html/unnamed-chunk-50-1.png "Figure 24: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals.")
 >
 > Figure 24: The naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of fracture [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence). Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 

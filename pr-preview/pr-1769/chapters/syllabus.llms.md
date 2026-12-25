@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 4:56:08 (UTC)
+Last modified: 2026-12-25: 5:40:57 (UTC)
 
 > **NOTE:**
 >
@@ -98,21 +98,40 @@ This course will be taught entirely in-person. The class sessions will not be di
 
 Active participation in class is strongly encouraged. Please feel welcome to interrupt class frequently to ask questions or to ask us to slow down or repeat details that you missed.
 
+You can interrupt to ask almost anything about the class. For example, please ask us to:
+
+- repeat something, define a term, or give more detail
+- rewrite board work more clearly or in another place, or leave it up until you are done with it
+- go back to an earlier slide
+- check whether we made a mistake
+- explain the code that we are demonstrating
+- say why we are, or are not, covering a topic
+- answer a question about how the class runs, such as when we will finish grading
+- turn on the microphone, or change the volume or the lights
+
+Do not let us skip steps. If one of us calls a step obvious or trivial, stop us immediately. Ask for the missing steps.
+
+If you are confused, assume that it is probably our fault, not yours. Please tell us. Together we can work out whether you forgot something, we did not explain something, or both. We have more experience with this material, so we can find the problem faster together than you can alone.
+
 The class scratch notebook is shared with course participants on Canvas (the link is restricted to enrolled students).
 
 ### 2.2.2 Schedule
 
 This class will meet Tuesdays and Thursdays, 2:10pm–4:00pm, in Gladys Valley Hall (<https://campusmap.ucdavis.edu/?b=178>) room 1010, starting March 31, 2026, and concluding June 4, 2026. The preliminary schedule of class session topics is on the [Schedule](../chapters/schedule.llms.md) page and on [Canvas](https://canvas.ucdavis.edu/courses/1077308/files/folder/Logistics).
 
-### 2.2.3 Attendance
+### 2.2.3 Office hours
+
+Office hours are also a study hall. Please feel free to come and work, even if you do not have a specific question.
+
+### 2.2.4 Attendance
 
 Attendance is not tracked or graded but is strongly recommended. However, **do not attend class if you think you might be infectious**. If you miss class, please review the lecture materials posted online, confer with your classmates, and feel free to contact the instructor to schedule a meeting if helpful.
 
-### 2.2.4 Equipment
+### 2.2.5 Equipment
 
 You will need to bring a laptop (Mac, Windows, or Linux) to class every day in order to participate in the data analysis exercises. Laptops can be borrowed from the library: <https://lsit.ucdavis.edu/request-loaner-equipment>
 
-### 2.2.5 Software
+### 2.2.6 Software
 
 The applied data analysis exercises in class will use the R programming language, which is free to download at <https://cran.r-project.org/>. R is a very popular option for data analysis; you can find jobs for R users here: <https://www.r-users.com/>. We will also use the RStudio integrated development environment, which is free to download at <https://posit.co/download/rstudio-desktop/>. Please try to install both of these programs prior to the second day of class (Thursday, April 4).
 
@@ -226,7 +245,7 @@ The listed course textbooks are **optional**; we will **not** follow them closel
 
 - A more modern textbook for survival analysis models is Moore, Dirk F. 2016. *Applied Survival Analysis Using R*. Vol. 473. Springer. <https://doi.org/10.1007/978-3-319-31245-3>.
 
-- A textbook on generalized linear [mixed models](../chapters/intro-multilevel-models.llms.md#def-mixed-model) is Stroup, Walter W. *Generalized Linear Mixed Models: Modern Concepts, Methods and Applications* (Routledge): <https://www.routledge.com/Generalized-Linear-Mixed-Models-Modern-Concepts-Methods-and-Applications/Stroup/p/book/9781439815120>
+- A textbook on generalized linear [mixed models](../chapters/intro-multilevel-models.llms.md#def-mixed-model) is Stroup, Walter W. *Generalized Linear Mixed Models: Modern Concepts, Methods and Applications* (Routledge): <https://www.routledge.com/Generalized-Linear-Mixed-Models-Modern-Concepts-Methods-and-Applications/Stroup-Ptukhina-Garai/p/book/9781498755566>
 
 The “self-learning” books by Kleinbaum and Klein are less mathematical than this course, but provide lots of helpful practice problems:
 
@@ -264,7 +283,7 @@ Guides to learning R:
 
 - <https://posit.cloud/learn/primers> Tutorials for basic operations in RStudio
 
-- If you are coming to R from a traditional point-and-click statistics package such as SPSS or SAS, RStudio’s [Thomas Mock](https://twitter.com/thomas_mock) has created a free video webinar titled [A Gentle Introduction to Tidy Statistics In R](https://resources.rstudio.com/webinars/a-gentle-introduction-to-tidy-statistics-in-r). 
+- If you are coming to R from a traditional point-and-click statistics package such as SPSS or SAS, RStudio’s [Thomas Mock](https://twitter.com/thomas_mock) has created a free video webinar titled [A Gentle Introduction to Tidy Statistics In R](https://cloud.rstudio.com/resources/webinars/a-gentle-introduction-to-tidy-statistics-in-r/). 
 
 - “What They Forgot to Teach You About R”: <https://rstats.wtf/>
 
