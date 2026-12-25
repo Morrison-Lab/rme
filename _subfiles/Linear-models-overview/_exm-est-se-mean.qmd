@@ -19,7 +19,7 @@ se_mean_predict <- predict(
 )$se.fit
 ```
 
-The [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\qform{\hat{\Sigma}}{\vx}$ is `r round(se_mean_var)` g$^2$,
+The [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\qform{\eSigma}{\vx}$ is `r round(se_mean_var)` g$^2$,
 so the [standard error](@sds:def-standard-error) is
 $\sqrt{`r round(se_mean_var)`} = `r round(sqrt(se_mean_var), 1)`$ g.
 `predict()` reports the same value, `r round(se_mean_predict, 1)` g.
