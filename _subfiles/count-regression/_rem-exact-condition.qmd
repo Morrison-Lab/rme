@@ -1,0 +1,9 @@
+:::{#rem-exact-condition}
+#### Fixing the sum of the counts removes the unknown baseline rate
+
+If the two [event rates](@pds:def-event-rate) are equal,
+the [counts](@sds:def-count) $D_0$ and $D_1$ still depend on their common value $\rate_0$, which we do not know.
+The [binomial distribution](@pds:def-binomial) in @thm-pois-conditional-binomial does not depend on $\rate_0$,
+and with a [rate ratio](#def-rate-ratio-patterns) of 1 its success [probability](@pds:def-probability) is $T_1 / (T_0 + T_1)$, which we know.
+So we can compute the probability of every possible value of $D_1$ without [estimating](@sds:def-estimate) anything.
+:::
