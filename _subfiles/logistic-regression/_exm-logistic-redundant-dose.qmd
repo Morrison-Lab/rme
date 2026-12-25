@@ -3,9 +3,10 @@
 #### Two copies of the dose leave the maximum likelihood estimate undetermined
 
 The `dose` variable is the base-10 [logarithm](@mds:def-logarithm) of the carbon disulphide concentration.
-Suppose that we also add the [natural logarithm](@mds:def-natural-log) of the concentration, centered, as a second [predictor](#def-predictors),
+Suppose that we also add the [natural logarithm](@mds:def-natural-log) of the concentration, centered,
+as a second [predictor](#def-predictors),
 with [coefficient](#def-linear-predictor) $\b_2$.
-It equals $\logf{10}$ times the first predictor,
+It equals the first predictor times $\logf{10}$, the natural logarithm of 10,
 so the [columns of](@lads:def-matrix-column) $\mX$ are not [linearly independent](@lads:def-linearly-independent),
 $\mX$ does not have [full column rank](@lads:def-full-column-rank),
 and @cor-logistic-mle-unique does not apply.
