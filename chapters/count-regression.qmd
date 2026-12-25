@@ -101,7 +101,7 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 ## Confidence intervals for regression coefficients and rate ratios
 {{< include _subfiles/count-regression/_sec_poisson_inference.qmd >}}
 
-# Prediction
+## Prediction
 
 {{< include _subfiles/count-regression/_sec_pois-reg-preds.qmd >}}
 

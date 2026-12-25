@@ -13,7 +13,8 @@ but few men die of coronary disease at that age.
 The [difference](@mds:def-difference) between the two observed [rates](@pds:def-event-rate) grows
 from `r round(doctors_difference[1])` deaths per 100,000 [person-years](@mds:def-person-years) at ages 35 to 44
 to `r round(doctors_difference[4])` at ages 65 to 74.
-In the oldest group, the difference is `r round(doctors_difference[5])`, because the smokers' observed rate is below the non-smokers' rate.
+In the oldest group, the difference is `r round(doctors_difference[5])`,
+because the smokers' observed rate is below the non-smokers' rate.
 So whether smoking matters more at younger or at older ages
 depends on whether we compare groups with a [ratio](@mds:def-ratio) or with a difference.
 
