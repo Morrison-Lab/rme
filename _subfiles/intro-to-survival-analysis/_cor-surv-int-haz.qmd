@@ -8,7 +8,8 @@ and that some people survive past time $t$:
 
 $$\survf{0} = 1, \quad \survf{t} > 0$$ {#eq-surv-int-haz-start}
 
-Then:
+Then, by @thm-h-logS, the [survival function](#def-surv-fn) is the [exponential](@mds:def-exponential-function)
+of minus the [integral](@mds:def-riemann-integral) of the [hazard function](#def-hazard):
 
 $$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
 :::
@@ -18,13 +19,13 @@ $$\surv(t) = \exp{-\int_{u=0}^t \haz(u)du}$${#eq-surv-int-haz}
 :::{.proof}
 
 Surviving past time $t$ requires surviving past every earlier time $u$,
-so the survival function is positive all the way from 0 to $t$:
+so the [survival function](#def-surv-fn) is positive all the way from 0 to $t$:
 
-$$\survf{u} \ge \survf{t} > 0$$ {#eq-prf-surv-int-haz-positive}
+$$\survf{u} \ge \survf{t}, \quad \survf{t} > 0$$ {#eq-prf-surv-int-haz-positive}
 
-The logarithm of $\survf{u}$ is therefore defined and [continuous](@mds:def-continuous) at these times.
+The [logarithm](@mds:def-natural-log) of $\survf{u}$ is therefore defined and [continuous](@mds:def-continuous) at these times.
 By @thm-h-logS, the [derivative](@mds:def-derivative) of $-\log{\survf{u}}$ is $\haz(u)$,
-except at the finitely many times where the density function jumps or grows without limit.
+except at the finitely many times where the [density function](@pds:def-pdf) isn't continuous.
 We can [integrate](@mds:def-riemann-integral) over each stretch between those times,
 and the values at the ends of neighboring stretches cancel,
 so the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives the change from 0 to $t$:

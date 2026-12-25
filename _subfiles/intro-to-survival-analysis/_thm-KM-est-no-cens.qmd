@@ -23,19 +23,18 @@ where $\ecdf(t)$ is the usual empirical CDF estimate.
 
 :::{.proof}
 
-The proof covers every time $t$, not only times just after the third event time. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
-
-As in @def-KM-estimator, let $t_1, \ldots, t_k$ be the distinct event times in increasing order,
-let $d_i$ be the number of people who have the event at time $t_i$,
-and let $r_i$ be the [number at risk](#def-number-at-risk) at time $t_i$.
+Let $t$ be any time, not only a time just after the third event. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+As in @def-KM-estimator, let $t_1, \ldots, t_k$ be the distinct event times in increasing order, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+let $d_i$ be the [number of events](#def-KM-estimator) at time $t_i$,
+and let $r_i$ be the [number at risk at time](#def-number-at-risk) $t_i$.
 Let $m$ be the number of these times that are at most $t$.
 
-At the first of the $k$ times, everyone is at risk:
+At the first of the $k$ times, everyone is [at risk](#def-risk-set):
 
 $$r_1 = \nobs$$ {#eq-km-no-cens-start}
 
 Without censoring, people leave the [risk set](#def-risk-set) only by having the event,
-so between one event time and the next, the number at risk falls by $d_i$:
+so between one event time and the next, the [number at risk](#def-number-at-risk) falls by $d_i$:
 
 $$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
 
@@ -86,7 +85,7 @@ $$
 \ea
 $$ {#eq-prf-km-no-cens}
 
-The sum in @eq-prf-km-no-cens counts the people whose event time is at most $t$.
+The sum in @eq-prf-km-no-cens [counts](@sds:def-count) the people whose event time is at most $t$.
 Dividing it by $\nobs$ gives the [empirical CDF](@sds:def-empirical-cdf):
 
 $$

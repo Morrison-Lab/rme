@@ -41,7 +41,7 @@ $$
 \ea
 $$ {#eq-prf-surv-status-mean}
 
-@eq-prf-surv-status-prob and @eq-prf-surv-status-mean end in the same probability,
+@eq-prf-surv-status-prob and @eq-prf-surv-status-mean end in the same [probability](@pds:def-probability),
 so their left sides are equal:
 
 $$\survf{t} = \E{A_t}$$ {#eq-prf-surv-status-both}
