@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-25: 5:22:53 (UTC)
+Last modified: 2026-12-25: 6:11:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -842,12 +842,14 @@ DAGs are used in causal inference to:
 
 > **NOTE:**
 >
-> *Remark 12* (Adjusting for a mediator). Adjusting for a mediator blocks the indirect causal pathway through $M$, so the estimated coefficient for $X$ reflects only the *direct* effect of $X$ on $Y$ not through $M$.
+> *Remark 12* (Adjusting for a mediator).
+>
+> Adjusting for a mediator blocks the indirect causal pathway through $M$.
 >
 > Whether to adjust for mediators depends on the research question:
 >
 > - If you want the **total causal effect** of $X$ on $Y$, do **not** adjust for $M$.
-> - If you want the **direct effect** of $X$ on $Y$ not through $M$, adjust for $M$.
+> - If you want the **direct effect** of $X$ on $Y$ not through $M$, adjust for $M$, and also for every variable that affects both $M$ and $Y$ [\[13\]](#ref-cole2002fallibility). If such a variable is left out, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the direct effect is [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
 > **NOTE:**
 >
@@ -969,11 +971,11 @@ DAGs are used in causal inference to:
 
 > **NOTE:**
 >
-> *Remark 14* (Selecting on a collider). A study can also condition on a [collider](#def-collider) through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[13, Ch. 14\]](#ref-me4), “Berksonian Bias”. The result of such a selection is also [collider bias](#def-collider-bias). When the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) themselves affect who is enrolled, as the two diseases do here, no choice of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
+> *Remark 14* (Selecting on a collider). A study can also condition on a [collider](#def-collider) through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[14, Ch. 14\]](#ref-me4), “Berksonian Bias”. The result of such a selection is also [collider bias](#def-collider-bias). When the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) themselves affect who is enrolled, as the two diseases do here, no choice of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
 
 > **NOTE:**
 >
-> **Example 14 (Two diseases among hospitalized people)** Sackett compared locomotor and respiratory disease in two groups of people [\[14\]](#ref-catalogofbias_collider). [Figure 5](#fig-collider-selection) shows the published [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for the two diseases.
+> **Example 14 (Two diseases among hospitalized people)** Sackett compared locomotor and respiratory disease in two groups of people [\[15\]](#ref-catalogofbias_collider). [Figure 5](#fig-collider-selection) shows the published [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for the two diseases.
 >
 > > **NOTE:**
 > >
@@ -1002,7 +1004,7 @@ DAGs are used in causal inference to:
 > >
 > > [![Two points on a logarithmic odds ratio axis. The point for the general population, at about 1.06, lies next to the dashed line at 1. The point for the hospitalized people, at about 4.06, lies far to the right of it.](causal-inference_files/figure-html/collider-selection-plot-1.png)](causal-inference_files/figure-html/collider-selection-plot-1.png "Figure 5: Odds ratio for the association between locomotor disease and respiratory disease, among hospitalized people and in the general population [@catalogofbias_collider]. The dashed line marks no association.")
 > >
-> > Figure 5: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the association between locomotor disease and respiratory disease, among hospitalized people and in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[14\]](#ref-catalogofbias_collider). The dashed line marks no association.
+> > Figure 5: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the association between locomotor disease and respiratory disease, among hospitalized people and in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[15\]](#ref-catalogofbias_collider). The dashed line marks no association.
 >
 > The odds ratio was 4.06 among the hospitalized people and 1.06 in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). The first group holds only people with one value of a [collider](#def-collider), hospital admission ([Example 12](#exm-collider)). [Collider bias](#def-collider-bias) can create an association like the one in that group. Its direction and size depend on how the two diseases combine to affect admission, so in other settings it can make an association weaker or negative, as in [Example 13](#exm-collider-bias).
 
@@ -1483,7 +1485,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 19 (Population least squares slope)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **population least squares slope** of $Y$ on $X$ is the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of $X$ and $Y$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $X$ [\[15\]](#ref-wiktionary_population), [\[16\]](#ref-wiktionary_least_squares), [\[17\]](#ref-wiktionary_slope):
+> **Definition 19 (Population least squares slope)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **population least squares slope** of $Y$ on $X$ is the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of $X$ and $Y$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $X$ [\[16\]](#ref-wiktionary_population), [\[17\]](#ref-wiktionary_least_squares), [\[18\]](#ref-wiktionary_slope):
 >
 > $$\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{9}$$
 
@@ -1531,7 +1533,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > $$W = X+ U \tag{10}$$
 >
-> [\[18\]](#ref-berglund2012regression), [\[19\]](#ref-wiktionary_classical), [\[20\]](#ref-wiktionary_measurement_error).
+> [\[19\]](#ref-berglund2012regression), [\[20\]](#ref-wiktionary_classical), [\[21\]](#ref-wiktionary_measurement_error).
 
 > **NOTE:**
 >
@@ -1573,11 +1575,11 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 21 (Regression dilution bias)** Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ on a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$. The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [\[21\]](#ref-wikipedia_regression_dilution), [\[22\]](#ref-wiktionary_bias):
+> **Definition 21 (Regression dilution bias)** Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ on a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$. The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [\[22\]](#ref-wikipedia_regression_dilution), [\[23\]](#ref-wiktionary_bias):
 >
 > $$\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{11}$$
 >
-> [\[18\]](#ref-berglund2012regression).
+> [\[19\]](#ref-berglund2012regression).
 
 > **NOTE:**
 >
@@ -1620,11 +1622,11 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 22 (Reliability ratio)**  
 >
-> Let $W$ be a measured value of a variable $X$. The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [\[23\]](#ref-wiktionary_reliability), [\[24\]](#ref-wiktionary_ratio):
+> Let $W$ be a measured value of a variable $X$. The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [\[24\]](#ref-wiktionary_reliability), [\[25\]](#ref-wiktionary_ratio):
 >
 > $$\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{12}$$
 >
-> [\[18\]](#ref-berglund2012regression).
+> [\[19\]](#ref-berglund2012regression).
 
 > **NOTE:**
 >
@@ -1901,7 +1903,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> *Remark 16* (Several predictors with error). [Theorem 4](#thm-regression-dilution) is about a model with one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). In a model with several predictors, classical error does not always move a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) toward 0: “attenuation is not generally guaranteed in multivariable models – even with only [random](https://morrison-lab.github.io/pds/notation.html#def-random) error” [\[25\]](#ref-shaw2018epidemiologic). Dividing a coefficient from such a model by a [reliability ratio](#def-reliability-ratio) can therefore give the wrong answer. Frost and Thompson [\[26\]](#ref-frost2000correcting) compare methods for correcting the [slope](#def-population-slope) when there is one predictor.
+> *Remark 16* (Several predictors with error). [Theorem 4](#thm-regression-dilution) is about a model with one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). In a model with several predictors, classical error does not always move a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) toward 0: “attenuation is not generally guaranteed in multivariable models – even with only [random](https://morrison-lab.github.io/pds/notation.html#def-random) error” [\[26\]](#ref-shaw2018epidemiologic). Dividing a coefficient from such a model by a [reliability ratio](#def-reliability-ratio) can therefore give the wrong answer. Frost and Thompson [\[27\]](#ref-frost2000correcting) compare methods for correcting the [slope](#def-population-slope) when there is one predictor.
 
 # 6 Propensity Score Methods
 
@@ -1917,7 +1919,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> *Remark 17* (Propensity scores and exchangeability). Rosenbaum and Rubin [\[27\]](#ref-rosenbaum1983central) showed that if $A \perp\!\!\!\perp (Y(0), Y(1)) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ ([conditional exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$), then also: $$A \perp\!\!\!\perp (Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$$
+> *Remark 17* (Propensity scores and exchangeability). Rosenbaum and Rubin [\[28\]](#ref-rosenbaum1983central) showed that if $A \perp\!\!\!\perp (Y(0), Y(1)) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ ([conditional exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$), then also: $$A \perp\!\!\!\perp (Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$$
 
 > **NOTE:**
 >
@@ -2215,61 +2217,65 @@ R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. 
 
 \[13\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+S. R. Cole and M. A. Hernán, “Fallibility in estimating direct effects,” *International Journal of Epidemiology*, vol. 31, no. 1, pp. 163–165, 2002, doi: [10.1093/ije/31.1.163](https://doi.org/10.1093/ije/31.1.163).
 
 \[14\]
 
-Catalog of Bias Collaboration, “Collider bias.” <https://catalogofbias.org/biases/collider-bias/>, 2024.
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[15\]
 
-Wiktionary contributors, “Population — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/population>
+Catalog of Bias Collaboration, “Collider bias.” <https://catalogofbias.org/biases/collider-bias/>, 2024.
 
 \[16\]
 
-Wiktionary contributors, “Least squares — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/least_squares>
+Wiktionary contributors, “Population — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/population>
 
 \[17\]
 
-Wiktionary contributors, “Slope — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/slope>
+Wiktionary contributors, “Least squares — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/least_squares>
 
 \[18\]
 
-L. Berglund, “Regression dilution bias: Tools for correction methods and sample size calculation,” *Upsala Journal of Medical Sciences*, vol. 117, no. 3, pp. 279–283, 2012, doi: [10.3109/03009734.2012.668143](https://doi.org/10.3109/03009734.2012.668143).
+Wiktionary contributors, “Slope — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/slope>
 
 \[19\]
 
-Wiktionary contributors, “Classical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/classical>
+L. Berglund, “Regression dilution bias: Tools for correction methods and sample size calculation,” *Upsala Journal of Medical Sciences*, vol. 117, no. 3, pp. 279–283, 2012, doi: [10.3109/03009734.2012.668143](https://doi.org/10.3109/03009734.2012.668143).
 
 \[20\]
 
-Wiktionary contributors, “Measurement error — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/measurement_error>
+Wiktionary contributors, “Classical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/classical>
 
 \[21\]
 
-Wikipedia contributors, “Regression dilution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Regression_dilution>
+Wiktionary contributors, “Measurement error — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/measurement_error>
 
 \[22\]
 
-Wiktionary contributors, “Bias — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/bias>
+Wikipedia contributors, “Regression dilution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Regression_dilution>
 
 \[23\]
 
-Wiktionary contributors, “Reliability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reliability>
+Wiktionary contributors, “Bias — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/bias>
 
 \[24\]
 
-Wiktionary contributors, “Ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/ratio>
+Wiktionary contributors, “Reliability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reliability>
 
 \[25\]
 
-P. A. Shaw *et al.*, “Epidemiologic analyses with error-prone exposures: Review of current practice and recommendations,” *Annals of Epidemiology*, vol. 28, no. 11, pp. 821–828, 2018, doi: [10.1016/j.annepidem.2018.09.001](https://doi.org/10.1016/j.annepidem.2018.09.001).
+Wiktionary contributors, “Ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/ratio>
 
 \[26\]
 
-C. Frost and S. G. Thompson, “Correcting for regression dilution bias: Comparison of methods for a single predictor variable,” *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, vol. 163, no. 2, pp. 173–189, 2000, doi: [10.1111/1467-985X.00164](https://doi.org/10.1111/1467-985X.00164).
+P. A. Shaw *et al.*, “Epidemiologic analyses with error-prone exposures: Review of current practice and recommendations,” *Annals of Epidemiology*, vol. 28, no. 11, pp. 821–828, 2018, doi: [10.1016/j.annepidem.2018.09.001](https://doi.org/10.1016/j.annepidem.2018.09.001).
 
 \[27\]
+
+C. Frost and S. G. Thompson, “Correcting for regression dilution bias: Comparison of methods for a single predictor variable,” *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, vol. 163, no. 2, pp. 173–189, 2000, doi: [10.1111/1467-985X.00164](https://doi.org/10.1111/1467-985X.00164).
+
+\[28\]
 
 P. R. Rosenbaum and D. B. Rubin, “The central role of the propensity score in observational studies for causal effects,” *Biometrika*, vol. 70, no. 1, pp. 41–55, 1983, doi: [10.1093/biomet/70.1.41](https://doi.org/10.1093/biomet/70.1.41).
 

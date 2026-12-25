@@ -230,6 +230,16 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -239,46 +249,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -290,15 +260,35 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -310,16 +300,6 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -329,6 +309,26 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -340,15 +340,15 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1212,7 +1212,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 5:22:53 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 6:11:13 (UTC)</p>
     </div>
   </div>
   
@@ -2828,11 +2828,13 @@ Figure&nbsp;2: <a href="../chapters/binary-outcome-associations.html#def-risk-ep
 <div id="callout-45" class="callout-45-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-mediator-adjustment" class="proof remark">
-<p><span class="proof-title"><em>Remark 12</em> (Adjusting for a mediator). </span>Adjusting for a mediator blocks the indirect causal pathway through <span class="math inline">\(M\)</span>, so the estimated coefficient for <span class="math inline">\(X\)</span> reflects only the <em>direct</em> effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> not through <span class="math inline">\(M\)</span>.</p>
+<p><span class="proof-title"><em>Remark 12</em> (Adjusting for a mediator). </span></p>
+<!-- one-point-remark-ok: what adjusting for a mediator does, and so when to do it -->
+<p>Adjusting for a mediator blocks the indirect causal pathway through <span class="math inline">\(M\)</span>.</p>
 <p>Whether to adjust for mediators depends on the research question:</p>
 <ul>
 <li>If you want the <strong>total causal effect</strong> of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span>, do <strong>not</strong> adjust for <span class="math inline">\(M\)</span>.</li>
-<li>If you want the <strong>direct effect</strong> of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> not through <span class="math inline">\(M\)</span>, adjust for <span class="math inline">\(M\)</span>.</li>
+<li>If you want the <strong>direct effect</strong> of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> not through <span class="math inline">\(M\)</span>, adjust for <span class="math inline">\(M\)</span>, and also for every variable that affects both <span class="math inline">\(M\)</span> and <span class="math inline">\(Y\)</span> <span class="citation" data-cites="cole2002fallibility"><a href="#ref-cole2002fallibility" role="doc-biblioref">[13]</a></span>. If such a variable is left out, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the direct effect is <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biased</a>.</li>
 </ul>
 </div>
 </div>
@@ -3060,7 +3062,7 @@ Figure&nbsp;4: Simulated values of the exposure and the <a href="../chapters/Int
 <div id="callout-51" class="callout-51-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-collider-selection" class="proof remark">
-<p><span class="proof-title"><em>Remark 14</em> (Selecting on a collider). </span>A study can also condition on a <a href="#def-collider">collider</a> through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <span class="citation" data-cites="me4"><a href="#ref-me4" role="doc-biblioref">[13, Ch. 14]</a>, “Berksonian Bias”</span>. The result of such a selection is also <a href="#def-collider-bias">collider bias</a>. When the exposure and the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> themselves affect who is enrolled, as the two diseases do here, no choice of <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> in the <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give <a href="https://morrison-lab.github.io/cie/collider-bias.html">more examples and ways to prevent it</a>.</p>
+<p><span class="proof-title"><em>Remark 14</em> (Selecting on a collider). </span>A study can also condition on a <a href="#def-collider">collider</a> through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <span class="citation" data-cites="me4"><a href="#ref-me4" role="doc-biblioref">[14, Ch. 14]</a>, “Berksonian Bias”</span>. The result of such a selection is also <a href="#def-collider-bias">collider bias</a>. When the exposure and the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> themselves affect who is enrolled, as the two diseases do here, no choice of <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> in the <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give <a href="https://morrison-lab.github.io/cie/collider-bias.html">more examples and ways to prevent it</a>.</p>
 </div>
 </div>
 </div>
@@ -3078,7 +3080,7 @@ Figure&nbsp;4: Simulated values of the exposure and the <a href="../chapters/Int
 <div id="callout-52" class="callout-52-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-collider-selection" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Two diseases among hospitalized people)</strong></span> Sackett compared locomotor and respiratory disease in two groups of people <span class="citation" data-cites="catalogofbias_collider"><a href="#ref-catalogofbias_collider" role="doc-biblioref">[14]</a></span>. <a href="#fig-collider-selection" class="quarto-xref">Figure&nbsp;5</a> shows the published <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> for the two diseases.</p>
+<p><span class="theorem-title"><strong>Example 14 (Two diseases among hospitalized people)</strong></span> Sackett compared locomotor and respiratory disease in two groups of people <span class="citation" data-cites="catalogofbias_collider"><a href="#ref-catalogofbias_collider" role="doc-biblioref">[15]</a></span>. <a href="#fig-collider-selection" class="quarto-xref">Figure&nbsp;5</a> shows the published <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> for the two diseases.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -3105,7 +3107,7 @@ Figure&nbsp;4: Simulated values of the exposure and the <a href="../chapters/Int
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-collider-selection" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-collider-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratio</a> for the association between locomotor disease and respiratory disease, among hospitalized people and in the general <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <span class="citation" data-cites="catalogofbias_collider"><a href="#ref-catalogofbias_collider" role="doc-biblioref">[14]</a></span>. The dashed line marks no association.
+Figure&nbsp;5: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratio</a> for the association between locomotor disease and respiratory disease, among hospitalized people and in the general <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <span class="citation" data-cites="catalogofbias_collider"><a href="#ref-catalogofbias_collider" role="doc-biblioref">[15]</a></span>. The dashed line marks no association.
 </figcaption><div aria-describedby="fig-collider-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -5407,7 +5409,7 @@ Figure&nbsp;8: Directed Acyclic Graph (DAG) for the WCGS study. <code>personalit
 <div id="callout-59" class="callout-59-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-population-slope" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Population least squares slope)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> and let <span class="math inline">\(Y\)</span> be an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. The <strong>population least squares slope</strong> of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov">covariance</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> divided by the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(X\)</span> <span class="citation" data-cites="wiktionary_population wiktionary_least_squares wiktionary_slope"><a href="#ref-wiktionary_population" role="doc-biblioref">[15]</a>, <a href="#ref-wiktionary_least_squares" role="doc-biblioref">[16]</a>, <a href="#ref-wiktionary_slope" role="doc-biblioref">[17]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 19 (Population least squares slope)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> and let <span class="math inline">\(Y\)</span> be an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. The <strong>population least squares slope</strong> of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov">covariance</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> divided by the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(X\)</span> <span class="citation" data-cites="wiktionary_population wiktionary_least_squares wiktionary_slope"><a href="#ref-wiktionary_population" role="doc-biblioref">[16]</a>, <a href="#ref-wiktionary_least_squares" role="doc-biblioref">[17]</a>, <a href="#ref-wiktionary_slope" role="doc-biblioref">[18]</a></span>:</p>
 <p><span id="eq-population-slope"><span class="math display">\[\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{9}\]</span></span></p>
 </div>
 </div>
@@ -5489,7 +5491,7 @@ Figure&nbsp;9: Fasting glucose and BMI for the HERS women without diabetes, with
 <div id="def-classical-error" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Classical measurement error)</strong></span> Let <span class="math inline">\(X\)</span> be the true value of a variable and let <span class="math inline">\(W\)</span> be its measured value. The measurement has <strong>classical measurement error</strong> if there is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(U\)</span>, with mean 0 and <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of <span class="math inline">\(X\)</span>, such that:</p>
 <p><span id="eq-classical-error"><span class="math display">\[W = X+ U \tag{10}\]</span></span></p>
-<p><span class="citation" data-cites="berglund2012regression wiktionary_classical wiktionary_measurement_error"><a href="#ref-berglund2012regression" role="doc-biblioref">[18]</a>, <a href="#ref-wiktionary_classical" role="doc-biblioref">[19]</a>, <a href="#ref-wiktionary_measurement_error" role="doc-biblioref">[20]</a></span>.</p>
+<p><span class="citation" data-cites="berglund2012regression wiktionary_classical wiktionary_measurement_error"><a href="#ref-berglund2012regression" role="doc-biblioref">[19]</a>, <a href="#ref-wiktionary_classical" role="doc-biblioref">[20]</a>, <a href="#ref-wiktionary_measurement_error" role="doc-biblioref">[21]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -5569,9 +5571,9 @@ Figure&nbsp;10: Measured BMI against true BMI, with simulated <a href="#def-clas
 <div id="callout-63" class="callout-63-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-regression-dilution" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 21 (Regression dilution bias)</strong></span> Let <span class="math inline">\(\beta_X\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="#def-population-slope">population least squares slope</a> of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> on a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span>. Let <span class="math inline">\(\beta_W\)</span> denote the <a href="#def-population-slope">slope of</a> <span class="math inline">\(Y\)</span> on a measured value <span class="math inline">\(W\)</span> of <span class="math inline">\(X\)</span>. The <strong>regression dilution bias</strong> (also called <strong>attenuation bias</strong>) of <span class="math inline">\(W\)</span> is the <a href="#def-population-slope">slope</a> for the measured value minus the slope for the true value <span class="citation" data-cites="wikipedia_regression_dilution wiktionary_bias"><a href="#ref-wikipedia_regression_dilution" role="doc-biblioref">[21]</a>, <a href="#ref-wiktionary_bias" role="doc-biblioref">[22]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 21 (Regression dilution bias)</strong></span> Let <span class="math inline">\(\beta_X\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="#def-population-slope">population least squares slope</a> of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> on a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span>. Let <span class="math inline">\(\beta_W\)</span> denote the <a href="#def-population-slope">slope of</a> <span class="math inline">\(Y\)</span> on a measured value <span class="math inline">\(W\)</span> of <span class="math inline">\(X\)</span>. The <strong>regression dilution bias</strong> (also called <strong>attenuation bias</strong>) of <span class="math inline">\(W\)</span> is the <a href="#def-population-slope">slope</a> for the measured value minus the slope for the true value <span class="citation" data-cites="wikipedia_regression_dilution wiktionary_bias"><a href="#ref-wikipedia_regression_dilution" role="doc-biblioref">[22]</a>, <a href="#ref-wiktionary_bias" role="doc-biblioref">[23]</a></span>:</p>
 <p><span id="eq-regression-dilution"><span class="math display">\[\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{11}\]</span></span></p>
-<p><span class="citation" data-cites="berglund2012regression"><a href="#ref-berglund2012regression" role="doc-biblioref">[18]</a></span>.</p>
+<p><span class="citation" data-cites="berglund2012regression"><a href="#ref-berglund2012regression" role="doc-biblioref">[19]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -5652,9 +5654,9 @@ Figure&nbsp;11: Fasting glucose against true BMI and against measured BMI, with 
 <div id="def-reliability-ratio" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 22 (Reliability ratio)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: @exm-reliability-ratio, after the lemma, uses both -->
-<p>Let <span class="math inline">\(W\)</span> be a measured value of a variable <span class="math inline">\(X\)</span>. The <strong>reliability ratio</strong> of <span class="math inline">\(W\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of the true value divided by the variance of the measured value <span class="citation" data-cites="wiktionary_reliability wiktionary_ratio"><a href="#ref-wiktionary_reliability" role="doc-biblioref">[23]</a>, <a href="#ref-wiktionary_ratio" role="doc-biblioref">[24]</a></span>:</p>
+<p>Let <span class="math inline">\(W\)</span> be a measured value of a variable <span class="math inline">\(X\)</span>. The <strong>reliability ratio</strong> of <span class="math inline">\(W\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of the true value divided by the variance of the measured value <span class="citation" data-cites="wiktionary_reliability wiktionary_ratio"><a href="#ref-wiktionary_reliability" role="doc-biblioref">[24]</a>, <a href="#ref-wiktionary_ratio" role="doc-biblioref">[25]</a></span>:</p>
 <p><span id="eq-reliability-ratio"><span class="math display">\[\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{12}\]</span></span></p>
-<p><span class="citation" data-cites="berglund2012regression"><a href="#ref-berglund2012regression" role="doc-biblioref">[18]</a></span>.</p>
+<p><span class="citation" data-cites="berglund2012regression"><a href="#ref-berglund2012regression" role="doc-biblioref">[19]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -6149,7 +6151,7 @@ Figure&nbsp;15: HDL cholesterol at baseline and after one year in the HERS place
 <div id="callout-78" class="callout-78-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-measurement-error-several" class="proof remark">
-<p><span class="proof-title"><em>Remark 16</em> (Several predictors with error). </span><a href="#thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a> is about a model with one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>. In a model with several predictors, classical error does not always move a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> toward 0: “attenuation is not generally guaranteed in multivariable models – even with only <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a> error” <span class="citation" data-cites="shaw2018epidemiologic"><a href="#ref-shaw2018epidemiologic" role="doc-biblioref">[25]</a></span>. Dividing a coefficient from such a model by a <a href="#def-reliability-ratio">reliability ratio</a> can therefore give the wrong answer. <span class="citation" data-cites="frost2000correcting">Frost and Thompson <a href="#ref-frost2000correcting" role="doc-biblioref">[26]</a></span> compare methods for correcting the <a href="#def-population-slope">slope</a> when there is one predictor.</p>
+<p><span class="proof-title"><em>Remark 16</em> (Several predictors with error). </span><a href="#thm-regression-dilution" class="quarto-xref">Theorem&nbsp;4</a> is about a model with one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>. In a model with several predictors, classical error does not always move a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> toward 0: “attenuation is not generally guaranteed in multivariable models – even with only <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a> error” <span class="citation" data-cites="shaw2018epidemiologic"><a href="#ref-shaw2018epidemiologic" role="doc-biblioref">[26]</a></span>. Dividing a coefficient from such a model by a <a href="#def-reliability-ratio">reliability ratio</a> can therefore give the wrong answer. <span class="citation" data-cites="frost2000correcting">Frost and Thompson <a href="#ref-frost2000correcting" role="doc-biblioref">[27]</a></span> compare methods for correcting the <a href="#def-population-slope">slope</a> when there is one predictor.</p>
 </div>
 </div>
 </div>
@@ -6206,7 +6208,7 @@ Figure&nbsp;15: HDL cholesterol at baseline and after one year in the HERS place
 <div id="callout-81" class="callout-81-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-propensity-score-balancing" class="proof remark">
-<p><span class="proof-title"><em>Remark 17</em> (Propensity scores and exchangeability). </span><span class="citation" data-cites="rosenbaum1983central">Rosenbaum and Rubin <a href="#ref-rosenbaum1983central" role="doc-biblioref">[27]</a></span> showed that if <span class="math inline">\(A \perp\!\!\!\perp (Y(0), Y(1)) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> (<a href="#def-exchangeability">conditional exchangeability</a> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>), then also: <span id="eqn-7034bef4" class="equation-anchor-auto"><span class="math display">\[A \perp\!\!\!\perp (Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\]</span></span></p>
+<p><span class="proof-title"><em>Remark 17</em> (Propensity scores and exchangeability). </span><span class="citation" data-cites="rosenbaum1983central">Rosenbaum and Rubin <a href="#ref-rosenbaum1983central" role="doc-biblioref">[28]</a></span> showed that if <span class="math inline">\(A \perp\!\!\!\perp (Y(0), Y(1)) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> (<a href="#def-exchangeability">conditional exchangeability</a> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>), then also: <span id="eqn-7034bef4" class="equation-anchor-auto"><span class="math display">\[A \perp\!\!\!\perp (Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\]</span></span></p>
 </div>
 </div>
 </div>
@@ -7094,73 +7096,77 @@ Table&nbsp;8: Inverse probability weighted (IPW) logistic regression model for t
 <div class="csl-right-inline">R. McElreath, <span>“Statistical rethinking 2026.”</span> Lecture videos, YouTube, 2026. Available: <a href="https://github.com/rmcelreath/stat_rethinking_2026">https://github.com/rmcelreath/stat_rethinking_2026</a>
 </div>
 </div>
-<div id="ref-me4" class="csl-entry" role="listitem">
+<div id="ref-cole2002fallibility" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">S. R. Cole and M. A. Hernán, <span>“Fallibility in estimating direct effects,”</span> <em>International Journal of Epidemiology</em>, vol. 31, no. 1, pp. 163–165, 2002, doi: <a href="https://doi.org/10.1093/ije/31.1.163">10.1093/ije/31.1.163</a>.</div>
+</div>
+<div id="ref-me4" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, <em>Modern epidemiology</em>, Fourth edition. Philadelphia: Wolters Kluwer, 2021.</div>
 </div>
 <div id="ref-catalogofbias_collider" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Catalog of Bias Collaboration, <span>“Collider bias.”</span> <a href="https://catalogofbias.org/biases/collider-bias/" class="uri">https://catalogofbias.org/biases/collider-bias/</a>, 2024.</div>
 </div>
 <div id="ref-wiktionary_population" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Population — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/population">https://en.wiktionary.org/wiki/population</a>
 </div>
 </div>
 <div id="ref-wiktionary_least_squares" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Least squares — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/least_squares">https://en.wiktionary.org/wiki/least_squares</a>
 </div>
 </div>
 <div id="ref-wiktionary_slope" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Slope — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/slope">https://en.wiktionary.org/wiki/slope</a>
 </div>
 </div>
 <div id="ref-berglund2012regression" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">L. Berglund, <span>“Regression dilution bias: Tools for correction methods and sample size calculation,”</span> <em>Upsala Journal of Medical Sciences</em>, vol. 117, no. 3, pp. 279–283, 2012, doi: <a href="https://doi.org/10.3109/03009734.2012.668143">10.3109/03009734.2012.668143</a>.</div>
 </div>
 <div id="ref-wiktionary_classical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Classical — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/classical">https://en.wiktionary.org/wiki/classical</a>
 </div>
 </div>
 <div id="ref-wiktionary_measurement_error" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Measurement error — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/measurement_error">https://en.wiktionary.org/wiki/measurement_error</a>
 </div>
 </div>
 <div id="ref-wikipedia_regression_dilution" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Regression dilution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Regression_dilution">https://en.wikipedia.org/wiki/Regression_dilution</a>
 </div>
 </div>
 <div id="ref-wiktionary_bias" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
+<div class="csl-left-margin">[23] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Bias — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/bias">https://en.wiktionary.org/wiki/bias</a>
 </div>
 </div>
 <div id="ref-wiktionary_reliability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[24] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Reliability — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/reliability">https://en.wiktionary.org/wiki/reliability</a>
 </div>
 </div>
 <div id="ref-wiktionary_ratio" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[25] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Ratio — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/ratio">https://en.wiktionary.org/wiki/ratio</a>
 </div>
 </div>
 <div id="ref-shaw2018epidemiologic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div>
+<div class="csl-left-margin">[26] </div>
 <div class="csl-right-inline">P. A. Shaw <em>et al.</em>, <span>“Epidemiologic analyses with error-prone exposures: Review of current practice and recommendations,”</span> <em>Annals of Epidemiology</em>, vol. 28, no. 11, pp. 821–828, 2018, doi: <a href="https://doi.org/10.1016/j.annepidem.2018.09.001">10.1016/j.annepidem.2018.09.001</a>.</div>
 </div>
 <div id="ref-frost2000correcting" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div>
+<div class="csl-left-margin">[27] </div>
 <div class="csl-right-inline">C. Frost and S. G. Thompson, <span>“Correcting for regression dilution bias: Comparison of methods for a single predictor variable,”</span> <em>Journal of the Royal Statistical Society: Series A (Statistics in Society)</em>, vol. 163, no. 2, pp. 173–189, 2000, doi: <a href="https://doi.org/10.1111/1467-985X.00164">10.1111/1467-985X.00164</a>.</div>
 </div>
 <div id="ref-rosenbaum1983central" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[27] </div>
+<div class="csl-left-margin">[28] </div>
 <div class="csl-right-inline">P. R. Rosenbaum and D. B. Rubin, <span>“The central role of the propensity score in observational studies for causal effects,”</span> <em>Biometrika</em>, vol. 70, no. 1, pp. 41–55, 1983, doi: <a href="https://doi.org/10.1093/biomet/70.1.41">10.1093/biomet/70.1.41</a>.</div>
 </div>
 </div>
