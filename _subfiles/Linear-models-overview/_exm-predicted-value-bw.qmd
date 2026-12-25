@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example evaluates one linear predictor -->
 
-[Model @eq-lm-parallel] predicts birthweight from sex and gestational age.
+[Model @eq-lm-parallel] [predicts](@pds:def-prediction) birthweight from sex and gestational age.
 A boy born at 40 weeks has $m = 1$ and $a = 40$.
 
 ```{r}
@@ -20,13 +20,13 @@ b_show <- round(b_hat, 1)
 terms_show <- round(b_show * x, 1)
 ```
 
-With the estimated coefficients rounded to one decimal place,
+With the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) rounded to one decimal place,
 the [predicted value](#def-predicted-value) is:
 
 $$
 \ba
-\hat y
-&= \hat\beta_0 \cdot 1 + \hat\beta_M \cdot 1 + \hat\beta_A \cdot 40
+\eoutvar
+&= \ecoef{0} \cdot 1 + \ecoef{M} \cdot 1 + \ecoef{A} \cdot 40
 && \text{(set } m = 1 \text{ and } a = 40 \text{)} \\
 &= `r b_show[[1]]` + `r b_show[[2]]` + `r b_show[[3]]` \cdot 40
 && \text{(substitute the estimates)} \\
