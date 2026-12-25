@@ -4,10 +4,10 @@
 Suppose that the conditions of @thm-prediction-error-moments hold,
 and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
 Choose a miss [probability](@pds:def-probability) $\alpha \in (0, 1)$.
-Let $\HSE{\Outvar^* - \hat{\Outvar}^*}$ be the [estimated](@sds:def-estimate) [standard error](@sds:def-SE) in @eq-prediction-se.
+Let $\HSE{\Outvar^* - \hat{\Outvar}^*}$ be the [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se.
 Let $t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ be the $1 - \frac{\alpha}{2}$ [quantile](@pds:def-quantile-function) <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
-Then the following [interval](@mcs:def-interval) is a $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) for the new [observation](@sds:def-observation) $\Outvar^*$
+Then the following [interval](@mcs:def-interval) is a $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) for the [new observation](@pds:def-new-observation) $\Outvar^*$
 [@kutner2005applied, Section 6.7, p. 230]:
 
 $$
@@ -24,9 +24,9 @@ $$ {#eq-prediction-interval}
 ::: proof
 Let $h^* \eqdef \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}$.
 Then the [variance](@pds:def-variance) of the [prediction error](@pds:def-prediction-error) in @eq-prediction-var is $\ss(1 + h^*)$,
-and its [estimated](@sds:def-estimate) [standard error](@sds:def-SE) in @eq-prediction-se is $\es\sqrt{1 + h^*}$.
+and its [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se is $\es\sqrt{1 + h^*}$.
 
-*The numerator.*
+*The [numerator](@mds:def-numerator).*
 Since $\eps^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\stprod{\mX}}}$
 are both [Gaussian](@pds:def-normal) and are [independent](@pds:def-indpt),
 the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^* = \eps^* - \tp{(\vxs)}\devof{\evb}{\vb}$
@@ -38,7 +38,7 @@ $$
 Z \eqdef \frac{\Outvar^* - \hat{\Outvar}^*}{\s\sqrt{1 + h^*}} \sim \ndist{0, 1}
 $$ {#eq-prediction-z}
 
-*The denominator.*
+*The [denominator](@mds:def-denominator).*
 In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
 the [estimate](@sds:def-estimate) $\es^2$ of the [residual variance](@sds:def-irreducible-error) is [independent](@pds:def-indpt) of $\evb$.
 Multiplied by $(\nobs - p)/\ss$,
@@ -82,7 +82,7 @@ $$
 \ea
 $$ {#eq-prediction-t}
 
-*Solving for the new [observation](@sds:def-observation).*
+*Solving for the [new observation](@pds:def-new-observation).*
 Write $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 The [density](@pds:def-pdf) of the [$t$ distribution](@sds:def-t-dist) is the same at $-u$ as at $u$,
 so the [ratio](@mds:def-ratio) in @eq-prediction-t is between $-q$ and $q$ with [probability](@pds:def-probability) $1 - \alpha$:

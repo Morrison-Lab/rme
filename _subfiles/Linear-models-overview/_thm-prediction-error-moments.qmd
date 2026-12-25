@@ -4,7 +4,7 @@
 Suppose that the [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) holds for $\nobs$ [training](@sds:def-training-set) [observations](@sds:def-observation),
 with $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$
 and an $\nobs \times p$ [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@lads:def-full-column-rank).
-Let $\Outvar^* = \tp{(\vxs)}\vb + \eps^*$ be a new [observation](@sds:def-observation) at [covariate pattern](Intro-to-GLMs.qmd#def-covariate-pattern) $\vxs$,
+Let $\Outvar^* = \tp{(\vxs)}\vb + \eps^*$ be a [new observation](@pds:def-new-observation) at [covariate pattern](Intro-to-GLMs.qmd#def-covariate-pattern) $\vxs$,
 where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the [training data](@sds:def-training-set).
 Let $\hat{\Outvar}^* = \tp{(\vxs)}\evb$ be its [predicted value](Linear-models-overview.qmd#def-predicted-value).
 
@@ -26,7 +26,7 @@ $$ {#eq-prediction-var}
 
 ::: proof
 First we split the [prediction error](@pds:def-prediction-error) into two parts:
-the [noise](@sds:def-noise) of the new [observation](@sds:def-observation),
+the [noise](@sds:def-noise) of the [new observation](@pds:def-new-observation),
 and the part that comes from the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor):
 
 $$
