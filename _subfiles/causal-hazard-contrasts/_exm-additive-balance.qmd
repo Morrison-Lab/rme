@@ -29,10 +29,10 @@ stopifnot(
 share_pct <- function(x) paste0(round(100 * x), "%")
 ```
 
-Take a trial like the one in [the example of a harmful treatment](proportional-hazards-models.qmd#exm-depletion-susceptibles).
-Half of the people have a low constant [hazard](intro-to-survival-analysis.qmd#def-hazard) without treatment, `r add_low` deaths per [person-year](@mds:def-person-years).
+Take a trial like the one in [the example of a harmful treatment](#exm-depletion-susceptibles).
+Half of the people have a low constant [hazard](#def-hazard) without treatment, `r add_low` deaths per [person-year](@mds:def-person-years).
 The other half have a high one, `r format(add_high, nsmall = 2)`.
-@fig-additive-balance shows the high-risk share among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) for two harmful treatments.
+@fig-additive-balance shows the high-risk share among the people still [at risk](#def-number-at-risk) for two harmful treatments.
 
 - *The treatment adds `r format(add_effect, nsmall = 1)` to everyone's hazard.*
   The two groups lose their high-risk people equally fast.
@@ -93,7 +93,7 @@ ggplot2::ggplot(shares) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-High-risk share among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in two hypothetical trials,
+High-risk share among the people still [at risk](#def-number-at-risk) in two hypothetical trials,
 one with an additive treatment effect and one with a multiplicative effect.
 
 ::::

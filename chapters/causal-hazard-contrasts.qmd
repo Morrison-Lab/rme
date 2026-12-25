@@ -34,7 +34,7 @@ From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
 
 From the [Additive Hazards Models](additive-hazards-models.qmd) chapter:
 
-- the [additive hazards model](additive-hazards-models.qmd#def-additive-haz)
+- the [additive hazards model](#def-additive-haz)
 
 From the [Causal Inference](causal-inference.qmd) chapter:
 

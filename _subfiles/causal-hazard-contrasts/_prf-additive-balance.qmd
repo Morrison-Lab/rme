@@ -1,7 +1,7 @@
 ::: proof
 Let $\Psi(t) \eqdef \int_{u=0}^t \psi(u) \, du$,
 and let $\Omega(t, z) \eqdef \int_{u=0}^t \omega(u, z) \, du$.
-The [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is a product of one factor for $a$ and one for $z$:
+The [survival function](#def-surv-fn) is a product of one factor for $a$ and one for $z$:
 
 $$
 \ba
@@ -20,7 +20,7 @@ $$
 \ea
 $$ {#eq-additive-surv-factors}
 
-The first step is [the relation between survival and hazard](intro-to-survival-analysis.qmd#cor-surv-int-haz).
+The first step is [the relation between survival and hazard](#cor-surv-int-haz).
 Then, for $a = 0$ and for $a = 1$,
 
 $$

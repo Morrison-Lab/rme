@@ -1,7 +1,7 @@
 ::: proof
 Let $q_t(z)$ be the [probability](@pds:def-probability) in @eq-additive-balance,
 which is the same number in both groups.
-By [the theorem on the hazard of a mixed population](proportional-hazards-models.qmd#thm-population-hazard),
+By [the theorem on the hazard of a mixed population](#thm-population-hazard),
 
 $$
 \ba

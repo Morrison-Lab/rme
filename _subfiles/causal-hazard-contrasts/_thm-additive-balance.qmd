@@ -8,14 +8,14 @@ let $Z$ be a [covariate](@sds:def-covariate) with values $1, \ldots, K$,
 and let $T$ be a [continuous](@pds:def-continuous-rv) event time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Suppose that $A$ and $Z$ are [independent](@pds:def-indpt),
 as in a [randomized experiment](causal-inference.qmd#sec-causal-rct),
-and that the [hazard](intro-to-survival-analysis.qmd#def-hazard) adds the contributions of $A$ and $Z$:
+and that the [hazard](#def-hazard) adds the contributions of $A$ and $Z$:
 
 $$
 \condhaz{t}{a, z} = \psi(t) \, a + \omega(t, z)
 $$ {#eq-additive-balance-model}
 
 Then at every time $t$
-when some people in both groups are still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk),
+when some people in both groups are still [at risk](#def-number-at-risk),
 $Z$ has the same [distribution](@pds:def-distribution) among those people in the two groups
 [@martinussen2020subtleties, Section 3.5]:
 
