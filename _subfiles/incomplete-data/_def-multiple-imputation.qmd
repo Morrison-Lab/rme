@@ -2,6 +2,7 @@
 #### Multiple imputation
 
 <!-- def-prose-ok: the term names a procedure, and the definitions that follow give its equations -->
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article explains it -->
 <!-- check-example-placement: allow: exm-pooled-estimate starts a worked example that runs through the next four definitions -->
 
 A **multiple imputation** [imputes](#def-imputation) every missing value $M$ times,
