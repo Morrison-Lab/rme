@@ -1,0 +1,15 @@
+:::{#def-robust-se}
+#### Robust standard error
+
+<!-- wiktionary-link: no-entry: Robust standard error -->
+<!-- check-example-placement: allow: exm-robust-two-group computes a robust standard error after the exercise that gives its formula -->
+
+The **robust standard error** of a [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) [estimate](@sds:def-estimate) $\eb_j$
+is the [square root](@mds:def-square-root) of its diagonal element in the [sandwich variance estimate](#def-sandwich-variance) $\evar_R\paren{\evb}$
+[@zeileis2006sandwich, §5.1;
+@wikipedia_heteroskedasticity-consistent_standard_errors, for linear regression]:
+
+$$
+\eSE_R\paren{\eb_j} \eqdef \sqrt{\sb{\evar_R\paren{\evb}}_{jj}}
+$$ {#eq-robust-se}
+:::

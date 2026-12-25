@@ -531,7 +531,8 @@ adjusting for the other covariates.
 These [data](@sds:def-data-set) are highly [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion) --- the [variance](@pds:def-variance) far exceeds the mean --- <!-- check-forward-crossrefs: allow: says in words what the term means, and the next page returns to this example -->
 so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small,
 and the bands in @fig-needles-pois are too narrow.
-@vittinghoff2e [§8.3.1] recommends robust standard errors or a
+@vittinghoff2e [§8.3.1] recommends
+[robust standard errors](overdispersion-excess-zeros.qmd#def-robust-se) or a <!-- check-forward-crossrefs: allow: names a remedy that the next page defines -->
 [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
 :::
 

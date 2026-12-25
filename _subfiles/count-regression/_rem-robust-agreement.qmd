@@ -1,0 +1,12 @@
+:::{#rem-robust-agreement}
+#### The robust and usual variances are close if the Poisson model is right
+
+The [usual variance estimate](count-regression.qmd#thm-pois-two-group-se) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns), $1 / D_0 + 1 / D_1$,
+is what @thm-robust-two-group gives
+if $S_k = D_k$ in both groups.
+A [Poisson](@pds:def-poisson) [count](@sds:def-count) has a [variance](@pds:def-variance) equal to its [mean](@pds:def-expectation),
+so under a [Poisson model](count-regression.qmd#def-poisson-reg)
+the [sum](@mds:def-summation) $S_k$ of the squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) is close to $D_k$ in a large group.
+If the counts are [overdispersed](#def-overdispersion), the squared residuals tend to be larger,
+and so is the [robust variance](#def-sandwich-variance).
+:::
