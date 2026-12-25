@@ -12,7 +12,7 @@ the **potential outcomes** for unit $i$ are:
 
 These potential outcomes are also called **counterfactual outcomes**,
 because for each unit,
-one of them is necessarily counterfactual
-(it corresponds to a treatment that did not occur).
+at least one of them is counterfactual:
+it corresponds to a treatment that did not occur.
 
 :::

@@ -60,7 +60,7 @@ from observed data [@hernan2020causal]:
 
 {{< include _subfiles/causal-inference/_exm-positivity.qmd >}}
 
-## No interference {#sec-causal-interference}
+## No Interference {#sec-causal-interference}
 
 <!-- No slidebreak here: the heading shares its slide with the def-interference div. -->
 {{< include _subfiles/causal-inference/_def-interference.qmd >}}

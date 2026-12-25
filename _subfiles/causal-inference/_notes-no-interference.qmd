@@ -3,5 +3,7 @@
 Writing a [potential outcome](#def-potential-outcomes) as $\Outvar_i(a)$
 already assumes that there is no [interference](#def-interference),
 because $\Outvar_i(a)$ mentions the treatment of unit $i$ only.
+So no interference is a separate condition,
+in addition to the three assumptions that open this section.
 
 :::

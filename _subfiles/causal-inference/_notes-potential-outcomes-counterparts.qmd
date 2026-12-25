@@ -14,7 +14,7 @@ Counterparts in the lab's other notes:
 - [Observed outcome](#def-observed-outcome):
   [factual outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-factual-outcome).
   In cie, that term refers to the potential outcome of the action that was taken.
-  Here, their equality is the [consistency](#def-consistency) assumption.
+  Here, the observed outcome equals that potential outcome only under the [consistency](#def-consistency) assumption.
 
 - [Individual causal effect](#def-individual-causal-effect):
   [effect in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-effect)

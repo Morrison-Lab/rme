@@ -1,6 +1,13 @@
 :::{#exm-consistency-violation}
 #### Two doses recorded as one treatment
 
+Suppose that the study question is about one 20 mg tablet each day.
+Then $\Outvar_i(1)$ is the blood pressure reduction (mmHg)
+that patient $i$ would have on that dose.
+Four patients are all recorded as treated ($\Trtvar_i = 1$),
+because the study did not record the dose,
+but two of them took 10 mg tablets:
+
 ```{r}
 #| label: consistency-doses
 #| code-fold: true
@@ -12,13 +19,6 @@ two_doses <- tibble::tribble(
   4,        10,  "10 mg", 6
 )
 ```
-
-Suppose that the study question is about one 20 mg tablet each day.
-Then $\Outvar_i(1)$ is the blood pressure reduction (mmHg)
-that patient $i$ would have on that dose.
-Four patients are all recorded as treated ($\Trtvar_i = 1$),
-because the study did not record the dose,
-but two of them took 10 mg tablets:
 
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
 ```{r}
