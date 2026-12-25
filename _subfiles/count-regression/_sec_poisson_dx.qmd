@@ -6,6 +6,8 @@ $$e_i \eqdef y_i - \ey_i$$
 
 #### Pearson residuals
 
+<!-- No slidebreak here: the heading shares its slide with the def-pois-pearson-residual div. -->
+
 {{< include _subfiles/count-regression/_def-pois-pearson-residual.qmd >}}
 
 {{< slidebreak >}}

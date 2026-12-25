@@ -118,7 +118,7 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 
 {{< include _subfiles/count-regression/_exm-pois-deviance-residual.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_exm-needle-sharing-dx.qmd >}}
 

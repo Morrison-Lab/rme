@@ -26,12 +26,13 @@ needles_std_resid <- rstandard(glm1, type = "pearson")
 
 In the top left panel, the points on the smooth curve are the participants who shared no syringes. <!-- check-term-links: allow: the points of a plot, not the points of a vector space -->
 Their [deviance residuals](#thm-pois-deviance-residual) depend only on the [fitted value](Linear-models-overview.qmd#def-fitted-value):
-when $\outvar_i = 0$, the [residual](linear-model-diagnostics.qmd#def-resid-fitted) is $-\sqrt{2 \emean_i}$.
+when $\outvar_i = 0$, the deviance residual is $-\sqrt{2 \emean_i}$.
+The horizontal axis of that panel is $\logf{\emean_i}$.
 
 If the model were right,
 the [standardized Pearson residuals](multiple-logistic-regression.qmd#def-standardized-pearson-residual) would have a [variance](@pds:def-variance) of about 1.
 Here their [sample variance](@sds:def-sample-variance) is `r round(var(needles_std_resid), 1)`,
-and `r sum(needles_std_resid > 10)` of the `r length(needles_std_resid)` participants have a residual above 10.
+and `r sum(needles_std_resid > 10)` of the `r length(needles_std_resid)` participants have a standardized Pearson residual above 10.
 So the [counts](@sds:def-count) vary more than this model allows,
 and the [Overdispersion and Excess Zeros](overdispersion-excess-zeros.qmd) page fits other models to them. <!-- check-forward-crossrefs: allow: the sentence says where the example continues -->
 

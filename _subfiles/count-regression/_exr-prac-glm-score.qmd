@@ -28,6 +28,7 @@ $$
 &= \sum_{i=1}^n \paren{y_i \logf{\mu_i} - \mu_i - \logf{y_i!}}
 \\
 &= \sumin \paren{\outvar_i \logf{\mean_i} - \mean_i} - \sumin \logf{\outvar_i!}
+&& \text{(split the sum)}
 \ea
 $$ {#eq-prac-glm-loglik}
 

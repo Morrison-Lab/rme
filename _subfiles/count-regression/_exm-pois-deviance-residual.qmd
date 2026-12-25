@@ -58,7 +58,7 @@ so the fitted model loses more log-likelihood on the zero
 than on the count of 5,
 and the deviance residual of the zero is larger in magnitude.
 
-@fig-pois-residual-curves draws both [residuals](linear-model-diagnostics.qmd#def-resid-fitted) for every [count](@sds:def-count) from 0 to 10.
+@fig-pois-residual-curves draws the [Pearson residual](#def-pois-pearson-residual) and the [deviance residual](#thm-pois-deviance-residual) for every [count](@sds:def-count) from 0 to 10.
 
 :::{#fig-pois-residual-curves}
 
