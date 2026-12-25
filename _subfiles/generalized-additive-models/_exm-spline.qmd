@@ -1,0 +1,7 @@
+::::{#exm-spline}
+#### Effective parameter count for a cubic spline
+
+Each continuity constraint removes one degree of freedom.
+A piecewise-cubic ($d = 3$) with $K$ knots has $(K+1) \cdot 4 = 4K + 4$ unconstrained parameters.
+Requiring continuity of the function and its first two derivatives at each of the $K$ knots imposes $3K$ constraints, leaving $4K + 4 - 3K = K + 4$ effective parameters.
+::::

@@ -1,0 +1,66 @@
+:::{#exm-morans-i-radon}
+#### A permutation test for the radon map
+
+```{r}
+#| label: radon-permutation
+#| code-fold: show
+# the observed map counts as one of the shuffles
+permutation_p <- function(observed, shuffled) {
+  (1 + sum(shuffled >= observed)) / (1 + length(shuffled))
+}
+set.seed(204)
+radon_i <- morans_i(counties$log_radon, neighbors)
+radon_shuffled <- replicate(
+  999, morans_i(sample(counties$log_radon), neighbors)
+)
+c(I = radon_i, p = permutation_p(radon_i, radon_shuffled))
+```
+
+If location had nothing to do with radon,
+every shuffle of the county values would be as likely as the observed map.
+[Moran's I](#def-morans-i) over all shuffles is its [permutation distribution](@sds:def-permutation-distribution).
+There are too many shuffles to list,
+so @fig-radon-permutation uses [randomly](@pds:def-random) chosen ones,
+999 in all.
+We chose 30 [bins](@sds:def-bin) for the [histogram](@sds:def-histogram):
+fewer would hide detail,
+and more would make the heights of the bars noisier.
+Moran's I for the observed map is `r sprintf("%.2f", radon_i)`.
+The value to compare it with isn't 0 but the mean over all shuffles,
+which is `r sprintf("%.3f", -1 / (nrow(counties) - 1))` by @thm-morans-i-mean.
+Of the 999 shuffled maps,
+`r sum(radon_shuffled >= radon_i)` have a Moran's I as large as the observed map.
+The [Monte Carlo $p$-value](@sds:def-monte-carlo-p-value) for positive [spatial autocorrelation](#def-spatial-autocorrelation) is therefore `r sprintf("%.3f", permutation_p(radon_i, radon_shuffled))`,
+and no $p$-value from 999 shuffles can be smaller than 0.001.
+
+::: notes
+The [permutation test](@sds:def-permutation-distribution) is also approximate for a second reason.
+The value for a county with few houses varies more than the value for a county with many,
+so the shuffles aren't exactly equally likely.
+:::
+
+:::{#fig-radon-permutation}
+
+```{r}
+#| label: radon-permutation-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Histogram of Moran's I for 999 shuffled maps, centered near zero and
+#|   mostly between -0.15 and 0.15. A solid line at 0.23 marks the observed
+#|   map, to the right of every bar.
+ggplot2::ggplot(data.frame(i = radon_shuffled)) +
+  ggplot2::aes(x = i) +
+  ggplot2::geom_histogram(bins = 30, fill = "grey70", colour = "white") +
+  ggplot2::geom_vline(
+    xintercept = radon_i, colour = "#D55E00", linewidth = 1
+  ) +
+  ggplot2::labs(x = "Moran's I", y = "Number of shuffled maps") +
+  ggplot2::theme_bw()
+```
+
+[Moran's I](#def-morans-i) for 999 shuffles of the county radon values.
+The orange line marks the observed map.
+
+:::
+:::

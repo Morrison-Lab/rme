@@ -1,0 +1,22 @@
+::: {#exr-prac-coef-interp-age}
+#### Interpreting the age coefficient
+
+Consider the age [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\ecoef{1}$
+of the model in [Exercise @exr-prac-coef-interp].
+
+Interpret $\ecoef{1}$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$\ecoef{1} = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation -->
+per one-year increase in age,
+holding smoking status constant.
+Or equivalently:
+among people of the same smoking status,
+those who are one year older have,
+on average, 0.4 mmHg higher diastolic blood pressure.
+
+:::

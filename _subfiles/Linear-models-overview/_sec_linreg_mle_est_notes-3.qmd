@@ -1,0 +1,3 @@
+::: notes
+We will use some results from [vector calculus](https://morrison-lab.github.io/mds/vector-calculus.html):
+:::

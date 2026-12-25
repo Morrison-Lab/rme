@@ -1,0 +1,11 @@
+::: notes
+In @tbl-hers-dm-factor,
+the [intercept term](@mds:def-intercept-term) is the [estimated](@sds:def-estimate) mean glucose of the women with no treatment,
+`r round(coef(hers_dm_lm2)[["(Intercept)"]])` mg/dL.
+The other two [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) are [differences](#def-coef-interp-procedure) from that group:
+estimated mean glucose is `r round(coef(hers_dm_lm2)[["treatmentpills"]])` mg/dL higher in the women taking pills
+and `r round(coef(hers_dm_lm2)[["treatmentinsulin"]])` mg/dL higher in the women taking insulin.
+These differences do not show that the medicines raise glucose.
+Diabetes treatment was not randomized in HERS,
+and women with more severe diabetes may have been more likely to receive medicines.
+:::

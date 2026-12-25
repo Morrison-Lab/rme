@@ -1,0 +1,20 @@
+::: {#tbl-hers-ldl-full}
+
+```{r}
+#| code-fold: true
+
+library(gtsummary)
+
+hers_ldl |>
+  dplyr::select(HT, LDL, LDL1, age, BMI, diabetes, smoking, statins) |>
+  tbl_summary(
+    by = HT,
+    label = list(LDL ~ "Baseline LDL (mg/dL)", LDL1 ~ "Year 1 LDL (mg/dL)")
+  ) |>
+  add_overall() |>
+  bold_labels()
+```
+
+Baseline variables and year 1 LDL in HERS, for each assigned treatment.
+
+:::

@@ -1,0 +1,15 @@
+:::{#fig-hers-qq}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end."
+ggplot(hers_diag, aes(sample = .resid)) +
+  stat_qq() +
+  stat_qq_line() +
+  facet_wrap(~statins, labeller = label_both) +
+  theme_bw()
+```
+
+QQ plot of residuals for `hers_lm1` (parallel planes model)
+
+:::

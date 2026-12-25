@@ -1,0 +1,24 @@
+::: {#exr-prac-linreg-lik}
+#### Likelihood for simple linear regression
+(adapted from @kleinbaum2014applied, Chapter 6, and @dobson4e, Chapter 6)
+
+Suppose $\outvar_i \given \predvar_i \simind \Normal(\mean_i, \sigma^2)$,
+where $\mean_i = \regcoef_0 + \regcoef_1 \predvar_i$.
+
+State the [likelihood](@sds:def-lik) $\Lik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
+for observed data $(\outvar_i, \predvar_i)$, $i = 1, \ldots, \nobs$. <!-- check-term-links: allow: "data" is ordinary English here -->
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\Lik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)
+= \prodto{i}{\nobs} (2\pi\sigma^2)^{-1/2}
+  \expf{-\frac{(\outvar_i - \mean_i)^2}{2\sigma^2}}
+$$ {#eq-prac-linreg-lik-solution}
+
+where $\mean_i = \regcoef_0 + \regcoef_1 \predvar_i$.
+
+:::

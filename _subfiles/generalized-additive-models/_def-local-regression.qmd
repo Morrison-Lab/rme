@@ -1,0 +1,13 @@
+::::{#def-local-regression}
+#### Local regression at $x_0$
+
+To estimate the regression function $f(x_0)$ at a target point $x_0$:
+
+1. Choose a **bandwidth** $s \in (0, 1]$, also called the **span**.
+   Take the fraction $s$ of training observations with $x_i$ closest
+   to $x_0$ --- this is the **local neighborhood**.
+2. **Weight** the neighborhood observations using a kernel that gives higher weight to points closer to $x_0$ and zero weight to points outside the neighborhood.
+   The tricube kernel $K(u) = (1 - |u|^3)^3 \indicp{|u| \le 1}$ is the standard choice.
+3. **Fit a low-degree polynomial** (constant, linear, or quadratic) by weighted least squares to the neighborhood, using the kernel weights.
+   The fitted value at $x_0$ is the prediction $\est{f}(x_0)$.
+::::

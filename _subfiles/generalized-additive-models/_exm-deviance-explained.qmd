@@ -1,0 +1,35 @@
+::::{#exm-deviance-explained}
+#### Deviance explained by a GAM for coronary heart disease
+
+<!-- no-figure: the example is one division of two numbers from the model summary -->
+
+```{r}
+#| label: gam-deviance-explained
+#| include: false
+stopifnot(
+  m_inf$converged,
+  all.equal(1 - deviance(m_inf) / m_inf$null.deviance, sm_inf$dev.expl)
+)
+null_dev_inf <- round(m_inf$null.deviance, 1)
+dev_inf <- round(deviance(m_inf), 1)
+```
+
+A [logistic](logistic-regression.qmd#def-logistic-regression) GAM for coronary heart disease with `dibpat`, `s(age)`, and `s(bmi)`
+has [null deviance](linear-models-fit-and-selection.qmd#def-null-deviance) `r sprintf("%.1f", null_dev_inf)`
+and [residual deviance](linear-models-fit-and-selection.qmd#def-deviance) `r sprintf("%.1f", dev_inf)`.
+By @eq-deviance-explained, the [deviance explained](#def-deviance-explained) is:
+
+$$
+\ba
+\frac{D_0 - D}{D_0}
+&= \frac{`r sprintf("%.1f", null_dev_inf)` - `r sprintf("%.1f", dev_inf)`}{`r sprintf("%.1f", null_dev_inf)`}
+&& \text{(substitute)}
+\\ &= \frac{`r sprintf("%.1f", null_dev_inf - dev_inf)`}{`r sprintf("%.1f", null_dev_inf)`}
+&& \text{(subtract)}
+\\ &\approx `r sprintf("%.3f", (null_dev_inf - dev_inf) / null_dev_inf)`
+&& \text{(divide)}
+\ea
+$$ {#eq-gam-deviance-explained}
+
+So the model explains about `r sprintf("%.1f", 100 * sm_inf$dev.expl)`% of the [deviance](linear-models-fit-and-selection.qmd#def-deviance).
+::::
