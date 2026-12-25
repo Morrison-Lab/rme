@@ -1,0 +1,25 @@
+:::{#sol-pois-deviance}
+Let $\llik_{\text{full}}(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model),
+and let $\emean_\iobs$, which @thm-pois-deviance-residual calls $\ey_\iobs$, be the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the observation in the [Poisson regression model](#def-poisson-reg).
+As in that result, $\outvar_\iobs \logf{\outvar_\iobs / \emean_\iobs}$ is taken to be 0 when $\outvar_\iobs = 0$.
+
+$$
+\ba
+D &= 2 \sumto{\iobs}{\nobs} \sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)}
+\\ &\quad \text{(definition of the deviance)}
+\\ &= \sumto{\iobs}{\nobs} d_\iobs^2
+\\ &\quad \text{(definition of the deviance residual)}
+\\ &= 2 \sumto{\iobs}{\nobs} \sb{\outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - (\outvar_\iobs - \emean_\iobs)}
+\\ &\quad \text{(formula for the deviance residual)}
+\\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - 2 \paren{\sumto{\iobs}{\nobs} \outvar_\iobs - \sumto{\iobs}{\nobs} \emean_\iobs}
+\\ &\quad \text{(split the sum)}
+\\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - 2 \paren{\sumto{\iobs}{\nobs} \outvar_\iobs - \sumto{\iobs}{\nobs} \outvar_\iobs}
+\\ &\quad \text{(the fitted counts add up to the observed counts)}
+\\ &= 2 \sumto{\iobs}{\nobs} \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}}
+\\ &\quad \text{(the difference is 0)}
+\ea
+$$ {#eq-sol-pois-deviance}
+
+The third step uses @eq-pois-deviance-residual.
+The step before the last uses @eq-pois-fitted-totals for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
+:::

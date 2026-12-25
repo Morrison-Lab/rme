@@ -1,0 +1,7 @@
+:::{#rem-atu-interpretation}
+#### Interpretation of the ATU
+
+The ATU answers the question:
+"On average, how much would treatment have helped
+the people who did not receive it?"
+:::

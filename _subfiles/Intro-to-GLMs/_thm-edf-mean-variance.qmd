@@ -1,19 +1,21 @@
 :::{#thm-edf-mean-variance}
 #### Mean and variance in an exponential dispersion family
 
-Let $Y$ have the density $f(y; \theta, \phi)$
+Let $\Outvar$ have the [density](@pds:def-pdf) $\pdf\paren{\outvar; \param, \phi}$
 of @def-exponential-dispersion-family,
-and suppose that the support of $Y$ does not depend on $\theta$
+and suppose that the [support](@mds:def-support) of $\Outvar$ does not depend on $\param$
 and that $b$ is twice differentiable.
-Then
+Then the [mean](@pds:def-expectation) of $\Outvar$ is the first [derivative](@mds:def-derivative) of $b$,
+and the [variance](@pds:def-variance) of $\Outvar$ is
+the [dispersion parameter](#def-dispersion-parameter) times the [second derivative](@mds:def-second-derivative) of $b$:
 
 $$
 \ba
-\E{Y} &= b'(\theta)
+\E{\Outvar} &= b'(\param)
 \\
-\Varf{Y} &= \phi\, b''(\theta)
+\Varf{\Outvar} &= \phi\, b''(\param)
 \ea
-$$
+$$ {#eq-edf-mean-and-variance}
 
 [@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5].
 :::

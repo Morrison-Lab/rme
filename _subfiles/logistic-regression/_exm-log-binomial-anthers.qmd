@@ -1,0 +1,117 @@
+:::{#exm-log-binomial-anthers}
+
+#### Storage condition and embryogenic anthers
+
+The `anthers` [data](@sds:def-data-set) hold the number of *Datura innoxia* anthers that became embryogenic
+under two storage conditions:
+an untreated [control](@sds:def-control) condition, and 48 hours at 3°C [@dobson4e, Section 7.4.1, p. 159].
+As in @dobson4e [Section 7.9, p. 173], we ignore the centrifuging force.
+
+```{r}
+#| code-fold: show
+data(anthers, package = "dobson")
+anthers_sum <- anthers |>
+  mutate(
+    storage = factor(storage, labels = c("Control", "Treatment"))
+  ) |>
+  summarize(.by = storage, y = sum(y), n = sum(n)) |>
+  mutate(risk = y / n)
+```
+
+:::{#tbl-anthers-sum}
+
+```{r}
+#| code-fold: true
+anthers_sum |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Storage", "Embryogenic", "Total", "Proportion")
+  )
+```
+
+Embryogenic anthers by storage condition.
+
+:::
+
+We fit a [log-binomial model](#def-log-binomial-model) and a [logistic regression model](#def-logistic-regression) to the [counts](@sds:def-count) in @tbl-anthers-sum:
+
+```{r}
+#| code-fold: show
+anthers_glm_log <- glm(
+  formula = cbind(y, n - y) ~ storage,
+  data = anthers_sum,
+  family = binomial(link = "log")
+)
+anthers_glm_logit <- glm(
+  formula = cbind(y, n - y) ~ storage,
+  data = anthers_sum,
+  family = binomial(link = "logit")
+)
+```
+
+:::{#tbl-anthers-links}
+
+```{r}
+#| code-fold: true
+anthers_row <- function(fit, model, ratio) {
+  limits <- confint.default(fit)["storageTreatment", ]
+  data.frame(
+    model = model,
+    ratio = ratio,
+    log_estimate = coef(fit)[["storageTreatment"]],
+    estimate = exp(coef(fit)[["storageTreatment"]]),
+    low = exp(limits[[1]]),
+    high = exp(limits[[2]])
+  )
+}
+anthers_links <- rbind(
+  anthers_row(anthers_glm_log, "Log-binomial", "Risk ratio"),
+  anthers_row(anthers_glm_logit, "Logistic", "Odds ratio")
+)
+anthers_links |>
+  knitr::kable(
+    digits = 3,
+    col.names = c(
+      "Model", "Ratio", "Coefficient", "exp(coefficient)",
+      "95% CI, low", "95% CI, high"
+    )
+  )
+```
+
+Treatment [coefficient](#def-linear-predictor) from each model,
+exponentiated to a [ratio](@mds:def-ratio) with its 95% [confidence interval](@sds:def-confidence-interval).
+
+:::
+
+By @thm-log-binomial-rr, the exponentiated [coefficient](#def-linear-predictor) of the [log-binomial model](#def-log-binomial-model) in @tbl-anthers-links is a [risk ratio](#def-RR).
+It agrees with the [ratio](@mds:def-ratio) of the two [proportions](@mds:def-proportion) in @tbl-anthers-sum:
+
+$$
+\eriskratio \approx \frac{`r sprintf("%.3f", anthers_sum$risk[2])`}{`r sprintf("%.3f", anthers_sum$risk[1])`} \approx `r sprintf("%.3f", anthers_links$estimate[1])`
+$$ {#eq-anthers-rr}
+
+The [logistic model](#def-logistic-regression) gives the [odds ratio](#def-OR) for the same two proportions, `r sprintf("%.3f", anthers_links$estimate[2])`,
+which is farther from 1 (@fig-anthers-links).
+Both models fit the two proportions exactly,
+because each has two [coefficients](#def-linear-predictor) for two groups.
+
+:::{#fig-anthers-links}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two points with horizontal 95% confidence intervals, to the right of a dashed line at 1. The risk ratio from the log-binomial model is about 1.2, and the odds ratio from the logistic model is about 1.5 with a wider interval."
+ggplot(anthers_links) +
+  aes(x = estimate, y = ratio, xmin = low, xmax = high) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_pointrange() +
+  scale_x_log10(breaks = seq(1, 2, by = 0.25)) +
+  labs(x = "Ratio, treatment against control (log scale)", y = NULL) +
+  theme_bw(base_size = 14)
+```
+
+[Risk ratio](#def-RR) and [odds ratio](#def-OR) for treatment against [control](@sds:def-control) storage,
+with 95% [confidence intervals](@sds:def-confidence-interval).
+
+:::
+
+:::

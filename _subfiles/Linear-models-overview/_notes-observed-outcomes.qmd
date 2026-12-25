@@ -1,0 +1,3 @@
+:::{.notes}
+Exchangeability and consistency have not been assessed; so we are not discussing potential outcomes (causality), only observed outcomes.
+:::

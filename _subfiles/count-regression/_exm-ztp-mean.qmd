@@ -1,0 +1,26 @@
+:::{#exm-ztp-mean}
+#### Mean number of syringes shared, among people who shared
+
+<!-- no-figure: the result is one mean, which the text compares with the parameter -->
+
+In @exm-zero-truncated-poisson, $\mean_0 = `r ztp_mean0`$.
+By @thm-ztp-mean:
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\Ef{\Outvar}
+&= \frac{\mean_0}{1 - \expf{-\mean_0}}
+&& \text{(zero-truncated mean)} \\
+&= \frac{`r ztp_mean0`}{1 - \expf{-`r ztp_mean0`}}
+&& \text{(substitute)} \\
+&\approx \frac{`r ztp_mean0`}{`r round(1 - exp(-ztp_mean0), 3)`}
+&& \text{(evaluate)} \\
+&\approx `r round(ztp_mean0 / (1 - exp(-ztp_mean0)), 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ztp-mean}
+
+People who shared at least one syringe shared about `r round(ztp_mean0 / (1 - exp(-ztp_mean0)), 2)` on average,
+compared with `r ztp_mean0` among everyone.
+:::

@@ -1,0 +1,8 @@
+:::{#rem-positivity-consequences}
+#### Why positivity is needed
+
+Without positivity,
+some subgroups have no treated (or untreated) members,
+making it impossible to estimate the [counterfactual outcome](#def-potential-outcomes)
+for those subgroups.
+:::

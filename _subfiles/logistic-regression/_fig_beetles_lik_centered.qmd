@@ -1,55 +1,22 @@
-```{r}
-#| label: beetles-lik-centered-fig
-lik_beetles0 <- function(beta_0, beta_1) {
-  beetles |>
-    mutate(
-      eta = beta_0 + beta_1 * dose_c,
-      omega = exp(eta),
-      pi = odds_inv(omega),
-      Lik = (pi^died) * (1 - pi)^(survived)
-    ) |>
-    pull(Lik) |>
-    prod()
-}
-
-lik_beetles <- Vectorize(lik_beetles0)
-
-```
-
-::: {.content-visible when-format="html"}
+With centered doses, @fig-beetles-lik-centered covers the 95% [confidence intervals](@sds:def-confidence-interval) of the [coefficients](#def-linear-predictor):
 
 :::{#fig-beetles-lik-centered}
 
 ```{r}
-
-ranges <- beetles_glm_grouped_centered |> confint.default(level = .95)
-
-n_points <- 25
-beta_0s <- seq(
-  ranges["(Intercept)", 1],
-  ranges["(Intercept)", 2],
-  length.out = n_points
-)
-beta_1s <- seq(
-  ranges["dose_c", 1],
-  ranges["dose_c", 2],
-  length.out = n_points
-)
-names(beta_0s) <- round(beta_0s, 2)
-names(beta_1s) <- round(beta_1s, 2)
-if (run_graphs) {
-  lik_mat_beetles <- outer(beta_0s, beta_1s, lik_beetles)
-  plotly::plot_ly(
-    type = "surface",
-    x = ~beta_0s,
-    y = ~beta_1s,
-    z = ~ t(lik_mat_beetles)
-  )
-}
+#| label: beetles-lik-centered-fig
+#| fig-alt: >-
+#|   Plot of the likelihood of the beetles data against the intercept and the
+#|   slope of the centered model. The likelihood is a single hill, highest at
+#|   the maximum likelihood estimate, which a black dot marks, and it falls
+#|   smoothly toward zero in every direction.
+# coef_grid() and plot_coef() come from the chunk beetles-surface-functions
+beetles_glm_grouped_centered |>
+  coef_grid(level = 0.95) |>
+  mutate(lik = lik_beetles(beta_0, beta_1, x = beetles$dose_c)) |>
+  plot_coef(beetles_glm_grouped_centered, "lik", "likelihood")
 ```
 
-[Likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of `beetles` data (centered model)
-
-:::
+[Likelihood](@sds:def-lik) of the `beetles` [data](@sds:def-data-set) as a function of the [coefficients](#def-linear-predictor) of the centered model,
+with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::

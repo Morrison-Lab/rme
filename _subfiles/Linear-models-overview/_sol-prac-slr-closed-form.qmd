@@ -1,0 +1,39 @@
+::: {.solution}
+
+Start from the two [normal equations](@sds:def-normal-equations) in @exr-prac-linreg-score.
+Divide both sides of the first one by $\nobs$:
+
+$$
+\outbar = \hcoef{0} + \hcoef{1}\predbar
+\quad \Rightarrow \quad
+\hcoef{0} = \outbar - \hcoef{1}\predbar
+$$ {#eq-slr-intercept-from-normal-eq}
+
+Substituting into the second normal equation:
+
+$$
+\ba
+\sumto{i}{\nobs} \predvar_i \outvar_i
+&= (\outbar - \hcoef{1}\predbar)\sumto{i}{\nobs} \predvar_i
+   + \hcoef{1}\sumto{i}{\nobs} \predvar_i^2
+\\
+\sumto{i}{\nobs} \predvar_i \outvar_i - \outbar\sumto{i}{\nobs} \predvar_i
+&= \hcoef{1}\paren{\sumto{i}{\nobs} \predvar_i^2 - \predbar\sumto{i}{\nobs} \predvar_i}
+\\
+\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar
+&= \hcoef{1}\paren{\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2}
+\ea
+$$ {#eq-slr-second-normal-eq-reduced}
+
+Using the identities
+$\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar = \sumto{i}{\nobs} (\predvar_i - \predbar)(\outvar_i - \outbar)$
+and
+$\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2 = \sumto{i}{\nobs} (\predvar_i - \predbar)^2$:
+
+$$
+\hcoef{1}
+= \frac{\sumto{i}{\nobs} (\predvar_i - \predbar)(\outvar_i - \outbar)}
+       {\sumto{i}{\nobs} (\predvar_i - \predbar)^2}
+$$ {#eq-slr-slope-closed-form}
+
+:::

@@ -1,0 +1,21 @@
+:::{#exr-interpret-age-slope}
+What is the interpretation of $\beta_A$ in [Model @eq-lm-parallel]?
+:::
+
+---
+
+:::{.solution}
+
+$$
+\begin{aligned}
+\frac{d}{da}\mu(m,a) &= \frac{d}{da}(\b_0 + \b_M \cdot m + \red{\b_A} \cdot a)\\
+&= \paren{\frac{d}{da}\b_0 + \frac{d}{da}\b_M \cdot m + \frac{d}{da}(\red{\b_A} \cdot a)}\\
+&= (0 + 0 + \red{\b_A}) \\
+&= \red{\b_A}
+\end{aligned}
+$$ {#eq-lm-parallel-age-slope}
+
+Conclusion:
+
+$$\b_A = \frac{d}{da}\mean(m,a)$$ {#eq-lm-parallel-age-coef}
+:::

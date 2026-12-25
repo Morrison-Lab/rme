@@ -1,0 +1,11 @@
+:::{#def-inv-odds}
+
+##### inverse odds function
+
+$$
+\invoddsf{\odds} \eqdef \frac{\odds}{1 + \odds}
+$${#eq-invodds-fn}
+
+can be called the **inverse-odds function**.
+
+:::

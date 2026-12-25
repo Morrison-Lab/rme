@@ -1,0 +1,12 @@
+:::{#rem-missing-predictor}
+#### Look for the predictor first
+
+[Residuals](linear-model-diagnostics.qmd#def-resid-fitted) with [spatial autocorrelation](#def-spatial-autocorrelation) often mean that the model lacks a [predictor](Intro-to-GLMs.qmd#def-predictors) with a spatial pattern.
+@me4 [Chapter 30] name unmeasured [risk factors](Intro-to-GLMs.qmd#def-predictors) as the reason
+why nearby regions tend to have similar disease [rates](@mds:def-rate).
+A plot of residuals against [fitted values](Linear-models-overview.qmd#def-fitted-value) doesn't show the problem,
+because it leaves out the locations
+[@wood2017generalized, Section 7.6, p. 364].
+Map the residuals,
+or compute [Moran's I](#def-morans-i) from them.
+:::

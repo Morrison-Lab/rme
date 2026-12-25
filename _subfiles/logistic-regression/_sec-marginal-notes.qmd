@@ -1,37 +1,21 @@
-:::{#def-collapsibility}
-
-#### Collapsibility
-
-An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is **collapsible** with respect to a covariate $Z$
-if the population-level estimand equals the marginal-distribution-weighted average
-of stratum-specific estimands:
-
-$$
-\theta \eqdef \E{\theta(Z)}.
-$$ {#eq-def-collapsibility}
-:::
+{{< include _subfiles/logistic-regression/_def-collapsibility.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-collapsibility-bias}
-#### Collapsibility bias
-
-In the setting of @def-collapsibility,
-**collapsibility bias** is the discrepancy that arises when $\theta \neq \E{\theta(Z)}$.
-:::
+{{< include _subfiles/logistic-regression/_def-collapsibility-bias.qmd >}}
 
 By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)),
 @eq-def-collapsibility expands into a weighted sum or integral over $Z$'s distribution,
 depending on whether $Z$ is discrete or continuous:
 
 $$
-\E{\theta(Z)} =
+\E{\param(Z)} =
 \begin{cases}
-\sum_z \theta(z)\, \P(Z=z), & Z \text{ discrete},
+\sum_{z \in \rangef{Z}} \param(z)\, \P(Z=z), & Z \text{ discrete},
 \\
-\int \theta(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
+\int_{z \in \rangef{Z}} \param(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
 \end{cases}
-$$
+$$ {#eq-collapsibility-lotus}
 
 {{< slidebreak >}}
 

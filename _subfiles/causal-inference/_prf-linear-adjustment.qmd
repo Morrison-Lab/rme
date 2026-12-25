@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
+::: proof
+
+$$
+\ba
+\text{ATE}
+&\eqdef \E{\Outvar(1) - \Outvar(0)}
+&& \text{(definition of ATE)}
+\\&= \E{\Outvar(1)} - \E{\Outvar(0)}
+&& \text{(linearity of expectation)}
+\\&= \E{\condE{\Outvar(1)}{\vec{L}}} - \E{\condE{\Outvar(0)}{\vec{L}}}
+&& \text{(law of iterated expectations)}
+\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vec{L}}}
+&& \text{(conditional exchangeability)}
+\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
+&& \text{(consistency)}
+\\&= \E{\regcoef_0 + \regcoef_A \cdot 1 + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \regcoef_A \cdot 0 + \tprod{\vbeta_L}{\vec{L}}}
+&& \text{(linear outcome model)}
+\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
+&& \text{(multiply by 1 and by 0)}
+\\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
+&& \text{(linearity of expectation)}
+\\&= \regcoef_A
+&& \text{(subtract the shared terms)}
+\ea
+$$ {#eq-linear-adjustment-steps}
+
+[Positivity](#def-positivity) makes both
+[conditional means](@pds:def-cond-expectation) in the fourth line defined.
+
+:::

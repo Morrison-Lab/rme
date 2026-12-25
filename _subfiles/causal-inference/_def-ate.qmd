@@ -1,0 +1,7 @@
+:::{#def-ate}
+#### Average Treatment Effect (ATE)
+
+The **Average Treatment Effect** is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) difference
+in potential outcomes in the study population:
+$$\text{ATE} \eqdef \E{Y(1) - Y(0)} = \E{Y(1)} - \E{Y(0)}$$
+:::
