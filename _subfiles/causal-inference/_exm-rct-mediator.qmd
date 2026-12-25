@@ -67,7 +67,7 @@ diet_exercisers <- function(panel, program) {
 
 - Among everyone, the program group's [mean](@sds:def-sample-mean) reduction
   is `r diet_diff("Everyone")` mmHg larger.
-  This is the total effect of the program.
+  That benefit is the whole effect of the program.
 - Among the people who lost 5 kg, it is
   `r round(-diet_diff("Lost 5 kg"), 1)` mmHg *smaller*.
 - Among the people who did not, it is also
@@ -82,6 +82,11 @@ compared with `r diet_exercisers("Lost 5 kg", "Yes")` of the people with it.
 Losing 5 kg is a [mediator](#def-mediator), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 but it is also a [collider](#def-collider), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 because both the program and exercise affect it.
+
+If we also adjust for exercise, the problem goes away.
+Among people who exercise alike and who all lost 5 kg (or all did not),
+blood pressure falls by the same amount with and without the program,
+so the difference is 0, which is the direct effect.
 
 :::{#fig-rct-mediator}
 
