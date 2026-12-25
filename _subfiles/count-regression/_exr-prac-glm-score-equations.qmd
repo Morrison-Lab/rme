@@ -36,10 +36,10 @@ Apply the [chain rule](@mds:thm-chain-rule) to the [log-likelihood](@sds:def-log
 $$
 \ba
 \deriv{\regcoef_j}\llik
-&= \sumtof{i}{\nobs}{\frac{\outvar_i}{\mean_i} - 1} \deriv{\regcoef_j}\mean_i
+&= \sumto{i}{\nobs} \sb{\frac{\outvar_i}{\mean_i} - 1} \deriv{\regcoef_j}\mean_i
 && \text{(differentiate } \outvar_i \logf{\mean_i} - \mean_i \text{ with respect to } \mean_i \text{)}
 \\
-&= \sumtof{i}{\nobs}{\frac{\outvar_i}{\mean_i} - 1} \mean_i \predvar_{ij}
+&= \sumto{i}{\nobs} \sb{\frac{\outvar_i}{\mean_i} - 1} \mean_i \predvar_{ij}
 && \text{(substitute the derivative of the mean)}
 \\
 &= \sumto{i}{\nobs} (\outvar_i - \mean_i) \predvar_{ij}
