@@ -3,7 +3,7 @@
 
 <!-- wiktionary-link: no-entry: Fligner-Killeen test -->
 
-Split the residuals into $G$ groups,
+Split the [residuals](#def-resid-fitted) into $G$ groups,
 with $\nobs_g$ residuals in group $g$,
 as for [Levene's test](#def-levene-test).
 Start with the absolute [deviations](@pds:def-deviation) $z_{gi}$ from the group [medians](@sds:def-sample-median) (@eq-brown-forsythe-deviations).

@@ -2,7 +2,7 @@
 #### Levene's test
 
 Split the [residuals](#def-resid-fitted) into $G$ groups,
-for example by a [categorical predictor](@sds:def-categorical-var),
+usually by a [categorical predictor](@sds:def-categorical-var),
 with $\nobs_g$ residuals in group $g$ and $\nobs$ in all.
 Let $\resid_{gi}$ be the $i$th residual in group $g$,
 and let $\samplemean{\resid}{g}$ be the [sample mean](@sds:def-sample-mean) of group $g$.

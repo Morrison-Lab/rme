@@ -3,7 +3,7 @@
 
 Compared with visual diagnostics:
 
-- Fligner--Killeen / Levene / Brown--Forsythe summarizes the same heteroskedasticity signal
+- Fligner--Killeen / Levene summarizes the same heteroskedasticity signal
   that we inspect in residuals-vs-fitted (@fig-bw_lm2-resid-vs-fitted)
   and scale-location (@fig-bw-scale-loc) plots.
 - Shapiro--Wilk summarizes the same normality signal
