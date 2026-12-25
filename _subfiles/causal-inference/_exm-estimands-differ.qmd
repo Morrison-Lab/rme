@@ -1,7 +1,7 @@
 :::{#exm-estimands-differ}
 #### A treatment given mostly to those it helps most
 
-Suppose that a medication lowers blood pressure more in severe than in mild hypertension,
+Suppose that a medication reduces blood pressure more in severe than in mild hypertension,
 and that doctors prescribe it more often to patients with severe hypertension:
 
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
@@ -35,7 +35,7 @@ estimand_atu <- with(estimand_groups, weighted.mean(effect, untreated))
 share_treated <- with(estimand_groups, sum(treated) / sum(people))
 ```
 
-Each estimand averages the two effects with different weights,
+Each causal [estimand](@sds:def-estimand) is a different [weighted average](@lads:def-weighted-average) of the two effects,
 as @fig-estimands-differ shows:
 
 - The [ATE](#def-ate) weights by all patients:

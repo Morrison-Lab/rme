@@ -1,7 +1,9 @@
 :::{#thm-estimands-equal}
 #### The ATE, ATT, and ATU are equal when treatment is independent of the potential outcomes
 
-If $\Trtvar \ind (\Outvar(0), \Outvar(1))$ and $0 < \Pf{\Trtvar = 1} < 1$,
+If the treatment is [independent](@pds:def-indpt) of the [potential outcomes](#def-potential-outcomes),
+$\Trtvar \ind (\Outvar(0), \Outvar(1))$,
+and the probability of treatment $\Pf{\Trtvar = 1}$ is strictly between 0 and 1,
 then the [ATE](#def-ate), the [ATT](#def-att), and the [ATU](#def-atu) are equal:
-$$\operatorname{ATE} = \ATT = \operatorname{ATU}$$ {#eq-estimands-equal}
+$$\text{ATE} = \text{ATT} = \text{ATU}$$ {#eq-estimands-equal}
 :::
