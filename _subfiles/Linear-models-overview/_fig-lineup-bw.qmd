@@ -5,7 +5,7 @@
 #| code-fold: true
 #| fig-width: 7
 #| fig-height: 5.5
-#| fig-alt: "Twenty small scatterplots of standardized residuals against gestational age from 35 to 42 weeks, each with 24 points. In every panel the points scatter between about -2.5 and 2.5 around a horizontal line at 0. No panel, including panel 4, shows a clear curve or trend."
+#| fig-alt: "Twenty small scatterplots of standardized residuals against gestational age from 35 to 42 weeks, each with 24 points. In every panel the points scatter between about -2.5 and 2.5 around a horizontal line at 0. No panel shows a clear curve or trend."
 residual_lineup <- function(fit, covariate, seed, n_panels = 20) {
   set.seed(seed)
   position <- sample(n_panels, 1)

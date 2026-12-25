@@ -6,6 +6,8 @@ A [lineup](#def-residual-lineup) shows how much pattern chance alone makes.
 
 {{< include _subfiles/Linear-models-overview/_def-residual-lineup.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_rem-lineup-p-value.qmd >}}
 
 {{< slidebreak >}}

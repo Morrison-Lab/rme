@@ -3,7 +3,13 @@
 
 Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-general-form) is correct:
 
-$$\vY \given \mX \sim \Normal(\mX\vb, \ss \idmat_{\nobs})$$ {#eq-gaussian-lm-vector}
+$$
+\underbrace{\vY}_{\nobs \times 1} \given \mX
+\sim \Normal\paren{
+\underbrace{\mX}_{\nobs \times p}\underbrace{\vb}_{p \times 1},
+\ss \underbrace{\idmat_{\nobs}}_{\nobs \times \nobs}
+}
+$$ {#eq-gaussian-lm-vector}
 
 where the [noise](@sds:def-noise) [standard deviation](@pds:def-sd) $\s$ is positive,
 the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ [linearly independent](@lads:def-linearly-independent) [columns](@lads:def-matrix-column),

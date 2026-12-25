@@ -3,6 +3,8 @@
 
 @fig-lineup-bw hides the [standardized residuals](#def-stred) of the birthweight model with an [interaction](Intro-to-GLMs.qmd#def-interaction) between sex and gestational age
 among 19 simulated sets.
+Earlier figures on this page already show the residuals of this model,
+so treat this lineup as practice and not as a test.
 Pick the panel that looks most different before you open the answer.
 
 {{< include _subfiles/Linear-models-overview/_fig-lineup-bw.qmd >}}

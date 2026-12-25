@@ -5,7 +5,7 @@
 #| code-fold: true
 #| fig-width: 7
 #| fig-height: 5.5
-#| fig-alt: "Twenty small scatterplots of standardized residuals against wind speed from about 2 to 21 miles per hour, each with 116 points. In 19 panels the points form a shapeless cloud around a horizontal line at 0. In panel 15 the points follow a U shape, on average above 0 at the lowest and highest wind speeds and below 0 between about 7 and 14 miles per hour, with a sharp slanted lower edge."
+#| fig-alt: "Twenty small scatterplots of standardized residuals against wind speed from about 2 to 21 miles per hour, each with 116 points. In 19 panels the points form a shapeless cloud around a horizontal line at 0. In one panel the points follow a U shape, on average above 0 at the lowest and highest wind speeds and below 0 between about 7 and 14 miles per hour, with a sharp slanted lower edge."
 # residual_lineup() and plot_lineup() are defined with the birthweight lineup
 ozone_lineup <-
   residual_lineup(ozone_lm, covariate = ozone_days$Wind, seed = 2)

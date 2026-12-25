@@ -1,6 +1,7 @@
 :::{#rem-lineup-p-value}
 #### A pick by chance
 
+Suppose that the viewer has not yet seen a plot of these residuals.
 If the model is right, the panel of the [data](@sds:def-data-set) is one more draw from the same process,
 so a viewer of the [lineup](#def-residual-lineup) picks it by chance with [probability](@pds:def-probability) 1 divided by the number of panels.
 With 20 panels, that probability is $1/20 = 0.05$.

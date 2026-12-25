@@ -1,9 +1,9 @@
 :::{#def-residual-lineup}
 #### Lineup
 
-A **lineup** of a [residual](#def-resid-fitted) plot is a set of panels in [random](@pds:def-random) order.
-One panel shows the residuals $\resid_i$ of the [data](@sds:def-data-set),
-and each other panel shows the residuals of a new set of [outcomes](Intro-to-GLMs.qmd#def-outcome),
+A **lineup** of a [standardized residual](#def-stred) plot is a set of panels in [random](@pds:def-random) order.
+One panel shows the standardized residuals $\stdresid_i$ of the [data](@sds:def-data-set),
+and each other panel shows the standardized residuals of a new set of [outcomes](Intro-to-GLMs.qmd#def-outcome),
 simulated from the [fitted model](@sds:def-fitted-model) $\Normal(\estmeanf{\vx_i}, \es^2)$ at the same [covariate](@sds:def-covariate) values and then refitted with the same model.
 The viewer is asked which panel looks most different from the others [@buja2009statistical, p. 4369].
 <!-- def-prose-ok: a lineup is a display and a viewing procedure, with no equation -->
