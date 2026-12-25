@@ -4,7 +4,8 @@
 Consider a hypothetical trial that gives a diet program to half of 400 adults, picked by lottery.
 The program helps people lose 5 kg,
 and losing 5 kg reduces their blood pressure.
-Regular exercise also helps people lose 5 kg, and reduces their blood pressure in other ways too.
+Regular exercise also helps people lose 5 kg,
+and reduces their blood pressure in other ways too.
 Half of each group exercises:
 
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
@@ -75,8 +76,9 @@ diet_exercisers <- function(panel, program) {
 
 So adjusting for whether people lost 5 kg makes the program look harmful,
 as @fig-rct-mediator shows.
-The reason is that people who lose 5 kg without the program
-are more often people who exercise than those who lose it with the program.
+The reason is that exercise is more common
+among people who lose 5 kg without the program
+than among people who lose it with the program.
 Among those who lost 5 kg,
 `r diet_exercisers("Lost 5 kg", "No")` of the people without the program exercise,
 compared with `r diet_exercisers("Lost 5 kg", "Yes")` of the people with it.
@@ -87,10 +89,12 @@ Losing 5 kg is a [mediator](#def-mediator), <!-- check-forward-crossrefs: allow:
 but it is also a [collider](#def-collider), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 because both the program and exercise affect it.
 
-If we also adjust for exercise, the problem goes away.
+If we also adjust for exercise,
+the problem goes away.
 Among people who exercise alike and who all lost 5 kg (or all did not),
 blood pressure falls by the same amount with and without the program,
-so the comparison gives 0, which is the direct effect.
+so the comparison gives 0,
+which is the direct effect.
 
 :::{#fig-rct-mediator}
 
