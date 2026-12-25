@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 0:10:19 (UTC)
+Last modified: 2026-12-25: 3:39:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1547,7 +1547,7 @@ These paper-and-pencil exercises use actual datasets. No numerical computation i
 > $${\mathbb{E}\mathopen{}\left[Y|X=x,Z=z\right]\mathclose{}}
 > = \beta_0 + \beta_X x + \beta_Z z.$$
 >
-> State the interpretation of $\beta_0$, $\beta_X$, and $\beta_Z$. Which interpretations depend on the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) `OJ`?
+> State the interpretation of $\beta_0$, $\beta_X$, and $\beta_Z$.
 
 Show R code
 
@@ -1610,11 +1610,25 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > $\beta_X$ is the change in mean tooth length for each one-unit increase in dose. In this additive model, that dose effect is the same for `OJ` and `VC`, so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in [Figure 6](#fig-eoc-lm-main-effects) are parallel.
 >
-> $\beta_Z$ is the mean tooth-length difference between `VC` and `OJ` at the same dose. In [Figure 6](#fig-eoc-lm-main-effects), the `VC` line is lower than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_Z$ is negative. The interpretations that depend on `OJ` as the reference level are $\beta_0$ and $\beta_Z$.
+> $\beta_Z$ is the mean tooth-length difference between `VC` and `OJ` at the same dose. In [Figure 6](#fig-eoc-lm-main-effects), the `VC` line is lower than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_Z$ is negative.
 
 > **NOTE:**
 >
-> **Exercise 8** Interaction interpretation.
+> **Exercise 8** [Reference-level](https://morrison-lab.github.io/sds/data.html#def-reference-level) dependence.
+>
+> Consider the additive model of [Exercise 7](#exr-lm-eoc-main-effects).
+>
+> Which of the interpretations of $\beta_0$, $\beta_X$, and $\beta_Z$ depend on the reference level `OJ`?
+
+> **NOTE:**
+>
+> *Solution*.  
+>
+> The interpretations that depend on `OJ` as the reference level are $\beta_0$ and $\beta_Z$.
+
+> **NOTE:**
+>
+> **Exercise 9** Interaction interpretation.
 >
 > Adapted from the interaction-slope interpretation example in [\[6, Sec. 6.7.1\]](#ref-dobson4e).
 >
@@ -1631,7 +1645,7 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > [Figure 7](#fig-eoc-lm-interaction) plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
 >
-> Using the plot, write the slope with respect to $X$ for `OJ` and for `VC`. Then interpret $\beta_{XZ}$.
+> Using the plot, write the slope with respect to $X$ for `OJ` and for `VC`.
 
 Show R code
 
@@ -1671,12 +1685,24 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 > For `OJ`, the dose slope is $\beta_X$.
 >
 > For `VC`, the dose slope is $\beta_X + \beta_{XZ}$.
->
-> Therefore, $\beta_{XZ}$ is the difference in dose slopes between `VC` and `OJ`. In [Figure 7](#fig-eoc-lm-interaction), the `VC` line is steeper than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_{XZ}$ is positive.
 
 > **NOTE:**
 >
-> **Exercise 9** Centering and coefficient changes.
+> **Exercise 10** Interaction coefficient.
+>
+> Consider the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of [Exercise 9](#exr-lm-eoc-interaction), which [Figure 7](#fig-eoc-lm-interaction) displays.
+>
+> Interpret $\beta_{XZ}$.
+
+> **NOTE:**
+>
+> *Solution*.  
+>
+> The dose [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) is $\beta_X$ for `OJ` and $\beta_X + \beta_{XZ}$ for `VC`, so $\beta_{XZ}$ is the difference in dose slopes between `VC` and `OJ`. In [Figure 7](#fig-eoc-lm-interaction), the `VC` line is steeper than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_{XZ}$ is positive.
+
+> **NOTE:**
+>
+> **Exercise 11** Centering and coefficient changes.
 >
 > Adapted from the centering/reparameterization exercise in [\[7, Ch. 14\]](#ref-kleinbaum2014applied).
 >
@@ -1785,7 +1811,7 @@ ggplot(eoc_plos, aes(x = authors, y = nchar)) +
 
 > **NOTE:**
 >
-> **Exercise 10** Diagnostics from observed residual patterns.
+> **Exercise 12** Diagnostics from observed residual patterns.
 >
 > Adapted from the residual-diagnostics example in [\[8, Ch. 3\]](#ref-dunn2018generalized).
 >
@@ -1800,7 +1826,7 @@ ggplot(eoc_plos, aes(x = authors, y = nchar)) +
 > $${\mathbb{E}\mathopen{}\left[Y|X=x,H=h\right]\mathclose{}}
 > = \beta_0 + \beta_Xx + \beta_Hh.$$
 >
-> Based on the residual-vs-fitted and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) in [Figure 9](#fig-eoc-lm-diagnostics), which assumptions look most questionable? State one practical follow-up step.
+> Based on the residual-vs-fitted and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) in [Figure 9](#fig-eoc-lm-diagnostics), which assumptions look most questionable?
 
 Show R code
 
@@ -1859,7 +1885,21 @@ glimpse(eoc_mtcars)
 >
 > The residual-vs-fitted plot shows nonlinearity and non-constant spread. The Q-Q plot shows mild tail departures from normality.
 >
-> The correct conclusion is that linearity and constant-variance assumptions are the most questionable here. A practical next step is to fit a model with a nonlinear weight term (for example, a spline or [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) in `wt`) and then re-check diagnostics.
+> The correct conclusion is that linearity and constant-variance assumptions are the most questionable here.
+
+> **NOTE:**
+>
+> **Exercise 13** Follow-up to the diagnostics.
+>
+> Consider the model and plots of [Exercise 12](#exr-lm-eoc-diagnostics).
+>
+> State one practical follow-up step.
+
+> **NOTE:**
+>
+> *Solution*.  
+>
+> A practical next step is to fit a model with a nonlinear weight term (for example, a spline or [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) in `wt`) and then re-check diagnostics.
 
 # References
 

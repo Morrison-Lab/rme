@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-25: 0:10:19 (UTC)
+Last modified: 2026-12-25: 3:39:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -720,7 +720,7 @@ model_comparison <- tibble::tibble(
 ## 3.6 Other ways to validate a model
 
 - A single [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) is the simplest check: fit each model to one part of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compare their errors on the other part. The answer depends on how the data happened to be split.
-- $k$-fold cross-validation uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, at the cost of $k$ fits per model. It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
+- $k$-fold cross-validation uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, but it fits each model $k$ times. It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
 - [Nested cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-nested-cv) is for estimating the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of a model that was itself chosen by cross-validation.
 - The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement, and compares its [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) with the observations that each sample left out [\[7, Sec. 7.11\]](#ref-hastie2009esl2e).
 

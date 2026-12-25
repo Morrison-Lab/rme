@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 0:10:19 (UTC)
+Last modified: 2026-12-25: 3:39:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1686,7 +1686,7 @@ For ordinal variables, we might want to use contrasts that respect the ordering 
 
 # 3 Two readings of an interaction coefficient
 
-The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) as a [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope): how much steeper is one line than the other? We can also read it as a [slope of differences](#def-coef-interp-procedure): how fast does the gap between the lines change? [Theorem 1](#thm-intxn-two-readings) shows that both readings give the same number.
+The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) as a [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope): how much steeper is one line than the other? We can also read it as a [slope of differences](#def-coef-interp-procedure): how fast does the gap between the lines change? [Theorem 1](#thm-intxn-two-readings) shows that both readings give the same number.
 
 > **NOTE:**
 >

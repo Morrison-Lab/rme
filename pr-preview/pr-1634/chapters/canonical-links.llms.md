@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-25: 0:10:19 (UTC)
+Last modified: 2026-12-25: 3:39:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -601,42 +601,67 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 >
 > **Exercise 1 (Canonical link functions)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 3, and Dunn and Smyth [\[2\]](#ref-dunn2018generalized), Chapter 5)
 >
-> The *canonical link* for a distribution in the exponential family is the link $g(\cdot)$ such that $g(\mu) = \theta$, where $\theta$ is the natural parameter (see [Canonical links](../chapters/canonical-links.llms.md#sec-canonical-link)).
+> The *canonical link* for a distribution in the exponential family is the [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) ${g\mathopen{}\left(\cdot\right)\mathclose{}}$ such that ${g\mathopen{}\left(\mu\right)\mathclose{}} = \theta$, where $\theta$ is the [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) (see [Canonical links](../chapters/canonical-links.llms.md#sec-canonical-link)).
 >
-> For each listed distribution, state the canonical link function and the corresponding variance function $V(\mu)$, where ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)$ and $\phi$ is the dispersion parameter:
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the distribution has the form ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)$, where $V$ is the [variance function](../chapters/canonical-links.llms.md#def-variance-function) and $\phi$ is the [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter).
 >
-> **(a)** $Y \sim \operatorname{Pois}(\mu)$
+> Consider $Y\sim \operatorname{Pois}(\mu)$.
 >
-> **(b)** $Y \sim \operatorname{Bernoulli}(\pi)$
->
-> **(c)** $Y \sim \operatorname{N}(\mu, \sigma^2)$
->
-> **(d)** $Y \sim \text{Gamma}(\mu, \phi)$, with mean $\mu$ and shape $1/\phi$
+> State the [canonical link function](../chapters/canonical-links.llms.md#def-canonical-link) and the corresponding variance function.
 
 > **NOTE:**
 >
-> *Solution*.
+> *Solution*. The [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$, and the [variance function](../chapters/canonical-links.llms.md#def-variance-function) is $V(\mu) = \mu$.
 >
-> | Distribution | Canonical link | Variance function $V(\mu)$ | ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi V(\mu)$ |
-> |----|----|----|----|
-> | \(a\) Poisson | $g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$ | $V(\mu) = \mu$ | $\phi = 1$ (fixed) |
-> | \(b\) Bernoulli | $g(\pi) = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$ (logit) | $V(\pi) = \pi(1-\pi)$ | $\phi = 1$ (fixed) |
-> | \(c\) Normal | $g(\mu) = \mu$ (identity) | $V(\mu) = 1$ | ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2$ |
-> | \(d\) Gamma | $g(\mu) = -1/\mu$ (inverse) | $V(\mu) = \mu^2$ | ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$ |
+> The [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) is $\phi = 1$ (fixed).
 >
-> Notes:
+> For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), the variance equals the mean. Overdispersion occurs when the empirical variance exceeds the mean.
+
+> **NOTE:**
 >
-> - For the Poisson distribution, the variance equals the mean. Overdispersion occurs when the empirical variance exceeds the mean.
+> **Exercise 2 (Canonical link of the Bernoulli distribution)** Consider $Y\sim \operatorname{Bernoulli}(\pi)$.
 >
-> - For the Bernoulli distribution, the variance is maximized at $\pi = 0.5$.
+> State the [canonical link function](../chapters/canonical-links.llms.md#def-canonical-link) and the corresponding [variance function](../chapters/canonical-links.llms.md#def-variance-function), as in [Exercise 1](#exr-prac-canonical-link).
+
+> **NOTE:**
 >
-> - For the Normal distribution, the variance does not depend on the mean; the dispersion parameter $\phi = \sigma^2$.
+> *Solution*. The [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) is the logit function, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$, and the [variance function](../chapters/canonical-links.llms.md#def-variance-function) is $V(\pi) = \pi(1-\pi)$.
 >
-> - For the Gamma distribution, the coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is constant.
+> The [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) is $\phi = 1$ (fixed).
 >
-> - The sign of the Gamma canonical link is a convention: $\theta = -1/\mu$ in the density’s natural parameterization, while R’s [`Gamma()`](https://rdrr.io/r/stats/family.html) family uses $1/\mu$ as its default inverse link. Either way, the linear predictor can produce a negative $\mu$.
+> For the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is maximized at $\pi= 0.5$.
+
+> **NOTE:**
 >
-> The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures $\mu > 0$ and gives interpretable multiplicative effects.
+> **Exercise 3 (Canonical link of the Gaussian distribution)** Consider $Y\sim \operatorname{N}(\mu, \sigma^2)$.
+>
+> State the [canonical link function](../chapters/canonical-links.llms.md#def-canonical-link) and the corresponding [variance function](../chapters/canonical-links.llms.md#def-variance-function), as in [Exercise 1](#exr-prac-canonical-link).
+
+> **NOTE:**
+>
+> *Solution*. The [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$ (identity), and the [variance function](../chapters/canonical-links.llms.md#def-variance-function) is $V(\mu) = 1$.
+>
+> The [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) is $\phi = \sigma^2$, so ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2$.
+>
+> For the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not depend on the mean.
+
+> **NOTE:**
+>
+> **Exercise 4 (Canonical link of the gamma distribution)** Consider $Y\sim \text{Gamma}(\mu, \phi)$ with mean $\mu$ and shape $1/\phi$.
+>
+> State the [canonical link function](../chapters/canonical-links.llms.md#def-canonical-link) and the corresponding [variance function](../chapters/canonical-links.llms.md#def-variance-function), as in [Exercise 1](#exr-prac-canonical-link).
+
+> **NOTE:**
+>
+> *Solution*. The [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = -1/\mu$ (inverse), and the [variance function](../chapters/canonical-links.llms.md#def-variance-function) is $V(\mu) = \mu^2$.
+>
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$.
+>
+> For the [Gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma), the coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is constant.
+>
+> The sign of the [Gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) is a convention: $\theta= -1/\mu$ in the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)’s natural parameterization, while R’s [`Gamma()`](https://rdrr.io/r/stats/family.html) family uses $1/\mu$ as its default [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link). Either way, the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) can produce a negative $\mu$.
+>
+> The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures a positive mean and gives interpretable multiplicative effects.
 
 # References
 
