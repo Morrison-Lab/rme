@@ -1,0 +1,19 @@
+:::{#def-imputation}
+#### Imputation
+
+An **imputation** replaces a missing value of $\Outvar$ with a substitute value $Z$,
+worked out from the recorded [data](@sds:def-data-set)
+[@wiktionary_imputation;
+@wikipedia_imputation;
+@vittinghoff2e, Section 11.3.2].
+The completed variable is
+
+$$
+\tilde{\Outvar} \eqdef
+\begin{cases}
+\Outvar & \text{if } R = 1 \\
+Z & \text{if } R = 0
+\end{cases}
+$$ {#eq-imputation}
+
+:::

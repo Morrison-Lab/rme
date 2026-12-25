@@ -1,0 +1,63 @@
+:::{#exm-single-imputation}
+#### Imputing the predicted LDL value
+
+We fit a [linear regression](@sds:def-linear-regression) of year 1 LDL on baseline LDL to the recorded values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+and [impute](#def-single-imputation) each missing value by its [predicted value](Linear-models-overview.qmd#def-predicted-value).
+
+```{r}
+#| label: single-imputation
+#| code-fold: show
+impute_fit <- lm(LDL1 ~ LDL, data = hers_sim)
+ldl_predicted <- predict(impute_fit, newdata = hers_sim)
+ldl_single <- ifelse(hers_sim$observed, hers_sim$LDL1, ldl_predicted)
+mean_and_sd <- function(y) {
+  y_mean <- mean(y)
+  y_sd <- sd(y)
+  c(mean = y_mean, sd = y_sd)
+}
+mean_and_sd(ldl_single)
+mean_and_sd(hers_sim$LDL1_full)
+```
+
+The [mean](@sds:def-sample-mean) is close to the mean of all the values.
+The [standard deviation](@sds:def-sample-sd) is too small,
+because @fig-single-imputation shows every imputed value on the line,
+and the recorded values scatter around it.
+A [standard error](@sds:def-standard-error) computed from the completed [data](@sds:def-data-set) is then too small as well
+[@vittinghoff2e, Section 11.3.2.1].
+
+:::{#fig-single-imputation}
+
+```{r}
+#| label: single-imputation-plot
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: >
+#|   Scatter plot of year 1 LDL against baseline LDL. Recorded values form a
+#|   wide cloud that rises from left to right. Imputed values all lie on a
+#|   straight line through the middle of the cloud.
+value_colours <- c("#D55E00", "#1F82C0")
+hers_sim |>
+  dplyr::mutate(
+    value = ifelse(observed, "recorded", "imputed"),
+    ldl_single = ldl_single
+  ) |>
+  dplyr::arrange(dplyr::desc(value)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = LDL, y = ldl_single, colour = value) +
+  ggplot2::geom_point(size = 0.8, alpha = 0.6) +
+  ggplot2::scale_colour_manual(values = value_colours) +
+  ggplot2::labs(
+    x = "Baseline LDL cholesterol (mg/dL)",
+    y = "Year 1 LDL cholesterol (mg/dL)",
+    colour = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Year 1 LDL against baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+with each missing value [imputed](#def-imputation) by its [predicted value](Linear-models-overview.qmd#def-predicted-value) from a [linear regression](@sds:def-linear-regression).
+
+:::
+:::

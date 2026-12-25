@@ -10,10 +10,9 @@ in which $H_0$ is true.
 lrt_null <- n_bw * log(rss0_null / rss1_null)
 lrt_crit <- qchisq(0.95, 1)
 lrt_false_pos <- mean(lrt_null > lrt_crit)
-lrt_false_pos_exact <- pf(
-  df_full * (exp(lrt_crit / n_bw) - 1), 1, df_full,
-  lower.tail = FALSE
-)
+lrt_crit_as_f <- df_full * (exp(lrt_crit / n_bw) - 1)
+lrt_false_pos_exact <- pf(lrt_crit_as_f, 1, df_full, lower.tail = FALSE)
+c(simulated = lrt_false_pos, exact = lrt_false_pos_exact)
 ```
 
 @fig-lrt-false-positives-bw compares them with the [chi-square distribution](@sds:def-chi-square-dist) that the approximate [test](@sds:def-lrt-stat) uses.

@@ -386,6 +386,68 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_sec-hurdle-or-zip.qmd >}}
 
+{{< slidebreak >}}
+
+## Fitting the two parts of a hurdle model
+
+{{< include _subfiles/count-regression/_sec-hurdle-fitting.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-loglik.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+## Hurdle models for needle-sharing
+
+{{< include _subfiles/count-regression/_sec-hurdle-nb-motivation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-hurdle-nb-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-nb-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle.qmd >}}
+
+{{< include _subfiles/count-regression/_notes-needles-hurdle-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-hurdle-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-hurdle-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle-compare.qmd >}}
+
+{{< include _subfiles/count-regression/_tbl-needles-count-aic.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle-choice.qmd >}}
+
+{{< include _subfiles/count-regression/_fig-needles-count-fit.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -1,0 +1,29 @@
+:::{#def-fligner-killeen-test}
+#### Fligner--Killeen test
+
+<!-- wiktionary-link: allow: neither site has an entry for this test, and its separate words are two surnames and a common noun -->
+
+Split the [residuals](#def-resid-fitted) into $G$ groups,
+with $\nobs_g$ residuals in group $g$,
+as for [Levene's test](#def-levene-test).
+Start with the absolute [deviations](@pds:def-deviation) $z_{gi}$ from the group [medians](@sds:def-sample-median) (@eq-brown-forsythe-deviations).
+Sort all $\nobs$ of them together,
+and let $\text{rank}_{gi}$ be the position of $z_{gi}$ in that order,
+where tied values share their average position.
+Turn each position into a score $u_{gi}$,
+using the [quantile function](@pds:def-quantile-function) $\invn{\Phi}$ of the [standard Gaussian distribution](@pds:def-normal):
+
+$$
+u_{gi} \eqdef \preimage{\Phi}{\frac{1}{2}\paren{1 + \frac{\text{rank}_{gi}}{\nobs + 1}}}
+$$ {#eq-fligner-scores}
+
+Let $\samplemean{u}{g}$ be the [mean](@sds:def-sample-mean) score in group $g$,
+and let $\smean{u}$ and $s_u^2$ be the mean and [sample variance](@sds:def-sample-variance) of all $\nobs$ scores.
+The **Fligner--Killeen test** for equal [residual variances](@sds:def-irreducible-error)
+uses the [statistic](@sds:def-test-statistic)
+[@conover1981comparative]:
+
+$$
+\text{FK} \eqdef \frac{1}{s_u^2} \sumto{g}{G} \nobs_g \paren{\samplemean{u}{g} - \smean{u}}^2
+$$ {#eq-fligner-statistic}
+:::

@@ -1,0 +1,14 @@
+:::{#def-multiple-imputation}
+#### Multiple imputation
+
+<!-- def-prose-ok: the term names a procedure, and the definitions that follow give its equations -->
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article explains it -->
+<!-- check-example-placement: allow: exm-pooled-estimate starts a worked example that runs through the next four definitions -->
+
+A **multiple imputation** [imputes](#def-imputation) every missing value $M$ times,
+with new [random](@pds:def-random) values each time,
+so it makes $M$ completed [data sets](@sds:def-data-set).
+It analyzes each completed data set in the usual way,
+and combines the $M$ [estimates](@sds:def-estimate)
+[@wikipedia_imputation; @vittinghoff2e, Section 11.5].
+:::

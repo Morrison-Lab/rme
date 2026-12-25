@@ -1,0 +1,3 @@
+@tbl-needles-count-aic compares the six [count](@sds:def-count) models on this page by [AIC](@sds:def-aic).
+Each one uses the same participants and the same [covariates](@sds:def-covariate) for the counts.
+The zero-inflated and hurdle models use homelessness alone for the zeros.

@@ -1,0 +1,10 @@
+:::{#rem-exact-regression}
+#### Exact methods extend to regression models
+
+The same step, fixing the [sums](@mds:def-summation) that carry the unknown baseline [parameters](@sds:def-parameter), such as an [intercept term](#def-linear-predictor), <!-- check-term-links: allow: the intercept term is the baseline parameter meant here, and it is linked -->
+gives [Fisher's exact test](@sds:def-fishers-exact) for a $2 \times 2$ table.
+The step also works for [logistic regression](logistic-regression.qmd#def-logistic-regression).
+@vittinghoff2e [§5.5.4] recommends this kind of logistic regression for small [samples](@sds:def-sample), typically under 100 [observations](@sds:def-observation),
+especially if the usual methods give [p-values](@sds:def-p-value) near the [significance level](@sds:def-significance-level).
+With several [continuous covariates](@sds:def-continuous-var), its computations are often not feasible, even for a small sample.
+:::

@@ -1,0 +1,7 @@
+:::{#def-mediator}
+#### Mediator
+
+A **mediator** $M$ is a variable that lies on the causal pathway
+from the exposure $X$ to the outcome $Y$:
+$$X \to M \to Y$$
+:::

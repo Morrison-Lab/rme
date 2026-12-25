@@ -1,0 +1,52 @@
+:::{#exm-collider-selection}
+#### Two diseases among hospitalized people
+
+Sackett compared locomotor and respiratory disease in two groups of people [@catalogofbias_collider].
+@fig-collider-selection shows the published [odds ratios](#def-OR) for the two diseases.
+
+::::{#fig-collider-selection}
+
+```{r}
+#| label: collider-selection-plot
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Two points on a logarithmic odds ratio axis.
+#|   The point for the general population, at about 1.06,
+#|   lies next to the dashed line at 1.
+#|   The point for the hospitalized people, at about 4.06,
+#|   lies far to the right of it.
+sackett_or <- tibble::tribble(
+  ~group, ~people, ~odds_ratio,
+  "General population", 2783, 1.06,
+  "Hospitalized people", 257, 4.06
+)
+ggplot2::ggplot(sackett_or) +
+  ggplot2::aes(
+    x = odds_ratio,
+    y = paste0(group, "\n(n = ", prettyNum(people, big.mark = ","), ")")
+  ) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(
+    x = "Odds ratio for locomotor and respiratory disease (log scale)",
+    y = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Odds ratio](#def-OR) for the association between locomotor disease and respiratory disease,
+among hospitalized people and in the general [population](@sds:def-population) [@catalogofbias_collider].
+The dashed line marks no association.
+
+::::
+
+The odds ratio was `r sackett_or$odds_ratio[2]` among the hospitalized people
+and `r sackett_or$odds_ratio[1]` in the general [population](@sds:def-population).
+The first group holds only people with one value of a [collider](#def-collider), hospital admission (@exm-collider).
+[Collider bias](#def-collider-bias) can create an association like the one in that group.
+Its direction and size depend on how the two diseases combine to affect admission,
+so in other settings it can make an association weaker or negative, as in @exm-collider-bias.
+:::

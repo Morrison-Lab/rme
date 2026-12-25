@@ -1,0 +1,18 @@
+:::{#def-levene-test}
+#### Levene's test
+
+Split the [residuals](#def-resid-fitted) into $G$ groups,
+usually by a [categorical predictor](@sds:def-categorical-var),
+with $\nobs_g$ residuals in group $g$ and $\nobs$ in all.
+Let $\resid_{gi}$ be the $i$th residual in group $g$,
+and let $\samplemean{\resid}{g}$ be the [sample mean](@sds:def-sample-mean) of group $g$.
+Take the [absolute value](@mds:def-absolute-value) of each residual's [deviation](@pds:def-deviation) from its group mean:
+
+$$
+z_{gi} \eqdef \abs{\resid_{gi} - \samplemean{\resid}{g}}
+$$ {#eq-levene-deviations}
+
+**Levene's test** for equal [residual variances](@sds:def-irreducible-error) in the $G$ groups
+is the [one-way ANOVA](@sds:def-one-way-anova) F-test applied to the $z_{gi}$ values
+[@wikipedia_levene_test].
+:::

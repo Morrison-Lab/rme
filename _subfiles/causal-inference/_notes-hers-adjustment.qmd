@@ -1,0 +1,18 @@
+::: notes
+
+Since HT was randomized in HERS,
+there are no [backdoor paths](#def-backdoor-criterion) from HT to CHD.
+The `adjustmentSets()` function confirms that no adjustment is needed
+to estimate the total causal effect of HT on CHD.
+
+The variables `LDL` and `HDL` are [mediators](#def-mediator) on the path
+HT → LDL/HDL → CHD,
+so they should **not** be included
+when estimating the *total* causal effect of HT on CHD.
+
+Including `LDL` and `HDL` in the model would block
+a part of the causal effect of HT,
+giving us only the *direct* effect of HT on CHD
+(not through lipids).
+
+:::

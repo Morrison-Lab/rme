@@ -26,6 +26,10 @@ Before committing any `.qmd`, `.R`, or config file change:
 
 1. Run `quarto render <chapter.qmd> --to html` on each **parent chapter** whose subfiles were edited
 2. Run `lintr::lint()` on each changed `.R` / `.qmd` file --- fix only issues in code you changed
+   - Don't nest function calls, as in `f(g(x))`: name the intermediate result, or use a pipe.
+     `lint-nested-calls.yml` fails a pull request that adds a nested call.
+     After committing, run the same check with `LINT_BASE=origin/main Rscript .github/scripts/lint_nested_calls.R`
+     (needs `lms`: `remotes::install_github("Morrison-Lab/psc/lms")`)
 3. Run `spelling::spell_check_package()` --- fix errors you introduced; add technical terms to `inst/WORDLIST`
 4. Only commit after all three pass
 

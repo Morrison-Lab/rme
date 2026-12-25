@@ -26,9 +26,14 @@
     });
   }
 
+  // The title as shown: Quarto puts the callout's type before it for screen
+  // readers only, which would name the toggle "Toggle SolutionSolution 4".
   function titleText(header) {
     var title = header.querySelector(".callout-title-container");
-    return title ? title.textContent.replace(/\s+/g, " ").trim() : "";
+    if (!title) return "";
+    var shown = title.cloneNode(true);
+    shown.querySelectorAll(".screen-reader-only").forEach(function (el) { el.remove(); });
+    return shown.textContent.replace(/\s+/g, " ").trim();
   }
 
   function fixHeader(header) {

@@ -1,0 +1,60 @@
+:::{#sol-pois-conditional-binomial}
+Let $\mean_0 \eqdef \rate_0 T_0$ and $\mean_1 \eqdef \rate_1 T_1$ be the [means](@pds:def-expectation) of the two [counts](@sds:def-count) $D_0$ and $D_1$.
+First, we find the [probability](@pds:def-probability) that their [sum](@mds:def-summation) is $m$:
+
+$$
+\ba
+\Pr(D_0 + D_1 = m)
+&= \sum_{d=0}^{m} \Pr(D_0 = m - d, D_1 = d)
+\\ &\quad \text{(add over the ways to reach } m \text{)}
+\\ &= \sum_{d=0}^{m} \Pr(D_0 = m - d) \Pr(D_1 = d)
+\\ &\quad \text{(independence)}
+\\ &= \sum_{d=0}^{m} \frac{\mean_0^{m-d} \expf{-\mean_0}}{\factorial{(m-d)}} \cdot \frac{\mean_1^{d} \expf{-\mean_1}}{\factorial{d}}
+\\ &\quad \text{(Poisson probabilities)}
+\\ &= \expf{-(\mean_0 + \mean_1)} \sum_{d=0}^{m} \frac{\mean_0^{m-d} \mean_1^{d}}{\factorial{(m-d)} \, \factorial{d}}
+\\ &\quad \text{(factor out the exponentials)}
+\\ &= \frac{\expf{-(\mean_0 + \mean_1)}}{\factorial{m}} \sum_{d=0}^{m} \frac{\factorial{m}}{\factorial{(m-d)} \, \factorial{d}} \mean_0^{m-d} \mean_1^{d}
+\\ &\quad \text{(multiply and divide by } \factorial{m} \text{)}
+\\ &= \frac{\expf{-(\mean_0 + \mean_1)} \paren{\mean_0 + \mean_1}^m}{\factorial{m}}
+\\ &\quad \text{(binomial theorem)}
+\ea
+$$ {#eq-sol-pois-total}
+
+Then we divide the [joint probability](@pds:def-joint-pmf) of the two counts by @eq-sol-pois-total:
+
+$$
+\ba
+\condPr{D_1 = d}{D_0 + D_1 = m}
+&= \frac{\Pr(D_1 = d, D_0 + D_1 = m)}{\Pr(D_0 + D_1 = m)}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{\Pr(D_0 = m - d, D_1 = d)}{\Pr(D_0 + D_1 = m)}
+\\ &\quad \text{(the same event: } D_0 \text{ is the rest of } m \text{)}
+\\ &= \frac{\Pr(D_0 = m - d) \Pr(D_1 = d)}{\Pr(D_0 + D_1 = m)}
+\\ &\quad \text{(independence)}
+\\ &= \frac{1}{\Pr(D_0 + D_1 = m)} \cdot \frac{\mean_0^{m-d} \expf{-\mean_0}}{\factorial{(m-d)}} \cdot \frac{\mean_1^{d} \expf{-\mean_1}}{\factorial{d}}
+\\ &\quad \text{(Poisson probabilities)}
+\\ &= \frac{1}{\Pr(D_0 + D_1 = m)} \cdot \frac{\mean_0^{m-d} \mean_1^{d} \expf{-(\mean_0 + \mean_1)}}{\factorial{(m-d)} \, \factorial{d}}
+\\ &\quad \text{(combine the exponentials)}
+\\ &= \frac{\factorial{m}}{\expf{-(\mean_0 + \mean_1)} \paren{\mean_0 + \mean_1}^m} \cdot \frac{\mean_0^{m-d} \mean_1^{d} \expf{-(\mean_0 + \mean_1)}}{\factorial{(m-d)} \, \factorial{d}}
+\\ &\quad \text{(substitute the probability of the sum)}
+\\ &= \frac{\factorial{m}}{\factorial{d} \, \factorial{(m-d)}} \cdot \frac{\mean_0^{m-d} \mean_1^{d}}{\paren{\mean_0 + \mean_1}^m}
+\\ &\quad \text{(cancel the exponentials)}
+\\ &= \frac{\factorial{m}}{\factorial{d} \, \factorial{(m-d)}} \paren{\frac{\mean_1}{\mean_0 + \mean_1}}^{d} \paren{\frac{\mean_0}{\mean_0 + \mean_1}}^{m-d}
+\\ &\quad \text{(split the power } m = d + (m - d) \text{)}
+\ea
+$$ {#eq-sol-pois-conditional}
+
+The probabilities in @eq-sol-pois-conditional are those of a [binomial distribution](@pds:def-binomial) with $m$ trials.
+Its success probability is
+
+$$
+\ba
+\prob
+&= \frac{\mean_1}{\mean_0 + \mean_1}
+\\ &= \frac{\rate_1 T_1}{\rate_0 T_0 + \rate_1 T_1}
+\\ &\quad \text{(substitute the two means)}
+\\ &= \frac{\rateratio T_1}{T_0 + \rateratio T_1}
+\\ &\quad \text{(divide top and bottom by } \rate_0 \text{, with } \rateratio \eqdef \rate_1 / \rate_0 \text{)}
+\ea
+$$ {#eq-sol-pois-success-prob}
+:::

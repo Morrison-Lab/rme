@@ -10,14 +10,17 @@ so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesi
 #| code-fold: true
 set.seed(204)
 n_sim <- 10000
-y_null <- mean_sim +
-  matrix(rnorm(n_bw * n_sim, sd = sigma_sim), nrow = n_bw)
-rss0_null <- colSums(qr.resid(qr(x_full[, 1:3]), y_null)^2)
-rss1_null <- colSums(qr.resid(qr(x_full), y_null)^2)
+err_null <- rnorm(n_bw * n_sim, sd = sigma_sim) |> matrix(nrow = n_bw)
+y_null <- mean_sim + err_null
+resid0_null <- qr(x_full[, 1:3]) |> qr.resid(y_null)
+resid1_null <- qr(x_full) |> qr.resid(y_null)
+rss0_null <- colSums(resid0_null^2)
+rss1_null <- colSums(resid1_null^2)
 df_full <- n_bw - ncol(x_full)
 f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
 f_crit <- qf(0.95, 1, df_full)
 f_false_pos <- mean(f_null > f_crit)
+f_false_pos
 ```
 
 @fig-partial-F-null-bw compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](@sds:def-f-dist) in @thm-partial-F-null-dist.
@@ -35,17 +38,23 @@ because narrower bars would be uneven in the tail, where few simulated values fa
 #|   The bars fall steeply from zero and follow the curve closely,
 #|   also to the right of the dashed line.
 plot_null_stats <- function(stats, density_fn, crit, x_label) {
-  ggplot2::ggplot(data.frame(value = stats), ggplot2::aes(x = value)) +
+  last_break <- max(stats) |> ceiling()
+  bar_breaks <- seq(0, last_break, by = 0.5)
+  curve_range <- c(0.02, 10)
+  shown_x <- c(0, 10)
+  shown_y <- c(0, 0.3)
+  stats_data <- tibble::tibble(value = stats)
+  ggplot2::ggplot(stats_data, ggplot2::aes(x = value)) +
     ggplot2::geom_histogram(
       ggplot2::aes(y = ggplot2::after_stat(density)),
-      breaks = seq(0, ceiling(max(stats)), by = 0.5),
+      breaks = bar_breaks,
       fill = "gray75", color = "white"
     ) +
     ggplot2::geom_function(
-      fun = density_fn, xlim = c(0.02, 10), n = 500, color = "blue"
+      fun = density_fn, xlim = curve_range, n = 500, color = "blue"
     ) +
     ggplot2::geom_vline(xintercept = crit, linetype = "dashed") +
-    ggplot2::coord_cartesian(xlim = c(0, 10), ylim = c(0, 0.3)) +
+    ggplot2::coord_cartesian(xlim = shown_x, ylim = shown_y) +
     ggplot2::labs(x = x_label, y = "Density")
 }
 plot_null_stats(

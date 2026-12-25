@@ -1,0 +1,6 @@
+:::{#def-collider-bias}
+#### Collider bias
+
+Adjusting for a collider (@def-collider) introduces **collider bias**:
+the bias from the non-causal path that the adjustment opens between $X$ and $Y$.
+:::
