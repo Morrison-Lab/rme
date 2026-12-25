@@ -1,0 +1,80 @@
+:::{#exm-modified-disjunctive-cause}
+#### Choosing covariates for Type A behavior in WCGS
+
+We apply @def-modified-disjunctive-cause to the [causal diagram for WCGS](causal-inference.qmd#fig-wcgs-dag),
+where the exposure is Type A behavior and the [outcome](Intro-to-GLMs.qmd#def-outcome) is CHD.
+
+::: {#tbl-wcgs-disjunctive tbl-colwidths="[25,45,30]"}
+
+| [Covariate](Intro-to-GLMs.qmd#def-predictors) | Role in the diagram | Include? |
+|:----------|:--------------------|:---------|
+| age | causes the exposure and the [outcome](Intro-to-GLMs.qmd#def-outcome) | yes |
+| BMI | causes the outcome | yes |
+| cholesterol | causes the outcome | yes |
+| systolic blood pressure | causes the outcome | yes |
+| smoking | the exposure causes it | no: it comes after the exposure |
+
+Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](Intro-to-GLMs.qmd#def-predictors)
+
+:::
+
+In the diagram, smoking is a [mediator](causal-inference.qmd#def-mediator).
+Adjusting for it would remove part of the effect
+that we want to [estimate](@sds:def-estimate).
+
+@fig-wcgs-disjunctive compares three [logistic regression models](logistic-regression.qmd#def-logistic-regression)
+for the men with a cholesterol measurement.
+
+::: {#fig-wcgs-disjunctive}
+
+```{r}
+#| label: wcgs-disjunctive
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "Three estimated odds ratios with 95% confidence intervals, one above another. The unadjusted odds ratio is the largest, at about 2.4. The two adjusted odds ratios are both close to 2. All three intervals overlap and lie to the right of a dashed line at 1."
+wcgs_complete <- wcgs |> dplyr::filter(!is.na(chol))
+adjustment_sets <- c(
+  "None" = "dibpat",
+  "Criterion" = "dibpat + age + bmi + chol + sbp",
+  "Criterion and smoking" = "dibpat + age + bmi + chol + sbp + smoke"
+)
+type_a_or <- lapply(names(adjustment_sets), function(set) {
+  fit <- glm(
+    as.formula(paste("I(chd69 == \"Yes\") ~", adjustment_sets[[set]])),
+    data = wcgs_complete, family = binomial
+  )
+  stopifnot(fit$converged)
+  ci <- confint.default(fit)["dibpatType A", ]
+  data.frame(
+    set = set,
+    or = exp(coef(fit)[["dibpatType A"]]),
+    lower = exp(ci[[1]]),
+    upper = exp(ci[[2]])
+  )
+}) |>
+  do.call(what = rbind)
+
+type_a_or |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = or, xmin = lower, xmax = upper,
+    y = factor(set, levels = rev(names(adjustment_sets)))
+  ) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::geom_pointrange() +
+  ggplot2::labs(
+    x = "Odds ratio for CHD (95% CI)",
+    y = "Adjustment set"
+  )
+```
+
+[Odds ratios](binary-outcome-associations.qmd#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
+
+:::
+
+Adjusting for the four [covariates](Intro-to-GLMs.qmd#def-predictors)
+that the criterion includes
+moves the [estimated](@sds:def-estimate) [odds ratio](binary-outcome-associations.qmd#def-OR)
+from `r sprintf("%.2f", type_a_or$or[1])` to `r sprintf("%.2f", type_a_or$or[2])`.
+Also adjusting for smoking moves it to `r sprintf("%.2f", type_a_or$or[3])`.
+:::
