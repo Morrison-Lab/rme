@@ -1,7 +1,7 @@
 :::{#exm-single-imputation}
 #### Imputing the predicted LDL value
 
-We fit a [linear regression](@sds:def-linear-regression) of year 1 LDL on baseline LDL to the recorded values,
+We fit a [linear regression](@sds:def-linear-regression) of year 1 LDL on baseline LDL to the recorded values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 and [impute](#def-single-imputation) each missing value by its [predicted value](Linear-models-overview.qmd#def-predicted-value).
 
 ```{r}
@@ -53,7 +53,7 @@ hers_sim |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Year 1 LDL against baseline LDL,
+Year 1 LDL against baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 with each missing value [imputed](#def-imputation) by its [predicted value](Linear-models-overview.qmd#def-predicted-value) from a [linear regression](@sds:def-linear-regression).
 
 :::

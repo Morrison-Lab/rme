@@ -1,7 +1,7 @@
 :::{#exm-ipw-missing}
 #### Weighting the recorded LDL values
 
-We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the [proportion](@mds:def-proportion) recorded in each baseline group,
+We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the [proportion](@mds:def-proportion) recorded in each baseline group, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 and give each recorded woman an [inverse probability weight](causal-inference.qmd#def-ipw),
 one divided by that proportion.
 

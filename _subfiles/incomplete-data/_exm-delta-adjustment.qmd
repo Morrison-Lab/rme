@@ -4,8 +4,8 @@
 We now [impute](#def-multiple-imputation) the values
 that HERS really failed to record.
 We [estimate](@sds:def-estimate) the [difference](Linear-models-overview.qmd#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm,
-adjusted for baseline LDL,
-among the women with a baseline value.
+adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+among the women with a baseline value. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 Perhaps the women in the hormone therapy arm
 who missed the visit had stopped their pills,
 so their year 1 LDL was higher than the model [predicts](Linear-models-overview.qmd#def-predicted-value).
@@ -79,7 +79,7 @@ ggplot2::ggplot(effects) +
   ggplot2::theme_bw()
 ```
 
-[Estimated](@sds:def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,
+[Estimated](@sds:def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 with 95% [confidence intervals](@sds:def-confidence-interval),
 after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
 

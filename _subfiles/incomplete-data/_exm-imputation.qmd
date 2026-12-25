@@ -3,8 +3,8 @@
 
 <!-- no-figure: the example fills in one value from a six-row table -->
 
-One woman in @tbl-proxy-variable has a baseline LDL of `r round(hers_all$LDL[7])` mg/dL and no year 1 value.
-We could [impute](#def-imputation) her baseline value,
+One woman in @tbl-proxy-variable has a baseline LDL of `r round(hers_all$LDL[7])` mg/dL and no year 1 value. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+We could [impute](#def-imputation) her baseline value, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 so $Z = `r round(hers_all$LDL[7])`$.
 That choice assumes that LDL doesn't change in a year.
 In HERS, the [mean](@sds:def-sample-mean) fell by `r sprintf("%.1f", mean(hers_ldl$LDL) - mean(hers_ldl$LDL1))` mg/dL among women with both values,
