@@ -93,7 +93,7 @@ Regression splines fit via `splines::ns()` + `lm()` / `glm()` use the usual line
 smoothing splines fit via `mgcv::s()` + `mgcv::gam()` use Bayesian posterior intervals.
 A regression spline fit through `mgcv::gam()` with a fixed penalty (`sp = 0`) gets the Bayesian intervals too --- the table is about software defaults, not the underlying bases.
 
-Both approaches fit cubic [splines](#def-spline),
+Both approaches fit [cubic splines](#def-spline),
 and they often produce very similar fitted curves. <!-- check-term-links: allow: "fitted" here says that both methods produce such curves, not the fitted values -->
 They choose from different sets of [functions](@mcs:def-function), though:
 a regression spline has knots at a few places,
