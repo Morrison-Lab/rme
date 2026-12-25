@@ -1,0 +1,28 @@
+::: {#fig-ps-wcgs}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Two overlapping histograms of estimated propensity scores, for Type A
+#|   and Type B men. Both cover about the same range, from below 0.4 to
+#|   about 0.7, and the Type A histogram sits a little further right.
+
+library(ggplot2)
+
+ggplot(wcgs_ps, aes(x = ps, fill = factor(dibpat_A))) +
+  geom_histogram(alpha = 0.6, bins = 30, position = "identity") +
+  scale_fill_manual(
+    values = c("steelblue", "tomato"),
+    labels = c("Type B", "Type A"),
+    name = "Behavior type"
+  ) +
+  labs(x = "Estimated propensity score", y = "Count") +
+  theme_bw()
+```
+
+Estimated [propensity scores](#def-propensity-score) by behavior type in the WCGS study.
+Good overlap between the two groups
+(the **overlap** or **common support** assumption)
+supports [positivity](#def-positivity).
+
+:::

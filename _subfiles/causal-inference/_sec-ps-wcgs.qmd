@@ -1,0 +1,100 @@
+In the WCGS study,
+we can use [propensity scores](#def-propensity-score)
+to [estimate](@sds:def-estimate) the causal effect of Type A behavior on CHD.
+
+{{< slidebreak >}}
+
+### Choose the covariates
+
+@fig-wcgs-dag says which [covariates](#def-predictors) belong in the propensity score model:
+
+- **Age** is a [confounder](#def-confounder), so the model needs it.
+- **BMI, blood pressure, and cholesterol** are other causes of CHD that Type A behavior does not affect in this diagram.
+  The model may include them.
+- **Smoking** is a [mediator](#def-mediator) in this diagram: Type A behavior affects smoking, and smoking affects CHD.
+  Adjusting for it would remove part of the effect that we want to estimate,
+  so the model leaves it out.
+
+These choices are only as good as the diagram.
+If Type A behavior also raises blood pressure, for example,
+then blood pressure is a mediator too.
+
+{{< slidebreak >}}
+
+### Estimate the propensity scores
+
+We fit a [logistic regression](#def-logistic-regression) model for Type A behavior,
+and use its fitted [probabilities](@pds:def-probability) to calculate the [weights](#def-ipw):
+
+```{r}
+#| label: ps-wcgs-setup
+#| code-fold: show
+
+library(dplyr)
+
+here::here() |>
+  fs::path("Data/wcgs.rda") |>
+  load()
+
+wcgs_ps <-
+  wcgs |>
+  mutate(
+    dibpat_A = as.integer(dibpat == "Type A"),
+    chd69_yn = as.integer(chd69 == "Yes"),
+    person = row_number()
+  ) |>
+  filter(!is.na(chol))
+
+ps_model <- glm(
+  dibpat_A ~ age + bmi + sbp + chol,
+  data = wcgs_ps,
+  family = binomial()
+)
+
+wcgs_ps <- wcgs_ps |>
+  mutate(
+    ps = predict(ps_model, type = "response"),
+    ipw = dibpat_A / ps + (1 - dibpat_A) / (1 - ps)
+  )
+```
+
+@fig-ps-wcgs shows
+that the two behavior types have propensity scores in the same range.
+
+{{< include _subfiles/causal-inference/_fig-ps-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+### Check the balance
+
+If the model is right,
+the weighted groups have about the same covariate [means](@sds:def-sample-mean).
+In @fig-ps-wcgs-balance,
+Type A men are older, heavier, and have higher blood pressure and cholesterol before weighting.
+After weighting, those gaps almost disappear.
+The gap in smoking stays,
+because we did not adjust for smoking.
+
+{{< include _subfiles/causal-inference/_fig-ps-wcgs-balance.qmd >}}
+
+{{< slidebreak >}}
+
+### Estimate the effect
+
+{{< include _subfiles/causal-inference/_tbl-ps-wcgs-ipw.qmd >}}
+
+In @tbl-ps-wcgs-ipw,
+weighting moves the [odds ratio](#def-OR) from `r wcgs_ipw_or("None")` to `r wcgs_ipw_or("Age, BMI, blood pressure, cholesterol")`.
+That change is the part of the crude association that the measured confounding explains,
+if the diagram is right.
+Adding smoking gives `r wcgs_ipw_or("The same, and smoking")`.
+That smaller odds ratio leaves out the part of the effect that works through smoking.
+
+::: notes
+
+The [confidence intervals](@sds:def-confidence-interval) in @tbl-ps-wcgs-ipw use robust [standard errors](@sds:def-SE),
+which allow for the weights
+[@hernan2020causal, Chapter 12].
+The usual standard errors for a weighted `glm()` treat the weights as if they counted people.
+
+:::
