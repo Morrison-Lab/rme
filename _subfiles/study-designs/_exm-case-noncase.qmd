@@ -1,0 +1,28 @@
+:::{#exm-case-noncase}
+#### Case-noncase sampling in the WCGS
+
+<!-- no-figure: the result is one ratio of four counts, so there is nothing to plot -->
+
+Suppose that we study all of the men with CHD in @tbl-wcgs-cohort,
+together with a [random sample](@sds:def-random-sample) of the men without CHD.
+On average, the [controls](@sds:def-control) have the same split between Type A and Type B
+as all of the men without CHD.
+So the [odds](binary-outcome-associations.qmd#def-odds) of Type A behavior in the [cases](@sds:def-case),
+divided by the odds in the controls,
+[estimates](@sds:def-estimate):
+
+<!-- check-tautological-equations: allow -->
+$$
+\ba
+\frac{\odds(E \given D)}{\odds(E \given \neg D)}
+&= \frac{`r type_a$cases` / `r type_b$cases`}{`r type_a$noncases` / `r type_b$noncases`}
+&& \text{(counts from the table)}
+\\ &= `r round(wcgs_or, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-case-noncase-wcgs}
+
+This [ratio](@mds:def-ratio) is an [exposure odds ratio](binary-outcome-associations.qmd#def-exposure-OR).
+Because [odds ratios are reversible](binary-outcome-associations.qmd#thm-or-swap),
+it equals the [disease odds ratio](binary-outcome-associations.qmd#def-disease-OR).
+:::

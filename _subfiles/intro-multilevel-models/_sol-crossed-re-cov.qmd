@@ -1,0 +1,24 @@
+:::{#sol-crossed-re-cov}
+#### Two solutions on the same plate
+
+$$
+\ba
+\Cov{\Outvar_{11}, \Outvar_{12}}
+&= \Cov{\mean + P_1 + S_1 + \epsilon_{11},\ \mean + P_1 + S_2 + \epsilon_{12}}
+&& \text{(model)}
+\\
+&= \Cov{P_1 + S_1 + \epsilon_{11},\ P_1 + S_2 + \epsilon_{12}}
+&& \text{(drop } \mean \text{)}
+\\
+&= \Cov{P_1, P_1}
+&& \text{(other pairs independent)}
+\\
+&= \sigma_P^2
+&& \text{(variance of } P_1 \text{)}
+\ea
+$$ {#eq-sol-crossed-re-cov}
+
+The two measurements share only the plate effect,
+so their [covariance](@pds:def-cov) is the [variance](@pds:def-variance) of the plate effect.
+
+:::

@@ -1,0 +1,9 @@
+:::{#sol-registry-controls}
+#### Naming the measure that a study estimates
+
+This study uses [case-cohort sampling](#def-case-cohort),
+because its [controls](@sds:def-control) come from everyone who was in the cohort at the start.
+So it [estimates](@sds:def-estimate) a [risk ratio](binary-outcome-associations.qmd#def-RR), as @thm-case-cohort says:
+the one-year [risk](binary-outcome-associations.qmd#def-risk-epi) of stroke in members with high blood pressure,
+divided by the one-year risk in members without it.
+:::

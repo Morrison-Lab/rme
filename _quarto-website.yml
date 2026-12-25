@@ -25,6 +25,7 @@ project:
     - chapters/linear-models-inference.qmd
     - chapters/hers-linear-models.qmd
     - chapters/binary-outcome-associations.qmd
+    - chapters/study-designs.qmd
     - chapters/logistic-regression.qmd
     - chapters/fitting-logistic-regression-models.qmd
     - chapters/multiple-logistic-regression.qmd
@@ -118,6 +119,8 @@ website:
           - text: "Binary and Count Outcomes"
           - text: "Measures of Association for Binary Outcomes"
             href: chapters/binary-outcome-associations.qmd
+          - text: "Study Designs and Measures of Association"
+            href: chapters/study-designs.qmd
           - text: "Logistic Regression"
             href: chapters/logistic-regression.qmd
           - text: "Fitting Logistic Regression Models"
@@ -217,6 +220,7 @@ website:
       - section: "Binary and Count Outcomes"
         contents:
           - chapters/binary-outcome-associations.qmd
+          - chapters/study-designs.qmd
           - chapters/logistic-regression.qmd
           - chapters/fitting-logistic-regression-models.qmd
           - chapters/multiple-logistic-regression.qmd

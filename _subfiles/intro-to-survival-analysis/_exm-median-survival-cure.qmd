@@ -2,7 +2,7 @@
 #### A survival function with no finite median (counterexample)
 
 Suppose 60% of patients are cured and never experience the event,
-while the other 40% have exponentially distributed event times with rate $\haz = 1$ per year,
+while the other 40% have exponentially distributed event times with [rate](@mds:def-rate) $\rate = 1$ per year,
 so that
 $\surv(t) = 0.6 + 0.4\,\ef{-t}$.
 To find $t_{\text{med}}$ (@def-median-survival),
@@ -26,4 +26,34 @@ No $t$ satisfies $\ef{-t} \le -0.25$, because $\ef{-t} > 0$ for every $t$.
 The set $\cb{t \ge 0 : \surv(t) \le 0.5}$ is empty,
 so this population has no finite [median survival time](#def-median-survival)
 (by the convention $\inf \emptyset = \infty$, $t_{\text{med}} = \infty$).
+@fig-surv-cure shows that the curve levels off above the line at 0.5.
+
+::::{#fig-surv-cure}
+
+```{r}
+#| label: surv-cure-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Survival probability against time from 0 to 6 years.
+#|   The curve starts at 1, falls quickly at first,
+#|   and levels off just above 0.6.
+#|   A dashed horizontal line at 0.5 stays below the curve.
+ggplot2::ggplot() +
+  ggplot2::geom_function(
+    fun = \(t) 0.6 + 0.4 * exp(-t),
+    xlim = c(0, 6)
+  ) +
+  ggplot2::geom_hline(yintercept = 0.5, linetype = "dashed") +
+  ggplot2::ylim(0, 1) +
+  ggplot2::labs(x = "Time, t (years)", y = "Survival probability, S(t)") +
+  ggplot2::theme_bw()
+```
+
+[Survival function](#def-surv-fn) of the [population](@sds:def-population) in @exm-median-survival-cure,
+where 60% of patients are cured.
+The dashed line marks a [survival probability](#def-surv-fn) of 0.5.
+
+::::
+
 :::

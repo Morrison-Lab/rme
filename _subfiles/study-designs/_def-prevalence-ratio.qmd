@@ -1,0 +1,11 @@
+:::{#def-prevalence-ratio}
+#### Prevalence ratio
+
+The **prevalence ratio** compares the [prevalence](@sds:def-prevalence) of a disease
+in the exposed and unexposed groups
+[@wiktionary_prevalence; @wiktionary_ratio]:
+
+$$
+\prevratiof{E, \neg E} \eqdef \frac{\condPr{S}{E}}{\condPr{S}{\neg E}}
+$$ {#eq-prevalence-ratio}
+:::

@@ -1,0 +1,16 @@
+:::{#exm-diff-loghaz-lincom}
+
+#### Log hazard ratios for 6-MP and placebo
+
+In @exm-ph-also, the [estimated](@sds:def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) for 6-MP is $\eb = `r round(beta_6mp, 2)`$.
+By @thm-diff-loghaz-lincom, the estimated [log hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) are:
+
+- $(1 - 0) \cdot (`r round(beta_6mp, 2)`) = `r round(beta_6mp, 2)`$ for 6-MP compared with placebo
+- $(0 - 1) \cdot (`r round(beta_6mp, 2)`) = `r -round(beta_6mp, 2)`$ for placebo compared with 6-MP
+
+Exponentiating gives [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) of `r round(exp(beta_6mp), 2)` for 6-MP compared with placebo
+and `r round(exp(-beta_6mp), 1)` for placebo compared with 6-MP.
+
+<!-- no-figure: the example compares only two numbers, one for each direction of the comparison -->
+
+:::

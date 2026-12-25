@@ -1,0 +1,34 @@
+```{r}
+#| label: wcgs-cohort-counts
+#| include: false
+library(dplyr)
+library(ggplot2)
+here::here() |>
+  fs::path("Data/wcgs.rda") |>
+  load()
+
+# cases, non-cases and person-years for each behavior type
+wcgs_counts <-
+  wcgs |>
+  summarize(
+    .by = dibpat,
+    cases = sum(chd69 == "Yes"),
+    noncases = sum(chd69 == "No"),
+    total = n(),
+    person_years = sum(time169) / 365.25
+  )
+type_a <- wcgs_counts |> filter(dibpat == "Type A")
+type_b <- wcgs_counts |> filter(dibpat == "Type B")
+
+case_odds <- type_a$cases / type_b$cases
+wcgs_or <- case_odds / (type_a$noncases / type_b$noncases)
+wcgs_rr <- case_odds / (type_a$total / type_b$total)
+wcgs_irr <- case_odds / (type_a$person_years / type_b$person_years)
+stopifnot(
+  all.equal(
+    wcgs_rr,
+    (type_a$cases / type_a$total) / (type_b$cases / type_b$total)
+  )
+)
+fmt <- function(x) format(round(x), big.mark = "{,}")
+```

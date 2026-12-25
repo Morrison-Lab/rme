@@ -1,0 +1,29 @@
+:::{#thm-ph-cuhaz}
+
+#### Cumulative hazards are also proportional to $\cuhaz_0(t)$
+
+If $\haz(t|\vx)= \haz_0(t)\hazfactor(\vx)$, then:
+
+$$
+\cuhaz(t|\vx) = \hazfactor(\vx)\cuhaz_0(t)
+$$ {#eq-ph-cuhaz}
+
+where $\cuhaz_0(t) \eqdef \int_{u=0}^t \haz_0(u)du$ is the [baseline cumulative hazard](#def-base-cuhaz).
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\cuhaz(t|\vx)
+&\eqdef \int_{u=0}^t \haz(u|\vx)du && \text{(definition of cumulative hazard)} \\
+&= \int_{u=0}^t \haz_0(u)\hazfactor(\vx)du && \text{(hypothesis)} \\
+&= \hazfactor(\vx)\int_{u=0}^t \haz_0(u)du && \text{(} \hazfactor(\vx) \text{ does not depend on } u\text{)} \\
+&= \hazfactor(\vx)\cuhaz_0(t) && \text{(definition of } \cuhaz_0(t)\text{)}
+\ea
+$$ {#eq-prf-ph-cuhaz}
+
+:::

@@ -1,0 +1,14 @@
+::: {#def-pha}
+#### Proportional hazards
+
+A conditional probability distribution $p(T|X)$
+has **proportional hazards** if the hazard ratio $\haz(t|\vx_1)/\haz(t|\vx_2)$
+does not depend on $t$.
+Mathematically, it is defined as:
+
+$$
+\frac{\haz(t|\vx_1)}{\haz(t|\vx_2)}
+\eqdef \hr(\vx_1,\vx_2)
+$$ {#eq-proportional-hazards-1}
+
+:::

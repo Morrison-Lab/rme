@@ -1,0 +1,32 @@
+:::{#exm-crossed-re-cov}
+#### Correlations in the penicillin assay
+
+<!-- no-figure: the example divides two estimated variances by their total, which gives two numbers -->
+
+By @thm-crossed-re-cov,
+the [variance](@pds:def-variance) of one measurement is the [sum](@mds:def-summation) of the three [variance components](#def-variance-components).
+With the [estimates](@sds:def-estimate) from @exm-crossed-re, this sum is:
+
+$$
+\ba
+\Var{\Outvar_{ij}}
+&= \sigma_P^2 + \sigma_S^2 + \sigma^2
+&& \text{(first case)}
+\\
+&\approx `r round(penicillin_var[["plate"]], 3)` + `r round(penicillin_var[["sample"]], 3)` + `r round(penicillin_var[["Residual"]], 3)`
+&& \text{(substitute)}
+\\
+&= `r sum(round(penicillin_var, 3))`
+&& \text{(add)}
+\ea
+$$ {#eq-penicillin-var}
+
+Dividing each covariance by this variance gives the correlations:
+
+- two solutions on the same plate: <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
+  $`r round(penicillin_var[["plate"]], 3)` / `r sum(round(penicillin_var, 3))` \approx `r round(penicillin_var[["plate"]] / sum(penicillin_var), 2)`$;
+- the same solution on two plates:
+  $`r round(penicillin_var[["sample"]], 3)` / `r sum(round(penicillin_var, 3))` \approx `r round(penicillin_var[["sample"]] / sum(penicillin_var), 2)`$;
+- different solutions on different plates: $0$. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation -->
+
+:::
