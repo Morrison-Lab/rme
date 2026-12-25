@@ -1,0 +1,105 @@
+:::{#exm-hr-becomes-one}
+#### A hazard ratio of 1 doesn't show that a treatment stopped working
+
+```{r}
+#| label: hr-one-calc
+#| code-fold: true
+hr_one <- list(control = 0.2, early = 0.5, change = 4)
+# hazard and cumulative hazard in the two arms
+hr_one$ratio <- function(t) ifelse(t <= hr_one$change, hr_one$early, 1)
+hr_one$cuhaz0 <- function(t) hr_one$control * t
+hr_one$cuhaz1 <- function(t) {
+  hr_one$control *
+    (hr_one$early * pmin(t, hr_one$change) + pmax(t - hr_one$change, 0))
+}
+hr_one$causal <- function(t, phi) {
+  hr_one$ratio(t) * exp(phi * (hr_one$cuhaz1(t) - hr_one$cuhaz0(t)))
+}
+hr_one$gap <- hr_one$cuhaz1(6) - hr_one$cuhaz0(6)
+hr_one$late <- hr_one$causal(6, phi = 1)
+stopifnot(all.equal(hr_one$late, hr_one$causal(8, phi = 1)))
+```
+
+@martinussen2020subtleties study a trial like this one, with hypothetical numbers.
+The untreated group has a constant [hazard](intro-to-survival-analysis.qmd#def-hazard) of `r hr_one$control` deaths per year.
+The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r hr_one$early` for the first `r hr_one$change` years,
+and 1 from then on.
+It is tempting to conclude that the treatment stops working after year `r hr_one$change`.
+
+Suppose that the conditions of @thm-gamma-frailty-hr hold,
+and that the [frailties](#def-frailty) have [variance](@pds:def-variance) 1.
+After year `r hr_one$change`, the two hazards are equal,
+so the gap between the two [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) no longer changes.
+At any such time $t$:
+
+$$
+\ba
+\condcuhaz{t}{1} - \condcuhaz{t}{0}
+&= \paren{`r hr_one$early` - 1} \cdot `r hr_one$control` \cdot `r hr_one$change`
+\\
+&= `r hr_one$gap`
+\ea
+$$ {#eq-hr-one-gap}
+
+By @thm-gamma-frailty-hr, the [causal hazard ratio](#def-causal-hazard-ratio) is still less than 1:
+
+$$
+\ba
+\hazratio^*(t)
+&= 1 \cdot \expf{1 \cdot \paren{`r hr_one$gap`}}
+\\
+&\approx `r round(hr_one$late, 2)`
+\ea
+$$ {#eq-hr-one-causal}
+
+So for the [always-survivors](#def-always-survivors), the treatment still cuts the hazard by `r round(100 * (1 - hr_one$late))`%.
+The hazard ratio of the two groups hides this benefit,
+because the treatment has kept more frail people alive in the treated group.
+@fig-hr-becomes-one shows the causal hazard ratio for three frailty variances.
+
+::::{#fig-hr-becomes-one}
+
+```{r}
+#| label: hr-becomes-one
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: >
+#|   Three curves of the hazard ratio against years since randomization. With
+#|   frailty variance 0, the ratio is 0.5 until year 4, then jumps to 1. With
+#|   variance 0.5, it falls slowly from 0.5 to about 0.4 at year 4, then
+#|   jumps to about 0.8. With variance 1, it falls to about 0.34 at year 4,
+#|   then jumps to about 0.67. All three are flat after year 4.
+hr_one_curves <- expand.grid(
+  t = seq(0, 8, by = 0.01),
+  phi = c(0, 0.5, 1)
+)
+hr_one_curves$ratio <- with(hr_one_curves, hr_one$causal(t, phi))
+hr_one_curves$variance <- factor(hr_one_curves$phi)
+ggplot(hr_one_curves) +
+  aes(
+    x = t,
+    y = ratio,
+    colour = variance,
+    linetype = variance,
+    group = interaction(variance, t > hr_one$change)
+  ) +
+  geom_line(linewidth = 0.8) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Years since randomization",
+    y = "Causal hazard ratio",
+    colour = "Frailty variance",
+    linetype = "Frailty variance"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Causal hazard ratios](#def-causal-hazard-ratio) in a hypothetical trial, for three [variances](@pds:def-variance) of the [frailty](#def-frailty).
+All three give the same [hazards](intro-to-survival-analysis.qmd#def-hazard) in the two groups,
+so [data](@sds:def-data-set) can't tell them apart.
+With variance 0, everyone has the same frailty,
+and the causal hazard ratio is the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of the two groups.
+
+::::
+:::

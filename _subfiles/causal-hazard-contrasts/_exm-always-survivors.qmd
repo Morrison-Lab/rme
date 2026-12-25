@@ -1,0 +1,52 @@
+:::{#exm-always-survivors}
+#### Five people with known potential event times
+
+<!-- no-figure: the example is one small table -->
+
+```{r}
+#| label: always-survivors-data
+#| code-fold: true
+potential <- data.frame(
+  person = c("A", "B", "C", "D", "E"),
+  t0 = c(1, 2, 4, 5, 6),
+  t1 = c(2, 5, 6, 5, 8)
+)
+cutoff <- 4
+who <- function(keep) paste(potential$person[keep], collapse = ", ")
+```
+
+Suppose that we knew both [potential](causal-inference.qmd#def-potential-outcomes) event times for five people. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+We never do, because each person gets only one of the two treatments.
+
+::::{#tbl-always-survivors}
+
+```{r}
+#| label: always-survivors-table
+#| code-fold: true
+potential |>
+  dplyr::mutate(
+    always = ifelse(t0 >= cutoff & t1 >= cutoff, "yes", "no")
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Person", "Years without treatment", "Years with treatment",
+      paste("Always-survivor at", cutoff, "years?")
+    ),
+    align = "lccc"
+  )
+```
+
+Potential event times for five hypothetical people <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+::::
+
+@tbl-always-survivors gives three groups at `r cutoff` years:
+
+- With treatment, `r who(potential$t1 >= cutoff)` would still be [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+- Without treatment, `r who(potential$t0 >= cutoff)` would still be at risk.
+- The [always-survivors](#def-always-survivors) are `r who(potential$t0 >= cutoff & potential$t1 >= cutoff)`.
+
+A [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) at `r cutoff` years compares the first group to the second.
+Person `r who(potential$t1 >= cutoff & potential$t0 < cutoff)` is in the first group only,
+and is there because of the treatment.
+:::

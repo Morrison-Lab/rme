@@ -1,0 +1,22 @@
+:::{#rem-causal-hr-assumptions}
+#### Limits on learning the effect at one time
+
+- *The [data](@sds:def-data-set) can't choose a curve in @fig-hr-becomes-one.*
+  The trial [estimates](@sds:def-estimate) the two groups' [hazards](intro-to-survival-analysis.qmd#def-hazard),
+  and every [frailty](#def-frailty) [variance](@pds:def-variance) in the figure gives the same two hazards.
+  In their kidney cancer example, @martinussen2020subtleties try several frailty variances,
+  to show how the [causal hazard ratio](#def-causal-hazard-ratio) changes with the choice.
+- *The [independence](@pds:def-cind) assumption can't be tested.*
+  Nobody sees both [potential](causal-inference.qmd#def-potential-outcomes) event times for one person. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  The same authors call the assumption biologically implausible,
+  and changing the frailty variance doesn't check it.
+- *A different design can show when a treatment stops working.*
+  The authors suggest a trial that randomly switches some treated people to the [control](@sds:def-control) treatment at planned times.
+- *Some comparisons don't need a frailty model.*
+  They need neither the independence assumption nor a [distribution](@pds:def-distribution) for the frailty.
+  In a [randomized experiment](causal-inference.qmd#sec-causal-rct), these comparisons describe everyone who started
+  [@martinussen2020subtleties]:
+  [survival curves](intro-to-survival-analysis.qmd#def-surv-fn),
+  the [ratio](@mds:def-ratio) of the two groups' [risks](binary-outcome-associations.qmd#def-risk-epi) by time $t$,
+  and the difference between their [restricted mean survival times](proportional-hazards-models.qmd#def-rmst). <!-- check-term-links: allow: a plain subtraction of two means -->
+:::
