@@ -20,13 +20,17 @@ plotly::plot_ly(
     showlegend = TRUE
   ) |>
   plotly::layout(
-    showlegend = FALSE,
+    legend = list(orientation = "h"),
     margin = list(l = 0, r = 0, t = 0, b = 0),
     scene = list(
       aspectmode = "cube",
       camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-      xaxis = list(title = "Age (yr)", range = hers_ranges$age),
-      yaxis = list(title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI),
+      xaxis = list(
+        title = "Age (yr)", range = hers_ranges$age, nticks = 5
+      ),
+      yaxis = list(
+        title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI, nticks = 5
+      ),
       zaxis = list(title = "LDL (mg/dL)", range = hers_ranges$LDL)
     )
   ) |>
@@ -58,13 +62,17 @@ plotly::plot_ly(
     showlegend = TRUE
   ) |>
   plotly::layout(
-    showlegend = FALSE,
+    legend = list(orientation = "h"),
     margin = list(l = 0, r = 0, t = 0, b = 0),
     scene = list(
       aspectmode = "cube",
       camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-      xaxis = list(title = "Age (yr)", range = hers_ranges$age),
-      yaxis = list(title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI),
+      xaxis = list(
+        title = "Age (yr)", range = hers_ranges$age, nticks = 5
+      ),
+      yaxis = list(
+        title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI, nticks = 5
+      ),
       zaxis = list(title = "LDL (mg/dL)", range = hers_ranges$LDL)
     )
   ) |>

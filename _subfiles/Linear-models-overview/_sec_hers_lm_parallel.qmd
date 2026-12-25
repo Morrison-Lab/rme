@@ -10,7 +10,7 @@ $$ {#eq-hers-parallel}
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_parallel_tbl-hers-lm1.qmd >}}
 
 ```{r}
-#| include: false
+#| code-fold: true
 # One set of axis ranges, so that the panels can be compared.
 hers_ranges <- lapply(hers_plot_data[c("age", "BMI", "LDL")], extendrange)
 
