@@ -43,8 +43,8 @@ Each column reports:
 - **`Chi.sq`** --- the test statistic for "is this smooth different
   from zero?".
 - **`p-value`** --- an *approximate* p-value for that null.
-  The test statistic doesn't have an exact $\chi^2$ [distribution](@pds:def-distribution),
-  so `mgcv` uses an approximation [@wood2013pvalues]. <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test -->
+  The test statistic doesn't have an exact $\chi^2$ [distribution](@pds:def-distribution), <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test -->
+  so `mgcv` uses an approximation [@wood2013pvalues].
   The approximation treats $\l$ as known,
   although $\l$ was selected from the [data](@sds:def-data-set),
   so the p-value may be somewhat too low
