@@ -44,9 +44,9 @@ Steps:
    Finally, add the page to the `render:` list in `_quarto-handout.yml` **if** it belongs in the handout PDF subset (omit supplemental or HTML-only pages such as interactive-diagram appendices).
 3. If the chapter is long, you may split content into includes under `chapters/_subfiles/<slug>/`. Subfiles must NOT start with a heading and must NOT contain a references section.
 4. Confirm it renders: `quarto render chapters/<slug>.qmd --to html`.
-5. The concept map needs no manual step:
-   each render rebuilds `chapters/dependency-graph.json` with `tools/build_dependency_graph.py`,
-   so the map includes the chapter's `def`/`thm`/`lem`/`cor`/`prp` divs.
+5. If the chapter contains `def`/`thm`/`lem`/`cor`/`prp` callout divs,
+   re-run `Rscript data-raw/callout-graph.R` to refresh
+   `inst/extdata/callout-graph.rds` and keep the concept map current.
 
 Style rules (see `.github/instructions/`):
 

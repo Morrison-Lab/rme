@@ -49,15 +49,13 @@ library(ggraph)
 library(ggrepel)
 
 graph_file <- here::here("chapters/dependency-graph.json")
-# The website render builds this file first; other renders build it here.
-if (!file.exists(graph_file)) {
-  builder <- here::here("tools/build_dependency_graph.py")
-  builder_args <- c(
-    builder, "--root", here::here(), "--site", "rme", "--out", graph_file
-  )
-  system2("python3", shQuote(builder_args))
-}
-stopifnot(file.exists(graph_file))
+# Rebuild the file, so that the map never shows an older copy of the notes.
+builder <- here::here("tools/build_dependency_graph.py")
+builder_args <- c(
+  builder, "--root", here::here(), "--site", "rme", "--out", graph_file
+)
+build_status <- system2("python3", shQuote(builder_args), stdout = FALSE)
+stopifnot(build_status == 0)
 graph_data <- jsonlite::fromJSON(graph_file)
 result_nodes <- graph_data$nodes
 
@@ -124,10 +122,10 @@ Results that nothing else uses are omitted from the diagram.
 Node labels are larger for results with more total descendants,
 so the most foundational results are visually prominent.
 The most foundational results (most descendants) appear near the center.
-Long names are abbreviated in the diagram;
+Long names are abbreviated in the diagram.
 @tbl-descendants gives each result's full name.
-Labels are shifted to avoid overlap;
-a gray line connects a shifted label to its node position.
+Labels are shifted to avoid overlap.
+A gray line connects a shifted label to its node position.
 Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.
 
 :::{#fig-concept-map}
@@ -242,8 +240,8 @@ ggraph(layout) +
 Dependency structure of the definitions and results in the notes.
 An arrow points from a result to each result that uses it.
 Color indicates result type (see legend).
-Results with more descendants have larger names;
-they also appear closer to the center.
+Results with more descendants have larger names.
+They also appear closer to the center.
 
 :::
 
