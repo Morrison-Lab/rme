@@ -1,0 +1,10 @@
+:::{#def-balancing-score}
+#### Balancing score
+
+A **balancing score** is a [function](@mcs:def-function) $b(\vec{L})$ of the [covariates](#def-predictors)
+such that the treatment is [conditionally independent](@pds:def-cind) of the covariates given that function
+[@rosenbaum1983central]:
+
+$$A \ind \vec{L} \given b(\vec{L})$$ {#eq-balancing-score}
+
+:::

@@ -1,0 +1,10 @@
+:::{#thm-ps-exchangeability}
+#### Adjusting for the propensity score is enough
+
+If the treatment groups are [exchangeable](#def-exchangeability) given $\vec{L}$,
+then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\vec{L})$
+[@rosenbaum1983central]:
+
+$$A \ind (Y(0), Y(1)) \given e(\vec{L})$$ {#eq-ps-exchangeability}
+
+:::

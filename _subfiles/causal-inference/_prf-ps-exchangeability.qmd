@@ -1,0 +1,22 @@
+::: proof
+As in the proof of @thm-ps-balances,
+it is enough to compare two [probabilities](@pds:def-probability) of treatment.
+Given the [potential outcomes](#def-potential-outcomes) and the score:
+
+$$
+\ba
+\condPr{A = 1}{Y(0), Y(1), e(\vec{L})}
+&= \condE{\condPr{A = 1}{Y(0), Y(1), \vec{L}}}{Y(0), Y(1), e(\vec{L})}
+&& \text{(law of iterated expectations; $e(\vec{L})$ is a function of $\vec{L}$)} \\
+&= \condE{\condPr{A = 1}{\vec{L}}}{Y(0), Y(1), e(\vec{L})}
+&& \text{(exchangeability given $\vec{L}$)} \\
+&= \condE{e(\vec{L})}{Y(0), Y(1), e(\vec{L})}
+&& \text{(definition of the propensity score)} \\
+&= e(\vec{L})
+&& \text{($e(\vec{L})$ is known, given itself)}
+\ea
+$$ {#eq-ps-given-outcomes}
+
+By @eq-ps-given-score,
+the probability of treatment given the score alone is also $e(\vec{L})$.
+:::

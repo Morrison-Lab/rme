@@ -1,0 +1,8 @@
+:::{#thm-ps-balances}
+#### The propensity score is a balancing score
+
+The [propensity score](#def-propensity-score) $e(\vec{L})$ is a [balancing score](#def-balancing-score):
+
+$$A \ind \vec{L} \given e(\vec{L})$$ {#eq-ps-balances}
+
+:::

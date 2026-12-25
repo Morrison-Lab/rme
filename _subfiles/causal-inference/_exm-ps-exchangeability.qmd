@@ -1,0 +1,35 @@
+:::{#exm-ps-exchangeability}
+#### Comparing patients with the same propensity score
+
+<!-- no-figure: the example compares two pairs of means, which the text gives in full. -->
+
+```{r}
+#| label: ps-exchangeability-means
+#| include: false
+y0_mean <- function(rows, arm) {
+  sprintf("%.1f", weighted.mean(rows$mean_y0, rows[[arm]]))
+}
+```
+
+In the [population](@sds:def-population) of @exm-balancing-score,
+suppose that the treatment groups are [exchangeable](#def-exchangeability) given severity and age,
+and that without treatment,
+the [mean](@pds:def-expectation) outcome would be
+`r balance_half$mean_y0[1]` for mild patients aged 65 or over
+and `r balance_half$mean_y0[2]` for severe patients under 65.
+Among the patients whose [propensity score](#def-propensity-score) is 0.5,
+the mean outcome without treatment would then be the same in both groups:
+
+- `r y0_mean(balance_half, "treated")` for the treated;
+- `r y0_mean(balance_half, "untreated")` for the untreated.
+
+So the untreated patients with that score show
+what would have happened to the treated ones.
+
+The whole groups are not comparable in that way.
+With means of `r balance_patients$mean_y0[1]` for mild patients under 65
+and `r balance_patients$mean_y0[4]` for severe patients aged 65 or over,
+the mean outcome without treatment would be `r y0_mean(balance_patients, "treated")` for all treated patients
+and `r y0_mean(balance_patients, "untreated")` for all untreated ones.
+
+:::

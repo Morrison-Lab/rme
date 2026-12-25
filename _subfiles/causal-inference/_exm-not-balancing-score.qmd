@@ -1,0 +1,14 @@
+:::{#exm-not-balancing-score}
+#### Severity alone is not a balancing score
+
+<!-- no-figure: the middle panel of the figure in the example before this one shows these two groups. -->
+
+In the [population](@sds:def-population) of @exm-balancing-score,
+severity is also a [function](@mcs:def-function) of the [covariates](#def-predictors).
+Among the mild patients, though,
+`r balance_pct(balance_mild$treated[2], sum(balance_mild$treated))` of the treated are 65 or over,
+compared with `r balance_pct(balance_mild$untreated[2], sum(balance_mild$untreated))` of the untreated.
+Age still depends on the treatment given severity,
+so severity is not a [balancing score](#def-balancing-score).
+
+:::
