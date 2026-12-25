@@ -10,10 +10,10 @@ boy_mean <- 2860
 boy_weight <- bw$weight[bw$sex == "male" & bw$age == 38][[1]]
 ```
 
-We never know the true mean of a subpopulation in real [data](@sds:def-data-set),
+The true mean of a group of babies is unknown in practice,
 so suppose that boys born at 38 weeks weigh `r boy_mean` g on average.
-One boy in the birthweight data was born at 38 weeks and weighed `r boy_weight` g.
-His deviation is
+One boy in the birthweight [data](@sds:def-data-set) was born at 38 weeks and weighed `r boy_weight` g.
+His [deviation](#def-deviation-subpop-mean) is
 $`r boy_weight` - `r boy_mean` = `r boy_weight - boy_mean`$ g:
 he weighed `r abs(boy_weight - boy_mean)` g less than the supposed mean.
 :::

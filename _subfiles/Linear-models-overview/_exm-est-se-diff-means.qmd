@@ -19,11 +19,11 @@ se_each <- predict(
 )$se.fit
 ```
 
-The estimated [variance](@pds:def-variance) is `r round(se_diff_var)` g$^2$,
+The [estimated](@sds:def-estimate) [variance](@pds:def-variance) is `r round(se_diff_var)` g$^2$,
 so the [standard error](@sds:def-standard-error) is
 $\sqrt{`r round(se_diff_var)`} = `r round(sqrt(se_diff_var), 1)`$ g.
 It is larger than the standard error of either mean
 (`r round(se_each[[1]], 1)` g for boys and `r round(se_each[[2]], 1)` g for girls),
-because this model estimates each mean from different babies,
-so the variances of the two means add up.
+because this model computes the two means from different babies,
+so their variances add up.
 :::

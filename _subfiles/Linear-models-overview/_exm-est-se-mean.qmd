@@ -4,7 +4,7 @@
 <!-- no-figure: the example evaluates one matrix product. -->
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-a boy born at 40 weeks has covariate vector $\vx = \tp{(1, 1, 40, 40)}$:
+a boy born at 40 weeks has the [covariate](@sds:def-covariate) values $\vx = \tp{(1, 1, 40, 40)}$:
 the [intercept term](@mds:def-intercept), male, age, and their product.
 
 ```{r}
@@ -19,7 +19,7 @@ se_mean_predict <- predict(
 )$se.fit
 ```
 
-The estimated [variance](@pds:def-variance) $\qform{\hat{\Sigma}}{\vx}$ is `r round(se_mean_var)` g$^2$,
+The [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\qform{\hat{\Sigma}}{\vx}$ is `r round(se_mean_var)` g$^2$,
 so the [standard error](@sds:def-standard-error) is
 $\sqrt{`r round(se_mean_var)`} = `r round(sqrt(se_mean_var), 1)`$ g.
 `predict()` reports the same value, `r round(se_mean_predict, 1)` g.
