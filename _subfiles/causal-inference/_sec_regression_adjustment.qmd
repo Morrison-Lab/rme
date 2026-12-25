@@ -50,7 +50,7 @@ G-computation is easily generalized to:
 ## Regression adjustment in linear models {#sec-causal-linear-adjustment}
 
 When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var)
-and the regression model is linear
+and the [regression model](#def-regression-model) is linear
 with no treatment-covariate [interactions](#def-interaction),
 G-computation simplifies to the
 **adjusted treatment coefficient** from a [linear regression](Linear-models-overview.qmd#def-lm-general-form):

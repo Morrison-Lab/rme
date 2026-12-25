@@ -9,7 +9,8 @@
 Suppose that [consistency](#def-consistency),
 conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
 and [positivity](#def-positivity) hold.
-Suppose also that the true [conditional mean](@pds:def-cond-expectation) of the [outcome](#def-outcome) is linear,
+Suppose also that the true [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar, \vec{L}}$
+of the [outcome](#def-outcome) is linear,
 with an [interaction](#def-interaction) between the treatment and each [covariate](#def-predictors),
 for $a \in \{0, 1\}$ and every possible $\vec{l}$:
 
