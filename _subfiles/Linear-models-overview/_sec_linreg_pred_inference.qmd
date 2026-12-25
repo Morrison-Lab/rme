@@ -85,7 +85,7 @@ bw_lm2 |>
 The confidence bands in @fig-pred-int are visibly narrower
 near the center of the gestational age range.
 To understand why,
-we first look at a model with gestational age $a$ as its only covariate.
+we first look at a model with gestational age $a$ as its only [covariate](@sds:def-covariate).
 
 {{< slidebreak >}}
 

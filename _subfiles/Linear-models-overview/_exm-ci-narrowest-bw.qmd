@@ -1,5 +1,5 @@
 :::{#exm-ci-narrowest-bw}
-#### Where the birthweight confidence bands are narrowest
+#### The birthweight confidence bands are narrowest at the average gestational age
 
 @fig-ci-narrowest-bw shows the regression of birthweight on gestational age alone.
 Its [confidence band](@sds:def-confidence-interval) is narrowest at the average age, `r round(age_mean, 1)` weeks:
@@ -20,7 +20,7 @@ ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
   ggplot2::labs(x = "Gestational age (weeks)", y = "Birthweight (g)")
 ```
 
-Fitted line of birthweight on gestational age, with its 95% [confidence band](@sds:def-confidence-interval) and a dashed line at the average age
+[Fitted](@sds:def-fitted-model) line of birthweight on gestational age, with its 95% [confidence band](@sds:def-confidence-interval) and a dashed line at the average age
 
 :::
 

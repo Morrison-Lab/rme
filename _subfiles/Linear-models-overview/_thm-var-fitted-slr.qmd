@@ -1,7 +1,7 @@
 :::{#thm-var-fitted-slr}
 #### In simple linear regression, the variance of the estimated mean grows with the squared distance from the average covariate value
 
-Suppose that a [simple linear regression](@sds:def-slr) model with an [intercept term](@mds:def-intercept) holds for $\nobs$ [observations](@sds:def-observation)
+Suppose that a [simple linear regression model](@sds:def-slr) with an [intercept term](@mds:def-intercept) holds for $\nobs$ [observations](@sds:def-observation)
 with [covariate](@sds:def-covariate) values $a_1, \ldots, a_{\nobs}$ that are not all equal.
 Let $\smean{a} \eqdef \frac{1}{\nobs}\sumin a_i$ be the [sample mean](@sds:def-sample-mean) of these values,
 and let $S_{AA} \eqdef \sumin \sqf{a_i - \smean{a}}$ be their [centered sum of squares](@sds:def-centered-sums).
@@ -36,7 +36,7 @@ $$
 \ea
 $$ {#eq-var-fitted-slr-qform}
 
-*The matrix.*
+*The [matrix](@lads:def-matrix).*
 The [rows](@lads:def-matrix-row) of $\mX$ are $(1, a_i)$, so:
 
 $$
@@ -70,7 +70,8 @@ $$
 $$ {#eq-slr-xtx-det}
 
 The last step is the [expansion of the centered sum of squares](@sds:lem-sxx-expand).
-Since the $a_i$ are not all equal, $S_{AA} > 0$, so the [inverse](@lads:def-matrix-inverse) exists:
+Since the $a_i$ are not all equal, $S_{AA} > 0$, so the determinant is not zero and $\stprod{\mX}$ is [invertible](@lads:def-invertible-matrix).
+Its [inverse](@lads:def-matrix-inverse) is:
 
 $$
 \inv{\stprod{\mX}}
@@ -79,8 +80,8 @@ $$
 $$ {#eq-slr-xtx-inv}
 
 *The [quadratic form](@lads:def-quadratic-form).*
-The same [expansion](@sds:lem-sxx-expand), solved for the sum of squares, is $\sumin a_i^2 = S_{AA} + \nobs\smean{a}^2$.
-We use it in the sixth step:
+In the sixth step we substitute $\sumin a_i^2 = S_{AA} + \nobs\smean{a}^2$,
+which is the same [expansion](@sds:lem-sxx-expand) rearranged:
 
 $$
 \ba

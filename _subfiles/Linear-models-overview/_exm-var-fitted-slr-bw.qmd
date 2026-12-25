@@ -25,6 +25,6 @@ slr_variances <- slr_ages |>
 slr_variances
 ```
 
-The formula agrees with `predict()`.
+@eq-var-fitted-slr agrees with `predict()`.
 Four weeks from the average age, the variance is `r round(slr_variances$by_formula[3] / slr_variances$by_formula[1], 1)` times as large as at the average age.
 :::

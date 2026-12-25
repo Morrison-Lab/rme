@@ -9,21 +9,21 @@ $$
 = \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
 $$ {#eq-se-fitted-slr}
 
-This [standard error](@sds:def-SE) is smallest at the average covariate value,
-and it increases with the distance from that average.
+This [standard error](@sds:def-SE) is smallest at the average [covariate](@sds:def-covariate) value,
+and it increases with the [distance](@lads:def-euclidean-distance) from that average.
 The [confidence interval for the mean](#thm-ci-mean) is narrowest at the average covariate value as well.
 :::
 
 ::: proof
 The [standard error](@sds:def-SE) is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance) in @eq-var-fitted-slr,
 with $\s$ replaced by its [estimate](@sds:def-estimate) $\es$.
-Under the square root, only the squared distance $\sqf{a - \smean{a}}$ depends on $a$.
-This squared distance is zero at the average covariate value and positive at every other value,
+Under the square root, only the squared [distance](@lads:def-euclidean-distance) $\sqf{a - \smean{a}}$ depends on $a$.
+This squared distance is zero at the average [covariate](@sds:def-covariate) value and positive at every other value,
 and it increases with the distance.
 A larger number has a larger square root,
 so the standard error increases with the distance too.
 
-The half-width of the [confidence interval](@sds:def-confidence-interval) is this standard error times a [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist).
+The [half-width](@sds:def-margin-error) of the [confidence interval](@sds:def-confidence-interval) is this standard error times a [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist).
 The quantile does not depend on $a$,
-so the interval is narrowest where the standard error is smallest.
+so the [interval](@mcs:def-interval) is narrowest where the standard error is smallest.
 :::
