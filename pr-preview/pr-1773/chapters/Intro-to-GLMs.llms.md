@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:39:28 (UTC)
+Last modified: 2026-12-25: 7:31:50 (UTC)
 
 # 1 Introduction
 
@@ -101,7 +101,7 @@ Epi 204 is a course on **regression modeling**.
 >
 > Epi 202, Epi 203, and Sta 108 are prerequisites for this course. If you haven’t passed one of these courses, talk to me ASAP.
 
-### 3.0.1 Epi 202: probability models
+## 3.1 Epi 202: probability models
 
 - Probability distributions
   - [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)
@@ -113,7 +113,7 @@ Epi 204 is a course on **regression modeling**.
 
 - Characteristics of probability distributions
   - [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), median, mode, [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
-  - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](../chapters/count-regression.llms.md#def-overdispersion)
+  - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion)
 
 ------------------------------------------------------------------------
 
@@ -124,7 +124,7 @@ Epi 204 is a course on **regression modeling**.
   - Laws of Large Numbers
   - [Central Limit Theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) for the mean of an iid sample
 
-### 3.0.2 Epi 203: inference for one or several homogenous populations
+## 3.2 Epi 203: inference for one or several homogenous populations
 
 - the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) inference framework:
   - [likelihood functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
@@ -156,9 +156,7 @@ For all of these prerequisite concepts and quantities, and especially for confid
 - how to compute them
 - how to interpret them
 
-------------------------------------------------------------------------
-
-### 3.0.3 Stat 108: linear regression models
+## 3.3 Stat 108: linear regression models
 
 - building models for Gaussian outcomes
   - multiple predictors
@@ -394,6 +392,8 @@ ggpenguins |> print()
 > Figure 4: Palmer penguins - multiple groups
 
 ## 6.6 Modeling non-Gaussian outcomes
+
+[Figure 5](#fig-beetles-mortality) shows an [outcome](#def-outcome) that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
 
 > **NOTE:**
 >
@@ -1304,7 +1304,7 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 >
 > **Definition 13 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 12](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[9, Ch. 7\]](#ref-dunn2018generalized) and 8.
 
-If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1; a ratio well above 1 suggests [overdispersion](../chapters/count-regression.llms.md#def-overdispersion) [\[9, Ch. 7\]](#ref-dunn2018generalized). The [count regression chapter](../chapters/count-regression.llms.md) returns to overdispersion.
+If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[9, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
 > **NOTE:**
 >
@@ -1550,7 +1550,7 @@ The choice of statistical model depends on several considerations, primary among
 
 - If the outcome is a [count](https://morrison-lab.github.io/sds/data.html#def-count), we can use [Poisson regression](../chapters/count-regression.llms.md).
 
-- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/count-regression.llms.md#def-overdispersion) Poisson models.
+- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
 
 - Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
