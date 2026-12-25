@@ -14,7 +14,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: this page holds the overdispersion and zero-inflation sections of the Models for Count Outcomes page and adds no topic; that page's sources cover it -->
+<!-- check-sources-record: allow: the overdispersion and zero-inflation sections come from the Models for Count Outcomes page, whose sources cover them, and the hurdle section cites its own sources, Mullahy (1986) and Zeileis, Kleiber and Jackman (2008) -->
 
 A [Poisson regression model](count-regression.qmd#def-poisson-reg) sets the [variance](@pds:def-variance) of a [count](@sds:def-count) equal to its [mean](@pds:def-expectation).
 Observed counts often vary more than that,

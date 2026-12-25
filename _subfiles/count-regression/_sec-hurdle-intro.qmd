@@ -1,4 +1,4 @@
-A [zero-inflated model](#def-zip-reg) draws its zeros from two sources:
+A [zero-inflated Poisson model](#def-zip-reg) draws its zeros from two sources:
 the [structural zeros](#def-zip-reg),
 and the [Poisson](@pds:def-poisson) [counts](@sds:def-count) that happen to equal zero.
 A hurdle model [@mullahy1986specification] has only one source of zeros.

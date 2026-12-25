@@ -1,11 +1,12 @@
 ::: proof
 Let $W \sim \Pois(\mean_0)$ and let $\outvar \geq 1$.
+Starting from the definition, @eq-def-ztp:
 
 $$
 \ba
 \Prf{\Outvar = \outvar}
 &= \condPr{W = \outvar}{W > 0}
-&& \text{(definition)} \\
+&& \text{(zero-truncated Poisson)} \\
 &= \frac{\Prf{W = \outvar, W > 0}}{\Prf{W > 0}}
 && \text{(conditional probability)} \\
 &= \frac{\Prf{W = \outvar}}{\Prf{W > 0}}

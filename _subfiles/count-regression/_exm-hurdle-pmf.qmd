@@ -14,14 +14,17 @@ hurdle_pmf <- ifelse(
   1 - hurdle_pi,
   hurdle_pi * dpois(hurdle_y, hurdle_mean0) / (1 - exp(-hurdle_mean0))
 )
-hurdle_overall_mean <- hurdle_pi * hurdle_mean0 / (1 - exp(-hurdle_mean0))
+# the mean count: a sum over the possible counts, cut off at 100
+hurdle_overall_mean <- sum(
+  1:100 * hurdle_pi * dpois(1:100, hurdle_mean0) / (1 - exp(-hurdle_mean0))
+)
 ```
 
 The [probabilities](@pds:def-probability) of 0, 1, and 2 shared syringes are
 `r paste(round(hurdle_pmf[1:3], 3), collapse = ", ")`.
 @fig-hurdle-pmf compares the model with a [Poisson distribution](@pds:def-poisson) that has the same mean.
 The hurdle model puts more probability on zero and on counts of 3 or more,
-and less on 1.
+and less on 1 and 2.
 
 ::: {#fig-hurdle-pmf}
 

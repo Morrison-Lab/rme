@@ -15,13 +15,14 @@ $$
 \ea
 $$ {#eq-ztp-mean-proof-total}
 
-The [zero-truncated Poisson distribution](#def-zero-truncated-poisson) is the [distribution](@pds:def-distribution) of $W$ given $W > 0$, so:
+The [zero-truncated Poisson distribution](#def-zero-truncated-poisson) is the [distribution](@pds:def-distribution) of $W$ given $W > 0$,
+so we divide @eq-ztp-mean-proof-total by $\Prf{W > 0}$:
 
 $$
 \ba
 \Ef{\Outvar}
 &= \condE{W}{W > 0}
-&& \text{(definition)} \\
+&& \text{(zero-truncated Poisson)} \\
 &= \frac{\Ef{W}}{\Prf{W > 0}}
 && \text{(divide by } \Prf{W > 0} \text{)} \\
 &= \frac{\mean_0}{\Prf{W > 0}}

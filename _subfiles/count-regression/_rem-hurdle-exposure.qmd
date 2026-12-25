@@ -7,5 +7,7 @@ That assumption is stronger than the matching one in the [zero-inflated Poisson 
 There, a longer exposure still makes a zero less probable,
 because the [Poisson](@pds:def-poisson) part can produce a zero too.
 When exposure magnitudes differ between people,
-include $\logf{t}$ as a [covariate](@sds:def-covariate) in the first part of the hurdle model.
+we can extend the hurdle model
+by adding $\logf{t}$ as a [covariate](@sds:def-covariate) in its first part,
+so that the probability of a positive count depends on $t$ too.
 :::
