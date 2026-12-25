@@ -1,0 +1,35 @@
+::: {#exr-prac-linreg-lik-log}
+#### Log-likelihood for simple linear regression
+
+Consider the model and the [likelihood](@sds:def-lik) of [Exercise @exr-prac-linreg-lik],
+and let $\RSS = \sum_{i=1}^{\nobs} (\outvar_i - \mean_i)^2$.
+The [log-likelihood](@sds:def-loglik) of this model simplifies to
+
+$$
+\llik
+= -\frac{n}{2}\logf{2\pi\sigma^2}
+  - \frac{1}{2\sigma^2}\RSS.
+$$ {#eq-prac-linreg-lik-simplified}
+
+Write the log-likelihood $\llik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
+and show that it simplifies to @eq-prac-linreg-lik-simplified.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\llik
+&= \sum_{i=1}^n \logf{(2\pi\sigma^2)^{-1/2}\expf{-\frac{(y_i-\mu_i)^2}{2\sigma^2}}}
+\\
+&= -\frac{n}{2}\logf{2\pi\sigma^2}
+   - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \mu_i)^2
+\\
+&= -\frac{n}{2}\logf{2\pi\sigma^2}
+   - \frac{\RSS}{2\sigma^2}
+\ea
+$$
+
+:::

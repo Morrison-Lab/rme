@@ -1,0 +1,29 @@
+::: {#exr-prac-coef-interp}
+#### Interpreting regression coefficients
+(adapted from @kleinbaum2014applied, Chapters 5--6, and @vittinghoff2e, Chapter 4)
+
+Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+
+$$
+\E{Y \mid X_1, X_2}
+= \beta_0 + \beta_1 X_1 + \beta_2 X_2,
+$$
+
+where $Y$ is diastolic blood pressure (mmHg),
+$X_1$ is age (years),
+and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker).
+Suppose the estimates are $\hat\beta_0 = 55$, $\hat\beta_1 = 0.4$, $\hat\beta_2 = 6$.
+
+Interpret $\est{\regcoef}_0$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$\hat\beta_0 = 55$ mmHg is the estimated mean diastolic blood pressure
+among non-smokers ($X_2 = 0$) aged zero ($X_1 = 0$).
+This prediction is an extrapolation beyond the observed range of ages
+and may not be a meaningful quantity on its own.
+
+:::

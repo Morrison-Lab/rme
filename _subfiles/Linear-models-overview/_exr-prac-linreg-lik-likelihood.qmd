@@ -1,0 +1,24 @@
+::: {#exr-prac-linreg-lik}
+#### Likelihood for simple linear regression
+(adapted from @kleinbaum2014applied, Chapter 6, and @dobson4e, Chapter 6)
+
+Suppose $Y_i \mid x_i \simind \Normal(\mu_i, \sigma^2)$,
+where $\mu_i = \beta_0 + \beta_1 x_i$.
+
+Write the [likelihood](@sds:def-lik) $\Lik(\regcoef_0, \regcoef_1, \sigma^2; \vy, \vx)$
+for observed data $(y_i, x_i)$, $i = 1, \ldots, n$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\Lik(\beta_0, \beta_1, \sigma^2; \vy, \vx)
+= \prod_{i=1}^n (2\pi\sigma^2)^{-1/2}
+  \expf{-\frac{(y_i - \mu_i)^2}{2\sigma^2}}
+$$
+
+where $\mu_i = \beta_0 + \beta_1 x_i$.
+
+:::

@@ -1,0 +1,31 @@
+::: {#exr-prac-r2}
+#### Coefficient of determination
+(adapted from @kleinbaum2014applied, Chapter 7)
+
+In the [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) of $Y$ on $X$,
+define:
+
+$$
+\text{TSS} = \sum_{i=1}^n (y_i - \bar{y})^2, \qquad
+\text{RSS} = \sum_{i=1}^n (y_i - \hat{y}_i)^2, \qquad
+R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}.
+$$
+
+Explain in words what $\text{TSS}$, $\text{RSS}$, and $R^2$ measure.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+- $\text{TSS}$ ([total sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-tss)): the total variability in $Y$ around its sample mean $\bar{y}$,
+  ignoring the predictor $X$.
+- $\text{RSS}$ ([residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)): the residual variability in $Y$ remaining
+  after accounting for the linear regression on $X$.
+  Smaller values indicate a better-fitting model.
+- $R^2$: the proportion of the total variability in $Y$ explained by
+  the linear regression on $X$.
+  $R^2 = 0$ means $X$ explains none of the variation;
+  $R^2 = 1$ means $X$ perfectly predicts $Y$.
+
+:::
