@@ -1,13 +1,16 @@
 :::{#sol-count-design-se}
 Let $D_k$ be the [sum](@mds:def-summation) of the $\nobs / 2$ [counts](@sds:def-count) in group $k$ of the trial in @exr-count-design-se.
 Its [expected value](@pds:def-expectation) is $\nobs \mean_k / 2$.
-The [quasipoisson standard error](#def-quasipoisson) is $\sqrt{\param}$ times the [Poisson one](count-regression.qmd#thm-pois-two-group-se):
+The [quasipoisson standard error](#def-quasipoisson) is the [Poisson one](count-regression.qmd#thm-pois-two-group-se) times the [square root](@mds:def-square-root) of $\eparam$,
+the [estimate](@sds:def-estimate) of $\param$:
 
 $$
 \ba
 \ese{\eb_1}
-&\approx \sqrt{\param} \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
-\\ &\quad \text{(standard error with dispersion } \param \text{)}
+&= \sqrt{\eparam} \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
+\\ &\quad \text{(quasipoisson standard error)}
+\\ &\approx \sqrt{\param} \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
+\\ &\quad \text{(replace } \eparam \text{ with } \param \text{)}
 \\ &\approx \sqrt{\param} \sqrt{\frac{1}{\nobs \mean_0 / 2} + \frac{1}{\nobs \mean_1 / 2}}
 \\ &\quad \text{(use the expected sums)}
 \\ &= \sqrt{\param} \sqrt{\frac{2}{\nobs \mean_0} + \frac{2}{\nobs \mean_1}}

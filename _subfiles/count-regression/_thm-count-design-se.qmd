@@ -3,7 +3,8 @@
 
 A trial assigns half of its $\nobs$ people to group 0 and the other half to group 1.
 Every person is followed for the same length of time.
-In group $k$, each person's [count](@sds:def-count) has [mean](@pds:def-expectation) $\mean_k$.
+Each person's [count](@sds:def-count) is [independent](@pds:def-indpt) of the others.
+In group $k$, the count has [mean](@pds:def-expectation) $\mean_k$.
 The [variance](@pds:def-variance) of the count is $\param \mean_k$.
 A [quasipoisson regression](#def-quasipoisson) gives the [estimate](@sds:def-estimate) $\eb_1$ of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) $\b_1 = \logf{\mean_1 / \mean_0}$.
 If $\nobs$ is large, the [standard error](@sds:def-SE) of $\eb_1$ is approximately this [square root](@mds:def-square-root):

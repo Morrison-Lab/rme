@@ -3,11 +3,17 @@
 
 A trial assigns half of its $\nobs$ people to group 0 and the other half to group 1.
 Every person is followed for the same length of time.
-In group $k$, each person's [count](@sds:def-count) has [mean](@pds:def-expectation) $\mean_k$.
-The [variance](@pds:def-variance) of the count is $\param \mean_k$.
-A [quasipoisson regression](#def-quasipoisson) gives the [estimate](@sds:def-estimate) $\eb_1$ of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) $\b_1 = \logf{\mean_1 / \mean_0}$.
+Each person has a [count](@sds:def-count),
+and the counts are [independent](@pds:def-indpt):
 
-Before the trial starts, we replace each group's [sum](@mds:def-summation) of counts with its [expected value](@pds:def-expectation).
+- $\mean_k$ is the [mean](@pds:def-expectation) of a count in group $k$.
+- $\param \mean_k$ is the [variance](@pds:def-variance) of a count in group $k$, with the same dispersion $\param$ in both groups.
+- $\b_1 = \logf{\mean_1 / \mean_0}$ is the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns).
+- $\eb_1$ is its [estimate](@sds:def-estimate) from a [quasipoisson regression](#def-quasipoisson).
 
-Find the approximate [standard error](@sds:def-SE) of $\eb_1$ after this replacement.
+Before the trial starts, we have no counts and no estimate of $\param$.
+So we replace each group's [sum](@mds:def-summation) of counts with its [expected value](@pds:def-expectation),
+and the estimate of $\param$ with $\param$ itself.
+
+Find the approximate [standard error](@sds:def-SE) of $\eb_1$ after these replacements.
 :::

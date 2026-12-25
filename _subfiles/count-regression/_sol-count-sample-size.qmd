@@ -2,12 +2,13 @@
 In the trial of @exr-count-sample-size,
 exchanging the names of the two groups changes the sign of $\b_1$ and nothing else.
 So we suppose that $\b_1 > 0$.
-Let $s$ be the [standard error](@sds:def-SE) in @eq-thm-count-design-se.
-In a large [sample](@sds:def-sample), $\eb_1 / s$ is approximately [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\b_1 / s$ and [variance](@pds:def-variance) 1.
-The [Wald test](@sds:def-wald-test) rejects the [null hypothesis](@sds:def-null-hypothesis)
+Let $s$ be the planned [standard error](@sds:def-SE) in @eq-thm-count-design-se.
+In a large trial, the standard error in the [Wald test](@sds:def-wald-test) is close to $s$.
+Then $\eb_1 / s$ is approximately [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\b_1 / s$ and [variance](@pds:def-variance) 1.
+This [Wald test](@sds:def-wald-test) rejects the [null hypothesis](@sds:def-null-hypothesis)
 if $\eb_1 / s$ is above $z_{1 - \alpha/2}$ or below $-z_{1 - \alpha/2}$.
-With $\b_1 > 0$, the second case is so rare
-that we ignore it:
+If the [power](@sds:def-power) is well above $\alpha$, the second case is rare compared with the first,
+and we ignore it:
 
 $$
 \ba
@@ -23,20 +24,21 @@ $$
 \ea
 $$ {#eq-sol-count-sample-size-power}
 
-So $\b_1 / s - z_{1 - \alpha/2}$ is approximately the [quantile](@pds:def-quantile-function) $z_\gamma$.
+So $\b_1 / s - z_{1 - \alpha/2}$ is approximately the [quantile](@pds:def-quantile-function) $z_\gamma$,
+because $\normcdf\paren{z_\gamma} = \gamma$.
 We solve for $\nobs$:
 
 $$
 \ba
-\frac{\b_1}{s} - z_{1 - \alpha/2} &= z_\gamma
-\\ &\quad \text{(the quantile of the power)}
-\\ \frac{\b_1}{s} &= z_{1 - \alpha/2} + z_\gamma
+\frac{\b_1}{s} - z_{1 - \alpha/2} &\approx z_\gamma
+\\ &\quad \text{(definition of the quantile } z_\gamma \text{)}
+\\ \frac{\b_1}{s} &\approx z_{1 - \alpha/2} + z_\gamma
 \\ &\quad \text{(add } z_{1 - \alpha/2} \text{)}
-\\ \frac{\b_1^2}{s^2} &= \paren{z_{1 - \alpha/2} + z_\gamma}^2
+\\ \frac{\b_1^2}{s^2} &\approx \paren{z_{1 - \alpha/2} + z_\gamma}^2
 \\ &\quad \text{(square both sides)}
-\\ \frac{\nobs \b_1^2}{2 \param \paren{1/\mean_0 + 1/\mean_1}} &= \paren{z_{1 - \alpha/2} + z_\gamma}^2
+\\ \frac{\nobs \b_1^2}{2 \param \paren{1/\mean_0 + 1/\mean_1}} &\approx \paren{z_{1 - \alpha/2} + z_\gamma}^2
 \\ &\quad \text{(substitute } s^2 \text{)}
-\\ \nobs &= \frac{2 \param \paren{1/\mean_0 + 1/\mean_1} \paren{z_{1 - \alpha/2} + z_\gamma}^2}{\b_1^2}
+\\ \nobs &\approx \frac{2 \param \paren{1/\mean_0 + 1/\mean_1} \paren{z_{1 - \alpha/2} + z_\gamma}^2}{\b_1^2}
 \\ &\quad \text{(multiply by } 2 \param \paren{1/\mean_0 + 1/\mean_1} / \b_1^2 \text{)}
 \ea
 $$ {#eq-sol-count-sample-size}

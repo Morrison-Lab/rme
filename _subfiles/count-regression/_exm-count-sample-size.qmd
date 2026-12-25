@@ -23,9 +23,11 @@ If we had assumed a [Poisson distribution](@pds:def-poisson),
 which has a dispersion of 1,
 we would have asked for only `r n_poisson`.
 
-@thm-count-sample-size rests on large-[sample](@sds:def-sample) approximations,
+The answer rests on large-[sample](@sds:def-sample) approximations,
 and these [counts](@sds:def-count) are very skewed.
-So we check it by simulating trials with [negative binomial](@pds:def-nb) counts:
+So we simulate trials and test each one with [quasipoisson regression](#def-quasipoisson).
+The simulated counts have a [negative binomial distribution](@pds:def-nb) in each group,
+with a variance that is exactly 30 times the group's mean, as @thm-count-sample-size assumes:
 
 ```{r}
 #| code-fold: true
@@ -60,7 +62,7 @@ power_trial <- power_grid$simulated[power_grid$n == n_trial]
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or slightly above the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9."
+#| fig-alt: "Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9."
 library(ggplot2)
 data.frame(n = 100:600) |>
   dplyr::mutate(power = approx_power(n, 10, 5, 30)) |>
@@ -70,6 +72,7 @@ data.frame(n = 100:600) |>
   geom_point(data = power_grid, aes(y = simulated), color = "red", size = 2) +
   geom_vline(xintercept = n_trial, linetype = "dashed") +
   geom_hline(yintercept = 0.9, linetype = "dashed") +
+  expand_limits(x = 0) +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Number of people in the trial", y = "Power") +
   theme_bw()
