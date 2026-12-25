@@ -65,6 +65,7 @@ book:
        - chapters/fitting-proportional-hazards-models.qmd
        - chapters/building-cox-models.qmd
        - chapters/additive-hazards-models.qmd
+       - chapters/causal-hazard-contrasts.qmd
        - chapters/parametric-survival-models.qmd
     - part: "Review"
       chapters:

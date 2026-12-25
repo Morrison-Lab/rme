@@ -43,6 +43,7 @@ project:
     - chapters/fitting-proportional-hazards-models.qmd
     - chapters/building-cox-models.qmd
     - chapters/additive-hazards-models.qmd
+    - chapters/causal-hazard-contrasts.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
@@ -167,6 +168,8 @@ website:
             href: chapters/building-cox-models.qmd
           - text: "Additive Hazards Models"
             href: chapters/additive-hazards-models.qmd
+          - text: "Causal Effects and Hazards"
+            href: chapters/causal-hazard-contrasts.qmd
           - text: "Parametric Survival Models"
             href: chapters/parametric-survival-models.qmd
           - text: "---"
@@ -250,6 +253,7 @@ website:
           - chapters/fitting-proportional-hazards-models.qmd
           - chapters/building-cox-models.qmd
           - chapters/additive-hazards-models.qmd
+          - chapters/causal-hazard-contrasts.qmd
           - chapters/parametric-survival-models.qmd
       - section: "Review"
         contents:

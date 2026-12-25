@@ -1,0 +1,89 @@
+:::{#exm-ph-log-surv-ratio}
+#### Remission in the 6-MP leukemia trial
+
+```{r}
+#| label: sixmp-cox
+#| code-fold: show
+data(drug6mp, package = "KMsurv")
+sixmp <- data.frame(
+  weeks = c(drug6mp$t1, drug6mp$t2),
+  relapse = c(rep(1, nrow(drug6mp)), drug6mp$relapse),
+  treated = rep(c(0, 1), each = nrow(drug6mp))
+)
+sixmp_cox <- survival::coxph(
+  survival::Surv(weeks, relapse) ~ treated,
+  data = sixmp
+)
+```
+
+```{r}
+#| label: sixmp-surv
+#| code-fold: true
+stopifnot(sixmp_cox$iter < 20)
+sixmp_hr <- exp(coef(sixmp_cox)[["treated"]])
+sixmp_fit <- survival::survfit(sixmp_cox, newdata = data.frame(treated = 0:1))
+sixmp_at_ten <- summary(sixmp_fit, times = 10)$surv[1, ]
+stopifnot(all.equal(log(sixmp_at_ten[[2]]) / log(sixmp_at_ten[[1]]), sixmp_hr))
+# show the logs of the rounded probabilities, so readers can check them:
+sixmp_logs <- sprintf("%.3f", log(round(sixmp_at_ten, 3)))
+```
+
+@freireich1963effect randomized children in remission from acute leukemia
+to the drug 6-mercaptopurine (6-MP) or to a placebo.
+The [outcome](Intro-to-GLMs.qmd#def-outcome) is the number of weeks until relapse.
+Each child was matched with another child,
+and one of the two was [chosen at random](@pds:def-random-choice) to get the drug.
+This example ignores the matching to keep the model simple.
+A [Cox model](proportional-hazards-models.qmd#def-ph-model) [estimates](@sds:def-estimate) that the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r round(sixmp_hr, 2)`, 6-MP versus placebo.
+
+By @thm-ph-log-surv-ratio, we can read this number without conditioning on who is still in remission.
+At 10 weeks, the model's [estimated](@sds:def-estimate) [probabilities](@pds:def-probability) of remission are `r round(sixmp_at_ten[[2]], 3)` with 6-MP and `r round(sixmp_at_ten[[1]], 3)` with placebo.
+The [ratio](@mds:def-ratio) of their [logs](@mds:def-natural-log) is the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio):
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+\frac{\logf{`r round(sixmp_at_ten[[2]], 3)`}}{\logf{`r round(sixmp_at_ten[[1]], 3)`}}
+= \frac{`r sixmp_logs[2]`}{`r sixmp_logs[1]`}
+\approx `r round(sixmp_hr, 2)`
+$$ {#eq-sixmp-log-ratio}
+
+In this model, the ratio of the logs is the same at every week from the first relapse on.
+The difference in remission probabilities is not, <!-- check-term-links: allow: a plain subtraction of two probabilities -->
+as @fig-sixmp-surv shows,
+so the figure tells a patient more than the hazard ratio does.
+
+::::{#fig-sixmp-surv}
+
+```{r}
+#| label: sixmp-surv-plot
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: >
+#|   Two step curves of the estimated probability of remission against weeks
+#|   since randomization, from the Cox model. Both start at 1. The placebo
+#|   curve falls quickly, to about 0.35 at 10 weeks and nearly 0 at 23 weeks.
+#|   The 6-MP curve falls slowly, to about 0.8 at 10 weeks and about 0.45 at
+#|   23 weeks.
+sixmp_curves <- data.frame(
+  weeks = rep(c(0, sixmp_fit$time), times = 2),
+  surv = c(1, sixmp_fit$surv[, 1], 1, sixmp_fit$surv[, 2]),
+  arm = rep(c("Placebo", "6-MP"), each = length(sixmp_fit$time) + 1)
+)
+ggplot(sixmp_curves) +
+  aes(x = weeks, y = surv, colour = arm, linetype = arm) +
+  geom_step(linewidth = 0.8) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Weeks since randomization",
+    y = "Probability of remission",
+    colour = "",
+    linetype = ""
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) [probability](@pds:def-probability) of staying in remission in the 6-MP trial, from a [Cox model](proportional-hazards-models.qmd#def-ph-model) with treatment as the only [covariate](@sds:def-covariate).
+
+::::
+:::
