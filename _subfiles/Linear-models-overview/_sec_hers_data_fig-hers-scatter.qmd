@@ -8,11 +8,19 @@ hers_scatter_data <- hers |>
 hers_scatter_no <- hers_scatter_data |> dplyr::filter(statins == "no")
 hers_scatter_yes <- hers_scatter_data |> dplyr::filter(statins == "yes")
 
+# One set of axis ranges, so that the panels can be compared.
+hers_scatter_ranges <-
+  lapply(hers_scatter_data[c("age", "BMI", "LDL")], extendrange)
 hers_scatter_axes <- list(
+  aspectmode = "cube",
   camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-  xaxis = list(title = "Age (yr)", nticks = 5),
-  yaxis = list(title = "BMI (kg/m²)", nticks = 5),
-  zaxis = list(title = "LDL (mg/dL)")
+  xaxis = list(
+    title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
+  ),
+  yaxis = list(
+    title = "BMI (kg/m²)", range = hers_scatter_ranges$BMI, nticks = 5
+  ),
+  zaxis = list(title = "LDL (mg/dL)", range = hers_scatter_ranges$LDL)
 )
 
 plotly::plot_ly() |>
