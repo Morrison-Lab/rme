@@ -3,7 +3,8 @@
 
 A **Cook's distance plot** draws a vertical line for each [observation](@sds:def-observation),
 from 0 up to its [Cook's distance](#def-cooks-distance),
-at the position of the observation in the [data set](@sds:def-data-set).
+at the position of the observation in the [data set](@sds:def-data-set)
+[@wikipedia_cook_s_distance; @wiktionary_plot].
 The tops of the lines are the [points](@lads:def-real-coordinate-space):
 
 $$
