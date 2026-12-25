@@ -82,7 +82,7 @@ On logarithmic axes, proportional curves have the same vertical gap at every tim
 
 {{< include _subfiles/proportional-hazards-models/_fig-cuhaz-bmt-loglog.qmd >}}
 
-In @fig-cuhaz-bmt-loglog, the curves cross in the first 100 days,
+In @fig-cuhaz-bmt-loglog, the curves cross in the first few months,
 where the [confidence bands](@sds:def-confidence-interval) are wide and overlap.
 After that, they are roughly parallel.
 
