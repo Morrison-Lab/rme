@@ -13,6 +13,6 @@ the **potential outcomes** for unit $i$ are:
 These potential outcomes are also called **counterfactual outcomes**,
 because for each unit,
 at least one of them is counterfactual:
-it corresponds to a treatment that did not occur.
+it corresponds to a treatment that the unit did not receive.
 
 :::

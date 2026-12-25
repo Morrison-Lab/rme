@@ -1,6 +1,8 @@
 :::{#def-interference}
 #### Interference
 
+<!-- wiktionary-link: wrong-sense: interference -->
+<!-- wiktionary-link: no-entry: interference -->
 <!-- def-prose-ok: the definition describes a relationship between units in words -->
 There is **interference** between units when the treatment of one unit
 affects the [outcome](#def-outcome) of another unit

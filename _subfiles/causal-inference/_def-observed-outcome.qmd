@@ -4,5 +4,6 @@
 <!-- def-prose-ok: the observed outcome is a recorded value, so no formula defines it -->
 The **observed outcome** $\Outvar_i$ for unit $i$ is the value of the [outcome](#def-outcome)
 that is recorded for that unit
-after it receives treatment $\Trtvar_i$.
+after it receives treatment $\Trtvar_i$
+[@wiktionary_observed; @wiktionary_outcome].
 :::
