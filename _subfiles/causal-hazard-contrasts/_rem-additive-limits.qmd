@@ -19,12 +19,13 @@
   In @exm-hr-becomes-one, the two groups' hazards are equal after year 4,
   although the treatment still protects people with the same [frailty](#def-frailty).
   In that example, the frailty multiplies the hazards,
-  so they aren't additive given the frailty.
+  so the treatment's effect on the hazard depends on the frailty,
+  and the hazards aren't additive given it.
 
 The [Cox model](proportional-hazards-models.qmd#def-ph-model) has no balance result like @thm-additive-balance,
 as the second treatment in @exm-additive-balance shows.
-@aalen2015does describe this problem for trials in general:
-when the treatment has an effect and the model leaves out causes of the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-later [risk sets](nonparametric-survival-analysis.qmd#def-risk-set) lose the balance that randomization gave,
+@aalen2015does describe this problem for randomized trials that are analyzed with a Cox model:
+when the treatment has an effect and the Cox model leaves out causes of the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+later [risk sets](nonparametric-survival-analysis.qmd#def-risk-set) can lose the balance that randomization gave,
 even without [censoring](intro-to-survival-analysis.qmd#def-right-censor).
 :::

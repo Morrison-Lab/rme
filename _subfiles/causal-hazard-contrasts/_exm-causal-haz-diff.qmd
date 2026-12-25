@@ -21,8 +21,8 @@ At 5 years, `r sprintf("%.1f%%", 100 * both_share)` of the [always-survivors](#d
 compared with `r share_pct(adds(5)$share)` of the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in each group of the trial.
 The hazards are:
 
-- `r sprintf("%.3f", both_haz + add_effect)` with treatment and `r sprintf("%.3f", both_haz)` without it, for the always-survivors;
-- `r sprintf("%.3f", adds(5)$haz)` with treatment and `r sprintf("%.3f", untreated(5)$haz)` without it, for the trial's two groups.
+- for the always-survivors, `r sprintf("%.3f", both_haz + add_effect)` with treatment and `r sprintf("%.3f", both_haz)` without it;
+- for the trial's two groups, `r sprintf("%.3f", adds(5)$haz)` with treatment and `r sprintf("%.3f", untreated(5)$haz)` without it.
 
 Both comparisons give a difference of `r format(add_effect, nsmall = 1)`. <!-- check-term-links: allow: a plain subtraction of two hazards -->
 :::
