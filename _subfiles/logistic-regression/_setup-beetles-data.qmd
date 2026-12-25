@@ -2,7 +2,7 @@
 #| include: false
 # The pages split off from the logistic regression chapter (rme#1588) reuse
 # the flour beetle data that its first page builds.
-# This chunk rebuilds them, as in _tbl-beetles-data and _sec-beetles-logistic.
+# This chunk rebuilds them, with the same code as _sec_one_cov_logistic.qmd.
 library(dplyr)
 data(BeetleMortality, package = "glmx")
 beetles <- BeetleMortality |>
