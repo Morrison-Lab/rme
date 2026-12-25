@@ -1,0 +1,52 @@
+:::{#exm-matched-pairs-or}
+#### Pairs from the infertility study
+
+We keep each case and the first of her [controls](@sds:def-control),
+and compare women who had any spontaneous abortion with women who had none:
+
+```{r}
+#| label: infert-pairs
+#| code-fold: true
+infert_pairs <- infert |>
+  arrange(stratum, desc(case)) |>
+  slice_head(n = 2, by = stratum) |>
+  mutate(any_spontaneous = as.numeric(spontaneous > 0))
+pair_exposure <- infert_pairs |>
+  mutate(status = ifelse(case == 1, "case", "control")) |>
+  tidyr::pivot_wider(
+    id_cols = stratum,
+    names_from = status,
+    values_from = any_spontaneous
+  )
+only_case <- with(pair_exposure, sum(case == 1 & control == 0))
+only_control <- with(pair_exposure, sum(case == 0 & control == 1))
+pairs_fit <- clogit(
+  case ~ any_spontaneous + strata(stratum),
+  data = infert_pairs
+)
+stopifnot(all.equal(exp(coef(pairs_fit)[[1]]), only_case / only_control))
+pairs_glm <- glm(
+  case ~ any_spontaneous + factor(stratum),
+  family = binomial,
+  data = infert_pairs
+)
+pairs_glm_or <- exp(coef(pairs_glm)[["any_spontaneous"]])
+stopifnot(
+  pairs_glm$converged,
+  all.equal(pairs_glm_or, (only_case / only_control)^2, tolerance = 1e-6)
+)
+```
+
+Only the case was exposed in `r only_case` pairs, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+and only the control was exposed in `r only_control` others.
+By @thm-matched-pairs-or,
+the [estimated](@sds:def-estimate) [odds ratio](binary-outcome-associations.qmd#def-OR) is `r only_case`/`r only_control` = `r only_case / only_control`,
+and `clogit()` returns the same value.
+The other `r nrow(pair_exposure) - only_case - only_control` sets don't affect the [estimate](@sds:def-estimate).
+
+Ordinary [logistic regression](logistic-regression.qmd#def-logistic-regression) with an [indicator variable](@sds:def-indicator-variable) for each set gives an odds ratio of `r round(pairs_glm_or, 1)`, <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
+which is the [square](@mds:def-square) of the estimate from `clogit()`.
+
+<!-- no-figure: the example divides one count by another -->
+
+:::
