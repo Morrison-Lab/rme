@@ -3,7 +3,6 @@
 
 ```{r}
 #| label: score-beetles-centered
-odds_inv <- function(omega) (1 + omega^-1)^-1
 
 score_fn_beetles_beta0_0 <- function(beta_0, beta_1) {
   beetles |>

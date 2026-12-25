@@ -61,6 +61,54 @@ We estimate the coefficients $\vb$ of the [logistic regression model](logistic-r
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_thm-logistic-loglik-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-concave-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-logistic-score-global-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-score-global-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-logistic-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-redundant-dose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-newton-raphson-global.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sec_hessian_linear_vs_logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-hess-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-hess-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-hess-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-hess-beetles.qmd >}}
+
+{{< slidebreak >}}
+
 Setting the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) to zero gives the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 
 $$\sumin \cb{\ub{\vx_i}_{(p+1) \times 1} \ub{\paren{y_i - \expitf{\tp{\vx_i}\vb}}}_{1 \times 1} } = \mathbf{0}_{(p+1) \times 1}$$ {#eq-score-logistic}
