@@ -1,0 +1,29 @@
+::::{#fig-method-comparison-overlay}
+
+```{r}
+#| label: method-comparison-plot
+#| code-fold: true
+#| fig-height: 9
+#| fig-alt: "Seven panels, one per method. Each shows the same scattered dots, the true curve in black, and a fitted curve with a band in orange. The true curve has two humps up to about x = 3 and two dips after it. The straight line and the quadratic slope down through the middle and miss the humps. The degree-12 polynomial follows the curve but wiggles, and its band widens sharply at both ends. The step function has flat pieces with two large jumps. The natural cubic spline misses the rise at the left end and the rise at the right end. The smoothing spline follows the curve closely, and LOESS follows it with flatter humps."
+ggplot(bands) +
+  aes(x = x) +
+  geom_point(
+    data = demo_data, aes(y = y),
+    alpha = 0.3, size = 0.8
+  ) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), fill = "#D55E00", alpha = 0.3) +
+  geom_line(aes(y = truth, color = "Truth"), linewidth = 0.8) +
+  geom_line(aes(y = fit, color = "Fitted curve"), linewidth = 0.8) +
+  facet_wrap(~method, ncol = 2) +
+  scale_color_manual(
+    name = NULL,
+    values = c("Truth" = "black", "Fitted curve" = "#D55E00")
+  ) +
+  labs(x = "Predictor, x", y = "Response, y") +
+  theme(legend.position = "bottom")
+```
+
+Seven ways to fit the same `r n` [observations](@sds:def-observation) differ most where the true curve bends.
+The dots are the observations, and the shaded regions are 95% pointwise [confidence bands](@sds:def-confidence-interval) for the mean.
+
+::::
