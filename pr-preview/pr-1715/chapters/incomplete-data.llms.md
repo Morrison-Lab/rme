@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 1:57:47 (UTC)
+Last modified: 2026-12-25: 3:42:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -443,7 +443,7 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 >
 > **Definition 8 (Recoverable)**  
 >
-> Fix a set of assumptions about why values are missing, such as a [missingness graph](#def-m-graph). An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ is **recoverable** under those assumptions if a single function $g$ computes it from the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of the recorded variables, whichever [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that fits the assumptions generated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as long as every value has some chance of being recorded [\[2, Sec. 3\]](#ref-mohan2021graphical):
+> Fix a set of assumptions about why values are missing, such as a [missingness graph](#def-m-graph). An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ is **recoverable** under those assumptions if a single function $g$ computes it from the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of the recorded variables, whichever [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that fits the assumptions generated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as long as every possible combination of their values has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathbb{p}\mathopen{}\left(X, Y^*, R\right)\mathclose{}} > 0$ [\[2, Sec. 3\]](#ref-mohan2021graphical):
 >
 > $$\Delta= g\mathopen{}\left({\mathbb{p}\mathopen{}\left(X, Y^*, R\right)\mathclose{}}\right)\mathclose{}
 > \tag{8}$$
