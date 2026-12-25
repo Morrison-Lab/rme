@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-25: 7:35:47 (UTC)
+Last modified: 2026-12-25: 18:44:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -614,12 +616,12 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 
 > **NOTE:**
 >
-> **Definition 7 (Conditional likelihood for matched sets)** Suppose that there are $n$ [matched sets](#def-matched-set), and let $k_s$ be the case in set $s$. The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from [Theorem 3](#thm-matched-set-prob):
+> **Definition 7 (Conditional likelihood for matched sets)** Suppose that there are $n$ [matched sets](#def-matched-set), that set $s$ has $m_s$ people, and that person $k_s$ is its case. The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from [Theorem 3](#thm-matched-set-prob):
 >
-> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{s=1}^{n} \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{s k_s} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{s=1}^{n} \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{s k_s} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m_s} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \tag{13}$$
 >
-> Each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is over the people in set $s$.
+> Each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is over the $m_s$ people in set $s$.
 
 > **NOTE:**
 >

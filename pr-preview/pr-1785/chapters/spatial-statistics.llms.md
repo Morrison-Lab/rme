@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-25: 7:35:47 (UTC)
+Last modified: 2026-12-25: 18:44:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -1072,6 +1074,7 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 
 - Wood [\[2, Sec. 5.8\]](#ref-wood2017generalized) covers smooths for areas such as counties and for locations such as wells.
 - Rothman et al. [\[3, Ch. 30\]](#ref-me4) cover studies that compare groups of people in different places, and the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of those studies.
+- Bunn [\[14\]](#ref-bunn2026spatial) is a [free online textbook](https://spatial.andybunn.org/) with worked examples in R. It covers point patterns, [spatial autocorrelation](#def-spatial-autocorrelation), kriging, and spatial regression, mostly with environmental [data](https://morrison-lab.github.io/sds/#def-data).
 
 # References
 
@@ -1126,5 +1129,9 @@ Wikipedia contributors, “Generalized least squares — Wikipedia, the free enc
 \[13\]
 
 Wikipedia contributors, “Radon — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Radon>
+
+\[14\]
+
+A. G. Bunn, *Spatial analysis for environmental data: An R-based introduction*. 2026. doi: [10.5281/zenodo.20651828](https://doi.org/10.5281/zenodo.20651828).
 
 Back to top
