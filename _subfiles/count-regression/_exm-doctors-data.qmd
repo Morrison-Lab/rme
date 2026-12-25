@@ -3,7 +3,7 @@
 
 In 1951, a study of British doctors asked each man about his smoking,
 and then recorded deaths from coronary heart disease for ten years
-[@doll1966mortality; @dobson4e, Chapter 9].
+[@dobson4e, §9.2.1].
 The `doctors` [data set](@sds:def-data-set) in the `dobson` package has one [row](@lads:def-matrix-row) for each of ten groups.
 Each group is one ten-year age band of smokers or of non-smokers.
 Each row gives the number of deaths and the [person-years](@mds:def-person-years) of [follow-up](@mds:def-follow-up):
@@ -14,8 +14,10 @@ library(dplyr)
 age_labels <- c("35-44", "45-54", "55-64", "65-74", "75-84")
 doctors <- dobson::doctors |>
   as.data.frame() |>
+  rename(personyears = starts_with("person")) |>
   mutate(
     age_group = factor(age, labels = age_labels),
+    age = as.integer(age_group),
     rate = deaths / personyears * 100000
   )
 ```
