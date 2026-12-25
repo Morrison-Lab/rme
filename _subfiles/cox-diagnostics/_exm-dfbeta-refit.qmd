@@ -1,0 +1,133 @@
+:::{#exm-dfbeta-refit}
+#### Comparing dfbeta with models that leave one patient out
+
+```{r}
+#| label: dfbeta-refit
+#| code-fold: show
+# the dfbeta that coxph() reports is the product in the theorem:
+stopifnot(
+  all.equal(
+    unname(residuals(hodg_cox2, type = "score") %*% vcov(hodg_cox2)),
+    unname(residuals(hodg_cox2, type = "dfbeta"))
+  )
+)
+
+# refit the model without one patient, for each patient in turn;
+# patient 15 is left out here and handled separately below
+leave_one_out <- function(i, fit, patients) {
+  coef(fit) - coef(update(fit, data = patients[-i, ]))
+}
+others <- setdiff(seq_len(nrow(hodg2)), 15)
+exact_change <- others |>
+  sapply(leave_one_out, fit = hodg_cox2, patients = hodg2) |>
+  t()
+approx_change <- residuals(hodg_cox2, type = "dfbeta")[others, ]
+```
+
+```{r}
+#| label: dfbeta-refit-values
+#| code-fold: true
+wt2_dfbeta <- residuals(hodg_cox2, type = "dfbeta")[15, 4]
+wt2_dfbetas <- residuals(hodg_cox2, type = "dfbetas")[15, 4]
+wt2_coef <- unname(coef(hodg_cox2)["wt2long"])
+wt2_se <- sqrt(vcov(hodg_cox2)["wt2long", "wt2long"])
+long_wait <- subset(hodg2, wt2 == "long")
+wt2_sixteen <- c(
+  exact_change[others == 16, 4],
+  approx_change[others == 16, 4]
+)
+risk_scores <- predict(hodg_cox2, type = "risk")
+top_share <- max(risk_scores) / sum(risk_scores)
+# one step with the exact score and Hessian without patient 16:
+without_sixteen <- coxph(
+  formula(hodg_cox2),
+  data = hodg2[-16, ],
+  init = coef(hodg_cox2),
+  iter.max = 0
+)
+sixteen_score <- colSums(residuals(without_sixteen, type = "score"))
+sixteen_step <- function(covariance) -(covariance %*% sixteen_score)[4]
+wt2_steps <- c(
+  sixteen_step(vcov(hodg_cox2)),
+  sixteen_step(vcov(without_sixteen))
+)
+twelve <- c(exact_change[others == 12, 2], approx_change[others == 12, 2])
+stopifnot(
+  which.max(risk_scores) == 12,
+  hodg2$time[12] == min(hodg2$time[hodg2$delta == "dead"]),
+  sum(long_wait$delta == "dead") == 1,
+  which(hodg2$wt2 == "long" & hodg2$delta == "dead") == 15
+)
+```
+
+In @fig-dfbeta-refit, the [dfbeta](#def-dfbeta) values of `hodg_cox2` are close to the changes that we get by refitting the model without each patient, for most patients.
+Two patients show why the approximation can be too small:
+
+- Without patient 16, the long-wait [coefficient](@lads:def-linear-combination) falls by `r sprintf("%.2f", wt2_sixteen[[1]])`, and the dfbeta is `r sprintf("%.2f", wt2_sixteen[[2]])`.
+  Removing this patient changes the [partial Hessian](fitting-proportional-hazards-models.qmd#thm-ph-partial-hessian).
+  With the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) recomputed without this patient,
+  one step of [Newton's method](@sds:def-newton-raphson) gives `r sprintf("%.2f", wt2_steps[1])` with the old Hessian and `r sprintf("%.2f", wt2_steps[2])` with the new one.
+- Without patient 12, the Hodgkin's disease coefficient falls by `r sprintf("%.2f", twelve[1])`, and the dfbeta is `r sprintf("%.2f", twelve[2])`.
+  This patient was the first to fail,
+  and has `r round(100 * top_share)`% of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) then.
+  @thm-dfbeta-score needs a small share.
+
+::::{#fig-dfbeta-refit}
+
+```{r}
+#| label: dfbeta-refit-plot
+#| code-fold: true
+#| fig-height: 4.6
+#| fig-alt: >
+#|   Five panels, one per coefficient, of the dfbeta against the change in the
+#|   coefficient from refitting without one patient, with the line where the
+#|   two are equal. Most points are near the line. The largest changes from
+#|   refitting are farther from 0 than their dfbeta, such as 0.39 against 0.2
+#|   for the long-wait coefficient.
+dfbeta_terms <- c(
+  "Autologous graft", "Hodgkin's disease", "Karnofsky score",
+  "Long wait", "Graft by disease"
+)
+data.frame(
+  term = factor(rep(dfbeta_terms, each = length(others)), dfbeta_terms),
+  exact = as.vector(exact_change),
+  approx = as.vector(approx_change)
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = exact, y = approx) +
+  ggplot2::geom_abline(colour = "grey50", linetype = "dashed") +
+  ggplot2::geom_point() +
+  ggplot2::facet_wrap(~term, scales = "free") +
+  ggplot2::scale_x_continuous(n.breaks = 4) +
+  ggplot2::labs(
+    x = "Change in the coefficient from refitting without the patient",
+    y = "dfbeta"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[dfbeta](#def-dfbeta) values of `hodg_cox2` against the changes from refitting the model, for every patient except patient 15.
+The two values are equal on the dashed line.
+
+::::
+
+@thm-dfbeta-score also assumes no ties,
+and two failures were on the same day.
+With ties, `coxph()` computes the [score residuals](#def-score-residual) with Efron's correction.
+
+Patient 15 isn't in the figure,
+because the change from refitting is infinite.
+Only `r nrow(long_wait)` patients waited more than 80 months,
+and patient 15 is the only one of them who died or relapsed.
+Without this patient, the long-wait group has no failures,
+and the [estimated](@sds:def-estimate) [coefficient](@lads:def-linear-combination) goes to $-\infty$.
+The [dfbeta](#def-dfbeta) of patient 15 is only `r sprintf("%.2f", wt2_dfbeta)`,
+or `r sprintf("%.2f", wt2_dfbeta)` / `r sprintf("%.2f", wt2_se)` = `r sprintf("%.2f", wt2_dfbetas)` [standard errors](@sds:def-SE) as a [dfbetas](#def-dfbetas).
+Patient 15 breaks two conditions in @thm-dfbeta-score:
+removing this patient changes the partial Hessian a lot,
+and one step of Newton's method can't land close to an infinite value.
+
+The largest dfbeta in a plot tells us which patient to look at,
+and refitting the model without that patient tells us how much the patient matters.
+Here the coefficient of long waiting time, `r sprintf("%.2f", wt2_coef)`, depends on one patient.
+:::

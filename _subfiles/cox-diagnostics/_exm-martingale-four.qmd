@@ -1,0 +1,34 @@
+:::{#exm-martingale-four}
+#### Martingale residuals for four subjects
+
+<!-- no-figure: one short table -->
+
+::::{#tbl-martingale-four}
+
+```{r}
+#| label: cox-four-martingale
+#| code-fold: true
+cox_four$martingale <- cox_four$event - cox_four$cox_snell
+stopifnot(
+  all.equal(cox_four$martingale, unname(residuals(cox_four_fit)))
+)
+cox_four |>
+  dplyr::select(subject, event, cox_snell, martingale) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c("Subject", "Failed", "Cox-Snell", "Martingale")
+  )
+```
+
+[Martingale residuals](#def-martingale-residual) of the four subjects in @exm-schoenfeld-four
+
+::::
+
+In @tbl-martingale-four, A failed at year 2, when the model [expected](@pds:def-expectation) `r sprintf("%.2f", cox_four$cox_snell[1])` failures,
+so A has a positive [martingale residual](#def-martingale-residual).
+D was followed for 7 years without failing,
+so D has a negative one.
+C failed,
+but only after the model expected `r sprintf("%.2f", cox_four$cox_snell[3])` failures,
+so C has a negative one too.
+:::

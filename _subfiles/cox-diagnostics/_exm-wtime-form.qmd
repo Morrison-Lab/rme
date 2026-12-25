@@ -1,0 +1,82 @@
+:::{#exm-wtime-form}
+#### Martingale residuals before and after changing the form of waiting time
+
+```{r}
+#| label: wtime-form-fits
+#| code-fold: true
+wtime_fits <- list(
+  "No waiting time" = update(hodg_cox1, . ~ . - wtime),
+  "Linear waiting time" = hodg_cox1,
+  "Cut at 80 months" = hodg_cox2
+)
+wtime_resid <- lapply(names(wtime_fits), function(name) {
+  data.frame(
+    model = factor(name, names(wtime_fits)),
+    wtime = hodg2$wtime,
+    long = hodg2$wtime > 80,
+    resid = residuals(wtime_fits[[name]], type = "martingale")
+  )
+}) |>
+  do.call(what = rbind)
+wtime_long <- with(subset(wtime_resid, long), tapply(resid, model, mean))
+wtime_aic <- sapply(wtime_fits, AIC)
+long_waits <- subset(hodg2, wtime > 80)
+```
+
+@fig-wtime-form plots the [martingale residuals](#def-martingale-residual) of three models against waiting time.
+The `r nrow(long_waits)` patients who waited more than 80 months are on the right of each panel.
+
+- Without waiting time in the model, their [mean](@sds:def-sample-mean) [martingale residual](#def-martingale-residual) is `r sprintf("%.2f", wtime_long[[1]])`:
+  they had fewer deaths or relapses than the model [expected](@pds:def-expectation).
+- A linear term for waiting time leaves a mean of `r sprintf("%.2f", wtime_long[[2]])`.
+- With the cut at 80 months, the mean is 0,
+  and the smooth curve is close to 0 for long waits.
+
+::::{#fig-wtime-form}
+
+```{r}
+#| label: wtime-form-plot
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-alt: >
+#|   Three panels of martingale residuals against waiting time in months, each
+#|   with a smooth curve. For waits over 80 months, the curve falls to about -1
+#|   without waiting time in the model and to about -0.4 with a linear term. It
+#|   stays near 0 with the cut at 80 months. In every panel the curve rises to
+#|   between 0.3 and 0.4 near 40 months.
+ggplot2::ggplot(wtime_resid) +
+  ggplot2::aes(x = wtime, y = resid) +
+  ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+  ggplot2::geom_point(ggplot2::aes(shape = long)) +
+  ggplot2::geom_smooth(
+    method = "loess",
+    formula = y ~ x,
+    se = FALSE,
+    linewidth = 0.7
+  ) +
+  ggplot2::facet_wrap(~model) +
+  ggplot2::scale_shape_manual(
+    values = c(1, 16),
+    labels = c("80 months or less", "More than 80 months"),
+    name = "Waiting time"
+  ) +
+  ggplot2::labs(x = "Waiting time (months)", y = "Martingale residual") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Martingale residuals](#def-martingale-residual) of the lymphoma patients from three [Cox models](proportional-hazards-models.qmd#def-ph-model),
+which differ only in how they use waiting time.
+
+::::
+
+Two cautions apply:
+
+- The mean of 0 in the third panel doesn't show that 80 is the right cut.
+  By @thm-martingale-sum, the martingale residuals of all patients add up to 0.
+  The [estimates](@sds:def-estimate) also make the [full score](fitting-proportional-hazards-models.qmd#thm-ph-full-score) 0.
+  So the [martingale residuals](#def-martingale-residual) of each group add up to 0 for any two-group [covariate](@sds:def-covariate) that is in the model.
+- We chose the cut after looking at the same [data](@sds:def-data-set),
+  so the drop in [AIC](@sds:def-aic), from `r sprintf("%.1f", wtime_aic[[2]])` to `r sprintf("%.1f", wtime_aic[[3]])`, overstates the improvement.
+  Only `r sum(long_waits$delta == "dead")` of the `r nrow(long_waits)` patients with long waits died or relapsed.
+:::

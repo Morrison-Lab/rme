@@ -1,0 +1,24 @@
+::: proof
+The [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is strictly decreasing,
+so it has an [inverse function](@mcs:def-inverse-function), $\invn{\surv_i}$,
+and $\surv_i(T_i) \le u$ exactly when $T_i \ge \invn{\surv_i}(u)$:
+
+$$
+\ba
+\Prf{\surv_i(T_i) \le u}
+&= \Prf{T_i \ge \invn{\surv_i}(u)}
+&& (\surv_i \text{ falls})
+\\
+&= \Prf{T_i > \invn{\surv_i}(u)}
+&& \text{(no point mass)}
+\\
+&= \surv_i\paren{\invn{\surv_i}(u)}
+&& \text{(definition)}
+\\
+&= u
+&& \text{(inverse)}
+\ea
+$$ {#eq-surv-uniform-steps}
+
+A single time has [probability](@pds:def-probability) 0 because $\surv_i$ is [continuous](@mds:def-continuous).
+:::

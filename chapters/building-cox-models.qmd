@@ -35,6 +35,12 @@ From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
 From the [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter:
 
 - the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)
+- the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean)
+  and the [risk-set covariance matrix](fitting-proportional-hazards-models.qmd#def-ph-risk-set-cov)
+- the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score),
+  the [partial Hessian](fitting-proportional-hazards-models.qmd#thm-ph-partial-hessian),
+  and the [full score](fitting-proportional-hazards-models.qmd#thm-ph-full-score)
+- the [Breslow estimator](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est)
 
 From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
 
