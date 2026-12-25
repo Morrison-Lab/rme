@@ -20,8 +20,11 @@ plotly::plot_ly(
     showlegend = TRUE
   ) |>
   plotly::layout(
+    showlegend = FALSE,
+    margin = list(l = 0, r = 0, t = 0, b = 0),
     scene = list(
       aspectmode = "cube",
+      camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
       xaxis = list(title = "Age (yr)"),
       yaxis = list(title = "BMI (kg/m\u00b2)"),
       zaxis = list(title = "LDL (mg/dL)")
@@ -54,8 +57,11 @@ plotly::plot_ly(
     showlegend = TRUE
   ) |>
   plotly::layout(
+    showlegend = FALSE,
+    margin = list(l = 0, r = 0, t = 0, b = 0),
     scene = list(
       aspectmode = "cube",
+      camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
       xaxis = list(title = "Age (yr)"),
       yaxis = list(title = "BMI (kg/m\u00b2)"),
       zaxis = list(title = "LDL (mg/dL)")
