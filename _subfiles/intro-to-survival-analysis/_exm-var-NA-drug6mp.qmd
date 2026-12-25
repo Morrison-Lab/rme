@@ -11,10 +11,14 @@ for the patients who received 6-MP.
 #| code-fold: true
 #| fig-alt: >-
 #|   Two increasing step functions of time in weeks, both starting at 0.
-#|   The one for the second line of the formula lies a little higher at every time,
+#|   The one for the second line of the formula lies a little higher
+#|   from the first event on,
 #|   and both rise most steeply at the last two events, in weeks 22 and 23.
 data("drug6mp", package = "KMsurv")
-na_drug_arm <- survival::survfit(survival::Surv(t2, relapse) ~ 1, data = drug6mp)
+na_drug_arm <- survival::survfit(
+  survival::Surv(t2, relapse) ~ 1,
+  data = drug6mp
+)
 na_drug_arm_se <- with(
   summary(na_drug_arm),
   tibble::tibble(

@@ -2,8 +2,8 @@
 #### Log-rank statistic, two groups
 
 With two groups, the squared gap between the observed and [expected](@pds:def-expectation) numbers of failures in one group, $(O_g - E_g)^2$,
-divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) of that gap, $\widehat{\Varf{O_g - E_g}}$,
-is approximately [chi-squared](@sds:def-chi-square-dist) with one [degree of freedom](@sds:def-df) when the groups have the same [survival function](#def-surv-fn).
+divided by the [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\widehat{\Varf{O_g - E_g}}$ of that gap,
+is approximately [chi-squared](@sds:def-chi-square-dist) with one degree of freedom when the groups have the same [survival function](#def-surv-fn).
 For either $g \in \{1, 2\}$,
 
 $$
@@ -109,7 +109,7 @@ It is therefore [uncorrelated](@pds:def-uncorrelated) with the same quantity at 
 so the variance of $O_g - E_g = \sumto{i}{k} (d_{gi} - r_{gi}\ehaz_i)$ is the [sum](@mds:def-summation) of the variances at the separate times, <!-- check-macro-expansions: allow: d_{gi} counts failures here -->
 which @eq-logrank-var-2grp [estimates](@sds:def-estimate).
 
-**Large samples.**
+**Large [samples](@sds:def-sample).**
 $O_g - E_g$ is a [sum](@mds:def-summation) of [uncorrelated](@pds:def-uncorrelated) terms with mean 0.
 Dividing it by its [standard deviation](@pds:def-sd) gives approximately a [standard Gaussian](@pds:def-std-normal) variable in large [samples](@sds:def-sample),
 by a [central limit theorem](@pds:thm-clt) for such sums [the martingale central limit theorem, @klein2003survival, Section 3.6, p. 85].

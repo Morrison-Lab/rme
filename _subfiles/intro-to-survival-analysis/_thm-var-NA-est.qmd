@@ -20,7 +20,7 @@ The second line is close to the first when few of the people [at risk](#def-numb
 :::
 
 ::: proof
-The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the hazard [estimates](@sds:def-estimate) $\ehaz_i = d_i/r_i$:
+The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation) of the [hazard](#def-discrete-haz-risk) [estimates](@sds:def-estimate) $\ehaz_i = d_i/r_i$:
 
 $$
 \ba

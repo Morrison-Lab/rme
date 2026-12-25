@@ -17,7 +17,7 @@ $$ {#eq-var-est-surv}
 
 ::: proof
 []{#understanding-greenwoods-formula-optional}This proof is optional reading.
-The [estimate](@sds:def-estimate) of $\cs_i$ is the proportion of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
+The [estimate](@sds:def-estimate) of $\cs_i$ is the [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk) who survive past $t_i$, $\hat{\cs}_i \eqdef (r_i-d_i)/r_i$.
 Its [variance](@pds:def-variance) is:
 
 $$
