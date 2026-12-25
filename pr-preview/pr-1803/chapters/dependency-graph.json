@@ -2785,6 +2785,16 @@
    "position": 0
   },
   {
+   "id": "rme/count-regression#def-pois-pearson-residual",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "def-pois-pearson-residual",
+   "kind": "def",
+   "title": "Pearson residual in Poisson regression",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "rme/count-regression#def-poisson-reg",
    "site": "rme",
    "page": "count-regression",
@@ -2812,7 +2822,7 @@
    "kind": "thm",
    "title": "Deviance residuals in Poisson regression",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/count-regression#thm-pois-fitted-totals",
@@ -5425,6 +5435,16 @@
    "position": 13
   },
   {
+   "id": "rme/odds-ratio-alternatives#def-additive-risk-model",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "def-additive-risk-model",
+   "kind": "def",
+   "title": "Additive risk model",
+   "external": false,
+   "position": 34
+  },
+  {
    "id": "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5535,6 +5555,16 @@
    "position": 14
   },
   {
+   "id": "rme/odds-ratio-alternatives#def-log-binomial-model",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "def-log-binomial-model",
+   "kind": "def",
+   "title": "Log-binomial model",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "rme/odds-ratio-alternatives#def-modified-poisson",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5542,7 +5572,7 @@
    "kind": "def",
    "title": "Modified Poisson regression",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
@@ -5615,6 +5645,16 @@
    "position": 21
   },
   {
+   "id": "rme/odds-ratio-alternatives#thm-additive-risk-rd",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-additive-risk-rd",
+   "kind": "thm",
+   "title": "In an additive risk model, coefficients are risk differences",
+   "external": false,
+   "position": 35
+  },
+  {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5653,6 +5693,16 @@
    "title": "Consistency of g-computation",
    "external": false,
    "position": 15
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#thm-log-binomial-rr",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-log-binomial-rr",
+   "kind": "thm",
+   "title": "In a log-binomial model, exponentiated coefficients are risk ratios",
+   "external": false,
+   "position": 32
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
@@ -7803,6 +7853,26 @@
    "sds/model-validation#def-leverage"
   ],
   [
+   "rme/binary-outcome-associations#cor-inverse-odds-nonevent",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#cor-inverse-odds-nonevent",
+   "rme/binary-outcome-associations#lem-one-minus-odds-inv"
+  ],
+  [
+   "rme/binary-outcome-associations#cor-invodds-odds-inv",
+   "rme/binary-outcome-associations#def-inv-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#cor-invodds-odds-inv",
+   "rme/binary-outcome-associations#def-odds-fn"
+  ],
+  [
+   "rme/binary-outcome-associations#cor-invodds-odds-inv",
+   "rme/binary-outcome-associations#thm-odds-to-prob"
+  ],
+  [
    "rme/binary-outcome-associations#cor-logodds-logit",
    "rme/binary-outcome-associations#def-logodds"
   ],
@@ -8925,6 +8995,18 @@
   [
    "rme/common-mistakes#def-equation-cascade",
    "sds/model-validation#def-data-set"
+  ],
+  [
+   "rme/count-regression#def-pois-pearson-residual",
+   "rme/Intro-to-GLMs#def-pearson-residual-glm"
+  ],
+  [
+   "rme/count-regression#def-pois-pearson-residual",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/count-regression#def-pois-pearson-residual",
+   "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/count-regression#def-poisson-reg",
@@ -11087,6 +11169,22 @@
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
   ],
   [
+   "rme/odds-ratio-alternatives#def-additive-risk-model",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-additive-risk-model",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-additive-risk-model",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-additive-risk-model",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
    "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
    "sds/inference#def-confidence-interval"
   ],
@@ -11123,6 +11221,22 @@
    "rme/odds-ratio-alternatives#def-causal-marginal-risk"
   ],
   [
+   "rme/odds-ratio-alternatives#def-log-binomial-model",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-log-binomial-model",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-log-binomial-model",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-log-binomial-model",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
    "rme/odds-ratio-alternatives#def-modified-poisson",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -11157,6 +11271,18 @@
   [
    "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
    "sds/intro-MLEs#def-score-equation"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-additive-risk-rd",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-additive-risk-rd",
+   "rme/binary-outcome-associations#def-RD"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-additive-risk-rd",
+   "rme/odds-ratio-alternatives#def-additive-risk-model"
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -11273,6 +11399,18 @@
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-log-binomial-rr",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-log-binomial-rr",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-log-binomial-rr",
+   "rme/odds-ratio-alternatives#def-log-binomial-model"
   ],
   [
    "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
