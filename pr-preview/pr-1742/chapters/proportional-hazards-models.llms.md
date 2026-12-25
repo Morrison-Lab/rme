@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:04:47 (UTC)
+Last modified: 2026-12-25: 6:54:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -88,6 +88,15 @@ run_graphs <- TRUE
 ```
 
 # 1 Introduction
+
+How long do people with leukemia stay disease-free after a bone marrow transplant, and how does that time depend on their type of leukemia, their age, and their treatment? Two kinds of tools could answer such questions, and each has a gap:
+
+- [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) make no assumption about the shape of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), but they compare a few groups at a time. With several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), the groups soon become too small.
+- A parametric model can include many covariates, but it assumes a shape for the hazard. For example, the hazard of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) never changes over time.
+
+A [proportional hazards model](#def-ph-model) fills the gap. It lets the hazard rise and fall over time in any way, and it assumes that each covariate multiplies the hazard by a factor that stays the same over time.
+
+This chapter defines the model, derives its properties, and checks its main assumption with [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph). It then shows what can go wrong when we read a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), and how to compare groups by their mean time without the event instead. We begin with a review of the exponential distribution.
 
 > **NOTE:**
 >
@@ -963,29 +972,44 @@ bmt =
         labels = c("ALL","Low Risk AML","High Risk AML")))
 ```
 
-The [Nelson-Aalen estimate](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) is usually used for estimates of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) and often the cumulative hazard.
+If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of several groups are [proportional](#def-pha), their [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) stay constant over time. This section checks that assumption with [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph), in three ways:
 
-If the hazards of the three groups are [proportional](#def-pha), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) remains constant over $t$. We can test this using the ratios of the estimated cumulative hazards, which also would be proportional.
+1.  [Theorem 12](#thm-ph-cuhaz) says that the [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) are proportional too, so their [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) should also be constant.
+2.  [Theorem 13](#thm-log-cuhaz-parallel) says that the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the cumulative hazards should be parallel.
+3.  The hazards themselves should keep the same ratio, once we smooth them enough to see them.
+
+The example is the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) on people who had a bone marrow transplant for leukemia. The variable `t2` is the time in days until relapse, death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), and `d3` is 1 for a relapse or death. The three groups are:
+
+- acute lymphoblastic leukemia (ALL);
+- acute myeloid leukemia (AML) with a low [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) of relapse;
+- AML with a high risk of relapse.
+
+## 3.1 Ratios of cumulative hazards
+
+The [Nelson-Aalen estimator](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) gives each group’s [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz):
 
 Show R code
 
 ``` downlit
-nafit = survfit(
-  formula = Surv(t2,d3) ~ group,
+nafit <- survfit(
+  Surv(t2, d3) ~ group,
   type = "fleming-harrington",
-  data = bmt)
+  data = bmt
+)
 
-bmt_curves = tibble(timevec = 1:1000)
-sf1 <- with(nafit[1], stepfun(time,c(1,surv)))
-sf2 <- with(nafit[2], stepfun(time,c(1,surv)))
-sf3 <- with(nafit[3], stepfun(time,c(1,surv)))
+# this type of fit has survival = exp(-cumulative hazard)
+cuhaz_at <- function(group_number, days) {
+  fit <- nafit[group_number]
+  -log(stepfun(fit$time, c(1, fit$surv))(days))
+}
 
-bmt_curves =
-  bmt_curves |>
-  mutate(
-    cumhaz1 = -log(sf1(timevec)),
-    cumhaz2 = -log(sf2(timevec)),
-    cumhaz3 = -log(sf3(timevec)))
+# before day 10, one group has no events, so its cumulative hazard is 0
+bmt_curves <- tibble(
+  days = 10:1000,
+  all = cuhaz_at(1, days),
+  low = cuhaz_at(2, days),
+  high = cuhaz_at(3, days)
+)
 ```
 
 > **NOTE:**
@@ -994,45 +1018,45 @@ bmt_curves =
 >
 > ``` downlit
 > library(ggplot2)
-> bmt_rel_hazard_plot =
->   bmt_curves |>
->   ggplot(
->     aes(
->       x = timevec,
->       y = cumhaz1/cumhaz2)
+> bmt_ratio_plot <- ggplot(bmt_curves) +
+>   aes(x = days) +
+>   geom_step(aes(y = all / low, color = "ALL / low-risk AML")) +
+>   geom_step(aes(y = high / all, color = "High-risk AML / ALL")) +
+>   geom_step(aes(y = high / low, color = "High-risk / low-risk AML")) +
+>   expand_limits(y = 0) +
+>   labs(
+>     x = "Days since transplant",
+>     y = "Ratio of cumulative hazards",
+>     color = NULL
 >   ) +
->   geom_line(aes(col = "ALL/Low Risk AML")) +
->   ylab("Hazard Ratio") +
->   xlab("Time") +
->   ylim(0,6) +
->   geom_line(aes(y = cumhaz3/cumhaz1, col = "High Risk AML/ALL")) +
->   geom_line(aes(y = cumhaz3/cumhaz2, col = "High Risk AML/Low Risk AML")) +
 >   theme_bw() +
->   labs(colour = "Comparison") +
->   theme(legend.position="bottom")
->
-> print(bmt_rel_hazard_plot)
+>   theme(legend.position = "bottom")
+> bmt_ratio_plot
 > ```
 >
-> [![](proportional-hazards-models_files/figure-html/unnamed-chunk-4-1.png)](proportional-hazards-models_files/figure-html/unnamed-chunk-4-1.png "Figure 4: Hazard Ratios by Disease Group for bmt data")
+> [![Three step curves of ratios over 1000 days. All three jump between about 0.3 and 5.4 in the first 200 days. Then the curve for high-risk over low-risk AML falls slowly from about 5 to below 3, the curve for ALL over low-risk AML from above 3 to 2, and the curve for high-risk AML over ALL stays near 1.5.](proportional-hazards-models_files/figure-html/bmt-cuhaz-ratio-plot-1.png)](proportional-hazards-models_files/figure-html/bmt-cuhaz-ratio-plot-1.png "Figure 4: Ratios of the estimated cumulative hazards of relapse or death in the bmt data. If the hazards were proportional, each curve would be level apart from chance.")
 >
-> Figure 4: Hazard Ratios by Disease Group for `bmt` data
+> Figure 4: [Ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) were [proportional](#def-pha), each curve would be level apart from chance.
 
-We can zoom in on the first 300 days to take a closer look:
+In [Figure 4](#fig-HR-bmt), the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) jump up and down for the first few months, when each group has had only a few events. Then they settle, but they keep changing. The ratio of high-risk to low-risk AML is 5.1 at day 200, 3.0 at day 500, and 2.7 at day 1000.
+
+[Figure 5](#fig-HR-bmt-inset) takes a closer look at the first 300 days.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> bmt_rel_hazard_plot + xlim(c(0,300))
+> bmt_ratio_plot + coord_cartesian(xlim = c(0, 300))
 > ```
 >
-> [![](proportional-hazards-models_files/figure-html/unnamed-chunk-5-1.png)](proportional-hazards-models_files/figure-html/unnamed-chunk-5-1.png "Figure 5: Hazard Ratios by Disease Group (0-300 Days)")
+> [![The three ratio curves in the first 300 days. High-risk AML over ALL peaks above 5 near day 50 and stays between 1.4 and 2 after day 130. High-risk over low-risk AML jumps between 1.2 and 3.7 in the first 60 days and then climbs in steps to about 5 near day 200. ALL over low-risk AML is below 1 for much of the first 100 days, and then is above 2 from about day 120.](proportional-hazards-models_files/figure-html/bmt-cuhaz-ratio-plot-early-1.png)](proportional-hazards-models_files/figure-html/bmt-cuhaz-ratio-plot-early-1.png "Figure 5: The first 300 days of the ratios of cumulative hazards in the bmt data.")
 >
-> Figure 5: Hazard Ratios by Disease Group (0-300 Days)
+> Figure 5: The first 300 days of the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-The cumulative hazard curves should also be proportional.
+## 3.2 Cumulative hazards on ordinary and logarithmic axes
+
+It is hard to judge by eye whether curves are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) on ordinary axes, as in [Figure 6](#fig-cuhaz-bmt).
 
 > **NOTE:**
 >
@@ -1040,19 +1064,27 @@ The cumulative hazard curves should also be proportional.
 >
 > ``` downlit
 > library(ggfortify)
-> plot_cuhaz_bmt =
->   bmt |>
->   survfit(formula = Surv(t2, d3) ~ group) |>
->   autoplot(fun = "cumhaz",
->            mark.time = TRUE) +
->   ylab("Cumulative hazard")
->
-> plot_cuhaz_bmt |> print()
+> plot_cuhaz_bmt <- survfit(
+>   Surv(t2, d3) ~ group,
+>   type = "fleming-harrington",
+>   data = bmt
+> ) |>
+>   autoplot(fun = "cumhaz", mark.time = TRUE) +
+>   labs(
+>     x = "Days since transplant",
+>     y = "Cumulative hazard",
+>     color = NULL, fill = NULL
+>   ) +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
+> plot_cuhaz_bmt
 > ```
 >
-> [![](proportional-hazards-models_files/figure-html/unnamed-chunk-6-1.png)](proportional-hazards-models_files/figure-html/unnamed-chunk-6-1.png "Figure 6: Disease-Free Cumulative Hazard by Disease Group")
+> [![Three rising step curves with shaded bands over about 2600 days. The curve for high-risk AML is highest and levels off near 1.4, the curve for ALL near 1.0, and the curve for low-risk AML near 0.6 until a last step to 0.8. The band for ALL overlaps both others. The bands for high-risk and low-risk AML are apart from about day 115 to day 2200.](proportional-hazards-models_files/figure-html/bmt-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-html/bmt-cuhaz-plot-1.png "Figure 6: Estimated cumulative hazards of relapse or death in the bmt data, with 95% confidence bands. Plus signs mark censored patients.")
 >
-> Figure 6: Disease-Free Cumulative Hazard by Disease Group
+> Figure 6: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
+
+On logarithmic axes, proportional curves have the same vertical gap at every time.
 
 > **NOTE:**
 >
@@ -1064,36 +1096,55 @@ The cumulative hazard curves should also be proportional.
 >   scale_x_log10()
 > ```
 >
-> [![](proportional-hazards-models_files/figure-html/unnamed-chunk-7-1.png)](proportional-hazards-models_files/figure-html/unnamed-chunk-7-1.png "Figure 7: Disease-Free Cumulative Hazard by Disease Group (log-scale)")
+> [![The same three step curves on logarithmic axes. They cross between about day 15 and day 110. After that, high-risk AML is highest, then ALL, then low-risk AML, and the gap between the highest and the lowest curve is widest near day 200 and narrows after that.](proportional-hazards-models_files/figure-html/bmt-cuhaz-plot-loglog-1.png)](proportional-hazards-models_files/figure-html/bmt-cuhaz-plot-loglog-1.png "Figure 7: The cumulative hazards in the bmt data with logarithmic axes. If the hazards were proportional, the curves would be parallel apart from chance.")
 >
-> Figure 7: Disease-Free Cumulative Hazard by Disease Group (log-scale)
+> Figure 7: The [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with logarithmic axes. If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) were [proportional](#def-pha), the curves would be parallel apart from chance.
 
-### 3.0.1 Smoothed hazard functions
+In [Figure 7](#fig-cuhaz-bmt-loglog), the curves cross in the first few months, where the [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are wide and overlap. After that, they are roughly parallel, although the gap between high-risk and low-risk AML narrows slowly.
 
-The Nelson-Aalen estimate of the cumulative hazard is usually used for estimates of the hazard. Since the hazard is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the cumulative hazard, we need a smooth estimate of the cumulative hazard, which is provided by smoothing the step-function cumulative hazard.
+## 3.3 Smoothed hazard functions
 
-The R package `muhaz` handles this task. What we are looking for is whether the hazard function is more or less the same shape, increasing, decreasing, constant, etc. Are the hazards “proportional”?
+The [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), but the [Nelson-Aalen estimate](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) is a step function, so we have to smooth it first. The `muhaz` package does this smoothing.
+
+Show R code
+
+``` downlit
+library(muhaz)
+bmt_smooth <- lapply(levels(bmt$group), \(g) {
+  fit <- muhaz(bmt$t2, bmt$d3, subset = bmt$group == g)
+  tibble(group = g, days = fit$est.grid, hazard = fit$haz.est)
+}) |>
+  bind_rows() |>
+  mutate(group = factor(group, levels = levels(bmt$group)))
+```
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> library(muhaz)
->
-> muhaz(bmt$t2,bmt$d3,bmt$group=="High Risk AML") |> plot(lwd=2,col=3)
-> muhaz(bmt$t2,bmt$d3,bmt$group=="ALL") |> lines(lwd=2,col=1)
-> muhaz(bmt$t2,bmt$d3,bmt$group=="Low Risk AML") |> lines(lwd=2,col=2)
-> legend("topright",c("ALL","Low Risk AML","High Risk AML"),col=1:3,lwd=2)
+> ggplot(bmt_smooth) +
+>   aes(x = days, y = hazard, color = group) +
+>   geom_line() +
+>   coord_cartesian(xlim = c(0, 1200)) +
+>   labs(
+>     x = "Days since transplant",
+>     y = "Smoothed hazard (per day)",
+>     color = NULL
+>   ) +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
 > ```
 >
-> [![](proportional-hazards-models_files/figure-html/unnamed-chunk-8-1.png)](proportional-hazards-models_files/figure-html/unnamed-chunk-8-1.png "Figure 8: Smoothed Hazard Rate Estimates by Disease Group")
+> [![Three smooth curves over about 1200 days. High-risk AML rises to a peak near day 60 and then falls steeply, ALL starts lower and falls less steeply, and low-risk AML is lowest and falls slowly. After about day 800, the curves for high-risk AML and ALL drop below the curve for low-risk AML and reach zero near day 1000.](proportional-hazards-models_files/figure-html/bmt-smooth-hazard-plot-1.png)](proportional-hazards-models_files/figure-html/bmt-smooth-hazard-plot-1.png "Figure 8: Smoothed hazards of relapse or death in the bmt data.")
 >
-> Figure 8: Smoothed Hazard Rate Estimates by Disease Group
+> Figure 8: Smoothed [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-Group 3 was plotted first because it has the highest hazard.
+In [Figure 8](#fig-smoothed-hazard-bmt), all three hazards fall over time, after an early rise for high-risk AML. The groups keep the same order until about day 800. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of high-risk to low-risk AML shrinks, though: it is 3.8 at day 100 and 2.3 at day 600. After day 677, only the low-risk AML group has any events, and it has only 5, so the late drops and crossings tell us little about whether the hazards are [proportional](#def-pha).
 
-Except for an initial blip in the high risk AML group, the hazards look roughly proportional. They are all strongly decreasing.
+## 3.4 Conclusion
+
+The three kinds of [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) agree. The [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) are roughly [proportional](#def-pha), and the clearest departure is that the high-risk group’s disadvantage shrinks over time. Graphs can’t tell us whether a departure this large could be due to chance. The [Building Cox Models](../chapters/building-cox-models.llms.md#def-schoenfeld-residual) chapter adds a [hypothesis test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) and ways to change the model.
 
 # 4 Hazard ratios and the people still at risk
 
@@ -1546,6 +1597,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 - The [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) with the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) and the [baseline cumulative hazard](#def-base-cuhaz) with the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est).
 - The [Building Cox Models](../chapters/building-cox-models.llms.md) chapter covers diagnostics, stratified models, time-varying [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), and [competing risks](../chapters/building-cox-models.llms.md#def-competing-risks).
 - The [Additive Hazards Models](../chapters/additive-hazards-models.llms.md) chapter compares hazards by their difference.
+- The [Causal Effects and Hazards](../chapters/causal-hazard-contrasts.llms.md) chapter asks when a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) describes the effect of a treatment.
 
 # References
 

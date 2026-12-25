@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:04:47 (UTC)
+Last modified: 2026-12-25: 6:54:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -177,6 +177,62 @@ Here $p$ is the number of [covariates](../chapters/Intro-to-GLMs.llms.md#def-pre
 
 Terminology varies across texts. [\[1, p. 36\]](#ref-dobson4e) uses this two-part formulation explicitly (probability distribution + mean/link equation/linear component). [\[3, pp. 72–73\]](#ref-vittinghoff2e) uses the labels **systematic part** and **random part**. [\[2, p. 11\]](#ref-dunn2018generalized) uses the labels **random component** and **systematic component**.
 
+> **NOTE:**
+>
+> **Example 1 (Birthweights of girls)** The Dobson `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1\]](#ref-dobson4e), Example 2.2.2 hold the birthweights $y_i$ (in grams) and gestational ages $x_i$ (in weeks) of 12 girls.
+>
+> Show R code
+>
+> ``` downlit
+> library(dplyr)
+> library(ggplot2)
+> girls <- dobson::birthweight |>
+>   transmute(age = `girls gestational age`, weight = `girls weight`)
+> girls_lm <- lm(weight ~ age, data = girls)
+> girls_mean_38 <- coef(girls_lm)[[1]] + coef(girls_lm)[[2]] * 38
+> ```
+>
+> A straight line [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to these data gives a model with $p = 1$ [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):
+>
+> - the [random part](#def-lm-general-form) is $Y_i | x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, 158^2)$;
+> - the [systematic part](#def-lm-general-form) is $\mu_i = -2142 + 130.4 x_i$.
+>
+> At 38 weeks, the mean of this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is 2814 g. [Figure 1](#fig-lm-general-form) shows the distribution at three gestational ages: the mean changes with age, and the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) does not.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > tidyr::expand_grid(age = c(36, 38, 40), weight = seq(2000, 3650, by = 5)) |>
+> >   mutate(
+> >     density = dnorm(
+> >       weight,
+> >       mean = coef(girls_lm)[[1]] + coef(girls_lm)[[2]] * age,
+> >       sd = sigma(girls_lm)
+> >     )
+> >   ) |>
+> >   ggplot(aes(
+> >     x = weight,
+> >     y = density,
+> >     colour = factor(age),
+> >     linetype = factor(age)
+> >   )) +
+> >   geom_line(linewidth = 1) +
+> >   labs(
+> >     x = "Birthweight (grams)",
+> >     y = "Probability density",
+> >     colour = "Gestational age (weeks)",
+> >     linetype = "Gestational age (weeks)"
+> >   ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three bell-shaped density curves of birthweight, for girls born at 36, 38 and 40 weeks. The curves have the same width and height, and their peaks lie at about 2,550, 2,810 and 3,070 grams.](Linear-models-overview_files/figure-html/lm-general-form-plot-1.png)](Linear-models-overview_files/figure-html/lm-general-form-plot-1.png "Figure 1: Birthweight distributions of girls at three gestational ages, according to the fitted model")
+> >
+> > Figure 1: Birthweight [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of girls at three gestational ages, according to the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+
 ------------------------------------------------------------------------
 
 ## 2.2 Motivating example: birthweights and gestational age
@@ -234,7 +290,7 @@ bw
 
 ### 2.3.3 Data as graph
 
-In [Figure 1](#fig-plot-birthweight1), birthweight tends to increase with gestational age for both females and males.
+In [Figure 2](#fig-plot-birthweight1), birthweight tends to increase with gestational age for both females and males.
 
 Show R code
 
@@ -257,9 +313,9 @@ print(plot1 + facet_wrap(~sex))
 
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-html/fig-plot-birthweight1-1.png)](Linear-models-overview_files/figure-html/fig-plot-birthweight1-1.png "Figure 1: birthweight data (@dobson4e Example 2.2.2)")
+> [![](Linear-models-overview_files/figure-html/fig-plot-birthweight1-1.png)](Linear-models-overview_files/figure-html/fig-plot-birthweight1-1.png "Figure 2: birthweight data (@dobson4e Example 2.2.2)")
 >
-> Figure 1: `birthweight` data (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
+> Figure 2: `birthweight` data (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
 
 ------------------------------------------------------------------------
 
@@ -293,7 +349,7 @@ Y|M,A &\ \sim_{\operatorname{ciid}}\ N(\mu(M,A), \sigma^2)\\
 \end{aligned}
 \tag{1}$$
 
-[Table 3](#tbl-lm-parallel) shows the parameter estimates from R. [Figure 2](#fig-parallel-fit1) shows the estimated model, superimposed on the data.
+[Table 3](#tbl-lm-parallel) shows the parameter estimates from R. [Figure 3](#fig-parallel-fit1) shows the estimated model, superimposed on the data.
 
 > **NOTE:**
 >
@@ -339,9 +395,9 @@ Y|M,A &\ \sim_{\operatorname{ciid}}\ N(\mu(M,A), \sigma^2)\\
 > print(plot2)
 > ```
 >
-> [![](Linear-models-overview_files/figure-html/unnamed-chunk-3-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-3-1.png "Figure 2: Graph of Model 1 for birthweight data")
+> [![](Linear-models-overview_files/figure-html/unnamed-chunk-3-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-3-1.png "Figure 3: Graph of Model 1 for birthweight data")
 >
-> Figure 2: Graph of [Model 1](#eq-lm-parallel) for `birthweight` data
+> Figure 3: Graph of [Model 1](#eq-lm-parallel) for `birthweight` data
 
 ------------------------------------------------------------------------
 
@@ -620,9 +676,9 @@ print(plot1_interact)
 
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-html/fig-bw-interaction-1.png)](Linear-models-overview_files/figure-html/fig-bw-interaction-1.png "Figure 3: Birthweight model with interaction term")
+> [![](Linear-models-overview_files/figure-html/fig-bw-interaction-1.png)](Linear-models-overview_files/figure-html/fig-bw-interaction-1.png "Figure 4: Birthweight model with interaction term")
 >
-> Figure 3: Birthweight model with interaction term
+> Figure 4: Birthweight model with interaction term
 
 Now we can see that the lines aren’t parallel.
 
@@ -638,7 +694,7 @@ If you want to understand a coefficient in a model with interactions, collect te
 >
 > *Remark 1* (Interactions and the number of subgroups). If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an interaction ([Equation 2](#eq-BW-lm-interact) with $\beta_{AM} = 0$) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.
 >
-> This relaxation is symmetric. If the slope of birthweight with respect to age differs by sex, then the difference in mean birthweight between the sexes differs by age, which is visible in [Figure 3](#fig-bw-interaction) as vertical gaps that are narrower at some ages than at others.
+> This relaxation is symmetric. If the slope of birthweight with respect to age differs by sex, then the difference in mean birthweight between the sexes differs by age, which is visible in [Figure 4](#fig-bw-interaction) as vertical gaps that are narrower at some ages than at others.
 >
 > The same idea applies to two numeric covariates. The slope of the outcome with respect to one numeric covariate $A$ may depend on the value of another numeric covariate $Z$. Then each value of $Z$ defines its own subgroup and its own slope, so there are as many subgroups as there are distinct values of $Z$, and most of them contain no observations at all. To make progress, we have to assume a restrictive shape for how the slope changes with $Z$; a product term $\beta_{AZ}\, a \cdot z$ assumes that the slope changes linearly with $Z$.
 
@@ -859,7 +915,7 @@ The reference covariate pattern used in step 3 is not arbitrary: setting remaini
 
 > **NOTE:**
 >
-> **Example 1 (Applying the procedure to [Model 1](#eq-lm-parallel))** For the birthweight parallel-lines model $${\mathbb{E}\mathopen{}\left[Y|M=m, A=a\right]\mathclose{}} = \beta_0 + \beta_M m + \beta_A a,$$ where $M \in \{0,1\}$ (sex; $1$ = male, $0$ = female) and $A$ is gestational age (weeks):
+> **Example 2 (Applying the procedure to [Model 1](#eq-lm-parallel))** For the birthweight parallel-lines model $${\mathbb{E}\mathopen{}\left[Y|M=m, A=a\right]\mathclose{}} = \beta_0 + \beta_M m + \beta_A a,$$ where $M \in \{0,1\}$ (sex; $1$ = male, $0$ = female) and $A$ is gestational age (weeks):
 >
 > $\beta_A$ (gestational age, continuous): $\frac{\partial}{\partial a}\eta(m,a) = \beta_A$, so $\beta_A = \frac{\partial}{\partial a}{\mathbb{E}\mathopen{}\left[Y|M=m, A=a\right]\mathclose{}}$. (Step 3 not needed: no remaining covariates appear after differentiating.)
 >
@@ -947,7 +1003,7 @@ bw_lm_strat |>
 
 If we transform some of our covariates ($X$s) and plot the resulting model on the original covariate scale, we end up with curved regression lines:
 
-[Figure 4](#fig-birthweight-log-x) fits one such curve to both sexes combined. Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the curve looks almost straight.
+[Figure 5](#fig-birthweight-log-x) fits one such curve to both sexes combined. Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the curve looks almost straight.
 
 Show R code
 
@@ -976,47 +1032,42 @@ ggbw2 |> print()
 
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-html/fig-birthweight-log-x-1.png)](Linear-models-overview_files/figure-html/fig-birthweight-log-x-1.png "Figure 4: birthweight model with age entering on log scale")
+> [![](Linear-models-overview_files/figure-html/fig-birthweight-log-x-1.png)](Linear-models-overview_files/figure-html/fig-birthweight-log-x-1.png "Figure 5: birthweight model with age entering on log scale")
 >
-> Figure 4: `birthweight` model with `age` entering on log scale
+> Figure 5: `birthweight` model with `age` entering on log scale
 
-------------------------------------------------------------------------
+[Figure 6](#fig-hers-log-x) displays an example with a more obvious curve. Its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from a clinical trial.
 
-[Figure 5](#fig-penguins-log-x) displays an example with a slightly more obvious curve.
+The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[14\]](#ref-HulleyStephen1998RToE).
 
-Show R code
+The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[14\]](#ref-HulleyStephen1998RToE). Women were followed for a sample mean of 4.1 years [\[14\]](#ref-HulleyStephen1998RToE).
 
-``` downlit
-library(palmerpenguins)
+The primary outcome was nonfatal myocardial infarction or CHD death [\[14\]](#ref-HulleyStephen1998RToE).
 
-ggpenguins <-
-  palmerpenguins::penguins |>
-  dplyr::filter(species == "Adelie") |>
-  ggplot(
-    aes(x = bill_length_mm, y = body_mass_g)
-  ) +
-  geom_point() +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-
-ggpenguins2 <- ggpenguins +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ log(x),
-    geom = "smooth"
-  ) +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-
-
-ggpenguins2 |> print()
-```
+The figure shows two blood measurements from the start of the study: HDL cholesterol and triglycerides. The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) curve falls quickly where triglycerides are low and levels off where they are high.
 
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-html/fig-penguins-log-x-1.png)](Linear-models-overview_files/figure-html/fig-penguins-log-x-1.png "Figure 5: palmerpenguins model with bill_length entering on log scale")
+> Show R code
 >
-> Figure 5: `palmerpenguins` model with `bill_length` entering on log scale
+> ``` downlit
+> rmb::hers |>
+>   haven::zap_labels() |>
+>   filter(!is.na(TG), !is.na(HDL)) |>
+>   ggplot(aes(x = TG, y = HDL)) +
+>   geom_point(alpha = .15) +
+>   stat_smooth(
+>     method = "lm",
+>     formula = y ~ log(x),
+>     geom = "smooth"
+>   ) +
+>   xlab("Triglycerides (mg/dL)") +
+>   ylab("HDL cholesterol (mg/dL)")
+> ```
+>
+> [![Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve.](Linear-models-overview_files/figure-html/unnamed-chunk-17-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-17-1.png "Figure 6: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides")
+>
+> Figure 6: HDL cholesterol against triglycerides in HERS, with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) whose [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of triglycerides
 
 ## 2.8 Rescaling
 
@@ -1243,7 +1294,7 @@ tibble::tibble(
 )
 ```
 
-[Figure 6](#fig-pred-int-centered-comparison) shows the same result graphically: the lines and bands are the same in both panels.
+[Figure 7](#fig-pred-int-centered-comparison) shows the same result graphically: the lines and bands are the same in both panels.
 
 > **NOTE:**
 >
@@ -1351,9 +1402,9 @@ tibble::tibble(
 >   )
 > ```
 >
-> [![](Linear-models-overview_files/figure-html/unnamed-chunk-20-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-20-1.png "Figure 6: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.")
+> [![](Linear-models-overview_files/figure-html/unnamed-chunk-21-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-21-1.png "Figure 7: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.")
 >
-> Figure 6: Two-panel comparison of the fitted `birthweight` model `bw_lm2` with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.
+> Figure 7: Two-panel comparison of the fitted `birthweight` model `bw_lm2` with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.
 
 ## 2.9 Categorical covariates with more than two levels
 
@@ -1371,207 +1422,234 @@ unique(bw$sex)
 
 If there are more than two observed values, we can’t just use a single variable with 0s and 1s.
 
-### 2.9.2 Example: `iris`
-
-For example, [Table 8](#tbl-iris-data) shows the [(in)famous](https://www.meganstodel.com/posts/no-to-iris/) `iris` data (Anderson [\[14\]](#ref-anderson1935irises)), and [Table 9](#tbl-iris-summary) provides summary statistics. The data include three species: “setosa”, “versicolor”, and “virginica”.
+### 2.9.2 Example: diabetes treatment in `hers`
 
 Show R code
 
 ``` downlit
-head(iris)
+hers_dm <-
+  rmb::hers |>
+  haven::zap_labels() |>
+  filter(diabetes == 1) |>
+  mutate(
+    treatment = case_when(
+      insulin == 1 ~ "insulin",
+      dmpills == 1 ~ "pills",
+      .default = "none"
+    ) |>
+      factor(levels = c("none", "pills", "insulin"))
+  ) |>
+  select(treatment, glucose, BMI, age)
 ```
+
+For example, consider the 731 women in HERS who had diabetes at baseline. Each of them reported whether she took insulin and whether she took diabetes pills. We put them in three groups:
+
+- “none”: neither pills nor insulin
+- “pills”: pills but no insulin
+- “insulin”: insulin, with or without pills
+
+[Table 8](#tbl-hers-dm-data) shows the first few women, and [Table 9](#tbl-hers-dm-summary) provides summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for each group.
 
 > **NOTE:**
 >
-> Table 8: The `iris` data
-
-Show R code
-
-``` downlit
-library(table1)
-table1(
-  x = ~ . | Species,
-  data = iris,
-  overall = FALSE
-)
-```
+> Show R code
+>
+> ``` downlit
+> hers_dm |>
+>   head()
+> ```
+>
+> Table 8: Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m²), and age (years) of the first six HERS participants with diabetes
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(table1)
+> table1(
+>   x = ~ glucose + BMI + age | treatment,
+>   data = hers_dm,
+>   overall = FALSE
+> )
+> ```
 >
 > [TABLE]
 >
-> Table 9: Summary statistics for the `iris` data
+> Table 9: Summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for the HERS participants with diabetes, by diabetes treatment
 
-------------------------------------------------------------------------
-
-If we want to model `Sepal.Length` by species, we could create a variable $X$ that represents “setosa” as $X=1$, “virginica” as $X=2$, and “versicolor” as $X=3$.
-
-Show R code
-
-``` downlit
-data(iris) # this step is not always necessary, but ensures you're starting
-# from the original version of a dataset stored in a loaded package
-
-iris <-
-  iris |>
-  tibble() |>
-  mutate(
-    X = case_when(
-      Species == "setosa" ~ 1,
-      Species == "virginica" ~ 2,
-      Species == "versicolor" ~ 3
-    )
-  )
-
-iris |>
-  distinct(Species, X)
-```
+If we want to model `glucose` by treatment, we could create a variable $X$ that represents “none” as $X=1$, “insulin” as $X=2$, and “pills” as $X=3$. These codes are arbitrary: we could have matched the numbers to the treatments in another order. In every order, a step from 1 to 2 counts the same as a step from 2 to 3.
 
 > **NOTE:**
 >
-> Table 10: `iris` data with numeric coding of species
+> Show R code
+>
+> ``` downlit
+> hers_dm <-
+>   hers_dm |>
+>   mutate(
+>     X = case_when(
+>       treatment == "none" ~ 1,
+>       treatment == "insulin" ~ 2,
+>       treatment == "pills" ~ 3
+>     )
+>   )
+>
+> hers_dm |>
+>   distinct(treatment, X)
+> ```
+>
+> Table 10: Numeric coding of diabetes treatment
 
 Then we could fit a model like:
 
-Show R code
-
-``` downlit
-iris_lm1 <- lm(Sepal.Length ~ X, data = iris)
-iris_lm1 |>
-  parameters() |>
-  print_md()
-```
-
 > **NOTE:**
 >
-> | Parameter   | Coefficient |  SE  |    95% CI    | t(148) |    p    |
-> |:------------|:-----------:|:----:|:------------:|:------:|:-------:|
-> | (Intercept) |    4.91     | 0.16 | (4.60, 5.23) | 30.83  | \< .001 |
-> | X           |    0.46     | 0.07 | (0.32, 0.61) |  6.30  | \< .001 |
+> Show R code
 >
-> Table 11: Model of `iris` data with numeric coding of `Species`
-
-------------------------------------------------------------------------
+> ``` downlit
+> hers_dm_lm1 <- lm(glucose ~ X, data = hers_dm)
+> hers_dm_lm1 |>
+>   parameters() |>
+>   print_md()
+> ```
+>
+> | Parameter   | Coefficient |  SE  |      95% CI      | t(729) |    p    |
+> |:------------|:-----------:|:----:|:----------------:|:------:|:-------:|
+> | (Intercept) |   137.74    | 4.84 | (128.23, 147.24) | 28.45  | \< .001 |
+> | X           |    8.70     | 2.24 |  (4.30, 13.11)   |  3.88  | \< .001 |
+>
+> Table 11: Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
 
 Let’s see how that model looks:
 
-Show R code
-
-``` downlit
-iris_plot1 <- iris |>
-  ggplot(
-    aes(
-      x = X,
-      y = Sepal.Length
-    )
-  ) +
-  geom_point(alpha = .1) +
-  geom_abline(
-    intercept = coef(iris_lm1)[1],
-    slope = coef(iris_lm1)[2]
-  ) +
-  theme_bw(base_size = 18)
-print(iris_plot1)
-```
-
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-html/fig-iris-numeric-species-model-1.png)](Linear-models-overview_files/figure-html/fig-iris-numeric-species-model-1.png "Figure 7: Model of iris data with numeric coding of Species")
+> Show R code
 >
-> Figure 7: Model of `iris` data with numeric coding of `Species`
+> ``` downlit
+> hers_dm_means <-
+>   hers_dm |>
+>   summarize(.by = c(treatment, X), glucose = mean(glucose))
+>
+> hers_dm_plot1 <- hers_dm |>
+>   ggplot(aes(x = X, y = glucose)) +
+>   geom_point(alpha = .1) +
+>   geom_point(data = hers_dm_means, colour = "red", shape = 17, size = 4) +
+>   geom_abline(
+>     intercept = coef(hers_dm_lm1)[1],
+>     slope = coef(hers_dm_lm1)[2]
+>   ) +
+>   scale_x_continuous(
+>     breaks = 1:3,
+>     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
+>   ) +
+>   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
+>   theme_bw(base_size = 18)
+> print(hers_dm_plot1)
+> ```
+>
+> [![Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second.](Linear-models-overview_files/figure-html/unnamed-chunk-28-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-28-1.png "Figure 8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
+>
+> Figure 8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) (red triangles), and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 
-In [Figure 7](#fig-iris-numeric-species-model), the line passes above most of the “setosa” ($X=1$) and “versicolor” ($X=3$) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and below most of the “virginica” ($X=2$) observations. We have forced the model to use a straight line for the three estimated means. Maybe not a good idea?
+In [Figure 8](#fig-hers-dm-numeric), the line passes above the [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the women with no treatment ($X=1$) and of the women taking pills ($X=3$), and below the sample mean of the women taking insulin ($X=2$). We have forced the model to use a straight line for the three estimated means. Maybe not a good idea?
 
 ### 2.9.3 Let’s see what R does with categorical variables by default:
 
-Show R code
-
-``` downlit
-iris_lm2 <- lm(Sepal.Length ~ Species, data = iris)
-iris_lm2 |>
-  parameters() |>
-  print_md()
-```
-
 > **NOTE:**
 >
-> | Parameter            | Coefficient |  SE  |    95% CI    | t(147) |    p    |
-> |:---------------------|:-----------:|:----:|:------------:|:------:|:-------:|
-> | (Intercept)          |    5.01     | 0.07 | (4.86, 5.15) | 68.76  | \< .001 |
-> | Species (versicolor) |    0.93     | 0.10 | (0.73, 1.13) |  9.03  | \< .001 |
-> | Species (virginica)  |    1.58     | 0.10 | (1.38, 1.79) | 15.37  | \< .001 |
+> Show R code
 >
-> Table 12: Model of `iris` data with `Species` as a categorical variable
+> ``` downlit
+> hers_dm_lm2 <- lm(glucose ~ treatment, data = hers_dm)
+> hers_dm_lm2 |>
+>   parameters() |>
+>   print_md()
+> ```
+>
+> | Parameter           | Coefficient |  SE  |      95% CI      | t(728) |    p    |
+> |:--------------------|:-----------:|:----:|:----------------:|:------:|:-------:|
+> | (Intercept)         |   138.98    | 3.13 | (132.83, 145.13) | 44.38  | \< .001 |
+> | treatment (pills)   |    17.60    | 4.40 |  (8.96, 26.24)   |  4.00  | \< .001 |
+> | treatment (insulin) |    28.50    | 4.23 |  (20.19, 36.82)  |  6.73  | \< .001 |
+>
+> Table 12: Model of fasting glucose (mg/dL) with diabetes treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var)
+
+In [Table 12](#tbl-hers-dm-factor), the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose of the women with no treatment, 139 mg/dL. The other two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are [differences](#def-coef-interp-procedure) from that group: estimated mean glucose is 18 mg/dL higher in the women taking pills and 29 mg/dL higher in the women taking insulin. These differences do not show that the medicines raise glucose. Diabetes treatment was not randomized in HERS, and women with more severe diabetes may have been more likely to receive medicines.
 
 ### 2.9.4 Re-parametrize with no intercept
 
 If you don’t want the default and offset option, you can use “-1” like we’ve seen previously:
 
-Show R code
-
-``` downlit
-iris_lm2_no_int <- lm(Sepal.Length ~ Species - 1, data = iris)
-iris_lm2_no_int |>
-  parameters() |>
-  print_md()
-```
-
 > **NOTE:**
 >
-> | Parameter            | Coefficient |  SE  |    95% CI    | t(147) |    p    |
-> |:---------------------|:-----------:|:----:|:------------:|:------:|:-------:|
-> | Species (setosa)     |    5.01     | 0.07 | (4.86, 5.15) | 68.76  | \< .001 |
-> | Species (versicolor) |    5.94     | 0.07 | (5.79, 6.08) | 81.54  | \< .001 |
-> | Species (virginica)  |    6.59     | 0.07 | (6.44, 6.73) | 90.49  | \< .001 |
+> Show R code
 >
-> Table 13
+> ``` downlit
+> hers_dm_lm2_no_int <- lm(glucose ~ treatment - 1, data = hers_dm)
+> hers_dm_lm2_no_int |>
+>   parameters() |>
+>   print_md()
+> ```
+>
+> | Parameter           | Coefficient |  SE  |      95% CI      | t(728) |    p    |
+> |:--------------------|:-----------:|:----:|:----------------:|:------:|:-------:|
+> | treatment (none)    |   138.98    | 3.13 | (132.83, 145.13) | 44.38  | \< .001 |
+> | treatment (pills)   |   156.58    | 3.09 | (150.51, 162.65) | 50.66  | \< .001 |
+> | treatment (insulin) |   167.49    | 2.85 | (161.89, 173.08) | 58.79  | \< .001 |
+>
+> Table 13: Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
 
 ### 2.9.5 Let’s see what these new models look like:
 
-In [Figure 8](#fig-iris-no-intcpt), the red line connects the three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) from the model with `Species` as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var). It rises from “setosa” ($X=1$) to “virginica” ($X=2$) and then falls to “versicolor” ($X=3$), which the black line from the numeric coding cannot do. Removing the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) changes the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) but not these estimated means, so one red line represents both versions of the model.
-
-Show R code
-
-``` downlit
-iris_plot2 <-
-  iris |>
-  mutate(
-    predlm2 = predict(iris_lm2)
-  ) |>
-  arrange(X) |>
-  ggplot(aes(x = X, y = Sepal.Length)) +
-  geom_point(alpha = .1) +
-  geom_line(aes(y = predlm2), col = "red") +
-  geom_abline(
-    intercept = coef(iris_lm1)[1],
-    slope = coef(iris_lm1)[2]
-  ) +
-  theme_bw(base_size = 18)
-
-print(iris_plot2)
-```
+In [Figure 9](#fig-hers-dm-no-intcpt), the red line connects the three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var). It rises from “none” ($X=1$) to “insulin” ($X=2$) and then falls to “pills” ($X=3$), which the black line from the numeric coding cannot do. Removing the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) changes the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) but not these estimated means, so one red line represents both versions of the model.
 
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-html/fig-iris-no-intcpt-1.png)](Linear-models-overview_files/figure-html/fig-iris-no-intcpt-1.png "Figure 8: ")
+> Show R code
 >
-> Figure 8
+> ``` downlit
+> hers_dm_plot2 <-
+>   hers_dm |>
+>   mutate(predlm2 = predict(hers_dm_lm2)) |>
+>   arrange(X) |>
+>   ggplot(aes(x = X, y = glucose)) +
+>   geom_point(alpha = .1) +
+>   geom_line(aes(y = predlm2), colour = "red", linewidth = 1) +
+>   geom_abline(
+>     intercept = coef(hers_dm_lm1)[1],
+>     slope = coef(hers_dm_lm1)[2]
+>   ) +
+>   scale_x_continuous(
+>     breaks = 1:3,
+>     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
+>   ) +
+>   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
+>   theme_bw(base_size = 18)
+>
+> print(hers_dm_plot2)
+> ```
+>
+> [![The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills.](Linear-models-overview_files/figure-html/unnamed-chunk-31-1.png)](Linear-models-overview_files/figure-html/unnamed-chunk-31-1.png "Figure 9: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
+>
+> Figure 9: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean fasting glucose from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 
 ### 2.9.6 Let’s see how R did that:
 
-Show R code
-
-``` downlit
-formula(iris_lm2)
-#> Sepal.Length ~ Species
-model.matrix(iris_lm2) |>
-  as_tibble() |>
-  unique()
-```
-
 > **NOTE:**
 >
-> Table 14
+> Show R code
+>
+> ``` downlit
+> formula(hers_dm_lm2)
+> #> glucose ~ treatment
+> model.matrix(hers_dm_lm2) |>
+>   as_tibble() |>
+>   unique()
+> ```
+>
+> Table 14: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
 
 This format is called a “corner point parametrization” (e.g., in Dobson and Barnett [\[1\]](#ref-dobson4e)) or “treatment coding” (e.g., in Dunn and Smyth [\[2\]](#ref-dunn2018generalized)).
 
@@ -1588,21 +1666,19 @@ options("contrasts")
 
 See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 
-------------------------------------------------------------------------
-
-Show R code
-
-``` downlit
-formula(iris_lm2_no_int)
-#> Sepal.Length ~ Species - 1
-model.matrix(iris_lm2_no_int) |>
-  as_tibble() |>
-  unique()
-```
-
 > **NOTE:**
 >
-> Table 15
+> Show R code
+>
+> ``` downlit
+> formula(hers_dm_lm2_no_int)
+> #> glucose ~ treatment - 1
+> model.matrix(hers_dm_lm2_no_int) |>
+>   as_tibble() |>
+>   unique()
+> ```
+>
+> Table 15: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
 
 This format is called a “group point parametrization” (e.g., in Dobson and Barnett [\[1\]](#ref-dobson4e)).
 
@@ -1618,7 +1694,7 @@ We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#d
 
 > **NOTE:**
 >
-> **Example 2** The `hers` data [\[3\]](#ref-vittinghoff2e) is available in the `rmb` package:
+> **Example 3** The `hers` data [\[3\]](#ref-vittinghoff2e) is available in the `rmb` package:
 >
 > Show R code
 >
@@ -1749,7 +1825,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 
 > **NOTE:**
 >
-> **Example 3 (Two readings of the birthweight interaction)**  
+> **Example 4 (Two readings of the birthweight interaction)**  
 >
 > Show R code
 >
@@ -1763,7 +1839,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > ci <- round(confint(bw_lm2)["sexmale:age", ])
 > ```
 >
-> [Figure 9](#fig-intxn-two-readings) shows both readings of $\hat{\beta}_{AM}$ in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) ([Table 4](#tbl-bw-model-coefs-interact)).
+> [Figure 10](#fig-intxn-two-readings) shows both readings of $\hat{\beta}_{AM}$ in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) ([Table 4](#tbl-bw-model-coefs-interact)).
 >
 > *[Difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)* (left panel): mean birthweight rises by 112 grams per week among males and by 130.4 grams per week among females. The [difference](#def-coef-interp-procedure) is
 >
@@ -1833,9 +1909,9 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages.](Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png)](Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png "Figure 9: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model 2. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band.")
+> > [![Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages.](Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png)](Linear-models-overview_files/figure-html/intxn-two-readings-plot-1.png "Figure 10: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model 2. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band.")
 > >
-> > Figure 9: Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model. Left: the two lines from [Model 2](#eq-BW-lm-interact). Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 10: Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model. Left: the two lines from [Model 2](#eq-BW-lm-interact). Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
@@ -1983,6 +2059,28 @@ $$\begin{aligned}
 \end{aligned}
 \tag{13}$$
 
+> **NOTE:**
+>
+> **Example 5 (Log-likelihood of the birthweight model)**  
+>
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we evaluate the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and at $\sigma^2= 27184$ g$^2$, the average of $\varepsilon_i^2$ at those coefficients, which is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\sigma^2$:
+>
+> Show R code
+>
+> ``` downlit
+> ll_eps <- bw$weight - fitted(bw_lm2)
+> ll_var <- mean(ll_eps^2)
+> ll_i <- -log(2 * pi * ll_var) / 2 - ll_eps^2 / (2 * ll_var)
+> ll_i[[1]]
+> #> [1] -6.5956
+> sum(ll_i)
+> #> [1] -156.579
+> logLik(bw_lm2)
+> #> 'log Lik.' -156.579 (df=5)
+> ```
+>
+> At these values, the girl born at 36 weeks who weighed 2729 g has $\varepsilon_1 = 176.3$ g, so she contributes $\ell_1 = -6.60$. The 24 contributions add up to $\ell= -156.58$, which is the value that [`logLik()`](https://rdrr.io/r/stats/logLik.html) reports.
+
 ## 4.3 Score function
 
 $$\begin{aligned}
@@ -2075,6 +2173,34 @@ $$\begin{aligned}
 && \text{(matrix-vector formulation of the weighted sum)}
 \end{aligned}$$
 
+> **NOTE:**
+>
+> **Example 6 (Score of the birthweight model at two sets of coefficients)**  
+>
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), with the same $\sigma^2= 27184$ g$^2$ as in [Example 5](#exm-linreg-loglik), we evaluate the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and again after adding 100 g to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept):
+>
+> Show R code
+>
+> ``` downlit
+> score_x <- model.matrix(bw_lm2)
+> score_var <- mean(resid(bw_lm2)^2)
+> score_at <- function(beta) {
+>   drop(crossprod(score_x, bw$weight - score_x %*% beta)) / score_var
+> }
+> score_shifted <- score_at(coef(bw_lm2) + c(100, 0, 0, 0))
+> cbind(
+>   fitted = round(score_at(coef(bw_lm2)), 6),
+>   intercept_plus_100 = score_shifted
+> )
+> #>             fitted intercept_plus_100
+> #> (Intercept)      0         -0.0882861
+> #> sexmale          0         -0.0441430
+> #> age              0         -3.4026925
+> #> sexmale:age      0         -1.6921498
+> ```
+>
+> At the fitted coefficients, every entry rounds to zero. After the shift, every predicted mean is 100 g higher, so the first entry is $24 \times (-100) / 27184 = -0.088$. It is negative, so lowering the intercept term would raise the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+
 ## 4.4 Solving the score equation
 
 To find the [maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (MLE), we set the score vector equal to the zero vector. The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is:
@@ -2116,6 +2242,27 @@ $$\begin{aligned}
 \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n \times 1}
 && \text{(matrix formulation of ordinary least squares / MLE vector)}
 \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 7 (Solving the score equation for the birthweight model)**  
+>
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ gives the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) as [`lm()`](https://rdrr.io/r/stats/lm.html):
+>
+> Show R code
+>
+> ``` downlit
+> ols_x <- model.matrix(bw_lm2)
+> ols_by_hand <- drop(solve(crossprod(ols_x), crossprod(ols_x, bw$weight)))
+> cbind(by_hand = ols_by_hand, lm = coef(bw_lm2))
+> #>                by_hand         lm
+> #> (Intercept) -2141.6667 -2141.6667
+> #> sexmale       872.9943   872.9943
+> #> age           130.4000   130.4000
+> #> sexmale:age   -18.4172   -18.4172
+> ```
+>
+> For example, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for girls is 130.4 g per week either way.
 
 ------------------------------------------------------------------------
 
@@ -2174,6 +2321,32 @@ $$\begin{aligned}
 Expressed as a summation, the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is given by:
 
 $$\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{14}$$
+
+> **NOTE:**
+>
+> **Example 8 (Hessian of the birthweight model)**  
+>
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we replace $\sigma^2$ in the [Hessian](https://morrison-lab.github.io/mds/#def-hessian) by $\hat{\sigma}^2 = 32621$ g$^2$. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) divides the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $\varepsilon_i^2$ by $24 - 4 = 20$, not by 24 as in [Example 5](#exm-linreg-loglik), because R uses it for [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
+>
+> Show R code
+>
+> ``` downlit
+> hess_bw <- -crossprod(model.matrix(bw_lm2)) / sigma(bw_lm2)^2
+> hess_bw
+> #>              (Intercept)      sexmale        age sexmale:age
+> #> (Intercept) -0.000735717 -0.000367859 -0.0283558  -0.0141012
+> #> sexmale     -0.000367859 -0.000367859 -0.0141012  -0.0141012
+> #> age         -0.028355770 -0.014101248 -1.0952071  -0.5417332
+> #> sexmale:age -0.014101248 -0.014101248 -0.5417332  -0.5417332
+> sqrt(diag(solve(-hess_bw)))
+> #> (Intercept)     sexmale         age sexmale:age 
+> #>   1163.6015   1611.3309     29.9983     41.7558
+> sqrt(diag(vcov(bw_lm2)))
+> #> (Intercept)     sexmale         age sexmale:age 
+> #>   1163.6015   1611.3309     29.9983     41.7558
+> ```
+>
+> The entry for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) is $-24 / 32621 = -0.000736$. The [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the diagonal of ${\mathopen{}\left(-\ell''\right)\mathclose{}}^{-1}$ are the [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) that R reports: for the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for girls, both are 30 g per week.
 
 ------------------------------------------------------------------------
 
@@ -2305,6 +2478,8 @@ Similarly (not shown):
 
 $$\hat{\sigma}^2_{\text{ML}} = \frac{1}{n} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$$
 
+For the birthweight [model with interactions](#eq-BW-lm-interact), this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 27184 g$^2$ ([Example 5](#exm-linreg-loglik)).
+
 ------------------------------------------------------------------------
 
 ## 4.7 Residual Standard Deviation
@@ -2374,9 +2549,84 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
+> **Example 9 (Predicted birthweight of a boy born at 40 weeks)**  
+>
+> [Model 1](#eq-lm-parallel) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) birthweight from sex and gestational age. A boy born at 40 weeks has $m = 1$ and $a = 40$.
+>
+> Show R code
+>
+> ``` downlit
+> x <- c(1, 1, 40)
+> b_hat <- coef(bw_lm1)
+> sum(x * b_hat)
+> #> [1] 3225.49
+> ```
+>
+> With the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) rounded to one decimal place, the [predicted value](#def-predicted-value) is:
+>
+> $$\begin{aligned}
+> \hat{y}
+> &= \hat{\beta}_{0} \cdot 1 + \hat{\beta}_{M} \cdot 1 + \hat{\beta}_{A} \cdot 40
+> && \text{(set } m = 1 \text{ and } a = 40 \text{)} \\
+> &\approx -1773.3 + 163.0 + 120.9 \cdot 40
+> && \text{(substitute the rounded estimates)} \\
+> &= -1773.3 + 163.0 + 4836.0
+> && \text{(multiply)} \\
+> &= 3225.7
+> && \text{(add)}
+> \end{aligned}
+> \tag{17}$$
+>
+> Without rounding the coefficients, the answer is 3225.5 grams.
+>
+> [`predict()`](https://rdrr.io/r/stats/predict.html) does the same calculation:
+>
+> Show R code
+>
+> ``` downlit
+> new_boy <- tibble(age = 40, sex = "male")
+> bw_lm1 |> predict(newdata = new_boy)
+> #>       1 
+> #> 3225.49
+> ```
+
+> **NOTE:**
+>
 > **Definition 4 (Fitted value)** For a given dataset $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})$ and corresponding fitted model $\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})$, the **fitted value** of $y_i$ is the predicted value (see [Definition 3](#def-predicted-value)) of $y$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ using the estimated parameters $\hat{\beta}$:
 >
 > $$\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}$$
+
+> **NOTE:**
+>
+> **Example 10 (Fitted values for the birthweight data)**  
+>
+> If we do not give [`predict()`](https://rdrr.io/r/stats/predict.html) any `newdata`, R uses the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values from the original dataset, so the [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) are the [fitted values](#def-fitted-value):
+>
+> Show R code
+>
+> ``` downlit
+> predict(bw_lm1)
+> #>       1       2       3       4       5       6       7       8       9      10 
+> #> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
+> #>      11      12      13      14      15      16      17      18      19      20 
+> #> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
+> #>      21      22      23      24 
+> #> 3225.49 2941.56 2983.70 3062.45
+> ```
+>
+> R also has a function that returns the fitted values directly:
+>
+> Show R code
+>
+> ``` downlit
+> fitted(bw_lm1)
+> #>       1       2       3       4       5       6       7       8       9      10 
+> #> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
+> #>      11      12      13      14      15      16      17      18      19      20 
+> #> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
+> #>      21      22      23      24 
+> #> 3225.49 2941.56 2983.70 3062.45
+> ```
 
 > **NOTE:**
 >
@@ -2389,7 +2639,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 4 (Fitted versus predicted value for one `birthweight` observation)** Take the first observation in the `birthweight` data. Its fitted value comes from `bw_lm1`, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:
+> **Example 11 (Fitted versus predicted value for one `birthweight` observation)** Take the first observation in the `birthweight` data. Its fitted value comes from `bw_lm1`, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:
 >
 > ``` downlit
 > bw_lm1_data <- model.frame(bw_lm1)
@@ -2402,59 +2652,6 @@ $$\begin{aligned}
 > ```
 >
 > The fitted value is closer to the observed weight than the prediction from the model that never saw this observation.
-
-------------------------------------------------------------------------
-
-#### Example: prediction for the `birthweight` data
-
-Show R code
-
-``` downlit
-x <- c(1, 1, 40)
-sum(x * coef(bw_lm1))
-#> [1] 3225.49
-```
-
-R has built-in functions for prediction:
-
-Show R code
-
-``` downlit
-x <- tibble(age = 40, sex = "male")
-bw_lm1 |> predict(newdata = x)
-#>       1 
-#> 3225.49
-```
-
-If you don’t provide `newdata`, R will use the covariate values from the original dataset:
-
-Show R code
-
-``` downlit
-predict(bw_lm1)
-#>       1       2       3       4       5       6       7       8       9      10 
-#> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
-#>      11      12      13      14      15      16      17      18      19      20 
-#> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
-#>      21      22      23      24 
-#> 3225.49 2941.56 2983.70 3062.45
-```
-
-These special predictions are called the **fitted values** of the dataset (see [Definition 4](#def-fitted-value)).
-
-R has an extra function to get these values:
-
-Show R code
-
-``` downlit
-fitted(bw_lm1)
-#>       1       2       3       4       5       6       7       8       9      10 
-#> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
-#>      11      12      13      14      15      16      17      18      19      20 
-#> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
-#>      21      22      23      24 
-#> 3225.49 2941.56 2983.70 3062.45
-```
 
 # Exercises
 
@@ -2471,7 +2668,7 @@ fitted(bw_lm1)
 > *Solution*. $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-> \tag{17}$$
+> \tag{18}$$
 >
 > where $\mu_i = \beta_0 + \beta_1 x_i$.
 
@@ -2482,9 +2679,9 @@ fitted(bw_lm1)
 > $$\ell
 > = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-> \tag{18}$$
+> \tag{19}$$
 >
-> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 18](#eq-prac-linreg-lik-simplified).
+> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 19](#eq-prac-linreg-lik-simplified).
 
 > **NOTE:**
 >
@@ -2498,7 +2695,7 @@ fitted(bw_lm1)
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{\operatorname{RSS}}{2\sigma^2}
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -2615,7 +2812,7 @@ fitted(bw_lm1)
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{20}$$
+> \tag{21}$$
 >
 > where:
 >
@@ -2670,7 +2867,7 @@ fitted(bw_lm1)
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -2680,7 +2877,7 @@ fitted(bw_lm1)
 
 > **NOTE:**
 >
-> *Solution*. The [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) assumes that the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean blood pressure with respect to age is the same ($\beta_A$, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as 0.4 mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) $\beta_{AC} (a \cdot c)$ would be needed to allow different slopes.
+> *Solution*. The [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) assumes that the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean blood pressure with respect to age is the same ($\beta_A$, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as 0.4 mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) $a \cdot c$, with its own [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{AC}$, would be needed to allow different slopes.
 
 # References
 
@@ -2738,7 +2935,7 @@ R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. 
 
 \[14\]
 
-E. Anderson, “The irises of the Gaspe Peninsula,” *Bulletin of American Iris Society*, vol. 59, pp. 2–5, 1935.
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
 
 \[15\]
 
