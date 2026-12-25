@@ -1,0 +1,241 @@
+---
+title: "Incomplete Data"
+subtitle: "Why values are missing, and what that does to an analysis"
+format:
+  html: default
+  revealjs:
+    output-file: incomplete-data-slides.html
+  pdf:
+    output-file: incomplete-data-handout.pdf
+  docx:
+    output-file: incomplete-data-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: R loads every CSV file in data/ as a data set, so a sources record there breaks the package build; the pull request description lists the sources surveyed -->
+
+Most studies fail to record some of the values that they set out to measure.
+People skip visits, decline to answer questions, and drop out of the study.
+Laboratories lose blood tubes.
+The reasons for the missing values decide how much they distort an analysis,
+and whether it is safe to analyze only the people with complete [data](@sds:def-data-set).
+
+The main sources are @vittinghoff2e [Chapter 11]
+and the review of graphical methods by @mohan2021graphical.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Causal Inference](causal-inference.qmd) chapter:
+
+- [directed acyclic graphs](causal-inference.qmd#sec-pred-sel-dag)
+
+From the [Logistic Regression](logistic-regression.qmd) chapter:
+
+- the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+
+From [Probability for Data Science](https://morrison-lab.github.io/pds/):
+
+- [conditional independence](@pds:def-cind)
+  and [conditional expectation](@pds:def-cond-expectation)
+:::
+
+{{< include _subfiles/incomplete-data/_setup-hers-ldl.qmd >}}
+
+The examples use the [HERS study](causal-inference.qmd#sec-causal-hers-rct) of hormone therapy in women with heart disease.
+
+# Recording what is missing {#sec-observation-indicators}
+
+An analysis of incomplete [data](@sds:def-data-set) needs a variable that says which values were recorded.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-observation-indicator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-proxy-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-proxy-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_rem-indicator-coding.qmd >}}
+
+# Missing-data mechanisms {#sec-missing-data-mechanisms}
+
+A missing-data mechanism is the process that decides which values are recorded.
+Throughout this section,
+$\Outvar$ is a variable with missing values and [observation indicator](#def-observation-indicator) $R$,
+and $\Predvar$ is a variable that is recorded for everyone.
+$\Predvar$ can stand for several variables together.
+
+To see what a mechanism does,
+we need [data](@sds:def-data-set) for which we know the missing values.
+The examples in this section therefore take the `r format(nrow(hers_ldl), big.mark = ",")` women in HERS with both LDL measurements as a whole [population](@sds:def-population).
+We then choose the [probability](@pds:def-probability) that each woman's year 1 value is observed.
+@vittinghoff2e [Section 11.1.2] do the same with blood pressure in HERS.
+
+```{r}
+#| label: mechanisms
+#| code-fold: show
+pr_mcar <- 0.6
+pr_low <- 0.8
+pr_high <- 0.4
+pr_mar <- ifelse(hers_ldl$LDL > ldl_median, pr_high, pr_low)
+pr_mnar <- ifelse(hers_ldl$LDL1 > ldl_median, pr_high, pr_low)
+```
+
+```{r}
+#| label: mechanism-means
+#| code-fold: true
+mean_all <- sprintf("%.1f", mean(hers_ldl$LDL1))
+mean_mar <- sprintf("%.1f", mean_observed(hers_ldl$LDL1, pr_mar))
+mean_mnar <- sprintf("%.1f", mean_observed(hers_ldl$LDL1, pr_mnar))
+mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-mcar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-mcar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-mar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-mar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-mnar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-mnar.qmd >}}
+
+# Missingness graphs {#sec-missingness-graphs}
+
+Whether values are [missing at random](#def-mar) depends on why they are missing.
+We can draw our assumptions about the reasons as arrows,
+and then read the mechanism from the arrows.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-m-graph.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-m-graph.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-recoverable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-recoverable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-not-recoverable.qmd >}}
+
+# Complete-case analysis {#sec-complete-case-analysis}
+
+The simplest way to handle missing values is to leave out the people who have them.
+Most statistical software does so by default.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-complete-case.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-complete-case-analysis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-complete-case-analysis.qmd >}}
+
+## Conditional distributions {#sec-complete-case-conditional}
+<!-- No slidebreak here: the heading shares its slide with the exr-cc-conditional div. -->
+
+{{< include _subfiles/incomplete-data/_exr-cc-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_sol-cc-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-cc-conditional.qmd >}}
+
+{{< include _subfiles/incomplete-data/_prf-cc-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-cc-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_rem-cc-model-covariates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_rem-cc-missing-predictors.qmd >}}
+
+## Population means {#sec-complete-case-mean}
+
+The [complete cases](#def-complete-case) can have a different mix of [predictor](Intro-to-GLMs.qmd#def-predictors) values from the whole [population](@sds:def-population),
+so their overall mean can be wrong when every group mean is right
+[@vittinghoff2e, Section 11.2.1.4].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exr-cc-mean-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_sol-cc-mean-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-cc-mean-bias.qmd >}}
+
+{{< include _subfiles/incomplete-data/_prf-cc-mean-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-cc-mean-bias.qmd >}}
+
+# Checking the mechanism {#sec-checking-the-mechanism}
+
+The recorded [data](@sds:def-data-set) can rule out some mechanisms.
+If a baseline variable [predicts](Linear-models-overview.qmd#def-predicted-value) which values are missing,
+the values aren't [missing completely at random](#def-mcar)
+[@vittinghoff2e, Section 11.6].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-hers-missingness.qmd >}}
+
+{{< slidebreak >}}
+
+@mohan2021graphical [Section 4.2] show that [missing at random](#def-mar) has consequences that data can contradict
+only if two or more variables have missing values.
+Data can contradict the assumption in that case,
+but they can never confirm it.
+Defending it takes knowledge of why values went missing,
+and a [missingness graph](#def-m-graph) puts that knowledge where readers can question it.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,88 @@
+:::{#exm-m-graph}
+#### Graphs for the three mechanisms
+
+@fig-m-graph draws a [missingness graph](#def-m-graph) for each of @exm-mcar, @exm-mar, and @exm-mnar,
+with baseline LDL as $\Predvar$ and year 1 LDL as $\Outvar$.
+The arrows into $R$ say why values are missing:
+
+- There is no arrow into $R$ when values are [missing completely at random](#def-mcar).
+- The only arrow into $R$ comes from the fully observed $\Predvar$ when values are [missing at random](#def-mar).
+- An arrow from $\Outvar$ into $R$ makes the values [missing not at random](#def-mnar).
+
+:::{#fig-m-graph}
+
+```{r}
+#| label: m-graph-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Three graphs side by side, each with nodes X, Y, R, and Y-star. Every
+#|   graph has arrows from X to Y, from Y to Y-star, and from R to Y-star.
+#|   The first graph has no arrow into R. The second adds an arrow from X
+#|   to R. The third adds an arrow from Y to R.
+m_graph_panels <- c(
+  "missing completely at random",
+  "missing at random",
+  "missing not at random"
+)
+m_graph_nodes <- data.frame(
+  node = c("X", "Y", "R", "Y^'*'"),
+  x = c(0, 1, 0, 1),
+  y = c(1, 1, 0, 0)
+)
+m_graph_shared <- data.frame(from = c(1, 2, 3), to = c(2, 4, 4))
+m_graph_arrows <- rbind(
+  data.frame(panel = 1, m_graph_shared),
+  data.frame(panel = 2, m_graph_shared),
+  data.frame(panel = 3, m_graph_shared),
+  data.frame(panel = 2, from = 1, to = 3),
+  data.frame(panel = 3, from = 2, to = 3)
+) |>
+  dplyr::mutate(
+    panel = factor(m_graph_panels[panel], levels = m_graph_panels),
+    x0 = m_graph_nodes$x[from],
+    y0 = m_graph_nodes$y[from],
+    dx = m_graph_nodes$x[to] - x0,
+    dy = m_graph_nodes$y[to] - y0,
+    gap = 0.17 / sqrt(dx^2 + dy^2),
+    affects_missingness = to == 3
+  )
+
+ggplot2::ggplot(m_graph_arrows) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = x0 + gap * dx, y = y0 + gap * dy,
+      xend = x0 + (1 - gap) * dx, yend = y0 + (1 - gap) * dy,
+      colour = affects_missingness
+    ),
+    arrow = grid::arrow(length = grid::unit(0.1, "inches"), type = "closed"),
+    linewidth = 0.8,
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(
+    data = m_graph_nodes,
+    ggplot2::aes(x = x, y = y, label = node),
+    parse = TRUE,
+    size = 6
+  ) +
+  ggplot2::facet_wrap(~panel) +
+  ggplot2::scale_colour_manual(values = c("grey40", "#D55E00")) +
+  ggplot2::coord_equal(xlim = c(-0.2, 1.2), ylim = c(-0.2, 1.2)) +
+  ggplot2::theme_void() +
+  ggplot2::theme(
+    strip.text = ggplot2::element_text(
+      size = 11,
+      margin = ggplot2::margin(b = 4)
+    )
+  )
+```
+
+[Missingness graphs](#def-m-graph) for three missing-data mechanisms.
+$\Predvar$ is fully observed,
+$\Outvar$ has missing values,
+$R$ is its [observation indicator](#def-observation-indicator),
+and $\starf{\Outvar}$ is its [proxy variable](#def-proxy-variable).
+The arrows into $R$ are orange.
+
+:::
+:::

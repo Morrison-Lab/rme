@@ -1,0 +1,72 @@
+:::{#exm-cc-conditional}
+#### Group means among the complete cases
+
+@fig-cc-conditional shows the mean year 1 LDL in each baseline group.
+Under the mechanism of @exm-mar,
+the [complete cases](#def-complete-case) have the same group [means](@pds:def-expectation) as all women,
+as @thm-cc-conditional says.
+Under the mechanism of @exm-mnar,
+completeness depends on the [outcome](Intro-to-GLMs.qmd#def-outcome),
+and the complete cases' means are too low in both groups.
+
+:::{#fig-cc-conditional}
+
+```{r}
+#| label: cc-conditional-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Dot plot of mean year 1 LDL for women with low and high baseline LDL.
+#|   In each group, the dot for complete cases under missing at random
+#|   sits on the all-women dot, near 115 and 150. The dot for complete
+#|   cases under missing not at random is lower, near 111 and 140.
+cc_groups <- c(
+  "all women",
+  "complete cases, missing at random",
+  "complete cases, missing not at random"
+)
+lapply(
+  0:1,
+  function(group) {
+    rows <- hers_ldl$high_ldl == group
+    data.frame(
+      baseline = c("low baseline LDL", "high baseline LDL")[group + 1],
+      women = cc_groups,
+      mean = c(
+        mean(hers_ldl$LDL1[rows]),
+        mean_observed(hers_ldl$LDL1[rows], pr_mar[rows]),
+        mean_observed(hers_ldl$LDL1[rows], pr_mnar[rows])
+      )
+    )
+  }
+) |>
+  dplyr::bind_rows() |>
+  dplyr::mutate(
+    baseline = factor(
+      baseline,
+      levels = c("low baseline LDL", "high baseline LDL")
+    )
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = baseline, y = mean, colour = women, shape = women) +
+  ggplot2::geom_point(
+    size = 3,
+    position = ggplot2::position_dodge(width = 0.4)
+  ) +
+  ggplot2::scale_colour_manual(values = c("#1F82C0", "#009E73", "#D55E00")) +
+  ggplot2::labs(
+    x = NULL,
+    y = "Mean LDL at year 1 (mg/dL)",
+    colour = NULL,
+    shape = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::guides(colour = ggplot2::guide_legend(nrow = 3))
+```
+
+Mean year 1 LDL by baseline LDL,
+for all women and for the [complete cases](#def-complete-case) under two missing-data mechanisms.
+
+:::
+:::

@@ -1,0 +1,17 @@
+:::{#def-recoverable}
+#### Recoverable
+
+<!-- wiktionary-link: allow: the general entry means "able to be regained", and this technical sense comes from the cited paper -->
+
+Fix a set of assumptions about why values are missing,
+such as a [missingness graph](#def-m-graph).
+An [estimand](@sds:def-estimand) $\estimand$ is **recoverable** under those assumptions
+if a single function $g$ computes it from the [joint distribution](@pds:def-joint-distribution) of the recorded variables,
+whichever distribution that fits the assumptions generated the [data](@sds:def-data-set)
+[@mohan2021graphical, Section 3]:
+
+$$
+\estimand = g\paren{\pf{\Predvar, \starf{\Outvar}, R}}
+$$ {#eq-recoverable}
+
+:::

@@ -1,0 +1,22 @@
+:::{#exm-cc-mean-bias}
+#### The bias in year 1 LDL
+
+<!-- no-figure: the example computes one difference in means in two ways -->
+
+```{r}
+#| label: cc-mean-bias
+#| code-fold: show
+ldl_year1 <- hers_ldl$LDL1
+cov_ldl_complete <- mean(ldl_year1 * pr_mar) - mean(ldl_year1) * mean(pr_mar)
+bias_from_covariance <- cov_ldl_complete / mean(pr_mar)
+bias_from_means <- mean_observed(ldl_year1, pr_mar) - mean(ldl_year1)
+c(covariance = bias_from_covariance, means = bias_from_means)
+```
+
+Under the mechanism of @exm-mar,
+women with high baseline LDL are less likely to be [complete cases](#def-complete-case).
+They also tend to have higher year 1 LDL,
+so the [covariance](@pds:def-cov) is negative.
+@thm-cc-mean-bias gives a [bias](@sds:def-bias) of `r sprintf("%.1f", bias_from_covariance)` mg/dL,
+which matches the direct comparison of the two [means](@pds:def-expectation).
+:::

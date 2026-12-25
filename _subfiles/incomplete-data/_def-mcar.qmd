@@ -1,0 +1,12 @@
+:::{#def-mcar}
+#### Missing completely at random, MCAR
+
+Values of $\Outvar$ are **missing completely at random** (**MCAR**)
+if the [conditional probability](@pds:def-conditional-prob) of observing $\Outvar$ is the same for every value of $\Predvar$ and $\Outvar$
+[@wikipedia_missing_data; @vittinghoff2e, Section 11.2.1.1]:
+
+$$
+\condPr{R = 1}{\Predvar = \predvar, \Outvar = \outvar} = \Prf{R = 1}
+$$ {#eq-mcar}
+
+:::

@@ -1,0 +1,30 @@
+:::{#exm-mnar}
+#### Women with high year 1 LDL skip the visit
+
+Now suppose the chance of a recorded value depends on the year 1 value itself.
+It is `r pr_low` for a woman whose year 1 LDL is `r ldl_median` mg/dL or less,
+and `r pr_high` for the other women.
+The year 1 values are [missing not at random](#def-mnar).
+
+@fig-mnar shows a mean of `r mean_mnar` mg/dL among the [observed values](@pds:def-realization),
+which is further from the [population mean](@pds:def-expectation) of `r mean_all` mg/dL than in @exm-mar.
+
+:::{#fig-mnar}
+
+```{r}
+#| label: mnar-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two density curves of year 1 LDL cholesterol. The curve for women
+#|   with an observed value has a taller peak on the left and a thinner
+#|   right tail than the curve for all women, with a mean near 124 instead
+#|   of 132.
+plot_observed(pr_mnar)
+```
+
+Year 1 LDL cholesterol when values are [missing not at random](#def-mnar).
+Vertical lines mark the [means](@pds:def-expectation).
+
+:::
+:::

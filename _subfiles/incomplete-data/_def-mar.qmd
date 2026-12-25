@@ -1,0 +1,12 @@
+:::{#def-mar}
+#### Missing at random, MAR
+
+Values of $\Outvar$ are **missing at random** (**MAR**) given a fully observed $\Predvar$
+if the [conditional probability](@pds:def-conditional-prob) of observing $\Outvar$ may depend on $\Predvar$ but doesn't also depend on $\Outvar$
+[@wikipedia_missing_data; @vittinghoff2e, Section 11.2.1.3]:
+
+$$
+\condPr{R = 1}{\Predvar = \predvar, \Outvar = \outvar} = \condPr{R = 1}{\Predvar = \predvar}
+$$ {#eq-mar}
+
+:::

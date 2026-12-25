@@ -1,0 +1,12 @@
+:::{#def-complete-case-analysis}
+#### Complete-case analysis, listwise deletion
+
+<!-- wiktionary-link: no-entry: complete-case -->
+<!-- def-prose-ok: the term names a procedure, which no equation states -->
+
+A **complete-case analysis**,
+also called **listwise deletion**,
+drops every person who isn't a [complete case](#def-complete-case)
+and analyzes the rest as if nobody else had been in the [sample](@sds:def-sample)
+[@wikipedia_listwise_deletion; @mohan2021graphical, Section 3].
+:::

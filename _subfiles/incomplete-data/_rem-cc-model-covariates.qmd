@@ -1,0 +1,7 @@
+:::{#rem-cc-model-covariates}
+#### Put the predictors of missingness in the model
+
+@thm-cc-conditional needs the model to include every variable that affects both missingness and the [outcome](Intro-to-GLMs.qmd#def-outcome).
+A model of year 1 LDL that leaves out baseline LDL would be [biased](@sds:def-biased) under the mechanism of @exm-mar,
+because baseline LDL [predicts](Linear-models-overview.qmd#def-predicted-value) both.
+:::

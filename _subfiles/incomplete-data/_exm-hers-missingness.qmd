@@ -1,0 +1,68 @@
+:::{#exm-hers-missingness}
+#### Baseline predictors of a missing LDL value in HERS
+
+```{r}
+#| label: hers-missingness-fit
+#| code-fold: true
+hers_observed <- hers_all |>
+  dplyr::mutate(observed = as.integer(!is.na(LDL1)))
+observed_fit <- glm(
+  observed ~ HT + I(age / 10) + nonwhite + exercise + diabetes +
+    poorfair + I(LDL / 10),
+  family = binomial,
+  data = hers_observed
+)
+stopifnot(observed_fit$converged)
+observed_or <- data.frame(
+  term = c(
+    "hormone therapy arm", "age (per 10 years)", "nonwhite",
+    "exercises 3+ times per week", "diabetes", "poor or fair health",
+    "baseline LDL (per 10 mg/dL)"
+  ),
+  estimate = exp(coef(observed_fit)[-1]),
+  lower = exp(confint.default(observed_fit)[-1, 1]),
+  upper = exp(confint.default(observed_fit)[-1, 2])
+)
+pct_missing <- sprintf(
+  "%.1f",
+  100 * tapply(is.na(hers_all$LDL1), hers_all$poorfair, mean)
+)
+```
+
+@fig-hers-missingness shows a [logistic regression](logistic-regression.qmd#def-logistic-regression) of the [observation indicator](#def-observation-indicator) on baseline variables.
+The year 1 value is missing for `r pct_missing[2]`% of women who rated their health poor or fair,
+and for `r pct_missing[1]`% of the other women.
+The values aren't [missing completely at random](#def-mcar).
+
+They might be [missing at random](#def-mar) given these baseline variables.
+The [data](@sds:def-data-set) can't settle that question,
+because the year 1 values that would tell us are the missing ones.
+
+:::{#fig-hers-missingness}
+
+```{r}
+#| label: hers-missingness-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Odds ratios with 95% confidence intervals for having an observed year
+#|   1 LDL value. Poor or fair health has the lowest odds ratio, near 0.4,
+#|   followed by nonwhite, near 0.5. Exercise is the only one clearly at
+#|   or over 1.
+ggplot2::ggplot(observed_or) +
+  ggplot2::aes(x = estimate, y = reorder(term, estimate)) +
+  ggplot2::geom_vline(xintercept = 1, colour = "grey60") +
+  ggplot2::geom_segment(ggplot2::aes(x = lower, xend = upper)) +
+  ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(
+    x = "Odds ratio for an observed value (log scale)",
+    y = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [odds ratios](binary-outcome-associations.qmd#def-OR) and 95% [confidence intervals](@sds:def-confidence-interval) for having an observed year 1 LDL value in HERS.
+
+:::
+:::
