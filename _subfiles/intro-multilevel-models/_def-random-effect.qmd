@@ -10,11 +10,11 @@ such as
 $$
 \alpha_1, \ldots, \alpha_a \siid \ndist{0, \sigma_\alpha^2}.
 $$
-The model's parameters are then the parameters of that distribution,
+For these groups, the model's parameters are the parameters of that distribution,
 especially its [variance](@pds:def-variance) $\sigma_\alpha^2$
 [@rocke2021epi204].
 The effects of the particular groups in the data are not parameters,
-but they can still be [predicted](Linear-models-overview.qmd#def-predicted-value) from the data.
+but we can still [estimate](@sds:def-estimate) them from the data.
 :::
 
 {{< slidebreak >}}
