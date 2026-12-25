@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 18:45:18 (UTC)
+Last modified: 2026-12-25: 19:23:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -829,6 +829,7 @@ hers_sim <- hers_ldl |>
     LDL1_full = LDL1,
     LDL1 = ifelse(observed, LDL1_full, NA)
   )
+dplyr::count(hers_sim, observed)
 ```
 
 ## 6.1 Averaging over the predictors
@@ -1091,6 +1092,8 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > bmi_coef <- c(0.145, 0.149, 0.138, 0.150, 0.152)
 > bmi_se <- c(0.083, 0.083, 0.084, 0.083, 0.084)
 > bmi_pooled <- mean(bmi_coef)
+> bmi_pooled
+> #> [1] 0.1468
 > ```
 >
 > The [pooled estimate](#def-pooled-estimate) is $\bar{\Delta} = 0.147$ mmHg per kg/m².
@@ -1114,6 +1117,8 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 >
 > ``` downlit
 > bmi_within <- mean(bmi_se^2)
+> bmi_within
+> #> [1] 0.0069558
 > ```
 >
 > so the [within-imputation variance](#def-within-variance) is $W = 0.006956$. Its [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is 0.0834, a typical [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) from one completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
@@ -1137,6 +1142,8 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 >
 > ``` downlit
 > bmi_between <- var(bmi_coef)
+> bmi_between
+> #> [1] 3.07e-05
 > ```
 >
 > so the [between-imputation variance](#def-between-variance) is $B = 0.000031$. It is much smaller than the [within-imputation variance](#def-within-variance) in [Example 19](#exm-within-variance), so not knowing the missing glucose values adds little uncertainty to this coefficient.
@@ -1162,6 +1169,8 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 >
 > ``` downlit
 > bmi_total <- bmi_within + (5 + 1) / 5 * bmi_between
+> bmi_total
+> #> [1] 0.00699264
 > ```
 >
 > so the [total variance](#def-pooled-total-variance) is $T = 0.006993$, and the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is $\sqrt{T} = 0.084$. Vittinghoff et al. [\[1, Sec. 11.5\]](#ref-vittinghoff2e) report the same value.
@@ -1318,6 +1327,7 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 >     dplyr::bind_rows(pool_estimates(estimate, se)),
 >     .by = delta
 >   )
+> effects
 > ```
 >
 > [Figure 12](#fig-delta-adjustment) shows an effect of -15.4 mg/dL when the values are [missing at random](#def-mar), $\delta = 0$. With $\delta = 50$ mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.
