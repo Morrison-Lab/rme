@@ -34,15 +34,17 @@ that the two groups were alike before treatment.
 {{< slidebreak >}}
 
 In @fig-hers-ldl-change,
-the two groups start with the same [mean](@sds:def-sample-mean) LDL,
+the two groups start with nearly the same [mean](@sds:def-sample-mean) LDL,
 and after one year the women on hormone therapy have less LDL than the women on placebo.
 
 {{< include _subfiles/causal-inference/_fig-hers-ldl-change.qmd >}}
 
 ::: notes
 
-`r sum(is.na(hers$LDL1))` of the `r format(nrow(hers), big.mark = ",")` women have no year 1 value,
-and this analysis leaves them out.
+`r sum(is.na(hers$LDL1))` of the `r format(nrow(hers), big.mark = ",")` women have no year 1 value:
+`r sum(is.na(hers$LDL1[hers$HT == 0]))` on placebo and `r sum(is.na(hers$LDL1[hers$HT == 1]))` on hormone therapy.
+This analysis leaves them out,
+and also the `r sum(!is.na(hers$LDL1)) - nrow(hers_ldl)` women who have a year 1 value but no baseline LDL or BMI.
 Randomization made the two whole groups [exchangeable](#def-exchangeability).
 It does not guarantee that the women with a year 1 value are exchangeable too.
 

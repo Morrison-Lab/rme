@@ -32,7 +32,7 @@ ggplot2::ggplot(hers_ldl_means) +
 ```
 
 [Mean](@sds:def-sample-mean) LDL in HERS at baseline and after one year, with 95% [confidence intervals](@sds:def-confidence-interval).
-Randomization made the two groups alike at baseline,
-and treatment separated them.
+The two groups were alike at baseline
+and differed after a year of treatment.
 
 :::
