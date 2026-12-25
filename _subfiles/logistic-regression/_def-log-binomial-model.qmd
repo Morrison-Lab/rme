@@ -1,0 +1,16 @@
+:::{#def-log-binomial-model}
+
+#### Log-binomial model
+
+<!-- check-example-placement: allow: the example comes after the theorem that it uses -->
+<!-- no-graph: the example after the theorem plots the fitted risks of this model -->
+
+A **log-binomial model** is a [generalized linear model](#def-glm) for a [binary outcome](@sds:def-binary-var) with a [log link](#def-link-function).
+Its [log](@mds:def-natural-log) [risk](#def-risk-epi) $\logf{\risk(\vx)}$ at [covariate pattern](@sds:def-covariate-pattern) $\vx$ is a [linear predictor](#def-linear-predictor)
+[@dobson4e, Section 7.9, p. 172]:
+
+$$
+\logf{\risk(\vx)} \eqdef \dprodf{\vx}{\vb}
+$$ {#eq-log-binomial-model}
+
+:::

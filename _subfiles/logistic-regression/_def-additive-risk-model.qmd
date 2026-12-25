@@ -1,0 +1,16 @@
+:::{#def-additive-risk-model}
+
+#### Additive risk model
+
+<!-- check-example-placement: allow: the example comes after the theorem that it uses -->
+<!-- no-graph: the example after the theorem plots the fitted risks of this model -->
+
+An **additive risk model** is a [generalized linear model](#def-glm) for a [binary outcome](@sds:def-binary-var) with an [identity link](#def-link-function).
+Its [risk](#def-risk-epi) $\risk(\vx)$ at [covariate pattern](@sds:def-covariate-pattern) $\vx$ is a [linear predictor](#def-linear-predictor)
+[@vittinghoff2e, Section 5.5.3, p. 186]:
+
+$$
+\risk(\vx) \eqdef \dprodf{\vx}{\vb}
+$$ {#eq-additive-risk-model}
+
+:::
