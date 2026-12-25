@@ -39,7 +39,7 @@ $$
 $$ {#eq-predicted-value-bw}
 
 The answer from the unrounded coefficients is `r one_dp(sum(x * b_hat))` grams.
-The two answers are not identical because we rounded the coefficients.
+The equation is slightly off because it uses rounded coefficients.
 
 `predict()` does the same calculation:
 
