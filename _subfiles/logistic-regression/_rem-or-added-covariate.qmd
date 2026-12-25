@@ -14,7 +14,7 @@ even though the covariate does not confound the exposure
 [@norton2018logodds, "Sigma"].
 
 So odds ratios from models with different covariates, or from different studies, are not directly comparable.
-The authors recommend average marginal effects, <!-- check-term-links: allow: a marginal effect is a change in the mean, not a marginal distribution -->
+Norton and Dowd recommend average marginal effects, <!-- check-term-links: allow: a marginal effect is a change in the mean, not a marginal distribution -->
 such as a [risk difference](binary-outcome-associations.qmd#def-RD) averaged over the [sample](@sds:def-sample),
 unless the study is a [case-control study](@sds:def-case-control-study)
 [@norton2018logodds, "Conclusions"].
