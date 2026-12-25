@@ -4,6 +4,8 @@
 :::{#def-balancing-score}
 #### Balancing score
 
+<!-- wiktionary-link: wrong-sense: balancing, score -->
+<!-- wiktionary-link: no-entry: balancing, score -->
 <!-- def-prose-ok: the defining property is a conditional independence statement, which has no left-hand side -->
 
 A **balancing score** is a [function](@mcs:def-function) $b(\vec{L})$ of the [covariates](#def-predictors) $\vec{L}$
