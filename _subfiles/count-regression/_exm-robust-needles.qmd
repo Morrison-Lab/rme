@@ -5,6 +5,8 @@ The needle-sharing [Poisson model](count-regression.qmd#def-poisson-reg) and the
 For the Poisson model, we compare the usual [standard error](@sds:def-SE),
 the [quasipoisson](#def-quasipoisson) one, and the [robust](#def-robust-se) one:
 
+::: {#tbl-robust-needles}
+
 ```{r}
 #| code-fold: show
 homeless <- "homelesshomeless"
@@ -27,12 +29,6 @@ homeless_se <- transform(
   low = exp(log_rr - qnorm(0.975) * se),
   high = exp(log_rr + qnorm(0.975) * se)
 )
-```
-
-::: {#tbl-robust-needles}
-
-```{r}
-#| code-fold: true
 knitr::kable(
   homeless_se[c("method", "se", "rr", "low", "high")],
   digits = c(0, 2, 1, 1, 1),
