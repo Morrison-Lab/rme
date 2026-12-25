@@ -6,7 +6,7 @@
 #| fig-height: 3
 #| fig-alt: >
 #|   Dot plot of the gap between Type A and Type B men in five covariates.
-#|   Before weighting, all five gaps are between about 0.04 and 0.2
+#|   Before weighting, all five gaps are between about 0.05 and 0.2
 #|   standard deviations. After weighting, the gaps in age, BMI, blood
 #|   pressure and cholesterol are at 0, and the gap in smoking is about 0.1.
 wcgs_gap <- function(x, group, weight) {
@@ -42,6 +42,6 @@ ggplot(wcgs_balance, aes(x = gap, y = covariate, color = when, shape = when)) +
 
 Gaps between Type A and Type B men in the WCGS study,
 before and after weighting,
-in [standard deviations](@sds:def-sample-sd) of each covariate.
+in [standard deviations](@sds:def-sample-sd) of each [covariate](#def-predictors).
 
 :::

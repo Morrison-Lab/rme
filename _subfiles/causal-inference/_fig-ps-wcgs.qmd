@@ -20,7 +20,7 @@ ggplot(wcgs_ps, aes(x = ps, fill = factor(dibpat_A))) +
   theme_bw()
 ```
 
-Estimated [propensity scores](#def-propensity-score) by behavior type in the WCGS study.
+[Estimated](@sds:def-estimate) [propensity scores](#def-propensity-score) by behavior type in the WCGS study.
 Good overlap between the two groups
 (the **overlap** or **common support** assumption)
 supports [positivity](#def-positivity).

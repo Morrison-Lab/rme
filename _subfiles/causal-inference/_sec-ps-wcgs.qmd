@@ -6,25 +6,22 @@ to [estimate](@sds:def-estimate) the causal effect of Type A behavior on CHD.
 
 ### Choose the covariates
 
-@fig-wcgs-dag says which [covariates](#def-predictors) belong in the propensity score model:
+@fig-wcgs-dag says which [covariates](#def-predictors) belong in the [propensity score](#def-propensity-score) model:
 
-- **Age** is a [confounder](#def-confounder), so the model needs it.
-- **BMI, blood pressure, and cholesterol** are other causes of CHD that Type A behavior does not affect in this diagram.
-  The model may include them.
-- **Smoking** is a [mediator](#def-mediator) in this diagram: Type A behavior affects smoking, and smoking affects CHD.
-  Adjusting for it would remove part of the effect that we want to estimate,
+- Age is a [confounder](#def-confounder), so the model needs it.
+- Smoking is a [mediator](#def-mediator): Type A behavior affects smoking, and smoking affects CHD.
+  Adjusting for it would remove part of the effect that we want to [estimate](@sds:def-estimate),
   so the model leaves it out.
-
-These choices are only as good as the diagram.
-If Type A behavior also raises blood pressure, for example,
-then blood pressure is a mediator too.
+- BMI, blood pressure, and cholesterol affect CHD,
+  but Type A behavior does not affect them in this diagram.
+  The model may include them, and does not have to.
 
 {{< slidebreak >}}
 
 ### Estimate the propensity scores
 
-We fit a [logistic regression](#def-logistic-regression) model for Type A behavior,
-and use its fitted [probabilities](@pds:def-probability) to calculate the [weights](#def-ipw):
+We fit a [logistic regression model](#def-logistic-regression) for Type A behavior,
+and use each man's [predicted probability](#def-cond-predicted-risk) to calculate his [weight](#def-ipw):
 
 ```{r}
 #| label: ps-wcgs-setup
@@ -58,8 +55,8 @@ wcgs_ps <- wcgs_ps |>
   )
 ```
 
-@fig-ps-wcgs shows
-that the two behavior types have propensity scores in the same range.
+In @fig-ps-wcgs,
+the [propensity scores](#def-propensity-score) of the two behavior types overlap almost completely.
 
 {{< include _subfiles/causal-inference/_fig-ps-wcgs.qmd >}}
 
@@ -68,9 +65,9 @@ that the two behavior types have propensity scores in the same range.
 ### Check the balance
 
 If the model is right,
-the weighted groups have about the same covariate [means](@sds:def-sample-mean).
+the weighted groups have about the same [mean](@sds:def-sample-mean) of each [covariate](#def-predictors) in it.
 In @fig-ps-wcgs-balance,
-Type A men are older, heavier, and have higher blood pressure and cholesterol before weighting.
+Type A men are older and heavier, and have higher blood pressure and cholesterol, before weighting.
 After weighting, those gaps almost disappear.
 The gap in smoking stays,
 because we did not adjust for smoking.
@@ -83,17 +80,48 @@ because we did not adjust for smoking.
 
 {{< include _subfiles/causal-inference/_tbl-ps-wcgs-ipw.qmd >}}
 
-In @tbl-ps-wcgs-ipw,
-weighting moves the [odds ratio](#def-OR) from `r wcgs_ipw_or("None")` to `r wcgs_ipw_or("Age, BMI, blood pressure, cholesterol")`.
-That change is the part of the crude association that the measured confounding explains,
-if the diagram is right.
-Adding smoking gives `r wcgs_ipw_or("The same, and smoking")`.
-That smaller odds ratio leaves out the part of the effect that works through smoking.
+In @tbl-ps-wcgs-ipw:
+
+- Weighting by age, the only [confounder](#def-confounder) in @fig-wcgs-dag,
+  moves the [odds ratio](#def-OR) from `r wcgs_ipw_or("None")` to `r wcgs_ipw_or("Age")`.
+- Adding BMI, blood pressure, and cholesterol moves it to `r wcgs_ipw_or("Age, BMI, blood pressure, cholesterol")`.
+- Adding smoking moves it to `r wcgs_ipw_or("The same, and smoking")`.
+  If smoking is a [mediator](#def-mediator),
+  that number leaves out the part of the effect that works through smoking.
+
+{{< slidebreak >}}
+
+### Question the diagram
+
+```{r}
+#| label: ps-wcgs-diagram-check
+#| code-fold: show
+ps_age <- glm(dibpat_A ~ age, data = wcgs_ps, family = binomial())
+anova(ps_age, ps_model, test = "Chisq")
+```
+
+In @fig-wcgs-dag,
+age is the only link between Type A behavior and BMI, blood pressure, or cholesterol.
+So among men of the same age,
+Type A and Type B men should not differ in those three.
+The [likelihood ratio test](@sds:def-lrt) rejects that claim,
+so the diagram is missing an arrow.
+There are two ways to add one, and they call for different analyses:
+
+- If Type A behavior raises blood pressure, blood pressure is a [mediator](#def-mediator),
+  and the model should leave it out.
+- If something else, such as family history, affects both of them,
+  blood pressure helps to block that path,
+  and the model should include it.
+
+The test can't tell us which one is right.
+That choice needs knowledge about the subject,
+so a report should show the results under both.
 
 ::: notes
 
 The [confidence intervals](@sds:def-confidence-interval) in @tbl-ps-wcgs-ipw use robust [standard errors](@sds:def-SE),
-which allow for the weights
+which allow for the [weights](#def-ipw)
 [@hernan2020causal, Chapter 12].
 The usual standard errors for a weighted `glm()` treat the weights as if they counted people.
 

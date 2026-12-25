@@ -6,13 +6,13 @@
 wcgs_ipw_fit <- function(covariates, data) {
   ps_fit <- glm(reformulate(covariates, "dibpat_A"), binomial(), data)
   p <- fitted(ps_fit)
-  data$w <- ifelse(data$dibpat_A == 1, 1 / p, 1 / (1 - p))
+  w <- ifelse(data$dibpat_A == 1, 1 / p, 1 / (1 - p))
   # geeglm() with one row per person gives robust standard errors;
   # scaling the weights to a mean of 1 does not change the fit
-  data$w <- data$w / mean(data$w)
+  data$ipw <- w / mean(w)
   fit <- suppressWarnings(geepack::geeglm(
     chd69_yn ~ dibpat_A,
-    family = binomial(), data = data, weights = w, id = person
+    family = binomial(), data = data, weights = ipw, id = person
   ))
   est <- coef(summary(fit))["dibpat_A", ]
   exp(est$Estimate + c(or = 0, lower = -1.96, upper = 1.96) * est$Std.err)
@@ -20,6 +20,7 @@ wcgs_ipw_fit <- function(covariates, data) {
 
 wcgs_ipw_sets <- list(
   "None" = "1",
+  "Age" = "age",
   "Age, BMI, blood pressure, cholesterol" = c("age", "bmi", "sbp", "chol"),
   "The same, and smoking" = c("age", "bmi", "sbp", "chol", "smoke")
 )
@@ -46,6 +47,6 @@ wcgs_ipw_or <- function(set, fits = wcgs_ipw_fits) {
 ```
 
 [Inverse probability weighted](#def-ipw) [logistic regression](#def-logistic-regression) for the effect of Type A behavior on CHD in WCGS,
-with three choices of [covariates](#def-predictors).
+with four choices of [covariates](#def-predictors).
 
 :::
