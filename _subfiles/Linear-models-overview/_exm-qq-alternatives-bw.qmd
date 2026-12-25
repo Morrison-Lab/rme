@@ -61,7 +61,7 @@ we simulated 40 [data sets](https://morrison-lab.github.io/sds/model-validation.
 refitted the model to each one,
 and drew their [standardized residuals](#def-stred) in gray.
 
-The [kernel density](@sds:def-density-plot) of the [standardized](#def-stred) birthweight residuals has two peaks,
+The [kernel density](@sds:def-density-plot) of the [standardized birthweight residuals](#def-stred) has two peaks,
 with a dip near `r round(dip$r, 1)`.
 The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is nearly level at the same place,
 because few residuals have those values.
