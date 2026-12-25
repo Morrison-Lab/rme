@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 18:43:02 (UTC)
+Last modified: 2026-12-25: 19:15:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -103,7 +105,7 @@ This chapter measures how well a [fitted](https://morrison-lab.github.io/sds/mod
 
 # 1 Goodness of fit
 
-### 1.0.1 AIC and BIC
+## 1.1 AIC and BIC
 
 This section is adapted from Vittinghoff et al. [\[1, Sec. 4.5\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[2, Sec. 15\]](#ref-kleinbaum2014applied).
 
@@ -115,7 +117,7 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 
 ------------------------------------------------------------------------
 
-### 1.0.2 Formulas
+### 1.1.1 Formulas
 
 The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
 
@@ -129,7 +131,7 @@ where $\ell(\hat{\theta})$ is the [log-likelihood](https://morrison-lab.github.i
 
 ------------------------------------------------------------------------
 
-### 1.0.3 Conceptual basis
+### 1.1.2 Conceptual basis
 
 Each criterion has two components:
 
@@ -143,7 +145,7 @@ The AIC was introduced by Akaike [\[3\]](#ref-akaike1974new) and is grounded in 
 
 ------------------------------------------------------------------------
 
-### 1.0.4 AIC vs. BIC
+### 1.1.3 AIC vs. BIC
 
 | Criterion | Penalty per parameter | Tends to select |
 |-----------|-----------------------|-----------------|
@@ -182,7 +184,7 @@ BIC(bw_lm2)
 
 ------------------------------------------------------------------------
 
-### 1.0.5 Interpretation
+### 1.1.4 Interpretation
 
 - **Lower values are better.** There are no [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) or [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) associated with these criteria.
 
@@ -192,7 +194,7 @@ BIC(bw_lm2)
 
 - BIC tends to favor simpler models than AIC, especially when the sample size is large.
 
-### 1.0.6 (Residual) Deviance
+## 1.2 (Residual) Deviance
 
 Let $q$ be the number of distinct covariate combinations in a data set.
 
@@ -244,7 +246,7 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 
 ------------------------------------------------------------------------
 
-#### Saturated models
+### 1.2.1 Saturated models
 
 The most complicated model we could fit would have one parameter (a mean) for each covariate pattern, plus a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) parameter. For the `birthweight` data, each covariate pattern is a combination $(s, a)$ of sex $S$ and gestational age $A$ that appears in the data, so this model has the structure:
 
@@ -460,7 +462,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 >
 > The linear model’s residual deviance ($3$) is much smaller than the null deviance ($28$): the linear model captures most of the variation in pattern means that the null model misses.
 
-### 1.0.7 Null Deviance
+### 1.2.2 Null Deviance
 
 Similarly, the *least* complicated model we could fit would have only one mean parameter, an intercept:
 
@@ -592,7 +594,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 >
 > Figure 3: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
 
-### 1.0.8 Gaussian Deviance vs. GLM Deviance
+### 1.2.3 Gaussian Deviance vs. GLM Deviance
 
 The residual deviance is a general concept that applies to all [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm), including Gaussian linear regression. For any GLM, the residual deviance ([Definition 3](#def-deviance)) is:
 
@@ -609,24 +611,215 @@ $$\ell(\hat\beta, \hat\sigma^2)
 - \frac{1}{2\hat\sigma^2}
   \sum_{i=1}^n(y_i - \hat{y}_i)^2$$
 
-The saturated model has one free mean parameter per distinct covariate pattern. When there are no replicates (each covariate pattern appears exactly once), it sets $\hat\mu_i = y_i$ for every observation, so its residual sum of squares is zero:
+The [saturated model](#def-saturated-model) has the same form, with its own [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
 
-$$\ell_{\text{sat}}(\hat\sigma^2) = -\frac{n}{2}\log(2\pi\hat\sigma^2)$$
+> **NOTE:**
+>
+> **Theorem 1 (The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model’s, divided by the variance)** Take a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$, and let $\operatorname{RSS}_{\text{sat}}$ be the residual sum of squares of the [saturated model](#def-saturated-model) for the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Evaluate both [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the same value $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error). Then the [deviance](#def-deviance) of the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) in excess of the [saturated model](#def-saturated-model)’s, divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
+>
+> $$D = \frac{\operatorname{RSS}- \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
+> \tag{3}$$
 
-Substituting into [Equation 2](#eq-deviance-general), the Gaussian deviance simplifies to the **residual sum of squares** (RSS), scaled by $\hat\sigma^2$:
+> **NOTE:**
+>
+> *Proof*. For a fixed [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$, the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is a [decreasing linear function of the residual sum of squares](https://morrison-lab.github.io/sds/least-squares-likelihood.html#thm-gaussian-loglik-rss). So the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in each model are its [least squares estimates](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), and the two maximized log-likelihoods contain $\operatorname{RSS}$ and $\operatorname{RSS}_{\text{sat}}$:
+>
+> $$\begin{aligned}
+> D
+> &= 2\mathopen{}\left(\ell_{\text{sat}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}
+> && \text{(definition of deviance)}
+> \\
+> &= 2\mathopen{}\left(
+> \mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}\right]\mathclose{}
+> - \mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} - \frac{\operatorname{RSS}}{2\hat{\sigma}^2}\right]\mathclose{}
+> \right)\mathclose{}
+> && \text{(substitute both log-likelihoods)}
+> \\
+> &= 2\mathopen{}\left(
+> -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}
+> + \frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} + \frac{\operatorname{RSS}}{2\hat{\sigma}^2}
+> \right)\mathclose{}
+> && \text{(distribute the minus sign)}
+> \\
+> &= 2\mathopen{}\left(\frac{\operatorname{RSS}}{2\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}\right)\mathclose{}
+> && \text{(cancel the logarithms)}
+> \\
+> &= \frac{\operatorname{RSS}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
+> && \text{(distribute the 2)}
+> \\
+> &= \frac{\operatorname{RSS}- \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
+> && \text{(combine the fractions)}
+> \end{aligned}
+> \tag{4}$$
 
-$$D
-= 2(\ell_{\text{sat}} - \ell(\hat\beta))
-= \frac{\sum_{i=1}^n(y_i - \hat{y}_i)^2}{\hat\sigma^2}
-= \frac{\text{RSS}}{\hat\sigma^2}$$
+> **NOTE:**
+>
+> **Example 5 (Deviances of the birthweight models)**  
+>
+> Show R code
+>
+> ``` downlit
+> rss_bw <- c(
+>   "Null" = deviance(lm0),
+>   "No interaction" = deviance(bw_lm1),
+>   "Interaction" = deviance(bw_lm2),
+>   "Saturated" = deviance(lm_max)
+> )
+> rss_bw_sat <- rss_bw[["Saturated"]]
+> var_bw <- sigma(bw_lm2)^2
+> dev_bw <- (rss_bw - rss_bw_sat) / var_bw
+> tex_num <- function(x) format(round(x), big.mark = "{,}", scientific = FALSE)
+> ```
+>
+> In the birthweight [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), some babies have the same sex and gestational age, so the [saturated model](#def-saturated-model) does not fit every baby exactly: its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is 423,783 squared grams. The [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) has a [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of 652,425 and a [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 32,621. By [Equation 3](#eq-gaussian-deviance), its [deviance](#def-deviance) is:
+>
+> $$D
+> = \frac{652{,}425 - 423{,}783}{32{,}621}
+> = 7.01
+> \tag{5}$$
+>
+> [Figure 4](#fig-gaussian-deviance-bw) splits the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of four models into the two parts in [Theorem 1](#thm-gaussian-deviance). Only the upper part, which is $\hat{\sigma}^2 D$, differs between the models.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > rss_parts <- c("Saturated model's RSS", "Excess over the saturated model")
+> > data.frame(
+> >   model = factor(rep(names(rss_bw), 2), levels = names(rss_bw)),
+> >   part = factor(rep(rss_parts, each = 4), levels = rev(rss_parts)),
+> >   rss = c(rep(rss_bw_sat, 4), rss_bw - rss_bw_sat) / 1000
+> > ) |>
+> >   ggplot2::ggplot(ggplot2::aes(x = model, y = rss, fill = part)) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::labs(
+> >     x = "Model",
+> >     y = "Residual sum of squares\n(thousands of squared grams)",
+> >     fill = ""
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Stacked bar chart of the residual sum of squares of four birthweight models, in thousands of squared grams. Each bar has the same lower part, 424, for the saturated model. The whole bars are 1830, 659, 652, 424 for the null, no-interaction, interaction and saturated models.](linear-models-fit-and-selection_files/figure-html/gaussian-deviance-bw-plot-1.png)](linear-models-fit-and-selection_files/figure-html/gaussian-deviance-bw-plot-1.png "Figure 4: Residual sums of squares of four birthweight models, split into the saturated model’s residual sum of squares and the excess over it")
+> >
+> > Figure 4: [Residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of four birthweight models, split into the [saturated model](#def-saturated-model)’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and the excess over it
 
-Because $\sigma^2$ is unknown and must be estimated, comparing deviances between two nested Gaussian models uses an **F-test**, which is exact under Gaussian assumptions. Substituting $D = \text{RSS}/\hat\sigma^2$, the $\hat\sigma^2$ factors cancel:
+> **NOTE:**
+>
+> **Corollary 1 (Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance)** If no two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Theorem 1](#thm-gaussian-deviance) have the same [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), then the [deviance](#def-deviance) of the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
+>
+> $$D = \frac{\operatorname{RSS}}{\hat{\sigma}^2}
+> \tag{6}$$
 
-$$F = \frac{(D_1 - D_2) / (p_2 - p_1)}{D_2 / (n - p_2)}
-= \frac{(\text{RSS}_1 - \text{RSS}_2) / (p_2 - p_1)}{\text{RSS}_2 / (n - p_2)}
-\ \sim \ F_{p_2 - p_1,\; n - p_2}$$
+> **NOTE:**
+>
+> *Proof*. The [saturated model](#def-saturated-model) then has one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), so it fits every [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) exactly. Its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is therefore zero. Substituting this value into [Equation 3](#eq-gaussian-deviance):
+>
+> $$\begin{aligned}
+> D
+> &= \frac{\operatorname{RSS}- \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
+> && \text{(deviance of a Gaussian linear model)}
+> \\
+> &= \frac{\operatorname{RSS}- 0}{\hat{\sigma}^2}
+> && \text{(substitute } \operatorname{RSS}_{\text{sat}} = 0 \text{)}
+> \\
+> &= \frac{\operatorname{RSS}}{\hat{\sigma}^2}
+> && \text{(subtract zero)}
+> \end{aligned}
+> \tag{7}$$
 
-In R, [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns **RSS** (the unscaled deviance):
+> **NOTE:**
+>
+> **Example 6 (The deviance of a line fitted to three points)**  
+>
+> Fit a line to the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $(x, y) = (0, 1), (1, 3), (2, 2)$, which have no [replicates](#def-replicates). The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line is $\hat{y}= 1.5 + 0.5x$, so the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are $1.5$, $2$, and $2.5$, and:
+>
+> $$\begin{aligned}
+> \operatorname{RSS}
+> &= (1 - 1.5)^2 + (3 - 2)^2 + (2 - 2.5)^2
+> && \text{(square and add the residuals)}
+> \\
+> &= 0.25 + 1 + 0.25
+> && \text{(square each residual)}
+> \\
+> &= 1.5
+> && \text{(add)}
+> \end{aligned}
+> \tag{8}$$
+>
+> If the known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\sigma^2= 1$, then by [Equation 6](#eq-gaussian-deviance-no-replicates) the [deviance](#def-deviance) is $D = 1.5/1 = 1.5$.
+
+> **NOTE:**
+>
+> **Corollary 2 (The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance)** Let two [Gaussian linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) have [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}_1$ and $\operatorname{RSS}_2$. Measure both models against one [saturated model](#def-saturated-model), with one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) of all the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the two models, and let their [deviances](#def-deviance) $D_1$ and $D_2$ use the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$. By [Theorem 1](#thm-gaussian-deviance), the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
+>
+> $$D_1 - D_2 = \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> D_1 - D_2
+> &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_2 - \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
+> && \text{(deviance of each model)}
+> \\
+> &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_{\text{sat}} - \operatorname{RSS}_2 + \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
+> && \text{(combine the fractions)}
+> \\
+> &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
+> && \text{(cancel } \operatorname{RSS}_{\text{sat}} \text{)}
+> \end{aligned}
+> \tag{10}$$
+
+Because $\sigma^2$ is unknown and must be estimated, comparing deviances between two nested Gaussian models uses an **F-test**, which is exact under Gaussian assumptions. Let model 1 be the smaller model, with $p_1$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and let model 2 be the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models), with $p_2$ coefficients. The F-test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1. Dividing its [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) and [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) by $\hat{\sigma}^2$ brings in the two [deviances](#def-deviance), by [Corollary 2](#cor-gaussian-deviance-difference):
+
+$$\begin{aligned}
+F
+&= \frac{(\operatorname{RSS}_1 - \operatorname{RSS}_2) / (p_2 - p_1)}{\operatorname{RSS}_2 / (n- p_2)}
+&& \text{(definition of the partial F-statistic)}
+\\
+&= \frac{\mathopen{}\left[(\operatorname{RSS}_1 - \operatorname{RSS}_2) / \hat{\sigma}^2\right]\mathclose{} / (p_2 - p_1)}{\operatorname{RSS}_2 / \mathopen{}\left[(n- p_2)\,\hat{\sigma}^2\right]\mathclose{}}
+&& \text{(divide both parts by } \hat{\sigma}^2 \text{)}
+\\
+&= \frac{(D_1 - D_2) / (p_2 - p_1)}{\operatorname{RSS}_2 / \mathopen{}\left[(n- p_2)\,\hat{\sigma}^2\right]\mathclose{}}
+&& \text{(substitute } D_1 - D_2 \text{)}
+\end{aligned}
+\tag{11}$$
+
+If the smaller model is correct, this [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist):
+
+$$F \ \sim \ F_{p_2 - p_1,\; n- p_2}
+\tag{12}$$
+
+The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) uses $\operatorname{RSS}_2$ and not $D_2$. By [Corollary 1](#cor-gaussian-deviance-no-replicates), we can replace $\operatorname{RSS}_2/\hat{\sigma}^2$ with $D_2$ when the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have no [replicates](#def-replicates).
+
+> **NOTE:**
+>
+> **Example 7 (The F-statistic of the birthweight interaction, from deviances)**  
+>
+> Show R code
+>
+> ``` downlit
+> df_bw <- df.residual(bw_lm2)
+> dev_drop_bw <- dev_bw[["No interaction"]] - dev_bw[["Interaction"]]
+> f_bw_right <- dev_drop_bw / (rss_bw[["Interaction"]] / var_bw / df_bw)
+> f_bw_wrong <- dev_drop_bw / (dev_bw[["Interaction"]] / df_bw)
+> stopifnot(all.equal(f_bw_right, anova(bw_lm1, bw_lm2)$F[2]))
+> ```
+>
+> For the birthweight models without and with the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), the difference of the [deviances](#def-deviance) is 0.195. The [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) has one extra [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Here $n- p_2 = 24 - 4 = 20$. Substituting into [Equation 11](#eq-gaussian-f-from-deviances):
+>
+> $$F
+> = \frac{(D_1 - D_2)/1}{\operatorname{RSS}_2/(20\,\hat{\sigma}^2)}
+> = 0.195
+> \tag{13}$$
+>
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is exactly 1 here, because $\hat{\sigma}^2$ is the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models)’s own [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error).
+>
+> `anova(bw_lm1, bw_lm2)` gives the same value. If we put $D_2$ in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) instead of $\operatorname{RSS}_2/\hat{\sigma}^2$, we get 0.555, which is wrong, because these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have [replicates](#def-replicates).
+
+In R, [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **[RSS](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)**. It does not subtract $\operatorname{RSS}_{\text{sat}}$ or divide by $\hat{\sigma}^2$:
 
 ``` downlit
 deviance(bw_lm2)
@@ -652,11 +845,11 @@ deviance(bw_glm2)
 #> [1] 652425
 ```
 
-`deviance(bw_lm2)` and `deviance(bw_glm2)` return the same value, confirming that Gaussian linear regression is a special case of the GLM framework where the deviance equals RSS.
+`deviance(bw_lm2)` and `deviance(bw_glm2)` return the same value, confirming that Gaussian linear regression is a special case of the GLM framework where R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) returns the [RSS](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
 
 #### Non-Gaussian GLM deviance
 
-For non-Gaussian GLMs, the deviance does **not** simplify to RSS. The formula depends on the distribution family:
+For non-Gaussian GLMs, the [deviance](#def-deviance) does **not** simplify to a function of [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss). The formula depends on the distribution family:
 
 **Poisson:**
 
@@ -665,18 +858,18 @@ $$D = 2\sum_{i=1}^n
 
 **Binomial:** Let $y_i$ be the number of successes among the $n_i$ trials in group $i$, and let $\hat{\pi}_i$ be the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The fitted mean is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of successes:
 
-$$\hat{\mu}_i \stackrel{\text{def}}{=}n_i \hat{\pi}_i \tag{3}$$
+$$\hat{\mu}_i \stackrel{\text{def}}{=}n_i \hat{\pi}_i \tag{14}$$
 
 The deviance compares the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) of successes, and the observed and expected counts of failures:
 
 $$D = 2\sum_{i=1}^n
 \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}}
 + (n_i - y_i){\operatorname{log}\mathopen{}\left\{\frac{n_i - y_i}{n_i - \hat{\mu}_i}\right\}\mathclose{}}\right]\mathclose{}
-\tag{4}$$
+\tag{15}$$
 
 > **NOTE:**
 >
-> **Example 5 (Binomial deviance for the beetle mortality data)** In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the [beetle mortality data](../chapters/Intro-to-GLMs.llms.md#fig-beetles-mortality). [Figure 4](#fig-binomial-deviance) shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. We compute the [deviance](#def-deviance) from [Equation 4](#eq-binomial-deviance), and compare it with the deviance that R reports:
+> **Example 8 (Binomial deviance for the beetle mortality data)** In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the [beetle mortality data](../chapters/Intro-to-GLMs.llms.md#fig-beetles-mortality). [Figure 5](#fig-binomial-deviance) shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. We compute the [deviance](#def-deviance) from [Equation 15](#eq-binomial-deviance), and compare it with the deviance that R reports:
 >
 > Show R code
 >
@@ -733,9 +926,9 @@ $$D = 2\sum_{i=1}^n
 > >   theme_bw()
 > > ```
 > >
-> > [![Scatter plot of the proportion of beetles that died against dose, for eight dose groups, with an S-shaped fitted curve. The proportion rises from about 0.1 at the lowest dose to 1 at the highest dose. The points lie close to the curve. The third and fourth points lie below the curve, and the last four lie on or very near it.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-26-1.png "Figure 4: The fitted logistic regression curve follows  the observed proportions of beetles that died.")
+> > [![Scatter plot of the proportion of beetles that died against dose, for eight dose groups, with an S-shaped fitted curve. The proportion rises from about 0.1 at the lowest dose to 1 at the highest dose. The points lie close to the curve. The third and fourth points lie below the curve, and the last four lie on or very near it.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-26-1.png "Figure 5: The fitted logistic regression curve follows  the observed proportions of beetles that died.")
 > >
-> > Figure 4: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) curve follows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died.
+> > Figure 5: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) curve follows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died.
 
 For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed** rather than estimated. Consequently, the difference in deviances between two nested models follows an approximate $\chi^2$ distribution:
 
@@ -758,15 +951,15 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 >
 > $${\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \stackrel{\text{def}}{=}\mu_i,
 > \quad i = 1, \ldots, n
-> \tag{5}$$
+> \tag{16}$$
 >
 > Any [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) of the family is shared by all observations.
 
 > **NOTE:**
 >
-> **Example 6 (Subject-specific saturated model for a small dataset)** [Figure 5](#fig-subject-specific-saturated-model) compares two models for the $n= 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Example 2](#exm-saturated-model). The [saturated model](#def-saturated-model) has 3 mean parameters, one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The [subject-specific saturated model](#def-subject-specific-saturated-model) has 6 mean parameters, one for each observation. The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of that observation:
+> **Example 9 (Subject-specific saturated model for a small dataset)** [Figure 6](#fig-subject-specific-saturated-model) compares two models for the $n= 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Example 2](#exm-saturated-model). The [saturated model](#def-saturated-model) has 3 mean parameters, one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The [subject-specific saturated model](#def-subject-specific-saturated-model) has 6 mean parameters, one for each observation. The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of that observation:
 >
-> $$\hat{\mu}_i = y_i \tag{6}$$
+> $$\hat{\mu}_i = y_i \tag{17}$$
 >
 > The two models differ here because each covariate pattern has two [replicates](#def-replicates).
 >
@@ -799,9 +992,9 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels plotting y against x at x equal to 0, 1 and 2. Both panels show the same six observations as black dots, two at each value of x. In the left panel, a single orange cross at each value of x lies halfway between its two dots. In the right panel, an orange cross lies on every dot.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-27-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-27-1.png "Figure 5: The saturated model fits the mean of each covariate pattern, and the subject-specific saturated model fits every observation exactly. The horizontal axis is marked only at the three covariate patterns.")
+> > [![Two panels plotting y against x at x equal to 0, 1 and 2. Both panels show the same six observations as black dots, two at each value of x. In the left panel, a single orange cross at each value of x lies halfway between its two dots. In the right panel, an orange cross lies on every dot.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-27-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-27-1.png "Figure 6: The saturated model fits the mean of each covariate pattern, and the subject-specific saturated model fits every observation exactly. The horizontal axis is marked only at the three covariate patterns.")
 > >
-> > Figure 5: The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the [subject-specific saturated model](#def-subject-specific-saturated-model) fits every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exactly. The horizontal axis is marked only at the three covariate patterns.
+> > Figure 6: The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the [subject-specific saturated model](#def-subject-specific-saturated-model) fits every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exactly. The horizontal axis is marked only at the three covariate patterns.
 
 When there are no replicates ($q = n$), these two coincide. When there are replicates ($q < n$), the saturated model constrains all observations sharing a covariate pattern to have the same mean, but places no constraint on means across different patterns.
 
@@ -827,15 +1020,11 @@ When covariate pattern $k$ has $n_k$ replicates with sample mean $\bar{y}_k$, th
 $$\text{RSS}_{\text{sat}}
 = \sum_{k=1}^q \sum_{i: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} (y_i - \bar{y}_k)^2$$
 
-This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with different response values. The Gaussian deviance relative to the saturated model is therefore:
-
-$$D
-= 2(\ell_{\text{sat}} - \ell(\hat\beta))
-= \frac{\text{RSS} - \text{RSS}_{\text{sat}}}{\hat\sigma^2}$$
+This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with different response values. This within-group [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the part that [Theorem 1](#thm-gaussian-deviance) subtracts from the model’s own [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
 
 > **NOTE:**
 >
-> R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **total fitted-model RSS**, not the deviance relative to the saturated model. To compute the deviance relative to the saturated model, subtract the saturated model’s RSS: `deviance(lm_fit) - deviance(lm_saturated)`.
+> R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **total fitted-model RSS**, not the deviance relative to the saturated model. To compute the deviance relative to the saturated model, subtract the saturated model’s RSS: `deviance(lm_fit) - deviance(lm_saturated)`. Then divide by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$, as in [Equation 3](#eq-gaussian-deviance).
 
 For the `birthweight` data, we can verify this directly using `bw_lm2` (the interaction model) and `lm_max` (the saturated model):
 
@@ -844,7 +1033,7 @@ deviance(bw_lm2)                      # total RSS of fitted model
 #> [1] 652425
 deviance(lm_max)                      # within-group (pure error) SS
 #> [1] 423783
-deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (deviance vs. saturated)
+deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (variance times deviance)
 #> [1] 228642
 ```
 
@@ -915,9 +1104,9 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 
 > **NOTE:**
 >
-> **Example 7 (high temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
+> **Example 10 (high temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
 >
-> A plausible DAG ([Figure 6](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> A plausible DAG ([Figure 7](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
 > Show R code
 >
@@ -945,9 +1134,9 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > > **NOTE:**
 > >
-> > [![DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png "Figure 6: DAG for the high temperatures and mortality example.")
+> > [![DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png "Figure 7: DAG for the high temperatures and mortality example.")
 > >
-> > Figure 6: DAG for the high temperatures and mortality example.
+> > Figure 7: DAG for the high temperatures and mortality example.
 >
 > If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect of high temperatures on deaths, then blackouts, forest fires, and air pollution are mediators on downstream pathways. Adjusting for them would remove part of the effect we are trying to estimate.
 >
@@ -955,7 +1144,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 
 > **NOTE:**
 >
-> **Example 8 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 7](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> **Example 11 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 8](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
 > Show R code
 >
@@ -982,9 +1171,9 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > > **NOTE:**
 > >
-> > [![DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png "Figure 7: DAG for the salmonellosis and weather example.")
+> > [![DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png "Figure 8: DAG for the salmonellosis and weather example.")
 > >
-> > Figure 7: DAG for the salmonellosis and weather example.
+> > Figure 8: DAG for the salmonellosis and weather example.
 >
 > The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
@@ -1031,7 +1220,7 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 
 > **NOTE:**
 >
-> **Example 9 (Numerical example)** The following example ([Example 9](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test [sRMSE](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) on untouched test data [\[15, p. 213\]](#ref-james2021islr2e).
+> **Example 12 (Numerical example)** The following example ([Example 12](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test [sRMSE](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) on untouched test data [\[15, p. 213\]](#ref-james2021islr2e).
 >
 > ``` downlit
 > set.seed(108)
@@ -1147,7 +1336,7 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 > wt_grid <- seq(wt_range[1], wt_range[2], length.out = 200)
 > ```
 >
-> The next four figures draw each candidate model, fit to the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) only, over all three [partitions](https://morrison-lab.github.io/sds/model-validation.html#def-data-splits). The linear fit ([Figure 8](#fig-linear-model-superimposed)) falls at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) and passes below the heaviest cars. The [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit ([Figure 9](#fig-quadratic-model-superimposed)) levels off for heavy cars. The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) fit ([Figure 10](#fig-cubic-model-superimposed)) and the quartic fit ([Figure 11](#fig-quartic-model-superimposed)) are similar to each other, and both turn slightly upward at the largest weights.
+> The next four figures draw each candidate model, fit to the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) only, over all three [partitions](https://morrison-lab.github.io/sds/model-validation.html#def-data-splits). The linear fit ([Figure 9](#fig-linear-model-superimposed)) falls at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) and passes below the heaviest cars. The [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit ([Figure 10](#fig-quadratic-model-superimposed)) levels off for heavy cars. The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) fit ([Figure 11](#fig-cubic-model-superimposed)) and the quartic fit ([Figure 12](#fig-quartic-model-superimposed)) are similar to each other, and both turn slightly upward at the largest weights.
 >
 > Show R code
 >
@@ -1188,9 +1377,9 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 >
 > > **NOTE:**
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted linear regression line is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-linear-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-linear-model-superimposed-1.png "Figure 8: Linear model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted linear regression line is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-linear-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-linear-model-superimposed-1.png "Figure 9: Linear model fit superimposed on data partitions")
 > >
-> > Figure 8: Linear model fit superimposed on data partitions
+> > Figure 9: Linear model fit superimposed on data partitions
 >
 > Show R code
 >
@@ -1235,9 +1424,9 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 >
 > > **NOTE:**
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted quadratic curve is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-quadratic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-quadratic-model-superimposed-1.png "Figure 9: Quadratic model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted quadratic curve is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-quadratic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-quadratic-model-superimposed-1.png "Figure 10: Quadratic model fit superimposed on data partitions")
 > >
-> > Figure 9: Quadratic model fit superimposed on data partitions
+> > Figure 10: Quadratic model fit superimposed on data partitions
 >
 > Show R code
 >
@@ -1282,9 +1471,9 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 >
 > > **NOTE:**
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted cubic curve is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-cubic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-cubic-model-superimposed-1.png "Figure 10: Cubic model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted cubic curve is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-cubic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-cubic-model-superimposed-1.png "Figure 11: Cubic model fit superimposed on data partitions")
 > >
-> > Figure 10: Cubic model fit superimposed on data partitions
+> > Figure 11: Cubic model fit superimposed on data partitions
 >
 > Show R code
 >
@@ -1329,9 +1518,9 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 >
 > > **NOTE:**
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted quartic curve is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-quartic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-quartic-model-superimposed-1.png "Figure 11: Quartic model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted quartic curve is superimposed.](linear-models-fit-and-selection_files/figure-html/fig-quartic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-html/fig-quartic-model-superimposed-1.png "Figure 12: Quartic model fit superimposed on data partitions")
 > >
-> > Figure 11: Quartic model fit superimposed on data partitions
+> > Figure 12: Quartic model fit superimposed on data partitions
 >
 > > **NOTE:**
 > >
@@ -1603,7 +1792,7 @@ fit <- glmnet(x, y)
 
 ------------------------------------------------------------------------
 
-[Figure 12](#fig-carbs-lasso) shows how the lasso [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change as $\lambda$ increases from left to right. All three coefficients shrink to zero: `age` gets there first, then `weight`, and finally `protein`.
+[Figure 13](#fig-carbs-lasso) shows how the lasso [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change as $\lambda$ increases from left to right. All three coefficients shrink to zero: `age` gets there first, then `weight`, and finally `protein`.
 
 Show R code
 
@@ -1613,9 +1802,9 @@ autoplot(fit, xvar = "lambda")
 
 > **NOTE:**
 >
-> [![](linear-models-fit-and-selection_files/figure-html/fig-carbs-lasso-1.png)](linear-models-fit-and-selection_files/figure-html/fig-carbs-lasso-1.png "Figure 12: Lasso selection")
+> [![](linear-models-fit-and-selection_files/figure-html/fig-carbs-lasso-1.png)](linear-models-fit-and-selection_files/figure-html/fig-carbs-lasso-1.png "Figure 13: Lasso selection")
 >
-> Figure 12: Lasso selection
+> Figure 13: Lasso selection
 
 ------------------------------------------------------------------------
 
@@ -1673,7 +1862,7 @@ x_max <- 1
 
 ------------------------------------------------------------------------
 
-[Figure 13](#fig-chisq-plot) shows the [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) for this [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt). The red line marks the observed [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is the area under the curve to the right of that line. The gray region shows the part of that area that fits in the plot.
+[Figure 14](#fig-chisq-plot) shows the [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) for this [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt). The red line marks the observed [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is the area under the curve to the right of that line. The gray region shows the part of that area that fits in the plot.
 
 Show R code
 
@@ -1708,9 +1897,9 @@ chisq_plot |> print()
 
 > **NOTE:**
 >
-> [![](linear-models-fit-and-selection_files/figure-html/fig-chisq-plot-1.png)](linear-models-fit-and-selection_files/figure-html/fig-chisq-plot-1.png "Figure 13: Chi-square distribution")
+> [![](linear-models-fit-and-selection_files/figure-html/fig-chisq-plot-1.png)](linear-models-fit-and-selection_files/figure-html/fig-chisq-plot-1.png "Figure 14: Chi-square distribution")
 >
-> Figure 13: Chi-square distribution
+> Figure 14: Chi-square distribution
 
 ------------------------------------------------------------------------
 
@@ -1754,15 +1943,15 @@ Suppose we have two **nested** [linear regression models](../chapters/Linear-mod
 > **Definition 7 (Nested linear models)** $${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}
 > = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > = \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
-> \tag{7}$$
+> \tag{18}$$
 >
 > $${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right]\mathclose{}}
 > = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}
 > = \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
 >   + \gamma_1 z_1 + \cdots + \gamma_q z_q
-> \tag{8}$$
+> \tag{19}$$
 >
-> The **reduced model** ([Equation 7](#eq-lm-reduced)) has $p_1$ parameters. The **full model** ([Equation 8](#eq-lm-full)) adds $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and has $p_2 = p_1 + q$ parameters. The reduced model is a special case of the full model with the constraint $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> The **reduced model** ([Equation 18](#eq-lm-reduced)) has $p_1$ parameters. The **full model** ([Equation 19](#eq-lm-full)) adds $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and has $p_2 = p_1 + q$ parameters. The reduced model is a special case of the full model with the constraint $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 ------------------------------------------------------------------------
 
@@ -1772,13 +1961,15 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 > **NOTE:**
 >
-> **Example 10 (Nested models: `birthweight` data)** In the `birthweight` example, the **reduced model** has $p_1 = 3$ parameters:
+> **Example 13 (Nested models: `birthweight` data)**  
 >
-> $${\mathbb{E}\mathopen{}\left[\text{weight} \mid \text{sex}, \text{age}\right]\mathclose{}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age}$$
+> In the `birthweight` example, the **reduced model** has $p_1 = 3$ parameters:
+>
+> $${{\mathbb{E}\mathopen{}\left[\text{weight} \mid\text{sex}, \text{age}\right]\mathclose{}}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} \tag{20}$$
 >
 > The **full model** adds an [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) ($q = 1$ extra parameter, $p_2 = 4$):
 >
-> $${\mathbb{E}\mathopen{}\left[\text{weight} \mid \text{sex}, \text{age}\right]\mathclose{}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} + \beta_{AM} \cdot \text{sex} \cdot \text{age}$$
+> $${{\mathbb{E}\mathopen{}\left[\text{weight} \mid\text{sex}, \text{age}\right]\mathclose{}}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} + \beta_{AM} \cdot \text{sex} \cdot \text{age} \tag{21}$$
 >
 > $H_0: \beta_{AM} = 0$ vs. $H_A: \beta_{AM} \neq 0$.
 
@@ -1793,7 +1984,7 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 > $$F
 > = \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}
 >        {\text{RSS}_1 \,/\, (n - p_2)}
-> \tag{9}$$
+> \tag{22}$$
 >
 > where:
 >
@@ -1802,36 +1993,412 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 > - $q = p_2 - p_1$ is the number of constraints (extra parameters in the full model)
 > - $n - p_2$ is the residual degrees of freedom of the full model
 
-> **NOTE:**
->
-> **Theorem 1 (Null distribution of the partial F-statistic)** Under $H_0$ and the Gaussian linear regression assumptions,
->
-> $$F \ \sim \ F_{q,\; n - p_2}
-> \tag{10}$$
->
-> This exact distribution is non-asymptotic: it holds for any sample size $n$ when the errors $\epsilon_i \ \sim_{\operatorname{iid}}\ N(0, \sigma^2)$.
-
-------------------------------------------------------------------------
+To find the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [partial F-statistic](#def-partial-F-statistic) when $H_0$ is true, we rotate the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) so that each model’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) becomes a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of squared terms.
 
 > **NOTE:**
 >
-> *Proof*. Under $H_0$, the extra predictors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ contribute nothing, so the numerator $\text{RSS}_0 - \text{RSS}_1 \ \sim \ \sigma^2 \chi^2_q$ and the denominator $\text{RSS}_1 \ \sim \ \sigma^2 \chi^2_{n-p_2}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) chi-squared [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) (this independence property follows from the Gauss-Markov theorem and the properties of [projections](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) in the [column spaces](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) of the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)). Therefore,
+> **Lemma 1 (Rotating independent Gaussian errors gives independent standard Gaussian variables)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let $\mathbf{U}$ be an $n\times n$ [orthogonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\stackrel{\text{def}}{=}\frac{1}{\sigma} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$. Then the elements of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables:
 >
-> $$F
-> = \frac{(\text{RSS}_0 - \text{RSS}_1)/q}{\text{RSS}_1/(n - p_2)}
-> = \frac{\chi^2_q / q}{\chi^2_{n-p_2} / (n-p_2)}
-> \ \sim \ F_{q,\; n-p_2}.$$
+> $$Z_1, \ldots, Z_{n} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> *Proof*. First we solve for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$:
+>
+> $$\begin{aligned}
+> \sigma\mathbf{U} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}
+> &= \sigma\mathbf{U} \cdot \frac{1}{\sigma} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\text{)}
+> \\
+> &= \mathbf{U} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} % <!-- check-macro-expansions: allow: this step only cancels the scalar -->
+> && \text{(cancel } \sigma\text{)}
+> \\
+> &= \mathbf{I}_{n\times n}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(} \mathbf{U} \text{ is orthogonal)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(multiply by the identity matrix)}
+> \end{aligned}
+> \tag{24}$$
+>
+> The [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their [joint density](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-density-mass) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(w_1, \ldots, w_{n})}^{\top}$ is the product of $n$ [Gaussian densities](https://morrison-lab.github.io/pds/random-variables.html#def-normal):
+>
+> $$\begin{aligned}
+> \mathbb{p}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
+> &= \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{w_i^2}{2\sigma^2}\right\}\mathclose{}}
+> && \text{(independence)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} \prod_{i=1}^{n} {\operatorname{exp}\mathopen{}\left\{-\frac{w_i^2}{2\sigma^2}\right\}\mathclose{}}
+> && \text{(collect the constant factors)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2} \sum_{i=1}^nw_i^2\right\}\mathclose{}}
+> && \text{(add the exponents)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right\rVert\mathclose{}}^2}{2\sigma^2}\right\}\mathclose{}}
+> && \text{(squared length)}
+> \end{aligned}
+> \tag{25}$$
+>
+> By [Equation 24](#eq-rotated-errors-inverse), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \sigma\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$. This change of variables multiplies volumes by the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant):
+>
+> $$\begin{aligned}
+> \mathopen{}\left|{\det\mathopen{}\left(\sigma\mathbf{U}\right)\mathclose{}}\right|\mathclose{}
+> &= \mathopen{}\left|\sigma^{n}{\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}\right|\mathclose{}
+> && \text{(determinant of a scalar multiple)}
+> \\
+> &= \sigma^{n}\mathopen{}\left|{\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}\right|\mathclose{}
+> && \text{(} \sigma\text{ is positive)}
+> \\
+> &= \sigma^{n}
+> && \text{(} \mathbf{U} \text{ is orthogonal, so } \mathopen{}\left|{\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}\right|\mathclose{} = 1 \text{)}
+> \end{aligned}
+> \tag{26}$$
+>
+> So the [joint density](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-density-mass) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}$ is:
+>
+> $$\begin{aligned}
+> \mathbb{p}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
+> &= \mathbb{p}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}(\sigma\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) \cdot \sigma^{n}
+> && \text{(change of variables)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\sigma\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2\sigma^2}\right\}\mathclose{}} \cdot \sigma^{n}
+> && \text{(density of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\text{)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{\sigma^2{\mathopen{}\left\lVert\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2\sigma^2}\right\}\mathclose{}} \cdot \sigma^{n}
+> && \text{(move } \sigma\text{ out of the squared length)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
+> && \text{(cancel } \sigma^2\text{)}
+> \\
+> &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
+> && \text{(orthogonal matrices preserve length)}
+> \\
+> &= (2\pi)^{-n/2}\, \sigma^{-n} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
+> && \text{(split the power)}
+> \\
+> &= (2\pi)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}}
+> && \text{(cancel } \sigma^{n} \text{)}
+> \\
+> &= \prod_{j=1}^{n} (2\pi)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{z_j^2}{2}\right\}\mathclose{}}
+> && \text{(split the sum of squares into factors)}
+> \end{aligned}
+> \tag{27}$$
+>
+> The fifth step uses the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) [Orthogonal matrices preserve length](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm). The last line is a product of $n$ [standard Gaussian densities](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), one for each $z_j$, so the $Z_j$ are [independent standard Gaussian variables](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
+
+> **NOTE:**
+>
+> **Example 14 (Two errors, rotated by 30 degrees)** Take two [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 2. Let the first [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$ be the horizontal unit [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and let the second be the vertical one, both turned by 30 degrees:
+>
+> $$\mathbf{U} = \begin{pmatrix}\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ\end{pmatrix}
+> \tag{28}$$
+>
+> [Figure 15](#fig-rotated-errors) shows 1,000 simulated [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise), before and after the rotation. The cloud on the left has no preferred direction, so turning it changes nothing about its shape. Dividing by $\sigma$ then gives each coordinate a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of about 1.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > set.seed(204)
+> > angle <- pi / 6
+> > rot <- cbind(c(cos(angle), sin(angle)), c(-sin(angle), cos(angle)))
+> > sim_errors <- matrix(rnorm(2000, sd = 2), ncol = 2)
+> > sim_z <- sim_errors %*% rot / 2
+> > panels <- c("Errors", "Rotated and divided by \u03c3")
+> > rot_data <- data.frame(
+> >   x = c(sim_errors[, 1], sim_z[, 1]),
+> >   y = c(sim_errors[, 2], sim_z[, 2]),
+> >   panel = factor(rep(panels, each = 1000), levels = panels)
+> > )
+> > arrows <- data.frame(
+> >   xend = 4 * rot[1, ],
+> >   yend = 4 * rot[2, ],
+> >   panel = factor(panels[1], levels = panels)
+> > )
+> > ggplot2::ggplot(rot_data, ggplot2::aes(x = x, y = y)) +
+> >   ggplot2::geom_point(alpha = 0.25) +
+> >   ggplot2::geom_segment(
+> >     data = arrows,
+> >     ggplot2::aes(x = 0, y = 0, xend = xend, yend = yend),
+> >     arrow = grid::arrow(length = grid::unit(0.1, "inches")),
+> >     color = "red", linewidth = 1
+> >   ) +
+> >   ggplot2::facet_wrap(~panel) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::labs(x = "First coordinate", y = "Second coordinate")
+> > ```
+> >
+> > [![Two scatterplots of the same 1,000 simulated points. On the left, the two errors form a round cloud around zero, mostly within 6 units, with two arrows at a right angle, turned 30 degrees counterclockwise from the axes. On the right, the rotated and rescaled errors form a round cloud mostly within 3 units.](linear-models-fit-and-selection_files/figure-html/rotated-errors-plot-1.png)](linear-models-fit-and-selection_files/figure-html/rotated-errors-plot-1.png "Figure 15: 1,000 simulated pairs of independent Gaussian errors (left, with arrows along the columns of \mathbf{U}) and the matching pairs (Z_1, Z_2) (right)")
+> >
+> > Figure 15: 1,000 simulated [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) (left, with arrows along the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$) and the matching pairs $(Z_1, Z_2)$ (right)
+>
+> In this [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study), the [sample standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of $Z_1$ and $Z_2$ are 0.97 and 0.98, and their [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) is 0.
+
+> **NOTE:**
+>
+> **Lemma 2 (If the reduced model holds, each model’s residual sum of squares is a sum of squared rotated errors)** Let $\mathbf{X}_0$ be the $n\times p_1$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [reduced model](#def-nested-lm), and let $\mathbf{X}_1$ be the $n\times p_2$ design matrix of the [full model](#def-nested-lm), whose first $p_1$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) are $\mathbf{X}_0$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of $\mathbf{X}_1$ is $p_2$, that $p_2$ is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and that the [reduced model](#def-nested-lm) holds:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathbf{X}_0 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> \tag{29}$$
+>
+> where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise), with positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Then there is an [orthogonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix) $\mathbf{U}$, which depends only on $\mathbf{X}_1$, such that both [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) are [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of elements of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\stackrel{\text{def}}{=}\frac{1}{\sigma}{\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$. For either model, with $r$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) ($p_1$ or $p_2$ of them):
+>
+> $$\operatorname{RSS}= \sigma^2\sum_{j = r + 1}^{n} Z_j^2
+> \tag{30}$$
+
+> **NOTE:**
+>
+> *Proof*. *Choosing* $\mathbf{U}$. The $p_2$ [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}_1$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), because $\mathbf{X}_1$ has [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $p_2$. So we can [add vectors to them](https://morrison-lab.github.io/lads/linear-algebra-bases.html#thm-extend-basis) to get a [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) of $\mathbb{R}^{n}$. Apply the [Gram-Schmidt process](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-gram-schmidt) to this basis, in order, and call the resulting [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{n}$. These vectors are [orthonormal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors), so the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{U}$ with these [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix). [At every step](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#thm-gram-schmidt), the vectors so far have the same [span](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-span) as the columns they came from. Therefore, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{p_1}$ span the [column space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space) of $\mathbf{X}_0$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{p_2}$ span the column space of $\mathbf{X}_1$.
+>
+> *Subtracting the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) from* $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$. In a model with $r$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the vector of [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}$ is the [orthogonal projection of](https://morrison-lab.github.io/sds/correlation-regression.html#thm-hat-matrix-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ onto the column space of its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_r$ is an [orthonormal basis](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-orthonormal-basis) of that [column space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space). So we can use the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) [Projecting with an orthonormal basis](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-projector-onb) and the theorem [Coordinates in an orthonormal basis are dot products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#thm-orthonormal-expansion):
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \sum_{j=1}^{r} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
+> && \text{(project onto the column space)}
+> \\
+> &= \sum_{j=1}^{n} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
+> - \sum_{j=1}^{r} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
+> && \text{(coordinates of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{ in the basis)}
+> \\
+> &= \sum_{j=r+1}^{n} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
+> && \text{(cancel the first } r \text{ terms)}
+> \end{aligned}
+> \tag{31}$$
+>
+> *The coordinates.* Take any $j$ greater than $r$. Since $r$ is at least $p_1$, the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors) to each of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{p_1}$, and so to every vector in the [column space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space) of $\mathbf{X}_0$, including $\mathbf{X}_0\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathopen{}\left(\mathbf{X}_0\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
+> && \text{(the reduced model holds)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathbf{X}_0\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(distribute)}
+> \\
+> &= 0 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(orthogonal)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(drop the zero)}
+> \\
+> &= \sigma Z_j
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\text{)}
+> \end{aligned}
+> \tag{32}$$
+>
+> *The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).*
+>
+> $$\begin{aligned}
+> \operatorname{RSS}
+> &= {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}\right\rVert\mathclose{}}^2
+> && \text{(definition of } \operatorname{RSS}\text{)}
+> \\
+> &= {\mathopen{}\left\lVert\sum_{j=r+1}^{n} \sigma Z_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right\rVert\mathclose{}}^2
+> && \text{(substitute the previous two results)}
+> \\
+> &= \mathopen{}\left(\sum_{i=r+1}^{n} \sigma Z_i \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i\right)\mathclose{} \cdot \mathopen{}\left(\sum_{j=r+1}^{n} \sigma Z_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{} % <!-- check-macro-expansions: allow: a dot product of two sums, not a power -->
+> && \text{(squared length as a dot product)}
+> \\
+> &= \sum_{i=r+1}^{n} \sum_{j=r+1}^{n} \sigma^2Z_i Z_j \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
+> && \text{(distribute)}
+> \\
+> &= \sum_{j=r+1}^{n} \sigma^2Z_j^2 \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 0 \text{ when } i \ne j \text{)}
+> \\
+> &= \sum_{j=r+1}^{n} \sigma^2Z_j^2
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 1 \text{)}
+> \\
+> &= \sigma^2\sum_{j=r+1}^{n} Z_j^2
+> && \text{(factor out } \sigma^2\text{)}
+> \end{aligned}
+> \tag{33}$$
+
+> **NOTE:**
+>
+> **Example 15 (Splitting the squared errors of a simulated birthweight sample)** In [Example 13](#exm-nested-lm-bw), the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 24 birthweights for which the reduced model holds, because then we know the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise): the true [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of `bw_lm1`, and $\sigma$ is its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 177 grams.
+>
+> Show R code
+>
+> ``` downlit
+> x_full <- model.matrix(bw_lm2)
+> n_bw <- nrow(x_full)
+> sigma_sim <- sigma(bw_lm1)
+> u_mat <- qr.Q(qr(x_full), complete = TRUE)
+> set.seed(204)
+> err_sim <- rnorm(n_bw, sd = sigma_sim)
+> # predict() follows the rows of bw, which was sorted after fitting bw_lm1
+> mean_sim <- predict(bw_lm1, newdata = bw)
+> y_sim <- mean_sim + err_sim
+> z_sim <- drop(t(u_mat) %*% err_sim) / sigma_sim
+> rss_sim <- data.frame(
+>   model = c("reduced", "full"),
+>   by_lm = c(
+>     deviance(lm(y_sim ~ sex + age, data = bw)),
+>     deviance(lm(y_sim ~ sex + age + sex:age, data = bw))
+>   ),
+>   by_rotation = sigma_sim^2 * c(sum(z_sim[4:n_bw]^2), sum(z_sim[5:n_bw]^2))
+> )
+> stopifnot(isTRUE(all.equal(rss_sim$by_lm, rss_sim$by_rotation)))
+> rss_sim
+> ```
+>
+> The two calculations agree, as [Lemma 2](#lem-rss-rotated) says. [Figure 16](#fig-rss-rotated-bw) shows every term $\sigma^2Z_j^2$. The two [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) differ by exactly one term, the one with $j = 4$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > rot_groups <- c("neither", "reduced model only", "both models")
+> > data.frame(
+> >   j = seq_len(n_bw),
+> >   term = sigma_sim^2 * z_sim^2 / 1000,
+> >   included = factor(
+> >     rep(rot_groups, times = c(3, 1, n_bw - 4)),
+> >     levels = rot_groups
+> >   )
+> > ) |>
+> >   ggplot2::ggplot(ggplot2::aes(x = j, y = term, fill = included)) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::labs(
+> >     x = "Rotated coordinate, j",
+> >     y = "Squared rotated error\n(thousands of squared grams)",
+> >     fill = "In the RSS of"
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Bar chart of 24 squared rotated errors, in thousands of squared grams, in the order of the rotated coordinates. Bars 1 to 3 are in neither residual sum of squares, bar 4, with height 99, is only in that of the reduced model, and bars 5 to 24 are in both.](linear-models-fit-and-selection_files/figure-html/rss-rotated-plot-1.png)](linear-models-fit-and-selection_files/figure-html/rss-rotated-plot-1.png "Figure 16: Squared rotated errors \sigma^2Z_j^2 in one simulated birthweight sample, by the residual sums of squares that contain them")
+> >
+> > Figure 16: Squared rotated [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\sigma^2Z_j^2$ in one simulated birthweight [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), by the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) that contain them
+
+> **NOTE:**
+>
+> **Theorem 2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[17, Sec. 3.2\]](#ref-hastie2009esl2e), p. 49:
+>
+> $$F \ \sim \ F_{q,\; n- p_2}
+> \tag{34}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\operatorname{RSS}_0$ and $\operatorname{RSS}_1$ be the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of the [reduced and full models](#def-nested-lm), and let $V_1 \stackrel{\text{def}}{=}(\operatorname{RSS}_0 - \operatorname{RSS}_1)/\sigma^2$ and $V_2 \stackrel{\text{def}}{=}\operatorname{RSS}_1/\sigma^2$. By [Lemma 2](#lem-rss-rotated), with $r = p_1$ for the [reduced model](#def-nested-lm) and $r = p_2$ for the [full model](#def-nested-lm):
+>
+> $$\begin{aligned}
+> V_1
+> &= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\sigma^2}
+> && \text{(definition of } V_1 \text{)}
+> \\
+> &= \frac{1}{\sigma^2}\mathopen{}\left(\sigma^2\sum_{j=p_1+1}^{n} Z_j^2 - \sigma^2\sum_{j=p_2+1}^{n} Z_j^2\right)\mathclose{}
+> && \text{(substitute both sums of squares)}
+> \\
+> &= \sum_{j=p_1+1}^{n} Z_j^2 - \sum_{j=p_2+1}^{n} Z_j^2
+> && \text{(cancel } \sigma^2\text{)}
+> \\
+> &= \sum_{j=p_1+1}^{p_2} Z_j^2
+> && \text{(cancel the terms with } j > p_2 \text{)}
+> \end{aligned}
+> \tag{35}$$
+>
+> $$\begin{aligned}
+> V_2
+> &= \frac{\operatorname{RSS}_1}{\sigma^2}
+> && \text{(definition of } V_2 \text{)}
+> \\
+> &= \frac{1}{\sigma^2} \cdot \sigma^2\sum_{j=p_2+1}^{n} Z_j^2
+> && \text{(substitute the sum of squares)}
+> \\
+> &= \sum_{j=p_2+1}^{n} Z_j^2
+> && \text{(cancel } \sigma^2\text{)}
+> \end{aligned}
+> \tag{36}$$
+>
+> By [Lemma 1](#lem-rotated-errors), the $Z_j$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables. So each of these [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) has a [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#thm-chi-square-sum-squares), with as many [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) as it has terms: $p_2 - p_1 = q$ for $V_1$, and $n- p_2$ for $V_2$. No $Z_j$ appears in both sums, so $V_1$ and $V_2$ are [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of separate groups of [independent variables](https://morrison-lab.github.io/pds/independence.html#def-indpt), and such functions are [independent](https://morrison-lab.github.io/pds/independence.html#thm-indpt-groups), also [for continuous variables](https://morrison-lab.github.io/pds/independence.html#rem-indpt-groups).
+>
+> Then:
+>
+> $$\begin{aligned}
+> F
+> &= \frac{(\operatorname{RSS}_0 - \operatorname{RSS}_1)/q}{\operatorname{RSS}_1/(n- p_2)}
+> && \text{(definition of } F \text{)}
+> \\
+> &= \frac{\sigma^2V_1/q}{\sigma^2V_2/(n- p_2)}
+> && \text{(definitions of } V_1 \text{ and } V_2 \text{)}
+> \\
+> &= \frac{V_1/q}{V_2/(n- p_2)}
+> && \text{(cancel } \sigma^2\text{)}
+> \end{aligned}
+> \tag{37}$$
+>
+> This [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) is a [ratio of independent chi-square variables, each divided by its degrees of freedom](https://morrison-lab.github.io/sds/inference.html#thm-f-ratio), so it has the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with $q$ and $n- p_2$ degrees of freedom.
+
+This exact distribution is non-asymptotic: it holds for any [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size $n> p_2$ when the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$.
+
+The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) assumption in [Lemma 1](#lem-rotated-errors): for [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with other [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), the rotated errors are [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated), but they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+> **NOTE:**
+>
+> **Example 16 (Partial F-statistics in 10,000 simulated birthweight samples)** We repeat the [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in [Example 15](#exm-rss-rotated-bw) 10,000 times. The [reduced model](#def-nested-lm) holds in every simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that is true.
+>
+> Show R code
+>
+> ``` downlit
+> set.seed(204)
+> n_sim <- 10000
+> y_null <- mean_sim +
+>   matrix(rnorm(n_bw * n_sim, sd = sigma_sim), nrow = n_bw)
+> rss0_null <- colSums(qr.resid(qr(x_full[, 1:3]), y_null)^2)
+> rss1_null <- colSums(qr.resid(qr(x_full), y_null)^2)
+> df_full <- n_bw - ncol(x_full)
+> f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
+> f_crit <- qf(0.95, 1, df_full)
+> f_false_pos <- mean(f_null > f_crit)
+> ```
+>
+> [Figure 17](#fig-partial-F-null-bw) compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) in [Theorem 2](#thm-partial-F-null-dist). The bars are 0.5 wide, because narrower bars would be uneven in the tail, where few simulated values fall.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > plot_null_stats <- function(stats, density_fn, crit, x_label) {
+> >   ggplot2::ggplot(data.frame(value = stats), ggplot2::aes(x = value)) +
+> >     ggplot2::geom_histogram(
+> >       ggplot2::aes(y = ggplot2::after_stat(density)),
+> >       breaks = seq(0, ceiling(max(stats)), by = 0.5),
+> >       fill = "gray75", color = "white"
+> >     ) +
+> >     ggplot2::geom_function(
+> >       fun = density_fn, xlim = c(0.02, 10), n = 500, color = "blue"
+> >     ) +
+> >     ggplot2::geom_vline(xintercept = crit, linetype = "dashed") +
+> >     ggplot2::coord_cartesian(xlim = c(0, 10), ylim = c(0, 0.3)) +
+> >     ggplot2::labs(x = x_label, y = "Density")
+> > }
+> > plot_null_stats(
+> >   f_null, \(x) df(x, 1, df_full), f_crit, "Partial F-statistic"
+> > )
+> > ```
+> >
+> > [![Histogram of 10,000 simulated F-statistics with a density curve and a dashed line at the 5% critical value, 4.35. The bars fall steeply from zero and follow the curve closely, also to the right of the dashed line.](linear-models-fit-and-selection_files/figure-html/partial-F-null-plot-1.png)](linear-models-fit-and-selection_files/figure-html/partial-F-null-plot-1.png "Figure 17: Partial F-statistics from 10,000 simulated birthweight samples in which the reduced model holds, with the density of the F-distribution with 1 and 20 degrees of freedom (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.")
+> >
+> > Figure 17: [Partial F-statistics](#def-partial-F-statistic) from 10,000 simulated birthweight [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in which the [reduced model](#def-nested-lm) holds, with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with 1 and 20 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
+>
+> At the 5% [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), the [partial F-test](#sec-partial-F-test) rejects $H_0$ in 5% of the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 
 ------------------------------------------------------------------------
 
 #### Connection to deviance
 
-From [Section 1.0.8](#sec-compare-lm-glm-deviance), the Gaussian [deviance](#def-deviance) of model $k$ is $D_k = \text{RSS}_k / \hat\sigma^2$, where $\hat\sigma^2$ is an estimate of $\sigma^2$. Because $\hat\sigma^2$ appears in both the numerator and denominator of [Equation 9](#eq-partial-F), it cancels:
+When the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have no [replicates](#def-replicates), the [deviance](#def-deviance) of [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) $k$ is $D_k = \text{RSS}_k / \hat\sigma^2$, where $\hat\sigma^2$ is an estimate of $\sigma^2$. Because $\hat\sigma^2$ appears in both the numerator and denominator of [Equation 22](#eq-partial-F), it cancels:
 
 $$F
 = \frac{(D_0 - D_1) \,/\, q}{D_1 \,/\, (n - p_2)}
 = \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}{\text{RSS}_1 \,/\, (n - p_2)}
-\tag{11}$$
+\tag{38}$$
 
 The denominator $s^2 \stackrel{\text{def}}{=}\text{RSS}_1/(n - p_2)$ is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimator of $\sigma^2$ under both $H_0$ and $H_A$.
 
@@ -1839,11 +2406,11 @@ The denominator $s^2 \stackrel{\text{def}}{=}\text{RSS}_1/(n - p_2)$ is an [unbi
 
 #### Connection to the likelihood ratio test
 
-The **approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests) and [Section 1.0.8](#sec-compare-lm-glm-deviance)) uses the statistic:
+The **approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests) and [Section 1.2.3](#sec-compare-lm-glm-deviance)) uses the statistic:
 
 $$\lambda = 2(\ell_1 - \ell_0) \dot \sim \chi^2_q
 \quad \text{under } H_0 \text{ (asymptotically)}
-\tag{12}$$
+\tag{39}$$
 
 For Gaussian linear regression, the MLE of $\sigma^2$ under model $k$ is $\hat\sigma^2_k = \text{RSS}_k / n$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the MLE is:
 
@@ -1853,9 +2420,9 @@ $$\begin{aligned}
 \\
 &= -\frac{n}{2}\log\!\mathopen{}\left(\frac{2\pi\, \text{RSS}_k}{n}\right)\mathclose{} - \frac{n}{2}
 \end{aligned}
-\tag{13}$$
+\tag{40}$$
 
-Substituting into [Equation 12](#eq-LRT-stat):
+Substituting into [Equation 39](#eq-LRT-stat):
 
 $$\begin{aligned}
 \lambda
@@ -1868,7 +2435,7 @@ $$\begin{aligned}
 \\
 &= n \log\!\mathopen{}\left(\frac{\text{RSS}_0}{\text{RSS}_1}\right)\mathclose{}
 \end{aligned}
-\tag{14}$$
+\tag{41}$$
 
 ------------------------------------------------------------------------
 
@@ -1877,7 +2444,7 @@ $$\begin{aligned}
 For large $n$, $F$ and $\lambda$ are approximately related by:
 
 $$\lambda \approx q \cdot F
-\tag{15}$$
+\tag{42}$$
 
 This approximation follows because when $H_0$ is true and $n$ is large, $(\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$ is small, and:
 
@@ -1901,7 +2468,65 @@ q \cdot F
 
 So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same asymptotic null distribution $\chi^2_q$ (since $q \cdot F_{q, n-p_2} \dot \sim \chi^2_q$ as $n \to \infty$).
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Example 17 (False positives of the likelihood ratio test at the birthweight sample size)** We compute the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) in [Equation 41](#eq-gaussian-LRT) for the 10,000 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Example 16](#exm-partial-F-null-bw), in which $H_0$ is true.
+>
+> Show R code
+>
+> ``` downlit
+> lrt_null <- n_bw * log(rss0_null / rss1_null)
+> lrt_crit <- qchisq(0.95, 1)
+> lrt_false_pos <- mean(lrt_null > lrt_crit)
+> lrt_false_pos_exact <- pf(
+>   df_full * (exp(lrt_crit / n_bw) - 1), 1, df_full,
+>   lower.tail = FALSE
+> )
+> ```
+>
+> [Figure 18](#fig-lrt-false-positives-bw) compares them with the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) that the approximate [test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) uses. The bars are 0.5 wide, because [Figure 17](#fig-partial-F-null-bw) uses the same width.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > plot_null_stats(
+> >   lrt_null, \(x) dchisq(x, 1), lrt_crit, "Likelihood ratio statistic"
+> > )
+> > ```
+> >
+> > [![Histogram of 10,000 simulated likelihood ratio statistics with a density curve and a dashed line at the 5% critical value, 3.84. The bars fall steeply from zero. To the right of the dashed line, most bars reach above the curve.](linear-models-fit-and-selection_files/figure-html/lrt-null-plot-1.png)](linear-models-fit-and-selection_files/figure-html/lrt-null-plot-1.png "Figure 18: Likelihood ratio statistics from the simulated samples in Figure 17, with the density of the chi-square distribution with 1 degree of freedom (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.")
+> >
+> > Figure 18: [Likelihood ratio statistics](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) from the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Figure 17](#fig-partial-F-null-bw), with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with 1 [degree of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
+>
+> The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) rejects $H_0$ in 7.6% of the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), instead of the intended 5%.
+>
+> We can also find this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) without a [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study). Let $c$ be the critical value, 3.84. By [Equation 22](#eq-partial-F), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\operatorname{RSS}_0/\operatorname{RSS}_1$ equals $1 + \frac{q}{n- p_2} F$, so:
+>
+> $$\begin{aligned}
+> \lambda > c
+> &\iff n{\operatorname{log}\mathopen{}\left\{\frac{\operatorname{RSS}_0}{\operatorname{RSS}_1}\right\}\mathclose{}} > c
+> && \text{(formula for } \lambda \text{)}
+> \\
+> &\iff n{\operatorname{log}\mathopen{}\left\{1 + \frac{q}{n- p_2} F\right\}\mathclose{}} > c
+> && \text{(substitute the ratio)}
+> \\
+> &\iff {\operatorname{log}\mathopen{}\left\{1 + \frac{q}{n- p_2} F\right\}\mathclose{}} > \frac{c}{n}
+> && \text{(divide by } n\text{)}
+> \\
+> &\iff 1 + \frac{q}{n- p_2} F > {\operatorname{exp}\mathopen{}\left\{\frac{c}{n}\right\}\mathclose{}}
+> && \text{(exponentiate)}
+> \\
+> &\iff \frac{q}{n- p_2} F > {\operatorname{exp}\mathopen{}\left\{\frac{c}{n}\right\}\mathclose{}} - 1
+> && \text{(subtract 1)}
+> \\
+> &\iff F > \frac{n- p_2}{q}\mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\frac{c}{n}\right\}\mathclose{}} - 1\right)\mathclose{}
+> && \text{(multiply by } (n- p_2)/q \text{)}
+> \end{aligned}
+> \tag{43}$$
+>
+> By [Theorem 2](#thm-partial-F-null-dist), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the last line is an area under the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with 1 and 20 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist): 7.7%.
 
 > **NOTE:**
 >
@@ -1909,7 +2534,7 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 >
 > - The **F-test** is **exact** — it has the correct $F_{q,n-p_2}$ null distribution for any sample size $n$, provided the errors are Gaussian. It accounts for the estimation of $\sigma^2$ via the residual degrees of freedom.
 >
-> - The **LRT** is **approximate** — it relies on the asymptotic $\chi^2_q$ distribution, which requires large $n$ and treats $\sigma^2$ as known (fixed at its MLE).
+> - The **LRT** is **approximate** — it relies on the asymptotic $\chi^2_q$ distribution, which requires large $n$ and ignores the uncertainty in the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\sigma^2$. In small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), it therefore rejects a true $H_0$ too often ([Example 17](#exm-lrt-false-positives-bw)).
 >
 > Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$. For small to moderate $n$, the F-test is preferred because it is exact.
 >
@@ -1996,7 +2621,7 @@ The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot
 >
 > Table 10
 
-The LRT statistic $\lambda$ and $q \cdot F$ are close in value, illustrating the asymptotic equivalence [Equation 15](#eq-F-LRT-approx).
+The LRT statistic $\lambda$ and $q \cdot F$ are close in value, illustrating the asymptotic equivalence [Equation 42](#eq-F-LRT-approx).
 
 ### 2.5.3 F-tests and t-tests
 
@@ -2004,11 +2629,11 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Lemma 1 (Setting one coefficient to a chosen value raises the residual sum of squares)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm), and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. If we set the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ to a value $c$ and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again, the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by the squared change in $\beta_j$, divided by $v_j$:
+> **Lemma 3 (Setting one coefficient to a chosen value raises the residual sum of squares)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm), and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. If we set the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ to a value $c$ and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again, the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by the squared change in $\beta_j$, divided by $v_j$:
 >
 > $$\min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}:\, \beta_j = c} \operatorname{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > = \operatorname{RSS}_1 + \frac{(\hat{\beta}_j - c)^2}{v_j}
-> \tag{16}$$
+> \tag{44}$$
 
 > **NOTE:**
 >
@@ -2035,7 +2660,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > &= \operatorname{RSS}_1 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(definition of } \mathbf{A}\text{)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{45}$$
 >
 > The [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) say that ${\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p_2 \times 1}$.
 >
@@ -2060,13 +2685,13 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > &= v_j \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(definition of } v_j\text{)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{46}$$
 >
-> The third line uses the [Cauchy-Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) for the [inner product induced by](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-matrix-induced-inner-product) $\mathbf{A}$. We apply it to ${\mathbf{A}^{-1}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. The two sides are equal when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ is a multiple of ${\mathbf{A}^{-1}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$, and one such multiple has $j$th entry $c - \hat{\beta}_j$. The smallest value of ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ is therefore $(c - \hat{\beta}_j)^2 / v_j$. Substituting it into [Equation 17](#eq-rss-split) gives [Equation 16](#eq-rss-one-coef).
+> The third line uses the [Cauchy-Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) for the [inner product induced by](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-matrix-induced-inner-product) $\mathbf{A}$. We apply it to ${\mathbf{A}^{-1}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. The two sides are equal when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ is a multiple of ${\mathbf{A}^{-1}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$, and one such multiple has $j$th entry $c - \hat{\beta}_j$. The smallest value of ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ is therefore $(c - \hat{\beta}_j)^2 / v_j$. Substituting it into [Equation 45](#eq-rss-split) gives [Equation 44](#eq-rss-one-coef).
 
 > **NOTE:**
 >
-> **Example 11 (Setting the interaction coefficient to 0 in the birthweight model)** The [full model](#def-nested-lm) in [Example 10](#exm-nested-lm-bw) has a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), $\beta_{AM}$.
+> **Example 18 (Setting the interaction coefficient to 0 in the birthweight model)** The [full model](#def-nested-lm) in [Example 13](#exm-nested-lm-bw) has a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), $\beta_{AM}$.
 >
 > Show R code
 >
@@ -2078,7 +2703,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > rss_reduced <- deviance(bw_lm1)
 > ```
 >
-> Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is -18.42, and $v_j$ is 0.05345. If we set the coefficient to 0, [Lemma 1](#lem-rss-one-coef) says that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by 6,346. The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree: the [reduced model](#def-nested-lm) has a residual sum of squares of 658,771, and the full model has 652,425. [Figure 14](#fig-rss-one-coef) shows the residual sum of squares for other values of the coefficient.
+> Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is -18.42, and $v_j$ is 0.05345. If we set the coefficient to 0, [Lemma 3](#lem-rss-one-coef) says that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by 6,346. The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree: the [reduced model](#def-nested-lm) has a residual sum of squares of 658,771, and the full model has 652,425. [Figure 19](#fig-rss-one-coef) shows the residual sum of squares for other values of the coefficient.
 >
 > > **NOTE:**
 > >
@@ -2102,16 +2727,16 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > >   )
 > > ```
 > >
-> > [![Residual sum of squares in thousands against the chosen value of the interaction coefficient, from -60 to 20 grams per week. The curve is a parabola with its lowest point at the estimate, about -18. A second point marks the value 0, where the curve is slightly higher.](linear-models-fit-and-selection_files/figure-html/rss-one-coef-plot-1.png)](linear-models-fit-and-selection_files/figure-html/rss-one-coef-plot-1.png "Figure 14: Residual sum of squares after setting the interaction coefficient to a chosen value and estimating the others again. The line comes from Equation 16, and the two dots come from the fitted models.")
+> > [![Residual sum of squares in thousands against the chosen value of the interaction coefficient, from -60 to 20 grams per week. The curve is a parabola with its lowest point at the estimate, about -18. A second point marks the value 0, where the curve is slightly higher.](linear-models-fit-and-selection_files/figure-html/rss-one-coef-plot-1.png)](linear-models-fit-and-selection_files/figure-html/rss-one-coef-plot-1.png "Figure 19: Residual sum of squares after setting the interaction coefficient to a chosen value and estimating the others again. The line comes from Equation 44, and the two dots come from the fitted models.")
 > >
-> > Figure 14: [Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) to a chosen value and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again. The line comes from [Equation 16](#eq-rss-one-coef), and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+> > Figure 19: [Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) to a chosen value and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again. The line comes from [Equation 44](#eq-rss-one-coef), and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 > **NOTE:**
 >
-> **Theorem 2 (With one extra coefficient, the partial F-statistic is the squared t-statistic)** Suppose that the [full model](#def-nested-lm) has one more [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) than the [reduced model](#def-nested-lm), and call that coefficient $\beta_j$. Let $T$ be the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) for $H_0: \beta_j = 0$ in the full model. Then the [partial F-statistic](#def-partial-F-statistic) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $T$, and the F-test and the two-sided [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) have the same [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) ([sds remark](https://morrison-lab.github.io/sds/linear-regression-inference.html#rem-partial-f-test-special-cases)):
+> **Theorem 3 (With one extra coefficient, the partial F-statistic is the squared t-statistic)** Suppose that the [full model](#def-nested-lm) has one more [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) than the [reduced model](#def-nested-lm), and call that coefficient $\beta_j$. Let $T$ be the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) for $H_0: \beta_j = 0$ in the full model. Then the [partial F-statistic](#def-partial-F-statistic) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $T$, and the F-test and the two-sided [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) have the same [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) ([sds remark](https://morrison-lab.github.io/sds/linear-regression-inference.html#rem-partial-f-test-special-cases)):
 >
 > $$F = T^2
-> \tag{19}$$
+> \tag{47}$$
 
 > **NOTE:**
 >
@@ -2140,9 +2765,9 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > &= T^2
 > && \text{(definition of } T\text{)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{48}$$
 >
-> The fourth line uses [Lemma 1](#lem-rss-one-coef).
+> The fourth line uses [Lemma 3](#lem-rss-one-coef).
 >
 > For the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value), let $T_\nu$ have the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $\nu = n- p_2$ df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with $1$ and $\nu$ df ([sds example](https://morrison-lab.github.io/sds/inference.html#exm-f-dist)). Let $t$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $T$, and let $f \stackrel{\text{def}}{=}t^2$. Then:
 >
@@ -2154,13 +2779,13 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > &= \mathbb{P}(\mathopen{}\left|T_\nu\right|\mathclose{} \ge \mathopen{}\left|t\right|\mathclose{})
 > && \text{(square roots)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{49}$$
 >
 > The left side is the p-value of the F-test, and the right side is the p-value of the two-sided [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test).
 
 > **NOTE:**
 >
-> **Example 12 (The two tests of the birthweight interaction)**  
+> **Example 19 (The two tests of the birthweight interaction)**  
 >
 > Show R code
 >
@@ -2170,9 +2795,9 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > nu <- df.residual(bw_lm2)
 > ```
 >
-> For the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) in [Example 11](#exm-rss-one-coef), the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is -0.441 with 20 df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is 0.195, and the [partial F-statistic](#def-partial-F-statistic) is 0.195. The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are 0.6639 from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and 0.6639 from the F-test.
+> For the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) in [Example 18](#exm-rss-one-coef), the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is -0.441 with 20 df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is 0.195, and the [partial F-statistic](#def-partial-F-statistic) is 0.195. The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are 0.6639 from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and 0.6639 from the F-test.
 >
-> [Figure 15](#fig-partial-f-t) shows the two p-values as areas.
+> [Figure 20](#fig-partial-f-t) shows the two p-values as areas.
 >
 > > **NOTE:**
 > >
@@ -2202,13 +2827,13 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > >   labs(x = "Value of the test statistic", y = "Density")
 > > ```
 > >
-> > [![Two density curves with shaded areas. In the left panel, the t density is a symmetric bell curve, and both tails beyond plus and minus 0.44 are shaded. In the right panel, the F density falls steeply from its highest values near 0, and the right tail beyond 0.19 is shaded.](linear-models-fit-and-selection_files/figure-html/partial-f-t-plot-1.png)](linear-models-fit-and-selection_files/figure-html/partial-f-t-plot-1.png "Figure 15: Null distributions of the t-statistic and the F-statistic. In each panel, the shaded area is the p-value.")
+> > [![Two density curves with shaded areas. In the left panel, the t density is a symmetric bell curve, and both tails beyond plus and minus 0.44 are shaded. In the right panel, the F density falls steeply from its highest values near 0, and the right tail beyond 0.19 is shaded.](linear-models-fit-and-selection_files/figure-html/partial-f-t-plot-1.png)](linear-models-fit-and-selection_files/figure-html/partial-f-t-plot-1.png "Figure 20: Null distributions of the t-statistic and the F-statistic. In each panel, the shaded area is the p-value.")
 > >
-> > Figure 15: Null [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and the F-statistic. In each panel, the shaded area is the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
+> > Figure 20: Null [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and the F-statistic. In each panel, the shaded area is the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 
 > **NOTE:**
 >
-> **Example 13 (An F-test that no single t-test can replace)** R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`, which gives the dry mass of 30 plants ([Figure 16](#fig-f-not-t)). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
+> **Example 20 (An F-test that no single t-test can replace)** R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`, which gives the dry mass of 30 plants ([Figure 21](#fig-f-not-t)). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
 >
 > Show R code
 >
@@ -2245,9 +2870,9 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > >   labs(x = "", y = "Dry mass")
 > > ```
 > >
-> > [![Dot plot of dry plant mass in three groups, with group means marked. The mean of treatment 1 is about 4.7, below the mean without treatment, about 5.0, and the mean of treatment 2 is about 5.5, above it. The groups overlap.](linear-models-fit-and-selection_files/figure-html/f-not-t-plot-1.png)](linear-models-fit-and-selection_files/figure-html/f-not-t-plot-1.png "Figure 16: Dry mass in the PlantGrowth data. Diamonds mark the group means.")
+> > [![Dot plot of dry plant mass in three groups, with group means marked. The mean of treatment 1 is about 4.7, below the mean without treatment, about 5.0, and the mean of treatment 2 is about 5.5, above it. The groups overlap.](linear-models-fit-and-selection_files/figure-html/f-not-t-plot-1.png)](linear-models-fit-and-selection_files/figure-html/f-not-t-plot-1.png "Figure 21: Dry mass in the PlantGrowth data. Diamonds mark the group means.")
 > >
-> > Figure 16: Dry mass in the `PlantGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Diamonds mark the group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+> > Figure 21: Dry mass in the `PlantGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Diamonds mark the group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
 
 > **NOTE:**
 >
@@ -2277,7 +2902,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > $$\operatorname{TSS}= \sum_{i=1}^{n} (y_i - {\bar{y}})^2, \qquad
 > \operatorname{RSS}= \sum_{i=1}^{n} (y_i - \hat{y}_i)^2, \qquad
 > R^2 = 1 - \frac{\operatorname{RSS}}{\operatorname{TSS}}.
-> \tag{22}$$
+> \tag{50}$$
 >
 > Explain in words what $\operatorname{TSS}$, $\operatorname{RSS}$, and $R^2$ measure.
 
@@ -2298,14 +2923,14 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > \operatorname{TSS}&= 400 \\
 > R^2 &= 0.75.
 > \end{aligned}
-> \tag{23}$$
+> \tag{51}$$
 >
 > Compute the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$.
 
 > **NOTE:**
 >
 > *Solution*. $$\operatorname{RSS}= \operatorname{TSS}\times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
-> \tag{24}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
@@ -2386,5 +3011,9 @@ G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistic
 \[16\]
 
 G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
+
+\[17\]
+
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 Back to top
