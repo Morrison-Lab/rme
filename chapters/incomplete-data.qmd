@@ -388,7 +388,7 @@ and computes the [pooled estimate](#def-pooled-estimate).
 
 The corrections so far assume that values are [missing at random](#def-mar),
 and the recorded [data](@sds:def-data-set) can't confirm that assumption.
-A sensitivity analysis asks how far the assumption would have to fail before the conclusion changes.
+A [sensitivity analysis](#sec-missing-data-sensitivity) asks how far the assumption would have to fail before the conclusion changes.
 
 {{< slidebreak >}}
 

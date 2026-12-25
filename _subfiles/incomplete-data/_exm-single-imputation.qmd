@@ -20,7 +20,7 @@ c(mean = mean(hers_sim$LDL1_full), sd = sd(hers_sim$LDL1_full))
 The [mean](@sds:def-sample-mean) is close to the mean of all the values.
 The [standard deviation](@sds:def-sample-sd) is too small,
 because @fig-single-imputation shows every imputed value on the line,
-and real values scatter around it.
+and the recorded values scatter around it.
 A [standard error](@sds:def-standard-error) computed from the completed [data](@sds:def-data-set) is then too small as well
 [@vittinghoff2e, Section 11.3.2.1].
 
