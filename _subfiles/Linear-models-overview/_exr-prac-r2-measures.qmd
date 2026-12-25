@@ -25,7 +25,7 @@ Explain in words what $\TSS$, $\RSS$, and $R^2$ measure. <!-- check-term-links: 
   Smaller values indicate a better-fitting model.
 - $R^2$: the proportion of the total variability in $\Outvar$ explained by <!-- check-term-links: allow: carried over unchanged from the original exercise -->
   the linear regression on $\predvar$. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
-  $R^2 = 0$ means $\predvar$ explains none of the variation; <!-- check-term-links: allow: carried over unchanged from the original exercise -->
+  $R^2 = 0$ means $\predvar$ explains none of the variation. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
   $R^2 = 1$ means $\predvar$ perfectly predicts $\Outvar$. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
 
 :::
