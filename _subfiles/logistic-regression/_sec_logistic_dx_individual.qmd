@@ -14,7 +14,7 @@ The examples use the main-effects model in @tbl-chd-model-individual,
 [fitted](@sds:def-fitted-model) to individual-level data from the WCGS study.
 Following @vittinghoff2e [Section 5.2],
 the model leaves out one participant whose cholesterol was 645 mg/dL,
-and it can't use the `r sum(is.na(wcgs$chol))` participants with no cholesterol measurement.
+and the model cannot use the `r sum(is.na(wcgs$chol))` participants with no cholesterol measurement.
 
 :::{#tbl-chd-model-individual}
 
@@ -43,6 +43,8 @@ Main-effects model of CHD, with one record per WCGS participant
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-binned-residual.qmd >}}
 
+<!-- This remark comes before the example because the example uses its error bounds. -->
+
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-binned-residual-bounds.qmd >}}
@@ -61,6 +63,8 @@ Main-effects model of CHD, with one record per WCGS participant
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-partial-residual-logistic.qmd >}}
 
+<!-- This remark comes before the example because the example uses the straight line it derives. -->
+
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-partial-residual-mean.qmd >}}
@@ -74,6 +78,8 @@ Main-effects model of CHD, with one record per WCGS participant
 <!-- No slidebreak here: the heading shares its slide with the def-dfbeta-logistic div. -->
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-dfbeta-logistic.qmd >}}
+
+<!-- This remark comes before the example because the example uses its approximation. -->
 
 {{< slidebreak >}}
 

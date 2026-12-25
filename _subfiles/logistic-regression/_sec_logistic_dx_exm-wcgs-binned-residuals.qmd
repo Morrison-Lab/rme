@@ -83,7 +83,8 @@ The number of [bins](@sds:def-bin) outside the dashed lines is
 when we sort by fitted probability,
 and `r n_outside$n[n_outside$sorted_by == "Cholesterol (mg/dL)"]` of `r n_bins`
 when we sort by cholesterol.
-If the model is correct, we expect about `r 0.05 * n_bins`,
+If the model is correct,
+we expect about `r 0.05 * n_bins`,
 so these plots show no clear lack of fit.
 
 `performance::binned_residuals()` makes the same kind of plot,

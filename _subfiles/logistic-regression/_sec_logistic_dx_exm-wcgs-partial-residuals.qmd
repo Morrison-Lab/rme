@@ -5,6 +5,9 @@
 @fig-wcgs-partial-residuals compares a smooth curve through the [partial residuals](#def-partial-residual-logistic)
 with the straight line that the model assumes,
 for each of the four [continuous predictors](@sds:def-continuous-var).
+For plotting, R subtracts the mean of $\ecoef{j} \predvar_{ij}$ from the partial residuals.
+We shift the line by the same constant,
+so the comparison of shapes does not change.
 
 :::{#fig-wcgs-partial-residuals}
 

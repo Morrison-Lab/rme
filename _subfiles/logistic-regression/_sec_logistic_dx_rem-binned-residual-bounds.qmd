@@ -10,15 +10,15 @@ then the [variance](@pds:def-variance) of a [binned residual](#def-binned-residu
 $$
 \ba
 \Var{\samplemean{\resid}{b}}
-&\approx \Var{\frac{1}{m_b} \sum_{i \in b} \devof{\Outvar_i}{\prob(\vx_i)}}
+&\approx \Var{\frac{1}{m_b} \sum_{i \in b} \devof{\Outvar_i}{\prob(\vx_i)}} && \text{(true for fitted)}
 \\
-&= \frac{1}{m_b^2} \Var{\sum_{i \in b} \devof{\Outvar_i}{\prob(\vx_i)}}
+&= \frac{1}{m_b^2} \Var{\sum_{i \in b} \devof{\Outvar_i}{\prob(\vx_i)}} && \text{(constant factor)}
 \\
-&= \frac{1}{m_b^2} \sum_{i \in b} \Var{\Outvar_i - \prob(\vx_i)}
+&= \frac{1}{m_b^2} \sum_{i \in b} \Var{\Outvar_i - \prob(\vx_i)} && \text{(independence)}
 \\
-&= \frac{1}{m_b^2} \sum_{i \in b} \Var{\Outvar_i}
+&= \frac{1}{m_b^2} \sum_{i \in b} \Var{\Outvar_i} && \text{(constant shift)}
 \\
-&= \frac{1}{m_b^2} \sum_{i \in b} \prob(\vx_i) \devof{1}{\prob(\vx_i)}
+&= \frac{1}{m_b^2} \sum_{i \in b} \prob(\vx_i) \devof{1}{\prob(\vx_i)} && \text{(Bernoulli variance)}
 \ea
 $$ {#eq-binned-residual-variance}
 
@@ -26,5 +26,7 @@ where $\Outvar_i$ is the [random variable](@pds:def-random-variable) for [outcom
 The first line treats the [fitted](@sds:def-fitted-model) [probabilities](@pds:def-probability) as if they were the true ones,
 and the third line uses the [independence](@pds:def-indpt) of the [observations](@sds:def-observation).
 
+When $m_b$ is large,
+$\samplemean{\resid}{b}$ is approximately [Gaussian](@pds:def-gaussian).
 So about 95% of the binned residuals should fall within 2 [standard errors](@sds:def-SE) of 0.
 :::

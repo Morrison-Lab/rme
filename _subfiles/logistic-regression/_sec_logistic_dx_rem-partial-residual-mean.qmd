@@ -13,17 +13,17 @@ The result has mean $\coef{j} \predvar_{ij}$:
 $$
 \ba
 \E{\coef{j} \predvar_{ij} + \frac{\Outvar_i - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}}}
-&= \coef{j} \predvar_{ij} + \E{\frac{\Outvar_i - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}}}
+&= \coef{j} \predvar_{ij} + \E{\frac{\Outvar_i - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}}} && \text{(linearity)}
 \\
-&= \coef{j} \predvar_{ij} + \frac{\E{\Outvar_i - \prob(\vx_i)}}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}}
+&= \coef{j} \predvar_{ij} + \frac{\E{\Outvar_i - \prob(\vx_i)}}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}} && \text{(scaling)}
 \\
-&= \coef{j} \predvar_{ij} + \frac{\E{\Outvar_i} - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}}
+&= \coef{j} \predvar_{ij} + \frac{\E{\Outvar_i} - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}} && \text{(linearity)}
 \\
-&= \coef{j} \predvar_{ij} + \frac{\prob(\vx_i) - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}}
+&= \coef{j} \predvar_{ij} + \frac{\prob(\vx_i) - \prob(\vx_i)}{\prob(\vx_i) \devof{1}{\prob(\vx_i)}} && \text{(model)}
 \\
-&= \coef{j} \predvar_{ij} + 0
+&= \coef{j} \predvar_{ij} + 0 && \text{(cancel)}
 \\
-&= \coef{j} \predvar_{ij}
+&= \coef{j} \predvar_{ij} && \text{(add 0)}
 \ea
 $$ {#eq-partial-residual-mean}
 

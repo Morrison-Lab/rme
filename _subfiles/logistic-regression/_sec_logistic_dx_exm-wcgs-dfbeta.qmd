@@ -87,7 +87,7 @@ tibble::tibble(
 :::
 
 The approximation is close to the change from refitting for every coefficient.
-Leaving out this participant reduces the BMI coefficient by
+Leaving out this participant changes the BMI coefficient by
 `r round(100 * (1 - coef(chd_glm_without)[["bmi"]] / coef(chd_glm_individual)[["bmi"]]))`%,
 and the other coefficients of the [predictors](Intro-to-GLMs.qmd#def-predictors) change by at most
 `r round(100 * max(abs(1 - coef(chd_glm_without) / coef(chd_glm_individual))[c("age", "chol", "sbp", "smokeYes", "dibpatType A")]))`%.

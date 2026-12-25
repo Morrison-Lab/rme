@@ -4,6 +4,8 @@
 
 <!-- wiktionary-link: no-entry: dfbeta -->
 
+<!-- local-definition-ok: this one is for logistic regression; the dfbeta on the Cox model page is for proportional hazards models, and that page comes later in the book -->
+
 The **dfbeta** of [observation](@sds:def-observation) $i$
 is the change in the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\evb$
 between the fit without that observation and the fit with the whole [data set](@sds:def-data-set):
