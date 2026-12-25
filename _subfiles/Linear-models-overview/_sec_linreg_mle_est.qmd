@@ -477,3 +477,6 @@ Similarly (not shown):
 $$
 \es^2_{\text{ML}} = \frac{1}{n} \tp{(\vy - \mX\evb)}(\vy - \mX\evb)
 $$
+
+For the birthweight [model with interactions](#eq-BW-lm-interact),
+this estimate is `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)` g$^2$ (@exm-linreg-loglik).

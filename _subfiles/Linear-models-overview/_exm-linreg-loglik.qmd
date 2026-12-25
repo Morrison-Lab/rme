@@ -6,7 +6,8 @@
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 we evaluate the [log-likelihood](@sds:def-loglik) at the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\evb$
 and at $\ss = `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)`$ g$^2$,
-the average of $\eps_i^2$ at those coefficients:
+the average of $\eps_i^2$ at those coefficients,
+which is the [maximum likelihood estimate](@sds:def-mle) of $\ss$:
 
 ```{r}
 #| label: exm-linreg-loglik-calc
@@ -19,8 +20,9 @@ sum(ll_i)
 logLik(bw_lm2)
 ```
 
-At these values, the first baby has $\eps_1 = `r round(ll_eps[[1]], 1)`$ g,
-so it contributes $\llik_1 = `r sprintf("%.2f", ll_i[[1]])`$.
+At these values, the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g
+has $\eps_1 = `r round(ll_eps[[1]], 1)`$ g,
+so she contributes $\llik_1 = `r sprintf("%.2f", ll_i[[1]])`$.
 The `r length(ll_i)` contributions add up to $\llik = `r round(sum(ll_i), 2)`$,
 which is the value that `logLik()` reports.
 :::

@@ -279,7 +279,7 @@ hers_lm_no_int |>
 
 {{< include _subfiles/Linear-models-overview/_exm-stred-bw.qmd >}}
 
-Hence, with enough data and a correct model,
+Because we divide by $\eSD{\resid_i}$, with enough data and a correct model,
 each [standardized residual](#def-stred) has an approximately [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) **marginal** distribution;
 that is,
 

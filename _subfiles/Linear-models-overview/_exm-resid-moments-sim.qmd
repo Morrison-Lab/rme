@@ -20,7 +20,7 @@ sim_resid_mean <- rowMeans(sim_resid)
 sim_resid_sd <- apply(sim_resid, 1, sd)
 ```
 
-For the first baby,
+For the first baby (the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g),
 the simulated mean is `r round(sim_resid_mean[[1]], 1)` g,
 close to 0 g.
 Her [leverage](@sds:def-leverage) is $\leverage{11} = `r round(sim_h[[1]], 2)`$,
