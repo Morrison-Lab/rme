@@ -1,5 +1,5 @@
 
-### AIC and BIC
+## AIC and BIC
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof_rem-source.qmd >}}
 
@@ -105,7 +105,7 @@ BIC(bw_lm2)
 -   BIC tends to favor simpler models than AIC,
     especially when the sample size is large.
 
-### (Residual) Deviance
+## (Residual) Deviance
 
 Let $q$ be the number of distinct covariate combinations in a data set.
 

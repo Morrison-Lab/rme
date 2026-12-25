@@ -8,11 +8,11 @@ Two other plots make the same comparison with more familiar axes:
   drawn over a [normal density](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
 
 In both plots, the normal curve has the same mean and the same [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) as the standardized residuals.
-With mean $\bar r$ and standard deviation $s_r$,
+With mean $\smean{\stdresid}$ and standard deviation $\sd{\stdresid}$,
 the normal CDF is:
 
 $$
-\normcdf\paren{\frac{r - \bar r}{s_r}}
+\normcdf\paren{\frac{\stdresid - \smean{\stdresid}}{\sd{\stdresid}}}
 $$ {#eq-qq-alt-normal-cdf}
 
 {{< slidebreak >}}

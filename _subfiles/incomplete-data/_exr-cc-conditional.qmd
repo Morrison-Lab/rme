@@ -1,0 +1,9 @@
+:::{#exr-cc-conditional}
+#### The observed values in one group
+
+In @exm-mar,
+year 1 LDL values are observed with [probability](@pds:def-probability) `r pr_high` for every woman with high baseline LDL. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+The mean year 1 LDL of all those women is `r mean_high` mg/dL.
+
+What is the [expected](@pds:def-expectation) year 1 LDL of the women in that group whose value is observed?
+:::

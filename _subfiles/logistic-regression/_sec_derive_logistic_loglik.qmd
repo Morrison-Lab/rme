@@ -1,3 +1,9 @@
+<!-- No slidebreak here: the section heading shares its slide with the first lemma. -->
+
+{{< include _subfiles/logistic-regression/_lem-logistic-loglik-component.qmd >}}
+
+{{< slidebreak >}}
+
 :::{#exr-logistic-loglik}
 
 Find the [log-likelihood function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for the general [logistic regression model](logistic-regression.qmd#def-logistic-regression).
@@ -22,40 +28,10 @@ $$
 \ea
 $$ {#eq-loglik-bernoulli-iid}
 
-Using [log-odds as a function of probability](binary-outcome-associations.qmd#thm-logodds-pi) and [one plus odds in terms of non-event probability](binary-outcome-associations.qmd#cor-inverse-odds-nonevent):
+Substituting the component from @lem-logistic-loglik-component:
 
 $$
-\ba
-\red{\llik_i}(\pi_i)
-   &= y_i \logf{\pi_i} + (1 - y_i) \logf{1-\pi_i}
-&& \text{(log of the Bernoulli likelihood } \pi_i^{y_i}(1-\pi_i)^{1-y_i} \text{)}
-\\ &= y_i \logf{\pi_i} + 1 \cd \logf{1-\pi_i} - y_i \cd \logf{1-\pi_i}
-&& \text{(distribute } (1-y_i) \text{)}
-\\ &= y_i \logf{\pi_i} + \logf{1-\pi_i} - y_i \logf{1-\pi_i}
-&& \text{(multiplicative identity: } 1 \cd \logf{1-\pi_i} = \logf{1-\pi_i} \text{)}
-\\ &= y_i \logf{\pi_i} - y_i \logf{\teal{1-\pi_i}} + \logf{1-\pi_i}
-&& \text{(commute the addition)}
-\\ &= y_i \paren{\logf{\red{\pi_i}} - \logf{\teal{1-\pi_i}}} + \logf{1-\pi_i}
-&& \text{(factor out } y_i \text{)}
-\\ &= y_i \logf{\frac{\red{\pi_i}}{\teal{1-\pi_i}}} + \logf{1-\pi_i}
-&& \text{(difference of logs is the log of the quotient)}
-\\ &= y_i \logit(\pi_i) + \logf{1-\pi_i}
-&& \text{(log-odds identity: } \logit(\pi) = \logf{\pi/(1-\pi)} \text{)}
-\\ &= y_i \eta_i + \logf{1-\pi_i}
-&& \text{(definition: } \eta_i \eqdef \logit(\pi_i) \text{)}
-\\ &= y_i \eta_i + \logf{\invf{1+\odds_i}}
-&& \text{(non-event probability: } 1-\pi_i = \invf{1+\odds_i} \text{)}
-\\ &= y_i \eta_i - \logf{1+\odds_i}
-&& \text{(log of a reciprocal)}
-\ea
-$$
-
-:::
-
-:::{#lem-logistic-loglik-component}
-
-#### Per-observation log-likelihood component
-
-$$\llik_i(\pi_i) = y_i \eta_i - \logf{1+\odds_i}$$
+\llik(\vb, \vy) = \sumin \paren{\outvar_i \logodds_i - \logf{1+\odds_i}}
+$$ {#eq-logistic-loglik}
 
 :::

@@ -1,0 +1,12 @@
+:::{#thm-hurdle-mean}
+#### The mean of a hurdle Poisson model is the probability of a positive count times the mean positive count
+
+In a [hurdle Poisson regression model](#def-hurdle-reg),
+let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$.
+Then the [mean](@pds:def-expectation) of $\Outvar$ is $\probs_+$ times the mean of the [zero-truncated Poisson distribution](#def-zero-truncated-poisson):
+
+$$
+\condE{\Outvar}{\vX = \vx, T = t}
+= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
+$$ {#eq-hurdle-mean}
+:::

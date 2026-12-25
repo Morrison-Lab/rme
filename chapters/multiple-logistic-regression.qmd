@@ -14,6 +14,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing -->
+
 <!-- check-sources-record: allow: this page holds the WCGS example, model comparison and diagnostics sections of the logistic regression chapter and adds no topic -->
 
 ```{r}
@@ -92,6 +94,80 @@ explains how [deviance residuals](#def-deviance-residual-logistic) are computed 
 :::
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx.qmd >}}
+
+# Diagnostics for individual-level data {#sec-individual-diagnostics}
+
+Single [response residuals](#def-response-residual-logistic) say little about the fit of a model
+when each [covariate pattern](@sds:def-covariate-pattern) has one yes-or-no [outcome](Intro-to-GLMs.qmd#def-outcome).
+A model with several numeric [predictors](Intro-to-GLMs.qmd#def-predictors) usually has such patterns.
+[Means](@sds:def-sample-mean) and smooth curves over many people still help,
+and so does the influence of one [observation](@sds:def-observation) on the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+
+{{< include _subfiles/logistic-regression/_setup-wcgs-individual.qmd >}}
+
+## Binned residuals {#sec-binned-residuals}
+
+<!-- No slidebreak here: the heading shares its slide with the def-binned-residual div. -->
+
+{{< include _subfiles/logistic-regression/_def-binned-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-binned-residual-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-binned-residual-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-binned-residual-variance.qmd >}}
+
+{{< include _subfiles/logistic-regression/_prf-binned-residual-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-binned-residuals-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-binned-residuals-age.qmd >}}
+
+## Partial residuals {#sec-partial-residuals}
+
+<!-- No slidebreak here: the heading shares its slide with the def-partial-residual div. -->
+
+{{< include _subfiles/logistic-regression/_def-partial-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-partial-residual-cholesterol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-partial-residual-beetles.qmd >}}
+
+## Influence on each coefficient {#sec-dfbetas}
+
+<!-- No slidebreak here: the heading shares its slide with the def-dfbeta div. -->
+
+{{< include _subfiles/logistic-regression/_def-dfbeta.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_def-dfbetas.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-dfbetas-bmi.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-dfbetas-cholesterol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-influential-observation.qmd >}}
 
 # Summary of definitions and results {.unnumbered}
 

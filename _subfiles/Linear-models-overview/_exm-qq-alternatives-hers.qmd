@@ -27,7 +27,7 @@ The fit uses `r format(n_hers, big.mark = ",")` women,
 so sampling variation is small,
 and any departure from the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve is easier to trust.
 
-@fig-qq-alternatives-hers shows the [residuals](#def-resid-fitted) in three ways:
+@fig-qq-alternatives-hers shows the [standardized residuals](#def-stred) in three ways:
 
 - The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) shows the shape directly:
   the peak is left of the Gaussian peak,
@@ -46,7 +46,7 @@ and any departure from the [Gaussian](https://morrison-lab.github.io/pds/random-
 #| code-fold: true
 #| fig-width: 8
 #| fig-height: 3.8
-#| fig-alt: "Three panels. In the first, the empirical CDF of the residuals almost covers the Gaussian CDF. In the second, the density of the residuals is higher than the Gaussian density, peaks slightly left of 0, and has a thin right tail out to about 6.5. In the third, the points of the QQ plot follow the line between about -2 and 2 and rise far above it on the right, up to about 6.5 where the line is near 3.5."
+#| fig-alt: "Three panels. In the first, the empirical CDF of the standardized residuals almost covers the Gaussian CDF. In the second, the density of the standardized residuals is higher than the Gaussian density, peaks slightly left of 0, and has a thin right tail out to about 6.5. In the third, the points of the QQ plot follow the line between about -2 and 2 and rise far above it on the right, up to about 6.5 where the line is near 3.5."
 grid <- seq(-4, 7, by = 0.02)
 curve_panels <- both_curves(hers_resid, set = 0)
 normal_panels <- normal_curves(hers_resid)
@@ -64,11 +64,16 @@ qq_line <- data.frame(
 )
 
 ggplot(mapping = aes(x = r, y = height)) +
-  geom_line(aes(colour = "Residuals"), data = curve_panels) +
-  geom_point(aes(colour = "Residuals"), data = qq_points, size = 0.6) +
+  geom_line(aes(colour = "Standardized residuals"), data = curve_panels) +
+  geom_point(
+    aes(colour = "Standardized residuals"),
+    data = qq_points, size = 0.6
+  ) +
   geom_line(aes(colour = "Gaussian"), data = rbind(normal_panels, qq_line)) +
   facet_wrap(~panel, scales = "free") +
-  scale_colour_manual(values = c(Residuals = "black", Gaussian = "red3")) +
+  scale_colour_manual(
+    values = c("Standardized residuals" = "black", Gaussian = "red3")
+  ) +
   labs(
     x = "Standardized residual (QQ plot: Gaussian quantile)",
     y = "",

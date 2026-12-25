@@ -1,0 +1,33 @@
+::::{#exr-spline-continuity-value}
+
+Use the truncated power basis and the two [cubics](@mds:def-cubic-polynomial) $f_1$ and $f_2$ from [Exercise @exr-spline-continuity]. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+Show that $f_1$ and $f_2$ take the same value at the knot $\xi$.
+
+::::
+
+
+{{< slidebreak >}}
+
+::::{#sol-spline-continuity-value}
+
+<!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
+
+Evaluate the difference between the two [cubics](@mds:def-cubic-polynomial) at the knot: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\begin{aligned}
+f_2(\xi) - f_1(\xi)
+&= \b_4 (\xi-\xi)^3
+&& \text{(} f_2 = f_1 + \b_4 (\Predvar-\xi)^3 \text{ at } \Predvar = \xi \text{)} \\
+&= \b_4 \cdot 0^3
+&& \text{(} \xi - \xi = 0 \text{)} \\
+&= 0
+&& \text{(} 0^3 = 0 \text{)}
+\end{aligned}
+$$ {#eq-spline-continuity-value-diff}
+
+Adding $f_1(\xi)$ to both sides of @eq-spline-continuity-value-diff gives $f_2(\xi) = f_1(\xi)$.
+The function $f$ is therefore [continuous at](@mds:def-continuous) the knot.
+
+::::

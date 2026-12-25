@@ -1,0 +1,44 @@
+::: {#cor-logistic-mle-unique}
+
+#### A logistic model with full column rank has at most one maximum likelihood estimate
+
+If the [design matrix](@sds:def-design-matrix) $\mX$ of a [logistic regression model](#def-logistic-regression)
+has [full column rank](@lads:def-full-column-rank),
+then the model has at most one [maximum likelihood estimate](@sds:def-mle).
+If $\evb$ maximizes the [log-likelihood](@sds:def-loglik) $\llik$,
+all other [coefficients](#def-linear-predictor) give a smaller log-likelihood:
+
+$$
+\llikf{\vb} < \llikf{\evb} \qquad \text{for every } \vb \neq \evb
+$${#eq-logistic-mle-unique}
+
+:::
+
+::: proof
+
+By @eq-logistic-hess-quadratic-form,
+$\qform{\llik''(\vb)}{\vv} = -\normsq{\matr{D}^{1/2}\mX\vv}$.
+This [quadratic form](@lads:def-quadratic-form) is zero only if $\matr{D}^{1/2}\mX\vv = \vzero$.
+
+Each $\pi_i = \expitf{\vx_i \cdot \vb}$ is strictly between 0 and 1,
+so every [diagonal entry](@lads:def-diagonal-entry) $\sqrt{\pi_i(1-\pi_i)}$ of $\matr{D}^{1/2}$ is positive.
+If $\matr{D}^{1/2}\mX\vv = \vzero$,
+then $\mX\vv = \vzero$ too.
+Because $\mX$ has [full column rank](@lads:def-full-column-rank),
+the only such [vector](@lads:def-column-vector) is $\vv = \vzero$ itself.
+
+So $\qform{\llik''(\vb)}{\vv} < 0$ for every $\vv \neq \vzero$,
+which makes $-\llik''(\vb)$ [positive definite](@lads:def-positive-definite) for every $\vb$.
+Then $\llik$ is [strictly concave](@mds:def-strictly-concave) by the [second-derivative test for concavity](@vcods:thm-concave-hessian).
+
+Suppose that two different [vectors](@lads:def-column-vector) $\vb_1$ and $\vb_2$ both reached the [maximum](@mds:def-maximum) $m$.
+Strict concavity would put the [log-likelihood](@sds:def-loglik) at their midpoint above the [chord](@mds:def-chord) between them:
+
+$$
+\llikf{\frac{\vb_1 + \vb_2}{2}} > \frac{\llikf{\vb_1} + \llikf{\vb_2}}{2} = m
+$${#eq-logistic-mle-midpoint}
+
+No value of $\llik$ exceeds the maximum $m$,
+so two such vectors cannot exist.
+
+:::

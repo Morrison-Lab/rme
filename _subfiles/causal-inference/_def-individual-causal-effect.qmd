@@ -1,0 +1,7 @@
+:::{#def-individual-causal-effect}
+#### Individual causal effect
+
+The **individual causal effect** for unit $i$ is the difference
+between that unit's two potential outcomes:
+$$\tau_i \eqdef Y_i(1) - Y_i(0)$$
+:::

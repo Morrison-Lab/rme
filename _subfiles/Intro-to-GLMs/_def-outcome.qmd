@@ -1,10 +1,11 @@
 :::{#def-outcome}
 #### Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)
 <!-- local-definition-ok: rme defines the outcome by its place in a regression model and lists each field's name for it; pds defines the outcome of a data point as what a prediction guesses, and the outcome of an experiment, mds's outcome and mcs's label are other concepts (rme#1524) -->
-<!-- def-equiv-ok: 'in other words' rephrases the same definition; it states no result -->
+<!-- def-prose-ok: the outcome is named by its role in the model; no formula defines it -->
+<!-- wiktionary-link: allow: the other names are listed as synonyms, and the definition does not draw on their entries -->
 The **outcome variable** in a regression model
-is the variable whose distribution is being described;
-in other words, the variable on the left-hand side of the "|" ("pipe") symbol.
+is the variable whose [distribution](@pds:def-distribution) is being described.
+It is the variable on the left-hand side of the "|" ("pipe") symbol.
 
 It is also called the
 **response variable**,
@@ -17,7 +18,6 @@ It is also called the
 **endogenous variable**,
 **target**,
 or
-**label**.
-
-and is typically denoted $Y$.
+**label**,
+and is typically denoted $\Outvar$.
 :::

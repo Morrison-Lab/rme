@@ -1,0 +1,55 @@
+:::{#exm-consistency}
+#### Consistency in the toy sample
+
+In @exm-potential-outcomes-toy,
+each unit's recorded blood pressure reduction equals
+its [potential outcome](#def-potential-outcomes) under the treatment that it received,
+as @fig-consistency shows.
+So [consistency](#def-consistency) holds there.
+
+For unit 1, which received the medication,
+@eq-consistency-binary gives
+$\Outvar_1 = 1 \cdot 15 + (1 - 1) \cdot 5 = 15$ mmHg.
+For unit 2, which did not,
+it gives
+$\Outvar_2 = 0 \cdot 8 + (1 - 0) \cdot 2 = 2$ mmHg.
+
+:::{#fig-consistency}
+
+```{r}
+#| label: consistency-toy-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Dot plot of two potential outcomes for each of three units. The
+#|   recorded value, drawn as a ring, surrounds the outcome with medication
+#|   for units 1 and 3 and the outcome without medication for unit 2.
+toy_units <- data.frame(
+  unit = factor(rep(1:3, times = 2)),
+  arm = rep(c("Without medication", "With medication"), each = 3),
+  potential = c(5, 2, 10, 15, 8, 12),
+  received = c(FALSE, TRUE, FALSE, TRUE, FALSE, TRUE)
+)
+
+ggplot2::ggplot(toy_units) +
+  ggplot2::aes(x = potential, y = unit) +
+  ggplot2::geom_point(ggplot2::aes(colour = arm), size = 3) +
+  ggplot2::geom_point(
+    data = toy_units[toy_units$received, ],
+    shape = 1,
+    size = 7
+  ) +
+  ggplot2::labs(
+    x = "Blood pressure reduction (mmHg)",
+    y = "Unit",
+    colour = "Potential outcome"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Blood pressure reduction of each unit with and without medication (colored dots),
+and its recorded value (rings), in @exm-potential-outcomes-toy.
+
+:::
+
+:::

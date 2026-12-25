@@ -1,20 +1,29 @@
-As usual, by [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt), we have:
-
 :::{#lem-score-logistic}
 
 #### Score function decomposes over observations
 
+If the [observations](@sds:def-observation) are [independent](@pds:def-indpt),
+then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of one score component for each observation:
+
+$$
+\ubf{\brown{\scorev(\vb)}}{(p+1) \times 1} = \sumin \ubf{\magenta{\scorei(\vb)}}{(p+1) \times 1},
+\qquad \magenta{\scorei(\vb)} \eqdef \deriv{\vb} \llik_i(\vb)
+$$ {#eq-score-logistic-sum}
+
+:::
+
+::: proof
 $$
 \ba
-\brown{\vec{\llik'}(\vb)}
+\brown{\scorev(\vb)}
    &\eqdef \deriv{\vb} \llik(\vb)
 && \text{(definition of the score function)}
 \\ &=      \deriv{\vb} \sumin \llik_i(\vb)
 && \text{(the log-likelihood decomposes over observations, by independence)}
 \\ &=      \sumin \deriv{\vb} \llik_i(\vb)
 && \text{(linearity of differentiation)}
-\\ &=      \sumin \magenta{\vec{\llik'_i}(\vb)}
-&& \text{(definition: } \magenta{\vec{\llik'_i}} \eqdef \deriv{\vb} \llik_i \text{)}
+\\ &=      \sumin \magenta{\scorei(\vb)}
+&& \text{(definition of the score component)}
 \ea
-$$
+$$ {#eq-score-logistic-sum-proof}
 :::

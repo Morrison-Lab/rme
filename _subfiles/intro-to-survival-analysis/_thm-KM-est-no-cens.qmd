@@ -18,3 +18,93 @@ $$
 where $\ecdf(t)$ is the usual empirical CDF estimate.
 
 :::
+
+{{< slidebreak >}}
+
+:::{.proof}
+
+Let $t$ be any time, not only a time just after the third event. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+As in @def-KM-estimator, let $t_1, \ldots, t_k$ be the distinct event times in increasing order, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+let $d_i$ be the [number of events](#def-KM-estimator) at time $t_i$,
+and let $r_i$ be the [number at risk at time](#def-number-at-risk) $t_i$.
+Let $m$ be the number of these times that are at most $t$.
+
+At the first of the $k$ times, everyone is [at risk](#def-risk-set):
+
+$$r_1 = \nobs$$ {#eq-km-no-cens-start}
+
+Without censoring, people leave the [risk set](#def-risk-set) only by having the event, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+so from each of these times to the next, the [number at risk](#def-number-at-risk) falls by $d_i$:
+
+$$r_{i+1} = r_i - d_i$$ {#eq-km-no-cens-risk}
+
+At the last of these times, $t_k$, everyone still at risk leaves,
+so $d_k = r_k$. <!-- inline-ok -->
+We also define $r_{k+1}$, which comes after all $k$ times:
+
+$$r_{k+1} \eqdef 0$$ {#eq-km-no-cens-last}
+
+With @eq-km-no-cens-last, @eq-km-no-cens-risk holds for every $i$ from 1 to $k$.
+Applying it $m$ times, starting from @eq-km-no-cens-start, gives:
+
+$$
+\ba
+r_2 &= \nobs - d_1
+\\ r_3 &= r_2 - d_2
+\\ &= \nobs - d_1 - d_2
+\\ &\;\;\vdots
+\\ r_{m+1} &= \nobs - \sumto{i}{m} d_i
+\ea
+$$ {#eq-km-no-cens-risk-sum}
+
+At least one person has the event at each $t_i$, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+so none of $r_1, \ldots, r_k$ is 0, and we can divide by them.
+In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](@mds:def-numerator) then equals the next [denominator](@mds:def-denominator),
+so all but the last numerator cancel:
+
+$$
+\ba
+\esurv(t)
+&= \prod_{t_i \le t} \est{\cs}_i
+\\ &\quad \text{(definition of the Kaplan-Meier estimate)}
+\\ &= \prodto{i}{m} \est{\cs}_i
+\\ &\quad \text{(definition of } m \text{)}
+\\ &= \prodto{i}{m} \frac{(r_i - d_i)}{r_i}
+\\ &\quad \text{(definition of } \est{\cs}_i \text{)}
+\\ &= \prodto{i}{m} \frac{r_{i+1}}{r_i}
+\\ &\quad \text{(number at risk falls by } d_i \text{)}
+\\ &= \frac{r_2}{r_1} \cdot \frac{r_3}{r_2} \cdots \frac{r_{m+1}}{r_m}
+\\ &\quad \text{(write out the product)}
+\\ &= \frac{r_{m+1}}{r_1}
+\\ &\quad \text{(cancel } r_2, \ldots, r_m \text{)}
+\\ &= \frac{r_{m+1}}{\nobs}
+\\ &\quad \text{(everyone is at risk at } t_1 \text{)}
+\\ &= \frac{1}{\nobs} \sb{\nobs - \sumto{i}{m} d_i}
+\\ &\quad \text{(substitute } r_{m+1} \text{)}
+\\ &= \frac{\nobs}{\nobs} - \frac{1}{\nobs} \sumto{i}{m} d_i
+\\ &\quad \text{(distribute } 1 / \nobs \text{)}
+\\ &= 1 - \frac{1}{\nobs} \sumto{i}{m} d_i
+\\ &\quad \text{(} \nobs / \nobs = 1 \text{)}
+\ea
+$$ {#eq-prf-km-no-cens}
+
+The [sum](@mds:def-summation) in @eq-prf-km-no-cens [counts](@sds:def-count) the people who have had the event by time $t$. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+Dividing it by $\nobs$ gives the [empirical CDF](@sds:def-empirical-cdf):
+
+$$
+\ba
+\esurv(t)
+&= 1 - \frac{1}{\nobs} \sumto{i}{m} d_i
+\\ &\quad \text{(previous result)}
+\\ &= 1 - \ecdf(t)
+\\ &\quad \text{(definition of the empirical CDF)}
+\ea
+$$ {#eq-prf-km-no-cens-ecdf}
+
+Before the first of the $k$ times, $m$ is 0 and the product is empty,
+so both sides of @eq-prf-km-no-cens equal 1.
+
+Just after the third event time, $m$ is 3, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+and these steps give the [expressions](@mcs:def-expression) in @thm-KM-est-no-cens.
+
+:::
