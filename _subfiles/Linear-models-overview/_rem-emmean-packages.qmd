@@ -14,11 +14,12 @@ predictmeans::predictmeans(hers_ht_lm, modelterm = "HT", adj = "none")
 
 Both use equal weights by default, <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 so both give the same two [means](#def-emmean) and [confidence intervals](@sds:def-confidence-interval) as `emmeans()`.
+Both also report the age at which they made the predictions, the sample [mean](@sds:def-sample-mean).
 They differ in what else they print:
 
-- [`modelbased`](https://easystats.github.io/modelbased/) states which [covariates](@sds:def-covariate) it held fixed and which it averaged over. <!-- check-term-links: allow: "fixed" here means held at one value, not a fixed effect -->
-- [`predictmeans`](https://cran.r-project.org/package=predictmeans) adds comparisons between the groups,
-  and marks the groups with letters.
-  Groups that share a letter have means whose [difference](#def-coef-interp-procedure) was not [statistically significant](@sds:def-p-value).
+- [`modelbased`](https://easystats.github.io/modelbased/) also names the [covariates](@sds:def-covariate) that it averaged over, here `statins`.
+- [`predictmeans`](https://cran.r-project.org/package=predictmeans) also marks the groups with letters.
+  Groups that share a letter have means whose difference was not [statistically significant](@sds:def-statistically-significant). <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
   That result is not evidence that the means are equal. <!-- check-term-links: allow: evidence in the everyday sense, not a marginal likelihood -->
+  Its `summary()` lists every comparison between two groups.
 :::

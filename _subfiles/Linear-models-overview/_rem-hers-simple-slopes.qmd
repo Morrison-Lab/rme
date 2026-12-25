@@ -5,7 +5,7 @@
 
 @exm-hers-lincom gives the effect of hormone therapy among statin users.
 The function [`interactions::sim_slopes()`](https://interactions.jacob-long.com/)
-gives that effect at every level of a second [covariate](@sds:def-covariate) in one call,
+gives that effect at every level of a second, [categorical covariate](@sds:def-categorical-var) in one call,
 where `pred` is the covariate whose effect we want and `modx` is the second covariate:
 
 ```{r}
