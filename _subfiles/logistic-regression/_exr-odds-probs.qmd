@@ -1,0 +1,5 @@
+:::{#exr-odds-probs}
+
+What probability corresponds to an odds of $\odds = 1$, and what is the numerical difference between these two values?
+
+:::

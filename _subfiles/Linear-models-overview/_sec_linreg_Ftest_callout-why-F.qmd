@@ -1,0 +1,21 @@
+::: {.callout-note}
+#### Why use the F-test instead of the LRT?
+
+For Gaussian linear regression:
+
+- The **F-test** is **exact** --- it has the correct $F_{q,n-p_2}$ null distribution
+  for any sample size $n$,
+  provided the errors are Gaussian.
+  It accounts for the estimation of $\sigma^2$ via the residual degrees of freedom.
+
+- The **LRT** is **approximate** --- it relies on the asymptotic $\chi^2_q$ distribution,
+  which requires large $\nobs$ and ignores the uncertainty in the [estimates](@sds:def-estimate) of $\sigma^2$.
+  In small [samples](@sds:def-sample), it therefore rejects a true $H_0$ too often (@exm-lrt-false-positives-bw).
+
+Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$.
+For small to moderate $n$, the F-test is preferred because it is exact.
+
+For non-Gaussian GLMs (Poisson, Binomial),
+the F-test is not applicable;
+the LRT (or [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test)) is the standard approach.
+:::

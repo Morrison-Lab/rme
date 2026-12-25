@@ -6,7 +6,6 @@
 ^\.Rproj\.user$
 \.DS_Store$
 ^\.quarto$
-_book/
 _handouts/
 _revealjs/
 _slides/

@@ -4,8 +4,11 @@
 
 By [the Gauss-Markov theorem](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem),
 the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate $\evb$ is the best linear [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimator of $\vb$.
-A 95% confidence interval for $\mu(\vx)$
-can be constructed directly on the original scale:
+If the [errors](@sds:def-noise) are also [Gaussian](@pds:def-normal),
+then $\devof{\emean(\vx)}{\mean(\vx)} / \HSE{\emean(\vx)}$ has a [t-distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
+So a 95% [confidence interval](@sds:def-confidence-interval) for $\mean(\vx)$
+can be constructed directly on the original scale <!-- check-term-links: allow: the scale of the outcome, as opposed to a transformed one -->
+([sds definition](@sds:def-mean-confidence-interval)):
 
 $$\hat\mu(\vx) \pm t_{n-p}(0.975) \cdot \HSE{\hat\mu(\vx)}$$
 

@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
+:::{#thm-linear-adjustment}
+#### Without interactions, the treatment coefficient is the average treatment effect
+
+Suppose that [consistency](#def-consistency),
+conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
+and [positivity](#def-positivity) hold.
+Suppose also that the true [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar, \vec{L}}$
+of the [outcome](#def-outcome) is linear
+and has no treatment-covariate [interactions](#def-interaction),
+for $\trtvar \in \{0, 1\}$ and every possible $\vec{l}$:
+
+$$
+\condE{\Outvar}{\Trtvar = \trtvar, \vec{L} = \vec{l}}
+= \regcoef_0 + \regcoef_A \trtvar + \underbrace{\tp{\vbeta_L}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
+$$ {#eq-linear-adjustment}
+
+Then the [ATE](#def-ate) is the [coefficient](#def-linear-predictor) $\regcoef_A$ of the treatment:
+
+$$\text{ATE} = \regcoef_A$$ {#eq-linear-adjustment-ate}
+
+:::

@@ -23,12 +23,15 @@ $$
 &= \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i - \logf{\outvar_i!}}
 && \text{(sum of Poisson log pmfs)}
 \\
-&\propto \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i}
-&& \text{(drop } \logf{\outvar_i!} \text{, which does not depend on the parameters)}
+&= \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i} - \sumtof{i}{\nobs}{\logf{\outvar_i!}}
+&& \text{(split the sum)}
 \\
-&= \sumtof{i}{\nobs}{\outvar_i (\regcoef_0 + \regcoef_1 \predvar_i) - \exp{\regcoef_0 + \regcoef_1 \predvar_i}}
+&= \sumtof{i}{\nobs}{\outvar_i (\regcoef_0 + \regcoef_1 \predvar_i) - \exp{\regcoef_0 + \regcoef_1 \predvar_i}} - \sumtof{i}{\nobs}{\logf{\outvar_i!}}
 && \text{(substitute the model for } \logf{\mean_i} \text{ and } \mean_i \text{)}
 \ea
 $$ {#eq-prac-glm-score-loglik}
+
+The last [sum](@mds:def-summation) does not depend on the [coefficients](#def-linear-predictor),
+so it drops out of the [derivatives](@mds:def-derivative).
 
 :::
