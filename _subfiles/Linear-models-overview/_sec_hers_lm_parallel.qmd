@@ -9,11 +9,30 @@ $$ {#eq-hers-parallel}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_parallel_tbl-hers-lm1.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_hers_lm_parallel_panel-tabset-1.qmd >}}
+```{r}
+#| code-fold: true
+# One set of axis ranges, so that the panels can be compared.
+hers_ranges <- lapply(hers_plot_data[c("age", "BMI", "LDL")], extendrange)
+
+# Quarto does not pass `fig-alt` on to an interactive plot,
+# so this function puts the text on the plot itself.
+add_alt_text <- function(widget) {
+  htmlwidgets::onRender(
+    widget,
+    "function(el, x, text) {
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', text);
+    }",
+    data = knitr::opts_current$get("fig.alt")
+  )
+}
+```
+
+{{< include _subfiles/Linear-models-overview/_fig-hers-parallel-fit.qmd >}}
 
 The coefficient estimates in @tbl-hers-lm1 quantify the shape of these surfaces.
-@fig-hers-parallel-fit-no and @fig-hers-parallel-fit-yes display the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+In @fig-hers-parallel-fit, both panels (@fig-hers-parallel-fit-no and @fig-hers-parallel-fit-yes) display the same [fitted](@sds:def-fitted-model)
 flat plane: <!-- check-term-links: allow: "flat" here describes the shape of a line or surface, not a flat prior -->
 the parallel-planes model constrains the age and BMI [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) to be the same regardless of statin use.
-The statins-yes tab reveals that patients taking statins tend to have lower LDL values on average ---
+Patients taking statins (@fig-hers-parallel-fit-yes) tend to have lower LDL values on average --- <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
 a shift the parallel-planes model cannot capture, because it does not include statin use as a predictor.
