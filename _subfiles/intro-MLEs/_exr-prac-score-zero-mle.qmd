@@ -1,0 +1,23 @@
+::: {#exr-prac-score-zero-mle}
+#### Maximum likelihood estimator of a Poisson rate
+
+Consider the [score function](@sds:def-score) $\score(\rate; \vy)$ of [Exercise @exr-prac-score-zero-score].
+
+Show that the [maximum likelihood estimator](@sds:def-mle) is $\est{\rate}_{\text{ML}} = \outbar$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Setting $\score(\rate; \vy) = 0$ gives
+
+$$
+\ba
+\frac{\nobs\outbar}{\rate} &= \nobs
+\\
+\est{\rate}_{\text{ML}} &= \outbar
+\ea
+$$ {#eq-prac-score-zero-mle}
+
+:::

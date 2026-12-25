@@ -1,0 +1,40 @@
+::: {#exr-prac-gauss-iid-lik-variance}
+#### Maximum likelihood estimator of a Gaussian variance
+
+Consider the [log-likelihood](@sds:def-loglik) $\llik(\mean, \sigma^2; \vy)$ of [Exercise @exr-prac-gauss-iid-lik-loglik]
+and the [estimator](@sds:def-estimator) $\est{\mean}_{\text{ML}} = \outbar$ of [Exercise @exr-prac-gauss-iid-lik-mean].
+
+Derive the [maximum likelihood estimator](@sds:def-mle) $\est{\sigma}^2_{\text{ML}}$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\deriv{\sigma^2}\llik
+= -\frac{\nobs}{2\sigma^2} + \frac{1}{2(\sigma^2)^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+$$ {#eq-prac-gauss-iid-lik-variance-score}
+
+Setting this derivative to zero and solving gives <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+\frac{\nobs}{2\sigma^2}
+&= \frac{1}{2(\sigma^2)^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+\\
+\sigma^2
+&= \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \mean)^2.
+\ea
+$$ {#eq-prac-gauss-iid-lik-variance-solve}
+
+Substituting $\est{\mean}_{\text{ML}} = \outbar$ gives
+
+$$
+\est{\sigma}^2_{\text{ML}} = \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \outbar)^2.
+$$ {#eq-prac-gauss-iid-lik-variance}
+
+This [maximum likelihood estimator](@sds:def-mle) is a [biased](@sds:def-biased) [estimator](@sds:def-estimator) of $\sigma^2$;
+the [unbiased](@sds:def-unbiased) [sample variance](@sds:def-sample-variance) divides by $\nobs - 1$.
+
+:::

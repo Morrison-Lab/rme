@@ -1,0 +1,38 @@
+::: {#exr-prac-mle-se-ci}
+#### Confidence interval for a Poisson rate
+
+Consider the observed information $I(\est{\rate}_{\text{ML}}; \vy)$ of [Exercise @exr-prac-mle-se-at-mle]. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+Give an approximate 95% [confidence interval](@sds:def-confidence-interval) for $\rate$
+using the asymptotic [Gaussian distribution](@pds:def-normal) of the [MLE](@sds:def-mle).
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+By the asymptotic theory of MLEs:
+
+$$
+\est{\rate}_{\text{ML}}
+\;\dot\sim\;
+\Normal\!\paren{\rate,\; \frac{1}{\nobs\einf(\rate)}}
+$$ {#eq-prac-mle-se-asymptotic}
+
+We estimate this asymptotic variance
+using the observed information
+evaluated at the MLE.
+Since $I(\est{\rate}_{\text{ML}}; \vy)^{-1} = \outbar/\nobs$:
+
+$$
+\SE{\est{\rate}_{\text{ML}}} \approx \sqrt{\frac{\outbar}{\nobs}}
+$$ {#eq-prac-mle-se-se}
+
+An approximate 95% [confidence interval](@sds:def-confidence-interval) for $\rate$ is:
+
+$$
+\est{\rate}_{\text{ML}} \pm 1.96 \times \sqrt{\frac{\outbar}{\nobs}}
+= \outbar \pm 1.96\sqrt{\frac{\outbar}{\nobs}}
+$$ {#eq-prac-mle-se-ci}
+
+:::

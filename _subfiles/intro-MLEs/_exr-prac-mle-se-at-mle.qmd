@@ -1,0 +1,22 @@
+::: {#exr-prac-mle-se-at-mle}
+#### Observed information at the maximum likelihood estimate
+
+Consider the observed information $I(\rate; \vy)$ of [Exercise @exr-prac-mle-se-information] <!-- check-term-links: allow: ordinary English in an exercise statement -->
+and the [estimator](@sds:def-estimator) $\est{\rate}_{\text{ML}} = \outbar$ of [Exercise @exr-prac-score-zero-mle].
+
+Evaluate $I(\est{\rate}_{\text{ML}}; \vy)$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Assuming $\outbar > 0$
+(i.e., at least one $\outvar_i > 0$),
+substituting $\est{\rate}_{\text{ML}} = \outbar$ gives
+
+$$
+I(\est{\rate}_{\text{ML}}; \vy) = \frac{\nobs\outbar}{\outbar^2} = \frac{\nobs}{\outbar}
+$$ {#eq-prac-mle-se-at-mle}
+
+:::

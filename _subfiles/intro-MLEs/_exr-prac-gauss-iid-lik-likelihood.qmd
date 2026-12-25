@@ -1,0 +1,26 @@
+::: {#exr-prac-gauss-iid-lik}
+#### Likelihood for a Gaussian sample
+(adapted from @kleinbaum2014applied, Chapter 5)
+
+Let $\Outvar_1, \ldots, \Outvar_{\nobs} \siid \Normal(\mean, \sigma^2)$.
+
+State the [likelihood](@sds:def-lik) $\Lik(\mean, \sigma^2; \vy)$
+for the observed [sample](@sds:def-sample) $\vy = (\outvar_1, \ldots, \outvar_{\nobs})$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\Lik(\mean, \sigma^2; \vy)
+&= \prodto{i}{\nobs} (2\pi\sigma^2)^{-1/2}
+  \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}
+\\
+&= (2\pi\sigma^2)^{-\nobs/2}
+  \expf{-\frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i-\mean)^2}
+\ea
+$$ {#eq-prac-gauss-iid-lik-likelihood}
+
+:::

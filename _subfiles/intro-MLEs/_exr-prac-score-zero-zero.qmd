@@ -1,0 +1,40 @@
+::: {#exr-prac-score-zero-zero}
+#### Poisson score at the maximum likelihood estimate
+
+Consider the [score function](@sds:def-score) $\score(\rate; \vy)$ of [Exercise @exr-prac-score-zero-score]
+and the [estimator](@sds:def-estimator) $\est{\rate}_{\text{ML}} = \outbar$ of [Exercise @exr-prac-score-zero-mle].
+
+Verify that the score equals zero at the [maximum likelihood estimate](@sds:def-mle).
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+If $\outbar > 0$
+(equivalently,
+at least one $\outvar_i > 0$),
+then
+
+$$
+\ba
+\score(\outbar; \vy)
+&= \frac{\nobs\outbar}{\outbar} - \nobs
+\\
+&= \nobs - \nobs
+\\
+&= 0.
+\ea
+$$ {#eq-prac-score-zero-zero}
+
+If instead all $\outvar_i = 0$,
+then $\outbar = 0$ and $\est{\rate}_{\text{ML}} = 0$ is a boundary value.
+In that case,
+the score formula
+$\score(\rate; \vy) = \frac{\nobs\outbar}{\rate} - \nobs$
+is not defined at $\rate = 0$,
+so the usual interior verification
+$\score(\est{\rate}_{\text{ML}}; \vy) = 0$
+does not apply.
+
+:::

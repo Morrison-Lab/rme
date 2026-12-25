@@ -1,0 +1,29 @@
+::: {#exr-prac-binom-lik-hessian}
+#### Second derivative of the binomial log-likelihood
+
+Consider the [score function](@sds:def-score) $\score(\prob; \outvar)$ of [Exercise @exr-prac-binom-lik-score]
+and the estimate $\est{\prob}_{\text{ML}} = \outvar/\nobs$ of [Exercise @exr-prac-binom-lik-mle].
+
+Show that the second derivative $\hess(\prob; \outvar)$ of the [log-likelihood](@sds:def-loglik) is negative, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+confirming a maximum.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\hess(\prob; \outvar)
+&= \deriv{\prob}\sb{\frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}}
+\\
+&= -\frac{\outvar}{\prob^2} - \frac{\nobs-\outvar}{(1-\prob)^2}
+\ea
+$$ {#eq-prac-binom-lik-hessian}
+
+Since $\outvar \geq 0$, $\nobs - \outvar \geq 0$, and $\prob \in (0,1)$,
+each term is non-positive,
+and $\hess(\est{\prob}_{\text{ML}}; \outvar) < 0$ whenever $0 < \outvar < \nobs$,
+confirming that $\est{\prob}_{\text{ML}} = \outvar/\nobs$ is a maximum. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+:::

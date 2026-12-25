@@ -1,0 +1,27 @@
+::: {#exr-prac-mle-se}
+#### Hessian of the Poisson log-likelihood
+(adapted from @dobson4e, Chapter 5)
+
+Let $\Outvar_1, \ldots, \Outvar_{\nobs} \siid \Pois(\rate)$,
+with the [score function](@sds:def-score) $\score(\rate; \vy)$ of [Exercise @exr-prac-score-zero-score].
+
+Derive the [Hessian](@sds:def-hessian) $\hess(\rate; \vy) = \deriv[2]{\rate}\llik(\rate; \vy)$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+From [Exercise @exr-prac-score-zero-score],
+$\score(\rate; \vy) = \frac{\nobs\outbar}{\rate} - \nobs$.
+
+$$
+\ba
+\hess(\rate; \vy)
+&= \deriv{\rate}\sb{\frac{\nobs\outbar}{\rate} - \nobs}
+\\
+&= -\frac{\nobs\outbar}{\rate^2}
+\ea
+$$ {#eq-prac-mle-se-hessian}
+
+:::
