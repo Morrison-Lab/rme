@@ -1,0 +1,8 @@
+:::{#def-conditional-logistic}
+#### Conditional logistic regression
+
+<!-- def-prose-ok: an estimation method; the linked definition gives the formula that it maximizes -->
+
+**Conditional logistic regression** [estimates](@sds:def-estimate) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $\vb$ in the [logistic model for matched sets](#def-set-logistic)
+by the value that maximizes the [conditional likelihood](#def-matched-conditional-lik) [@wikipedia_conditional_logistic_regression]. <!-- check-prose-symbols: allow: the linked definition gives its symbol -->
+:::
