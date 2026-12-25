@@ -1,6 +1,6 @@
 :::{#rem-collider-adjustment}
 #### Adjusting for a collider
 
-Adjusting for a collider opens a non-causal ([backdoor](#def-backdoor-criterion)) path
-between $X$ and $Y$.
+Adjusting for a [collider](#def-collider) opens a non-causal path
+between $\Predvar$ and $\Outvar$.
 :::
