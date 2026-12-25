@@ -129,7 +129,7 @@ With `r format(n_hers_diag, big.mark = ",")` women,
 the shape is much easier to see:
 the [distribution](@pds:def-distribution) has one peak and a long right tail.
 For `r sum(hers_std_resid > 3)` women, the [standardized residual](#def-stred) is larger than 3,
-and for `r if (any(hers_std_resid < -3)) sum(hers_std_resid < -3) else "none"` of them is it smaller than -3.
+and for `r if (any(hers_std_resid < -3)) sum(hers_std_resid < -3) else "no"` women is it smaller than -3.
 A [Gaussian distribution](@pds:def-normal) would give about `r round(n_hers_diag * pnorm(-3))` on each side.
 In @fig-hers-marg-stresd,
 we chose bars that each cover a quarter of a [standard deviation](@pds:def-sd),
