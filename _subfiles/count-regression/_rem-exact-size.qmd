@@ -1,0 +1,13 @@
+:::{#rem-exact-size}
+#### An exact test rejects a true null hypothesis less often than its nominal level
+
+```{r}
+#| code-fold: true
+p_by_count <- vapply(p_null, \(p) sum(p_null[p_null <= p]), numeric(1))
+size_young <- sum(p_null[p_by_count <= 0.05])
+```
+
+A [count](@sds:def-count) takes only whole values,
+so the [p-value](@sds:def-p-value) takes only some of the values between 0 and 1.
+In @exm-exact-rate-test, an [exact test](#def-exact-rate-test) at the 5% level rejects a true [null hypothesis](@sds:def-null-hypothesis) with [probability](@pds:def-probability) `r sprintf("%.3f", size_young)`, not 0.05.
+:::

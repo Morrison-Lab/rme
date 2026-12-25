@@ -1,0 +1,16 @@
+:::{#def-exact-rate-test}
+#### Exact test for two rates
+
+<!-- wiktionary-link: no-entry: Exact test for two rates -->
+
+Let $D_1$ be the [count](@sds:def-count) in group 1 of @thm-pois-conditional-binomial,
+and let $d_1$ be its [observed value](@pds:def-realization).
+Let $p(d)$ be the [binomial](@pds:def-binomial) [probability](@pds:def-probability) of $d$ in @eq-thm-pois-conditional-binomial,
+where the [rate ratio](#def-rate-ratio-patterns) is set to 1.
+The **exact test for two rates** has the [p-value](@sds:def-p-value) $p$,
+the [sum](@mds:def-summation) of the probabilities of the counts that are no more probable than $d_1$ [@wikipedia_exact_test]:
+
+$$
+p \eqdef \sum_{d \,:\, p(d) \le p(d_1)} p(d)
+$$ {#eq-exact-rate-test}
+:::

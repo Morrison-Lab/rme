@@ -1,0 +1,10 @@
+:::{#rem-exact-regression}
+#### Exact methods extend to regression models
+
+The same step, fixing the [sums](@mds:def-summation)
+that carry the other [parameters](@sds:def-parameter),
+gives [Fisher's exact test](@sds:def-fishers-exact) for a $2 \times 2$ table,
+and [exact](#def-exact-rate-test) [logistic regression](logistic-regression.qmd#def-logistic-regression) with several [covariates](@sds:def-covariate).
+@vittinghoff2e [§5.5.4] recommends that exact method for small [samples](@sds:def-sample), typically under 100 [observations](@sds:def-observation).
+Its computations are slow in larger ones.
+:::

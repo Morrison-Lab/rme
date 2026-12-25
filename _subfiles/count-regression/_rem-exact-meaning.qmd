@@ -1,0 +1,10 @@
+:::{#rem-exact-meaning}
+#### "Exact" describes the null distribution
+
+The [p-value](@sds:def-p-value) of an [exact test](#def-exact-rate-test) comes from the [distribution](@pds:def-binomial) that the [count](@sds:def-count) has
+if the [null hypothesis](@sds:def-null-hypothesis) is true,
+not from a large-sample approximation such as the one in a [Wald test](@sds:def-wald-test).
+The exact test still needs its model to be right:
+an [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion) count does not have that distribution, <!-- check-forward-crossrefs: allow: names a way for the model to fail, which the next page defines -->
+and its p-value would be too small.
+:::

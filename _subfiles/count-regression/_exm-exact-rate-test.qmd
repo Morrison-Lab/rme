@@ -1,0 +1,96 @@
+:::{#exm-exact-rate-test}
+#### Coronary deaths among the youngest British doctors
+
+In the British doctors study, few men died of coronary heart disease at ages 35 to 44 [@dobson4e, §9.2.1].
+We [test](@sds:sec-hypothesis-tests) whether smokers (group 1) and non-smokers (group 0) had the same [event rate](@pds:def-event-rate):
+
+```{r}
+#| code-fold: show
+deaths_young <- c(smokers = 32, nonsmokers = 2)
+years_young <- c(smokers = 52407, nonsmokers = 18790)
+m_young <- sum(deaths_young)
+prob_null <- years_young[["smokers"]] / sum(years_young)
+p_null <- dbinom(0:m_young, size = m_young, prob = prob_null)
+p_observed <- dbinom(
+  deaths_young[["smokers"]],
+  size = m_young, prob = prob_null
+)
+p_exact <- sum(p_null[p_null <= p_observed])
+
+exact_young <- poisson.test(unname(deaths_young), unname(years_young))
+stopifnot(all.equal(p_exact, exact_young$p.value))
+```
+
+There were $m = `r m_young`$ deaths.
+Smokers had `r sprintf("%.1f", 100 * prob_null)`% of the [person-years](@mds:def-person-years),
+so with equal event rates,
+each death has [probability](@pds:def-probability) `r sprintf("%.3f", prob_null)` of being a smoker's.
+We would then expect about `r round(m_young * prob_null)` deaths among smokers,
+and there were `r deaths_young[["smokers"]]`.
+In @fig-exact-rate-test, the [exact p-value](#def-exact-rate-test) is the [sum](@mds:def-summation) of the red bars, `r sprintf("%.4f", p_exact)`.
+
+::: {#fig-exact-rate-test}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray."
+library(ggplot2)
+data.frame(d = 0:m_young, p = p_null) |>
+  ggplot() +
+  aes(x = d, y = p, fill = p <= p_observed) +
+  geom_col() +
+  scale_fill_manual(
+    values = c("FALSE" = "gray60", "TRUE" = "red"),
+    labels = c("FALSE" = "more probable", "TRUE" = "no more probable"),
+    name = "Compared with 32 deaths"
+  ) +
+  labs(x = "Deaths among smokers", y = "Probability") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Probability](@pds:def-probability) of each number of smokers' deaths, if both groups have the same [event rate](@pds:def-event-rate)
+
+:::
+
+A [confidence interval](@sds:def-confidence-interval) for the [rate ratio](#def-rate-ratio-patterns) comes from the same [binomial distribution](@pds:def-binomial).
+The `poisson.test()` function finds the [confidence limits](@sds:def-confidence-interval) for $\prob$,
+and solves @eq-thm-pois-conditional-binomial for $\rateratio$:
+
+```{r}
+#| code-fold: show
+fit_young <- glm(
+  deaths ~ smoker + offset(log(years)),
+  family = stats::poisson,
+  data = data.frame(deaths = deaths_young, years = years_young, smoker = c(1, 0))
+)
+stopifnot(fit_young$converged)
+wald_young <- exp(confint.default(fit_young, parm = "smoker"))
+p_wald <- coef(summary(fit_young))["smoker", "Pr(>|z|)"]
+```
+
+::: {#tbl-exact-rate-test}
+
+```{r}
+#| code-fold: true
+data.frame(
+  Method = c("Exact", "Wald"),
+  rr = rep(exp(coef(fit_young)[["smoker"]]), 2),
+  low = c(exact_young$conf.int[1], wald_young[1]),
+  high = c(exact_young$conf.int[2], wald_young[2]),
+  p = c(p_exact, p_wald)
+) |>
+  knitr::kable(
+    digits = c(0, 1, 1, 1, 3),
+    col.names = c("Method", "Rate ratio", "Lower limit", "Upper limit", "p-value")
+  )
+```
+
+[Rate ratio](#def-rate-ratio-patterns) for smoking at ages 35 to 44, with 95% [confidence intervals](@sds:def-confidence-interval)
+
+:::
+
+In @tbl-exact-rate-test, both methods find a higher event rate among smokers.
+The confidence interval from the [exact test](#def-exact-rate-test) reaches about twice as high as the [Wald](@sds:def-wald-ci) one,
+because two deaths among non-smokers say little about how low their event rate could be.
+:::
