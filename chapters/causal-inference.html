@@ -110,6 +110,8 @@ div.csl-indent {
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -230,86 +232,6 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-fig.callout {
   border-left-color: #757575;
 }
@@ -330,6 +252,26 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -340,15 +282,75 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1232,7 +1234,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 18:38:19 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 20:07:48 (UTC)</p>
     </div>
   </div>
   
@@ -3781,23 +3783,23 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
 </figcaption><div aria-describedby="tbl-hers-ldl-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="tihjkmctsk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tihjkmctsk table {
+<div id="olwegymnee" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#olwegymnee table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tihjkmctsk thead, #tihjkmctsk tbody, #tihjkmctsk tfoot, #tihjkmctsk tr, #tihjkmctsk td, #tihjkmctsk th {
+#olwegymnee thead, #olwegymnee tbody, #olwegymnee tfoot, #olwegymnee tr, #olwegymnee td, #olwegymnee th {
   border-style: none;
 }
 
-#tihjkmctsk p {
+#olwegymnee p {
   margin: 0;
   padding: 0;
 }
 
-#tihjkmctsk .gt_table {
+#olwegymnee .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3823,12 +3825,12 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-left-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_caption {
+#olwegymnee .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tihjkmctsk .gt_title {
+#olwegymnee .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3840,7 +3842,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-bottom-width: 0;
 }
 
-#tihjkmctsk .gt_subtitle {
+#olwegymnee .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3852,7 +3854,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-top-width: 0;
 }
 
-#tihjkmctsk .gt_heading {
+#olwegymnee .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3864,13 +3866,13 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-right-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_bottom_border {
+#olwegymnee .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_col_headings {
+#olwegymnee .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3885,7 +3887,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-right-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_col_heading {
+#olwegymnee .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3905,7 +3907,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   overflow-x: hidden;
 }
 
-#tihjkmctsk .gt_column_spanner_outer {
+#olwegymnee .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3917,15 +3919,15 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   padding-right: 4px;
 }
 
-#tihjkmctsk .gt_column_spanner_outer:first-child {
+#olwegymnee .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tihjkmctsk .gt_column_spanner_outer:last-child {
+#olwegymnee .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tihjkmctsk .gt_column_spanner {
+#olwegymnee .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3937,11 +3939,11 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   width: 100%;
 }
 
-#tihjkmctsk .gt_spanner_row {
+#olwegymnee .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tihjkmctsk .gt_group_heading {
+#olwegymnee .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3967,7 +3969,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   text-align: left;
 }
 
-#tihjkmctsk .gt_empty_group_heading {
+#olwegymnee .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3982,15 +3984,15 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   vertical-align: middle;
 }
 
-#tihjkmctsk .gt_from_md > :first-child {
+#olwegymnee .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tihjkmctsk .gt_from_md > :last-child {
+#olwegymnee .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tihjkmctsk .gt_row {
+#olwegymnee .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4009,7 +4011,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   overflow-x: hidden;
 }
 
-#tihjkmctsk .gt_stub {
+#olwegymnee .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4022,7 +4024,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   padding-right: 5px;
 }
 
-#tihjkmctsk .gt_stub_row_group {
+#olwegymnee .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4036,15 +4038,15 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   vertical-align: top;
 }
 
-#tihjkmctsk .gt_row_group_first td {
+#olwegymnee .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tihjkmctsk .gt_row_group_first th {
+#olwegymnee .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tihjkmctsk .gt_summary_row {
+#olwegymnee .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4054,16 +4056,16 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   padding-right: 5px;
 }
 
-#tihjkmctsk .gt_first_summary_row {
+#olwegymnee .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_first_summary_row.thick {
+#olwegymnee .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tihjkmctsk .gt_last_summary_row {
+#olwegymnee .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4073,7 +4075,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-bottom-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_grand_summary_row {
+#olwegymnee .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4083,7 +4085,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   padding-right: 5px;
 }
 
-#tihjkmctsk .gt_first_grand_summary_row {
+#olwegymnee .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4093,7 +4095,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-top-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_last_grand_summary_row_top {
+#olwegymnee .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4103,11 +4105,11 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-bottom-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_striped {
+#olwegymnee .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tihjkmctsk .gt_table_body {
+#olwegymnee .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4116,7 +4118,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-bottom-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_footnotes {
+#olwegymnee .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4130,7 +4132,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-right-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_footnote {
+#olwegymnee .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4139,7 +4141,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   padding-right: 5px;
 }
 
-#tihjkmctsk .gt_sourcenotes {
+#olwegymnee .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4153,7 +4155,7 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   border-right-color: #D3D3D3;
 }
 
-#tihjkmctsk .gt_sourcenote {
+#olwegymnee .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4161,72 +4163,72 @@ Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treat
   padding-right: 5px;
 }
 
-#tihjkmctsk .gt_left {
+#olwegymnee .gt_left {
   text-align: left;
 }
 
-#tihjkmctsk .gt_center {
+#olwegymnee .gt_center {
   text-align: center;
 }
 
-#tihjkmctsk .gt_right {
+#olwegymnee .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tihjkmctsk .gt_font_normal {
+#olwegymnee .gt_font_normal {
   font-weight: normal;
 }
 
-#tihjkmctsk .gt_font_bold {
+#olwegymnee .gt_font_bold {
   font-weight: bold;
 }
 
-#tihjkmctsk .gt_font_italic {
+#olwegymnee .gt_font_italic {
   font-style: italic;
 }
 
-#tihjkmctsk .gt_super {
+#olwegymnee .gt_super {
   font-size: 65%;
 }
 
-#tihjkmctsk .gt_footnote_marks {
+#olwegymnee .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tihjkmctsk .gt_asterisk {
+#olwegymnee .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tihjkmctsk .gt_indent_1 {
+#olwegymnee .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tihjkmctsk .gt_indent_2 {
+#olwegymnee .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tihjkmctsk .gt_indent_3 {
+#olwegymnee .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tihjkmctsk .gt_indent_4 {
+#olwegymnee .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tihjkmctsk .gt_indent_5 {
+#olwegymnee .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tihjkmctsk .katex-display {
+#olwegymnee .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tihjkmctsk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#olwegymnee div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4378,23 +4380,23 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
 </figcaption><div aria-describedby="tbl-hers-ldl-unadj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="mhuowedksl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mhuowedksl table {
+<div id="wittqmbrga" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wittqmbrga table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mhuowedksl thead, #mhuowedksl tbody, #mhuowedksl tfoot, #mhuowedksl tr, #mhuowedksl td, #mhuowedksl th {
+#wittqmbrga thead, #wittqmbrga tbody, #wittqmbrga tfoot, #wittqmbrga tr, #wittqmbrga td, #wittqmbrga th {
   border-style: none;
 }
 
-#mhuowedksl p {
+#wittqmbrga p {
   margin: 0;
   padding: 0;
 }
 
-#mhuowedksl .gt_table {
+#wittqmbrga .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -4420,12 +4422,12 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-left-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_caption {
+#wittqmbrga .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mhuowedksl .gt_title {
+#wittqmbrga .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -4437,7 +4439,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-bottom-width: 0;
 }
 
-#mhuowedksl .gt_subtitle {
+#wittqmbrga .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -4449,7 +4451,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-top-width: 0;
 }
 
-#mhuowedksl .gt_heading {
+#wittqmbrga .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4461,13 +4463,13 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-right-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_bottom_border {
+#wittqmbrga .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_col_headings {
+#wittqmbrga .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4482,7 +4484,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-right-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_col_heading {
+#wittqmbrga .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4502,7 +4504,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   overflow-x: hidden;
 }
 
-#mhuowedksl .gt_column_spanner_outer {
+#wittqmbrga .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4514,15 +4516,15 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   padding-right: 4px;
 }
 
-#mhuowedksl .gt_column_spanner_outer:first-child {
+#wittqmbrga .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mhuowedksl .gt_column_spanner_outer:last-child {
+#wittqmbrga .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mhuowedksl .gt_column_spanner {
+#wittqmbrga .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4534,11 +4536,11 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   width: 100%;
 }
 
-#mhuowedksl .gt_spanner_row {
+#wittqmbrga .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mhuowedksl .gt_group_heading {
+#wittqmbrga .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4564,7 +4566,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   text-align: left;
 }
 
-#mhuowedksl .gt_empty_group_heading {
+#wittqmbrga .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4579,15 +4581,15 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   vertical-align: middle;
 }
 
-#mhuowedksl .gt_from_md > :first-child {
+#wittqmbrga .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mhuowedksl .gt_from_md > :last-child {
+#wittqmbrga .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mhuowedksl .gt_row {
+#wittqmbrga .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4606,7 +4608,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   overflow-x: hidden;
 }
 
-#mhuowedksl .gt_stub {
+#wittqmbrga .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4619,7 +4621,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   padding-right: 5px;
 }
 
-#mhuowedksl .gt_stub_row_group {
+#wittqmbrga .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4633,15 +4635,15 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   vertical-align: top;
 }
 
-#mhuowedksl .gt_row_group_first td {
+#wittqmbrga .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mhuowedksl .gt_row_group_first th {
+#wittqmbrga .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mhuowedksl .gt_summary_row {
+#wittqmbrga .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4651,16 +4653,16 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   padding-right: 5px;
 }
 
-#mhuowedksl .gt_first_summary_row {
+#wittqmbrga .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_first_summary_row.thick {
+#wittqmbrga .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mhuowedksl .gt_last_summary_row {
+#wittqmbrga .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4670,7 +4672,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-bottom-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_grand_summary_row {
+#wittqmbrga .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4680,7 +4682,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   padding-right: 5px;
 }
 
-#mhuowedksl .gt_first_grand_summary_row {
+#wittqmbrga .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4690,7 +4692,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-top-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_last_grand_summary_row_top {
+#wittqmbrga .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4700,11 +4702,11 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-bottom-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_striped {
+#wittqmbrga .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mhuowedksl .gt_table_body {
+#wittqmbrga .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4713,7 +4715,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-bottom-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_footnotes {
+#wittqmbrga .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4727,7 +4729,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-right-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_footnote {
+#wittqmbrga .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4736,7 +4738,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   padding-right: 5px;
 }
 
-#mhuowedksl .gt_sourcenotes {
+#wittqmbrga .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4750,7 +4752,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   border-right-color: #D3D3D3;
 }
 
-#mhuowedksl .gt_sourcenote {
+#wittqmbrga .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4758,72 +4760,72 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
   padding-right: 5px;
 }
 
-#mhuowedksl .gt_left {
+#wittqmbrga .gt_left {
   text-align: left;
 }
 
-#mhuowedksl .gt_center {
+#wittqmbrga .gt_center {
   text-align: center;
 }
 
-#mhuowedksl .gt_right {
+#wittqmbrga .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mhuowedksl .gt_font_normal {
+#wittqmbrga .gt_font_normal {
   font-weight: normal;
 }
 
-#mhuowedksl .gt_font_bold {
+#wittqmbrga .gt_font_bold {
   font-weight: bold;
 }
 
-#mhuowedksl .gt_font_italic {
+#wittqmbrga .gt_font_italic {
   font-style: italic;
 }
 
-#mhuowedksl .gt_super {
+#wittqmbrga .gt_super {
   font-size: 65%;
 }
 
-#mhuowedksl .gt_footnote_marks {
+#wittqmbrga .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mhuowedksl .gt_asterisk {
+#wittqmbrga .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mhuowedksl .gt_indent_1 {
+#wittqmbrga .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mhuowedksl .gt_indent_2 {
+#wittqmbrga .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mhuowedksl .gt_indent_3 {
+#wittqmbrga .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mhuowedksl .gt_indent_4 {
+#wittqmbrga .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mhuowedksl .gt_indent_5 {
+#wittqmbrga .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mhuowedksl .katex-display {
+#wittqmbrga .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mhuowedksl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wittqmbrga div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4895,23 +4897,23 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
 </figcaption><div aria-describedby="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="efppkupyuk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#efppkupyuk table {
+<div id="wufudgldds" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wufudgldds table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#efppkupyuk thead, #efppkupyuk tbody, #efppkupyuk tfoot, #efppkupyuk tr, #efppkupyuk td, #efppkupyuk th {
+#wufudgldds thead, #wufudgldds tbody, #wufudgldds tfoot, #wufudgldds tr, #wufudgldds td, #wufudgldds th {
   border-style: none;
 }
 
-#efppkupyuk p {
+#wufudgldds p {
   margin: 0;
   padding: 0;
 }
 
-#efppkupyuk .gt_table {
+#wufudgldds .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -4937,12 +4939,12 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-left-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_caption {
+#wufudgldds .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#efppkupyuk .gt_title {
+#wufudgldds .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -4954,7 +4956,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-bottom-width: 0;
 }
 
-#efppkupyuk .gt_subtitle {
+#wufudgldds .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -4966,7 +4968,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-top-width: 0;
 }
 
-#efppkupyuk .gt_heading {
+#wufudgldds .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4978,13 +4980,13 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-right-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_bottom_border {
+#wufudgldds .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_col_headings {
+#wufudgldds .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4999,7 +5001,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-right-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_col_heading {
+#wufudgldds .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5019,7 +5021,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   overflow-x: hidden;
 }
 
-#efppkupyuk .gt_column_spanner_outer {
+#wufudgldds .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5031,15 +5033,15 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   padding-right: 4px;
 }
 
-#efppkupyuk .gt_column_spanner_outer:first-child {
+#wufudgldds .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#efppkupyuk .gt_column_spanner_outer:last-child {
+#wufudgldds .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#efppkupyuk .gt_column_spanner {
+#wufudgldds .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -5051,11 +5053,11 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   width: 100%;
 }
 
-#efppkupyuk .gt_spanner_row {
+#wufudgldds .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#efppkupyuk .gt_group_heading {
+#wufudgldds .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5081,7 +5083,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   text-align: left;
 }
 
-#efppkupyuk .gt_empty_group_heading {
+#wufudgldds .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -5096,15 +5098,15 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   vertical-align: middle;
 }
 
-#efppkupyuk .gt_from_md > :first-child {
+#wufudgldds .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#efppkupyuk .gt_from_md > :last-child {
+#wufudgldds .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#efppkupyuk .gt_row {
+#wufudgldds .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5123,7 +5125,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   overflow-x: hidden;
 }
 
-#efppkupyuk .gt_stub {
+#wufudgldds .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5136,7 +5138,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   padding-right: 5px;
 }
 
-#efppkupyuk .gt_stub_row_group {
+#wufudgldds .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5150,15 +5152,15 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   vertical-align: top;
 }
 
-#efppkupyuk .gt_row_group_first td {
+#wufudgldds .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#efppkupyuk .gt_row_group_first th {
+#wufudgldds .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#efppkupyuk .gt_summary_row {
+#wufudgldds .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -5168,16 +5170,16 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   padding-right: 5px;
 }
 
-#efppkupyuk .gt_first_summary_row {
+#wufudgldds .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_first_summary_row.thick {
+#wufudgldds .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#efppkupyuk .gt_last_summary_row {
+#wufudgldds .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5187,7 +5189,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-bottom-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_grand_summary_row {
+#wufudgldds .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -5197,7 +5199,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   padding-right: 5px;
 }
 
-#efppkupyuk .gt_first_grand_summary_row {
+#wufudgldds .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5207,7 +5209,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-top-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_last_grand_summary_row_top {
+#wufudgldds .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5217,11 +5219,11 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-bottom-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_striped {
+#wufudgldds .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#efppkupyuk .gt_table_body {
+#wufudgldds .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5230,7 +5232,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-bottom-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_footnotes {
+#wufudgldds .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5244,7 +5246,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-right-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_footnote {
+#wufudgldds .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -5253,7 +5255,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   padding-right: 5px;
 }
 
-#efppkupyuk .gt_sourcenotes {
+#wufudgldds .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5267,7 +5269,7 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   border-right-color: #D3D3D3;
 }
 
-#efppkupyuk .gt_sourcenote {
+#wufudgldds .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -5275,72 +5277,72 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
   padding-right: 5px;
 }
 
-#efppkupyuk .gt_left {
+#wufudgldds .gt_left {
   text-align: left;
 }
 
-#efppkupyuk .gt_center {
+#wufudgldds .gt_center {
   text-align: center;
 }
 
-#efppkupyuk .gt_right {
+#wufudgldds .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#efppkupyuk .gt_font_normal {
+#wufudgldds .gt_font_normal {
   font-weight: normal;
 }
 
-#efppkupyuk .gt_font_bold {
+#wufudgldds .gt_font_bold {
   font-weight: bold;
 }
 
-#efppkupyuk .gt_font_italic {
+#wufudgldds .gt_font_italic {
   font-style: italic;
 }
 
-#efppkupyuk .gt_super {
+#wufudgldds .gt_super {
   font-size: 65%;
 }
 
-#efppkupyuk .gt_footnote_marks {
+#wufudgldds .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#efppkupyuk .gt_asterisk {
+#wufudgldds .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#efppkupyuk .gt_indent_1 {
+#wufudgldds .gt_indent_1 {
   text-indent: 5px;
 }
 
-#efppkupyuk .gt_indent_2 {
+#wufudgldds .gt_indent_2 {
   text-indent: 10px;
 }
 
-#efppkupyuk .gt_indent_3 {
+#wufudgldds .gt_indent_3 {
   text-indent: 15px;
 }
 
-#efppkupyuk .gt_indent_4 {
+#wufudgldds .gt_indent_4 {
   text-indent: 20px;
 }
 
-#efppkupyuk .gt_indent_5 {
+#wufudgldds .gt_indent_5 {
   text-indent: 25px;
 }
 
-#efppkupyuk .katex-display {
+#wufudgldds .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#efppkupyuk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wufudgldds div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

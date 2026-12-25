@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-25: 18:38:19 (UTC)
+Last modified: 2026-12-25: 20:07:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1171,7 +1171,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 >
 > - A [mediator](../chapters/causal-inference.llms.md#def-mediator) can change the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) just as a [confounder](../chapters/causal-inference.llms.md#def-confounder) does, and the data alone cannot tell them apart.
 > - An estimate can change by 10% by chance.
-> - [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and [hazard ratios](../chapters/proportional-hazards-models.llms.md#def-hazard-ratio) can change when we add a covariate that is not a confounder, if the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is common.
+> - [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) can change when we add a covariate that is not a confounder, if the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is common.
 > - The usual [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are no longer valid after we use the same data to choose the covariates.
 
 # 5 Identifying Multiple Important Predictors

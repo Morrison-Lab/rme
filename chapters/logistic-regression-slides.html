@@ -626,14 +626,14 @@ y_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
 </h3>
 <p>If there are only a few distinct <span class="math inline">\(X_i\)</span> values, we can model <span class="math inline">\(\pi_i\)</span> separately for each value of <span class="math inline">\(X_i\)</span>.</p>
 <p>Otherwise, we need regression.</p>
-<p><span id="eqn-e70043f4" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-prob-fn-general"><span class="math display">\[
 \begin{aligned}
-\pi(x) &amp;\equiv \text{E}(Y=1|X=x)\\
-&amp;= f({x}^{\top}\beta)
+\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\\
+&amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 \end{aligned}
-\]</span></span></p>
+\tag{1}\]</span></span></p>
 <p>Typically, we use the <span class="math inline">\(\operatorname{expit}\)</span> inverse-link:</p>
-<p><span id="eq-logistic-link"><span class="math display">\[\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\beta) \tag{1}\]</span></span></p>
+<p><span id="eq-logistic-link"><span class="math display">\[\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \tag{2}\]</span></span></p>
 <h3 id="meet-the-beetles">Meet the beetles</h3>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a></span>
 <span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(glmx)</span>
@@ -648,7 +648,7 @@ y_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
 <span id="cb6-11"><a aria-label="11"></a>beetles</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-beetles-data" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-beetles-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The <code>dose</code> column holds the base-10 logarithm of the dose in mg/L, and the models use it as is; the figures show the dose itself, in mg/L, on a log-spaced axis.
+Table&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The <code>dose</code> column holds the base-10 logarithm of the dose in mg/L, and the models use that logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 </figcaption><div aria-describedby="tbl-beetles-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -690,7 +690,8 @@ Figure&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposu
 </div>
 </figure>
 </div>
-<h3 id="why-dont-we-use-linear-regression">Why don’t we use linear regression?</h3>
+</section><section class="slide level2"><h4 id="why-dont-we-use-linear-regression">Why don’t we use linear regression? <!-- check-heading-titles: allow -->
+</h4>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>beetles_long <span class="ot">&lt;-</span> beetles <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  <span class="fu">reframe</span>(</span>
 <span id="cb8-3"><a aria-label="3"></a>    <span class="at">.by =</span> <span class="fu">everything</span>(),</span>
@@ -730,7 +731,7 @@ Figure&nbsp;2: Mortality rates of adult flour beetles after five hours’ exposu
 </div>
 </figure>
 </div>
-<h3 id="zoom-out">Zoom out</h3>
+</section><section class="slide level2"><h4 id="zoom-out">Zoom out</h4>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>(plot2 <span class="sc">+</span> <span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">100</span>))) <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-beetles_3" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -747,7 +748,8 @@ Figure&nbsp;3: Mortality rates of adult flour beetles after five hours’ exposu
 </div>
 </figure>
 </div>
-<h3 id="log-transformation-of-dose">log transformation of dose?</h3>
+</section><section class="slide level2"><h4 id="log-transformation-of-dose">log transformation of dose? <!-- check-heading-titles: allow -->
+</h4>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>lm2 <span class="ot">&lt;-</span> beetles_long <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> outcome <span class="sc">~</span> <span class="fu">log</span>(dose))</span>
 <span id="cb10-2"><a aria-label="2"></a>f_linearlog <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">predict</span>(lm2, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">dose =</span> <span class="fu">log10</span>(x)))</span>
 <span id="cb10-3"><a aria-label="3"></a></span>
@@ -770,7 +772,7 @@ Figure&nbsp;4: Mortality rates of adult flour beetles after five hours’ exposu
 </div>
 </figure>
 </div>
-<h3 id="logistic-regression">Logistic regression</h3>
+</section><section class="slide level2"><h4 id="logistic-regression">Logistic regression</h4>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>beetles_glm_grouped <span class="ot">&lt;-</span> beetles <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a aria-label="2"></a>  <span class="fu">glm</span>(<span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
 <span id="cb11-3"><a aria-label="3"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
@@ -1105,7 +1107,7 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
 </section><section id="derivatives-of-inverse-odds-function" class="slide level2" data-number="3.2"><h2>
 <span class="header-section-number">3.2</span> Derivatives of inverse-odds function</h2>
 <div id="thm-deriv-invodds" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Derivative of inverse odds function)</strong></span> <span id="eq-d_prob-d_odds"><span class="math display">\[{{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\partial \pi}{\partial \omega} = (1-\pi)^2 = \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}  \tag{2}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 4 (Derivative of inverse odds function)</strong></span> <span id="eq-d_prob-d_odds"><span class="math display">\[{{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\partial \pi}{\partial \omega} = (1-\pi)^2 = \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}  \tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Using the <a href="https://en.wikipedia.org/wiki/Inverse_function_rule">inverse function rule</a>, <a href="#/thm-deriv-odds" class="quarto-xref">Theorem&nbsp;3</a>, and <a href="../chapters/binary-outcome-associations.html#lem-one-minus-odds-inv">one minus inverse-odds</a>:</p>
@@ -1232,7 +1234,7 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-d_odds-d_logodds" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Derivative of odds in terms of probability)</strong></span> <span id="eq-d_omega-d_eta"><span class="math display">\[\frac{\partial \omega}{\partial \eta} = \frac{\pi}{1-\pi} \tag{3}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 7 (Derivative of odds in terms of probability)</strong></span> <span id="eq-d_omega-d_eta"><span class="math display">\[\frac{\partial \omega}{\partial \eta} = \frac{\pi}{1-\pi} \tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Using <a href="#/lem-deriv-invodds" class="quarto-xref">Lemma&nbsp;2</a> and <a href="../chapters/binary-outcome-associations.html#thm-prob-to-odds">odds as a function of probability</a>:</p>
@@ -1292,8 +1294,8 @@ Table&nbsp;5: <a href="#/def-logistic-regression">logistic regression model</a> 
 \\ &amp;= \pi(1 - \pi)
 &amp;&amp; \text{(factor out } \pi\text{)}
 \end{aligned}
-\tag{4}\]</span></span></p>
-<p>Then, using <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#/eq-bernoulli-cond-var" class="quarto-xref">Equation&nbsp;4</a>:</p>
+\tag{5}\]</span></span></p>
+<p>Then, using <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#/eq-bernoulli-cond-var" class="quarto-xref">Equation&nbsp;5</a>:</p>
 <p><span id="eqn-064638d5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial \pi}{\partial \eta}
@@ -1440,7 +1442,7 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 <p><span class="theorem-title"><strong>Lemma 3 (Derivative of log-odds w.r.t. predictor)</strong></span> <span id="eq-d-logodds-d-x"><span class="math display">\[
 \underbrace{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{(p+1) \times 1}
 = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Differentiating the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with respect to the covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, using <a href="https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom">the derivative of a linear combination</a>:</p>
@@ -1452,7 +1454,7 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(derivative of a linear combination w.r.t. covariate vector)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-d-logodds-d-x" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Evaluating the gradient of the log-odds)</strong></span> Consider a <a href="#/def-logistic-regression">logistic regression model</a> with an intercept and one predictor, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, x)'\)</span>, and coefficients <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)'\)</span>. By <a href="#/lem-d_logodds-d_x" class="quarto-xref">Lemma&nbsp;3</a>:</p>
@@ -1465,7 +1467,7 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 &amp;= \underbrace{\begin{pmatrix}-2 \\ 0.5\end{pmatrix}}_{2 \times 1}
 &amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)' \text{)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>The second entry says that increasing the predictor <span class="math inline">\(x\)</span> by one unit changes the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> by <span class="math inline">\(0.5\)</span>, whatever the values of <span class="math inline">\(x\)</span> and the intercept term.</p>
 </div>
 </section><section class="slide level2"><div id="exr-logistic-slope" class="theorem exercise">
@@ -1478,7 +1480,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 \\
 \eta(x) &amp;= \alpha + \beta x
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>Find the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(\pi(x) = {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}\)</span> with respect to <span class="math inline">\(x\)</span>:</p>
 <p><span id="eqn-a6b44f75" class="equation-anchor-auto"><span class="math display">\[\frac{\partial \pi}{\partial x} = ?\]</span></span></p>
 </div>
@@ -1508,7 +1510,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
       }</style></aside>
 </div>
 </section><section class="slide level2"><div id="cor-logistic-slope" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 5 (Derivative of the probability with respect to the predictor)</strong></span> In the single-predictor logistic regression model of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;8</a>:</p>
+<p><span class="theorem-title"><strong>Corollary 5 (Derivative of the probability with respect to the predictor)</strong></span> In the single-predictor logistic regression model of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;9</a>:</p>
 <p><span id="eqn-d44adfae" class="equation-anchor-auto"><span class="math display">\[
 \frac{\partial \pi}{\partial x}
 = \pi (1-\pi) \beta
@@ -1519,7 +1521,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-logistic-slope" class="quarto-xref">Exercise&nbsp;8</a>, worked in <a href="#/sol-logistic-slope" class="quarto-xref">Solution&nbsp;8</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logistic-slope" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The slope of a logistic probability curve)</strong></span> Suppose <span class="math inline">\(\alpha = -2\)</span> and <span class="math inline">\(\beta = 0.5\)</span> in the single-predictor logistic regression model of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;8</a>. The code below approximates <span class="math inline">\(\frac{\partial \pi}{\partial x}\)</span> at <span class="math inline">\(x = 1\)</span> with a central difference, and compares it with the formula of <a href="#/cor-logistic-slope" class="quarto-xref">Corollary&nbsp;5</a>:</p>
+<p><span class="theorem-title"><strong>Example 5 (The slope of a logistic probability curve)</strong></span> Suppose <span class="math inline">\(\alpha = -2\)</span> and <span class="math inline">\(\beta = 0.5\)</span> in the single-predictor logistic regression model of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;9</a>. The code below approximates <span class="math inline">\(\frac{\partial \pi}{\partial x}\)</span> at <span class="math inline">\(x = 1\)</span> with a central difference, and compares it with the formula of <a href="#/cor-logistic-slope" class="quarto-xref">Corollary&nbsp;5</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>ex_alpha <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">2</span></span>
 <span id="cb23-2"><a aria-label="2"></a>ex_beta <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
@@ -1557,7 +1559,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 </ul>
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> be two covariate patterns, representing two individuals or two subpopulations.</p>
 <p>Find a concise formula to compute the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing covariate patterns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
-<p><span id="eq-def-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{9}\]</span></span></p>
+<p><span id="eq-def-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-logistic-OR" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em> (General formula for odds ratios in logistic regression). </span><span id="eqn-ad5e34fe" class="equation-anchor-auto"><span class="math display">\[
@@ -1571,7 +1573,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 \end{aligned}
 \]</span></span></p>
 </div>
-</section><section class="slide level2"><aside class="notes"><p><a href="#/sol-logistic-OR" class="quarto-xref">Solution&nbsp;9</a> is more concrete than <a href="#/eq-def-ror" class="quarto-xref">Equation&nbsp;9</a>, but it doesn’t yet completely explain how to compute <span class="math inline">\(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>, so let’s mark it as a lemma:</p>
+</section><section class="slide level2"><aside class="notes"><p><a href="#/sol-logistic-OR" class="quarto-xref">Solution&nbsp;9</a> is more concrete than <a href="#/eq-def-ror" class="quarto-xref">Equation&nbsp;10</a>, but it doesn’t yet completely explain how to compute <span class="math inline">\(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>, so let’s mark it as a lemma:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1583,7 +1585,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="lem-logistic-OR" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 4 (General formula for odds ratios in logistic regression)</strong></span> <span id="eq-logistic-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{10}\]</span></span></p>
+<p><span class="theorem-title"><strong>Lemma 4 (General formula for odds ratios in logistic regression)</strong></span> <span id="eq-logistic-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{11}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-logistic-OR" class="quarto-xref">Solution&nbsp;9</a>. <!-- check-solution-citations: allow --></p>
@@ -1605,7 +1607,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
       }</style></aside><p><span id="eqn-07d88b0c" class="equation-anchor-auto"><span class="math display">\[{{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-logistic-OR" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 6 (Shorthand general formula for odds ratios in logistic regression)</strong></span> <span id="eq-logistic-ror-diff"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{11}\]</span></span></p>
+<p><span class="theorem-title"><strong>Corollary 6 (Shorthand general formula for odds ratios in logistic regression)</strong></span> <span id="eq-logistic-ror-diff"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{12}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/lem-logistic-OR" class="quarto-xref">Lemma&nbsp;4</a> and <a href="#/def-difflogodds" class="quarto-xref">Definition&nbsp;2</a>.</p>
@@ -1674,7 +1676,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 </div>
 </section><section class="slide level2"><div id="thm-logistic-OR" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Odds ratio from difference in covariate patterns)</strong></span> The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing covariate patterns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is:</p>
-<p><span id="eq-or-delta"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{12}\]</span></span></p>
+<p><span id="eq-or-delta"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{13}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-simplify-logistic-OR" class="quarto-xref">Solution&nbsp;11</a>. <!-- check-solution-citations: allow --></p>
@@ -1737,7 +1739,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 &amp;= \Delta\eta
 &amp;&amp; \text{(natural logarithm and exponential are inverse functions)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cor-log-or" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Log odds ratio example)</strong></span> If the <a href="#/def-difflogodds">difference in log-odds</a> between two subjects is <span class="math inline">\(\Delta\eta= 0.693\)</span>, then by <a href="#/cor-logistic-OR" class="quarto-xref">Corollary&nbsp;6</a>, the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is <span class="math inline">\(\text{ϙ}_{\omega}= {\operatorname{exp}\mathopen{}\left\{0.693\right\}\mathclose{}} \approx 2.0\)</span>.</p>
@@ -1745,7 +1747,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 </div>
 </section><section class="slide level2"><div id="cor-odds-multiplier" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 9 (Odds at one covariate pattern from the odds at another)</strong></span> The <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> at <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> are the odds at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eq-odds-multiplier"><span class="math display">\[\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{14}\]</span></span></p>
+<p><span id="eq-odds-multiplier"><span class="math display">\[\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{15}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-e0d82c5d" class="equation-anchor-auto"><span class="math display">\[
@@ -1794,7 +1796,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 <p>The estimated odds of death are <span class="math inline">\(0.06225\)</span> at the lowest dose level. Multiplying them by <span class="math inline">\(3.152\)</span> gives <span class="math inline">\(0.06225 \times 3.152 = 0.1962\)</span>. That value matches the estimated odds at the next dose level, as <a href="#/cor-odds-multiplier" class="quarto-xref">Corollary&nbsp;9</a> states.</p>
 </div>
 </section><section class="slide level2"><div id="rem-odds-multiplier-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The odds multiplier). </span>The factor <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> in <a href="#/eq-odds-multiplier" class="quarto-xref">Equation&nbsp;14</a> is the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier">odds multiplier</a> of the change <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (The odds multiplier). </span>The factor <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> in <a href="#/eq-odds-multiplier" class="quarto-xref">Equation&nbsp;15</a> is the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier">odds multiplier</a> of the change <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Further reading</h1>
@@ -1894,7 +1896,7 @@ Y_i|X_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 \qquad \pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}\]</span></span></p>
 <p><strong>Expit / inverse-logit function, and equivalent expressions</strong> (<a href="../chapters/binary-outcome-associations.html#def-expit">def</a>, <a href="../chapters/binary-outcome-associations.html#thm-expit-expressions">thm</a>) <span id="eqn-3980df9a" class="equation-anchor-auto"><span class="math display">\[\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
 = \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} = (1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}})^{-1}\]</span></span></p>
-<p><strong>Probability as expit</strong> (<a href="../chapters/binary-outcome-associations.html#thm-expit-prob-logodds">thm</a>) <span id="eq-prob-as-expit"><span class="math display">\[\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{15}\]</span></span></p>
+<p><strong>Probability as expit</strong> (<a href="../chapters/binary-outcome-associations.html#thm-expit-prob-logodds">thm</a>) <span id="eq-prob-as-expit"><span class="math display">\[\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{16}\]</span></span></p>
 <p><strong>Logit and expit are inverses</strong> (<a href="../chapters/binary-outcome-associations.html#thm-logit-expit">thm</a>) <span id="eqn-8305b49c" class="equation-anchor-auto"><span class="math display">\[{\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} = \eta\qquad {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} = \pi\]</span></span></p>
 </div>
 <div id="fig-expit-logit-diagram-summary" class="quarto-float quarto-figure quarto-figure-center">

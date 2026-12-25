@@ -89,6 +89,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -209,46 +211,6 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -258,16 +220,6 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -279,35 +231,25 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -319,6 +261,16 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -328,6 +280,56 @@ div.callout-exr.callout-style-default .callout-header {
 div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1131,7 +1133,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 18:38:19 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 20:07:48 (UTC)</p>
     </div>
   </div>
   
@@ -1277,7 +1279,7 @@ text-align: center;
 <span><span class="va">type_palette</span><span class="op">[[</span><span class="va">other_site</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"#666666"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>There are 566 labeled definitions and results in the notes. They use 165 prerequisites from other sites, and there are 1235 direct dependency links in all. <!-- check-term-links: allow: a connection in the diagram, not a link function --></p>
+<p>There are 566 labeled definitions and results in the notes. They use 165 prerequisites from other sites, and there are 1244 direct dependency links in all. <!-- check-term-links: allow: a connection in the diagram, not a link function --></p>
 </section><section id="dependency-diagram" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> Dependency diagram</h1>
 <p><a href="#fig-concept-map" class="quarto-xref">Figure&nbsp;1</a> shows the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem" class="cross-site-xref">results</a> that at least one other result uses, laid out so that connected results sit near each other. Color encodes the type of result, and the prerequisites on other sites are gray. Results that nothing else uses are omitted from the diagram. Node labels are larger for results with more total descendants, so the most foundational results are visually prominent. The most foundational results (most descendants) appear near the center. Long names are abbreviated in the diagram. <a href="#tbl-descendants" class="quarto-xref">Table&nbsp;1</a> gives each result’s full name. Labels are shifted to avoid overlap. A gray line connects a shifted label to its node position. Zoom in with Ctrl+scroll (or pinch on mobile) to read individual labels.</p>
@@ -1459,7 +1461,7 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">86</td>
+<td style="text-align: right;">90</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-regression-model">Regression model</a></td>
@@ -1490,39 +1492,39 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">50</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">pds</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">48</td>
+<td style="text-align: right;">49</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation">cond expectation</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">47</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-hazard">hazard</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">47</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-hazard">Hazard function, hazard rate, hazard rate function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">46</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">pds</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">45</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combination</a></td>
@@ -1560,10 +1562,10 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">40</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a></td>
+<td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">Risk Set</a></td>
 <td style="text-align: left;">Definition</td>
-<td style="text-align: left;">pds</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">7</td>
 <td style="text-align: right;">36</td>
 </tr>
 <tr class="even">
@@ -1574,18 +1576,18 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">34</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">pds</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-difflog-hazard-from-baseline">difference in log-hazard from baseline</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">33</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">Risk Set</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">rme</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">32</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox proportional hazards model</a></td>
@@ -1612,8 +1614,22 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">Number at Risk</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn">surv fn</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">pds</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival function, survivor function</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">26</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-risk-score">Risk Score (hazard multiplier, partial hazard)</a></td>
@@ -1623,25 +1639,11 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">24</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn">surv fn</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">pds</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">23</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residuals</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">23</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival function, survivor function</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">rme</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">22</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/independence.html#def-cind">cind</a></td>
@@ -1756,32 +1758,32 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">18</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz">cuhaz</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">pds</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-confounding-obs">Confounding</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">17</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-outcome-event">Outcome event</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">17</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern">covariate pattern</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">17</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz">cuhaz</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">pds</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">16</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#def-risk-epi">Risk (incidence proportion, cumulative incidence)</a></td>
@@ -1805,6 +1807,20 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">16</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">sds</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">event rate</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
@@ -1823,20 +1839,6 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">15</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">rme</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">15</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">sds</td>
-<td style="text-align: right;">12</td>
 <td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
@@ -1896,39 +1898,39 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">14</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">Non-informative censoring</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression">poisson regression</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">14</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/canonical-links.html#def-exponential-dispersion-family">Exponential dispersion family</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">13</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/count-regression.html#def-poisson-reg">Poisson regression model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">13</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">11</td>
 <td style="text-align: right;">13</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">Non-informative censoring</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">rme</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">12</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/data.html#def-reference-level">reference level</a></td>
@@ -2120,120 +2122,120 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">7</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard">discrete hazard</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">pds</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation">deviation</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratio</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#def-RR">Relative risk ratio (risk ratio, probability ratio)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-estimated-risk-score">Estimated Risk Score</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-ate">Average Treatment Effect (ATE)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/incomplete-data.html#def-observation-indicator">Observation indicator, response indicator</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-one-way-re">One-way random-effects model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#def-deviance">Deviance and residual deviance</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix">design matrix</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared">r squared</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">lik</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination">linear combination</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank">full column rank</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes">bayes</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob">total prob</a></td>
 <td style="text-align: left;">Theorem</td>
-<td style="text-align: left;">pds</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard">discrete hazard</a></td>
-<td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">6</td>
@@ -2246,136 +2248,136 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">6</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-discrete-haz-risk">Discrete-time hazard</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratio</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">Hazard equals density over survival</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/odds-ratio-alternatives.html#def-cond-predicted-risk">Conditional predicted risk (conditional risk)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/overdispersion-excess-zeros.html#def-hurdle-reg">Hurdle Poisson regression model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference">risk difference</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept">slr intercept</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian">hessian</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/cie/competing-events.html#def-standardization">standardization</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">cie</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/independence.html#def-iid">iid</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">deviation pop mean</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/additive-hazards-models.html#def-additive-haz">Additive hazards model, Aalen’s additive model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#def-RD">Risk difference</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#lem-one-minus-odds-inv">One minus inverse-odds</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-competing-risks">Competing Risks Data</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-schoenfeld-residual">Schoenfeld Residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#lem-d_logodds-d_vb">Derivative of log-odds with respect to coefficients</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#def-ph-risk-set-cov">Risk-set covariate covariance matrix</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-discrete-haz-risk">Discrete-time hazard</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">rme</td>
-<td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
@@ -2617,213 +2619,213 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a></td>
-<td style="text-align: left;">Definition</td>
-<td style="text-align: left;">sds</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">matrix row</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent">power exponent</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up">follow up</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/additive-hazards-models.html#def-cumulative-coef">Cumulative coefficient</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#def-expit">expit function, logistic function, inverse-logit function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#def-odds-fn">Odds function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-CS-resid">Cox-Snell generalized residuals</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/canonical-links.html#thm-edf-mean-variance">Mean and variance in an exponential dispersion family</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-hazard-contrasts.html#def-causal-hazard-ratio">Causal hazard ratio</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-hazard-contrasts.html#def-frailty">Frailty</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-population-slope">Population least squares slope</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-reliability-ratio">Reliability ratio</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-unconditional-exchangeability">Unconditional exchangeability</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#lem-logistic-loglik-component">Per-observation log-likelihood component</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#thm-d_odds_d_beta">Gradient of odds w.r.t. coefficients</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#lem-ph-breslow-point-mass">Point-mass optimality of the profile baseline hazard</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#thm-ph-partial-score">The partial score is a sum of observed minus expected covariates</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/incomplete-data.html#def-complete-case">Complete case</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/independence-diagnostics.html#def-breusch-godfrey-regression">Breusch-Godfrey regression</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm">Pearson residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">Survival function from the cumulative hazard</a></td>
 <td style="text-align: left;">Corollary</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-model-diagnostics.html#def-hat-matrix">Hat matrix</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-weighted-hat-matrix-glm">Weighted hat matrix for a GLM</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-interval-fail-prob">Interval failure probability</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen Cumulative Hazard Estimator</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
@@ -2855,1135 +2857,1163 @@ Table&nbsp;1: All results with at least one descendant, sorted by number of tota
 <td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">sds</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link">canonical link</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction">interaction</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz">cauchy schwarz</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-matrix-induced-inner-product">matrix induced inner product</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entry</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">hessian</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative">partial derivative</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomial</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma">gamma</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/distributions.html#def-nb">nb</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">bernoulli</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-pdf">cond pdf</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">normal</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">sd</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-cumulative-incidence">Cumulative Incidence Function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-martingale-residual">Martingale Residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/canonical-links.html#def-canonical-link">Canonical link</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-hazard-contrasts.html#thm-causal-hr-frailty">The causal hazard ratio is the hazard ratio at a fixed frailty</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-att">Average Treatment Effect on the Treated (ATT)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-atu">Average Treatment Effect on the Untreated (ATU)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-propensity-score">Propensity score</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#lem-logistic-score-comp">Chain rule applied to the score component</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#def-breslow-baseline-cuhaz-est">Breslow estimator of the baseline cumulative hazard</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#lem-ph-breslow-profile-lik">Profile likelihood in terms of point masses</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#thm-ph-full-loglik">The full log-likelihood is a sum over the subjects</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/generalized-additive-models.html#def-natural-cubic-spline">Natural cubic spline</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/hers-linear-models.html#def-reference-grid">Reference grid</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/incomplete-data.html#def-proxy-variable">Proxy variable</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/independence-diagnostics.html#def-breusch-godfrey-diagnostic">Breusch-Godfrey statistic</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/independence-diagnostics.html#def-durbin-watson-diagnostic">Durbin-Watson statistic</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-crossed-effects">Crossed random effects</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-working-correlation">Working correlation</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-interaction">Interaction</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-inv-surv-fn">Inverse survival function (survival quantile function)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-kappa">Conditional survival probability at an event time</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
 <tr class="odd">
+<td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-right-censor">Right Censoring</a></td>
+<td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#thm-mle-exp">The estimated hazard of an exponential distribution is events divided by follow-up time</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#def-null-model">Null model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#def-partial-F-statistic">Partial F-statistic</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#thm-gaussian-deviance">The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model’s, divided by the variance</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-inference.html#thm-prediction-error-mean">The prediction error has mean zero</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#def-difflogodds">Difference in log-odds</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#lem-logistic-OR">General formula for odds ratios in logistic regression</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-dfbeta">dfbeta</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-leverage-glm">Leverage for a GLM</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-lrt-statistic">Likelihood ratio test statistic</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-pearson-residual">Pearson residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-response-residual-logistic">Response residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen Cumulative Hazard Estimator</a></td>
+<tr class="even">
+<td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier Product-Limit Estimator of Survival Function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/odds-ratio-alternatives.html#def-collapsibility">Collapsibility</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-risk">Observed marginal risk</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/odds-ratio-alternatives.html#thm-g-computation-consistency">Consistency of g-computation</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/parametric-survival-models.html#def-acceleration-factor">Acceleration factor</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard (base cumulative hazard, reference cumulative hazard)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-baseline-surv">Baseline survival function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/spatial-statistics.html#def-spatial-autocorrelation">Spatial autocorrelation, spatial dependence</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/spatial-statistics.html#def-spatial-weights">Spatial weight</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/study-designs.html#def-matched-conditional-lik">Conditional likelihood for matched sets</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance">glm null deviance</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term">interaction term</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">oinf</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score">score</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter">tuning parameter</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">sds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">matrix inverse</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank">full column rank</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent">linearly independent</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal vectors</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">lads</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal">reciprocal</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave">concave</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator">numerator</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional">proportional</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative">second derivative</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function">smooth function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix">identity matrix</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom">deriv lincom</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">mds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance">gamma variance</a></td>
 <td style="text-align: left;">Corollary</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/expectation.html#thm-lie">lie</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset">prob subset</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantile function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">realization</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance">cond variance</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">cov vec x</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked">homosked</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision">precision</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance">total variance</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">pds</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/additive-hazards-models.html#def-aalen-est">Aalen estimator</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/automated-predictor-selection.html#def-lasso">LASSO estimate</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/automated-predictor-selection.html#def-press">Prediction sum of squares (predicted residual sum of squares, PRESS)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/binary-outcome-associations.html#thm-odds-to-prob">Probability as a function of odds</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-cause-specific-hazard">Cause-Specific Hazard Function</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-fine-gray">Fine-Gray model, proportional subdistribution hazards model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-ph-time-interaction">Covariate-by-time interaction in a Cox model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-scaled-schoenfeld">Scaled Schoenfeld residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#def-score-residual">Score residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#lem-nlog-uniform">Minus the log of a uniform random variable has an exponential distribution with rate 1</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#lem-surv-uniform">The survival function at the event time has a uniform distribution</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/building-cox-models.html#thm-subdist-cif">The subdistribution hazard determines the cumulative incidence</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/canonical-links.html#thm-canonical-score">Score function of a GLM with a canonical link</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-hazard-contrasts.html#thm-additive-balance">Under additive hazards, a randomized trial’s groups stay balanced among the people still at risk</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-balancing-score">Balancing score</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-collider">Collider</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/causal-inference.html#def-ipw">Inverse probability weighting (IPW)</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/count-regression.html#thm-pois-two-group-mle">Poisson regression estimates for two groups</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#lem-score-logistic">Score function decomposes over observations</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#thm-logistic-loglik-concave">The logistic log-likelihood is concave</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#thm-logistic-score-comp">Score component for one observation</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#thm-var-diff-logodds">Variance of the estimated difference in log-odds</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-logistic-regression-models.html#thm-var-logodds">Variance of the estimated log-odds</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#def-first-order-interval-fail-prob">First-order interval failure probability</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#def-interval-lik-factor">Per-interval likelihood factor</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#lem-ph-breslow-mle">Profile maximum likelihood estimate of each point mass</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/fitting-proportional-hazards-models.html#lem-ph-which-subject">The which-subject-fails factor</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/generalized-additive-models.html#def-basis-expansion">Basis expansion</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/generalized-additive-models.html#def-local-regression">Local regression at <span class="math inline">\(x_0\)</span></a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/generalized-additive-models.html#def-piecewise-polynomial">Piecewise polynomial</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/generalized-additive-models.html#thm-smoothing-spline-large-penalty">Smoothing spline with an infinite penalty is the least-squares line</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/hers-linear-models.html#def-emmean">Estimated marginal mean, least-squares mean</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/incomplete-data.html#def-m-graph">Missingness graph, m-graph</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/independence-diagnostics.html#def-autoregressive-errors">Autoregressive errors</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/independence-diagnostics.html#def-resid-autocorrelation">Lag-1 residual autocorrelation</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-crossed-re">Two-way crossed random-effects model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-fixed-effect">Fixed effect</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-marginal-model">Marginal model, population-averaged model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-multilevel-models.html#def-nested-re">Two-level nested random-effects model</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-interaction-term">Interaction term</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-pearson-chisq-glm">Pearson chi-squared statistic</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-discrete-risk">Discrete-time risk</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-incidence-rate">Incidence rate</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-median-survival">Median survival time</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">Mean as the integral of the survival function</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-model-diagnostics.html#def-auxiliary-regression">Auxiliary regression</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-model-diagnostics.html#def-cooks-distance">Cook’s distance</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-model-diagnostics.html#def-deviation-subpop-mean">Deviation of an observation from its subpopulation mean</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-model-diagnostics.html#thm-ols-resid-orthogonal">Residuals are orthogonal to the covariates</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#def-null-deviance">Null deviance</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#lem-rotated-errors">Rotating independent Gaussian errors gives independent standard Gaussian variables</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#lem-rss-one-coef">Setting one coefficient to a chosen value raises the residual sum of squares</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-models-fit-and-selection.html#lem-rss-rotated">If the reduced model holds, each model’s residual sum of squares is a sum of squared rotated errors</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-inference.html#def-centered-term">Centered term</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/linear-models-inference.html#thm-ci-mean">Confidence interval for a predicted mean</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/linear-models-inference.html#thm-var-fitted-slr">In simple linear regression, the variance of the estimated mean grows with the squared distance from the average covariate value</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">General procedure for interpreting a regression coefficient</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#cor-logistic-OR">Shorthand general formula for odds ratios in logistic regression</a></td>
 <td style="text-align: left;">Corollary</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#def-diff-covs">Difference in covariate patterns</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#lem-diff-logodds">Difference in log-odds</a></td>
 <td style="text-align: left;">Lemma</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#thm-bernoulli-lik-general">Likelihood of independent binary outcomes</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#thm-d_prob-d_logodds">Derivative of probability w.r.t. log-odds</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/logistic-regression.html#thm-logistic-OR">Odds ratio from difference in covariate patterns</a></td>
 <td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-binned-residual">Binned residual</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-hosmer-lemeshow-stat">Hosmer-Lemeshow statistic</a></td>
 <td style="text-align: left;">Definition</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="../chapters/multiple-logistic-regression.html#def-standardized-pearson-residual">Standardized Pearson residual</a></td>
 <td style="text-align: left;">Definition</td>
+<td style="text-align: left;">rme</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="../chapters/nonparametric-survival-analysis.html#thm-greenwood">Greenwood’s estimator for variance of Kaplan-Meier survival estimator</a></td>
+<td style="text-align: left;">Theorem</td>
 <td style="text-align: left;">rme</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>

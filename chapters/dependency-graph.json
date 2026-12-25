@@ -11437,16 +11437,52 @@
    "sds/nonparametric-models#def-empirical-cdf"
   ],
   [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/intro-to-survival-analysis#def-kappa"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
    "rme/nonparametric-survival-analysis#thm-logrank-two-group",
-   "pds/variance-covariance#def-variance"
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-logrank-two-group",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-logrank-two-group",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-var-NA-est",
-   "pds/variance-covariance#def-variance"
+   "rme/intro-to-survival-analysis#def-discrete-haz-risk"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-var-NA-est",
-   "sds/estimation#def-estimator"
+   "rme/nonparametric-survival-analysis#def-na-cuhaz-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-var-NA-est",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-var-NA-est",
+   "rme/nonparametric-survival-analysis#thm-greenwood"
   ],
   [
    "rme/odds-ratio-alternatives#cor-full-sample-pm",

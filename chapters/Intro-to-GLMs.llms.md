@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 18:38:19 (UTC)
+Last modified: 2026-12-25: 20:07:48 (UTC)
 
 # 1 Introduction
 
@@ -1058,7 +1058,7 @@ slope_plot <- ggplot2::ggplot(line_data) +
 >
 > $$\eta(x, z) = -2 + x + z, \tag{3}$$
 >
-> with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/logistic-regression.llms.md#def-logodds) link applied to $\eta(x, z)$.
+> with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/binary-outcome-associations.llms.md#def-logodds) link applied to $\eta(x, z)$.
 >
 > The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 12](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
 >
