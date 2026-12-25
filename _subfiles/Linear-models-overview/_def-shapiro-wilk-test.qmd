@@ -1,0 +1,15 @@
+:::{#def-shapiro-wilk-test}
+#### Shapiro-Wilk test
+
+Sort the [standardized residuals](#def-stred) from the smallest, $\stdresid_{(1)}$,
+to the largest, $\stdresid_{(\nobs)}$.
+The **Shapiro-Wilk test** for normality uses the [statistic](@sds:def-test-statistic)
+[@shapiro1965analysis; @wikipedia_shapiro_wilk_test]:
+$$
+W \eqdef
+\frac{\paren{\sumin a_i \stdresid_{(i)}}^2} % <!-- check-index-parens: allow: an order statistic --> <!-- check-macro-expansions: allow: weights times order statistics, not entries of a generic matrix -->
+{\sumin \devof{\stdresid_i}{\smean{\stdresid}}^2},
+$$ {#eq-shapiro-wilk}
+where $a_i$ are constants from normal-order-statistic moments,
+and $\smean{\stdresid}$ is the [sample mean](@sds:def-sample-mean) of the standardized residuals.
+:::
