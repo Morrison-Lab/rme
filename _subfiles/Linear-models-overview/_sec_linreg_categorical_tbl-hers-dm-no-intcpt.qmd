@@ -1,0 +1,12 @@
+::: {#tbl-hers-dm-no-intcpt}
+
+```{r}
+#| code-fold: show
+hers_dm_lm2_no_int <- lm(glucose ~ treatment - 1, data = hers_dm)
+hers_dm_lm2_no_int |>
+  parameters() |>
+  print_md()
+```
+
+Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
+:::

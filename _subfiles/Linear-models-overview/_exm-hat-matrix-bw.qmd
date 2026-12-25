@@ -1,0 +1,54 @@
+::::{#exm-hat-matrix-bw}
+#### Hat matrix of the birthweight model
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+the [hat matrix](#def-hat-matrix) has `r nrow(bw)` [rows](@lads:def-matrix-row) and `r nrow(bw)` [columns](@lads:def-matrix-column).
+
+```{r}
+#| label: exm-hat-matrix-bw-calc
+#| code-fold: show
+hat_x <- model.matrix(bw_lm2)
+hat_bw <- hat_x %*% solve(crossprod(hat_x)) %*% t(hat_x)
+hat_fit_1 <- sum(hat_bw[1, ] * bw$weight)
+```
+
+Here the babies are sorted by sex (girls first) and then by gestational age.
+The first baby in this order is the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
+Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted [sum](@mds:def-summation) of all the birthweights,
+with the first [row of](@lads:def-matrix-row) $\hatmat$ as the [weights](@lads:def-weight):
+
+$$
+\fitted_1 = \sumto{j}{`r nrow(bw)`} \leverage{1j} \outvar_j = `r round(hat_fit_1)` \text{ g}
+$$ {#eq-hat-matrix-bw-fitted}
+
+`fitted(bw_lm2)` gives the same value, `r round(fitted(bw_lm2)[[1]])` g.
+@fig-hat-matrix-bw shows the weights.
+The boys get weight 0,
+because this model fits a separate line for each sex.
+Girls born near `r bw$age[[1]]` weeks get the largest weights,
+and girls born much later get negative weights.
+
+:::{#fig-hat-matrix-bw}
+
+```{r}
+#| label: hat-matrix-bw-plot
+#| code-fold: true
+#| fig-alt: "Weight of each baby against gestational age. All the boys have weight 0. The weights of the girls fall in a straight line from about 0.29 at 36 weeks to about -0.16 at 42 weeks."
+bw |>
+  mutate(hat_weight = hat_bw[1, ]) |>
+  ggplot(aes(x = age, y = hat_weight, colour = sex, shape = sex)) +
+  geom_hline(yintercept = 0) +
+  geom_point(size = 3) +
+  labs(
+    x = "Gestational age (weeks)",
+    y = "Weight in the first fitted value"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Weight](@lads:def-weight) of each baby in the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the first baby
+
+:::
+
+::::

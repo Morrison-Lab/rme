@@ -198,6 +198,10 @@ and should not adjust for
 
 {{< include _subfiles/causal-inference/_sec_regression_adjustment.qmd >}}
 
+## Example: regression adjustment for LDL in HERS {#sec-causal-hers-ldl-adj}
+
+{{< include _subfiles/causal-inference/_exm-hers-ldl-gcomp.qmd >}}
+
 ## Measurement error {#sec-causal-measurement-error}
 
 Regression adjustment treats the recorded values of the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), and the [confounders](#def-confounder) as the true values.

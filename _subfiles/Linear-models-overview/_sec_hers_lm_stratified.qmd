@@ -1,16 +1,4 @@
-::: notes
-Until now, statin use ($U$) has appeared only as the color grouping in our HERS plots;
-here it finally enters the model, as the stratifying variable.
-
-As an alternative to the age--BMI models fit previously,
-we can model LDL as a function of BMI,
-stratifying by statin use
-(i.e., fitting a separate intercept and BMI slope
-for each statin group).
-We omit age from this stratified specification
-to keep it simple and focus on how the BMI--LDL relationship differs by statin use;
-age could be added back as an additional covariate if desired.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified_notes-1.qmd >}}
 
 $$
 \E{LDL|B=b, V=v} =
