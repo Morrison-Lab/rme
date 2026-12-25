@@ -4,7 +4,7 @@ Given the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) and one f
 That share uses the subject's [risk score](proportional-hazards-models.qmd#def-risk-score) at $t_i$, with the [coefficients](@lads:def-linear-combination) $\vb(t_i)$.
 That result uses only the [hazards](intro-to-survival-analysis.qmd#def-hazard) at $t_i$,
 so it also applies when $\vb(t)$ changes over time.
-Its approximation becomes an equality as the interval width, $\Delta t$, shrinks to 0.
+Its approximation becomes an equality as $\Delta t$ shrinks to 0.
 So the [expected](@pds:def-expectation) [covariate vector](@sds:def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean) at $\vb(t_i)$:
 
 $$
