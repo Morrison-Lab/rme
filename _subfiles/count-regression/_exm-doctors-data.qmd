@@ -21,7 +21,8 @@ doctors <- dobson::doctors |>
 ```
 
 @tbl-doctors-rates gives each group's [event rate](@pds:def-event-rate).
-In @fig-doctors-rates, smokers have the higher event rate in the first four age groups, but not in the last.
+In @fig-doctors-rates, smokers have the higher event rate in the first four age groups,
+but not in the last.
 
 ::: {#tbl-doctors-rates}
 
