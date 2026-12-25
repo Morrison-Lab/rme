@@ -22,5 +22,5 @@ $t_i$ is the $i$th failure time,
 $\est{S}_i$ is the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) at $t_i$,
 and $\samplemean{\vx}{i(j)}$ is the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean) at subject $j$'s own failure time, $t_{i(j)}$.
 The first term is 0 for a subject who doesn't fail.
-The scores and the means use the [estimated](@sds:def-estimate) [coefficients](@lads:def-linear-combination), $\evb$.
+Every quantity here uses the [estimated](@sds:def-estimate) [coefficients](@lads:def-linear-combination), $\evb$.
 :::
