@@ -1,0 +1,61 @@
+::: {#fig-needles-count-fit}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere."
+library(ggplot2)
+# expected number of participants at one count, from a fitted model
+expected_at <- function(fit, count) {
+  mu <- exp(predict(fit, type = "link"))
+  fam <- family(fit)$family
+  pmf <- if (grepl("nbinom", fam)) {
+    \(k) dnbinom(k, size = sigma(fit), mu = mu)
+  } else {
+    \(k) dpois(k, mu)
+  }
+  if (inherits(fit, "glm")) {
+    return(sum(pmf(count)))
+  }
+  p_zero <- predict(fit, type = "zprob")
+  if (grepl("truncated", fam)) {
+    positive <- (1 - p_zero) * pmf(count) / (1 - pmf(0))
+    return(sum(if (count == 0) p_zero else positive))
+  }
+  sum(p_zero * (count == 0) + (1 - p_zero) * pmf(count))
+}
+shown <- c(
+  "Poisson", "Negative binomial",
+  "Zero-inflated negative binomial", "Hurdle negative binomial"
+)
+expected <- expand.grid(count = 0:10, model = shown)
+expected$n <- mapply(
+  \(count, model) expected_at(count_fits[[as.character(model)]], count),
+  expected$count, expected$model
+)
+observed <- data.frame(
+  count = 0:10,
+  n = sapply(0:10, \(k) sum(needles_used$shared_syr == k))
+)
+ggplot(expected) +
+  aes(x = factor(count), y = n) +
+  geom_col(data = observed, fill = "gray80") +
+  geom_point(
+    aes(color = model, shape = model),
+    position = position_dodge(width = 0.6), size = 2
+  ) +
+  scale_y_sqrt() +
+  labs(
+    x = "Number of shared syringes",
+    y = "Participants (square-root scale)",
+    color = NULL, shape = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom") +
+  guides(color = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))
+```
+
+Number of participants at each number of shared syringes up to 10:
+observed in the [needle-sharing study](count-regression.qmd#example-needle-sharing) (gray bars),
+and [expected](@pds:def-expectation) under four of the models in @tbl-needles-count-aic (colored markers)
+
+:::

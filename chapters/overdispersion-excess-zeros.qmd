@@ -344,6 +344,12 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_sec-needles-hurdle-compare.qmd >}}
 
+{{< include _subfiles/count-regression/_tbl-needles-count-aic.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle-choice.qmd >}}
+
+{{< include _subfiles/count-regression/_fig-needles-count-fit.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

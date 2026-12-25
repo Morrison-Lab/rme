@@ -15,8 +15,8 @@ hpois_pmf <- dpois(hnb_y, hnb_mean0) / (1 - dpois(0, hnb_mean0))
 Take $\mean_0 = `r hnb_mean0`$ in both second parts,
 and $\rho = `r hnb_rho`$ in the [hurdle negative binomial regression model](#def-hurdle-nb-reg).
 @fig-hurdle-nb compares the [distributions](@pds:def-distribution) of a positive [count](@sds:def-count).
-A count of 6 or more has [probability](@pds:def-probability) `r round(1 - sum(hnb_pmf[1:5]), 3)` in the negative binomial version,
-and only `r round(1 - sum(hpois_pmf[1:5]), 3)` in the Poisson version.
+A count of 6 or more has [probability](@pds:def-probability) `r round(1 - sum(hnb_pmf[1:5]), 3)` in the [negative binomial](@pds:def-nb) version,
+and only `r round(1 - sum(hpois_pmf[1:5]), 3)` in the [Poisson](@pds:def-poisson) version.
 
 ::: {#fig-hurdle-nb}
 

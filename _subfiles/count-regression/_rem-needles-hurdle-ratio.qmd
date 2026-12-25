@@ -6,7 +6,7 @@
 hurdle_ratio <- exp(glmmTMB::fixef(hurdle_nb)$cond[["homelesshomeless"]])
 ```
 
-The "Fixed Effects" block of @tbl-hurdle-nb gives a [ratio](@mds:def-ratio) of `r round(hurdle_ratio, 2)` for homelessness,
+The first block of @tbl-hurdle-nb gives a [ratio](@mds:def-ratio) of `r round(hurdle_ratio, 2)` for homelessness,
 at the same values of the other [covariates](@sds:def-covariate).
 Its [confidence interval](@sds:def-confidence-interval) includes 1.
 That number compares two [means](@pds:def-expectation) *before* truncation.

@@ -1,0 +1,25 @@
+::: {#tbl-needles-count-aic}
+
+```{r}
+count_fits <- list(
+  "Poisson" = glm1,
+  "Negative binomial" = glm1_nb,
+  "Zero-inflated Poisson" = zinf_pois,
+  "Zero-inflated negative binomial" = zinf_nb,
+  "Hurdle Poisson" = hurdle_pois,
+  "Hurdle negative binomial" = hurdle_nb
+)
+stopifnot(length(unique(sapply(count_fits, nobs))) == 1)
+data.frame(
+  Model = names(count_fits),
+  Parameters = sapply(count_fits, \(fit) attr(logLik(fit), "df")),
+  AIC = sapply(count_fits, AIC)
+) |>
+  dplyr::arrange(AIC) |>
+  knitr::kable(digits = 1, row.names = FALSE)
+```
+
+[Count](@sds:def-count) models for the [needle-sharing study](count-regression.qmd#example-needle-sharing),
+from smallest to largest [AIC](@sds:def-aic)
+
+:::

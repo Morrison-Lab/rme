@@ -8,13 +8,13 @@ $$
 \Likf{\vecf{\g}, \vb}
 &= \prodto{\iobs}{\nobs} \condPr{\Outvar_\iobs = \outvari}{\vX_\iobs = \vx_\iobs, T_\iobs = t_\iobs}
 \\ &\quad \text{(independence)}
-\\ &= \sb{\prod_{\iobs : \outvari = 0} \paren{1 - \probs_{+\iobs}(\vecf{\g})}}
+\\ &= \sb{\prod_{\iobs : \outvari = 0} \sb{1 - \probs_{+\iobs}(\vecf{\g})}}
 \cdot \sb{\prod_{\iobs : \outvari > 0} \probs_{+\iobs}(\vecf{\g}) \, \Lik_{+\iobs}(\vb)}
 \\ &\quad \text{(zeros, then positive counts)}
 \ea
 $$ {#eq-sol-hurdle-lik}
 
-Its [logarithm](@mds:def-natural-log) is the log-likelihood:
+Its [logarithm](@mds:def-natural-log) is the [log-likelihood](@sds:def-loglik):
 
 $$
 \ba
