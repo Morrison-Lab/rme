@@ -24,4 +24,8 @@ defined by oral contraceptive use.
 
 ### Meet the beetles
 
+{{< include _subfiles/logistic-regression/_tbl-beetles-data.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_sec-beetles-logistic.qmd >}}

@@ -1,7 +1,3 @@
-{{< include _subfiles/logistic-regression/_tbl-beetles-data.qmd >}}
-
-{{< slidebreak >}}
-
 :::{#fig-beetles_1a}
 
 ```{r}
