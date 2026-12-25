@@ -1,0 +1,13 @@
+:::{#exr-count-design-se}
+#### The standard error that a trial of counts will have
+
+A trial assigns half of its $\nobs$ people to group 0 and the other half to group 1.
+Every person is followed for the same length of time.
+In group $k$, each person's [count](@sds:def-count) has [mean](@pds:def-expectation) $\mean_k$.
+The [variance](@pds:def-variance) of the count is $\param \mean_k$.
+A [quasipoisson regression](#def-quasipoisson) gives the [estimate](@sds:def-estimate) $\eb_1$ of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) $\b_1 = \logf{\mean_1 / \mean_0}$.
+
+Before the trial starts, we replace each group's [sum](@mds:def-summation) of counts with its [expected value](@pds:def-expectation).
+
+Find the approximate [standard error](@sds:def-SE) of $\eb_1$ after this replacement.
+:::

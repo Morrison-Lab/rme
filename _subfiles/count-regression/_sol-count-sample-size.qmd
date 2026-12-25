@@ -1,0 +1,43 @@
+:::{#sol-count-sample-size}
+In the trial of @exr-count-sample-size,
+exchanging the names of the two groups changes the sign of $\b_1$ and nothing else.
+So we suppose that $\b_1 > 0$.
+Let $s$ be the [standard error](@sds:def-SE) in @eq-thm-count-design-se.
+In a large [sample](@sds:def-sample), $\eb_1 / s$ is approximately [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\b_1 / s$ and [variance](@pds:def-variance) 1.
+The [Wald test](@sds:def-wald-test) rejects the [null hypothesis](@sds:def-null-hypothesis)
+if $\eb_1 / s$ is above $z_{1 - \alpha/2}$ or below $-z_{1 - \alpha/2}$.
+With $\b_1 > 0$, the second case is so rare
+that we ignore it:
+
+$$
+\ba
+\gamma
+&\approx \Prf{\frac{\eb_1}{s} > z_{1 - \alpha/2}}
+\\ &\quad \text{(ignore the lower tail)}
+\\ &= \Prf{\frac{\eb_1}{s} - \frac{\b_1}{s} > z_{1 - \alpha/2} - \frac{\b_1}{s}}
+\\ &\quad \text{(subtract the mean from both sides)}
+\\ &\approx 1 - \normcdf\paren{z_{1 - \alpha/2} - \frac{\b_1}{s}}
+\\ &\quad \text{(the left side is about standard Gaussian)}
+\\ &= \normcdf\paren{\frac{\b_1}{s} - z_{1 - \alpha/2}}
+\\ &\quad \text{(symmetry of the Gaussian distribution)}
+\ea
+$$ {#eq-sol-count-sample-size-power}
+
+So $\b_1 / s - z_{1 - \alpha/2}$ is approximately the [quantile](@pds:def-quantile-function) $z_\gamma$.
+We solve for $\nobs$:
+
+$$
+\ba
+\frac{\b_1}{s} - z_{1 - \alpha/2} &= z_\gamma
+\\ &\quad \text{(the quantile of the power)}
+\\ \frac{\b_1}{s} &= z_{1 - \alpha/2} + z_\gamma
+\\ &\quad \text{(add } z_{1 - \alpha/2} \text{)}
+\\ \frac{\b_1^2}{s^2} &= \paren{z_{1 - \alpha/2} + z_\gamma}^2
+\\ &\quad \text{(square both sides)}
+\\ \frac{\nobs \b_1^2}{2 \param \paren{1/\mean_0 + 1/\mean_1}} &= \paren{z_{1 - \alpha/2} + z_\gamma}^2
+\\ &\quad \text{(substitute } s^2 \text{)}
+\\ \nobs &= \frac{2 \param \paren{1/\mean_0 + 1/\mean_1} \paren{z_{1 - \alpha/2} + z_\gamma}^2}{\b_1^2}
+\\ &\quad \text{(multiply by } 2 \param \paren{1/\mean_0 + 1/\mean_1} / \b_1^2 \text{)}
+\ea
+$$ {#eq-sol-count-sample-size}
+:::

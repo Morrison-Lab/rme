@@ -1,0 +1,17 @@
+:::{#thm-count-sample-size}
+#### The trial must be larger if the counts are more dispersed or the effect is smaller
+
+A trial assigns half of its $\nobs$ people to group 0 and the other half to group 1.
+Every person is followed for the same length of time.
+In group $k$, each person's [count](@sds:def-count) has [mean](@pds:def-expectation) $\mean_k$.
+The [variance](@pds:def-variance) of the count is $\param \mean_k$.
+The [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) is $\b_1 = \logf{\mean_1 / \mean_0}$, and $\b_1 \neq 0$.
+Let $z_q$ be the $q$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
+Let $\alpha$ be the [significance level](@sds:def-significance-level) of a [Wald test](@sds:def-wald-test) of $\b_1 = 0$ in a [quasipoisson regression](#def-quasipoisson),
+and let $\gamma$ be its [power](@sds:def-power).
+In a large trial, the number of people is approximately this [product](@mds:def-product):
+
+$$
+\nobs \approx 2 \param \paren{\frac{1}{\mean_0} + \frac{1}{\mean_1}} \frac{\paren{z_{1 - \alpha/2} + z_\gamma}^2}{\b_1^2}
+$$ {#eq-thm-count-sample-size}
+:::

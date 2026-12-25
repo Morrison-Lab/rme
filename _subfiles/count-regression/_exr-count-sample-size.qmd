@@ -1,0 +1,10 @@
+:::{#exr-count-sample-size}
+#### The number of people needed to compare two mean counts
+
+In the trial of @exr-count-design-se,
+we plan a [Wald test](@sds:def-wald-test) of the [null hypothesis](@sds:def-null-hypothesis) $\b_1 = 0$ with [significance level](@sds:def-significance-level) $\alpha$.
+Suppose that $\b_1 \neq 0$.
+Let $z_q$ be the $q$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
+
+Find the $\nobs$ that gives this Wald test the [power](@sds:def-power) $\gamma$.
+:::

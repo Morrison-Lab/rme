@@ -154,6 +154,52 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< include _subfiles/count-regression/_rem-robust-small-samples.qmd >}}
 
+## Sample size for comparing two mean counts
+
+<!-- No slidebreak here: the heading shares its slide with the exr-count-design-se div. -->
+
+{{< include _subfiles/count-regression/_exr-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-count-design-se.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-count-sample-size.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-count-sample-size-book.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-count-sample-size-dispersion.qmd >}}
+
 # Zero-inflation
 
 ## Models for zero-inflated counts

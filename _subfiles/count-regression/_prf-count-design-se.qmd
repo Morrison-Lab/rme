@@ -1,0 +1,3 @@
+::: proof
+@sol-count-design-se derives this result.
+:::

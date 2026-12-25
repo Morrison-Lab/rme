@@ -1,0 +1,85 @@
+:::{#exm-count-sample-size}
+#### A trial to reduce syringe sharing
+
+@vittinghoff2e [§8.4] plan a trial of a program that aims to halve syringe sharing.
+They expect a [mean](@pds:def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it,
+with a [variance](@pds:def-variance) that is 30 times the mean.
+The [test](@sds:sec-hypothesis-tests) has [significance level](@sds:def-significance-level) 5% and should have 90% [power](@sds:def-power).
+We use @thm-count-sample-size:
+
+```{r}
+#| code-fold: show
+size_two_counts <- function(mean0, mean1, dispersion, power = 0.9, alpha = 0.05) {
+  z_sum <- qnorm(1 - alpha / 2) + qnorm(power)
+  2 * dispersion * (1 / mean0 + 1 / mean1) * z_sum^2 / log(mean1 / mean0)^2
+}
+even_size <- function(n) 2 * ceiling(n / 2)
+n_trial <- even_size(size_two_counts(10, 5, dispersion = 30))
+n_poisson <- even_size(size_two_counts(10, 5, dispersion = 1))
+```
+
+The trial needs `r n_trial` people.
+If we had assumed a [Poisson distribution](@pds:def-poisson),
+which has a dispersion of 1,
+we would have asked for only `r n_poisson`.
+
+@thm-count-sample-size rests on large-[sample](@sds:def-sample) approximations,
+and these [counts](@sds:def-count) are very skewed.
+So we check it by simulating trials with [negative binomial](@pds:def-nb) counts:
+
+```{r}
+#| code-fold: true
+simulate_power <- function(n, mean0, mean1, dispersion, n_sims = 2000) {
+  draw <- function(mean) {
+    counts <- rnbinom(n / 2 * n_sims, mu = mean, size = mean / (dispersion - 1))
+    matrix(counts, ncol = n_sims)
+  }
+  squares <- function(y) colSums(sweep(y, 2, colMeans(y))^2)
+  y0 <- draw(mean0)
+  y1 <- draw(mean1)
+  total0 <- colSums(y0)
+  total1 <- colSums(y1)
+  theta_hat <- (squares(y0) / colMeans(y0) + squares(y1) / colMeans(y1)) / (n - 2)
+  se <- sqrt(theta_hat * (1 / total0 + 1 / total1))
+  mean(abs(log(total1 / total0)) / se > qnorm(0.975))
+}
+approx_power <- function(n, mean0, mean1, dispersion) {
+  se <- planned_se(n, mean0, mean1, dispersion)
+  pnorm(abs(log(mean1 / mean0)) / se - qnorm(0.975))
+}
+set.seed(204)
+power_grid <- data.frame(n = c(100, 200, 300, n_trial, 500, 600))
+power_grid$simulated <- vapply(
+  power_grid$n, simulate_power, numeric(1),
+  mean0 = 10, mean1 = 5, dispersion = 30
+)
+power_trial <- power_grid$simulated[power_grid$n == n_trial]
+```
+
+:::: {#fig-count-sample-size}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or slightly above the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9."
+library(ggplot2)
+data.frame(n = 100:600) |>
+  dplyr::mutate(power = approx_power(n, 10, 5, 30)) |>
+  ggplot() +
+  aes(x = n, y = power) +
+  geom_line() +
+  geom_point(data = power_grid, aes(y = simulated), color = "red", size = 2) +
+  geom_vline(xintercept = n_trial, linetype = "dashed") +
+  geom_hline(yintercept = 0.9, linetype = "dashed") +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "Number of people in the trial", y = "Power") +
+  theme_bw()
+```
+
+[Power](@sds:def-power) of the trial by [sample size](@sds:def-sample),
+from @eq-sol-count-sample-size-power (line) and from simulated trials (dots)
+
+::::
+
+In @fig-count-sample-size, the simulated power with `r n_trial` people is `r sprintf("%.2f", power_trial)`,
+close to the planned 90%.
+:::

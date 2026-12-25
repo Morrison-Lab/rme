@@ -1,0 +1,11 @@
+:::{#rem-count-sample-size-dispersion}
+#### The dispersion is the hardest input to guess
+
+The number of people in @thm-count-sample-size is a multiple of the dispersion $\param$,
+so a dispersion that is really twice our guess calls for twice as many people.
+A pilot study or a published study of similar people can give an [estimate](@sds:def-estimate) of $\param$.
+The [mean](@pds:def-expectation) [counts](@sds:def-count) also depend on how long each person is followed.
+If longer [follow-up](@mds:def-follow-up) raises the mean of each group and leaves $\param$ the same, the trial needs fewer people.
+With a [negative binomial distribution](@pds:def-nb), though, the [variance](@pds:def-variance) grows faster than the mean,
+so longer follow-up helps less.
+:::

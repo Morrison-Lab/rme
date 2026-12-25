@@ -1,0 +1,18 @@
+:::{#exm-count-design-se}
+#### A trial with 100 people
+
+<!-- no-figure: the example is one line of arithmetic -->
+
+```{r}
+#| code-fold: show
+planned_se <- function(n, mean0, mean1, dispersion) {
+  sqrt(2 * dispersion / n * (1 / mean0 + 1 / mean1))
+}
+se_100 <- planned_se(100, mean0 = 10, mean1 = 5, dispersion = 30)
+se_400 <- planned_se(400, mean0 = 10, mean1 = 5, dispersion = 30)
+```
+
+Suppose that the [mean](@pds:def-expectation) [counts](@sds:def-count) are 10 and 5, with a dispersion of 30.
+By @thm-count-design-se, a trial with 100 people has a [standard error](@sds:def-SE) of about `r sprintf("%.2f", se_100)`.
+With 400 people, four times as many, the standard error is half as large: `r sprintf("%.2f", se_400)`.
+:::
