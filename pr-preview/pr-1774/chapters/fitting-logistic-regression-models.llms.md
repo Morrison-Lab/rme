@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 5:24:04 (UTC)
+Last modified: 2026-12-25: 6:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -708,9 +708,9 @@ This last expression is essentially the same as we found in [linear regression](
 >
 > **Example 3 (Score components of two observations)**  
 >
-> Suppose that a model has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors), and that we evaluate the score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{2 \times 1}$. Then each [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is $\eta_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= 0$, so each [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is $\mu_i = \pi_i = {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$.
+> Consider a model with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). Evaluate its score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{2 \times 1}$. Then each [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is $\eta_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= 0$, so each [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is $\mu_i = \pi_i = {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$.
 >
-> [Observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 = {(1, 2)}^{\top}$ and an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ($y_1 = 1$). Its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) is $\varepsilon_1 = 1 - 1/2 = 1/2$, and [Theorem 2](#thm-logistic-score-comp) gives:
+> [Observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 = {(1, 2)}^{\top}$ and an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ($y_1 = 1$). Its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) is $\varepsilon_1 = 1 - 1/2 = 1/2$. By [Theorem 2](#thm-logistic-score-comp):
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_1'}}\vphantom{\ell_1'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -725,7 +725,7 @@ This last expression is essentially the same as we found in [linear regression](
 > \end{aligned}
 > \tag{19}$$
 >
-> Observation 2 has covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 = {(1, 3)}^{\top}$ and no event ($y_2 = 0$). Its error is $\varepsilon_2 = 0 - 1/2 = -1/2$, so:
+> Observation 2 has covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 = {(1, 3)}^{\top}$ and no event ($y_2 = 0$). Its error is $\varepsilon_2 = 0 - 1/2 = -1/2$. Again by [Theorem 2](#thm-logistic-score-comp):
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_2'}}\vphantom{\ell_2'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -1000,7 +1000,7 @@ $$\begin{aligned}
 >
 > **Example 6 (Gradient of a fitted probability)**  
 >
-> Consider a model with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors), and a person whose covariate value is 2. That person has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$. Suppose that the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give the person [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta= 0$, so that $\pi= {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$. By [Theorem 4](#thm-d_pi_d_beta):
+> Consider a model with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors), and a person with a covariate value of 2. That person has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$. Suppose that the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give the person [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta= 0$, so that $\pi= {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$. By [Theorem 4](#thm-d_pi_d_beta):
 >
 > $$\begin{aligned}
 > \frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
@@ -1015,7 +1015,7 @@ $$\begin{aligned}
 > \end{aligned}
 > \tag{28}$$
 >
-> An increase of 0.01 in the coefficient of the covariate raises this person’s [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by about $0.01 \cdot 1/2 = 0.005$.
+> To first order, an increase of 0.01 in the coefficient of the covariate raises this person’s [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by $0.01 \cdot 1/2 = 0.005$.
 
 Using [Theorem 4](#thm-d_pi_d_beta):
 
