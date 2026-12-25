@@ -3,8 +3,8 @@
 #### Chain rule applied to the score component
 
 By the chain rule,
-the [score](@sds:def-score) component of observation $i$ is a combination of two gradients,
-the gradient of its [log-odds](#def-logodds) $\logodds_i$ and the gradient of its [odds](#def-odds) $\odds_i$:
+the [score](@sds:def-score) component of [observation](@sds:def-observation) $i$ combines two [derivatives](@mds:def-derivative),
+one of its [log-odds](#def-logodds) $\logodds_i$ and one of its [odds](#def-odds) $\odds_i$:
 
 $$
 \magenta{\scorevi(\vb)}

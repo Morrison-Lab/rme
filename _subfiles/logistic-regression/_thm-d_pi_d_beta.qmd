@@ -2,7 +2,7 @@
 
 #### Gradient of fitted probability w.r.t. coefficients
 
-The gradient $\derivf{\prob}{\vb}$ of the [fitted](@sds:def-fitted-model) probability $\prob$ with respect to the [coefficients](#def-linear-predictor) $\vb$
+The gradient $\derivf{\prob}{\vb}$ of the [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) $\prob$ with respect to the [coefficients](#def-linear-predictor) $\vb$
 is the [covariate vector](#def-predictors) $\vx$ times $\prob (1-\prob)$:
 
 $$
@@ -30,3 +30,7 @@ $$
 \ea
 $$ {#eq-d-pi-d-beta-proof}
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-d-pi-d-beta.qmd >}}

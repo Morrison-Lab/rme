@@ -1,7 +1,7 @@
 :::{#thm-logistic-score-comp}
 #### Score component for one observation
 
-The score component of observation $i$ is its [covariate vector](#def-predictors) times its [error](@pds:def-deviation-pop-mean)
+The score component of [observation](@sds:def-observation) $i$ is its [covariate vector](#def-predictors) times its [error](@pds:def-deviation-pop-mean)
 $\err_i \eqdef \err(\outvar_i|\vX_i=\vx_i)$:
 
 $$\ubf{\magenta{\scorevi(\vb)}}{(p+1) \times 1} = \ubf{\magenta{\vx_i}}{(p+1) \times 1} \ubf{\magenta{\err_i}}{1 \times 1}$${#eq-score-comp}

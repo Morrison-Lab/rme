@@ -3,7 +3,7 @@
 #### Score function decomposes over observations
 
 If the [observations](@sds:def-observation) are [independent](@pds:def-indpt),
-then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of one score component $\scorevi$ for each observation:
+then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of one score component for each observation:
 
 $$
 \brown{\scorev(\vb)} = \sumin \magenta{\scorevi(\vb)},

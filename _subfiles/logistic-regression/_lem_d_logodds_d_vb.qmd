@@ -2,7 +2,7 @@
 
 #### Derivative of log-odds with respect to coefficients
 
-The derivative of the [log-odds](#def-logodds) $\logodds$ with respect to the [coefficients](#def-linear-predictor) $\vb$
+The [derivative](@mds:def-derivative) of the [log-odds](#def-logodds) $\logodds$ with respect to the [coefficients](#def-linear-predictor) $\vb$
 is the [covariate vector](#def-predictors) $\vx$:
 
 $$

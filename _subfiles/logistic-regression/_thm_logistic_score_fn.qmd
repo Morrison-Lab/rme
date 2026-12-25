@@ -2,9 +2,9 @@
 
 #### Logistic-model score function
 
-The [score function](@sds:def-score) is the transposed design matrix times the vector of errors.
-Let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix), whose $i^{th}$ row is $\tp{\vx_i}$,
-and let $\ubf{\veps}{\nobs \times 1}$ be the vector of the [errors](@pds:def-deviation-pop-mean) $\eps_i$.
+The [score function](@sds:def-score) is the transposed [design matrix](@sds:def-design-matrix) times the [vector](@lads:def-column-vector) of [errors](@pds:def-deviation-pop-mean).
+Let $\ubf{\mX}{\nobs \times (p+1)}$ be the design matrix, whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+and let $\ubf{\veps}{\nobs \times 1}$ be the vector of the errors $\eps_i$.
 Then:
 
 $$
