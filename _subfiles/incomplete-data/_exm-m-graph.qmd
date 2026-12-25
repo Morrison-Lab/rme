@@ -30,13 +30,10 @@ m_graph_nodes <- data.frame(
   x = c(0, 1, 0, 1),
   y = c(1, 1, 0, 0)
 )
-m_graph_shared <- data.frame(from = c(1, 2, 3), to = c(2, 4, 4))
-m_graph_arrows <- rbind(
-  data.frame(panel = 1, m_graph_shared),
-  data.frame(panel = 2, m_graph_shared),
-  data.frame(panel = 3, m_graph_shared),
-  data.frame(panel = 2, from = 1, to = 3),
-  data.frame(panel = 3, from = 2, to = 3)
+m_graph_arrows <- data.frame(
+  panel = rep(1:3, times = c(3, 4, 4)),
+  from = c(1, 2, 3, 1, 2, 3, 1, 1, 2, 3, 2),
+  to = c(2, 4, 4, 2, 4, 4, 3, 2, 4, 4, 3)
 ) |>
   dplyr::mutate(
     panel = factor(m_graph_panels[panel], levels = m_graph_panels),

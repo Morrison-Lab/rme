@@ -51,13 +51,10 @@ plot_observed <- function(pr_obs) {
       show.legend = FALSE
     ) +
     ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00")) +
-    ggplot2::labs(
-      x = "LDL cholesterol at year 1 (mg/dL)",
-      y = "Density",
-      colour = NULL,
-      linetype = NULL
-    ) +
+    ggplot2::labs(x = "LDL cholesterol at year 1 (mg/dL)", y = "Density") +
     ggplot2::theme_bw() +
-    ggplot2::theme(legend.position = "bottom")
+    ggplot2::theme(
+      legend.position = "bottom", legend.title = ggplot2::element_blank()
+    )
 }
 ```

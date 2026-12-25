@@ -1,7 +1,7 @@
 :::{#def-complete-case-analysis}
 #### Complete-case analysis, listwise deletion
 
-<!-- wiktionary-link: no-entry: complete-case -->
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article explains it -->
 <!-- def-prose-ok: the term names a procedure, which no equation states -->
 
 A **complete-case analysis**,

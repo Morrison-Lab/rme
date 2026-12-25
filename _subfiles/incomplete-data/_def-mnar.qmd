@@ -3,7 +3,7 @@
 
 Values of $\Outvar$ are **missing not at random** (**MNAR**)
 if the [conditional probability](@pds:def-conditional-prob) of observing $\Outvar$ depends on $\Outvar$ even among people with the same $\Predvar$
-[@wikipedia_missing_data; @vittinghoff2e, Section 11.2.1.4],
+[@wiktionary_mnar; @wikipedia_missing_data; @vittinghoff2e, Section 11.2.1.4],
 so some $\predvar$ and $\outvar$ have
 
 $$

@@ -25,25 +25,20 @@ cc_groups <- c(
   "complete cases, missing at random",
   "complete cases, missing not at random"
 )
-lapply(
-  0:1,
-  function(group) {
-    rows <- hers_ldl$high_ldl == group
-    data.frame(
-      baseline = c("low baseline LDL", "high baseline LDL")[group + 1],
-      women = cc_groups,
-      mean = c(
-        mean(hers_ldl$LDL1[rows]),
-        mean_observed(hers_ldl$LDL1[rows], pr_mar[rows]),
-        mean_observed(hers_ldl$LDL1[rows], pr_mnar[rows])
-      )
-    )
-  }
+group_means <- function(pr_obs) {
+  rowsum(hers_ldl$LDL1 * pr_obs, hers_ldl$high_ldl) /
+    rowsum(pr_obs, hers_ldl$high_ldl)
+}
+baseline_groups <- c("low baseline LDL", "high baseline LDL")
+data.frame(
+  baseline = factor(rep(baseline_groups, times = 3), levels = baseline_groups),
+  women = rep(cc_groups, each = 2),
+  mean = c(
+    group_means(rep(1, nrow(hers_ldl))),
+    group_means(pr_mar),
+    group_means(pr_mnar)
+  )
 ) |>
-  dplyr::bind_rows() |>
-  dplyr::mutate(
-    baseline = factor(baseline, levels = unique(baseline))
-  ) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = baseline, y = mean, colour = women, shape = women) +
   ggplot2::geom_point(
