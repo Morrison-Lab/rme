@@ -17,5 +17,5 @@ $$ {#eq-lm-parallel-age-slope}
 
 Conclusion:
 
-$$\b_A = \frac{d}{da}\mu(m,a)$$ {#eq-lm-parallel-age-coef}
+$$\b_A = \frac{d}{da}\mean(m,a)$$ {#eq-lm-parallel-age-coef}
 :::

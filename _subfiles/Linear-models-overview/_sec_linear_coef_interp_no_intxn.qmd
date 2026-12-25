@@ -28,17 +28,9 @@ $$
 
 {{< include _subfiles/Linear-models-overview/_exr-interpret-age-slope.qmd >}}
 
-:::{.notes}
-$\beta_A$ is the slope of mean birthweight with respect to gestational age, adjusting for sex.
+{{< include _subfiles/Linear-models-overview/_notes-age-slope-diff.qmd >}}
 
-Or we can plug in the definition of slope:
-:::
-$$\regcoef_A = \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}$$ {#eq-lm-parallel-age-slope-diff}
-
-
-:::{.notes}
-Exchangeability and consistency have not been assessed; so we are not discussing potential outcomes (causality), only observed outcomes.
-:::
+{{< include _subfiles/Linear-models-overview/_notes-observed-outcomes.qmd >}}
 
 {{< slidebreak >}}
 
