@@ -1,5 +1,3 @@
-{{< include latex-macros/macros.qmd >}}
-
 ::: {#exr-prob-to-odds}
 Find a general formula for converting probabilities into [odds](#def-odds).
 :::

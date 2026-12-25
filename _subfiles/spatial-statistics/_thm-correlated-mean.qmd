@@ -1,0 +1,16 @@
+:::{#thm-correlated-mean}
+#### Positive correlation makes the variance of a mean larger
+
+Let $\nobs$ [observations](@sds:def-observation) $\dsn{\Outvar}$, at least two of them,
+have the same positive [variance](@pds:def-variance) $\varpar$.
+Let $\smean{r}$ be the average [correlation](@pds:def-correlation) over the $\nobs(\nobs-1)$ [ordered pairs](@mcs:def-ordered-pair) of different observations.
+The variance of the [mean](@sds:def-sample-mean) $\smean{\Outvar}$ is the variance for [uncorrelated](@pds:def-uncorrelated) observations,
+$\varpar / \nobs$,
+times a factor.
+A positive average correlation makes the factor larger than 1:
+
+$$
+\Var{\smean{\Outvar}} = \frac{\varpar}{\nobs} \paren{1 + (\nobs - 1) \smean{r}}
+$$ {#eq-correlated-mean}
+
+:::

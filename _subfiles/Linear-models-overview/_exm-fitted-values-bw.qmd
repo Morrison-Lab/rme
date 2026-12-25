@@ -1,0 +1,23 @@
+:::{#exm-fitted-values-bw}
+#### Fitted values for the birthweight data
+
+<!-- no-figure: the fitted values lie on the lines in the graph of this model -->
+
+If we do not give `predict()` any `newdata`,
+R uses the [covariate](Intro-to-GLMs.qmd#def-predictors) values from the original dataset,
+so the [predictions](@pds:def-prediction) are the [fitted values](#def-fitted-value):
+
+```{r}
+#| label: fitted-values-bw-predict
+#| code-fold: show
+predict(bw_lm1)
+```
+
+R also has a function that returns the fitted values directly:
+
+```{r}
+#| label: fitted-values-bw-fitted
+#| code-fold: show
+fitted(bw_lm1)
+```
+:::

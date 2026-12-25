@@ -1,0 +1,18 @@
+:::{#rem-confounders-from-data}
+#### Limits of choosing confounders from the data alone
+
+In the WCGS [data](@sds:def-data-set),
+the 10% rule in @tbl-wcgs-10pct calls no single [covariate](Intro-to-GLMs.qmd#def-predictors) a meaningful [confounder](causal-inference.qmd#def-confounder),
+while the criterion in @def-modified-disjunctive-cause includes four of them.
+@vanderweele2019principles gives several reasons not to rely on the data alone:
+
+- A [mediator](causal-inference.qmd#def-mediator) can change the [estimate](@sds:def-estimate) just as a [confounder](causal-inference.qmd#def-confounder) does,
+  and the data alone cannot tell them apart.
+- An estimate can change by 10% by chance.
+- [Odds ratios](binary-outcome-associations.qmd#def-OR) and [hazard ratios](proportional-hazards-models.qmd#def-hazard-ratio) <!-- check-forward-crossrefs: allow: names two measures; the point needs no detail about them -->
+  can change when we add a covariate
+  that is not a confounder,
+  if the [outcome](Intro-to-GLMs.qmd#def-outcome) is common.
+- The usual [confidence intervals](@sds:def-confidence-interval) are no longer valid
+  after we use the same data to choose the covariates.
+:::

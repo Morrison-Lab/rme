@@ -45,6 +45,10 @@ Please see also the list of contributors on GitHub: <https://github.com/Morrison
 
 :::
 
+## Level of these notes {.unnumbered}
+
+{{< include _subfiles/index/_sec-course-level.qmd >}}
+
 ## Using these lecture notes {.unnumbered}
 
 This website provides lecture notes for Epidemiology 204: Quantitative Epidemiology III (Statistical Models) at UC Davis.

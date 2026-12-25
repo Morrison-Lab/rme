@@ -1,0 +1,16 @@
+:::{#exm-schoenfeld-sum}
+#### The four subjects' Schoenfeld residuals add up to zero
+
+<!-- no-figure: one sum -->
+
+In @exm-schoenfeld-four, the [sum](@mds:def-summation) of the three [Schoenfeld residuals](#def-schoenfeld-residual) is
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+`r sprintf("%.3f", cox_four_schoenfeld[1])` - `r sprintf("%.3f", -cox_four_schoenfeld[2])` + `r sprintf("%.3f", cox_four_schoenfeld[3])` = 0
+$$ {#eq-cox-four-schoenfeld-sum}
+
+The sum is 0 in every fitted model without tied event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so it can't tell us whether the model fits.
+We look at how [Schoenfeld residuals](#def-schoenfeld-residual) change over time instead.
+:::

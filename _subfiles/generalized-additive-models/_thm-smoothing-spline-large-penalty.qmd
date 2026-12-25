@@ -13,6 +13,47 @@ As $\l \to \infty$, $\est{g}_\l$ converges to the ordinary least-squares line $g
 
 ::: proof
 
-This proof is the solution to @exr-smoothing-penalty, worked in @sol-smoothing-penalty.
+Write $\RSS(g) \eqdef \sumin \devof{\outvari}{g(\predvari)}^2$ and $\text{Rough}(g) \eqdef \int g^{\prime\prime}(t)^2 \, dt$,
+and let $g_{\text{line}}$ be the [least-squares](@sds:def-ols) line,
+which is unique
+because at least two of the $\predvari$ are different.
+A line has $\text{Rough}(g_{\text{line}}) = 0$.
+For every $\l > 0$:
+
+$$
+\ba
+\RSS(\est{g}_\l) + \l \text{Rough}(\est{g}_\l)
+&\le \RSS(g_{\text{line}}) + \l \text{Rough}(g_{\text{line}})
+&& \text{(} \est{g}_\l \text{ is the minimizer)}
+\\ &= \RSS(g_{\text{line}})
+&& \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
+\ea
+$$ {#eq-smoothing-spline-large-penalty-bound}
+
+Neither term on the left is negative,
+so each is at most $\RSS(g_{\text{line}})$.
+Therefore $\RSS(\est{g}_\l) \le \RSS(g_{\text{line}})$,
+and $\text{Rough}(\est{g}_\l) \le \RSS(g_{\text{line}}) / \l$,
+which goes to 0 as $\l \to \infty$.
+
+{{< slidebreak >}}
+
+By @rem-smoothing-spline-natural-cubic,
+each $\est{g}_\l$ is a [natural cubic spline](#def-natural-cubic-spline) with [knots](@lds:def-knot) at the distinct $\predvari$.
+At any $\predvar$, $\est{g}_\l(\predvar)$ is a [linear function](@mds:def-linear-function) of the values of $\est{g}_\l$ at the knots.
+Therefore,
+when those values [converge](@mds:def-convergent-sequence),
+the whole curve converges.
+The [bound](@mds:def-upper-bound) on $\RSS(\est{g}_\l)$ keeps those values in a [bounded](@mds:def-bounded) set.
+So every [sequence](@mcs:def-sequence) of penalties that goes to $\infty$ has a subsequence
+along which $\est{g}_\l$ [converges](@mds:def-convergent-sequence) to some natural cubic spline $g^*$.
+
+$\text{Rough}$ and $\RSS$ are [quadratic polynomials](@mds:def-quadratic-polynomial) in the values at the knots,
+so they are [continuous functions](@mds:def-continuous) of those values,
+and therefore $\text{Rough}(g^*) = 0$ and $\RSS(g^*) \le \RSS(g_{\text{line}})$.
+The first fact makes $g^*$ a line,
+and the second makes it the least-squares line, $g_{\text{line}}$.
+Every such subsequence has the same [limit](@mds:def-sequence-limit),
+so $\est{g}_\l$ itself converges to $g_{\text{line}}$.
 
 :::

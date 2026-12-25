@@ -1,0 +1,8 @@
+::::{#exm-basis-polynomial}
+#### Polynomial regression as a basis expansion
+
+For polynomial regression of degree $d$ (@def-polynomial-regression),
+the basis functions are the monomials
+
+$$b_k(X) = X^k, \quad k = 1, \ldots, d.$$
+::::

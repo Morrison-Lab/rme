@@ -1,0 +1,43 @@
+:::{#exm-fine-gray-cif}
+#### The model's 5-year fracture incidence for men with low bone density
+
+<!-- no-figure: one calculation at one time -->
+
+```{r}
+#| label: fine-gray-cif-by-hand
+#| code-fold: true
+base_five <- model_cif |>
+  filter(event == "Hip fracture", group == "Other men", time <= 5) |>
+  slice_max(time)
+base_cif <- round(base_five$estimate, 3)
+fracture_ratio <- round(exp(fine_gray_fits$fracture$coef[[1]]), 2)
+low_cif <- 1 - (1 - base_cif)^fracture_ratio
+# the text says that the risk ratio is the smaller of the two
+stopifnot(low_cif / base_cif < fracture_ratio)
+```
+
+In @exm-fine-gray-mros,
+the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of hip fracture of `r base_cif`,
+and the [ratio](@mds:def-ratio) of [subdistribution hazards](#def-subdist-hazard) is `r fracture_ratio`.
+By @cor-fine-gray-cif, the men with low bone density have <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
+
+$$
+\ba
+F_1(5)
+&= 1 - (1 - `r base_cif`)^{`r fracture_ratio`}
+&& \text{(substitute)}
+\\
+&= 1 - `r 1 - base_cif`^{`r fracture_ratio`}
+&& \text{(subtract)}
+\\
+&= 1 - `r sprintf("%.3f", 1 - round(low_cif, 3))`
+&& \text{(take the power)}
+\\
+&= `r sprintf("%.3f", round(low_cif, 3))`
+&& \text{(subtract)}
+\ea
+$$ {#eq-fine-gray-cif-example}
+
+The [risk ratio](@sds:def-risk-ratio) at 5 years is then `r round(round(low_cif, 3) / base_cif, 2)`,
+which is a little below the ratio of subdistribution hazards.
+:::

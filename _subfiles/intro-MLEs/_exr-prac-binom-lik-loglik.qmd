@@ -1,0 +1,37 @@
+::: {#exr-prac-binom-lik}
+#### Log-likelihood for a binomial observation
+<!-- local-definition-ok: this is the rme practice-exam copy of the sds exercise, and the id was already shared before the exercise was split -->
+(adapted from @dobson4e, Chapter 3)
+
+Let $\Outvar \sim \dBinf{\nobs, \prob}$
+([binomial distribution](@pds:def-binomial)),
+so that
+
+$$
+\condpmf{\Outvar = \outvar}{\prob}
+= \binom{\nobs}{\outvar} \prob^{\outvar} (1-\prob)^{\nobs-\outvar},
+\quad \outvar \in \{0, 1, \ldots, \nobs\}.
+$$ {#eq-prac-binom-lik-pmf}
+
+Assume $\outvar \in (0, \nobs)$,
+so the [MLE](@sds:def-mle) lies in the interior of $(0, 1)$.
+
+State the [log-likelihood](@sds:def-loglik) $\llik(\prob; \outvar)$ for a single [observation](@sds:def-observation) $\outvar$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\ba
+\llik(\prob; \outvar)
+&= \logf{\binom{\nobs}{\outvar} \prob^{\outvar} (1-\prob)^{\nobs-\outvar}}
+\\
+&= \logf{\binom{\nobs}{\outvar}} + \outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}
+\\
+&\propto \outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}
+\ea
+$$ {#eq-prac-binom-lik-loglik}
+
+:::

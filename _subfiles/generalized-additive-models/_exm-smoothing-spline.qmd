@@ -1,0 +1,19 @@
+::::{#exm-smoothing-spline}
+#### Effect of the smoothing parameter on a fitted curve
+
+Consider fitting a smoothing spline to a scatterplot of 200
+observations from a U-shaped exposure--outcome relationship.
+
+- With $\l$ very small (near zero), the fitted curve passes through
+  every point --- it wiggles through the noise and overfits.
+- With $\l$ very large, the fitted curve is a straight line ---
+  it misses the U-shape entirely.
+- At the GCV/REML-optimal $\est{\l}$, the effective degrees of freedom
+  lies somewhere between 2 (linear) and $n$ (interpolation),
+  capturing the U-shape without chasing individual data points.
+
+The optimal $\est{\l}$ is selected automatically by
+`smooth.spline(x, y)` (the default `cv = FALSE` uses GCV; pass
+`cv = TRUE` to switch to exact leave-one-out CV) or by
+`mgcv::gam(y ~ s(x), method = "REML")`.
+::::
