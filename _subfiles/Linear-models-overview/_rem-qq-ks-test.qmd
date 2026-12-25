@@ -5,7 +5,7 @@ The largest vertical gap between the [empirical CDF](https://morrison-lab.github
 is the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) of the [Kolmogorov--Smirnov test](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test).
 Don't use the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) from `ks.test()` for this comparison,
 because the normal curve uses a mean and a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd)
-that we [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the same [residuals](#def-resid-fitted).
+that we [estimated](@sds:def-estimate) from the same [standardized residuals](#def-stred).
 The [R documentation](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/ks.test.html) says that the parameters
 "must be pre-specified and not estimated from the data". <!-- check-term-links: allow: a quotation -->
 For a formal test, use the Shapiro--Wilk test,
