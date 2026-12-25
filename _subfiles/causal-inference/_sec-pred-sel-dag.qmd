@@ -36,11 +36,23 @@ when estimating the total causal effect.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_exm-collider.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_rem-collider-adjustment.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_def-collider-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-collider-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-collider-selection.qmd >}}
 
 {{< slidebreak >}}
 

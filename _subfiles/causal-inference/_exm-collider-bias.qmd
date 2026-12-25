@@ -1,0 +1,107 @@
+:::{#exm-collider-bias}
+#### A regression coefficient that comes only from collider bias
+
+Let the exposure $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third variable $\eps$
+be [independent](@pds:def-indpt) standard [normal](@pds:def-normal) variables.
+<!-- check-literal-math-letters: allow -->
+Let $L \eqdef \Predvar + \Outvar + \eps$.
+Then $\Predvar$ has no effect on $\Outvar$,
+and $L$ is a [collider](#def-collider) on the path $\Predvar \to L \leftarrow \Outvar$.
+
+A regression of $\Outvar$ on $\Predvar$ alone has [slope](@mds:def-slope) 0,
+because the mean of $\Outvar$ is 0 at every value of $\Predvar$.
+
+Now adjust for $L$.
+Given $\Predvar = \predvar$ and $L = l$,
+the [sum](@mds:def-summation) $\Outvar + \eps$ equals $l - \predvar$:
+
+<!-- check-literal-math-letters: allow -->
+$$
+\ba
+\condE{\Outvar}{\Predvar = \predvar, L = l}
+&= \condE{\Outvar}{\Predvar = \predvar, \Outvar + \eps = l - \predvar}
+&& \text{(subtract } \predvar \text{)}
+\\
+&= \condE{\Outvar}{\Outvar + \eps = l - \predvar}
+&& \text{(independence)}
+\\
+&= \frac{l - \predvar}{2}
+&& \text{(symmetry)}
+\\
+&= -\frac{1}{2} \predvar + \frac{1}{2} l
+&& \text{(distribute)}
+\ea
+$$ {#eq-collider-bias-slope}
+
+The symmetry step holds because $\Outvar$ and $\eps$ are independent with the same [distribution](@pds:def-prob-dist),
+so they have the same mean given their sum.
+Those two means add up to the sum,
+so each is half of it.
+
+In the adjusted regression,
+the [coefficient](#def-linear-predictor) of $\Predvar$ is therefore $-1/2$ (@eq-collider-bias-slope),
+although $\Predvar$ has no effect on $\Outvar$.
+All of that coefficient is [collider bias](#def-collider-bias).
+@fig-collider-bias shows both regressions in a simulated [sample](@sds:def-sample).
+
+::::{#fig-collider-bias}
+
+```{r}
+#| label: collider-bias-plot
+#| code-fold: true
+#| fig-height: 4.5
+#| fig-alt: >-
+#|   Scatterplot of the outcome against the exposure for 1,500 simulated people,
+#|   colored by the value of the collider,
+#|   which rises from the lower left corner to the upper right corner.
+#|   A dashed line for the regression without the collider is nearly flat.
+#|   Three parallel solid lines slope down,
+#|   for collider values of -2, 0 and 2 from lowest to highest.
+set.seed(343)
+collider_data <-
+  tibble::tibble(
+    exposure = rnorm(1500),
+    outcome = rnorm(1500),
+    collider = exposure + outcome + rnorm(1500)
+  )
+collider_crude <- lm(outcome ~ exposure, data = collider_data)
+collider_adjusted <- lm(outcome ~ exposure + collider, data = collider_data)
+
+collider_grid <- tidyr::expand_grid(
+  exposure = range(collider_data$exposure),
+  collider = c(-2, 0, 2)
+)
+collider_grid$outcome <- predict(collider_adjusted, collider_grid)
+
+ggplot2::ggplot(collider_data) +
+  ggplot2::aes(x = exposure, y = outcome, color = collider) +
+  ggplot2::geom_point(alpha = 0.4) +
+  ggplot2::geom_abline(
+    intercept = coef(collider_crude)[["(Intercept)"]],
+    slope = coef(collider_crude)[["exposure"]],
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(group = collider),
+    data = collider_grid,
+    linewidth = 1.5
+  ) +
+  ggplot2::scale_color_viridis_c(end = 0.9) +
+  ggplot2::labs(x = "Exposure X", y = "Outcome Y", color = "Collider L") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Simulated values of the exposure and the [outcome](#def-outcome), which are [independent](@pds:def-indpt).
+The dashed line is the [least squares](@sds:def-ols) fit without the [collider](#def-collider).
+The solid lines are the fit that adjusts for it, at collider values of -2, 0 and 2.
+
+::::
+
+In this sample,
+the coefficient of $\Predvar$ is
+`r sprintf("%.2f", coef(collider_crude)[["exposure"]])` without the collider in the model
+and `r sprintf("%.2f", coef(collider_adjusted)[["exposure"]])` with it.
+
+:::

@@ -1,0 +1,45 @@
+:::{#exm-collider}
+#### Hospital admission as a collider
+
+Locomotor disease and respiratory disease both send people to the hospital.
+If neither disease causes the other,
+hospital admission is a [collider](#def-collider) on the path between them,
+as @fig-collider-admission shows.
+
+::::{#fig-collider-admission}
+
+```{r}
+#| label: collider-admission-dag
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Diagram with three nodes.
+#|   One arrow goes from locomotor disease to hospital admission,
+#|   and one arrow goes from respiratory disease to hospital admission.
+#|   No arrow joins the two diseases.
+admission_nodes <- tibble::tribble(
+  ~x, ~y, ~label,
+  0, 1, "Locomotor\ndisease",
+  2, 1, "Respiratory\ndisease",
+  1, 0, "Hospital\nadmission"
+)
+ggplot2::ggplot(admission_nodes) +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::annotate(
+    "segment",
+    x = c(0.2, 1.8), y = c(0.75, 0.75),
+    xend = c(0.75, 1.25), yend = c(0.2, 0.2),
+    arrow = grid::arrow(length = grid::unit(0.1, "inches"))
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = label)) +
+  ggplot2::expand_limits(x = c(-0.4, 2.4), y = c(-0.3, 1.3)) +
+  ggplot2::theme_void()
+```
+
+[DAG](#sec-pred-sel-dag) for two diseases that each lead to hospital admission.
+The two arrows meet at hospital admission.
+
+::::
+
+:::
