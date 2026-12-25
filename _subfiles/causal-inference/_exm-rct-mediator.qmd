@@ -1,0 +1,113 @@
+:::{#exm-rct-mediator}
+#### Adjusting for weight loss in a randomized trial
+
+Consider a hypothetical trial that gives a diet program to half of 400 adults, chosen at random. <!-- check-term-links: allow: the example describes the random choice in plain words -->
+The program helps people lose weight, and weight loss reduces blood pressure.
+Regular exercise does both of these things too,
+and half of each group exercises:
+
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
+```{r}
+#| label: rct-mediator-data
+#| code-fold: true
+diet_trial <- tibble::tribble(
+  ~program, ~exercise, ~people, ~lost,
+  "Yes",    "Yes",     100,     90,
+  "Yes",    "No",      100,     50,
+  "No",     "Yes",     100,     50,
+  "No",     "No",      100,     10
+)
+
+knitr::kable(
+  diet_trial,
+  col.names = c("Program", "Exercises", "People", "Lost weight")
+)
+```
+
+Suppose that weight loss reduces a person's blood pressure by 5 mmHg,
+that exercise reduces it by another 10 mmHg,
+and that the program does nothing else.
+The program then has no direct effect,
+and its total effect comes only from weight loss:
+
+```{r}
+#| label: rct-mediator-values
+#| code-fold: true
+diet_groups <-
+  diet_trial |>
+  dplyr::mutate(stayed = people - lost) |>
+  tidyr::pivot_longer(c(lost, stayed), names_to = "weight", values_to = "n") |>
+  dplyr::mutate(
+    reduction = 5 * (weight == "lost") + 10 * (exercise == "Yes")
+  )
+
+diet_means <-
+  dplyr::bind_rows(
+    "Everyone" = diet_groups,
+    "Lost weight" = diet_groups[diet_groups$weight == "lost", ],
+    "Did not lose weight" = diet_groups[diet_groups$weight == "stayed", ],
+    .id = "panel"
+  ) |>
+  dplyr::summarize(
+    exercisers = sum(n[exercise == "Yes"]) / sum(n),
+    reduction = weighted.mean(reduction, n),
+    .by = c(panel, program)
+  )
+
+diet_diff <- function(panel) {
+  rows <- diet_means[diet_means$panel == panel, ]
+  rows$reduction[rows$program == "Yes"] - rows$reduction[rows$program == "No"]
+}
+diet_exercisers <- function(panel, program) {
+  rows <- diet_means$panel == panel & diet_means$program == program
+  paste0(round(100 * diet_means$exercisers[rows]), "%")
+}
+```
+
+- Among everyone, the program group's [mean](@sds:def-sample-mean) reduction
+  is `r diet_diff("Everyone")` mmHg larger.
+  This difference is the total effect.
+- Among the people who lost weight, it is
+  `r round(-diet_diff("Lost weight"), 1)` mmHg *smaller*.
+- Among the people who did not lose weight, it is also
+  `r round(-diet_diff("Did not lose weight"), 1)` mmHg smaller.
+
+So adjusting for weight loss makes the program look harmful,
+as @fig-rct-mediator shows.
+The reason is that people who lose weight without the program are mostly people who exercise:
+among those who lost weight,
+`r diet_exercisers("Lost weight", "No")` of the control group exercises,
+compared with `r diet_exercisers("Lost weight", "Yes")` of the program group.
+Weight loss is a [mediator](#def-mediator),
+but it is also a [collider](#def-collider) on the path from the program through weight loss to exercise.
+
+:::{#fig-rct-mediator}
+
+```{r}
+#| label: rct-mediator-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Bar charts of the mean blood pressure reduction by group, in three
+#|   panels. Among everyone, the program group has the larger reduction,
+#|   8.5 against 6.5 mmHg. Among people who lost weight, and among people
+#|   who did not, the program group has the smaller reduction.
+diet_means |>
+  dplyr::mutate(panel = factor(panel, levels = unique(panel))) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = program, y = reduction) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::labs(
+    x = "Diet program",
+    y = "Mean reduction (mmHg)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+Mean blood pressure reduction with and without the diet program in @exm-rct-mediator,
+among everyone and by weight loss.
+
+:::
+
+:::

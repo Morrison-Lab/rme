@@ -78,5 +78,13 @@ covariates that are **[mediators](#def-mediator)** of the treatment effect
 (i.e., variables affected by treatment)
 should generally **not** be adjusted for
 when estimating the **total** causal effect of treatment.
-Adjusting for mediators blocks part of the causal pathway
-and gives only the **direct** effect of treatment.
+Adjusting for mediators blocks part of the causal pathway.
+What is left is the **direct** effect of treatment
+only if nothing that we leave out affects both the mediator and the outcome
+[@cole2002fallibility].
+Randomizing the treatment does not ensure that condition,
+because the mediator is not randomized.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-rct-mediator.qmd >}}
