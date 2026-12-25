@@ -1,6 +1,6 @@
 ::: notes
 The blue line should be relatively flat and close to 0 here.
-The version of this plot in the `graphics` package, `plot(bw_lm2, which = 5)`,
+The version of this plot from `plot(bw_lm2, which = 5)`
 also draws dashed [contour lines](@mds:def-contour-line) where [Cook's distance](#def-cooks-distance) equals 0.5 and 1.
 [Observations](@sds:def-observation) beyond those lines have substantial influence on the fit
 (see @sec-cooks-distance).

@@ -17,6 +17,18 @@ print(qqplot_lm2_auto)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes-2.qmd >}}
 
+{{< slidebreak >}}
+
+@fig-hers-qqplot shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
+The largest [standardized residuals](#def-stred) lie far above the reference line:
+the largest is `r round(max(hers_std_resid), 1)`,
+where a [Gaussian distribution](@pds:def-normal) would give about `r round(qnorm(1 - 0.5 / n_hers_diag), 1)`.
+The smallest ones also lie above the line.
+So the right tail is longer than a Gaussian tail,
+and the left tail is shorter.
+
+{{< include _subfiles/Linear-models-overview/_fig-hers-qqplot.qmd >}}
+
 ---
 
 #### QQ plot: typical patterns

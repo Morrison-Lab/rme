@@ -1,0 +1,11 @@
+:::{#fig-hers-qqplot}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "ALT"
+autoplot(hers_lm_diag, which = 2, ncol = 1) |> print()
+```
+
+[QQ plot](@sds:def-qq-plot) of the [standardized residuals](#def-stred) of the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept)
+
+:::

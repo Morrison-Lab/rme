@@ -1,0 +1,16 @@
+:::{#fig-hers-marg-resid}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "ALT"
+tibble::tibble(resid = resid(hers_lm_diag)) |>
+  ggplot(aes(x = resid)) +
+  geom_histogram(binwidth = 10) +
+  labs(x = "Residual (mg/dL)", y = "Number of women") +
+  theme_bw()
+```
+
+[Residuals](#def-resid-fitted) of the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept),
+with bars 10 mg/dL wide, chosen to show the right tail
+
+:::

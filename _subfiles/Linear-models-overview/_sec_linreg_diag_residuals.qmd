@@ -180,6 +180,16 @@ and the vertical axis shows the residuals themselves.
 
 ## Residuals versus predictors
 
+<!-- No slidebreak here: the heading shares its slide with the def-resid-vs-predictor-plot div. -->
+
+{{< include _subfiles/Linear-models-overview/_def-resid-vs-predictor-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-vs-predictor-point.qmd >}}
+
+{{< slidebreak >}}
+
 ```{r}
 hers <- hers |>
   mutate(
