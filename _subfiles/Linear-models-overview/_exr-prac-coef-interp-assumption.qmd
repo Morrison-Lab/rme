@@ -14,8 +14,8 @@ between age and blood pressure differs between smokers and non-smokers?
 The [linear regression model](Linear-models-overview.qmd#def-lm-general-form) assumes that the [slope of](@mds:def-slope) mean blood pressure with respect to age
 is the same ($\regcoef_A$, [estimated](@sds:def-estimate) as 0.4 mmHg/year) for both smokers and non-smokers
 (*parallel slopes* or *no [interaction](Intro-to-GLMs.qmd#def-interaction)*).
-An [interaction term](Intro-to-GLMs.qmd#def-interaction-term) $\regcoef_{AC} (a \cdot c)$,
-with its own [coefficient](#def-linear-predictor) $\regcoef_{AC}$,
+An [interaction term](Intro-to-GLMs.qmd#def-interaction-term) $a \cdot c$,
+with its own [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) $\regcoef_{AC}$,
 would be needed to allow different slopes.
 
 :::
