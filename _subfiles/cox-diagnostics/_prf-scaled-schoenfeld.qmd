@@ -2,8 +2,8 @@
 Given the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) and one failure at $t_i$,
 [the probability that a given subject is the one who fails](fitting-proportional-hazards-models.qmd#lem-ph-which-subject) is the subject's share of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score).
 That result uses only the [hazards](intro-to-survival-analysis.qmd#def-hazard) at $t_i$,
-so it also applies when the coefficients change.
-Its error goes to 0 as the time step shrinks to 0.
+so it also applies when $\vb(t)$ changes over time.
+Its approximation becomes an equality as the time step shrinks to 0.
 That share uses the subject's [risk score](proportional-hazards-models.qmd#def-risk-score) at $t_i$, with the [coefficients](@lads:def-linear-combination) $\vb(t_i)$.
 So the [expected](@pds:def-expectation) [covariate vector](@sds:def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean) at $\vb(t_i)$:
 
