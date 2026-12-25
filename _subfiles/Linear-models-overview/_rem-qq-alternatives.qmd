@@ -14,7 +14,7 @@ and a [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#
 | [Empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) over [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | Uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with no smoothing | Hides the tails, where both curves are close to 0 or 1 |
 | [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) | Shows the tails clearly | Takes practice to read |
 
-Strengths and weaknesses of three plots for comparing [residuals](#def-resid-fitted) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+Strengths and weaknesses of three plots for comparing [standardized residuals](#def-stred) with a [Gaussian distribution](@pds:def-normal).
 
 ::::
 :::
