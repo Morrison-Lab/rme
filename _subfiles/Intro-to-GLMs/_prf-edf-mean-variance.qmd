@@ -1,10 +1,10 @@
 ::: proof
-We write the proof with integrals;
-for a probability mass function, replace each integral with a sum.
-Because the support does not depend on $\param$,
+We write the proof with [integrals](@mds:def-riemann-integral).
+For a [probability mass function](@pds:def-pmf), replace each integral with a [sum](@mds:def-summation).
+Because the [support](@mds:def-support) does not depend on $\param$,
 we can differentiate under the integral sign.
 
-The derivative of the density with respect to $\param$ is
+The [derivative](@mds:def-derivative) of the [density function](@pds:def-pdf) with respect to $\param$ is
 
 $$
 \ba
@@ -15,9 +15,9 @@ $$
 \\ &= f(\outvar; \param, \phi) \frac{\outvar - b'(\param)}{\phi}
 && \text{(differentiate term by term)}
 \ea
-$$
+$$ {#eq-edf-density-derivative}
 
-Every density integrates to 1, for every value of $\param$,
+Every density function [integrates](@mds:def-riemann-integral) to 1, for every value of $\param$,
 so differentiating that identity once gives the mean:
 
 $$
@@ -27,13 +27,17 @@ $$
 \\ &= \int_{\outvar \in \rangef{\Outvar}} \deriv{\param} f(\outvar; \param, \phi)\, d\outvar
 && \text{(differentiate under the integral)}
 \\ &= \int_{\outvar \in \rangef{\Outvar}} \frac{\outvar - b'(\param)}{\phi} f(\outvar; \param, \phi)\, d\outvar
-&& \text{(derivative of the density)}
+&& \text{(derivative of the density function)}
 \\ &= \frac{\E{\Outvar} - b'(\param)}{\phi}
-&& \text{(definition of expectation; the density integrates to 1)}
+&& \text{(definition of expectation; the density function integrates to 1)}
 \ea
 $$ {#eq-edf-mean-derivation}
 
-Multiplying both sides by $\phi > 0$ gives $\E{\Outvar} = b'(\param)$.
+Multiply both sides by $\phi > 0$ and rearrange:
+
+$$
+\E{\Outvar} = b'(\param)
+$$ {#eq-edf-mean-result}
 
 {{< slidebreak >}}
 
@@ -47,15 +51,18 @@ $$
 + \frac{\outvar - b'(\param)}{\phi} \deriv{\param} f(\outvar; \param, \phi)}\, d\outvar
 && \text{(product rule)}
 \\ &= \int_{\outvar \in \rangef{\Outvar}} \sb{-\frac{b''(\param)}{\phi}
-+ \frac{\paren{\outvar - b'(\param)}^2}{\phi^2}} f(\outvar; \param, \phi)\, d\outvar
-&& \text{(derivative of the density)}
-\\ &= -\frac{b''(\param)}{\phi} + \frac{\E{\paren{\Outvar - b'(\param)}^2}}{\phi^2}
-&& \text{(definition of expectation; the density integrates to 1)}
++ \frac{\devof{\outvar}{b'(\param)}^2}{\phi^2}} f(\outvar; \param, \phi)\, d\outvar
+&& \text{(derivative of the density function)}
+\\ &= -\frac{b''(\param)}{\phi} + \frac{\E{\devof{\Outvar}{b'(\param)}^2}}{\phi^2}
+&& \text{(definition of expectation; the density function integrates to 1)}
 \\ &= -\frac{b''(\param)}{\phi} + \frac{\Varf{\Outvar}}{\phi^2}
 && \text{(} b'(\param) = \E{\Outvar}\text{, so this is the variance)}
 \ea
 $$ {#eq-edf-variance-derivation}
 
-Multiplying both sides by $\phi^2$ and rearranging gives
-$\Varf{\Outvar} = \phi\, b''(\param)$.
+Multiply both sides by $\phi^2$ and rearrange:
+
+$$
+\Varf{\Outvar} = \phi\, b''(\param)
+$$ {#eq-edf-variance-result}
 :::
