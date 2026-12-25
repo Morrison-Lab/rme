@@ -1,3 +1,0 @@
-The Pearson-style approximation to @eq-logrank-stat-2grp is
-
-$$X^2 \;\approx\; \sumto{g}{2} \frac{(O_g - E_g)^2}{E_g}$$ {#eq-logrank-pearson-two-group}

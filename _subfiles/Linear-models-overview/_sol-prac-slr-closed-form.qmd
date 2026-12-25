@@ -1,38 +1,38 @@
 ::: {.solution}
 
-From the first normal equation, dividing both sides by $n$:
+From the first normal equation, dividing both sides by $\nobs$:
 
 $$
-\bar{y} = \hat\beta_0 + \hat\beta_1\bar{x}
+\outbar = \hat\beta_0 + \hat\beta_1\predbar
 \quad \Rightarrow \quad
-\hat\beta_0 = \bar{y} - \hat\beta_1\bar{x}
+\hat\beta_0 = \outbar - \hat\beta_1\predbar
 $$
 
 Substituting into the second normal equation:
 
 $$
 \ba
-\sum_{i=1}^n x_i y_i
-&= (\bar{y} - \hat\beta_1\bar{x})\sum_{i=1}^n x_i
-   + \hat\beta_1\sum_{i=1}^n x_i^2
+\sumto{i}{\nobs} \predvar_i \outvar_i
+&= (\outbar - \hat\beta_1\predbar)\sumto{i}{\nobs} \predvar_i
+   + \hat\beta_1\sumto{i}{\nobs} \predvar_i^2
 \\
-\sum_{i=1}^n x_i y_i - \bar{y}\sum_{i=1}^n x_i
-&= \hat\beta_1\paren{\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i}
+\sumto{i}{\nobs} \predvar_i \outvar_i - \outbar\sumto{i}{\nobs} \predvar_i
+&= \hat\beta_1\paren{\sumto{i}{\nobs} \predvar_i^2 - \predbar\sumto{i}{\nobs} \predvar_i}
 \\
-\sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}
-&= \hat\beta_1\paren{\sum_{i=1}^n x_i^2 - n\bar{x}^2}
+\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar
+&= \hat\beta_1\paren{\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2}
 \ea
 $$
 
 Using the identities
-$\sumn{i} x_i y_i - n\bar{x}\bar{y} = \sumn{i} (x_i - \bar{x})(y_i - \bar{y})$
+$\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar = \sumto{i}{\nobs} (\predvar_i - \predbar)(\outvar_i - \outbar)$
 and
-$\sumn{i} x_i^2 - n\bar{x}^2 = \sumn{i} (x_i - \bar{x})^2$:
+$\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2 = \sumto{i}{\nobs} (\predvar_i - \predbar)^2$:
 
 $$
 \hat\beta_1
-= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
-       {\sum_{i=1}^n (x_i - \bar{x})^2}
+= \frac{\sumto{i}{\nobs} (\predvar_i - \predbar)(\outvar_i - \outbar)}
+       {\sumto{i}{\nobs} (\predvar_i - \predbar)^2}
 $$
 
 :::

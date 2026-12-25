@@ -15,7 +15,7 @@ $$
 ::: {.proof}
 
 The maximum-likelihood [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for a logistic GLM
-set $\sumto{i}{n} x_{ij} (Y_i - \hat\mu_i) = 0$ for each covariate column $x_{\cdot j}$,
+set $\sumto{i}{\nobs} \predvar_{ij} (\Outvar_i - \hat\mu_i) = 0$ for each [covariate](Intro-to-GLMs.qmd#def-predictors) [column](@lads:def-matrix-column) $\predvar_{\cdot j}$,
 where $\hat\mu_i = \hat\pi(A_i, z_i)$ is observation $i$'s fitted risk.
 Because $A$ enters as a categorical covariate,
 the indicator column for level $a$ contributes the score equation

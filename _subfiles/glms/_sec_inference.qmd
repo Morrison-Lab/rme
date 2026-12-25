@@ -16,6 +16,8 @@ tests $H_0: \beta_j = 0$.
 ::: {#exm-chronic-inference}
 #### Comparing town and country women
 
+<!-- no-figure: one coefficient, whose interval and p-value the text gives -->
+
 In @exm-chronic-mle, the fitted means sum to
 $\sum_{i:\, x_i = 0} \est{\mu}_i = n_{\text{town}} \bar{y}_{\text{town}} = 37$
 for the town women
@@ -32,7 +34,7 @@ $$
 && \text{(Hessian of the log-likelihood)}
 \\
 &= \pmat{
-  \sumto{i}{49} \est{\mu}_i & \sum_{i:\, x_i = 1} \est{\mu}_i \\
+  \sumto{i}{49} \emean_i & \sum_{i:\, \predvar_i = 1} \emean_i \\
   \sum_{i:\, x_i = 1} \est{\mu}_i & \sum_{i:\, x_i = 1} \est{\mu}_i
 }
 && \text{(} x_i \in \{0, 1\} \text{, so } x_i^2 = x_i \text{)}

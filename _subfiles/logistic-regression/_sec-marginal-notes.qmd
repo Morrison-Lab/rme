@@ -11,9 +11,9 @@ depending on whether $Z$ is discrete or continuous:
 $$
 \E{\theta(Z)} =
 \begin{cases}
-\sum_{z \in \rangef{Z}} \theta(z)\, \P(Z=z), & Z \text{ discrete},
+\sum_{z \in \rangef{Z}} \param(z)\, \P(Z=z), & Z \text{ discrete},
 \\
-\int_{z \in \rangef{Z}} \theta(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
+\int_{z \in \rangef{Z}} \param(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
 \end{cases}
 $$ {#eq-collapsibility-lotus}
 
