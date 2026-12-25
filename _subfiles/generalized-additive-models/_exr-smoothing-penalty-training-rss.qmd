@@ -12,8 +12,8 @@ Determine the training [residual sum of squares](@sds:def-rss) of $\est{g}$ as $
 ::::{#sol-smoothing-penalty-training-rss}
 
 As $\l \to 0$,
-the [spline](#def-spline) interpolates every training point,
-so $\est{g}(\predvar_i) = \outvar_i$ for each $i$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+the [spline](#def-spline) interpolates every training point, <!-- check-term-links: allow: ordinary English in an exercise statement -->
+so $\est{g}(\predvar_i) = \outvar_i$ for each $i$.
 Each residual is then zero: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 $$

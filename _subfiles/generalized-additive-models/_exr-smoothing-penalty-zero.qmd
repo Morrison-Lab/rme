@@ -13,8 +13,8 @@ Determine the limiting form of $\est{g}$ as $\l \to 0$.
 
 As $\l \to 0$, the roughness penalty in @eq-smoothing-spline-objective vanishes.
 Only the [residual sum of squares](@sds:def-rss) is left to minimize.
-That sum is smallest
-when $g(\predvar_i) = \outvar_i$ for every [observation](@sds:def-observation). <!-- check-term-links: allow: ordinary English in an exercise statement -->
+That sum is smallest <!-- check-term-links: allow: ordinary English in an exercise statement -->
+when $g(\predvar_i) = \outvar_i$ for every [observation](@sds:def-observation).
 So $\est{g}$ becomes a function that interpolates every training point. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 ::::

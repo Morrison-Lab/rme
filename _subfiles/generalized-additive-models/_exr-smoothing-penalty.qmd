@@ -5,7 +5,7 @@ The [smoothing spline](#def-smoothing-spline) minimizes the penalized [residual 
 $$\est{g} = \argmin_g \cb{\sumin (\outvar_i - g(\predvar_i))^2 + \l \int g^{\prime\prime}(t)^2 \, dt}$$ {#eq-smoothing-spline-objective}
 
 Here $\l \ge 0$ is the penalty weight, <!-- check-term-links: allow: ordinary English in an exercise statement -->
-and $g^{\prime\prime}$ is the [second derivative](@mds:def-second-derivative) of $g$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+and $g^{\prime\prime}$ is the [second derivative](@mds:def-second-derivative) of $g$.
 
 Determine the limiting form of $\est{g}$ as $\l \to \infty$.
 

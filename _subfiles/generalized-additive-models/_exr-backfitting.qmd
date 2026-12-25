@@ -89,6 +89,6 @@ print(f"Backfitting: b1={b1:.4f}, b2={b2:.4f}")
 :::
 
 The data were simulated with true coefficients $3$ and $-1.5$, <!-- check-term-links: allow: ordinary English in an exercise statement -->
-and the backfitting [estimates](@sds:def-estimate) land close to them. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+and the backfitting [estimates](@sds:def-estimate) land close to them.
 
 ::::
