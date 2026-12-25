@@ -40,8 +40,8 @@ In return, GAMs gain:
   Each $f_j$ can be plotted on its own axis as the predicted shift in the linear predictor as $X_j$ varies, holding the other predictors fixed.
   The same partial-effect intuition that makes linear-model coefficients useful carries over.
 - **Avoidance of the curse of dimensionality.**
-  Fitting a smooth in one dimension takes $O(n)$ data;
-  fitting it in $p$ dimensions jointly takes $O(n^p)$ data.
+  If $m$ [observations](@sds:def-observation) cover the values of one predictor well enough to fit a smooth,
+  then covering the combinations of $p$ predictors as densely takes about $m^p$ observations.
   Additivity is a structural assumption that makes the problem tractable even with several predictors.
 - **Direct extension of GLM workflow.**
   The link function $g$, exponential-family likelihood, residual diagnostics, and AIC comparisons all work essentially unchanged --- GAMs are GLMs in spline coordinates.
@@ -52,9 +52,11 @@ The strict-additivity restriction can be relaxed when needed.
 The two standard escape hatches are:
 
 - **Predictor-by-factor interactions.**
-  A smooth that varies by category --- e.g. an age effect that's different for Type A and Type B behavior patterns (`dibpat`) --- is fit as $f_j(X_j) + f_{j,\text{by}}(X_j) \cdot \indicp{\text{dibpat} = \text{Type A}}$ via `s(age, by = dibpat)` in `mgcv`.
-  When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (the smooth is centered to mean zero in each level, so the level-specific intercepts have to come from somewhere else);
-  the correct idiom is:
+  A smooth that varies by category --- e.g. an age effect that's different for Type A and Type B behavior patterns (`dibpat`) --- is fit via `s(age, by = dibpat)` in `mgcv`.
+  This term gives each level its own smooth:
+  $f_A(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type A}} + f_B(\text{age}) \cdot \indicp{\text{dibpat} = \text{Type B}}$.
+  When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (the smooth is centered to mean zero in each level, so the level-specific [intercept terms](@sds:def-slr-intercept) have to come from somewhere else).
+  The correct idiom is:
   ```{r}
   gam(chol ~ dibpat + s(age, by = dibpat), data = wcgs, method = "REML")
   ```

@@ -12,13 +12,36 @@ fit_logit_gam <- gam(
   data = Wage,
   subset = (education != "1. < HS Grad")
 )
+stopifnot(fit_logit_gam$converged)
 summary(fit_logit_gam)
-
-par(mfrow = c(1, 3))
-plot(fit_logit_gam, shade = TRUE, seWithMean = TRUE,
-     trans = plogis,
-     main = "Logistic GAM (P(wage > 250k))")
 ```
+
+The smooths are on the [log-odds](binary-outcome-associations.qmd#def-logodds) scale <!-- check-term-links: allow: "scale" here means the units of the axis, not a scale parameter -->
+and leave out the [intercept term](@sds:def-slr-intercept),
+so `shift` adds it before `trans` applies the [inverse logit](binary-outcome-associations.qmd#def-expit).
+@fig-lab-gam-binary shows the result.
+
+::::{#fig-lab-gam-binary}
+
+```{r}
+#| label: lab-gam-logistic-plot-r
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Two panels of the estimated probability of a wage over $250k, with bands. Against year, from 2003 to 2009, the curve is almost flat near 0.4 percent. Against age, it is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches 7 percent."
+par(mfrow = c(1, 2))
+plot(fit_logit_gam, scheme = 1, seWithMean = TRUE,
+     shift = coef(fit_logit_gam)[["(Intercept)"]], trans = plogis,
+     ylab = "Probability of a wage over $250k")
+```
+
+[Estimated](@sds:def-estimate) [probability](@pds:def-probability) of earning more than \$250k,
+for a worker whose education ended with high school.
+In each panel, the other smooth is at its average.
+The shaded bands are two [standard errors](@sds:def-SE) on each side,
+calculated in [log-odds](binary-outcome-associations.qmd#def-logodds).
+
+::::
+
 #### Python
 ```{python}
 #| eval: false
