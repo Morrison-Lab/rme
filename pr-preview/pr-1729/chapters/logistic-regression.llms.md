@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-25: 2:40:44 (UTC)
+Last modified: 2026-12-25: 5:33:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -106,6 +106,8 @@ This content is adapted from:
 
 # 1 Introduction
 
+## 1.1 Bernoulli models for binary outcomes
+
 > **NOTE:**
 >
 > **Exercise 1** What is [logistic regression](#def-logistic-regression)?
@@ -153,7 +155,7 @@ This content is adapted from:
 > \end{cases}
 > \end{aligned}$$
 
-### 1.0.1 Logistic regression versus linear regression
+## 1.2 Logistic regression versus linear regression
 
 [Logistic regression](#def-logistic-regression) differs from linear regression, which uses the Gaussian (“normal”) distribution to model the outcome variable, conditional on the covariates.
 
@@ -176,6 +178,8 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 # 2 Introduction to logistic regression
 
+## 2.1 Lectures and videos
+
 > **TIP:**
 >
 > David Rocke’s Epi 204 lecture [*Introduction to Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-03-30.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-1%20Introduction%20to%20Logistic%20Regression.pdf)) continues from [risks and odds ratios](../chapters/binary-outcome-associations.llms.md) to [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm), the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) link, and fitting and interpreting [logistic regression models](#def-logistic-regression) in R [\[5\]](#ref-rocke2021epi204).
@@ -188,13 +192,15 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > Richard McElreath’s [*Modeling Events*](https://www.youtube.com/watch?v=RuBUVQELw-c) (Statistical Rethinking 2026, Lecture A09) accompanies Chapters 10 and 11 of McElreath [\[7\]](#ref-statrethink2e), which cover generalized linear models for binary and count outcomes. The lecture fits these models using Bayesian inference rather than the maximum likelihood estimation used in this chapter [\[8\]](#ref-mcelreath2026rethinking).
 
+## 2.2 Logistic regression with one predictor
+
 - In [the OC-MI example](../chapters/binary-outcome-associations.llms.md#exm-oc-mi), we estimated the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) and the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of MI for two groups, defined by oral contraceptive use.
 
 - If the predictor is quantitative (dose) or there is more than one predictor, the task becomes more difficult.
 
 - In this case, we will use [logistic regression](#def-logistic-regression), which is a generalization of the linear [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) you have been using that can account for a binary response instead of a continuous one.
 
-### 2.0.1 Independent binary outcomes - general
+### 2.2.1 Independent binary outcomes - general
 
 > **NOTE:**
 >
@@ -300,7 +306,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > The formula gives -1.0906 and the logarithm of the likelihood is -1.0906, so the two agree.
 
-### 2.0.2 Modeling $\pi_i$ as a function of $X_i$
+### 2.2.2 Modeling $\pi_i$ as a function of $X_i$
 
 If there are only a few distinct $X_i$ values, we can model $\pi_i$ separately for each value of $X_i$.
 
@@ -315,7 +321,7 @@ Typically, we use the $\operatorname{expit}$ inverse-link:
 
 $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\beta) \tag{1}$$
 
-### 2.0.3 Meet the beetles
+### 2.2.3 Meet the beetles
 
 > **NOTE:**
 >
@@ -361,7 +367,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.0.4 Why don’t we use linear regression?
+### 2.2.4 Why don’t we use linear regression?
 
 > **NOTE:**
 >
@@ -398,7 +404,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.0.5 Zoom out
+### 2.2.5 Zoom out
 
 > **NOTE:**
 >
@@ -412,7 +418,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.0.6 log transformation of dose?
+### 2.2.6 log transformation of dose?
 
 > **NOTE:**
 >
@@ -432,7 +438,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
-### 2.0.7 Logistic regression
+### 2.2.7 Logistic regression
 
 > **NOTE:**
 >
@@ -454,7 +460,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles).
 
-### 2.0.8 Three parts to regression models
+### 2.2.8 Three parts to regression models
 
 - What distribution does the outcome have for a specific subpopulation defined by covariates? (outcome model)
 
@@ -462,7 +468,7 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 
 - How do the covariates combine? ([linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 
-### 2.0.9 Fitting and manipulating logistic regression models in R
+### 2.2.9 Fitting and manipulating logistic regression models in R
 
 > **NOTE:**
 >
@@ -664,7 +670,7 @@ beetles_long
 
 In order to interpret [logistic regression models](#def-logistic-regression) and find their [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we will need to compute various [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative). This section compiles some useful results.
 
-### 3.0.1 Derivatives of odds function
+## 3.1 Derivatives of odds function
 
 > **NOTE:**
 >
@@ -704,7 +710,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > && \text{(substitute } \frac{1}{1-\pi} = 1+\omega\text{)}
 > \end{aligned}$$
 
-### 3.0.2 Derivatives of inverse-odds function
+## 3.2 Derivatives of inverse-odds function
 
 > **NOTE:**
 >
@@ -741,7 +747,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 > \end{aligned}$$
 
-### 3.0.3 Derivatives of logit function
+## 3.3 Derivatives of logit function
 
 > **NOTE:**
 >
@@ -810,7 +816,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > && \text{(derivative of log-odds by probability)}
 > \end{aligned}$$
 
-### 3.0.4 Derivatives of expit function
+## 3.4 Derivatives of expit function
 
 > **NOTE:**
 >
@@ -952,7 +958,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 >
 > Specifically, near dose $x = 1.7842$, a small increase of $\Delta\eta$ in the fitted log-odds corresponds to an increase of approximately $0.2389 \times \Delta\eta$ in the fitted probability of death.
 
-### 3.0.5 Summary matrix of derivatives
+## 3.5 Summary matrix of derivatives
 
 Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the **column quantity** with respect to the **row quantity**; that is, the entry in row $i$ and column $j$ is $\frac{\partial (\text{col } j)}{\partial (\text{row } i)}$.
 
