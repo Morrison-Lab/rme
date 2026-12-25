@@ -1,0 +1,15 @@
+:::{.proof}
+
+$$
+\ba
+\condp{\Outvar = \outvar}{\Predvar = \predvar, C = 1}
+&= \frac{\condp{\Outvar = \outvar, C = 1}{\Predvar = \predvar}}{\condPr{C = 1}{\Predvar = \predvar}}
+\\ &\quad \text{(definition of a conditional distribution)}
+\\ &= \frac{\condp{\Outvar = \outvar}{\Predvar = \predvar} \, \condPr{C = 1}{\Predvar = \predvar}}{\condPr{C = 1}{\Predvar = \predvar}}
+\\ &\quad \text{(conditional independence)}
+\\ &= \condp{\Outvar = \outvar}{\Predvar = \predvar}
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-cc-conditional-steps}
+
+:::

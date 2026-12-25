@@ -1,0 +1,10 @@
+:::{#rem-consistency-well-defined-treatment}
+#### Well-defined treatment and violations of consistency
+
+Consistency requires that the treatment is well-defined:
+there is only one version of treatment,
+or different versions have the same effect on the outcome.
+Violations of consistency (e.g., different doses of a drug
+being lumped together as "treated")
+can introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
+:::

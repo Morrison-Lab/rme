@@ -1,0 +1,17 @@
+:::{.proof}
+
+$$
+\ba
+\condE{\Outvar}{C = 1} - \E{\Outvar}
+&= \frac{\E{\Outvar C}}{\Prf{C = 1}} - \E{\Outvar}
+\\ &\quad \text{(} C \text{ is 0 or 1)}
+\\ &= \frac{\E{\Outvar C} - \E{\Outvar} \, \Prf{C = 1}}{\Prf{C = 1}}
+\\ &\quad \text{(common denominator)}
+\\ &= \frac{\E{\Outvar C} - \E{\Outvar} \, \E{C}}{\Prf{C = 1}}
+\\ &\quad \text{(mean of an indicator)}
+\\ &= \frac{\Covs{\Outvar}{C}}{\Prf{C = 1}}
+\\ &\quad \text{(covariance formula)}
+\ea
+$$ {#eq-cc-mean-bias-steps}
+
+:::

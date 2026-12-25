@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+
+::: proof
+As in the proof of @thm-ps-balances,
+it is enough to compare two [probabilities](@pds:def-probability) of treatment.
+Given the [potential outcomes](#def-potential-outcomes) and the score:
+
+$$
+\ba
+\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&= \condE{\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), \vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&& \text{(law of iterated expectations; $e(\vec{L})$ is a function of $\vec{L}$)} \\
+&= \condE{\condPr{\Trtvar = 1}{\vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&& \text{(exchangeability given $\vec{L}$)} \\
+&= \condE{e(\vec{L})}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&& \text{(definition of the propensity score)} \\
+&= e(\vec{L})
+&& \text{($e(\vec{L})$ is known, given itself)}
+\ea
+$$ {#eq-ps-given-outcomes}
+
+By @eq-ps-given-score,
+the probability of treatment given the score alone is also $e(\vec{L})$,
+so the two are equal.
+:::

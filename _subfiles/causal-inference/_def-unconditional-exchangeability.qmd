@@ -1,0 +1,7 @@
+:::{#def-unconditional-exchangeability}
+#### Unconditional exchangeability
+
+**Unconditional exchangeability** ($A \perp\!\!\!\perp (Y(0), Y(1))$)
+holds in perfectly [randomized trials](#sec-causal-rct).
+Exchangeability conditional on $\vec{L}$ (@def-exchangeability) requires adjusting for $\vec{L}$.
+:::

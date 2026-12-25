@@ -1,0 +1,65 @@
+:::{#exm-uranium-gls}
+#### Correlated errors add nothing once uranium is in the model
+
+<!-- no-figure: the example compares two fits in one small table -->
+
+```{r}
+#| label: uranium-gls
+#| code-fold: show
+uranium_uncorrelated <- fit_counties(log_radon ~ log_uranium, counties)
+uranium_correlated <- fit_counties(
+  log_radon ~ log_uranium, counties, by_distance
+)
+uranium_nugget <- fit_counties(
+  log_radon ~ log_uranium, counties, by_distance_nugget
+)
+closest <- min(county_distance[upper.tri(county_distance)])
+largest_correlation <- max(
+  exponential_correlation(closest, fitted_range(uranium_correlated)),
+  nugget_correlation(
+    closest, fitted_range(uranium_nugget), fitted_nugget(uranium_nugget)
+  )
+)
+```
+
+We repeat the comparison of @exm-gls-radon
+with the [natural log](@mds:def-natural-log) of uranium in the model.
+
+:::{#tbl-uranium-gls}
+
+```{r}
+#| label: uranium-gls-table
+#| code-fold: true
+slope_row <- function(fit, errors) {
+  data.frame(
+    errors = errors,
+    slope = coef(fit)[["log_uranium"]],
+    se = sqrt(vcov(fit)["log_uranium", "log_uranium"]),
+    aic = AIC(fit)
+  )
+}
+rbind(
+  slope_row(uranium_uncorrelated, "uncorrelated"),
+  slope_row(uranium_correlated, "exponential"),
+  slope_row(uranium_nugget, "exponential, nugget")
+) |>
+  knitr::kable(
+    digits = c(0, 3, 3, 1),
+    col.names = c("Errors", "Uranium coefficient", "SE", "AIC")
+  )
+```
+
+[Estimated](@sds:def-estimate) uranium [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) over the counties of Minnesota,
+with its [standard error](@sds:def-standard-error) (SE)
+and the model's [AIC](@sds:def-aic).
+
+:::
+
+In @tbl-uranium-gls,
+the three fits agree on the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) and its [standard error](@sds:def-standard-error).
+The models with [correlated](@pds:def-correlation) [errors](@pds:def-deviation-pop-mean) have the higher [AIC](@sds:def-aic),
+because they fit no better
+and have more parameters.
+Their largest [estimated](@sds:def-estimate) [correlation](@pds:def-correlation) between two counties is `r sprintf("%.3f", largest_correlation)`,
+so they treat the counties as [uncorrelated](@pds:def-uncorrelated).
+:::

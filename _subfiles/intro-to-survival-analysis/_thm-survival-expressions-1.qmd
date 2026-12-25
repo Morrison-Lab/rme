@@ -1,5 +1,12 @@
+<!-- check-example-placement: allow: the next item on the page, exm-exp-survfn, is the example -->
 :::{#thm-survival-expressions-1}
 #### Equivalent expressions for the survival function
+
+<!-- local-definition-ok: this chapter already stated this result for a time-to-event variable, in one chain with both expressions; rme#767 asks for a proof beside each such result, and pds proves the version for any random variable -->
+
+Suppose $T$ has [density](@pds:def-pdf) $p(u)$ and [cumulative distribution function](@pds:def-cdf) $F(t)$.
+Then the [survival function](#def-surv-fn) is the [integral](@mds:def-riemann-integral) of the density after $t$,
+and it is also 1 minus the cumulative distribution function:
 
 $$
 \begin{aligned}
@@ -8,4 +15,36 @@ $$
 &=1-F(t)\\
 \end{aligned}
 $$
+:::
+
+{{< slidebreak >}}
+
+:::{.proof}
+
+The first [expression](@mcs:def-expression) [integrates](@mds:def-riemann-integral) the [density function](@pds:def-pdf) over the times after $t$:
+
+$$
+\ba
+\survf{t}
+&\eqdef \Prf{T > t}
+\\ &\quad \text{(definition of the survival function)}
+\\ &= \int_{u=t}^\infty p(u) du
+\\ &\quad \text{(a density integrates to probabilities)}
+\ea
+$$ {#eq-prf-surv-density}
+
+The second expression uses the [complement rule](@pds:cor-p-neg0):
+
+$$
+\ba
+\survf{t}
+&\eqdef \Prf{T > t}
+\\ &\quad \text{(definition of the survival function)}
+\\ &= 1 - \Prf{T \le t}
+\\ &\quad \text{(complement rule)}
+\\ &= 1 - F(t)
+\\ &\quad \text{(definition of } F \text{)}
+\ea
+$$ {#eq-prf-surv-cdf}
+
 :::

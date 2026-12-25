@@ -1,0 +1,9 @@
+::: notes
+
+@thm-estimands-equal applies to a perfectly conducted [randomized trial](#sec-causal-rct).
+In observational studies,
+the [ATE](#def-ate), [ATT](#def-att), and [ATU](#def-atu) can differ,
+as @exm-estimands-differ shows.
+The choice of estimand depends on the research question.
+
+:::
