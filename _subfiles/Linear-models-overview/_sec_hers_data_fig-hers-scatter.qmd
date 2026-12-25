@@ -2,14 +2,16 @@
 
 ```{r}
 #| code-fold: true
+#| fig-alt: "Two three-dimensional scatterplots of LDL against age and BMI, side by side, for patients not taking statins and patients taking statins. In both, the points form one wide cloud over ages from about 45 to 80 and BMI values from about 15 to 55, with no clear trend in LDL."
 hers_scatter_data <- hers |>
   dplyr::filter(!is.na(age), !is.na(BMI), !is.na(LDL), !is.na(statins))
 hers_scatter_no <- hers_scatter_data |> dplyr::filter(statins == "no")
 hers_scatter_yes <- hers_scatter_data |> dplyr::filter(statins == "yes")
 
 hers_scatter_axes <- list(
-  xaxis = list(title = "Age (yr)"),
-  yaxis = list(title = "BMI (kg/m²)"),
+  camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
+  xaxis = list(title = "Age (yr)", nticks = 5),
+  yaxis = list(title = "BMI (kg/m²)", nticks = 5),
   zaxis = list(title = "LDL (mg/dL)")
 )
 
@@ -29,6 +31,8 @@ plotly::plot_ly() |>
     marker = list(size = 3, opacity = 0.5, color = "darkorange")
   ) |>
   plotly::layout(
+    legend = list(orientation = "h"),
+    margin = list(l = 0, r = 0, t = 0, b = 0),
     annotations = list(
       list(
         text = "No statins", x = 0.22, y = 0.95,
@@ -47,7 +51,8 @@ plotly::plot_ly() |>
       hers_scatter_axes,
       list(domain = list(x = c(0.52, 1), y = c(0, 1)))
     )
-  )
+  ) |>
+  add_alt_text()
 ```
 
 `hers` data (@vittinghoff2e):
