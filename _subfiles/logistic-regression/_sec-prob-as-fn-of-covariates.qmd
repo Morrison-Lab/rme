@@ -12,4 +12,4 @@ $$ {#eq-prob-fn-general}
 
 Typically, we use the $\expit$ inverse-link:
 
-$$\pi(\vec x) = \expit(\vx'\beta)$${#eq-logistic-link}
+$$\prob(\vx) = \expit(\vx \cdot \vb)$$ {#eq-logistic-link}

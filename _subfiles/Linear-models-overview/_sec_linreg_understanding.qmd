@@ -419,9 +419,9 @@ $$ {#eq-model-strat}
 Compare this stratified model (@eq-model-strat) with our interaction model, @eq-BW-lm-interact:
 
 $$
-\E{Y|A=a, S=s} = 
+\condE{\Outvar}{M=m, A=a} =
 \beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
-$$
+$$ {#eq-BW-lm-interact-again}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-17.qmd >}}
 
