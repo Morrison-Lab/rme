@@ -21,7 +21,7 @@ stopifnot(all.equal(hr_one$late, hr_one$causal(8, phi = 1)))
 ```
 
 @martinussen2020subtleties study a trial like this one.
-We use the [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) of their simulation and the time when the ratio changes,
+We use the [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) and the time of the change in their simulation,
 but fewer deaths and a different kind of [frailty](#def-frailty).
 The untreated group has a constant [hazard](intro-to-survival-analysis.qmd#def-hazard) of `r hr_one$control` deaths per [person-year](@mds:def-person-years).
 The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r hr_one$early` for the first `r hr_one$change` years,
