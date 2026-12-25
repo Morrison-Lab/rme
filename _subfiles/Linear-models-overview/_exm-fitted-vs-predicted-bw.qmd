@@ -1,0 +1,22 @@
+:::{#exm-fitted-vs-predicted-bw}
+#### Fitted versus predicted value for one `birthweight` observation
+
+Take the first observation in the `birthweight` data.
+Its fitted value comes from `bw_lm1`, which was estimated using that observation.
+To predict the same observation as if it were new,
+refit the model without it and predict at its covariate values:
+
+```{r}
+#| code-fold: false
+bw_lm1_data <- model.frame(bw_lm1)
+bw_lm1_drop1 <- update(bw_lm1, data = bw_lm1_data[-1, ])
+tibble(
+  observed = bw_lm1_data$weight[1],
+  fitted = fitted(bw_lm1)[[1]],
+  predicted_without_obs = predict(bw_lm1_drop1, newdata = bw_lm1_data[1, ])
+)
+```
+
+The fitted value is closer to the observed weight
+than the prediction from the model that never saw this observation.
+:::

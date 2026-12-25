@@ -1,0 +1,19 @@
+::: {#exr-prac-coef-interp-assumption}
+#### Assumption about age and smoking
+
+Consider the model in [Exercise @exr-prac-coef-interp].
+
+What assumption does this model make about the relationship
+between age and blood pressure for smokers versus non-smokers?
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+The [linear regression model](Linear-models-overview.qmd#def-lm-general-form) assumes that the [slope](@mds:def-slope) of mean blood pressure with respect to age <!-- check-term-links: allow: "slope of" is linked at the term "slope" -->
+is the same ($\ecoef{1} = 0.4$ mmHg/year) for both smokers and non-smokers
+(*parallel slopes* or *no [interaction](Intro-to-GLMs.qmd#def-interaction)*).
+An interaction term $\regcoef_3 \predvar_1 \predvar_2$ would be needed to allow different slopes. <!-- check-term-links: allow: carried over unchanged from the original exercise -->
+
+:::

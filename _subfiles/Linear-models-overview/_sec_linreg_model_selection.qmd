@@ -26,7 +26,7 @@ the DAG encodes hypothesized time ordering
 and causal pathways.
 This structure helps us decide
 which variables belong in the candidate model set
-before we run [stepwise](predictor-selection.qmd#sec-pred-sel-stepwise),
+before we run [stepwise](automated-predictor-selection.qmd#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 subset,
 or penalized selection methods.
 The key point
@@ -221,7 +221,7 @@ $C_p$,
 or adjusted $R^2$.
 In that sense,
 best subset selection is more exhaustive
-than one-path methods like forward or backward [stepwise selection](predictor-selection.qmd#sec-pred-sel-stepwise).
+than one-path methods like forward or backward [stepwise selection](automated-predictor-selection.qmd#sec-pred-sel-stepwise). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-2.qmd >}}
 
@@ -246,7 +246,7 @@ hers_best_subset$metrics |>
 
 ## Stepwise regression
 
-[Stepwise](predictor-selection.qmd#sec-pred-sel-stepwise) methods are another common approach.
+[Stepwise](automated-predictor-selection.qmd#sec-pred-sel-stepwise) methods are another common approach. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 Forward selection adds variables one at a time.
 Backward selection starts with the full model
 and removes variables sequentially.
@@ -262,7 +262,7 @@ olsrr::ols_step_both_aic(full_model)
 
 ## Lasso
 
-[Lasso](predictor-selection.qmd#sec-pred-sel-lasso) is a penalized regression method
+[Lasso](automated-predictor-selection.qmd#sec-pred-sel-lasso) is a penalized regression method <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 that shrinks coefficient estimates toward zero.
 It adds an $L_1$ penalty term
 to the objective function,

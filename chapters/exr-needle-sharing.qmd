@@ -1,53 +1,4 @@
-```{r}
-library(tidyverse)
-library(haven)
-needles <-
-  here::here("inst/extdata/needle_sharing.dta") |>
-  read_dta() |>
-  as_tibble() |>
-  mutate(
-    hivstat = hivstat |>
-      case_match(1 ~ "HIV+", 0 ~ "HIV-") |>
-      factor() |>
-      relevel(ref = "HIV-"),
-    polydrug = polydrug |>
-      case_match(1 ~ "multiple drugs used", 0 ~ "one drug used") |>
-      factor() |>
-      relevel(ref = "one drug used"),
-    homeless = homeless |>
-      case_match(1 ~ "homeless", 0 ~ "not homeless") |>
-      factor() |>
-      relevel(ref = "not homeless"),
-    sexabuse = sexabuse |>
-      case_match(1 ~ "yes", 0 ~ "no") |>
-      factor() |>
-      relevel(ref = "no"),
-    ethn = ethn |>
-      factor() |>
-      forcats::fct_lump_min(min = 5, other_level = "Other") |>
-      relevel(ref = "White"),
-    sex = sex |> factor() |> relevel(ref = "M")
-  ) |>
-  labelled::set_variable_labels(
-    "id" = "Participant identifier",
-    "sex" = "Biological sex (reference = Male)",
-    "ethn" = "Self-reported ethnicity (reference = White; n<5 lumped to Other)",
-    "age" = "Age at first interview (years)",
-    "dprsn_dx" = "Depression diagnosis indicator",
-    "sexabuse" = "History of sexual abuse (1 = yes, 0 = no)",
-    "shared_syr" = "Number of shared syringes (in 30 days)",
-    "hivstat" = "HIV serostatus (reference = HIV-)",
-    "hplsns" = "Hopelessness score",
-    "nivdu" = "Number of injections (in 30 days)",
-    "shsyryn" = "Shared syringe? (1 = yes, 0 = no)",
-    "sqrtnivd" = "sqrt(No. of injections in 30 days)",
-    "logshsyr" = "log(No. of shared needles)",
-    "polydrug" = "Multiple non-injection drugs used?",
-    "sqrtninj" = "sqrt(No. of injections in 30 days); duplicate of sqrtnivd",
-    "homeless" = "Homeless? (reference = not homeless)",
-    "shsyr" = "Shared needles (30 days); sparse duplicate of shared_syr"
-  )
-```
+{{< include _subfiles/count-regression/_setup-needles-data.qmd >}}
 
 ## Introduction
 
@@ -378,12 +329,7 @@ There's only one individual with `sex = Trans`,
 which unfortunately isn't enough data to analyze.
 We will remove that individual:
 
-```{r}
-#| label: remove-trans-obs
-#| code-summary: 'remove singleton observation with sex == Trans'
-needles <- needles |> filter(sex != "Trans")
-
-```
+{{< include _subfiles/count-regression/_setup-needles-drop-trans.qmd >}}
 
 ---
 
@@ -445,13 +391,9 @@ We exclude the mediator `nivdu` (discussed in @exr-nivdu-offset) and the depress
 `dprsn_dx`, whose `1`/`5` coding is undocumented in the source data and
 so cannot be interpreted.
 
+{{< include _subfiles/count-regression/_setup-needles-pois-fit.qmd >}}
+
 ```{r}
-glm1 <- glm(
-  formula = shared_syr ~ homeless +
-    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
-  family = stats::poisson,
-  data = needles
-)
 library(equatiomatic)
 equatiomatic::extract_eq(glm1)
 ```
@@ -471,30 +413,7 @@ glm1 |>
 
 ---
 
-```{r}
-#| label: needles-pois-predictions
-#| code-fold: true
-# Predicted expected counts across age for the two homelessness groups,
-# holding the other covariates at their reference levels (hplsns at its
-# median). The model has no offset, so exponentiating the linear
-# predictor gives the expected number of shared syringes directly.
-ref_lvl <- function(v) levels(glm1$model[[v]])[1]
-pred_grid <- expand.grid(
-  age = seq(min(glm1$model$age), max(glm1$model$age), length.out = 100),
-  homeless = levels(glm1$model$homeless),
-  sex = ref_lvl("sex"),
-  ethn = ref_lvl("ethn"),
-  polydrug = ref_lvl("polydrug"),
-  hivstat = ref_lvl("hivstat"),
-  sexabuse = ref_lvl("sexabuse"),
-  hplsns = median(glm1$model$hplsns)
-)
-pred_link <- predict(glm1, newdata = pred_grid, type = "link", se.fit = TRUE)
-pred_grid$shared_syr <- exp(pred_link$fit)
-# 95% intervals are computed on the log scale, then exponentiated:
-pred_grid$lower <- exp(pred_link$fit - 1.96 * pred_link$se.fit)
-pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
-```
+{{< include _subfiles/count-regression/_setup-needles-pois-predictions.qmd >}}
 
 :::{#fig-needles-pois}
 
@@ -612,7 +531,7 @@ count by `r round(irr[["hplsns"]], 2)`,
 adjusting for the other covariates.
 
 ::: {.callout-warning title="Overdispersion caveat"}
-These data are highly [overdispersed](#def-overdispersion) --- the variance far exceeds the mean ---
+These [data](@sds:def-data-set) are highly [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion) --- the [variance](@pds:def-variance) far exceeds the mean --- <!-- check-forward-crossrefs: allow: says in words what the term means, and the next page returns to this example -->
 so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small,
 and the bands in @fig-needles-pois are too narrow.
 @vittinghoff2e [§8.3.1] recommends robust standard errors or a

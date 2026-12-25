@@ -17,6 +17,8 @@ format:
 
 {{< include shared-config.qmd >}}
 
+<!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
+
 ```{r}
 include_reference_lines <- FALSE
 ```

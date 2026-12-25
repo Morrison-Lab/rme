@@ -1,0 +1,28 @@
+:::{#exm-frailty}
+#### A frailty of 2 doubles the hazard
+
+<!-- no-figure: the example is one multiplication -->
+
+```{r}
+#| label: frailty-values
+#| code-fold: true
+
+base_hazard <- 0.1
+frailties <- c(low = 0.5, high = 2)
+own_hazard <- frailties * base_hazard
+```
+
+In a hypothetical trial, suppose that treated people with [frailty](#def-frailty) 1 have [hazard](intro-to-survival-analysis.qmd#def-hazard) $g_1(t) = `r base_hazard`$ deaths per [person-year](@mds:def-person-years).
+A treated person with frailty $z = `r frailties[["high"]]`$ then has hazard
+
+$$
+\haz_1(t \given z = `r frailties[["high"]]`)
+= `r frailties[["high"]]` \times `r base_hazard`
+= `r own_hazard[["high"]]`
+$$ {#eq-exm-frailty}
+
+deaths per person-year,
+and a treated person with frailty $z = `r frailties[["low"]]`$ has hazard $`r frailties[["low"]]` \times `r base_hazard` = `r own_hazard[["low"]]`$.
+The people with high frailty tend to die first,
+so as time passes, the average frailty of the survivors in each group falls.
+:::

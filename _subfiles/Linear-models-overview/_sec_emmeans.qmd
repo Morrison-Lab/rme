@@ -32,3 +32,7 @@ such as one mean for each treatment.
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_rem-emmean-choice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-emmean-packages.qmd >}}

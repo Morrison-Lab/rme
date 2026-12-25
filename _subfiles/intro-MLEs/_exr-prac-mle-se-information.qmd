@@ -1,0 +1,17 @@
+::: {#exr-prac-mle-se-information}
+#### Observed information of the Poisson log-likelihood
+
+Consider the [Hessian](@sds:def-hessian) $\hess(\rate; \vy)$ of [Exercise @exr-prac-mle-se].
+
+Derive the observed information $I(\rate; \vy) = -\hess(\rate; \vy)$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+I(\rate; \vy) = -\hess(\rate; \vy) = \frac{\nobs\outbar}{\rate^2}
+$$ {#eq-prac-mle-se-information}
+
+:::
