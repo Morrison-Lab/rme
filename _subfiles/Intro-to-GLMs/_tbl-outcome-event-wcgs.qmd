@@ -7,17 +7,16 @@ wcgs_events |>
   dplyr::filter(typchd69 %in% c("None", "infdeath", "angina")) |>
   dplyr::slice_head(n = 1, by = typchd69) |>
   dplyr::mutate(
-    typchd69 = dplyr::case_match(
-      as.character(typchd69),
-      "None" ~ "none",
-      "infdeath" ~ "heart attack or CHD death",
-      "angina" ~ "angina"
+    typchd69 = dplyr::case_when(
+      typchd69 == "None" ~ "none",
+      typchd69 == "infdeath" ~ "heart attack or CHD death",
+      typchd69 == "angina" ~ "angina"
     )
   ) |>
   dplyr::select(id, chd69, typchd69, time169) |>
   knitr::kable()
 ```
 
-One CHD [event](#def-outcome-event), recorded in three [columns](@lads:def-matrix-column), for three men in the Western Collaborative Group Study.
+CHD, one [outcome event](#def-outcome-event), as three [outcome variables](#def-outcome) record it for three men in the Western Collaborative Group Study.
 
 ::::

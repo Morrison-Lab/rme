@@ -25,9 +25,11 @@ The [data set](@sds:def-data-set) records this one [event](#def-outcome-event) i
   the time until the event, or until the end of [follow-up](@mds:def-follow-up) for a man without one
 
 @tbl-outcome-event-wcgs shows three of the men.
-Each variable leads to a different [regression model](#def-regression-model):
-[logistic regression](logistic-regression.qmd#def-logistic-regression) for `chd69`, <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
-for example, and [survival analysis](intro-to-survival-analysis.qmd) for `time169` together with `chd69`. <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+The outcome variable that we choose decides which method we need:
+
+- [logistic regression](logistic-regression.qmd#def-logistic-regression) for `chd69` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+- [survival analysis](intro-to-survival-analysis.qmd) for `time169`, <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+  with `chd69` to say whether each time ends in an event
 
 {{< include _subfiles/Intro-to-GLMs/_tbl-outcome-event-wcgs.qmd >}}
 :::

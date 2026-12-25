@@ -12,11 +12,12 @@ People use "outcome" alone for both: <!-- check-term-links: allow: the word itse
 - "The [mean](@pds:def-expectation) of the outcome" refers to the variable, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
   because only a number has a mean.
 
-If a [binary outcome](@sds:def-binary-var) variable is coded 1 for people with the event and 0 for everyone else,
+If a [binary](@sds:def-binary-var) [outcome variable](#def-outcome) is coded 1 for people with the event and 0 for everyone else,
 the two phrases describe the same number:
 the mean of the variable is the risk of the event.
 
-In these notes, "outcome" alone means the outcome variable. <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+When you read "outcome" alone, use the sentence around it to decide which one it refers to:
+a "rare outcome" is an event, and an "outcome of 2,500 grams" is a value of a variable. <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 In probability, the word has a third meaning:
 [one way that a random procedure can end](@pds:def-experiment-outcome).
 :::
