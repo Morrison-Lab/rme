@@ -1,7 +1,7 @@
 ::::{#exm-cooks-distance-point}
 #### One line of a Cook's distance plot
 
-@fig-bw-cooks-distance is the [Cook's distance plot](#def-cooks-distance-plot) for the birthweight data.
+@fig-bw-cooks-distance is the [Cook's distance plot](#def-cooks-distance-plot) for the birthweight [data set](@sds:def-data-set).
 In the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 the first baby has [Cook's distance](#def-cooks-distance) $D_1 = `r round(cooks.distance(bw_lm2)[[1]], 2)`$.
 So the plot has a vertical line at 1,

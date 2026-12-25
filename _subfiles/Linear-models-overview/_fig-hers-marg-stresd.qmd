@@ -10,6 +10,7 @@ tibble::tibble(std_resid = hers_std_resid) |>
   theme_bw()
 ```
 
-[Standardized residuals](#def-stred) of the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept)
+[Standardized residuals](#def-stred) of the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept),
+with bars of width 0.25, chosen to show the right tail
 
 :::
