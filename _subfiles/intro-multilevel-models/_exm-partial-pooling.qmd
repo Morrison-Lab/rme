@@ -30,7 +30,23 @@ In Hennepin County, which has the most houses of the three,
 partial pooling barely changes the no-pooling estimate.
 In Lac Qui Parle County, which has the fewest,
 it changes the estimate the most.
-@fig-partial-pooling shows the three estimates.
+@fig-partial-pooling shows the three estimates,
+each with a 95% [interval](@mcs:def-interval) of 1.96 [standard deviations](@pds:def-sd) on each side.
+For complete pooling and no pooling,
+that standard deviation is the [standard error](@sds:def-SE) of the estimate.
+For partial pooling,
+it is the standard deviation of $\mean_j$ given the data,
+the [square root](@mds:def-square-root) of its [conditional variance](@pds:def-cond-variance).
+With $s$ the [standard deviation](@sds:def-sample-sd) of all $\nobs$ measurements,
+and $\evarpar$ and $\est\sigma_\alpha^2$ the [estimated](@sds:def-estimate) [variances](@pds:def-variance) within and between counties
+in the [random-intercept model](#def-one-way-re),
+these standard deviations are:
+
+- complete pooling: $s / \sqrt{\nobs}$;
+- no pooling: $\esdpar / \sqrt{\nobs_j}$, with the same $\esdpar$ for every county;
+- partial pooling: $1 / \sqrt{\nobs_j / \evarpar + 1 / \est\sigma_\alpha^2}$,
+  the value that `lme4` reports.
+  We derive it later in this section.
 
 ::::{#fig-partial-pooling}
 
@@ -38,11 +54,19 @@ it changes the estimate the most.
 #| label: radon-three-estimates-plot
 #| code-fold: true
 #| fig-alt: >
-#|   Dot plot with one row for each of three counties.
-#|   In each row the partial-pooling dot is between the other two dots
-#|   or close to them.
-#|   It is far from the no-pooling dot for Lac Qui Parle,
-#|   and almost on top of it for Hennepin.
+#|   Estimated mean log radon, with interval lines, for each of three counties.
+#|   In Lac Qui Parle, the no-pooling estimate is far to the right
+#|   with the longest line, and the partial-pooling estimate
+#|   lies between it and the complete-pooling estimate,
+#|   with a line half as long.
+#|   In Aitkin, the no-pooling estimate is to the left with a long line,
+#|   and the partial-pooling estimate is again in between.
+#|   In Hennepin, the no-pooling and partial-pooling estimates and lines
+#|   nearly coincide, and the lines are short.
+#|   The complete-pooling line is short and the same in every county.
+radon_sigma <- sigma(radon_lmer0)
+radon_sigma_county <- attr(VarCorr(radon_lmer0)$county, "stddev")[[1]]
+radon_n_three <- as.vector(radon_n[radon_three])
 radon_three_long <- data.frame(
   county = rep(radon_three, times = 3),
   method = rep(
@@ -53,11 +77,28 @@ radon_three_long <- data.frame(
     rep(radon_complete, 3),
     radon_ybar[radon_three],
     radon_partial[radon_three]
+  ),
+  se = c(
+    rep(sd(radon$log_radon) / sqrt(nrow(radon)), 3),
+    radon_sigma / sqrt(radon_n_three),
+    1 / sqrt(radon_n_three / radon_sigma^2 + 1 / radon_sigma_county^2)
   )
 )
+# lme4 reports the same conditional standard deviations:
+radon_cond_sd <- as.data.frame(ranef(radon_lmer0, condVar = TRUE))
+stopifnot(all.equal(
+  radon_three_long$se[7:9],
+  radon_cond_sd$condsd[match(radon_three, radon_cond_sd$grp)],
+  tolerance = 1e-6
+))
 ggplot2::ggplot(radon_three_long) +
   ggplot2::aes(x = log_radon, y = county, color = method, shape = method) +
-  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(
+      xmin = log_radon - 1.96 * se, xmax = log_radon + 1.96 * se
+    ),
+    position = ggplot2::position_dodge(width = 0.5)
+  ) +
   ggplot2::scale_color_manual(
     name = NULL,
     values = c("black", "#D55E00", "#0072B2")
@@ -70,7 +111,20 @@ ggplot2::ggplot(radon_three_long) +
 
 [Partial pooling](#def-partial-pooling) moves the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a county with few houses
 much more than the estimate of a county with many houses.
+Each symbol is an estimate,
+and the line through it is its 95% [interval](@mcs:def-interval).
 
 ::::
+
+The no-pooling interval is the widest in every county,
+because its estimate uses only that county's houses.
+The complete-pooling interval is the narrowest,
+but it treats all the houses as [independent](@pds:def-indpt)
+and assumes that every county has the same mean.
+If the counties differ,
+it is too narrow even for the overall mean,
+and it does not describe any one county's mean.
+The partial-pooling interval treats $\emean$, $\evarpar$, and $\est\sigma_\alpha^2$ as known,
+so it leaves out the uncertainty from [estimating](@sds:def-estimate) them.
 
 :::
