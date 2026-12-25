@@ -1,11 +1,15 @@
 ### Models superimposed on data
 
-We can graph our fitted models on each scale (probability, [odds](#def-odds),
-[log-odds](#def-logodds)).
+We can graph our fitted models on each scale (probability, [odds](binary-outcome-associations.qmd#def-odds),
+[log-odds](binary-outcome-associations.qmd#def-logodds)).
 
-The code below computes the fitted log-odds and its standard error at each age.
-It takes a [95% interval on the log-odds scale](#thm-ci-logodds),
-then [converts both limits to probabilities](#thm-ci-prob).
+To draw a confidence band around each curve,
+we compute the [fitted log-odds](#def-logodds) and its [standard error](@sds:def-SE) at each age.
+We take a [95% interval on the log-odds scale](#thm-ci-logodds),
+then [convert both limits to probabilities](#thm-ci-prob).
+The bands are pointwise:
+each interval has 95% confidence for the risk at its own age,
+not for the whole curve at once.
 
 ```{r}
 #| label: chd-fit-layers
@@ -51,9 +55,9 @@ chd_fit_layers <- list(
 
 #### probability scale
 
-@fig-fitted-probs-chd shows the fitted risks.
+@fig-fitted-probs-chd shows the [fitted risks](#def-risk-epi).
 Both bands are widest at the oldest ages,
-where the fitted risks are highest and the men are fewest.
+where the risks are highest and the men are fewest.
 
 {{< include _subfiles/logistic-regression/_fig-fitted-probs-chd.qmd >}}
 
@@ -61,7 +65,7 @@ where the fitted risks are highest and the men are fewest.
 
 #### odds scale
 
-@fig-fitted-odds-chd shows the same curves and bands on the odds scale.
+@fig-fitted-odds-chd shows the same curves and bands on the [odds scale](#def-odds).
 
 {{< include _subfiles/logistic-regression/_fig-fitted-odds-chd.qmd >}}
 
@@ -69,7 +73,7 @@ where the fitted risks are highest and the men are fewest.
 
 #### log-odds (logit) scale
 
-@fig-fitted-log-odds shows them on the log-odds scale,
-where the fitted model is a pair of straight lines.
+@fig-fitted-log-odds shows them on the [log-odds scale](#def-logodds),
+where the [fitted model](@sds:def-fitted-model) is a pair of straight lines.
 
 {{< include _subfiles/logistic-regression/_fig-fitted-log-odds.qmd >}}
