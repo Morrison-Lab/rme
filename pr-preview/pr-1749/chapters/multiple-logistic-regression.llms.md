@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -455,94 +455,95 @@ Y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vpha
 
 We can graph our fitted models on each scale (probability, [odds](../chapters/binary-outcome-associations.llms.md#def-odds), [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds)).
 
+To draw a [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) around each curve, we compute the [fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) at each age. We take a [95% interval on the log-odds scale](../chapters/fitting-logistic-regression-models.llms.md#thm-ci-logodds), then [convert both limits to probabilities](../chapters/fitting-logistic-regression-models.llms.md#thm-ci-prob). The bands are pointwise: the approximate 95% [coverage](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) applies to the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at any one age, not to the whole curve at once.
+
+Show R code
+
+``` downlit
+stopifnot(chd_glm_contrasts$converged)
+
+chd_fit_grid <- tidyr::expand_grid(
+  age = seq(min(wcgs$age), max(wcgs$age), by = 0.25),
+  dibpat = factor(levels(wcgs$dibpat), levels = levels(wcgs$dibpat))
+)
+chd_fit_link <- predict(
+  chd_glm_contrasts,
+  newdata = chd_fit_grid,
+  type = "link",
+  se.fit = TRUE
+)
+chd_fit_bands <- chd_fit_grid |>
+  mutate(
+    fitted = plogis(chd_fit_link$fit),
+    lower = plogis(chd_fit_link$fit - qnorm(0.975) * chd_fit_link$se.fit),
+    upper = plogis(chd_fit_link$fit + qnorm(0.975) * chd_fit_link$se.fit)
+  )
+
+# the same two layers go on all three figures
+chd_fit_layers <- list(
+  geom_ribbon(
+    data = chd_fit_bands,
+    aes(x = age, ymin = lower, ymax = upper, fill = dibpat),
+    alpha = 0.25,
+    inherit.aes = FALSE,
+    show.legend = FALSE
+  ),
+  geom_line(
+    data = chd_fit_bands,
+    aes(x = age, y = fitted, col = dibpat),
+    linewidth = 1,
+    inherit.aes = FALSE
+  )
+)
+```
+
 #### probability scale
+
+[Figure 4](#fig-fitted-probs-chd) shows the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi). Both bands are widest at the oldest ages, where the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are highest and the men are fewest.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> curve_type_A <- function(x) { # nolint: object_name_linter
->   chd_glm_contrasts |> predict(
->     type = "response",
->     newdata = tibble(age = x, dibpat = "Type A")
->   )
-> }
->
-> curve_type_B <- function(x) { # nolint: object_name_linter
->   chd_glm_contrasts |> predict(
->     type = "response",
->     newdata = tibble(age = x, dibpat = "Type B")
->   )
-> }
->
-> chd_plot_probs_2 <-
->   chd_plot_probs +
->   geom_function(
->     fun = curve_type_A,
->     aes(col = "Type A")
->   ) +
->   geom_function(
->     fun = curve_type_B,
->     aes(col = "Type B")
->   )
-> print(chd_plot_probs_2)
+> print(chd_plot_probs + chd_fit_layers)
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-8-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-8-1.png "Figure 4: Fitted CHD risk by age and behavior pattern (probability scale)")
+> [![Line plot of the probability of a CHD event against age, from 39 to 59 years. The fitted Type A curve lies over the fitted Type B curve at every age. Each curve rises with age and has a shaded band, and the Type A band is the wider one at older ages. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-html/fitted-probs-chd-plot-1.png)](multiple-logistic-regression_files/figure-html/fitted-probs-chd-plot-1.png "Figure 4: Fitted CHD risk by age and behavior pattern, on the probability scale, with pointwise 95% confidence bands")
 >
-> Figure 4: Fitted CHD [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by age and behavior pattern (probability scale)
+> Figure 4: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by age and behavior pattern, on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 #### odds scale
 
+[Figure 5](#fig-fitted-odds-chd) shows the same curves and bands on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds).
+
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
-> chd_plot_odds_2 <-
->   chd_plot_odds +
->   geom_function(
->     fun = curve_type_A,
->     aes(col = "Type A")
->   ) +
->   geom_function(
->     fun = curve_type_B,
->     aes(col = "Type B")
->   )
-> print(chd_plot_odds_2)
+> print(chd_plot_odds + chd_fit_layers)
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-9-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-9-1.png "Figure 5: Fitted CHD odds by age and behavior pattern (odds scale)")
+> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the odds. The fitted Type A curve and its shaded band rise faster than the fitted Type B curve and its band. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-html/fitted-odds-chd-plot-1.png)](multiple-logistic-regression_files/figure-html/fitted-odds-chd-plot-1.png "Figure 5: Fitted CHD odds by age and behavior pattern, on the odds scale, with pointwise 95% confidence bands")
 >
-> Figure 5: Fitted CHD [odds](../chapters/binary-outcome-associations.llms.md#def-odds) by age and behavior pattern (odds scale)
+> Figure 5: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [odds](../chapters/binary-outcome-associations.llms.md#def-odds) by age and behavior pattern, on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 #### log-odds (logit) scale
 
+[Figure 6](#fig-fitted-log-odds) shows them on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), where the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) is a pair of straight lines.
+
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
-> chd_plot_logit_2 <-
->   chd_plot_logit +
->   geom_function(
->     fun = curve_type_A,
->     aes(col = "Type A")
->   ) +
->   geom_function(
->     fun = curve_type_B,
->     aes(col = "Type B")
->   )
->
-> print(chd_plot_logit_2)
+> print(chd_plot_logit + chd_fit_layers)
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-10-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-10-1.png "Figure 6: Fitted CHD log-odds by age and behavior pattern (log-odds scale)")
+> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the log-odds. The two fitted curves are straight lines. Each shaded band is narrowest near the middle ages and widens toward both ends. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-html/fitted-log-odds-plot-1.png)](multiple-logistic-regression_files/figure-html/fitted-log-odds-plot-1.png "Figure 6: Fitted CHD log-odds by age and behavior pattern, on the log-odds scale, with pointwise 95% confidence bands")
 >
-> Figure 6: Fitted CHD [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by age and behavior pattern (log-odds scale)
+> Figure 6: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by age and behavior pattern, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 ### 1.2.3 Interpreting the model parameters
 
@@ -1554,7 +1555,7 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)) covers residuals, [leverage](#def-leverage-glm), and influence diagnostics for grouped and ungrouped logistic models, and [overdispersion](../chapters/count-regression.llms.md#def-overdispersion) [\[3\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Diagnostics and Goodness of Fit*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-13.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)) covers residuals, [leverage](#def-leverage-glm), and influence diagnostics for grouped and ungrouped logistic models, and [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[3\]](#ref-rocke2021epi204).
 
 > **TIP:**
 >
@@ -1665,7 +1666,7 @@ library(ggfortify)
 chd_glm_contrasts_grouped |> autoplot()
 ```
 
-[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)
+[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-16-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-16-1.png)
 
 ### 3.0.2 (Response) residuals
 
@@ -1775,7 +1776,7 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > autoplot(chd_glm_contrasts_grouped, which = 1, ncol = 1) |> print()
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)
+> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-19-1.png)
 >
 > The fan-shape is gone, and these residuals don’t show any obvious signs of model fit issues.
 
@@ -1803,7 +1804,7 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > autoplot(beetles_glm_grouped, which = 1, ncol = 1) |> print()
 > ```
 >
-> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-23-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-23-1.png)
+> [![](multiple-logistic-regression_files/figure-html/unnamed-chunk-20-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-20-1.png)
 >
 > The clear pattern in the residuals signals that the straight-line [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) model does not fit the beetle-mortality data well.
 
@@ -1829,7 +1830,7 @@ chd_glm_strat <- glm(
 autoplot(chd_glm_strat, which = 1, ncol = 1) |> print()
 ```
 
-[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-25-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-25-1.png)
+[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-22-1.png)
 
 This residuals-vs-fitted plot is meaningless: with ungrouped (individual-level) data, each covariate pattern contains only one observation ($n_k = 1$), so each residual can take only one of two possible values, both determined by the fitted probability $\hat\pi(x_k)$ (one value when $y_k = 1$ and another when $y_k = 0$). With a single binary observation per covariate pattern, the residuals have no meaningful reference distribution to assess the model fit against; this lack of a reference distribution is why [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) residuals only work for grouped data, with multiple observations per covariate pattern.
 
@@ -1882,7 +1883,7 @@ Show R code
 wcgs_resid_plot1 |> print()
 ```
 
-[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-27-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-27-1.png)
+[![](multiple-logistic-regression_files/figure-html/unnamed-chunk-24-1.png)](multiple-logistic-regression_files/figure-html/unnamed-chunk-24-1.png)
 
 #### Pearson chi-squared goodness of fit test
 
@@ -2030,7 +2031,7 @@ where $h_k$ is the leverage of covariate pattern $k$ ([Definition 8](#def-lever
 
 # 4 Diagnostics for individual-level data
 
-Single [response residuals](#def-response-residual-logistic) say little about the fit of a model when each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has one yes-or-no [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). A model with several numeric [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) usually has such patterns. [Means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and smooth curves over many people still help.
+Single [response residuals](#def-response-residual-logistic) say little about the fit of a model when each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has one yes-or-no [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). A model with several numeric [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) usually has such patterns. [Means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and smooth curves over many people still help, and so does the influence of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
 Show R code
 
@@ -2311,6 +2312,109 @@ stopifnot(chd_individual$converged)
 > > Figure 15: [Partial residuals](#def-partial-residual) for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.
 >
 > In [Figure 15](#fig-partial-residual-beetles), the dots bend around the line. The [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death doesn’t look like a straight function of dose, as [Example 11](#exm-beetles-pearson-resid) also found. A [likelihood ratio test](#def-lrt) agrees: adding the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of dose to the model gives $p = 0.005$.
+
+## 4.3 Influence on each coefficient
+
+> **NOTE:**
+>
+> **Definition 14 (dfbeta)**  
+>
+> The **dfbeta** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the change in its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ when the model is refitted without observation $i$ [\[12\]](#ref-rms2e), Equation 20.29, [\[3\]](#ref-rocke2021epi204):
+>
+> $$\text{dfbeta}_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}
+> \tag{14}$$
+>
+> where $\hat{\beta}_{j(-i)}$ is the estimate from the other observations.
+
+> **NOTE:**
+>
+> **Definition 15 (Standardized dfbeta, dfbetas)**  
+>
+> The **standardized dfbeta** (**dfbetas**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the [dfbeta](#def-dfbeta) divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ from the fit to all observations [\[12\]](#ref-rms2e), Equation 20.29:
+>
+> $$\text{dfbetas}_{ij} \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
+> \tag{15}$$
+>
+> The division lets us compare coefficients that have different units.
+
+> **NOTE:**
+>
+> **Example 18 (One man and the BMI coefficient)**  
+>
+> Show R code
+>
+> ``` downlit
+> standardized_dfbeta <- function(fit, predictor) {
+>   dfbeta(fit)[, predictor] / sqrt(vcov(fit)[predictor, predictor])
+> }
+> influence_bmi <- data.frame(
+>   bmi = wcgs_complete$bmi,
+>   chd = ifelse(wcgs_complete$chd == 1, "Yes", "No"),
+>   dfbeta = dfbeta(chd_individual)[, "bmi"],
+>   dfbetas = standardized_dfbeta(chd_individual, "bmi")
+> )
+> most_influential <- which.max(abs(influence_bmi$dfbetas))
+> chd_without_one <- update(
+>   chd_individual, data = wcgs_complete[-most_influential, ]
+> )
+> stopifnot(chd_without_one$converged)
+> bmi_coefs <- c(
+>   with = coef(chd_individual)[["bmi"]],
+>   without = coef(chd_without_one)[["bmi"]]
+> )
+> ```
+>
+> In R, [`dfbeta()`](https://rdrr.io/r/stats/influence.measures.html) doesn’t refit the model for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). It takes one step toward the new [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) instead, which is much faster and usually close.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(influence_bmi) +
+> >   ggplot2::aes(x = bmi, y = dfbetas, colour = chd, shape = chd) +
+> >   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+> >   ggplot2::geom_point(alpha = 0.6) +
+> >   ggplot2::scale_colour_manual(values = c(No = "grey50", Yes = "#D55E00")) +
+> >   ggplot2::labs(
+> >     x = "BMI (kg per square meter)", y = "dfbetas for BMI",
+> >     colour = "Heart\ndisease", shape = "Heart\ndisease"
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Values of dfbetas for the BMI coefficient against BMI, one dot per man. Most dots for men without heart disease lie near zero, and they spread down to -0.1 at high BMI. Dots for men with heart disease rise with BMI, from about -0.14 at a BMI near 20 to 0.31 for one man with a BMI near 39.](multiple-logistic-regression_files/figure-html/dfbetas-bmi-plot-1.png)](multiple-logistic-regression_files/figure-html/dfbetas-bmi-plot-1.png "Figure 16: The dfbetas for the BMI coefficient of the chd_individual model, one dot per man.")
+> >
+> > Figure 16: The [dfbetas](#def-dfbetas) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the `chd_individual` model, one dot per man.
+>
+> In [Figure 16](#fig-dfbetas-bmi), one man stands out. He has the largest BMI of all the men, 38.9, and he developed heart disease. With him, the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is 0.053, and without him it is 0.045. His [dfbeta](#def-dfbeta) from [`dfbeta()`](https://rdrr.io/r/stats/influence.measures.html) is 0.008, about the same as this change. One of 3142 men accounts for 15% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+> **NOTE:**
+>
+> **Example 19 (Counterexample: extreme but not influential)**  
+>
+> Show R code
+>
+> ``` downlit
+> highest_chol <- which.max(wcgs_complete$chol)
+> c(
+>   chol = wcgs_complete$chol[highest_chol],
+>   chd = wcgs_complete$chd[highest_chol],
+>   fitted = fitted(chd_individual)[[highest_chol]],
+>   leverage_rank = rank(-hatvalues(chd_individual))[[highest_chol]],
+>   dfbetas = standardized_dfbeta(chd_individual, "chol")[highest_chol]
+> )
+> #>          chol           chd        fitted leverage_rank  dfbetas.1351 
+> #>   645.0000000     1.0000000     0.9154859     4.0000000     0.0520645
+> ```
+>
+> The man with the highest cholesterol is far from the others, and his [leverage](#def-leverage-glm) is among the five largest. Yet his [dfbetas](#def-dfbetas) for cholesterol is only 0.05. The model gives him a high [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of heart disease, and he developed it, so taking him out changes the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) little.
+>
+> His cholesterol may still be a recording mistake, and the [Generalized Additive Models](../chapters/generalized-additive-models.llms.md) chapter leaves him out.
+
+> **NOTE:**
+>
+> *Remark 5* (Check an influential observation, don’t delete it). A large [dfbetas](#def-dfbetas) is a reason to look, not a reason to delete. First check the record for mistakes. If the values are correct, keep the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and report how the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes without it.
 
 # Summary of definitions and results
 

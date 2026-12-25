@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -574,6 +574,20 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 >
 > Without the `df` [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), the function uses the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) instead of the $t$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 
+> **NOTE:**
+>
+> *Remark 2* (A package function for the effect in each group).
+>
+> [Example 1](#exm-hers-lincom) gives the effect of hormone therapy among statin users. The function [`interactions::sim_slopes()`](https://interactions.jacob-long.com/) gives that effect at every level of a second, [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) in one call, where `pred` is the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) whose effect we want and `modx` is the second covariate:
+>
+> Show R code
+>
+> ``` downlit
+> interactions::sim_slopes(hers_ht, pred = HT, modx = statins, confint = TRUE)
+> ```
+>
+> The output has one [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and one [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for each statin group, and the result for `statins = yes` agrees with [Example 1](#exm-hers-lincom). The package calls these estimates “simple [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)”.
+
 ## 1.4 Stratified model
 
 Until now, statin use ($U$) has appeared only as the color grouping in our HERS plots; here it finally enters the model, as the stratifying variable.
@@ -731,7 +745,7 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   theme_bw()
 > ```
 >
-> [![](hers-linear-models_files/figure-html/unnamed-chunk-17-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-17-1.png "Figure 8: Residuals vs fitted values for hers_lm1 (parallel planes model)")
+> [![](hers-linear-models_files/figure-html/unnamed-chunk-18-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-18-1.png "Figure 8: Residuals vs fitted values for hers_lm1 (parallel planes model)")
 >
 > Figure 8: Residuals vs fitted values for `hers_lm1` (parallel planes model)
 
@@ -749,7 +763,7 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   theme_bw()
 > ```
 >
-> [![](hers-linear-models_files/figure-html/unnamed-chunk-18-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-18-1.png "Figure 9: QQ plot of residuals for hers_lm1 (parallel planes model)")
+> [![](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png "Figure 9: QQ plot of residuals for hers_lm1 (parallel planes model)")
 >
 > Figure 9: QQ plot of residuals for `hers_lm1` (parallel planes model)
 
@@ -781,7 +795,7 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   theme_bw()
 > ```
 >
-> [![](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-19-1.png "Figure 10: Residuals vs fitted values for hers_lm2 (interaction model)")
+> [![](hers-linear-models_files/figure-html/unnamed-chunk-20-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-20-1.png "Figure 10: Residuals vs fitted values for hers_lm2 (interaction model)")
 >
 > Figure 10: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) vs [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for `hers_lm2` (interaction model)
 
@@ -799,7 +813,7 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   theme_bw()
 > ```
 >
-> [![](hers-linear-models_files/figure-html/unnamed-chunk-20-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-20-1.png "Figure 11: QQ plot of residuals for hers_lm2 (interaction model)")
+> [![](hers-linear-models_files/figure-html/unnamed-chunk-21-1.png)](hers-linear-models_files/figure-html/unnamed-chunk-21-1.png "Figure 11: QQ plot of residuals for hers_lm2 (interaction model)")
 >
 > Figure 11: [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
 
@@ -1006,11 +1020,29 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 
 > **NOTE:**
 >
-> *Remark 2* (Choosing the weights).
+> *Remark 3* (Choosing the weights).
 >
 > In an [estimated marginal mean](#def-emmean), the weights decide which [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) the mean describes. Equal weights describe a population in which every combination of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) is equally common. That population suits a balanced experiment [\[5\]](#ref-emmeans). In an observational study, shares that match the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) or a population of interest are usually easier to interpret.
 >
 > [Predictive margins](../chapters/logistic-regression.llms.md#def-predictive-margins) go one step further: they average the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) over the people in the sample, using each person’s own [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+
+> **NOTE:**
+>
+> *Remark 4* (Other packages for estimated marginal means).
+>
+> Two other packages compute the [estimated marginal means](#def-emmean) of [Example 3](#exm-emmean):
+>
+> Show R code
+>
+> ``` downlit
+> modelbased::estimate_means(hers_ht_lm, by = "HT")
+> predictmeans::predictmeans(hers_ht_lm, modelterm = "HT", adj = "none")
+> ```
+>
+> Both use equal weights by default, so both give the same two [means](#def-emmean) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) as `emmeans()`. Both also report the age that they used, which is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). They differ in what else they print:
+>
+> - [`modelbased`](https://easystats.github.io/modelbased/) also names the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) that it averaged over, here `statins`.
+> - [`predictmeans`](https://cran.r-project.org/package=predictmeans) also marks the groups with letters. Groups that share a letter have means whose difference was not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant). That result is not evidence that the means are equal. Its [`summary()`](https://rdrr.io/r/base/summary.html) lists every comparison between two groups.
 
 # References
 

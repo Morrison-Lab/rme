@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 > **NOTE:**
 >
@@ -372,7 +372,19 @@ All details in this syllabus are subject to change throughout the quarter; any m
 
 The authoritative, continuously-updated version of this syllabus is on [Canvas](https://canvas.ucdavis.edu/courses/1077308); feel free to leave questions and comments there at any time during the quarter.
 
-# 3 Finding Employment on Campus
+# 3 Planning your next steps after Epi 204
+
+Congratulations on finishing Epi 204! Here is what we suggest next:
+
+1.  Pass the written pre-qualifying exam (PQE). This exam is the first goal for PhD students. Make a summer study schedule that starts by early July and continues steadily until the exam.
+2.  Take Epi 208, “Analysis and Interpretation of Epidemiologic Data”, if you have not taken it already.
+3.  Take the statistics courses that your research needs.
+
+You should be well prepared for many of the undergraduate STA courses numbered 100 to 199. Look for the ones whose prerequisites include nothing more advanced than STA 130B. You may also be ready for some of the graduate courses (numbered 200 and above) in STA and BST.
+
+STA 130A and STA 130B cover more than Epi 202 and Epi 203 do, so you may need to study some topics on your own first. Check each course’s prerequisites in the [UC Davis catalog](https://catalog.ucdavis.edu/courses-subject-code/sta/), and ask the instructor if you are not sure that you are ready.
+
+# 4 Finding Employment on Campus
 
 Many GGE students have mentioned that it is difficult to find TA and GSR positions. If you are trying to find a research project, please talk to me; I don’t always have opportunities to offer in my own work, but I will try to connect you with someone whose interests match yours.
 
@@ -388,7 +400,7 @@ I am also going to compile some resources here:
 
 - [Resources from Grad Studies](https://grad.ucdavis.edu/student-employment)
 
-# 4 Finding Employment After Graduating
+# 5 Finding Employment After Graduating
 
 - [UC Davis jobs: keyword “epidemiological”](https://hr.ucdavis.edu/careers/apply?format=json&keywords=epidemiological&Category%5Bcategory_id%5D=&MCampus%5B%5D=DV&MCampus%5B%5D=DVMC)
 

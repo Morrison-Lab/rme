@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2374,9 +2374,84 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
+> **Example 4 (Predicted birthweight of a boy born at 40 weeks)**  
+>
+> [Model 1](#eq-lm-parallel) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) birthweight from sex and gestational age. A boy born at 40 weeks has $m = 1$ and $a = 40$.
+>
+> Show R code
+>
+> ``` downlit
+> x <- c(1, 1, 40)
+> b_hat <- coef(bw_lm1)
+> sum(x * b_hat)
+> #> [1] 3225.49
+> ```
+>
+> With the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) rounded to one decimal place, the [predicted value](#def-predicted-value) is:
+>
+> $$\begin{aligned}
+> \hat{y}
+> &= \hat{\beta}_{0} \cdot 1 + \hat{\beta}_{M} \cdot 1 + \hat{\beta}_{A} \cdot 40
+> && \text{(set } m = 1 \text{ and } a = 40 \text{)} \\
+> &\approx -1773.3 + 163.0 + 120.9 \cdot 40
+> && \text{(substitute the rounded estimates)} \\
+> &= -1773.3 + 163.0 + 4836.0
+> && \text{(multiply)} \\
+> &= 3225.7
+> && \text{(add)}
+> \end{aligned}
+> \tag{17}$$
+>
+> Without rounding the coefficients, the answer is 3225.5 grams.
+>
+> [`predict()`](https://rdrr.io/r/stats/predict.html) does the same calculation:
+>
+> Show R code
+>
+> ``` downlit
+> new_boy <- tibble(age = 40, sex = "male")
+> bw_lm1 |> predict(newdata = new_boy)
+> #>       1 
+> #> 3225.49
+> ```
+
+> **NOTE:**
+>
 > **Definition 4 (Fitted value)** For a given dataset $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})$ and corresponding fitted model $\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})$, the **fitted value** of $y_i$ is the predicted value (see [Definition 3](#def-predicted-value)) of $y$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ using the estimated parameters $\hat{\beta}$:
 >
 > $$\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}$$
+
+> **NOTE:**
+>
+> **Example 5 (Fitted values for the birthweight data)**  
+>
+> If we do not give [`predict()`](https://rdrr.io/r/stats/predict.html) any `newdata`, R uses the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values from the original dataset, so the [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) are the [fitted values](#def-fitted-value):
+>
+> Show R code
+>
+> ``` downlit
+> predict(bw_lm1)
+> #>       1       2       3       4       5       6       7       8       9      10 
+> #> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
+> #>      11      12      13      14      15      16      17      18      19      20 
+> #> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
+> #>      21      22      23      24 
+> #> 3225.49 2941.56 2983.70 3062.45
+> ```
+>
+> R also has a function that returns the fitted values directly:
+>
+> Show R code
+>
+> ``` downlit
+> fitted(bw_lm1)
+> #>       1       2       3       4       5       6       7       8       9      10 
+> #> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
+> #>      11      12      13      14      15      16      17      18      19      20 
+> #> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
+> #>      21      22      23      24 
+> #> 3225.49 2941.56 2983.70 3062.45
+> ```
 
 > **NOTE:**
 >
@@ -2389,7 +2464,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 4 (Fitted versus predicted value for one `birthweight` observation)** Take the first observation in the `birthweight` data. Its fitted value comes from `bw_lm1`, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:
+> **Example 6 (Fitted versus predicted value for one `birthweight` observation)** Take the first observation in the `birthweight` data. Its fitted value comes from `bw_lm1`, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:
 >
 > ``` downlit
 > bw_lm1_data <- model.frame(bw_lm1)
@@ -2403,105 +2478,59 @@ $$\begin{aligned}
 >
 > The fitted value is closer to the observed weight than the prediction from the model that never saw this observation.
 
-------------------------------------------------------------------------
-
-#### Example: prediction for the `birthweight` data
-
-Show R code
-
-``` downlit
-x <- c(1, 1, 40)
-sum(x * coef(bw_lm1))
-#> [1] 3225.49
-```
-
-R has built-in functions for prediction:
-
-Show R code
-
-``` downlit
-x <- tibble(age = 40, sex = "male")
-bw_lm1 |> predict(newdata = x)
-#>       1 
-#> 3225.49
-```
-
-If you don’t provide `newdata`, R will use the covariate values from the original dataset:
-
-Show R code
-
-``` downlit
-predict(bw_lm1)
-#>       1       2       3       4       5       6       7       8       9      10 
-#> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
-#>      11      12      13      14      15      16      17      18      19      20 
-#> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
-#>      21      22      23      24 
-#> 3225.49 2941.56 2983.70 3062.45
-```
-
-These special predictions are called the **fitted values** of the dataset (see [Definition 4](#def-fitted-value)).
-
-R has an extra function to get these values:
-
-Show R code
-
-``` downlit
-fitted(bw_lm1)
-#>       1       2       3       4       5       6       7       8       9      10 
-#> 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 
-#>      11      12      13      14      15      16      17      18      19      20 
-#> 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 
-#>      21      22      23      24 
-#> 3225.49 2941.56 2983.70 3062.45
-```
-
 # Exercises
 
 > **NOTE:**
 >
 > **Exercise 15 (Likelihood for simple linear regression)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapter 6, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
-> Suppose $Y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)$, where $\mu_i = \beta_0 + \beta_1 x_i$.
+> Suppose $y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)$, where $\mu_i = \beta_0 + \beta_1 x_i$.
 >
-> **(a)** Write the likelihood $\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for observed data $(y_i, x_i)$, $i = 1, \ldots, n$.
->
-> **(b)** Write the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and show it simplifies to
->
-> $$\ell
-> = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
->   - \frac{1}{2\sigma^2}\text{RSS},$$
->
-> where $\text{RSS} = \sum_{i=1}^n (y_i - \mu_i)^2$.
->
-> **(c)** Explain why maximizing $\ell$ over $(\beta_0, \beta_1)$ is equivalent to minimizing $\text{RSS}$.
+> State the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for observed data $(y_i, x_i)$, $i = 1, \ldots, n$.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
->
-> $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> = \prod_{i=1}^n (2\pi\sigma^2)^{-1/2}
->   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}$$
+> *Solution*. $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
+>   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
+> \tag{18}$$
 >
 > where $\mu_i = \beta_0 + \beta_1 x_i$.
+
+> **NOTE:**
 >
-> **(b)**
+> **Exercise 16 (Log-likelihood for simple linear regression)** Consider the model and the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of [Exercise 15](#exr-prac-linreg-lik), and let $\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this model simplifies to
 >
-> $$\begin{aligned}
+> $$\ell
+> = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+>   - \frac{1}{2\sigma^2}\operatorname{RSS}.
+> \tag{19}$$
+>
+> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 19](#eq-prac-linreg-lik-simplified).
+
+> **NOTE:**
+>
+> *Solution*. $$\begin{aligned}
 > \ell
-> &= \sum_{i=1}^n {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
+> &= \sum_{i=1}^{n} {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
 > \\
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
->    - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \mu_i)^2
+>    - \frac{1}{2\sigma^2}\sum_{i=1}^{n} (y_i - \mu_i)^2
 > \\
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
->    - \frac{\text{RSS}}{2\sigma^2}
-> \end{aligned}$$
+>    - \frac{\operatorname{RSS}}{2\sigma^2}
+> \end{aligned}
+> \tag{20}$$
+
+> **NOTE:**
 >
-> **(c)**
+> **Exercise 17 (Maximizing the log-likelihood over the coefficients)** Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$ of [Exercise 16](#exr-prac-linreg-lik-log), with [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$.
 >
-> Since $-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}$ does not depend on $\beta_0$ or $\beta_1$, and $\sigma^2 > 0$, maximizing $\ell$ over $(\beta_0, \beta_1)$ is equivalent to maximizing $-\frac{\text{RSS}}{2\sigma^2}$, which is equivalent to minimizing $\text{RSS}$.
+> Explain why maximizing $\ell$ over the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $(\beta_0, \beta_1)$ is equivalent to minimizing $\operatorname{RSS}$.
+
+> **NOTE:**
+>
+> *Solution*. Since $-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}$ does not depend on $\beta_0$ or $\beta_1$, and $\sigma^2 > 0$, maximizing $\ell$ over $(\beta_0, \beta_1)$ is equivalent to maximizing $-\frac{\operatorname{RSS}}{2\sigma^2}$, which is equivalent to minimizing $\operatorname{RSS}$.
 >
 > This equivalence shows that for Gaussian errors, the **[maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)** equals the **[ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimator**.
 
@@ -2509,7 +2538,7 @@ fitted(bw_lm1)
 
 > **NOTE:**
 >
-> **Exercise 16 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
+> **Exercise 18 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
 > Using the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 15](#exr-prac-linreg-lik), derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\beta_0$ and $\beta_1$. Specifically, compute $\frac{\partial \ell}{\partial \beta_0} = 0$ and $\frac{\partial \ell}{\partial \beta_1} = 0$, and show they are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
@@ -2562,7 +2591,7 @@ fitted(bw_lm1)
 
 > **NOTE:**
 >
-> **Exercise 17 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 16](#exr-prac-linreg-score), show that the closed-form solutions are:
+> **Exercise 19 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 18](#exr-prac-linreg-score), show that the closed-form solutions are:
 >
 > $$\begin{aligned}
 > \hat\beta_1 &= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
@@ -2603,46 +2632,69 @@ fitted(bw_lm1)
 
 > **NOTE:**
 >
-> **Exercise 18 (Interpreting regression coefficients)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapters 5–6, and Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4)
+> **Exercise 20 (Interpreting regression coefficients)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapters 5–6, and Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4)
 >
 > Consider the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form)
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X_1, X_2\right]\mathclose{}}
-> = \beta_0 + \beta_1 X_1 + \beta_2 X_2,$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid x_1, x_2\right]\mathclose{}}}
+> = \beta_0 + \beta_1 x_1 + \beta_2 x_2,
+> \tag{21}$$
 >
-> where $Y$ is diastolic blood pressure (mmHg), $X_1$ is age (years), and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker). Suppose the estimates are $\hat\beta_0 = 55$, $\hat\beta_1 = 0.4$, $\hat\beta_2 = 6$.
+> where $Y$ is diastolic blood pressure (mmHg), $x_1$ is age (years), and $x_2$ is an indicator for current smoking ($x_2 = 1$ for smoker, $x_2 = 0$ for non-smoker). Suppose the estimates are
 >
-> **(a)** Interpret $\hat\beta_0$.
+> $$\begin{aligned}
+> \hat{\beta}_{0} &= 55 \\
+> \hat{\beta}_{1} &= 0.4 \\
+> \hat{\beta}_{2} &= 6.
+> \end{aligned}
+> \tag{22}$$
 >
-> **(b)** Interpret $\hat\beta_1$.
->
-> **(c)** Interpret $\hat\beta_2$.
->
-> **(d)** Predict mean blood pressure for a 50-year-old smoker.
->
-> **(e)** What assumption does this model make about the relationship between age and blood pressure for smokers versus non-smokers?
+> Interpret $\hat{\beta}_{0}$.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
+> *Solution*. $\hat{\beta}_{0} = 55$ mmHg is the estimated mean diastolic blood pressure among non-smokers ($x_2 = 0$) aged zero ($x_1 = 0$). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.
+
+> **NOTE:**
 >
-> $\hat\beta_0 = 55$ mmHg is the estimated mean diastolic blood pressure among non-smokers ($X_2 = 0$) aged zero ($X_1 = 0$). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.
+> **Exercise 21 (Interpreting the age coefficient)** Consider the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{1}$ of the model in [Exercise 20](#exr-prac-coef-interp).
 >
-> **(b)**
+> Interpret $\hat{\beta}_{1}$.
+
+> **NOTE:**
 >
-> $\hat\beta_1 = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.
+> *Solution*. $\hat{\beta}_{1} = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.
+
+> **NOTE:**
 >
-> **(c)**
+> **Exercise 22 (Interpreting the smoking coefficient)** Consider the smoking [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{2}$ of the model in [Exercise 20](#exr-prac-coef-interp).
 >
-> $\hat\beta_2 = 6$ mmHg is the estimated mean difference in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.
+> Interpret $\hat{\beta}_{2}$.
+
+> **NOTE:**
 >
-> **(d)**
+> *Solution*. $\hat{\beta}_{2} = 6$ mmHg is the estimated mean difference in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.
+
+> **NOTE:**
 >
-> $$\hat\mu = 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}$$
+> **Exercise 23 (Predicting mean blood pressure)** Consider a 50-year-old smoker and the model in [Exercise 20](#exr-prac-coef-interp).
 >
-> **(e)**
+> Predict mean blood pressure for this smoker.
+
+> **NOTE:**
 >
-> The model assumes that the slope of mean blood pressure with respect to age is the same ($\hat\beta_1 = 0.4$ mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An interaction term $\beta_3 X_1 X_2$ would be needed to allow different slopes.
+> *Solution*. $$\hat{\mu}= 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> **Exercise 24 (Assumption about age and smoking)** Consider the model in [Exercise 20](#exr-prac-coef-interp).
+>
+> What assumption does this model make about the relationship between age and blood pressure for smokers versus non-smokers?
+
+> **NOTE:**
+>
+> *Solution*. The [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) assumes that the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of mean blood pressure with respect to age is the same ($\hat{\beta}_{1} = 0.4$ mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An interaction term $\beta_3 x_1 x_2$ would be needed to allow different slopes.
 
 # References
 

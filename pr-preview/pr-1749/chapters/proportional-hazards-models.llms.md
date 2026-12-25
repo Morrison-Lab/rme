@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1546,6 +1546,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 - The [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) with the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) and the [baseline cumulative hazard](#def-base-cuhaz) with the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est).
 - The [Building Cox Models](../chapters/building-cox-models.llms.md) chapter covers diagnostics, stratified models, time-varying [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), and [competing risks](../chapters/building-cox-models.llms.md#def-competing-risks).
 - The [Additive Hazards Models](../chapters/additive-hazards-models.llms.md) chapter compares hazards by their difference.
+- The [Causal Effects and Hazards](../chapters/causal-hazard-contrasts.llms.md) chapter asks when a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) describes the effect of a treatment.
 
 # References
 

@@ -87,7 +87,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/predictor-selection.html" rel="next">
-<link href="../chapters/count-regression.html" rel="prev">
+<link href="../chapters/overdispersion-excess-zeros.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -230,15 +230,45 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -260,15 +290,25 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
+div.callout-fig.callout {
   border-left-color: #757575;
 }
-div.callout-tbl.callout-style-default .callout-header {
+div.callout-fig.callout-style-default .callout-header {
   background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -290,16 +330,6 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -310,45 +340,15 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -651,6 +651,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/count-regression.html">
  <span class="dropdown-text">Count Regression</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/overdispersion-excess-zeros.html">
+ <span class="dropdown-text">Overdispersion and Excess Zeros</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Model Building and Extensions</li>
         <li>
@@ -662,12 +666,20 @@ window.Quarto = {
  <span class="dropdown-text">Predictor Selection</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../chapters/automated-predictor-selection.html">
+ <span class="dropdown-text">Automated Predictor Selection</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
  <span class="dropdown-text">Multilevel Models</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/generalized-additive-models.html">
  <span class="dropdown-text">Generalized Additive Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/spatial-statistics.html">
+ <span class="dropdown-text">Spatial Statistics</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Survival Analysis</li>
@@ -698,6 +710,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/additive-hazards-models.html">
  <span class="dropdown-text">Additive Hazards Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/causal-hazard-contrasts.html">
+ <span class="dropdown-text">Causal Effects and Hazards</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/parametric-survival-models.html">
@@ -922,6 +938,12 @@ window.Quarto = {
  <span class="menu-text">Models for Count Outcomes</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/overdispersion-excess-zeros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overdispersion and Excess Zeros</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -944,6 +966,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/automated-predictor-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated Predictor Selection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Introduction to Multi-level Models</span></a>
   </div>
@@ -952,6 +980,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/generalized-additive-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generalized Additive Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial Statistics</span></a>
   </div>
 </li>
       </ul>
@@ -1002,6 +1036,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/additive-hazards-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Additive Hazards Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/causal-hazard-contrasts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Causal Effects and Hazards</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1172,7 +1212,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 3:35:23 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 4:59:28 (UTC)</p>
     </div>
   </div>
   
@@ -1249,7 +1289,8 @@ window.Quarto = {
 .quarto-figure-center > figure {
 text-align: center;
 }
-</style></section><section id="acknowledgements" class="level1 unnumbered"><h1 class="unnumbered">Acknowledgements</h1>
+</style>
+<!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing --></section><section id="acknowledgements" class="level1 unnumbered"><h1 class="unnumbered">Acknowledgements</h1>
 <p>This chapter is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#ref-vittinghoff2e" role="doc-biblioref">[1, Ch. 9]</a></span> and draws on the companion causal inference notes available at <a href="https://d-morrison.github.io/cie/" class="uri">https://d-morrison.github.io/cie/</a>.</p>
 <p>See also <span class="citation" data-cites="hernan2020causal">Hernán and Robins <a href="#ref-hernan2020causal" role="doc-biblioref">[2]</a></span> for a comprehensive treatment of causal inference from observational data.</p>
 </section><section id="sec-causal-intro" class="level1" data-number="1"><h1 data-number="1">
@@ -2014,7 +2055,13 @@ Table&nbsp;1: <a href="../chapters/binary-outcome-associations.html#def-risk-epi
 <span>  smoker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Nonsmokers"</span>, <span class="st">"Smokers"</span><span class="op">)</span>,</span>
 <span>  age <span class="op">=</span> <span class="fl">39</span><span class="op">:</span><span class="fl">59</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">emm_grid</span><span class="op">$</span><span class="va">risk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">emm_fit</span>, <span class="va">emm_grid</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">emm_grid</span><span class="op">$</span><span class="va">risk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">emm_fit</span>, <span class="va">emm_grid</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 95% limits: computed on the log-odds scale, then converted to risks</span></span>
+<span><span class="va">emm_link</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">emm_fit</span>, <span class="va">emm_grid</span>, type <span class="op">=</span> <span class="st">"link"</span>, se.fit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">emm_margin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span> <span class="op">*</span> <span class="va">emm_link</span><span class="op">$</span><span class="va">se.fit</span></span>
+<span><span class="va">emm_grid</span><span class="op">$</span><span class="va">lower</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">emm_link</span><span class="op">$</span><span class="va">fit</span> <span class="op">-</span> <span class="va">emm_margin</span><span class="op">)</span></span>
+<span><span class="va">emm_grid</span><span class="op">$</span><span class="va">upper</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">emm_link</span><span class="op">$</span><span class="va">fit</span> <span class="op">+</span> <span class="va">emm_margin</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In this model, smoking multiplies the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of CHD by the same <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> factor at every age, 1.89. So age does not modify the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> behave differently. Between ages 39 and 59, the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> rises from 0.027 to 0.091, and the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> falls from 1.84 to 1.69. <a href="#fig-emm-logistic" class="quarto-xref">Figure&nbsp;1</a> shows the widening gap.</p>
@@ -2026,19 +2073,27 @@ Table&nbsp;1: <a href="../chapters/binary-outcome-associations.html#def-risk-epi
 <div class="callout-body-container">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">emm_grid</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age</span>, y <span class="op">=</span> <span class="va">risk</span>, color <span class="op">=</span> <span class="va">smoker</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html">geom_ribbon</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">lower</span>, ymax <span class="op">=</span> <span class="va">upper</span>, fill <span class="op">=</span> <span class="va">smoker</span><span class="op">)</span>,</span>
+<span>    alpha <span class="op">=</span> <span class="fl">0.2</span>,</span>
+<span>    color <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expand_limits.html">expand_limits</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Age (years)"</span>, y <span class="op">=</span> <span class="st">"Fitted risk of CHD"</span>, color <span class="op">=</span> <span class="st">""</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"Age (years)"</span>, y <span class="op">=</span> <span class="st">"Fitted risk of CHD"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">""</span>, fill <span class="op">=</span> <span class="st">""</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-emm-logistic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emm-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> for smokers and nonsmokers move apart as age increases, although the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> has no <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a>.
+Figure&nbsp;1: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> for smokers and nonsmokers move apart as age increases, although the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> has no <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a>. The shaded regions are <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">pointwise 95% confidence bands</a>.
 </figcaption><div aria-describedby="fig-emm-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="causal-inference_files/figure-html/emm-logistic-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term."><img src="causal-inference_files/figure-html/emm-logistic-plot-1.png" class="img-fluid figure-img" alt="Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59." width="672"></a></p>
+<figure class="figure"><p><a href="causal-inference_files/figure-html/emm-logistic-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term. The shaded regions are pointwise 95% confidence bands."><img src="causal-inference_files/figure-html/emm-logistic-plot-1.png" class="img-fluid figure-img" alt="Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3114,23 +3169,23 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
 </figcaption><div aria-describedby="tbl-hers-ldl-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="rrjytxbkre" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rrjytxbkre table {
+<div id="xpvxxefkpn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xpvxxefkpn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rrjytxbkre thead, #rrjytxbkre tbody, #rrjytxbkre tfoot, #rrjytxbkre tr, #rrjytxbkre td, #rrjytxbkre th {
+#xpvxxefkpn thead, #xpvxxefkpn tbody, #xpvxxefkpn tfoot, #xpvxxefkpn tr, #xpvxxefkpn td, #xpvxxefkpn th {
   border-style: none;
 }
 
-#rrjytxbkre p {
+#xpvxxefkpn p {
   margin: 0;
   padding: 0;
 }
 
-#rrjytxbkre .gt_table {
+#xpvxxefkpn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3156,12 +3211,12 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-left-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_caption {
+#xpvxxefkpn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rrjytxbkre .gt_title {
+#xpvxxefkpn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3173,7 +3228,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-width: 0;
 }
 
-#rrjytxbkre .gt_subtitle {
+#xpvxxefkpn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3185,7 +3240,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-top-width: 0;
 }
 
-#rrjytxbkre .gt_heading {
+#xpvxxefkpn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3197,13 +3252,13 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_bottom_border {
+#xpvxxefkpn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_col_headings {
+#xpvxxefkpn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3218,7 +3273,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_col_heading {
+#xpvxxefkpn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3238,7 +3293,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   overflow-x: hidden;
 }
 
-#rrjytxbkre .gt_column_spanner_outer {
+#xpvxxefkpn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3250,15 +3305,15 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 4px;
 }
 
-#rrjytxbkre .gt_column_spanner_outer:first-child {
+#xpvxxefkpn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rrjytxbkre .gt_column_spanner_outer:last-child {
+#xpvxxefkpn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rrjytxbkre .gt_column_spanner {
+#xpvxxefkpn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3270,11 +3325,11 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   width: 100%;
 }
 
-#rrjytxbkre .gt_spanner_row {
+#xpvxxefkpn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rrjytxbkre .gt_group_heading {
+#xpvxxefkpn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3300,7 +3355,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   text-align: left;
 }
 
-#rrjytxbkre .gt_empty_group_heading {
+#xpvxxefkpn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3315,15 +3370,15 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   vertical-align: middle;
 }
 
-#rrjytxbkre .gt_from_md > :first-child {
+#xpvxxefkpn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rrjytxbkre .gt_from_md > :last-child {
+#xpvxxefkpn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rrjytxbkre .gt_row {
+#xpvxxefkpn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3342,7 +3397,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   overflow-x: hidden;
 }
 
-#rrjytxbkre .gt_stub {
+#xpvxxefkpn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3355,7 +3410,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#rrjytxbkre .gt_stub_row_group {
+#xpvxxefkpn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3369,15 +3424,15 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   vertical-align: top;
 }
 
-#rrjytxbkre .gt_row_group_first td {
+#xpvxxefkpn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rrjytxbkre .gt_row_group_first th {
+#xpvxxefkpn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rrjytxbkre .gt_summary_row {
+#xpvxxefkpn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3387,16 +3442,16 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#rrjytxbkre .gt_first_summary_row {
+#xpvxxefkpn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_first_summary_row.thick {
+#xpvxxefkpn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rrjytxbkre .gt_last_summary_row {
+#xpvxxefkpn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3406,7 +3461,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_grand_summary_row {
+#xpvxxefkpn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3416,7 +3471,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#rrjytxbkre .gt_first_grand_summary_row {
+#xpvxxefkpn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3426,7 +3481,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-top-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_last_grand_summary_row_top {
+#xpvxxefkpn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3436,11 +3491,11 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_striped {
+#xpvxxefkpn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rrjytxbkre .gt_table_body {
+#xpvxxefkpn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3449,7 +3504,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_footnotes {
+#xpvxxefkpn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3463,7 +3518,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_footnote {
+#xpvxxefkpn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3472,7 +3527,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#rrjytxbkre .gt_sourcenotes {
+#xpvxxefkpn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3486,7 +3541,7 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   border-right-color: #D3D3D3;
 }
 
-#rrjytxbkre .gt_sourcenote {
+#xpvxxefkpn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3494,72 +3549,72 @@ Table&nbsp;4: Summary table for LDL analysis variables in HERS
   padding-right: 5px;
 }
 
-#rrjytxbkre .gt_left {
+#xpvxxefkpn .gt_left {
   text-align: left;
 }
 
-#rrjytxbkre .gt_center {
+#xpvxxefkpn .gt_center {
   text-align: center;
 }
 
-#rrjytxbkre .gt_right {
+#xpvxxefkpn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rrjytxbkre .gt_font_normal {
+#xpvxxefkpn .gt_font_normal {
   font-weight: normal;
 }
 
-#rrjytxbkre .gt_font_bold {
+#xpvxxefkpn .gt_font_bold {
   font-weight: bold;
 }
 
-#rrjytxbkre .gt_font_italic {
+#xpvxxefkpn .gt_font_italic {
   font-style: italic;
 }
 
-#rrjytxbkre .gt_super {
+#xpvxxefkpn .gt_super {
   font-size: 65%;
 }
 
-#rrjytxbkre .gt_footnote_marks {
+#xpvxxefkpn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rrjytxbkre .gt_asterisk {
+#xpvxxefkpn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rrjytxbkre .gt_indent_1 {
+#xpvxxefkpn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rrjytxbkre .gt_indent_2 {
+#xpvxxefkpn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rrjytxbkre .gt_indent_3 {
+#xpvxxefkpn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rrjytxbkre .gt_indent_4 {
+#xpvxxefkpn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rrjytxbkre .gt_indent_5 {
+#xpvxxefkpn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rrjytxbkre .katex-display {
+#xpvxxefkpn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rrjytxbkre div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xpvxxefkpn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3664,23 +3719,23 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
 </figcaption><div aria-describedby="tbl-hers-ldl-unadj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="agkjzuwgrf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#agkjzuwgrf table {
+<div id="toneiaflqr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#toneiaflqr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#agkjzuwgrf thead, #agkjzuwgrf tbody, #agkjzuwgrf tfoot, #agkjzuwgrf tr, #agkjzuwgrf td, #agkjzuwgrf th {
+#toneiaflqr thead, #toneiaflqr tbody, #toneiaflqr tfoot, #toneiaflqr tr, #toneiaflqr td, #toneiaflqr th {
   border-style: none;
 }
 
-#agkjzuwgrf p {
+#toneiaflqr p {
   margin: 0;
   padding: 0;
 }
 
-#agkjzuwgrf .gt_table {
+#toneiaflqr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3706,12 +3761,12 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-left-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_caption {
+#toneiaflqr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#agkjzuwgrf .gt_title {
+#toneiaflqr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3723,7 +3778,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-width: 0;
 }
 
-#agkjzuwgrf .gt_subtitle {
+#toneiaflqr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3735,7 +3790,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-top-width: 0;
 }
 
-#agkjzuwgrf .gt_heading {
+#toneiaflqr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3747,13 +3802,13 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_bottom_border {
+#toneiaflqr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_col_headings {
+#toneiaflqr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3768,7 +3823,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_col_heading {
+#toneiaflqr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3788,7 +3843,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   overflow-x: hidden;
 }
 
-#agkjzuwgrf .gt_column_spanner_outer {
+#toneiaflqr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3800,15 +3855,15 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 4px;
 }
 
-#agkjzuwgrf .gt_column_spanner_outer:first-child {
+#toneiaflqr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#agkjzuwgrf .gt_column_spanner_outer:last-child {
+#toneiaflqr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#agkjzuwgrf .gt_column_spanner {
+#toneiaflqr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3820,11 +3875,11 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   width: 100%;
 }
 
-#agkjzuwgrf .gt_spanner_row {
+#toneiaflqr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#agkjzuwgrf .gt_group_heading {
+#toneiaflqr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3850,7 +3905,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   text-align: left;
 }
 
-#agkjzuwgrf .gt_empty_group_heading {
+#toneiaflqr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3865,15 +3920,15 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   vertical-align: middle;
 }
 
-#agkjzuwgrf .gt_from_md > :first-child {
+#toneiaflqr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#agkjzuwgrf .gt_from_md > :last-child {
+#toneiaflqr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#agkjzuwgrf .gt_row {
+#toneiaflqr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3892,7 +3947,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   overflow-x: hidden;
 }
 
-#agkjzuwgrf .gt_stub {
+#toneiaflqr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3905,7 +3960,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#agkjzuwgrf .gt_stub_row_group {
+#toneiaflqr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3919,15 +3974,15 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   vertical-align: top;
 }
 
-#agkjzuwgrf .gt_row_group_first td {
+#toneiaflqr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#agkjzuwgrf .gt_row_group_first th {
+#toneiaflqr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#agkjzuwgrf .gt_summary_row {
+#toneiaflqr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3937,16 +3992,16 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#agkjzuwgrf .gt_first_summary_row {
+#toneiaflqr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_first_summary_row.thick {
+#toneiaflqr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#agkjzuwgrf .gt_last_summary_row {
+#toneiaflqr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3956,7 +4011,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_grand_summary_row {
+#toneiaflqr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3966,7 +4021,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#agkjzuwgrf .gt_first_grand_summary_row {
+#toneiaflqr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3976,7 +4031,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-top-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_last_grand_summary_row_top {
+#toneiaflqr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3986,11 +4041,11 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_striped {
+#toneiaflqr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#agkjzuwgrf .gt_table_body {
+#toneiaflqr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3999,7 +4054,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_footnotes {
+#toneiaflqr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4013,7 +4068,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_footnote {
+#toneiaflqr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4022,7 +4077,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#agkjzuwgrf .gt_sourcenotes {
+#toneiaflqr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4036,7 +4091,7 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#agkjzuwgrf .gt_sourcenote {
+#toneiaflqr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4044,72 +4099,72 @@ Table&nbsp;5: Unadjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#agkjzuwgrf .gt_left {
+#toneiaflqr .gt_left {
   text-align: left;
 }
 
-#agkjzuwgrf .gt_center {
+#toneiaflqr .gt_center {
   text-align: center;
 }
 
-#agkjzuwgrf .gt_right {
+#toneiaflqr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#agkjzuwgrf .gt_font_normal {
+#toneiaflqr .gt_font_normal {
   font-weight: normal;
 }
 
-#agkjzuwgrf .gt_font_bold {
+#toneiaflqr .gt_font_bold {
   font-weight: bold;
 }
 
-#agkjzuwgrf .gt_font_italic {
+#toneiaflqr .gt_font_italic {
   font-style: italic;
 }
 
-#agkjzuwgrf .gt_super {
+#toneiaflqr .gt_super {
   font-size: 65%;
 }
 
-#agkjzuwgrf .gt_footnote_marks {
+#toneiaflqr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#agkjzuwgrf .gt_asterisk {
+#toneiaflqr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#agkjzuwgrf .gt_indent_1 {
+#toneiaflqr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#agkjzuwgrf .gt_indent_2 {
+#toneiaflqr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#agkjzuwgrf .gt_indent_3 {
+#toneiaflqr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#agkjzuwgrf .gt_indent_4 {
+#toneiaflqr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#agkjzuwgrf .gt_indent_5 {
+#toneiaflqr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#agkjzuwgrf .katex-display {
+#toneiaflqr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#agkjzuwgrf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#toneiaflqr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4182,23 +4237,23 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
 </figcaption><div aria-describedby="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="vcdqnlqaqp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vcdqnlqaqp table {
+<div id="qekevbsvzy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qekevbsvzy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vcdqnlqaqp thead, #vcdqnlqaqp tbody, #vcdqnlqaqp tfoot, #vcdqnlqaqp tr, #vcdqnlqaqp td, #vcdqnlqaqp th {
+#qekevbsvzy thead, #qekevbsvzy tbody, #qekevbsvzy tfoot, #qekevbsvzy tr, #qekevbsvzy td, #qekevbsvzy th {
   border-style: none;
 }
 
-#vcdqnlqaqp p {
+#qekevbsvzy p {
   margin: 0;
   padding: 0;
 }
 
-#vcdqnlqaqp .gt_table {
+#qekevbsvzy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -4224,12 +4279,12 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-left-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_caption {
+#qekevbsvzy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vcdqnlqaqp .gt_title {
+#qekevbsvzy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -4241,7 +4296,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-bottom-width: 0;
 }
 
-#vcdqnlqaqp .gt_subtitle {
+#qekevbsvzy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -4253,7 +4308,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-top-width: 0;
 }
 
-#vcdqnlqaqp .gt_heading {
+#qekevbsvzy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4265,13 +4320,13 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_bottom_border {
+#qekevbsvzy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_col_headings {
+#qekevbsvzy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4286,7 +4341,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_col_heading {
+#qekevbsvzy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4306,7 +4361,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   overflow-x: hidden;
 }
 
-#vcdqnlqaqp .gt_column_spanner_outer {
+#qekevbsvzy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4318,15 +4373,15 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   padding-right: 4px;
 }
 
-#vcdqnlqaqp .gt_column_spanner_outer:first-child {
+#qekevbsvzy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vcdqnlqaqp .gt_column_spanner_outer:last-child {
+#qekevbsvzy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vcdqnlqaqp .gt_column_spanner {
+#qekevbsvzy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4338,11 +4393,11 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   width: 100%;
 }
 
-#vcdqnlqaqp .gt_spanner_row {
+#qekevbsvzy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vcdqnlqaqp .gt_group_heading {
+#qekevbsvzy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4368,7 +4423,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   text-align: left;
 }
 
-#vcdqnlqaqp .gt_empty_group_heading {
+#qekevbsvzy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4383,15 +4438,15 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   vertical-align: middle;
 }
 
-#vcdqnlqaqp .gt_from_md > :first-child {
+#qekevbsvzy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vcdqnlqaqp .gt_from_md > :last-child {
+#qekevbsvzy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vcdqnlqaqp .gt_row {
+#qekevbsvzy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4410,7 +4465,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   overflow-x: hidden;
 }
 
-#vcdqnlqaqp .gt_stub {
+#qekevbsvzy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4423,7 +4478,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#vcdqnlqaqp .gt_stub_row_group {
+#qekevbsvzy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4437,15 +4492,15 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   vertical-align: top;
 }
 
-#vcdqnlqaqp .gt_row_group_first td {
+#qekevbsvzy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vcdqnlqaqp .gt_row_group_first th {
+#qekevbsvzy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vcdqnlqaqp .gt_summary_row {
+#qekevbsvzy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4455,16 +4510,16 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#vcdqnlqaqp .gt_first_summary_row {
+#qekevbsvzy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_first_summary_row.thick {
+#qekevbsvzy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vcdqnlqaqp .gt_last_summary_row {
+#qekevbsvzy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4474,7 +4529,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_grand_summary_row {
+#qekevbsvzy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4484,7 +4539,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#vcdqnlqaqp .gt_first_grand_summary_row {
+#qekevbsvzy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4494,7 +4549,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-top-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_last_grand_summary_row_top {
+#qekevbsvzy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4504,11 +4559,11 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_striped {
+#qekevbsvzy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vcdqnlqaqp .gt_table_body {
+#qekevbsvzy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4517,7 +4572,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_footnotes {
+#qekevbsvzy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4531,7 +4586,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_footnote {
+#qekevbsvzy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4540,7 +4595,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#vcdqnlqaqp .gt_sourcenotes {
+#qekevbsvzy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4554,7 +4609,7 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   border-right-color: #D3D3D3;
 }
 
-#vcdqnlqaqp .gt_sourcenote {
+#qekevbsvzy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4562,72 +4617,72 @@ Table&nbsp;6: Adjusted linear regression for LDL in HERS
   padding-right: 5px;
 }
 
-#vcdqnlqaqp .gt_left {
+#qekevbsvzy .gt_left {
   text-align: left;
 }
 
-#vcdqnlqaqp .gt_center {
+#qekevbsvzy .gt_center {
   text-align: center;
 }
 
-#vcdqnlqaqp .gt_right {
+#qekevbsvzy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vcdqnlqaqp .gt_font_normal {
+#qekevbsvzy .gt_font_normal {
   font-weight: normal;
 }
 
-#vcdqnlqaqp .gt_font_bold {
+#qekevbsvzy .gt_font_bold {
   font-weight: bold;
 }
 
-#vcdqnlqaqp .gt_font_italic {
+#qekevbsvzy .gt_font_italic {
   font-style: italic;
 }
 
-#vcdqnlqaqp .gt_super {
+#qekevbsvzy .gt_super {
   font-size: 65%;
 }
 
-#vcdqnlqaqp .gt_footnote_marks {
+#qekevbsvzy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vcdqnlqaqp .gt_asterisk {
+#qekevbsvzy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vcdqnlqaqp .gt_indent_1 {
+#qekevbsvzy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vcdqnlqaqp .gt_indent_2 {
+#qekevbsvzy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vcdqnlqaqp .gt_indent_3 {
+#qekevbsvzy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vcdqnlqaqp .gt_indent_4 {
+#qekevbsvzy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vcdqnlqaqp .gt_indent_5 {
+#qekevbsvzy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vcdqnlqaqp .katex-display {
+#qekevbsvzy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vcdqnlqaqp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qekevbsvzy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -5060,23 +5115,23 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
 </figcaption><div aria-describedby="tbl-causal-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="znohlgjrfw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#znohlgjrfw table {
+<div id="sajsptkfej" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#sajsptkfej table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#znohlgjrfw thead, #znohlgjrfw tbody, #znohlgjrfw tfoot, #znohlgjrfw tr, #znohlgjrfw td, #znohlgjrfw th {
+#sajsptkfej thead, #sajsptkfej tbody, #sajsptkfej tfoot, #sajsptkfej tr, #sajsptkfej td, #sajsptkfej th {
   border-style: none;
 }
 
-#znohlgjrfw p {
+#sajsptkfej p {
   margin: 0;
   padding: 0;
 }
 
-#znohlgjrfw .gt_table {
+#sajsptkfej .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -5102,12 +5157,12 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-left-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_caption {
+#sajsptkfej .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#znohlgjrfw .gt_title {
+#sajsptkfej .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -5119,7 +5174,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-bottom-width: 0;
 }
 
-#znohlgjrfw .gt_subtitle {
+#sajsptkfej .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -5131,7 +5186,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-top-width: 0;
 }
 
-#znohlgjrfw .gt_heading {
+#sajsptkfej .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -5143,13 +5198,13 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-right-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_bottom_border {
+#sajsptkfej .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_col_headings {
+#sajsptkfej .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5164,7 +5219,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-right-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_col_heading {
+#sajsptkfej .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5184,7 +5239,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   overflow-x: hidden;
 }
 
-#znohlgjrfw .gt_column_spanner_outer {
+#sajsptkfej .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5196,15 +5251,15 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   padding-right: 4px;
 }
 
-#znohlgjrfw .gt_column_spanner_outer:first-child {
+#sajsptkfej .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#znohlgjrfw .gt_column_spanner_outer:last-child {
+#sajsptkfej .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#znohlgjrfw .gt_column_spanner {
+#sajsptkfej .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -5216,11 +5271,11 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   width: 100%;
 }
 
-#znohlgjrfw .gt_spanner_row {
+#sajsptkfej .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#znohlgjrfw .gt_group_heading {
+#sajsptkfej .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5246,7 +5301,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   text-align: left;
 }
 
-#znohlgjrfw .gt_empty_group_heading {
+#sajsptkfej .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -5261,15 +5316,15 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   vertical-align: middle;
 }
 
-#znohlgjrfw .gt_from_md > :first-child {
+#sajsptkfej .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#znohlgjrfw .gt_from_md > :last-child {
+#sajsptkfej .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#znohlgjrfw .gt_row {
+#sajsptkfej .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5288,7 +5343,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   overflow-x: hidden;
 }
 
-#znohlgjrfw .gt_stub {
+#sajsptkfej .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5301,7 +5356,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   padding-right: 5px;
 }
 
-#znohlgjrfw .gt_stub_row_group {
+#sajsptkfej .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -5315,15 +5370,15 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   vertical-align: top;
 }
 
-#znohlgjrfw .gt_row_group_first td {
+#sajsptkfej .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#znohlgjrfw .gt_row_group_first th {
+#sajsptkfej .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#znohlgjrfw .gt_summary_row {
+#sajsptkfej .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -5333,16 +5388,16 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   padding-right: 5px;
 }
 
-#znohlgjrfw .gt_first_summary_row {
+#sajsptkfej .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_first_summary_row.thick {
+#sajsptkfej .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#znohlgjrfw .gt_last_summary_row {
+#sajsptkfej .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5352,7 +5407,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-bottom-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_grand_summary_row {
+#sajsptkfej .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -5362,7 +5417,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   padding-right: 5px;
 }
 
-#znohlgjrfw .gt_first_grand_summary_row {
+#sajsptkfej .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5372,7 +5427,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-top-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_last_grand_summary_row_top {
+#sajsptkfej .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -5382,11 +5437,11 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-bottom-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_striped {
+#sajsptkfej .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#znohlgjrfw .gt_table_body {
+#sajsptkfej .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -5395,7 +5450,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-bottom-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_footnotes {
+#sajsptkfej .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5409,7 +5464,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-right-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_footnote {
+#sajsptkfej .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -5418,7 +5473,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   padding-right: 5px;
 }
 
-#znohlgjrfw .gt_sourcenotes {
+#sajsptkfej .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -5432,7 +5487,7 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   border-right-color: #D3D3D3;
 }
 
-#znohlgjrfw .gt_sourcenote {
+#sajsptkfej .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -5440,72 +5495,72 @@ Table&nbsp;8: Adjusted regression for the causal effect of HT on LDL in HERS. Si
   padding-right: 5px;
 }
 
-#znohlgjrfw .gt_left {
+#sajsptkfej .gt_left {
   text-align: left;
 }
 
-#znohlgjrfw .gt_center {
+#sajsptkfej .gt_center {
   text-align: center;
 }
 
-#znohlgjrfw .gt_right {
+#sajsptkfej .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#znohlgjrfw .gt_font_normal {
+#sajsptkfej .gt_font_normal {
   font-weight: normal;
 }
 
-#znohlgjrfw .gt_font_bold {
+#sajsptkfej .gt_font_bold {
   font-weight: bold;
 }
 
-#znohlgjrfw .gt_font_italic {
+#sajsptkfej .gt_font_italic {
   font-style: italic;
 }
 
-#znohlgjrfw .gt_super {
+#sajsptkfej .gt_super {
   font-size: 65%;
 }
 
-#znohlgjrfw .gt_footnote_marks {
+#sajsptkfej .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#znohlgjrfw .gt_asterisk {
+#sajsptkfej .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#znohlgjrfw .gt_indent_1 {
+#sajsptkfej .gt_indent_1 {
   text-indent: 5px;
 }
 
-#znohlgjrfw .gt_indent_2 {
+#sajsptkfej .gt_indent_2 {
   text-indent: 10px;
 }
 
-#znohlgjrfw .gt_indent_3 {
+#sajsptkfej .gt_indent_3 {
   text-indent: 15px;
 }
 
-#znohlgjrfw .gt_indent_4 {
+#sajsptkfej .gt_indent_4 {
   text-indent: 20px;
 }
 
-#znohlgjrfw .gt_indent_5 {
+#sajsptkfej .gt_indent_5 {
   text-indent: 25px;
 }
 
-#znohlgjrfw .katex-display {
+#sajsptkfej .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#znohlgjrfw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#sajsptkfej div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -7738,6 +7793,12 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         el.removeAttribute("id");
       });
 
+      // Quarto opens a collapsed sublist in the original as the reader scrolls,
+      // but it doesn't know about this copy, so open every sublist here.
+      copy.querySelectorAll("ul.collapse").forEach(function (el) {
+        el.classList.remove("collapse");
+      });
+
       var nav = document.createElement("nav");
       nav.setAttribute("aria-label", label);
       nav.appendChild(copy);
@@ -8528,8 +8589,8 @@ document.querySelectorAll("main table").forEach(function (t) {
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../chapters/count-regression.html" class="pagination-link" aria-label="Models for Count Outcomes">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Models for Count Outcomes</span>
+      <a href="../chapters/overdispersion-excess-zeros.html" class="pagination-link" aria-label="Overdispersion and Excess Zeros">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overdispersion and Excess Zeros</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -8551,355 +8612,357 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>{{&lt; include shared-config.qmd &gt;}}</span>
 <span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a><span class="fu"># Acknowledgements {.unnumbered}</span></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing --&gt;</span></span>
 <span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>This chapter is adapted from <span class="co">[</span><span class="ot">@vittinghoff2e, Chapter 9</span><span class="co">]</span></span>
-<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>and draws on the companion causal inference notes</span>
-<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>available at <span class="ot">&lt;https://d-morrison.github.io/cie/&gt;</span>.</span>
-<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>See also @hernan2020causal for a comprehensive treatment</span>
-<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a>of causal inference from observational data.</span>
-<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction {#sec-causal-intro}</span></span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a><span class="fu"># Acknowledgements {.unnumbered}</span></span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>This chapter is adapted from <span class="co">[</span><span class="ot">@vittinghoff2e, Chapter 9</span><span class="co">]</span></span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>and draws on the companion causal inference notes</span>
+<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>available at <span class="ot">&lt;https://d-morrison.github.io/cie/&gt;</span>.</span>
+<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a>See also @hernan2020causal for a comprehensive treatment</span>
+<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a>of causal inference from observational data.</span>
 <span id="cb35-24"><a href="#cb35-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-25"><a href="#cb35-25" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Regression models</span><span class="co">](Intro-to-GLMs.qmd#def-regression-model)</span> describe statistical associations between variables.</span>
-<span id="cb35-26"><a href="#cb35-26" aria-hidden="true" tabindex="-1"></a>But in many research settings,</span>
-<span id="cb35-27"><a href="#cb35-27" aria-hidden="true" tabindex="-1"></a>the goal is not merely to describe associations</span>
-<span id="cb35-28"><a href="#cb35-28" aria-hidden="true" tabindex="-1"></a>but to estimate **causal effects**:</span>
-<span id="cb35-29"><a href="#cb35-29" aria-hidden="true" tabindex="-1"></a>what would happen if we intervened to change a variable?</span>
-<span id="cb35-30"><a href="#cb35-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-31"><a href="#cb35-31" aria-hidden="true" tabindex="-1"></a>::: notes</span>
+<span id="cb35-25"><a href="#cb35-25" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction {#sec-causal-intro}</span></span>
+<span id="cb35-26"><a href="#cb35-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-27"><a href="#cb35-27" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Regression models</span><span class="co">](Intro-to-GLMs.qmd#def-regression-model)</span> describe statistical associations between variables.</span>
+<span id="cb35-28"><a href="#cb35-28" aria-hidden="true" tabindex="-1"></a>But in many research settings,</span>
+<span id="cb35-29"><a href="#cb35-29" aria-hidden="true" tabindex="-1"></a>the goal is not merely to describe associations</span>
+<span id="cb35-30"><a href="#cb35-30" aria-hidden="true" tabindex="-1"></a>but to estimate **causal effects**:</span>
+<span id="cb35-31"><a href="#cb35-31" aria-hidden="true" tabindex="-1"></a>what would happen if we intervened to change a variable?</span>
 <span id="cb35-32"><a href="#cb35-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-33"><a href="#cb35-33" aria-hidden="true" tabindex="-1"></a>"No causes in, no causes out."</span>
-<span id="cb35-34"><a href="#cb35-34" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@holland1986statistics</span><span class="co">]</span></span>
-<span id="cb35-35"><a href="#cb35-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-36"><a href="#cb35-36" aria-hidden="true" tabindex="-1"></a>A statistical model alone cannot tell us whether an observed association</span>
-<span id="cb35-37"><a href="#cb35-37" aria-hidden="true" tabindex="-1"></a>is causal or spurious.</span>
-<span id="cb35-38"><a href="#cb35-38" aria-hidden="true" tabindex="-1"></a>Causal inference requires additional assumptions ---</span>
-<span id="cb35-39"><a href="#cb35-39" aria-hidden="true" tabindex="-1"></a>about the data-generating process ---</span>
-<span id="cb35-40"><a href="#cb35-40" aria-hidden="true" tabindex="-1"></a>that must be justified using subject-matter knowledge.</span>
-<span id="cb35-41"><a href="#cb35-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-42"><a href="#cb35-42" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb35-33"><a href="#cb35-33" aria-hidden="true" tabindex="-1"></a>::: notes</span>
+<span id="cb35-34"><a href="#cb35-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-35"><a href="#cb35-35" aria-hidden="true" tabindex="-1"></a>"No causes in, no causes out."</span>
+<span id="cb35-36"><a href="#cb35-36" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@holland1986statistics</span><span class="co">]</span></span>
+<span id="cb35-37"><a href="#cb35-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-38"><a href="#cb35-38" aria-hidden="true" tabindex="-1"></a>A statistical model alone cannot tell us whether an observed association</span>
+<span id="cb35-39"><a href="#cb35-39" aria-hidden="true" tabindex="-1"></a>is causal or spurious.</span>
+<span id="cb35-40"><a href="#cb35-40" aria-hidden="true" tabindex="-1"></a>Causal inference requires additional assumptions ---</span>
+<span id="cb35-41"><a href="#cb35-41" aria-hidden="true" tabindex="-1"></a>about the data-generating process ---</span>
+<span id="cb35-42"><a href="#cb35-42" aria-hidden="true" tabindex="-1"></a>that must be justified using subject-matter knowledge.</span>
 <span id="cb35-43"><a href="#cb35-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-44"><a href="#cb35-44" aria-hidden="true" tabindex="-1"></a>The causal inference framework covered in this chapter</span>
-<span id="cb35-45"><a href="#cb35-45" aria-hidden="true" tabindex="-1"></a>is based on the **[potential outcomes](#def-potential-outcomes)** model</span>
-<span id="cb35-46"><a href="#cb35-46" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rubin1974estimating; @holland1986statistics</span><span class="co">]</span>.</span>
-<span id="cb35-47"><a href="#cb35-47" aria-hidden="true" tabindex="-1"></a>This framework provides:</span>
-<span id="cb35-48"><a href="#cb35-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-49"><a href="#cb35-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A precise language for defining causal effects</span>
-<span id="cb35-50"><a href="#cb35-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explicit assumptions required to identify causal effects from data</span>
-<span id="cb35-51"><a href="#cb35-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimation methods that target specific <span class="co">[</span><span class="ot">causal estimands</span><span class="co">](#sec-causal-estimands)</span></span>
-<span id="cb35-52"><a href="#cb35-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-53"><a href="#cb35-53" aria-hidden="true" tabindex="-1"></a>For more resources on causal inference,</span>
-<span id="cb35-54"><a href="#cb35-54" aria-hidden="true" tabindex="-1"></a>including additional courses and books,</span>
-<span id="cb35-55"><a href="#cb35-55" aria-hidden="true" tabindex="-1"></a>see <span class="ot">&lt;https://d-morrison.github.io/cie/&gt;</span>.</span>
-<span id="cb35-56"><a href="#cb35-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-57"><a href="#cb35-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## Descriptive versus causal questions</span></span>
+<span id="cb35-44"><a href="#cb35-44" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb35-45"><a href="#cb35-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-46"><a href="#cb35-46" aria-hidden="true" tabindex="-1"></a>The causal inference framework covered in this chapter</span>
+<span id="cb35-47"><a href="#cb35-47" aria-hidden="true" tabindex="-1"></a>is based on the **[potential outcomes](#def-potential-outcomes)** model</span>
+<span id="cb35-48"><a href="#cb35-48" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rubin1974estimating; @holland1986statistics</span><span class="co">]</span>.</span>
+<span id="cb35-49"><a href="#cb35-49" aria-hidden="true" tabindex="-1"></a>This framework provides:</span>
+<span id="cb35-50"><a href="#cb35-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-51"><a href="#cb35-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A precise language for defining causal effects</span>
+<span id="cb35-52"><a href="#cb35-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explicit assumptions required to identify causal effects from data</span>
+<span id="cb35-53"><a href="#cb35-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimation methods that target specific <span class="co">[</span><span class="ot">causal estimands</span><span class="co">](#sec-causal-estimands)</span></span>
+<span id="cb35-54"><a href="#cb35-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-55"><a href="#cb35-55" aria-hidden="true" tabindex="-1"></a>For more resources on causal inference,</span>
+<span id="cb35-56"><a href="#cb35-56" aria-hidden="true" tabindex="-1"></a>including additional courses and books,</span>
+<span id="cb35-57"><a href="#cb35-57" aria-hidden="true" tabindex="-1"></a>see <span class="ot">&lt;https://d-morrison.github.io/cie/&gt;</span>.</span>
 <span id="cb35-58"><a href="#cb35-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-59"><a href="#cb35-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_descriptive_vs_causal.qmd &gt;}}</span>
+<span id="cb35-59"><a href="#cb35-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## Descriptive versus causal questions</span></span>
 <span id="cb35-60"><a href="#cb35-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-61"><a href="#cb35-61" aria-hidden="true" tabindex="-1"></a><span class="fu">## Potential Outcomes {#sec-causal-potential-outcomes}</span></span>
+<span id="cb35-61"><a href="#cb35-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_descriptive_vs_causal.qmd &gt;}}</span>
 <span id="cb35-62"><a href="#cb35-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-63"><a href="#cb35-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_potential_outcomes.qmd &gt;}}</span>
+<span id="cb35-63"><a href="#cb35-63" aria-hidden="true" tabindex="-1"></a><span class="fu">## Potential Outcomes {#sec-causal-potential-outcomes}</span></span>
 <span id="cb35-64"><a href="#cb35-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-65"><a href="#cb35-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-potential-outcomes-counterparts.qmd &gt;}}</span>
+<span id="cb35-65"><a href="#cb35-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_potential_outcomes.qmd &gt;}}</span>
 <span id="cb35-66"><a href="#cb35-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-67"><a href="#cb35-67" aria-hidden="true" tabindex="-1"></a><span class="fu">## Causal Estimands {#sec-causal-estimands}</span></span>
+<span id="cb35-67"><a href="#cb35-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-potential-outcomes-counterparts.qmd &gt;}}</span>
 <span id="cb35-68"><a href="#cb35-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-69"><a href="#cb35-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_causal_estimands.qmd &gt;}}</span>
+<span id="cb35-69"><a href="#cb35-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## Causal Estimands {#sec-causal-estimands}</span></span>
 <span id="cb35-70"><a href="#cb35-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-71"><a href="#cb35-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-causal-estimands-counterparts.qmd &gt;}}</span>
+<span id="cb35-71"><a href="#cb35-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_causal_estimands.qmd &gt;}}</span>
 <span id="cb35-72"><a href="#cb35-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-73"><a href="#cb35-73" aria-hidden="true" tabindex="-1"></a><span class="fu">## Effect Measure Modification {#sec-causal-emm}</span></span>
+<span id="cb35-73"><a href="#cb35-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-causal-estimands-counterparts.qmd &gt;}}</span>
 <span id="cb35-74"><a href="#cb35-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-75"><a href="#cb35-75" aria-hidden="true" tabindex="-1"></a>A treatment can have a larger effect in some groups of people than in others.</span>
-<span id="cb35-76"><a href="#cb35-76" aria-hidden="true" tabindex="-1"></a>Whether it does depends on how we compare the groups.</span>
-<span id="cb35-77"><a href="#cb35-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-78"><a href="#cb35-78" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb35-79"><a href="#cb35-79" aria-hidden="true" tabindex="-1"></a>The examples in this section compare observed <span class="co">[</span><span class="ot">risks</span><span class="co">](binary-outcome-associations.qmd#def-risk-epi)</span>.</span>
-<span id="cb35-80"><a href="#cb35-80" aria-hidden="true" tabindex="-1"></a>Such comparisons <span class="co">[</span><span class="ot">estimate</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> causal effects only</span>
-<span id="cb35-81"><a href="#cb35-81" aria-hidden="true" tabindex="-1"></a>under the <span class="co">[</span><span class="ot">assumptions</span><span class="co">](#sec-causal-assumptions)</span> that this chapter covers next.</span>
-<span id="cb35-82"><a href="#cb35-82" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb35-83"><a href="#cb35-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-84"><a href="#cb35-84" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-75"><a href="#cb35-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Effect Measure Modification {#sec-causal-emm}</span></span>
+<span id="cb35-76"><a href="#cb35-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-77"><a href="#cb35-77" aria-hidden="true" tabindex="-1"></a>A treatment can have a larger effect in some groups of people than in others.</span>
+<span id="cb35-78"><a href="#cb35-78" aria-hidden="true" tabindex="-1"></a>Whether it does depends on how we compare the groups.</span>
+<span id="cb35-79"><a href="#cb35-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-80"><a href="#cb35-80" aria-hidden="true" tabindex="-1"></a>::: notes</span>
+<span id="cb35-81"><a href="#cb35-81" aria-hidden="true" tabindex="-1"></a>The examples in this section compare observed <span class="co">[</span><span class="ot">risks</span><span class="co">](binary-outcome-associations.qmd#def-risk-epi)</span>.</span>
+<span id="cb35-82"><a href="#cb35-82" aria-hidden="true" tabindex="-1"></a>Such comparisons <span class="co">[</span><span class="ot">estimate</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> causal effects only</span>
+<span id="cb35-83"><a href="#cb35-83" aria-hidden="true" tabindex="-1"></a>under the <span class="co">[</span><span class="ot">assumptions</span><span class="co">](#sec-causal-assumptions)</span> that this chapter covers next.</span>
+<span id="cb35-84"><a href="#cb35-84" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb35-85"><a href="#cb35-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-86"><a href="#cb35-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_def-effect-measure-modification.qmd &gt;}}</span>
+<span id="cb35-86"><a href="#cb35-86" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-87"><a href="#cb35-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-88"><a href="#cb35-88" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb35-89"><a href="#cb35-89" aria-hidden="true" tabindex="-1"></a>Counterpart in the lab's other notes:</span>
-<span id="cb35-90"><a href="#cb35-90" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">effect modifier in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification)</span>,</span>
-<span id="cb35-91"><a href="#cb35-91" aria-hidden="true" tabindex="-1"></a>which compares average causal effects instead of <span class="co">[</span><span class="ot">observed outcomes</span><span class="co">](#def-observed-outcome)</span>.</span>
-<span id="cb35-92"><a href="#cb35-92" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb35-93"><a href="#cb35-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-94"><a href="#cb35-94" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-88"><a href="#cb35-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_def-effect-measure-modification.qmd &gt;}}</span>
+<span id="cb35-89"><a href="#cb35-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-90"><a href="#cb35-90" aria-hidden="true" tabindex="-1"></a>::: notes</span>
+<span id="cb35-91"><a href="#cb35-91" aria-hidden="true" tabindex="-1"></a>Counterpart in the lab's other notes:</span>
+<span id="cb35-92"><a href="#cb35-92" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">effect modifier in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification)</span>,</span>
+<span id="cb35-93"><a href="#cb35-93" aria-hidden="true" tabindex="-1"></a>which compares average causal effects instead of <span class="co">[</span><span class="ot">observed outcomes</span><span class="co">](#def-observed-outcome)</span>.</span>
+<span id="cb35-94"><a href="#cb35-94" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb35-95"><a href="#cb35-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-96"><a href="#cb35-96" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-emm-wcgs.qmd &gt;}}</span>
+<span id="cb35-96"><a href="#cb35-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-97"><a href="#cb35-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-98"><a href="#cb35-98" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-98"><a href="#cb35-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-emm-wcgs.qmd &gt;}}</span>
 <span id="cb35-99"><a href="#cb35-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-100"><a href="#cb35-100" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_rem-emm-interaction.qmd &gt;}}</span>
+<span id="cb35-100"><a href="#cb35-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-101"><a href="#cb35-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-102"><a href="#cb35-102" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-102"><a href="#cb35-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_rem-emm-interaction.qmd &gt;}}</span>
 <span id="cb35-103"><a href="#cb35-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-104"><a href="#cb35-104" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exr-emm-ratio.qmd &gt;}}</span>
+<span id="cb35-104"><a href="#cb35-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-105"><a href="#cb35-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-106"><a href="#cb35-106" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-106"><a href="#cb35-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exr-emm-ratio.qmd &gt;}}</span>
 <span id="cb35-107"><a href="#cb35-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-108"><a href="#cb35-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sol-emm-ratio.qmd &gt;}}</span>
+<span id="cb35-108"><a href="#cb35-108" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-109"><a href="#cb35-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-110"><a href="#cb35-110" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-110"><a href="#cb35-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sol-emm-ratio.qmd &gt;}}</span>
 <span id="cb35-111"><a href="#cb35-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-112"><a href="#cb35-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_thm-emm-scale.qmd &gt;}}</span>
+<span id="cb35-112"><a href="#cb35-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-113"><a href="#cb35-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-114"><a href="#cb35-114" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-114"><a href="#cb35-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_thm-emm-scale.qmd &gt;}}</span>
 <span id="cb35-115"><a href="#cb35-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-116"><a href="#cb35-116" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-emm-scale.qmd &gt;}}</span>
+<span id="cb35-116"><a href="#cb35-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-117"><a href="#cb35-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-118"><a href="#cb35-118" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-118"><a href="#cb35-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-emm-scale.qmd &gt;}}</span>
 <span id="cb35-119"><a href="#cb35-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-120"><a href="#cb35-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-emm-logistic.qmd &gt;}}</span>
+<span id="cb35-120"><a href="#cb35-120" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-121"><a href="#cb35-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-122"><a href="#cb35-122" aria-hidden="true" tabindex="-1"></a><span class="fu">## Confounding {#sec-causal-confounding}</span></span>
+<span id="cb35-122"><a href="#cb35-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-emm-logistic.qmd &gt;}}</span>
 <span id="cb35-123"><a href="#cb35-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-124"><a href="#cb35-124" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-confounder div. --&gt;</span></span>
-<span id="cb35-125"><a href="#cb35-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_def-confounder.qmd &gt;}}</span>
-<span id="cb35-126"><a href="#cb35-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-127"><a href="#cb35-127" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb35-128"><a href="#cb35-128" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
-<span id="cb35-129"><a href="#cb35-129" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">confounder in cie</span><span class="co">](https://morrison-lab.github.io/cie/confounding.html#def-confounder)</span>,</span>
-<span id="cb35-130"><a href="#cb35-130" aria-hidden="true" tabindex="-1"></a>which has the same meaning,</span>
-<span id="cb35-131"><a href="#cb35-131" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">confounder in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7)</span>,</span>
-<span id="cb35-132"><a href="#cb35-132" aria-hidden="true" tabindex="-1"></a>which does not.</span>
-<span id="cb35-133"><a href="#cb35-133" aria-hidden="true" tabindex="-1"></a>In win, a variable is a <span class="co">[</span><span class="ot">confounder</span><span class="co">](#def-confounder)</span></span>
-<span id="cb35-134"><a href="#cb35-134" aria-hidden="true" tabindex="-1"></a>if treated and untreated people are <span class="co">[</span><span class="ot">exchangeable</span><span class="co">](#def-exchangeability)</span></span>
-<span id="cb35-135"><a href="#cb35-135" aria-hidden="true" tabindex="-1"></a>given that variable but not without it.</span>
-<span id="cb35-136"><a href="#cb35-136" aria-hidden="true" tabindex="-1"></a>A variable that is not a common cause can meet that definition,</span>
-<span id="cb35-137"><a href="#cb35-137" aria-hidden="true" tabindex="-1"></a>for example one that lies between the common cause and the treatment.</span>
-<span id="cb35-138"><a href="#cb35-138" aria-hidden="true" tabindex="-1"></a>A common cause can also fail it,</span>
-<span id="cb35-139"><a href="#cb35-139" aria-hidden="true" tabindex="-1"></a>for example when another common cause is left out.</span>
-<span id="cb35-140"><a href="#cb35-140" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb35-141"><a href="#cb35-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-142"><a href="#cb35-142" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-124"><a href="#cb35-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Confounding {#sec-causal-confounding}</span></span>
+<span id="cb35-125"><a href="#cb35-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-126"><a href="#cb35-126" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-confounder div. --&gt;</span></span>
+<span id="cb35-127"><a href="#cb35-127" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_def-confounder.qmd &gt;}}</span>
+<span id="cb35-128"><a href="#cb35-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-129"><a href="#cb35-129" aria-hidden="true" tabindex="-1"></a>::: notes</span>
+<span id="cb35-130"><a href="#cb35-130" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
+<span id="cb35-131"><a href="#cb35-131" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">confounder in cie</span><span class="co">](https://morrison-lab.github.io/cie/confounding.html#def-confounder)</span>,</span>
+<span id="cb35-132"><a href="#cb35-132" aria-hidden="true" tabindex="-1"></a>which has the same meaning,</span>
+<span id="cb35-133"><a href="#cb35-133" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">confounder in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounder-ch7)</span>,</span>
+<span id="cb35-134"><a href="#cb35-134" aria-hidden="true" tabindex="-1"></a>which does not.</span>
+<span id="cb35-135"><a href="#cb35-135" aria-hidden="true" tabindex="-1"></a>In win, a variable is a <span class="co">[</span><span class="ot">confounder</span><span class="co">](#def-confounder)</span></span>
+<span id="cb35-136"><a href="#cb35-136" aria-hidden="true" tabindex="-1"></a>if treated and untreated people are <span class="co">[</span><span class="ot">exchangeable</span><span class="co">](#def-exchangeability)</span></span>
+<span id="cb35-137"><a href="#cb35-137" aria-hidden="true" tabindex="-1"></a>given that variable but not without it.</span>
+<span id="cb35-138"><a href="#cb35-138" aria-hidden="true" tabindex="-1"></a>A variable that is not a common cause can meet that definition,</span>
+<span id="cb35-139"><a href="#cb35-139" aria-hidden="true" tabindex="-1"></a>for example one that lies between the common cause and the treatment.</span>
+<span id="cb35-140"><a href="#cb35-140" aria-hidden="true" tabindex="-1"></a>A common cause can also fail it,</span>
+<span id="cb35-141"><a href="#cb35-141" aria-hidden="true" tabindex="-1"></a>for example when another common cause is left out.</span>
+<span id="cb35-142"><a href="#cb35-142" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb35-143"><a href="#cb35-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-144"><a href="#cb35-144" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_def-confounding-obs.qmd &gt;}}</span>
+<span id="cb35-144"><a href="#cb35-144" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-145"><a href="#cb35-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-146"><a href="#cb35-146" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb35-147"><a href="#cb35-147" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
-<span id="cb35-148"><a href="#cb35-148" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">confounding in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounding)</span>,</span>
-<span id="cb35-149"><a href="#cb35-149" aria-hidden="true" tabindex="-1"></a>which also names the <span class="co">[</span><span class="ot">systematic bias</span><span class="co">](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-systematic-bias)</span> that this structure produces.</span>
-<span id="cb35-150"><a href="#cb35-150" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb35-151"><a href="#cb35-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-152"><a href="#cb35-152" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-146"><a href="#cb35-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_def-confounding-obs.qmd &gt;}}</span>
+<span id="cb35-147"><a href="#cb35-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-148"><a href="#cb35-148" aria-hidden="true" tabindex="-1"></a>::: notes</span>
+<span id="cb35-149"><a href="#cb35-149" aria-hidden="true" tabindex="-1"></a>Counterparts in the lab's other notes:</span>
+<span id="cb35-150"><a href="#cb35-150" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">confounding in win</span><span class="co">](https://morrison-lab.github.io/win/chapters/07-confounding.html#def-confounding)</span>,</span>
+<span id="cb35-151"><a href="#cb35-151" aria-hidden="true" tabindex="-1"></a>which also names the <span class="co">[</span><span class="ot">systematic bias</span><span class="co">](https://morrison-lab.github.io/win/chapters/06-graphical-representation.html#def-systematic-bias)</span> that this structure produces.</span>
+<span id="cb35-152"><a href="#cb35-152" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb35-153"><a href="#cb35-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-154"><a href="#cb35-154" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_rem-confounding-potential-outcomes.qmd &gt;}}</span>
+<span id="cb35-154"><a href="#cb35-154" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-155"><a href="#cb35-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-156"><a href="#cb35-156" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-156"><a href="#cb35-156" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_rem-confounding-potential-outcomes.qmd &gt;}}</span>
 <span id="cb35-157"><a href="#cb35-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-158"><a href="#cb35-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-confounding-coffee.qmd &gt;}}</span>
+<span id="cb35-158"><a href="#cb35-158" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-159"><a href="#cb35-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-160"><a href="#cb35-160" aria-hidden="true" tabindex="-1"></a><span class="fu"># Causal Assumptions {#sec-causal-assumptions}</span></span>
+<span id="cb35-160"><a href="#cb35-160" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_exm-confounding-coffee.qmd &gt;}}</span>
 <span id="cb35-161"><a href="#cb35-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-162"><a href="#cb35-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_assumptions.qmd &gt;}}</span>
+<span id="cb35-162"><a href="#cb35-162" aria-hidden="true" tabindex="-1"></a><span class="fu"># Causal Assumptions {#sec-causal-assumptions}</span></span>
 <span id="cb35-163"><a href="#cb35-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-164"><a href="#cb35-164" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-causal-assumptions-counterparts.qmd &gt;}}</span>
+<span id="cb35-164"><a href="#cb35-164" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_assumptions.qmd &gt;}}</span>
 <span id="cb35-165"><a href="#cb35-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-166"><a href="#cb35-166" aria-hidden="true" tabindex="-1"></a><span class="fu"># Randomized Experiments {#sec-causal-rct}</span></span>
+<span id="cb35-166"><a href="#cb35-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-causal-assumptions-counterparts.qmd &gt;}}</span>
 <span id="cb35-167"><a href="#cb35-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-168"><a href="#cb35-168" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_rct.qmd &gt;}}</span>
+<span id="cb35-168"><a href="#cb35-168" aria-hidden="true" tabindex="-1"></a><span class="fu"># Randomized Experiments {#sec-causal-rct}</span></span>
 <span id="cb35-169"><a href="#cb35-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-170"><a href="#cb35-170" aria-hidden="true" tabindex="-1"></a><span class="fu"># Observational Studies {#sec-causal-observational}</span></span>
+<span id="cb35-170"><a href="#cb35-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_rct.qmd &gt;}}</span>
 <span id="cb35-171"><a href="#cb35-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-172"><a href="#cb35-172" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
-<span id="cb35-173"><a href="#cb35-173" aria-hidden="true" tabindex="-1"></a>Richard McElreath's</span>
-<span id="cb35-174"><a href="#cb35-174" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Elemental Confounds I*</span><span class="co">](https://www.youtube.com/watch?v=lGR7D45Ww38)</span></span>
-<span id="cb35-175"><a href="#cb35-175" aria-hidden="true" tabindex="-1"></a>(Statistical Rethinking 2026, Lecture A06)</span>
-<span id="cb35-176"><a href="#cb35-176" aria-hidden="true" tabindex="-1"></a>accompanies Chapter 6 of @statrethink2e,</span>
-<span id="cb35-177"><a href="#cb35-177" aria-hidden="true" tabindex="-1"></a>which uses <span class="co">[</span><span class="ot">directed acyclic graphs (DAGs)</span><span class="co">](#sec-pred-sel-dag)</span> to describe <span class="co">[</span><span class="ot">confounding</span><span class="co">](#def-confounding-obs)</span></span>
-<span id="cb35-178"><a href="#cb35-178" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@mcelreath2026rethinking</span><span class="co">]</span>.</span>
-<span id="cb35-179"><a href="#cb35-179" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb35-180"><a href="#cb35-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-181"><a href="#cb35-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_observational.qmd &gt;}}</span>
+<span id="cb35-172"><a href="#cb35-172" aria-hidden="true" tabindex="-1"></a><span class="fu"># Observational Studies {#sec-causal-observational}</span></span>
+<span id="cb35-173"><a href="#cb35-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-174"><a href="#cb35-174" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
+<span id="cb35-175"><a href="#cb35-175" aria-hidden="true" tabindex="-1"></a>Richard McElreath's</span>
+<span id="cb35-176"><a href="#cb35-176" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Elemental Confounds I*</span><span class="co">](https://www.youtube.com/watch?v=lGR7D45Ww38)</span></span>
+<span id="cb35-177"><a href="#cb35-177" aria-hidden="true" tabindex="-1"></a>(Statistical Rethinking 2026, Lecture A06)</span>
+<span id="cb35-178"><a href="#cb35-178" aria-hidden="true" tabindex="-1"></a>accompanies Chapter 6 of @statrethink2e,</span>
+<span id="cb35-179"><a href="#cb35-179" aria-hidden="true" tabindex="-1"></a>which uses <span class="co">[</span><span class="ot">directed acyclic graphs (DAGs)</span><span class="co">](#sec-pred-sel-dag)</span> to describe <span class="co">[</span><span class="ot">confounding</span><span class="co">](#def-confounding-obs)</span></span>
+<span id="cb35-180"><a href="#cb35-180" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@mcelreath2026rethinking</span><span class="co">]</span>.</span>
+<span id="cb35-181"><a href="#cb35-181" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb35-182"><a href="#cb35-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-183"><a href="#cb35-183" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-dag-counterparts.qmd &gt;}}</span>
+<span id="cb35-183"><a href="#cb35-183" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_observational.qmd &gt;}}</span>
 <span id="cb35-184"><a href="#cb35-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-185"><a href="#cb35-185" aria-hidden="true" tabindex="-1"></a><span class="fu"># Regression Adjustment {#sec-causal-regression}</span></span>
+<span id="cb35-185"><a href="#cb35-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-dag-counterparts.qmd &gt;}}</span>
 <span id="cb35-186"><a href="#cb35-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-187"><a href="#cb35-187" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
-<span id="cb35-188"><a href="#cb35-188" aria-hidden="true" tabindex="-1"></a>Richard McElreath's</span>
-<span id="cb35-189"><a href="#cb35-189" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Good and Bad Controls*</span><span class="co">](https://www.youtube.com/watch?v=sTieMzOcreQ)</span></span>
-<span id="cb35-190"><a href="#cb35-190" aria-hidden="true" tabindex="-1"></a>(Statistical Rethinking 2026, Lecture A07)</span>
-<span id="cb35-191"><a href="#cb35-191" aria-hidden="true" tabindex="-1"></a>also accompanies Chapter 6 of @statrethink2e,</span>
-<span id="cb35-192"><a href="#cb35-192" aria-hidden="true" tabindex="-1"></a>and discusses which <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span> a <span class="co">[</span><span class="ot">regression model</span><span class="co">](Intro-to-GLMs.qmd#def-regression-model)</span> should</span>
-<span id="cb35-193"><a href="#cb35-193" aria-hidden="true" tabindex="-1"></a>and should not adjust for</span>
-<span id="cb35-194"><a href="#cb35-194" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@mcelreath2026rethinking</span><span class="co">]</span>.</span>
-<span id="cb35-195"><a href="#cb35-195" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb35-196"><a href="#cb35-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-197"><a href="#cb35-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_regression_adjustment.qmd &gt;}}</span>
+<span id="cb35-187"><a href="#cb35-187" aria-hidden="true" tabindex="-1"></a><span class="fu"># Regression Adjustment {#sec-causal-regression}</span></span>
+<span id="cb35-188"><a href="#cb35-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-189"><a href="#cb35-189" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video lecture"}</span>
+<span id="cb35-190"><a href="#cb35-190" aria-hidden="true" tabindex="-1"></a>Richard McElreath's</span>
+<span id="cb35-191"><a href="#cb35-191" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Good and Bad Controls*</span><span class="co">](https://www.youtube.com/watch?v=sTieMzOcreQ)</span></span>
+<span id="cb35-192"><a href="#cb35-192" aria-hidden="true" tabindex="-1"></a>(Statistical Rethinking 2026, Lecture A07)</span>
+<span id="cb35-193"><a href="#cb35-193" aria-hidden="true" tabindex="-1"></a>also accompanies Chapter 6 of @statrethink2e,</span>
+<span id="cb35-194"><a href="#cb35-194" aria-hidden="true" tabindex="-1"></a>and discusses which <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span> a <span class="co">[</span><span class="ot">regression model</span><span class="co">](Intro-to-GLMs.qmd#def-regression-model)</span> should</span>
+<span id="cb35-195"><a href="#cb35-195" aria-hidden="true" tabindex="-1"></a>and should not adjust for</span>
+<span id="cb35-196"><a href="#cb35-196" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@mcelreath2026rethinking</span><span class="co">]</span>.</span>
+<span id="cb35-197"><a href="#cb35-197" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb35-198"><a href="#cb35-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-199"><a href="#cb35-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## Measurement error {#sec-causal-measurement-error}</span></span>
+<span id="cb35-199"><a href="#cb35-199" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_regression_adjustment.qmd &gt;}}</span>
 <span id="cb35-200"><a href="#cb35-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-201"><a href="#cb35-201" aria-hidden="true" tabindex="-1"></a>Regression adjustment treats the recorded values of the exposure, the <span class="co">[</span><span class="ot">outcome</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span>, and the <span class="co">[</span><span class="ot">confounders</span><span class="co">](#def-confounder)</span> as the true values.</span>
-<span id="cb35-202"><a href="#cb35-202" aria-hidden="true" tabindex="-1"></a>Many epidemiologic variables are recorded with error,</span>
-<span id="cb35-203"><a href="#cb35-203" aria-hidden="true" tabindex="-1"></a>such as a person's usual blood pressure, cholesterol, or diet.</span>
-<span id="cb35-204"><a href="#cb35-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-205"><a href="#cb35-205" aria-hidden="true" tabindex="-1"></a><span class="fu">### Error in a predictor {#sec-causal-predictor-error}</span></span>
+<span id="cb35-201"><a href="#cb35-201" aria-hidden="true" tabindex="-1"></a><span class="fu">## Measurement error {#sec-causal-measurement-error}</span></span>
+<span id="cb35-202"><a href="#cb35-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-203"><a href="#cb35-203" aria-hidden="true" tabindex="-1"></a>Regression adjustment treats the recorded values of the exposure, the <span class="co">[</span><span class="ot">outcome</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span>, and the <span class="co">[</span><span class="ot">confounders</span><span class="co">](#def-confounder)</span> as the true values.</span>
+<span id="cb35-204"><a href="#cb35-204" aria-hidden="true" tabindex="-1"></a>Many epidemiologic variables are recorded with error,</span>
+<span id="cb35-205"><a href="#cb35-205" aria-hidden="true" tabindex="-1"></a>such as a person's usual blood pressure, cholesterol, or diet.</span>
 <span id="cb35-206"><a href="#cb35-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-207"><a href="#cb35-207" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-population-slope div. --&gt;</span></span>
+<span id="cb35-207"><a href="#cb35-207" aria-hidden="true" tabindex="-1"></a><span class="fu">### Error in a predictor {#sec-causal-predictor-error}</span></span>
 <span id="cb35-208"><a href="#cb35-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-209"><a href="#cb35-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-population-slope.qmd &gt;}}</span>
+<span id="cb35-209"><a href="#cb35-209" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-population-slope div. --&gt;</span></span>
 <span id="cb35-210"><a href="#cb35-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-211"><a href="#cb35-211" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-211"><a href="#cb35-211" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-population-slope.qmd &gt;}}</span>
 <span id="cb35-212"><a href="#cb35-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-213"><a href="#cb35-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-population-slope.qmd &gt;}}</span>
+<span id="cb35-213"><a href="#cb35-213" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-214"><a href="#cb35-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-215"><a href="#cb35-215" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-215"><a href="#cb35-215" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-population-slope.qmd &gt;}}</span>
 <span id="cb35-216"><a href="#cb35-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-217"><a href="#cb35-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-classical-error.qmd &gt;}}</span>
+<span id="cb35-217"><a href="#cb35-217" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-218"><a href="#cb35-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-219"><a href="#cb35-219" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-219"><a href="#cb35-219" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-classical-error.qmd &gt;}}</span>
 <span id="cb35-220"><a href="#cb35-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-221"><a href="#cb35-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-classical-error.qmd &gt;}}</span>
+<span id="cb35-221"><a href="#cb35-221" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-222"><a href="#cb35-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-223"><a href="#cb35-223" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-223"><a href="#cb35-223" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-classical-error.qmd &gt;}}</span>
 <span id="cb35-224"><a href="#cb35-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-225"><a href="#cb35-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-regression-dilution.qmd &gt;}}</span>
+<span id="cb35-225"><a href="#cb35-225" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-226"><a href="#cb35-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-227"><a href="#cb35-227" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-227"><a href="#cb35-227" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-regression-dilution.qmd &gt;}}</span>
 <span id="cb35-228"><a href="#cb35-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-229"><a href="#cb35-229" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-regression-dilution.qmd &gt;}}</span>
+<span id="cb35-229"><a href="#cb35-229" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-230"><a href="#cb35-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-231"><a href="#cb35-231" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-231"><a href="#cb35-231" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-regression-dilution.qmd &gt;}}</span>
 <span id="cb35-232"><a href="#cb35-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-233"><a href="#cb35-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-reliability-ratio.qmd &gt;}}</span>
+<span id="cb35-233"><a href="#cb35-233" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-234"><a href="#cb35-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-235"><a href="#cb35-235" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-235"><a href="#cb35-235" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_def-reliability-ratio.qmd &gt;}}</span>
 <span id="cb35-236"><a href="#cb35-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-237"><a href="#cb35-237" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_lem-reliability-ratio.qmd &gt;}}</span>
+<span id="cb35-237"><a href="#cb35-237" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-238"><a href="#cb35-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-239"><a href="#cb35-239" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-reliability-ratio.qmd &gt;}}</span>
+<span id="cb35-239"><a href="#cb35-239" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_lem-reliability-ratio.qmd &gt;}}</span>
 <span id="cb35-240"><a href="#cb35-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-241"><a href="#cb35-241" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-241"><a href="#cb35-241" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-reliability-ratio.qmd &gt;}}</span>
 <span id="cb35-242"><a href="#cb35-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-243"><a href="#cb35-243" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-reliability-ratio.qmd &gt;}}</span>
+<span id="cb35-243"><a href="#cb35-243" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-244"><a href="#cb35-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-245"><a href="#cb35-245" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-245"><a href="#cb35-245" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-reliability-ratio.qmd &gt;}}</span>
 <span id="cb35-246"><a href="#cb35-246" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-247"><a href="#cb35-247" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_thm-regression-dilution.qmd &gt;}}</span>
+<span id="cb35-247"><a href="#cb35-247" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-248"><a href="#cb35-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-249"><a href="#cb35-249" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-regression-dilution.qmd &gt;}}</span>
+<span id="cb35-249"><a href="#cb35-249" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_thm-regression-dilution.qmd &gt;}}</span>
 <span id="cb35-250"><a href="#cb35-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-251"><a href="#cb35-251" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-251"><a href="#cb35-251" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-regression-dilution.qmd &gt;}}</span>
 <span id="cb35-252"><a href="#cb35-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-253"><a href="#cb35-253" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-regression-dilution-factor.qmd &gt;}}</span>
+<span id="cb35-253"><a href="#cb35-253" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-254"><a href="#cb35-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-255"><a href="#cb35-255" aria-hidden="true" tabindex="-1"></a><span class="fu">### Error in the outcome {#sec-causal-outcome-error}</span></span>
+<span id="cb35-255"><a href="#cb35-255" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-regression-dilution-factor.qmd &gt;}}</span>
 <span id="cb35-256"><a href="#cb35-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-257"><a href="#cb35-257" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-outcome-error div. --&gt;</span></span>
+<span id="cb35-257"><a href="#cb35-257" aria-hidden="true" tabindex="-1"></a><span class="fu">### Error in the outcome {#sec-causal-outcome-error}</span></span>
 <span id="cb35-258"><a href="#cb35-258" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-259"><a href="#cb35-259" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_thm-outcome-error.qmd &gt;}}</span>
+<span id="cb35-259"><a href="#cb35-259" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-outcome-error div. --&gt;</span></span>
 <span id="cb35-260"><a href="#cb35-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-261"><a href="#cb35-261" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-outcome-error.qmd &gt;}}</span>
+<span id="cb35-261"><a href="#cb35-261" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_thm-outcome-error.qmd &gt;}}</span>
 <span id="cb35-262"><a href="#cb35-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-263"><a href="#cb35-263" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-263"><a href="#cb35-263" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-outcome-error.qmd &gt;}}</span>
 <span id="cb35-264"><a href="#cb35-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-265"><a href="#cb35-265" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-outcome-error.qmd &gt;}}</span>
+<span id="cb35-265"><a href="#cb35-265" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-266"><a href="#cb35-266" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-267"><a href="#cb35-267" aria-hidden="true" tabindex="-1"></a><span class="fu">### Repeated measurements {#sec-causal-repeated-measurements}</span></span>
+<span id="cb35-267"><a href="#cb35-267" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-outcome-error.qmd &gt;}}</span>
 <span id="cb35-268"><a href="#cb35-268" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-269"><a href="#cb35-269" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-reliability-correlation div. --&gt;</span></span>
+<span id="cb35-269"><a href="#cb35-269" aria-hidden="true" tabindex="-1"></a><span class="fu">### Repeated measurements {#sec-causal-repeated-measurements}</span></span>
 <span id="cb35-270"><a href="#cb35-270" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-271"><a href="#cb35-271" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_thm-reliability-correlation.qmd &gt;}}</span>
+<span id="cb35-271"><a href="#cb35-271" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-reliability-correlation div. --&gt;</span></span>
 <span id="cb35-272"><a href="#cb35-272" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-273"><a href="#cb35-273" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-reliability-correlation.qmd &gt;}}</span>
+<span id="cb35-273"><a href="#cb35-273" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_thm-reliability-correlation.qmd &gt;}}</span>
 <span id="cb35-274"><a href="#cb35-274" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-275"><a href="#cb35-275" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-275"><a href="#cb35-275" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_prf-reliability-correlation.qmd &gt;}}</span>
 <span id="cb35-276"><a href="#cb35-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-277"><a href="#cb35-277" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-reliability-correlation.qmd &gt;}}</span>
+<span id="cb35-277"><a href="#cb35-277" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-278"><a href="#cb35-278" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-279"><a href="#cb35-279" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb35-279"><a href="#cb35-279" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_exm-reliability-correlation.qmd &gt;}}</span>
 <span id="cb35-280"><a href="#cb35-280" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-281"><a href="#cb35-281" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_rem-measurement-error-several.qmd &gt;}}</span>
+<span id="cb35-281"><a href="#cb35-281" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb35-282"><a href="#cb35-282" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-283"><a href="#cb35-283" aria-hidden="true" tabindex="-1"></a><span class="fu"># Propensity Score Methods {#sec-causal-propensity}</span></span>
+<span id="cb35-283"><a href="#cb35-283" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/measurement-error/_rem-measurement-error-several.qmd &gt;}}</span>
 <span id="cb35-284"><a href="#cb35-284" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-285"><a href="#cb35-285" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_propensity_scores.qmd &gt;}}</span>
+<span id="cb35-285"><a href="#cb35-285" aria-hidden="true" tabindex="-1"></a><span class="fu"># Propensity Score Methods {#sec-causal-propensity}</span></span>
 <span id="cb35-286"><a href="#cb35-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-287"><a href="#cb35-287" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-propensity-scores-counterparts.qmd &gt;}}</span>
+<span id="cb35-287"><a href="#cb35-287" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_sec_propensity_scores.qmd &gt;}}</span>
 <span id="cb35-288"><a href="#cb35-288" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-289"><a href="#cb35-289" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary {#sec-causal-summary}</span></span>
+<span id="cb35-289"><a href="#cb35-289" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/causal-inference/_notes-propensity-scores-counterparts.qmd &gt;}}</span>
 <span id="cb35-290"><a href="#cb35-290" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-291"><a href="#cb35-291" aria-hidden="true" tabindex="-1"></a>Causal inference requires moving beyond statistical association</span>
-<span id="cb35-292"><a href="#cb35-292" aria-hidden="true" tabindex="-1"></a>to make statements about what would happen under intervention.</span>
-<span id="cb35-293"><a href="#cb35-293" aria-hidden="true" tabindex="-1"></a>The key ideas from this chapter are:</span>
-<span id="cb35-294"><a href="#cb35-294" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-295"><a href="#cb35-295" aria-hidden="true" tabindex="-1"></a>**[Potential outcomes](#def-potential-outcomes)** define what we mean by a causal effect.</span>
-<span id="cb35-296"><a href="#cb35-296" aria-hidden="true" tabindex="-1"></a>For each unit, there is a potential outcome under treatment</span>
-<span id="cb35-297"><a href="#cb35-297" aria-hidden="true" tabindex="-1"></a>and a potential outcome under control;</span>
-<span id="cb35-298"><a href="#cb35-298" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">individual causal effect</span><span class="co">](#def-individual-causal-effect)</span> is their difference.</span>
-<span id="cb35-299"><a href="#cb35-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-300"><a href="#cb35-300" aria-hidden="true" tabindex="-1"></a>**Causal estimands** --- <span class="co">[</span><span class="ot">ATE</span><span class="co">](#def-ate)</span>, <span class="co">[</span><span class="ot">ATT</span><span class="co">](#def-att)</span>, <span class="co">[</span><span class="ot">ATU</span><span class="co">](#def-atu)</span> ---</span>
-<span id="cb35-301"><a href="#cb35-301" aria-hidden="true" tabindex="-1"></a>summarize the causal effect at the population level.</span>
-<span id="cb35-302"><a href="#cb35-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-303"><a href="#cb35-303" aria-hidden="true" tabindex="-1"></a>**Three key assumptions** are needed</span>
-<span id="cb35-304"><a href="#cb35-304" aria-hidden="true" tabindex="-1"></a>to identify causal effects from observed data:</span>
-<span id="cb35-305"><a href="#cb35-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-306"><a href="#cb35-306" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**[Consistency](#def-consistency)**: The <span class="co">[</span><span class="ot">observed outcome</span><span class="co">](#def-observed-outcome)</span> equals the potential outcome</span>
-<span id="cb35-307"><a href="#cb35-307" aria-hidden="true" tabindex="-1"></a>   under the received treatment.</span>
-<span id="cb35-308"><a href="#cb35-308" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**[Exchangeability](#def-exchangeability)**: Treatment assignment is <span class="co">[</span><span class="ot">independent</span><span class="co">](https://morrison-lab.github.io/pds/independence.html#def-cind)</span></span>
-<span id="cb35-309"><a href="#cb35-309" aria-hidden="true" tabindex="-1"></a>   of potential outcomes, given measured <span class="co">[</span><span class="ot">confounders</span><span class="co">](#def-confounder)</span>.</span>
-<span id="cb35-310"><a href="#cb35-310" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**[Positivity](#def-positivity)**: Every individual has a positive probability</span>
-<span id="cb35-311"><a href="#cb35-311" aria-hidden="true" tabindex="-1"></a>   of receiving each treatment level.</span>
-<span id="cb35-312"><a href="#cb35-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-313"><a href="#cb35-313" aria-hidden="true" tabindex="-1"></a>**[Randomized experiments](#sec-causal-rct)** achieve unconditional exchangeability</span>
-<span id="cb35-314"><a href="#cb35-314" aria-hidden="true" tabindex="-1"></a>and allow unbiased causal inference</span>
-<span id="cb35-315"><a href="#cb35-315" aria-hidden="true" tabindex="-1"></a>from simple treatment comparisons.</span>
-<span id="cb35-316"><a href="#cb35-316" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-317"><a href="#cb35-317" aria-hidden="true" tabindex="-1"></a>**In observational studies**, <span class="co">[</span><span class="ot">confounding</span><span class="co">](#def-confounding-obs)</span> violates exchangeability.</span>
-<span id="cb35-318"><a href="#cb35-318" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">DAGs</span><span class="co">](#sec-pred-sel-dag)</span> help identify which variables are confounders, <span class="co">[</span><span class="ot">mediators</span><span class="co">](#def-mediator)</span>,</span>
-<span id="cb35-319"><a href="#cb35-319" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">colliders</span><span class="co">](#def-collider)</span>, and the <span class="co">[</span><span class="ot">backdoor criterion</span><span class="co">](#def-backdoor-criterion)</span> identifies</span>
-<span id="cb35-320"><a href="#cb35-320" aria-hidden="true" tabindex="-1"></a>sufficient adjustment sets.</span>
-<span id="cb35-321"><a href="#cb35-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-322"><a href="#cb35-322" aria-hidden="true" tabindex="-1"></a>**Estimation methods** --- <span class="co">[</span><span class="ot">regression adjustment</span><span class="co">](#sec-causal-regression)</span> (<span class="co">[</span><span class="ot">G-computation</span><span class="co">](#sec-causal-g-computation)</span>)</span>
-<span id="cb35-323"><a href="#cb35-323" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">propensity score</span><span class="co">](#def-propensity-score)</span> methods (matching, stratification, <span class="co">[</span><span class="ot">IPW</span><span class="co">](#def-ipw)</span>) ---</span>
-<span id="cb35-324"><a href="#cb35-324" aria-hidden="true" tabindex="-1"></a>can recover causal estimates under these three core identification assumptions.</span>
-<span id="cb35-325"><a href="#cb35-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-326"><a href="#cb35-326" aria-hidden="true" tabindex="-1"></a>**[Classical measurement error](#def-classical-error)** in a single <span class="co">[</span><span class="ot">predictor</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span></span>
-<span id="cb35-327"><a href="#cb35-327" aria-hidden="true" tabindex="-1"></a>moves its <span class="co">[</span><span class="ot">slope</span><span class="co">](#def-population-slope)</span> toward 0</span>
-<span id="cb35-328"><a href="#cb35-328" aria-hidden="true" tabindex="-1"></a>when the error is <span class="co">[</span><span class="ot">independent</span><span class="co">](https://morrison-lab.github.io/pds/independence.html#def-indpt)</span> of the <span class="co">[</span><span class="ot">outcome</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span>.</span>
-<span id="cb35-329"><a href="#cb35-329" aria-hidden="true" tabindex="-1"></a>The same kind of error in the outcome does not change the slope.</span>
-<span id="cb35-330"><a href="#cb35-330" aria-hidden="true" tabindex="-1"></a>Repeated measurements can estimate the <span class="co">[</span><span class="ot">reliability ratio</span><span class="co">](#def-reliability-ratio)</span>,</span>
-<span id="cb35-331"><a href="#cb35-331" aria-hidden="true" tabindex="-1"></a>which corrects the slope.</span>
-<span id="cb35-332"><a href="#cb35-332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-333"><a href="#cb35-333" aria-hidden="true" tabindex="-1"></a><span class="fu"># Learning Objectives {#sec-causal-objectives .unnumbered}</span></span>
+<span id="cb35-291"><a href="#cb35-291" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary {#sec-causal-summary}</span></span>
+<span id="cb35-292"><a href="#cb35-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-293"><a href="#cb35-293" aria-hidden="true" tabindex="-1"></a>Causal inference requires moving beyond statistical association</span>
+<span id="cb35-294"><a href="#cb35-294" aria-hidden="true" tabindex="-1"></a>to make statements about what would happen under intervention.</span>
+<span id="cb35-295"><a href="#cb35-295" aria-hidden="true" tabindex="-1"></a>The key ideas from this chapter are:</span>
+<span id="cb35-296"><a href="#cb35-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-297"><a href="#cb35-297" aria-hidden="true" tabindex="-1"></a>**[Potential outcomes](#def-potential-outcomes)** define what we mean by a causal effect.</span>
+<span id="cb35-298"><a href="#cb35-298" aria-hidden="true" tabindex="-1"></a>For each unit, there is a potential outcome under treatment</span>
+<span id="cb35-299"><a href="#cb35-299" aria-hidden="true" tabindex="-1"></a>and a potential outcome under control;</span>
+<span id="cb35-300"><a href="#cb35-300" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">individual causal effect</span><span class="co">](#def-individual-causal-effect)</span> is their difference.</span>
+<span id="cb35-301"><a href="#cb35-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-302"><a href="#cb35-302" aria-hidden="true" tabindex="-1"></a>**Causal estimands** --- <span class="co">[</span><span class="ot">ATE</span><span class="co">](#def-ate)</span>, <span class="co">[</span><span class="ot">ATT</span><span class="co">](#def-att)</span>, <span class="co">[</span><span class="ot">ATU</span><span class="co">](#def-atu)</span> ---</span>
+<span id="cb35-303"><a href="#cb35-303" aria-hidden="true" tabindex="-1"></a>summarize the causal effect at the population level.</span>
+<span id="cb35-304"><a href="#cb35-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-305"><a href="#cb35-305" aria-hidden="true" tabindex="-1"></a>**Three key assumptions** are needed</span>
+<span id="cb35-306"><a href="#cb35-306" aria-hidden="true" tabindex="-1"></a>to identify causal effects from observed data:</span>
+<span id="cb35-307"><a href="#cb35-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-308"><a href="#cb35-308" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**[Consistency](#def-consistency)**: The <span class="co">[</span><span class="ot">observed outcome</span><span class="co">](#def-observed-outcome)</span> equals the potential outcome</span>
+<span id="cb35-309"><a href="#cb35-309" aria-hidden="true" tabindex="-1"></a>   under the received treatment.</span>
+<span id="cb35-310"><a href="#cb35-310" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**[Exchangeability](#def-exchangeability)**: Treatment assignment is <span class="co">[</span><span class="ot">independent</span><span class="co">](https://morrison-lab.github.io/pds/independence.html#def-cind)</span></span>
+<span id="cb35-311"><a href="#cb35-311" aria-hidden="true" tabindex="-1"></a>   of potential outcomes, given measured <span class="co">[</span><span class="ot">confounders</span><span class="co">](#def-confounder)</span>.</span>
+<span id="cb35-312"><a href="#cb35-312" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**[Positivity](#def-positivity)**: Every individual has a positive probability</span>
+<span id="cb35-313"><a href="#cb35-313" aria-hidden="true" tabindex="-1"></a>   of receiving each treatment level.</span>
+<span id="cb35-314"><a href="#cb35-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-315"><a href="#cb35-315" aria-hidden="true" tabindex="-1"></a>**[Randomized experiments](#sec-causal-rct)** achieve unconditional exchangeability</span>
+<span id="cb35-316"><a href="#cb35-316" aria-hidden="true" tabindex="-1"></a>and allow unbiased causal inference</span>
+<span id="cb35-317"><a href="#cb35-317" aria-hidden="true" tabindex="-1"></a>from simple treatment comparisons.</span>
+<span id="cb35-318"><a href="#cb35-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-319"><a href="#cb35-319" aria-hidden="true" tabindex="-1"></a>**In observational studies**, <span class="co">[</span><span class="ot">confounding</span><span class="co">](#def-confounding-obs)</span> violates exchangeability.</span>
+<span id="cb35-320"><a href="#cb35-320" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">DAGs</span><span class="co">](#sec-pred-sel-dag)</span> help identify which variables are confounders, <span class="co">[</span><span class="ot">mediators</span><span class="co">](#def-mediator)</span>,</span>
+<span id="cb35-321"><a href="#cb35-321" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">colliders</span><span class="co">](#def-collider)</span>, and the <span class="co">[</span><span class="ot">backdoor criterion</span><span class="co">](#def-backdoor-criterion)</span> identifies</span>
+<span id="cb35-322"><a href="#cb35-322" aria-hidden="true" tabindex="-1"></a>sufficient adjustment sets.</span>
+<span id="cb35-323"><a href="#cb35-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-324"><a href="#cb35-324" aria-hidden="true" tabindex="-1"></a>**Estimation methods** --- <span class="co">[</span><span class="ot">regression adjustment</span><span class="co">](#sec-causal-regression)</span> (<span class="co">[</span><span class="ot">G-computation</span><span class="co">](#sec-causal-g-computation)</span>)</span>
+<span id="cb35-325"><a href="#cb35-325" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">propensity score</span><span class="co">](#def-propensity-score)</span> methods (matching, stratification, <span class="co">[</span><span class="ot">IPW</span><span class="co">](#def-ipw)</span>) ---</span>
+<span id="cb35-326"><a href="#cb35-326" aria-hidden="true" tabindex="-1"></a>can recover causal estimates under these three core identification assumptions.</span>
+<span id="cb35-327"><a href="#cb35-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-328"><a href="#cb35-328" aria-hidden="true" tabindex="-1"></a>**[Classical measurement error](#def-classical-error)** in a single <span class="co">[</span><span class="ot">predictor</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span></span>
+<span id="cb35-329"><a href="#cb35-329" aria-hidden="true" tabindex="-1"></a>moves its <span class="co">[</span><span class="ot">slope</span><span class="co">](#def-population-slope)</span> toward 0</span>
+<span id="cb35-330"><a href="#cb35-330" aria-hidden="true" tabindex="-1"></a>when the error is <span class="co">[</span><span class="ot">independent</span><span class="co">](https://morrison-lab.github.io/pds/independence.html#def-indpt)</span> of the <span class="co">[</span><span class="ot">outcome</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span>.</span>
+<span id="cb35-331"><a href="#cb35-331" aria-hidden="true" tabindex="-1"></a>The same kind of error in the outcome does not change the slope.</span>
+<span id="cb35-332"><a href="#cb35-332" aria-hidden="true" tabindex="-1"></a>Repeated measurements can estimate the <span class="co">[</span><span class="ot">reliability ratio</span><span class="co">](#def-reliability-ratio)</span>,</span>
+<span id="cb35-333"><a href="#cb35-333" aria-hidden="true" tabindex="-1"></a>which corrects the slope.</span>
 <span id="cb35-334"><a href="#cb35-334" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-335"><a href="#cb35-335" aria-hidden="true" tabindex="-1"></a>After completing this chapter, students should be able to:</span>
+<span id="cb35-335"><a href="#cb35-335" aria-hidden="true" tabindex="-1"></a><span class="fu"># Learning Objectives {#sec-causal-objectives .unnumbered}</span></span>
 <span id="cb35-336"><a href="#cb35-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-337"><a href="#cb35-337" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Define [potential outcomes](#def-potential-outcomes)** and the fundamental problem</span>
-<span id="cb35-338"><a href="#cb35-338" aria-hidden="true" tabindex="-1"></a>   of causal inference.</span>
-<span id="cb35-339"><a href="#cb35-339" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Distinguish** the <span class="co">[</span><span class="ot">ATE</span><span class="co">](#def-ate)</span>, <span class="co">[</span><span class="ot">ATT</span><span class="co">](#def-att)</span>, and <span class="co">[</span><span class="ot">ATU</span><span class="co">](#def-atu)</span>,</span>
-<span id="cb35-340"><a href="#cb35-340" aria-hidden="true" tabindex="-1"></a>   and explain when they agree and when they differ.</span>
-<span id="cb35-341"><a href="#cb35-341" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**State and interpret** the three core causal assumptions:</span>
-<span id="cb35-342"><a href="#cb35-342" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">consistency</span><span class="co">](#def-consistency)</span>, <span class="co">[</span><span class="ot">exchangeability</span><span class="co">](#def-exchangeability)</span>, and <span class="co">[</span><span class="ot">positivity</span><span class="co">](#def-positivity)</span>.</span>
-<span id="cb35-343"><a href="#cb35-343" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Explain why randomization** achieves unconditional exchangeability</span>
-<span id="cb35-344"><a href="#cb35-344" aria-hidden="true" tabindex="-1"></a>   and allows unbiased causal effect estimation.</span>
-<span id="cb35-345"><a href="#cb35-345" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Use a DAG** to identify <span class="co">[</span><span class="ot">confounders</span><span class="co">](#def-confounder)</span>, <span class="co">[</span><span class="ot">mediators</span><span class="co">](#def-mediator)</span>, and <span class="co">[</span><span class="ot">colliders</span><span class="co">](#def-collider)</span>,</span>
-<span id="cb35-346"><a href="#cb35-346" aria-hidden="true" tabindex="-1"></a>   and apply the <span class="co">[</span><span class="ot">backdoor criterion</span><span class="co">](#def-backdoor-criterion)</span> to select sufficient adjustment sets.</span>
-<span id="cb35-347"><a href="#cb35-347" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Describe the [G-computation estimator](#sec-causal-g-computation)**</span>
-<span id="cb35-348"><a href="#cb35-348" aria-hidden="true" tabindex="-1"></a>   and explain how it relates to regression adjustment.</span>
-<span id="cb35-349"><a href="#cb35-349" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**Describe propensity score methods**</span>
-<span id="cb35-350"><a href="#cb35-350" aria-hidden="true" tabindex="-1"></a>   (matching, stratification, IPW)</span>
-<span id="cb35-351"><a href="#cb35-351" aria-hidden="true" tabindex="-1"></a>   and explain how they use the <span class="co">[</span><span class="ot">propensity score</span><span class="co">](#def-propensity-score)</span> to remove confounding.</span>
-<span id="cb35-352"><a href="#cb35-352" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**Contrast causal inference from randomized trials</span>
-<span id="cb35-353"><a href="#cb35-353" aria-hidden="true" tabindex="-1"></a>   with causal inference from observational studies**,</span>
-<span id="cb35-354"><a href="#cb35-354" aria-hidden="true" tabindex="-1"></a>   and articulate the additional assumptions required in each setting.</span>
-<span id="cb35-355"><a href="#cb35-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-356"><a href="#cb35-356" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**Calculate and correct [regression dilution bias](#def-regression-dilution)**</span>
-<span id="cb35-357"><a href="#cb35-357" aria-hidden="true" tabindex="-1"></a>   in a <span class="co">[</span><span class="ot">slope</span><span class="co">](#def-population-slope)</span>, using a <span class="co">[</span><span class="ot">reliability ratio</span><span class="co">](#def-reliability-ratio)</span>.</span>
-<span id="cb35-358"><a href="#cb35-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-359"><a href="#cb35-359" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb35-337"><a href="#cb35-337" aria-hidden="true" tabindex="-1"></a>After completing this chapter, students should be able to:</span>
+<span id="cb35-338"><a href="#cb35-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-339"><a href="#cb35-339" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Define [potential outcomes](#def-potential-outcomes)** and the fundamental problem</span>
+<span id="cb35-340"><a href="#cb35-340" aria-hidden="true" tabindex="-1"></a>   of causal inference.</span>
+<span id="cb35-341"><a href="#cb35-341" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Distinguish** the <span class="co">[</span><span class="ot">ATE</span><span class="co">](#def-ate)</span>, <span class="co">[</span><span class="ot">ATT</span><span class="co">](#def-att)</span>, and <span class="co">[</span><span class="ot">ATU</span><span class="co">](#def-atu)</span>,</span>
+<span id="cb35-342"><a href="#cb35-342" aria-hidden="true" tabindex="-1"></a>   and explain when they agree and when they differ.</span>
+<span id="cb35-343"><a href="#cb35-343" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**State and interpret** the three core causal assumptions:</span>
+<span id="cb35-344"><a href="#cb35-344" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">consistency</span><span class="co">](#def-consistency)</span>, <span class="co">[</span><span class="ot">exchangeability</span><span class="co">](#def-exchangeability)</span>, and <span class="co">[</span><span class="ot">positivity</span><span class="co">](#def-positivity)</span>.</span>
+<span id="cb35-345"><a href="#cb35-345" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Explain why randomization** achieves unconditional exchangeability</span>
+<span id="cb35-346"><a href="#cb35-346" aria-hidden="true" tabindex="-1"></a>   and allows unbiased causal effect estimation.</span>
+<span id="cb35-347"><a href="#cb35-347" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Use a DAG** to identify <span class="co">[</span><span class="ot">confounders</span><span class="co">](#def-confounder)</span>, <span class="co">[</span><span class="ot">mediators</span><span class="co">](#def-mediator)</span>, and <span class="co">[</span><span class="ot">colliders</span><span class="co">](#def-collider)</span>,</span>
+<span id="cb35-348"><a href="#cb35-348" aria-hidden="true" tabindex="-1"></a>   and apply the <span class="co">[</span><span class="ot">backdoor criterion</span><span class="co">](#def-backdoor-criterion)</span> to select sufficient adjustment sets.</span>
+<span id="cb35-349"><a href="#cb35-349" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Describe the [G-computation estimator](#sec-causal-g-computation)**</span>
+<span id="cb35-350"><a href="#cb35-350" aria-hidden="true" tabindex="-1"></a>   and explain how it relates to regression adjustment.</span>
+<span id="cb35-351"><a href="#cb35-351" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**Describe propensity score methods**</span>
+<span id="cb35-352"><a href="#cb35-352" aria-hidden="true" tabindex="-1"></a>   (matching, stratification, IPW)</span>
+<span id="cb35-353"><a href="#cb35-353" aria-hidden="true" tabindex="-1"></a>   and explain how they use the <span class="co">[</span><span class="ot">propensity score</span><span class="co">](#def-propensity-score)</span> to remove confounding.</span>
+<span id="cb35-354"><a href="#cb35-354" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**Contrast causal inference from randomized trials</span>
+<span id="cb35-355"><a href="#cb35-355" aria-hidden="true" tabindex="-1"></a>   with causal inference from observational studies**,</span>
+<span id="cb35-356"><a href="#cb35-356" aria-hidden="true" tabindex="-1"></a>   and articulate the additional assumptions required in each setting.</span>
+<span id="cb35-357"><a href="#cb35-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-358"><a href="#cb35-358" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**Calculate and correct [regression dilution bias](#def-regression-dilution)**</span>
+<span id="cb35-359"><a href="#cb35-359" aria-hidden="true" tabindex="-1"></a>   in a <span class="co">[</span><span class="ot">slope</span><span class="co">](#def-population-slope)</span>, using a <span class="co">[</span><span class="ot">reliability ratio</span><span class="co">](#def-reliability-ratio)</span>.</span>
 <span id="cb35-360"><a href="#cb35-360" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-361"><a href="#cb35-361" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb35-362"><a href="#cb35-362" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb35-361"><a href="#cb35-361" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb35-362"><a href="#cb35-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-363"><a href="#cb35-363" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb35-364"><a href="#cb35-364" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

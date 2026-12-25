@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -447,6 +447,12 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 >   age = 39:59
 > )
 > emm_grid$risk <- predict(emm_fit, emm_grid, type = "response")
+>
+> # 95% limits: computed on the log-odds scale, then converted to risks
+> emm_link <- predict(emm_fit, emm_grid, type = "link", se.fit = TRUE)
+> emm_margin <- qnorm(0.975) * emm_link$se.fit
+> emm_grid$lower <- plogis(emm_link$fit - emm_margin)
+> emm_grid$upper <- plogis(emm_link$fit + emm_margin)
 > ```
 >
 > In this model, smoking multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD by the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor at every age, 1.89. So age does not modify the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) behave differently. Between ages 39 and 59, the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) rises from 0.027 to 0.091, and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) falls from 1.84 to 1.69. [Figure 1](#fig-emm-logistic) shows the widening gap.
@@ -458,16 +464,24 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > > ``` downlit
 > > ggplot2::ggplot(emm_grid) +
 > >   ggplot2::aes(x = age, y = risk, color = smoker) +
+> >   ggplot2::geom_ribbon(
+> >     ggplot2::aes(ymin = lower, ymax = upper, fill = smoker),
+> >     alpha = 0.2,
+> >     color = NA
+> >   ) +
 > >   ggplot2::geom_line(linewidth = 1) +
 > >   ggplot2::expand_limits(y = 0) +
-> >   ggplot2::labs(x = "Age (years)", y = "Fitted risk of CHD", color = "") +
+> >   ggplot2::labs(
+> >     x = "Age (years)", y = "Fitted risk of CHD",
+> >     color = "", fill = ""
+> >   ) +
 > >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59.](causal-inference_files/figure-html/emm-logistic-plot-1.png)](causal-inference_files/figure-html/emm-logistic-plot-1.png "Figure 1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term.")
+> > [![Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age.](causal-inference_files/figure-html/emm-logistic-plot-1.png)](causal-inference_files/figure-html/emm-logistic-plot-1.png "Figure 1: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term. The shaded regions are pointwise 95% confidence bands.")
 > >
-> > Figure 1: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) for smokers and nonsmokers move apart as age increases, although the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term).
+> > Figure 1: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) for smokers and nonsmokers move apart as age increases, although the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term). The shaded regions are [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 1.5 Confounding
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 3:35:23 (UTC)
+Last modified: 2026-12-25: 4:59:28 (UTC)
 
 # Preface
 
@@ -35,6 +35,17 @@ I have drawn these materials from many sources, including but not limited to:
 > I do not claim any of this content as my own original intellectual work. I have attempted to provide more detailed disclaimers for specific sections that are heavily derivative of, or even copied directly from, external sources.
 >
 > Please see also the list of contributors on GitHub: <https://github.com/Morrison-Lab/rme/graphs/contributors>
+
+## Level of these notes
+
+*Regression Models for Epidemiology* aims to bring epidemiology PhD students nearly to the level of graduating statistics majors. After Epi 202, 203, and 204, students should be ready to take the upper-division undergraduate courses in statistics (numbered 100 to 199) that their own research needs.
+
+The three courses overlap with undergraduate courses at UC Davis:
+
+- Epi 202 and Epi 203 were designed as simplified versions of STA 130A and STA 130B.
+- Epi 204 shares some topics with STA 108 and STA 138, but it was not derived from either one.
+
+The [syllabus](../chapters/syllabus.llms.md#sec-after-epi-204) suggests what to do after Epi 204.
 
 ## Using these lecture notes
 
@@ -318,6 +329,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [The Book of OHDSI](https://ohdsi.github.io/TheBookOfOhdsi/), by Observational Health Data Sciences and Informatics. A guide to OHDSI’s open standards and open-source software for observational health data.
 
+- [Mastering Statistical Process Control Charts in Healthcare](https://anhoej.github.io/spc4hc/), by Jacob Anhøj and Mohammed Amin Mohammed. The online version of a book on plotting health care data over time to detect unusual patterns. It builds each kind of control chart in R.
+
 - [Open Case Studies](https://www.opencasestudies.org/), by Johns Hopkins Data Science Lab. Free guides that each work through a complete data analysis in R. [An article](https://arxiv.org/abs/2301.05298) describes the project. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
 
 ### Software and programming
@@ -325,6 +338,10 @@ Here are some additional resources that I’ve come across; I haven’t had time
 - [Exploring Complex Survey Data Analysis Using R](https://tidy-survey-r.github.io/tidy-survey-book/), by Stephanie A. Zimmer, Rebecca J. Powell, and Isabella C. Velásquez. The online version of a book on the `srvyr` and `survey` packages. Its modeling chapter covers linear and logistic regression for survey data. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Models for Binary Outcomes](../chapters/logistic-regression.llms.md).
 
 - [Comparing Analysis Method Implementations in Software (CAMIS)](https://psiaims.github.io/CAMIS/). Explains why SAS, R and Python can give different results for the same analysis, one method at a time.
+
+- [qicharts2: Quality Improvement Charts](https://cran.r-project.org/package=qicharts2), by Jacob Anhøj. An R package for run charts and control charts, built on `ggplot2`. [A 2022 review](https://cdu-data-science-team.github.io/team-blog/posts/2022-06-24-statistical-process-control-r-packages/) describes how one health service team uses it alongside other packages.
+
+- [SixSigma: Six Sigma Tools for Quality Control and Improvement](https://cran.r-project.org/package=SixSigma), by Emilio L. Cano and colleagues. An R package with the data sets from the book [*Six Sigma with R*](https://link.springer.com/book/10.1007/978-1-4614-3652-2) (2012).
 
 - [Intro to R for Epidemiologists](https://ucb-epi-r.github.io/), by Jade Benjamin-Chung. Online tutorials and homework that assume some epidemiology but no R. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
 
