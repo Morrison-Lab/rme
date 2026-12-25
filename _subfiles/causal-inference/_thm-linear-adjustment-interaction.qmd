@@ -9,8 +9,9 @@
 Suppose that [consistency](#def-consistency),
 conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
 and [positivity](#def-positivity) hold.
-Suppose also that the model for the [outcome](#def-outcome) is linear,
-with an [interaction](#def-interaction) between the treatment and each [covariate](#def-predictors):
+Suppose also that the true [conditional mean](@pds:def-cond-expectation) of the [outcome](#def-outcome) is linear,
+with an [interaction](#def-interaction) between the treatment and each [covariate](#def-predictors),
+for $a \in \{0, 1\}$ and every possible $\vec{l}$:
 
 $$
 \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}
@@ -21,6 +22,9 @@ $$ {#eq-linear-adjustment-interaction}
 
 Then the [ATE](#def-ate) is the treatment effect at the covariates' [mean](@pds:def-expectation) $\E{\vec{L}}$:
 
-$$\text{ATE} = \regcoef_A + \tprod{\vbeta_{AL}}{\E{\vec{L}}}$$ {#eq-linear-adjustment-interaction-ate}
+$$
+\text{ATE}
+= \regcoef_A + \underbrace{\tp{\vbeta_{AL}}}_{1 \times p} \underbrace{\E{\vec{L}}}_{p \times 1}
+$$ {#eq-linear-adjustment-interaction-ate}
 
 :::

@@ -51,7 +51,8 @@ data.frame(
   )
 ```
 
-Only G-computation with the interaction in the model gives the [ATE](#def-ate),
+In this table,
+only G-computation with the interaction in the model gives the [ATE](#def-ate),
 `r round(gcomp_ate(fit_with, severity_cells), 1)`.
 Without the interaction,
 the treatment coefficient and G-computation agree with each other,

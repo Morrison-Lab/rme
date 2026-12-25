@@ -16,8 +16,10 @@ $$
 && \text{(conditional exchangeability)}
 \\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
 && \text{(consistency)}
-\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
+\\&= \E{\regcoef_0 + \regcoef_A \cdot 1 + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \regcoef_A \cdot 0 + \tprod{\vbeta_L}{\vec{L}}}
 && \text{(linear outcome model)}
+\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
+&& \text{(multiply by 1 and by 0)}
 \\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
 && \text{(linearity of expectation)}
 \\&= \regcoef_A

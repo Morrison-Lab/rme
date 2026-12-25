@@ -32,8 +32,8 @@ plot_severity_lines <- function(outcome) {
     outcome = outcome
   ) |>
     ggplot2::ggplot() +
-    ggplot2::aes(x = severity, y = outcome) +
-    ggplot2::geom_line(ggplot2::aes(linetype = treatment)) +
+    ggplot2::aes(x = .data$severity, y = .data$outcome) +
+    ggplot2::geom_line(ggplot2::aes(linetype = .data$treatment)) +
     ggplot2::geom_point(size = 2) +
     ggplot2::labs(
       x = "Severity (0 = mild, 1 = severe)",

@@ -5,7 +5,8 @@
 #### A treatment with a larger effect in severe patients
 
 Change the [population](@sds:def-population) of @exm-exchangeability-strata in one way:
-suppose that the treated severe patients have a [mean](@sds:def-sample-mean) [outcome](#def-outcome) of 30 instead of 20.
+suppose that the severe patients would have a [mean](@sds:def-sample-mean) [outcome](#def-outcome) of 30 with treatment,
+instead of 20.
 The treatment now adds 2 in mild patients and 12 in severe patients.
 The model needs an [interaction](#def-interaction) between treatment and severity:
 
