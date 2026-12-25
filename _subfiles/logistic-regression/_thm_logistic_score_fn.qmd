@@ -20,7 +20,7 @@ Combine @lem-score-logistic and @thm-logistic-score-comp:
 
 $$
 \ba
-\brown{\scorev(\vb)} &= \sumin \magenta{\scorevi(\vb)}
+\brown{\scorev(\vb)} &= \sumin \magenta{\scorei(\vb)}
 && \text{(the score decomposes over observations)}
 \\
 &= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}

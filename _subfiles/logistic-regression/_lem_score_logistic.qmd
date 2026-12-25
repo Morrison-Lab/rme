@@ -6,8 +6,8 @@ If the [observations](@sds:def-observation) are [independent](@pds:def-indpt),
 then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of one score component for each observation:
 
 $$
-\ubf{\brown{\scorev(\vb)}}{(p+1) \times 1} = \sumin \ubf{\magenta{\scorevi(\vb)}}{(p+1) \times 1},
-\qquad \magenta{\scorevi(\vb)} \eqdef \deriv{\vb} \llik_i(\vb)
+\ubf{\brown{\scorev(\vb)}}{(p+1) \times 1} = \sumin \ubf{\magenta{\scorei(\vb)}}{(p+1) \times 1},
+\qquad \magenta{\scorei(\vb)} \eqdef \deriv{\vb} \llik_i(\vb)
 $$ {#eq-score-logistic-sum}
 
 :::
@@ -22,7 +22,7 @@ $$
 && \text{(the log-likelihood decomposes over observations, by independence)}
 \\ &=      \sumin \deriv{\vb} \llik_i(\vb)
 && \text{(linearity of differentiation)}
-\\ &=      \sumin \magenta{\scorevi(\vb)}
+\\ &=      \sumin \magenta{\scorei(\vb)}
 && \text{(definition of the score component)}
 \ea
 $$ {#eq-score-logistic-sum-proof}

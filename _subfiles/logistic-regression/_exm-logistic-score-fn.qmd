@@ -3,7 +3,8 @@
 
 <!-- no-figure: arithmetic with two observations, which has no curve or data to plot -->
 
-Take the two [observations](@sds:def-observation) of @exm-logistic-score-comp as the whole [data set](@sds:def-data-set),
+Take the two [observations](@sds:def-observation) of @exm-logistic-score-comp
+as the whole [data set](@sds:def-data-set),
 again at $\vb = \mathbf{0}_{2 \times 1}$.
 The [matrix](@lads:def-matrix) form of @thm-logistic-score-fn gives:
 

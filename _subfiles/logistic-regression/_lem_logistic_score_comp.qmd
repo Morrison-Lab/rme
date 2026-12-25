@@ -6,7 +6,7 @@ The [score](@sds:def-score) component of [observation](@sds:def-observation) $i$
 minus the derivative of its [odds](#def-odds) $\odds_i$ divided by one plus those odds:
 
 $$
-\ubf{\magenta{\scorevi(\vb)}}{(p+1) \times 1}
+\ubf{\magenta{\scorei(\vb)}}{(p+1) \times 1}
 = \ubf{\red{\derivf{\logodds_i}{\vb}}}{(p+1) \times 1} \ubf{\outvar_i}{1 \times 1}
 - \ubf{\purple{\derivf{\odds_i}{\vb}}}{(p+1) \times 1} \ubf{\frac{1}{1+\odds_i}}{1 \times 1}
 $$ {#eq-logistic-score-comp-chain}
@@ -19,7 +19,7 @@ and apply the [vector chain rule](@mds:thm-chain-vec):
 
 $$
 \ba
-\magenta{\scorevi(\vb)}
+\magenta{\scorei(\vb)}
    &\eqdef \deriv{\vb} \llik_i(\vb)
 && \text{(definition of the score component)}
 \\ &= \deriv{\vb}\paren{\outvar_i \logodds_i - \logf{1+\odds_i}}
