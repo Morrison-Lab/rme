@@ -3,9 +3,10 @@
 
 Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-general-form) is correct:
 
-$$\vY \mid \mX \sim \Normal(\mX\vb, \ss \idmat_{\nobs})$$
+$$\vY \given \mX \sim \Normal(\mX\vb, \ss \idmat_{\nobs})$$ {#eq-gaussian-lm-vector}
 
-where $\s > 0$, the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ linearly independent columns,
+where the noise [standard deviation](@pds:def-sd) $\s$ is positive,
+the [design matrix](@sds:def-design-matrix) $\mX$ has $p < \nobs$ linearly independent columns,
 and every [leverage](@sds:def-leverage) $\leverage{ii}$ is less than 1.
 
 Then the [joint distribution](@pds:def-joint-distribution) of the [standardized residuals](#def-stred) $\stdresid_1, \ldots, \stdresid_{\nobs}$ given $\mX$

@@ -15,14 +15,15 @@ Pick the most different panel of @fig-lineup-ozone before you open the answer.
 
 {{< include _subfiles/Linear-models-overview/_fig-lineup-ozone.qmd >}}
 
-:::: {.callout-tip collapse="true" title="Which panel shows the data?"}
-Panel `r ozone_lineup$position` shows the data.
-Its points follow a curve:
+:::: {.callout-tip collapse="true" title="Answer"}
+Panel `r ozone_lineup$position` shows the [data](@sds:def-data-set).
+Its [points](@sds:def-scatterplot) follow a curve:
 most are above 0 on the calmest days, below 0 at middle wind speeds, and above 0 again on the windiest days.
-Its lower edge is also sharp, because ozone can't be negative.
+Its lower edge is also sharp, because ozone can't be negative. <!-- check-term-links: allow: the lower edge of a cloud of points, not a lower bound -->
 No simulated panel has either pattern.
 
-A viewer who picks this panel has evidence against the model, with a [p-value](@sds:def-p-value) of 0.05.
+A viewer who picks this panel has evidence against the model, <!-- check-term-links: allow: evidence in the everyday sense, not a marginal likelihood -->
+with a [p-value](@sds:def-p-value) of 0.05.
 The curve suggests what to change:
 the [mean](@pds:def-cond-expectation) of ozone is not a straight line in wind speed.
 ::::

@@ -12,6 +12,6 @@ ozone_lineup <-
 plot_lineup(ozone_lineup, x_label = "Wind speed (miles per hour)")
 ```
 
-[Standardized residuals](#def-stred) of a straight-line model for ozone against wind speed: one panel shows the data, and 19 show outcomes simulated from the fitted model.
+[Standardized residuals](#def-stred) of a straight-line model for ozone against wind speed: one panel shows the [data](@sds:def-data-set), and 19 show [outcomes](Intro-to-GLMs.qmd#def-outcome) simulated from the [fitted model](@sds:def-fitted-model).
 
 ::::

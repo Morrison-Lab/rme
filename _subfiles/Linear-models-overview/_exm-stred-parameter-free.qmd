@@ -14,10 +14,10 @@ toy_fit_a <- lm(2 + 3 * x + 1 * z ~ x, data = toy_noise)
 toy_fit_b <- lm(-10 + 0 * x + 20 * z ~ x, data = toy_noise)
 ```
 
-We take five noise values $z_i$ and make two sets of outcomes from them:
+We take five [noise](@sds:def-noise) values $z_i$ and make two sets of [outcomes](Intro-to-GLMs.qmd#def-outcome) from them:
 
-- set A has a true line with intercept 2 and slope 3, and $\s = 1$
-- set B has a true line with intercept $-10$ and slope 0, and $\s = 20$
+- set A has a true line with [intercept term](@mds:def-intercept-term) 2 and [slope](@mds:def-slope) 3, and $\s = 1$
+- set B has a true line with intercept term $-10$ and slope 0, and $\s = 20$
 
 Then we fit a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) to each set.
 In @tbl-stred-parameter-free, the [residuals](#def-resid-fitted) of set B are 20 times those of set A,

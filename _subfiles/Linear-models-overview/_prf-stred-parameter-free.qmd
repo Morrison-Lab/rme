@@ -1,7 +1,8 @@
 :::{.proof}
 
-Write the outcomes as $\vY = \mX\vb + \s\vec{z}$,
+The [outcomes](Intro-to-GLMs.qmd#def-outcome) have the same distribution as $\mX\vb + \s\vec{z}$,
 where $\vec{z} \sim \Normal(\vec{0}, \idmat_{\nobs})$ is a vector of [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
+So we take $\vY = \mX\vb + \s\vec{z}$.
 Let $\vec{w} \eqdef (\idmat_{\nobs} - \hatmat)\vec{z}$,
 where $\hatmat$ is the [hat matrix](#def-hat-matrix).
 
@@ -27,9 +28,9 @@ $$
 \\ &= \s\vec{w}
 && \text{(definition of } \vec{w} \text{)}
 \ea
-$$
+$$ {#eq-resid-scaled-noise}
 
-so $\resid_i = \s w_i$ for each $i$.
+Taking the $i$th entry of each side of @eq-resid-scaled-noise gives $\resid_i = \s w_i$.
 The estimated [standard deviation](@pds:def-sd) is:
 
 $$
@@ -46,7 +47,7 @@ $$
 \\ &= \s\sqrt{\frac{1}{\nobs - p}\sumin w_i^2}
 && \text{(} \sqrt{\ss} = \s \text{ because } \s > 0 \text{)}
 \ea
-$$
+$$ {#eq-sigma-hat-scaled-noise}
 
 Therefore:
 
@@ -56,15 +57,16 @@ $$
 &= \frac{\resid_i}{\es\sqrt{1 - \leverage{ii}}}
 && \text{(definition of } \stdresid_i \text{)}
 \\ &= \frac{\s w_i}{\es\sqrt{1 - \leverage{ii}}}
-&& \text{(substitute } \resid_i \text{)}
+&& \text{(substitute } \resid_i = \s w_i \text{)}
 \\ &= \frac{\s w_i}{\s\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
 && \text{(substitute } \es \text{)}
 \\ &= \frac{w_i}{\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
 && \text{(cancel } \s \text{)}
 \ea
-$$
+$$ {#eq-stred-parameter-free}
 
-The last line contains only $\vec{w}$, $\nobs$, $p$ and the leverages.
+The third line uses @eq-sigma-hat-scaled-noise.
+The last line contains only $\vec{w}$, $\nobs$, $p$, and the leverages.
 All of them are functions of $\mX$ and $\vec{z}$,
 and the distribution of $\vec{z}$ does not involve $\vb$ or $\s$.
 :::

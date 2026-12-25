@@ -6,6 +6,14 @@ A lineup shows how much pattern chance alone makes.
 
 {{< include _subfiles/Linear-models-overview/_def-residual-lineup.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-lineup-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-lineup-ozone.qmd >}}
+
 The simulated panels come from the fitted model,
 so they use the [estimates](@sds:def-estimate) $\evb$ and $\es$ and not the unknown true values.
 The next theorem shows why that substitution does no harm to a lineup of [standardized residuals](#def-stred).
@@ -19,14 +27,6 @@ The next theorem shows why that substitution does no harm to a lineup of [standa
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-stred-parameter-free.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-lineup-bw.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-lineup-ozone.qmd >}}
 
 ::: notes
 A lineup gives a valid [p-value](@sds:def-p-value) only to a viewer who has not yet seen the plot of the data [@buja2009statistical, p. 4370].
