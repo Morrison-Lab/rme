@@ -2,14 +2,16 @@
 #### Adjusting for a mediator
 
 Adjusting for a mediator blocks the indirect causal pathway
-through $M$,
-so the estimated coefficient for $X$ reflects only
-the *direct* effect of $X$ on $Y$ not through $M$.
+through $M$.
 
 Whether to adjust for mediators depends on the research question:
 
 - If you want the **total causal effect** of $X$ on $Y$,
 do **not** adjust for $M$.
 - If you want the **direct effect** of $X$ on $Y$ not through $M$,
-adjust for $M$.
+adjust for $M$,
+and also for every variable that affects both $M$ and $Y$ [@cole2002fallibility].
+If such a variable is left out,
+$M$ is also a [collider](#def-collider),
+and adjusting for it opens a non-causal path from $X$ to $Y$.
 :::
