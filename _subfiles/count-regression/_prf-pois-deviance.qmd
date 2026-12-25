@@ -1,0 +1,3 @@
+::: proof
+@sol-pois-deviance derives this result.
+:::
