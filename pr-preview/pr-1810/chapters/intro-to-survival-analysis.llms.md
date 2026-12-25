@@ -1,0 +1,2235 @@
+# Introduction to Survival Analysis
+
+Code
+
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
+Published
+
+Last modified: 2026-12-25: 18:43:02 (UTC)
+
+------------------------------------------------------------------------
+
+# Configuring R
+
+Functions from these packages will be used throughout this document:
+
+Show R code
+
+``` downlit
+library(conflicted) # check for conflicting function definitions
+# printr is not loaded here: it inserts help-file output into markdown output
+library(rmarkdown) # Convert R Markdown documents into a variety of formats.
+library(pander) # format tables for markdown
+library(ggplot2) # graphics
+library(ggfortify) # help with graphics
+library(dplyr) # manipulate data
+library(tibble) # `tibble`s extend `data.frame`s
+library(magrittr) # `%>%` and other additional piping tools
+library(haven) # import Stata files
+library(knitr) # format R output for markdown
+library(tidyr) # Tools to help to create tidy data
+library(plotly) # interactive graphics
+library(dobson) # datasets from Dobson and Barnett 2018
+library(parameters) # format model output tables for markdown
+library(haven) # import Stata files
+library(latex2exp) # use LaTeX in R code (for figures and tables)
+library(fs) # filesystem path manipulations
+library(survival) # survival analysis
+library(survminer) # survival analysis graphics
+library(KMsurv) # datasets from Klein and Moeschberger
+library(parameters) # format model output tables for
+library(webshot2) # convert interactive content to static for pdf
+library(forcats) # functions for categorical variables ("factors")
+library(stringr) # functions for dealing with strings
+library(lubridate) # functions for dealing with dates and times
+# Summarizes key information about statistical objects in tidy tibbles
+library(broom)
+# Provides suite of functions to work with regression model
+# `broom::tidy()` tibbles
+library(broom.helpers)
+```
+
+Here are some R settings I use in this document:
+
+Show R code
+
+``` downlit
+rm(list = ls()) # delete any data that's already loaded into R
+
+conflicts_prefer(dplyr::filter)
+ggplot2::theme_set(
+  ggplot2::theme_bw() +
+    # ggplot2::labs(col = "") +
+    ggplot2::theme(
+      legend.position = "bottom",
+      text = ggplot2::element_text(size = 12, family = "serif")
+    )
+)
+
+knitr::opts_chunk$set(message = FALSE)
+options(digits = 6)
+
+panderOptions("big.mark", ",")
+pander::panderOptions("table.emphasize.rownames", FALSE)
+pander::panderOptions("table.split.table", Inf)
+# use the `filter()` function from dplyr() by default
+conflicts_prefer(dplyr::filter)
+legend_text_size <- 9
+run_graphs <- TRUE
+```
+
+# 1 Overview
+
+> **TIP:**
+>
+> David Rocke’s Epi 204 lecture [*Introduction to Survival Analysis*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-27.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture9IntroductionSurvivalAnalysis.pdf)) covers censoring, survival, density, and hazard functions, the exponential model and its [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), the [Kaplan-Meier estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), and the [log-rank test](../chapters/nonparametric-survival-analysis.llms.md#def-logrank-test) [\[1\]](#ref-rocke2021epi204).
+
+This chapter introduces **survival analysis** (also known as *time-to-event analysis*):
+
+- Survival outcomes and censoring mechanisms
+- Key distribution functions: [PDF](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
+- Parametric models for survival data ([exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull))
+
+The [Nonparametric Survival Analysis](../chapters/nonparametric-survival-analysis.llms.md) chapter covers:
+
+- the [Kaplan-Meier estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator)
+- the [log-rank test](../chapters/nonparametric-survival-analysis.llms.md#def-logrank-test) for comparing [survival curves](#def-surv-fn)
+- the [Nelson-Aalen cumulative hazard estimator](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est)
+- the [empirical inverse survival function](../chapters/nonparametric-survival-analysis.llms.md#def-emp-inv-surv-fn)
+- [interval-censored](../chapters/nonparametric-survival-analysis.llms.md#def-interval-censoring) and [left-truncated](../chapters/nonparametric-survival-analysis.llms.md#def-left-truncation) data
+
+# 2 Time-to-event outcomes
+
+**Survival analysis** is a framework for modeling *time-to-event* outcomes. It is used in:
+
+- clinical trials, where the event is often death or recurrence of disease.
+- engineering reliability analysis, where the event is failure of a device or system.
+- insurance, particularly life insurance, where the event is death.
+
+> **NOTE:**
+>
+> The term *survival analysis* is a bit misleading. Survival outcomes can sometimes be analyzed using binomial models ([logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression)). *Time-to-event models* or *survival time analysis* might be a better name.
+
+# 3 Time-to-event outcome distributions
+
+## 3.1 Distributions of Time-to-Event Data
+
+- The distribution of event times is asymmetric and can be long-tailed, and starts at 0 (that is, $P(T<0) = 0$).
+- The base distribution is not [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+- There are usually **censored** observations, which are ones in which the failure time is not observed.
+- Often, these event times are **[right-censored](#def-right-censor)**, meaning that we know that the event occurred after some known time $t$, but we don’t know the actual event time, as when a patient is still alive at the end of the study.
+- Observations can also be **[left-censored](#def-left-censor)**, meaning we know the event has already happened at time $t$, or **[interval-censored](../chapters/nonparametric-survival-analysis.llms.md#def-interval-censoring)**, meaning that we only know that the event happened between times $t_1$ and $t_2$.
+- Analysis is difficult if censoring is associated with treatment.
+
+> **NOTE:**
+>
+> **Definition 1 (Right Censoring)** **Right censoring** occurs when the observed follow-up time is less than the true event time — we know only that the event has not yet occurred by the time of last contact.
+
+> **NOTE:**
+>
+> **Example 1 (Right censoring in a cancer clinical trial)**  
+>
+> - Patients are in a clinical trial for cancer, some on a new treatment and some on standard of care.
+> - Some patients in each group have died by the end of the study. We know the survival time (measured for example from time of diagnosis—each person on their own clock).
+> - Patients still alive at the end of the study are right censored.
+> - Patients who are lost to follow-up or withdraw from the study may be right-censored.
+
+> **NOTE:**
+>
+> **Definition 2 (Left Censoring)** **Left censoring** occurs when the event is known to have already happened before the first observation time — we know only that the event time is less than some observed time $t$.
+
+> **NOTE:**
+>
+> **Example 2 (Left censoring in HIV testing)**  
+>
+> - An individual tests positive for HIV.
+> - If the event is infection with HIV, then we only know that it has occurred before the testing time $t$, so this observation is left censored.
+
+See the [definition of interval censoring](../chapters/nonparametric-survival-analysis.llms.md#def-interval-censoring) in the [nonparametric survival analysis](../chapters/nonparametric-survival-analysis.llms.md) chapter. In the notation of this chapter, the event is known to have occurred within an interval $(t_1, t_2]$.
+
+> **NOTE:**
+>
+> **Example 3 (Interval censoring in HIV testing)**  
+>
+> - If an individual has a negative HIV test at time $t_1$ and a positive HIV test at time $t_2$, then the infection event is interval censored.
+
+# 4 Distribution functions for time-to-event variables
+
+## 4.1 The Probability Density Function (PDF)
+
+For a time-to-event variable $T$ with a [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the **probability density function** is defined as usual (see [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)).
+
+In most time-to-event models, this density is assumed to be 0 for all $t<0$; that is, $f(t) = 0, \forall t<0$. In other words, the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $T$ is typically $[0,\infty)$.
+
+> **NOTE:**
+>
+> **Example 4 (exponential distribution)** Recall from Epi 202: the pdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of models is:
+>
+> $$p(T=t) = \text{1}_{t \ge 0} \cdot {\lambda}\text{e}^{-{\lambda}t} \tag{1}$$
+>
+> where ${\lambda}> 0$.
+>
+> ------------------------------------------------------------------------
+>
+> [Figure 1](#fig-exp-pdfs) shows some examples of [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) pdfs.
+>
+> > **NOTE:**
+> >
+> > [![Four decreasing curves of density against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. Each curve starts at its rate and falls toward 0, and the curves with larger rates fall faster.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-1-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Density functions of exponential distributions with four rates.")
+> >
+> > Figure 1: [Density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with four [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+
+## 4.2 The Cumulative Distribution Function (CDF)
+
+The **[cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf)** is defined as:
+
+$$\begin{aligned}
+F(t) &\stackrel{\text{def}}{=}\Pr(T \le t)\\
+&=\int_{u=-\infty}^t f(u) du
+\end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 5 (exponential distribution)** Recall from Epi 202: the cdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of models is:
+>
+> $$P(T\le t) = \text{1}_{t \ge 0} \cdot (1- \text{e}^{-{\lambda}t})
+> \tag{2}$$
+>
+> where ${\lambda}> 0$. [Figure 2](#fig-exp-cdfs) shows some examples of [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) cdfs.
+>
+> > **NOTE:**
+> >
+> > [![Four increasing curves of cumulative probability against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 0, and the curves with larger rates approach 1 sooner.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-2-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-2-1.png "Figure 2: Cumulative distribution functions of exponential distributions with four rates.")
+> >
+> > Figure 2: [Cumulative distribution functions](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with four [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+
+## 4.3 The Survival Function
+
+For survival data, a more important quantity is the **survival function**:
+
+> **NOTE:**
+>
+> **Definition 3 (Survival function, survivor function)**  
+>
+> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **[survival function](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn)** or **survivor function**, denoted $\mathbb{S}(t)$, is the probability that the event time is later than $t$ [\[2\]](#ref-wikipedia_survival_function), [\[3\]](#ref-wikipedia_survivor_function). If the event in a clinical trial is death, then $\mathbb{S}(t)$ is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) fraction of the original population at time 0 who have survived up to time $t$ and are still alive at time $t$; that is:
+>
+> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
+
+> **NOTE:**
+>
+> **Theorem 1 (Equivalent expressions for the survival function)** $$\begin{aligned}
+> \mathbb{S}(t) &\stackrel{\text{def}}{=}\Pr(T > t)\\
+> &=\int_{u=t}^\infty p(u) du\\
+> &=1-F(t)\\
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 6 (exponential distribution)** Since $\mathbb{S}(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) distribution family of models is:
+>
+> $$P(T> t) =
+> \begin{cases}
+> \text{e}^{-{\lambda}t}, & t \ge 0 \\
+> 1, & t \le 0
+> \end{cases}
+> \tag{3}$$
+>
+> where ${\lambda}> 0$.
+>
+> [Figure 3](#fig-exp-survfuns) shows some examples of exponential survival functions.
+
+------------------------------------------------------------------------
+
+Show R code
+
+``` downlit
+library(ggplot2)
+ggplot() +
+  geom_function(
+    aes(col = "0.5"),
+    fun = pexp,
+    args = list(lower.tail = FALSE, rate = 0.5)
+  ) +
+  geom_function(
+    aes(col = "1"),
+    fun = pexp,
+    args = list(lower.tail = FALSE, rate = 1)
+  ) +
+  geom_function(
+    aes(col = "1.5"),
+    fun = pexp,
+    args = list(lower.tail = FALSE, rate = 1.5)
+  ) +
+  geom_function(
+    aes(col = "5"),
+    fun = pexp,
+    args = list(lower.tail = FALSE, rate = 5)
+  ) +
+  theme_bw() +
+  ylab("Survival\nprobability,\nS(t)") +
+  guides(col = guide_legend(title = expr(lambda))) +
+  xlab("Time (t)") +
+  xlim(0, 2.5) +
+  theme(
+    legend.position = "bottom",
+    axis.title.x =
+      element_text(
+        angle = 0,
+        vjust = 1,
+        hjust = 1
+      ),
+    axis.title.y =
+      element_text(
+        angle = 0,
+        vjust = 1,
+        hjust = 1
+      )
+  )
+```
+
+> **NOTE:**
+>
+> [![](intro-to-survival-analysis_files/figure-html/fig-exp-survfuns-1.png)](intro-to-survival-analysis_files/figure-html/fig-exp-survfuns-1.png "Figure 3: Exponential Survival Functions")
+>
+> Figure 3: Exponential Survival Functions
+
+> **NOTE:**
+>
+> **Theorem 2 (Survival function as expected survival status)** If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive at time $t$ and $A_t = 0$ denoting deceased at time $t$, then:
+>
+> $$\mathbb{S}(t) = \mathbb{P}(A_t=1) = {\mathbb{E}\mathopen{}\left[A_t\right]\mathclose{}}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (Mean as the integral of the survival function)** If $T$ is a nonnegative [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), then:
+>
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt$$
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> *Proof*. Adapted from the StatProofBook proof “Mean of non-negative random variable” [\[4\]](#ref-statproofbook) at <https://statproofbook.github.io/P/mean-nnrvar.html>.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > u_max <- 6
+> > tri_df <- data.frame(t = c(0, u_max, 0), u = c(0, u_max, u_max))
+> > ggplot(tri_df, aes(x = t, y = u)) +
+> >   geom_polygon(fill = "steelblue", alpha = 0.3) +
+> >   geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+> >   annotate(
+> >     "text",
+> >     x = 0.65 * u_max,
+> >     y = 0.15 * u_max,
+> >     label = "0 ≤ t ≤ u"
+> >   ) +
+> >   annotate(
+> >     "text",
+> >     x = 0.15 * u_max,
+> >     y = 0.9 * u_max,
+> >     label = "0 ≤ u < ∞"
+> >   ) +
+> >   coord_fixed() +
+> >   theme_bw() +
+> >   labs(x = "Time, t", y = "Integration variable, u")
+> > library(ggplot2)
+> > u_max <- 6
+> > tri_df <- data.frame(t = c(0, u_max, 0), u = c(0, u_max, u_max))
+> > ggplot(tri_df, aes(x = t, y = u)) +
+> >   geom_polygon(fill = "tomato", alpha = 0.3) +
+> >   geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+> >   annotate(
+> >     "text",
+> >     x = 0.15 * u_max,
+> >     y = 0.9 * u_max,
+> >     label = "0 ≤ t < ∞"
+> >   ) +
+> >   annotate(
+> >     "text",
+> >     x = 0.65 * u_max,
+> >     y = 0.15 * u_max,
+> >     label = "t ≤ u < ∞"
+> >   ) +
+> >   coord_fixed() +
+> >   theme_bw() +
+> >   labs(x = "Time, t", y = "Integration variable, u")
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png "Figure 4 (a): Original order: for each u, t ranges over [0, u].")
+> >
+> > \(a\) Original order: for each $u$, $t$ ranges over $[0, u]$.
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png "Figure 4 (b): Reversed order: for each t, u ranges over [t, \infty).")
+> >
+> > \(b\) Reversed order: for each $t$, $u$ ranges over $[t, \infty)$.
+> >
+> > Figure 4: The same triangular region in the $(t, u)$-plane, described in two equivalent ways: $0 \le t \le u < \infty$ (left, original order) and $0 \le t < \infty,\ t \le u < \infty$ (right, reversed order).
+>
+> [Figure 4](#fig-surv-and-mean-integration-bounds) shows the same integration region under the two equivalent orderings. Since $\mathbb{f}(u) \ge 0$, the third equality step swaps the order of integration by [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) (see the Fubini–Tonelli proof of the [survival-function mean theorem](https://morrison-lab.github.io/pds/expectation.html#thm-surv-mean) in the probability chapter for the formal argument):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
+> &= \int_{u=0}^{\infty} u\mathbb{f}(u)\,du\\
+> &= \int_{u=0}^{\infty}\mathopen{}\left(\int_{t=0}^{u} 1\,dt\right)\mathclose{}\mathbb{f}(u)\,du\\
+> &= \int_{u=0}^{\infty}\int_{t=0}^{u} \mathbb{f}(u)\,dt\,du\\
+> &= \int_{t=0}^{\infty}\int_{u=t}^{\infty} \mathbb{f}(u)\,du\,dt\\
+> &= \int_{t=0}^{\infty}\mathbb{P}(T>t)\,dt\\
+> &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt.
+> \end{aligned}$$
+
+## 4.4 The Inverse Survival Function
+
+> **NOTE:**
+>
+> **Definition 4 (Inverse survival function (survival quantile function))** Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ with survival function $\mathbb{S}(t)$ ([Definition 3](#def-surv-fn)), the **inverse survival function** (ISF), also called the **survival quantile function** (SQF), $\mathbb{S}^{-1}(p)$ is the earliest time $t$ at which the survival probability has fallen to or below $p$:
+>
+> $$\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}, \quad 0 < p < 1.$$
+
+> **NOTE:**
+>
+> **Example 7 (Exponential distribution)** For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}> 0$, the [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$.
+>
+> Setting $\mathbb{S}(t) = p$ and solving for $t$:
+>
+> $$\begin{aligned}
+> \text{e}^{-{\lambda}t} &= p\\
+> -{\lambda}t &= {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\\
+> t &= \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}},
+> \end{aligned}
+> \tag{4}$$
+>
+> so the inverse survival function of the exponential distribution is:
+>
+> $$\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}. \tag{5}$$
+>
+> [Figure 5](#fig-isf-exp-rates) plots this function for four rates. A larger rate gives an earlier time at every $p$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> >
+> > p_seq <- seq(0.001, 0.999, length.out = 500)
+> > rates <- c(0.5, 1, 2, 4)
+> >
+> > df_isf <- do.call(rbind, lapply(rates, function(lam) {
+> >   data.frame(
+> >     p = p_seq,
+> >     isf = -log(p_seq) / lam,
+> >     lambda = factor(
+> >       paste0("λ = ", lam),
+> >       levels = paste0("λ = ", rates)
+> >     )
+> >   )
+> > }))
+> >
+> > ggplot(df_isf, aes(x = p, y = isf, color = lambda)) +
+> >   geom_line() +
+> >   labs(
+> >     x = expression("Probability, " * p),
+> >     y = expression("Survival time, " * S^-1 * (p)),
+> >     color = NULL
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 5: Exponential inverse survival function \mathbb{S}^{-1}(p) = -\log(p)/{\lambda} for various rate parameters {\lambda}.")
+> >
+> > Figure 5: [Exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [inverse survival function](#def-inv-surv-fn) $\mathbb{S}^{-1}(p) = -\log(p)/{\lambda}$ for various [rate parameters](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$.
+
+> **NOTE:**
+>
+> **Definition 5 (Median survival time)** Given a random time-to-event variable $T$ with survival function $\mathbb{S}(t)$ ([Definition 3](#def-surv-fn)) and inverse survival function $\mathbb{S}^{-1}(p)$ ([Definition 4](#def-inv-surv-fn)), the **median survival time** $t_{\text{med}}$ is the earliest time by which the survival probability has fallen to or below one half:
+>
+> $$t_{\text{med}} \stackrel{\text{def}}{=}\mathbb{S}^{-1}(0.5) = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}.$$
+>
+> [\[5, Ch. 2\]](#ref-klein2003survival)
+
+When $\mathbb{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is the unique time at which $\mathbb{S}(t_{\text{med}}) = 0.5$: half of the population has experienced the event by $t_{\text{med}}$, and half has not.
+
+> **NOTE:**
+>
+> **Example 8 (Median survival time of an exponential distribution)** Suppose patients in a clinical trial have exponentially distributed [survival](#def-surv-fn) times with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 2$ events per year. What is the median survival time ([Definition 5](#def-median-survival))?
+>
+> Using the exponential inverse survival function from [Example 7](#exm-inv-surv-exp):
+>
+> $$\begin{aligned}
+> t_{\text{med}}
+> &= \mathbb{S}^{-1}(0.5)
+> && \text{(definition of median survival time)}
+> \\
+> &= \frac{-{\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{}}}{2}
+> && \text{(exponential inverse survival function with ${\lambda}= 2$)}
+> \\
+> &= \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{2}
+> && \text{($-{\operatorname{log}\mathopen{}\left\{1/2\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}$)}
+> \\
+> &\approx \frac{0.693}{2}
+> && \text{(${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$)}
+> \\
+> &\approx 0.347 \text{ years.}
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{6}$$
+>
+> [Figure 6](#fig-isf-exp-median) has two panels. [Figure 6 (a)](#fig-isf-surv-exp-median) and [Figure 6 (b)](#fig-isf-isf-exp-median) show the survival function $\mathbb{S}(t) = \text{e}^{-2t}$ and the inverse survival function $\mathbb{S}^{-1}(p) = -\log(p)/2$, each with the median survival point highlighted.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> >
+> > lam <- 2
+> > t_med <- log(2) / lam
+> > t_seq <- seq(0, 2, length.out = 500)
+> > p_seq <- seq(0.001, 0.999, length.out = 500)
+> >
+> > ggplot(
+> >   data.frame(t = t_seq, s = exp(-lam * t_seq)),
+> >   aes(x = t, y = s)
+> > ) +
+> >   geom_line() +
+> >   geom_segment(
+> >     aes(x = 0, xend = t_med, y = 0.5, yend = 0.5),
+> >     linetype = "dashed", color = "red"
+> >   ) +
+> >   geom_segment(
+> >     aes(x = t_med, xend = t_med, y = 0, yend = 0.5),
+> >     linetype = "dashed", color = "red"
+> >   ) +
+> >   geom_point(aes(x = t_med, y = 0.5), color = "red", size = 3) +
+> >   labs(
+> >     x = "Time, t (years)",
+> >     y = expression("Survival probability, " * S(t))
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png "Figure 6 (a): Survival function \mathbb{S}(t).")
+> >
+> > \(a\) Survival function $\mathbb{S}(t)$.
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot(
+> >   data.frame(p = p_seq, isf = -log(p_seq) / lam),
+> >   aes(x = p, y = isf)
+> > ) +
+> >   geom_line() +
+> >   geom_segment(
+> >     aes(x = 0.5, xend = 0.5, y = 0, yend = t_med),
+> >     linetype = "dashed", color = "red"
+> >   ) +
+> >   geom_segment(
+> >     aes(x = 0, xend = 0.5, y = t_med, yend = t_med),
+> >     linetype = "dashed", color = "red"
+> >   ) +
+> >   geom_point(aes(x = 0.5, y = t_med), color = "red", size = 3) +
+> >   labs(
+> >     x = "Probability, p",
+> >     y = expression("Survival time, " * S^-1 * (p))
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png "Figure 6 (b): Inverse survival function \mathbb{S}^{-1}(p).")
+> >
+> > \(b\) Inverse survival function $\mathbb{S}^{-1}(p)$.
+> >
+> > Figure 6: For ${\lambda}= 2$, the [survival function](#def-surv-fn) $\mathbb{S}(t)$ ([Figure 6 (a)](#fig-isf-surv-exp-median)) and inverse survival function $\mathbb{S}^{-1}(p)$ ([Figure 6 (b)](#fig-isf-isf-exp-median)), with the median survival time $\mathbb{S}^{-1}(0.5) \approx 0.347$ years shown as a red point.
+>
+> In R:
+>
+> Show R code
+>
+> ``` downlit
+> qexp(p = 0.5, rate = 2)
+> #> [1] 0.346574
+> ```
+
+> **NOTE:**
+>
+> **Example 9 (A survival function with no finite median (counterexample))** Suppose 60% of patients are cured and never experience the event, while the other 40% have exponentially distributed event times with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 1$ per year, so that $\mathbb{S}(t) = 0.6 + 0.4\,\text{e}^{-t}$. To find $t_{\text{med}}$ ([Definition 5](#def-median-survival)), we look for times $t$ with $\mathbb{S}(t) \le 0.5$:
+>
+> $$\begin{aligned}
+> \mathbb{S}(t) \le 0.5
+> &\iff 0.6 + 0.4\,\text{e}^{-t} \le 0.5
+> && \text{(substitute $\mathbb{S}(t)$)}
+> \\
+> &\iff 0.4\,\text{e}^{-t} \le -0.1
+> && \text{(subtract 0.6 from both sides)}
+> \\
+> &\iff \text{e}^{-t} \le -0.25
+> && \text{(divide both sides by $0.4 > 0$)}
+> \end{aligned}$$
+>
+> No $t$ satisfies $\text{e}^{-t} \le -0.25$, because $\text{e}^{-t} > 0$ for every $t$. The set $\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}$ is empty, so this population has no finite [median survival time](#def-median-survival) (by the convention $\inf \emptyset = \infty$, $t_{\text{med}} = \infty$). [Figure 7](#fig-surv-cure) shows that the curve levels off above the line at 0.5.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot() +
+> >   ggplot2::geom_function(
+> >     fun = \(t) 0.6 + 0.4 * exp(-t),
+> >     xlim = c(0, 6)
+> >   ) +
+> >   ggplot2::geom_hline(yintercept = 0.5, linetype = "dashed") +
+> >   ggplot2::ylim(0, 1) +
+> >   ggplot2::labs(x = "Time, t (years)", y = "Survival probability, S(t)") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Survival probability against time from 0 to 6 years. The curve starts at 1, falls quickly at first, and levels off just above 0.6. A dashed horizontal line at 0.5 stays below the curve.](intro-to-survival-analysis_files/figure-html/surv-cure-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-cure-plot-1.png "Figure 7: Survival function of the population in Example 9, where 60% of patients are cured. The dashed line marks a survival probability of 0.5.")
+> >
+> > Figure 7: [Survival function](#def-surv-fn) of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) in [Example 9](#exm-median-survival-cure), where 60% of patients are cured. The dashed line marks a [survival probability](#def-surv-fn) of 0.5.
+
+> **NOTE:**
+>
+> **Theorem 4 (Inverse survival function is the quantile function)** The inverse survival function equals the $(1-p)$th [population quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of $T$:
+>
+> $$\mathbb{S}^{-1}(p) = Q(1 - p),$$
+>
+> where $Q(u) = \inf\mathopen{}\left\{t : \mathbb{F}(t) \ge u\right\}\mathclose{}$ is the quantile function of $T$.
+
+> **NOTE:**
+>
+> *Proof*. Since $\mathbb{S}(t) = 1 - \mathbb{F}(t)$,
+>
+> $$\begin{aligned}
+> \mathbb{S}(t) \le p
+> &\iff 1 - \mathbb{F}(t) \le p\\
+> &\iff \mathbb{F}(t) \ge 1 - p.
+> \end{aligned}$$
+>
+> Therefore,
+>
+> $$\mathbb{S}^{-1}(p)
+> = \inf\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le p\right\}\mathclose{}
+> = \inf\mathopen{}\left\{t \ge 0 : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}.$$
+>
+> Since $T \ge 0$ almost surely, $\mathbb{F}(t) = 0 < 1-p$ for all $t < 0$ (using $p < 1$), so no $t < 0$ satisfies $\mathbb{F}(t) \ge 1-p$; hence the constraint $t \ge 0$ is redundant and can be dropped:
+>
+> $$\inf\mathopen{}\left\{t \ge 0 : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}
+> = \inf\mathopen{}\left\{t : \mathbb{F}(t) \ge 1-p\right\}\mathclose{}
+> = Q(1-p).$$
+
+## 4.5 The Hazard Function
+
+Another important quantity is the **hazard function**:
+
+> **NOTE:**
+>
+> **Definition 6 (Hazard function, hazard rate, hazard rate function)**  
+>
+> The **[hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-hazard)**, **hazard rate**, **hazard rate function**, for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$, typically denoted as ${\mathbb{h}}(t)$ [^1] or $\lambda(t)$, [^2] is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, given $T \ge t$ [\[13\]](#ref-wikipedia_hazard_function), [\[14\]](#ref-wikipedia_hazard_rate), [\[15\]](#ref-wiktionary_function). Specifically, the hazard function is defined as:
+>
+> $${\mathbb{h}}(t) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t)$$
+
+> **NOTE:**
+>
+> *Remark 1* (Interpretation of the hazard function). If $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) representing the time at which an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs), then ${\mathbb{h}}(t)$ is the event’s instantaneous [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of occurrence at time $t$, per unit of time, given that the event has not occurred prior to time $t$.
+>
+> This rate is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability): its value depends on the unit of time, and it can be larger than 1. Multiplying the rate by a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t > 0$ gives an approximate probability:
+>
+> $${{\Pr\mathopen{}\left(T \in [t, t + \Delta t) \mid T \ge t\right)\mathclose{}}} \approx {\mathbb{h}}(t)\,\Delta t
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Example 10 (A hazard larger than 1)** Let $T$ be the time at which a person catches their first cold of the year. Suppose that at time $t$, the [hazard](#def-hazard) of that first cold is ${\mathbb{h}}(t) = 3$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). A [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) cannot equal 3, but a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) can.
+>
+> The approximate probability of catching the first cold in the next day, among people who have not caught one before time $t$ ($T \ge t$), is:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T \in [t, t + \Delta t) \mid T \ge t\right)\mathclose{}}}
+> &\approx {\mathbb{h}}(t)\,\Delta t
+> && \text{(approximation for small } \Delta t \text{)}
+> \\
+> &= 3 \times \frac{1}{365}
+> && \text{(substitute } {\mathbb{h}}(t) = 3,\ \Delta t = 1/365 \text{)}
+> \\
+> &\approx 0.0082
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{8}$$
+>
+> The approximation needs a small $\Delta t$: for half a year, ${\mathbb{h}}(t)\,\Delta t = 3 \times 0.5 = 1.5$, which cannot be a probability.
+>
+> [Figure 8](#fig-hazard-larger-than-one) compares the approximation with the exact probability, for a hazard that stays at 3 per year.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > hazard_per_year <- 3
+> > width_grid <- seq(0, 1, by = 0.01)
+> > hazard_width_curves <- data.frame(
+> >   width = rep(width_grid, times = 2),
+> >   value = c(
+> >     hazard_per_year * width_grid,
+> >     1 - exp(-hazard_per_year * width_grid)
+> >   ),
+> >   curve = rep(
+> >     c("Approximation: hazard times width", "Exact probability"),
+> >     each = length(width_grid)
+> >   )
+> > )
+> > ggplot2::ggplot(hazard_width_curves) +
+> >   ggplot2::aes(x = width, y = value, color = curve, linetype = curve) +
+> >   ggplot2::geom_hline(yintercept = 1, color = "gray50") +
+> >   ggplot2::geom_line(linewidth = 0.9) +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = c("#D55E00", "#0072B2")
+> >   ) +
+> >   ggplot2::scale_linetype_manual(name = NULL, values = c("dashed", "solid")) +
+> >   ggplot2::labs(
+> >     x = "Interval width (years)",
+> >     y = "Probability, exact or approximate"
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Line graph of probability against interval width from 0 to 1 year. The approximation is a straight line that passes 1 at one third of a year. The exact probability starts along the same line, then bends and stays less than 1.](intro-to-survival-analysis_files/figure-html/hazard-larger-than-one-plot-1.png)](intro-to-survival-analysis_files/figure-html/hazard-larger-than-one-plot-1.png "Figure 8: Probability of catching a first cold within an interval, by interval width, when the hazard is 3 per year throughout. The two curves nearly agree for small widths. The approximation passes 1 (gray line) at a width of one third of a year.")
+> >
+> > Figure 8: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of catching a first cold within an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), by interval width, when the [hazard](#def-hazard) is 3 per year throughout. The two curves nearly agree for small widths. The approximation passes 1 (gray line) at a width of one third of a year.
+
+> **NOTE:**
+>
+> *Remark 2* (The hazard function is not a density function). At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+>
+> $$\mathbb{p}(T = u \mid T \ge t) = \frac{\mathbb{p}(T = u)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \tag{9}$$
+>
+> For $u < t$, it is 0.
+>
+> The [hazard](#def-hazard) ${\mathbb{h}}(t)$ is the value of this conditional density at $u = t$:
+>
+> $${\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t) = \frac{\mathbb{p}(T = t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \tag{10}$$
+>
+> Like any density value, it can be larger than 1.
+>
+> The [hazard function](#def-hazard) as a whole is not a [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), because the condition $T \ge t$ changes with $t$. Each value ${\mathbb{h}}(t)$ comes from a different conditional density, so the hazard values need not [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) to 1. For example, if the hazard in [Example 10](#exm-hazard-larger-than-one) stays at 3 per year, its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over one year is already 3.
+
+> **NOTE:**
+>
+> *Remark 3* (Naming the hazard by the valence of the event). The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, etc. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\mathbb{h}}(t)$ is often called the **event incidence rate** instead. This terminology is parallel to the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral/desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> **Definition 7 (Incidence rate)** Given a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of $N$ individuals indexed by $i$, each with their own [hazard rate](#def-hazard) ${\mathbb{h}}_i(t)$, the **incidence rate** for that population is the mean hazard rate:
+>
+> $$\bar{{\mathbb{h}}}(t) \stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\mathbb{h}}_i(t)$$
+
+> **NOTE:**
+>
+> **Theorem 5 (Incidence rate in a homogenous population)** If a population of individuals indexed by $i$ all have identical hazard rates ${\mathbb{h}}_i(t) = {\mathbb{h}}(t)$, then the **incidence rate** for that population is equal to the hazard rate:
+>
+> $$\bar{{\mathbb{h}}}(t) = {\mathbb{h}}(t)$$
+
+> **NOTE:**
+>
+> *Proof*. By [Definition 7](#def-incidence-rate), the incidence rate is:
+>
+> $$\begin{aligned}
+> \bar{{\mathbb{h}}}(t)
+> &\stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\mathbb{h}}_i(t) && \text{(definition of incidence rate)} \\
+> &= \frac{1}{N}\sum_{i=1}^N{\mathbb{h}}(t) && \text{(since } {\mathbb{h}}_i(t) = {\mathbb{h}}(t) \text{ for all } i \text{)} \\
+> &= \frac{1}{N} \cdot N {\mathbb{h}}(t) && \text{(summing } N \text{ identical terms)} \\
+> &= {\mathbb{h}}(t) && \text{(simplifying)}
+> \end{aligned}
+> \tag{11}$$
+
+> **NOTE:**
+>
+> **Example 11 (Incidence rate in a homogenous population)** Suppose a population has $N = 3$ individuals, each with hazard rate ${\mathbb{h}}_i(t) = 0.02$ events per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). By [Definition 7](#def-incidence-rate):
+>
+> $$\begin{aligned}
+> \bar{{\mathbb{h}}}(t)
+> &= \frac{1}{3}\mathopen{}\left(0.02 + 0.02 + 0.02\right)\mathclose{} && \text{(definition of incidence rate)} \\
+> &= \frac{1}{3} \cdot 0.06 && \text{(add)} \\
+> &= 0.02 && \text{(divide)}
+> \end{aligned}
+> \tag{12}$$
+>
+> which equals the common hazard rate, as [Theorem 5](#thm-homogenous-incidence) says.
+
+> **NOTE:**
+>
+> **Example 12 (Incidence rate in a heterogeneous population)** If instead the three individuals have hazard rates $0.01$, $0.02$, and $0.06$ events per person-year, then:
+>
+> $$\begin{aligned}
+> \bar{{\mathbb{h}}}(t)
+> &= \frac{1}{3}\mathopen{}\left(0.01 + 0.02 + 0.06\right)\mathclose{} && \text{(definition of incidence rate)} \\
+> &= \frac{1}{3} \cdot 0.09 && \text{(add)} \\
+> &= 0.03 && \text{(divide)}
+> \end{aligned}
+> \tag{13}$$
+>
+> which differs from every individual’s hazard rate, so the conclusion of [Theorem 5](#thm-homogenous-incidence) needs its assumption of identical hazards.
+
+------------------------------------------------------------------------
+
+The hazard function has an important relationship to the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) and [survival functions](#def-surv-fn), which we can use to derive the hazard function for a given probability distribution ([Theorem 6](#thm-hazard-dens-surv)).
+
+> **NOTE:**
+>
+> **Lemma 1 (Joint probability of a variable with itself)** $$\mathbb{p}(T=t, T\ge t) = \mathbb{p}(T=t)$$
+>
+> > **NOTE:**
+> >
+> > *Proof*. By the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset), if $A\subseteq B$ then ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}} = {\Pr\mathopen{}\left(A\right)\mathclose{}}$. In this chapter, the comma notation $\mathbb{p}(A, B)$ means the joint probability ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}$, and $\mathbb{p}(A)$ means ${\Pr\mathopen{}\left(A\right)\mathclose{}}$. Since $\{T=t\} \subseteq \{T\geq t\}$:
+> >
+> > $$\begin{aligned}
+> > \mathbb{p}(T=t, T\ge t)
+> > &\stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\{T=t\} \cap \{T\ge t\}\right)\mathclose{}}
+> > && \text{(comma notation for joint probability)}
+> > \\ &= {\Pr\mathopen{}\left(\{T=t\}\right)\mathclose{}}
+> > && \text{(subset property, since } \{T=t\} \subseteq \{T\ge t\} \text{)}
+> > \\ &\stackrel{\text{def}}{=}\mathbb{p}(T=t)
+> > && \text{(notation for } \Pr \text{)}
+> > \end{aligned}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (Hazard equals density over survival)** $${\mathbb{h}}(t)=\frac{f(t)}{\mathbb{S}(t)}$$
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> {\mathbb{h}}(t) &=p(T=t|T\ge t)\\
+> &=\frac{p(T=t, T\ge t)}{p(T \ge t)}\\
+> &=\frac{p(T=t)}{p(T \ge t)}\\
+> &=\frac{f(t)}{\mathbb{S}(t)}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 13 (exponential distribution)**  
+>
+> Suppose $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}> 0$. For $t \ge 0$, its [hazard function](#def-hazard) is:
+>
+> $$\begin{aligned}
+> {\mathbb{h}}(t)
+> &= \frac{f(t)}{\mathbb{S}(t)}
+> && \text{(hazard equals density over survival)}\\
+> &= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
+> && \text{(exponential density and survival function)}\\
+> &= {\lambda}
+> && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> The first step uses [Theorem 6](#thm-hazard-dens-surv). The [hazard](#def-hazard) is the same at every time $t \ge 0$. [Figure 9](#fig-exp-hazard) shows some examples of exponential hazard functions.
+
+------------------------------------------------------------------------
+
+In [Figure 9](#fig-exp-hazard), each line is horizontal, because the [hazard](#def-hazard) is the same at every time.
+
+> **NOTE:**
+>
+> [![Four horizontal lines of the hazard h(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. The height of each line equals its rate.](intro-to-survival-analysis_files/figure-html/fig-exp-hazard-1.png)](intro-to-survival-analysis_files/figure-html/fig-exp-hazard-1.png "Figure 9: Examples of hazard functions for exponential distributions")
+>
+> Figure 9: Examples of hazard functions for exponential distributions
+
+------------------------------------------------------------------------
+
+We can also view the hazard function as the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the negative of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
+
+> **NOTE:**
+>
+> **Theorem 7 (transform survival to hazard)** $${\mathbb{h}}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}$$
+
+------------------------------------------------------------------------
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> {\mathbb{h}}(t)
+> &= \frac{f(t)}{\mathbb{S}(t)}\\
+> &= \frac{-S'(t)}{\mathbb{S}(t)}\\
+> &= -\frac{S'(t)}{\mathbb{S}(t)}\\
+> &=-\frac{\partial}{\partial t}\log{\mathbb{S}(t)}\\
+> &=\frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Definition 8 (Hazard ratio)** Let ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+>
+> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{15}$$
+
+> **NOTE:**
+>
+> *Remark 4* (Reading a hazard ratio). Among people who have not had the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) before time $t$, the [hazard ratio](#def-hazard-ratio) says how the [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) at time $t$ compare:
+>
+> - If $\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 1$, the two groups have the same [hazard](#def-hazard) at time $t$.
+> - If $\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 1$, the hazard at time $t$ is higher for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ than for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
+> - If $\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) < 1$, the hazard at time $t$ is lower for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ than for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
+>
+> The hazard ratio has no units, because the units of the two hazards cancel. It is a function of $t$, so it can differ from one time to another.
+
+> **NOTE:**
+>
+> **Example 14 (Hazard ratio of death for US males versus females)** Let $T$ be age at death, and let the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) be sex. The `survexp.us` table in the [`survival` package](https://cran.r-project.org/package=survival) gives US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) by age, sex, and calendar year. We use the 2004 rates as the [hazards](#def-hazard) of death for a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that has the 2004 rates at every age. Death rates change from year to year, so people born in the same year do not have exactly these hazards over their lives.
+>
+> Show R code
+>
+> ``` downlit
+> load(here::here("Data", "survexp.rda"))
+> # the table holds deaths per person-day
+> us_death_rates <- 365.25 * 1e5 *
+>   survexp.us[as.character(1:109), c("male", "female"), "2004"]
+> us_hazard_ratios <- data.frame(
+>   age = 1:109,
+>   hazard_ratio = us_death_rates[, "male"] / us_death_rates[, "female"]
+> )
+> ```
+>
+> At age 22, the hazard of death is 142.1 per 100,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) for males and 47.0 per 100,000 person-years for females. The [hazard ratio](#def-hazard-ratio) at age 22, comparing males to females, is:
+>
+> $$\begin{aligned}
+> \text{ϙ}_{{\mathbb{h}}}(22|\text{male} : \text{female})
+> &= \frac{{\mathbb{h}}(22|\text{male})}{{\mathbb{h}}(22|\text{female})}
+> && \text{(definition of the hazard ratio)}
+> \\
+> &= \frac{142.1}{47.0}
+> && \text{(substitute the two hazards)}
+> \\
+> &\approx 3.02
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{16}$$
+>
+> Among people who reach age 22 in this population, males die at about 3 times the rate of females at that age.
+>
+> [Figure 10](#fig-hazard-ratio-us-sex) shows that this hazard ratio changes with age. Between ages 1 and 109, it is largest at age 22, and it falls to 1.45 at age 80. At age 10 it is 0.91, so the hazard is slightly lower for males than for females at that age.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(us_hazard_ratios) +
+> >   ggplot2::aes(x = age, y = hazard_ratio) +
+> >   ggplot2::geom_hline(yintercept = 1, color = "gray50") +
+> >   ggplot2::geom_line(linewidth = 0.9, color = "#0072B2") +
+> >   ggplot2::labs(
+> >     x = "Age (years)",
+> >     y = "Hazard ratio, males to females"
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Line graph of the male-to-female hazard ratio of death against age from 1 to 109 years. The ratio dips just under 1 in late childhood, peaks in the early twenties, and then declines toward 1 at the oldest ages.](intro-to-survival-analysis_files/figure-html/hazard-ratio-us-sex-plot-1.png)](intro-to-survival-analysis_files/figure-html/hazard-ratio-us-sex-plot-1.png "Figure 10: Hazard ratio of death by age, comparing males to females at 2004 US death rates. The gray line marks a hazard ratio of 1, where the two hazards are equal.")
+> >
+> > Figure 10: [Hazard ratio](#def-hazard-ratio) of death by age, comparing males to females at 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). The gray line marks a hazard ratio of 1, where the two [hazards](#def-hazard) are equal.
+
+> **NOTE:**
+>
+> **Example 15 (Time to death in the US in 2004)** The first day is the most dangerous:
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > # survexp.rda is stored locally in Data/survexp.rda
+> > # newer versions of survival dropped the first-year age breakdown
+> >
+> > fs::path(
+> >   here::here(),
+> >   "Data",
+> >   "survexp.rda"
+> > ) |>
+> >   load() |>
+> >   invisible()
+> > s1 <- survexp.us[, "female", "2004"]
+> > age1 <- c(
+> >   0.5 / 365.25,
+> >   4 / 365.25,
+> >   17.5 / 365.25,
+> >   196.6 / 365.25,
+> >   1:109 + 0.5
+> > )
+> > cols <- rep(1, 113)
+> > cols[1] <- 2
+> > cols[2] <- 3
+> > cols[3] <- 4
+> >
+> > plot(
+> >   age1, s1,
+> >   type = "b", lwd = 2,
+> >   xlab = "Age", ylab = "Daily Hazard Rate",
+> >   col = cols
+> > )
+> >
+> > text(10, .003, "First Day", col = 2)
+> > text(18, .00030, "Rest of First Week", col = 3)
+> > text(18, .00015, "Rest of First month", col = 4)
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-7-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-7-1.png "Figure 11: Daily Hazard Rates in 2004 for US Females")
+> >
+> > Figure 11: Daily Hazard Rates in 2004 for US Females
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > yrs <- 1:40
+> > s1 <- survexp.us[5:113, "male", "2004"]
+> > s2 <- survexp.us[5:113, "female", "2004"]
+> >
+> > age1 <- 1:109
+> >
+> > plot(
+> >   age1[yrs], s1[yrs],
+> >   type = "l", lwd = 2,
+> >   xlab = "Age", ylab = "Daily Hazard Rate"
+> > )
+> > lines(age1[yrs], s2[yrs], col = 2, lwd = 2)
+> > legend(5, 5e-6, c("Males", "Females"), col = 1:2, lwd = 2)
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png "Figure 12: Daily Hazard Rates in 2004 for US Males and Females 1-40")
+> >
+> > Figure 12: Daily Hazard Rates in 2004 for US Males and Females 1-40
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > s1 <- survexp.us[, "female", "2004"]
+> >
+> > s2 <- 365.25 * s1[5:113]
+> > s2 <- c(s1[1], 6 * s1[2], 21 * s1[3], 337.25 * s1[4], s2)
+> > cs2 <- cumsum(s2)
+> > age2 <- c(1 / 365.25, 7 / 365.25, 28 / 365.25, 1:110)
+> > plot(age2, exp(-cs2), type = "l", lwd = 2, xlab = "Age", ylab = "Survival")
+> > ```
+> >
+> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-9-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-9-1.png "Figure 13: Survival Curve in 2004 for US Females")
+> >
+> > Figure 13: Survival Curve in 2004 for US Females
+
+> **NOTE:**
+>
+> **Exercise 1** Why do the male and female hazard functions in [Figure 12](#fig-haz-mf) differ where they do?
+
+> **NOTE:**
+>
+> **Exercise 2** Compare and contrast [Figure 13](#fig-surv-US-females) with [Figure 11](#fig-haz-female-US).
+
+## 4.6 The Cumulative Hazard Function
+
+Since ${\mathbb{h}}(t) = \frac{\partial}{\partial t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}$ (see [Theorem 7](#thm-h-logS)), we also have:
+
+> **NOTE:**
+>
+> **Corollary 1 (Survival function from the cumulative hazard)** $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{17}$$
+
+------------------------------------------------------------------------
+
+The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in [Equation 17](#eq-surv-int-haz) is important enough to have its own name: **cumulative hazard**.
+
+> **NOTE:**
+>
+> **Definition 9 (cumulative hazard)**  
+>
+> The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**, often denoted ${\mathbb{H}}(t)$ or $\Lambda(t)$,[^3] is defined as [\[16\]](#ref-wiktionary_cumulative), [\[17\]](#ref-wiktionary_hazard):
+>
+> $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u) du$$
+
+As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#sec-nelson-aalen), ${\mathbb{H}}(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and we can then derive an estimate of the [hazard function](#def-hazard) using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the estimated cumulative hazard.
+
+> **NOTE:**
+>
+> **Example 16** The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate parameter](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ is:
+>
+> $${\mathbb{H}}(t) = \mathbb{1}_{t \ge 0}\cdot {\lambda}t
+> \tag{18}$$
+>
+> [Figure 14](#fig-cuhaz-exp) shows some examples of exponential cumulative hazard functions.
+
+------------------------------------------------------------------------
+
+In [Figure 14](#fig-cuhaz-exp), each line has a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+
+> **NOTE:**
+>
+> [![Four straight lines of the cumulative hazard H(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 0, and the slope of each line equals its rate.](intro-to-survival-analysis_files/figure-html/fig-cuhaz-exp-1.png)](intro-to-survival-analysis_files/figure-html/fig-cuhaz-exp-1.png "Figure 14: Examples of exponential cumulative hazard functions")
+>
+> Figure 14: Examples of exponential cumulative hazard functions
+
+## 4.7 Some Key Mathematical Relationships among Survival Concepts
+
+#### Diagram:
+
+$$\mathbb{f}(t)
+\xleftarrow[\mathbb{S}(t){\mathbb{h}}(t)]{-S'(t)}
+\mathbb{S}(t)
+\xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}}
+{\mathbb{H}}(t)
+\xleftarrow[]{\int_{u=0}^t {\mathbb{h}}(u)du}
+{\mathbb{h}}(t)
+\xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
+\eta(t)$$
+
+$$\mathbb{f}(t)
+\xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)du]{\mathbb{f}(t)/{\mathbb{h}}(t)}
+\mathbb{S}(t)
+\xrightarrow[-\log{\mathbb{S}(t)}]{}
+{\mathbb{H}}(t)
+\xrightarrow[{\mathbb{H}}'(t)]{}
+{\mathbb{h}}(t)
+\xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
+\eta(t)$$
+
+#### Identities:
+
+$$\begin{aligned}
+\mathbb{S}(t) &= 1 - \mathbb{F}(t)\\
+&= {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}\\
+\mathbb{S}'(t) &= -f(t)\\
+{\mathbb{H}}(t) &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+{\mathbb{H}}'(t) &= {\mathbb{h}}(t)\\
+{\mathbb{h}}(t) &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}\\
+&= -\frac{\partial}{\partial t}\log{\mathbb{S}(t)} \\
+f(t) &= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
+\end{aligned}$$
+
+Some proofs (others left as exercises):
+
+$$\begin{aligned}
+\mathbb{S}'(t) &= \frac{\partial}{\partial t}(1-\mathbb{F}(t))\\
+&= -\mathbb{F}'(t)\\
+&= -\mathbb{f}(t)\\
+\end{aligned}$$
+
+$$\begin{aligned}
+\frac{\partial}{\partial t}{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
+&= \frac{\mathbb{S}'(t)}{\mathbb{S}(t)}\\
+&= -\frac{\mathbb{f}(t)}{\mathbb{S}(t)}\\
+&= -{\mathbb{h}}(t)\\
+\end{aligned}$$
+
+$$\begin{aligned}
+{\mathbb{H}}(t)
+&\stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u) du\\
+&= \int_0^t -\frac{\partial}{\partial u}{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} du\\
+&= \mathopen{}\left[-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=0}^{u=t}\\
+&= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=t}^{u=0}\\
+&= {\operatorname{log}\mathopen{}\left\{\mathbb{S}(0)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+&= 0 - {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\\
+&=-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
+\end{aligned}$$
+
+Corollary:
+
+$$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}$$
+
+## 4.8 Hazard versus risk
+
+In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[18, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
+
+> The risk and the hazard are different measures. The denominator of the risk—the number of individuals at baseline—is constant across times $k$ and its numerator—all events between baseline and $k$—is cumulative. That is, the risk will stay flat or increase as $k$ increases. On the other hand, the denominator of the hazard—the number of individuals alive at $k$—varies over time $t$ and its numerator includes only recent events—those during interval $k$. That is, the hazard may increase or decrease over time.
+
+To make that comparison precise, consider an event time $T$ that takes values in $\{1, 2, 3, \ldots\}$, such as the follow-up interval in which an event occurs.
+
+> **NOTE:**
+>
+> **Definition 10 (Discrete-time risk)** For an event time $T$ that takes values in $\{1, 2, 3, \ldots\}$ and $k = 1, 2, \ldots$, the **risk** by $k$ is $\pi(k) \stackrel{\text{def}}{=}\Pr(T \le k)$, the probability of an event in any interval up to and including $k$ among everyone at baseline.
+
+> **NOTE:**
+>
+> **Definition 11 (Discrete-time hazard)**  
+>
+> For each $k$ with $\Pr(T \ge k) > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is ${\mathbb{h}}_k \stackrel{\text{def}}{=}\Pr(T = k \mid T \ge k)$, the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[17\]](#ref-wiktionary_hazard), [\[19\]](#ref-wiktionary_discrete-time).
+
+> **NOTE:**
+>
+> **Example 17 (Hazard versus risk in a cohort)** Suppose 1000 people are followed for four years with no censoring, and 100, 50, 40, and 60 of them have the event in years 1 through 4. The hazard divides each year’s events by the number still event-free at the start of that year; the risk divides the running total of events by the 1000 people at baseline:
+>
+> | Year $k$ | Events | Event-free at start of $k$ | ${\mathbb{h}}_k$ | Total events by $k$ | $\pi(k)$ |
+> |---:|---:|---:|---:|---:|---:|
+> | 1 | 100 | 1000 | $100/1000 = 0.100$ | 100 | $0.10$ |
+> | 2 | 50 | 900 | $50/900 \approx 0.056$ | 150 | $0.15$ |
+> | 3 | 40 | 850 | $40/850 \approx 0.047$ | 190 | $0.19$ |
+> | 4 | 60 | 810 | $60/810 \approx 0.074$ | 250 | $0.25$ |
+>
+> The hazard falls and then rises, while the risk increases every year.
+
+While anyone is still event-free, the risk can be recovered from the hazards, and [Theorem 8](#thm-risk-from-haz) shows why it can never decrease.
+
+> **NOTE:**
+>
+> **Theorem 8 (Risk in terms of discrete-time hazards)** Under [Definition 10](#def-discrete-risk) and [Definition 11](#def-discrete-haz-risk), for each $k$ with $\Pr(T \ge k) > 0$,
+>
+> $$\pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
+> \tag{19}$$
+>
+> Since each factor $1 - {\mathbb{h}}_j$ lies in $[0, 1]$, the product can only shrink as $k$ grows, so $\pi(k)$ never decreases as $k$ grows.
+
+> **NOTE:**
+>
+> *Proof*. This proof uses [the definition of conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) and the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset). Because $T$ takes integer values, $\{T > j - 1\} = \{T \ge j\}$. For each $j \le k$, $\Pr(T \ge j) \ge \Pr(T \ge k) > 0$ by the subset property, since $\{T \ge k\} \subseteq \{T \ge j\}$; so ${\mathbb{h}}_j$ is defined and conditioning on $T > j - 1$ is allowed. For each such $j$:
+>
+> $$\begin{aligned}
+> \Pr(T > j)
+> &= \Pr(T > j,\ T > j - 1)
+> && \text{(}\{T > j\} \subseteq \{T > j - 1\}\text{)}
+> \\
+> &= \Pr(T > j \mid T > j - 1)\Pr(T > j - 1)
+> && \text{(definition of conditional probability)}
+> \\
+> &= \Pr(T > j \mid T \ge j)\Pr(T > j - 1)
+> && \text{(}T \text{ is integer-valued)}
+> \\
+> &= \mathopen{}\left[1 - \Pr(T = j \mid T \ge j)\right]\mathclose{}\Pr(T > j - 1)
+> && \text{(complement rule, given } T \ge j\text{)}
+> \\
+> &= (1 - {\mathbb{h}}_j)\Pr(T > j - 1)
+> && \text{(definition of } {\mathbb{h}}_j\text{)}
+> \end{aligned}
+> \tag{20}$$
+>
+> Applying [Equation 20](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
+>
+> $$\begin{aligned}
+> \pi(k)
+> &= 1 - \Pr(T > k)
+> && \text{(complement of } \pi(k) = \Pr(T \le k)\text{)}
+> \\
+> &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)\Pr(T > 0)
+> && \text{(apply the identity } k \text{ times)}
+> \\
+> &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
+> && \text{(}\Pr(T > 0) = 1\text{)}
+> \end{aligned}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> **Example 18 (Recovering the risk from the hazards)** Using the hazards from [Example 17](#exm-haz-vs-risk), [Theorem 8](#thm-risk-from-haz) gives the four-year risk:
+>
+> $$\begin{aligned}
+> \pi(4)
+> &= 1 - (1 - 0.100)\mathopen{}\left(1 - \tfrac{50}{900}\right)\mathclose{}\mathopen{}\left(1 - \tfrac{40}{850}\right)\mathclose{}\mathopen{}\left(1 - \tfrac{60}{810}\right)\mathclose{}
+> && \text{(substitute the hazards)}
+> \\
+> &= 1 - \tfrac{900}{1000} \cdot \tfrac{850}{900} \cdot \tfrac{810}{850} \cdot \tfrac{750}{810}
+> && \text{(subtract each hazard from 1)}
+> \\
+> &= 1 - \tfrac{750}{1000}
+> && \text{(cancel the telescoping terms)}
+> \\
+> &= 0.25
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{22}$$
+>
+> which matches the 250 events out of 1000 people in [Example 17](#exm-haz-vs-risk).
+
+> **NOTE:**
+>
+> **Definition 12 (Conditional survival probability at an event time)** At event time $t_i$, the **conditional survival probability** is
+>
+> $$\kappa_i \stackrel{\text{def}}{=}\mathbb{p}(T > t_i \mid T \ge t_i).$$
+
+> **NOTE:**
+>
+> **Theorem 9 (Conditional survival is the complement of the discrete hazard increment)** Let ${\mathbb{h}}_i \stackrel{\text{def}}{=}\mathbb{p}(T=t_i \mid T \ge t_i)$ be the [discrete hazard increment](#def-discrete-haz-risk) at event time $t_i$. Then $\kappa_i = 1 - {\mathbb{h}}_i$.
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \kappa_i
+> &= \mathbb{p}(T > t_i \mid T \ge t_i) \\
+> &= 1 - \mathbb{p}(T \le t_i \mid T \ge t_i) \\
+> &= 1 - \mathbb{p}(T = t_i \mid T \ge t_i) \\
+> &= 1 - {\mathbb{h}}_i.
+> \end{aligned}$$
+
+## 4.9 Likelihood with censoring
+
+If an event time $T$ is observed exactly as $T=t$, then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of that observation is just its [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+
+$$\begin{aligned}
+\mathcal{L}(t)
+&= \mathbb{f}(T=t)\\
+&\stackrel{\text{def}}{=}\mathbb{f}_T(t)\\
+&= {\mathbb{h}}_T(t)\mathbb{S}_T(t)\\
+\ell(t)
+&\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t) \mathbb{S}_T(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)\\
+\end{aligned}$$
+
+------------------------------------------------------------------------
+
+If instead the event time $T$ is [censored](#def-right-censor) and only known to be after time $y$, then the likelihood of that censored observation is instead the [survival function](#def-surv-fn) evaluated at the censoring time:
+
+$$\begin{aligned}
+\mathcal{L}(y)
+&=p_T(T>y)\\
+&\stackrel{\text{def}}{=}\mathbb{S}_T(y)\\
+\ell(y)
+&\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(y)\right\}\mathclose{}}\\
+&={\operatorname{log}\mathopen{}\left\{\mathbb{S}(y)\right\}\mathclose{}}\\
+&=-{\mathbb{H}}(y)\\
+\end{aligned}$$
+
+------------------------------------------------------------------------
+
+The simplified likelihood formulation is incomplete because it omits the censoring mechanism. We also observed whether or not the observation was censored. Let $C$ denote the time when censoring would occur (if the event did not occur first); let $f_C(y)$ and $S_C(y)$ be the corresponding density and survival functions for the censoring event.
+
+Let $Y$ denote the time when observation ended (either by censoring or by the event of interest occurring), and let $D$ be an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) variable for the event occurring at $Y$ (so $D=0$ represents a censored observation and $D=1$ represents an uncensored observation). In other words, let $Y \stackrel{\text{def}}{=}\min(T,C)$ and $D \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left\{T \le C\right\}\mathclose{}}$.
+
+Then the complete likelihood of the observed data $(Y,D)$ is:
+
+$$\begin{aligned}
+\mathcal{L}(y,d)
+&= \mathbb{p}(Y=y, D=d)\\
+&= \mathopen{}\left[\mathbb{p}(T=y,C> y)\right]\mathclose{}^d \cdot \mathopen{}\left[\mathbb{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
+\end{aligned}$$
+
+> **NOTE:**
+>
+> **Definition 13 (Non-informative censoring)** Let $T$ be the event time and $C$ the censoring time for a participant, let $\theta_T$ denote the parameters of the distribution of $T$, and let $\theta_C$ denote the parameters of the distribution of $C$. Censoring is **non-informative** if both of these conditions hold:
+>
+> 1.  $T$ and $C$ are independent, $T \perp\!\!\!\perp C$, so that $\mathbb{p}(T > t, C > c) = \mathbb{S}_T(t)\,\mathbb{S}_C(c)$ for all $t, c \ge 0$;
+> 2.  $\theta_T$ and $\theta_C$ share no parameters, so that the distribution of $C$ carries no information about $\theta_T$.
+>
+> [\[5, Ch. 3\]](#ref-klein2003survival)
+
+Terminology varies across textbooks: some authors call condition 1 *independent censoring* and reserve *non-informative censoring* for condition 2 [\[8, Ch. 1\]](#ref-kleinbaum2012survival). In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.
+
+> **NOTE:**
+>
+> **Example 19 (Administrative censoring)**  
+>
+> A trial enrolls patients at a steady rate over two years and ends four years after the first enrollment, so each patient’s censoring time $C$ is the time from their enrollment to the end of the study, $C \sim \text{Uniform}(2, 4)$ years. Enrollment dates are set by the recruitment calendar, not by patients’ prognoses, so $T \perp\!\!\!\perp C$; the censoring parameters $\theta_C = (2, 4)$ are unrelated to the event-time parameters, so censoring is non-informative ([Definition 13](#def-noninformative-censoring)).
+>
+> Suppose $T \sim \text{Exponential}({\lambda})$ with ${\lambda}= 0.2$ per year, and a patient enrolled 3 years before the end of the study is still event-free at the end, so $(y, d) = (3, 0)$. The patient’s likelihood contribution is
+>
+> $$\begin{aligned}
+> \mathcal{L}(3, 0)
+> &= \mathopen{}\left[\mathbb{p}(T=3,C> 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\mathbb{p}(T>3,C=3)\right]\mathclose{}^{1}
+> && \text{(likelihood of $(Y, D)$ with $d = 0$)}
+> \\
+> &= \mathbb{p}(T>3,C=3)
+> && \text{($x^0 = 1$ and $x^1 = x$)}
+> \\
+> &= \mathbb{p}(T>3)\,\mathbb{p}(C=3)
+> && \text{(independence of $T$ and $C$)}
+> \\
+> &= \mathbb{S}_T(3)\,\mathbb{f}_C(3)
+> && \text{(definitions of $\mathbb{S}_T$ and $\mathbb{f}_C$)}
+> \\
+> &= \text{e}^{-0.2 \cdot 3} \cdot \frac{1}{4 - 2}
+> && \text{(exponential survival function, uniform density)}
+> \\
+> &= \text{e}^{-0.6} \cdot 0.5
+> && \text{(arithmetic)}
+> \\
+> &\approx 0.5488 \cdot 0.5
+> && \text{($\text{e}^{-0.6} \approx 0.5488$)}
+> \\
+> &\approx 0.2744.
+> && \text{(arithmetic)}
+> \end{aligned}$$
+>
+> The factor $\mathbb{f}_C(3) = 0.5$ does not involve ${\lambda}$, so it does not affect which value of ${\lambda}$ maximizes the likelihood.
+
+> **NOTE:**
+>
+> **Example 20 (Informative censoring (counterexample))**  
+>
+> Suppose half of a cohort is frail, with event time $T = 1$ year, and half is robust, with $T = 5$ years. Frail patients become too sick to attend follow-up visits and drop out at $C = 0.5$ years, while robust patients stay in the study until it ends at $C = 10$ years. Then ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1$ but ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0$, so $T$ and $C$ are dependent and censoring is informative.
+>
+> The true probability of surviving past 2 years is $\mathbb{S}_T(2) = {\Pr\mathopen{}\left(T > 2\right)\mathclose{}} = 0.5$. Everyone still under observation just after $0.5$ years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T > 2\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot {{\Pr\mathopen{}\left(T > 2 \mid T > 0.5\right)\mathclose{}}}
+> && \text{(chain rule; $\mathopen{}\left\{T > 2\right\}\mathclose{} \subseteq \mathopen{}\left\{T > 0.5\right\}\mathclose{}$)}
+> \\
+> &\approx 1 \cdot {{\Pr\mathopen{}\left(T > 2 \mid T > 0.5,\ C > 0.5\right)\mathclose{}}}
+> && \text{(no events before 0.5; treat dropouts as representative)}
+> \\
+> &= 1 \cdot 1
+> && \text{(all observed patients past 0.5 are robust)}
+> \\
+> &= 1,
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{23}$$
+>
+> which overstates the true value $0.5$.
+
+Typically, survival analyses assume that censoring is non-informative ([Definition 13](#def-noninformative-censoring)); in particular, $C$ and $T$ are mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+Then the joint likelihood $\mathbb{p}(Y,D)$ factors into the product $\mathbb{p}(Y), \mathbb{p}(D)$, and the likelihood reduces to:
+
+$$\begin{aligned}
+\mathcal{L}(y,d)
+&= \mathopen{}\left[\mathbb{p}(T=y,C> y)\right]\mathclose{}^d\cdot
+\mathopen{}\left[\mathbb{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
+&= \mathopen{}\left[\mathbb{p}(T=y)\mathbb{p}(C> y)\right]\mathclose{}^d\cdot
+\mathopen{}\left[\mathbb{p}(T>y)\mathbb{p}(C=y)\right]\mathclose{}^{1-d}\\
+&= \mathopen{}\left[\mathbb{f}_T(y)\mathbb{S}_C(y)\right]\mathclose{}^d\cdot
+\mathopen{}\left[\mathbb{S}(y)\mathbb{f}_C(y)\right]\mathclose{}^{1-d}\\
+&= \mathopen{}\left[\mathbb{f}_T(y)^d \mathbb{S}_C(y)^d\right]\mathclose{}\cdot
+\mathopen{}\left[\mathbb{S}_T(y)^{1-d} \mathbb{f}_C(y)^{1-d}\right]\mathclose{}\\
+&= \mathopen{}\left(\mathbb{f}_T(y)^d \cdot \mathbb{S}_T(y)^{1-d}\right)\mathclose{}\cdot
+\mathopen{}\left(\mathbb{f}_C(y)^{1-d} \cdot \mathbb{S}_C(y)^{d}\right)\mathclose{}
+\end{aligned}$$
+
+------------------------------------------------------------------------
+
+The corresponding [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is:
+
+$$\begin{aligned}
+\ell(y,d)
+&= {\operatorname{log}\mathopen{}\left\{\mathcal{L}(y,d)\right\}\mathclose{}}\\
+&= {\operatorname{log}\mathopen{}\left\{
+\mathopen{}\left(f_T(y)^d \cdot S_T(y)^{1-d}\right)\mathclose{}
+\cdot
+\mathopen{}\left(f_C(y)^{1-d} \cdot S_C(y)^{d}\right)\mathclose{}
+\right\}\mathclose{}}
+\\
+&= {\operatorname{log}\mathopen{}\left\{f_T(y)^d \cdot S_T(y)^{1-d}\right\}\mathclose{}}
++
+{\operatorname{log}\mathopen{}\left\{f_C(y)^{1-d} \cdot S_C(y)^{d}\right\}\mathclose{}}
+\end{aligned}$$ Let
+
+- $\theta_T$ represent the parameters of $p_T(t)$,
+- $\theta_C$ represent the parameters of $p_C(c)$,
+- $\theta = (\theta_T, \theta_C)$ be the combined vector of all parameters.
+
+------------------------------------------------------------------------
+
+The corresponding [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is:
+
+$$\begin{aligned}
+\ell'(y,d)
+&= \frac{\partial}{\partial \theta}
+\mathopen{}\left[
+{\operatorname{log}\mathopen{}\left\{f_T(y)^d \cdot S_T(y)^{1-d}\right\}\mathclose{}}
++
+{\operatorname{log}\mathopen{}\left\{f_C(y)^{1-d} \cdot S_C(y)^{d}\right\}\mathclose{}}
+\right]\mathclose{}
+\\
+&=
+\mathopen{}\left(
+\frac{\partial}{\partial \theta}
+{\operatorname{log}\mathopen{}\left\{
+f_T(y)^d \cdot S_T(y)^{1-d}
+\right\}\mathclose{}}
+\right)\mathclose{}
++
+\mathopen{}\left(
+\frac{\partial}{\partial \theta}
+{\operatorname{log}\mathopen{}\left\{
+f_C(y)^{1-d} \cdot S_C(y)^{d}
+\right\}\mathclose{}}
+\right)\mathclose{}
+\end{aligned}$$
+
+------------------------------------------------------------------------
+
+As long as $\theta_C$ and $\theta_T$ don’t share any parameters, then if censoring is non-informative, the [partial derivative](https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative) with respect to $\theta_T$ is:
+
+$$\begin{aligned}
+\ell'_{\theta_T}(y,d)
+&\stackrel{\text{def}}{=}\frac{\partial}{\partial \theta_T}\ell(y,d)\\
+&=
+\mathopen{}\left(
+\frac{\partial}{\partial \theta_T}
+\text{log}{\mathopen{}\left\{
+f_T(y)^d \cdot S_T(y)^{1-d}
+\right\}\mathclose{}}
+\right)\mathclose{}
++
+\mathopen{}\left(
+\frac{\partial}{\partial \theta_T}
+\text{log}{\mathopen{}\left\{
+f_C(y)^{1-d} \cdot S_C(y)^{d}
+\right\}\mathclose{}}
+\right)\mathclose{}\\
+&=
+\mathopen{}\left(
+\frac{\partial}{\partial \theta_T}
+\text{log}{\mathopen{}\left\{
+f_T(y)^d \cdot S_T(y)^{1-d}
+\right\}\mathclose{}}
+\right)\mathclose{} + 0\\
+&=
+\frac{\partial}{\partial \theta_T}
+\text{log}{\mathopen{}\left\{
+f_T(y)^d \cdot S_T(y)^{1-d}
+\right\}\mathclose{}}\\
+\end{aligned}$$
+
+------------------------------------------------------------------------
+
+Thus, the [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for $\theta_T$ won’t depend on $\theta_C$, and we can ignore the distribution of $C$ when estimating the parameters of $f_T(t)=p(T=t)$.
+
+Then:
+
+$$\begin{aligned}
+\mathcal{L}(y,d)
+&= f_T(y)^d \cdot S_T(y)^{1-d}\\
+&= \mathopen{}\left(h_T(y)^d  S_T(y)^d\right)\mathclose{} \cdot S_T(y)^{1-d}\\
+&= h_T(y)^d  \cdot S_T(y)^d \cdot S_T(y)^{1-d}\\
+&= h_T(y)^d \cdot S_T(y)\\
+&= S_T(y) \cdot h_T(y)^d \\
+\end{aligned}$$
+
+Specifically, if the event occurred at time $y$ (i.e., if $d=1$), then the likelihood of $(Y,D) = (y,d)$ is equal to the [hazard function](#def-hazard) at $y$ times the survival function at $y$. Otherwise, the likelihood is equal to just the survival function at $y$.
+
+------------------------------------------------------------------------
+
+The corresponding log-likelihood is:
+
+$$\begin{aligned}
+\ell(y,d)
+&=\text{log}{\mathopen{}\left\{\mathcal{L}(y,d)\right\}\mathclose{}}\\
+&= \text{log}{\mathopen{}\left\{S_T(y) \cdot h_T(y)^d\right\}\mathclose{}}\\
+&= \text{log}{\mathopen{}\left\{S_T(y)\right\}\mathclose{}} + \text{log}{\mathopen{}\left\{h_T(y)^d\right\}\mathclose{}}\\
+&= \text{log}{\mathopen{}\left\{S_T(y)\right\}\mathclose{}} + d\cdot \text{log}{\mathopen{}\left\{h_T(y)\right\}\mathclose{}}\\
+&= -H_T(y) + d\cdot \text{log}{\mathopen{}\left\{h_T(y)\right\}\mathclose{}}\\
+\end{aligned}$$
+
+In other words, the log-likelihood contribution from a single observation $(Y,D) = (y,d)$ is equal to the negative [cumulative hazard](#def-cuhaz) at $y$, plus the log of the hazard at $y$ if the event occurred at time $y$.
+
+# 5 Parametric Models for Time-to-Event Outcomes
+
+## 5.1 Exponential Distribution
+
+### 5.1.1 Properties of the exponential distribution
+
+- The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the base distribution for survival analysis.
+- The distribution has a constant [hazard](#def-hazard), equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate): ${\mathbb{h}}(t) = {\lambda}$
+- The [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) survival time is ${{\lambda}^{-1}}$
+
+------------------------------------------------------------------------
+
+#### Mathematical details of exponential distribution
+
+$$\begin{aligned}
+f(t) &= {\lambda}\text{e}^{-{\lambda}t}
+\\
+F(t) &= 1-\text{e}^{-{\lambda}t}\\
+\mathbb{S}(t)&= \text{e}^{-{\lambda}t}\\
+{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}&=-{\lambda}t\\
+{\mathbb{h}}(t) &= \frac{f(t)}{\mathbb{S}(t)} = \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}={\lambda}
+\\
+{\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} &= {{\lambda}^{-1}}
+\\
+{\operatorname{Var}\mathopen{}\left(t\right)\mathclose{}} &= {\lambda}^{-2}
+\\
+{\operatorname{log}\mathopen{}\left\{f(t)\right\}\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t
+\\
+\frac{\partial}{\partial {\lambda}} {\operatorname{log}\mathopen{}\left\{f(t)\right\}\mathclose{}} &= {{\lambda}^{-1}} - t
+\\
+&= {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} - t
+\\
+&= -(t - {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}})
+&& \text{(factoring out } -1 \text{)}
+\\
+&= -\varepsilon
+&& \text{(where } \varepsilon= t - {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} \text{)}
+\end{aligned}
+\tag{24}$$
+
+------------------------------------------------------------------------
+
+#### Prediction intervals for time-to-event outcomes
+
+> **NOTE:**
+>
+> **Exercise 3 (Construct a prediction interval)** Suppose a cancer patient is predicted to have an [expected (mean)](https://morrison-lab.github.io/pds/expectation.html#def-expectation) lifetime of 7 years after diagnosis, and suppose the distribution is [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+>
+> *(Hint: use the [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of that distribution.)*
+>
+> Construct a 95% [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for survival.
+
+> **NOTE:**
+>
+> *Solution 1*. If the mean is 7 years until death, then the [hazard](#def-hazard) is ${\mathbb{h}}= 1/7$ deaths per year. The [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) are two [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with that hazard:
+>
+> - The 0.025 quantile is `qexp(p = 0.025, rate = 1/7)` = 0.18 years.
+> - The 0.975 quantile is `qexp(p = 0.975, rate = 1/7)` = 25.8 years.
+>
+> The 95% prediction interval therefore runs from 0.18 to 25.8 years.
+
+> **NOTE:**
+>
+> **Exercise 4 (Plot the prediction interval against the mean)** Plot the 95% [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) against the mean, for the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) ($\sigma = 1$), [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) (20 trials), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+
+> **NOTE:**
+>
+> *Solution 2*. At each mean, the 0.025 and 0.975 [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) are the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > means <- seq(0.1, 19.9, by = 0.1)
+> > pred_int <- function(distribution, quantile_at) {
+> >   tibble::tibble(
+> >     distribution,
+> >     mean = means,
+> >     lower = quantile_at(0.025),
+> >     upper = quantile_at(0.975)
+> >   )
+> > }
+> > dplyr::bind_rows(
+> >   pred_int("Gaussian (SD 1)", \(p) qnorm(p, mean = means)),
+> >   pred_int("Binomial (20 trials)", \(p) qbinom(p, 20, prob = means / 20)),
+> >   pred_int("Poisson", \(p) qpois(p, lambda = means)),
+> >   pred_int("Exponential", \(p) qexp(p, rate = 1 / means))
+> > ) |>
+> >   dplyr::mutate(distribution = forcats::fct_inorder(distribution)) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = mean) +
+> >   ggplot2::geom_ribbon(
+> >     ggplot2::aes(ymin = lower, ymax = upper),
+> >     alpha = 0.3
+> >   ) +
+> >   ggplot2::geom_line(ggplot2::aes(y = mean)) +
+> >   ggplot2::facet_wrap(~distribution) +
+> >   ggplot2::labs(x = "Mean", y = "Outcome value")
+> > ```
+> >
+> > [![Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png "Figure 15: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. ")
+> >
+> > Figure 15: The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function).
+>
+> [Figure 15](#fig-prediction-intervals-by-mean) shows the four [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on the same axes. The width of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is 3.66 times the mean, so doubling the mean doubles the width. At a mean of 10, that interval is 36.6 units wide, and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) interval is 13 units wide.
+
+> **NOTE:**
+>
+> **Exercise 5 (Explain the wide prediction intervals)** *(Hint: compare how the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) depends on the mean in the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli).)*
+>
+> Why does the exponential distribution have such wide [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)?
+
+> **NOTE:**
+>
+> *Solution 3*. Let $\mu$ be the mean. The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) (SD) depends on $\mu$ in a different way for each of these [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution):
+>
+> - In the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\mu^2$, and the SD is $\mu$.
+> - In the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), the variance is $\mu$, and the SD is $\sqrt{\mu}$.
+> - In the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), the variance is $\mu- \mu^2$, and the SD is smaller than $\sqrt{\mu}$.
+>
+> The [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) SD always equals the mean. The [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) SD divided by the mean is $1 / \sqrt{\mu}$, which shrinks as $\mu$ grows.
+
+------------------------------------------------------------------------
+
+### 5.1.2 Estimating ${\lambda}$
+
+Suppose $n$ people have independent event times, all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$, so that their [hazard](#def-hazard) is ${\mathbb{h}}(t) = {\lambda}$ at every time $t$, and that censoring is [non-informative](#def-noninformative-censoring). For person $i$, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are two numbers:
+
+- $y_i$, the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time: how long person $i$ was watched;
+- $d_i$, the event indicator: $d_i = 1$ if the event happened at time $y_i$, and $d_i = 0$ if person $i$ was [right-censored](#def-right-censor) at time $y_i$.
+
+For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 10, and $(y_i, d_i) = (10, 0)$ says that person $i$ had not had the event by time 10, and was not followed any longer.
+
+> **NOTE:**
+>
+> **Theorem 10 (The estimated hazard of an exponential distribution is events divided by follow-up time)** Suppose $n$ people have independent event times, all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$, so that their [hazard](#def-hazard) is ${\mathbb{h}}(t) = {\lambda}$ at every time $t$, that censoring is [non-informative](#def-noninformative-censoring), and that at least one event is observed. Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of ${\lambda}$ is the number of observed events divided by the follow-up time of all $n$ people together:
+>
+> $$\hat{{\lambda}}= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \tag{25}$$
+
+> **NOTE:**
+>
+> *Proof*. With [non-informative censoring](#def-noninformative-censoring), the factors of the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) that involve ${\lambda}$ are the ones derived in [Section 4.9](#sec-likelihood-with-censoring). For person $i$, the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of ${\lambda}$ is, up to a constant:
+>
+> $$\begin{aligned}
+> \ell_i({\lambda})
+> &= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(y_i)^{d_i} \cdot\mathbb{S}(y_i)\right\}\mathclose{}}
+> \\ &= d_i {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(y_i)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}(y_i)\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of a product and of a power)}
+> \\ &= d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\text{e}^{-{\lambda}y_i}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \\ &\quad \text{(hazard and survival function of the exponential)}
+> \\ &= d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}y_i % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \\ &\quad \text{(the logarithm undoes the exponential)}
+> \end{aligned}
+> \tag{26}$$
+>
+> The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their log-likelihoods add up, and each person’s part is [Equation 26](#eq-exp-loglik-i):
+>
+> $$\begin{aligned}
+> \ell({\lambda})
+> &= \sum_{i=1}^n\ell_i({\lambda})
+> \\ &= \sum_{i=1}^n\mathopen{}\left(d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}y_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \\ &\quad \text{(substitute each person's part)}
+> \\ &= \sum_{i=1}^nd_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - \sum_{i=1}^n{\lambda}y_i % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \\ &\quad \text{(split the sum)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} \sum_{i=1}^nd_i - {\lambda}\sum_{i=1}^ny_i
+> \\ &\quad \text{(factor out what does not depend on $i$)}
+> \end{aligned}
+> \tag{27}$$
+>
+> The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to ${\lambda}$:
+>
+> $$\begin{aligned}
+> \ell'({\lambda}) &= \frac{1}{{\lambda}} \sum_{i=1}^nd_i - \sum_{i=1}^ny_i
+> \\ &\quad \text{(the derivative of ${\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$ is $1/{\lambda}$)}
+> \end{aligned}
+> \tag{28}$$
+>
+> Set the score to 0 and solve for $\hat{{\lambda}}$:
+>
+> $$\begin{aligned}
+> \frac{1}{\hat{{\lambda}}} \sum_{i=1}^nd_i - \sum_{i=1}^ny_i &= 0
+> \\ \frac{1}{\hat{{\lambda}}} \sum_{i=1}^nd_i &= \sum_{i=1}^ny_i
+> \\ &\quad \text{(add the follow-up time to both sides)}
+> \\ \sum_{i=1}^nd_i &= \hat{{\lambda}}\sum_{i=1}^ny_i
+> \\ &\quad \text{(multiply both sides by $\hat{{\lambda}}$)}
+> \\ \hat{{\lambda}}&= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \\ &\quad \text{(divide both sides by the follow-up time)}
+> \end{aligned}
+> \tag{29}$$
+>
+> The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every ${\lambda}> 0$, because at least one $d_i$ is 1:
+>
+> $$\begin{aligned}
+> \ell''({\lambda}) &= -\frac{1}{{\lambda}^2} \sum_{i=1}^nd_i
+> \\ &\quad \text{(the derivative of $1/{\lambda}$ is $-1/{\lambda}^2$)}
+> \\ &< 0
+> \end{aligned}
+> \tag{30}$$
+>
+> So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), and $\hat{{\lambda}}$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+
+> **NOTE:**
+>
+> **Example 21 (Three events in 35 years of follow-up)**  
+>
+> Show R code
+>
+> ``` downlit
+> exp_mle_data <- tibble::tibble(y = c(2, 5, 8, 10, 10), d = c(1, 1, 1, 0, 0))
+> exp_events <- sum(exp_mle_data$d)
+> exp_time <- sum(exp_mle_data$y)
+> exp_time_events <- sum(exp_mle_data$y[exp_mle_data$d == 1])
+> exp_mle <- exp_events / exp_time
+> ```
+>
+> Five people are followed for up to 10 years. Three have the event, at 2, 5, and 8 years. The other two are still event-free at 10 years. So $(y_i, d_i)$ is $(2, 1)$, $(5, 1)$, $(8, 1)$, $(10, 0)$, and $(10, 0)$. By [Theorem 10](#thm-mle-exp):
+>
+> $$\begin{aligned}
+> \hat{{\lambda}}&= \frac{\sum_{i=1}^{5} d_i}{\sum_{i=1}^{5} y_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
+> \\ &= \frac{1 + 1 + 1 + 0 + 0}{2 + 5 + 8 + 10 + 10}
+> \\ &= \frac{3}{35}
+> \\ &\approx 0.0857
+> \end{aligned}
+> \tag{31}$$
+>
+> The estimated hazard is 0.0857 events per year, or about 8.6 events per 100 person-years. [Figure 16](#fig-mle-exp) shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
+>
+> The two [censored](#def-right-censor) people add nothing to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator), but their 20 years without the event add to the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator). Leaving them out would give $3/15 = 0.2$ events per year, which is more than twice as high.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > exp_loglik <- function(haz) log(haz) * exp_events - haz * exp_time
+> > ggplot2::ggplot() +
+> >   ggplot2::geom_function(fun = exp_loglik, xlim = c(0.01, 0.3)) +
+> >   ggplot2::geom_vline(xintercept = exp_mle, linetype = "dotted") +
+> >   ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly.](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png)](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png "Figure 16: Log-likelihood of the hazard for the five people in Example 21. The dotted line is the maximum likelihood estimate, 0.0857.")
+> >
+> > Figure 16: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in [Example 21](#exm-mle-exp). The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), 0.0857.
+
+> **NOTE:**
+>
+> **Corollary 2 (The estimated mean survival time is follow-up time divided by events)** Under the conditions of [Theorem 10](#thm-mle-exp), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the mean [survival](#def-surv-fn) time $\mu$ is the follow-up time of all $n$ people together divided by the number of observed events:
+>
+> $$\hat{\mu}= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
+> \tag{32}$$
+
+> **NOTE:**
+>
+> *Proof*. The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mu= 1/{\lambda}$. Each ${\lambda}> 0$ has its own $\mu$, so the value of $\mu$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\hat{{\lambda}}$ in [Equation 25](#eq-mle-exp):
+>
+> $$\begin{aligned}
+> \hat{\mu}&= \frac{1}{\hat{{\lambda}}}
+> \\ &= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
+> \\ &\quad \text{(invert the ratio)}
+> \end{aligned}
+> \tag{33}$$
+
+> **NOTE:**
+>
+> **Example 22 (The estimated mean can be longer than the study)**  
+>
+> For the five people in [Example 21](#exm-mle-exp), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [survival](#def-surv-fn) time is $\hat{\mu} = 35/3 \approx 11.7$ years. Nobody was followed for more than 10 years, so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the assumption that the [hazard](#def-hazard) stays constant after year 10.
+
+Later, the [Parametric Survival Models](../chapters/parametric-survival-models.llms.md#thm-se-mle-exp) chapter gives the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{{\lambda}}$.
+
+------------------------------------------------------------------------
+
+## 5.2 Other Parametric Survival Distributions
+
+- Any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on $[0,\infty)$ can be a survival distribution, but the most useful ones are all skew right.
+- The most frequently used generalization of the exponential is the [Weibull](https://morrison-lab.github.io/pds/distributions.html#sec-weibull).
+- Other common choices are the gamma, log-normal, log-logistic, Gompertz, inverse Gaussian, and Pareto.
+- Most of what we do going forward is non-parametric or semi-parametric, but sometimes these parametric distributions provide a useful approach.
+
+[Example 23](#exm-surv-dist-weibull), [Example 24](#exm-surv-dist-lognormal), [Example 25](#exm-surv-dist-loglogistic), and [Example 26](#exm-surv-dist-gamma) work out the survival and [hazard functions](#def-hazard) of four of these distributions. They all have a [median](#def-median-survival) of 5 years, so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+
+Show R code
+
+``` downlit
+library(ggplot2)
+
+# survival and hazard of one distribution,
+# next to the exponential distribution with the same median (5 years)
+plot_surv_dist <- function(surv, haz, name) {
+  exp_rate <- log(2) / 5
+  curves <- tibble::tibble(time = seq(0.01, 15, by = 0.01))
+  exp_name <- "Exponential"
+  dplyr::bind_rows(
+    dplyr::mutate(
+      curves,
+      dist = name, survival = surv(time), hazard = haz(time)
+    ),
+    dplyr::mutate(
+      curves,
+      dist = exp_name, survival = exp(-exp_rate * time), hazard = exp_rate
+    )
+  ) |>
+    tidyr::pivot_longer(c("survival", "hazard"), names_to = "fn") |>
+    dplyr::mutate(
+      dist = factor(.data$dist, c(name, exp_name)),
+      fn = factor(
+        .data$fn,
+        c("survival", "hazard"),
+        c("Survival probability", "Hazard (events per year)")
+      )
+    ) |>
+    ggplot(
+      aes(
+        x = .data$time,
+        y = .data$value,
+        color = .data$dist,
+        linetype = .data$dist
+      )
+    ) +
+    geom_line() +
+    geom_vline(xintercept = 5, linetype = "dotted") +
+    facet_wrap(vars(.data$fn), scales = "free_y") +
+    expand_limits(y = 0) +
+    labs(x = "Time, t (years)", y = "Value", color = NULL, linetype = NULL) +
+    theme_bw() +
+    theme(legend.position = "bottom")
+}
+```
+
+> **NOTE:**
+>
+> **Example 23 (A Weibull distribution has a hazard that rises steadily)** Suppose the time to an event, $T$ years, has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape 2 and [median](#def-median-survival) 5. Its [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-c t^2}$ for some $c > 0$. The definition’s $\lambda$ is $c$ here, and its shape $\alpha$ is 2. The median gives $c$:
+>
+> $$\begin{aligned}
+> \mathbb{S}(5) &= \frac{1}{2}
+> \\ &\quad \text{(5 is the median)}
+> \\ \text{e}^{-25 c} &= \frac{1}{2}
+> \\ &\quad \text{(substitute $t = 5$)}
+> \\ 25 c &= {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}
+> \\ &\quad \text{(take logarithms, and change signs)}
+> \\ c &= \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{25}
+> \\ &\quad \text{(divide by 25)}
+> \\ &\approx 0.0277
+> \end{aligned}
+> \tag{34}$$
+>
+> [The hazard follows from the survival function](#thm-h-logS):
+>
+> $$\begin{aligned}
+> {\mathbb{h}}(t) &= \frac{\partial}{\partial t} \mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\right\}\mathclose{}
+> \\ &= \frac{\partial}{\partial t} \mathopen{}\left\{c t^2\right\}\mathclose{}
+> \\ &\quad \text{(the logarithm undoes the exponential)}
+> \\ &= 2 c t
+> \\ &\quad \text{(power rule)}
+> \\ &\approx 0.0555 \, t
+> \end{aligned}
+> \tag{35}$$
+>
+> The hazard is a straight line through 0, as [Figure 17](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
+>
+> The [parametric survival chapter](../chapters/parametric-survival-models.llms.md) writes a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [survival function](#def-surv-fn) as $\text{e}^{-(\lambda t)^p}$. In that form, this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has $p = 2$ and $\lambda = \sqrt{c} \approx 0.167$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > weibull_rate <- log(2) / 25
+> > plot_surv_dist(
+> >   surv = \(t) exp(-weibull_rate * t^2),
+> >   haz = \(t) 2 * weibull_rate * t,
+> >   name = "Weibull, shape 2"
+> > )
+> > ```
+> >
+> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-weibull-plot-1.png "Figure 17: Survival and hazard of the Weibull distribution in Example 23, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> >
+> > Figure 17: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 23](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+
+> **NOTE:**
+>
+> **Definition 14 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[5, Sec. 2.5\]](#ref-klein2003survival):
+>
+> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{36}$$
+
+> **NOTE:**
+>
+> **Example 24 (A log-normal distribution has a hazard that rises and then falls)** Suppose the time $T$, in years, has a [log-normal distribution](#def-lognormal) with $\mu = {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ and $\sigma = 1$. Let $\Phi$ be the [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The [survival function](#def-surv-fn) is:
+>
+> $$\begin{aligned}
+> \mathbb{S}(t) &= \Pr(T > t)
+> \\ &= \Pr({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} > {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}})
+> \\ &\quad \text{(the logarithm is an increasing function)}
+> \\ &= \Pr\mathopen{}\left(\frac{{\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} - \mu}{\sigma} > \frac{{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - \mu}{\sigma}\right)\mathclose{}
+> \\ &\quad \text{(standardize both sides)}
+> \\ &= 1 - \Phi\mathopen{}\left(\frac{{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - \mu}{\sigma}\right)\mathclose{}
+> \\ &\quad \text{(the left side is standard Gaussian)}
+> \\ &= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(substitute $\mu$ and $\sigma$)}
+> \\ &= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t/5\right\}\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(difference of logarithms)}
+> \end{aligned}
+> \tag{37}$$
+>
+> The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 18](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > lognormal_surv <- function(t) {
+> >   plnorm(t, meanlog = log(5), sdlog = 1, lower.tail = FALSE)
+> > }
+> > lognormal_haz <- function(t) {
+> >   dlnorm(t, meanlog = log(5), sdlog = 1) / lognormal_surv(t)
+> > }
+> > plot_surv_dist(lognormal_surv, lognormal_haz, name = "Log-normal")
+> > ```
+> >
+> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-lognormal-plot-1.png "Figure 18: Survival and hazard of the log-normal distribution in Example 24, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> >
+> > Figure 18: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 24](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+
+> **NOTE:**
+>
+> **Definition 15 (Log-logistic distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$ if its [survival function](#def-surv-fn) is [\[5, Sec. 2.5\]](#ref-klein2003survival):
+>
+> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{38}$$
+
+> **NOTE:**
+>
+> **Example 25 (A log-logistic distribution can have its highest hazard at the median)** Suppose the time $T$, in years, has a [log-logistic distribution](#def-loglogistic) with [median](#def-median-survival) $m = 5$ and shape $\alpha = 2$. Its [survival function](#def-surv-fn) is:
+>
+> $$\begin{aligned}
+> \mathbb{S}(t) &= \frac{1}{1 + (t/5)^2}
+> \\ &= \frac{25}{25 + t^2}
+> \\ &\quad \text{(multiply the top and bottom by 25)}
+> \end{aligned}
+> \tag{39}$$
+>
+> [The hazard follows from the survival function](#thm-h-logS):
+>
+> $$\begin{aligned}
+> {\mathbb{h}}(t) &= \frac{\partial}{\partial t} \mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\frac{25}{25 + t^2}\right\}\mathclose{}}\right\}\mathclose{}
+> \\ &= \frac{\partial}{\partial t} \mathopen{}\left\{-\mathopen{}\left({\operatorname{log}\mathopen{}\left\{25\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{25 + t^2\right\}\mathclose{}}\right)\mathclose{}\right\}\mathclose{}
+> \\ &\quad \text{(logarithm of a ratio)}
+> \\ &= \frac{\partial}{\partial t} \mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{25 + t^2\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{25\right\}\mathclose{}}\right\}\mathclose{}
+> \\ &\quad \text{(distribute the minus sign)}
+> \\ &= \frac{2t}{25 + t^2}
+> \\ &\quad \text{(chain rule)}
+> \end{aligned}
+> \tag{40}$$
+>
+> Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) shows where the hazard peaks:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial t} {\mathbb{h}}(t) &= \frac{2 (25 + t^2) - 2t \cdot 2t}{(25 + t^2)^2}
+> \\ &\quad \text{(quotient rule)}
+> \\ &= \frac{50 + 2t^2 - 4t^2}{(25 + t^2)^2}
+> \\ &\quad \text{(multiply out)}
+> \\ &= \frac{50 - 2t^2}{(25 + t^2)^2}
+> \\ &\quad \text{(collect terms)}
+> \end{aligned}
+> \tag{41}$$
+>
+> The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 19](#fig-surv-dist-loglogistic) shows.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > plot_surv_dist(
+> >   surv = \(t) 25 / (25 + t^2),
+> >   haz = \(t) 2 * t / (25 + t^2),
+> >   name = "Log-logistic, shape 2"
+> > )
+> > ```
+> >
+> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-loglogistic-plot-1.png "Figure 19: Survival and hazard of the log-logistic distribution in Example 25, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> >
+> > Figure 19: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 25](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+
+> **NOTE:**
+>
+> **Example 26 (A gamma distribution has a hazard that levels off)** Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = c^2 t \text{e}^{-ct}$ for $t > 0$. Its [survival function](#def-surv-fn) is:
+>
+> $$\begin{aligned}
+> \mathbb{S}(t) &= \int_t^{\infty} c^2 u \text{e}^{-cu} \, du
+> \\ &= \mathopen{}\left[-cu \text{e}^{-cu}\right]\mathclose{}_{u=t}^{\infty} + \int_t^{\infty} c \text{e}^{-cu} \, du
+> \\ &\quad \text{(integrate by parts)}
+> \\ &= ct \text{e}^{-ct} + \int_t^{\infty} c \text{e}^{-cu} \, du
+> \\ &\quad \text{(evaluate at both limits)}
+> \\ &= ct \text{e}^{-ct} + \text{e}^{-ct}
+> \\ &\quad \text{(integrate the exponential)}
+> \\ &= (1 + ct) \text{e}^{-ct}
+> \\ &\quad \text{(factor out $\text{e}^{-ct}$)}
+> \end{aligned}
+> \tag{42}$$
+>
+> [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
+>
+> $$\begin{aligned}
+> {\mathbb{h}}(t) &= \frac{c^2 t \text{e}^{-ct}}{(1 + ct) \text{e}^{-ct}}
+> \\ &= \frac{c^2 t}{1 + ct}
+> \\ &\quad \text{(cancel the exponentials)}
+> \end{aligned}
+> \tag{43}$$
+>
+> A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 20](#fig-surv-dist-gamma) shows.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > gamma_rate <- qgamma(0.5, shape = 2) / 5
+> > plot_surv_dist(
+> >   surv = \(t) (1 + gamma_rate * t) * exp(-gamma_rate * t),
+> >   haz = \(t) gamma_rate^2 * t / (1 + gamma_rate * t),
+> >   name = "Gamma, shape 2"
+> > )
+> > ```
+> >
+> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-gamma-plot-1.png "Figure 20: Survival and hazard of the gamma distribution in Example 26, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> >
+> > Figure 20: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 26](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+
+> **NOTE:**
+>
+> **Example 27 (Distributions with the same median can differ in their tails)** [Figure 21](#fig-surv-dist-compare) and [Table 1](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > dist_hazards <- list(
+> >   Exponential = \(t) rep(log(2) / 5, length(t)),
+> >   Weibull = \(t) 2 * weibull_rate * t,
+> >   "Log-normal" = lognormal_haz,
+> >   "Log-logistic" = \(t) 2 * t / (25 + t^2),
+> >   Gamma = \(t) gamma_rate^2 * t / (1 + gamma_rate * t)
+> > )
+> > time_grid <- seq(0.01, 15, by = 0.01)
+> > dist_hazards |>
+> >   purrr::map(
+> >     \(haz) tibble::tibble(time = time_grid, hazard = haz(time_grid))
+> >   ) |>
+> >   dplyr::bind_rows(.id = "dist") |>
+> >   dplyr::mutate(dist = factor(dist, names(dist_hazards))) |>
+> >   ggplot(aes(x = time, y = hazard, color = dist, linetype = dist)) +
+> >   geom_line() +
+> >   labs(
+> >     x = "Time, t (years)",
+> >     y = "Hazard (events per year)",
+> >     color = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly.](intro-to-survival-analysis_files/figure-html/surv-dist-compare-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-compare-plot-1.png "Figure 21: Hazards of five distributions that all have a median of 5 years.")
+> >
+> > Figure 21: [Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > dist_survivals <- list(
+> >   Exponential = \(t) exp(-log(2) / 5 * t),
+> >   Weibull = \(t) exp(-weibull_rate * t^2),
+> >   "Log-normal" = lognormal_surv,
+> >   "Log-logistic" = \(t) 25 / (25 + t^2),
+> >   Gamma = \(t) (1 + gamma_rate * t) * exp(-gamma_rate * t)
+> > )
+> > tibble::tibble(
+> >   Distribution = names(dist_survivals),
+> >   "Hazard over time" = c(
+> >     "constant",
+> >     "rises along a line",
+> >     "rises, then falls",
+> >     "rises, then falls",
+> >     "rises, then levels off"
+> >   ),
+> >   "S(2)" = purrr::map_dbl(dist_survivals, \(surv) surv(2)),
+> >   "S(5)" = purrr::map_dbl(dist_survivals, \(surv) surv(5)),
+> >   "S(10)" = purrr::map_dbl(dist_survivals, \(surv) surv(10))
+> > ) |>
+> >   knitr::kable(digits = 2)
+> > ```
+> >
+> > | Distribution | Hazard over time       | S(2) | S(5) | S(10) |
+> > |:-------------|:-----------------------|-----:|-----:|------:|
+> > | Exponential  | constant               | 0.76 |  0.5 |  0.25 |
+> > | Weibull      | rises along a line     | 0.90 |  0.5 |  0.06 |
+> > | Log-normal   | rises, then falls      | 0.82 |  0.5 |  0.24 |
+> > | Log-logistic | rises, then falls      | 0.86 |  0.5 |  0.20 |
+> > | Gamma        | rises, then levels off | 0.85 |  0.5 |  0.15 |
+> >
+> > Table 1: Shape of the [hazard](#def-hazard), and chance of getting past 2, 5, and 10 years, for the same five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+
+# References
+
+\[1\]
+
+D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+
+\[2\]
+
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_function>
+
+\[3\]
+
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survivor_function>
+
+\[4\]
+
+J. Soch, Ed., *The book of statistical proofs*. Zenodo, 2023. Available: <https://doi.org/10.5281/ZENODO.4305949>
+
+\[5\]
+
+J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, vol. 1230. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
+
+\[6\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[7\]
+
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+
+\[8\]
+
+D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
+
+\[9\]
+
+Wikipedia contributors, “Survival analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_analysis>
+
+\[10\]
+
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+
+\[11\]
+
+J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+
+\[12\]
+
+Wikipedia contributors, “Proportional hazards model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proportional_hazards_model>
+
+\[13\]
+
+Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_function>
+
+\[14\]
+
+Wikipedia contributors, “Survival analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_rate>
+
+\[15\]
+
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
+
+\[16\]
+
+Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
+
+\[17\]
+
+Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
+
+\[18\]
+
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+
+\[19\]
+
+Wiktionary contributors, “Discrete-time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrete-time>
+
+Back to top
+
+## Footnotes
+
+[^1]: for example in Dobson and Barnett [\[6\]](#ref-dobson4e), Vittinghoff et al. [\[7\]](#ref-vittinghoff2e), Klein and Moeschberger [\[5\]](#ref-klein2003survival), Kleinbaum and Klein [\[8\]](#ref-kleinbaum2012survival), and Wikipedia contributors [\[9\]](#ref-wikipedia_survival_analysis)
+
+[^2]: for example, in Rothman et al. [\[10\]](#ref-me4); Kalbfleisch and Prentice [\[11\]](#ref-kalbfleisch2011statistical); Wikipedia contributors [\[12\]](#ref-wikipedia_proportional_hazards)
+
+[^3]: Wikipedia contributors [\[9\]](#ref-wikipedia_survival_analysis) gives both symbols.
