@@ -7,11 +7,11 @@ Restricting a study to hospitalized patients conditions on hospital admission,
 so two diseases can be associated among the patients
 when they are not associated in the [population](@sds:def-population)
 [@me4, Chapter 14, "Berksonian Bias"].
-The bias from such a selection is also [collider bias](#def-collider-bias).
+The result of such a selection is also [collider bias](#def-collider-bias).
 When the exposure and the [outcome](#def-outcome) themselves affect who is enrolled,
 as the two diseases do here,
-no choice of [covariates](#def-predictors) in the [regression model](#def-regression-model) removes that bias.
-Removing it takes information about how people were selected.
+no choice of [covariates](#def-predictors) in the [regression model](#def-regression-model) removes the collider bias.
+Removing it takes knowledge of how people were selected.
 The lab's causal inference notes give
 [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
 :::

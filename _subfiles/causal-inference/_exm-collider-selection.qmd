@@ -13,8 +13,10 @@ Sackett compared locomotor and respiratory disease in two groups of people [@cat
 #| fig-height: 2.5
 #| fig-alt: >-
 #|   Two points on a logarithmic odds ratio axis.
-#|   The point for the general population lies next to the dashed line at 1, at about 1.06.
-#|   The point for the hospitalized people lies far to the right of it, at about 4.06.
+#|   The point for the general population, at about 1.06,
+#|   lies next to the dashed line at 1.
+#|   The point for the hospitalized people, at about 4.06,
+#|   lies far to the right of it.
 sackett_or <- tibble::tribble(
   ~group, ~people, ~odds_ratio,
   "General population", 2783, 1.06,
@@ -46,5 +48,5 @@ and `r sackett_or$odds_ratio[1]` in the general [population](@sds:def-population
 The first group holds only people with one value of a [collider](#def-collider), hospital admission (@exm-collider).
 [Collider bias](#def-collider-bias) can create an association like the one in that group.
 Its direction and size depend on how the two diseases combine to affect admission,
-so in other settings the bias can make an association weaker or negative, as in @exm-collider-bias.
+so in other settings it can make an association weaker or negative, as in @exm-collider-bias.
 :::
