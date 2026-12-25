@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-25: 5:54:13 (UTC)
+Last modified: 2026-12-25: 6:23:25 (UTC)
 
 # Acknowledgements
 
@@ -742,7 +742,7 @@ glm1 <- glm(
 )
 ```
 
-The model for the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of shared syringes $Y$ is:
+The [Poisson regression model](#def-poisson-reg) for the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of shared syringes $Y$ is:
 
 $$\begin{aligned}
 {\operatorname{log}\mathopen{}\left\{{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right\}\mathclose{}}
