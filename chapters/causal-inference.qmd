@@ -169,6 +169,8 @@ which also names the [systematic bias](https://morrison-lab.github.io/win/chapte
 
 {{< include _subfiles/causal-inference/_sec_rct.qmd >}}
 
+{{< include _subfiles/causal-inference/_sec-rct-mediators.qmd >}}
+
 # Observational Studies {#sec-causal-observational}
 
 ::: {.callout-tip title="Video lecture"}

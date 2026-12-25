@@ -1,0 +1,16 @@
+However, in an RCT,
+covariates that are **[mediators](#def-mediator)** of the treatment effect
+(i.e., variables affected by treatment)
+should generally **not** be adjusted for
+when estimating the **total** causal effect of treatment.
+Adjusting for a mediator removes the part of the effect that acts through it.
+What is left is the direct effect,
+the part that does not act through the mediator,
+only if nothing that we leave out affects both the mediator and the [outcome](#def-outcome)
+[@cole2002fallibility].
+Randomizing the treatment does not ensure that condition,
+because the mediator is not randomized.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-rct-mediator.qmd >}}
