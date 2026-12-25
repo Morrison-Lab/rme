@@ -14,10 +14,12 @@ mean_ipw <- weighted.mean(hers_sim$LDL1_full, w = ipw)
 mean_ipw
 ```
 
-The code multiplies each hidden value by 0, so none of them enters the [mean](@sds:def-sample-mean).
+The code multiplies each hidden value by 0,
+so none of them enters the [mean](@sds:def-sample-mean).
 The result is `r sprintf("%.1f", mean_ipw)` mg/dL,
 the same as in @exm-standardize-missing.
-@fig-ipw-missing shows that these [weights](causal-inference.qmd#def-ipw) also bring the whole curve close to the curve of all the values.
+@fig-ipw-missing shows
+that these [weights](causal-inference.qmd#def-ipw) also bring the whole curve close to the curve of all the values.
 
 :::{#fig-ipw-missing}
 

@@ -5,6 +5,7 @@
 <!-- def-prose-ok: the term names a procedure, which no equation states -->
 
 A **single imputation** [imputes](#def-imputation) each missing value once,
-and then analyzes the completed [data set](@sds:def-data-set) as if every value had been recorded
+and then analyzes the completed [data set](@sds:def-data-set)
+as if every value had been recorded
 [@vittinghoff2e, Section 11.3.2.1].
 :::

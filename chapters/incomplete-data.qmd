@@ -251,12 +251,15 @@ and a [missingness graph](#def-m-graph) puts that knowledge where readers can qu
 
 # Correcting for missing values {#sec-mar-methods}
 
-@thm-cc-mean-bias says that the [complete cases](#def-complete-case) can give the wrong [population mean](@pds:def-expectation).
-When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [missing at random](#def-mar) given [predictors](Intro-to-GLMs.qmd#def-predictors) that are recorded for everyone,
+@thm-cc-mean-bias says
+that the [complete cases](#def-complete-case) can give the wrong [population mean](@pds:def-expectation).
+When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [missing at random](#def-mar) given [predictors](Intro-to-GLMs.qmd#def-predictors)
+that are recorded for everyone,
 those predictors can correct it.
 In this section, $\Outvar$ is again the variable with missing values,
 $R$ is its [observation indicator](#def-observation-indicator),
-and $\Predvar$ stands for the predictors that are recorded for everyone.
+and $\Predvar$ stands for the predictors
+that are recorded for everyone.
 
 The examples in @sec-missing-data-mechanisms treat the HERS women as a whole [population](@sds:def-population).
 In this section, we treat them as a [sample](@sds:def-sample) from a larger population,
@@ -290,7 +293,8 @@ Each woman's value stays recorded with the [probability](@pds:def-probability) i
 
 ## Weighting the recorded values {#sec-ipw-missing}
 
-Each recorded person can also stand for the people like them whose values are missing.
+Each recorded person can also stand for the people like them
+whose values are missing.
 The same idea adjusts for [confounders](causal-inference.qmd#def-confounder) in [inverse probability weighting](causal-inference.qmd#def-ipw)
 [@vittinghoff2e, Section 11.9.3].
 
@@ -314,7 +318,8 @@ The same idea adjusts for [confounders](causal-inference.qmd#def-confounder) in 
 
 ## Single imputation {#sec-imputation}
 
-Another approach fills in the missing values and then analyzes everyone.
+Another approach fills in the missing values
+and then analyzes everyone.
 
 {{< slidebreak >}}
 
@@ -334,7 +339,8 @@ Another approach fills in the missing values and then analyzes everyone.
 
 ## Multiple imputation {#sec-multiple-imputation}
 
-Repeating the [imputation](#def-imputation) shows how much the [estimates](@sds:def-estimate) depend on the values that were filled in.
+Repeating the [imputation](#def-imputation) shows how much the [estimates](@sds:def-estimate) depend on the values
+that were filled in.
 
 {{< slidebreak >}}
 
@@ -385,15 +391,18 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](@sds:
 {{< slidebreak >}}
 
 When several variables have missing values,
-each one can have its own [regression model](Intro-to-GLMs.qmd#def-regression-model) that [imputes](#def-imputation) it from the others.
-The models take turns until the imputed values settle down
+each one can have its own [regression model](Intro-to-GLMs.qmd#def-regression-model)
+that [imputes](#def-imputation) it from the others.
+The models take turns
+until the imputed values settle down
 [@vittinghoff2e, Section 11.5.2.1].
 The R package [`mice`](https://cran.r-project.org/package=mice) does this [multiple imputation](#def-multiple-imputation) by chained equations,
 and computes the [pooled estimate](#def-pooled-estimate).
 
 ## Sensitivity analysis {#sec-missing-data-sensitivity}
 
-The corrections so far assume that values are [missing at random](#def-mar),
+The corrections so far assume
+that values are [missing at random](#def-mar),
 and the recorded [data](@sds:def-data-set) can't confirm that assumption.
 
 {{< slidebreak >}}
@@ -417,7 +426,8 @@ and the recorded [data](@sds:def-data-set) can't confirm that assumption.
 - [*Flexible Imputation of Missing Data*](https://stefvanbuuren.name/fimd/) by Stef van Buuren [-@van2018flexible] is a free online book about [multiple imputation](#def-multiple-imputation),
   by an author of the `mice` package.
 - @mohan2021graphical cover recovery of other quantities from [missingness graphs](#def-m-graph),
-  including some that are [recoverable](#def-recoverable) when values are [missing not at random](#def-mnar).
+  including some that are [recoverable](#def-recoverable)
+  when values are [missing not at random](#def-mnar).
 
 # References {.unnumbered}
 

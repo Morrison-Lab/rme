@@ -2,7 +2,8 @@
 #### Use the outcome to impute a predictor
 
 When a [predictor](Intro-to-GLMs.qmd#def-predictors) has missing values,
-include the [outcome](Intro-to-GLMs.qmd#def-outcome) in the model that [imputes](#def-imputation) it.
+include the [outcome](Intro-to-GLMs.qmd#def-outcome) in the model
+that [imputes](#def-imputation) it.
 Leaving the outcome out [biases](@sds:def-bias) the [estimates](@sds:def-estimate) of the predictor's association with the outcome
 [@vittinghoff2e, Section 11.5.1].
 :::

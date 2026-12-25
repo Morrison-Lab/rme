@@ -1,11 +1,13 @@
 :::{#exm-delta-adjustment}
 #### The effect of hormone therapy on LDL in HERS
 
-We now [impute](#def-multiple-imputation) the values that HERS really failed to record.
+We now [impute](#def-multiple-imputation) the values
+that HERS really failed to record.
 We [estimate](@sds:def-estimate) the [difference](Linear-models-overview.qmd#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm,
 adjusted for baseline LDL,
 among the women with a baseline value.
-Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills,
+Perhaps the women in the hormone therapy arm
+who missed the visit had stopped their pills,
 so their year 1 LDL was higher than the model [predicts](Linear-models-overview.qmd#def-predicted-value).
 This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm,
 and 0 to the imputed values in the placebo arm.
@@ -42,12 +44,15 @@ effects <- lapply(seq(0, 50, by = 10), effect_at_delta) |>
   )
 ```
 
-@fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL when the values are [missing at random](#def-mar), $\delta = 0$.
+@fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL
+when the values are [missing at random](#def-mar), $\delta = 0$.
 With $\delta = 50$ mg/dL, the effect is `r sprintf("%.1f", effects$estimate[6])` mg/dL.
-The effect moves so little because few values are missing:
+The effect moves so little
+because few values are missing:
 `r sum(missing_ht)` of the `r format(length(missing_ht), big.mark = ",")` women in the hormone therapy arm, or `r sprintf("%.1f", 100 * mean(missing_ht))`%.
 The whole [confidence interval](@sds:def-confidence-interval) is still under 0.
-The conclusion that hormone therapy reduces LDL therefore holds
+The conclusion therefore holds
+that hormone therapy reduces LDL,
 even if the missing values in that arm are 50 mg/dL higher than the model says.
 
 :::{#fig-delta-adjustment}
