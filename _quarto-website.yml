@@ -377,6 +377,8 @@ format:
       - coatless-quarto/custom-callout
       # A button that folds, or opens, every box on a page (rme#763).
       - _extensions/Morrison-Lab/qwx/collapse-all.lua
+      # Click a display equation to read it larger (rme#745).
+      - _extensions/Morrison-Lab/qwx/zoom-equations.lua
     theme:
       light: [cosmo, offwhite.scss, custom.scss]
       dark: [darkly, custom.scss]
