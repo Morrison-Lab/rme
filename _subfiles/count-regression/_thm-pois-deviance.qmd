@@ -1,8 +1,8 @@
 :::{#thm-pois-deviance}
-#### The deviance of a Poisson regression model compares observed and fitted counts
+#### The deviance of a Poisson regression model depends only on the observed and fitted counts
 
-If a [Poisson regression model](#def-poisson-reg) has an intercept and is fitted by [maximum likelihood](@sds:def-mle),
-then its [deviance](linear-models-fit-and-selection.qmd#def-deviance) is twice a sum over the [observations](@sds:def-observation) of the observed [count](@sds:def-count)
+If a [Poisson regression model](#def-poisson-reg) has an [intercept term](Intro-to-GLMs.qmd#def-linear-predictor) and is [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle),
+then its [deviance](linear-models-fit-and-selection.qmd#def-deviance) is twice a [sum](@mds:def-summation) over the [observations](@sds:def-observation) of the observed [count](@sds:def-count)
 times the [logarithm](@mds:def-natural-log) of the [ratio](@mds:def-ratio) of the observed count to the [fitted](Linear-models-overview.qmd#def-fitted-value) one:
 
 $$

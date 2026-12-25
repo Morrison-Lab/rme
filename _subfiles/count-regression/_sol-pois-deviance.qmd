@@ -1,5 +1,5 @@
 :::{#sol-pois-deviance}
-Write $\llik_{\text{full}}(\outvar_\iobs)$ for the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model),
+Let $\llik_{\text{full}}(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model),
 and $\emean_\iobs$ for its [fitted value](Linear-models-overview.qmd#def-fitted-value).
 
 $$
@@ -17,5 +17,5 @@ D &= 2 \sumto{\iobs}{\nobs} \sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb;
 \ea
 $$ {#eq-sol-pois-deviance}
 
-The last step uses @eq-pois-fitted-totals for the intercept.
+The last step uses @eq-pois-fitted-totals for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
 :::

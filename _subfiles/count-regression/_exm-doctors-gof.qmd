@@ -2,7 +2,7 @@
 #### Testing the fit of the British doctors models
 
 We compute the [deviance](linear-models-fit-and-selection.qmd#def-deviance) $D$ with @thm-pois-deviance,
-and the [Pearson chi-squared statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm) $X^2$,
+and the [Pearson chi-squared statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm),
 for the model in @exm-doctors-offset and for the one in @exm-doctors-rr-by-age:
 
 ```{r}
@@ -10,12 +10,13 @@ for the model in @exm-doctors-offset and for the one in @exm-doctors-rr-by-age:
 fit_tests <- function(fit, model) {
   y <- fit$y
   mu <- fitted(fit)
-  tibble(
+  value <- c(2 * sum(y * log(y / mu)), sum((y - mu)^2 / mu))
+  data.frame(
     Model = model,
     statistic = c("Deviance", "Pearson"),
-    value = c(2 * sum(y * log(y / mu)), sum((y - mu)^2 / mu)),
+    value = value,
     df = df.residual(fit),
-    p = pchisq(value, df = df, lower.tail = FALSE)
+    p = pchisq(value, df = df.residual(fit), lower.tail = FALSE)
   )
 }
 doctors_gof <- bind_rows(
@@ -32,7 +33,8 @@ gof_age <- doctors_gof[doctors_gof$Model != "One rate ratio", ]
 ```
 
 The [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) has one parameter for each of the `r nrow(doctors)` groups,
-so the degrees of freedom of the [deviance test](multiple-logistic-regression.qmd#def-deviance-test) are `r nrow(doctors)` minus the number of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+so the number of degrees of freedom of the <!-- check-term-links: allow: degrees of freedom, not the degrees of an angle -->
+[deviance test](multiple-logistic-regression.qmd#def-deviance-test) is `r nrow(doctors)` minus the number of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
 
 ::: {#tbl-doctors-gof}
 
@@ -45,7 +47,7 @@ knitr::kable(
 )
 ```
 
-Goodness-of-fit statistics for two models of the British doctors [data](@sds:def-data-set)
+Values of two goodness-of-fit [statistics](@sds:def-test-statistic) for two models of the British doctors [data](@sds:def-data-set)
 
 :::
 
