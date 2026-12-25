@@ -1,0 +1,10 @@
+::: {#rem-newton-raphson-global}
+
+#### Every solution that Newton-Raphson reaches is a global maximum
+
+By @cor-logistic-score-global-max,
+when the [Newton-Raphson algorithm](@sds:sec-newton-raphson) reaches a [solution of](@mds:def-equation-solution) the [score equation](@sds:def-score-equation),
+that solution is a global [maximum likelihood estimate](@sds:def-mle),
+not merely a local optimum.
+
+:::

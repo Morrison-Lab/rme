@@ -1,0 +1,35 @@
+::: {#exr-prac-glm-interp-ratio}
+#### Interpreting the exponentiated slope of a Poisson regression
+
+Use the [Poisson](@pds:def-poisson) log-linear model of @eq-prac-glm-interp-model from [Exercise @exr-prac-glm-interp].
+
+Interpret $\exp{\regcoef_1}$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Divide the [expected count](@sds:def-expected-count) at $\predvar_i = 1$ by the expected count at $\predvar_i = 0$:
+
+$$
+\ba
+\frac{\mean_1}{\mean_0}
+&= \frac{\exp{\regcoef_0 + \regcoef_1}}{\exp{\regcoef_0}}
+&& \text{(substitute the two expected counts)}
+\\
+&= \frac{\exp{\regcoef_0} \cdot \exp{\regcoef_1}}{\exp{\regcoef_0}}
+&& \text{(the exponential of a sum is a product)}
+\\
+&= \exp{\regcoef_1}
+&& \text{(cancel the common factor } \exp{\regcoef_0} \text{)}
+\ea
+$$ {#eq-prac-glm-interp-ratio}
+
+So $\exp{\regcoef_1}$ is the **[rate ratio](@sds:def-rate-ratio)** (or count ratio): <!-- check-term-links: allow: ordinary English in an exercise statement -->
+the multiplicative factor by which the expected count changes
+when $\predvar_i$ increases from 0 to 1.
+
+If $\regcoef_1 > 0$, the group with $\predvar_i = 1$ has a higher expected count.
+
+:::

@@ -1,0 +1,25 @@
+::: {#exm-logistic-score-global-max}
+
+#### The fitted beetles coefficients solve the score equation
+
+<!-- no-figure: the example checks two numbers, and the surface plot of the score shows the same solution -->
+
+This code evaluates the `beetles` [score function](@sds:def-score)
+at the [fitted](@sds:def-fitted-model) [coefficients](#def-linear-predictor).
+Both of its entries round to zero.
+
+```{r}
+#| label: beetles-score-at-mle
+#| code-fold: show
+beta_mle <- coef(beetles_glm_grouped_centered)
+c(
+  score_beta_0 = score_fn_beetles_beta_0(beta_mle[[1]], beta_mle[[2]]),
+  score_beta_1 = score_fn_beetles_beta_1(beta_mle[[1]], beta_mle[[2]])
+) |>
+  round(6)
+```
+
+By @cor-logistic-score-global-max, no other coefficients give a higher [log-likelihood](@sds:def-loglik).
+No search over other starting values is needed.
+
+:::

@@ -1,0 +1,12 @@
+:::{#def-ipw}
+#### Inverse probability weighting (IPW)
+
+The **inverse probability weighted (IPW)** estimator
+of the [ATE](#def-ate) uses weights:
+$$w_i \eqdef \frac{A_i}{\hat{e}(\vec{L}_i)} +
+\frac{1 - A_i}{1 - \hat{e}(\vec{L}_i)}$$
+
+The IPW estimator of $\E{Y(a)}$ is:
+$$\Est{\E{Y(a)}}_{\text{IPW}} \eqdef
+\frac{\sum_{i: A_i = a} w_i Y_i}{\sum_{i: A_i = a} w_i}$$
+:::
