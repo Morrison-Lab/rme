@@ -1,0 +1,71 @@
+:::{#exm-additive-risk-beetles}
+
+#### A straight line that passes 100% (counterexample)
+
+The [risks](#def-risk-epi) in the flour beetle [data](@sds:def-data-set) run from 10% to 100%,
+so a straight line fits them badly.
+`glm()` finds no valid starting values for the [additive risk model](#def-additive-risk-model) here,
+so we fit the line with `lm()` instead.
+Each dose is weighted by its number of beetles:
+
+```{r}
+#| code-fold: show
+beetles_glm_grouped <- glm(
+  formula = cbind(died, survived) ~ dose,
+  data = beetles,
+  family = binomial(link = "logit")
+)
+beetles_line <- lm(pct ~ dose, data = beetles, weights = n)
+```
+
+```{r}
+#| include: false
+beetles_risks <- beetles |>
+  mutate(
+    logistic = fitted(beetles_glm_grouped),
+    line = fitted(beetles_line),
+    logistic_miss = abs(pct - logistic),
+    line_miss = abs(pct - line)
+  )
+beetles_line_max <- 100 * max(beetles_risks$line)
+beetles_closer <- sum(beetles_risks$logistic_miss < beetles_risks$line_miss)
+```
+
+At the highest dose, the line gives a [risk](#def-risk-epi) of `r round(beetles_line_max)`%, which is impossible.
+The [logistic model](#def-logistic-regression) stays below 100%.
+It is closer to the observed [proportion](@mds:def-proportion) at `r beetles_closer` of the `r nrow(beetles)` doses (@fig-diagnostics-beetles).
+
+:::{#fig-diagnostics-beetles}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Observed minus fitted mortality at eight doses, for the logistic model and the straight line. The straight line's residuals are negative at the second to fourth doses, positive at the next three, up to 13 percentage points, and about -9 percentage points at the highest dose."
+beetles |>
+  mutate(
+    `Logistic model` = pct - fitted(beetles_glm_grouped),
+    `Straight line` = pct - fitted(beetles_line)
+  ) |>
+  tidyr::pivot_longer(
+    cols = c("Logistic model", "Straight line"),
+    names_to = "model",
+    values_to = "residual"
+  ) |>
+  ggplot() +
+  aes(x = dose, y = residual) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_segment(aes(xend = dose, yend = 0)) +
+  geom_point(size = 2) +
+  facet_wrap(~model) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    x = "Log10 dose of carbon disulphide (mg/L)",
+    y = "Observed minus fitted mortality"
+  ) +
+  theme_bw(base_size = 14)
+```
+
+[Residuals](#def-resid-fitted) of the two models for the flour beetle mortality [proportions](@mds:def-proportion).
+
+:::
+
+:::
