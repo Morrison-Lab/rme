@@ -3,7 +3,7 @@
 
 Consider the [score function](@sds:def-score) $\score(\rate; \vy)$ of [Exercise @exr-prac-score-zero-score].
 
-Show that the [maximum likelihood estimator](@sds:def-mle) is $\est{\rate}_{\text{ML}} = \outbar$.
+Show that the [maximum likelihood estimator](@sds:def-mle) is $\erate_{\text{ML}} = \outbar$.
 :::
 
 {{< slidebreak >}}
@@ -16,7 +16,7 @@ $$
 \ba
 \frac{\nobs\outbar}{\rate} &= \nobs
 \\
-\est{\rate}_{\text{ML}} &= \outbar
+\erate_{\text{ML}} &= \outbar
 \ea
 $$ {#eq-prac-score-zero-mle}
 
