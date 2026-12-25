@@ -269,24 +269,24 @@ Each woman's value stays recorded with the [probability](@pds:def-probability) i
 
 {{< include _subfiles/incomplete-data/_setup-hers-sim.qmd >}}
 
-## Averaging over the predictors {#sec-standardize}
-<!-- No slidebreak here: the heading shares its slide with the exr-standardize div. -->
+## Averaging over the predictors {#sec-standardize-missing}
+<!-- No slidebreak here: the heading shares its slide with the exr-standardize-missing div. -->
 
-{{< include _subfiles/incomplete-data/_exr-standardize.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/incomplete-data/_sol-standardize.qmd >}}
+{{< include _subfiles/incomplete-data/_exr-standardize-missing.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/incomplete-data/_thm-standardize.qmd >}}
-
-{{< include _subfiles/incomplete-data/_prf-standardize.qmd >}}
+{{< include _subfiles/incomplete-data/_sol-standardize-missing.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/incomplete-data/_exm-standardize.qmd >}}
+{{< include _subfiles/incomplete-data/_thm-standardize-missing.qmd >}}
+
+{{< include _subfiles/incomplete-data/_prf-standardize-missing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-standardize-missing.qmd >}}
 
 ## Weighting the recorded values {#sec-ipw-missing}
 
@@ -367,11 +367,11 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](@sds:
 
 {{< slidebreak >}}
 
-{{< include _subfiles/incomplete-data/_def-total-variance.qmd >}}
+{{< include _subfiles/incomplete-data/_def-pooled-total-variance.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/incomplete-data/_exm-total-variance.qmd >}}
+{{< include _subfiles/incomplete-data/_exm-pooled-total-variance.qmd >}}
 
 ### Imputing in practice {#sec-imputing-in-practice}
 <!-- No slidebreak here: the heading shares its slide with the exm-multiple-imputation div. -->

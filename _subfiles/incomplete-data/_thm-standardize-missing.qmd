@@ -1,4 +1,4 @@
-:::{#thm-standardize}
+:::{#thm-standardize-missing}
 #### Averaging the recorded means over everyone's predictors gives the population mean
 
 Suppose $\Outvar$ is [missing at random](#def-mar) given $\Predvar$,
@@ -8,6 +8,6 @@ Then the [population mean](@pds:def-expectation) $\E{\Outvar}$ is the average of
 
 $$
 \E{\Outvar} = \E{m(\Predvar)}
-$$ {#eq-standardize}
+$$ {#eq-standardize-missing}
 
 :::

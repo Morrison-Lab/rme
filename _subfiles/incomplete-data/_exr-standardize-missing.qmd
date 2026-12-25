@@ -1,4 +1,4 @@
-:::{#exr-standardize}
+:::{#exr-standardize-missing}
 #### A mean from two groups
 
 A study [population](@sds:def-population) has 60% women and 40% men, and everyone's sex is recorded.

@@ -1,4 +1,4 @@
-:::{#def-total-variance}
+:::{#def-pooled-total-variance}
 #### Total variance of a pooled estimate
 
 <!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section gives the equation -->
@@ -9,7 +9,7 @@ The **total variance of a pooled estimate** combines the [within-imputation vari
 
 $$
 T \eqdef W + \frac{M + 1}{M} B
-$$ {#eq-total-variance}
+$$ {#eq-pooled-total-variance}
 
 The [square root](@mds:def-square-root) $\sqrt{T}$ is the [estimated standard error](@sds:def-estimated-standard-error) of $\bar{\estimand}$.
 :::

@@ -1,4 +1,4 @@
-:::{#sol-standardize}
+:::{#sol-standardize-missing}
 #### A mean from two groups
 
 By @thm-cc-conditional,
@@ -14,6 +14,6 @@ $$
 \\ &= 167.6 \text{ cm}
 \\ &\quad \text{(add)}
 \ea
-$$ {#eq-sol-standardize}
+$$ {#eq-sol-standardize-missing}
 
 :::

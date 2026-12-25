@@ -12,6 +12,6 @@ $$
 \\ &= \E{m(\Predvar)}
 \\ &\quad \text{(the two conditional means are equal)}
 \ea
-$$ {#eq-standardize-steps}
+$$ {#eq-standardize-missing-steps}
 
 :::
