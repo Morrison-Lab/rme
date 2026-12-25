@@ -1,0 +1,26 @@
+::: {#exr-prac-r2-rss}
+#### Computing the residual sum of squares
+
+Consider the quantities of [Exercise @exr-prac-r2]
+with
+
+$$
+\ba
+\nobs &= 20 \\
+\TSS &= 400 \\
+R^2 &= 0.75.
+\ea
+$$ {#eq-prac-r2-rss-given}
+
+Compute the [residual sum of squares](@sds:def-rss) $\RSS$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+$$
+\RSS = \TSS \times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
+$$ {#eq-prac-r2-rss-solution}
+
+:::

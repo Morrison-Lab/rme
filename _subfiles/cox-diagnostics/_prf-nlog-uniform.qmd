@@ -1,0 +1,20 @@
+::: proof
+
+$$
+\ba
+\Prf{-\logf{U} \le w}
+&= \Prf{\logf{U} \ge -w}
+&& (\times -1)
+\\
+&= \Prf{U \ge \expf{-w}}
+&& \text{(exponentiate)}
+\\
+&= 1 - \Prf{U < \expf{-w}}
+&& \text{(complement)}
+\\
+&= 1 - \expf{-w}
+&& \text{(uniform)}
+\ea
+$$ {#eq-nlog-uniform-steps}
+
+:::

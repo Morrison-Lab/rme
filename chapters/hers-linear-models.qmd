@@ -67,6 +67,10 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 {{< include _subfiles/Linear-models-overview/_rem-hers-lincom-packages.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-hers-simple-slopes.qmd >}}
+
 ## Stratified model {.smaller}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
@@ -90,6 +94,10 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 ## Model selection {.smaller}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_model_selection.qmd >}}
+
+### Adding statin use to the model
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_add_statins.qmd >}}
 
 # Estimated marginal means {#sec-emmeans}
 
