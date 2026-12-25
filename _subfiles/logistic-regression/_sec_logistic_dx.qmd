@@ -1,4 +1,4 @@
-### Logistic regression residuals only work for grouped data
+## Logistic regression residuals only work for grouped data
 
 The residual and [leverage](#def-leverage-glm) diagnostics in this section
 follow the logistic-regression diagnostics developed by @pregibon1981logistic;
@@ -79,7 +79,7 @@ library(ggfortify)
 chd_glm_contrasts_grouped |> autoplot()
 ```
 
-### (Response) residuals
+## (Response) residuals
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-response-residual-logistic.qmd >}}
 
@@ -87,7 +87,7 @@ chd_glm_contrasts_grouped |> autoplot()
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-response-resid-wcgs.qmd >}}
 
-### Pearson residuals
+## Pearson residuals
 
 The fan-shape in the [response residuals](#def-response-residual-logistic) plot isn't necessarily a concern
 here, since we haven't made an assumption of constant residual [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
@@ -108,7 +108,7 @@ the graph easier to interpret. Here's one way to do that:
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_exm-beetles-pearson-resid.qmd >}}
 
-#### Pearson residuals with individual (ungrouped) data
+### Pearson residuals with individual (ungrouped) data
 
 What happens if we try to compute residuals without grouping the data by
 covariate pattern?
@@ -140,7 +140,7 @@ this lack of a reference distribution is why
 [logistic regression](logistic-regression.qmd#def-logistic-regression) residuals only work for grouped data,
 with multiple observations per covariate pattern.
 
-#### Residuals plot by hand
+### Residuals plot by hand
 
 If you want to check your understanding of what these residual plots
 are, try building them yourself:
@@ -187,7 +187,7 @@ wcgs_resid_plot1 <-
 wcgs_resid_plot1 |> print()
 ```
 
-#### Pearson chi-squared goodness of fit test
+### Pearson chi-squared goodness of fit test
 
 The Pearson chi-squared goodness of fit statistic is:
 $$X^2 = \sum_{k=1}^q X_k^2$$
@@ -232,7 +232,7 @@ evidence of a lack of fit at the 0.05 level.
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-standardized-pearson-residual-plots.qmd >}}
 
-### Deviance residuals
+## Deviance residuals
 
 For large sample sizes, the Pearson and [deviance residuals](#def-deviance-residual-logistic) will be
 approximately the same. For small sample sizes, the deviance residuals
@@ -245,7 +245,7 @@ from covariate patterns with small sample sizes can be unreliable (high
 
 {{< slidebreak >}}
 
-#### Standardized deviance residuals
+## Standardized deviance residuals
 
 Analogously to the standardized Pearson residual (@def-standardized-pearson-residual),
 we can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm):
@@ -254,7 +254,7 @@ $$r_{D_k} \eqdef \frac{d_k}{\sqrt{1-h_k}}$$
 
 where $h_k$ is the leverage of covariate pattern $k$ (@def-leverage-glm).
 
-### Diagnostic plots
+## Diagnostic plots
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-cooks-distance-glm.qmd >}}
 

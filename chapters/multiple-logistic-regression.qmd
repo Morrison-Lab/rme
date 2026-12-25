@@ -40,6 +40,8 @@ From the [Fitting Logistic Regression Models](fitting-logistic-regression-models
 
 # Multiple logistic regression
 
+## Example: coronary heart disease in the WCGS study
+
 {{< include _subfiles/logistic-regression/_sec_exm_wcgs.qmd >}}
 
 # Model comparisons for logistic models {#sec-gof}
