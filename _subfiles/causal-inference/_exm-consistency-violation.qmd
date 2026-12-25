@@ -3,7 +3,7 @@
 
 ```{r}
 #| label: consistency-doses
-#| include: false
+#| code-fold: true
 two_doses <- tibble::tribble(
   ~patient, ~y1, ~dose,   ~recorded,
   1,        15,  "20 mg", 15,
@@ -13,9 +13,11 @@ two_doses <- tibble::tribble(
 )
 ```
 
-Let $\Outvar_i(1)$ be the blood pressure reduction (mmHg)
-that patient $i$ would have on a 20 mg tablet each day.
+Suppose that the study question is about one 20 mg tablet each day.
+Then $\Outvar_i(1)$ is the blood pressure reduction (mmHg)
+that patient $i$ would have on that dose.
 Four patients are all recorded as treated ($\Trtvar_i = 1$),
+because the study did not record the dose,
 but two of them took 10 mg tablets:
 
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
@@ -49,7 +51,8 @@ which is smaller than the mean of their $\Outvar_i(1)$, `r mean(two_doses$y1)` m
 #| fig-alt: >
 #|   Dot plot for four treated patients. The recorded reduction, drawn as a
 #|   ring, surrounds the reduction on 20 mg for patients 1 and 2. It is
-#|   about 4 to 5 mmHg smaller for patients 3 and 4, who took 10 mg.
+#|   5 mmHg smaller for patient 3 and 4 mmHg smaller for patient 4, who both
+#|   took 10 mg. Dashed lines join the two values.
 ggplot2::ggplot(two_doses) +
   ggplot2::aes(y = factor(patient)) +
   ggplot2::geom_segment(
@@ -73,6 +76,7 @@ ggplot2::ggplot(two_doses) +
 
 Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings)
 in @exm-consistency-violation.
+Dashed lines show the differences.
 
 :::
 

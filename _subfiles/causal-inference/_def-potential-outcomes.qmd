@@ -1,11 +1,14 @@
 :::{#def-potential-outcomes}
 #### Potential outcomes (counterfactual outcomes)
 
-For a binary treatment $A \in \{0, 1\}$,
+<!-- def-prose-ok: each potential outcome is described by the treatment it belongs to, not by a formula -->
+For a binary treatment $\Trtvar \in \{0, 1\}$,
 the **potential outcomes** for unit $i$ are:
 
-- $Y_i(1)$: the outcome that would be observed if unit $i$ received treatment ($A_i = 1$)
-- $Y_i(0)$: the outcome that would be observed if unit $i$ received control ($A_i = 0$)
+- $\Outvar_i(1)$: the [outcome](#def-outcome) that unit $i$ would have
+  if it received the treatment in the version that the study question specifies
+- $\Outvar_i(0)$: the outcome that unit $i$ would have
+  if it received the control condition that the study question specifies
 
 These potential outcomes are also called **counterfactual outcomes**,
 because for each unit,

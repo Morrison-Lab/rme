@@ -26,16 +26,6 @@ from observed data [@hernan2020causal]:
 
 {{< include _subfiles/causal-inference/_rem-consistency-well-defined-treatment.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include _subfiles/causal-inference/_def-interference.qmd >}}
-
-{{< include _subfiles/causal-inference/_notes-no-interference.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/causal-inference/_exm-interference.qmd >}}
-
 ## Exchangeability (No Unmeasured Confounding) {#sec-causal-exchangeability}
 
 <!-- No slidebreak here: the heading shares its slide with the def-exchangeability div. -->
@@ -69,5 +59,16 @@ from observed data [@hernan2020causal]:
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_exm-positivity.qmd >}}
+
+## No interference {#sec-causal-interference}
+
+<!-- No slidebreak here: the heading shares its slide with the def-interference div. -->
+{{< include _subfiles/causal-inference/_def-interference.qmd >}}
+
+{{< include _subfiles/causal-inference/_notes-no-interference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-interference.qmd >}}
 
 {{< include _subfiles/causal-inference/_notes-identifying-assumptions.qmd >}}

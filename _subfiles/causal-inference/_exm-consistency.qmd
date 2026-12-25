@@ -45,7 +45,7 @@ ggplot2::ggplot(toy_units) +
   ggplot2::theme_bw()
 ```
 
-Blood pressure reduction of each unit with and without medication (dots),
+Blood pressure reduction of each unit with and without medication (colored dots),
 and its recorded value (rings), in @exm-potential-outcomes-toy.
 
 :::

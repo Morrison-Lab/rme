@@ -1,31 +1,39 @@
 ::: proof
 If $\Trtvar_i = 1$, then:
 $$
-\begin{aligned}
+\ba
 \Trtvar_i \cdot \Outvar_i(1) + (1 - \Trtvar_i) \cdot \Outvar_i(0)
 &= 1 \cdot \Outvar_i(1) + (1 - 1) \cdot \Outvar_i(0)
 && \text{(substitute } \Trtvar_i = 1 \text{)} \\
+&= 1 \cdot \Outvar_i(1) + 0 \cdot \Outvar_i(0)
+&& \text{(subtract)} \\
+&= \Outvar_i(1) + 0
+&& \text{(multiply)} \\
 &= \Outvar_i(1)
-&& \text{(simplify)} \\
+&& \text{(add zero)} \\
 &= \Outvar_i(\Trtvar_i)
 && \text{(} \Trtvar_i = 1 \text{)} \\
 &= \Outvar_i
 && \text{(consistency)}
-\end{aligned}
+\ea
 $$ {#eq-consistency-binary-treated}
 
 If $\Trtvar_i = 0$, then:
 $$
-\begin{aligned}
+\ba
 \Trtvar_i \cdot \Outvar_i(1) + (1 - \Trtvar_i) \cdot \Outvar_i(0)
 &= 0 \cdot \Outvar_i(1) + (1 - 0) \cdot \Outvar_i(0)
 && \text{(substitute } \Trtvar_i = 0 \text{)} \\
+&= 0 \cdot \Outvar_i(1) + 1 \cdot \Outvar_i(0)
+&& \text{(subtract)} \\
+&= 0 + \Outvar_i(0)
+&& \text{(multiply)} \\
 &= \Outvar_i(0)
-&& \text{(simplify)} \\
+&& \text{(add zero)} \\
 &= \Outvar_i(\Trtvar_i)
 && \text{(} \Trtvar_i = 0 \text{)} \\
 &= \Outvar_i
 && \text{(consistency)}
-\end{aligned}
+\ea
 $$ {#eq-consistency-binary-control}
 :::
