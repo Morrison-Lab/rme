@@ -7,12 +7,14 @@ adjusted for baseline LDL,
 among the women with a baseline value.
 Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills,
 so their year 1 LDL was higher than the model [predicts](Linear-models-overview.qmd#def-predicted-value).
-We therefore add $\delta$ to their [imputed](#def-imputation) values only.
+This [sensitivity analysis](#def-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm,
+and 0 to the imputed values in the placebo arm.
 
 ```{r}
 #| label: delta-adjustment
 #| code-fold: show
 hers_trial <- dplyr::filter(hers_all, !is.na(LDL))
+missing_ht <- is.na(hers_trial$LDL1[hers_trial$HT == 1])
 trial_fit <- lm(LDL1 ~ HT + LDL, data = hers_trial)
 trial_draws <- replicate(
   n_imputations,
@@ -42,6 +44,8 @@ effects <- lapply(seq(0, 50, by = 10), effect_at_delta) |>
 
 @fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL when the values are [missing at random](#def-mar), $\delta = 0$.
 With $\delta = 50$ mg/dL, the effect is `r sprintf("%.1f", effects$estimate[6])` mg/dL.
+The effect moves so little because few values are missing:
+`r sum(missing_ht)` of the `r format(length(missing_ht), big.mark = ",")` women in the hormone therapy arm, or `r sprintf("%.1f", 100 * mean(missing_ht))`%.
 The whole [confidence interval](@sds:def-confidence-interval) is still under 0.
 The conclusion that hormone therapy reduces LDL therefore holds
 even if the missing values in that arm are 50 mg/dL higher than the model says.

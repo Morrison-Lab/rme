@@ -66,7 +66,7 @@ An analysis of incomplete [data](@sds:def-data-set) needs a variable that says w
 
 # Missing-data mechanisms {#sec-missing-data-mechanisms}
 
-In this section and the next,
+In the rest of this chapter,
 $\Outvar$ is a variable with missing values and [observation indicator](#def-observation-indicator) $R$,
 and $\Predvar$ is a variable that is recorded for everyone.
 $\Predvar$ can stand for several variables together.
@@ -255,6 +255,10 @@ and a [missingness graph](#def-m-graph) puts that knowledge where readers can qu
 When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [missing at random](#def-mar) given [predictors](Intro-to-GLMs.qmd#def-predictors) that are recorded for everyone,
 those predictors can correct it.
 
+From here on,
+we treat the HERS women as a [sample](@sds:def-sample) from a larger [population](@sds:def-population),
+so even the mean of all their values has a [standard error](@sds:def-standard-error).
+
 To compare a correction with the truth,
 the examples hide some year 1 LDL values on purpose.
 Each woman's value stays recorded with the [probability](@pds:def-probability) in @exm-mar.
@@ -388,7 +392,10 @@ and computes the [pooled estimate](#def-pooled-estimate).
 
 The corrections so far assume that values are [missing at random](#def-mar),
 and the recorded [data](@sds:def-data-set) can't confirm that assumption.
-A [sensitivity analysis](#sec-missing-data-sensitivity) asks how far the assumption would have to fail before the conclusion changes.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-sensitivity-analysis.qmd >}}
 
 {{< slidebreak >}}
 
@@ -397,6 +404,10 @@ A [sensitivity analysis](#sec-missing-data-sensitivity) asks how far the assumpt
 {{< slidebreak >}}
 
 {{< include _subfiles/incomplete-data/_exm-delta-adjustment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_rem-delta-binary.qmd >}}
 
 # Further reading {#sec-incomplete-data-further-reading}
 
