@@ -1,0 +1,4 @@
+::: notes
+The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot F$
+for large $n$.
+:::

@@ -22,36 +22,69 @@ $$
   \sumin (y_i - \hat{y}_i)^2
 $$
 
-The saturated model has one free mean parameter per distinct covariate pattern.
-When there are no replicates (each covariate pattern appears exactly once),
-it sets $\hat\mu_i = y_i$ for every observation,
-so its residual sum of squares is zero:
+The [saturated model](#def-saturated-model) has the same form, with its own [residual sum of squares](@sds:def-rss).
 
-$$\llik_{\text{sat}}(\hat\sigma^2) = -\frac{n}{2}\log(2\pi\hat\sigma^2)$$
+{{< slidebreak >}}
 
-Substituting into @eq-deviance-general, the Gaussian deviance simplifies to
-the **residual sum of squares** (RSS), scaled by $\hat\sigma^2$:
+{{< include _subfiles/Linear-models-overview/_thm-gaussian-deviance.qmd >}}
 
-$$
-D
-= 2(\llik_{\text{sat}} - \llik(\hat\beta))
-= \frac{\sumin (y_i - \hat{y}_i)^2}{\hat\sigma^2}
-= \frac{\text{RSS}}{\hat\sigma^2}
-$$
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-gaussian-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-gaussian-deviance-difference.qmd >}}
+
+{{< slidebreak >}}
 
 Because $\sigma^2$ is unknown and must be estimated,
 comparing deviances between two nested Gaussian models uses an **F-test**,
 which is exact under Gaussian assumptions.
-Substituting $D = \text{RSS}/\hat\sigma^2$, the $\hat\sigma^2$ factors cancel:
+Let model 1 be the smaller model, with $p_1$ [coefficients](#def-linear-predictor),
+and let model 2 be the [larger model](@sds:def-nested-regression-models), with $p_2$ coefficients.
+The F-test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1.
+Dividing its [numerator](@mds:def-numerator) and [denominator](@mds:def-denominator) by $\es^2$ brings in the two [deviances](#def-deviance), by @cor-gaussian-deviance-difference:
 
 $$
-F = \frac{(D_1 - D_2) / (p_2 - p_1)}{D_2 / (n - p_2)}
-= \frac{(\text{RSS}_1 - \text{RSS}_2) / (p_2 - p_1)}{\text{RSS}_2 / (n - p_2)}
-\dist F_{p_2 - p_1,\; n - p_2}
-$$
+\ba
+F
+&= \frac{(\RSS_1 - \RSS_2) / (p_2 - p_1)}{\RSS_2 / (\nobs - p_2)}
+&& \text{(definition of the partial F-statistic)}
+\\
+&= \frac{\sb{(\RSS_1 - \RSS_2) / \es^2} / (p_2 - p_1)}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(divide both parts by } \es^2 \text{)}
+\\
+&= \frac{(D_1 - D_2) / (p_2 - p_1)}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(substitute } D_1 - D_2 \text{)}
+\ea
+$$ {#eq-gaussian-f-from-deviances}
 
-In R, `deviance()` applied to an `lm` object returns **RSS**
-(the unscaled deviance):
+If the smaller model is correct, this [statistic](@sds:def-test-statistic) has an [F-distribution](@sds:def-f-dist):
+
+$$
+F \dist F_{p_2 - p_1,\; \nobs - p_2}
+$$ {#eq-gaussian-f-dist}
+
+The [denominator](@mds:def-denominator) uses $\RSS_2$ and not $D_2$.
+By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ when the [data](@sds:def-data-set) have no [replicates](#def-replicates).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-f-bw.qmd >}}
+
+{{< slidebreak >}}
+
+In R, `deviance()` applied to an `lm` object returns the **[RSS](@sds:def-rss)**.
+It does not subtract $\RSS_{\text{sat}}$ or divide by $\es^2$:
 
 ```{r}
 #| code-fold: false
@@ -81,7 +114,7 @@ deviance(bw_glm2)
 #### Non-Gaussian GLM deviance
 
 For non-Gaussian GLMs,
-the deviance does **not** simplify to RSS.
+the [deviance](#def-deviance) does **not** simplify to a function of [residual sums of squares](@sds:def-rss).
 The formula depends on the distribution family:
 
 **Poisson:**
@@ -169,13 +202,7 @@ $$
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with
 different response values.
-The Gaussian deviance relative to the saturated model is therefore:
-
-$$
-D
-= 2(\llik_{\text{sat}} - \llik(\hat\beta))
-= \frac{\text{RSS} - \text{RSS}_{\text{sat}}}{\hat\sigma^2}
-$$
+This within-group [sum](@mds:def-summation) is the part that @thm-gaussian-deviance subtracts from the model's own [residual sum of squares](@sds:def-rss).
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note.qmd >}}
 
@@ -186,7 +213,7 @@ For the `birthweight` data, we can verify this directly using
 #| code-fold: false
 deviance(bw_lm2)                      # total RSS of fitted model
 deviance(lm_max)                      # within-group (pure error) SS
-deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (deviance vs. saturated)
+deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (variance times deviance)
 ```
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-3.qmd >}}

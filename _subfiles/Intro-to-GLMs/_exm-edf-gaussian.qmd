@@ -1,48 +1,50 @@
 :::{#exm-edf-gaussian}
 #### The Gaussian distribution in exponential dispersion form
 
-For a Gaussian outcome $Y \sim \ndist{\mu, \sigma^2}$:
+<!-- no-figure: the example rewrites one formula and checks it at one point -->
+
+For a [Gaussian](@pds:def-normal) [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar \sim \ndist{\mean, \ss}$:
 
 $$
 \ba
-f(y; \mu, \sigma^2)
-&= \frac{1}{\sqrt{2\pi\sigma^2}} \expf{-\frac{(y - \mu)^2}{2\sigma^2}}
+\pdf\paren{\outvar; \mean, \ss}
+&= \frac{1}{\sqrt{2\pi\ss}} \expf{-\frac{(\outvar - \mean)^2}{2\ss}}
 && \text{(Gaussian density)}
-\\ &= \expf{-\frac{(y - \mu)^2}{2\sigma^2} - \frac{1}{2}\logf{2\pi\sigma^2}}
+\\ &= \expf{-\frac{(\outvar - \mean)^2}{2\ss} - \frac{1}{2}\logf{2\pi\ss}}
 && \text{(write the constant as the exponential of its log)}
-\\ &= \expf{-\frac{y^2 - 2y\mu + \mu^2}{2\sigma^2} - \frac{1}{2}\logf{2\pi\sigma^2}}
+\\ &= \expf{-\frac{\outvar^2 - 2\outvar\mean + \mean^2}{2\ss} - \frac{1}{2}\logf{2\pi\ss}}
 && \text{(expand the square)}
-\\ &= \expf{\frac{y\mu - \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}\logf{2\pi\sigma^2}}
+\\ &= \expf{\frac{\outvar\mean - \mean^2/2}{\ss} - \frac{\outvar^2}{2\ss} - \frac{1}{2}\logf{2\pi\ss}}
 && \text{(distribute the division over the sum, and simplify each term)}
 \ea
-$$
+$$ {#eq-edf-gaussian-form}
 
 Matching this last line to @def-exponential-dispersion-family gives
-$\theta \eqdef \mu$,
-$b(\theta) \eqdef \theta^2/2$,
-$\phi \eqdef \sigma^2$,
+$\param \eqdef \mean$,
+$b(\param) \eqdef \param^2/2$,
+$\phi \eqdef \ss$,
 and
-$c(y, \phi) \eqdef -\frac{y^2}{2\phi} - \frac{1}{2}\logf{2\pi\phi}$.
+$c(\outvar, \phi) \eqdef -\frac{\outvar^2}{2\phi} - \frac{1}{2}\logf{2\pi\phi}$.
 
-For instance, take $\mu = 2$, $\sigma^2 = 4$, and $y = 3$.
+For instance, take a mean of 2, a [variance](@pds:def-variance) of 4, and the outcome $\outvar = 3$.
 The first term of the exponent is
 
 $$
 \ba
-\frac{y\theta - b(\theta)}{\phi}
+\frac{\outvar\param - b(\param)}{\phi}
 &= \frac{3 \cdot 2 - 2^2/2}{4}
-&& \text{(substitute } y = 3,\ \theta = 2,\ \phi = 4\text{)}
+&& \text{(substitute } \outvar = 3,\ \param = 2,\ \phi = 4\text{)}
 \\ &= \frac{6 - 2}{4}
 && \text{(multiply and square)}
 \\ &= 1
 && \text{(subtract and divide)}
 \ea
-$$
+$$ {#eq-edf-gaussian-exponent}
 
 and the second term is
 $c(3, 4) = -\frac{9}{8} - \frac{1}{2}\logf{8\pi}$,
 so the exponent is $-\frac{1}{8} - \frac{1}{2}\logf{8\pi}$.
 The Gaussian density's own exponent is also
 $-\frac{(3 - 2)^2}{8} - \frac{1}{2}\logf{8\pi} = -\frac{1}{8} - \frac{1}{2}\logf{8\pi}$,
-and both forms give $f(3) \approx 0.1760$.
+and both forms give $\pdf\paren{3} \approx 0.1760$.
 :::

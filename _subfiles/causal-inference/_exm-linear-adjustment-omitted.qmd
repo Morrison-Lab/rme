@@ -1,0 +1,90 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The chapter writes the confounders as L, which has no macro yet. -->
+
+:::{#exm-linear-adjustment-omitted}
+#### Leaving out an interaction that the model needs
+
+Suppose that we fit the model in @eq-linear-adjustment
+to the [population](@sds:def-population) of @exm-linear-adjustment-interaction,
+where the treatment has an [interaction](#def-interaction) with severity.
+We compare its treatment [coefficient](#def-linear-predictor)
+with the result of [G-computation](#sec-causal-g-computation):
+
+<!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
+```{r}
+#| label: linear-adjustment-omitted
+#| code-fold: show
+severity_cells <- data.frame(
+  severe = c(0, 1, 0, 1),
+  treated = c(0, 0, 1, 1),
+  patients = c(480, 120, 120, 280),
+  outcome = c(8, 18, 10, 30)
+)
+fit_without <- lm(
+  outcome ~ treated + severe,
+  data = severity_cells,
+  weights = patients
+)
+fit_with <- lm(
+  outcome ~ treated * severe,
+  data = severity_cells,
+  weights = patients
+)
+
+gcomp_ate <- function(fit, cells) {
+  treated <- predict(fit, transform(cells, treated = 1))
+  untreated <- predict(fit, transform(cells, treated = 0))
+  weighted.mean(treated - untreated, cells$patients)
+}
+
+data.frame(
+  model = c("Without interaction", "With interaction"),
+  coefficient = c(coef(fit_without)[["treated"]], coef(fit_with)[["treated"]]),
+  g_computation = c(
+    gcomp_ate(fit_without, severity_cells),
+    gcomp_ate(fit_with, severity_cells)
+  )
+) |>
+  knitr::kable(
+    digits = 1,
+    col.names = c("Model", "Treatment coefficient", "G-computation")
+  )
+```
+
+In this table,
+only G-computation with the interaction in the model gives the [ATE](#def-ate),
+`r round(gcomp_ate(fit_with, severity_cells), 1)`.
+Without the interaction,
+the treatment coefficient and G-computation agree with each other,
+but both are wrong.
+The model without the interaction makes the lines parallel,
+as @fig-linear-adjustment-omitted shows,
+so it cannot fit all four [means](@sds:def-sample-mean).
+
+:::{#fig-linear-adjustment-omitted}
+
+```{r}
+#| label: linear-adjustment-omitted-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two parallel rising fitted lines of mean outcome against severity, 6.7
+#|   apart, with open circles at the four true means. The treated line is too
+#|   high for mild patients and too low for severe patients, and the untreated
+#|   line is too low for mild patients and too high for severe patients.
+plot_severity_lines(fitted(fit_without)) +
+  ggplot2::geom_point(
+    data = severity_cells,
+    ggplot2::aes(x = severe, y = outcome),
+    shape = 1,
+    size = 4
+  )
+```
+
+[Fitted means](#def-fitted-value) without the [interaction](#def-interaction) (lines)
+and true [means](@sds:def-sample-mean) (rings)
+in @exm-linear-adjustment-omitted.
+
+:::
+
+:::

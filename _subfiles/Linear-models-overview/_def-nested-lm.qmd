@@ -1,0 +1,22 @@
+::: {#def-nested-lm}
+#### Nested linear models
+
+$$
+\E{Y \mid \vx}
+= \tp{\vx}\vb
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
+$${#eq-lm-reduced}
+
+$$
+\E{Y \mid \vx, \vec{z}}
+= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
+  + \gamma_1 z_1 + \cdots + \gamma_q z_q
+$${#eq-lm-full}
+
+The **reduced model** (@eq-lm-reduced) has $p_1$ parameters.
+The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors)
+and has $p_2 = p_1 + q$ parameters.
+The reduced model is a special case of the full model
+with the constraint $\vec{\g} = \vec 0$.
+:::

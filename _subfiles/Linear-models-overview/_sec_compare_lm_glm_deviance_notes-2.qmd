@@ -1,5 +1,5 @@
 ::: notes
 `deviance(bw_lm2)` and `deviance(bw_glm2)` return the same value,
 confirming that Gaussian linear regression is a special case of the GLM framework
-where the deviance equals RSS.
+where R's `deviance()` returns the [RSS](@sds:def-rss).
 :::

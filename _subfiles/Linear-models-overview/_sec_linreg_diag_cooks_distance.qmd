@@ -39,13 +39,31 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 
 #### Cook's distance plot
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes.qmd >}}
+<!-- No slidebreak here: the heading shares its slide with the def-cooks-distance-plot div. -->
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_fig-bw-cooks-distance.qmd >}}
+{{< include _subfiles/Linear-models-overview/_def-cooks-distance-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-cooks-distance-point.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes-2.qmd >}}
+
+{{< slidebreak >}}
+
+@fig-hers-cooks-distance shows [Cook's distances](#def-cooks-distance) for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
+The largest is `r round(max(hers_cooks), 3)`, for observation `r hers_top`, <!-- check-term-links: allow: an observation number -->
+which is far below 1.
+The threshold $4/\nobs$ is only `r round(4 / n_hers_diag, 4)` in such a large [data set](@sds:def-data-set),
+and `r sum(hers_cooks > 4 / n_hers_diag)` [observations](@sds:def-observation) exceed it,
+so there it is a way to choose observations to look at,
+not a sign of a problem.
+
+{{< include _subfiles/Linear-models-overview/_fig-hers-cooks-distance.qmd >}}
 
 {{< slidebreak >}}
 

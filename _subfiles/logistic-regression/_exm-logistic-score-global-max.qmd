@@ -13,8 +13,8 @@ Both of its entries round to zero.
 #| code-fold: show
 beta_mle <- coef(beetles_glm_grouped_centered)
 c(
-  score_beta_0 = score_fn_beetles_beta_0(beta_mle[[1]], beta_mle[[2]]),
-  score_beta_1 = score_fn_beetles_beta_1(beta_mle[[1]], beta_mle[[2]])
+  score_beta_0 = score_beetles_0(beta_mle[[1]], beta_mle[[2]], beetles$dose_c),
+  score_beta_1 = score_beetles_1(beta_mle[[1]], beta_mle[[2]], beetles$dose_c)
 ) |>
   round(6)
 ```
