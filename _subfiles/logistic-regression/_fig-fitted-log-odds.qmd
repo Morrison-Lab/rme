@@ -6,7 +6,7 @@
 #| fig-alt: >-
 #|   Line plot of the probability of a CHD event against age,
 #|   with the vertical axis spaced in proportion to the log-odds.
-#|   The two fitted models are straight lines.
+#|   The two fitted curves are straight lines.
 #|   Each shaded band is narrowest near the middle ages
 #|   and widens toward both ends.
 #|   Jagged thin lines and points show the observed proportions.

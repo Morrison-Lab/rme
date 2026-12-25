@@ -8,8 +8,8 @@ we compute the [fitted log-odds](#def-logodds) and its [standard error](@sds:def
 We take a [95% interval on the log-odds scale](#thm-ci-logodds),
 then [convert both limits to probabilities](#thm-ci-prob).
 The bands are pointwise:
-each [interval](@sds:def-confidence-interval) covers the [risk](#def-risk-epi) at its own age,
-not for the whole curve at once.
+the approximate 95% [coverage](@sds:def-confidence-interval) applies to the [risk](#def-risk-epi) at any one age,
+not to the whole curve at once.
 
 ```{r}
 #| label: chd-fit-layers
