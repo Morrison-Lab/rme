@@ -22,7 +22,9 @@ a sampled well,
 a clinic with a reported case.
 Nearby places often have similar [outcomes](Intro-to-GLMs.qmd#def-outcome),
 because they share soil, weather, laws, and neighbors.
-Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) can then make [standard errors](@sds:def-standard-error) too small.
+Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) can then make [standard errors](@sds:def-standard-error) too small
+[@rms2e, Section 7.4],
+as @thm-correlated-mean shows for the mean.
 
 The main sources are @wood2017generalized and @me4 [Chapter 30].
 
@@ -59,7 +61,9 @@ whether the pattern could be due to chance.
 First we need a rule for
 which places are near each other.
 
-{{< slidebreak >}}
+## Neighbors and Moran's I {#sec-neighbors-morans-i}
+
+<!-- No slidebreak here: the heading shares its slide with the def-spatial-weights div. -->
 
 {{< include _subfiles/spatial-statistics/_def-spatial-weights.qmd >}}
 

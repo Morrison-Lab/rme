@@ -1,25 +1,25 @@
 :::{.proof}
 
-Let $z_i \eqdef \outvar_i - \outbar$ be the value for place $i$ before the shuffle,
+Let $\deviation_i \eqdef \devof{\outvar_i}{\outbar}$ be the value for place $i$ before the shuffle,
 minus the [mean](@sds:def-sample-mean).
-Let $Z_i$ be the same quantity after the shuffle.
-Shuffling changes neither the mean nor the [sum](@mds:def-summation) of [squares](@mds:def-square) $\sumto{k}{\nobs} z_k^2$.
+Let $\Devn_i$ be the same quantity after the shuffle.
+Shuffling changes neither the mean nor the [sum](@mds:def-summation) of [squares](@mds:def-square) $\sumto{k}{\nobs} \sqf{\deviation_k}$.
 
 For two different places $i \ne j$,
-$(Z_i, Z_j)$ is equally likely to be each of the $\nobs(\nobs-1)$ [pairs](@mcs:def-ordered-pair) $(z_k, z_l)$ with $k \ne l$:
+$(\Devn_i, \Devn_j)$ is equally likely to be each of the $\nobs(\nobs-1)$ [pairs](@mcs:def-ordered-pair) $(\deviation_k, \deviation_l)$ with $k \ne l$:
 
 $$
 \ba
-\E{Z_i Z_j}
-&= \frac{1}{\nobs(\nobs-1)} \sumto{k}{\nobs} \sum_{l \ne k} z_k z_l
+\E{\Devn_i \Devn_j}
+&= \frac{1}{\nobs(\nobs-1)} \sumto{k}{\nobs} \sum_{l \ne k} \deviation_k \deviation_l
 \\ &\quad \text{(definition of expectation)}
-\\ &= \frac{1}{\nobs(\nobs-1)} \paren{\sumto{k}{\nobs} \sumto{l}{\nobs} z_k z_l - \sumto{k}{\nobs} z_k^2}
+\\ &= \frac{1}{\nobs(\nobs-1)} \paren{\sumto{k}{\nobs} \sumto{l}{\nobs} \deviation_k \deviation_l - \sumto{k}{\nobs} \sqf{\deviation_k}}
 \\ &\quad \text{(all pairs, minus the pairs with } l = k \text{)}
-\\ &= \frac{1}{\nobs(\nobs-1)} \paren{\sumto{k}{\nobs} z_k \sumto{l}{\nobs} z_l - \sumto{k}{\nobs} z_k^2}
+\\ &= \frac{1}{\nobs(\nobs-1)} \paren{\sumto{k}{\nobs} \deviation_k \sumto{l}{\nobs} \deviation_l - \sumto{k}{\nobs} \sqf{\deviation_k}}
 \\ &\quad \text{(factor the double sum)}
-\\ &= \frac{1}{\nobs(\nobs-1)} \devof{0}{\sumto{k}{\nobs} z_k^2}
-\\ &\quad \text{(the } z_k \text{ sum to 0)}
-\\ &= -\frac{\sumto{k}{\nobs} z_k^2}{\nobs(\nobs-1)}
+\\ &= \frac{1}{\nobs(\nobs-1)} \devof{0}{\sumto{k}{\nobs} \sqf{\deviation_k}}
+\\ &\quad \text{(the } \deviation_k \text{ sum to 0)}
+\\ &= -\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}
 \\ &\quad \text{(simplify)}
 \ea
 $$ {#eq-morans-i-mean-pair}
@@ -29,15 +29,15 @@ Now take the [expected value](@pds:def-expectation) of [Moran's I](#def-morans-i
 $$
 \ba
 \E{I}
-&= \E{\frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumjn w_{ij} Z_i Z_j}{\sumto{k}{\nobs} z_k^2}}
+&= \E{\frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumjn w_{ij} \Devn_i \Devn_j}{\sumto{k}{\nobs} \sqf{\deviation_k}}}
 \\ &\quad \text{(definition of Moran's I)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumjn w_{ij} \E{Z_i Z_j}}{\sumto{k}{\nobs} z_k^2}
-\\ &\quad \text{(linearity: shuffling changes only } Z_i Z_j \text{)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j \ne i} w_{ij} \E{Z_i Z_j}}{\sumto{k}{\nobs} z_k^2}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumjn w_{ij} \E{\Devn_i \Devn_j}}{\sumto{k}{\nobs} \sqf{\deviation_k}}
+\\ &\quad \text{(linearity: shuffling changes only } \Devn_i \Devn_j \text{)}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j \ne i} w_{ij} \E{\Devn_i \Devn_j}}{\sumto{k}{\nobs} \sqf{\deviation_k}}
 \\ &\quad \text{(} w_{ii} = 0 \text{)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{1}{\sumto{k}{\nobs} z_k^2} \sumin \sum_{j \ne i} w_{ij} \paren{-\frac{\sumto{k}{\nobs} z_k^2}{\nobs(\nobs-1)}}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{1}{\sumto{k}{\nobs} \sqf{\deviation_k}} \sumin \sum_{j \ne i} w_{ij} \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(substitute the expected product)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j \ne i} w_{ij}}{\sumto{k}{\nobs} z_k^2} \cdot \paren{-\frac{\sumto{k}{\nobs} z_k^2}{\nobs(\nobs-1)}}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j \ne i} w_{ij}}{\sumto{k}{\nobs} \sqf{\deviation_k}} \cdot \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(factor out the constant)}
 \\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \paren{-\frac{\sumin \sum_{j \ne i} w_{ij}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(cancel the sum of squares)}
