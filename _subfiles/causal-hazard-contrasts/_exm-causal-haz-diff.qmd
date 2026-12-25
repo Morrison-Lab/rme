@@ -19,7 +19,7 @@ which adds `r format(add_effect, nsmall = 1)` to everyone's [hazard](intro-to-su
 Suppose that the two [potential](causal-inference.qmd#def-potential-outcomes) event times are [conditionally independent](@pds:def-cind) given the high-risk or low-risk group. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 At 5 years, `r sprintf("%.1f%%", 100 * both_share)` of the [always-survivors](#def-always-survivors) are high-risk,
 compared with `r share_pct(adds(5)$share)` of the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in each group of the trial.
-So the always-survivors' hazards are lower than the two groups' hazards,
+So the always-survivors' hazards are less than the two groups' hazards,
 `r sprintf("%.3f", both_haz + add_effect)` with treatment and `r sprintf("%.3f", both_haz)` without it.
 But they still differ by `r format(add_effect, nsmall = 1)`,
 which is also what the trial shows.
