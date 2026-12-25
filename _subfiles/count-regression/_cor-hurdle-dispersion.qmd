@@ -6,7 +6,7 @@ let $\probs_+ \eqdef \probs_+(\vx)$ and $\mean_0 \eqdef \mean_0(\vx, t)$,
 and let $\mean \eqdef \condE{\Outvar}{\vX = \vx, T = t}$.
 By @thm-hurdle-variance,
 the [variance](@pds:def-variance) of $\Outvar$ is larger than its [mean](@pds:def-expectation) $\mean$
-[if and only if](@mds:def-iff) a zero is more probable than under $\Pois(\mean_0)$:
+[if and only if](@mcs:def-iff) a zero is more probable than under $\Pois(\mean_0)$:
 
 $$
 \condVar{\Outvar}{\vX = \vx, T = t} > \mean

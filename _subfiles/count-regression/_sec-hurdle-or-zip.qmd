@@ -6,8 +6,14 @@ depends on what a zero stands for.
   and others could have but did not.
   For example, a person who never injects drugs cannot share syringes,
   while a person who injects may have shared none this month.
-  The [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) then describe two groups of people that we do not observe separately.
+  The logistic [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) then describe who could not have had a positive count,
+  and the Poisson coefficients describe the counts of everyone else.
+  We do not observe which group a person with a zero belongs to.
 - Use a [hurdle Poisson regression model](#def-hurdle-reg)
   when the question is about two steps that we do observe:
   whether a person had a positive count,
   and how large the positive counts are.
+
+@pscl08 [sections 2.2 and 2.3] describe the same difference:
+a zero-inflated model has "two sources of zeros",
+while the first part of a hurdle model compares "zero vs. larger counts".

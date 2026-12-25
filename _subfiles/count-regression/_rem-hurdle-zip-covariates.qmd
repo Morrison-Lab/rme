@@ -7,7 +7,10 @@ even when they agree at some [covariate patterns](@sds:def-covariate-pattern).
 The first puts a [logistic regression model](logistic-regression.qmd#def-logistic-regression)
 on the [probability](@pds:def-probability) $\probs(\vx)$ of a [structural zero](#def-zip-reg).
 The second puts one on the probability $\probs_+(\vx)$ of a positive [count](@sds:def-count).
-If $\probs(\vx)$ follows a logistic regression model,
-then @eq-zip-as-hurdle makes $\probs_+(\vx)$ depend on $\mean_0(\vx, t)$ too,
-so in general $\probs_+(\vx)$ does not follow one.
+When $\probs(\vx)$ follows a logistic regression model,
+@eq-zip-as-hurdle makes the matching $\probs_+(\vx)$ depend on $\mean_0(\vx, t)$ too,
+so it does not usually follow one.
+An exception is a single binary covariate in both parts, with everyone's exposure equal:
+a logistic regression model can fit any two probabilities,
+so the two models then describe the same counts whenever a match exists.
 :::

@@ -11,8 +11,12 @@ $$
 \condE{\Outvar^2}{\Outvar > 0}
 &= \condE{W^2}{W > 0}
 && \text{(zero-truncated Poisson)} \\
+&= \frac{\Ef{W^2}}{\Prf{W > 0}}
+&& \text{(divide by } \Prf{W > 0} \text{)} \\
+&= \frac{\Ef{W^2}}{1 - \Prf{W = 0}}
+&& \text{(complement)} \\
 &= \frac{\Ef{W^2}}{1 - \expf{-\mean_0}}
-&& \text{(as for } \Ef{\Outvar} \text{)} \\
+&& \text{(Poisson, at 0)} \\
 &= \frac{\Varf{W} + \sqf{\Ef{W}}}{1 - \expf{-\mean_0}}
 && \text{(second moment)} \\
 &= \frac{\mean_0 + \mean_0^2}{1 - \expf{-\mean_0}}
@@ -25,8 +29,12 @@ So the mean of $\Outvar^2$ is:
 $$
 \ba
 \Ef{\Outvar^2}
+&= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0} + \Prf{\Outvar = 0} \, \condE{\Outvar^2}{\Outvar = 0}
+&& \text{(total expectation)} \\
+&= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0} + \Prf{\Outvar = 0} \cdot 0
+&& \text{(} \Outvar = 0 \text{)} \\
 &= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0}
-&& \text{(zeros add nothing)} \\
+&& \text{(drop the zero)} \\
 &= \probs_+ \, \condE{\Outvar^2}{\Outvar > 0}
 && \text{(first part)} \\
 &= \probs_+ \frac{\mean_0 + \mean_0^2}{1 - \expf{-\mean_0}}
