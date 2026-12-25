@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 8:07:22 (UTC)
+Last modified: 2026-12-25: 18:50:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -238,7 +240,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **WARNING:**
 >
-> Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model ($\hat\lambda = \text{events} / \text{total follow-up}$, then $\hat{\text{E}}[T] = 1/\hat\lambda$). That computes an exponential-model **mean**, not the nonparametric **median**, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.
+> Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model ($\hat\lambda = \text{events} / \text{total follow-up}$, then ${\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T\right]\mathclose{}} = 1/\hat\lambda$). That computes an exponential-model **mean**, not the nonparametric **median**, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.
 
 > **NOTE:**
 >

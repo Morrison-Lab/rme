@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 8:07:22 (UTC)
+Last modified: 2026-12-25: 18:50:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +76,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -940,7 +942,13 @@ chd_glm_contrasts |>
 
 ### 1.3.5 Stratified parametrization
 
-We could instead use a stratified parametrization:
+We could instead use a stratified parametrization, which gives each personality type its own intercept and its own age slope. Its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is:
+
+$$\eta(p, a) \stackrel{\text{def}}{=}
+\gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
+\tag{5}$$
+
+In [Equation 5](#eq-wcgs-model-strat), $\gamma_B$ and $\gamma_A$ are the stratum-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and $\delta_B$ and $\delta_A$ are the stratum-specific age slopes.
 
 Show R code
 
@@ -950,10 +958,7 @@ chd_glm_strat <- glm(
   "data" = wcgs,
   "family" = binomial(link = "logit")
 )
-equatiomatic::extract_eq(chd_glm_strat)
 ```
-
-$$\log\left[ \frac { P( \operatorname{chd69} = \operatorname{Yes} ) }{ 1 - P( \operatorname{chd69} = \operatorname{Yes} ) } \right] = \beta_{1}(\operatorname{dibpat}_{\operatorname{Type\ B}}) + \beta_{2}(\operatorname{dibpat}_{\operatorname{Type\ A}}) + \beta_{3}(\operatorname{dibpat}_{\operatorname{Type\ B}} \times \operatorname{dibpat}_{\operatorname{age}}) + \beta_{4}(\operatorname{dibpat}_{\operatorname{Type\ A}} \times \operatorname{dibpat}_{\operatorname{age}})$$
 
 Show R code
 
@@ -999,7 +1004,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Exercise 3** If I give you model 1, how would you get the coefficients of model 2?
+> **Exercise 3** How would you compute the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified parametrization ([Equation 5](#eq-wcgs-model-strat)) from the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1))?
 
 > **NOTE:**
 >
@@ -1007,11 +1012,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 >
 > $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa$$
 >
-> Model 2 is the stratified parametrization fitted in `chd_glm_strat`, which gives each personality type its own intercept and its own age slope. Writing $\gamma_B, \gamma_A$ for the stratum-specific intercepts and $\delta_B, \delta_A$ for the stratum-specific age slopes:
->
-> $$\eta(p, a) \stackrel{\text{def}}{=}
-> \gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
-> \tag{5}$$
+> Model 2 is the stratified parametrization fitted in `chd_glm_strat`, with linear predictor [Equation 5](#eq-wcgs-model-strat).
 >
 > The two parametrizations span the same set of linear-predictor functions, so both models have the same fitted linear predictor $\eta(p, a)$. We can therefore recover the model 2 coefficients by equating the two expressions for $\eta(p, a)$ within each personality-type stratum.
 >
