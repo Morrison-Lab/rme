@@ -1,0 +1,80 @@
+::: {#exm-logistic-redundant-dose}
+
+#### Two copies of the dose leave the maximum likelihood estimate undetermined
+
+The `dose` variable is the base-10 [logarithm](@mds:def-logarithm) of the carbon disulphide concentration.
+Suppose that we also add the [natural logarithm](@mds:def-natural-log) of the concentration, centered, as a second [predictor](#def-predictors),
+with [coefficient](#def-linear-predictor) $\b_2$.
+It equals $\logf{10}$ times the first predictor,
+so the [columns of](@lads:def-matrix-column) $\mX$ are not [linearly independent](@lads:def-linearly-independent),
+$\mX$ does not have [full column rank](@lads:def-full-column-rank),
+and @cor-logistic-mle-unique does not apply.
+
+@fig-beetles-llik-ridge shows the consequence:
+every pair of coefficients on a line gives the same, highest [log-likelihood](@sds:def-loglik).
+
+::: {#fig-beetles-llik-ridge}
+
+<!-- no-3d: the parallel bands carry the message, and the page already has surface plots of this log-likelihood -->
+
+```{r}
+#| label: beetles-llik-ridge
+#| fig-alt: >-
+#|   Contour plot of the beetles log-likelihood against the coefficient of the
+#|   base-10 log dose, from 0 to 70, and the coefficient of the natural log
+#|   dose, from 0 to 30. The contours are parallel straight bands that run from
+#|   the upper left to the lower right. A solid red line along the middle of the
+#|   highest band marks the coefficients that all maximize the log-likelihood.
+beta_mle <- coef(beetles_glm_grouped_centered)
+
+ridge_beetles <-
+  tidyr::expand_grid(
+    beta_1 = seq(0, 70, by = 1),
+    beta_2 = seq(0, 30, by = 0.5)
+  ) |>
+  mutate(
+    slope = beta_1 + log(10) * beta_2,
+    llik = llik_beetles(beta_mle[["(Intercept)"]], slope)
+  )
+
+ggplot(ridge_beetles) +
+  aes(x = beta_1, y = beta_2) +
+  geom_contour_filled(aes(z = llik)) +
+  geom_abline(
+    intercept = beta_mle[["dose_c"]] / log(10),
+    slope = -1 / log(10),
+    color = "red",
+    linewidth = 1
+  ) +
+  labs(
+    x = expression(beta[1] ~ "(base-10 log dose)"),
+    y = expression(beta[2] ~ "(natural log dose)"),
+    fill = "log-likelihood"
+  ) +
+  theme_bw()
+```
+
+[Log-likelihood](@sds:def-loglik) of the `beetles` model with two copies of the dose,
+with the [intercept term](@mds:def-intercept-term) held at its [estimate](@sds:def-estimate)
+and a red line at the [coefficients](#def-linear-predictor) that maximize the log-likelihood
+
+:::
+
+This code fits the model with both copies.
+R drops the second copy and reports `NA` for its coefficient:
+
+```{r}
+#| label: beetles-redundant-glm
+#| code-fold: show
+beetles_glm_redundant <-
+  beetles |>
+  mutate(ln_dose_c = log(10) * dose_c) |>
+  glm(
+    formula = cbind(died, survived) ~ dose_c + ln_dose_c,
+    family = "binomial"
+  )
+stopifnot(beetles_glm_redundant$converged)
+coef(beetles_glm_redundant)
+```
+
+:::
