@@ -36,7 +36,7 @@ Therefore,
 $\vec{u}_1, \ldots, \vec{u}_{p_1}$ span the [column space](@lads:def-column-space) of $\mX_0$,
 and $\vec{u}_1, \ldots, \vec{u}_{p_2}$ span the column space of $\mX_1$.
 
-*The [residuals](#def-resid-fitted).*
+*The difference between $\vY$ and its [fitted values](#def-fitted-value).*
 In a model with $r$ [coefficients](#def-linear-predictor),
 the vector of [fitted values](#def-fitted-value) $\hat{\vY}$ is the [orthogonal projection of $\vY$ onto the column space](@sds:thm-hat-matrix-projects) of its [design matrix](@sds:def-design-matrix),
 and $\vec{u}_1, \ldots, \vec{u}_r$ is an [orthonormal basis](@lads:def-orthonormal-basis) of that space.
@@ -56,7 +56,7 @@ $$
 &= \sum_{j=r+1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
 && \text{(cancel the first } r \text{ terms)}
 \ea
-$$ {#eq-residuals-rotated}
+$$ {#eq-fitted-difference-rotated}
 
 *The coordinates.*
 Take any $j$ greater than $r$.
@@ -92,7 +92,7 @@ $$
 && \text{(definition of } \RSS \text{)}
 \\
 &= \normsq{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}
-&& \text{(substitute the residuals and the coordinates)}
+&& \text{(substitute the previous two results)}
 \\
 &= \dprod{\paren{\sum_{i=r+1}^{\nobs} \s Z_i \vec{u}_i}}{\paren{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}} % <!-- check-macro-expansions: allow: a dot product of two sums, not a power -->
 && \text{(squared length as a dot product)}
