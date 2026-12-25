@@ -134,7 +134,7 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 
 Whether values are [missing at random](#def-mar) depends on why they are missing.
 We can draw our assumptions about the reasons as arrows,
-and then read the mechanism from the arrows.
+and then read the [mechanism](#def-missing-data-mechanism) from the arrows.
 
 {{< slidebreak >}}
 
@@ -231,7 +231,7 @@ so their overall mean can be wrong when every group mean is right
 
 # Checking the mechanism {#sec-checking-the-mechanism}
 
-The recorded [data](@sds:def-data-set) can rule out some mechanisms.
+The recorded [data](@sds:def-data-set) can rule out some [mechanisms](#def-missing-data-mechanism).
 If a baseline variable is associated with which values are missing,
 the values aren't [missing completely at random](#def-mcar)
 [@vittinghoff2e, Section 11.6].

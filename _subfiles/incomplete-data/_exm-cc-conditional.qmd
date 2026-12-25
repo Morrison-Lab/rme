@@ -2,7 +2,7 @@
 #### Group means among the complete cases
 
 @fig-cc-conditional shows the mean year 1 LDL in each baseline group.
-Under the mechanism of @exm-mar,
+Under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
 the [complete cases](#def-complete-case) have the same group [means](@pds:def-expectation) as all women,
 as @thm-cc-conditional says.
 Under the mechanism of @exm-mnar,
@@ -42,10 +42,7 @@ lapply(
 ) |>
   dplyr::bind_rows() |>
   dplyr::mutate(
-    baseline = factor(
-      baseline,
-      levels = c("low baseline LDL", "high baseline LDL")
-    )
+    baseline = factor(baseline, levels = unique(baseline))
   ) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = baseline, y = mean, colour = women, shape = women) +
@@ -66,7 +63,7 @@ lapply(
 ```
 
 Mean year 1 LDL by baseline LDL,
-among all women and among the [complete cases](#def-complete-case) under two missing-data mechanisms.
+among all women and among the [complete cases](#def-complete-case) under two [missing-data mechanisms](#def-missing-data-mechanism).
 
 :::
 :::

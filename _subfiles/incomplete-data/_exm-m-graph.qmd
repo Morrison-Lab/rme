@@ -77,7 +77,7 @@ ggplot2::ggplot(m_graph_arrows) +
   )
 ```
 
-[Missingness graphs](#def-m-graph) for three missing-data mechanisms.
+[Missingness graphs](#def-m-graph) for three [missing-data mechanisms](#def-missing-data-mechanism).
 $\Predvar$ is fully observed,
 $\Outvar$ has missing values,
 $R$ is its [observation indicator](#def-observation-indicator),

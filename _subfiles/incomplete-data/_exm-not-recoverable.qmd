@@ -26,7 +26,7 @@ Two [populations](@sds:def-population) could give the same recorded [data](@sds:
 `r sprintf("%.1f", 100 * seen_low)`% observed low values,
 and `r sprintf("%.1f", 100 * (1 - pr_seen))`% missing values.
 No function of the recorded data can return a different answer for each population,
-so the [proportion](@mds:def-proportion) with $\Outvar = 1$ isn't [recoverable](#def-recoverable) when the mechanism could be either one.
+so the [proportion](@mds:def-proportion) with $\Outvar = 1$ isn't [recoverable](#def-recoverable) when the [mechanism](#def-missing-data-mechanism) could be either one.
 
 :::{#fig-not-recoverable}
 
