@@ -1,0 +1,75 @@
+:::{#exm-prediction-interval-bw}
+#### Prediction interval for one new baby
+
+For a new boy born at 40 weeks,
+we apply @thm-prediction-interval to the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+and compare the result with `predict(interval = "prediction")`.
+
+```{r}
+#| label: prediction-interval-bw
+#| code-fold: show
+x <- tibble(age = 40, sex = "male")
+x_mean <- predict(bw_lm2, newdata = x, se.fit = TRUE)
+se_pred <- sqrt(sigma(bw_lm2)^2 + x_mean$se.fit^2)
+t_crit <- qt(0.975, df = df.residual(bw_lm2))
+pi_by_hand <- x_mean$fit + c(-1, 1) * t_crit * se_pred
+pi_by_hand
+bw_lm2 |>
+  predict(newdata = x, interval = "prediction")
+```
+
+The [predicted value](#def-predicted-value) is `r format(round(x_mean$fit), big.mark = ",")` g,
+the [estimated standard error](@sds:def-estimated-standard-error) of the [prediction error](@pds:def-prediction-error) is `r round(se_pred)` g,
+and $t_{`r df.residual(bw_lm2)`}(0.975) = `r round(t_crit, 2)`$.
+The 95% [prediction interval](@sds:def-prediction-interval) is therefore
+`r format(round(pi_by_hand[1]), big.mark = ",")` to `r format(round(pi_by_hand[2]), big.mark = ",")` g,
+the same as from `predict()`.
+
+This [prediction interval](@sds:def-prediction-interval) is for the birthweight of one baby.
+The 95% [confidence interval](@sds:def-confidence-interval) for the *[mean](@pds:def-expectation)* birthweight of boys born at 40 weeks (@exm-ci-mean) is much narrower.
+@fig-prediction-interval-bw compares the two.
+
+::: {#fig-prediction-interval-bw}
+
+```{r}
+#| label: prediction-interval-bw-plot
+#| fig-alt: >-
+#|   Birthweights in grams of the boys in the data
+#|   against gestational age in weeks, as points.
+#|   At 40 weeks, a long thin vertical bar
+#|   shows the 95% prediction interval,
+#|   and a thick bar less than half as long, with the same center,
+#|   shows the 95% confidence interval for the mean.
+bw_intervals <- rbind(
+  predict(bw_lm2, newdata = x, interval = "prediction"),
+  predict(bw_lm2, newdata = x, interval = "confidence")
+) |>
+  as.data.frame() |>
+  dplyr::mutate(interval = c("Prediction (one boy)", "Confidence (mean)"))
+ggplot2::ggplot() +
+  ggplot2::geom_point(
+    data = dplyr::filter(bw, sex == "male"),
+    ggplot2::aes(x = age, y = weight)
+  ) +
+  ggplot2::geom_linerange(
+    data = bw_intervals,
+    ggplot2::aes(
+      x = 40, ymin = lwr, ymax = upr,
+      color = interval, linewidth = interval
+    ),
+    alpha = 0.6
+  ) +
+  ggplot2::scale_linewidth_manual(values = c(5, 1.5)) +
+  ggplot2::labs(
+    x = "Gestational age (weeks)",
+    y = "Birthweight (g)",
+    color = "95% interval",
+    linewidth = "95% interval"
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Birthweights of the boys in the [data](@sds:def-data-set), with both 95% [intervals](@mcs:def-interval) for boys born at 40 weeks
+
+:::
+:::
