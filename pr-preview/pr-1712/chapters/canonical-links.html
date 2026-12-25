@@ -230,6 +230,16 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -239,26 +249,6 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -270,6 +260,16 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -279,6 +279,46 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -300,16 +340,6 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -319,36 +349,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -651,6 +651,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/count-regression.html">
  <span class="dropdown-text">Count Regression</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/overdispersion-excess-zeros.html">
+ <span class="dropdown-text">Overdispersion and Excess Zeros</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Model Building and Extensions</li>
         <li>
@@ -662,12 +666,20 @@ window.Quarto = {
  <span class="dropdown-text">Predictor Selection</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../chapters/automated-predictor-selection.html">
+ <span class="dropdown-text">Automated Predictor Selection</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
  <span class="dropdown-text">Multilevel Models</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/generalized-additive-models.html">
  <span class="dropdown-text">Generalized Additive Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/spatial-statistics.html">
+ <span class="dropdown-text">Spatial Statistics</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Survival Analysis</li>
@@ -698,6 +710,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/additive-hazards-models.html">
  <span class="dropdown-text">Additive Hazards Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/causal-hazard-contrasts.html">
+ <span class="dropdown-text">Causal Effects and Hazards</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/parametric-survival-models.html">
@@ -922,6 +938,12 @@ window.Quarto = {
  <span class="menu-text">Models for Count Outcomes</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/overdispersion-excess-zeros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overdispersion and Excess Zeros</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -944,6 +966,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/automated-predictor-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated Predictor Selection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Introduction to Multi-level Models</span></a>
   </div>
@@ -952,6 +980,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/generalized-additive-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generalized Additive Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial Statistics</span></a>
   </div>
 </li>
       </ul>
@@ -1002,6 +1036,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/additive-hazards-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Additive Hazards Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/causal-hazard-contrasts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Causal Effects and Hazards</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1107,7 +1147,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 1:50:38 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 5:20:59 (UTC)</p>
     </div>
   </div>
   
@@ -2141,12 +2181,10 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 <div class="callout-body-container callout-body">
 <div id="exr-prac-canonical-link" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Canonical link functions)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[1]</a></span>, Chapter 3, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[2]</a></span>, Chapter 5)</p>
-<p>The <em>canonical link</em> for a distribution in the exponential family is the link <span class="math inline">\(g(\cdot)\)</span> such that <span class="math inline">\(g(\mu) = \theta\)</span>, where <span class="math inline">\(\theta\)</span> is the natural parameter (see <a href="../chapters/canonical-links.html#sec-canonical-link">Canonical links</a>).</p>
-<p>For each listed distribution, state the canonical link function and the corresponding variance function <span class="math inline">\(V(\mu)\)</span>, where <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)\)</span> and <span class="math inline">\(\phi\)</span> is the dispersion parameter:</p>
-<p><strong>(a)</strong> <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span></p>
-<p><strong>(b)</strong> <span class="math inline">\(Y \sim \operatorname{Bernoulli}(\pi)\)</span></p>
-<p><strong>(c)</strong> <span class="math inline">\(Y \sim \operatorname{N}(\mu, \sigma^2)\)</span></p>
-<p><strong>(d)</strong> <span class="math inline">\(Y \sim \text{Gamma}(\mu, \phi)\)</span>, with mean <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span></p>
+<p>The <em>canonical link</em> for a distribution in the exponential family is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a> <span class="math inline">\({g\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> such that <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \theta\)</span>, where <span class="math inline">\(\theta\)</span> is the <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter" class="cross-site-xref">natural parameter</a> (see <a href="../chapters/canonical-links.html#sec-canonical-link">Canonical links</a>).</p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the distribution has the form <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)\)</span>, where <span class="math inline">\(V\)</span> is the <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> and <span class="math inline">\(\phi\)</span> is the <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a>.</p>
+<p>Consider <span class="math inline">\(Y\sim \operatorname{Pois}(\mu)\)</span>.</p>
+<p>State the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link function</a> and the corresponding variance function.</p>
 </div>
 </div>
 </div>
@@ -2164,62 +2202,128 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 <div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead><tr class="header">
-<th>Distribution</th>
-<th>Canonical link</th>
-<th>Variance function <span class="math inline">\(V(\mu)\)</span>
-</th>
-<th><span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi V(\mu)\)</span></th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>(a) Poisson</td>
-<td><span class="math inline">\(g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span></td>
-<td><span class="math inline">\(V(\mu) = \mu\)</span></td>
-<td>
-<span class="math inline">\(\phi = 1\)</span> (fixed)</td>
-</tr>
-<tr class="even">
-<td>(b) Bernoulli</td>
-<td>
-<span class="math inline">\(g(\pi) = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}\)</span> (logit)</td>
-<td><span class="math inline">\(V(\pi) = \pi(1-\pi)\)</span></td>
-<td>
-<span class="math inline">\(\phi = 1\)</span> (fixed)</td>
-</tr>
-<tr class="odd">
-<td>(c) Normal</td>
-<td>
-<span class="math inline">\(g(\mu) = \mu\)</span> (identity)</td>
-<td><span class="math inline">\(V(\mu) = 1\)</span></td>
-<td><span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2\)</span></td>
-</tr>
-<tr class="even">
-<td>(d) Gamma</td>
-<td>
-<span class="math inline">\(g(\mu) = -1/\mu\)</span> (inverse)</td>
-<td><span class="math inline">\(V(\mu) = \mu^2\)</span></td>
-<td><span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>Notes:</p>
-<ul>
-<li><p>For the Poisson distribution, the variance equals the mean. Overdispersion occurs when the empirical variance exceeds the mean.</p></li>
-<li><p>For the Bernoulli distribution, the variance is maximized at <span class="math inline">\(\pi = 0.5\)</span>.</p></li>
-<li><p>For the Normal distribution, the variance does not depend on the mean; the dispersion parameter <span class="math inline">\(\phi = \sigma^2\)</span>.</p></li>
-<li><p>For the Gamma distribution, the coefficient of variation <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is constant.</p></li>
-<li><p>The sign of the Gamma canonical link is a convention: <span class="math inline">\(\theta = -1/\mu\)</span> in the density’s natural parameterization, while R’s <code><a href="https://rdrr.io/r/stats/family.html">Gamma()</a></code> family uses <span class="math inline">\(1/\mu\)</span> as its default inverse link. Either way, the linear predictor can produce a negative <span class="math inline">\(\mu\)</span>.</p></li>
-</ul>
-<p>The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures <span class="math inline">\(\mu &gt; 0\)</span> and gives interpretable multiplicative effects.</p>
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>, and the <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> is <span class="math inline">\(V(\mu) = \mu\)</span>.</p>
+<p>The <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span> (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect --></p>
+<p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a>, the variance equals the mean. Overdispersion occurs when the empirical variance exceeds the mean.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-bernoulli" class="quarto-xref">Exercise&nbsp;2</a> (Canonical link of the Bernoulli distribution)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-prac-canonical-link-bernoulli" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Canonical link of the Bernoulli distribution)</strong></span> Consider <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
+<p>State the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link function</a> and the corresponding <a href="../chapters/canonical-links.html#def-variance-function">variance function</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <!-- check-forward-crossrefs: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <span class="math inline">\({g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}\)</span>, and the <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> is <span class="math inline">\(V(\pi) = \pi(1-\pi)\)</span>.</p>
+<p>The <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span> (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect --></p>
+<p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is maximized at <span class="math inline">\(\pi= 0.5\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-normal" class="quarto-xref">Exercise&nbsp;3</a> (Canonical link of the Gaussian distribution)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-prac-canonical-link-normal" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Canonical link of the Gaussian distribution)</strong></span> Consider <span class="math inline">\(Y\sim \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
+<p>State the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link function</a> and the corresponding <a href="../chapters/canonical-links.html#def-variance-function">variance function</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \mu\)</span> (identity), <!-- check-term-links: allow: "identity" names the identity link, not an algebraic identity --> and the <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> is <span class="math inline">\(V(\mu) = 1\)</span>.</p>
+<p>The <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = \sigma^2\)</span>, so <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> does not depend on the mean.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-gamma" class="quarto-xref">Exercise&nbsp;4</a> (Canonical link of the gamma distribution)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-prac-canonical-link-gamma" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Canonical link of the gamma distribution)</strong></span> Consider <span class="math inline">\(Y\sim \text{Gamma}(\mu, \phi)\)</span> with mean <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span>. <!-- check-term-links: allow: "and shape" is ordinary English here --></p>
+<p>State the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link function</a> and the corresponding <a href="../chapters/canonical-links.html#def-variance-function">variance function</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = -1/\mu\)</span> (inverse), <!-- check-term-links: allow: "inverse" here means the reciprocal --> and the <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> is <span class="math inline">\(V(\mu) = \mu^2\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">Gamma distribution</a>, the coefficient of variation <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is constant. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient --></p>
+<p>The sign of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">Gamma</a> <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> is a convention: <span class="math inline">\(\theta= -1/\mu\)</span> in the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a>’s natural parameterization, while R’s <code><a href="https://rdrr.io/r/stats/family.html">Gamma()</a></code> family uses <span class="math inline">\(1/\mu\)</span> as its default <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link</a>. Either way, the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> can produce a negative <span class="math inline">\(\mu\)</span>.</p>
+<p>The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures a positive mean and gives interpretable multiplicative effects.</p>
 </div>
 </div>
 </div>
@@ -2616,6 +2720,12 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       var copy = list.cloneNode(true);
       copy.querySelectorAll("[id]").forEach(function (el) {
         el.removeAttribute("id");
+      });
+
+      // Quarto opens a collapsed sublist in the original as the reader scrolls,
+      // but it doesn't know about this copy, so open every sublist here.
+      copy.querySelectorAll("ul.collapse").forEach(function (el) {
+        el.classList.remove("collapse");
       });
 
       var nav = document.createElement("nav");

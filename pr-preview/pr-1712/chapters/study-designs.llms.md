@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-25: 1:50:38 (UTC)
+Last modified: 2026-12-25: 5:20:59 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -89,7 +89,7 @@ legend_text_size <- 9
 run_graphs <- TRUE
 ```
 
-The way that a study chooses its participants determines which [measures of association](../chapters/binary-outcome-associations.llms.md) it can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). Two designs are often misread: [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) and cross-sectional studies.
+The way that a study chooses its participants determines which [measures of association](../chapters/binary-outcome-associations.llms.md) it can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). Two designs are often misread: [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) and cross-sectional studies. Before those two, we look at studies that follow people forward in time.
 
 > **NOTE:**
 >
@@ -98,7 +98,124 @@ The way that a study chooses its participants determines which [measures of asso
 > - [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) and [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 > - [odds](../chapters/binary-outcome-associations.llms.md#def-odds) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR)
 
-# 1 Case-control studies
+# 1 Studies that follow people over time
+
+Some studies follow people forward from an exposure to an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). In a [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct), the investigators assign the exposure by [random choice](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). In a prospective cohort study, the investigators record exposures that they didn’t assign.
+
+Show R code
+
+``` downlit
+data(drug6mp, package = "KMsurv")
+heart <- survival::heart
+n_shown <- 30
+early_days <- 60
+shown <- heart |>
+  filter(id <= n_shown) |>
+  mutate(status = ifelse(transplant == 1, "After transplant", "No transplant yet"))
+never <- shown |>
+  filter(!any(transplant == 1), .by = id)
+n_never <- nrow(never)
+n_early <- sum(never$event == 1 & never$stop <= early_days)
+```
+
+> **NOTE:**
+>
+> **Definition 1 (Swimmer plot, swimmer chart)**  
+>
+> A **swimmer plot**, also called a **swimmer chart**, has one horizontal bar for each person. The bar’s length is the time that the person was followed. Colors and symbols on the bar show what happened to the person, and when [\[1\]](#ref-swimplot).
+
+> **NOTE:**
+>
+> **Example 1 (Time in remission in the 6-MP trial)** Freireich et al. [\[2\]](#ref-freireich1963effect) studied children whose acute leukemia was in remission. In each of 21 pairs of children, a [random choice](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) assigned one child to the drug 6-mercaptopurine (6-MP), and the other to a placebo. Each child was followed until the leukemia came back (a relapse) or the study ended.
+>
+> [Figure 1](#fig-swimmer-trial) shows every child. All 21 children in the placebo arm relapsed, compared with 9 in the 6-MP arm. The bars that end in a triangle belong to children who were still in remission when they were last seen, so their remissions lasted longer than the bars show.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > children <- bind_rows(
+> >   "Placebo" = tibble(weeks = drug6mp$t1, relapsed = TRUE),
+> >   "6-MP" = tibble(weeks = drug6mp$t2, relapsed = drug6mp$relapse == 1),
+> >   .id = "arm"
+> > ) |>
+> >   arrange(weeks, desc(relapsed)) |>
+> >   mutate(
+> >     child = row_number(),
+> >     arm = factor(arm, levels = c("Placebo", "6-MP")),
+> >     last_seen = ifelse(relapsed, "Relapse", "Still in remission")
+> >   )
+> > ggplot(children) +
+> >   aes(x = weeks, y = factor(child)) +
+> >   geom_col(aes(fill = arm), width = 0.7, show.legend = FALSE) +
+> >   geom_point(aes(shape = last_seen), size = 2) +
+> >   facet_wrap(vars(arm), scales = "free_y") +
+> >   scale_shape_manual(values = c("Relapse" = 4, "Still in remission" = 17)) +
+> >   scale_fill_manual(values = c("Placebo" = "#E69F00", "6-MP" = "#56B4E9")) +
+> >   labs(x = "Weeks since the start of follow-up", y = "Child", shape = NULL) +
+> >   theme_bw() +
+> >   theme(
+> >     axis.text.y = element_blank(),
+> >     axis.ticks.y = element_blank(),
+> >     panel.grid.major.y = element_blank(),
+> >     legend.position = "bottom"
+> >   )
+> > ```
+> >
+> > [![Two panels of horizontal bars, one bar per child, sorted by length. In the placebo panel every bar ends in a relapse, and only two pass 20 weeks. In the 6-MP panel the bars are longer, up to 35 weeks, and more than half end in a triangle for a child still in remission.](study-designs_files/figure-html/swimmer-trial-1.png)](study-designs_files/figure-html/swimmer-trial-1.png "Figure 1: Swimmer plot of the 6-MP trial. Each bar is one child’s time in remission.")
+> >
+> > Figure 1: [Swimmer plot](#def-swimmer-plot) of the 6-MP trial. Each bar is one child’s time in remission.
+
+> **NOTE:**
+>
+> **Example 2 (Waiting for a heart transplant)** Crowley and Hu [\[3\]](#ref-crowley1977covariance) studied 103 patients who were accepted into the Stanford heart transplant program. Each patient was followed from acceptance, whether or not a donor heart was found. [Figure 2](#fig-swimmer-cohort) shows the 30 patients with the lowest patient numbers.
+>
+> Exposure changes during [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) in this cohort, and a [swimmer plot](#def-swimmer-plot) shows when. A patient contributes time without a transplant first, and time with a transplant only after living long enough to get one. Among these 30 patients, 13 never got a transplant, and 10 of them died within 60 days of acceptance. A patient who died early had little chance to get a transplant, so many early deaths fall in the group without one. Comparing patients by whether they ever got a transplant would make transplants look better than they are, a problem known as immortal time [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) [\[4, Sec. 3.4\]](#ref-andersen2020intensity).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot(shown) +
+> >   aes(y = reorder(factor(id), stop, FUN = max)) +
+> >   geom_segment(
+> >     aes(x = start / 30.4, xend = stop / 30.4, colour = status),
+> >     linewidth = 2.5
+> >   ) +
+> >   geom_point(
+> >     data = filter(shown, event == 1),
+> >     aes(x = stop / 30.4, shape = "Death"),
+> >     size = 2
+> >   ) +
+> >   scale_shape_manual(values = c("Death" = 4)) +
+> >   scale_colour_manual(
+> >     limits = c("No transplant yet", "After transplant"),
+> >     values = c("No transplant yet" = "#E69F00", "After transplant" = "#56B4E9")
+> >   ) +
+> >   labs(
+> >     x = "Months since acceptance into the program",
+> >     y = "Patient",
+> >     colour = NULL,
+> >     shape = NULL
+> >   ) +
+> >   theme_bw() +
+> >   theme(
+> >     axis.text.y = element_blank(),
+> >     axis.ticks.y = element_blank(),
+> >     panel.grid.major.y = element_blank(),
+> >     legend.position = "bottom"
+> >   )
+> > ```
+> >
+> > [![Thirty horizontal bars, one per heart transplant patient, sorted by length. Most bars are shorter than 4 months and end in a death. Each patient with a transplant has a short segment without one first. Of the seven longest bars, from about 22 to 59 months, six are mostly time after a transplant, and one has no transplant.](study-designs_files/figure-html/swimmer-cohort-1.png)](study-designs_files/figure-html/swimmer-cohort-1.png "Figure 2: Swimmer plot of 30 patients in the Stanford heart transplant program. A bar without a cross belongs to a patient who was alive when last seen.")
+> >
+> > Figure 2: [Swimmer plot](#def-swimmer-plot) of 30 patients in the Stanford heart transplant program. A bar without a cross belongs to a patient who was alive when last seen.
+
+The R package [`swimplot`](https://cran.r-project.org/package=swimplot) also draws [swimmer plots](#def-swimmer-plot). It is built on `ggplot2`, which draws the plots on this page.
+
+# 2 Case-control studies
 
 In a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study), investigators find people who developed a disease (the *[cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case)*) and choose a comparison group (the *[controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control)*). They then compare the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of a past exposure in the two groups.
 
@@ -110,11 +227,11 @@ Investigators can choose the controls in three ways:
 - [from everyone who was in the cohort at the start](#def-case-cohort);
 - [from the person-time at risk](#def-incidence-density-sampling).
 
-Each way of choosing the controls estimates a different measure of association [\[1\]](#ref-labrecque2021casecontrol).
+Each way of choosing the controls estimates a different measure of association [\[5\]](#ref-labrecque2021casecontrol).
 
 In this section, $D$ is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a person develops the disease during the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) period, and $E$ is the event that a person is exposed.
 
-The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosenman1975coronary), which followed 3,154 men and recorded who developed coronary heart disease (CHD). The exposure is Type A behavior, and the unexposed men have Type B behavior. [Table 1](#tbl-wcgs-cohort) has the [counts](https://morrison-lab.github.io/sds/data.html#def-count) for the whole cohort, so we can check what each kind of case-control study would find in it.
+The examples use the Western Collaborative Group Study (WCGS) [\[6\]](#ref-rosenman1975coronary), which followed 3,154 men and recorded who developed coronary heart disease (CHD). The exposure is Type A behavior, and the unexposed men have Type B behavior. [Table 1](#tbl-wcgs-cohort) has the [counts](https://morrison-lab.github.io/sds/data.html#def-count) for the whole cohort, so we can check what each kind of case-control study would find in it.
 
 > **NOTE:**
 >
@@ -139,17 +256,17 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 >
 > Table 1: CHD [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event), men, and [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) in the WCGS cohort, by behavior type.
 
-## 1.1 Controls without the outcome
+## 2.1 Controls without the outcome
 
 > **NOTE:**
 >
-> **Definition 1 (Case-noncase sampling)**  
+> **Definition 2 (Case-noncase sampling)**  
 >
-> In **case-noncase sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the cohort members who did not develop the disease by the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) [\[1\]](#ref-labrecque2021casecontrol), [\[3\]](#ref-wiktionary_sampling).
+> In **case-noncase sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the cohort members who did not develop the disease by the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) [\[5\]](#ref-labrecque2021casecontrol), [\[7\]](#ref-wiktionary_sampling).
 
 > **NOTE:**
 >
-> **Example 1 (Case-noncase sampling in the WCGS)**  
+> **Example 3 (Case-noncase sampling in the WCGS)**  
 >
 > Suppose that we study all of the men with CHD in [Table 1](#tbl-wcgs-cohort), together with a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the men without CHD. On average, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) have the same split between Type A and Type B as all of the men without CHD. So the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of Type A behavior in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), divided by the odds in the controls, [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 >
@@ -164,13 +281,13 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 >
 > This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is an [exposure odds ratio](../chapters/binary-outcome-associations.llms.md#def-exposure-OR). Because [odds ratios are reversible](../chapters/binary-outcome-associations.llms.md#thm-or-swap), it equals the [disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR).
 
-## 1.2 Controls from the whole cohort
+## 2.2 Controls from the whole cohort
 
 > **NOTE:**
 >
-> **Definition 2 (Case-cohort sampling)**  
+> **Definition 3 (Case-cohort sampling)**  
 >
-> In **case-cohort sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of everyone who was in the cohort at the start of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), whether or not they later developed the disease [\[1\]](#ref-labrecque2021casecontrol), [\[3\]](#ref-wiktionary_sampling).
+> In **case-cohort sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of everyone who was in the cohort at the start of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), whether or not they later developed the disease [\[5\]](#ref-labrecque2021casecontrol), [\[7\]](#ref-wiktionary_sampling).
 
 > **NOTE:**
 >
@@ -215,7 +332,7 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 
 > **NOTE:**
 >
-> **Example 2 (Case-cohort sampling in the WCGS)**  
+> **Example 4 (Case-cohort sampling in the WCGS)**  
 >
 > Suppose instead that the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of all of the men in [Table 1](#tbl-wcgs-cohort). Some of these controls may also be [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case). On average, the controls have the same split between Type A and Type B as the whole cohort, so the study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 >
@@ -239,13 +356,13 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 > \end{aligned}
 > \tag{5}$$
 
-## 1.3 Controls from the person-time at risk
+## 2.3 Controls from the person-time at risk
 
 > **NOTE:**
 >
-> **Definition 3 (Incidence-density sampling)**  
+> **Definition 4 (Incidence-density sampling)**  
 >
-> In **incidence-density sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the cohort’s [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk): each person’s chance of selection is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the time that they spent at risk of the disease [\[1\]](#ref-labrecque2021casecontrol), [\[3\]](#ref-wiktionary_sampling).
+> In **incidence-density sampling**, the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the cohort’s [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/intro-to-survival-analysis.llms.md#def-number-at-risk): each person’s chance of selection is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the time that they spent at risk of the disease [\[5\]](#ref-labrecque2021casecontrol), [\[7\]](#ref-wiktionary_sampling).
 
 > **NOTE:**
 >
@@ -281,7 +398,7 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 
 > **NOTE:**
 >
-> **Example 3 (Incidence-density sampling in the WCGS)**  
+> **Example 5 (Incidence-density sampling in the WCGS)**  
 >
 > Suppose that the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in [Table 1](#tbl-wcgs-cohort). On average, the controls have the same split between Type A and Type B as the cohort’s [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), so the study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 >
@@ -296,13 +413,13 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 >
 > By [Theorem 2](#thm-incidence-density-sampling), this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) for CHD, comparing Type A with Type B behavior.
 
-## 1.4 Reporting the right measure
+## 2.4 Reporting the right measure
 
 > **NOTE:**
 >
-> **Example 4 (The three measures move apart when the disease is common)** In the WCGS, the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (2.37), [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) (2.22), and [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (2.34) are close to each other, because only 8% of the men developed CHD.
+> **Example 6 (The three measures move apart when the disease is common)** In the WCGS, the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (2.37), [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) (2.22), and [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (2.34) are close to each other, because only 8% of the men developed CHD.
 >
-> [Figure 1](#fig-three-ratios) shows what happens for a more common disease. Here the exposure always doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), each group has a constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), and everyone is followed until they develop the disease or the period ends.
+> [Figure 3](#fig-three-ratios) shows what happens for a more common disease. Here the exposure always doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), each group has a constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), and everyone is followed until they develop the disease or the period ends.
 >
 > Show R code
 >
@@ -354,17 +471,17 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three curves against the risk in the unexposed group, from 1% to 45%. All start near 2 on the left. The risk ratio stays flat at 2. The rate ratio rises slowly to about 4. The odds ratio rises fastest, passing 10 near the right edge.](study-designs_files/figure-html/three-ratios-plot-1.png)](study-designs_files/figure-html/three-ratios-plot-1.png "Figure 1: The odds ratio, rate ratio, and risk ratio for an exposure that doubles the risk, by the risk in the unexposed group. The legend names the control sampling that estimates each measure. ")
+> > [![Three curves against the risk in the unexposed group, from 1% to 45%. All start near 2 on the left. The risk ratio stays flat at 2. The rate ratio rises slowly to about 4. The odds ratio rises fastest, passing 10 near the right edge.](study-designs_files/figure-html/three-ratios-plot-1.png)](study-designs_files/figure-html/three-ratios-plot-1.png "Figure 3: The odds ratio, rate ratio, and risk ratio for an exposure that doubles the risk, by the risk in the unexposed group. The legend names the control sampling that estimates each measure. ")
 > >
-> > Figure 1: The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio), and [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) for an exposure that doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), by the risk in the unexposed group. The legend names the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) sampling that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each measure.
+> > Figure 3: The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio), and [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) for an exposure that doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), by the risk in the unexposed group. The legend names the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) sampling that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each measure.
 >
 > When the risk in the unexposed group is 1%, the odds ratio is 2.02 and the rate ratio is 2.01. When that risk is 40%, the odds ratio is 6 and the rate ratio is 3.2, although the risk ratio is still 2.
 
 > **NOTE:**
 >
-> *Remark 2* (Logistic regression doesn’t always give a disease odds ratio). We can analyze any of these studies with [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), using case or [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The exponentiated [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the exposure is then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) divided by the exposure odds in the controls. Its interpretation depends on how the controls were chosen: for a [case-cohort sample](#def-case-cohort), it is a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) and not a [disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR) [\[1\]](#ref-labrecque2021casecontrol).
+> *Remark 2* (Logistic regression doesn’t always give a disease odds ratio). We can analyze any of these studies with [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), using case or [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The exponentiated [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the exposure is then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) divided by the exposure odds in the controls. Its interpretation depends on how the controls were chosen: for a [case-cohort sample](#def-case-cohort), it is a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) and not a [disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR) [\[5\]](#ref-labrecque2021casecontrol).
 >
-> Labrecque et al. [\[1\]](#ref-labrecque2021casecontrol) reviewed 20 highly cited [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study): 19 of them reported an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), but only 4 used a design that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) one, while 13 used a design that estimates a [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).
+> Labrecque et al. [\[5\]](#ref-labrecque2021casecontrol) reviewed 20 highly cited [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study): 19 of them reported an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), but only 4 used a design that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) one, while 13 used a design that estimates a [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).
 
 > **NOTE:**
 >
@@ -376,23 +493,23 @@ The examples use the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosen
 >
 > *Solution 3* (Naming the measure that a study estimates). This study uses [case-cohort sampling](#def-case-cohort), because its [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) come from everyone who was in the cohort at the start. So it [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR), as [Theorem 1](#thm-case-cohort) says: the one-year [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of stroke in members with high blood pressure, divided by the one-year risk in members without it.
 
-## 1.5 Individually matched controls
+## 2.5 Individually matched controls
 
 > **TIP:**
 >
-> David Rocke’s [Epi 204 lecture on 20 April 2021](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4) covers this topic ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture7ConditionalLikelihood.pdf)) [\[4\]](#ref-rocke2021epi204).
+> David Rocke’s [Epi 204 lecture on 20 April 2021](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4) covers this topic ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture7ConditionalLikelihood.pdf)) [\[8\]](#ref-rocke2021epi204).
 
 Investigators often choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who resemble a particular case, for example in age or in the hospital that treated them. The analysis has to take that choice into account.
 
 > **NOTE:**
 >
-> **Definition 4 (Matched set)**  
+> **Definition 5 (Matched set)**  
 >
-> A **matched set** is a case together with the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who were chosen for that case because they have the same values of some variables [\[5\]](#ref-wiktionary_matched), [\[6\]](#ref-wiktionary_set).
+> A **matched set** is a case together with the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who were chosen for that case because they have the same values of some variables [\[9\]](#ref-wiktionary_matched), [\[10\]](#ref-wiktionary_set).
 
 > **NOTE:**
 >
-> **Example 5 (Secondary infertility after abortion)** Trichopoulos et al. [\[7\]](#ref-trichopoulos1976induced) studied women in Athens with secondary infertility. For each case, the investigators looked for two healthy [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) from the same hospital with the same age, parity, and level of education. The R dataset `infert` has the [matched sets](#def-matched-set). [Table 2](#tbl-matched-sets) shows the first two of them.
+> **Example 7 (Secondary infertility after abortion)** Trichopoulos et al. [\[11\]](#ref-trichopoulos1976induced) studied women in Athens with secondary infertility. For each case, the investigators looked for two healthy [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) from the same hospital with the same age, parity, and level of education. The R dataset `infert` has the [matched sets](#def-matched-set). [Table 2](#tbl-matched-sets) shows the first two of them.
 >
 > > **NOTE:**
 > >
@@ -427,9 +544,9 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 
 > **NOTE:**
 >
-> **Definition 5 (Logistic model for matched sets)** Let $Y_{sj}$ be 1 if person $j$ in [matched set](#def-matched-set) $s$ is a case, and 0 otherwise. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}$ be that person’s [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $\pi_{sj} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y_{sj} = 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}\right)\mathclose{}}$.
+> **Definition 6 (Logistic model for matched sets)** Let $Y_{sj}$ be 1 if person $j$ in [matched set](#def-matched-set) $s$ is a case, and 0 otherwise. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}$ be that person’s [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $\pi_{sj} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y_{sj} = 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}\right)\mathclose{}}$.
 >
-> The **logistic model for matched sets** gives each set its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\alpha_s$, and uses the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in every set [\[5\]](#ref-wiktionary_matched), [\[8\]](#ref-wiktionary_logistic), [\[9\]](#ref-wiktionary_model), [\[10\]](#ref-wiktionary_sets):
+> The **logistic model for matched sets** gives each set its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\alpha_s$, and uses the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in every set [\[9\]](#ref-wiktionary_matched), [\[12\]](#ref-wiktionary_logistic), [\[13\]](#ref-wiktionary_model), [\[14\]](#ref-wiktionary_sets):
 >
 > $${\operatorname{logit}\mathopen{}\left\{\pi_{sj}\right\}\mathclose{}} = \alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \tag{9}$$
@@ -493,11 +610,11 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 
 > **NOTE:**
 >
-> **Example 6 (A set with one exposed person)** A [matched set](#def-matched-set) has one exposed person and two unexposed people. Suppose that exposure multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of being a case by 4. By [Theorem 3](#thm-matched-set-prob), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the exposed person is the case is $4 / (4 + 1 + 1) = 2/3$. The probability is the same in a set of young women and in a set of older women, even if the two sets have very different [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+> **Example 8 (A set with one exposed person)** A [matched set](#def-matched-set) has one exposed person and two unexposed people. Suppose that exposure multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of being a case by 4. By [Theorem 3](#thm-matched-set-prob), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the exposed person is the case is $4 / (4 + 1 + 1) = 2/3$. The probability is the same in a set of young women and in a set of older women, even if the two sets have very different [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
 
 > **NOTE:**
 >
-> **Definition 6 (Conditional likelihood for matched sets)** Suppose that there are $n$ [matched sets](#def-matched-set), and let $k_s$ be the case in set $s$. The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from [Theorem 3](#thm-matched-set-prob):
+> **Definition 7 (Conditional likelihood for matched sets)** Suppose that there are $n$ [matched sets](#def-matched-set), and let $k_s$ be the case in set $s$. The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from [Theorem 3](#thm-matched-set-prob):
 >
 > $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{s=1}^{n} \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{s k_s} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \tag{13}$$
@@ -506,17 +623,17 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 
 > **NOTE:**
 >
-> **Definition 7 (Conditional logistic regression)**  
+> **Definition 8 (Conditional logistic regression)**  
 >
-> **Conditional logistic regression** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in the [logistic model for matched sets](#def-set-logistic) by the value that maximizes the [conditional likelihood](#def-matched-conditional-lik) [\[11\]](#ref-wikipedia_conditional_logistic_regression).
+> **Conditional logistic regression** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in the [logistic model for matched sets](#def-set-logistic) by the value that maximizes the [conditional likelihood](#def-matched-conditional-lik) [\[15\]](#ref-wikipedia_conditional_logistic_regression).
 
 > **NOTE:**
 >
-> *Remark 3* (The set intercept terms are a problem for maximum likelihood). An [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each set would mean 83 of them for only 248 women in [Example 5](#exm-matched-set). A larger study would have more women, but each new set would also bring a new intercept term. We don’t want to know the intercept terms themselves. [Conditional logistic regression](#def-conditional-logistic) removes them from the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik).
+> *Remark 3* (The set intercept terms are a problem for maximum likelihood). An [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each set would mean 83 of them for only 248 women in [Example 7](#exm-matched-set). A larger study would have more women, but each new set would also bring a new intercept term. We don’t want to know the intercept terms themselves. [Conditional logistic regression](#def-conditional-logistic) removes them from the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik).
 
 > **NOTE:**
 >
-> **Example 7 (Two ways to fit the infertility study)** We fit the infertility [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 5](#exm-matched-set) in two ways: by [conditional logistic regression](#def-conditional-logistic) with [`survival::clogit()`](https://rdrr.io/pkg/survival/man/clogit.html), and by ordinary [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set.
+> **Example 9 (Two ways to fit the infertility study)** We fit the infertility [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 7](#exm-matched-set) in two ways: by [conditional logistic regression](#def-conditional-logistic) with [`survival::clogit()`](https://rdrr.io/pkg/survival/man/clogit.html), and by ordinary [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set.
 >
 > Show R code
 >
@@ -558,7 +675,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > }
 > ```
 >
-> In conditional logistic regression, each additional spontaneous abortion, up to two, multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of secondary infertility by 7.3, and each additional induced abortion multiplies them by 4.1. The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are much larger in the model with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable): 25.3 and 8.9. [Figure 2](#fig-conditional-logistic) compares the two methods.
+> In conditional logistic regression, each additional spontaneous abortion, up to two, multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of secondary infertility by 7.3, and each additional induced abortion multiplies them by 4.1. The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are much larger in the model with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable): 25.3 and 8.9. [Figure 4](#fig-conditional-logistic) compares the two methods.
 >
 > > **NOTE:**
 > >
@@ -583,9 +700,9 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Estimated odds ratios with 95% confidence intervals on a log scale, for spontaneous and induced abortions. Conditional logistic regression gives about 7 and 4. Logistic regression with set indicators gives about 25 and 9.](study-designs_files/figure-html/clogit-infert-plot-1.png)](study-designs_files/figure-html/clogit-infert-plot-1.png "Figure 2: Logistic regression with set indicators gives larger odds ratios than conditional logistic regression in the infertility study.  Lines show 95% confidence intervals.")
+> > [![Estimated odds ratios with 95% confidence intervals on a log scale, for spontaneous and induced abortions. Conditional logistic regression gives about 7 and 4. Logistic regression with set indicators gives about 25 and 9.](study-designs_files/figure-html/clogit-infert-plot-1.png)](study-designs_files/figure-html/clogit-infert-plot-1.png "Figure 4: Logistic regression with set indicators gives larger odds ratios than conditional logistic regression in the infertility study.  Lines show 95% confidence intervals.")
 > >
-> > Figure 2: [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) gives larger [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) than [conditional logistic regression](#def-conditional-logistic) in the infertility study. Lines show 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 4: [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) gives larger [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) than [conditional logistic regression](#def-conditional-logistic) in the infertility study. Lines show 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
@@ -632,7 +749,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 
 > **NOTE:**
 >
-> **Example 8 (Pairs from the infertility study)** We keep each case and the first of her [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control), and compare women who had any spontaneous abortion with women who had none:
+> **Example 10 (Pairs from the infertility study)** We keep each case and the first of her [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control), and compare women who had any spontaneous abortion with women who had none:
 >
 > Show R code
 >
@@ -675,11 +792,11 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 >
 > *Remark 4* (Links to the Cox model, and limits of matching).
 >
-> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/intro-to-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[12\]](#ref-therneau2024survival).
+> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/intro-to-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[16\]](#ref-therneau2024survival).
 >
 > A matching variable has the same value for everyone in a set, so its term cancels in [Equation 10](#eq-matched-set-prob) just as the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) does. A matched study therefore can’t [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the association between a matching variable and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 
-# 2 Cross-sectional studies
+# 3 Cross-sectional studies
 
 A cross-sectional study observes each person at one time. It records who has the disease at that time, but not who develops the disease later. So it can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence), which is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of having the disease at a given time. [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is a different quantity: it is the probability of developing the disease during a period.
 
@@ -689,14 +806,14 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 
 > **NOTE:**
 >
-> **Definition 8 (Prevalence ratio)** The **prevalence ratio** compares the [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) of a disease in the exposed and unexposed groups [\[13\]](#ref-wiktionary_prevalence), [\[14\]](#ref-wiktionary_ratio):
+> **Definition 9 (Prevalence ratio)** The **prevalence ratio** compares the [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) of a disease in the exposed and unexposed groups [\[17\]](#ref-wiktionary_prevalence), [\[18\]](#ref-wiktionary_ratio):
 >
 > $${\text{ϙ}_{\pi}\mathopen{}\left(E, \neg E\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{{\Pr\mathopen{}\left(S \mid E\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(S \mid\neg E\right)\mathclose{}}}}
 > \tag{18}$$
 
 > **NOTE:**
 >
-> **Example 9 (Prevalence ratio from a survey)**  
+> **Example 11 (Prevalence ratio from a survey)**  
 >
 > Suppose that a survey finds chronic bronchitis in 60 of 400 smokers and in 60 of 600 nonsmokers. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [prevalence ratio](#def-prevalence-ratio) is:
 >
@@ -761,7 +878,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 
 > **NOTE:**
 >
-> **Example 10 (An exposure that prolongs a disease without causing it)** Suppose that exposed and unexposed people both develop a disease at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of 0.02 per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). The exposure doesn’t change the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of getting the disease. But the disease lasts 5 years on average in unexposed people, and 10 years on average in exposed people, perhaps because the exposure helps patients to live longer.
+> **Example 12 (An exposure that prolongs a disease without causing it)** Suppose that exposed and unexposed people both develop a disease at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of 0.02 per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). The exposure doesn’t change the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of getting the disease. But the disease lasts 5 years on average in unexposed people, and 10 years on average in exposed people, perhaps because the exposure helps patients to live longer.
 >
 > By [Theorem 5](#thm-prevalence-odds), the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of having the disease are:
 >
@@ -779,7 +896,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 > \end{aligned}
 > \tag{24}$$
 >
-> The [prevalence ratio](#def-prevalence-ratio) is 1.83, although the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 1. [Figure 3](#fig-prevalence-duration) shows both groups on the same curve.
+> The [prevalence ratio](#def-prevalence-ratio) is 1.83, although the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 1. [Figure 5](#fig-prevalence-duration) shows both groups on the same curve.
 >
 > > **NOTE:**
 > >
@@ -809,9 +926,9 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 > >   theme_bw()
 > > ```
 > >
-> > [![Prevalence against the mean duration of the disease, from 0 to 20 years. The curve starts at 0 and rises to about 0.29, bending slightly downward. One point marks the unexposed group at 5 years and a prevalence of 0.09, and another marks the exposed group at 10 years and a prevalence of 0.17.](study-designs_files/figure-html/prevalence-duration-plot-1.png)](study-designs_files/figure-html/prevalence-duration-plot-1.png "Figure 3: Prevalence by the mean duration of a disease, when new cases occur at the same rate in everyone.")
+> > [![Prevalence against the mean duration of the disease, from 0 to 20 years. The curve starts at 0 and rises to about 0.29, bending slightly downward. One point marks the unexposed group at 5 years and a prevalence of 0.09, and another marks the exposed group at 10 years and a prevalence of 0.17.](study-designs_files/figure-html/prevalence-duration-plot-1.png)](study-designs_files/figure-html/prevalence-duration-plot-1.png "Figure 5: Prevalence by the mean duration of a disease, when new cases occur at the same rate in everyone.")
 > >
-> > Figure 3: [Prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) by the mean duration of a disease, when new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) at the same [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in everyone.
+> > Figure 5: [Prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) by the mean duration of a disease, when new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) at the same [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in everyone.
 
 > **NOTE:**
 >
@@ -821,70 +938,86 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 
 > **NOTE:**
 >
-> *Solution 6* (Reading a prevalence ratio as a risk ratio). In general, we can’t. The [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) makes the survey represent the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), so it lets us [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [prevalence ratio](#def-prevalence-ratio). It doesn’t turn [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) into [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi). By [Theorem 5](#thm-prevalence-odds), an exposure can change the prevalence through the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), the duration of the disease, or both. [Example 10](#exm-prevalence-duration) has a prevalence ratio of 1.83 with a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) of 1.
+> *Solution 6* (Reading a prevalence ratio as a risk ratio). In general, we can’t. The [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) makes the survey represent the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), so it lets us [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [prevalence ratio](#def-prevalence-ratio). It doesn’t turn [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) into [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi). By [Theorem 5](#thm-prevalence-odds), an exposure can change the prevalence through the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), the duration of the disease, or both. [Example 12](#exm-prevalence-duration) has a prevalence ratio of 1.83 with a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) of 1.
 >
 > The prevalence ratio is close to a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) only under extra assumptions:
 >
 > - *The conditions of [Theorem 5](#thm-prevalence-odds) hold in each group.* In particular, prevalence is stable over time.
 > - *The mean duration is the same in both groups.* The durations then cancel, so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the prevalence [odds](../chapters/binary-outcome-associations.llms.md#def-odds) equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).
-> - *The disease is rare in both groups.* [Odds ratios are close to ratios of probabilities](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr) for rare [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event). [Figure 1](#fig-three-ratios) shows that rate ratios are also close to risk ratios when the risks are small.
+> - *The disease is rare in both groups.* [Odds ratios are close to ratios of probabilities](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr) for rare [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event). [Figure 3](#fig-three-ratios) shows that rate ratios are also close to risk ratios when the risks are small.
 > - *The exposure came before the disease.* In a cross-sectional study, the disease may have changed the exposure instead.
 
 # References
 
 \[1\]
 
-J. A. Labrecque, M. M. G. Hunink, M. A. Ikram, and M. K. Ikram, “Do case-control studies always estimate odds ratios?” *American Journal of Epidemiology*, vol. 190, no. 2, pp. 318–321, 2021, doi: [10.1093/aje/kwaa167](https://doi.org/10.1093/aje/kwaa167).
+J. Weiss and W. Xu, *Swimplot: Tools for creating swimmers plots using ’ggplot2’*. 2021. doi: [10.32614/CRAN.package.swimplot](https://doi.org/10.32614/CRAN.package.swimplot).
 
 \[2\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
 
 \[3\]
 
-Wiktionary contributors, “Sampling — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sampling>
+J. Crowley and M. Hu, “Covariance analysis of heart transplant survival data,” *Journal of the American Statistical Association*, vol. 72, no. 357, pp. 27–36, 1977, doi: [10.1080/01621459.1977.10479903](https://doi.org/10.1080/01621459.1977.10479903).
 
 \[4\]
 
-D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+P. K. Andersen *et al.*, “Analysis of time-to-event for observational studies: Guidance to the use of intensity models.” 2020. doi: [10.48550/arXiv.2005.13271](https://doi.org/10.48550/arXiv.2005.13271).
 
 \[5\]
 
-Wiktionary contributors, “Matched — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/matched>
+J. A. Labrecque, M. M. G. Hunink, M. A. Ikram, and M. K. Ikram, “Do case-control studies always estimate odds ratios?” *American Journal of Epidemiology*, vol. 190, no. 2, pp. 318–321, 2021, doi: [10.1093/aje/kwaa167](https://doi.org/10.1093/aje/kwaa167).
 
 \[6\]
 
-Wiktionary contributors, “Set — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set>
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[7\]
 
-D. Trichopoulos, N. Handanos, J. Danezis, A. Kalandidi, and V. Kalapothaki, “Induced abortion and secondary infertility,” *BJOG: An International Journal of Obstetrics & Gynaecology*, vol. 83, no. 8, pp. 645–650, 1976, doi: [10.1111/j.1471-0528.1976.tb00904.x](https://doi.org/10.1111/j.1471-0528.1976.tb00904.x).
+Wiktionary contributors, “Sampling — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sampling>
 
 \[8\]
 
-Wiktionary contributors, “Logistic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic>
+D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
 
 \[9\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Matched — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/matched>
 
 \[10\]
 
-Wiktionary contributors, “Sets — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sets>
+Wiktionary contributors, “Set — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set>
 
 \[11\]
 
-Wikipedia contributors, “Conditional logistic regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_logistic_regression>
+D. Trichopoulos, N. Handanos, J. Danezis, A. Kalandidi, and V. Kalapothaki, “Induced abortion and secondary infertility,” *BJOG: An International Journal of Obstetrics & Gynaecology*, vol. 83, no. 8, pp. 645–650, 1976, doi: [10.1111/j.1471-0528.1976.tb00904.x](https://doi.org/10.1111/j.1471-0528.1976.tb00904.x).
 
 \[12\]
 
-T. M. Therneau, *survival: Survival analysis*. 2024. Available: <https://CRAN.R-project.org/package=survival>
+Wiktionary contributors, “Logistic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic>
 
 \[13\]
 
-Wiktionary contributors, “Prevalence — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prevalence>
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[14\]
+
+Wiktionary contributors, “Sets — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sets>
+
+\[15\]
+
+Wikipedia contributors, “Conditional logistic regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_logistic_regression>
+
+\[16\]
+
+T. M. Therneau, *survival: Survival analysis*. 2024. Available: <https://CRAN.R-project.org/package=survival>
+
+\[17\]
+
+Wiktionary contributors, “Prevalence — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prevalence>
+
+\[18\]
 
 Wiktionary contributors, “Ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/ratio>
 

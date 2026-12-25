@@ -87,7 +87,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/midterm-2-review-session.html" rel="next">
-<link href="../chapters/additive-hazards-models.html" rel="prev">
+<link href="../chapters/causal-hazard-contrasts.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -230,6 +230,16 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -240,6 +250,46 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -249,6 +299,16 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -270,26 +330,6 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -299,46 +339,6 @@ div.callout-tbl.callout-style-default .callout-header {
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -651,6 +651,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/count-regression.html">
  <span class="dropdown-text">Count Regression</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/overdispersion-excess-zeros.html">
+ <span class="dropdown-text">Overdispersion and Excess Zeros</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Model Building and Extensions</li>
         <li>
@@ -662,12 +666,20 @@ window.Quarto = {
  <span class="dropdown-text">Predictor Selection</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../chapters/automated-predictor-selection.html">
+ <span class="dropdown-text">Automated Predictor Selection</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
  <span class="dropdown-text">Multilevel Models</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/generalized-additive-models.html">
  <span class="dropdown-text">Generalized Additive Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/spatial-statistics.html">
+ <span class="dropdown-text">Spatial Statistics</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Survival Analysis</li>
@@ -698,6 +710,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/additive-hazards-models.html">
  <span class="dropdown-text">Additive Hazards Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/causal-hazard-contrasts.html">
+ <span class="dropdown-text">Causal Effects and Hazards</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/parametric-survival-models.html">
@@ -922,6 +938,12 @@ window.Quarto = {
  <span class="menu-text">Models for Count Outcomes</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/overdispersion-excess-zeros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overdispersion and Excess Zeros</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -944,6 +966,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/automated-predictor-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated Predictor Selection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Introduction to Multi-level Models</span></a>
   </div>
@@ -952,6 +980,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/generalized-additive-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generalized Additive Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial Statistics</span></a>
   </div>
 </li>
       </ul>
@@ -1002,6 +1036,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/additive-hazards-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Additive Hazards Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/causal-hazard-contrasts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Causal Effects and Hazards</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1131,7 +1171,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25: 1:50:38 (UTC)</p>
+      <p class="date">Last modified: 2026-12-25: 5:20:59 (UTC)</p>
     </div>
   </div>
   
@@ -2432,13 +2472,13 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <li>
 <code>surv</code>: Survival outcome object created with <code>Surv(time = survt, event = (status == "relapse"))</code>.</li>
 </ul>
+<p>The code reads the copy of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> that comes with the <a href="https://github.com/Morrison-Lab/rme"><code>rme</code> package</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://haven.tidyverse.org">haven</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="va">anderson</span> <span class="op">&lt;-</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span></span>
-<span>    <span class="st">"http://web1.sph.emory.edu/dkleinb/allDatasets"</span>,</span>
-<span>    <span class="st">"/surv2datasets/anderson.dta"</span></span>
+<span>  <span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path_package.html">path_package</a></span><span class="op">(</span></span>
+<span>    <span class="st">"rme"</span>, <span class="st">"extdata/anderson.dta"</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://haven.tidyverse.org/reference/read_dta.html">read_dta</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
@@ -2462,7 +2502,21 @@ t_{0.5}^0 &amp;= -40 {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{
 <span>    surv <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">survt</span>, event <span class="op">=</span> <span class="op">(</span><span class="va">status</span> <span class="op">==</span> <span class="st">"relapse"</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">anderson</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">anderson</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 42 × 7</span></span>
+<span><span class="co">#&gt;    survt status   sex    logwbc rx    lwbc3   surv</span></span>
+<span><span class="co">#&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt; &lt;Surv&gt;</span></span>
+<span><span class="co">#&gt;  1    35 censored male     1.45 new       1    35+</span></span>
+<span><span class="co">#&gt;  2    34 censored male     1.47 new       1    34+</span></span>
+<span><span class="co">#&gt;  3    32 censored male     2.2  new       1    32+</span></span>
+<span><span class="co">#&gt;  4    32 censored male     2.53 new       2    32+</span></span>
+<span><span class="co">#&gt;  5    25 censored male     1.78 new       1    25+</span></span>
+<span><span class="co">#&gt;  6    23 relapse  male     2.57 new       2    23 </span></span>
+<span><span class="co">#&gt;  7    22 relapse  male     2.32 new       2    22 </span></span>
+<span><span class="co">#&gt;  8    20 censored male     2.01 new       1    20+</span></span>
+<span><span class="co">#&gt;  9    19 censored female   2.05 new       1    19+</span></span>
+<span><span class="co">#&gt; 10    17 censored female   2.16 new       1    17+</span></span>
+<span><span class="co">#&gt; # ℹ 32 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="cox-semi-parametric-model" class="level3" data-number="1.5.1"><h3 data-number="1.5.1" class="anchored" data-anchor-id="cox-semi-parametric-model">
@@ -3262,7 +3316,7 @@ Figure&nbsp;6: Urinary copper is positive and skewed to the right in every disea
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model."><img src="parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4." width="672"></a></p>
+<figure class="figure"><p><a href="parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;6: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model."><img src="parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" alt="Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3433,7 +3487,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/variance-covarian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;7: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies."><img src="parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" alt="Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin." width="672"></a></p>
+<figure class="figure"><p><a href="parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;7: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies."><img src="parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3527,7 +3581,7 @@ Figure&nbsp;8: <a href="#def-gamma-regression">Gamma regression</a> describes th
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="parametric-survival-models_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;8: Gamma regression describes the mean of urinary copper, and the model for log copper does not."><img src="parametric-survival-models_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" alt="Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1." width="672"></a></p>
+<figure class="figure"><p><a href="parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;8: Gamma regression describes the mean of urinary copper, and the model for log copper does not."><img src="parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" alt="Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3926,6 +3980,12 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       var copy = list.cloneNode(true);
       copy.querySelectorAll("[id]").forEach(function (el) {
         el.removeAttribute("id");
+      });
+
+      // Quarto opens a collapsed sublist in the original as the reader scrolls,
+      // but it doesn't know about this copy, so open every sublist here.
+      copy.querySelectorAll("ul.collapse").forEach(function (el) {
+        el.classList.remove("collapse");
       });
 
       var nav = document.createElement("nav");
@@ -4718,8 +4778,8 @@ document.querySelectorAll("main table").forEach(function (t) {
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../chapters/additive-hazards-models.html" class="pagination-link" aria-label="Additive Hazards Models">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Additive Hazards Models</span>
+      <a href="../chapters/causal-hazard-contrasts.html" class="pagination-link" aria-label="Causal Effects and Hazards">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Causal Effects and Hazards</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -5349,314 +5409,281 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb25-625"><a href="#cb25-625" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`sex`</span>: Patient sex (<span class="in">`female`</span> vs <span class="in">`male`</span>).</span>
 <span id="cb25-626"><a href="#cb25-626" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`surv`</span>: Survival outcome object created with <span class="in">`Surv(time = survt, event = (status == "relapse"))`</span>.</span>
 <span id="cb25-627"><a href="#cb25-627" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-630"><a href="#cb25-630" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-631"><a href="#cb25-631" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb25-632"><a href="#cb25-632" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
-<span id="cb25-633"><a href="#cb25-633" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
-<span id="cb25-634"><a href="#cb25-634" aria-hidden="true" tabindex="-1"></a>anderson <span class="ot">&lt;-</span></span>
-<span id="cb25-635"><a href="#cb25-635" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste0</span>(</span>
-<span id="cb25-636"><a href="#cb25-636" aria-hidden="true" tabindex="-1"></a>    <span class="st">"http://web1.sph.emory.edu/dkleinb/allDatasets"</span>,</span>
-<span id="cb25-637"><a href="#cb25-637" aria-hidden="true" tabindex="-1"></a>    <span class="st">"/surv2datasets/anderson.dta"</span></span>
-<span id="cb25-638"><a href="#cb25-638" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb25-639"><a href="#cb25-639" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_dta</span>() <span class="sc">|&gt;</span></span>
-<span id="cb25-640"><a href="#cb25-640" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb25-641"><a href="#cb25-641" aria-hidden="true" tabindex="-1"></a>    <span class="at">status =</span> status <span class="sc">|&gt;</span></span>
-<span id="cb25-642"><a href="#cb25-642" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb25-643"><a href="#cb25-643" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"relapse"</span>,</span>
-<span id="cb25-644"><a href="#cb25-644" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"censored"</span></span>
-<span id="cb25-645"><a href="#cb25-645" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb25-646"><a href="#cb25-646" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
-<span id="cb25-647"><a href="#cb25-647" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb25-648"><a href="#cb25-648" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"female"</span>,</span>
-<span id="cb25-649"><a href="#cb25-649" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"male"</span></span>
-<span id="cb25-650"><a href="#cb25-650" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb25-651"><a href="#cb25-651" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-652"><a href="#cb25-652" aria-hidden="true" tabindex="-1"></a>    <span class="at">rx =</span> rx <span class="sc">|&gt;</span></span>
-<span id="cb25-653"><a href="#cb25-653" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb25-654"><a href="#cb25-654" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"new"</span>,</span>
-<span id="cb25-655"><a href="#cb25-655" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"standard"</span></span>
-<span id="cb25-656"><a href="#cb25-656" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb25-657"><a href="#cb25-657" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-658"><a href="#cb25-658" aria-hidden="true" tabindex="-1"></a>    <span class="at">surv =</span> <span class="fu">Surv</span>(<span class="at">time =</span> survt, <span class="at">event =</span> (status <span class="sc">==</span> <span class="st">"relapse"</span>))</span>
-<span id="cb25-659"><a href="#cb25-659" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb25-660"><a href="#cb25-660" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-661"><a href="#cb25-661" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anderson)</span>
-<span id="cb25-662"><a href="#cb25-662" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-663"><a href="#cb25-663" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-666"><a href="#cb25-666" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-667"><a href="#cb25-667" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb25-668"><a href="#cb25-668" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: anderson-load-local</span></span>
-<span id="cb25-669"><a href="#cb25-669" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
-<span id="cb25-670"><a href="#cb25-670" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
-<span id="cb25-671"><a href="#cb25-671" aria-hidden="true" tabindex="-1"></a>anderson <span class="ot">&lt;-</span></span>
-<span id="cb25-672"><a href="#cb25-672" aria-hidden="true" tabindex="-1"></a>  fs<span class="sc">::</span><span class="fu">path_package</span>(</span>
-<span id="cb25-673"><a href="#cb25-673" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rme"</span>, <span class="st">"extdata/anderson.dta"</span></span>
-<span id="cb25-674"><a href="#cb25-674" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb25-675"><a href="#cb25-675" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_dta</span>() <span class="sc">|&gt;</span></span>
-<span id="cb25-676"><a href="#cb25-676" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb25-677"><a href="#cb25-677" aria-hidden="true" tabindex="-1"></a>    <span class="at">status =</span> status <span class="sc">|&gt;</span></span>
-<span id="cb25-678"><a href="#cb25-678" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb25-679"><a href="#cb25-679" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"relapse"</span>,</span>
-<span id="cb25-680"><a href="#cb25-680" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"censored"</span></span>
-<span id="cb25-681"><a href="#cb25-681" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb25-682"><a href="#cb25-682" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
-<span id="cb25-683"><a href="#cb25-683" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb25-684"><a href="#cb25-684" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"female"</span>,</span>
-<span id="cb25-685"><a href="#cb25-685" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"male"</span></span>
-<span id="cb25-686"><a href="#cb25-686" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb25-687"><a href="#cb25-687" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-688"><a href="#cb25-688" aria-hidden="true" tabindex="-1"></a>    <span class="at">rx =</span> rx <span class="sc">|&gt;</span></span>
-<span id="cb25-689"><a href="#cb25-689" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb25-690"><a href="#cb25-690" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"new"</span>,</span>
-<span id="cb25-691"><a href="#cb25-691" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"standard"</span></span>
-<span id="cb25-692"><a href="#cb25-692" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb25-693"><a href="#cb25-693" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-694"><a href="#cb25-694" aria-hidden="true" tabindex="-1"></a>    <span class="at">surv =</span> <span class="fu">Surv</span>(<span class="at">time =</span> survt, <span class="at">event =</span> (status <span class="sc">==</span> <span class="st">"relapse"</span>))</span>
-<span id="cb25-695"><a href="#cb25-695" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb25-696"><a href="#cb25-696" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-697"><a href="#cb25-697" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anderson)</span>
-<span id="cb25-698"><a href="#cb25-698" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-699"><a href="#cb25-699" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-700"><a href="#cb25-700" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cox semi-parametric model</span></span>
+<span id="cb25-628"><a href="#cb25-628" aria-hidden="true" tabindex="-1"></a>The code reads the copy of the <span class="co">[</span><span class="ot">data</span><span class="co">](@sds:def-data-set)</span> that comes with the <span class="co">[</span><span class="ot">`rme` package</span><span class="co">](https://github.com/Morrison-Lab/rme)</span>.</span>
+<span id="cb25-629"><a href="#cb25-629" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-632"><a href="#cb25-632" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-633"><a href="#cb25-633" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: anderson-load-local</span></span>
+<span id="cb25-634"><a href="#cb25-634" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
+<span id="cb25-635"><a href="#cb25-635" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb25-636"><a href="#cb25-636" aria-hidden="true" tabindex="-1"></a>anderson <span class="ot">&lt;-</span></span>
+<span id="cb25-637"><a href="#cb25-637" aria-hidden="true" tabindex="-1"></a>  fs<span class="sc">::</span><span class="fu">path_package</span>(</span>
+<span id="cb25-638"><a href="#cb25-638" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rme"</span>, <span class="st">"extdata/anderson.dta"</span></span>
+<span id="cb25-639"><a href="#cb25-639" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb25-640"><a href="#cb25-640" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_dta</span>() <span class="sc">|&gt;</span></span>
+<span id="cb25-641"><a href="#cb25-641" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb25-642"><a href="#cb25-642" aria-hidden="true" tabindex="-1"></a>    <span class="at">status =</span> status <span class="sc">|&gt;</span></span>
+<span id="cb25-643"><a href="#cb25-643" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb25-644"><a href="#cb25-644" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"relapse"</span>,</span>
+<span id="cb25-645"><a href="#cb25-645" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"censored"</span></span>
+<span id="cb25-646"><a href="#cb25-646" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb25-647"><a href="#cb25-647" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
+<span id="cb25-648"><a href="#cb25-648" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb25-649"><a href="#cb25-649" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"female"</span>,</span>
+<span id="cb25-650"><a href="#cb25-650" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"male"</span></span>
+<span id="cb25-651"><a href="#cb25-651" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb25-652"><a href="#cb25-652" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-653"><a href="#cb25-653" aria-hidden="true" tabindex="-1"></a>    <span class="at">rx =</span> rx <span class="sc">|&gt;</span></span>
+<span id="cb25-654"><a href="#cb25-654" aria-hidden="true" tabindex="-1"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb25-655"><a href="#cb25-655" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"new"</span>,</span>
+<span id="cb25-656"><a href="#cb25-656" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"standard"</span></span>
+<span id="cb25-657"><a href="#cb25-657" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb25-658"><a href="#cb25-658" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-659"><a href="#cb25-659" aria-hidden="true" tabindex="-1"></a>    <span class="at">surv =</span> <span class="fu">Surv</span>(<span class="at">time =</span> survt, <span class="at">event =</span> (status <span class="sc">==</span> <span class="st">"relapse"</span>))</span>
+<span id="cb25-660"><a href="#cb25-660" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-661"><a href="#cb25-661" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-662"><a href="#cb25-662" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anderson)</span>
+<span id="cb25-663"><a href="#cb25-663" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-664"><a href="#cb25-664" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-665"><a href="#cb25-665" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cox semi-parametric model</span></span>
+<span id="cb25-666"><a href="#cb25-666" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-667"><a href="#cb25-667" aria-hidden="true" tabindex="-1"></a>We fit a <span class="co">[</span><span class="ot">Cox proportional hazards model</span><span class="co">](proportional-hazards-models.qmd#def-ph-model)</span> comparing standard therapy to new therapy:</span>
+<span id="cb25-668"><a href="#cb25-668" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-671"><a href="#cb25-671" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-672"><a href="#cb25-672" aria-hidden="true" tabindex="-1"></a>anderson_cox0 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
+<span id="cb25-673"><a href="#cb25-673" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb25-674"><a href="#cb25-674" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb25-675"><a href="#cb25-675" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-676"><a href="#cb25-676" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anderson_cox0)</span>
+<span id="cb25-677"><a href="#cb25-677" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-678"><a href="#cb25-678" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-679"><a href="#cb25-679" aria-hidden="true" tabindex="-1"></a>The estimated log <span class="co">[</span><span class="ot">hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span> $\eb_{\text{PH}}$ for standard treatment relative to new treatment is positive, indicating that standard therapy is associated with a higher hazard of relapse (shorter remission duration).</span>
+<span id="cb25-680"><a href="#cb25-680" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-681"><a href="#cb25-681" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weibull parametric model</span></span>
+<span id="cb25-682"><a href="#cb25-682" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-683"><a href="#cb25-683" aria-hidden="true" tabindex="-1"></a>We next fit a parametric Weibull accelerated failure time model using <span class="in">`survreg()`</span>:</span>
+<span id="cb25-684"><a href="#cb25-684" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-687"><a href="#cb25-687" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-688"><a href="#cb25-688" aria-hidden="true" tabindex="-1"></a>anderson_weib <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
+<span id="cb25-689"><a href="#cb25-689" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb25-690"><a href="#cb25-690" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson,</span>
+<span id="cb25-691"><a href="#cb25-691" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="st">"weibull"</span></span>
+<span id="cb25-692"><a href="#cb25-692" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-693"><a href="#cb25-693" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anderson_weib)</span>
+<span id="cb25-694"><a href="#cb25-694" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-695"><a href="#cb25-695" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-696"><a href="#cb25-696" aria-hidden="true" tabindex="-1"></a>In <span class="in">`survreg()`</span>, regression parameters are reported on the log-time scale ($Y = \log T = \alpha + \vb_{\text{AFT}} \vx + \sigma W$).</span>
+<span id="cb25-697"><a href="#cb25-697" aria-hidden="true" tabindex="-1"></a>The estimated coefficient $\eb_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse).</span>
+<span id="cb25-698"><a href="#cb25-698" aria-hidden="true" tabindex="-1"></a>The scale <span class="co">[</span><span class="ot">estimate</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> $\es$ corresponds to $1 / p$.</span>
+<span id="cb25-699"><a href="#cb25-699" aria-hidden="true" tabindex="-1"></a>By @eq-weibull-aft-ph-coef,</span>
+<span id="cb25-700"><a href="#cb25-700" aria-hidden="true" tabindex="-1"></a>this Weibull model's estimated <span class="co">[</span><span class="ot">log hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span> is $\eb_{\text{PH}} = -\eb_{\text{AFT}} / \es$.</span>
 <span id="cb25-701"><a href="#cb25-701" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-702"><a href="#cb25-702" aria-hidden="true" tabindex="-1"></a>We fit a <span class="co">[</span><span class="ot">Cox proportional hazards model</span><span class="co">](proportional-hazards-models.qmd#def-ph-model)</span> comparing standard therapy to new therapy:</span>
+<span id="cb25-702"><a href="#cb25-702" aria-hidden="true" tabindex="-1"></a><span class="fu">### Exponential parametric model</span></span>
 <span id="cb25-703"><a href="#cb25-703" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-706"><a href="#cb25-706" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-707"><a href="#cb25-707" aria-hidden="true" tabindex="-1"></a>anderson_cox0 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
-<span id="cb25-708"><a href="#cb25-708" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb25-709"><a href="#cb25-709" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb25-710"><a href="#cb25-710" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb25-711"><a href="#cb25-711" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anderson_cox0)</span>
-<span id="cb25-712"><a href="#cb25-712" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-713"><a href="#cb25-713" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-714"><a href="#cb25-714" aria-hidden="true" tabindex="-1"></a>The estimated log <span class="co">[</span><span class="ot">hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span> $\eb_{\text{PH}}$ for standard treatment relative to new treatment is positive, indicating that standard therapy is associated with a higher hazard of relapse (shorter remission duration).</span>
-<span id="cb25-715"><a href="#cb25-715" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-716"><a href="#cb25-716" aria-hidden="true" tabindex="-1"></a><span class="fu">### Weibull parametric model</span></span>
-<span id="cb25-717"><a href="#cb25-717" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-718"><a href="#cb25-718" aria-hidden="true" tabindex="-1"></a>We next fit a parametric Weibull accelerated failure time model using <span class="in">`survreg()`</span>:</span>
+<span id="cb25-704"><a href="#cb25-704" aria-hidden="true" tabindex="-1"></a>Setting the scale parameter to $\sigma = 1$ ($p = 1$) yields the exponential parametric model:</span>
+<span id="cb25-705"><a href="#cb25-705" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-708"><a href="#cb25-708" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-709"><a href="#cb25-709" aria-hidden="true" tabindex="-1"></a>anderson_exp <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
+<span id="cb25-710"><a href="#cb25-710" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb25-711"><a href="#cb25-711" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson,</span>
+<span id="cb25-712"><a href="#cb25-712" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="st">"exp"</span></span>
+<span id="cb25-713"><a href="#cb25-713" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-714"><a href="#cb25-714" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anderson_exp)</span>
+<span id="cb25-715"><a href="#cb25-715" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-716"><a href="#cb25-716" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-717"><a href="#cb25-717" aria-hidden="true" tabindex="-1"></a>In the <span class="co">[</span><span class="ot">exponential model</span><span class="co">](#def-exp-reg)</span>, $\sigma = 1$,</span>
+<span id="cb25-718"><a href="#cb25-718" aria-hidden="true" tabindex="-1"></a>so @eq-weibull-aft-ph-coef becomes:</span>
 <span id="cb25-719"><a href="#cb25-719" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-722"><a href="#cb25-722" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-723"><a href="#cb25-723" aria-hidden="true" tabindex="-1"></a>anderson_weib <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
-<span id="cb25-724"><a href="#cb25-724" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb25-725"><a href="#cb25-725" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson,</span>
-<span id="cb25-726"><a href="#cb25-726" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="st">"weibull"</span></span>
-<span id="cb25-727"><a href="#cb25-727" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb25-728"><a href="#cb25-728" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anderson_weib)</span>
-<span id="cb25-729"><a href="#cb25-729" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-730"><a href="#cb25-730" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-731"><a href="#cb25-731" aria-hidden="true" tabindex="-1"></a>In <span class="in">`survreg()`</span>, regression parameters are reported on the log-time scale ($Y = \log T = \alpha + \vb_{\text{AFT}} \vx + \sigma W$).</span>
-<span id="cb25-732"><a href="#cb25-732" aria-hidden="true" tabindex="-1"></a>The estimated coefficient $\eb_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse).</span>
-<span id="cb25-733"><a href="#cb25-733" aria-hidden="true" tabindex="-1"></a>The scale <span class="co">[</span><span class="ot">estimate</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> $\es$ corresponds to $1 / p$.</span>
-<span id="cb25-734"><a href="#cb25-734" aria-hidden="true" tabindex="-1"></a>By @eq-weibull-aft-ph-coef,</span>
-<span id="cb25-735"><a href="#cb25-735" aria-hidden="true" tabindex="-1"></a>this Weibull model's estimated <span class="co">[</span><span class="ot">log hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span> is $\eb_{\text{PH}} = -\eb_{\text{AFT}} / \es$.</span>
-<span id="cb25-736"><a href="#cb25-736" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-737"><a href="#cb25-737" aria-hidden="true" tabindex="-1"></a><span class="fu">### Exponential parametric model</span></span>
+<span id="cb25-720"><a href="#cb25-720" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb25-721"><a href="#cb25-721" aria-hidden="true" tabindex="-1"></a>\vb_{\text{AFT}} = -\vb_{\text{PH}}</span>
+<span id="cb25-722"><a href="#cb25-722" aria-hidden="true" tabindex="-1"></a>$$ {#eq-exp-aft-ph-coef}</span>
+<span id="cb25-723"><a href="#cb25-723" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-724"><a href="#cb25-724" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">AFT</span><span class="co">](#def-aft)</span> <span class="co">[</span><span class="ot">coefficient</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span> is the negative of the same exponential model's <span class="co">[</span><span class="ot">log hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span>.</span>
+<span id="cb25-725"><a href="#cb25-725" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-726"><a href="#cb25-726" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-727"><a href="#cb25-727" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-728"><a href="#cb25-728" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-anderson-exp-mle.qmd &gt;}}</span>
+<span id="cb25-729"><a href="#cb25-729" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-730"><a href="#cb25-730" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-731"><a href="#cb25-731" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-732"><a href="#cb25-732" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-aft-ph-hr.qmd &gt;}}</span>
+<span id="cb25-733"><a href="#cb25-733" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-734"><a href="#cb25-734" aria-hidden="true" tabindex="-1"></a><span class="fu">### Diagnostic: complementary log-log survival plot</span></span>
+<span id="cb25-735"><a href="#cb25-735" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-736"><a href="#cb25-736" aria-hidden="true" tabindex="-1"></a>To check whether a <span class="co">[</span><span class="ot">Weibull</span><span class="co">](https://morrison-lab.github.io/pds/distributions.html#def-weibull)</span> <span class="co">[</span><span class="ot">proportional hazards assumption</span><span class="co">](proportional-hazards-models.qmd#def-pha)</span> is reasonable, we inspect the complementary log-log transformation of the <span class="co">[</span><span class="ot">Kaplan-Meier survival curves</span><span class="co">](nonparametric-survival-analysis.qmd#def-KM-estimator)</span>, $\log(-\log \esurv(t)) = p \log \lambda + p \log t$,</span>
+<span id="cb25-737"><a href="#cb25-737" aria-hidden="true" tabindex="-1"></a>in @fig-weibull-cloglog-check:</span>
 <span id="cb25-738"><a href="#cb25-738" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-739"><a href="#cb25-739" aria-hidden="true" tabindex="-1"></a>Setting the scale parameter to $\sigma = 1$ ($p = 1$) yields the exponential parametric model:</span>
-<span id="cb25-740"><a href="#cb25-740" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-743"><a href="#cb25-743" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-744"><a href="#cb25-744" aria-hidden="true" tabindex="-1"></a>anderson_exp <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
-<span id="cb25-745"><a href="#cb25-745" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb25-746"><a href="#cb25-746" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson,</span>
-<span id="cb25-747"><a href="#cb25-747" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="st">"exp"</span></span>
-<span id="cb25-748"><a href="#cb25-748" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb25-749"><a href="#cb25-749" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anderson_exp)</span>
-<span id="cb25-750"><a href="#cb25-750" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-751"><a href="#cb25-751" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-752"><a href="#cb25-752" aria-hidden="true" tabindex="-1"></a>In the <span class="co">[</span><span class="ot">exponential model</span><span class="co">](#def-exp-reg)</span>, $\sigma = 1$,</span>
-<span id="cb25-753"><a href="#cb25-753" aria-hidden="true" tabindex="-1"></a>so @eq-weibull-aft-ph-coef becomes:</span>
-<span id="cb25-754"><a href="#cb25-754" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-755"><a href="#cb25-755" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb25-756"><a href="#cb25-756" aria-hidden="true" tabindex="-1"></a>\vb_{\text{AFT}} = -\vb_{\text{PH}}</span>
-<span id="cb25-757"><a href="#cb25-757" aria-hidden="true" tabindex="-1"></a>$$ {#eq-exp-aft-ph-coef}</span>
-<span id="cb25-758"><a href="#cb25-758" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-759"><a href="#cb25-759" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">AFT</span><span class="co">](#def-aft)</span> <span class="co">[</span><span class="ot">coefficient</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span> is the negative of the same exponential model's <span class="co">[</span><span class="ot">log hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span>.</span>
-<span id="cb25-760"><a href="#cb25-760" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-761"><a href="#cb25-761" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-762"><a href="#cb25-762" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-763"><a href="#cb25-763" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-anderson-exp-mle.qmd &gt;}}</span>
-<span id="cb25-764"><a href="#cb25-764" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-765"><a href="#cb25-765" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-766"><a href="#cb25-766" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-767"><a href="#cb25-767" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-aft-ph-hr.qmd &gt;}}</span>
-<span id="cb25-768"><a href="#cb25-768" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-769"><a href="#cb25-769" aria-hidden="true" tabindex="-1"></a><span class="fu">### Diagnostic: complementary log-log survival plot</span></span>
-<span id="cb25-770"><a href="#cb25-770" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-771"><a href="#cb25-771" aria-hidden="true" tabindex="-1"></a>To check whether a <span class="co">[</span><span class="ot">Weibull</span><span class="co">](https://morrison-lab.github.io/pds/distributions.html#def-weibull)</span> <span class="co">[</span><span class="ot">proportional hazards assumption</span><span class="co">](proportional-hazards-models.qmd#def-pha)</span> is reasonable, we inspect the complementary log-log transformation of the <span class="co">[</span><span class="ot">Kaplan-Meier survival curves</span><span class="co">](nonparametric-survival-analysis.qmd#def-KM-estimator)</span>, $\log(-\log \esurv(t)) = p \log \lambda + p \log t$,</span>
-<span id="cb25-772"><a href="#cb25-772" aria-hidden="true" tabindex="-1"></a>in @fig-weibull-cloglog-check:</span>
-<span id="cb25-773"><a href="#cb25-773" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-776"><a href="#cb25-776" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-777"><a href="#cb25-777" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-weibull-cloglog-check</span></span>
-<span id="cb25-778"><a href="#cb25-778" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;</span></span>
-<span id="cb25-779"><a href="#cb25-779" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Two step curves of cumulative hazard against weeks, both on log scales.</span></span>
-<span id="cb25-780"><a href="#cb25-780" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The standard treatment curve rises</span></span>
-<span id="cb25-781"><a href="#cb25-781" aria-hidden="true" tabindex="-1"></a><span class="co">#|   from 0.1 at week 1 to about 3 at week 22.</span></span>
-<span id="cb25-782"><a href="#cb25-782" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The new treatment curve stays lower,</span></span>
-<span id="cb25-783"><a href="#cb25-783" aria-hidden="true" tabindex="-1"></a><span class="co">#|   from about 0.15 at week 6 to 0.8 after week 23.</span></span>
-<span id="cb25-784"><a href="#cb25-784" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The two curves are roughly parallel.</span></span>
-<span id="cb25-785"><a href="#cb25-785" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;</span></span>
-<span id="cb25-786"><a href="#cb25-786" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Cumulative hazard curves by treatment group, on log-spaced axes</span></span>
-<span id="cb25-787"><a href="#cb25-787" aria-hidden="true" tabindex="-1"></a><span class="co">#|   (complementary log-log survival curves)</span></span>
-<span id="cb25-788"><a href="#cb25-788" aria-hidden="true" tabindex="-1"></a><span class="co"># plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,</span></span>
-<span id="cb25-789"><a href="#cb25-789" aria-hidden="true" tabindex="-1"></a><span class="co"># so that the ticks are in weeks and in units of cumulative hazard,</span></span>
-<span id="cb25-790"><a href="#cb25-790" aria-hidden="true" tabindex="-1"></a><span class="co"># rather than in the logs of those quantities;</span></span>
-<span id="cb25-791"><a href="#cb25-791" aria-hidden="true" tabindex="-1"></a><span class="co"># log10 is not finite at 0, so leave out the points where H(t) = 0</span></span>
-<span id="cb25-792"><a href="#cb25-792" aria-hidden="true" tabindex="-1"></a><span class="co"># (before the first event) and where S(t) = 0 (so that H(t) is infinite):</span></span>
-<span id="cb25-793"><a href="#cb25-793" aria-hidden="true" tabindex="-1"></a><span class="fu">survfit</span>(</span>
-<span id="cb25-794"><a href="#cb25-794" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb25-795"><a href="#cb25-795" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb25-796"><a href="#cb25-796" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb25-797"><a href="#cb25-797" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb25-798"><a href="#cb25-798" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cumhaz =</span> <span class="sc">-</span><span class="fu">log</span>(estimate)) <span class="sc">|&gt;</span></span>
-<span id="cb25-799"><a href="#cb25-799" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(time <span class="sc">&gt;</span> <span class="dv">0</span>, cumhaz <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">is.finite</span>(cumhaz)) <span class="sc">|&gt;</span></span>
-<span id="cb25-800"><a href="#cb25-800" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb25-801"><a href="#cb25-801" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz, <span class="at">col =</span> strata) <span class="sc">+</span></span>
-<span id="cb25-802"><a href="#cb25-802" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
-<span id="cb25-803"><a href="#cb25-803" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb25-804"><a href="#cb25-804" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb25-805"><a href="#cb25-805" aria-hidden="true" tabindex="-1"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb25-806"><a href="#cb25-806" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb25-807"><a href="#cb25-807" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span></span>
-<span id="cb25-808"><a href="#cb25-808" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb25-809"><a href="#cb25-809" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb25-810"><a href="#cb25-810" aria-hidden="true" tabindex="-1"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb25-811"><a href="#cb25-811" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb25-812"><a href="#cb25-812" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
-<span id="cb25-813"><a href="#cb25-813" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb25-814"><a href="#cb25-814" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb25-815"><a href="#cb25-815" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-741"><a href="#cb25-741" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-742"><a href="#cb25-742" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-weibull-cloglog-check</span></span>
+<span id="cb25-743"><a href="#cb25-743" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;</span></span>
+<span id="cb25-744"><a href="#cb25-744" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Two step curves of cumulative hazard against weeks, both on log scales.</span></span>
+<span id="cb25-745"><a href="#cb25-745" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The standard treatment curve rises</span></span>
+<span id="cb25-746"><a href="#cb25-746" aria-hidden="true" tabindex="-1"></a><span class="co">#|   from 0.1 at week 1 to about 3 at week 22.</span></span>
+<span id="cb25-747"><a href="#cb25-747" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The new treatment curve stays lower,</span></span>
+<span id="cb25-748"><a href="#cb25-748" aria-hidden="true" tabindex="-1"></a><span class="co">#|   from about 0.15 at week 6 to 0.8 after week 23.</span></span>
+<span id="cb25-749"><a href="#cb25-749" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The two curves are roughly parallel.</span></span>
+<span id="cb25-750"><a href="#cb25-750" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;</span></span>
+<span id="cb25-751"><a href="#cb25-751" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Cumulative hazard curves by treatment group, on log-spaced axes</span></span>
+<span id="cb25-752"><a href="#cb25-752" aria-hidden="true" tabindex="-1"></a><span class="co">#|   (complementary log-log survival curves)</span></span>
+<span id="cb25-753"><a href="#cb25-753" aria-hidden="true" tabindex="-1"></a><span class="co"># plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,</span></span>
+<span id="cb25-754"><a href="#cb25-754" aria-hidden="true" tabindex="-1"></a><span class="co"># so that the ticks are in weeks and in units of cumulative hazard,</span></span>
+<span id="cb25-755"><a href="#cb25-755" aria-hidden="true" tabindex="-1"></a><span class="co"># rather than in the logs of those quantities;</span></span>
+<span id="cb25-756"><a href="#cb25-756" aria-hidden="true" tabindex="-1"></a><span class="co"># log10 is not finite at 0, so leave out the points where H(t) = 0</span></span>
+<span id="cb25-757"><a href="#cb25-757" aria-hidden="true" tabindex="-1"></a><span class="co"># (before the first event) and where S(t) = 0 (so that H(t) is infinite):</span></span>
+<span id="cb25-758"><a href="#cb25-758" aria-hidden="true" tabindex="-1"></a><span class="fu">survfit</span>(</span>
+<span id="cb25-759"><a href="#cb25-759" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb25-760"><a href="#cb25-760" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb25-761"><a href="#cb25-761" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb25-762"><a href="#cb25-762" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb25-763"><a href="#cb25-763" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cumhaz =</span> <span class="sc">-</span><span class="fu">log</span>(estimate)) <span class="sc">|&gt;</span></span>
+<span id="cb25-764"><a href="#cb25-764" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(time <span class="sc">&gt;</span> <span class="dv">0</span>, cumhaz <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">is.finite</span>(cumhaz)) <span class="sc">|&gt;</span></span>
+<span id="cb25-765"><a href="#cb25-765" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb25-766"><a href="#cb25-766" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz, <span class="at">col =</span> strata) <span class="sc">+</span></span>
+<span id="cb25-767"><a href="#cb25-767" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
+<span id="cb25-768"><a href="#cb25-768" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb25-769"><a href="#cb25-769" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb25-770"><a href="#cb25-770" aria-hidden="true" tabindex="-1"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb25-771"><a href="#cb25-771" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb25-772"><a href="#cb25-772" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span></span>
+<span id="cb25-773"><a href="#cb25-773" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-774"><a href="#cb25-774" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb25-775"><a href="#cb25-775" aria-hidden="true" tabindex="-1"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb25-776"><a href="#cb25-776" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb25-777"><a href="#cb25-777" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
+<span id="cb25-778"><a href="#cb25-778" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-779"><a href="#cb25-779" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb25-780"><a href="#cb25-780" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-781"><a href="#cb25-781" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-782"><a href="#cb25-782" aria-hidden="true" tabindex="-1"></a>If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.</span>
+<span id="cb25-783"><a href="#cb25-783" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-784"><a href="#cb25-784" aria-hidden="true" tabindex="-1"></a><span class="fu">## Changing the Unit of Time {#sec-time-unit}</span></span>
+<span id="cb25-785"><a href="#cb25-785" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-786"><a href="#cb25-786" aria-hidden="true" tabindex="-1"></a>The leukemia trial recorded time in weeks,</span>
+<span id="cb25-787"><a href="#cb25-787" aria-hidden="true" tabindex="-1"></a>but another study might report the same <span class="co">[</span><span class="ot">hazard</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard)</span> per year.</span>
+<span id="cb25-788"><a href="#cb25-788" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-791"><a href="#cb25-791" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-792"><a href="#cb25-792" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: time-unit-setup</span></span>
+<span id="cb25-793"><a href="#cb25-793" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb25-794"><a href="#cb25-794" aria-hidden="true" tabindex="-1"></a>weeks_per_year <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">/</span> <span class="dv">7</span></span>
+<span id="cb25-795"><a href="#cb25-795" aria-hidden="true" tabindex="-1"></a>haz_week <span class="ot">&lt;-</span> anderson <span class="sc">|&gt;</span></span>
+<span id="cb25-796"><a href="#cb25-796" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb25-797"><a href="#cb25-797" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> rx,</span>
+<span id="cb25-798"><a href="#cb25-798" aria-hidden="true" tabindex="-1"></a>    <span class="at">rate =</span> <span class="fu">sum</span>(status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">/</span> <span class="fu">sum</span>(survt)</span>
+<span id="cb25-799"><a href="#cb25-799" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb25-800"><a href="#cb25-800" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(rate, <span class="at">name =</span> rx)</span>
+<span id="cb25-801"><a href="#cb25-801" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-802"><a href="#cb25-802" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-803"><a href="#cb25-803" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-804"><a href="#cb25-804" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-805"><a href="#cb25-805" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exr-time-unit-hazard.qmd &gt;}}</span>
+<span id="cb25-806"><a href="#cb25-806" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-807"><a href="#cb25-807" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-808"><a href="#cb25-808" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-809"><a href="#cb25-809" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_sol-time-unit-hazard.qmd &gt;}}</span>
+<span id="cb25-810"><a href="#cb25-810" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-811"><a href="#cb25-811" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-812"><a href="#cb25-812" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-813"><a href="#cb25-813" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_thm-time-unit-hazard.qmd &gt;}}</span>
+<span id="cb25-814"><a href="#cb25-814" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-815"><a href="#cb25-815" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_prf-time-unit-hazard.qmd &gt;}}</span>
 <span id="cb25-816"><a href="#cb25-816" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-817"><a href="#cb25-817" aria-hidden="true" tabindex="-1"></a>If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.</span>
+<span id="cb25-817"><a href="#cb25-817" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb25-818"><a href="#cb25-818" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-819"><a href="#cb25-819" aria-hidden="true" tabindex="-1"></a><span class="fu">## Changing the Unit of Time {#sec-time-unit}</span></span>
+<span id="cb25-819"><a href="#cb25-819" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-time-unit-hazard.qmd &gt;}}</span>
 <span id="cb25-820"><a href="#cb25-820" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-821"><a href="#cb25-821" aria-hidden="true" tabindex="-1"></a>The leukemia trial recorded time in weeks,</span>
-<span id="cb25-822"><a href="#cb25-822" aria-hidden="true" tabindex="-1"></a>but another study might report the same <span class="co">[</span><span class="ot">hazard</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard)</span> per year.</span>
-<span id="cb25-823"><a href="#cb25-823" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-826"><a href="#cb25-826" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-827"><a href="#cb25-827" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: time-unit-setup</span></span>
-<span id="cb25-828"><a href="#cb25-828" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb25-829"><a href="#cb25-829" aria-hidden="true" tabindex="-1"></a>weeks_per_year <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">/</span> <span class="dv">7</span></span>
-<span id="cb25-830"><a href="#cb25-830" aria-hidden="true" tabindex="-1"></a>haz_week <span class="ot">&lt;-</span> anderson <span class="sc">|&gt;</span></span>
-<span id="cb25-831"><a href="#cb25-831" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb25-832"><a href="#cb25-832" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> rx,</span>
-<span id="cb25-833"><a href="#cb25-833" aria-hidden="true" tabindex="-1"></a>    <span class="at">rate =</span> <span class="fu">sum</span>(status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">/</span> <span class="fu">sum</span>(survt)</span>
-<span id="cb25-834"><a href="#cb25-834" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb25-835"><a href="#cb25-835" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(rate, <span class="at">name =</span> rx)</span>
-<span id="cb25-836"><a href="#cb25-836" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-837"><a href="#cb25-837" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-838"><a href="#cb25-838" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-839"><a href="#cb25-839" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-840"><a href="#cb25-840" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exr-time-unit-hazard.qmd &gt;}}</span>
-<span id="cb25-841"><a href="#cb25-841" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-842"><a href="#cb25-842" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-843"><a href="#cb25-843" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-844"><a href="#cb25-844" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_sol-time-unit-hazard.qmd &gt;}}</span>
-<span id="cb25-845"><a href="#cb25-845" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-846"><a href="#cb25-846" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-847"><a href="#cb25-847" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-848"><a href="#cb25-848" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_thm-time-unit-hazard.qmd &gt;}}</span>
-<span id="cb25-849"><a href="#cb25-849" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-850"><a href="#cb25-850" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_prf-time-unit-hazard.qmd &gt;}}</span>
-<span id="cb25-851"><a href="#cb25-851" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-852"><a href="#cb25-852" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-853"><a href="#cb25-853" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-854"><a href="#cb25-854" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-time-unit-hazard.qmd &gt;}}</span>
-<span id="cb25-855"><a href="#cb25-855" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-856"><a href="#cb25-856" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-857"><a href="#cb25-857" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-858"><a href="#cb25-858" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exr-time-unit-hr.qmd &gt;}}</span>
+<span id="cb25-821"><a href="#cb25-821" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-822"><a href="#cb25-822" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-823"><a href="#cb25-823" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exr-time-unit-hr.qmd &gt;}}</span>
+<span id="cb25-824"><a href="#cb25-824" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-825"><a href="#cb25-825" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-826"><a href="#cb25-826" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-827"><a href="#cb25-827" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_sol-time-unit-hr.qmd &gt;}}</span>
+<span id="cb25-828"><a href="#cb25-828" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-829"><a href="#cb25-829" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-830"><a href="#cb25-830" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-831"><a href="#cb25-831" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_cor-time-unit-hr.qmd &gt;}}</span>
+<span id="cb25-832"><a href="#cb25-832" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-833"><a href="#cb25-833" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_prf-time-unit-hr.qmd &gt;}}</span>
+<span id="cb25-834"><a href="#cb25-834" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-835"><a href="#cb25-835" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-836"><a href="#cb25-836" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-837"><a href="#cb25-837" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-time-unit-hr.qmd &gt;}}</span>
+<span id="cb25-838"><a href="#cb25-838" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-839"><a href="#cb25-839" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-840"><a href="#cb25-840" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-841"><a href="#cb25-841" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_rem-hazard-range.qmd &gt;}}</span>
+<span id="cb25-842"><a href="#cb25-842" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-843"><a href="#cb25-843" aria-hidden="true" tabindex="-1"></a><span class="fu"># Combining left-truncation and interval-censoring</span></span>
+<span id="cb25-844"><a href="#cb25-844" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-845"><a href="#cb25-845" aria-hidden="true" tabindex="-1"></a>In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](nonparametric-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](nonparametric-survival-analysis.qmd#def-interval-censoring)**.</span>
+<span id="cb25-846"><a href="#cb25-846" aria-hidden="true" tabindex="-1"></a>Left-truncation occurs when subjects enter the <span class="co">[</span><span class="ot">risk set</span><span class="co">](nonparametric-survival-analysis.qmd#def-risk-set)</span> only after surviving past an entry time $L_{\text{entry}} &gt; 0$.</span>
+<span id="cb25-847"><a href="#cb25-847" aria-hidden="true" tabindex="-1"></a>Interval-censoring occurs when the exact event time $T_i$ is unknown, but is known to fall within an interval $(L_i, R_i]$.</span>
+<span id="cb25-848"><a href="#cb25-848" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-849"><a href="#cb25-849" aria-hidden="true" tabindex="-1"></a>Standard software tools in R make distinct trade-offs between these two observation mechanisms:</span>
+<span id="cb25-850"><a href="#cb25-850" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-851"><a href="#cb25-851" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`coxph`</span><span class="at"> does left truncation but not left (or interval) censoring;</span></span>
+<span id="cb25-852"><a href="#cb25-852" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`survreg`</span><span class="at"> does interval censoring but not left truncation (or time dependent covariates).</span></span>
+<span id="cb25-853"><a href="#cb25-853" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb25-854"><a href="#cb25-854" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; --- Terry Therneau,</span></span>
+<span id="cb25-855"><a href="#cb25-855" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="co">[</span><span class="ot">R-help, August 31, 2015</span><span class="co">](https://stat.ethz.ch/pipermail/r-help/2015-August/431733.html)</span></span>
+<span id="cb25-856"><a href="#cb25-856" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-857"><a href="#cb25-857" aria-hidden="true" tabindex="-1"></a>In particular, <span class="in">`coxph()`</span> constructs risk sets dynamically at each observed failure time $t_j$ using counting process format (<span class="in">`time1 = entry`</span>, <span class="in">`time2 = exit`</span>), enabling seamless handling of left-truncation.</span>
+<span id="cb25-858"><a href="#cb25-858" aria-hidden="true" tabindex="-1"></a>However, because <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)</span> relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.</span>
 <span id="cb25-859"><a href="#cb25-859" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-860"><a href="#cb25-860" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-861"><a href="#cb25-861" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-862"><a href="#cb25-862" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_sol-time-unit-hr.qmd &gt;}}</span>
-<span id="cb25-863"><a href="#cb25-863" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-864"><a href="#cb25-864" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-865"><a href="#cb25-865" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-866"><a href="#cb25-866" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_cor-time-unit-hr.qmd &gt;}}</span>
-<span id="cb25-867"><a href="#cb25-867" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-868"><a href="#cb25-868" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_prf-time-unit-hr.qmd &gt;}}</span>
-<span id="cb25-869"><a href="#cb25-869" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-870"><a href="#cb25-870" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-871"><a href="#cb25-871" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-872"><a href="#cb25-872" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-time-unit-hr.qmd &gt;}}</span>
-<span id="cb25-873"><a href="#cb25-873" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-874"><a href="#cb25-874" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-875"><a href="#cb25-875" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-876"><a href="#cb25-876" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_rem-hazard-range.qmd &gt;}}</span>
-<span id="cb25-877"><a href="#cb25-877" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-878"><a href="#cb25-878" aria-hidden="true" tabindex="-1"></a><span class="fu"># Combining left-truncation and interval-censoring</span></span>
+<span id="cb25-860"><a href="#cb25-860" aria-hidden="true" tabindex="-1"></a>Conversely, <span class="in">`survreg()`</span> accommodates interval-censored outcomes via <span class="in">`Surv(time1 = L, time2 = R, type = "interval")`</span> by maximizing the interval parametric <span class="co">[</span><span class="ot">likelihood</span><span class="co">](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)</span> $\P(L_i &lt; T_i \le R_i) = \cdf_0(R_i) - \cdf_0(L_i)$.</span>
+<span id="cb25-861"><a href="#cb25-861" aria-hidden="true" tabindex="-1"></a>However, standard <span class="in">`survreg()`</span> assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time $L_{\text{entry}}$.</span>
+<span id="cb25-862"><a href="#cb25-862" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-863"><a href="#cb25-863" aria-hidden="true" tabindex="-1"></a>When a study contains both delayed entry and interval-censored event times,</span>
+<span id="cb25-864"><a href="#cb25-864" aria-hidden="true" tabindex="-1"></a>specialized tooling is needed.</span>
+<span id="cb25-865"><a href="#cb25-865" aria-hidden="true" tabindex="-1"></a>Among the following R packages, only <span class="in">`flexsurv`</span> handles both features together;</span>
+<span id="cb25-866"><a href="#cb25-866" aria-hidden="true" tabindex="-1"></a>the other two are listed because they cover interval censoring well</span>
+<span id="cb25-867"><a href="#cb25-867" aria-hidden="true" tabindex="-1"></a>and are the usual starting points, not because they solve the truncation half:</span>
+<span id="cb25-868"><a href="#cb25-868" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-869"><a href="#cb25-869" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`flexsurv`</span>: Fits flexible parametric survival models and allows custom likelihood specifications that incorporate both left-truncation conditioning and interval-censored bounds.</span>
+<span id="cb25-870"><a href="#cb25-870" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`icenReg`</span>: Fits regression models for interval-censored data:</span>
+<span id="cb25-871"><a href="#cb25-871" aria-hidden="true" tabindex="-1"></a>  Cox proportional-hazards, proportional-odds, and accelerated failure time.</span>
+<span id="cb25-872"><a href="#cb25-872" aria-hidden="true" tabindex="-1"></a>  Semi-parametric and fully parametric forms are both available,</span>
+<span id="cb25-873"><a href="#cb25-873" aria-hidden="true" tabindex="-1"></a>  but the fully parametric option covers the AFT models only.</span>
+<span id="cb25-874"><a href="#cb25-874" aria-hidden="true" tabindex="-1"></a>  It does not itself provide left-truncation conditioning.</span>
+<span id="cb25-875"><a href="#cb25-875" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`interval`</span>: Fits nonparametric survival curves (NPMLE) for interval-censored data</span>
+<span id="cb25-876"><a href="#cb25-876" aria-hidden="true" tabindex="-1"></a>  and provides weighted logrank and Wilcoxon-type tests <span class="co">[</span><span class="ot">@fay2010exact</span><span class="co">]</span>.</span>
+<span id="cb25-877"><a href="#cb25-877" aria-hidden="true" tabindex="-1"></a>  It is nonparametric throughout,</span>
+<span id="cb25-878"><a href="#cb25-878" aria-hidden="true" tabindex="-1"></a>  so it supports neither regression nor truncation.</span>
 <span id="cb25-879"><a href="#cb25-879" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-880"><a href="#cb25-880" aria-hidden="true" tabindex="-1"></a>In observational studies and clinical trials, complex observation schemes can introduce both **[left-truncation](nonparametric-survival-analysis.qmd#def-left-truncation)** (delayed entry) and **[interval-censoring](nonparametric-survival-analysis.qmd#def-interval-censoring)**.</span>
-<span id="cb25-881"><a href="#cb25-881" aria-hidden="true" tabindex="-1"></a>Left-truncation occurs when subjects enter the <span class="co">[</span><span class="ot">risk set</span><span class="co">](nonparametric-survival-analysis.qmd#def-risk-set)</span> only after surviving past an entry time $L_{\text{entry}} &gt; 0$.</span>
-<span id="cb25-882"><a href="#cb25-882" aria-hidden="true" tabindex="-1"></a>Interval-censoring occurs when the exact event time $T_i$ is unknown, but is known to fall within an interval $(L_i, R_i]$.</span>
-<span id="cb25-883"><a href="#cb25-883" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-884"><a href="#cb25-884" aria-hidden="true" tabindex="-1"></a>Standard software tools in R make distinct trade-offs between these two observation mechanisms:</span>
-<span id="cb25-885"><a href="#cb25-885" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-886"><a href="#cb25-886" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`coxph`</span><span class="at"> does left truncation but not left (or interval) censoring;</span></span>
-<span id="cb25-887"><a href="#cb25-887" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`survreg`</span><span class="at"> does interval censoring but not left truncation (or time dependent covariates).</span></span>
-<span id="cb25-888"><a href="#cb25-888" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
-<span id="cb25-889"><a href="#cb25-889" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; --- Terry Therneau,</span></span>
-<span id="cb25-890"><a href="#cb25-890" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="co">[</span><span class="ot">R-help, August 31, 2015</span><span class="co">](https://stat.ethz.ch/pipermail/r-help/2015-August/431733.html)</span></span>
+<span id="cb25-880"><a href="#cb25-880" aria-hidden="true" tabindex="-1"></a><span class="fu"># Gamma Regression {#sec-gamma-regression}</span></span>
+<span id="cb25-881"><a href="#cb25-881" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-882"><a href="#cb25-882" aria-hidden="true" tabindex="-1"></a>The other models on this page describe times,</span>
+<span id="cb25-883"><a href="#cb25-883" aria-hidden="true" tabindex="-1"></a>which may be <span class="co">[</span><span class="ot">censored</span><span class="co">](intro-to-survival-analysis.qmd#def-right-censor)</span>.</span>
+<span id="cb25-884"><a href="#cb25-884" aria-hidden="true" tabindex="-1"></a>Other positive <span class="co">[</span><span class="ot">outcomes</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span> are fully observed,</span>
+<span id="cb25-885"><a href="#cb25-885" aria-hidden="true" tabindex="-1"></a>such as medical costs and laboratory measurements.</span>
+<span id="cb25-886"><a href="#cb25-886" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Gamma regression</span><span class="co">](#def-gamma-regression)</span> is a model for those outcomes.</span>
+<span id="cb25-887"><a href="#cb25-887" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-888"><a href="#cb25-888" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-889"><a href="#cb25-889" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-890"><a href="#cb25-890" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_def-gamma-regression.qmd &gt;}}</span>
 <span id="cb25-891"><a href="#cb25-891" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-892"><a href="#cb25-892" aria-hidden="true" tabindex="-1"></a>In particular, <span class="in">`coxph()`</span> constructs risk sets dynamically at each observed failure time $t_j$ using counting process format (<span class="in">`time1 = entry`</span>, <span class="in">`time2 = exit`</span>), enabling seamless handling of left-truncation.</span>
-<span id="cb25-893"><a href="#cb25-893" aria-hidden="true" tabindex="-1"></a>However, because <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)</span> relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.</span>
-<span id="cb25-894"><a href="#cb25-894" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-895"><a href="#cb25-895" aria-hidden="true" tabindex="-1"></a>Conversely, <span class="in">`survreg()`</span> accommodates interval-censored outcomes via <span class="in">`Surv(time1 = L, time2 = R, type = "interval")`</span> by maximizing the interval parametric <span class="co">[</span><span class="ot">likelihood</span><span class="co">](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)</span> $\P(L_i &lt; T_i \le R_i) = \cdf_0(R_i) - \cdf_0(L_i)$.</span>
-<span id="cb25-896"><a href="#cb25-896" aria-hidden="true" tabindex="-1"></a>However, standard <span class="in">`survreg()`</span> assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time $L_{\text{entry}}$.</span>
+<span id="cb25-892"><a href="#cb25-892" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-893"><a href="#cb25-893" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-894"><a href="#cb25-894" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-gamma-regression-fit.qmd &gt;}}</span>
+<span id="cb25-895"><a href="#cb25-895" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-896"><a href="#cb25-896" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb25-897"><a href="#cb25-897" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-898"><a href="#cb25-898" aria-hidden="true" tabindex="-1"></a>When a study contains both delayed entry and interval-censored event times,</span>
-<span id="cb25-899"><a href="#cb25-899" aria-hidden="true" tabindex="-1"></a>specialized tooling is needed.</span>
-<span id="cb25-900"><a href="#cb25-900" aria-hidden="true" tabindex="-1"></a>Among the following R packages, only <span class="in">`flexsurv`</span> handles both features together;</span>
-<span id="cb25-901"><a href="#cb25-901" aria-hidden="true" tabindex="-1"></a>the other two are listed because they cover interval censoring well</span>
-<span id="cb25-902"><a href="#cb25-902" aria-hidden="true" tabindex="-1"></a>and are the usual starting points, not because they solve the truncation half:</span>
+<span id="cb25-898"><a href="#cb25-898" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exr-gamma-regression-sd.qmd &gt;}}</span>
+<span id="cb25-899"><a href="#cb25-899" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-900"><a href="#cb25-900" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-901"><a href="#cb25-901" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-902"><a href="#cb25-902" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_sol-gamma-regression-sd.qmd &gt;}}</span>
 <span id="cb25-903"><a href="#cb25-903" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-904"><a href="#cb25-904" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`flexsurv`</span>: Fits flexible parametric survival models and allows custom likelihood specifications that incorporate both left-truncation conditioning and interval-censored bounds.</span>
-<span id="cb25-905"><a href="#cb25-905" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`icenReg`</span>: Fits regression models for interval-censored data:</span>
-<span id="cb25-906"><a href="#cb25-906" aria-hidden="true" tabindex="-1"></a>  Cox proportional-hazards, proportional-odds, and accelerated failure time.</span>
-<span id="cb25-907"><a href="#cb25-907" aria-hidden="true" tabindex="-1"></a>  Semi-parametric and fully parametric forms are both available,</span>
-<span id="cb25-908"><a href="#cb25-908" aria-hidden="true" tabindex="-1"></a>  but the fully parametric option covers the AFT models only.</span>
-<span id="cb25-909"><a href="#cb25-909" aria-hidden="true" tabindex="-1"></a>  It does not itself provide left-truncation conditioning.</span>
-<span id="cb25-910"><a href="#cb25-910" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`interval`</span>: Fits nonparametric survival curves (NPMLE) for interval-censored data</span>
-<span id="cb25-911"><a href="#cb25-911" aria-hidden="true" tabindex="-1"></a>  and provides weighted logrank and Wilcoxon-type tests <span class="co">[</span><span class="ot">@fay2010exact</span><span class="co">]</span>.</span>
-<span id="cb25-912"><a href="#cb25-912" aria-hidden="true" tabindex="-1"></a>  It is nonparametric throughout,</span>
-<span id="cb25-913"><a href="#cb25-913" aria-hidden="true" tabindex="-1"></a>  so it supports neither regression nor truncation.</span>
-<span id="cb25-914"><a href="#cb25-914" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-915"><a href="#cb25-915" aria-hidden="true" tabindex="-1"></a><span class="fu"># Gamma Regression {#sec-gamma-regression}</span></span>
-<span id="cb25-916"><a href="#cb25-916" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-917"><a href="#cb25-917" aria-hidden="true" tabindex="-1"></a>The other models on this page describe times,</span>
-<span id="cb25-918"><a href="#cb25-918" aria-hidden="true" tabindex="-1"></a>which may be <span class="co">[</span><span class="ot">censored</span><span class="co">](intro-to-survival-analysis.qmd#def-right-censor)</span>.</span>
-<span id="cb25-919"><a href="#cb25-919" aria-hidden="true" tabindex="-1"></a>Other positive <span class="co">[</span><span class="ot">outcomes</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span> are fully observed,</span>
-<span id="cb25-920"><a href="#cb25-920" aria-hidden="true" tabindex="-1"></a>such as medical costs and laboratory measurements.</span>
-<span id="cb25-921"><a href="#cb25-921" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Gamma regression</span><span class="co">](#def-gamma-regression)</span> is a model for those outcomes.</span>
-<span id="cb25-922"><a href="#cb25-922" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-923"><a href="#cb25-923" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-924"><a href="#cb25-924" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-925"><a href="#cb25-925" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_def-gamma-regression.qmd &gt;}}</span>
-<span id="cb25-926"><a href="#cb25-926" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-927"><a href="#cb25-927" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-928"><a href="#cb25-928" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-929"><a href="#cb25-929" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-gamma-regression-fit.qmd &gt;}}</span>
-<span id="cb25-930"><a href="#cb25-930" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-931"><a href="#cb25-931" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-932"><a href="#cb25-932" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-933"><a href="#cb25-933" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exr-gamma-regression-sd.qmd &gt;}}</span>
-<span id="cb25-934"><a href="#cb25-934" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-935"><a href="#cb25-935" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-936"><a href="#cb25-936" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-937"><a href="#cb25-937" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_sol-gamma-regression-sd.qmd &gt;}}</span>
-<span id="cb25-938"><a href="#cb25-938" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-939"><a href="#cb25-939" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-940"><a href="#cb25-940" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-941"><a href="#cb25-941" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_thm-gamma-regression-sd.qmd &gt;}}</span>
-<span id="cb25-942"><a href="#cb25-942" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-943"><a href="#cb25-943" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-944"><a href="#cb25-944" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-945"><a href="#cb25-945" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-gamma-regression-sd.qmd &gt;}}</span>
-<span id="cb25-946"><a href="#cb25-946" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-947"><a href="#cb25-947" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb25-948"><a href="#cb25-948" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-949"><a href="#cb25-949" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-gamma-vs-log-outcome.qmd &gt;}}</span>
+<span id="cb25-904"><a href="#cb25-904" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-905"><a href="#cb25-905" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-906"><a href="#cb25-906" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_thm-gamma-regression-sd.qmd &gt;}}</span>
+<span id="cb25-907"><a href="#cb25-907" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-908"><a href="#cb25-908" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-909"><a href="#cb25-909" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-910"><a href="#cb25-910" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-gamma-regression-sd.qmd &gt;}}</span>
+<span id="cb25-911"><a href="#cb25-911" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-912"><a href="#cb25-912" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb25-913"><a href="#cb25-913" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-914"><a href="#cb25-914" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/parametric-survival-models/_exm-gamma-vs-log-outcome.qmd &gt;}}</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
