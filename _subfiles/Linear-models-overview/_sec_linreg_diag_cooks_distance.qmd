@@ -49,8 +49,6 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_fig-bw-cooks-distance.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_notes-2.qmd >}}

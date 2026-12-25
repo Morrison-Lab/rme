@@ -1,5 +1,5 @@
 ::: notes
-[Leverage](@sds:def-leverage) says how unusual the covariate values $\vx_i$ of an [observation](@sds:def-observation) are.
+[Leverage](@sds:def-leverage) says how unusual the [covariate](@sds:def-covariate) values $\vx_i$ of an [observation](@sds:def-observation) are.
 An observation with unusual covariate values can pull the [fitted](@sds:def-fitted-model) line toward itself.
 So we look at the right side of @fig-bw_lm2_resid-vs-leverage for large [standardized residuals](#def-stred).
 @rem-outlier-actions says what to do with such an observation.

@@ -73,7 +73,7 @@ the largest is `r round(max(hers_leverage), 3)`,
 compared with `r round(max(hatvalues(bw_lm2)), 2)` in the birthweight model,
 because no single woman matters much among `r format(n_hers_diag, big.mark = ",")`.
 The largest leverages belong to the youngest smokers.
-Observation `r hers_top` combines a large leverage with a standardized residual of `r round(hers_std_resid[[hers_top]], 1)`.
+[Observation](@sds:def-observation) `r hers_top` combines a large leverage with a [standardized residual](#def-stred) of `r round(hers_std_resid[[hers_top]], 1)`.
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-resid-vs-leverage.qmd >}}
 

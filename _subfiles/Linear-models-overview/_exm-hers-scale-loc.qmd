@@ -1,5 +1,5 @@
 ::::{#exm-hers-scale-loc}
-#### Scale-location plot for the HERS model
+#### [Scale-location plot](#def-scale-location-plot) for the HERS model
 
 @fig-hers-scale-loc shows the [scale-location plot](#def-scale-location-plot)
 for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
@@ -16,6 +16,6 @@ Scale-location plot for the HERS model
 
 :::
 
-The blue trend line stays near 0.8 for all [fitted values](Linear-models-overview.qmd#def-fitted-value),
+The blue trend line stays near 0.8 across the [fitted values](Linear-models-overview.qmd#def-fitted-value),
 so this plot also shows no clear sign of non-constant [variance](@pds:def-variance).
 ::::

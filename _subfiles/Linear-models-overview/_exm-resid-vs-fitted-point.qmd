@@ -6,6 +6,6 @@
 In the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 the first baby has [fitted value](Linear-models-overview.qmd#def-fitted-value) $\fitted_1 = `r round(fitted(bw_lm2)[[1]])`$ g
 and [residual](#def-resid-fitted) $\resid_1 = `r round(resid(bw_lm2)[[1]])`$ g.
-So its point in the [residuals-versus-fitted plot](#def-resid-vs-fitted-plot) is
+So its [point](@lads:def-real-coordinate-space) in the [residuals-versus-fitted plot](#def-resid-vs-fitted-plot) is
 $(`r round(fitted(bw_lm2)[[1]])`, `r round(resid(bw_lm2)[[1]])`)$.
 :::
