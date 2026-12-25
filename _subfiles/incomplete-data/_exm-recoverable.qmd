@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example rewrites one mean in two steps, with nothing to plot -->
 
-Suppose values are [missing completely at random](#def-mcar).
+Suppose values are [missing completely at random](#def-mcar),
+and some values are recorded, so $\Prf{R = 1} > 0$.
 Then $\Outvar$ is [independent](@pds:def-indpt) of $R$,
 so the [population mean](@pds:def-expectation) of $\Outvar$ is
 

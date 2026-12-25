@@ -2,7 +2,7 @@
 #### The coding of the indicator
 
 Sources disagree about the coding.
-@vittinghoff2e [Section 11.2.1] set $R = 1$ for an [observed value](@pds:def-realization),
+@vittinghoff2e [Section 11.2.1] set $R = 1$ for a recorded value,
 as these notes do.
 @mohan2021graphical [Section 2.1] set $R = 1$ for a missing value.
 Check the coding before you copy an equation from another source.

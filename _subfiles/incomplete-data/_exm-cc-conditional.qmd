@@ -18,7 +18,7 @@ and the complete cases' means are too low in both groups.
 #| fig-alt: >
 #|   Dot plot of mean year 1 LDL for women with low and high baseline LDL.
 #|   In each group, the dot for complete cases under missing at random
-#|   sits on the all-women dot, near 115 and 150. The dot for complete
+#|   is level with the all-women dot, near 115 and 150. The dot for complete
 #|   cases under missing not at random is lower, near 111 and 140.
 cc_groups <- c(
   "all women",

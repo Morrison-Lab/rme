@@ -8,7 +8,7 @@ and with probability `r pr_high` when $\Predvar = 1$.
 Baseline LDL is recorded for every woman,
 so the year 1 values are [missing at random](#def-mar) given $\Predvar$.
 
-@fig-mar shows that the [observed values](@pds:def-realization) are too low as a group.
+@fig-mar shows that the recorded values are too low as a group.
 Their mean is `r mean_mar` mg/dL,
 and the [population mean](@pds:def-expectation) is `r mean_all` mg/dL.
 

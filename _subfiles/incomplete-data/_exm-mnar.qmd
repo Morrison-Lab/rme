@@ -6,7 +6,7 @@ It is `r pr_low` for a woman whose year 1 LDL is `r ldl_median` mg/dL or less,
 and `r pr_high` for the other women.
 The year 1 values are [missing not at random](#def-mnar).
 
-@fig-mnar shows a mean of `r mean_mnar` mg/dL among the [observed values](@pds:def-realization),
+@fig-mnar shows a mean of `r mean_mnar` mg/dL among the recorded values,
 which is further from the [population mean](@pds:def-expectation) of `r mean_all` mg/dL than in @exm-mar.
 
 :::{#fig-mnar}

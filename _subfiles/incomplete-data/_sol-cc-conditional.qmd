@@ -1,7 +1,7 @@
 :::{#sol-cc-conditional}
 #### The observed values in one group
 
-Every woman in the group has the same chance of an [observed value](@pds:def-realization),
+Every woman in the group has the same chance of a recorded value,
 whatever her year 1 LDL is.
 The observed women are therefore a [random sample](@sds:def-random-sample) of the group,
 and their [expected](@pds:def-expectation) year 1 LDL is the group's mean,

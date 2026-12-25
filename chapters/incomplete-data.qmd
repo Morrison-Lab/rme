@@ -66,13 +66,22 @@ An analysis of incomplete [data](@sds:def-data-set) needs a variable that says w
 
 # Missing-data mechanisms {#sec-missing-data-mechanisms}
 
-A missing-data mechanism is the process that decides which values are recorded.
-Throughout this section,
+In this section and the next,
 $\Outvar$ is a variable with missing values and [observation indicator](#def-observation-indicator) $R$,
 and $\Predvar$ is a variable that is recorded for everyone.
 $\Predvar$ can stand for several variables together.
 
-To see what a mechanism does,
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-missing-data-mechanism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-missing-data-mechanism.qmd >}}
+
+{{< slidebreak >}}
+
+To see what a [mechanism](#def-missing-data-mechanism) does,
 we need [data](@sds:def-data-set) for which we know the missing values.
 The examples in this section therefore take the `r format(nrow(hers_ldl), big.mark = ",")` women in HERS with both LDL measurements as a whole [population](@sds:def-population).
 We then choose the [probability](@pds:def-probability) that each woman's year 1 value is observed.
@@ -150,11 +159,16 @@ and then read the mechanism from the arrows.
 # Complete-case analysis {#sec-complete-case-analysis}
 
 The simplest way to handle missing values is to leave out the people who have them.
-Most statistical software does so by default.
+Most statistical software does so by default
+[@vittinghoff2e, Section 11.7].
 
 {{< slidebreak >}}
 
 {{< include _subfiles/incomplete-data/_def-complete-case.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-complete-case.qmd >}}
 
 {{< slidebreak >}}
 
@@ -218,7 +232,7 @@ so their overall mean can be wrong when every group mean is right
 # Checking the mechanism {#sec-checking-the-mechanism}
 
 The recorded [data](@sds:def-data-set) can rule out some mechanisms.
-If a baseline variable [predicts](Linear-models-overview.qmd#def-predicted-value) which values are missing,
+If a baseline variable is associated with which values are missing,
 the values aren't [missing completely at random](#def-mcar)
 [@vittinghoff2e, Section 11.6].
 
