@@ -1,10 +1,12 @@
 How much pattern in a [residual](#def-resid-fitted) plot is too much?
-Even when the model is right, the points form some pattern by chance.
-A lineup shows how much pattern chance alone makes.
+Even when the model is right, the [points](@sds:def-scatterplot) form some pattern by chance.
+A [lineup](#def-residual-lineup) shows how much pattern chance alone makes.
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_def-residual-lineup.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-lineup-p-value.qmd >}}
 
 {{< slidebreak >}}
 
@@ -14,9 +16,9 @@ A lineup shows how much pattern chance alone makes.
 
 {{< include _subfiles/Linear-models-overview/_exm-lineup-ozone.qmd >}}
 
-The simulated panels come from the fitted model,
+The simulated panels come from the [fitted model](@sds:def-fitted-model),
 so they use the [estimates](@sds:def-estimate) $\evb$ and $\es$ and not the unknown true values.
-The next theorem shows why that substitution does no harm to a lineup of [standardized residuals](#def-stred).
+@thm-stred-parameter-free shows why that substitution does no harm to a lineup of [standardized residuals](#def-stred).
 
 {{< slidebreak >}}
 
@@ -29,8 +31,8 @@ The next theorem shows why that substitution does no harm to a lineup of [standa
 {{< include _subfiles/Linear-models-overview/_exm-stred-parameter-free.qmd >}}
 
 ::: notes
-A lineup gives a valid [p-value](@sds:def-p-value) only to a viewer who has not yet seen the plot of the data [@buja2009statistical, p. 4370].
-Make the lineup before the ordinary residual plot, or show it to a colleague.
+A [lineup](#def-residual-lineup) gives a [valid p-value](@sds:def-valid-p-value) only to a viewer who has not yet seen the plot of the [data](@sds:def-data-set) [@buja2009statistical, p. 4370].
+Make the lineup before the ordinary [residual](#def-resid-fitted) plot, or show it to a colleague.
 
 The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lineups for `lm()` and `glm()` fits with its function `model_lineup()`,
 and keeps the position of the data secret until you ask for it.

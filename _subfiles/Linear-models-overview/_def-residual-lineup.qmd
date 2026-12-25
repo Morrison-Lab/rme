@@ -9,10 +9,3 @@ The viewer is asked which panel looks most different from the others [@buja2009s
 <!-- def-prose-ok: a lineup is a display and a viewing procedure, with no equation -->
 <!-- wiktionary-link: allow: the statistical sense is cited to the paper that introduced it -->
 :::
-
-If the model is right, the panel of the [data](@sds:def-data-set) is one more draw from the same process,
-so a viewer picks it by chance with [probability](@pds:def-probability) 1 divided by the number of panels.
-With 20 panels, that probability is $1/20 = 0.05$.
-If the viewer does pick the data,
-the pick is evidence against the model, <!-- check-term-links: allow: evidence in the everyday sense, not a marginal likelihood -->
-with a [p-value](@sds:def-p-value) of 0.05 [@buja2009statistical, p. 4369].

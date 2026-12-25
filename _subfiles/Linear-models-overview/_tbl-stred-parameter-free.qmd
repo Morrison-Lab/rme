@@ -20,6 +20,6 @@ data.frame(
   )
 ```
 
-[Residuals](#def-resid-fitted) and [standardized residuals](#def-stred) of two simulated data sets that share the same noise values $z$.
+[Residuals](#def-resid-fitted) and [standardized residuals](#def-stred) of two simulated [data sets](@sds:def-data-set) that share the same [noise](@sds:def-noise) values $z$.
 
 ::::

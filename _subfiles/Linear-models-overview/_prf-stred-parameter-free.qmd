@@ -1,7 +1,7 @@
 :::{.proof}
 
-The [outcomes](Intro-to-GLMs.qmd#def-outcome) have the same distribution as $\mX\vb + \s\vec{z}$,
-where $\vec{z} \sim \Normal(\vec{0}, \idmat_{\nobs})$ is a vector of [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
+The [outcomes](Intro-to-GLMs.qmd#def-outcome) have the same [distribution](@pds:def-distribution) as $\mX\vb + \s\vec{z}$,
+where $\vec{z} \sim \Normal(\vec{0}, \idmat_{\nobs})$ is a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
 So we take $\vY = \mX\vb + \s\vec{z}$.
 Let $\vec{w} \eqdef (\idmat_{\nobs} - \hatmat)\vec{z}$,
 where $\hatmat$ is the [hat matrix](#def-hat-matrix).
@@ -30,8 +30,11 @@ $$
 \ea
 $$ {#eq-resid-scaled-noise}
 
-Taking the $i$th entry of each side of @eq-resid-scaled-noise gives $\resid_i = \s w_i$.
-The estimated [standard deviation](@pds:def-sd) is:
+The $i$th entry of each side of @eq-resid-scaled-noise gives:
+
+$$\resid_i = \s w_i$$ {#eq-resid-entry-scaled-noise}
+
+The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) is:
 
 $$
 \ba
@@ -66,7 +69,7 @@ $$
 $$ {#eq-stred-parameter-free}
 
 The third line uses @eq-sigma-hat-scaled-noise.
-The last line contains only $\vec{w}$, $\nobs$, $p$, and the leverages.
-All of them are functions of $\mX$ and $\vec{z}$,
+The last line contains only $\vec{w}$, $\nobs$, $p$, and the [leverages](@sds:def-leverage).
+All of them are [measurable functions](@mds:def-measurable-function) of $\mX$ and $\vec{z}$,
 and the distribution of $\vec{z}$ does not involve $\vb$ or $\s$.
 :::

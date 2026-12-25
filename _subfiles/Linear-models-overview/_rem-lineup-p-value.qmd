@@ -1,0 +1,10 @@
+:::{#rem-lineup-p-value}
+#### A pick by chance
+
+If the model is right, the panel of the [data](@sds:def-data-set) is one more draw from the same process,
+so a viewer of the [lineup](#def-residual-lineup) picks it by chance with [probability](@pds:def-probability) 1 divided by the number of panels.
+With 20 panels, that probability is $1/20 = 0.05$.
+If the viewer does pick the data,
+the pick is evidence against the model, <!-- check-term-links: allow: evidence in the everyday sense, not a marginal likelihood -->
+with a [p-value](@sds:def-p-value) of 0.05 [@buja2009statistical, p. 4369].
+:::
