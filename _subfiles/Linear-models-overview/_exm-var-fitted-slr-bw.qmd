@@ -5,7 +5,7 @@
 
 We regress birthweight on gestational age alone.
 We then compute the [variance](@pds:def-variance) in @eq-var-fitted-slr at the average age,
-two weeks before it, and four weeks before it,
+1.5 weeks before it, and three weeks before it,
 with $\ss$ replaced by its [estimate](@sds:def-estimate) $\es^2$:
 
 ```{r}
@@ -14,7 +14,7 @@ with $\ss$ replaced by its [estimate](@sds:def-estimate) $\es^2$:
 bw_slr <- lm(weight ~ age, data = bw)
 age_mean <- mean(bw$age)
 s_aa <- sum((bw$age - age_mean)^2)
-slr_ages <- tibble(age = age_mean - c(0, 2, 4))
+slr_ages <- tibble(age = age_mean - c(0, 1.5, 3))
 slr_variances <- slr_ages |>
   dplyr::mutate(
     by_formula =
@@ -26,5 +26,5 @@ slr_variances
 ```
 
 @eq-var-fitted-slr agrees with `predict()`.
-Four weeks from the average age, the variance is `r round(slr_variances$by_formula[3] / slr_variances$by_formula[1], 1)` times as large as at the average age.
+Three weeks from the average age, the variance is `r round(slr_variances$by_formula[3] / slr_variances$by_formula[1], 1)` times as large as at the average age.
 :::

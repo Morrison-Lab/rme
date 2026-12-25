@@ -24,14 +24,35 @@ ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
 
 :::
 
+The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) in @fig-pred-int gives each sex its own [intercept term](@sds:def-slr-intercept) and [slope](@sds:def-slr-slope),
+so its [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) for one sex come only from the babies of that sex.
+The two sexes share only the [estimate](@sds:def-estimate) $\es$.
+For sex $s$, with $\nobs_s$ babies, average age $\smean{a}_s$, and [centered sum of squares](@sds:def-centered-sums) $S_{AA, s}$,
+the [estimated standard error](@sds:def-estimated-standard-error) is therefore:
+
+$$
+\HSE{\emean_s(a)}
+= \es \sqrt{\frac{1}{\nobs_s} + \frac{\sqf{a - \smean{a}_s}}{S_{AA, s}}}
+$$ {#eq-se-fitted-by-sex}
+
+For boys born at 40 weeks, this formula and `predict()` give the same value:
+
 ```{r}
 #| label: ci-narrowest-by-sex
-#| include: false
-age_mean_by_sex <- tapply(bw$age, bw$sex, mean)
+#| code-fold: show
+boys_ages <- bw$age[bw$sex == "male"]
+boys_saa <- sum((boys_ages - mean(boys_ages))^2)
+c(
+  by_formula = sigma(bw_lm2) *
+    sqrt(1 / length(boys_ages) + (40 - mean(boys_ages))^2 / boys_saa),
+  by_predict = predict(
+    bw_lm2,
+    newdata = data.frame(sex = "male", age = 40),
+    se.fit = TRUE
+  )$se.fit
+)
 ```
 
-The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) in @fig-pred-int fits a separate line for each sex,
-and each line depends only on the babies of that sex.
-So each of its two bands is narrowest at the average age for that sex:
-`r round(age_mean_by_sex[["male"]], 1)` weeks for boys and `r round(age_mean_by_sex[["female"]], 1)` weeks for girls.
+So each of the two bands is narrowest at the average age for its own sex:
+`r round(mean(boys_ages), 1)` weeks for boys and `r round(mean(bw$age[bw$sex == "female"]), 1)` weeks for girls.
 :::

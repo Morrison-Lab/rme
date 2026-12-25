@@ -2,28 +2,16 @@
 #### The confidence band of a simple linear regression is narrowest at the average covariate value
 
 Suppose that the conditions of @thm-var-fitted-slr hold.
-Then the [estimated standard error](@sds:def-estimated-standard-error) $\HSE{\emean(a)}$ of the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) $\emean(a)$ is:
-
-$$
-\HSE{\emean(a)}
-= \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
-$$ {#eq-se-fitted-slr}
-
-This [standard error](@sds:def-SE) is smallest at the average [covariate](@sds:def-covariate) value,
-and it increases with the [distance](@lads:def-euclidean-distance) from that average.
-The [confidence interval for the mean](#thm-ci-mean) is narrowest at the average covariate value as well.
+Then the [confidence interval for the mean](#thm-ci-mean) is narrowest at the average [covariate](@sds:def-covariate) value.
 :::
 
 ::: proof
-The [standard error](@sds:def-SE) is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance) in @eq-var-fitted-slr,
-with $\s$ replaced by its [estimate](@sds:def-estimate) $\es$.
-Under the square root, only the squared [distance](@lads:def-euclidean-distance) $\sqf{a - \smean{a}}$ depends on $a$.
-This squared distance is zero at the average [covariate](@sds:def-covariate) value and positive at every other value,
-and it increases with the distance.
-A larger number has a larger square root,
-so the standard error increases with the distance too.
-
-The [half-width](@sds:def-margin-error) of the [confidence interval](@sds:def-confidence-interval) is this standard error times a [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist).
+The [half-width](@sds:def-margin-error) of the [confidence interval](@sds:def-confidence-interval) is the [estimated standard error](@sds:def-estimated-standard-error) in @eq-se-fitted-slr times a [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist).
 The quantile does not depend on $a$,
 so the [interval](@mcs:def-interval) is narrowest where the standard error is smallest.
+
+Under the [square root](@mds:def-square-root) in @eq-se-fitted-slr, only the squared [distance](@lads:def-euclidean-distance) $\sqf{a - \smean{a}}$ depends on $a$.
+This squared distance is zero at the average [covariate](@sds:def-covariate) value and positive at every other value.
+A larger number has a larger square root,
+so the standard error is smallest at the average covariate value.
 :::

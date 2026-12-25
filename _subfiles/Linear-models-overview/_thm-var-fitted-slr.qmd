@@ -1,7 +1,7 @@
 :::{#thm-var-fitted-slr}
 #### In simple linear regression, the variance of the estimated mean grows with the squared distance from the average covariate value
 
-Suppose that a [simple linear regression model](@sds:def-slr) with an [intercept term](@mds:def-intercept) holds for $\nobs$ [observations](@sds:def-observation)
+Suppose that a [simple linear regression model](@sds:def-slr) with an [intercept term](@sds:def-slr-intercept) and [residual variance](@sds:def-irreducible-error) $\ss$ holds for $\nobs$ [observations](@sds:def-observation)
 with [covariate](@sds:def-covariate) values $a_1, \ldots, a_{\nobs}$ that are not all equal.
 Let $\smean{a} \eqdef \frac{1}{\nobs}\sumin a_i$ be the [sample mean](@sds:def-sample-mean) of these values,
 and let $S_{AA} \eqdef \sumin \sqf{a_i - \smean{a}}$ be their [centered sum of squares](@sds:def-centered-sums).
@@ -42,8 +42,14 @@ The [rows](@lads:def-matrix-row) of $\mX$ are $(1, a_i)$, so:
 $$
 \ba
 \stprod{\mX}
+&= \pmat{\sumin 1 \cdot 1 & \sumin 1 \cdot a_i \\ \sumin a_i \cdot 1 & \sumin a_i \cdot a_i}
+&& \text{(multiply the matrices)}
+\\
+&= \pmat{\sumin 1 & \sumin a_i \\ \sumin a_i & \sumin a_i^2}
+&& \text{(simplify each product)}
+\\
 &= \pmat{\nobs & \sumin a_i \\ \sumin a_i & \sumin a_i^2}
-&& \text{(multiply)}
+&& \text{(} \textstyle\sumin 1 = \nobs \text{)}
 \\
 &= \pmat{\nobs & \nobs\smean{a} \\ \nobs\smean{a} & \sumin a_i^2}
 && \text{(} \textstyle\sumin a_i = \nobs\smean{a} \text{)}

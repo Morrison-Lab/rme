@@ -97,6 +97,18 @@ we first look at a model with gestational age $a$ as its only [covariate](@sds:d
 
 {{< slidebreak >}}
 
+The [standard error](@sds:def-SE) of $\emean(a)$ is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance) in @eq-var-fitted-slr.
+Replacing $\s$ with its [estimate](@sds:def-estimate) $\es$ gives the [estimated standard error](@sds:def-estimated-standard-error):
+
+$$
+\HSE{\emean(a)}
+= \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
+$$ {#eq-se-fitted-slr}
+
+It increases as $a$ moves away from $\smean{a}$ in either direction.
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_cor-se-fitted-slr-min.qmd >}}
 
 {{< slidebreak >}}
