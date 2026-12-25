@@ -1,0 +1,26 @@
+:::{#exm-causal-haz-diff}
+#### The always-survivors of the trial with an additive effect
+
+<!-- no-figure: one calculation -->
+
+```{r}
+#| label: additive-always-survivors
+#| code-fold: true
+# a person is still at risk in both worlds with the product of the two
+# survival probabilities, if the two times are independent given the group
+both_high <- exp(-(2 * add_high + add_effect) * 5)
+both_low <- exp(-(2 * add_low + add_effect) * 5)
+both_share <- both_high / (both_high + both_low)
+both_haz <- both_share * add_high + (1 - both_share) * add_low
+```
+
+Take the first treatment in @exm-additive-balance,
+which adds `r format(add_effect, nsmall = 1)` to everyone's [hazard](intro-to-survival-analysis.qmd#def-hazard).
+Suppose that the two [potential](causal-inference.qmd#def-potential-outcomes) event times are [conditionally independent](@pds:def-cind) given the high-risk or low-risk group. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+At 5 years, `r sprintf("%.1f%%", 100 * both_share)` of the [always-survivors](#def-always-survivors) are high-risk,
+compared with `r share_pct(adds(5)$share)` of the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) in each group of the trial.
+So the always-survivors' hazards are lower than the two groups' hazards,
+`r sprintf("%.3f", both_haz + add_effect)` with treatment and `r sprintf("%.3f", both_haz)` without it.
+But they still differ by `r format(add_effect, nsmall = 1)`,
+which is also what the trial shows.
+:::

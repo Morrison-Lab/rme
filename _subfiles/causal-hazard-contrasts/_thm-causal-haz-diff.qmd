@@ -1,9 +1,10 @@
 :::{#thm-causal-haz-diff}
 #### If the potential event times are independent given $Z$, the always-survivors have the same hazard difference
 
-<!-- check-example-placement: allow: @rem-additive-limits, after the proof, applies it to @exm-hr-becomes-one -->
-
-For $a \in \cb{0, 1}$, suppose that people with $Z = z$ have the [hazard](intro-to-survival-analysis.qmd#def-hazard) $\psi(t) \, a + \omega(t, z)$ for their [potential](causal-inference.qmd#def-potential-outcomes) event time $T(a)$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Let $Z$ be a [covariate](@sds:def-covariate) with values $1, \ldots, K$,
+and let the [potential](causal-inference.qmd#def-potential-outcomes) event times $T(0)$ and $T(1)$ be [continuous](@pds:def-continuous-rv). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+For $a \in \cb{0, 1}$,
+suppose that people with $Z = z$ have the [hazard](intro-to-survival-analysis.qmd#def-hazard) $\psi(t) \, a + \omega(t, z)$ for $T(a)$,
 and that $T(0)$ and $T(1)$ are [conditionally independent given $Z$](@pds:def-cind).
 Suppose also that some people are [always-survivors](#def-always-survivors) at time $t$,
 and let $\haz_a^*(t)$ be the hazard of $T(a)$ among them.

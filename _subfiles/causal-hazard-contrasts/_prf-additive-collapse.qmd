@@ -6,16 +6,22 @@ By [the theorem on the hazard of a mixed population](proportional-hazards-models
 $$
 \ba
 \condhaz{t}{A = a}
-&= \sum_{z} q_t(z) \, \condhaz{t}{a, z}
+&= \sumto{z}{K} q_t(z) \, \condhaz{t}{a, z}
 && \text{(mean over } Z)
 \\
-&= \sum_{z} q_t(z) \, \cb{\psi(t) \, a + \omega(t, z)}
+&= \sumto{z}{K} q_t(z) \, \cb{\psi(t) \, a + \omega(t, z)}
 && \text{(additive hazards)}
 \\
-&= \psi(t) \, a \sum_{z} q_t(z) + \sum_{z} q_t(z) \, \omega(t, z)
+&= \sumto{z}{K} \cb{q_t(z) \, \psi(t) \, a + q_t(z) \, \omega(t, z)}
 && \text{(distribute)}
 \\
-&= \psi(t) \, a + \sum_{z} q_t(z) \, \omega(t, z)
+&= \sumto{z}{K} q_t(z) \, \psi(t) \, a + \sumto{z}{K} q_t(z) \, \omega(t, z)
+&& \text{(split the sum)}
+\\
+&= \psi(t) \, a \sumto{z}{K} q_t(z) + \sumto{z}{K} q_t(z) \, \omega(t, z)
+&& \text{(factor out)}
+\\
+&= \psi(t) \, a + \sumto{z}{K} q_t(z) \, \omega(t, z)
 && \text{(probabilities)}
 \ea
 $$ {#eq-additive-collapse-steps}
@@ -26,11 +32,15 @@ so it cancels when we subtract:
 $$
 \ba
 \condhaz{t}{A = 1} - \condhaz{t}{A = 0}
+&= \cb{\psi(t) \cdot 1 + \sumto{z}{K} q_t(z) \, \omega(t, z)}
+- \cb{\psi(t) \cdot 0 + \sumto{z}{K} q_t(z) \, \omega(t, z)}
+\\ &\quad \text{(substitute)}
+\\
 &= \psi(t) \cdot 1 - \psi(t) \cdot 0
-&& \text{(cancel the sums)}
+\\ &\quad \text{(cancel the sums)}
 \\
 &= \psi(t)
-&& \text{(simplify)}
+\\ &\quad \text{(simplify)}
 \ea
 $$ {#eq-additive-collapse-difference}
 

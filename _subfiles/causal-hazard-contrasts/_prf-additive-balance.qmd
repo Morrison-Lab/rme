@@ -1,14 +1,15 @@
 ::: proof
-Let $\Psi(t) \eqdef \int_0^t \psi(u) \, du$ and $\Omega(t, z) \eqdef \int_0^t \omega(u, z) \, du$.
+Let $\Psi(t) \eqdef \int_{u=0}^t \psi(u) \, du$,
+and let $\Omega(t, z) \eqdef \int_{u=0}^t \omega(u, z) \, du$.
 The [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is a product of one factor for $a$ and one for $z$:
 
 $$
 \ba
 \surv(t \given a, z)
-&= \expf{-\int_0^t \condhaz{u}{a, z} \, du}
+&= \expf{-\int_{u=0}^t \condhaz{u}{a, z} \, du}
 \\ &\quad \text{(survival from the hazard)}
 \\
-&= \expf{-\int_0^t \cb{\psi(u) \, a + \omega(u, z)} \, du}
+&= \expf{-\int_{u=0}^t \cb{\psi(u) \, a + \omega(u, z)} \, du}
 \\ &\quad \text{(additive hazards)}
 \\
 &= \expf{-a \, \Psi(t) - \Omega(t, z)}

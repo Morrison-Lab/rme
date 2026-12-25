@@ -1,21 +1,28 @@
 :::{#rem-additive-limits}
 #### Limits on reading a hazard difference as an effect
 
-- *Balance compares two different groups of people.*
+- *The balance is between two different groups of people.*
   @thm-additive-balance compares the treated people who are still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) with the untreated people who are.
   They needn't be the same kind of people in ways that $Z$ leaves out
   [@martinussen2020subtleties, Section 3.5].
-- *The effect at one time needs a rich $Z$.*
-  @thm-causal-haz-diff needs a $Z$ that explains everything the two [potential](causal-inference.qmd#def-potential-outcomes) event times share, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-  and [hazards](intro-to-survival-analysis.qmd#def-hazard) that are additive for that $Z$.
-  The authors say that this additive form is often unlikely.
-- *A good fit doesn't show that the hazards are additive.*
+- *The conditions of @thm-causal-haz-diff are strong.*
+  They ask for a $Z$ that explains everything that the two [potential](causal-inference.qmd#def-potential-outcomes) event times share, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  and for [hazards](intro-to-survival-analysis.qmd#def-hazard) that are additive given that $Z$.
+  If both hold in a trial with [consistency](causal-inference.qmd#def-consistency),
+  the trial's hazard difference in @cor-additive-collapse is also the always-survivors' difference, <!-- check-term-links: allow: a plain subtraction of two hazards -->
+  even when nobody measured $Z$.
+  The authors say that additive hazards are often unlikely for such a rich $Z$
+  [@martinussen2020subtleties, Section 3.5].
+- *A good fit doesn't show that the hazards are additive given $Z$.*
   With only $A$ in the model, $\psi(t)$ can be any function,
   so an [additive hazards model](additive-hazards-models.qmd#def-additive-haz) fits every two-group trial.
-  In @exm-hr-becomes-one, the hazard difference is 0 after year 4, <!-- check-term-links: allow: a plain subtraction of two hazards -->
+  In @exm-hr-becomes-one, the two groups' hazards are equal after year 4,
   although the treatment still protects people with the same [frailty](#def-frailty).
+  The hazards in that example multiply the frailty,
+  and they aren't additive given the frailty.
 
-@aalen2015does say something similar about the [Cox model](proportional-hazards-models.qmd#def-ph-model):
-randomization balances the groups at the start,
-and later [risk sets](nonparametric-survival-analysis.qmd#def-risk-set) lose this balance even without [censoring](intro-to-survival-analysis.qmd#def-right-censor).
+The [Cox model](proportional-hazards-models.qmd#def-ph-model) has no balance result like @thm-additive-balance.
+@aalen2015does show that when the model leaves out causes of the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+later [risk sets](nonparametric-survival-analysis.qmd#def-risk-set) lose the balance that randomization gave,
+even without [censoring](intro-to-survival-analysis.qmd#def-right-censor).
 :::

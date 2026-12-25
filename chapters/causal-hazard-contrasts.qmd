@@ -121,6 +121,10 @@ From the [Causal Inference](causal-inference.qmd) chapter:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-hazard-contrasts/_exm-causal-haz-diff.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-hazard-contrasts/_rem-additive-limits.qmd >}}
 
 # Further reading
