@@ -1,0 +1,71 @@
+:::{#exm-dfbetas-bmi}
+#### One man and the BMI coefficient
+
+```{r}
+#| label: dfbetas-bmi
+#| code-fold: show
+standardized_dfbeta <- function(fit, predictor) {
+  dfbeta(fit)[, predictor] / sqrt(vcov(fit)[predictor, predictor])
+}
+influence_bmi <- data.frame(
+  bmi = wcgs_complete$bmi,
+  chd = ifelse(wcgs_complete$chd == 1, "Yes", "No"),
+  dfbeta = dfbeta(chd_individual)[, "bmi"],
+  dfbetas = standardized_dfbeta(chd_individual, "bmi")
+)
+most_influential <- which.max(abs(influence_bmi$dfbetas))
+chd_without_one <- update(
+  chd_individual, data = wcgs_complete[-most_influential, ]
+)
+stopifnot(chd_without_one$converged)
+bmi_coefs <- c(
+  with = coef(chd_individual)[["bmi"]],
+  without = coef(chd_without_one)[["bmi"]]
+)
+```
+
+In R,
+`dfbeta()` doesn't refit the model for each [observation](@sds:def-observation).
+It takes one step toward the new [estimate](@sds:def-estimate) instead,
+which is much faster and usually close.
+
+:::{#fig-dfbetas-bmi}
+
+```{r}
+#| label: dfbetas-bmi-plot
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: >
+#|   DFBETAS for the BMI coefficient against BMI, one dot per man. Most
+#|   dots for men without heart disease lie near zero, and they spread down
+#|   to -0.1 at high BMI. Dots for men with heart disease rise with BMI, from
+#|   about -0.14 at a BMI near 20 to 0.31 for one man with a BMI near 39.
+ggplot2::ggplot(influence_bmi) +
+  ggplot2::aes(x = bmi, y = dfbetas, colour = chd, shape = chd) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::scale_colour_manual(values = c(No = "grey50", Yes = "#D55E00")) +
+  ggplot2::labs(
+    x = "BMI (kg per square meter)", y = "DFBETAS for BMI",
+    colour = "Heart\ndisease", shape = "Heart\ndisease"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[DFBETAS](#def-dfbetas) for the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of the `chd_individual` model,
+one dot per man.
+
+:::
+
+In @fig-dfbetas-bmi,
+one man stands out.
+He has the largest BMI of all the men,
+`r sprintf("%.1f", influence_bmi$bmi[most_influential])`,
+and he developed heart disease.
+With him,
+the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is `r sprintf("%.3f", bmi_coefs[["with"]])`,
+and without him it is `r sprintf("%.3f", bmi_coefs[["without"]])`.
+His [DFBETA](#def-dfbeta) from `dfbeta()` is `r sprintf("%.3f", influence_bmi$dfbeta[most_influential])`,
+about the same as this change.
+One of `r nrow(wcgs_complete)` men accounts for `r round(100 * (1 - bmi_coefs[["without"]] / bmi_coefs[["with"]]))`% of the [estimate](@sds:def-estimate).
+:::

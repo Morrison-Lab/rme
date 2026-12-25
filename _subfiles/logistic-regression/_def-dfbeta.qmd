@@ -1,0 +1,15 @@
+:::{#def-dfbeta}
+#### DFBETA
+
+<!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited book describes it -->
+
+The **DFBETA** of [observation](@sds:def-observation) $i$ for [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\b_j$ is the change in its [estimate](@sds:def-estimate) $\eb_j$
+when the model is refitted without observation $i$
+[@rms2e, Equation 20.29; @rocke2021epi204]:
+
+$$
+\text{DFBETA}_{ij} \eqdef \devof{\eb_j}{\eb_{j(-i)}}
+$$ {#eq-dfbeta}
+
+where $\eb_{j(-i)}$ is the estimate from the other observations.
+:::

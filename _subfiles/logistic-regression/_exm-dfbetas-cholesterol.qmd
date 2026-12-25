@@ -1,0 +1,28 @@
+:::{#exm-dfbetas-cholesterol}
+#### Counterexample: extreme but not influential
+
+<!-- no-figure: the example reads five numbers for one man -->
+
+```{r}
+#| label: dfbetas-cholesterol
+#| code-fold: show
+highest_chol <- which.max(wcgs_complete$chol)
+c(
+  chol = wcgs_complete$chol[highest_chol],
+  chd = wcgs_complete$chd[highest_chol],
+  fitted = fitted(chd_individual)[[highest_chol]],
+  leverage_rank = rank(-hatvalues(chd_individual))[[highest_chol]],
+  dfbetas = standardized_dfbeta(chd_individual, "chol")[highest_chol]
+)
+```
+
+The man with the highest cholesterol is far from the others,
+and his [leverage](#def-leverage-glm) is among the five largest.
+Yet his [DFBETAS](#def-dfbetas) for cholesterol is only `r sprintf("%.2f", standardized_dfbeta(chd_individual, "chol")[highest_chol])`.
+The model gives him a high [predicted probability](@sds:def-predicted-probability) of heart disease,
+and he developed it,
+so taking him out changes the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) little.
+
+His cholesterol may still be a recording mistake,
+and the [Generalized Additive Models](generalized-additive-models.qmd) chapter leaves him out.
+:::
