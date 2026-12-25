@@ -1,6 +1,8 @@
 ::: {#def-exponential-dispersion-family}
 #### Exponential dispersion family
 
+<!-- wiktionary-link: allow: the three words together name a class of distributions, which their separate dictionary entries do not describe -->
+
 A distribution belongs to the **exponential dispersion family**
 if its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) (or [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)) can be written as
 
