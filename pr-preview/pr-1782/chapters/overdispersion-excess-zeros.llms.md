@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-25: 6:20:11 (UTC)
+Last modified: 2026-12-25: 17:49:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -78,6 +78,8 @@ ggplot2::theme_set(
 )
 
 knitr::opts_chunk$set(message = FALSE)
+# print symbols such as Greek letters in PDF plots
+if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
 panderOptions("big.mark", ",")
@@ -891,6 +893,344 @@ Both zero-inflated models keep the zero-inflation (structural-zero) submodel par
 
 A richer zero-inflation submodel is poorly identified here. With the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) in particular, the overdispersion parameter and the zero-inflation component both compete to explain the excess zeros. So adding several [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) to the submodel makes the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) fit *separate*: its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) diverge and the exponentiated estimates ([odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR)) run off to $\pm\infty$. Keeping the submodel small avoids that.
 
+# 3 Hurdle models
+
+A [zero-inflated Poisson model](#def-zip-reg) draws its zeros from two sources: the [structural zeros](#def-zip-reg), and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [counts](https://morrison-lab.github.io/sds/data.html#def-count) that happen to equal zero. A hurdle model [\[6\]](#ref-mullahy1986specification) has only one source of zeros. Its first part decides whether the count is positive, and its second part decides how large a positive count is. The name comes from the first part: a count has to clear the hurdle at zero before the second part applies.
+
+The second part needs a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that cannot produce a zero, so we start with one.
+
+## 3.1 Zero-truncated counts
+
+> **NOTE:**
+>
+> **Definition 5 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[7\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
+>
+> $${\Pr\mathopen{}\left(Y= y\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Example 6 (Syringes shared by people who shared at least one)**  
+>
+> Show R code
+>
+> ``` downlit
+> ztp_mean0 <- 2
+> ```
+>
+> Suppose that the [number](https://morrison-lab.github.io/sds/data.html#def-count) of syringes shared in a month has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 = 2$. If we keep only the people who shared at least one syringe, their [counts](https://morrison-lab.github.io/sds/data.html#def-count) have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0 = 2$. [Figure 2](#fig-zero-truncated-poisson) compares the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). Dropping the zeros leaves the shape of the rest unchanged: every positive count becomes more probable by the same factor.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > ztp_y <- 0:8
+> > ztp_data <- data.frame(
+> >   y = rep(ztp_y, times = 2),
+> >   distribution = rep(
+> >     c("Poisson", "Zero-truncated Poisson"),
+> >     each = length(ztp_y)
+> >   ),
+> >   probability = c(
+> >     dpois(ztp_y, ztp_mean0),
+> >     ifelse(ztp_y > 0, dpois(ztp_y, ztp_mean0) / (1 - exp(-ztp_mean0)), 0)
+> >   )
+> > )
+> > ggplot(ztp_data) +
+> >   aes(x = factor(y), y = probability, fill = distribution) +
+> >   geom_col(position = "dodge") +
+> >   labs(x = "Count", y = "Probability", fill = NULL) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Paired bars for counts 0 to 8. The Poisson distribution puts about 0.14 on zero, 0.27 on one and on two, and less on each larger count. The zero-truncated distribution has no bar at zero, and each of its other bars is about 16 percent taller than the Poisson bar beside it.](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-3-1.png)](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-3-1.png "Figure 2: Poisson distribution with mean 2, and the zero-truncated Poisson distribution with the same parameter")
+> >
+> > Figure 2: [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean 2, and the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with the same parameter
+
+> **NOTE:**
+>
+> **Proposition 1 (A zero-truncated Poisson probability is the Poisson probability divided by the probability of a positive count)** Let $Y$ have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0$. Then for every $y\in {\mathopen{}\left\{1, 2, \ldots\right\}\mathclose{}}$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $Y= y$ is the $\operatorname{Pois}(\mu_0)$ probability of $y$, divided by the $\operatorname{Pois}(\mu_0)$ probability of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count):
+>
+> $${\Pr\mathopen{}\left(Y= y\right)\mathclose{}}
+> = \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $W \sim \operatorname{Pois}(\mu_0)$ and let $y\geq 1$. Starting from the definition, [Equation 6](#eq-def-ztp):
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(Y= y\right)\mathclose{}}
+> &= {{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
+> && \text{(zero-truncated Poisson)} \\
+> &= \frac{{\Pr\mathopen{}\left(W = y, W > 0\right)\mathclose{}}}{{\Pr\mathopen{}\left(W > 0\right)\mathclose{}}}
+> && \text{(conditional probability)} \\
+> &= \frac{{\Pr\mathopen{}\left(W = y\right)\mathclose{}}}{{\Pr\mathopen{}\left(W > 0\right)\mathclose{}}}
+> && \text{(} W = y\text{ implies } W > 0 \text{)} \\
+> &= \frac{{\Pr\mathopen{}\left(W = y\right)\mathclose{}}}{1 - {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}}
+> && \text{(complement)} \\
+> &= \frac{{\Pr\mathopen{}\left(W = y\right)\mathclose{}}}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(Poisson, at 0)} \\
+> &= \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(Poisson, at } y\text{)}
+> \end{aligned}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 7 (Probability of sharing exactly one syringe, among people who shared)**  
+>
+> In [Example 6](#exm-zero-truncated-poisson), $\mu_0 = 2$. By [Proposition 1](#prp-ztp-pmf):
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(Y= 1\right)\mathclose{}}
+> &= \frac{\mu_0^{1} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{1}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(set } y= 1 \text{)} \\
+> &= \frac{2 \cdot {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}}{1 - {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}}
+> && \text{(substitute)} \\
+> &\approx \frac{2 \cdot 0.1353}{1 - 0.1353}
+> && \text{(evaluate)} \\
+> &\approx 0.313
+> && \text{(divide)}
+> \end{aligned}
+> \tag{9}$$
+>
+> Among all people, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of sharing exactly one syringe is only 0.271.
+
+> **NOTE:**
+>
+> **Theorem 4 (The mean of a zero-truncated Poisson distribution is larger than its parameter)** Let $Y$ have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0$. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$ is $\mu_0$ divided by the $\operatorname{Pois}(\mu_0)$ [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), and it is larger than $\mu_0$:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}} > \mu_0
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $W \sim \operatorname{Pois}(\mu_0)$. By the [law of total expectation](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), conditioning on whether $W$ is positive:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[W\right]\mathclose{}}
+> &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}} + {{\mathbb{E}\mathopen{}\left[W \mid W = 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}
+> && \text{(total expectation)} \\
+> &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}} + 0 \cdot {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}
+> && \text{(} W = 0 \text{)} \\
+> &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}}
+> && \text{(drop the zero)}
+> \end{aligned}
+> \tag{11}$$
+>
+> The [zero-truncated Poisson distribution](#def-zero-truncated-poisson) is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $W$ given $W > 0$, so we divide [Equation 11](#eq-ztp-mean-proof-total) by ${\Pr\mathopen{}\left(W > 0\right)\mathclose{}}$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}}
+> && \text{(zero-truncated Poisson)} \\
+> &= \frac{{\mathbb{E}\mathopen{}\left[W\right]\mathclose{}}}{{\Pr\mathopen{}\left(W > 0\right)\mathclose{}}}
+> && \text{(divide by } {\Pr\mathopen{}\left(W > 0\right)\mathclose{}} \text{)} \\
+> &= \frac{\mu_0}{{\Pr\mathopen{}\left(W > 0\right)\mathclose{}}}
+> && \text{(Poisson mean)} \\
+> &= \frac{\mu_0}{1 - {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}}
+> && \text{(complement)} \\
+> &= \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(Poisson, at 0)}
+> \end{aligned}
+> \tag{12}$$
+>
+> Since $\mu_0 > 0$, $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$ is between 0 and 1, so dividing $\mu_0$ by $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$ gives a larger value.
+
+> **NOTE:**
+>
+> **Example 8 (Mean number of syringes shared, among people who shared)**  
+>
+> In [Example 6](#exm-zero-truncated-poisson), $\mu_0 = 2$. By [Theorem 4](#thm-ztp-mean):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(zero-truncated mean)} \\
+> &= \frac{2}{1 - {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}}
+> && \text{(substitute)} \\
+> &\approx \frac{2}{0.865}
+> && \text{(evaluate)} \\
+> &\approx 2.31
+> && \text{(divide)}
+> \end{aligned}
+> \tag{13}$$
+>
+> People who shared at least one syringe shared about 2.31 on average, compared with 2 among everyone.
+
+## 3.2 The hurdle regression model
+
+> **NOTE:**
+>
+> **Definition 6 (Hurdle Poisson regression model)** A **hurdle Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$ assumes that:
+>
+> - the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive count ([Equation 14](#eq-def-hurdle-reg)) is the same for every $t$, and follows a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression): $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p\right\}\mathclose{}}$;
+> - given that $Y> 0$, the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ [\[8\]](#ref-wiktionary_hurdle), [\[9\]](#ref-wikipedia_poisson_regression), [\[10\]](#ref-wiktionary_model).
+>
+> $$\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y> 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
+> \tag{14}$$
+
+> **NOTE:**
+>
+> **Example 9 (A hurdle model for shared syringes)**  
+>
+> Show R code
+>
+> ``` downlit
+> hurdle_pi <- 0.35
+> hurdle_mean0 <- 2
+> ```
+>
+> Let $Y$ be the number of syringes that a person shared in the past 30 days. Suppose that at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) a [hurdle Poisson regression model](#def-hurdle-reg) has $\pi_+ = 0.35$ and $\mu_0 = 2$. Then 35% of the people with that covariate pattern shared at least one syringe. The number that each of them shared has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) of [Example 6](#exm-zero-truncated-poisson). The other 65% shared none, and the model does not say why: it has no second group of people who could have shared but happened not to.
+
+> **NOTE:**
+>
+> *Remark 2* (Exposure magnitude in the first part of a hurdle model). In [Definition 6](#def-hurdle-reg), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) does not depend on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg), but there a longer exposure still makes a zero less probable, because the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part can produce a zero too. In the hurdle model, the probability of a zero, $1 - \pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, stays the same however long the exposure is. When exposure magnitudes differ between people, we can extend the hurdle model by adding ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in its first part, so that the probability of a positive count depends on $t$ too.
+
+The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](https://morrison-lab.github.io/sds/data.html#def-count), so any count [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can take the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) once its zeros are removed [\[5, Sec. 2.2\]](#ref-pscl08).
+
+> **NOTE:**
+>
+> **Theorem 5 (The two parts of a hurdle Poisson model multiply to give the probability of each positive count)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\pi_+ \stackrel{\text{def}}{=}\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$. Then the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero is $1 - \pi_+$, and the probability of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) is $\pi_+$ times its probability under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson):
+>
+> $${{\Pr\mathopen{}\left(Y= y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
+> = \begin{cases}
+> 1 - \pi_+ & \text{if } y= 0 \\
+> \pi_+ \dfrac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \dfrac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}} & \text{if } y\geq 1
+> \end{cases}
+> \tag{15}$$
+
+> **NOTE:**
+>
+> *Proof*. Every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in this proof is [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, which we leave out of the notation. For a zero:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}}
+> &= 1 - {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}}
+> && \text{(complement)} \\
+> &= 1 - \pi_+
+> && \text{(first part)}
+> \end{aligned}
+> \tag{16}$$
+>
+> For $y\geq 1$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(Y= y\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(Y= y, Y> 0\right)\mathclose{}}
+> && \text{(} y> 0 \text{)} \\
+> &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, {{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}}
+> && \text{(product rule)} \\
+> &= \pi_+ \, {{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}}
+> && \text{(first part)} \\
+> &= \pi_+ \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(second part)}
+> \end{aligned}
+> \tag{17}$$
+>
+> The last step uses the probability of $y$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), [Equation 7](#eq-ztp-pmf).
+
+> **NOTE:**
+>
+> **Example 10 (Probabilities of the first few counts of shared syringes)** In [Example 9](#exm-hurdle-reg), $\pi_+ = 0.35$ and $\mu_0 = 2$. The code applies [Theorem 5](#thm-hurdle-pmf) to the [counts](https://morrison-lab.github.io/sds/data.html#def-count) 0 through 8.
+>
+> Show R code
+>
+> ``` downlit
+> hurdle_y <- 0:8
+> hurdle_pmf <- ifelse(
+>   hurdle_y == 0,
+>   1 - hurdle_pi,
+>   hurdle_pi * dpois(hurdle_y, hurdle_mean0) / (1 - exp(-hurdle_mean0))
+> )
+> # the mean count: a sum over the possible counts, cut off at 100
+> hurdle_overall_mean <- sum(
+>   1:100 * hurdle_pi * dpois(1:100, hurdle_mean0) / (1 - exp(-hurdle_mean0))
+> )
+> ```
+>
+> The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of 0, 1, and 2 shared syringes are 0.65, 0.11, 0.11. [Figure 3](#fig-hurdle-pmf) compares the model with a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) that has the same mean. The hurdle model puts more probability on zero and on counts of 3 or more, and less on 1 and 2.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > hurdle_data <- data.frame(
+> >   y = rep(hurdle_y, times = 2),
+> >   model = rep(
+> >     c("Hurdle Poisson", "Poisson with the same mean"),
+> >     each = length(hurdle_y)
+> >   ),
+> >   probability = c(hurdle_pmf, dpois(hurdle_y, hurdle_overall_mean))
+> > )
+> > ggplot(hurdle_data) +
+> >   aes(x = factor(y), y = probability, fill = model) +
+> >   geom_col(position = "dodge") +
+> >   labs(x = "Count", y = "Probability", fill = NULL) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six.](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-4-1.png)](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-4-1.png "Figure 3: The hurdle Poisson regression model of Example 9, and a Poisson distribution with the same mean")
+> >
+> > Figure 3: The [hurdle Poisson regression model](#def-hurdle-reg) of [Example 9](#exm-hurdle-reg), and a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with the same mean
+
+> **NOTE:**
+>
+> **Theorem 6 (The mean of a hurdle Poisson model is the probability of a positive count times the mean positive count)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\pi_+ \stackrel{\text{def}}{=}\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$ is $\pi_+$ times the mean of the [zero-truncated Poisson distribution](#def-zero-truncated-poisson):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}
+> = \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> \tag{18}$$
+
+> **NOTE:**
+>
+> *Proof*. Every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in this proof is [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, which we leave out of the notation. By the [law of total expectation](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y \mid Y> 0\right]\mathclose{}}} + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y \mid Y= 0\right]\mathclose{}}}
+> && \text{(total expectation)} \\
+> &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y \mid Y> 0\right]\mathclose{}}} + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \cdot 0
+> && \text{(} Y= 0 \text{)} \\
+> &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y \mid Y> 0\right]\mathclose{}}}
+> && \text{(drop the zero)} \\
+> &= \pi_+ \, {{\mathbb{E}\mathopen{}\left[Y \mid Y> 0\right]\mathclose{}}}
+> && \text{(first part)} \\
+> &= \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(second part)}
+> \end{aligned}
+> \tag{19}$$
+>
+> The last step uses the mean of the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), [Equation 10](#eq-ztp-mean).
+
+> **NOTE:**
+>
+> **Example 11 (Mean number of shared syringes in a hurdle model)**  
+>
+> In [Example 9](#exm-hurdle-reg), $\pi_+ = 0.35$ and $\mu_0 = 2$. By [Theorem 6](#thm-hurdle-mean):
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}
+> &= \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> && \text{(hurdle mean)} \\
+> &= 0.35 \cdot \frac{2}{1 - {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}}
+> && \text{(substitute)} \\
+> &\approx 0.35 \cdot 2.31
+> && \text{(evaluate)} \\
+> &\approx 0.81
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{20}$$
+>
+> People with this [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) shared about 0.81 syringes on average.
+
 # References
 
 \[1\]
@@ -912,5 +1252,25 @@ W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New
 \[5\]
 
 A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
+
+\[6\]
+
+J. Mullahy, “Specification and testing of some modified count data models,” *Journal of Econometrics*, vol. 33, no. 3, pp. 341–365, 1986, doi: [10.1016/0304-4076(86)90002-3](https://doi.org/10.1016/0304-4076(86)90002-3).
+
+\[7\]
+
+Wikipedia contributors, “Zero-truncated Poisson distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero-truncated_Poisson_distribution>
+
+\[8\]
+
+Wiktionary contributors, “Hurdle — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hurdle>
+
+\[9\]
+
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
+
+\[10\]
+
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 Back to top
