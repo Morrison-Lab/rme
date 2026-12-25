@@ -14,7 +14,7 @@ r_i \eqdef \frac{\outvar_i - \emean_i}{\sqrt{\emean_i}}
 $$ {#eq-pois-pearson-residual}
 
 where $\emean_i$ is the [fitted value](Linear-models-overview.qmd#def-fitted-value) of observation $i$,
-which this page also writes as $\ey_i$
-[@dunn2018generalized, {Chapters 7 and 8}].
+which this page also calls $\ey_i$
+[@dunn2018generalized, §8.3.2].
 
 :::
