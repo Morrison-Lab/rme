@@ -1,5 +1,5 @@
 :::{#def-swimmer-plot}
-#### Swimmer plot (swimmer chart)
+#### Swimmer plot, swimmer chart
 
 <!-- def-prose-ok: a kind of graph; the examples that follow show it -->
 

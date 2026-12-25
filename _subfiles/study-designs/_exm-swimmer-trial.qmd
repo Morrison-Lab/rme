@@ -2,8 +2,8 @@
 #### Time in remission in the 6-MP trial
 
 @freireich1963effect studied children whose acute leukemia was in remission.
-In each of `r nrow(drug6mp)` pairs of children,
-one child was assigned at [random](@pds:def-random) to the drug 6-mercaptopurine (6-MP),
+In each of `r nrow(drug6mp)` pairs of children, <!-- check-term-links: allow: a pair here is two matched children, not an ordered pair of a Cartesian product -->
+a [random choice](@pds:def-random-choice) assigned one child to the drug 6-mercaptopurine (6-MP),
 and the other to a placebo.
 Each child was followed until the leukemia came back (a relapse) or the study ended.
 

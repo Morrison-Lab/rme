@@ -36,19 +36,12 @@ From the [Measures of Association for Binary Outcomes](binary-outcome-associatio
 # Studies that follow people over time {#sec-follow-up-studies}
 
 Some studies follow people forward from an exposure to an [outcome](Intro-to-GLMs.qmd#def-outcome).
-In a [randomized trial](causal-inference.qmd#sec-causal-rct),
-the investigators assign the exposure at [random](@pds:def-random).
-In a cohort study, they only observe it.
+In a [randomized trial](causal-inference.qmd#sec-causal-rct), <!-- check-forward-crossrefs: allow: plain words here; the link leads to a fuller account -->
+the investigators assign the exposure by [random choice](@pds:def-random-choice).
+In a prospective cohort study,
+the investigators record exposures that they didn't assign.
 
 {{< include _subfiles/study-designs/_setup-swimmer.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/study-designs/_def-cohort-study.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/study-designs/_exm-cohort-study.qmd >}}
 
 {{< slidebreak >}}
 

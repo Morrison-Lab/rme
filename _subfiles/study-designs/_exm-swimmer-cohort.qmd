@@ -6,7 +6,7 @@ Each patient was followed from acceptance,
 whether or not a donor heart was found.
 @fig-swimmer-cohort shows the first `r n_shown` patients.
 
-Exposure changes during [follow-up](@mds:def-follow-up) in this [cohort study](#def-cohort-study),
+Exposure changes during [follow-up](@mds:def-follow-up) in this cohort,
 and a [swimmer plot](#def-swimmer-plot) shows when.
 A patient contributes time without a transplant first,
 and time with a transplant only after living long enough to get one.
