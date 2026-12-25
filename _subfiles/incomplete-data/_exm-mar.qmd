@@ -5,7 +5,7 @@ Let $\Predvar = 1$ for a woman whose baseline LDL is over the [median](@sds:def-
 and let $\Predvar = 0$ for the other women.
 Suppose the year 1 value is observed with [probability](@pds:def-probability) `r pr_low` when $\Predvar = 0$
 and with probability `r pr_high` when $\Predvar = 1$.
-Baseline LDL is recorded for every woman,
+Baseline LDL is recorded for every woman, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 so the year 1 values are [missing at random](#def-mar) given $\Predvar$.
 @vittinghoff2e [Section 11.2.1.2] call this special case
 *covariate-dependent [missing completely at random](#def-mcar)*.
