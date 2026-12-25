@@ -85,7 +85,7 @@ $$
 \ea
 $$ {#eq-prf-km-no-cens}
 
-The [sum](@mds:def-summation) in @eq-prf-km-no-cens [counts](@sds:def-count) the people who have left the risk set by time $t$.
+The [sum](@mds:def-summation) in @eq-prf-km-no-cens [counts](@sds:def-count) the people who have had the event by time $t$. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 Dividing it by $\nobs$ gives the [empirical CDF](@sds:def-empirical-cdf):
 
 $$
