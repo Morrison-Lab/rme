@@ -1,4 +1,4 @@
-With centered doses, @fig-beetles-lik-centered covers the 95% [confidence intervals](@sds:def-confidence-interval) of the coefficients:
+With centered doses, @fig-beetles-lik-centered covers the 95% [confidence intervals](@sds:def-confidence-interval) of the [coefficients](#def-linear-predictor):
 
 :::{#fig-beetles-lik-centered}
 
@@ -15,7 +15,7 @@ beetles_glm_grouped_centered |>
   plot_coef(beetles_glm_grouped_centered, "lik", "likelihood")
 ```
 
-[Likelihood](@sds:def-lik) of the `beetles` data as a function of the [coefficients](#def-linear-predictor) of the centered model,
+[Likelihood](@sds:def-lik) of the `beetles` [data](@sds:def-data-set) as a function of the [coefficients](#def-linear-predictor) of the centered model,
 with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::

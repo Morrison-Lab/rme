@@ -3,7 +3,7 @@
 #### Log-likelihood of the `beetles` data
 
 `llik_beetles()` adds up the [log-likelihood](@sds:def-loglik) contributions of the dose groups.
-It has the same arguments as `lik_beetles()`:
+It has the same [arguments](@mcs:def-argument) as `lik_beetles()`:
 
 ```{r}
 #| label: beetles-llik-function
@@ -17,7 +17,7 @@ llik_beetles <- function(beta_0, beta_1, x = beetles$dose) {
 ```
 
 At the [maximum likelihood estimates](@sds:def-mle),
-it agrees with R's log-likelihood for the model with one row for each beetle:
+it agrees with R's log-likelihood for the model that is [fit](@sds:def-fitted-model) to one [row](@lads:def-matrix-row) for each beetle:
 
 ```{r}
 #| label: beetles-llik-check
@@ -43,7 +43,7 @@ beetles_glm |>
   plot_coef(beetles_glm, "llik", "log-likelihood")
 ```
 
-[Log-likelihood](@sds:def-loglik) of the `beetles` data as a function of the [coefficients](#def-linear-predictor),
+[Log-likelihood](@sds:def-loglik) of the `beetles` [data](@sds:def-data-set) as a function of the [coefficients](#def-linear-predictor),
 with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::

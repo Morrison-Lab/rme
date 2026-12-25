@@ -12,7 +12,7 @@ beetles_glm_grouped_centered |>
   plot_coef(beetles_glm_grouped_centered, "llik", "log-likelihood")
 ```
 
-[Log-likelihood](@sds:def-loglik) of the `beetles` data as a function of the [coefficients](#def-linear-predictor) of the centered model,
+[Log-likelihood](@sds:def-loglik) of the `beetles` [data](@sds:def-data-set) as a function of the [coefficients](#def-linear-predictor) of the centered model,
 with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::

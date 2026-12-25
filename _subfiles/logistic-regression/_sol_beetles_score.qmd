@@ -2,9 +2,11 @@
 
 #### Score function of the centered `beetles` data
 
-By @exm-score-beetles, the [score function](@sds:def-score) has two components:
-the sum of the errors, and the sum of the errors times the doses.
-Each error in this code is the observed number of deaths in a dose group minus the expected number:
+By @exm-score-beetles, the [score function](@sds:def-score) holds two [partial derivatives](@vcods:def-partial-derivative):
+the [sum](@mds:def-summation) of the [errors](@pds:def-deviation-pop-mean) for the intercept,
+and the sum of the errors times the doses for the slope.
+Each error in this code is the observed number of deaths in a dose group
+minus the [expected](@pds:def-expectation) number:
 
 ```{r}
 #| label: beetles-score-function
@@ -13,14 +15,14 @@ beetles_errors <- function(beta_0, beta_1, x) {
   beetles$died - beetles$n * plogis(beta_0 + beta_1 * x)
 }
 
-# score component for the intercept
+# partial derivative with respect to the intercept
 score_beetles_0 <- function(beta_0, beta_1, x) {
   purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
     sum(beetles_errors(b0, b1, x))
   })
 }
 
-# score component for the slope
+# partial derivative with respect to the slope
 score_beetles_1 <- function(beta_0, beta_1, x) {
   purrr::map2_dbl(beta_0, beta_1, function(b0, b1) {
     sum(x * beetles_errors(b0, b1, x))
@@ -28,7 +30,7 @@ score_beetles_1 <- function(beta_0, beta_1, x) {
 }
 ```
 
-@fig-beetles-score-zero draws the [coefficients](#def-linear-predictor) that make each component 0.
+@fig-beetles-score-zero draws the [coefficients](#def-linear-predictor) that make each partial derivative 0.
 The two curves cross only at the [maximum likelihood estimate](@sds:def-mle).
 
 :::{#fig-beetles-score-zero}
@@ -37,7 +39,7 @@ The two curves cross only at the [maximum likelihood estimate](@sds:def-mle).
 #| label: beetles-score-zero
 #| fig-alt: >-
 #|   Graph with the intercept on the horizontal axis and the slope on the
-#|   vertical axis. Two curves show where each component of the score is zero.
+#|   vertical axis. Two curves show where each partial derivative is zero.
 #|   They cross once, at a black dot that marks the maximum likelihood estimate.
 beta_mle <- coef(beetles_glm_grouped_centered)
 score_grid <-
@@ -51,35 +53,35 @@ score_grid <-
 score_grid |>
   tidyr::pivot_longer(
     cols = c(intercept, slope),
-    names_to = "component",
+    names_to = "derivative",
     values_to = "score"
   ) |>
   ggplot() +
   aes(x = beta_0, y = beta_1) +
   geom_contour(
-    aes(z = score, color = component, linetype = component),
-    breaks = 0, # check-unexplained-choices: allow
+    aes(z = score, color = derivative, linetype = derivative),
+    breaks = 0,
     linewidth = 1
   ) +
   annotate("point", x = beta_mle[[1]], y = beta_mle[[2]], size = 3) +
   labs(
     x = "intercept",
     y = "slope",
-    color = "score component equal to 0",
-    linetype = "score component equal to 0"
+    color = "partial derivative equal to 0",
+    linetype = "partial derivative equal to 0"
   ) +
   theme_bw() +
   theme(legend.position = "bottom")
 ```
 
-[Coefficients](#def-linear-predictor) of the centered `beetles` model that make each component of the [score function](@sds:def-score) equal to 0,
+[Coefficients](#def-linear-predictor) of the centered `beetles` model that make each [partial derivative](@vcods:def-partial-derivative) in the [score function](@sds:def-score) equal to 0,
 with the [maximum likelihood estimate](@sds:def-mle) in black
 
 :::
 
 ::: {.content-visible when-format="html"}
 
-@fig-beetles-score-centered draws both components as surfaces.
+@fig-beetles-score-centered draws both [partial derivatives](@vcods:def-partial-derivative) as surfaces.
 Each surface has a line where it crosses 0.
 
 ::::{#fig-beetles-score-centered}
@@ -87,7 +89,7 @@ Each surface has a line where it crosses 0.
 ```{r}
 #| label: beetles-score-surfaces
 #| fig-alt: >-
-#|   Two tilted, nearly flat surfaces of the score components over the intercept
+#|   Two tilted, nearly flat surfaces of the partial derivatives over the intercept
 #|   and the slope of the centered beetles model. A black dot marks the maximum
 #|   likelihood estimate, where both surfaces cross zero.
 # The line where a surface crosses 0, drawn at height 0
@@ -136,11 +138,11 @@ plotly::plot_ly(
   ) |>
   plotly::layout(
     legend = list(orientation = "h"),
-    scene = coef_scene("score component")
+    scene = coef_scene("partial derivative")
   )
 ```
 
-Components of the [score function](@sds:def-score) of the centered `beetles` model,
+[Partial derivatives](@vcods:def-partial-derivative) in the [score function](@sds:def-score) of the centered `beetles` model,
 with the [maximum likelihood estimate](@sds:def-mle) in black
 
 ::::
