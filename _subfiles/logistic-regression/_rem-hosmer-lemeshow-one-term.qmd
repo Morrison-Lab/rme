@@ -4,7 +4,8 @@
 
 <!-- one-point-remark-ok: both derivations lead to the single point in the title -->
 
-The events and the non-events in a group miss their expected numbers by the same amount, <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes -->
+In each group of the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat),
+the events and the non-events miss their expected numbers by the same amount, <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes -->
 in opposite directions:
 
 $$
@@ -41,7 +42,7 @@ $$
 \ea
 $$ {#eq-hosmer-lemeshow-one-term}
 
-Some books and software write the [statistic](#def-hosmer-lemeshow-stat) with this single term per group.
+Some books and software give the [statistic](#def-hosmer-lemeshow-stat) with this single term per group.
 The [denominator](@mds:def-denominator) is smaller than $\est{\nevents}_c$,
 so adding up $(\nevents_c - \est{\nevents}_c)^2 / \est{\nevents}_c$ without the non-events
 gives a smaller number than the statistic

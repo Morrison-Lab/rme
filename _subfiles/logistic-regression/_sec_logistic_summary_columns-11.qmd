@@ -6,7 +6,7 @@ $$D \eqdef 2(\llik_{\text{full}} - \llik(\eb; \mathbf x)),
 
 **Hosmer-Lemeshow test** ([def](multiple-logistic-regression.qmd#def-hosmer-lemeshow); $g$ groups by predicted probability)
 <!-- check-literal-math-letters: allow -->
-$$X^2 = \sumto{c}{g} \sb{\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}} \dsim \chi^2(g-2)$$
+$$X^2 = \sumto{c}{g} \sb{\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}} \dsim \chi^2(g-2)$$ {#eq-summary-hosmer-lemeshow}
 
 **Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](multiple-logistic-regression.qmd#def-pearson-residual))
 $$X^2 = \sum_{k=1}^q X_k^2 \dsim \chi^2(q-p)$$
