@@ -50,8 +50,8 @@ Only the upper part, which is $\es^2 D$, differs between the models.
 #|     " for the null, no-interaction, interaction and saturated models."
 #|   )
 rss_parts <- c("Saturated model's RSS", "Excess over the saturated model")
-model_names <- names(rss_bw)
-bar_model <- rep(model_names, 2) |> factor(levels = model_names)
+rss_model_names <- names(rss_bw)
+bar_model <- rep(rss_model_names, 2) |> factor(levels = rss_model_names)
 parts_top_first <- rev(rss_parts)
 bar_part <- rep(rss_parts, each = 4) |> factor(levels = parts_top_first)
 saturated_heights <- rep(rss_bw_sat, 4)

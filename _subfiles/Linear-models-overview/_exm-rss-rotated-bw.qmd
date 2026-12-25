@@ -24,13 +24,13 @@ z_sim <- drop(err_rotated) / sigma_sim
 
 sim_fit_reduced <- lm(y_sim ~ sex + age, data = bw)
 sim_fit_full <- lm(y_sim ~ sex + age + sex:age, data = bw)
-rss_reduced <- deviance(sim_fit_reduced)
-rss_full <- deviance(sim_fit_full)
+sim_rss_reduced <- deviance(sim_fit_reduced)
+sim_rss_full <- deviance(sim_fit_full)
 z_sum_reduced <- sum(z_sim[4:n_bw]^2)
 z_sum_full <- sum(z_sim[5:n_bw]^2)
 
 model_sizes <- c("reduced", "full")
-rss_by_lm <- c(rss_reduced, rss_full)
+rss_by_lm <- c(sim_rss_reduced, sim_rss_full)
 z_sums <- c(z_sum_reduced, z_sum_full)
 rss_sim <- data.frame(
   model = model_sizes,
