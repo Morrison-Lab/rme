@@ -22,5 +22,5 @@ $$ {#eq-causal-haz-diff-steps}
 The always-survivors are one group of people,
 so $q^*_t(z)$ is the same number for $a = 1$ and $a = 0$.
 The last [sum](@mds:def-summation) therefore cancels when we subtract,
-and $\psi(t) \cdot 1 - \psi(t) \cdot 0 = \psi(t)$ is left.
+as in @eq-additive-collapse-difference.
 :::

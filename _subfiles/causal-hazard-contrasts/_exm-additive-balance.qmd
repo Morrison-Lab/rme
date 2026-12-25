@@ -42,7 +42,7 @@ The other half have a high one, `r format(add_high, nsmall = 2)`.
   The treated group loses its high-risk people faster.
   At 5 years, the shares are `r share_pct(multiplies(5)$share)` and `r share_pct(untreated(5)$share)`.
   The treated group's hazard is then `r sprintf("%.3f", multiplies(5)$haz)`,
-  which is lower than the untreated group's `r sprintf("%.3f", untreated(5)$haz)`,
+  which is less than the untreated group's `r sprintf("%.3f", untreated(5)$haz)`,
   although the treatment harms everyone.
 
 ::::{#fig-additive-balance}
@@ -66,7 +66,10 @@ shares <- data.frame(
     untreated(years)$share, adds(years)$share,
     untreated(years)$share, multiplies(years)$share
   ),
-  group = rep(rep(c("Untreated", "Treated"), each = length(years)), 2),
+  group = factor(
+    rep(rep(c("Untreated", "Treated"), each = length(years)), 2),
+    levels = c("Untreated", "Treated")
+  ),
   panel = rep(panel_names, each = 2 * length(years))
 )
 ggplot2::ggplot(shares) +
