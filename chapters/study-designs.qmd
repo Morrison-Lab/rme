@@ -23,6 +23,7 @@ which [measures of association](binary-outcome-associations.qmd) it can [estimat
 Two designs are often misread:
 [case-control studies](@sds:def-case-control-study)
 and cross-sectional studies.
+Before those two, we look at studies that follow people forward in time.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd) chapter:
@@ -57,7 +58,7 @@ the investigators record exposures that they didn't assign.
 
 {{< slidebreak >}}
 
-The R package [`swimplot`](https://cran.r-project.org/package=swimplot) draws [swimmer plots](#def-swimmer-plot) with less code.
+The R package [`swimplot`](https://cran.r-project.org/package=swimplot) has ready-made functions for [swimmer plots](#def-swimmer-plot).
 It is built on `ggplot2`, which draws the plots on this page.
 
 # Case-control studies {#sec-control-sampling}

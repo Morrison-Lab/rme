@@ -13,6 +13,8 @@ and time with a transplant only after living long enough to get one.
 Among the first `r n_shown` patients,
 `r n_never` never got a transplant,
 and `r n_early` of them died within `r early_days` days of acceptance.
+Grouping patients by whether they ever got a transplant
+would therefore be unfair to the group without one.
 
 ::::{#fig-swimmer-cohort}
 
@@ -23,9 +25,9 @@ and `r n_early` of them died within `r early_days` days of acceptance.
 #| fig-alt: >
 #|   Thirty horizontal bars, one per heart transplant patient, sorted by
 #|   length. Most bars are shorter than 4 months and end in a death. Each
-#|   patient with a transplant has a short waiting segment first. The six
-#|   longest bars, from about 22 to 59 months, are almost all time after a
-#|   transplant.
+#|   patient with a transplant has a short waiting segment first. Of the
+#|   seven longest bars, from about 22 to 59 months, six are mostly time
+#|   after a transplant, and one is all waiting.
 ggplot(shown) +
   aes(y = reorder(factor(id), stop, FUN = max)) +
   geom_segment(
@@ -39,6 +41,7 @@ ggplot(shown) +
   ) +
   scale_shape_manual(values = c("Death" = 4)) +
   scale_colour_manual(
+    limits = c("Waiting", "After transplant"),
     values = c("Waiting" = "#E69F00", "After transplant" = "#56B4E9")
   ) +
   labs(
