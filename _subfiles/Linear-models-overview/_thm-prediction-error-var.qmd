@@ -32,6 +32,9 @@ $$
 &= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
 && \text{(} (-1)^2 = 1 \text{)}
 \\
+&= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\evb - \tp{(\vxs)}\vb}{\mX}
+&& \text{(distribute } \tp{(\vxs)} \text{)}
+\\
 &= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\evb}{\mX}
 && \text{(shifting by a constant keeps the variance)}
 \\

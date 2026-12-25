@@ -1,5 +1,5 @@
 :::{#thm-prediction-interval}
-#### Prediction interval: with probability $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the standard error of the prediction error
+#### Prediction interval: with probability $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error
 
 Suppose that the conditions of @thm-prediction-error-mean hold,
 and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
