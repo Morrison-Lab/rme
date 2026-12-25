@@ -2,6 +2,7 @@
 
 #### Modified Poisson regression
 
+<!-- wiktionary-link: wrong-sense: Modified -->
 <!-- wiktionary-link: no-entry: Modified -->
 **Modified Poisson regression** fits a [Poisson regression model](@sds:def-poisson-regression)
 to a [binary outcome](@sds:def-binary-var),
