@@ -1,0 +1,6 @@
+:::{#exm-pred-sel-goal-id}
+*Example*: @Orwoll1996 examined independent predictors of
+bone mass in the Study of Osteoporotic Fractures (SOF),
+including all predictors [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) at $p < 0.05$
+in age-adjusted models.
+:::
