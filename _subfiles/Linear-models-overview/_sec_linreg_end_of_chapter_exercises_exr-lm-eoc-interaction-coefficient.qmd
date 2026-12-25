@@ -1,0 +1,10 @@
+::: {#exr-lm-eoc-interaction-coefficient}
+Interaction coefficient. <!-- check-term-links: allow: the title names the exercise topic; the model below links interaction at its first use -->
+
+Consider the [interaction](Intro-to-GLMs.qmd#def-interaction) model of
+[Exercise @exr-lm-eoc-interaction],
+which @fig-eoc-lm-interaction displays.
+
+Interpret
+$\b_{XZ}$.
+:::

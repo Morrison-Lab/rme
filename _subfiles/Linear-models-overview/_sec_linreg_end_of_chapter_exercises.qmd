@@ -72,6 +72,15 @@ at the same dose.
 In @fig-eoc-lm-main-effects,
 the `VC` line is lower than the `OJ` line, <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
 so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_Z$ is negative.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-main-effects-reference.qmd >}}
+
+::: {.solution}
+\ 
+
 The interpretations that depend on
 `OJ`
 as the reference level are
@@ -122,8 +131,26 @@ For
 `VC`,
 the dose slope is
 $\b_X + \b_{XZ}$.
+:::
 
-Therefore,
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-interaction-coefficient.qmd >}}
+
+::: {.solution}
+\ 
+
+The dose [slope](@sds:def-slr-slope) is
+<!-- check-literal-math-letters: allow -->
+$\b_X$
+for
+`OJ`
+and
+<!-- check-literal-math-letters: allow -->
+$\b_X + \b_{XZ}$
+for
+`VC`,
+so
 $\b_{XZ}$
 is the difference in dose slopes
 between
@@ -260,6 +287,15 @@ mild tail departures from normality.
 The correct conclusion is that
 linearity and constant-variance assumptions
 are the most questionable here.
+:::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-diagnostics-follow-up.qmd >}}
+
+::: {.solution}
+\ 
+
 A practical next step is to fit
 a model with a nonlinear weight term
 (for example,
