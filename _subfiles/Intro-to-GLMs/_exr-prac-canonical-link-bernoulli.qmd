@@ -12,7 +12,7 @@ as in [Exercise @exr-prac-canonical-link].
 
 ::: {.solution}
 
-The [canonical link](canonical-links.qmd#def-canonical-link) is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates -->
+The [canonical link](canonical-links.qmd#def-canonical-link) is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <!-- check-forward-crossrefs: allow: the logit function is defined in a later chapter, which this exercise anticipates -->
 $\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}$,
 and the [variance function](canonical-links.qmd#def-variance-function) is $V(\prob) = \prob(1-\prob)$.
 

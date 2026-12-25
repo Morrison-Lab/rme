@@ -19,6 +19,7 @@ as in [Exercise @exr-prac-glm-components].
 2. **[Link function](Intro-to-GLMs.qmd#def-link-function)**: [log link](Intro-to-GLMs.qmd#def-link-function), $\linkf{\mean} = \logf{\mean}$
 3. **[Linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)**: $\eta_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}$
 
-The [mean function](@sds:def-mean-function) ([inverse link](Intro-to-GLMs.qmd#def-inverse-link)) is: $\mean_i = \e{\eta_i}$.
+The [mean function](@sds:def-mean-function) is the [inverse link](Intro-to-GLMs.qmd#def-inverse-link) applied to the linear predictor:
+$\mean_i = \e{\eta_i}$.
 
 :::
