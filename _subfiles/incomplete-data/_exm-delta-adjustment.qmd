@@ -1,0 +1,73 @@
+:::{#exm-delta-adjustment}
+#### The effect of hormone therapy on LDL in HERS
+
+This example uses the values that HERS really failed to record.
+We [estimate](@sds:def-estimate) the difference in mean year 1 LDL between the hormone therapy arm and the placebo arm,
+adjusted for baseline LDL.
+Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills,
+so their year 1 LDL was higher than the model predicts.
+We therefore add $\delta$ to their [imputed](#def-imputation) values only.
+
+```{r}
+#| label: delta-adjustment
+#| code-fold: show
+hers_trial <- dplyr::filter(hers_all, !is.na(LDL))
+trial_fit <- lm(LDL1 ~ HT + LDL, data = hers_trial)
+trial_draws <- replicate(
+  n_imputations,
+  draw_imputation(trial_fit, hers_trial)
+)
+effect_at_delta <- function(delta) {
+  fits <- apply(
+    trial_draws,
+    2,
+    function(draw) {
+      ldl_completed <- ifelse(
+        is.na(hers_trial$LDL1),
+        draw + delta * hers_trial$HT,
+        hers_trial$LDL1
+      )
+      fit <- lm(ldl_completed ~ HT + LDL, data = hers_trial)
+      summary(fit)$coefficients["HT", 1:2]
+    }
+  )
+  c(delta = delta, pool_estimates(fits[1, ], fits[2, ]))
+}
+effects <- as.data.frame(t(sapply(seq(0, 50, by = 10), effect_at_delta)))
+```
+
+@fig-delta-adjustment shows an effect of `r sprintf("%.1f", effects$estimate[1])` mg/dL when the values are [missing at random](#def-mar), $\delta = 0$.
+With $\delta = 50$ mg/dL, the effect is `r sprintf("%.1f", effects$estimate[6])` mg/dL.
+Hormone therapy still lowers LDL,
+so the conclusion doesn't depend on the missing at random assumption.
+
+:::{#fig-delta-adjustment}
+
+```{r}
+#| label: delta-adjustment-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Estimated difference in mean LDL with intervals, for added amounts from 0
+#|   to 50 mg/dL. The estimate rises steadily from about -15 to about -12,
+#|   and every interval stays well under 0.
+ggplot2::ggplot(effects) +
+  ggplot2::aes(x = delta, y = estimate) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_segment(
+    ggplot2::aes(y = estimate - 1.96 * se, yend = estimate + 1.96 * se)
+  ) +
+  ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
+  ggplot2::labs(
+    x = "Added to imputed values in the hormone therapy arm (mg/dL)",
+    y = "Difference in mean LDL (mg/dL)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,
+with 95% [confidence intervals](@sds:def-confidence-interval),
+after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
+
+:::
+:::

@@ -249,6 +249,162 @@ but they can never confirm it.
 Defending it takes knowledge of why values went missing,
 and a [missingness graph](#def-m-graph) puts that knowledge where readers can question it.
 
+# Correcting a mean for missing values {#sec-mar-methods}
+
+@thm-cc-mean-bias says that the [complete cases](#def-complete-case) can give the wrong population mean.
+When the outcome is [missing at random](#def-mar) given [predictors](Intro-to-GLMs.qmd#def-predictors) that are recorded for everyone,
+those predictors can correct it.
+
+To compare a correction with the truth,
+the examples hide some year 1 LDL values on purpose.
+Each woman's value stays recorded with the [probability](@pds:def-probability) in @exm-mar.
+`LDL1_full` keeps the hidden values, for checking the results only:
+
+{{< include _subfiles/incomplete-data/_setup-hers-sim.qmd >}}
+
+## Averaging over the predictors {#sec-standardize}
+<!-- No slidebreak here: the heading shares its slide with the exr-standardize div. -->
+
+{{< include _subfiles/incomplete-data/_exr-standardize.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_sol-standardize.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-standardize.qmd >}}
+
+{{< include _subfiles/incomplete-data/_prf-standardize.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-standardize.qmd >}}
+
+## Weighting the recorded values {#sec-ipw-missing}
+
+We can also give each recorded person a weight,
+so that they stand for the people like them whose values are missing.
+The same idea balances treatment groups in [inverse probability weighting](causal-inference.qmd#def-ipw)
+[@vittinghoff2e, Section 11.9.3].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exr-ipw-missing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_sol-ipw-missing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-ipw-missing.qmd >}}
+
+{{< include _subfiles/incomplete-data/_prf-ipw-missing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-ipw-missing.qmd >}}
+
+# Imputation {#sec-imputation}
+
+Another approach fills in the missing values and then analyzes everyone.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-imputation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-imputation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-single-imputation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-single-imputation.qmd >}}
+
+## Multiple imputation {#sec-multiple-imputation}
+
+Repeating the imputation shows how much the results depend on the values that were filled in.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-multiple-imputation.qmd >}}
+
+### Combining the results {#sec-pooling}
+<!-- No slidebreak here: the heading shares its slide with the def-pooled-estimate div. -->
+
+{{< include _subfiles/incomplete-data/_def-pooled-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-pooled-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-within-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-within-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-between-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-between-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-total-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-total-variance.qmd >}}
+
+### Imputing in practice {#sec-imputing-in-practice}
+<!-- No slidebreak here: the heading shares its slide with the exm-multiple-imputation div. -->
+
+{{< include _subfiles/incomplete-data/_exm-multiple-imputation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_rem-impute-with-outcome.qmd >}}
+
+{{< slidebreak >}}
+
+When several variables have missing values,
+each one can have its own regression model that imputes it from the others.
+The models take turns until the results settle down
+[@vittinghoff2e, Section 11.5.2.1].
+The R package [`mice`](https://cran.r-project.org/package=mice) does this imputation by chained equations, and pools the results.
+
+# Sensitivity analysis {#sec-missing-data-sensitivity}
+
+The methods in @sec-mar-methods and @sec-imputation assume that values are [missing at random](#def-mar),
+and the recorded [data](@sds:def-data-set) can't confirm that assumption.
+A sensitivity analysis asks how far the assumption would have to fail before the conclusion changes.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_def-delta-adjustment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-delta-adjustment.qmd >}}
+
+# Further reading {#sec-incomplete-data-further-reading}
+
+- [*Flexible Imputation of Missing Data*](https://stefvanbuuren.name/fimd/) by Stef van Buuren [-@van2018flexible] is a free online book about multiple imputation,
+  by an author of the `mice` package.
+- @mohan2021graphical cover recovery of other quantities from [missingness graphs](#def-m-graph),
+  including some that are [recoverable](#def-recoverable) when values are [missing not at random](#def-mnar).
+
 # References {.unnumbered}
 
 ::: {#refs}

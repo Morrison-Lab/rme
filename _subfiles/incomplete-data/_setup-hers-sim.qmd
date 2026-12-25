@@ -1,0 +1,11 @@
+```{r}
+#| label: setup-hers-sim
+#| code-fold: show
+set.seed(1291)
+hers_sim <- hers_ldl |>
+  dplyr::mutate(
+    observed = rbinom(dplyr::n(), size = 1, prob = pr_mar) == 1,
+    LDL1_full = LDL1,
+    LDL1 = ifelse(observed, LDL1_full, NA)
+  )
+```

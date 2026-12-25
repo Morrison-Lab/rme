@@ -1,0 +1,100 @@
+:::{#exm-multiple-imputation}
+#### Multiple imputation of year 1 LDL
+
+We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](@sds:def-linear-regression) in @exm-single-imputation.
+Each imputation draws two things at random:
+
+- new values of the [residual standard error](@lds:def-residual-standard-error) and the coefficients,
+  because we only have [estimates](@sds:def-estimate) of them
+- a random error for each woman,
+  because her value wouldn't fall exactly on the line
+
+```{r}
+#| label: multiple-imputation
+#| code-fold: show
+draw_imputation <- function(fit, data) {
+  df <- df.residual(fit)
+  sigma_draw <- sigma(fit) * sqrt(df / rchisq(1, df))
+  coef_draw <- MASS::mvrnorm(
+    n = 1,
+    mu = coef(fit),
+    Sigma = sigma_draw^2 * summary(fit)$cov.unscaled
+  )
+  x <- model.matrix(delete.response(terms(fit)), data = data)
+  drop(x %*% coef_draw) + rnorm(nrow(x), sd = sigma_draw)
+}
+
+pool_estimates <- function(estimates, std_errors) {
+  within <- mean(std_errors^2)
+  between <- var(estimates)
+  total <- within + (1 + 1 / length(estimates)) * between
+  c(estimate = mean(estimates), se = sqrt(total))
+}
+
+n_imputations <- 20
+completed <- replicate(
+  n_imputations,
+  ifelse(
+    hers_sim$observed,
+    hers_sim$LDL1,
+    draw_imputation(impute_fit, hers_sim)
+  )
+)
+std_error <- function(y) sd(y) / sqrt(length(y))
+ldl_pooled <- pool_estimates(
+  apply(completed, 2, mean),
+  apply(completed, 2, std_error)
+)
+ldl_pooled
+```
+
+@fig-multiple-imputation compares four analyses of [mean](@sds:def-sample-mean) year 1 LDL.
+The [single imputation](#def-single-imputation) has a shorter interval than the analysis of all the values,
+as if we knew more after losing data.
+The multiple imputation has a longer interval,
+because it counts the uncertainty from the missing values.
+
+:::{#fig-multiple-imputation}
+
+```{r}
+#| label: multiple-imputation-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Four estimates of mean year 1 LDL with intervals. All values, single
+#|   imputation and multiple imputation are near 132, with the longest
+#|   interval of the three for multiple imputation and the shortest for
+#|   single imputation. Complete cases are lower, near 126.5.
+ldl_recorded <- hers_sim$LDL1[hers_sim$observed]
+analyses <- c(
+  "all values", "complete cases", "single imputation", "multiple imputation"
+)
+data.frame(
+  analysis = factor(analyses, levels = rev(analyses)),
+  mean = c(
+    mean(hers_sim$LDL1_full), mean(ldl_recorded),
+    mean(ldl_single), ldl_pooled[["estimate"]]
+  ),
+  se = c(
+    std_error(hers_sim$LDL1_full), std_error(ldl_recorded),
+    std_error(ldl_single), ldl_pooled[["se"]]
+  )
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = mean, y = analysis) +
+  ggplot2::geom_vline(
+    xintercept = mean(hers_sim$LDL1_full), colour = "grey60"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = mean - 1.96 * se, xend = mean + 1.96 * se)
+  ) +
+  ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
+  ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+[Estimates](@sds:def-estimate) of mean year 1 LDL with 95% [confidence intervals](@sds:def-confidence-interval).
+The vertical line marks the mean of all the values.
+
+:::
+:::

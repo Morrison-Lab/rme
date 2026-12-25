@@ -1,0 +1,14 @@
+:::{#def-within-variance}
+#### Within-imputation variance
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section gives the equation -->
+
+Let $\ese{\est{\estimand}_k}$ be the [estimated standard error](@sds:def-estimated-standard-error) from completed data set $k$ of a [multiple imputation](#def-multiple-imputation).
+The **within-imputation variance** is the average of the squares
+[@rms2e, Section 3.8]:
+
+$$
+W \eqdef \frac{1}{M} \sumto{k}{M} \ese{\est{\estimand}_k}^2
+$$ {#eq-within-variance}
+
+:::

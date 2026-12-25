@@ -1,0 +1,20 @@
+:::{#sol-standardize}
+#### A mean from two groups
+
+By @thm-cc-conditional,
+the [mean](@pds:def-expectation) recorded weight in each group is also the mean weight of everyone in that group.
+Average the two means,
+and weight each one by its group's share of the [population](@sds:def-population):
+
+$$
+\ba
+0.6 \cdot 70 + 0.4 \cdot 80
+&= 42 + 32
+\\ &\quad \text{(multiply)}
+\\ &= 74
+\\ &\quad \text{(add)}
+\ea
+$$ {#eq-sol-standardize}
+
+The mean weight is 74 kg.
+:::

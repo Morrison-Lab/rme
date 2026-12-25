@@ -1,0 +1,10 @@
+:::{#def-single-imputation}
+#### Single imputation
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section describes the approach -->
+<!-- def-prose-ok: the term names a procedure, which no equation states -->
+
+A **single imputation** [imputes](#def-imputation) each missing value once,
+and then analyzes the completed [data set](@sds:def-data-set) as if every value had been recorded
+[@vittinghoff2e, Section 11.3.2.1].
+:::

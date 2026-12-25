@@ -1,0 +1,9 @@
+:::{#sol-ipw-missing}
+#### How many people each recorded person stands for
+
+We [expect](@pds:def-expectation) to record $100 \cdot 0.25 = 25$ outcomes.
+The 25 recorded people stand for 100 people,
+so each one stands for $100 / 25 = 4$ people.
+That number is $1 / 0.25$,
+one divided by the [probability](@pds:def-probability) of being recorded.
+:::

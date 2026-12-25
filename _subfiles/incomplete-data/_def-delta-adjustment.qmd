@@ -1,0 +1,17 @@
+:::{#def-delta-adjustment}
+#### Delta adjustment
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited paper reviews the method -->
+
+A **delta adjustment** adds a fixed number $\delta$ to each value $Z$ that a [multiple imputation](#def-multiple-imputation) draws under the [missing at random](#def-mar) assumption
+[@leacy2017delta]:
+
+$$
+\tilde{\Outvar}_{\delta} \eqdef
+\begin{cases}
+\Outvar & \text{if } R = 1 \\
+Z + \delta & \text{if } R = 0
+\end{cases}
+$$ {#eq-delta-adjustment}
+
+:::

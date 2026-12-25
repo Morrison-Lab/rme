@@ -1,0 +1,19 @@
+:::{#exm-pooled-estimate}
+#### Body mass index and blood pressure in HERS
+
+<!-- no-figure: the example averages five numbers, which the code lists -->
+
+@vittinghoff2e [Section 11.5] model blood pressure in HERS.
+They use $M = 5$ [imputations](#def-multiple-imputation) of missing glucose values,
+and report five coefficients for body mass index with their [standard errors](@sds:def-standard-error):
+
+```{r}
+#| label: rmb-imputations
+#| code-fold: show
+bmi_coef <- c(0.145, 0.149, 0.138, 0.150, 0.152)
+bmi_se <- c(0.083, 0.083, 0.084, 0.083, 0.084)
+bmi_pooled <- mean(bmi_coef)
+```
+
+The [pooled estimate](#def-pooled-estimate) is $\bar{\estimand} = `r sprintf("%.3f", bmi_pooled)`$ mmHg per kg/m^2^.
+:::

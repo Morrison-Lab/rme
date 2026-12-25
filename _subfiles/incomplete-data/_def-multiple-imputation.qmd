@@ -1,0 +1,12 @@
+:::{#def-multiple-imputation}
+#### Multiple imputation
+
+<!-- def-prose-ok: the term names a procedure, and the definitions that follow give its equations -->
+
+A **multiple imputation** [imputes](#def-imputation) every missing value $M$ times,
+with a new random draw each time,
+so it makes $M$ completed [data sets](@sds:def-data-set).
+It analyzes each completed data set in the usual way,
+and combines the $M$ results
+[@wikipedia_imputation; @vittinghoff2e, Section 11.5].
+:::

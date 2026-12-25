@@ -1,0 +1,17 @@
+:::{#exm-within-variance}
+#### Within-imputation variance for body mass index
+
+<!-- no-figure: the example is one line of arithmetic -->
+
+For the five analyses in @exm-pooled-estimate,
+
+```{r}
+#| label: rmb-within
+#| code-fold: show
+bmi_within <- mean(bmi_se^2)
+```
+
+so the [within-imputation variance](#def-within-variance) is $W = `r sprintf("%.6f", bmi_within)`$.
+Its square root is `r sprintf("%.4f", sqrt(bmi_within))`,
+a typical [standard error](@sds:def-standard-error) from one completed data set.
+:::
