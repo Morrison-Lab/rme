@@ -43,26 +43,28 @@ nonsmokers <- by_smoking[by_smoking$smoking == "non-smoker", ]
 Its [estimated](@sds:def-estimate) [rate ratio](#def-rate-ratio-patterns) for smoking is `r sprintf("%.2f", rr_adjusted["rr"])`
 (95% [confidence interval](@sds:def-confidence-interval) `r sprintf("%.2f", rr_adjusted["low"])` to `r sprintf("%.2f", rr_adjusted["high"])`).
 This model assumes that the rate ratio is the same at every age,
-which @exm-doctors-rr-by-age examines.
+which the last example of this section examines.
 
 ::: {#tbl-doctors-adjusted}
 
 ```{r}
 #| code-fold: true
-parameters::parameters(doctors_adjusted, exponentiate = TRUE) |>
+parameters::parameters(
+  doctors_adjusted,
+  exponentiate = TRUE, drop = "(Intercept)"
+) |>
   parameters::print_md()
 ```
 
 [Poisson regression model](#def-poisson-reg) of coronary deaths on smoking and age.
-The IRR column gives incidence rate ratios, except in the intercept row,
-which gives the death rate per person-year of non-smokers aged 35 to 44.
+The IRR [column](@lads:def-matrix-column) gives the [rate ratios](#def-rate-ratio-patterns).
 
 :::
 
 Two simpler comparisons give larger numbers (@fig-doctors-three-ratios):
 
 - Without the age groups, the rate ratio is `r sprintf("%.2f", rr_crude["rr"])`.
-  Age [confounds](causal-inference.qmd#def-confounding-obs) this comparison (a later chapter defines confounding): <!-- check-forward-crossrefs: allow: the next line says what confounding does here -->
+  Age [confounds](causal-inference.qmd#def-confounding-obs) this comparison: <!-- check-forward-crossrefs: allow: the next line says what confounding does here -->
   the smokers spent more of their follow-up at ages 65 and over,
   `r sprintf("%.1f", 100 * smokers$share_old)`% against `r sprintf("%.1f", 100 * nonsmokers$share_old)`%.
 - Without the offset too, the model compares numbers of deaths, `r smokers$deaths` against `r nonsmokers$deaths`.
