@@ -5,13 +5,13 @@
 Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
 
 $$
-\E{Y \mid X_1, X_2}
-= \beta_0 + \beta_1 X_1 + \beta_2 X_2,
+\E{\Outvar \given \predvar_1, \predvar_2}
+= \regcoef_0 + \regcoef_1 \predvar_1 + \regcoef_2 \predvar_2,
 $$
 
-where $Y$ is diastolic blood pressure (mmHg),
-$X_1$ is age (years),
-and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker).
+where $\Outvar$ is diastolic blood pressure (mmHg),
+$\predvar_1$ is age (years),
+and $\predvar_2$ is an indicator for current smoking ($\predvar_2 = 1$ for smoker, $\predvar_2 = 0$ for non-smoker). <!-- check-term-links: allow: carried over unchanged from the original exercise -->
 Suppose the estimates are <!-- check-term-links: allow: ordinary English in the setup -->
 
 $$
@@ -30,7 +30,7 @@ Interpret $\ecoef{0}$.
 ::: {.solution}
 
 $\ecoef{0} = 55$ mmHg is the estimated mean diastolic blood pressure <!-- check-term-links: allow: ordinary English in an interpretation -->
-among non-smokers ($X_2 = 0$) aged zero ($X_1 = 0$).
+among non-smokers ($\predvar_2 = 0$) aged zero ($\predvar_1 = 0$).
 This prediction is an extrapolation beyond the observed range of ages
 and may not be a meaningful quantity on its own.
 
