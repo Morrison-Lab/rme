@@ -64,13 +64,13 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 #| code-fold: true
 hers_leverage <- hatvalues(hers_lm_diag)
 hers_cooks <- cooks.distance(hers_lm_diag)
-hers_top <- names(which.max(hers_cooks))
+hers_top <- which.max(hers_cooks) |> names()
 ```
 
 @fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
 Every [leverage](@sds:def-leverage) is small:
-the largest is `r round(max(hers_leverage), 3)`,
-compared with `r round(max(hatvalues(bw_lm2)), 2)` in the birthweight model,
+the largest is `r max(hers_leverage) |> round(3)`,
+compared with `r hatvalues(bw_lm2) |> max() |> round(2)` in the birthweight model,
 because no single woman matters much among `r format(n_hers_diag, big.mark = ",")`.
 The largest leverages belong to the youngest smokers.
 [Observation](@sds:def-observation) `r hers_top` combines a large leverage with a [standardized residual](#def-stred) of `r round(hers_std_resid[[hers_top]], 1)`.

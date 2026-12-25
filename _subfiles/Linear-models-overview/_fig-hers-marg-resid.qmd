@@ -3,7 +3,8 @@
 ```{r}
 #| code-fold: true
 #| fig-alt: "Histogram of residuals with one peak a little to the left of 0, at about -10 mg/dL. The left side ends near -110, and the right side has a long thin tail that reaches past 250."
-tibble::tibble(resid = resid(hers_lm_diag)) |>
+hers_resid_values <- resid(hers_lm_diag)
+tibble::tibble(resid = hers_resid_values) |>
   ggplot(aes(x = resid)) +
   geom_histogram(binwidth = 10) +
   labs(x = "Residual (mg/dL)", y = "Number of women") +

@@ -4,23 +4,26 @@
 ```{r}
 #| label: gaussian-deviance-bw-calc
 #| code-fold: true
-rss_bw <- c(
-  "Null" = deviance(lm0),
-  "No interaction" = deviance(bw_lm1),
-  "Interaction" = deviance(bw_lm2),
-  "Saturated" = deviance(lm_max)
+bw_models <- list(
+  "Null" = lm0,
+  "No interaction" = bw_lm1,
+  "Interaction" = bw_lm2,
+  "Saturated" = lm_max
 )
+rss_bw <- purrr::map_dbl(bw_models, deviance)
 rss_bw_sat <- rss_bw[["Saturated"]]
 var_bw <- sigma(bw_lm2)^2
 dev_bw <- (rss_bw - rss_bw_sat) / var_bw
-tex_num <- function(x) format(round(x), big.mark = "{,}", scientific = FALSE)
+tex_num <- function(x) {
+  round(x) |> format(big.mark = "{,}", scientific = FALSE)
+}
 ```
 
 In the birthweight [data](@sds:def-data-set), some babies have the same sex and gestational age,
 so the [saturated model](#def-saturated-model) does not fit every baby exactly:
-its [residual sum of squares](@sds:def-rss) is `r format(round(rss_bw_sat), big.mark = ",")` squared grams.
-The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) has a [residual sum of squares](@sds:def-rss) of `r format(round(rss_bw[["Interaction"]]), big.mark = ",")`
-and a [residual variance](@sds:def-irreducible-error) [estimate](@sds:def-estimate) of `r format(round(var_bw), big.mark = ",")`.
+its [residual sum of squares](@sds:def-rss) is `r round(rss_bw_sat) |> format(big.mark = ",")` squared grams.
+The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) has a [residual sum of squares](@sds:def-rss) of `r round(rss_bw[["Interaction"]]) |> format(big.mark = ",")`
+and a [residual variance](@sds:def-irreducible-error) [estimate](@sds:def-estimate) of `r round(var_bw) |> format(big.mark = ",")`.
 By @eq-gaussian-deviance, its [deviance](#def-deviance) is:
 
 $$
@@ -47,11 +50,13 @@ Only the upper part, which is $\es^2 D$, differs between the models.
 #|     " for the null, no-interaction, interaction and saturated models."
 #|   )
 rss_parts <- c("Saturated model's RSS", "Excess over the saturated model")
-data.frame(
-  model = factor(rep(names(rss_bw), 2), levels = names(rss_bw)),
-  part = factor(rep(rss_parts, each = 4), levels = rev(rss_parts)),
-  rss = c(rep(rss_bw_sat, 4), rss_bw - rss_bw_sat) / 1000
-) |>
+model_names <- names(rss_bw)
+bar_model <- rep(model_names, 2) |> factor(levels = model_names)
+parts_top_first <- rev(rss_parts)
+bar_part <- rep(rss_parts, each = 4) |> factor(levels = parts_top_first)
+saturated_heights <- rep(rss_bw_sat, 4)
+bar_heights <- c(saturated_heights, rss_bw - rss_bw_sat) / 1000
+tibble::tibble(model = bar_model, part = bar_part, rss = bar_heights) |>
   ggplot2::ggplot(ggplot2::aes(x = model, y = rss, fill = part)) +
   ggplot2::geom_col() +
   ggplot2::labs(

@@ -30,13 +30,14 @@ hers <- rmb::hers |>
 # Quarto does not pass `fig-alt` on to an interactive plot,
 # so this function puts the text on the plot itself.
 add_alt_text <- function(widget) {
+  alt_text <- knitr::opts_current$get("fig.alt")
   htmlwidgets::onRender(
     widget,
     "function(el, x, text) {
       el.setAttribute('role', 'img');
       el.setAttribute('aria-label', text);
     }",
-    data = knitr::opts_current$get("fig.alt")
+    data = alt_text
   )
 }
 ```
