@@ -26,7 +26,8 @@ stopifnot(
 
 The [sums](@mds:def-summation) of the counts are $D_0 = `r d_k[1]`$ and $D_1 = `r d_k[2]`$,
 and the sums of squared [residuals](linear-model-diagnostics.qmd#def-resid-fitted) are $S_0 = `r s_k[1]`$ and $S_1 = `r s_k[2]`$.
-Both $S_k$ are larger than $D_k$, so these counts vary more than a [Poisson model](count-regression.qmd#def-poisson-reg) expects.
+Both $S_k$ are larger than $D_k$,
+so these counts vary more than a [Poisson model](count-regression.qmd#def-poisson-reg) expects.
 By @thm-robust-two-group, the [robust standard error](#def-robust-se) of the [log](@mds:def-natural-log) [rate ratio](count-regression.qmd#def-rate-ratio-patterns) is
 
 <!-- check-tautological-equations: allow -->
@@ -35,7 +36,8 @@ $$
 $$ {#eq-exm-robust-two-group}
 
 The `sandwich` package gives the same value.
-The usual [standard error](@sds:def-SE) is $\sqrt{1 / `r d_k[1]` + 1 / `r d_k[2]`} \approx `r sprintf("%.2f", sqrt(var_usual))`$, which is smaller.
+The usual [standard error](@sds:def-SE) is $\sqrt{1 / `r d_k[1]` + 1 / `r d_k[2]`} \approx `r sprintf("%.2f", sqrt(var_usual))`$,
+which is smaller.
 @fig-robust-two-group shows the counts and the [mean](@sds:def-sample-mean) of each group.
 The larger dot is two people with the same count.
 

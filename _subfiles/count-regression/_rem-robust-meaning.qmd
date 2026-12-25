@@ -8,7 +8,7 @@ instead of scaling the variance formula the model supplied.
 Its validity therefore does not depend on that variance function
 being the right one,
 only on the mean model being approximately correct,
-and on the observations being [independent](@pds:def-independence)
+and on the observations being [independent](@pds:def-indpt)
 [@vittinghoff2e, §4.7.3.6 for linear regression;
 @vittinghoff2e, §8.3.1 for the generalized linear model case].
 The [quasipoisson](#def-quasipoisson) scaling has no such guarantee:

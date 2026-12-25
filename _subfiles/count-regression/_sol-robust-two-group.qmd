@@ -1,7 +1,9 @@
 :::{#sol-robust-two-group}
-In the [Poisson regression model](count-regression.qmd#def-poisson-reg), the [covariate vector](@sds:def-slr-covariate-vector) $\vx_\iobs$ is $\tp{(1, 0)}$ in group 0 and $\tp{(1, 1)}$ in group 1.
+In the [Poisson regression model](count-regression.qmd#def-poisson-reg) of @exr-robust-two-group,
+the [covariate vector](@sds:def-slr-covariate-vector) $\vx_\iobs$ is $\tp{(1, 0)}$ in group 0 and $\tp{(1, 1)}$ in group 1.
 The [fitted values](Linear-models-overview.qmd#def-fitted-value) $\emean_\iobs$ add up to $D_k$ in each group,
-so $\matr{A}$ is the [matrix](@lads:def-matrix) in the [two-group standard error theorem](count-regression.qmd#thm-pois-two-group-se), and its [inverse](@lads:def-matrix-inverse) is known:
+so $\matr{A}$ is the [matrix](@lads:def-matrix) in the [two-group standard error theorem](count-regression.qmd#thm-pois-two-group-se),
+and its [inverse](@lads:def-matrix-inverse) is known:
 
 $$
 \underbrace{\inv{\matr{A}}}_{2 \times 2}

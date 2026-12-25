@@ -48,12 +48,15 @@ knitr::kable(
 
 In @tbl-robust-needles, the usual [Poisson](@pds:def-poisson) standard error is far too small.
 The [robust standard error](#def-robust-se) is `r sprintf("%.1f", homeless_se$se[3] / homeless_se$se[1])` times as large.
-It is also larger than the quasipoisson one, and close to the [negative binomial](#def-nb-reg) one.
+It is also larger than the quasipoisson one,
+and close to the [negative binomial](#def-nb-reg) one.
 [Quasipoisson regression](#def-quasipoisson) multiplies every standard error by the same number,
 so it cannot show that one [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) needs a larger correction than another.
 @fig-robust-needles shows the effect of the method on the [confidence interval](@sds:def-confidence-interval).
-The usual Poisson confidence interval suggests that the rate ratio is known within a factor of 2,
-but the others are much wider, and the robust one reaches a rate ratio of 1.
+The usual Poisson confidence interval suggests
+that the rate ratio is known within a factor of 2,
+but the others are much wider,
+and the robust one reaches a rate ratio of 1.
 
 ::: {#fig-robust-needles}
 

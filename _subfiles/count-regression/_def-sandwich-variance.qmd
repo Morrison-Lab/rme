@@ -2,6 +2,7 @@
 #### Sandwich variance estimator, robust variance estimator
 
 <!-- wiktionary-link: no-entry: Sandwich variance estimator -->
+<!-- wiktionary-link: allow: a sandwich, and robust in its everyday sense, are not what the name means, and the cited paper defines the whole phrase -->
 
 Let $\vx_\iobs$ be the $(p + 1) \times 1$ [covariate vector](@sds:def-slr-covariate-vector) of [observation](@sds:def-observation) $\iobs$ in a [Poisson regression model](count-regression.qmd#def-poisson-reg),
 with first element 1 for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
