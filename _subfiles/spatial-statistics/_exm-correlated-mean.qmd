@@ -1,0 +1,51 @@
+:::{#exm-correlated-mean}
+#### A weak correlation in a large study
+
+```{r}
+#| label: variance-factor
+#| code-fold: show
+variance_factor <- function(n, r) 1 + (n - 1) * r
+variance_factor(n = c(10, 100, 1000), r = 0.05)
+```
+
+Take an average [correlation](@pds:def-correlation) of only 0.05 between [observations](@sds:def-observation).
+By @thm-correlated-mean,
+the [variance](@pds:def-variance) of the mean of 100 observations is `r sprintf("%.1f", variance_factor(100, 0.05))` times the variance for [uncorrelated](@pds:def-uncorrelated) observations.
+The mean of those 100 observations has the same variance as the mean of only about `r round(100 / variance_factor(100, 0.05))` uncorrelated ones.
+In @fig-variance-factor,
+the factor keeps growing with the size of the study.
+
+:::{#fig-variance-factor}
+
+```{r}
+#| label: variance-factor-plot
+#| code-fold: true
+#| fig-height: 3.2
+#| fig-alt: >
+#|   Three straight lines that start at 1 and rise with the number of
+#|   observations, up to 200. The line for an average correlation of 0.1
+#|   rises fastest, to about 21. The lines for 0.05 and 0.01 end at about 11
+#|   and 3.
+factor_grid <- expand.grid(n = 2:200, r = c(0.01, 0.05, 0.1))
+factor_grid$factor <- variance_factor(factor_grid$n, factor_grid$r)
+ggplot2::ggplot(factor_grid) +
+  ggplot2::aes(
+    x = n, y = factor, colour = factor(r), linetype = factor(r)
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00", "#009E73")) +
+  ggplot2::labs(
+    x = "Number of observations",
+    y = "Variance of the mean,\nrelative to no correlation",
+    colour = "Average correlation",
+    linetype = "Average correlation"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Variance](@pds:def-variance) of a mean of [correlated](@pds:def-correlation) [observations](@sds:def-observation),
+divided by the variance for the same number of [uncorrelated](@pds:def-uncorrelated) observations.
+
+:::
+:::

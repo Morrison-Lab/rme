@@ -1,0 +1,10 @@
+::: notes
+The residual and QQ plots for the interaction model
+(@fig-hers-resid-fitted-lm2, @fig-hers-qq-lm2)
+look essentially identical to those for the parallel-planes model:
+adding the age-BMI interaction barely changes the residual structure,
+and it leaves the gap between the statin groups in place.
+This similarity previews the model-selection result ---
+the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) (@tbl-hers-lrt) shows the interaction
+does not improve the fit enough to justify the extra parameter.
+:::

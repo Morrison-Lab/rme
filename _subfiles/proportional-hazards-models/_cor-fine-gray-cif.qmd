@@ -1,0 +1,16 @@
+:::{#cor-fine-gray-cif}
+#### A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence
+
+This result follows from @thm-subdist-cif,
+and needs the same conditions.
+In the [Fine-Gray model](#def-fine-gray),
+let $F_{k,0}(t)$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\vx = \vzero$.
+Then for every [covariate vector](@sds:def-slr-covariate-vector) $\vx$:
+
+$$
+F_k(t \given \vx) = 1 - \cb{1 - F_{k,0}(t)}^{\expf{\reglincomb}}
+$$ {#eq-fine-gray-cif}
+
+Someone whose [subdistribution hazard](#def-subdist-hazard) is above the [baseline](proportional-hazards-models.qmd#def-base-hazard) has a cumulative incidence of at least $F_{k,0}(t)$ at every time,
+and someone whose subdistribution hazard is below it has one of at most $F_{k,0}(t)$.
+:::

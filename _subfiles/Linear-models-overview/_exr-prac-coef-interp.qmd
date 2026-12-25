@@ -1,68 +1,17 @@
-::: {#exr-prac-coef-interp}
-#### Interpreting regression coefficients
-(adapted from @kleinbaum2014applied, Chapters 5--6, and @vittinghoff2e, Chapter 4)
+{{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp-intercept.qmd >}}
 
-Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+{{< slidebreak >}}
 
-$$
-\E{Y \mid X_1, X_2}
-= \beta_0 + \beta_1 X_1 + \beta_2 X_2,
-$$
+{{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp-age.qmd >}}
 
-where $Y$ is diastolic blood pressure (mmHg),
-$X_1$ is age (years),
-and $X_2$ is an indicator for current smoking ($X_2 = 1$ for smoker, $X_2 = 0$ for non-smoker).
-Suppose the estimates are $\hat\beta_0 = 55$, $\hat\beta_1 = 0.4$, $\hat\beta_2 = 6$.
+{{< slidebreak >}}
 
-**(a)** Interpret $\hat\beta_0$.
+{{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp-smoking.qmd >}}
 
-**(b)** Interpret $\hat\beta_1$.
+{{< slidebreak >}}
 
-**(c)** Interpret $\hat\beta_2$.
+{{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp-predict.qmd >}}
 
-**(d)** Predict mean blood pressure for a 50-year-old smoker.
+{{< slidebreak >}}
 
-**(e)** What assumption does this model make about the relationship
-between age and blood pressure for smokers versus non-smokers?
-:::
-
-::: {.solution}
-
-**(a)**
-
-$\hat\beta_0 = 55$ mmHg is the estimated mean diastolic blood pressure
-among non-smokers ($X_2 = 0$) aged zero ($X_1 = 0$).
-This prediction is an extrapolation beyond the observed range of ages
-and may not be a meaningful quantity on its own.
-
-**(b)**
-
-$\hat\beta_1 = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure
-per one-year increase in age,
-holding smoking status constant.
-Or equivalently:
-among people of the same smoking status,
-those who are one year older have,
-on average, 0.4 mmHg higher diastolic blood pressure.
-
-**(c)**
-
-$\hat\beta_2 = 6$ mmHg is the estimated mean difference in diastolic blood pressure
-between current smokers and non-smokers of the same age.
-Smokers have, on average, 6 mmHg higher diastolic blood pressure
-than non-smokers of the same age.
-
-**(d)**
-
-$$
-\hat\mu = 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
-$$
-
-**(e)**
-
-The model assumes that the slope of mean blood pressure with respect to age
-is the same ($\hat\beta_1 = 0.4$ mmHg/year) for both smokers and non-smokers
-(*parallel slopes* or *no [interaction](Intro-to-GLMs.qmd#def-interaction)*).
-An interaction term $\beta_3 X_1 X_2$ would be needed to allow different slopes.
-
-:::
+{{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp-assumption.qmd >}}

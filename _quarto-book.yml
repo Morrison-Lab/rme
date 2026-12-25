@@ -55,8 +55,10 @@ book:
       chapters:
        - chapters/causal-inference.qmd
        - chapters/predictor-selection.qmd
+       - chapters/automated-predictor-selection.qmd
        - chapters/intro-multilevel-models.qmd
        - chapters/generalized-additive-models.qmd
+       - chapters/spatial-statistics.qmd
     - part: chapters/time-to-event-models.qmd
       chapters:
        - chapters/intro-to-survival-analysis.qmd
@@ -65,6 +67,7 @@ book:
        - chapters/fitting-proportional-hazards-models.qmd
        - chapters/building-cox-models.qmd
        - chapters/additive-hazards-models.qmd
+       - chapters/causal-hazard-contrasts.qmd
        - chapters/parametric-survival-models.qmd
     - part: "Review"
       chapters:

@@ -2,35 +2,19 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_data_notes-1.qmd >}}
 
-```{r}
-#| eval: false
-#| code-fold: show
-library(haven)
-hers <- haven::read_dta(
-  paste0(
-    "https://regression.ucsf.edu/sites/g/files",
-    "/tkssra6706/f/wysiwyg/home/data/hersdata.dta"
-  )
-)
-```
+The [`rmb` package](https://github.com/d-morrison/rmb) contains the [data sets](@sds:def-data-set) of @vittinghoff2e.
+We convert hormone therapy assignment and statin use to factors,
+with "placebo" and "no" as their [reference levels](@sds:def-reference-level):
 
 ```{r}
-#| include: false
-library(haven)
-hers <-
-  fs::path_package("rme", "extdata/hersdata.dta") |>
-  read_dta() |>
+#| code-fold: show
+hers <- rmb::hers |>
   dplyr::mutate(
-    HT = as_factor(HT) |>
+    HT = haven::as_factor(HT) |>
       relevel(ref = "placebo"),
-    statins = as_factor(statins) |>
+    statins = haven::as_factor(statins) |>
       relevel(ref = "no")
   )
-
-# Snapshot the factor-coded `hers` so the diagnostics sections (@sec-multiple-lm-hers) use
-# exactly the data the models were fit on, regardless of any later
-# reassignment of `hers`.
-hers_lm_data <- hers
 ```
 
 ### Data as table

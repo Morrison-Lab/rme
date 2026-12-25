@@ -1,0 +1,47 @@
+:::{#exm-deviance-four}
+#### Deviance residuals for four subjects
+
+<!-- no-figure: two calculations and a software check -->
+
+```{r}
+#| label: cox-four-deviance
+#| code-fold: true
+cox_four$deviance <- with(
+  cox_four,
+  sign(martingale) *
+    sqrt(-2 * (martingale + ifelse(event == 1, log(cox_snell), 0)))
+)
+stopifnot(
+  all.equal(
+    cox_four$deviance,
+    unname(residuals(cox_four_fit, type = "deviance"))
+  )
+)
+four_val <- function(what, row, values = get("cox_four")) {
+  sprintf("%.3f", abs(values[[what]][row]))
+}
+```
+
+Put the values in @tbl-martingale-four into @eq-deviance-residual-cox-snell.
+Subject A failed, with [martingale residual](#def-martingale-residual) `r four_val("martingale", 1)` and [Cox-Snell residual](#def-CS-resid) `r four_val("cox_snell", 1)`:
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+r^D_A
+= +\sqrt{-2 \sb{`r four_val("martingale", 1)` + \logf{`r four_val("cox_snell", 1)`}}}
+\approx `r sprintf("%.2f", cox_four$deviance[1])`
+$$ {#eq-cox-four-deviance-a}
+
+Subject D was [censored](intro-to-survival-analysis.qmd#def-right-censor),
+so $\delta_D = 0$ removes the [log](@mds:def-natural-log) term:
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+r^D_D
+= -\sqrt{-2 \cdot (-`r four_val("martingale", 4)`)}
+\approx `r sprintf("%.2f", cox_four$deviance[4])`
+$$ {#eq-cox-four-deviance-d}
+
+A and D have [martingale residuals](#def-martingale-residual) of the same size,
+but D has the larger [deviance residual](#def-deviance-residual).
+:::

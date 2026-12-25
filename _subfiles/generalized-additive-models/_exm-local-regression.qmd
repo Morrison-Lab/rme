@@ -1,0 +1,64 @@
+::::{#exm-local-regression}
+#### LOESS fit on age--cholesterol
+
+To smooth the relationship between age and total cholesterol in the
+WCGS data using LOESS with a span of 0.5:
+
+```{r}
+m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
+```
+
+At age 50, the local neighborhood is the 50% of observations with ages closest to 50.
+Each observation in that window is weighted by the tricube kernel --- down-weighted as its age moves away from 50, zero weight outside the window.
+By default, `loess()` fits a [quadratic polynomial](@mds:def-quadratic-polynomial) (`degree = 2`).
+So the predicted cholesterol at age 50 is the [fitted value](Linear-models-overview.qmd#def-fitted-value)
+from a weighted [least-squares](@sds:def-ols) regression on age and its [square](@mds:def-square) over that neighborhood,
+as @fig-local-regression shows.
+
+:::{#fig-local-regression}
+
+```{r}
+#| label: local-regression-at-50
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Mean cholesterol against age from 39 to 59 years, one gray dot per age. The dots are largest near age 50 and shrink to the smallest size at ages 44 and 56. A solid orange parabola runs from age 44 to age 56 and peaks near age 53. A dashed curve for the whole age range meets the parabola at age 50, where a diamond marks the prediction of about 232 mg/dL."
+distance <- abs(wcgs$age - 50)
+half_width <- sort(distance)[floor(0.5 * nrow(wcgs))]
+wcgs$kernel_weight <- pmax(1 - (distance / half_width)^3, 0)^3
+fit_local <- lm(chol ~ age + I(age^2), data = wcgs, weights = kernel_weight)
+window_fit <- data.frame(
+  age = seq(50 - half_width, 50 + half_width, length.out = 100)
+)
+window_fit$chol <- predict(fit_local, window_fit)
+loess_curve <- data.frame(age = seq(39, 59, by = 0.1))
+loess_curve$chol <- predict(m_loess, loess_curve)
+fit_at_target <- data.frame(age = 50)
+fit_at_target$chol <- predict(fit_local, fit_at_target)
+stopifnot(abs(fit_at_target$chol - predict(m_loess, fit_at_target)) < 0.5)
+mean_by_age <- aggregate(
+  cbind(chol, kernel_weight) ~ age,
+  data = wcgs, FUN = mean
+)
+ggplot(mean_by_age) +
+  aes(x = age, y = chol) +
+  geom_point(aes(size = kernel_weight), color = "gray50") +
+  geom_line(data = loess_curve, linetype = "dashed") +
+  geom_line(data = window_fit, color = "#D55E00", linewidth = 1.2) +
+  geom_point(data = fit_at_target, color = "#D55E00", size = 4, shape = 18) +
+  scale_size_continuous(range = c(0.5, 5)) +
+  labs(
+    x = "Age (years)", y = "Cholesterol (mg/dL)",
+    size = "Kernel weight at age 50"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+LOESS [predicts](Linear-models-overview.qmd#def-predicted-value) cholesterol at age 50 from a curve fit to the nearby ages.
+Each dot is the mean cholesterol at one age.
+The solid curve is the local fit for age 50,
+and the diamond is its value there.
+The dashed curve joins the LOESS [predictions](Linear-models-overview.qmd#def-predicted-value) at all the ages.
+
+:::
+::::

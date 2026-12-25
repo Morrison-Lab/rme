@@ -3,13 +3,13 @@
 
 <!-- no-figure: the reference grid is a table of four rows. -->
 
-We model LDL cholesterol in the HERS [data](#tbl-hers-ch4),
+We model LDL cholesterol after one year in the HERS [data](#tbl-hers-ch4),
 with an [interaction](Intro-to-GLMs.qmd#def-interaction) between hormone therapy and statin use:
 
 ```{r}
 #| label: hers-emm-fit
 #| code-fold: show
-hers_ht_lm <- lm(LDL ~ HT * statins + age, data = hers_lm_data)
+hers_ht_lm <- lm(LDL1 ~ HT * statins + age, data = hers)
 ```
 
 @tbl-hers-reference-grid shows the [reference grid](#def-reference-grid),
@@ -21,15 +21,17 @@ with the [fitted mean](Linear-models-overview.qmd#def-fitted-value) for each pat
 #| label: hers-reference-grid
 #| code-fold: true
 hers_grid <- expand.grid(
-  HT = levels(hers_lm_data$HT),
-  statins = levels(hers_lm_data$statins),
+  HT = levels(hers$HT),
+  statins = levels(hers$statins),
   age = mean(model.frame(hers_ht_lm)$age)
 )
 hers_grid$fitted <- predict(hers_ht_lm, newdata = hers_grid)
 knitr::kable(
   hers_grid,
   digits = 1,
-  col.names = c("Hormone therapy", "Statins", "Age", "Fitted LDL (mg/dL)")
+  col.names = c(
+    "Hormone therapy", "Statins", "Age", "Fitted year 1 LDL (mg/dL)"
+  )
 )
 ```
 
