@@ -13,8 +13,8 @@ and compare the [prediction](@pds:def-prediction) with a birthweight generated f
 #| label: prediction-error-mean-sim
 #| code-fold: show
 n_sims <- 10000
-boy_40 <- data.frame(sex = "male", age = 40)
-true_mean <- predict(bw_lm2, newdata = boy_40)
+sim_boy <- data.frame(sex = "male", age = 40)
+true_mean <- predict(bw_lm2, newdata = sim_boy)
 sim_weights <- as.matrix(simulate(bw_lm2, nsim = n_sims, seed = 204))
 sim_coefs <- qr.coef(qr(model.matrix(bw_lm2)), sim_weights)
 # the covariate pattern: intercept, male, age, male-by-age
