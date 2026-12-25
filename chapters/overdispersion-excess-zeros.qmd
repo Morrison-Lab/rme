@@ -70,7 +70,7 @@ for example because of unmeasured heterogeneity.
 
 {{< slidebreak >}}
 
-### Example: needle-sharing model extensions
+## Example: needle-sharing model extensions
 
 We return to the [needle-sharing study](count-regression.qmd#example-needle-sharing),
 and prepare its [data](@sds:def-data-set) in the same way:
