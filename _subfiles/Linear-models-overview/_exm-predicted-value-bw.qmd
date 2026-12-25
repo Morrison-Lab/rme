@@ -16,8 +16,9 @@ sum(x * b_hat)
 
 ```{r}
 #| include: false
-b_show <- round(b_hat, 1)
-terms_show <- round(b_show * x, 1)
+b_round <- round(b_hat, 1)
+terms_round <- b_round * x
+one_dp <- function(value) formatC(value, format = "f", digits = 1)
 ```
 
 With the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) rounded to one decimal place,
@@ -28,16 +29,17 @@ $$
 \eoutvar
 &= \ecoef{0} \cdot 1 + \ecoef{M} \cdot 1 + \ecoef{A} \cdot 40
 && \text{(set } m = 1 \text{ and } a = 40 \text{)} \\
-&= `r b_show[[1]]` + `r b_show[[2]]` + `r b_show[[3]]` \cdot 40
+&= `r one_dp(b_round[[1]])` + `r one_dp(b_round[[2]])` + `r one_dp(b_round[[3]])` \cdot 40
 && \text{(substitute the estimates)} \\
-&= `r b_show[[1]]` + `r b_show[[2]]` + `r terms_show[[3]]`
+&= `r one_dp(b_round[[1]])` + `r one_dp(b_round[[2]])` + `r one_dp(terms_round[[3]])`
 && \text{(multiply)} \\
-&= `r round(sum(terms_show), 1)`
+&= `r one_dp(sum(terms_round))`
 && \text{(add)}
 \ea
 $$ {#eq-predicted-value-bw}
 
-So the model predicts a birthweight of about `r round(sum(x * b_hat))` grams.
+The answer from the unrounded coefficients is `r one_dp(sum(x * b_hat))` grams.
+The small difference comes from the rounding.
 
 `predict()` does the same calculation:
 
