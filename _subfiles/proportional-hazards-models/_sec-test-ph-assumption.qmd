@@ -141,8 +141,8 @@ The [ratio](@mds:def-ratio) of high-risk to low-risk AML shrinks, though:
 it is `r smooth_ratio_at(100)` at day 100
 and `r smooth_ratio_at(600)` at day 600.
 After day `r last_event_day`,
-only the low-risk AML group has any events,
-and it has only `r late_events`, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+only the low-risk AML group has any events, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+and it has only `r late_events`,
 so the late drops and crossings tell us little about whether the hazards are [proportional](#def-pha).
 
 {{< slidebreak >}}
@@ -153,5 +153,5 @@ The three kinds of [graph](@mcs:def-graph) agree.
 The [hazards](intro-to-survival-analysis.qmd#def-hazard) are roughly [proportional](#def-pha),
 and the clearest departure is that the high-risk group's disadvantage shrinks over time.
 Graphs can't tell us whether a departure this large could be due to chance.
-The [Building Cox Models](#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests)
-and ways to change the model. <!-- check-forward-crossrefs: allow: points ahead to the test -->
+The [Building Cox Models](#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) <!-- check-forward-crossrefs: allow: points ahead to the test -->
+and ways to change the model.
