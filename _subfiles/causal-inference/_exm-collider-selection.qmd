@@ -1,0 +1,9 @@
+:::{#exm-collider-selection}
+#### Two diseases among hospitalized people
+
+Sackett compared locomotor and respiratory disease in two groups of people [@catalogofbias_collider].
+The [odds ratio](#def-OR) for the two diseases was 4.06 among 257 hospitalized people, <!-- check-hardcoded-values: allow: a published result; the page has no data to compute it from -->
+and 1.06 among 2,783 people from the general [population](@sds:def-population). <!-- check-hardcoded-values: allow: a published result; the page has no data to compute it from -->
+The first group holds only people with one value of a [collider](#def-collider), hospital admission (@exm-collider).
+The stronger association in that group is what [collider bias](#def-collider-bias) would produce.
+:::

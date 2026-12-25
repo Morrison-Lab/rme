@@ -6,12 +6,6 @@ If neither disease causes the other,
 hospital admission is a [collider](#def-collider) on the path between them,
 as @fig-collider-admission shows.
 
-<!-- check-hardcoded-values: allow: these are the published results of the study, and the page has no data to compute them from -->
-Sackett compared the two diseases in two groups [@catalogofbias_collider].
-Their [odds ratio](#def-OR) was 4.06 among 257 hospitalized people
-and 1.06 among 2,783 people from the general [population](@sds:def-population).
-The association among the hospitalized people is [collider bias](#def-collider-bias).
-
 ::::{#fig-collider-admission}
 
 ```{r}

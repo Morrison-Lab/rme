@@ -2,9 +2,9 @@
 #### A regression coefficient that comes only from collider bias
 
 Let the exposure $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third variable $\eps$
-be [independent](@pds:def-indpt) [standard normal](@pds:def-normal) variables.
+be [independent](@pds:def-indpt) [standard Gaussian](@pds:def-normal) variables.
 Then $\Predvar$ has no effect on $\Outvar$.
-Their total,
+Their [sum](@mds:def-summation),
 <!-- check-literal-math-letters: allow -->
 $L \eqdef \Predvar + \Outvar + \eps$,
 is a [collider](#def-collider),
@@ -16,12 +16,10 @@ because the mean of $\Outvar$ is 0 at every value of $\Predvar$.
 Now adjust for the collider.
 <!-- check-literal-math-letters: allow -->
 Given $\Predvar = \predvar$ and $L = l$,
-the [sum](@mds:def-summation) $\Outvar + \eps$ equals $l - \predvar$:
+$\Outvar + \eps$ equals $l - \predvar$:
 
 <!-- check-literal-math-letters: allow -->
-$$
-\ba
-\condE{\Outvar}{\Predvar = \predvar, L = l}
+$$ \ba \condE{\Outvar}{\Predvar = \predvar, L = l}
 &= \condE{\Outvar}{\Predvar = \predvar, \Outvar + \eps = l - \predvar}
 && \text{(subtract } \predvar \text{)}
 \\
