@@ -6,7 +6,7 @@
 <!-- wiktionary-link: no-entry: subdistribution -->
 
 Let $T$ be the time of a participant's first event of any type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Let $T_k^*$ equal $T$ if that event has type $k$,
+Let $T_k^*$ equal $T$ if that event has type $k$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and $\infty$ if it has any other type.
 The **subdistribution hazard** for event type $k$,
 denoted $\haz_k^*(t)$,
@@ -16,6 +16,6 @@ $$
 \haz_k^*(t) \eqdef \condp{T_k^* = t}{T_k^* \ge t}
 $$ {#eq-subdist-hazard}
 
-Its denominator counts the participants who haven't had an event by time $t$,
+Its [denominator](@mds:def-denominator) includes the participants who haven't had an event by time $t$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and also those who have already had a [competing event](#def-competing-risks).
 :::

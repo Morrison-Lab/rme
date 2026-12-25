@@ -20,5 +20,5 @@ For year 2:
 - the [cause-specific hazard](#def-cause-specific-hazard) of fracture is $`r year2_fractures`/`r still_event_free` = `r year2_fractures / still_event_free`$ per year,
   because `r still_event_free` men are still alive without a fracture;
 - the [subdistribution hazard](#def-subdist-hazard) of fracture is $`r year2_fractures`/`r men` = `r year2_fractures / men`$ per year,
-  because the `r year1_deaths` men who died still count in the denominator.
+  because the [denominator](@mds:def-denominator) still includes the `r year1_deaths` men who died.
 :::

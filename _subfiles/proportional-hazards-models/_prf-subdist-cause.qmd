@@ -1,6 +1,5 @@
 ::: proof
-First, write the [density](@pds:def-pdf) $f_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard).
-Everyone whose event happens at time $t$ has $T \ge t$: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+First, write the [density](@pds:def-pdf) $f_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard): <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$
 \ba
@@ -22,7 +21,7 @@ f_k(t)
 \ea
 $$ {#eq-cause-density}
 
-Then divide by the survival function of $T_k^*$, as in @eq-subdist-log-deriv:
+Then divide by the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) of $T_k^*$, as in @eq-subdist-log-deriv:
 
 $$
 \ba
@@ -38,6 +37,7 @@ $$
 \ea
 $$ {#eq-subdist-cause-steps}
 
-The people who are event-free haven't had an event of type $k$ either, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-so $\surv(t) \le 1 - F_k(t)$ and the fraction is at most 1.
+The people who are event-free are among those who haven't had an event of type $k$.
+So the numerator of the last [fraction](@mds:def-fraction) is at most its denominator,
+and the fraction is at most 1.
 :::

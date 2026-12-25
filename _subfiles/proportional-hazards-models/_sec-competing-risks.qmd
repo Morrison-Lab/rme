@@ -279,6 +279,10 @@ The Fine-Gray model:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-fine-gray-mros.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_cor-fine-gray-cif.qmd >}}
 
 {{< slidebreak >}}
@@ -287,11 +291,7 @@ The Fine-Gray model:
 
 {{< slidebreak >}}
 
-{{< include _subfiles/proportional-hazards-models/_exm-fine-gray-mros.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/proportional-hazards-models/_fig-fine-gray-mros.qmd >}}
+{{< include _subfiles/proportional-hazards-models/_exm-fine-gray-cif.qmd >}}
 
 {{< slidebreak >}}
 

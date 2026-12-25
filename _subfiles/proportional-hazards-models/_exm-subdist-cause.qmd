@@ -6,7 +6,7 @@
 In @exm-subdist-hazard,
 `r still_event_free` of the `r men` men are event-free at the start of year 2,
 and nobody has had a fracture yet.
-The share in @thm-subdist-cause is $`r still_event_free`/`r men` = `r still_event_free / men`$,
-and it turns one [hazard](intro-to-survival-analysis.qmd#def-hazard) into the other:
+The share in @thm-subdist-cause is $`r still_event_free`/`r men` = `r still_event_free / men`$.
+Multiplying the [cause-specific hazard](#def-cause-specific-hazard) by this share gives the [subdistribution hazard](#def-subdist-hazard):
 $`r year2_fractures / still_event_free` \times `r still_event_free / men` = `r year2_fractures / men`$ per year.
 :::

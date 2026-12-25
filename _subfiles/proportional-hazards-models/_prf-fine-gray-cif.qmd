@@ -3,8 +3,8 @@ Apply @thm-subdist-cif to people with [covariate vector](@sds:def-slr-covariate-
 
 $$
 \ba
-1 - F_k(t \mid \vx)
-&= \expf{-\int_0^t \haz_k^*(u \mid \vx) \, du}
+1 - F_k(t \given \vx)
+&= \expf{-\int_0^t \haz_k^*(u \given \vx) \, du}
 \\ &\quad \text{(cumulative incidence from the subdistribution hazard)}
 \\
 &= \expf{-\int_0^t \haz_{k,0}^*(u) \cdot \expf{\reglincomb} \, du}
@@ -14,7 +14,7 @@ $$
 \\ &\quad \text{(factor out what doesn't depend on } u)
 \\
 &= \cb{\expf{-\int_0^t \haz_{k,0}^*(u) \, du}}^{\expf{\reglincomb}}
-\\ &\quad (e^{ab} = (e^a)^b)
+\\ &\quad \text{(power of a power)}
 \\
 &= \cb{1 - F_{k,0}(t)}^{\expf{\reglincomb}}
 \\ &\quad \text{(the same theorem, for } \vx = \vzero)
@@ -23,7 +23,7 @@ $$ {#eq-fine-gray-cif-steps}
 
 Subtract both sides from 1 to get @eq-fine-gray-cif.
 Because $1 - F_{k,0}(t)$ is at most 1,
-raising it to a power above 1 makes it no larger,
-and so makes $F_k(t \mid \vx)$ no smaller.
+raising it to a [power](@mds:def-power) above 1 makes it no larger,
+and so makes $F_k(t \given \vx)$ no smaller.
 A power below 1 does the opposite.
 :::
