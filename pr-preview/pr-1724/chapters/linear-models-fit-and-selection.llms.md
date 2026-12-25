@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 2:09:15 (UTC)
+Last modified: 2026-12-25: 3:53:01 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -911,7 +911,7 @@ For explanatory models, variable inclusion should not rely on automated algorith
 
 In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.
 
-In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -1450,7 +1450,7 @@ anova(full_model, reduced_model)
 
 When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) is modest, we can use **best subset selection**. For each model size $k = 0, 1, \ldots, p$, we fit all $\binom{p}{k}$ models and keep the best model of size $k$ (e.g., by lowest RSS in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)).
 
-Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), $C_p$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise).
+Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), $C_p$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise).
 
 For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[13\]](#ref-james2013introduction).
 
@@ -1477,18 +1477,18 @@ hers_best_subset$metrics |>
 
 ## 2.4 Stepwise regression
 
-[Stepwise](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
+[Stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
 
 > **WARNING:**
 >
-> [Stepwise regression](../chapters/predictor-selection.llms.md#sec-pred-sel-stepwise) has several known problems:
+> [Stepwise regression](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) has several known problems:
 >
 > - It tends to select too many variables ([overfitting](../chapters/predictor-selection.llms.md#def-overfitting))
 > - [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are biased after selection
 > - It ignores model uncertainty
 > - Results can be unstable across different samples
 >
-> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/predictor-selection.llms.md#sec-pred-sel-lasso) (like Lasso), or subject-matter knowledge instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
+> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) (like [Lasso](../chapters/automated-predictor-selection.llms.md#def-lasso)), or subject-matter knowledge instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
 
 Show R code
 
@@ -1546,7 +1546,7 @@ olsrr::ols_step_both_aic(full_model)
 
 ## 2.5 Lasso
 
-[Lasso](../chapters/predictor-selection.llms.md#sec-pred-sel-lasso) is a penalized regression method that shrinks coefficient estimates toward zero. It adds an $L_1$ penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.
+[Lasso](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) is a penalized regression method that shrinks coefficient estimates toward zero. It adds an $L_1$ penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.
 
 As the tuning parameter $\lambda$ increases, more coefficients are shrunken strongly, and some become exactly zero. So lasso both regularizes the model and performs variable selection. In practice, $\lambda$ is usually chosen by [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv) to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error).
 
