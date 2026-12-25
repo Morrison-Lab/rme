@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-25: 5:33:32 (UTC)
+Last modified: 2026-12-25: 7:37:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -100,6 +100,10 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 >
 > - the [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model)
 > - [hazard ratios and the people still at risk](../chapters/proportional-hazards-models.llms.md#sec-hr-selection)
+>
+> From the [Additive Hazards Models](../chapters/additive-hazards-models.llms.md) chapter:
+>
+> - the [additive hazards model](../chapters/additive-hazards-models.llms.md#def-additive-haz)
 >
 > From the [Causal Inference](../chapters/causal-inference.llms.md) chapter:
 >
@@ -581,10 +585,272 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > - *A different design can show when a treatment stops working.* The authors suggest a trial that randomly switches some treated people to the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) treatment at planned times.
 > - *Some comparisons don’t need a frailty model.* They need neither the independence assumption nor a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for the frailty. In a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct), these comparisons describe everyone who started [\[1\]](#ref-martinussen2020subtleties): [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two groups’ [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by time $t$, and the difference between their [restricted mean survival times](../chapters/proportional-hazards-models.llms.md#def-rmst).
 
-# 4 Further reading
+# 4 Additive hazards
+
+> **NOTE:**
+>
+> **Theorem 4 (Under additive hazards, a randomized trial’s groups stay balanced among the people still at risk)**  
+>
+> Let $A$ be a treatment with values 0 and 1, let $Z$ be a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with values $1, \ldots, K$, and let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) event time. Suppose that $A$ and $Z$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), as in a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct), and that the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) adds the contributions of $A$ and $Z$:
+>
+> $${{\mathbb{h}}\mathopen{}\left(t \mid a, z\right)\mathclose{}} = \psi(t) \, a + \omega(t, z)
+> \tag{20}$$
+>
+> Then at every time $t$ when some people in both groups are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk), $Z$ has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) among those people in the two groups [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties):
+>
+> $${{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = 1\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = 0\right)\mathclose{}}}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\Psi(t) \stackrel{\text{def}}{=}\int_{u=0}^t \psi(u) \, du$, and let $\Omega(t, z) \stackrel{\text{def}}{=}\int_{u=0}^t \omega(u, z) \, du$. The [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is a product of one factor for $a$ and one for $z$:
+>
+> $$\begin{aligned}
+> \mathbb{S}(t \mid a, z)
+> &= {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {{\mathbb{h}}\mathopen{}\left(u \mid a, z\right)\mathclose{}} \, du\right\}\mathclose{}}
+> \\ &\quad \text{(survival from the hazard)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t \mathopen{}\left\{\psi(u) \, a + \omega(u, z)\right\}\mathclose{} \, du\right\}\mathclose{}}
+> \\ &\quad \text{(additive hazards)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t) - \Omega(t, z)\right\}\mathclose{}}
+> \\ &\quad \text{(integral of a sum)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}
+> \\ &\quad \text{(exponential of a sum)}
+> \end{aligned}
+> \tag{22}$$
+>
+> The first step is [the relation between survival and hazard](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz). Then, for $a = 0$ and for $a = 1$,
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = a\right)\mathclose{}}}
+> &= \frac{{{\Pr\mathopen{}\left(Z = z \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = z\right)\mathclose{}}}}
+> {\sum_{k=1}^{K} {{\Pr\mathopen{}\left(Z = k \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = k\right)\mathclose{}}}}
+> \\ &\quad \text{(Bayes' theorem)}
+> \\
+> &= \frac{{\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = z\right)\mathclose{}}}}
+> {\sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = k\right)\mathclose{}}}}
+> \\ &\quad \text{(} A \text{ and } Z \text{ are independent)}
+> \\
+> &= \frac{{\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, \mathbb{S}(t \mid a, z)}
+> {\sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, \mathbb{S}(t \mid a, k)}
+> \\ &\quad \text{(continuous event time)}
+> \\
+> &= \frac{{\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
+> {\sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
+> \\ &\quad \text{(the two factors)}
+> \\
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, {\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
+> {{\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, \sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
+> \\ &\quad \text{(factor out)}
+> \\
+> &= \frac{{\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
+> {\sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
+> \\ &\quad \text{(cancel)}
+> \end{aligned}
+> \tag{23}$$
+>
+> The last line doesn’t contain $a$, so it is the same for both groups. The first step is [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
+
+> **NOTE:**
+>
+> **Corollary 1 (Under additive hazards, the whole population has the same hazard difference as people with the same** $Z$) Under the conditions of [Theorem 4](#thm-additive-balance), the difference between the two groups’ [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) without conditioning on $Z$ is also $\psi(t)$ [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties):
+>
+> $${{\mathbb{h}}\mathopen{}\left(t \mid A = 1\right)\mathclose{}} - {{\mathbb{h}}\mathopen{}\left(t \mid A = 0\right)\mathclose{}} = \psi(t)
+> \tag{24}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $q_t(z)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in [Equation 21](#eq-additive-balance), which is the same number in both groups. By [the theorem on the hazard of a mixed population](../chapters/proportional-hazards-models.llms.md#thm-population-hazard),
+>
+> $$\begin{aligned}
+> {{\mathbb{h}}\mathopen{}\left(t \mid A = a\right)\mathclose{}}
+> &= \sum_{z=1}^{K} q_t(z) \, {{\mathbb{h}}\mathopen{}\left(t \mid a, z\right)\mathclose{}}
+> && \text{(mean over } Z)
+> \\
+> &= \sum_{z=1}^{K} q_t(z) \, \mathopen{}\left\{\psi(t) \, a + \omega(t, z)\right\}\mathclose{}
+> && \text{(additive hazards)}
+> \\
+> &= \sum_{z=1}^{K} \mathopen{}\left\{q_t(z) \, \psi(t) \, a + q_t(z) \, \omega(t, z)\right\}\mathclose{}
+> && \text{(distribute)}
+> \\
+> &= \sum_{z=1}^{K} q_t(z) \, \psi(t) \, a + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)
+> && \text{(split the sum)}
+> \\
+> &= \psi(t) \, a \sum_{z=1}^{K} q_t(z) + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)
+> && \text{(factor out)}
+> \\
+> &= \psi(t) \, a + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)
+> && \text{(probabilities)}
+> \end{aligned}
+> \tag{25}$$
+>
+> The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same for $a = 1$ and $a = 0$, so it cancels when we subtract:
+>
+> $$\begin{aligned}
+> {{\mathbb{h}}\mathopen{}\left(t \mid A = 1\right)\mathclose{}} - {{\mathbb{h}}\mathopen{}\left(t \mid A = 0\right)\mathclose{}}
+> &= \mathopen{}\left\{\psi(t) \cdot 1 + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)\right\}\mathclose{}
+> - \mathopen{}\left\{\psi(t) \cdot 0 + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)\right\}\mathclose{}
+> \\ &\quad \text{(substitute)}
+> \\
+> &= \psi(t) \cdot 1 - \psi(t) \cdot 0
+> \\ &\quad \text{(cancel the sums)}
+> \\
+> &= \psi(t)
+> \\ &\quad \text{(simplify)}
+> \end{aligned}
+> \tag{26}$$
+
+> **NOTE:**
+>
+> **Example 5 (A treatment that adds to the hazard, and one that multiplies it)**  
+>
+> Show R code
+>
+> ``` downlit
+> add_low <- 0.02
+> add_high <- 0.40
+> add_effect <- 0.10
+> mult_effect <- 2
+>
+> # the high-risk share, and the mean hazard, among the people still at risk
+> still_at_risk <- function(t, low, high) {
+>   share <- exp(-high * t) / (exp(-high * t) + exp(-low * t))
+>   list(share = share, haz = share * high + (1 - share) * low)
+> }
+> untreated <- function(t) still_at_risk(t, add_low, add_high)
+> adds <- function(t) {
+>   still_at_risk(t, add_low + add_effect, add_high + add_effect)
+> }
+> multiplies <- function(t) {
+>   still_at_risk(t, add_low * mult_effect, add_high * mult_effect)
+> }
+> stopifnot(
+>   all.equal(adds(1:10)$share, untreated(1:10)$share),
+>   all.equal(adds(1:10)$haz - untreated(1:10)$haz, rep(add_effect, 10)),
+>   multiplies(5)$haz < untreated(5)$haz
+> )
+> share_pct <- function(x) paste0(round(100 * x), "%")
+> ```
+>
+> Take a trial like the one in [the example of a harmful treatment](../chapters/proportional-hazards-models.llms.md#exm-depletion-susceptibles). Half of the people have a low constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) without treatment, 0.02 deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). The other half have a high one, 0.40. [Figure 3](#fig-additive-balance) shows the high-risk share among the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) for two harmful treatments.
+>
+> - *The treatment adds 0.1 to everyone’s hazard.* The two groups lose their high-risk people equally fast. At 5 years, the high-risk share is 13% with treatment and 13% without it. By [Corollary 1](#cor-additive-collapse), the hazards of the two whole groups also differ by 0.1 at every time.
+> - *The treatment multiplies everyone’s hazard by 2.* The treated group loses its high-risk people faster. At 5 years, the shares are 2% and 13%. The treated group’s hazard is then 0.057, which is less than the untreated group’s 0.069, although the treatment harms everyone.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > years <- seq(0, 10, by = 0.1)
+> > panel_names <- c("Treatment adds 0.1", "Treatment multiplies by 2")
+> > shares <- data.frame(
+> >   years = rep(years, 4),
+> >   share = c(
+> >     untreated(years)$share, adds(years)$share,
+> >     untreated(years)$share, multiplies(years)$share
+> >   ),
+> >   group = factor(
+> >     rep(rep(c("Untreated", "Treated"), each = length(years)), 2),
+> >     levels = c("Untreated", "Treated")
+> >   ),
+> >   panel = rep(panel_names, each = 2 * length(years))
+> > )
+> > ggplot2::ggplot(shares) +
+> >   ggplot2::aes(x = years, y = share, colour = group, linetype = group) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::facet_wrap(~panel) +
+> >   ggplot2::scale_y_continuous(labels = scales::percent) +
+> >   ggplot2::scale_colour_manual(
+> >     values = c(Untreated = "steelblue", Treated = "darkorange")
+> >   ) +
+> >   ggplot2::scale_linetype_manual(
+> >     values = c(Untreated = "solid", Treated = "dashed")
+> >   ) +
+> >   ggplot2::labs(
+> >     x = "Years since randomization",
+> >     y = "High-risk share of those at risk",
+> >     colour = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two panels of the high-risk share among people still at risk over 10 years. In the first panel, where the treatment adds to the hazard, the treated and untreated curves coincide and fall from 50 percent to about 2 percent. In the second, where the treatment multiplies the hazard, the treated curve falls faster and is below the untreated curve after the start.](causal-hazard-contrasts_files/figure-html/additive-balance-plot-1.png)](causal-hazard-contrasts_files/figure-html/additive-balance-plot-1.png "Figure 3: High-risk share among the people still at risk in two hypothetical trials, one with an additive treatment effect and one with a multiplicative effect.")
+> >
+> > Figure 3: High-risk share among the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) in two hypothetical trials, one with an additive treatment effect and one with a multiplicative effect.
+
+> **NOTE:**
+>
+> **Theorem 5 (If the potential event times are independent given** $Z$, the always-survivors have the same hazard difference as people with the same $Z$) Let $Z$ be a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with values $1, \ldots, K$, and let the [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event times $T(0)$ and $T(1)$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, suppose that people with $Z = z$ have the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) $\psi(t) \, a + \omega(t, z)$ for $T(a)$, and that $T(0)$ and $T(1)$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $Z$. Suppose also that some people are [always-survivors](#def-always-survivors) at time $t$, and let ${\mathbb{h}}_a^*(t)$ be the hazard of $T(a)$ among them. Then the difference between these two hazards is $\psi(t)$ [\[1, Sec. A.5\]](#ref-martinussen2020subtleties):
+>
+> $${\mathbb{h}}_1^*(t) - {\mathbb{h}}_0^*(t) = \psi(t)
+> \tag{27}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $q^*_t(z)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $Z = z$ among the [always-survivors](#def-always-survivors) at time $t$. Given $Z$, the event time $T(a)$ is independent of the other [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time, so also conditioning on the other time doesn’t change the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $T(a)$. As in the proof of [Theorem 2](#thm-causal-hr-frailty), the hazard among all the always-survivors is a mean:
+>
+> $$\begin{aligned}
+> {\mathbb{h}}_a^*(t)
+> &= \sum_{z=1}^{K} q^*_t(z) \, \mathopen{}\left\{\psi(t) \, a + \omega(t, z)\right\}\mathclose{}
+> && \text{(mean hazard)}
+> \\
+> &= \sum_{z=1}^{K} \mathopen{}\left\{q^*_t(z) \, \psi(t) \, a + q^*_t(z) \, \omega(t, z)\right\}\mathclose{}
+> && \text{(distribute)}
+> \\
+> &= \sum_{z=1}^{K} q^*_t(z) \, \psi(t) \, a + \sum_{z=1}^{K} q^*_t(z) \, \omega(t, z)
+> && \text{(split the sum)}
+> \\
+> &= \psi(t) \, a \sum_{z=1}^{K} q^*_t(z) + \sum_{z=1}^{K} q^*_t(z) \, \omega(t, z)
+> && \text{(factor out)}
+> \\
+> &= \psi(t) \, a + \sum_{z=1}^{K} q^*_t(z) \, \omega(t, z)
+> && \text{(probabilities)}
+> \end{aligned}
+> \tag{28}$$
+>
+> The always-survivors are one group of people, so $q^*_t(z)$ is the same number for $a = 1$ and $a = 0$. The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) therefore cancels when we subtract, as in [Equation 26](#eq-additive-collapse-difference).
+
+> **NOTE:**
+>
+> **Example 6 (The always-survivors of the trial with an additive effect)**  
+>
+> Show R code
+>
+> ``` downlit
+> # a person is still at risk in both worlds with the product of the two
+> # survival probabilities, if the two times are independent given the group
+> both_high <- exp(-(2 * add_high + add_effect) * 5)
+> both_low <- exp(-(2 * add_low + add_effect) * 5)
+> both_share <- both_high / (both_high + both_low)
+> both_haz <- both_share * add_high + (1 - both_share) * add_low
+> ```
+>
+> Take the first treatment in [Example 5](#exm-additive-balance), which adds 0.1 to everyone’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard). Suppose that the two [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event times are [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) given the high-risk or low-risk group. At 5 years, 2.2% of the [always-survivors](#def-always-survivors) are high-risk, compared with 13% of the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) in each group of the trial. The hazards are:
+>
+> - for the always-survivors, 0.128 with treatment and 0.028 without it;
+> - for the trial’s two groups, 0.169 with treatment and 0.069 without it.
+>
+> Both comparisons give a difference of 0.1.
+
+> **NOTE:**
+>
+> *Remark 2* (Limits on reading a hazard difference as an effect).
+>
+> - *The balance is between two different groups of people.* [Theorem 4](#thm-additive-balance) compares the treated people who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) with the untreated people who are. They needn’t be the same kind of people in ways that $Z$ leaves out [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties).
+> - *The conditions of [Theorem 5](#thm-causal-haz-diff) are strong.* They ask for a $Z$ that explains everything that the two [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event times share, and for [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) that are additive given that $Z$. If both hold in a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct) with [consistency](../chapters/causal-inference.llms.md#def-consistency), the hazard difference in [Corollary 1](#cor-additive-collapse) is also the always-survivors’ difference, even when nobody measured $Z$. The authors say that additive hazards are often unlikely for such a rich $Z$ [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties).
+> - *A good fit doesn’t show that the hazards are additive given* $Z$. With only $A$ in the model, $\psi(t)$ can be any function, so an [additive hazards model](../chapters/additive-hazards-models.llms.md#def-additive-haz) fits every two-group trial. In [Example 4](#exm-hr-becomes-one), the two groups’ hazards are equal after year 4, although the treatment still protects people with the same [frailty](#def-frailty). In that example, the frailty multiplies the hazards, so the treatment’s effect on the hazard depends on the frailty, and the hazards aren’t additive given it.
+>
+> The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has no balance result like [Theorem 4](#thm-additive-balance), as the second treatment in [Example 5](#exm-additive-balance) shows. Aalen et al. [\[6\]](#ref-aalen2015does) describe this problem for randomized trials that are analyzed with a Cox model: when the treatment has an effect and the Cox model leaves out causes of the event, later [risk sets](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) can lose the balance that randomization gave, even without [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
+
+# 5 Further reading
 
 - Martinussen et al. [\[1\]](#ref-martinussen2020subtleties) is the main source of this chapter.
-- Post et al. [\[6\]](#ref-post2024builtin) show how the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of two randomized groups drifts over time, for several [frailty](#def-frailty) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). They use the name [causal hazard ratio](#def-causal-hazard-ratio) for a different quantity, which describes everyone and not only the [always-survivors](#def-always-survivors). The article is free to read.
+- Post et al. [\[7\]](#ref-post2024builtin) show how the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of two randomized groups drifts over time, for several [frailty](#def-frailty) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). They use the name [causal hazard ratio](#def-causal-hazard-ratio) for a different quantity, which describes everyone and not only the [always-survivors](#def-always-survivors). The article is free to read.
 
 # References
 
@@ -609,6 +875,10 @@ Wiktionary contributors, “Hazard ratio — Wiktionary, the free dictionary.”
 Wiktionary contributors, “Frailty — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/frailty>
 
 \[6\]
+
+O. O. Aalen, R. J. Cook, and K. Røysland, “Does Cox analysis of a randomized survival study yield a causal treatment effect?” *Lifetime Data Analysis*, vol. 21, no. 4, pp. 579–593, 2015, doi: [10.1007/s10985-015-9335-y](https://doi.org/10.1007/s10985-015-9335-y).
+
+\[7\]
 
 R. A. J. Post, E. R. van den Heuvel, and H. Putter, “The built-in selection bias of hazard ratios formalized using structural causal models,” *Lifetime Data Analysis*, vol. 30, no. 2, pp. 404–438, 2024, doi: [10.1007/s10985-024-09617-y](https://doi.org/10.1007/s10985-024-09617-y).
 
