@@ -36,7 +36,8 @@ The year 1 value is missing for `r pct_missing[2]`% of women who rated their hea
 and for `r pct_missing[1]`% of the other women.
 The [odds ratio](binary-outcome-associations.qmd#def-OR) for poor or fair health is `r sprintf("%.2f", health_or$estimate)`,
 with a 95% [confidence interval](@sds:def-confidence-interval) from `r sprintf("%.2f", health_or$lower)` to `r sprintf("%.2f", health_or$upper)`.
-That confidence interval is evidence against values that are [missing completely at random](#def-mcar).
+That confidence interval excludes 1,
+so the values don't appear to be [missing completely at random](#def-mcar).
 
 The values might be [missing at random](#def-mar) given these baseline variables.
 The [data](@sds:def-data-set) can't confirm it,

@@ -3,7 +3,7 @@
 
 <!-- no-figure: the mechanism takes only two values, which the equation states -->
 
-Suppose a laboratory can't measure an LDL value under 20 mg/dL,
+Suppose a laboratory can't detect an LDL value under 20 mg/dL,
 and records every other value.
 Whatever the baseline LDL $\predvar$ is,
 the [mechanism](#def-missing-data-mechanism) for year 1 LDL is
