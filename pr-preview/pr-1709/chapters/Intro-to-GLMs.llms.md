@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 1:30:54 (UTC)
+Last modified: 2026-12-25: 3:59:12 (UTC)
 
 # 1 Introduction
 
@@ -1682,39 +1682,53 @@ stopifnot(
 >
 > **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[10\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[9\]](#ref-dunn2018generalized), Chapter 5)
 >
-> For each of the following scenarios, identify the three components of the GLM: (1) the outcome distribution, (2) the link function $g(\cdot)$, and (3) the linear predictor $\eta = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+> A [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) has three components: the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution), the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g$, and the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 >
-> **(a)** Modeling the probability of a binary outcome (disease/no disease) as a function of continuous predictors, using the logit link.
+> Consider modeling the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (disease/no disease) as a function of continuous predictors, using the logit link.
 >
-> **(b)** Modeling count data (number of events per person-year) as a function of continuous predictors, using the log link.
->
-> **(c)** Modeling a continuous, strictly positive outcome using a gamma distribution and log link.
+> Identify the three components of the GLM.
 
 > **NOTE:**
 >
-> *Solution*. **(a)** Logistic regression:
+> *Solution*. Logistic regression:
 >
-> 1.  **Outcome distribution**: $Y_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Bernoulli}(\pi_i)$
-> 2.  **Link function**: logit link, $g(\pi) = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}$
-> 3.  **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi_i)$
+> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: logit link, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}$
+> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
-> The mean function (inverse link) is: $\pi_i = \operatorname{expit}(\eta_i) = \frac{e^{\eta_i}}{1 + e^{\eta_i}}$.
+> The mean function (inverse link) is: $\pi_i = \operatorname{expit}(\eta_i) = \frac{\text{e}^{\eta_i}}{1 + \text{e}^{\eta_i}}$.
+
+> **NOTE:**
 >
-> **(b)** Poisson (log-linear) regression:
+> **Exercise 7 (Identifying GLM components for count data)** Consider modeling [count data](https://morrison-lab.github.io/sds/data.html#def-count) ([number of events](https://morrison-lab.github.io/sds/data.html#def-count) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years)) as a function of continuous predictors, using the log link.
 >
-> 1.  **Outcome distribution**: $Y_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$
-> 2.  **Link function**: log link, $g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
-> 3.  **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> Identify the three components of the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+
+> **NOTE:**
 >
-> The mean function (inverse link) is: $\mu_i = e^{\eta_i}$.
+> *Solution*. [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) (log-linear) regression:
 >
-> **(c)** Gamma regression with log link:
+> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$
+> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
+> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
-> 1.  **Outcome distribution**: $Y_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)$
-> 2.  **Link function**: log link, $g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
-> 3.  **Linear predictor**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) applied to the linear predictor: $\mu_i = \text{e}^{\eta_i}$.
+
+> **NOTE:**
 >
-> The mean function is: $\mu_i = e^{\eta_i}$.
+> **Exercise 8 (Identifying GLM components for a positive outcome)** Consider modeling a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), strictly positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) using a gamma distribution and [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+>
+> Identify the three components of the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+
+> **NOTE:**
+>
+> *Solution*. Gamma regression with log link:
+>
+> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)$
+> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
+> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+>
+> The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is: $\mu_i = \text{e}^{\eta_i}$.
 
 # References
 

@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-25: 1:30:54 (UTC)
+Last modified: 2026-12-25: 3:59:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1359,7 +1359,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > **Exercise 12 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[11\]](#ref-dunn2018generalized), Chapter 3)
 >
-> Two researchers are modeling the probability that a patient experiences a side effect, as a function of dose. Define:
+> Two researchers are modeling the probability that a patient experiences a side effect, a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), as a function of dose. The notation is:
 >
 > - $x$: the dose administered to the patient ($x > 0$)
 > - $\pi(x)$: the probability that a patient given dose $x$ experiences the side effect
@@ -1370,17 +1370,11 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > - Researcher A uses the **[logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn)** link: $\operatorname{logit}(\pi) = \beta_0 + \beta_1 x$
 > - Researcher B uses the **log** link: ${\operatorname{log}\mathopen{}\left\{\pi\right\}\mathclose{}} = \beta_0 + \beta_1 x$
 >
-> **(a)** For each model, write $\pi(x)$ as an explicit function of $x$.
->
-> **(b)** For the log-link model (Researcher B), what constraint on the parameters ensures $\pi(x) \leq 1$ for all $x > 0$?
->
-> **(c)** Which link is more commonly used for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var)? Give one practical advantage of that link.
+> Write $\pi(x)$ as an explicit function of $x$ for each model.
 
 > **NOTE:**
 >
-> *Solution*. **(a)**
->
-> **Logit link (Researcher A):**
+> *Solution*. **Logit link (Researcher A):**
 >
 > $$\pi(x) = \frac{e^{\beta_0 + \beta_1 x}}{1 + e^{\beta_0 + \beta_1 x}}
 > = {\operatorname{expit}\mathopen{}\left\{\beta_0 + \beta_1 x\right\}\mathclose{}}$$
@@ -1392,19 +1386,31 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > $$\pi(x) = e^{\beta_0 + \beta_1 x}$$
 >
 > This exponential expression is always positive, but may exceed 1.
+
+> **NOTE:**
 >
-> **(b)**
+> **Exercise 13 (Bounding the log-link probability)** Consider the [log-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model of Researcher B in [Exercise 12](#exr-link-function-choice).
 >
-> For the log-link model, $\pi(x) \leq 1$ requires $e^{\beta_0 + \beta_1 x} \leq 1$.
+> For this model, what constraint on the parameters ensures $\pi(x) \leq 1$ for all $x > 0$?
+
+> **NOTE:**
+>
+> *Solution*. For the log-link model, $\pi(x) \leq 1$ requires $e^{\beta_0 + \beta_1 x} \leq 1$.
 >
 > Since the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is increasing, this requirement is equivalent to $$\beta_0 + \beta_1 x \leq 0
 > \qquad \text{for all } x > 0.$$
 >
 > Because this must hold for all positive $x$, a positive slope $\beta_1 > 0$ is not possible on this unbounded domain: for sufficiently large $x$, we would have $\beta_0 + \beta_1 x > 0$. Thus we need $\beta_1 \leq 0$. Also, to keep $\beta_0 + \beta_1 x \leq 0$ for $x$ arbitrarily close to 0, we need $\beta_0 \leq 0$. So the parameter constraint is $\beta_0 \leq 0$ and $\beta_1 \leq 0$.
+
+> **NOTE:**
 >
-> **(c)**
+> **Exercise 14 (The more common link for binary outcomes)** Consider the two models of [Exercise 12](#exr-link-function-choice).
 >
-> The **logit link** is more commonly used for binary outcomes.
+> Give one practical advantage of the [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) that is more commonly used for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var).
+
+> **NOTE:**
+>
+> *Solution*. The **logit link** is more commonly used for binary outcomes.
 >
 > One practical advantage: the logit link **automatically constrains** $\pi(x) \in (0,1)$ for any real values of $\beta_0$, $\beta_1$, and $x$, eliminating the risk of predicted probabilities outside $[0,1]$. Additionally, the logit link yields [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) as the natural measure of association, which are widely used in epidemiology (see Vittinghoff et al. [\[2, Ch. 5\]](#ref-vittinghoff2e)).
 

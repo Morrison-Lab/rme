@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 1:30:54 (UTC)
+Last modified: 2026-12-25: 3:59:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -894,130 +894,115 @@ For most modeling work in this chapter we’ll prefer the smoothing-spline appro
 
 This section illustrates the methods of [Section 2](#sec-polynomial-regression) through [Section 7](#sec-local-regression) on a shared synthetic dataset, so the strengths and failure modes can be compared side-by-side.
 
-We generate $n = 200$ noisy observations from a smooth nonlinear function
+We generate $n = 200$ noisy [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from a smooth nonlinear [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
 
-$$f(x) = \sin(x) + 0.3 \sin(3 x), \quad x \in [0, 2\pi],$$
+$$f(x) = {\sin\mathopen{}\left(x\right)\mathclose{}} + 0.3 {\sin\mathopen{}\left(3 x\right)\mathclose{}}, \quad x\in [0, 2\pi] \tag{1}$$
 
-with additive Gaussian noise ($\sigma= 0.4$). The truth is bumpy enough to expose differences between the methods but not so wild that any one of them obviously breaks.
+with additive [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) noise ($\sigma= 0.4$). The truth is bumpy enough to show how the methods differ.
 
-The fitted curves are shown in [Figure 1](#fig-method-comparison-overlay).
+We fit seven models. We chose 5 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) with equal [counts](https://morrison-lab.github.io/sds/data.html#def-count) for the step function, so that each bin mean is an [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of 40 observations. To compare a stiff curve with a flexible one, we gave the natural [cubic spline](#def-spline) 6 [degrees of freedom](#def-effective-degrees-of-freedom) and the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) twice as many (not counting the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept)). [Figure 1](#fig-method-comparison-overlay) shows the fits with their 95% bands.
+
+Show R code
+
+``` downlit
+# Natural cubic spline, 6 df: interior knots at quantiles of x.
+# Step function: 5 bins with equal counts. The outer breaks are the limits
+# of x, so that every grid point falls in a bin.
+breaks <- quantile(demo_data$x, probs = seq(0, 1, length.out = 6))
+breaks[c(1L, length(breaks))] <- x_lim
+
+fits <- list(
+  "Linear" = lm(y ~ x, data = demo_data),
+  "Quadratic" = lm(y ~ poly(x, 2), data = demo_data),
+  "Degree-12 polynomial" = lm(y ~ poly(x, 12), data = demo_data),
+  "Step function (5 bins)" = lm(
+    y ~ cut(x, breaks = breaks, include.lowest = TRUE), data = demo_data
+  ),
+  "Natural cubic spline (6 df)" = lm(
+    y ~ splines::ns(x, df = 6), data = demo_data
+  ),
+  "Smoothing spline (REML)" = mgcv::gam(
+    y ~ s(x, bs = "tp", k = 20), data = demo_data, method = "REML"
+  ),
+  "LOESS (span = 0.5)" = loess(y ~ x, data = demo_data, span = 0.5)
+)
+stopifnot(fits[["Smoothing spline (REML)"]]$converged)
+bands <- do.call(rbind, Map(predict_band, fits, names(fits)))
+bands$method <- factor(bands$method, levels = names(fits))
+```
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> ggplot(grid, aes(x = x)) +
+> ggplot(bands) +
+>   aes(x = x) +
 >   geom_point(
 >     data = demo_data, aes(y = y),
 >     alpha = 0.3, size = 0.8
 >   ) +
->   geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
->   geom_line(aes(y = linear, color = "Linear"),
->             linewidth = 0.7, linetype = "longdash") +
->   geom_line(aes(y = poly2, color = "Quadratic"), linewidth = 0.7) +
->   geom_line(aes(y = poly12, color = "Degree 12"),
->             linewidth = 0.7) +
+>   geom_ribbon(aes(ymin = lower, ymax = upper), fill = "#D55E00", alpha = 0.3) +
+>   geom_line(aes(y = truth, color = "Truth"), linewidth = 0.8) +
+>   geom_line(aes(y = fit, color = "Fitted curve"), linewidth = 0.8) +
+>   facet_wrap(~method, ncol = 2) +
 >   scale_color_manual(
 >     name = NULL,
->     values = c("Truth" = "black", "Linear" = "grey50",
->                "Quadratic" = "tomato", "Degree 12" = "steelblue")
+>     values = c("Truth" = "black", "Fitted curve" = "#D55E00")
 >   ) +
 >   labs(x = "Predictor, x", y = "Response, y") +
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![](generalized-additive-models_files/figure-html/method-comparison-poly-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-poly-plot-1.png "Figure 1 (a): Polynomial fits. Quadratic underfits the central inflection; the degree-12 polynomial chases the noise and swings wildly near the boundaries (Runge’s phenomenon).")
+> [![Seven panels, one per method. Each shows the same scattered dots, the true curve in black, and a fitted curve with a band in orange. The true curve has two humps up to about x = 3 and two dips after it. The straight line and the quadratic slope down through the middle and miss the humps. The degree-12 polynomial follows the curve but wiggles, and its band widens sharply at both ends. The step function has flat pieces with two large jumps. The natural cubic spline misses the rise at the left end and the rise at the right end. The smoothing spline follows the curve closely, and LOESS follows it with flatter humps.](generalized-additive-models_files/figure-html/method-comparison-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-plot-1.png "Figure 1: Seven ways to fit the same 200 observations differ most where the true curve bends. The dots are the observations, and the shaded regions are 95% pointwise confidence bands for the mean.")
 >
-> \(a\) Polynomial fits. Quadratic underfits the central inflection; the degree-12 polynomial chases the noise and swings wildly near the boundaries (Runge’s phenomenon).
+> Figure 1: Seven ways to fit the same 200 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) differ most where the true curve bends. The dots are the observations, and the shaded regions are 95% pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the mean.
+
+To put a number on each fit, we use the [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) (RMSE) over $m = 400$ equally spaced values $x_1, \ldots, x_m$ from the smallest to the largest [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $x$:
+
+$$\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{2}$$
+
+Here the RMSE compares each fit with the true curve, which we know because we simulated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [Table 1](#tbl-method-comparison) reports it, with the share of those values at which the band contains the true curve.
+
+> **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> ggplot(grid, aes(x = x)) +
->   geom_point(
->     data = demo_data, aes(y = y),
->     alpha = 0.3, size = 0.8
->   ) +
->   geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
->   geom_step(aes(y = step, color = "Step (5 bins)"),
->             linewidth = 0.7) +
->   scale_color_manual(
->     name = NULL,
->     values = c("Truth" = "black", "Step (5 bins)" = "tomato")
->   ) +
->   labs(x = "Predictor, x", y = "Response, y") +
->   theme(legend.position = "bottom")
+> comparison <- do.call(rbind, lapply(split(bands, bands$method), function(b) {
+>   data.frame(
+>     method = as.character(b$method[1]),
+>     rmse = sqrt(mean((b$fit - b$truth)^2)),
+>     coverage = mean(b$lower <= b$truth & b$truth <= b$upper)
+>   )
+> }))
+> knitr::kable(
+>   transform(comparison, coverage = 100 * coverage),
+>   digits = c(0, 2, 0), row.names = FALSE,
+>   col.names = c("Method", "RMSE", "Truth inside band (%)")
+> )
 > ```
 >
-> [![](generalized-additive-models_files/figure-html/method-comparison-step-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-step-plot-1.png "Figure 1 (b): Step function with 5 quantile-spaced bins. Captures the broad shape but is discontinuous at each cutpoint — almost never the right model for a continuous exposure.")
+> | Method                      | RMSE | Truth inside band (%) |
+> |:----------------------------|-----:|----------------------:|
+> | Linear                      | 0.41 |                    12 |
+> | Quadratic                   | 0.41 |                    16 |
+> | Degree-12 polynomial        | 0.14 |                    88 |
+> | Step function (5 bins)      | 0.29 |                    57 |
+> | Natural cubic spline (6 df) | 0.20 |                    51 |
+> | Smoothing spline (REML)     | 0.11 |                    91 |
+> | LOESS (span = 0.5)          | 0.15 |                    73 |
 >
-> \(b\) Step function with 5 quantile-spaced bins. Captures the broad shape but is discontinuous at each cutpoint — almost never the right model for a continuous exposure.
->
-> Show R code
->
-> ``` downlit
-> ggplot(grid, aes(x = x)) +
->   geom_point(
->     data = demo_data, aes(y = y),
->     alpha = 0.3, size = 0.8
->   ) +
->   geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
->   geom_line(
->     aes(y = ns, color = "Natural cubic spline (df = 6)"),
->     linewidth = 0.7
->   ) +
->   geom_line(
->     aes(y = gam, color = "Smoothing spline (REML, k = 20)"),
->     linewidth = 0.7
->   ) +
->   scale_color_manual(
->     name = NULL,
->     values = c(
->       "Truth" = "black",
->       "Natural cubic spline (df = 6)" = "tomato",
->       "Smoothing spline (REML, k = 20)" = "steelblue"
->     )
->   ) +
->   labs(x = "Predictor, x", y = "Response, y") +
->   theme(legend.position = "bottom")
-> ```
->
-> [![](generalized-additive-models_files/figure-html/method-comparison-splines-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-splines-plot-1.png "Figure 1 (c): Splines. Both spline fits track the truth closely without the boundary swings of the degree-12 polynomial. The smoothing spline (REML-selected \lambda) has slightly less peak-to-peak amplitude because the penalty shrinks toward a straight line.")
->
-> \(c\) Splines. Both spline fits track the truth closely without the boundary swings of the degree-12 polynomial. The smoothing spline (REML-selected $\lambda$) has slightly less peak-to-peak amplitude because the penalty shrinks toward a straight line.
->
-> Show R code
->
-> ``` downlit
-> ggplot(grid, aes(x = x)) +
->   geom_point(
->     data = demo_data, aes(y = y),
->     alpha = 0.3, size = 0.8
->   ) +
->   geom_line(aes(y = truth, color = "Truth"), linewidth = 0.9) +
->   geom_line(aes(y = loess, color = "LOESS (span = 0.5)"),
->             linewidth = 0.7) +
->   scale_color_manual(
->     name = NULL,
->     values = c("Truth" = "black", "LOESS (span = 0.5)" = "tomato")
->   ) +
->   labs(x = "Predictor, x", y = "Response, y") +
->   theme(legend.position = "bottom")
-> ```
->
-> [![](generalized-additive-models_files/figure-html/method-comparison-loess-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-loess-plot-1.png "Figure 1 (d): LOESS with the default 50% span. Similar shape to the splines but without a global closed-form parametric representation — the curve is computed on demand at any evaluation point rather than stored as a parametric formula.")
->
-> \(d\) LOESS with the default 50% span. Similar shape to the splines but without a global closed-form parametric representation — the curve is computed on demand at any evaluation point rather than stored as a parametric formula.
->
-> Figure 1: Comparison of nonlinear regression methods on synthetic data $y = \sin(x) + 0.3\sin(3x) + \varepsilon$, $\varepsilon\sim {\operatorname{N}\mathopen{}\left(0, 0.4^2\right)\mathclose{}}$, $n = 200$. Splines (both regression and smoothing) and LOESS track the truth closely; quadratic polynomial underfits the multi- modal structure; degree-12 polynomial overfits and swings at boundaries.
+> Table 1: The [smoothing spline](#def-smoothing-spline) has the smallest RMSE on this dataset, and the straight line and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) have the largest.
 
 ## 8.1 Takeaways
 
-- **Polynomials beyond degree 3–4 are usually a bad idea.** The degree-12 fit is a clean illustration: it’s interpolating noise in the middle of the data and swinging beyond the data range. With 13 parameters (intercept + 12 polynomial terms) it has more flexibility than the natural cubic spline (`df = 6`), yet uses that flexibility on noise rather than on the curve’s shape — a reminder that global polynomials concentrate their degrees of freedom in the wrong places.
-- **Splines and LOESS are essentially indistinguishable on this example.** Both produce smooth curves close to the truth. The practical differences are in how easily they extend to multi- predictor settings (splines do, LOESS doesn’t beyond 2-D) and in how inference works (splines have full Wald/Bayesian machinery, LOESS doesn’t).
-- **REML-selected smoothing spline doesn’t require a degrees-of- freedom choice.** The `df = 6` for the natural cubic spline was a modeler choice; the REML smoothing spline picked its own smoothness from the data.
-- **Step functions are for categorization, not smoothing.** The 5- bin step function is the worst fit on a smooth-truth dataset, but on real epidemiologic data where bins have substantive meaning (clinical BMI categories, age groups), the interpretability benefit can outweigh the within-bin information loss.
+- **A band is only as good as the shape of its curve.** The band around the straight line is narrow, yet it contains the truth at only 12% of the values. A pointwise [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) describes the variability of the [fitted curve](../chapters/Linear-models-overview.llms.md#def-fitted-value). It says nothing about the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) from choosing too stiff a shape.
+- **Too few [degrees of freedom](#def-effective-degrees-of-freedom) leave bias, in [splines](#def-spline) too.** The natural [cubic spline](#def-spline) with 6 degrees of freedom is too stiff for this curve. It misses the bends near both ends, and its RMSE (0.20) is larger than that of the degree-12 [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) (0.14).
+- **High-degree polynomials are least certain at the ends.** At the smallest [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $x$, the band of the degree-12 polynomial is 4.3 times as wide as it is at $x= \pi$. For the [smoothing spline](#def-smoothing-spline), that [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 2.2. This polynomial does well here because 200 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) cover the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). Polynomials beyond [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 3 or 4 can take strange shapes near the ends [\[1, Sec. 7.1\]](#ref-james2021islr2e), and sparser [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) would make those shapes worse.
+- **A REML-selected [smoothing spline](#def-smoothing-spline) doesn’t require a degrees-of-freedom choice.** The `df = 6` for the natural cubic spline was a modeler choice. The REML smoothing spline picked its own smoothness from the data. It uses 9.2 [effective degrees of freedom](#def-effective-degrees-of-freedom) without the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and it has the smallest RMSE here.
+- **LOESS follows the same broad shape as the smoothing spline.** With this [span](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#def-span) it flattens the humps, so its RMSE is larger (0.15). In practice, the two methods differ most in how a model can grow. [`loess()`](https://rdrr.io/r/stats/loess.html) accepts at most four [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) ([R manual, `loess`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/loess.html)) and has no way to add other terms. A spline is one more set of [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) in a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model).
+- **Step functions are for categorization, not smoothing.** The 5-bin step function follows the broad shape but jumps at each cutpoint. In epidemiologic data where [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) have substantive meaning (clinical BMI categories, age groups), the interpretability benefit can outweigh what is lost within each bin.
 
 # 9 Generalized additive models
 
@@ -1063,14 +1048,14 @@ $$g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = f(x_1, x_2, 
 which allow arbitrary interactions among predictors. In return, GAMs gain:
 
 - **Interpretability per predictor.** Each $f_j$ can be plotted on its own axis as the predicted shift in the linear predictor as $X_j$ varies, holding the other predictors fixed. The same partial-effect intuition that makes linear-model coefficients useful carries over.
-- **Avoidance of the curse of dimensionality.** Fitting a smooth in one dimension takes $O(n)$ data; fitting it in $p$ dimensions jointly takes $O(n^p)$ data. Additivity is a structural assumption that makes the problem tractable even with several predictors.
+- **Avoidance of the curse of dimensionality.** If $m$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) cover the values of one predictor well enough to fit a smooth, then covering the combinations of $p$ predictors as densely takes about $m^p$ observations. Additivity is a structural assumption that makes the problem tractable even with several predictors.
 - **Direct extension of GLM workflow.** The link function $g$, exponential-family likelihood, residual diagnostics, and AIC comparisons all work essentially unchanged — GAMs are GLMs in spline coordinates.
 
 ## 9.3 Adding interactions and tensor smooths
 
 The strict-additivity restriction can be relaxed when needed. The two standard escape hatches are:
 
-- **Predictor-by-factor interactions.** A smooth that varies by category — e.g. an age effect that’s different for Type A and Type B behavior patterns (`dibpat`) — is fit as $f_j(X_j) + f_{j,\text{by}}(X_j) \cdot {\mathbb{1}\mathopen{}\left(\text{dibpat} = \text{Type A}\right)\mathclose{}}$ via `s(age, by = dibpat)` in `mgcv`. When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (the smooth is centered to mean zero in each level, so the level-specific intercepts have to come from somewhere else); the correct idiom is:
+- **Predictor-by-factor interactions.** A smooth that varies by category — e.g. an age effect that’s different for Type A and Type B behavior patterns (`dibpat`) — is fit via `s(age, by = dibpat)` in `mgcv`. This term gives each level its own smooth: $f_A(\text{age}) \cdot {\mathbb{1}\mathopen{}\left(\text{dibpat} = \text{Type A}\right)\mathclose{}} + f_B(\text{age}) \cdot {\mathbb{1}\mathopen{}\left(\text{dibpat} = \text{Type B}\right)\mathclose{}}$. When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (each level’s smooth is centered to have mean zero over all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the level-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) have to come from somewhere else). The correct idiom is:
 
   Show R code
   ``` downlit
@@ -1083,7 +1068,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.00 1.01  total = 4.01 
+  #> 1.02 1.03  total = 4.05 
   #> 
   #> REML score: 16231.9
   ```
@@ -1102,7 +1087,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 >
 > **Definition 10 (Distributional regression model, GAMLSS)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, given the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $K$ parameters, $\theta_1, \ldots, \theta_K$. A **distributional regression model** gives each parameter $\theta_k$ its own [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g_k$, its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_{0k}$, and its own [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) $f_{jk}$ of each predictor $x_j$:
 >
-> $$g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{1}$$
+> $$g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{3}$$
 >
 > The model is also called a **generalized additive model for location, scale, and shape** (GAMLSS) [\[7\]](#ref-rigby2005gamlss).
 
@@ -1283,7 +1268,7 @@ You can mix smooth and parametric terms freely. Parametric terms contribute conv
 - **ML** (marginal likelihood). Similar to REML but with a slightly different effective sample size adjustment.
 - **GCV** (generalized cross-validation). The default. Computes faster than REML but can occasionally select a much wigglier smooth than is justified by the data, especially when $n$ is small or signal is weak.
 
-**Recommendation: use `method = "REML"`** for routine work. If you’re comparing GAMs to GLMs via AIC, also set `select = TRUE` to turn on smoothness selection at the term level. `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero — effectively functioning as variable selection [\[2, Sec. 5.4\]](#ref-wood2017generalized). Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero; `select = TRUE` extends that floor all the way down. This refit makes AIC comparisons more honest because the GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.
+**Recommendation: use `method = "REML"`** for routine work. To compare a GAM with a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), use [`AIC()`](https://rdrr.io/r/stats/AIC.html) on the two fits, with no refit. Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero — effectively functioning as variable selection [\[2, Sec. 5.4\]](#ref-wood2017generalized). Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero. `select = TRUE` extends that floor all the way down. The GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.
 
 ## 10.4 Checking the fit
 
@@ -1300,9 +1285,9 @@ gam.check(m)
     #> 
     #> Method: REML   Optimizer: outer newton
     #> full convergence after 7 iterations.
-    #> Gradient range [-0.000358419,-2.1343e-05]
+    #> Gradient range [-0.000404069,-1.352e-05]
     #> (score 821.975 & scale 1).
-    #> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+    #> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
     #> Model rank =  29 / 29 
     #> 
     #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -1358,9 +1343,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>              Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
-#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
+#>               Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
+#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -1371,21 +1356,46 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq   p-value
-#> s(age) 1.00107 1.00214 36.4005 0.0000000
-#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
+#>            edf  Ref.df  Chi.sq    p-value
+#> s(age) 1.00156 1.00312 36.3980 0.00000000
+#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
 ```
 
 Each column reports:
 
 - **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 7](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
-- **`Ref.df`** — a reference degrees of freedom used in constructing the p-value (slightly larger than EDF; the difference accounts for the penalized-fit uncertainty in selecting $\lambda$).
+- **`Ref.df`** — a reference degrees of freedom used in constructing the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 - **`Chi.sq`** — the test statistic for “is this smooth different from zero?”.
-- **`p-value`** — an *approximate* p-value for that null. The standard caveat applies: the smoothing parameter was selected from the data, so the test statistic doesn’t have an exact $\chi^2$ distribution — `mgcv` uses a careful approximation accounting for the selection, but it’s still an approximation [\[9\]](#ref-wood2013pvalues).
+- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[9\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 ### 11.1.3 Adjusted $R^2$ and deviance explained
 
-For Gaussian GAMs, the summary reports an adjusted $R^2$; for GLM families, **deviance explained** (the GLM analog of $R^2$). Same interpretation as in the GLM chapters.
+> **NOTE:**
+>
+> **Definition 11 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[10\]](#ref-wiktionary_deviance), [\[11\]](#ref-wiktionary_explained):
+>
+> $$\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{4}$$
+
+> **NOTE:**
+>
+> **Example 19 (Deviance explained by a GAM for coronary heart disease)**  
+>
+> A [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) GAM for coronary heart disease with `dibpat`, `s(age)`, and `s(bmi)` has [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) 1774.2 and [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) 1687.1. By [Equation 4](#eq-deviance-explained), the [deviance explained](#def-deviance-explained) is:
+>
+> $$\begin{aligned}
+> \frac{D_0 - D}{D_0}
+> &= \frac{1774.2 - 1687.1}{1774.2}
+> && \text{(substitute)}
+> \\ &= \frac{87.1}{1774.2}
+> && \text{(subtract)}
+> \\ &\approx 0.049
+> && \text{(divide)}
+> \end{aligned}
+> \tag{5}$$
+>
+> So the model explains about 4.9% of the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance).
+
+The summary reports both an [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ and the [deviance explained](#def-deviance-explained) (the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) analog of $R^2$). For [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) that aren’t [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), use the deviance explained.
 
 ## 11.2 Confidence bands for smooth terms
 
@@ -1395,7 +1405,7 @@ The pointwise CIs that [`plot.gam()`](https://rdrr.io/pkg/mgcv/man/plot.gam.html
 - They are **roughly the right frequentist confidence bands** “across the function” — i.e. averaged over $x$, the band has approximately 95% coverage of the true $f(x)$.
 - They **are not** pointwise frequentist CIs in the strict sense; at any single $x$, coverage can be a few percentage points off.
 
-For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: [`gratia::smooth_samples()`](https://gavinsimpson.github.io/gratia/reference/smooth_samples.html) (gratia \>= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via [`mgcv::rmvn()`](https://rdrr.io/pkg/mgcv/man/rmvn.html) with the fitted `Vp`). See [\[2, Sec. 6.10\]](#ref-wood2017generalized) for the underlying theory. Note that `simulate(m_gam)` is a *different* tool — it returns response-scale draws (posterior predictive samples of new observations), not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
+For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: [`gratia::smooth_samples()`](https://gavinsimpson.github.io/gratia/reference/smooth_samples.html) (gratia \>= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via [`mgcv::rmvn()`](https://rdrr.io/pkg/mgcv/man/rmvn.html) with the fitted `Vp`). See [\[2, Sec. 6.10\]](#ref-wood2017generalized) for the underlying theory. Note that `simulate(m_gam)` is a *different* tool — it returns simulated [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), with the coefficients held at their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
 
 ## 11.3 Comparing models
 
@@ -1418,11 +1428,11 @@ A reasonable workflow:
 1.  Plot the data + a LOESS smoother for an initial scatterplot diagnostic.
 2.  Fit a GAM with `s(x)` for every continuous predictor where nonlinearity is plausible.
 3.  Read the EDF: if EDF $\approx 1$, the linear form is fine — drop [`s()`](https://rdrr.io/pkg/mgcv/man/s.html) and refit as a GLM for parsimony.
-4.  If EDF $> 1$, report the GAM with a curve plot.
+4.  If the EDF is clearly larger than 1 and the shape of the curve matters for your question, report the GAM with a curve plot.
 
 # 12 Worked example
 
-We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[10\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
+We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[12\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
 
 ## Setup
 
@@ -1508,10 +1518,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 1.1e-06 ***
+#> s(age)  1.00   1.00  26.55 5.8e-07 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -1519,7 +1529,9 @@ summary(m_gam)
 #> -REML = 826.74  Scale est. = 1         n = 3141
 ```
 
-The summary reports an effective degrees of freedom (EDF) for each smooth. A smooth whose EDF stays close to 1 has collapsed to a straight line — the data give no evidence of curvature for that predictor — while an EDF meaningfully above 1 signals a nonlinear effect. In this dataset most of the smooths sit near 1 (the linear baseline already captures them well), with cholesterol the predictor most likely to show curvature; treat the actual EDFs from your run, not these expectations, as the evidence.
+The summary reports an effective degrees of freedom (EDF) for each smooth. A smooth whose EDF stays close to 1 has collapsed to a straight line — the data give no evidence of curvature for that predictor — while an EDF meaningfully above 1 signals a nonlinear effect.
+
+Here the smooths of age, BMI, and blood pressure all have an EDF of 1.0, so the linear baseline already captures them. Only cholesterol shows any curvature, and its EDF is 1.6.
 
 ## Reading the EDFs
 
@@ -1552,7 +1564,7 @@ plot(m_gam, pages = 1, shade = TRUE, seWithMean = TRUE)
 
 [![](generalized-additive-models_files/figure-html/unnamed-chunk-17-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-17-1.png)
 
-produces one panel per smooth, each showing the partial effect on the log-odds scale with a 2-SE band. `seWithMean = TRUE` adds the variance of the smooth’s overall level (its centering offset) to the pointwise standard errors. Without it, the band is the variance of the *deviation* of the smooth around its mean; with it, the band is the variance of the smooth itself — the right interpretation when comparing partial-effect curves across predictors on a publication figure.
+produces one panel per smooth, each showing the partial effect on the log-odds scale with a 2-SE band. Each smooth is centered to have mean zero. By default, the band shows only the uncertainty about the centered smooth. `seWithMean = TRUE` adds the uncertainty about the overall mean, which brings the coverage of the band closer to 95% ([`mgcv` manual, `plot.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 For a cleaner ggplot rendering, [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html) is a one-line alternative:
 
@@ -1594,32 +1606,22 @@ ggplot(grid, aes(x = chol, y = prob)) +
 
 [![](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)
 
-We compute the CI on the link scale and back-transform because the delta-method SE on `type = "response"` doesn’t respect the \[0, 1\] boundary — Wald intervals built from it can extend outside (0, 1) near the tails of the curve and have non-symmetric coverage. Working on the link scale and applying the monotone [`plogis()`](https://rdrr.io/r/stats/Logistic.html) transformation keeps the interval inside (0, 1) by construction and preserves asymmetry around the boundaries (wider near 0 and 1, narrower near the middle), which is the right qualitative shape for a probability.
+We compute the CI on the link scale and back-transform because the delta-method SE on `type = "response"` doesn’t respect the \[0, 1\] boundary — Wald intervals built from it can extend outside (0, 1) near the tails of the curve and have non-symmetric coverage. Working on the link scale and applying the monotone [`plogis()`](https://rdrr.io/r/stats/Logistic.html) transformation keeps the interval inside (0, 1) by construction. It also makes the interval asymmetric near a boundary: the side toward 0 or 1 is shorter than the side toward the middle.
 
 ## Comparing GLM and GAM
 
 Show R code
 
 ``` downlit
-# Refit the GAM with method = "ML" for AIC comparison.
-# REML and ML likelihoods are on different scales; comparing AIC
-# from glm() (always ML) with a REML-fitted gam() mixes criteria.
-# Use select = TRUE to enable term-level smoothness selection (the
-# null-space penalty), so a smooth that's really just a line --- or
-# zero --- isn't penalized as more complex than the linear baseline.
-m_gam_ml <- gam(
-  chd ~ s(age) + s(bmi) + s(chol) + s(sbp),
-  family = binomial(),
-  data = wcgs,
-  method = "ML",
-  select = TRUE
-)
-AIC(m_lin, m_gam_ml)
+# AIC() uses the binomial log-likelihood at the fitted coefficients,
+# for the GLM and for the GAM, so no refit is needed.
+aic_chd <- AIC(m_lin, m_gam)
+aic_chd
 ```
 
-Compare the two fits on AIC. When most smooths sit at EDF near 1 — as several do here — the GLM is the parsimonious choice and the AIC gap will be small or may even favor the GLM. The GAM earns its extra complexity only when one or more smooths show clear curvature and the curve plots reveal a substantively interesting shape; if they do, the GAM is the better report.
+The two [AICs](https://morrison-lab.github.io/sds/model-validation.html#def-aic) differ by only 0.6, and the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm)’s is the smaller. When most smooths have an EDF near 1, as three of the four do here, the GLM is the parsimonious choice. The GAM earns its extra complexity only when one or more smooths show clear curvature and the curve plots reveal a substantively interesting shape. If they do, the GAM is the better report.
 
-The refit with `method = "ML"` is required only for the AIC comparison; the REML fit `m_gam` remains the preferred fit for final inference and plotting [\[2, Sec. 6.2\]](#ref-wood2017generalized).
+Make this comparison with AIC, not with the REML *criterion*. [`glm()`](https://rdrr.io/r/stats/glm.html) reports no REML score, and in general REML scores are not comparable between models with different unpenalized terms. The AIC that `mgcv` reports does not use that score ([`mgcv` manual, `logLik.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 ## Reporting in a manuscript
 
@@ -1635,7 +1637,7 @@ Pair this with a table giving each smooth’s EDF and approximate p-value, plus 
 
 ## Setup
 
-Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[11, Sec. 7.8\]](#ref-james2023islp).
+Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[13, Sec. 7.8\]](#ref-james2023islp).
 
 ## R
 
@@ -1853,12 +1855,12 @@ A smoothing spline selects the penalty parameter $\lambda$ by generalized cross-
 [`smooth.spline()`](https://rdrr.io/r/stats/smooth.spline.html) doesn’t return [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE), but we can compute them. If the penalty stays the same, each [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the wages:
 
 $$\hat{g}(x) = \sum_{i=1}^nw_i(x) \, y_i
-\tag{2}$$
+\tag{6}$$
 
 If the wages are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, then the standard error of the fitted value is:
 
 $${\operatorname{se}\mathopen{}\left(\hat{g}(x)\right)\mathclose{}} = \sigma\sqrt{\sum_{i=1}^nw_i(x)^2}
-\tag{3}$$
+\tag{7}$$
 
 To find each $w_i(x)$, we refit the [spline](#def-spline) to an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) that is 1 at one age and 0 at every other age.
 
@@ -1987,16 +1989,20 @@ gam0 <- gam(wage ~ s(age, k = 5) + education, data = Wage)
 anova(gam0, gam2, gam1, test = "F")
 ```
 
-Show R code
+[Figure 4](#fig-lab-gam-continuous) shows the two smooths of `gam1`.
 
-``` downlit
-
-par(mfrow = c(1, 3))
-plot(gam1, shade = TRUE, seWithMean = TRUE,
-     main = "GAM1: s(year) + s(age) + education")
-```
-
-[![](generalized-additive-models_files/figure-html/lab-gam-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-r-1.png)
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> par(mfrow = c(1, 2))
+> plot(gam1, scheme = 1, seWithMean = TRUE)
+> ```
+>
+> [![Two panels of partial effects on wage, with bands. The effect of year rises in nearly a straight line, from about 3 thousand dollars below average in 2003 to about 4 thousand above in 2009. The effect of age rises from about 37 thousand dollars below average at age 18 to about 7 thousand above near age 47, then falls to about 14 thousand below at age 80, where the band is widest.](generalized-additive-models_files/figure-html/lab-gam-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-plot-r-1.png "Figure 4: Partial effects of year and age on wage, in thousands of dollars, in the model gam1, which also adjusts for education. The shaded bands are two standard errors on each side.")
+>
+> Figure 4: Partial effects of year and age on wage, in thousands of dollars, in the model `gam1`, which also adjusts for education. The shaded bands are two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
 
 ## Python
 
@@ -2031,7 +2037,7 @@ plt.tight_layout(); plt.show()
 
 ## GAMs: binary outcome
 
-Predict whether a worker earns more than \$250k using a logistic GAM. We subset to workers with at least some college education, as the book’s lab does [\[1, Sec. 7.8.3\]](#ref-james2021islr2e). The book keeps `year` as a straight line in this model. Here `year` is smooth, as in the continuous-outcome GAMs.
+Predict whether a worker earns more than \$250k using a logistic GAM. Like the book’s lab, we leave out the workers who did not finish high school, because none of them earns that much. The book keeps `year` as a straight line in this model. Here `year` is smooth, as in the continuous-outcome GAMs.
 
 ## R
 
@@ -2047,6 +2053,7 @@ fit_logit_gam <- gam(
   data = Wage,
   subset = (education != "1. < HS Grad")
 )
+stopifnot(fit_logit_gam$converged)
 summary(fit_logit_gam)
 #> 
 #> Family: binomial 
@@ -2073,14 +2080,50 @@ summary(fit_logit_gam)
 #> 
 #> R-sq.(adj) =  0.0494   Deviance explained = 15.7%
 #> UBRE = -0.77287  Scale est. = 1         n = 2732
-
-par(mfrow = c(1, 3))
-plot(fit_logit_gam, shade = TRUE, seWithMean = TRUE,
-     trans = plogis,
-     main = "Logistic GAM (P(wage > 250k))")
 ```
 
-[![](generalized-additive-models_files/figure-html/lab-gam-logistic-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-logistic-r-1.png)
+[Figure 5](#fig-lab-gam-binary) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a worker whose education ended with high school. We calculate each curve and its band in [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds), then apply the [inverse logit](../chapters/binary-outcome-associations.llms.md#def-expit), [`plogis()`](https://rdrr.io/r/stats/Logistic.html).
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> # Vary one predictor and hold the other at its median.
+> high_wage_curve <- function(variable, data) {
+>   new <- data.frame(
+>     year = rep(median(data$year), 200),
+>     age = median(data$age),
+>     education = "2. HS Grad"
+>   )
+>   new[[variable]] <- seq(
+>     min(data[[variable]]), max(data[[variable]]), length.out = 200
+>   )
+>   pred <- predict(fit_logit_gam, new, type = "link", se.fit = TRUE)
+>   data.frame(
+>     variable = variable,
+>     value = new[[variable]],
+>     probability = plogis(pred$fit),
+>     lower = plogis(pred$fit - 1.96 * pred$se.fit),
+>     upper = plogis(pred$fit + 1.96 * pred$se.fit)
+>   )
+> }
+> high_wage <- rbind(
+>   high_wage_curve("year", Wage),
+>   high_wage_curve("age", Wage)
+> )
+> ggplot(high_wage) +
+>   aes(x = value, y = probability) +
+>   geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
+>   geom_line() +
+>   facet_wrap(~variable, scales = "free_x") +
+>   labs(x = NULL, y = "Probability of a wage over $250k") +
+>   theme_bw()
+> ```
+>
+> [![Two panels of the estimated probability of a wage over \$250k, with bands. Against age, the curve is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches above 7 percent. Against year, from 2003 to 2009, the curve is almost flat near 0.7 percent, inside a band from about 0.3 to 2 percent.](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png "Figure 5: Estimated probability of earning more than $250k, for a worker whose education ended with high school. In each panel, the other predictor is at its median: 42 years of age, or the year 2006. The shaded bands are 95% pointwise confidence bands.")
+>
+> Figure 5: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of earning more than \$250k, for a worker whose education ended with high school. In each panel, the other [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median): 42 years of age, or the year 2006. The shaded bands are 95% pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## Python
 
@@ -2200,7 +2243,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 > **NOTE:**
 >
-> **Example 19 (A heavily penalized smoothing spline matches the least-squares line)** In the built-in `cars` data, the code below fits a smoothing spline of stopping distance on speed with a very large penalty, and compares its fitted values with those of the least-squares line:
+> **Example 20 (A heavily penalized smoothing spline matches the least-squares line)** In the built-in `cars` data, the code below fits a smoothing spline of stopping distance on speed with a very large penalty, and compares its fitted values with those of the least-squares line:
 >
 > Show R code
 >
@@ -2222,7 +2265,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 > **NOTE:**
 >
-> **Example 20 (A barely penalized smoothing spline interpolates the data)** The code below simulates 20 noisy observations of a sine curve at distinct values of $x$, fits a smoothing spline with a tiny penalty, and computes its training residual sum of squares:
+> **Example 21 (A barely penalized smoothing spline interpolates the data)** The code below simulates 20 noisy observations of a sine curve at distinct values of $x$, fits a smoothing spline with a tiny penalty, and computes its training residual sum of squares:
 >
 > Show R code
 >
@@ -2387,7 +2430,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > )
 > ```
 >
-> [Figure 4](#fig-wage-step-cv) shows the chosen fit.
+> [Figure 6](#fig-wage-step-cv) shows the chosen fit.
 >
 > > **NOTE:**
 > >
@@ -2404,9 +2447,9 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > > ```
 > >
-> > [![Scatterplot of wage against age from 18 to 80 years, with the step-function fit. The fitted wage rises from about 75 thousand dollars before age 25 to about 120 thousand dollars between ages 35 and 64, then falls to about 90 thousand dollars after age 72. The confidence band is narrow up to age 64 and much wider in the last two steps.](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png)](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png "Figure 4: Step-function fit of wage on age, with the number of cut-points chosen by cross-validation and a 95% confidence band.")
+> > [![Scatterplot of wage against age from 18 to 80 years, with the step-function fit. The fitted wage rises from about 75 thousand dollars before age 25 to about 120 thousand dollars between ages 35 and 64, then falls to about 90 thousand dollars after age 72. The confidence band is narrow up to age 64 and much wider in the last two steps.](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png)](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png "Figure 6: Step-function fit of wage on age, with the number of cut-points chosen by cross-validation and a 95% confidence band.")
 > >
-> > Figure 4: Step-function fit of wage on age, with the number of cut-points chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) band.
+> > Figure 6: Step-function fit of wage on age, with the number of cut-points chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) band.
 >
 > ## Python
 >
@@ -2558,8 +2601,16 @@ S. N. Wood, “On p-values for smooth components of an extended generalized addi
 
 \[10\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 \[11\]
+
+Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
+
+\[12\]
+
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+
+\[13\]
 
 G. James, D. Witten, T. Hastie, R. Tibshirani, and J. Taylor, *An introduction to statistical learning: With applications in Python*. New York: Springer, 2023. Available: <https://www.statlearning.com>

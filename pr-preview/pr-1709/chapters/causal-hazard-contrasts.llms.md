@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-25: 1:30:54 (UTC)
+Last modified: 2026-12-25: 3:59:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ run_graphs <- TRUE
 A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) after baseline compares two groups of survivors, and [those groups can differ](../chapters/proportional-hazards-models.llms.md#sec-hr-selection). So can a hazard ratio from a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct) describe the effect of treatment at all? Martinussen et al. [\[1\]](#ref-martinussen2020subtleties) give two answers:
 
 - A constant hazard ratio does describe a causal effect, but the effect is on the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [survival probability](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
-- A hazard ratio at one time doesn’t show the effect of treatment at that time, unless we make assumptions that no [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can check.
+- A hazard ratio at one time doesn’t show the effect of treatment at that time, unless we make assumptions that the trial’s [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can’t check.
 
 > **NOTE:**
 >
@@ -183,7 +183,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > sixmp_logs <- sprintf("%.3f", log(round(sixmp_at_ten, 3)))
 > ```
 >
-> Freireich et al. [\[2\]](#ref-freireich1963effect) randomized children in remission from acute leukemia to the drug 6-mercaptopurine (6-MP) or to a placebo. The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the number of weeks until relapse. A [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is 0.21, 6-MP versus placebo.
+> Freireich et al. [\[2\]](#ref-freireich1963effect) randomized children in remission from acute leukemia to the drug 6-mercaptopurine (6-MP) or to a placebo. The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the number of weeks until relapse. Each child was matched with another child, and one of the two was [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) to get the drug. This example ignores the matching to keep the model simple. A [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is 0.21, 6-MP versus placebo.
 >
 > By [Theorem 1](#thm-ph-log-surv-ratio), we can read this number without conditioning on who is still in remission. At 10 weeks, the model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of remission are 0.803 with 6-MP and 0.347 with placebo. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [logs](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio):
 >
@@ -192,7 +192,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > \approx 0.21
 > \tag{4}$$
 >
-> The ratio of the logs is the same at every week. The difference in remission probabilities is not, as [Figure 1](#fig-sixmp-surv) shows, so the figure tells a patient more than the hazard ratio does.
+> In this model, the ratio of the logs is the same at every week from the first relapse on. The difference in remission probabilities is not, as [Figure 1](#fig-sixmp-surv) shows, so the figure tells a patient more than the hazard ratio does.
 >
 > > **NOTE:**
 > >
@@ -291,7 +291,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 >
 > **Definition 2 (Causal hazard ratio)**  
 >
-> For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, let ${\mathbb{h}}_a^*(t)$ be the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of the [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time $T(a)$ among the [always-survivors](#def-always-survivors) at time $t$. The **causal hazard ratio** at time $t$ compares these two hazards, which belong to the same people [\[1\]](#ref-martinussen2020subtleties), [\[3\]](#ref-wikipedia_hazard_ratio):
+> For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, let ${\mathbb{h}}_a^*(t)$ be the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of the [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time $T(a)$ among the [always-survivors](#def-always-survivors) at time $t$. The **causal hazard ratio** at time $t$ compares these two hazards, which belong to the same people [\[1\]](#ref-martinussen2020subtleties), [\[3\]](#ref-wiktionary_causal), [\[4\]](#ref-wiktionary_hazard_ratio):
 >
 > $$\text{ϙ}_{{\mathbb{h}}}^*(t) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}_1^*(t)}{{\mathbb{h}}_0^*(t)}
 > \tag{6}$$
@@ -300,7 +300,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 
 > **NOTE:**
 >
-> **Definition 3 (Frailty)** A person’s **frailty** is a positive number $Z$ that multiplies the person’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), and that nobody has measured [\[1\]](#ref-martinussen2020subtleties), [\[4\]](#ref-wiktionary_frailty). Let $g_a(t)$ be the hazard of the [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time $T(a)$ for a person with frailty 1. Then the hazard of $T(a)$ for a person with frailty $z$ is
+> **Definition 3 (Frailty)** A person’s **frailty** is a positive number $Z$ that multiplies the person’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), and that nobody has measured [\[1\]](#ref-martinussen2020subtleties), [\[5\]](#ref-wiktionary_frailty). Let $g_a(t)$ be the hazard of the [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time $T(a)$ for a person with frailty 1. Then the hazard of $T(a)$ for a person with frailty $z$ is
 >
 > $${\mathbb{h}}_a(t \mid z) = z \, g_a(t)
 > \tag{7}$$
@@ -337,7 +337,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 
 > **NOTE:**
 >
-> *Proof*. Let $\mathcal{S}_t$ be the event that a person is an [always-survivor](#def-always-survivors) at time $t$. Given $Z$, the event time $T(a)$ is independent of the other [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time, so also conditioning on the other time doesn’t change the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $T(a)$. For an always-survivor with [frailty](#def-frailty) $z$, that hazard is therefore $z \, g_a(t)$. The hazard of $T(a)$ among all the always-survivors is the mean of these hazards. [The theorem on the hazard of a mixed population](../chapters/proportional-hazards-models.llms.md#thm-population-hazard) shows why when there are $K$ groups, and the same steps work for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) frailty, with an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $z$ in place of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
+> *Proof*. Let $\mathcal{S}_t$ be the event that a person is an [always-survivor](#def-always-survivors) at time $t$. Given $Z$, the event time $T(a)$ is independent of the other [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event time, so also conditioning on the other time doesn’t change the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $T(a)$. For an always-survivor with [frailty](#def-frailty) $z$, that hazard is therefore $z \, g_a(t)$. The hazard of $T(a)$ among all the always-survivors is the mean of these hazards. [The theorem on the hazard of a mixed population](../chapters/proportional-hazards-models.llms.md#thm-population-hazard) gives the reason for $K$ groups, and the same steps work for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) frailty, with an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $z$ in place of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
 >
 > $$\begin{aligned}
 > {\mathbb{h}}_a^*(t)
@@ -513,7 +513,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > stopifnot(all.equal(hr_one$late, hr_one$causal(8, phi = 1)))
 > ```
 >
-> Martinussen et al. [\[1\]](#ref-martinussen2020subtleties) study a trial like this one, with hypothetical numbers. The untreated group has a constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of 0.2 deaths per year. The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is 0.5 for the first 4 years, and 1 from then on. It is tempting to conclude that the treatment stops working after year 4.
+> Martinussen et al. [\[1\]](#ref-martinussen2020subtleties) study a trial like this one. We use the [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) and the time of the change in their simulation, but fewer deaths and a different kind of [frailty](#def-frailty). The untreated group has a constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of 0.2 deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is 0.5 for the first 4 years, and 1 from then on. It is tempting to conclude that the treatment stops working after year 4.
 >
 > Suppose that the conditions of [Theorem 3](#thm-gamma-frailty-hr) hold, and that the [frailties](#def-frailty) have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1. After year 4, the two hazards are equal, so the gap between the two [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) no longer changes. At any such time $t$:
 >
@@ -584,7 +584,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 # 4 Further reading
 
 - Martinussen et al. [\[1\]](#ref-martinussen2020subtleties) is the main source of this chapter.
-- Post et al. [\[5\]](#ref-post2024builtin) show how the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of two randomized groups drifts over time, for several [frailty](#def-frailty) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). They use the name [causal hazard ratio](#def-causal-hazard-ratio) for a different quantity, which describes everyone and not only the [always-survivors](#def-always-survivors). The article is free to read.
+- Post et al. [\[6\]](#ref-post2024builtin) show how the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of two randomized groups drifts over time, for several [frailty](#def-frailty) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). They use the name [causal hazard ratio](#def-causal-hazard-ratio) for a different quantity, which describes everyone and not only the [always-survivors](#def-always-survivors). The article is free to read.
 
 # References
 
@@ -598,13 +598,17 @@ E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of s
 
 \[3\]
 
-Wikipedia contributors, “Hazard ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_ratio>
+Wiktionary contributors, “Causal — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/causal>
 
 \[4\]
 
-Wiktionary contributors, “Frailty — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/frailty>
+Wiktionary contributors, “Hazard ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard_ratio>
 
 \[5\]
+
+Wiktionary contributors, “Frailty — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/frailty>
+
+\[6\]
 
 R. A. J. Post, E. R. van den Heuvel, and H. Putter, “The built-in selection bias of hazard ratios formalized using structural causal models,” *Lifetime Data Analysis*, vol. 30, no. 2, pp. 404–438, 2024, doi: [10.1007/s10985-024-09617-y](https://doi.org/10.1007/s10985-024-09617-y).
 
