@@ -5,6 +5,7 @@ A **hurdle negative binomial regression model** has the same first part as a [hu
 and its second part uses a [negative binomial distribution](@pds:def-nb) in place of the [Poisson distribution](@pds:def-poisson)
 [@wiktionary_hurdle;
 @wikipedia_negative_binomial_distribution;
+@wikipedia_negative_binomial_regression;
 @wiktionary_model].
 Let $W$ follow a [negative binomial regression model](#def-nb-reg).
 At each [covariate pattern](@sds:def-covariate-pattern) and [exposure magnitude](@pds:def-exposure),
