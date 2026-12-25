@@ -121,9 +121,9 @@ Recall from calculus:
 
 -   It is implemented by the `gamma()` function in R.
 
-@fig-gamma-function plots it.
+@fig-gamma-factorials plots it.
 
-{{< include _subfiles/parametric-survival-models/_fig-gamma-function.qmd >}}
+{{< include _subfiles/parametric-survival-models/_fig-gamma-factorials.qmd >}}
 :::
 
 @fig-weibull-densities shows how the shape $p$ changes the [density](@pds:def-pdf).
