@@ -49,15 +49,29 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 Because $\sigma^2$ is unknown and must be estimated,
 comparing deviances between two nested Gaussian models uses an **F-test**,
 which is exact under Gaussian assumptions.
-By @eq-gaussian-deviance-difference, the [numerator](@mds:def-numerator) of the [partial F-statistic](#def-partial-F-statistic) is a difference of [deviances](#def-deviance), <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
-and $\es^2$ cancels:
+Let model 1 be the smaller model and model 2 the [larger model](@sds:def-nested-regression-models).
+The test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1.
+Dividing its [numerator](@mds:def-numerator) and [denominator](@mds:def-denominator) by $\es^2$ brings in the two [deviances](#def-deviance):
 
 $$
+\ba
 F
-= \frac{(D_1 - D_2) / (p_2 - p_1)}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
-= \frac{(\RSS_1 - \RSS_2) / (p_2 - p_1)}{\RSS_2 / (\nobs - p_2)}
-\dist F_{p_2 - p_1,\; \nobs - p_2}
+&= \frac{(\RSS_1 - \RSS_2) / (p_2 - p_1)}{\RSS_2 / (\nobs - p_2)}
+&& \text{(definition of the partial F-statistic)}
+\\
+&= \frac{(\RSS_1 - \RSS_2) / \sb{(p_2 - p_1)\,\es^2}}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(divide both parts by } \es^2 \text{)}
+\\
+&= \frac{(D_1 - D_2) / (p_2 - p_1)}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(difference of two Gaussian deviances)}
+\ea
 $$ {#eq-gaussian-f-from-deviances}
+
+If the smaller model is correct, this statistic has an [F-distribution](@sds:def-f-distribution):
+
+$$
+F \dist F_{p_2 - p_1,\; \nobs - p_2}
+$$ {#eq-gaussian-f-dist}
 
 The [denominator](@mds:def-denominator) uses $\RSS_2$ and not $D_2$.
 By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ when the [data](@sds:def-data-set) have no [replicates](#def-replicates).

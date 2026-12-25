@@ -3,7 +3,8 @@
 #### The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance
 
 Let two [Gaussian linear regression models](Linear-models-overview.qmd#def-lm-general-form) for the same [observations](@sds:def-observation)
-have [residual sums of squares](@sds:def-rss) $\RSS_1$ and $\RSS_2$,
+have [residual sums of squares](@sds:def-rss) $\RSS_1$ and $\RSS_2$.
+Measure both models against one [saturated model](#def-saturated-model), with one [mean](@pds:def-expectation) for each [covariate pattern](@sds:def-covariate-pattern) of all the covariates in the two models,
 and let their [deviances](#def-deviance) $D_1$ and $D_2$ use the same [variance](@pds:def-variance) $\es^2$.
 By @thm-gaussian-deviance, the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](@sds:def-rss), divided by the [variance](@pds:def-variance) $\es^2$: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
 
