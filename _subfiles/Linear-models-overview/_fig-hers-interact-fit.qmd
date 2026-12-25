@@ -4,7 +4,7 @@
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients not taking statins, with the fitted surface of the interaction model. The surface is a slightly twisted surface through the middle of a wide cloud of points."
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients not taking statins, with the fitted surface of the interaction model. The surface is a slightly twisted surface through the middle of a wide cloud of points, between two grey surfaces that show its confidence limits."
 plotly::plot_ly(
   x = hers_no[["age"]],
   y = hers_no[["BMI"]],
@@ -25,11 +25,12 @@ plotly::plot_ly(
     scene = list(
       aspectmode = "cube",
       camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-      xaxis = list(title = "Age (yr)"),
-      yaxis = list(title = "BMI (kg/m\u00b2)"),
-      zaxis = list(title = "LDL (mg/dL)")
+      xaxis = list(title = "Age (yr)", range = hers_ranges$age),
+      yaxis = list(title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI),
+      zaxis = list(title = "LDL (mg/dL)", range = hers_ranges$LDL)
     )
-  )
+  ) |>
+  add_alt_text()
 ```
 
 Fitted regression surface from [Model @eq-hers-interact]
@@ -41,7 +42,7 @@ Fitted regression surface from [Model @eq-hers-interact]
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients taking statins, with the fitted surface of the interaction model. The surface is a slightly twisted surface through the middle of a wide cloud of points."
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients taking statins, with the fitted surface of the interaction model. The surface is a slightly twisted surface through the middle of a wide cloud of points, between two grey surfaces that show its confidence limits."
 plotly::plot_ly(
   x = hers_yes[["age"]],
   y = hers_yes[["BMI"]],
@@ -62,11 +63,12 @@ plotly::plot_ly(
     scene = list(
       aspectmode = "cube",
       camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-      xaxis = list(title = "Age (yr)"),
-      yaxis = list(title = "BMI (kg/m\u00b2)"),
-      zaxis = list(title = "LDL (mg/dL)")
+      xaxis = list(title = "Age (yr)", range = hers_ranges$age),
+      yaxis = list(title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI),
+      zaxis = list(title = "LDL (mg/dL)", range = hers_ranges$LDL)
     )
-  )
+  ) |>
+  add_alt_text()
 ```
 
 Fitted regression surface from [Model @eq-hers-interact]

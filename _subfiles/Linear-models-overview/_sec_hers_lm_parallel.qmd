@@ -9,6 +9,25 @@ $$ {#eq-hers-parallel}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_parallel_tbl-hers-lm1.qmd >}}
 
+```{r}
+#| include: false
+# One set of axis ranges, so that the panels can be compared.
+hers_ranges <- lapply(hers_plot_data[c("age", "BMI", "LDL")], extendrange)
+
+# Quarto does not pass `fig-alt` on to an interactive plot,
+# so this function puts the text on the plot itself.
+add_alt_text <- function(widget) {
+  htmlwidgets::onRender(
+    widget,
+    "function(el, x, text) {
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', text);
+    }",
+    data = knitr::opts_current$get("fig.alt")
+  )
+}
+```
+
 {{< include _subfiles/Linear-models-overview/_fig-hers-parallel-fit.qmd >}}
 
 The coefficient estimates in @tbl-hers-lm1 quantify the shape of these surfaces.

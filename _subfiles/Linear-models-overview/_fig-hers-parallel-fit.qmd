@@ -4,7 +4,7 @@
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients not taking statins, with the fitted surface of the parallel-planes model. The surface is a flat, slightly tilted plane through the middle of a wide cloud of points."
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients not taking statins, with the fitted surface of the parallel-planes model. The surface is a flat, slightly tilted plane through the middle of a wide cloud of points, between two grey surfaces that show its confidence limits."
 hers_no <- hers_plot_data |> dplyr::filter(statins == "no")
 
 plotly::plot_ly(
@@ -27,11 +27,12 @@ plotly::plot_ly(
     scene = list(
       aspectmode = "cube",
       camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-      xaxis = list(title = "Age (yr)"),
-      yaxis = list(title = "BMI (kg/m\u00b2)"),
-      zaxis = list(title = "LDL (mg/dL)")
+      xaxis = list(title = "Age (yr)", range = hers_ranges$age),
+      yaxis = list(title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI),
+      zaxis = list(title = "LDL (mg/dL)", range = hers_ranges$LDL)
     )
-  )
+  ) |>
+  add_alt_text()
 ```
 
 Fitted regression surface from [Model @eq-hers-parallel]
@@ -43,7 +44,7 @@ Fitted regression surface from [Model @eq-hers-parallel]
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients taking statins, with the fitted surface of the parallel-planes model. The surface is a flat, slightly tilted plane through the middle of a wide cloud of points."
+#| fig-alt: "Three-dimensional scatterplot of LDL against age and BMI for patients taking statins, with the fitted surface of the parallel-planes model. The surface is a flat, slightly tilted plane through the middle of a wide cloud of points, between two grey surfaces that show its confidence limits."
 hers_yes <- hers_plot_data |> dplyr::filter(statins == "yes")
 
 plotly::plot_ly(
@@ -66,11 +67,12 @@ plotly::plot_ly(
     scene = list(
       aspectmode = "cube",
       camera = list(eye = list(x = 2.1, y = 2.1, z = 1.1)),
-      xaxis = list(title = "Age (yr)"),
-      yaxis = list(title = "BMI (kg/m\u00b2)"),
-      zaxis = list(title = "LDL (mg/dL)")
+      xaxis = list(title = "Age (yr)", range = hers_ranges$age),
+      yaxis = list(title = "BMI (kg/m\u00b2)", range = hers_ranges$BMI),
+      zaxis = list(title = "LDL (mg/dL)", range = hers_ranges$LDL)
     )
-  )
+  ) |>
+  add_alt_text()
 ```
 
 Fitted regression surface from [Model @eq-hers-parallel]
