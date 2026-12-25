@@ -1,0 +1,46 @@
+:::{#exm-binned-residuals-age}
+#### Counterexample: a model without age
+
+```{r}
+#| label: binned-residuals-age
+#| code-fold: show
+chd_without_age <- update(chd_individual, . ~ . - age)
+stopifnot(chd_without_age$converged)
+age_binned <- binned_residuals(
+  chd_without_age, wcgs_complete$age, bins = 10
+)
+```
+
+This model leaves out age.
+@fig-binned-residuals-age sorts the men by age instead.
+We chose 10 [bins](@sds:def-bin),
+because age is in whole years
+and with 20 bins some would be empty.
+For the same reason,
+the bins differ in size.
+
+:::{#fig-binned-residuals-age}
+
+```{r}
+#| label: binned-residuals-age-plot
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-alt: >
+#|   Dots for bins of mean residual against mean age, from 39 to 57. The
+#|   dots under age 47 lie under zero, and the dots over age 48 lie over it.
+#|   Dashed lines mark two standard errors on each side of zero.
+plot_binned(age_binned, "Mean age in the bin (years)")
+```
+
+[Binned residuals](#def-binned-residual) of a model without age,
+with the men sorted by age.
+The dashed lines are 2 [standard errors](@sds:def-standard-error) from 0.
+
+:::
+
+The [binned residual](#def-binned-residual) rises with age,
+from negative for the youngest men to positive for the oldest.
+The model gives the young men too high a [predicted probability](@sds:def-predicted-probability) of heart disease
+and the old men too low a one,
+so age belongs in the model.
+:::
