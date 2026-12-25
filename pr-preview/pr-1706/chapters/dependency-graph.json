@@ -2478,7 +2478,7 @@
    "kind": "def",
    "title": "Inverse probability weighting (IPW)",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2558,7 +2558,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2618,7 +2618,7 @@
    "kind": "thm",
    "title": "Identification by inverse probability weighting",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2629,6 +2629,26 @@
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
    "position": 27
+  },
+  {
+   "id": "rme/causal-inference#thm-ps-balances",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-ps-balances",
+   "kind": "thm",
+   "title": "The propensity score is a balancing score",
+   "external": false,
+   "position": 31
+  },
+  {
+   "id": "rme/causal-inference#thm-ps-exchangeability",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-ps-exchangeability",
+   "kind": "thm",
+   "title": "Exchangeability holds given the propensity score",
+   "external": false,
+   "position": 32
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2781,6 +2801,26 @@
    "position": 5
   },
   {
+   "id": "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-logistic-mle-unique",
+   "kind": "cor",
+   "title": "A logistic model with full column rank has at most one maximum likelihood estimate",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-logistic-score-global-max",
+   "kind": "cor",
+   "title": "Every solution of the logistic score equation is a global maximum",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
    "site": "rme",
    "page": "fitting-logistic-regression-models",
@@ -2828,7 +2868,7 @@
    "kind": "thm",
    "title": "Confidence interval for an odds ratio",
    "external": false,
-   "position": 13
+   "position": 16
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -2838,7 +2878,7 @@
    "kind": "thm",
    "title": "Confidence interval for a log odds ratio",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-logodds",
@@ -2848,7 +2888,7 @@
    "kind": "thm",
    "title": "Confidence interval for the log-odds",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -2858,7 +2898,7 @@
    "kind": "thm",
    "title": "Confidence interval for a predicted probability",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -2888,7 +2928,7 @@
    "kind": "thm",
    "title": "Estimated variance and standard error of difference in log-odds",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-logodds",
@@ -2898,7 +2938,17 @@
    "kind": "thm",
    "title": "Estimated variance and standard error of log-odds",
    "external": false,
-   "position": 12
+   "position": 15
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-logistic-loglik-concave",
+   "kind": "thm",
+   "title": "The logistic log-likelihood is concave",
+   "external": false,
+   "position": 9
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-score-comp",
@@ -2928,7 +2978,7 @@
    "kind": "thm",
    "title": "Variance of the estimated difference in log-odds",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -2938,7 +2988,7 @@
    "kind": "thm",
    "title": "Variance of the estimated log-odds",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -4088,7 +4138,7 @@
    "kind": "def",
    "title": "Cook's distance",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -4108,7 +4158,7 @@
    "kind": "def",
    "title": "Externally studentized residual",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/linear-model-diagnostics#def-hat-matrix",
@@ -4128,7 +4178,7 @@
    "kind": "def",
    "title": "Outlier in a regression model",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-fitted",
@@ -4139,6 +4189,16 @@
    "title": "Residuals",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "rme/linear-model-diagnostics#def-residual-lineup",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "def-residual-lineup",
+   "kind": "def",
+   "title": "Lineup",
+   "external": false,
+   "position": 14
   },
   {
    "id": "rme/linear-model-diagnostics#def-scale-location-plot",
@@ -4166,7 +4226,7 @@
    "page": "linear-model-diagnostics",
    "div": "def-stred",
    "kind": "def",
-   "title": "Standardized residuals",
+   "title": "Standardized residual, internally studentized residual",
    "external": false,
    "position": 8
   },
@@ -4219,6 +4279,16 @@
    "title": "Mean and variance of residuals",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "thm-stred-parameter-free",
+   "kind": "thm",
+   "title": "Standardized residuals do not depend on the parameters",
+   "external": false,
+   "position": 15
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-deviance",
@@ -8070,7 +8140,7 @@
   ],
   [
    "rme/causal-inference#def-balancing-score",
-   "rme/causal-inference#def-propensity-score"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/causal-inference#def-classical-error",
@@ -8269,6 +8339,22 @@
    "rme/causal-inference#def-population-slope"
   ],
   [
+   "rme/causal-inference#thm-ps-balances",
+   "rme/causal-inference#def-balancing-score"
+  ],
+  [
+   "rme/causal-inference#thm-ps-balances",
+   "rme/causal-inference#def-propensity-score"
+  ],
+  [
+   "rme/causal-inference#thm-ps-exchangeability",
+   "rme/causal-inference#def-exchangeability"
+  ],
+  [
+   "rme/causal-inference#thm-ps-exchangeability",
+   "rme/causal-inference#def-propensity-score"
+  ],
+  [
    "rme/causal-inference#thm-rct-identification",
    "rme/causal-inference#def-ate"
   ],
@@ -8465,6 +8551,26 @@
    "rme/fitting-logistic-regression-models#thm-d_odds_d_beta"
   ],
   [
+   "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
    "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
    "mds/vector-calculus#thm-deriv-lincom"
   ],
@@ -8559,6 +8665,14 @@
   [
    "rme/fitting-logistic-regression-models#thm-est-se-logodds",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-var-diff-logodds",
@@ -9633,6 +9747,14 @@
    "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
+   "rme/linear-model-diagnostics#def-residual-lineup",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-residual-lineup",
+   "rme/linear-model-diagnostics#def-stred"
+  ],
+  [
    "rme/linear-model-diagnostics#def-scale-location-plot",
    "rme/Linear-models-overview#def-fitted-value"
   ],
@@ -9650,7 +9772,7 @@
   ],
   [
    "rme/linear-model-diagnostics#def-stred",
-   "pds/variance-covariance#def-sd"
+   "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
    "rme/linear-model-diagnostics#thm-breusch-pagan-null",
@@ -9699,6 +9821,26 @@
   [
    "rme/linear-model-diagnostics#thm-resid-unbiased",
    "sds/model-validation#def-leverage"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/linear-model-diagnostics#def-hat-matrix"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/linear-model-diagnostics#thm-stred-parameter-free",
+   "rme/linear-model-diagnostics#def-stred"
   ],
   [
    "rme/linear-models-fit-and-selection#def-deviance",
