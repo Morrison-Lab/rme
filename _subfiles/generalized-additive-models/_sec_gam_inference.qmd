@@ -43,9 +43,12 @@ Each column reports:
 - **`Chi.sq`** --- the test statistic for "is this smooth different
   from zero?".
 - **`p-value`** --- an *approximate* p-value for that null.
-  The test statistic doesn't have an exact $\chi^2$ [distribution](@pds:def-distribution), so `mgcv` uses an approximation [@wood2013pvalues]. <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test -->
-  The approximation treats $\l$ as known, although $\l$ was selected from the [data](@sds:def-data-set),
-  so the p-value may be somewhat too low when $\l$ is [estimated](@sds:def-estimate) poorly
+  The test statistic doesn't have an exact $\chi^2$ [distribution](@pds:def-distribution),
+  so `mgcv` uses an approximation [@wood2013pvalues]. <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test -->
+  The approximation treats $\l$ as known,
+  although $\l$ was selected from the [data](@sds:def-data-set),
+  so the p-value may be somewhat too low
+  when $\l$ is [estimated](@sds:def-estimate) poorly
   ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 ### Adjusted $R^2$ and deviance explained
@@ -115,5 +118,6 @@ A reasonable workflow:
    nonlinearity is plausible.
 3. Read the EDF: if EDF $\approx 1$, the linear form is fine --- drop
    `s()` and refit as a GLM for parsimony.
-4. If the EDF is clearly larger than 1 and the shape of the curve matters for your question,
+4. If the EDF is clearly larger than 1
+   and the shape of the curve matters for your question,
    report the GAM with a curve plot.

@@ -61,7 +61,8 @@ optimizing one of:
 
 **Recommendation: use `method = "REML"`** for routine work.
 To compare a GAM with a [GLM](Intro-to-GLMs.qmd#def-glm), use `AIC()` on the two fits, with no refit.
-Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](Intro-to-GLMs.qmd#def-predictors).
+Set `select = TRUE`
+if you also want the GAM to be able to drop a [predictor](Intro-to-GLMs.qmd#def-predictors).
 `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero --- effectively functioning as variable selection [@wood2017generalized, §5.4].
 Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero.
 `select = TRUE` extends that floor all the way down.
