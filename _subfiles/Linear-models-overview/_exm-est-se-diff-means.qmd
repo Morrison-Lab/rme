@@ -1,0 +1,28 @@
+:::{#exm-est-se-diff-means}
+#### Standard error of the difference between boys and girls at 40 weeks
+
+<!-- no-figure: the example evaluates one matrix product. -->
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+a boy and a girl who are both born at 40 weeks differ by
+$\diffvx = \tp{(1, 1, 40, 40)} - \tp{(1, 0, 40, 0)} = \tp{(0, 1, 0, 40)}$.
+
+```{r}
+#| label: exm-est-se-diff-means-calc
+#| code-fold: show
+se_diff_x <- c(0, 1, 0, 40)
+se_diff_var <- drop(t(se_diff_x) %*% vcov(bw_lm2) %*% se_diff_x)
+se_each <- predict(
+  bw_lm2,
+  newdata = data.frame(sex = c("male", "female"), age = 40),
+  se.fit = TRUE
+)$se.fit
+```
+
+The estimated [variance](@pds:def-variance) is `r round(se_diff_var)` g$^2$,
+so the [standard error](@sds:def-standard-error) is
+$\sqrt{`r round(se_diff_var)`} = `r round(sqrt(se_diff_var), 1)`$ g.
+It is larger than the standard error of either mean
+(`r round(se_each[[1]], 1)` g for boys and `r round(se_each[[2]], 1)` g for girls),
+because the difference carries the uncertainty of both.
+:::

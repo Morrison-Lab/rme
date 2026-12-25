@@ -3,6 +3,10 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_def-lm-general-form.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-lm-general-form.qmd >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-1.qmd >}}
 
 ---

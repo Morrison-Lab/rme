@@ -1,0 +1,26 @@
+:::{#exm-est-se-mean}
+#### Standard error of the mean birthweight of 40-week boys
+
+<!-- no-figure: the example evaluates one matrix product. -->
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+a boy born at 40 weeks has covariate vector $\vx = \tp{(1, 1, 40, 40)}$:
+the [intercept term](@mds:def-intercept), male, age, and their product.
+
+```{r}
+#| label: exm-est-se-mean-calc
+#| code-fold: show
+se_mean_x <- c(1, 1, 40, 40)
+se_mean_var <- drop(t(se_mean_x) %*% vcov(bw_lm2) %*% se_mean_x)
+se_mean_r <- predict(
+  bw_lm2,
+  newdata = data.frame(sex = "male", age = 40),
+  se.fit = TRUE
+)$se.fit
+```
+
+The estimated [variance](@pds:def-variance) $\tp{\vx}\hat{\Sigma}\vx$ is `r round(se_mean_var)` g$^2$,
+so the [standard error](@sds:def-standard-error) is
+$\sqrt{`r round(se_mean_var)`} = `r round(sqrt(se_mean_var), 1)`$ g.
+`predict()` reports the same value, `r round(se_mean_r, 1)` g.
+:::

@@ -1,0 +1,53 @@
+::::{#exm-hat-matrix-bw}
+#### Hat matrix of the birthweight model
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+the hat matrix has `r nrow(bw)` rows and `r nrow(bw)` columns.
+
+```{r}
+#| label: exm-hat-matrix-bw-calc
+#| code-fold: show
+hat_x <- model.matrix(bw_lm2)
+hat_bw <- hat_x %*% solve(crossprod(hat_x)) %*% t(hat_x)
+hat_fit_1 <- sum(hat_bw[1, ] * bw$weight)
+```
+
+The first baby is a girl born at `r bw$age[[1]]` weeks.
+Her [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted sum of all the birthweights,
+with the first row of $\hatmat$ as the weights:
+
+$$
+\fitted_1 = \sum_{j=1}^{`r nrow(bw)`} \leverage{1j} \outcome_j = `r round(hat_fit_1)` \text{ g}
+$$ {#eq-hat-matrix-bw-fitted}
+
+`fitted(bw_lm2)` gives the same value, `r round(fitted(bw_lm2)[[1]])` g.
+@fig-hat-matrix-bw shows the weights.
+The boys get weight 0,
+because this model fits a separate line for each sex.
+Girls born near `r bw$age[[1]]` weeks get the largest weights,
+and girls born much later get negative weights.
+
+:::{#fig-hat-matrix-bw}
+
+```{r}
+#| label: hat-matrix-bw-plot
+#| code-fold: true
+#| fig-alt: "ALT"
+bw |>
+  mutate(hat_weight = hat_bw[1, ]) |>
+  ggplot(aes(x = age, y = hat_weight, colour = sex, shape = sex)) +
+  geom_hline(yintercept = 0) +
+  geom_point(size = 3) +
+  labs(
+    x = "Gestational age (weeks)",
+    y = "Weight in the first fitted value"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Weight of each baby in the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the first baby
+
+:::
+
+::::

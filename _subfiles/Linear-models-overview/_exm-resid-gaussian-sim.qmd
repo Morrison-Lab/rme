@@ -1,0 +1,39 @@
+::::{#exm-resid-gaussian-sim}
+#### Distribution of one residual
+
+@fig-resid-gaussian-sim compares the 10,000 simulated residuals of @exm-resid-moments-sim
+with the [Gaussian distribution](@pds:def-normal) from @eq-resid-dist-exact.
+The two curves nearly coincide.
+The exact distribution says that the first baby's residual exceeds 200 g in size with [probability](@pds:def-probability)
+`r round(2 * pnorm(-200, sd = sim_sd * sqrt(1 - sim_h)), 2)`,
+and `r round(100 * mean(abs(sim_resid_1) > 200))`% of the simulated residuals do.
+
+:::{#fig-resid-gaussian-sim}
+
+```{r}
+#| label: resid-gaussian-sim-plot
+#| code-fold: true
+#| fig-alt: "ALT"
+tibble::tibble(resid = sim_resid_1) |>
+  ggplot(aes(x = resid)) +
+  geom_density(aes(colour = "Simulated residuals", linetype = "Simulated residuals")) +
+  stat_function(
+    aes(colour = "Exact Gaussian", linetype = "Exact Gaussian"),
+    fun = dnorm,
+    args = list(mean = 0, sd = sim_sd * sqrt(1 - sim_h))
+  ) +
+  labs(
+    x = "Residual of the first baby (grams)",
+    y = "Probability density",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Simulated and exact distributions of the first baby's residual
+
+:::
+
+::::

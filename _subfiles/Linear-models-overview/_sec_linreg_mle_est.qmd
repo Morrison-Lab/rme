@@ -108,6 +108,10 @@ $$
 \ea
 $$ {#eq-linreg-loglik}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-loglik.qmd >}}
+
 ## Score function
 
 $$
@@ -208,6 +212,10 @@ $$
 \ea
 $$
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-score.qmd >}}
+
 ## Solving the score equation
 
 To find the [maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (MLE),
@@ -263,6 +271,10 @@ $$
 && \text{(matrix formulation of ordinary least squares / MLE vector)}
 \ea
 $$
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
 
 ---
 
@@ -325,6 +337,10 @@ $$
 Expressed as a summation, the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is given by:
 
 $$\hess = -\frac{1}{\ss} \sumin \vx_i \tp{\vx_i}$${#eq-lm-hess}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-hessian.qmd >}}
 
 ---
 

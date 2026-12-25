@@ -1,0 +1,19 @@
+:::{#exm-stred-bw}
+#### Standardized residual of one baby
+
+<!-- no-figure: the example is one division. -->
+
+In the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+the first baby has [residual](#def-resid-fitted) $\resid_1 = `r round(resid(bw_lm2)[[1]], 1)`$ g
+and [leverage](@sds:def-leverage) $\leverage{11} = `r round(hatvalues(bw_lm2)[[1]], 3)`$,
+and the model has $\es = `r round(sigma(bw_lm2), 1)`$ g.
+The standardized residual is:
+
+$$
+\stdresid_1
+= \frac{`r round(resid(bw_lm2)[[1]], 1)`}{`r round(sigma(bw_lm2), 1)` \sqrt{1 - `r round(hatvalues(bw_lm2)[[1]], 3)`}}
+= `r round(rstandard(bw_lm2)[[1]], 2)`
+$$ {#eq-stred-bw}
+
+So her birthweight is `r round(rstandard(bw_lm2)[[1]], 2)` estimated [standard deviations](@pds:def-sd) of a residual above the fitted line.
+:::

@@ -1,0 +1,19 @@
+:::{#exm-linreg-ols-by-hand}
+#### Solving the score equation for the birthweight model
+
+<!-- no-figure: the example solves one linear system. -->
+
+For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
+the solution of $\paren{\tp{\mX}\mX}\evb = \tp{\mX}\vy$ is the same as the output of `lm()`:
+
+```{r}
+#| label: exm-linreg-ols-calc
+#| code-fold: show
+ols_x <- model.matrix(bw_lm2)
+ols_by_hand <- drop(solve(crossprod(ols_x), crossprod(ols_x, bw$weight)))
+cbind(by_hand = ols_by_hand, lm = coef(bw_lm2))
+```
+
+For example,
+the [estimated](@sds:def-estimate) slope for girls is `r round(ols_by_hand[["age"]], 1)` g per week either way.
+:::
