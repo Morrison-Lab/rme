@@ -18,9 +18,19 @@ $$
 \Lik(\mean, \sigma^2; \vy)
 &= \prodto{i}{\nobs} (2\pi\sigma^2)^{-1/2}
   \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}
+&& \text{(independent observations; Gaussian density)}
+\\
+&= (2\pi\sigma^2)^{-\nobs/2}
+  \prodto{i}{\nobs} \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}
+&& \text{(the product of $\nobs$ equal constants is the constant to the power $\nobs$)}
+\\
+&= (2\pi\sigma^2)^{-\nobs/2}
+  \expf{\sumto{i}{\nobs} \paren{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
+&& \text{(the product of exponentials is the exponential of the sum)}
 \\
 &= (2\pi\sigma^2)^{-\nobs/2}
   \expf{-\frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i-\mean)^2}
+&& \text{(factor out the constant $-\frac{1}{2\sigma^2}$)}
 \ea
 $$ {#eq-prac-gauss-iid-lik-likelihood}
 

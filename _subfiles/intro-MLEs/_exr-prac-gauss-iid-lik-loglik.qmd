@@ -2,15 +2,8 @@
 #### Gaussian log-likelihood
 
 Consider the [likelihood](@sds:def-lik) $\Lik(\mean, \sigma^2; \vy)$ of [Exercise @exr-prac-gauss-iid-lik].
-The [log-likelihood](@sds:def-loglik) of this [sample](@sds:def-sample) can be written as
 
-$$
-\llik(\mean, \sigma^2; \vy)
-= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
-  - \frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2.
-$$ {#eq-prac-gauss-iid-lik-simplified}
-
-Show that the log-likelihood $\llik(\mean, \sigma^2; \vy)$ simplifies to @eq-prac-gauss-iid-lik-simplified.
+Derive the [log-likelihood](@sds:def-loglik) $\llik(\mean, \sigma^2; \vy)$ of this [Gaussian](@pds:def-normal) [sample](@sds:def-sample).
 :::
 
 {{< slidebreak >}}
@@ -21,9 +14,27 @@ $$
 \ba
 \llik(\mean, \sigma^2; \vy)
 &= \logf{\Lik(\mean, \sigma^2; \vy)}
+&& \text{(definition of the log-likelihood)}
+\\
+&= \logf{\prodto{i}{\nobs} (2\pi\sigma^2)^{-1/2}
+  \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
+&& \text{(substitute the likelihood)}
+\\
+&= \sumto{i}{\nobs} \logf{(2\pi\sigma^2)^{-1/2}
+  \expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}
+&& \text{(the log of a product is the sum of the logs)}
+\\
+&= \sumto{i}{\nobs} \paren{\logf{(2\pi\sigma^2)^{-1/2}}
+  + \logf{\expf{-\frac{(\outvar_i - \mean)^2}{2\sigma^2}}}}
+&& \text{(the log of a product is the sum of the logs)}
+\\
+&= \sumto{i}{\nobs} \paren{-\frac{1}{2}\logf{2\pi\sigma^2}
+  - \frac{(\outvar_i - \mean)^2}{2\sigma^2}}
+&& \text{(the log of a power; the log inverts the exponential)}
 \\
 &= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
    - \frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+&& \text{(sum the constant term $\nobs$ times; factor out the constant $\frac{1}{2\sigma^2}$)}
 \ea
 $$ {#eq-prac-gauss-iid-lik-loglik}
 

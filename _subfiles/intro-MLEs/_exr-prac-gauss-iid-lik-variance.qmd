@@ -11,24 +11,42 @@ Derive the [maximum likelihood estimator](@sds:def-mle) $\est{\sigma}^2_{\text{M
 
 ::: {.solution}
 
-$$
-\deriv{\sigma^2}\llik
-= -\frac{\nobs}{2\sigma^2} + \frac{1}{2(\sigma^2)^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
-$$ {#eq-prac-gauss-iid-lik-variance-score}
-
-Setting this derivative to zero and solving gives <!-- check-term-links: allow: ordinary English in an exercise statement -->
+First differentiate the [log-likelihood](@sds:def-loglik) with respect to $\sigma^2$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
 $$
 \ba
+\deriv{\sigma^2}\llik
+&= \deriv{\sigma^2}\sb{-\frac{\nobs}{2}\logf{2\pi\sigma^2}}
+  + \deriv{\sigma^2}\sb{-\frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2}
+&& \text{(sum rule)}
+\\
+&= -\frac{\nobs}{2\sigma^2} + \frac{1}{2(\sigma^2)^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+&& \text{(derivatives of $\logf{\sigma^2}$ and $\frac{1}{\sigma^2}$)}
+\ea
+$$ {#eq-prac-gauss-iid-lik-variance-score}
+
+Then set this derivative to zero and solve for $\sigma^2$: <!-- check-term-links: allow: ordinary English in an exercise statement -->
+
+$$
+\ba
+0 &= -\frac{\nobs}{2\sigma^2} + \frac{1}{2(\sigma^2)^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+&& \text{(set the derivative to zero)}
+\\
 \frac{\nobs}{2\sigma^2}
 &= \frac{1}{2(\sigma^2)^2}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+&& \text{(add $\frac{\nobs}{2\sigma^2}$ to both sides)}
+\\
+\nobs\sigma^2
+&= \sumto{i}{\nobs} (\outvar_i - \mean)^2
+&& \text{(multiply both sides by $2(\sigma^2)^2$)}
 \\
 \sigma^2
-&= \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \mean)^2.
+&= \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \mean)^2
+&& \text{(divide both sides by $\nobs$)}
 \ea
 $$ {#eq-prac-gauss-iid-lik-variance-solve}
 
-Substituting $\emean_{\text{ML}} = \outbar$ gives
+Substituting $\emean_{\text{ML}} = \outbar$ for $\mean$ gives
 
 $$
 \est{\sigma}^2_{\text{ML}} = \frac{1}{\nobs}\sumto{i}{\nobs} (\outvar_i - \outbar)^2.
