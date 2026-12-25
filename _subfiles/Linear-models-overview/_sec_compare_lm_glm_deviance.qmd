@@ -114,7 +114,7 @@ deviance(bw_glm2)
 #### Non-Gaussian GLM deviance
 
 For non-Gaussian GLMs,
-the deviance does **not** simplify to RSS.
+the [deviance](#def-deviance) does **not** simplify to a function of [residual sums of squares](@sds:def-rss).
 The formula depends on the distribution family:
 
 **Poisson:**
