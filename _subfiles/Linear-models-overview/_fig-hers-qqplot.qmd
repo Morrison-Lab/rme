@@ -2,7 +2,7 @@
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "ALT"
+#| fig-alt: "Normal QQ plot of standardized residuals. The points follow the dashed reference line between about -1.5 and 1, then rise far above it on the right, up to about 6.6. The leftmost points lie slightly above the line."
 autoplot(hers_lm_diag, which = 2, ncol = 1) |> print()
 ```
 

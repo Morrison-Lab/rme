@@ -136,9 +136,9 @@ we chose bars that each cover a quarter of a [standard deviation](@pds:def-sd),
 because wider bars would hide the tail,
 and narrower bars would hold too few women to show a clear shape.
 
-The two histograms have the same shape,
+The two [histograms](@sds:def-histogram) have the same shape,
 because every [leverage](@sds:def-leverage) in this model is close to 0,
-so all the residuals are divided by nearly the same number.
+so all the [residuals](#def-resid-fitted) are divided by nearly the same number.
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-marg-resid.qmd >}}
 

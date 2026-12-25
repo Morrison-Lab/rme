@@ -24,7 +24,7 @@ The largest [standardized residuals](#def-stred) lie far above the reference lin
 the largest is `r round(max(hers_std_resid), 1)`,
 where a [Gaussian distribution](@pds:def-normal) would give about `r round(qnorm(1 - 0.5 / n_hers_diag), 1)`.
 The smallest ones also lie above the line.
-So the right tail is longer than a Gaussian tail,
+So the right tail is longer than a [Gaussian](@pds:def-normal) tail,
 and the left tail is shorter.
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-qqplot.qmd >}}

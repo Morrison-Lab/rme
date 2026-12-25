@@ -2,10 +2,10 @@
 #### Residuals-versus-predictor plot
 
 A **residuals-versus-predictor plot** is a [scatterplot](@sds:def-scatterplot) with one [point](@lads:def-real-coordinate-space) for each [observation](@sds:def-observation):
-the value $x_{ij}$ of one [predictor](Intro-to-GLMs.qmd#def-predictors) on the horizontal axis
+the value $\predvar_{ij}$ of one [predictor](Intro-to-GLMs.qmd#def-predictors) on the horizontal axis
 and the [residual](#def-resid-fitted) $\resid_i$ on the vertical axis:
 
 $$
-\paren{x_{ij}, \resid_i}, \quad i = 1, \ldots, \nobs
+\paren{\predvar_{ij}, \resid_i}, \quad i = 1, \ldots, \nobs
 $$ {#eq-resid-vs-predictor-plot}
 :::
