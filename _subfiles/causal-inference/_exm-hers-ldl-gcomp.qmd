@@ -1,9 +1,9 @@
 The HERS diagram in @fig-hers-dag
 shows that `LDL` and `HDL` during the trial are [mediators](#def-mediator) of the HT → CHD pathway.
-To estimate the total causal effect of HT on CHD,
-we should not adjust for them.
+We should not adjust for them
+when we [estimate](@sds:def-estimate) the effect of HT on CHD through all pathways.
 
-To [estimate](@sds:def-estimate) the causal effect of HT on LDL itself,
+To estimate the effect of HT on LDL itself,
 we use a separate [regression model](#def-regression-model)
 with year 1 LDL as the [outcome](#def-outcome), as in @tbl-hers-ldl-adj.
 [G-computation](#sec-causal-g-computation) uses that model

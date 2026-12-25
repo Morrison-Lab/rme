@@ -64,9 +64,9 @@ ldl_pct_drop <- 100 * (1 - ldl_arm_means[["HT"]] / ldl_arm_means[["Placebo"]])
 ```
 
 In @tbl-hers-ldl-unadj,
-hormone therapy reduced [mean](@sds:def-sample-mean) LDL after one year by `r ldl_drop(model_ldl_unadj)` mg/dL,
-which is `r round(ldl_pct_drop)`% of the placebo mean.
-That percentage agrees with the 11% that the HERS investigators reported [@HulleyStephen1998RToE].
+[mean](@sds:def-sample-mean) LDL after one year is `r ldl_drop(model_ldl_unadj)` mg/dL less on hormone therapy than on placebo.
+This gap is `r round(ldl_pct_drop)`% of the placebo mean.
+It agrees with the 11% that the HERS investigators reported [@HulleyStephen1998RToE].
 
 {{< slidebreak >}}
 
@@ -84,6 +84,6 @@ because it was measured before treatment started.
 {{< include _subfiles/causal-inference/_tbl-hers-ldl-adj.qmd >}}
 
 In @tbl-hers-ldl-adj,
-the estimated reduction is `r ldl_drop(model_ldl_adj)` mg/dL, close to the unadjusted one,
+the gap is `r ldl_drop(model_ldl_adj)` mg/dL, close to the unadjusted one,
 as we expect in a randomized trial.
 Its [confidence interval](@sds:def-confidence-interval) is `r round(100 * (1 - ldl_ci_width(model_ldl_adj) / ldl_ci_width(model_ldl_unadj)))`% narrower.
