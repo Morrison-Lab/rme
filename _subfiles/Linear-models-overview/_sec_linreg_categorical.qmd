@@ -38,6 +38,8 @@ hers_dm <-
 
 If we want to model `glucose` by treatment,
 we could create a variable $\Predvar$ that represents "none" as $\Predvar=1$, "insulin" as $\Predvar=2$, and "pills" as $\Predvar=3$.
+These codes are arbitrary labels,
+because the treatment groups have no natural order.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-numeric-coding.qmd >}}
 

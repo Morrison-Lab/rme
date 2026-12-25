@@ -1,6 +1,6 @@
 ::: notes
-@fig-hers-log-x displays an example with a more obvious curve,
-from the "heart and estrogen/progestin study" (HERS).
+@fig-hers-log-x displays an example with a more obvious curve.
+Its data come from a clinical trial.
 
 {{< include _subfiles/shared/_sec_hers_intro.qmd >}}
 
