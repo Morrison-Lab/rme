@@ -126,8 +126,7 @@ so a report should show the [odds ratio](#def-OR) under both.
 The [confidence intervals](@sds:def-confidence-interval) in @tbl-ps-wcgs-ipw use robust [standard errors](@sds:def-SE),
 which allow for the [weights](#def-ipw)
 [@hernan2020causal, Chapter 12].
-The standard errors that a weighted `glm()` prints assume
-that each weight counts people or measures [precision](@pds:def-precision),
-and these weights do neither.
+The standard errors that a weighted `glm()` prints are for a different kind of weight,
+such as the number of people that a row stands for.
 
 :::
