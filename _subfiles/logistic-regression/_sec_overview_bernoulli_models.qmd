@@ -30,7 +30,7 @@
 
 {{< slidebreak >}}
 
-### Logistic regression versus linear regression
+## Logistic regression versus linear regression
 
 [Logistic regression](#def-logistic-regression) differs from linear regression, which uses the Gaussian ("normal") distribution to model the outcome variable, conditional on the covariates.
 

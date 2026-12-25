@@ -1,0 +1,50 @@
+```{r}
+library(tidyverse)
+library(haven)
+needles <-
+  here::here("inst/extdata/needle_sharing.dta") |>
+  read_dta() |>
+  as_tibble() |>
+  mutate(
+    hivstat = hivstat |>
+      case_match(1 ~ "HIV+", 0 ~ "HIV-") |>
+      factor() |>
+      relevel(ref = "HIV-"),
+    polydrug = polydrug |>
+      case_match(1 ~ "multiple drugs used", 0 ~ "one drug used") |>
+      factor() |>
+      relevel(ref = "one drug used"),
+    homeless = homeless |>
+      case_match(1 ~ "homeless", 0 ~ "not homeless") |>
+      factor() |>
+      relevel(ref = "not homeless"),
+    sexabuse = sexabuse |>
+      case_match(1 ~ "yes", 0 ~ "no") |>
+      factor() |>
+      relevel(ref = "no"),
+    ethn = ethn |>
+      factor() |>
+      forcats::fct_lump_min(min = 5, other_level = "Other") |>
+      relevel(ref = "White"),
+    sex = sex |> factor() |> relevel(ref = "M")
+  ) |>
+  labelled::set_variable_labels(
+    "id" = "Participant identifier",
+    "sex" = "Biological sex (reference = Male)",
+    "ethn" = "Self-reported ethnicity (reference = White; n<5 lumped to Other)",
+    "age" = "Age at first interview (years)",
+    "dprsn_dx" = "Depression diagnosis indicator",
+    "sexabuse" = "History of sexual abuse (1 = yes, 0 = no)",
+    "shared_syr" = "Number of shared syringes (in 30 days)",
+    "hivstat" = "HIV serostatus (reference = HIV-)",
+    "hplsns" = "Hopelessness score",
+    "nivdu" = "Number of injections (in 30 days)",
+    "shsyryn" = "Shared syringe? (1 = yes, 0 = no)",
+    "sqrtnivd" = "sqrt(No. of injections in 30 days)",
+    "logshsyr" = "log(No. of shared needles)",
+    "polydrug" = "Multiple non-injection drugs used?",
+    "sqrtninj" = "sqrt(No. of injections in 30 days); duplicate of sqrtnivd",
+    "homeless" = "Homeless? (reference = not homeless)",
+    "shsyr" = "Shared needles (30 days); sparse duplicate of shared_syr"
+  )
+```

@@ -1,94 +1,79 @@
-
 ### Models superimposed on data
 
 We can graph our fitted models on each scale (probability, [odds](binary-outcome-associations.qmd#def-odds),
 [log-odds](binary-outcome-associations.qmd#def-logodds)).
 
+To draw a [confidence band](@sds:def-confidence-interval) around each curve,
+we compute the [fitted log-odds](#def-logodds) and its [standard error](@sds:def-SE) at each age.
+We take a [95% interval on the log-odds scale](#thm-ci-logodds),
+then [convert both limits to probabilities](#thm-ci-prob).
+The bands are pointwise:
+the approximate 95% [coverage](@sds:def-confidence-interval) applies to the [risk](#def-risk-epi) at any one age,
+not to the whole curve at once.
+
+```{r}
+#| label: chd-fit-layers
+#| code-fold: true
+stopifnot(chd_glm_contrasts$converged)
+
+chd_fit_grid <- tidyr::expand_grid(
+  age = seq(min(wcgs$age), max(wcgs$age), by = 0.25),
+  dibpat = factor(levels(wcgs$dibpat), levels = levels(wcgs$dibpat))
+)
+chd_fit_link <- predict(
+  chd_glm_contrasts,
+  newdata = chd_fit_grid,
+  type = "link",
+  se.fit = TRUE
+)
+chd_fit_bands <- chd_fit_grid |>
+  mutate(
+    fitted = plogis(chd_fit_link$fit),
+    lower = plogis(chd_fit_link$fit - qnorm(0.975) * chd_fit_link$se.fit),
+    upper = plogis(chd_fit_link$fit + qnorm(0.975) * chd_fit_link$se.fit)
+  )
+
+# the same two layers go on all three figures
+chd_fit_layers <- list(
+  geom_ribbon(
+    data = chd_fit_bands,
+    aes(x = age, ymin = lower, ymax = upper, fill = dibpat),
+    alpha = 0.25,
+    inherit.aes = FALSE,
+    show.legend = FALSE
+  ),
+  geom_line(
+    data = chd_fit_bands,
+    aes(x = age, y = fitted, col = dibpat),
+    linewidth = 1,
+    inherit.aes = FALSE
+  )
+)
+```
+
 {{< slidebreak >}}
 
 #### probability scale
 
-:::{#fig-fitted-probs-chd}
+@fig-fitted-probs-chd shows the [fitted risks](#def-risk-epi).
+Both bands are widest at the oldest ages,
+where the [risks](#def-risk-epi) are highest and the men are fewest.
 
-```{r}
-curve_type_A <- function(x) { # nolint: object_name_linter
-  chd_glm_contrasts |> predict(
-    type = "response",
-    newdata = tibble(age = x, dibpat = "Type A")
-  )
-}
-
-curve_type_B <- function(x) { # nolint: object_name_linter
-  chd_glm_contrasts |> predict(
-    type = "response",
-    newdata = tibble(age = x, dibpat = "Type B")
-  )
-}
-
-chd_plot_probs_2 <-
-  chd_plot_probs +
-  geom_function(
-    fun = curve_type_A,
-    aes(col = "Type A")
-  ) +
-  geom_function(
-    fun = curve_type_B,
-    aes(col = "Type B")
-  )
-print(chd_plot_probs_2)
-```
-
-Fitted CHD [risk](binary-outcome-associations.qmd#def-risk-epi) by age and behavior pattern (probability scale)
-
-:::
+{{< include _subfiles/logistic-regression/_fig-fitted-probs-chd.qmd >}}
 
 {{< slidebreak >}}
 
 #### odds scale
 
-:::{#fig-fitted-odds-chd}
+@fig-fitted-odds-chd shows the same curves and bands on the [odds scale](#def-odds).
 
-```{r}
-
-chd_plot_odds_2 <-
-  chd_plot_odds +
-  geom_function(
-    fun = curve_type_A,
-    aes(col = "Type A")
-  ) +
-  geom_function(
-    fun = curve_type_B,
-    aes(col = "Type B")
-  )
-print(chd_plot_odds_2)
-```
-
-Fitted CHD [odds](binary-outcome-associations.qmd#def-odds) by age and behavior pattern (odds scale)
-
-:::
+{{< include _subfiles/logistic-regression/_fig-fitted-odds-chd.qmd >}}
 
 {{< slidebreak >}}
 
 #### log-odds (logit) scale
 
-:::{#fig-fitted-log-odds}
+@fig-fitted-log-odds shows them on the [log-odds scale](#def-logodds),
+where the [fitted model](@sds:def-fitted-model) is a pair of straight lines.
 
-```{r}
-
-chd_plot_logit_2 <-
-  chd_plot_logit +
-  geom_function(
-    fun = curve_type_A,
-    aes(col = "Type A")
-  ) +
-  geom_function(
-    fun = curve_type_B,
-    aes(col = "Type B")
-  )
-
-print(chd_plot_logit_2)
-```
-
-Fitted CHD [log-odds](binary-outcome-associations.qmd#def-logodds) by age and behavior pattern (log-odds scale)
-
-:::
+{{< include _subfiles/logistic-regression/_fig-fitted-log-odds.qmd >}}

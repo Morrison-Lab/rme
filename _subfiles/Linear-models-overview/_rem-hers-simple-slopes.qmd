@@ -1,0 +1,21 @@
+:::{#rem-hers-simple-slopes}
+#### A package function for the effect in each group
+
+<!-- one-point-remark-ok: one function, and how its output matches the example -->
+
+@exm-hers-lincom gives the effect of hormone therapy among statin users.
+The function [`interactions::sim_slopes()`](https://interactions.jacob-long.com/)
+gives that effect at every level of a second, [categorical covariate](@sds:def-categorical-var) in one call,
+where `pred` is the [covariate](@sds:def-covariate) whose effect we want
+and `modx` is the second covariate:
+
+```{r}
+#| eval: false
+#| code-fold: show
+interactions::sim_slopes(hers_ht, pred = HT, modx = statins, confint = TRUE)
+```
+
+The output has one [estimate](@sds:def-estimate) and one [confidence interval](@sds:def-confidence-interval) for each statin group,
+and the result for `statins = yes` agrees with @exm-hers-lincom.
+The package calls these estimates "simple [slopes](@mds:def-slope)".
+:::

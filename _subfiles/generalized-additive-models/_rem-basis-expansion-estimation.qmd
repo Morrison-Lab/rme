@@ -1,0 +1,8 @@
+::::{#rem-basis-expansion-estimation}
+#### How a basis-expansion model is fit
+
+The basis functions $b_k(\cdot)$ are chosen ahead of time; the
+coefficients $\b_k$ are estimated by least squares (or, more
+generally, by maximum likelihood for a GLM with link
+$g(\E{Y \mid X}) = \b_0 + \sum_k \b_k b_k(X)$).
+::::

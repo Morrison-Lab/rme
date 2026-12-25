@@ -1,0 +1,21 @@
+:::{#fig-fitted-log-odds}
+
+```{r}
+#| label: fitted-log-odds-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the probability of a CHD event against age,
+#|   with the vertical axis spaced in proportion to the log-odds.
+#|   The two fitted curves are straight lines.
+#|   Each shaded band is narrowest near the middle ages
+#|   and widens toward both ends.
+#|   Jagged thin lines and points show the observed proportions.
+print(chd_plot_logit + chd_fit_layers)
+```
+
+[Fitted](#def-fitted-value) CHD [log-odds](#def-logodds)
+by age and behavior pattern,
+on the [log-odds scale](#def-logodds),
+with [pointwise 95% confidence bands](@sds:def-confidence-interval)
+
+:::

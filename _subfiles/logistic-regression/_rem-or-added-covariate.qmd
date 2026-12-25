@@ -1,0 +1,24 @@
+:::{#rem-or-added-covariate}
+
+#### Adding an independent covariate can move the odds ratio away from 1
+
+<!-- one-point-remark-ok: the later paragraphs give the consequence for reporting and further reading on the same point -->
+
+Suppose that a [covariate](Intro-to-GLMs.qmd#def-predictors) is [independent](@pds:def-indpt) of the exposure
+and helps to [predict](Linear-models-overview.qmd#def-predicted-value) the [outcome](Intro-to-GLMs.qmd#def-outcome).
+Adding it to a [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+moves some of the unexplained variation into the model.
+The scale $\sigma$ in @rem-logistic-scale falls, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+and the [odds ratio](binary-outcome-associations.qmd#def-OR) of the exposure moves away from 1,
+even though the covariate does not confound the exposure
+[@norton2018logodds, "Sigma"].
+
+So odds ratios from models with different covariates, or from different studies, are not directly comparable.
+Norton and Dowd recommend average marginal effects, <!-- check-term-links: allow: a marginal effect is a change in the mean, not a marginal distribution -->
+such as a [risk difference](binary-outcome-associations.qmd#def-RD) averaged over the [sample](@sds:def-sample),
+unless the study is a [case-control study](@sds:def-case-control-study)
+[@norton2018logodds, "Conclusions"].
+
+For shorter articles on the same topic, see @norton2018odds and @norton2019marginal.
+
+:::
