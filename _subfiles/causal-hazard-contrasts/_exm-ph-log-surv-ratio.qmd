@@ -32,7 +32,7 @@ sixmp_logs <- sprintf("%.3f", log(round(sixmp_at_ten, 3)))
 to the drug 6-mercaptopurine (6-MP) or to a placebo.
 The [outcome](Intro-to-GLMs.qmd#def-outcome) is the number of weeks until relapse.
 Each child was matched with another child,
-and one of the two was chosen at random to get the drug.
+and one of the two was [chosen at random](@pds:def-random-choice) to get the drug.
 This example ignores the matching to keep the model simple.
 A [Cox model](proportional-hazards-models.qmd#def-ph-model) [estimates](@sds:def-estimate) that the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r round(sixmp_hr, 2)`, 6-MP versus placebo.
 
