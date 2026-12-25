@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 4:09:46 (UTC)
+Last modified: 2026-12-25: 5:34:20 (UTC)
 
 # 1 Introduction
 
@@ -394,6 +394,8 @@ ggpenguins |> print()
 > Figure 4: Palmer penguins - multiple groups
 
 ## 6.6 Modeling non-Gaussian outcomes
+
+[Figure 5](#fig-beetles-mortality) shows an [outcome](#def-outcome) that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
 
 > **NOTE:**
 >
