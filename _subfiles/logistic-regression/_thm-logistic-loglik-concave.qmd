@@ -23,21 +23,21 @@ For any [vector](@lads:def-column-vector) $\vv \in \reals^{p+1}$:
 
 $$
 \ba
-\dims{\tp{\vv}}{1 \times (p+1)} \paren{-\dims{\mX\'}{(p+1) \times \nobs}\dims{\matr{D}}{\nobs \times \nobs}\dims{\mX}{\nobs \times (p+1)}} \dims{\vv}{(p+1) \times 1}
-&= -\qform{\mX\'\matr{D}\mX}{\vv}
+&\dims{\tp{\vv}}{1 \times (p+1)} \paren{-\dims{\mX\'}{(p+1) \times \nobs}\dims{\matr{D}}{\nobs \times \nobs}\dims{\mX}{\nobs \times (p+1)}} \dims{\vv}{(p+1) \times 1}
+\\ &\quad= -\qform{\mX\'\matr{D}\mX}{\vv}
 && \text{(scalar factor)}
-\\ &= -\qform{\mX\'\matr{D}^{1/2}\matr{D}^{1/2}\mX}{\vv}
+\\ &\quad= -\qform{\mX\'\matr{D}^{1/2}\matr{D}^{1/2}\mX}{\vv}
 && \text{(} \matr{D} = \matr{D}^{1/2}\matr{D}^{1/2} \text{)}
-\\ &= -\stprod{\paren{\matr{D}^{1/2}\mX\vv}}
+\\ &\quad= -\stprod{\paren{\matr{D}^{1/2}\mX\vv}}
 && \text{(transpose of a product)}
-\\ &= -\normsq{\matr{D}^{1/2}\mX\vv}
+\\ &\quad= -\normsq{\matr{D}^{1/2}\mX\vv}
 && \text{(squared norm)}
-\\ &\leq 0
+\\ &\quad\leq 0
 && \text{(squares are} \geq 0 \text{)}
 \ea
 $${#eq-logistic-hess-quadratic-form}
 
-The third line uses that $\matr{D}^{1/2}$ is diagonal, hence [symmetric](@lads:def-symmetric-matrix).
+The third step uses that $\matr{D}^{1/2}$ is diagonal, hence [symmetric](@lads:def-symmetric-matrix).
 So $-\llik''(\vb)$ is [positive semidefinite](@lads:def-positive-semidefinite) for every $\vb$.
 Its entries are [continuous](@vcods:def-continuous-several) in $\vb$,
 because each $\pi_i = \expitf{\vx_i \cdot \vb}$ is.
