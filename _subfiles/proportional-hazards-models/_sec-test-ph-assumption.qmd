@@ -17,7 +17,7 @@ The three groups are:
 - acute myeloid leukemia (AML) with a low [risk](@sds:def-outcome-risk) of relapse;
 - AML with a high risk of relapse.
 
-### Ratios of cumulative hazards
+## Ratios of cumulative hazards
 
 The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) gives each group's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz):
 
@@ -70,7 +70,7 @@ The ratio of high-risk to low-risk AML is
 
 {{< slidebreak >}}
 
-### Cumulative hazards on ordinary and logarithmic axes
+## Cumulative hazards on ordinary and logarithmic axes
 
 It is hard to judge by eye whether curves are [proportional](@mds:def-proportional) on ordinary axes, as in @fig-cuhaz-bmt.
 
@@ -89,7 +89,7 @@ although the gap between high-risk and low-risk AML narrows slowly.
 
 {{< slidebreak >}}
 
-### Smoothed hazard functions
+## Smoothed hazard functions
 
 The [hazard](intro-to-survival-analysis.qmd#def-hazard) is the [derivative](@mds:def-derivative) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz),
 but the [Nelson-Aalen estimate](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) is a step function,
@@ -134,14 +134,14 @@ The groups keep the same order until about day 800.
 The [ratio](@mds:def-ratio) of high-risk to low-risk AML shrinks, though:
 it is `r smooth_ratio_at(100)` at day 100 and `r smooth_ratio_at(600)` at day 600.
 Only the low-risk AML group has any events after day `r last_event_day`, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-so the late drops and crossings say nothing about whether the hazards are proportional.
+so the late drops and crossings say nothing about whether the hazards are [proportional](#def-pha).
 
 {{< slidebreak >}}
 
-### Conclusion
+## Conclusion
 
 The three kinds of [graph](@mcs:def-graph) agree.
 The [hazards](intro-to-survival-analysis.qmd#def-hazard) are roughly [proportional](#def-pha),
 and the clearest departure is that the high-risk group's disadvantage shrinks over time.
 Graphs can't tell us whether a departure this large could be due to chance.
-The [Building Cox Models](building-cox-models.qmd#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model.
+The [Building Cox Models](building-cox-models.qmd#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) and ways to change the model. <!-- check-forward-crossrefs: allow: points ahead to the test -->
