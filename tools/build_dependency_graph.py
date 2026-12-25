@@ -14,8 +14,11 @@ Writes JSON (default `<root>/dependency-graph.json`) and prints cycles and
 forward references (a div that uses one defined later on the same page).
 It also records the site's modules, the sidebar sections of `<root>/_quarto-website.yml`
 in reading order, so the site-wide tree can group its boxes by module and page.
+A page that the `render:` list of `<root>/_quarto.yml` or `<root>/_quarto-website.yml`
+excludes with `"!path.qmd"` is left out, since the site does not publish it.
 Stdlib only, so it can run in any notes repo's pre-render step; reading the
-modules needs PyYAML, and without it the graph is written with no modules.
+modules and the excluded pages needs PyYAML, and without it the graph is written
+with no modules and with every page.
 
     python3 tools/build_dependency_graph.py [--root .] [--pages chapters] [--out FILE] [--site lds] [--fail]
 """
@@ -99,20 +102,18 @@ def sidebar_modules(contents):
     return out
 
 
-def modules(root, pages_dir):
-    """The site's modules, from the sidebar of `<root>/_quarto-website.yml`, as JSON records.
+def read_config(config, loses):
+    """The mapping in one Quarto config file, or {} when it is missing or unreadable.
 
-    Only pages directly under `pages_dir` count, named by stem as graph nodes are; a page
-    listed twice stays in its first module.  [] when there is no config or no PyYAML.
+    `loses` ends the warning that says what the graph goes without.
     """
-    config = root / "_quarto-website.yml"
     if not config.exists():
-        return []
+        return {}
     try:
         import yaml
     except ImportError:
-        print("warning: no PyYAML; the graph records no modules", file=sys.stderr)
-        return []
+        print(f"warning: no PyYAML, so {loses}", file=sys.stderr)
+        return {}
 
     class Loader(yaml.SafeLoader):
         """A safe loader that reads a Quarto tag such as `!expr` as no value instead of failing."""
@@ -121,9 +122,34 @@ def modules(root, pages_dir):
     try:
         config_data = yaml.load(config.read_text(encoding="utf-8"), Loader=Loader) or {}
     except yaml.YAMLError as e:
-        print(f"warning: cannot parse {config}, so the graph records no modules: {e}", file=sys.stderr)
-        return []
-    website = config_data.get("website") if isinstance(config_data, dict) else None
+        print(f"warning: cannot parse {config}, so {loses}: {e}", file=sys.stderr)
+        return {}
+    return config_data if isinstance(config_data, dict) else {}
+
+
+def excluded_pages(root):
+    """The paths, relative to `root`, that a `render:` list excludes with `"!path"`.
+
+    A pattern may hold wildcards, as in Quarto's own `render:` list.
+    """
+    out = set()
+    for name in ("_quarto.yml", "_quarto-website.yml"):
+        project = read_config(root / name, "the graph keeps pages that it excludes").get("project")
+        render = project.get("render") if isinstance(project, dict) else None
+        for item in render if isinstance(render, list) else []:
+            pattern = item[1:].strip().lstrip("/") if isinstance(item, str) and item.startswith("!") else ""
+            if pattern:  # Path.glob raises on an empty pattern
+                out.update(p.resolve() for p in root.glob(pattern))
+    return out
+
+
+def modules(root, pages_dir):
+    """The site's modules, from the sidebar of `<root>/_quarto-website.yml`, as JSON records.
+
+    Only pages directly under `pages_dir` count, named by stem as graph nodes are; a page
+    listed twice stays in its first module.  [] when there is no config or no PyYAML.
+    """
+    website = read_config(root / "_quarto-website.yml", "the graph records no modules").get("website")
     sidebar = website.get("sidebar") if isinstance(website, dict) else None
     sidebars = sidebar if isinstance(sidebar, list) else [sidebar or {}]
     contents = [x for sb in sidebars if isinstance(sb, dict) for x in sb.get("contents") or []]
@@ -274,7 +300,10 @@ def key(site, page, id_):
 
 def build(root, site, pages_dir="chapters"):
     # A `_`-prefixed file is an include, never a page: Quarto does not render it.
-    chapters = sorted(p for p in (root / pages_dir).glob("*.qmd") if not p.name.startswith("_"))
+    # Nor does it render a page that the config excludes, so a link to one would be dead.
+    excluded = excluded_pages(root)
+    chapters = sorted(p for p in (root / pages_dir).glob("*.qmd")
+                      if not p.name.startswith("_") and p.resolve() not in excluded)
     pages = {}
     for qmd in chapters:
         pages[qmd.stem] = parse_page(qmd, site)
