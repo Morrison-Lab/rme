@@ -1,0 +1,916 @@
+# Overdispersion and Excess Zeros
+
+Code
+
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
+Count models beyond Poisson regression
+
+Published
+
+Last modified: 2026-12-25: 6:20:11 (UTC)
+
+------------------------------------------------------------------------
+
+# Configuring R
+
+Functions from these packages will be used throughout this document:
+
+Show R code
+
+``` downlit
+library(conflicted) # check for conflicting function definitions
+# printr is not loaded here: it inserts help-file output into markdown output
+library(rmarkdown) # Convert R Markdown documents into a variety of formats.
+library(pander) # format tables for markdown
+library(ggplot2) # graphics
+library(ggfortify) # help with graphics
+library(dplyr) # manipulate data
+library(tibble) # `tibble`s extend `data.frame`s
+library(magrittr) # `%>%` and other additional piping tools
+library(haven) # import Stata files
+library(knitr) # format R output for markdown
+library(tidyr) # Tools to help to create tidy data
+library(plotly) # interactive graphics
+library(dobson) # datasets from Dobson and Barnett 2018
+library(parameters) # format model output tables for markdown
+library(haven) # import Stata files
+library(latex2exp) # use LaTeX in R code (for figures and tables)
+library(fs) # filesystem path manipulations
+library(survival) # survival analysis
+library(survminer) # survival analysis graphics
+library(KMsurv) # datasets from Klein and Moeschberger
+library(parameters) # format model output tables for
+library(webshot2) # convert interactive content to static for pdf
+library(forcats) # functions for categorical variables ("factors")
+library(stringr) # functions for dealing with strings
+library(lubridate) # functions for dealing with dates and times
+# Summarizes key information about statistical objects in tidy tibbles
+library(broom)
+# Provides suite of functions to work with regression model
+# `broom::tidy()` tibbles
+library(broom.helpers)
+```
+
+Here are some R settings I use in this document:
+
+Show R code
+
+``` downlit
+rm(list = ls()) # delete any data that's already loaded into R
+
+conflicts_prefer(dplyr::filter)
+ggplot2::theme_set(
+  ggplot2::theme_bw() +
+    # ggplot2::labs(col = "") +
+    ggplot2::theme(
+      legend.position = "bottom",
+      text = ggplot2::element_text(size = 12, family = "serif")
+    )
+)
+
+knitr::opts_chunk$set(message = FALSE)
+options(digits = 6)
+
+panderOptions("big.mark", ",")
+pander::panderOptions("table.emphasize.rownames", FALSE)
+pander::panderOptions("table.split.table", Inf)
+# use the `filter()` function from dplyr() by default
+conflicts_prefer(dplyr::filter)
+legend_text_size <- 9
+run_graphs <- TRUE
+```
+
+A [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) sets the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [count](https://morrison-lab.github.io/sds/data.html#def-count) equal to its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). Observed counts often vary more than that, and they often include more zeros than a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) allows. The models on this page relax one or both of those assumptions.
+
+> **NOTE:**
+>
+> From the [Models for Count Outcomes](../chapters/count-regression.llms.md) chapter:
+>
+> - the [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) and its [exposure offset](../chapters/count-regression.llms.md#eq-pois-offset)
+> - the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), which the later examples use
+
+This content is adapted from Dobson and Barnett [\[1, Ch. 9\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Ch. 8\]](#ref-vittinghoff2e).
+
+# 1 Over-dispersion
+
+------------------------------------------------------------------------
+
+The [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model **forces** the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) to equal the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) (${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}$). In practice, observational count data frequently exhibit variance substantially larger than the mean (or occasionally smaller, termed underdispersion).
+
+> **NOTE:**
+>
+> **Definition 1 (Overdispersion)** Write $m_{\mathbb{P}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$ and $v_{\mathbb{P}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$ for the conditional mean and variance that a model $\mathbb{P}(Y=y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)$ specifies; for a Poisson model, $v_{\mathbb{P}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = m_{\mathbb{P}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$. Let $\mathbb{P}$ specify $Y$’s conditional mean correctly, so that $m_{\mathbb{P}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $t$. Then $Y$ is **overdispersed** relative to $\mathbb{P}$ if its conditional variance exceeds the one $\mathbb{P}$ specifies at some covariate pattern and exposure:
+>
+> $${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}} > v_{\mathbb{P}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$$
+
+> **NOTE:**
+>
+> *Remark 1* (Why the model must specify the mean correctly). The same-mean requirement is what makes this a statement about dispersion: without it, any model that simply understates the mean would look overdispersed. In practice we detect overdispersion by comparing the conditional empirical variance in a dataset against $v_{\hat{\mathbb{P}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, the variance a *fitted* model predicts.
+
+In Poisson regression, unmodeled heterogeneity, clustering, and omitted predictors all inflate the conditional variance. Where the mean model remains correct, that inflation is overdispersion in the sense of [Definition 1](#def-overdispersion). An omitted predictor may instead — or additionally — misspecify the mean, and to whatever extent it does, the model is failing the correct-mean requirement [Definition 1](#def-overdispersion) imposes, which is a different problem requiring a different remedy. When overdispersion is present but ignored, the point estimates $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ remain consistent, but the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) produced by standard [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) are severely underestimated. This underestimation leads to overly narrow [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and inflated false-positive (type I error) rates during hypothesis testing.
+
+When overdispersion is detected via residual diagnostics (such as the deviance or [Pearson](../chapters/Intro-to-GLMs.llms.md#def-pearson-chisq-glm) $\chi^2$ statistic, divided by its residual degrees of freedom, substantially exceeding 1), practitioners can address it by incorporating missing predictors, using quasipoisson estimation, or fitting a [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression model.
+
+c.f. Dobson and Barnett [\[1\]](#ref-dobson4e) §3.2.1, 7.7, 9.8; Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) §8.1.5; and <https://en.wikipedia.org/wiki/Overdispersion>.
+
+> **NOTE:**
+>
+> [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is named after the (inverse) [link function](../chapters/Intro-to-GLMs.llms.md#sec-why-link). Poisson regression is named after the outcome distribution. This naming convention reflects the strongest (and often most questionable) assumption in each model. In binary data regression, the outcome distribution essentially *must* be [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) (or [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)), but the link function could be [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn), log, identity, probit, or something more unusual. In count data regression, the outcome distribution could have many different shapes, but the link function will probably end up being log, so that covariates have multiplicative effects on the rate.
+
+## 1.1 Negative binomial models
+
+There are alternatives to the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) when [overdispersion](#def-overdispersion) is present. Most notably, the [negative binomial model](https://morrison-lab.github.io/pds/distributions.html#sec-nb-dist).
+
+Diagnostics that reveal [overdispersion](#def-overdispersion) are telling us that the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) violate the standard [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) assumption:
+
+$${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} \tag{1}$$
+
+Ignoring that violation leads to artificially narrow [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) and inflated type I error rates. The [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) serves as a natural generalization of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) for [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). It introduces an overdispersion parameter $\rho$ that allows the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) to exceed the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+
+$${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) + \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)^2}{\rho} \tag{2}$$
+
+We still model $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ as before, which preserves the [rate-ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns) interpretation of the [regression coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+
+> **NOTE:**
+>
+> **Definition 2 (Negative binomial regression model)** A **negative binomial regression model** for a count outcome $Y$ with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and exposure magnitude $T$ assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) with the same mean function as the [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg),
+>
+> $${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$$
+>
+> and with variance
+>
+> $${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) + \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)^2}{\rho} \tag{3}$$
+>
+> for an overdispersion parameter $\rho > 0$ that does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ or $t$.
+
+> **NOTE:**
+>
+> **Example 1 (Negative binomial variance)** Suppose a negative binomial regression model ([Definition 2](#def-nb-reg)) has $\rho = 2$, and that at some covariate pattern and exposure the mean count is $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = 4$. By [Equation 3](#eq-nb-reg-var):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}
+> &= 4 + \frac{4^2}{2}
+> && \text{(substitute } \mu = 4 \text{ and } \rho = 2 \text{)} \\
+> &= 4 + 8
+> && \text{(square and divide)} \\
+> &= 12
+> && \text{(add)}
+> \end{aligned}$$
+>
+> A Poisson regression model with the same mean would specify variance $4$, so this negative binomial model allows three times as much variance at this mean. At a covariate pattern with mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = 1$, the same model gives variance $1 + 1^2 / 2 = 1.5$, only $1.5$ times the Poisson variance: the extra variance $\mu^2 / \rho$ grows faster than the mean, so negative binomial overdispersion is largest where counts are large. As $\rho \to \infty$, $\mu^2 / \rho \to 0$ and the variance approaches the Poisson variance $\mu$.
+
+The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Equation 3](#eq-nb-reg-var) arises naturally when each [count](https://morrison-lab.github.io/sds/data.html#def-count) is [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) but its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) varies randomly between [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), for example because of unmeasured heterogeneity.
+
+> **NOTE:**
+>
+> **Theorem 1 (Moments of a Poisson mixture)** Let $\Lambda$ be a positive random variable with mean $\mu$ and variance $\mu^2 / \rho$, for constants $\mu > 0$ and $\rho > 0$, and suppose that, given $\Lambda$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean $\Lambda$: $Y \mid \Lambda \sim \operatorname{Pois}(\Lambda)$. Then:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu,
+> \qquad
+> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \mu + \frac{\mu^2}{\rho}
+> \tag{4}$$
+>
+> which are the mean and the variance [Equation 3](#eq-nb-reg-var) that a negative binomial regression model ([Definition 2](#def-nb-reg)) specifies for a covariate pattern and exposure with mean $\mu$.
+
+> **NOTE:**
+>
+> *Proof*. A Poisson distribution’s mean and variance both equal its mean parameter, so ${\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}} = \Lambda$ and ${\operatorname{Var}\mathopen{}\left(Y \mid \Lambda\right)\mathclose{}} = \Lambda$. By the [law of total expectation](https://morrison-lab.github.io/pds/expectation.html#thm-lie):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}}\right]\mathclose{}}
+> && \text{(law of total expectation)} \\
+> &= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}}
+> && \text{(Poisson mean)} \\
+> &= \mu
+> && \text{(mean of } \Lambda \text{)}
+> \end{aligned}$$
+>
+> By the [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid \Lambda\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}}\right)\mathclose{}}
+> && \text{(law of total variance)} \\
+> &= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\Lambda\right)\mathclose{}}
+> && \text{(Poisson mean and variance)} \\
+> &= \mu + \frac{\mu^2}{\rho}
+> && \text{(moments of } \Lambda \text{)}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 2 (Simulating a Poisson mixture)** In [Example 1](#exm-nb-reg), $\mu = 4$ and $\rho = 2$. By [Theorem 1](#thm-nb-mixture-moments), any positive $\Lambda$ with mean $4$ and variance $4^2 / 2 = 8$ mixes Poisson counts into counts with mean $4$ and variance $4 + 8 = 12$, matching [Example 1](#exm-nb-reg). The first term, $4$, is the Poisson variation around each $\Lambda$; the second term, $8$, is the variation of $\Lambda$ itself.
+>
+> We can check this result by simulation, drawing $\Lambda$ from a distribution with mean $4$ and variance $8$ and then drawing $Y$ given $\Lambda$:
+>
+> Show R code
+>
+> ``` downlit
+> set.seed(1)
+> nb_lambda <- rgamma(1e6, shape = 2, rate = 0.5)
+> c(mean = mean(nb_lambda), var = var(nb_lambda))
+> #>    mean     var 
+> #> 3.99669 7.99230
+> nb_y <- rpois(1e6, nb_lambda)
+> c(mean = mean(nb_y), var = var(nb_y))
+> #>     mean      var 
+> #>  3.99456 11.96287
+> ```
+>
+> The simulated $\Lambda$ values have sample mean about $4$ and variance about $8$, and the simulated counts have sample mean about $4$ and variance about $12$, three times the variance of Poisson counts with the same mean.
+
+## 1.2 Example: needle-sharing model extensions
+
+We return to the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), and prepare its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the same way:
+
+Show R code
+
+``` downlit
+library(tidyverse)
+library(haven)
+needles <-
+  here::here("inst/extdata/needle_sharing.dta") |>
+  read_dta() |>
+  as_tibble() |>
+  mutate(
+    hivstat = hivstat |>
+      case_match(1 ~ "HIV+", 0 ~ "HIV-") |>
+      factor() |>
+      relevel(ref = "HIV-"),
+    polydrug = polydrug |>
+      case_match(1 ~ "multiple drugs used", 0 ~ "one drug used") |>
+      factor() |>
+      relevel(ref = "one drug used"),
+    homeless = homeless |>
+      case_match(1 ~ "homeless", 0 ~ "not homeless") |>
+      factor() |>
+      relevel(ref = "not homeless"),
+    sexabuse = sexabuse |>
+      case_match(1 ~ "yes", 0 ~ "no") |>
+      factor() |>
+      relevel(ref = "no"),
+    ethn = ethn |>
+      factor() |>
+      forcats::fct_lump_min(min = 5, other_level = "Other") |>
+      relevel(ref = "White"),
+    sex = sex |> factor() |> relevel(ref = "M")
+  ) |>
+  labelled::set_variable_labels(
+    "id" = "Participant identifier",
+    "sex" = "Biological sex (reference = Male)",
+    "ethn" = "Self-reported ethnicity (reference = White; n<5 lumped to Other)",
+    "age" = "Age at first interview (years)",
+    "dprsn_dx" = "Depression diagnosis indicator",
+    "sexabuse" = "History of sexual abuse (1 = yes, 0 = no)",
+    "shared_syr" = "Number of shared syringes (in 30 days)",
+    "hivstat" = "HIV serostatus (reference = HIV-)",
+    "hplsns" = "Hopelessness score",
+    "nivdu" = "Number of injections (in 30 days)",
+    "shsyryn" = "Shared syringe? (1 = yes, 0 = no)",
+    "sqrtnivd" = "sqrt(No. of injections in 30 days)",
+    "logshsyr" = "log(No. of shared needles)",
+    "polydrug" = "Multiple non-injection drugs used?",
+    "sqrtninj" = "sqrt(No. of injections in 30 days); duplicate of sqrtnivd",
+    "homeless" = "Homeless? (reference = not homeless)",
+    "shsyr" = "Shared needles (30 days); sparse duplicate of shared_syr"
+  )
+```
+
+remove singleton observation with sex == Trans
+
+``` downlit
+needles <- needles |> filter(sex != "Trans")
+```
+
+The [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) and its predicted [counts](https://morrison-lab.github.io/sds/data.html#def-count) are also the same as before:
+
+Show R code
+
+``` downlit
+glm1 <- glm(
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  family = stats::poisson,
+  data = needles
+)
+```
+
+Show R code
+
+``` downlit
+# Predicted expected counts across age for the two homelessness groups,
+# holding the other covariates at their reference levels (hplsns at its
+# median). The model has no offset, so exponentiating the linear
+# predictor gives the expected number of shared syringes directly.
+ref_lvl <- function(v, model) levels(model$model[[v]])[1]
+pred_grid <- expand.grid(
+  age = seq(min(glm1$model$age), max(glm1$model$age), length.out = 100),
+  homeless = levels(glm1$model$homeless),
+  sex = ref_lvl("sex", glm1),
+  ethn = ref_lvl("ethn", glm1),
+  polydrug = ref_lvl("polydrug", glm1),
+  hivstat = ref_lvl("hivstat", glm1),
+  sexabuse = ref_lvl("sexabuse", glm1),
+  hplsns = median(glm1$model$hplsns)
+)
+pred_link <- predict(glm1, newdata = pred_grid, type = "link", se.fit = TRUE)
+pred_grid$shared_syr <- exp(pred_link$fit)
+# 95% intervals are computed on the log scale, then exponentiated:
+pred_grid$lower <- exp(pred_link$fit - 1.96 * pred_link$se.fit)
+pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
+```
+
+To evaluate whether [overdispersion](#def-overdispersion) distorts inference in the needle-sharing dataset, we fit a [negative binomial regression model](#def-nb-reg) with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) as the baseline [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), and compare its coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) against that [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg).
+
+Show R code
+
+``` downlit
+# fit the negative binomial model by direct maximum likelihood,
+# with the same covariates as the Poisson model `glm1`
+glm1_nb <- glmmTMB::glmmTMB(
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  family = glmmTMB::nbinom2,
+  data = needles
+)
+```
+
+We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[3\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[4\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 3](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
+
+Show R code
+
+``` downlit
+# show the log-mean coefficients, on the same scale as the comparison table
+glm1_nb |>
+  parameters() |>
+  print_md()
+```
+
+> **NOTE:**
+>
+> | Parameter                        | Log-Mean |  SE  |     95% CI     |   z   |   p   |
+> |:---------------------------------|:--------:|:----:|:--------------:|:-----:|:-----:|
+> | (Intercept)                      |   3.52   | 3.18 | (-2.71, 9.76)  | 1.11  | 0.268 |
+> | homeless \[homeless\]            |   2.02   | 0.90 |  (0.25, 3.79)  | 2.24  | 0.025 |
+> | age                              |  -0.09   | 0.06 | (-0.20, 0.03)  | -1.44 | 0.151 |
+> | sex \[F\]                        |  -0.35   | 1.16 | (-2.62, 1.92)  | -0.30 | 0.762 |
+> | ethn \[AA\]                      |   0.27   | 1.15 | (-1.98, 2.52)  | 0.24  | 0.814 |
+> | ethn \[Hispanic\]                |   2.41   | 2.15 | (-1.80, 6.62)  | 1.12  | 0.262 |
+> | ethn \[Other\]                   |  -1.94   | 2.11 | (-6.07, 2.20)  | -0.92 | 0.359 |
+> | polydrug \[multiple drugs used\] |  -3.77   | 1.79 | (-7.28, -0.26) | -2.11 | 0.035 |
+> | hivstat \[HIV+\]                 |  -2.67   | 1.74 | (-6.09, 0.75)  | -1.53 | 0.126 |
+> | sexabuse \[yes\]                 |  -2.13   | 1.33 | (-4.74, 0.47)  | -1.61 | 0.108 |
+> | hplsns                           |  -0.01   | 0.10 | (-0.20, 0.18)  | -0.10 | 0.918 |
+>
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> | Parameter   | Coefficient |    95% CI    |
+> |:------------|:-----------:|:------------:|
+> | (Intercept) |    0.09     | (0.05, 0.15) |
+>
+> \# Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> Table 1: Negative binomial model for needle-sharing data
+
+------------------------------------------------------------------------
+
+Evaluating the estimated parameters across models reveals how accounting for overdispersion affects inference. The coefficient for homelessness, the exposure of interest, changes little between the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) and [negative binomial models](#def-nb-reg), while several adjustment [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) shift substantially, and some change sign. The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) standard errors are several times the Poisson standard errors, reflecting the excess variability of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
+
+Show R code
+
+``` downlit
+tibble(
+  Parameter = names(coef(glm1)),
+  `Poisson Coef` = coef(glm1),
+  `Poisson SE` = summary(glm1)$coefficients[, "Std. Error"],
+  `NB Coef` = glmmTMB::fixef(glm1_nb)$cond,
+  `NB SE` = summary(glm1_nb)$coefficients$cond[, "Std. Error"]
+) |>
+  pander::pander()
+```
+
+> **NOTE:**
+>
+> |          Parameter          | Poisson Coef | Poisson SE | NB Coef  |  NB SE  |
+> |:---------------------------:|:------------:|:----------:|:--------:|:-------:|
+> |         (Intercept)         |    1.306     |   0.3649   |  3.523   |  3.182  |
+> |      homelesshomeless       |    1.799     |   0.1676   |  2.022   | 0.9025  |
+> |             age             |   -0.0436    |  0.009183  | -0.0859  | 0.05984 |
+> |            sexF             |    0.8835    |   0.1479   | -0.3503  |  1.156  |
+> |           ethnAA            |    0.9525    |   0.1858   |  0.2699  |  1.149  |
+> |        ethnHispanic         |    0.5775    |   0.3183   |  2.409   |  2.148  |
+> |          ethnOther          |   0.03598    |   0.3933   |  -1.936  |  2.111  |
+> | polydrugmultiple drugs used |    -1.676    |   0.3062   |  -3.773  |  1.792  |
+> |         hivstatHIV+         |    -2.179    |   0.4617   |  -2.669  |  1.745  |
+> |         sexabuseyes         |    -1.474    |   0.3132   |  -2.135  |  1.328  |
+> |           hplsns            |   -0.03147   |  0.01423   | -0.01003 | 0.0979  |
+>
+> Table 2: Poisson vs. Negative Binomial regression estimates
+
+[Figure 1](#fig-needles-pois-nb) shows what the larger [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) mean for the [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) curves. Both models use the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), but the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) bands are much wider, because that model allows for the extra variation in the [counts](https://morrison-lab.github.io/sds/data.html#def-count).
+
+Show R code
+
+``` downlit
+nb_link <- predict(
+  glm1_nb,
+  newdata = pred_grid,
+  type = "link",
+  se.fit = TRUE
+)
+
+bands_pois_nb <- dplyr::bind_rows(
+  "Poisson" = pred_grid,
+  "Negative binomial" = pred_grid |>
+    dplyr::mutate(
+      shared_syr = exp(nb_link$fit),
+      lower = exp(nb_link$fit - 1.96 * nb_link$se.fit),
+      upper = exp(nb_link$fit + 1.96 * nb_link$se.fit)
+    ),
+  .id = "model"
+) |>
+  dplyr::mutate(model = factor(model, c("Poisson", "Negative binomial")))
+```
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> ggplot(bands_pois_nb) +
+>   aes(x = age, y = shared_syr) +
+>   geom_ribbon(
+>     aes(ymin = lower, ymax = upper, fill = homeless),
+>     alpha = 0.2
+>   ) +
+>   geom_line(aes(colour = homeless), linewidth = 1) +
+>   facet_wrap(~model) +
+>   scale_y_continuous(
+>     transform = "pseudo_log",
+>     breaks = c(0, 1, 3, 10, 30, 100, 300, 1000)
+>   ) +
+>   labs(
+>     x = "Age at first interview (years)",
+>     y = "Expected shared syringes (30 days)",
+>     colour = "Housing status",
+>     fill = "Housing status"
+>   ) +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![](overdispersion-excess-zeros_files/figure-html/needles-pois-nb-bands-1.png)](overdispersion-excess-zeros_files/figure-html/needles-pois-nb-bands-1.png "Figure 1: Expected needle sharing by age and housing status in the Poisson and negative binomial models, with pointwise 95% confidence bands. The other categorical covariates are at their reference levels, and the hopelessness score is at its median. The vertical axis is close to a log scale, because the tops of the bands go from under 1 to over 1,000.")
+>
+> Figure 1: [Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) needle sharing by age and housing status in the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) and [negative binomial models](#def-nb-reg), with pointwise 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands. The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level), and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median). The vertical axis is close to a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale, because the tops of the bands go from under 1 to over 1,000.
+
+## 1.3 Quasipoisson regression
+
+> **NOTE:**
+>
+> **Definition 3 (Quasipoisson regression)** **Quasipoisson regression** assumes the Poisson regression mean function ${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ and the variance function
+>
+> $${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}} = \theta \, \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$$
+>
+> for a dispersion parameter $\theta > 0$, without assuming a full distribution for $Y$. It estimates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with the Poisson regression estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and estimates $\theta$ by the [Pearson](../chapters/Intro-to-GLMs.llms.md#def-pearson-chisq-glm) $\chi^2$ statistic divided by its residual degrees of freedom:
+>
+> $$\hat{\theta}\stackrel{\text{def}}{=}\frac{1}{n - (p + 1)} \sum_{i=1}^n\frac{(y_i - \hat{\mu}_i)^2}{\hat{\mu}_i}
+> \tag{5}$$
+>
+> where $n$ is the number of observations and $p + 1$ is the number of estimated coefficients (an intercept and $p$ covariate coefficients). The quasipoisson standard error of each $\hat{\beta}_j$ is the Poisson regression standard error multiplied by $\sqrt{\hat{\theta}}$.
+
+> **NOTE:**
+>
+> **Example 3 (Quasipoisson standard errors)** Suppose a Poisson regression model with an intercept and $p = 2$ covariates is fit to $n = 50$ observations, the Pearson $\chi^2$ statistic is $94$, and the Poisson regression standard error of $\hat{\beta}_1$ is $0.10$. By [Equation 5](#eq-quasipoisson-theta):
+>
+> $$\begin{aligned}
+> \hat{\theta}
+> &= \frac{94}{50 - (2 + 1)}
+> && \text{(substitute)} \\
+> &= \frac{94}{47}
+> && \text{(subtract)} \\
+> &= 2
+> && \text{(divide)}
+> \end{aligned}$$
+>
+> so the quasipoisson standard error of $\hat{\beta}_1$ is
+>
+> $$\begin{aligned}
+> \sqrt{\hat{\theta}} \cdot 0.10
+> &= \sqrt{2} \cdot 0.10
+> && \text{(scale the Poisson standard error)} \\
+> &\approx 0.141
+> && \text{(evaluate)}
+> \end{aligned}$$
+>
+> The point estimate $\hat{\beta}_1$ does not change, but its 95% confidence interval becomes $\sqrt{2} \approx 1.41$ times as wide. If $\hat{\theta}$ had been close to $1$, the quasipoisson and Poisson standard errors would nearly agree.
+
+Another way to handle overdispersion — rather than switching to the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) distributional family — is the quasipoisson approach. It assumes less *model structure* than the negative binomial does: rather than committing to a complete probability distribution and estimating by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), it assumes only the mean-variance relationship ${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}} = \theta \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, for a dispersion parameter $\theta$. It pairs that single assumption with a moment-based *inference method*, estimating $\theta$ from the [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm).
+
+While point estimates for regression coefficients $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ remain identical to standard Poisson regression, their estimated [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are scaled by $\sqrt{\hat{\theta}}$. This approach provides valid standard errors and $p$-values when overdispersion is multiplicative. That validity comes from the assumed mean-variance relationship itself. A sandwich (robust) variance estimator also uses the residuals, but it does not require the model’s variance function to be correct; it accumulates the squared residuals across observations instead of scaling the variance formula the model supplied. Its validity therefore does not depend on that variance function being the right one, only on the mean model being approximately correct [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) for linear regression, [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) for the generalized linear model case. The quasipoisson scaling has no such guarantee: its single $\hat{\theta}$ is estimated under the assumption of proportionality, so if the variance is not proportional to the mean, the scaled standard errors are simply wrong.
+
+Robust standard errors are not a free improvement, though. For linear regression, Vittinghoff et al. [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) reports simulations in which robust standard errors can be too small in samples as large as 250 observations, and recommends the more conservative HC3 estimator at those sizes. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
+
+The quasipoisson approach is simpler to implement than the negative binomial model, but provides less information than a full negative binomial [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik): it does not specify a full parametric distribution for [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) or model likelihood comparisons.
+
+See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementation details.
+
+# 2 Zero-inflation
+
+## 2.1 Models for zero-inflated counts
+
+> **NOTE:**
+>
+> **Definition 4 (Zero-inflated Poisson regression model)** A **zero-inflated Poisson regression model** for a count outcome $Y$ with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and exposure magnitude $T$ assumes a latent binary variable $Z$ such that:
+>
+> - $\mathbb{P}(Z = 1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t) = \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\operatorname{expit}(\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p)$ for every $t$;
+> - if $Z = 1$, then $Y = 0$;
+> - if $Z = 0$, then $Y$ follows the [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg): $Y \mid Z = 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t \sim \operatorname{Pois}(\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t))$, with $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$.
+>
+> Observations with $Z = 1$ are called **structural zeros**.
+
+[Definition 4](#def-zip-reg) assumes a latent (unobserved) [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary), $Z$, which we model using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
+
+$$\begin{aligned}
+\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+&\stackrel{\text{def}}{=}\mathbb{P}(Z=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\\
+&= \operatorname{expit}(\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p)
+\end{aligned}$$
+
+The model makes $Z$ depend on the covariates alone, not on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$, so $\mathbb{P}(Z=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) = \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for every $t$ — that is, $Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
+
+According to this model, if $Z=1$, then $Y$ will always be zero, regardless of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $T$:
+
+$$\mathbb{P}(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) = 1$$
+
+Otherwise (if $Z=0$), $Y$ follows a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), conditional on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $T$, as in a standard Poisson regression model.
+
+Throughout this section, abbreviate $\pi \stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}$. Since the $Z=0$ arm is an ordinary Poisson regression model, $\mu_0 = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ by the [Poisson regression mean](../chapters/count-regression.llms.md#eq-mean-poisson), which is strictly positive whenever $t > 0$.
+
+Even though we never observe $Z$, we can estimate the parameters $\gamma_0, \dots, \gamma_p$ via [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle):
+
+$$\begin{aligned}
+\mathbb{P}(Y=y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)
+&= \mathbb{P}(Y=y, Z=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+&\phantom{={}} + \mathbb{P}(Y=y, Z=0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+&\quad \text{(by Law of Total Probability)}
+\end{aligned}$$
+
+where $$\begin{aligned}
+\mathbb{P}(Y=y, Z=z \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)
+&= \mathbb{P}(Y=y \mid Z=z, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \mathbb{P}(Z=z \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \\
+&\quad \text{(with } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+\end{aligned}$$
+
+> **NOTE:**
+>
+> **Exercise 1** Expand $\mathbb{P}(Y=0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)$, $\mathbb{P}(Y=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)$, and $\mathbb{P}(Y=y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)$ into expressions involving $\pi$ and $\mu_0$.
+
+> **NOTE:**
+>
+> *Solution 1*. $\mathbb{P}(Y=0)$: $Y=0$ occurs either because $Z=1$ (always zero) or because $Z=0$ and the Poisson draw equals 0:
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y=0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)
+> &= \pi \, \mathbb{P}(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+> &\phantom{={}} + (1-\pi) \, \mathbb{P}(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+> &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
+> &= \pi \cdot 1 + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
+> &\quad \text{(substituting the two conditional PMFs)} \\
+> &= \pi + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
+> &\quad \text{(simplifying arithmetic)}
+> \end{aligned}$$
+>
+> $\mathbb{P}(Y=1)$: $Z=1$ can never produce $Y=1$, so:
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)
+> &= \pi \, \mathbb{P}(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+> &\phantom{={}} + (1-\pi) \, \mathbb{P}(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+> &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
+> &= \pi \cdot 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
+> &\quad \text{(since } \mathbb{P}(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)=0\text{)} \\
+> &= (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
+> &\quad \text{(simplifying arithmetic)}
+> \end{aligned}$$
+>
+> $\mathbb{P}(Y=y)$ for $y \geq 1$: Identical reasoning gives:
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y=y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)
+> &= \pi \, \mathbb{P}(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+> &\phantom{={}} + (1-\pi) \, \mathbb{P}(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) \\
+> &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
+> &= \pi \cdot 0 + (1-\pi) \frac{\mu_0^y {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
+> &\quad \text{(since } \mathbb{P}(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t)=0 \text{ for } y \geq 1\text{)} \\
+> &= (1-\pi) \frac{\mu_0^y {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
+> &\quad \text{(simplifying arithmetic)}
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (Probability mass function of the zero-inflated Poisson model)** In a zero-inflated Poisson regression model ([Definition 4](#def-zip-reg)), let $\pi \stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbb{P}(Z=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the probability of a structural zero, and let $\mu_0 \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}$ be the mean count in the $Z=0$ arm. Then:
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y=0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) &= \pi + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> \\
+> \mathbb{P}(Y=y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t) &= (1-\pi) \frac{\mu_0^y {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+> \quad \text{for } y \geq 1
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> *Proof*. This proof is the solution to [Exercise 1](#exr-zinf-pmf), worked in [Solution 1](#sol-zinf-pmf).
+
+> **NOTE:**
+>
+> **Example 4 (Zero-inflated Poisson probabilities for the first few counts)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 4](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. The code below applies [Theorem 2](#thm-zip-pmf) to the counts 0 through 3, and compares the result with a direct mixture of the two arms:
+>
+> Show R code
+>
+> ``` downlit
+> zip_pi <- 0.3
+> zip_mu0 <- 2
+> zip_y <- 0:3
+> zip_pmf <- ifelse(
+>   zip_y == 0,
+>   zip_pi + (1 - zip_pi) * exp(-zip_mu0),
+>   (1 - zip_pi) * zip_mu0^zip_y * exp(-zip_mu0) / factorial(zip_y)
+> )
+> zip_mixture <- zip_pi * (zip_y == 0) + (1 - zip_pi) * dpois(zip_y, zip_mu0)
+> ```
+>
+> The probabilities of 0, 1, 2 and 3 events are 0.395, 0.189, 0.189, 0.126, and the direct mixture gives 0.395, 0.189, 0.189, 0.126, so the two agree.
+
+> **NOTE:**
+>
+> **Exercise 2** Derive the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$, conditional on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T=t$, as functions of $\pi$ and $\mu_0$.
+
+> **NOTE:**
+>
+> *Solution 2*. **Expected value.** By the [Law of Total Expectation](https://morrison-lab.github.io/pds/expectation.html#thm-conditional-lie) (conditioning on $Z$, within the subpopulation $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\}$):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}
+> &= \pi \, {\mathbb{E}\mathopen{}\left[Y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}} \\
+> &\phantom{={}} + (1-\pi) \, {\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}} \\
+> &\quad \text{(by Law of Total Expectation; } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
+> &= 0 \cdot \pi + \mu_0 (1-\pi) \\
+> &\quad \text{(substituting the conditional means)} \\
+> &= (1-\pi) \mu_0 \\
+> &\quad \text{(simplifying arithmetic)}
+> \end{aligned}$$
+>
+> The substitution ${\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}} = \mu_0$ follows immediately from the definition of $\mu_0$.
+>
+> **Variance.** Within this derivation, write ${\mathbb{E}\mathopen{}\left[\,\cdot \mid Z\right]\mathclose{}}$ and ${\operatorname{Var}\mathopen{}\left(\cdot \mid Z\right)\mathclose{}}$ for the moments conditional on $Z$ **and** on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t$; the outer operators keep their conditioning explicit. By the [Law of Total Variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid Z\right)\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}} \\
+> &\phantom{={}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}} \\
+> &\quad \text{(by Law of Total Variance)}
+> \end{aligned}$$
+>
+> For the expected conditional variance term, note that
+>
+> $${\operatorname{Var}\mathopen{}\left(Y \mid Z=1\right)\mathclose{}} = 0 \quad\text{and}\quad {\operatorname{Var}\mathopen{}\left(Y \mid Z=0\right)\mathclose{}} = \mu_0$$
+>
+> since the $Z=0$ arm is Poisson, so:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid Z\right)\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}
+> &= \pi \, {\operatorname{Var}\mathopen{}\left(Y \mid Z=1\right)\mathclose{}} + (1-\pi) \, {\operatorname{Var}\mathopen{}\left(Y \mid Z=0\right)\mathclose{}} \\
+> &\quad \text{(expectation over } Z\text{; } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
+> &= 0 \cdot \pi + \mu_0 (1-\pi) \\
+> &\quad \text{(substituting the conditional variances)} \\
+> &= (1-\pi)\mu_0 \\
+> &\quad \text{(simplifying arithmetic)}
+> \end{aligned}$$
+>
+> For the variance of conditional expectation term, ${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}$ takes value 0 (with probability $\pi$) or $\mu_0$ (with probability $1-\pi$), so:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}
+> &= \pi \mathopen{}\left(0 - (1-\pi)\mu_0\right)\mathclose{}^2 + (1-\pi) \mathopen{}\left(\mu_0 - (1-\pi)\mu_0\right)\mathclose{}^2 \\
+> &\quad \text{(variance over } Z\text{; } Z \perp\!\!\!\perp T \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
+> &= \pi(1-\pi)^2 \mu_0^2 + (1-\pi)\pi^2 \mu_0^2 \\
+> &\quad \text{(expanding squared terms)} \\
+> &= \pi(1-\pi)\mu_0^2 \mathopen{}\left[(1-\pi) + \pi\right]\mathclose{} \\
+> &\quad \text{(factoring)} \\
+> &= \pi(1-\pi)\mu_0^2 \\
+> &\quad \text{(since } (1-\pi) + \pi = 1\text{)}
+> \end{aligned}$$
+>
+> Combining both terms gives:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}
+> &= (1-\pi)\mu_0 + \pi(1-\pi)\mu_0^2 \\
+> &\quad \text{(summing expected variance and variance of expectation)} \\
+> &= (1-\pi)\mu_0 \mathopen{}\left(1 + \pi\mu_0\right)\mathclose{} \\
+> &\quad \text{(factoring out } (1-\pi)\mu_0\text{)}
+> \end{aligned}$$
+>
+> The logistic model puts $\pi$ strictly between 0 and 1, since $\operatorname{expit}$ never attains its limits, and $\mu_0 = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} > 0$ whenever $t > 0$. Then $1 + \pi\mu_0 > 1$, so
+>
+> $$(1-\pi)\mu_0 (1+\pi\mu_0) > (1-\pi)\mu_0 = {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}$$
+>
+> and a zero-inflated count model is [overdispersed](#def-overdispersion) relative to a Poisson model with the same mean, at every covariate pattern with positive exposure.
+
+> **NOTE:**
+>
+> **Theorem 3 (Mean and variance of the zero-inflated Poisson model)** In a zero-inflated Poisson regression model ([Definition 4](#def-zip-reg)), let $\pi \stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbb{P}(Z=1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the probability of a structural zero, and let $\mu_0 \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}$ be the mean count in the $Z=0$ arm. Then:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}} &= (1-\pi)\mu_0
+> \\
+> {\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}} &= (1-\pi)\mu_0(1+\pi\mu_0)
+> \end{aligned}$$
+
+> **NOTE:**
+>
+> *Proof*. This proof is the solution to [Exercise 2](#exr-zinf-moments), worked in [Solution 2](#sol-zinf-moments).
+
+> **NOTE:**
+>
+> **Example 5 (Zero-inflated Poisson probabilities and moments)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 4](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. By [Theorem 2](#thm-zip-pmf),
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y = 0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t)
+> &= \pi + (1 - \pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> && \text{(zero-inflated PMF at 0)} \\
+> &= 0.3 + 0.7 {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}
+> && \text{(substitute)} \\
+> &\approx 0.3 + 0.7 \cdot 0.135
+> && \text{(} {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 0.135 \text{)} \\
+> &\approx 0.395
+> && \text{(multiply and add)}
+> \end{aligned}$$
+>
+> and by [Theorem 3](#thm-zip-moments),
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}
+> &= (1 - \pi) \mu_0
+> && \text{(zero-inflated mean)} \\
+> &= 0.7 \cdot 2
+> && \text{(substitute)} \\
+> &= 1.4
+> && \text{(multiply)} \\
+> {\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}
+> &= (1 - \pi) \mu_0 (1 + \pi \mu_0)
+> && \text{(zero-inflated variance)} \\
+> &= 1.4 \cdot (1 + 0.3 \cdot 2)
+> && \text{(substitute)} \\
+> &= 1.4 \cdot 1.6
+> && \text{(multiply and add)} \\
+> &= 2.24
+> && \text{(multiply)}
+> \end{aligned}$$
+>
+> A Poisson distribution with the same mean, $1.4$, has variance $1.4$ and $\mathbb{P}(Y = 0) = {\operatorname{exp}\mathopen{}\left\{-1.4\right\}\mathclose{}} \approx 0.247$. The zero-inflated model has both more zeros ($0.395$ versus $0.247$) and a larger variance ($2.24$ versus $1.4$), so it is [overdispersed](#def-overdispersion) relative to that Poisson model.
+
+## 2.2 Zero-inflated models for needle-sharing
+
+Because many participants report zero shared syringes in the past 30 days, we fit a [zero-inflated Poisson (ZIP) model](#def-zip-reg) to distinguish structural non-sharers from [count](https://morrison-lab.github.io/sds/data.html#def-count) variability. [Table 3](#tbl-zeroinf-poisson) gives the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+Show R code
+
+``` downlit
+library(glmmTMB)
+zinf_pois <- glmmTMB(
+  family = "poisson",
+  data = needles,
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  # the zero-inflation submodel uses the exposure, matching Vittinghoff's
+  # `inflate(i.homeless)` (@vittinghoff2e, §8.3.1)
+  ziformula = ~ homeless
+)
+stopifnot(zinf_pois$fit$convergence == 0, zinf_pois$sdr$pdHess)
+
+zinf_pois |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+> **NOTE:**
+>
+> | Parameter                        |  IRR  |  SE  |    95% CI     |   z   |    p    |
+> |:---------------------------------|:-----:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)                      | 0.42  | 0.42 | (0.06, 2.94)  | -0.87 |  0.385  |
+> | homeless \[homeless\]            | 4.13  | 0.90 | (2.70, 6.32)  | 6.54  | \< .001 |
+> | age                              | 1.02  | 0.02 | (0.99, 1.06)  | 1.14  |  0.256  |
+> | sex \[F\]                        | 10.01 | 3.44 | (5.10, 19.63) | 6.70  | \< .001 |
+> | ethn \[AA\]                      | 11.21 | 4.24 | (5.35, 23.51) | 6.40  | \< .001 |
+> | ethn \[Hispanic\]                | 0.62  | 0.25 | (0.28, 1.36)  | -1.20 |  0.230  |
+> | ethn \[Other\]                   | 1.25  | 0.64 | (0.46, 3.42)  | 0.43  |  0.664  |
+> | polydrug \[multiple drugs used\] | 0.98  | 0.50 | (0.36, 2.68)  | -0.03 |  0.974  |
+> | hivstat \[HIV+\]                 | 0.36  | 0.18 | (0.14, 0.97)  | -2.02 |  0.044  |
+> | sexabuse \[yes\]                 | 0.09  | 0.03 | (0.05, 0.18)  | -6.87 | \< .001 |
+> | hplsns                           | 1.05  | 0.03 | (0.99, 1.12)  | 1.66  |  0.096  |
+>
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> | Parameter             | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
+> |:----------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)           |    4.84    | 1.92 | (2.22, 10.55) | 3.97  | \< .001 |
+> | homeless \[homeless\] |    0.53    | 0.27 | (0.20, 1.44)  | -1.24 |  0.216  |
+>
+> \# Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> Table 3: Zero-inflated Poisson model
+
+Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[5\]](#ref-pscl08)).
+
+## 2.3 Zero-inflated negative binomial model
+
+To combine flexible dispersion modeling with zero-inflation, we also fit a zero-inflated negative binomial (ZINB) model. It accounts for both [structural zeros](#def-zip-reg) and extra [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), because the [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) takes the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) for the [counts](https://morrison-lab.github.io/sds/data.html#def-count) that are not structural zeros. [Table 4](#tbl-zeroinf-nb) gives the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+Show R code
+
+``` downlit
+zinf_nb <- glmmTMB(
+  family = nbinom2,
+  data = needles,
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  ziformula = ~ homeless
+)
+stopifnot(zinf_nb$fit$convergence == 0, zinf_nb$sdr$pdHess)
+
+zinf_nb |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+> **NOTE:**
+>
+> | Parameter                        | IRR  |  SE   |        95% CI        |   z   |   p   |
+> |:---------------------------------|:----:|:-----:|:--------------------:|:-----:|:-----:|
+> | (Intercept)                      | 0.58 | 2.93  | (2.76e-05, 12031.38) | -0.11 | 0.914 |
+> | homeless \[homeless\]            | 2.66 | 1.94  |    (0.64, 11.08)     | 1.34  | 0.180 |
+> | age                              | 1.02 | 0.10  |     (0.85, 1.23)     | 0.26  | 0.798 |
+> | sex \[F\]                        | 8.11 | 13.94 |    (0.28, 235.47)    | 1.22  | 0.223 |
+> | ethn \[AA\]                      | 9.40 | 12.29 |    (0.72, 121.95)    | 1.71  | 0.087 |
+> | ethn \[Hispanic\]                | 0.90 | 1.38  |    (0.04, 18.04)     | -0.07 | 0.945 |
+> | ethn \[Other\]                   | 1.46 | 2.97  |    (0.03, 77.95)     | 0.19  | 0.851 |
+> | polydrug \[multiple drugs used\] | 0.79 | 2.02  |  (5.15e-03, 120.47)  | -0.09 | 0.926 |
+> | hivstat \[HIV+\]                 | 0.42 | 0.52  |     (0.04, 4.72)     | -0.70 | 0.481 |
+> | sexabuse \[yes\]                 | 0.09 | 0.09  |     (0.01, 0.65)     | -2.40 | 0.016 |
+> | hplsns                           | 1.03 | 0.12  |     (0.83, 1.29)     | 0.30  | 0.767 |
+>
+> \# Fixed Effects {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> | Parameter             | Odds Ratio |  SE  |    95% CI     |   z   |    p    |
+> |:----------------------|:----------:|:----:|:-------------:|:-----:|:-------:|
+> | (Intercept)           |    4.70    | 1.94 | (2.09, 10.56) | 3.75  | \< .001 |
+> | homeless \[homeless\] |    0.49    | 0.26 | (0.17, 1.40)  | -1.33 |  0.182  |
+>
+> \# Zero-Inflation {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> | Parameter   | Coefficient |    95% CI    |
+> |:------------|:-----------:|:------------:|
+> | (Intercept) |    1.49     | (0.54, 4.09) |
+>
+> \# Dispersion {.cell .caption-top .table .table-sm .table-striped .small}
+>
+> Table 4: Zero-inflated negative binomial model
+
+Both zero-inflated models keep the zero-inflation (structural-zero) submodel parsimonious — just the exposure, `ziformula = ~ homeless` — matching Vittinghoff et al. [\[2\]](#ref-vittinghoff2e)’s `inflate(i.homeless)` \[§8.3.1\].
+
+A richer zero-inflation submodel is poorly identified here. With the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) in particular, the overdispersion parameter and the zero-inflation component both compete to explain the excess zeros. So adding several [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) to the submodel makes the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) fit *separate*: its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) diverge and the exponentiated estimates ([odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR)) run off to $\pm\infty$. Keeping the submodel small avoids that.
+
+# References
+
+\[1\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[2\]
+
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+
+\[3\]
+
+M. E. Brooks *et al.*, “glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling,” *The R Journal*, vol. 9, no. 2, pp. 378–400, 2017, doi: [10.32614/RJ-2017-066](https://doi.org/10.32614/RJ-2017-066).
+
+\[4\]
+
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+
+\[5\]
+
+A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
+
+Back to top
