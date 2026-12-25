@@ -1,0 +1,11 @@
+:::{#rem-exact-meaning}
+#### "Exact" describes how the p-value is computed
+
+The [p-value](@sds:def-p-value) of an [exact test](#def-exact-rate-test) comes from the [distribution](@pds:def-distribution)
+that $D_1$ has, given the [sum](@mds:def-summation) $D_0 + D_1$,
+if the [null hypothesis](@sds:def-null-hypothesis) is true.
+It does not use a large-sample approximation, such as the one in a [Wald test](@sds:def-wald-test).
+The model must still be right.
+If the [counts](@sds:def-count) are [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion), <!-- check-forward-crossrefs: allow: names a way for the model to fail, which the next page defines -->
+the p-value of a count far from its [expected value](@pds:def-expectation) can be too small.
+:::

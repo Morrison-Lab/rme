@@ -1,0 +1,20 @@
+:::{#thm-pois-conditional-binomial}
+#### Given their sum, one of two Poisson counts is binomial
+
+<!-- check-example-placement: allow: the exact test, defined next, uses this result, and exm-exact-rate-test computes it for real data -->
+
+Two groups have [independent](@pds:def-indpt) [counts](@sds:def-count) $D_0 \sim \Pois(\rate_0 T_0)$ and $D_1 \sim \Pois(\rate_1 T_1)$,
+with positive [exposures](@pds:def-exposure) $T_0$ and $T_1$,
+and positive [event rates](@pds:def-event-rate) $\rate_0$ and $\rate_1$.
+Let $\rateratio$ be the [rate ratio](#def-rate-ratio-patterns) $\rate_1 / \rate_0$,
+and let $m$ be a [positive integer](@mcs:def-positive-integer).
+If the two counts add up to $m$,
+then $D_1$ has a [binomial distribution](@pds:def-binomial) with $m$ trials,
+and its success [probability](@pds:def-probability) $\prob$ depends on the event rates only through the rate ratio:
+
+$$
+D_1 \given (D_0 + D_1 = m) \sim \dBin(m, \prob),
+\qquad
+\prob = \frac{\rateratio T_1}{T_0 + \rateratio T_1}
+$$ {#eq-thm-pois-conditional-binomial}
+:::

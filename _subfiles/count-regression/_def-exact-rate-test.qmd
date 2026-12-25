@@ -1,0 +1,17 @@
+:::{#def-exact-rate-test}
+#### Exact test for two rates
+
+<!-- wiktionary-link: no-entry: Exact test for two rates -->
+<!-- wiktionary-link: allow: the cited article defines the p-value of the binomial test that this test applies to two counts -->
+
+Let $d_0$ and $d_1$ be the [observed values](@pds:def-realization) of the [counts](@sds:def-count) $D_0$ and $D_1$ in @thm-pois-conditional-binomial,
+and let $m$ be their [sum](@mds:def-summation) $d_0 + d_1$.
+Let $q(d)$ be the [probability](@pds:def-probability) of $d$ successes in a [binomial distribution](@pds:def-binomial) with $m$ trials
+and success probability $T_1 / (T_0 + T_1)$.
+The **exact test for two rates** is the [test](@sds:sec-hypothesis-tests) of the [null hypothesis](@sds:def-null-hypothesis) $\rateratio = 1$ with this [p-value](@sds:def-p-value) $p$,
+the sum of the probabilities of all counts that are no more probable than $d_1$ [@wikipedia_binomial_test]:
+
+$$
+p \eqdef \sum_{d \in \cb{0, \lds, m} \,:\, q(d) \le q(d_1)} q(d)
+$$ {#eq-exact-rate-test}
+:::
