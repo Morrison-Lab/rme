@@ -1,17 +1,16 @@
 ::: {#exr-prac-coef-interp-smoking}
 #### Interpreting the smoking coefficient
 
-Consider the smoking [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\est{\regcoef}_2$
-of the model in [Exercise @exr-prac-coef-interp].
+Use the model and [estimates](@sds:def-estimate) in @exr-prac-coef-interp.
 
-Interpret $\est{\regcoef}_2$.
+Interpret $\ecoef{C}$.
 :::
 
 {{< slidebreak >}}
 
 ::: {.solution}
 
-$\hat\beta_2 = 6$ mmHg is the estimated mean difference in diastolic blood pressure
+$\ecoef{C} = 6$ mmHg is the [estimated](@sds:def-estimate) mean [difference](Linear-models-overview.qmd#def-coef-interp-procedure) in diastolic blood pressure
 between current smokers and non-smokers of the same age.
 Smokers have, on average, 6 mmHg higher diastolic blood pressure
 than non-smokers of the same age.

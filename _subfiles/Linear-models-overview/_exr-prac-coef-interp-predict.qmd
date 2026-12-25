@@ -1,10 +1,9 @@
 ::: {#exr-prac-coef-interp-predict}
 #### Predicting mean blood pressure
 
-Consider a 50-year-old smoker
-and the model in [Exercise @exr-prac-coef-interp].
+Use the model and [estimates](@sds:def-estimate) in @exr-prac-coef-interp.
 
-Predict mean blood pressure for this smoker. <!-- check-term-links: allow: "Predict" is an instruction here -->
+[Predict](@pds:def-prediction) mean diastolic blood pressure for a 50-year-old smoker.
 :::
 
 {{< slidebreak >}}
@@ -12,7 +11,13 @@ Predict mean blood pressure for this smoker. <!-- check-term-links: allow: "Pred
 ::: {.solution}
 
 $$
-\hat\mu = 55 + 0.4 \times 50 + 6 \times 1 = 55 + 20 + 6 = 81 \text{ mmHg}
-$$
+\ba
+\estmeanf{a = 50, c = 1}
+&= \ecoef{0} + \ecoef{A} \cdot 50 + \ecoef{C} \cdot 1
+\\ &= 55 + 0.4 \cdot 50 + 6 \cdot 1
+\\ &= 55 + 20 + 6
+\\ &= 81 \text{ mmHg}
+\ea
+$$ {#eq-prac-coef-interp-predict}
 
 :::

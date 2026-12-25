@@ -1,17 +1,16 @@
 ::: {#exr-prac-coef-interp-age}
 #### Interpreting the age coefficient
 
-Consider the age [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\est{\regcoef}_1$
-of the model in [Exercise @exr-prac-coef-interp].
+Use the model and [estimates](@sds:def-estimate) in @exr-prac-coef-interp.
 
-Interpret $\est{\regcoef}_1$.
+Interpret $\ecoef{A}$.
 :::
 
 {{< slidebreak >}}
 
 ::: {.solution}
 
-$\hat\beta_1 = 0.4$ mmHg/year is the estimated mean increase in diastolic blood pressure
+$\ecoef{A} = 0.4$ mmHg/year is the [estimated](@sds:def-estimate) mean increase in diastolic blood pressure
 per one-year increase in age,
 holding smoking status constant.
 Or equivalently:
