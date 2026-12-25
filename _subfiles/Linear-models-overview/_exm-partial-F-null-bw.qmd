@@ -1,0 +1,64 @@
+:::{#exm-partial-F-null-bw}
+#### Partial F-statistics in 10,000 simulated birthweight samples
+
+We repeat the [simulation](@sds:def-simulation-study) in @exm-rss-rotated-bw 10,000 times.
+The [reduced model](#def-nested-lm) holds in every simulated [sample](@sds:def-sample),
+so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](@sds:def-null-hypothesis) that is true. <!-- check-term-links: allow: defined in this sentence -->
+
+```{r}
+#| label: partial-F-null-sim
+#| code-fold: true
+set.seed(204)
+n_sim <- 10000
+y_null <- mean_sim +
+  matrix(rnorm(n_bw * n_sim, sd = sigma_sim), nrow = n_bw)
+rss0_null <- colSums(qr.resid(qr(x_full[, 1:3]), y_null)^2)
+rss1_null <- colSums(qr.resid(qr(x_full), y_null)^2)
+df_full <- n_bw - ncol(x_full)
+f_null <- (rss0_null - rss1_null) / (rss1_null / df_full)
+f_crit <- qf(0.95, 1, df_full)
+f_false_pos <- mean(f_null > f_crit)
+```
+
+@fig-partial-F-null-bw compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](@sds:def-f-dist) in @thm-partial-F-null-dist.
+The bars are 0.5 wide,
+because narrower bars would be uneven in the tail, where few simulated values fall.
+
+::: {#fig-partial-F-null-bw}
+
+```{r}
+#| label: partial-F-null-plot
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Histogram of 10,000 simulated F-statistics
+#|   with a density curve and a dashed line at the 5% critical value, 4.35.
+#|   The bars fall steeply from zero and follow the curve closely,
+#|   also to the right of the dashed line.
+plot_null_stats <- function(stats, density_fn, crit, x_label) {
+  ggplot2::ggplot(data.frame(value = stats), ggplot2::aes(x = value)) +
+    ggplot2::geom_histogram(
+      ggplot2::aes(y = ggplot2::after_stat(density)),
+      breaks = seq(0, ceiling(max(stats)), by = 0.5),
+      fill = "gray75", color = "white"
+    ) +
+    ggplot2::geom_function(
+      fun = density_fn, xlim = c(0.02, 10), n = 500, color = "blue"
+    ) +
+    ggplot2::geom_vline(xintercept = crit, linetype = "dashed") +
+    ggplot2::coord_cartesian(xlim = c(0, 10), ylim = c(0, 0.3)) +
+    ggplot2::labs(x = x_label, y = "Density")
+}
+plot_null_stats(
+  f_null, \(x) df(x, 1, df_full), f_crit, "Partial F-statistic"
+)
+```
+
+[Partial F-statistics](#def-partial-F-statistic) from 10,000 simulated birthweight [samples](@sds:def-sample) in which the [reduced model](#def-nested-lm) holds,
+with the [density](@pds:def-pdf) of the [F-distribution](@sds:def-f-dist) with 1 and `r df_full` [degrees of freedom](@sds:def-f-dist) (curve) and its 5% critical value (dashed line).
+The vertical axis stops at 0.3, to show the tail.
+
+:::
+
+At the 5% [significance level](@sds:def-significance-level),
+the [partial F-test](#sec-partial-F-test) rejects $H_0$ in `r round(100 * f_false_pos, 1)`% of the simulated [samples](@sds:def-sample).
+:::
