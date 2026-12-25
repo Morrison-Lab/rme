@@ -5022,7 +5022,7 @@
    "kind": "def",
    "title": "Binned residual",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/multiple-logistic-regression#def-cooks-distance-glm",
@@ -5032,7 +5032,7 @@
    "kind": "def",
    "title": "Cook's distance for a GLM",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-residual-logistic",
@@ -5042,7 +5042,7 @@
    "kind": "def",
    "title": "Deviance residual",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-test",
@@ -5062,7 +5062,7 @@
    "kind": "def",
    "title": "dfbeta",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/multiple-logistic-regression#def-dfbetas",
@@ -5072,7 +5072,7 @@
    "kind": "def",
    "title": "Standardized dfbeta, dfbetas",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow",
@@ -5081,6 +5081,16 @@
    "div": "def-hosmer-lemeshow",
    "kind": "def",
    "title": "Hosmer-Lemeshow test",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow-stat",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "def-hosmer-lemeshow-stat",
+   "kind": "def",
+   "title": "Hosmer-Lemeshow statistic",
    "external": false,
    "position": 6
   },
@@ -5092,7 +5102,7 @@
    "kind": "def",
    "title": "Leverage for a GLM",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt",
@@ -5102,7 +5112,7 @@
    "kind": "def",
    "title": "Likelihood ratio test (LRT)",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt-statistic",
@@ -5112,7 +5122,7 @@
    "kind": "def",
    "title": "Likelihood ratio test statistic",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/multiple-logistic-regression#def-partial-residual",
@@ -5122,7 +5132,7 @@
    "kind": "def",
    "title": "Partial residual",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-residual",
@@ -5132,7 +5142,7 @@
    "kind": "def",
    "title": "Pearson residual",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/multiple-logistic-regression#def-response-residual-logistic",
@@ -5142,7 +5152,7 @@
    "kind": "def",
    "title": "Response residual",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-pearson-residual",
@@ -5152,7 +5162,7 @@
    "kind": "def",
    "title": "Standardized Pearson residual",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/multiple-logistic-regression#def-weighted-hat-matrix-glm",
@@ -5162,7 +5172,7 @@
    "kind": "def",
    "title": "Weighted hat matrix for a GLM",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/multiple-logistic-regression#thm-binned-residual-variance",
@@ -5172,7 +5182,7 @@
    "kind": "thm",
    "title": "The variance of a binned residual is the sum of the outcomes' variances over the squared bin size",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-age-slope",
@@ -10934,6 +10944,10 @@
   ],
   [
    "rme/multiple-logistic-regression#def-hosmer-lemeshow",
+   "rme/multiple-logistic-regression#def-hosmer-lemeshow-stat"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-hosmer-lemeshow-stat",
    "rme/Linear-models-overview#def-fitted-value"
   ],
   [
