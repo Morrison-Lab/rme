@@ -13,6 +13,6 @@ Compute the [residual sum of squares](@sds:def-rss) $\RSS$.
 
 $$
 \RSS = \TSS \times (1 - R^2) = 400 \times (1 - 0.75) = 400 \times 0.25 = 100
-$$
+$$ {#eq-prac-r2-rss-solution}
 
 :::

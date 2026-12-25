@@ -30,6 +30,6 @@ $$
 &= -\frac{n}{2}\logf{2\pi\sigma^2}
    - \frac{\RSS}{2\sigma^2}
 \ea
-$$
+$$ {#eq-prac-linreg-lik-log-solution}
 
 :::
