@@ -10,6 +10,7 @@ planned_se <- function(n, mean0, mean1, dispersion) {
 }
 se_100 <- planned_se(100, mean0 = 10, mean1 = 5, dispersion = 30)
 se_400 <- planned_se(400, mean0 = 10, mean1 = 5, dispersion = 30)
+c(n_100 = se_100, n_400 = se_400)
 ```
 
 Suppose that the [mean](@pds:def-expectation) [counts](@sds:def-count) are 10 and 5, with a dispersion of 30.

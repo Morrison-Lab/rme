@@ -9,6 +9,7 @@ in place of both $\mean_0$ and $\mean_1$ in @eq-thm-count-sample-size.
 mean_all <- (10 + 5) / 2
 z_sum <- qnorm(0.975) + qnorm(0.9)
 n_book <- even_size(2 * 30 * (2 / mean_all) * z_sum^2 / log(5 / 10)^2)
+n_book
 ```
 
 For the trial in @exm-count-sample-size, the shorter version gives `r n_book` people instead of `r n_trial`.

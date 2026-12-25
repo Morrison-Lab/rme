@@ -15,6 +15,7 @@ We repeat the simulation of @exm-count-sample-size with this model:
 set.seed(204)
 power_low <- simulate_power(n_trial, 10, 5, size0 = 10 / 29, size1 = 10 / 29, n_sims = 4000)
 power_high <- simulate_power(n_trial, 10, 5, size0 = 5 / 29, size1 = 5 / 29, n_sims = 4000)
+c(low = power_low, high = power_high)
 ```
 
 - If the variance is 30 times the mean in the group with a mean of 10,

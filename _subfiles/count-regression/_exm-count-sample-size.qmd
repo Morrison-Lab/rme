@@ -16,6 +16,7 @@ size_two_counts <- function(mean0, mean1, dispersion, power = 0.9, alpha = 0.05)
 even_size <- function(n) 2 * ceiling(n / 2)
 n_trial <- even_size(size_two_counts(10, 5, dispersion = 30))
 n_poisson <- even_size(size_two_counts(10, 5, dispersion = 1))
+c(quasipoisson = n_trial, poisson = n_poisson)
 ```
 
 The trial needs `r n_trial` people.
@@ -55,6 +56,7 @@ power_grid$simulated <- vapply(
   mean0 = 10, mean1 = 5, size0 = 10 / 29, size1 = 5 / 29
 )
 power_trial <- power_grid$simulated[power_grid$n == n_trial]
+power_grid
 ```
 
 :::: {#fig-count-sample-size}
