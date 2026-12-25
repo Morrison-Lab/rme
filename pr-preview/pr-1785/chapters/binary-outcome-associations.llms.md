@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-25: 6:20:16 (UTC)
+Last modified: 2026-12-25: 7:35:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -120,7 +120,7 @@ In Epi 203, you have already seen methods for modeling [binary outcomes](https:/
 >
 > **Definition 1 (Risk (incidence proportion, cumulative incidence))**  
 >
-> In epidemiology, the **[risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk)** of an [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) event in a population (or a subgroup of a population) over a specified time period is the probability that a member of that population experiences the event during that period [\[5, Ch. 4\]](#ref-me4):
+> In epidemiology, the **[risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk)** of an [outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) in a population (or a subgroup of a population) over a specified time period is the probability that a member of that population experiences the event during that period [\[5, Ch. 4\]](#ref-me4):
 >
 > $$\pi \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\text{the event occurs during the period}\right)\mathclose{}}$$
 >

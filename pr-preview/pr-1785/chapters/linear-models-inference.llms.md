@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 6:20:16 (UTC)
+Last modified: 2026-12-25: 7:35:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -208,7 +208,7 @@ For Gaussian linear regression, the covariance formula holds exactly rather than
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 3.31085e-07
+> #> [1] 2.65427e-08
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
@@ -840,58 +840,220 @@ bw_lm2 |>
 
 ### 1.3.1 Why are confidence bands narrower near the center of the data?
 
-The confidence bands in [Figure 2](#fig-pred-int) are visibly narrower near the center of the gestational age range. To understand why, consider a [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) with one predictor $a$ (gestational age) and an intercept. The covariate vector for a new observation at age $a$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, a)}^{\top}$, and the general [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) formula for the predicted mean specializes to:
+The confidence bands in [Figure 2](#fig-pred-int) are visibly narrower near the center of the gestational age range. To understand why, we first look at a model with gestational age $a$ as its only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 
-$$\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(\hat\mu(a)\right)\mathclose{}}
-&= \sigma^2\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}({\mathbf{X}}^{\top}\mathbf{X})^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\\
-&= {{\color{red}{\sigma^2 \mathopen{}\left(\frac{1}{n} + \frac{(a - \bar{a})^2}{S_{AA}}\right)\mathclose{}}}}
-\end{aligned}
-\tag{7}$$
+> **NOTE:**
+>
+> **Theorem 4 (In simple linear regression, the variance of the estimated mean grows with the squared distance from the average covariate value)** Suppose that a [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$ holds for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $a_1, \ldots, a_{n}$ that are not all equal. Let ${\bar{a}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^na_i$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of these values, and let $S_{AA} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(a_i - {\bar{a}}\right)\mathclose{}}^{2}$ be their [centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums). Let $\hat{\mu}(a) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, a)}^{\top}$. Then, given the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}$ of this estimated mean is:
+>
+> $${{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}
+> = {{\color{red}{\sigma^2\mathopen{}\left(\frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}\right)\mathclose{}}}}
+> \tag{7}$$
 
-where $\bar{a} = \frac{1}{n}\sum_{i=1}^na_i$ is the sample mean gestational age and $S_{AA} = \sum_{i=1}^n(a_i - \bar{a})^2$ is the total variation in gestational age.
+> **NOTE:**
+>
+> *Proof*. First we write the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ from [Theorem 1](#thm-ols-mean-cov):
+>
+> $$\begin{aligned}
+> {{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}
+> &= {{\operatorname{Var}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(definition of } \hat{\mu}(a) \text{)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(variance of a linear combination)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+> \\
+> &= \sigma^2\,\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times 2}\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{2 \times 2}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{2 \times 1}
+> && \text{(move the scalar } \sigma^2\text{ to the front)}
+> \end{aligned}
+> \tag{8}$$
+>
+> *The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix).* The [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $\mathbf{X}$ are $(1, a_i)$, so:
+>
+> $$\begin{aligned}
+> {\mathbf{X}}^{\top} \mathbf{X}
+> &= \sum_{i=1}^n\begin{pmatrix}1 \\ a_i\end{pmatrix}\begin{pmatrix}1 & a_i\end{pmatrix} % <!-- check-macro-expansions: allow: a column times a row, with age values as entries -->
+> && \text{(sum over the rows of } \mathbf{X}\text{)}
+> \\
+> &= \sum_{i=1}^n\begin{pmatrix}1 & a_i \\ a_i & a_i^2\end{pmatrix}
+> && \text{(multiply)}
+> \\
+> &= \begin{pmatrix}\sum_{i=1}^n1 & \sum_{i=1}^na_i \\ \sum_{i=1}^na_i & \sum_{i=1}^na_i^2\end{pmatrix}
+> && \text{(sum each entry)}
+> \\
+> &= \begin{pmatrix}n& \sum_{i=1}^na_i \\ \sum_{i=1}^na_i & \sum_{i=1}^na_i^2\end{pmatrix}
+> && \text{(} \textstyle\sum_{i=1}^n1 = n\text{)}
+> \\
+> &= \begin{pmatrix}n& n{\bar{a}} \\ n{\bar{a}} & \sum_{i=1}^na_i^2\end{pmatrix}
+> && \text{(} \textstyle\sum_{i=1}^na_i = n{\bar{a}} \text{)}
+> \end{aligned}
+> \tag{9}$$
+>
+> *Its [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).*
+>
+> $$\begin{aligned}
+> {\det\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}
+> &= n\sum_{i=1}^na_i^2 - {\mathopen{}\left(n{\bar{a}}\right)\mathclose{}}^{2}
+> && \text{(determinant of a } 2 \times 2 \text{ matrix)}
+> \\
+> &= n\sum_{i=1}^na_i^2 - n^2{\bar{a}}^2
+> && \text{(square the product)}
+> \\
+> &= n\mathopen{}\left(\sum_{i=1}^na_i^2 - n{\bar{a}}^2\right)\mathclose{}
+> && \text{(factor out } n\text{)}
+> \\
+> &= n\, S_{AA}
+> && \text{(expanded centered sum of squares)}
+> \end{aligned}
+> \tag{10}$$
+>
+> The last step is the [expansion of the centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#lem-sxx-expand). Since the $a_i$ are not all equal, $S_{AA} > 0$, so the determinant is not zero and ${\mathbf{X}}^{\top} \mathbf{X}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix). Its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is:
+>
+> $${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}
+> = \frac{1}{n\, S_{AA}}
+> \begin{pmatrix}\sum_{i=1}^na_i^2 & -n{\bar{a}} \\ -n{\bar{a}} & n\end{pmatrix}
+> \tag{11}$$
+>
+> *The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form).* In the sixth step we substitute $\sum_{i=1}^na_i^2 = S_{AA} + n{\bar{a}}^2$, which is the same [expansion](https://morrison-lab.github.io/sds/correlation-regression.html#lem-sxx-expand) rearranged:
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> &= \frac{1}{n\, S_{AA}}
+> \begin{pmatrix}1 & a\end{pmatrix}
+> \begin{pmatrix}\sum_{i=1}^na_i^2 & -n{\bar{a}} \\ -n{\bar{a}} & n\end{pmatrix}
+> \begin{pmatrix}1 \\ a\end{pmatrix}
+> && \text{(substitute)}
+> \\
+> &= \frac{1}{n\, S_{AA}}
+> \begin{pmatrix}1 & a\end{pmatrix}
+> \begin{pmatrix}\sum_{i=1}^na_i^2 - n{\bar{a}}a \\ -n{\bar{a}} + na\end{pmatrix}
+> && \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\
+> &= \frac{\sum_{i=1}^na_i^2 - n{\bar{a}}a + a\mathopen{}\left(-n{\bar{a}} + na\right)\mathclose{}}{n\, S_{AA}}
+> && \text{(multiply by } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \text{)}
+> \\
+> &= \frac{\sum_{i=1}^na_i^2 - n{\bar{a}}a - n{\bar{a}}a + na^2}{n\, S_{AA}}
+> && \text{(distribute } a \text{)}
+> \\
+> &= \frac{\sum_{i=1}^na_i^2 - 2n{\bar{a}}a + na^2}{n\, S_{AA}}
+> && \text{(combine like terms)}
+> \\
+> &= \frac{S_{AA} + n{\bar{a}}^2 - 2n{\bar{a}}a + na^2}{n\, S_{AA}}
+> && \text{(substitute } \textstyle\sum_{i=1}^na_i^2 \text{)}
+> \\
+> &= \frac{S_{AA} + n\mathopen{}\left(a^2 - 2{\bar{a}}a + {\bar{a}}^2\right)\mathclose{}}{n\, S_{AA}}
+> && \text{(factor out } n\text{)}
+> \\
+> &= \frac{S_{AA} + n{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{n\, S_{AA}}
+> && \text{(square of a difference)}
+> \\
+> &= \frac{S_{AA}}{n\, S_{AA}} + \frac{n{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{n\, S_{AA}}
+> && \text{(split the fraction)}
+> \\
+> &= \frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}
+> && \text{(cancel)}
+> \end{aligned}
+> \tag{12}$$
+>
+> Substituting [Equation 12](#eq-slr-qform) into [Equation 8](#eq-var-fitted-slr-qform) gives [Equation 7](#eq-var-fitted-slr).
 
-To derive [Equation 7](#eq-var-fitted-slr), first note that for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) [rows](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $(1, a_i)$:
+> **NOTE:**
+>
+> **Example 7 (Variance of the estimated mean birthweight at three gestational ages)**  
+>
+> We regress birthweight on gestational age alone. We then compute the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Equation 7](#eq-var-fitted-slr) at the average age, 1.5 weeks before it, and three weeks before it, with $\sigma^2$ replaced by its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$:
+>
+> Show R code
+>
+> ``` downlit
+> bw_slr <- lm(weight ~ age, data = bw)
+> age_mean <- mean(bw$age)
+> s_aa <- sum((bw$age - age_mean)^2)
+> slr_ages <- tibble(age = age_mean - c(0, 1.5, 3))
+> slr_variances <- slr_ages |>
+>   dplyr::mutate(
+>     by_formula =
+>       sigma(bw_slr)^2 * (1 / nrow(bw) + (age - age_mean)^2 / s_aa),
+>     by_predict =
+>       predict(bw_slr, newdata = slr_ages, se.fit = TRUE)$se.fit^2
+>   )
+> slr_variances
+> ```
+>
+> [Equation 7](#eq-var-fitted-slr) agrees with [`predict()`](https://rdrr.io/r/stats/predict.html). Three weeks from the average age, the variance is 3.8 times as large as at the average age.
 
-$${\mathbf{X}}^{\top}\mathbf{X}
-= \begin{pmatrix} n & n\bar{a} \\ n\bar{a} & \sum_{i=1}^na_i^2 \end{pmatrix}$$
+The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\mu}(a)$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Equation 7](#eq-var-fitted-slr). Replacing $\sigma$ with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}$ gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
 
-The determinant of ${\mathbf{X}}^{\top}\mathbf{X}$ is:
+$${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}(a)\right)\mathclose{}}
+= \hat{\sigma}\sqrt{\frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}}
+\tag{13}$$
 
-$$\begin{aligned}
-\det({\mathbf{X}}^{\top}\mathbf{X})
-&= n \cdot \sum_{i=1}^na_i^2 - (n\bar{a})^2 \\
-&= n\mathopen{}\left(\sum_{i=1}^na_i^2 - n\bar{a}^2\right)\mathclose{} \\
-&= n\, S_{AA}
-\end{aligned}$$
+It increases as $a$ moves away from ${\bar{a}}$ in either direction, because ${\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}$ does.
 
-so its inverse is:
+> **NOTE:**
+>
+> **Corollary 1 (The confidence band of a simple linear regression is narrowest at the average covariate value)** Suppose that the conditions of [Theorem 4](#thm-var-fitted-slr) hold, and that there are at least three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Then the 95% [confidence interval](#thm-ci-mean) for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu(a)$ is narrowest at the average [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) value. In symbols, its [half-width](https://morrison-lab.github.io/sds/inference.html#def-margin-error) at every value $a$ is at least its half-width at ${\bar{a}}$:
+>
+> $$t_{n-2}(0.975) \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}(a)\right)\mathclose{}}
+> \ge
+> t_{n-2}(0.975) \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}({\bar{a}})\right)\mathclose{}}
+> \tag{14}$$
 
-$$({\mathbf{X}}^{\top}\mathbf{X})^{-1}
-= \frac{1}{n\, S_{AA}}
-  \begin{pmatrix} \sum_{i=1}^na_i^2 & -n\bar{a} \\ -n\bar{a} & n \end{pmatrix}$$
+> **NOTE:**
+>
+> *Proof*. The [half-width](https://morrison-lab.github.io/sds/inference.html#def-margin-error) of the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in [Equation 13](#eq-se-fitted-slr) times a [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution. The quantile does not depend on $a$, so the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is narrowest where the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is smallest.
+>
+> Under the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in [Equation 13](#eq-se-fitted-slr), only the squared [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}$ depends on $a$. This squared distance is zero at the average [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) value and positive at every other value. A larger number has a larger square root, so the standard error is smallest at the average covariate value.
 
-Substituting $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, a)}^{\top}$ into the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form):
-
-$$\begin{aligned}
-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}({\mathbf{X}}^{\top}\mathbf{X})^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&= \frac{1}{n\, S_{AA}}
-  (1,\; a)
-  \begin{pmatrix} \sum_{i=1}^na_i^2 & -n\bar{a} \\ -n\bar{a} & n \end{pmatrix}
-  \begin{pmatrix} 1 \\ a \end{pmatrix} \\
-&= \frac{\sum_{i=1}^na_i^2 - 2n\bar{a}\,a + n\,a^2}{n\, S_{AA}} \\
-&= \frac{\mathopen{}\left(\sum_{i=1}^na_i^2 - n\bar{a}^2\right)\mathclose{} + n(a - \bar{a})^2}{n\, S_{AA}} \\
-&= \frac{S_{AA} + n(a - \bar{a})^2}{n\, S_{AA}} \\
-&= \frac{1}{n} + \frac{(a - \bar{a})^2}{S_{AA}}
-\end{aligned}$$
-
-Therefore the estimated standard error of the predicted mean at age $a$ is:
-
-$${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\mu(a)\right)\mathclose{}}
-= \hat{\sigma}\sqrt{\frac{1}{n} + \frac{(a - \bar{a})^2}{S_{AA}}}
-\tag{8}$$
-
-Since $(a - \bar{a})^2 \geq 0$ and equals zero when $a = \bar{a}$, the standard error is minimized at the sample mean gestational age $\bar{a}$ and increases as $a$ moves away from $\bar{a}$ in either direction. Consequently, confidence intervals are narrowest at $\bar{a}$ and widen toward the extremes of the gestational age range.
+> **NOTE:**
+>
+> **Example 8 (The birthweight confidence bands are narrowest at the average gestational age)** [Figure 3](#fig-ci-narrowest-bw) shows the regression of birthweight on gestational age alone. Its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is narrowest at the average age, 38.5 weeks:
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
+> >   ggplot2::geom_point(alpha = 0.6) +
+> >   ggplot2::geom_smooth(method = "lm", formula = y ~ x, level = 0.95) +
+> >   ggplot2::geom_vline(xintercept = age_mean, linetype = "dashed") +
+> >   ggplot2::labs(x = "Gestational age (weeks)", y = "Birthweight (g)")
+> > ```
+> >
+> > [![Scatterplot of birthweight in grams against gestational age in weeks, with a rising fitted line and its 95% confidence band. The band is narrowest at a dashed vertical line at the average age, and widens toward both ends.](linear-models-inference_files/figure-html/ci-narrowest-bw-plot-1.png)](linear-models-inference_files/figure-html/ci-narrowest-bw-plot-1.png "Figure 3: Fitted line of birthweight on gestational age, with its 95% confidence band and a dashed line at the average age")
+> >
+> > Figure 3: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line of birthweight on gestational age, with its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and a dashed line at the average age
+>
+> The [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) in [Figure 2](#fig-pred-int) gives each sex its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope), so its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for one sex come only from the babies of that sex. The two sexes share only the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}$. For sex $s$, with $n_s$ babies, average age ${{\bar{a}}_{s}}$, and [centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums) $S_{AA}^{(s)}$, the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is therefore:
+>
+> $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}_s(a)\right)\mathclose{}}
+> = \hat{\sigma}\sqrt{\frac{1}{n_s} + \frac{{\mathopen{}\left(a - {{\bar{a}}_{s}}\right)\mathclose{}}^{2}}{S_{AA}^{(s)}}}
+> \tag{15}$$
+>
+> For boys born at 40 weeks, [Equation 15](#eq-se-fitted-by-sex) and [`predict()`](https://rdrr.io/r/stats/predict.html) give the same value:
+>
+> Show R code
+>
+> ``` downlit
+> boys_ages <- bw$age[bw$sex == "male"]
+> boys_saa <- sum((boys_ages - mean(boys_ages))^2)
+> c(
+>   by_formula = sigma(bw_lm2) *
+>     sqrt(1 / length(boys_ages) + (40 - mean(boys_ages))^2 / boys_saa),
+>   by_predict = predict(
+>     bw_lm2,
+>     newdata = data.frame(sex = "male", age = 40),
+>     se.fit = TRUE
+>   )$se.fit
+> )
+> #> by_formula by_predict 
+> #>    71.1471    71.1471
+> ```
+>
+> So each of the two bands is narrowest at the average age for its own sex: 38.3 weeks for boys and 38.8 weeks for girls.
 
 Intuitively, the fitted line is “anchored” at the center of the data: in simple linear regression with an intercept, the OLS fitted line passes exactly through the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) point $(\bar{a}, \bar{y})$, so the estimated mean at $\bar{a}$ is relatively stable across different samples. Moving away from $\bar{a}$, small changes in the estimated slope cause the fitted line to “pivot” around that anchor, producing larger changes in the predicted mean the further $a$ is from $\bar{a}$.
 
@@ -915,7 +1077,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 > **NOTE:**
 >
-> **Theorem 4 (Confidence interval for a difference in means)** In a linear regression model with $n$ observations and $p$ coefficients, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, let $\Delta \mu \stackrel{\text{def}}{=}\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the difference in means between them, and let $\widehat{\Delta \mu}$ be its estimate from the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\Delta \mu$ is:
+> **Theorem 5 (Confidence interval for a difference in means)** In a linear regression model with $n$ observations and $p$ coefficients, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, let $\Delta \mu \stackrel{\text{def}}{=}\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the difference in means between them, and let $\widehat{\Delta \mu}$ be its estimate from the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\Delta \mu$ is:
 >
 > $$\Delta \mu \in \mathopen{}\left(\widehat{\Delta \mu} \pm t_{n-p}(0.975) \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}\right)\mathclose{}$$
 
@@ -925,7 +1087,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 > **NOTE:**
 >
-> **Example 7 (Confidence interval for the male-female birthweight difference at 40 weeks)** For the `birthweight` model with an interaction (`bw_lm2`), the code below applies [Theorem 4](#thm-ci-diff-means) to the difference between males and females at 40 weeks, using the estimated covariance matrix of the coefficients. As a check, it refits the model with age centered at 40 weeks, where the `sex` coefficient is exactly this difference:
+> **Example 9 (Confidence interval for the male-female birthweight difference at 40 weeks)** For the `birthweight` model with an interaction (`bw_lm2`), the code below applies [Theorem 5](#thm-ci-diff-means) to the difference between males and females at 40 weeks, using the estimated covariance matrix of the coefficients. As a check, it refits the model with age centered at 40 weeks, where the `sex` coefficient is exactly this difference:
 >
 > Show R code
 >
@@ -964,13 +1126,13 @@ Additionally, there is typically more nearby data near the center of the covaria
 > \\
 > &= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \end{aligned}
-> \tag{9}$$
+> \tag{16}$$
 >
 > where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
 
 > **NOTE:**
 >
-> **Theorem 5 (Difference in means as a linear combination of coefficients)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, and let $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be their difference. In a linear regression model with coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the difference in means $\Delta \mu \stackrel{\text{def}}{=}\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ is:
+> **Theorem 6 (Difference in means as a linear combination of coefficients)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, and let $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be their difference. In a linear regression model with coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the difference in means $\Delta \mu \stackrel{\text{def}}{=}\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ is:
 >
 > $$\Delta \mu = \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 
@@ -980,7 +1142,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 > **NOTE:**
 >
-> **Example 8 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
+> **Example 10 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
 >
 > Show R code
 >
@@ -995,7 +1157,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 > ex_diff <- diff(predict(bw_lm2, newdata = ex_pair))
 > ```
 >
-> The linear combination is 136.3 grams, and the difference in predicted means is 136.3 grams, so [Theorem 5](#thm-diff-means-lincom) holds for the fitted coefficients.
+> The linear combination is 136.3 grams, and the difference in predicted means is 136.3 grams, so [Theorem 6](#thm-diff-means-lincom) holds for the fitted coefficients.
 
 > **NOTE:**
 >
@@ -1009,9 +1171,9 @@ Additionally, there is typically more nearby data near the center of the covaria
 >
 > *Solution 5*. $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} =
 > \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}}
-> \tag{10}$$
+> \tag{17}$$
 >
-> By [Theorem 5](#thm-diff-means-lincom) and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
+> By [Theorem 6](#thm-diff-means-lincom) and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
 >
 > $$\begin{aligned}
 > {{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}
@@ -1021,13 +1183,13 @@ Additionally, there is typically more nearby data near the center of the covaria
 > \\
 > &= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}\Sigma(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
 > \end{aligned}
-> \tag{11}$$
+> \tag{18}$$
 >
 > where $\Sigma \stackrel{\text{def}}{=}\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$.
 >
 > ------------------------------------------------------------------------
 >
-> Expanding [Equation 11](#eq-var-diff-means) out of matrix-vector notation, we have:
+> Expanding [Equation 18](#eq-var-diff-means) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
 > {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}\Sigma(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
@@ -1040,7 +1202,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 >
 > ------------------------------------------------------------------------
 >
-> Combining [Equation 11](#eq-var-diff-means) and the Gauss-Markov theorem:
+> Combining [Equation 18](#eq-var-diff-means) and the Gauss-Markov theorem:
 >
 > $$\begin{aligned}
 > {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}
@@ -1048,7 +1210,7 @@ Additionally, there is typically more nearby data near the center of the covaria
 > && \text{(plug in } \hat{\Sigma} \text{ for } \Sigma\text{)}
 > \end{aligned}$$
 >
-> Then, by [Equation 10](#eq-se-sqrt-var-diff-means):
+> Then, by [Equation 17](#eq-se-sqrt-var-diff-means):
 >
 > $$\begin{aligned}
 > {{\color{blue}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}
@@ -1063,22 +1225,22 @@ Additionally, there is typically more nearby data near the center of the covaria
 
 > **NOTE:**
 >
-> **Theorem 6 (Estimated variance and standard error of difference in means)** $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} = {{\color{orange}{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
-> \tag{12}$$
+> **Theorem 7 (Estimated variance and standard error of difference in means)** $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} = {{\color{orange}{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
+> \tag{19}$$
 >
 > $${{\color{blue}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} =
 > {{\color{blue}{\sqrt{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}}
-> \tag{13}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
 > *Proof*. This proof is the solution to [Exercise 5](#exr-se-diff-means), worked in [Solution 5](#sol-se-diff-means).
 
-Compare [Equation 13](#eq-est-se-diff-means) with the formula for [inference for predicted means](#exr-se-mean): the only change is to replace $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
+Compare [Equation 20](#eq-est-se-diff-means) with the formula for [inference for predicted means](#exr-se-mean): the only change is to replace $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
 
 > **NOTE:**
 >
-> **Example 9 (Standard error of the difference between boys and girls at 40 weeks)**  
+> **Example 11 (Standard error of the difference between boys and girls at 40 weeks)**  
 >
 > For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), a boy and a girl who are both born at 40 weeks differ by $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1, 40, 40)}^{\top} - {(1, 0, 40, 0)}^{\top} = {(0, 1, 0, 40)}^{\top}$.
 >
@@ -1152,11 +1314,11 @@ tibble(
 >
 > A [linear regression model](../chapters/Linear-models-overview.llms.md) describes a whole [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) at each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), but a [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is one number. We use the mean of that distribution when we judge [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) by their [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss). Among all the ways to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an outcome from the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), [the conditional mean has the smallest expected squared error](https://morrison-lab.github.io/pds/loss-risk.html#thm-best-predictor). The predicted value is our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of that conditional mean.
 >
-> A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number, as [Example 10](#exm-mean-as-prediction) shows. For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean, and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max). So the mean, the middle value, and the most likely value give the same prediction.
+> A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number, as [Example 12](#exm-mean-as-prediction) shows. For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean, and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max). So the mean, the middle value, and the most likely value give the same prediction.
 
 > **NOTE:**
 >
-> **Example 10 (Predicting triglycerides with one number)**  
+> **Example 12 (Predicting triglycerides with one number)**  
 >
 > Show R code
 >
@@ -1188,7 +1350,7 @@ tibble(
 >
 > The Heart and Estrogen/Progestin Replacement Study (HERS) was a clinical trial of hormone therapy in post-menopausal women with coronary heart disease [\[1\]](#ref-HulleyStephen1998RToE). Its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) include the baseline triglycerides of 2,759 women. Their [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is skewed to the right, so the mean, 166 mg/dL, is higher than the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median), 157 mg/dL.
 >
-> Suppose that we use the same number to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman’s value. [Figure 3](#fig-mean-as-prediction) shows the average error for each number that we could choose. The average [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) is smallest at 166 mg/dL, the mean. The average absolute error is smallest at 157 mg/dL, the median.
+> Suppose that we use the same number to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman’s value. [Figure 4](#fig-mean-as-prediction) shows the average error for each number that we could choose. The average [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) is smallest at 166 mg/dL, the mean. The average absolute error is smallest at 157 mg/dL, the median.
 >
 > > **NOTE:**
 > >
@@ -1224,110 +1386,383 @@ tibble(
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two U-shaped curves of average error against the predicted number, from 100 to 230 mg/dL. The average squared error is lowest at the mean, 166 mg/dL. The average absolute error is lowest at the median, 157 mg/dL. A vertical dashed line marks the lowest point of each curve.](linear-models-inference_files/figure-html/mean-as-prediction-plot-1.png)](linear-models-inference_files/figure-html/mean-as-prediction-plot-1.png "Figure 3: Average error from predicting every woman’s triglycerides with the same number, for two loss functions. The dashed lines mark the number with the smallest average error.")
+> > [![Two U-shaped curves of average error against the predicted number, from 100 to 230 mg/dL. The average squared error is lowest at the mean, 166 mg/dL. The average absolute error is lowest at the median, 157 mg/dL. A vertical dashed line marks the lowest point of each curve.](linear-models-inference_files/figure-html/mean-as-prediction-plot-1.png)](linear-models-inference_files/figure-html/mean-as-prediction-plot-1.png "Figure 4: Average error from predicting every woman’s triglycerides with the same number, for two loss functions. The dashed lines mark the number with the smallest average error.")
 > >
-> > Figure 3: Average error from [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman’s triglycerides with the same number, for two [loss functions](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). The dashed lines mark the number with the smallest average error.
+> > Figure 4: Average error from [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman’s triglycerides with the same number, for two [loss functions](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). The dashed lines mark the number with the smallest average error.
 
 ### 1.5.2 Prediction intervals
 
-We can also construct **[prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)** for the value of a new observation $Y^*$, given a covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
+We can also construct [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for the value of a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) $Y^*$, given a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
 
 A new observation $Y^*$ at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ follows the same linear model as the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set):
 
-$$Y^* = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \varepsilon^*$$
+$$Y^* = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \varepsilon^*
+\tag{21}$$
 
-where $\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the training data (and therefore independent of $\hat{\beta}$).
+where the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the training data (and therefore independent of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$).
 
-The [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) of $Y^*$ is:
+By its definition, the [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) of $Y^*$ is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
 
-$$\hat{Y}^* \stackrel{\text{def}}{=}\hat\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\beta}$$
+$$\hat{Y}^* = \hat{\mu}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+\tag{22}$$
 
-We base the prediction interval on the **[prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error)** $Y^* - \hat{Y}^*$:
-
-$$\begin{aligned}
-Y^* - \hat{Y}^*
-&= {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\beta}
-\\
-&= \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\hat{\beta}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-\end{aligned}$$
-
-Assuming the model is correctly specified, the predictions will be [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased):
-
-$$\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^*\right]\mathclose{}}
-&= {\mathbb{E}\mathopen{}\left[\varepsilon^*\right]\mathclose{}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathbb{E}\mathopen{}\left[\hat{\beta}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right]\mathclose{}}
-\\
-&= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \cdot 0
-\\
-&= 0
-\end{aligned}$$
-
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the prediction error is:
-
-$$\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
-&= {\operatorname{Var}\mathopen{}\left(\varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\hat{\beta}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right)\mathclose{}}
-\\
-&= {\operatorname{Var}\mathopen{}\left(\varepsilon^*\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\beta}\right)\mathclose{}}
-\quad \text{(since } \varepsilon^* \perp\!\!\!\perp\hat{\beta}\text{)}
-\\
-&= \sigma^2 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\operatorname{Var}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
-\\
-&= \sigma^2 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathopen{}\left(\sigma^2(\mathbf{X}'\mathbf{X})^{-1}\right)\mathclose{}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
-\\
-&= \sigma^2 + \sigma^2{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
-\\
-&= \sigma^2\mathopen{}\left(1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}
-\end{aligned}
-\tag{14}$$
+We base the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) on the **[prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)** $Y^* - \hat{Y}^*$, so we first find its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 
 See Hogg et al. [\[2\]](#ref-hoggtanis2015) §7.6 (p. 340).
 
-The variance ([Equation 14](#eq-prediction-var)) has two components:
+> **NOTE:**
+>
+> **Theorem 8 (The prediction error has mean zero)** Suppose that the [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) holds for $n$ [training](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and an $n\times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Let $Y^* = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \varepsilon^*$ be a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set). Let $\hat{Y}^* = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value).
+>
+> Then, given $\mathbf{X}$, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}}$ of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $Y^* - \hat{Y}^*$ is zero:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}} = 0
+> \tag{23}$$
 
-- ${\operatorname{Var}\mathopen{}\left(\varepsilon^*\right)\mathclose{}} = \sigma^2$: the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the future observation’s own noise (the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error)), which is irreducible given $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
+> **NOTE:**
+>
+> *Proof*. First we split the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) into two parts: the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of the [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation), and the part that comes from the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+>
+> $$\begin{aligned}
+> Y^* - \hat{Y}^*
+> &= {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(substitute } Y^* \text{ and } \hat{Y}^* \text{)}
+> \\
+> &= \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}+ {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(reorder the terms)}
+> \\
+> &= \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> && \text{(factor out } -{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \text{)}
+> \end{aligned}
+> \tag{24}$$
+>
+> [Theorem 1](#thm-ols-mean-cov) says that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[\varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right]\mathclose{}}}
+> && \text{(split the prediction error)}
+> \\
+> &= {{\mathbb{E}\mathopen{}\left[\varepsilon^* \mid\mathbf{X}\right]\mathclose{}}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \mid\mathbf{X}\right]\mathclose{}}}
+> && \text{(linearity of expectation)}
+> \\
+> &= {{\mathbb{E}\mathopen{}\left[\varepsilon^* \mid\mathbf{X}\right]\mathclose{}}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ is a constant)}
+> \\
+> &= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> && \text{(} \varepsilon^* \text{ has mean 0)}
+> \\
+> &= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
+> && \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ is unbiased)}
+> \\
+> &= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{25}$$
 
-- ${\operatorname{Var}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \hat{\beta}\right)\mathclose{}} = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\operatorname{Var}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$: the variance due to estimating the mean $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ from the data.
+> **NOTE:**
+>
+> **Example 13 (Simulated prediction errors average about zero)** To see [Theorem 8](#thm-prediction-error-mean) at work, we treat the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) as the truth. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) the whole process 10,000 times: generate new [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) with the same babies’ ages and sexes, refit the model, [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the birthweight of a new boy born at 40 weeks, and compare the [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) with a birthweight generated for that boy.
+>
+> Show R code
+>
+> ``` downlit
+> n_sims <- 10000
+> sim_boy <- data.frame(sex = "male", age = 40)
+> true_mean <- predict(bw_lm2, newdata = sim_boy)
+> sim_weights <- as.matrix(simulate(bw_lm2, nsim = n_sims, seed = 204))
+> sim_coefs <- qr.coef(qr(model.matrix(bw_lm2)), sim_weights)
+> # the covariate pattern: intercept, male, age, male-by-age
+> sim_predicted <- drop(c(1, 1, 40, 40) %*% sim_coefs)
+> set.seed(205)
+> sim_new <- rnorm(n_sims, mean = true_mean, sd = sigma(bw_lm2))
+> sim_errors <- sim_new - sim_predicted
+> c(mean = mean(sim_errors), sd = sd(sim_errors))
+> #>       mean         sd 
+> #>   0.644991 195.233885
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(data.frame(error = sim_errors), ggplot2::aes(x = error)) +
+> >   ggplot2::geom_histogram(
+> >     binwidth = 50, boundary = 0, fill = "grey70", color = "white"
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+> >   ggplot2::labs(x = "Prediction error (g)", y = "Number of simulations")
+> > ```
+> >
+> > [![Histogram of 10,000 simulated prediction errors in grams. It is bell-shaped and centered at a dashed vertical line at zero, and nearly all errors are between -600 and 600.](linear-models-inference_files/figure-html/prediction-error-sim-plot-1.png)](linear-models-inference_files/figure-html/prediction-error-sim-plot-1.png "Figure 5: Simulated prediction errors for a new boy born at 40 weeks, with a dashed line at zero. We chose bars that cover 50 g, about a quarter of the standard deviation, because narrower bars rise and fall by chance and much wider ones hide the shape.")
+> >
+> > Figure 5: Simulated [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) for a new boy born at 40 weeks, with a dashed line at zero. We chose bars that cover 50 g, about a quarter of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), because narrower bars rise and fall by chance and much wider ones hide the shape.
+>
+> A single [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is often a few hundred grams, but the [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 0.6 g, close to zero ([Figure 5](#fig-prediction-error-sim)).
 
-The first component is not present in the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\hat\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, which only accounts for estimation uncertainty. This extra variance component is why prediction intervals are always wider than the corresponding confidence intervals: a prediction interval must additionally account for the noise $\varepsilon^*$ in a new observation.
+> **NOTE:**
+>
+> **Theorem 9 (The variance of the prediction error is the noise variance plus the variance of the predicted value)** Suppose that the conditions of [Theorem 8](#thm-prediction-error-mean) hold. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}$ of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $Y^* - \hat{Y}^*$ is the [variance of the noise](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) plus the variance of the [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) $\hat{Y}^*$:
+>
+> $${{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}
+> = \sigma^2+ \sigma^2\,\underbrace{{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}}_{1 \times p}\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{p \times p}\underbrace{\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}_{p \times 1}
+> \tag{26}$$
 
-The **[standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE)** of the prediction error is the square root of its variance:
+> **NOTE:**
+>
+> *Proof*. [Equation 24](#eq-prediction-error-split) splits the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $Y^* - \hat{Y}^*$ into two parts. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ depends only on the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^*$. [Theorem 1](#thm-ols-mean-cov) gives the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+>
+> $$\begin{aligned}
+> {{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(split the prediction error)}
+> \\
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* \mid\mathbf{X}\right)\mathclose{}}} + {{\operatorname{Var}\mathopen{}\left(-{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(variance of a sum of independent terms)}
+> \\
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* \mid\mathbf{X}\right)\mathclose{}}} + (-1)^2\,{{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(variance of a constant multiple)}
+> \\
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* \mid\mathbf{X}\right)\mathclose{}}} + {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(} (-1)^2 = 1 \text{)}
+> \\
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* \mid\mathbf{X}\right)\mathclose{}}} + {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(distribute } {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \text{)}
+> \\
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* \mid\mathbf{X}\right)\mathclose{}}} + {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(shifting by a constant keeps the variance)}
+> \\
+> &= \sigma^2+ {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right)\mathclose{}}}
+> && \text{(variance of } \varepsilon^* \text{)}
+> \\
+> &= \sigma^2+ {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(variance of a linear combination)}
+> \\
+> &= \sigma^2+ {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \mathopen{}\left(\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+> \\
+> &= \sigma^2+ \sigma^2\,{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(move the scalar } \sigma^2\text{ to the front)}
+> \end{aligned}
+> \tag{27}$$
 
-$${\operatorname{SE}\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
-= \sqrt{{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}}
-= \sigma\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}$$
+> **NOTE:**
+>
+> **Example 14 (Variance of the prediction error for one new baby)**  
+>
+> Suppose we use the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the birthweight of a new boy born at 40 weeks. We replace $\sigma^2$ in [Equation 26](#eq-prediction-var) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$:
+>
+> Show R code
+>
+> ``` downlit
+> new_boy <- data.frame(sex = "male", age = 40)
+> new_boy_mean <- predict(bw_lm2, newdata = new_boy, se.fit = TRUE)
+> var_noise <- sigma(bw_lm2)^2
+> var_mean <- new_boy_mean$se.fit^2
+> c(noise = var_noise, estimated_mean = var_mean, total = var_noise + var_mean)
+> #>          noise estimated_mean          total 
+> #>       32621.23        5061.91       37683.14
+> ```
+>
+> - The baby’s own [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) has an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of 32,621 g².
+> - Estimating the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for boys born at 40 weeks adds 5,062 g².
+>
+> So 87% of the variance of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) comes from the noise. The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the prediction error is $\sqrt{37{,}683} = 194$ g.
 
-Replacing $\sigma$ with the residual standard error $\hat{\sigma}$ gives the estimated standard error:
+The two parts of the variance in [Equation 26](#eq-prediction-var) explain why a [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) is always wider than the corresponding [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$:
+
+- The confidence interval only accounts for the second part, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that comes from [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+- The prediction interval must also account for the first part, the noise $\varepsilon^*$ in the [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation). This part is [irreducible](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error): more [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) cannot make it smaller.
+
+The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its variance:
+
+$$\begin{aligned}
+{\operatorname{SE}\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
+&= \sqrt{{{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}}
+&& \text{(definition of the standard error)}
+\\
+&= \sqrt{\sigma^2+ \sigma^2\,{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
+&& \text{(substitute the variance)}
+\\
+&= \sqrt{\sigma^2\mathopen{}\left(1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}
+&& \text{(factor out } \sigma^2\text{)}
+\\
+&= \sqrt{\sigma^2}\,\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
+&& \text{(square root of a product)}
+\\
+&= \sigma\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
+&& \text{(} \sigma> 0 \text{)}
+\end{aligned}
+\tag{28}$$
+
+Replacing $\sigma$ with the residual standard error $\hat{\sigma}$ gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
 
 $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
-= \hat{\sigma}\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
-\tag{15}$$
+= \hat{\sigma}\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
+\tag{29}$$
 
-Since $\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ and $\hat{\beta}\sim {\operatorname{N}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2(\mathbf{X}'\mathbf{X})^{-1}\right)\mathclose{}}$ are both normally distributed, and since $\varepsilon^* \perp\!\!\!\perp\hat{\beta}$ (by independence of the new error term and parameter estimates), their difference $Y^* - \hat{Y}^* = \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\hat{\beta}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ is also normally distributed, with mean 0 and variance given by [Equation 14](#eq-prediction-var). Standardizing by dividing by $\sigma\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}$ yields a [standard normal](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). Replacing $\sigma$ with $\hat{\sigma}$, which is estimated with $n-p$ degrees of freedom and is independent of $Y^* - \hat{Y}^*$, the standardized prediction error follows a $t$ distribution:
+> **NOTE:**
+>
+> **Theorem 10 (Prediction interval: with probability** $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error) Suppose that the conditions of [Theorem 8](#thm-prediction-error-mean) hold, and that the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is larger than the number $p$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Choose a miss [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$. Let $\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{n- p}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, where $\operatorname{RSS}$ is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Let ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}$ be the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in [Equation 29](#eq-prediction-se). Let $t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}$ be the $1 - \frac{\alpha}{2}$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist). Then the following [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a $100(1-\alpha)\%$ [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for the [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) $Y^*$ [\[3, Sec. 6.7\]](#ref-kutner2005applied), p. 230:
+>
+> $$\mathopen{}\left(
+> \hat{Y}^*
+> \pm
+> t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+> \cdot
+> {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
+> \right)\mathclose{}
+> \tag{30}$$
 
-$$\frac{Y^* - \hat{Y}^*}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}} \sim t_{n-p}$$
+> **NOTE:**
+>
+> *Proof*. Let $h^* \stackrel{\text{def}}{=}{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) in [Equation 26](#eq-prediction-var) is $\sigma^2(1 + h^*)$, and its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in [Equation 29](#eq-prediction-se) is $\hat{\sigma}\sqrt{1 + h^*}$.
+>
+> *The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator).* Since $\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\sim {\operatorname{N}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}}$ are both [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) and are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $Y^* - \hat{Y}^* = \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}$ is also Gaussian, with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and variance $\sigma^2(1 + h^*)$. Dividing by its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) gives a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable):
+>
+> $$Z \stackrel{\text{def}}{=}\frac{Y^* - \hat{Y}^*}{\sigma\sqrt{1 + h^*}} \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
+> \tag{31}$$
+>
+> *The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator).* In a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Multiplied by $(n- p)/\sigma^2$, it has a [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [\[4, Sec. 3.2\]](#ref-hastie2009esl2e), p. 47:
+>
+> $$V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{n-p}
+> \tag{32}$$
+>
+> The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^*$ is independent of the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set), so it is independent of the pair $(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}, \hat{\sigma}^2)$. Since $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and $\hat{\sigma}^2$ are also independent of each other, $\varepsilon^*$, $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and $\hat{\sigma}^2$ are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). $Z$ depends only on $\varepsilon^*$ and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and $V$ depends only on $\hat{\sigma}^2$, so $V$ is independent of $Z$.
+>
+> *Putting them together.* Dividing a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) variable over its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist) gives a variable with a $t$ distribution, so $Z / \sqrt{V/(n-p)} \sim t_{n-p}$. The unknown $\sigma$ cancels from this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+>
+> $$\begin{aligned}
+> \frac{Z}{\sqrt{V/(n-p)}}
+> &= \frac{Z}{\sqrt{\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \cdot \frac{1}{n-p}}}
+> && \text{(substitute } V \text{)}
+> \\
+> &= \frac{Z}{\sqrt{\hat{\sigma}^2/\sigma^2}}
+> && \text{(cancel } n- p \text{)}
+> \\
+> &= \frac{Z}{\hat{\sigma}/\sigma}
+> && \text{(take the square root)}
+> \\
+> &= \frac{\sigma}{\hat{\sigma}} Z
+> && \text{(divide by a fraction)}
+> \\
+> &= \frac{\sigma}{\hat{\sigma}} \cdot \frac{Y^* - \hat{Y}^*}{\sigma\sqrt{1 + h^*}}
+> && \text{(substitute } Z \text{)}
+> \\
+> &= \frac{Y^* - \hat{Y}^*}{\hat{\sigma}\sqrt{1 + h^*}}
+> && \text{(cancel } \sigma\text{)}
+> \\
+> &= \frac{Y^* - \hat{Y}^*}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}}
+> && \text{(estimated standard error)}
+> \end{aligned}
+> \tag{33}$$
+>
+> *Solving for the [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation).* [Denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $q \stackrel{\text{def}}{=}t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}$ and $\hat{s} \stackrel{\text{def}}{=}{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}$. Let $T$ be the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in [Equation 33](#eq-prediction-t). It has a $t$ distribution, which is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and has the same [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $-u$ as at $u$, so its two tails have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+>
+> $${\Pr\mathopen{}\left(T \le -q\right)\mathclose{}} = {\Pr\mathopen{}\left(T \ge q\right)\mathclose{}}
+> \tag{34}$$
+>
+> First we find the probability that $T$ is between $-q$ and $q$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \in \mathopen{}\left[-q, q\right]\mathclose{}\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - {\Pr\mathopen{}\left(T \le -q\right)\mathclose{}}
+> && \text{(} T \text{ is continuous)}
+> \\
+> &= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - {\Pr\mathopen{}\left(T \ge q\right)\mathclose{}}
+> && \text{(equal tails)}
+> \\
+> &= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - \mathopen{}\left(1 - {\Pr\mathopen{}\left(T \le q\right)\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a complement, not a deviation -->
+> && \text{(complement)}
+> \\
+> &= \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} - \mathopen{}\left(1 - \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\right)\mathclose{} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
+> && \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
+> \\
+> &= \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} - \frac{\alpha}{2} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
+> && \text{(subtract inside the parentheses)}
+> \\
+> &= 1 - \alpha
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{35}$$
+>
+> Then we solve for $Y^*$ inside the probability:
+>
+> $$\begin{aligned}
+> 1 - \alpha
+> &= {\Pr\mathopen{}\left(\frac{Y^* - \hat{Y}^*}{\hat{s}} \in \mathopen{}\left[-q, q\right]\mathclose{}\right)\mathclose{}}
+> && \text{(substitute } T \text{)}
+> \\
+> &= {\Pr\mathopen{}\left(Y^* - \hat{Y}^* \in \mathopen{}\left[-q\hat{s}, q\hat{s}\right]\mathclose{}\right)\mathclose{}}
+> && \text{(multiply by } \hat{s} > 0 \text{)}
+> \\
+> &= {\Pr\mathopen{}\left(Y^* \in \mathopen{}\left[\hat{Y}^* - q\hat{s}, \hat{Y}^* + q\hat{s}\right]\mathclose{}\right)\mathclose{}}
+> && \text{(add } \hat{Y}^* \text{)}
+> \end{aligned}
+> \tag{36}$$
 
-Therefore, a $(1-\alpha)$ **prediction interval** for $Y^*$ is:
-
-$$Y^* \in
-\mathopen{}\left(
-\hat{Y}^*
-\pm
-t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}
-\cdot
-{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
-\right)\mathclose{}
-\tag{16}$$
-
-Show R code
-
-``` downlit
-x <- tibble(age = 40, sex = "male")
-bw_lm2 |>
-  predict(newdata = x, interval = "predict")
-#>       fit     lwr     upr
-#> 1 3210.64 2805.71 3615.57
-```
+> **NOTE:**
+>
+> **Example 15 (Prediction interval for one new baby)** For a new boy born at 40 weeks, we apply [Theorem 10](#thm-prediction-interval) to the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), and compare the result with `predict(interval = "prediction")`.
+>
+> Show R code
+>
+> ``` downlit
+> x <- tibble(age = 40, sex = "male")
+> x_mean <- predict(bw_lm2, newdata = x, se.fit = TRUE)
+> se_pred <- sqrt(sigma(bw_lm2)^2 + x_mean$se.fit^2)
+> t_crit <- qt(0.975, df = df.residual(bw_lm2))
+> pi_by_hand <- x_mean$fit + c(-1, 1) * t_crit * se_pred
+> pi_by_hand
+> #> [1] 2805.71 3615.57
+> bw_lm2 |>
+>   predict(newdata = x, interval = "prediction")
+> #>       fit     lwr     upr
+> #> 1 3210.64 2805.71 3615.57
+> ```
+>
+> The [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is 3,211 g, the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is 194 g, and $t_{20}(0.975) = 2.09$. The 95% [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) is therefore 2,806 to 3,616 g, the same as from [`predict()`](https://rdrr.io/r/stats/predict.html).
+>
+> This [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) is for the birthweight of one baby. The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the *[mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation)* birthweight of boys born at 40 weeks ([Example 5](#exm-ci-mean)) is much narrower. [Figure 6](#fig-prediction-interval-bw) compares the two.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > bw_intervals <- rbind(
+> >   predict(bw_lm2, newdata = x, interval = "prediction"),
+> >   predict(bw_lm2, newdata = x, interval = "confidence")
+> > ) |>
+> >   as.data.frame() |>
+> >   dplyr::mutate(interval = c("Prediction (one boy)", "Confidence (mean)"))
+> > ggplot2::ggplot() +
+> >   ggplot2::geom_point(
+> >     data = dplyr::filter(bw, sex == "male"),
+> >     ggplot2::aes(x = age, y = weight)
+> >   ) +
+> >   ggplot2::geom_linerange(
+> >     data = bw_intervals,
+> >     ggplot2::aes(
+> >       x = 40, ymin = lwr, ymax = upr,
+> >       color = interval, linewidth = interval
+> >     ),
+> >     alpha = 0.6
+> >   ) +
+> >   ggplot2::scale_linewidth_manual(values = c(5, 1.5)) +
+> >   ggplot2::labs(
+> >     x = "Gestational age (weeks)",
+> >     y = "Birthweight (g)",
+> >     color = "95% interval",
+> >     linewidth = "95% interval"
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Birthweights in grams of the boys in the data against gestational age in weeks, as points. At 40 weeks, a long thin vertical bar shows the 95% prediction interval, and a thick bar less than half as long, with the same center, shows the 95% confidence interval for the mean.](linear-models-inference_files/figure-html/prediction-interval-bw-plot-1.png)](linear-models-inference_files/figure-html/prediction-interval-bw-plot-1.png "Figure 6: Birthweights of the boys in the data, with both 95% intervals for boys born at 40 weeks")
+> >
+> > Figure 6: Birthweights of the boys in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with both 95% [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for boys born at 40 weeks
 
 ------------------------------------------------------------------------
 
@@ -1355,7 +1790,7 @@ See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 
 ------------------------------------------------------------------------
 
-[Figure 4](#fig-pred-int-bw) shows [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for the `birthweight` model.
+[Figure 7](#fig-pred-int-bw) shows [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for the `birthweight` model.
 
 > **NOTE:**
 >
@@ -1365,9 +1800,9 @@ See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-inference_files/figure-html/unnamed-chunk-13-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-13-1.png "Figure 4: Confidence and prediction intervals for birthweight model")
+> [![](linear-models-inference_files/figure-html/unnamed-chunk-12-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-12-1.png "Figure 7: Confidence and prediction intervals for birthweight model")
 >
-> Figure 4: [Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
+> Figure 7: [Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
 
 ------------------------------------------------------------------------
 
@@ -1377,16 +1812,16 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 
 > **NOTE:**
 >
-> **Definition 1 (Centered term)** The **centered term** of [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ in a [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is the covariate minus its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), multiplied by the covariate’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[3\]](#ref-wiktionary_centered), [\[4\]](#ref-wiktionary_term):
+> **Definition 1 (Centered term)** The **centered term** of [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ in a [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is the covariate minus its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), multiplied by the covariate’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[5\]](#ref-wiktionary_centered), [\[6\]](#ref-wiktionary_term):
 >
 > $$c_j(x_j) \stackrel{\text{def}}{=}\hat{\beta}_j {\mathopen{}\left(x_j - {{\bar{x}}_{j}}\right)\mathclose{}}
-> \tag{17}$$
+> \tag{37}$$
 >
 > Here ${{\bar{x}}_{j}}$ is the sample mean of the covariate in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) used to fit the model.
 
 > **NOTE:**
 >
-> **Example 11 (Centered terms for two babies)**  
+> **Example 16 (Centered terms for two babies)**  
 >
 > Show R code
 >
@@ -1406,11 +1841,11 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > The parallel-lines model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) uses sex and gestational age as [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). The mean age is 38.54 weeks, and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is 120.9 grams per week. For a boy born at 40 weeks, the [centered term](#def-centered-term) for age is:
 >
 > $$c_A(40) = 120.9 \cdot {\mathopen{}\left(40 - 38.54\right)\mathclose{}} \approx 176 \text{ grams}
-> \tag{18}$$
+> \tag{38}$$
 >
 > The product without centering would be 4,836 grams, which compares this boy with a baby born at zero weeks.
 >
-> [Figure 5](#fig-centered-terms-bw) shows both centered terms for this boy and for a girl born at 36 weeks.
+> [Figure 8](#fig-centered-terms-bw) shows both centered terms for this boy and for a girl born at 36 weeks.
 >
 > > **NOTE:**
 > >
@@ -1435,22 +1870,22 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > >   ggplot2::theme(panel.spacing = grid::unit(2, "lines"))
 > > ```
 > >
-> > [![Bar chart in two panels, one for each baby, with grams on the horizontal axis. For the girl born at 36 weeks, both bars point left of zero, and the bar for age is about four times as long as the bar for sex. For the boy born at 40 weeks, both bars point right of zero, and the bar for age is about twice as long as the bar for sex.](linear-models-inference_files/figure-html/centered-terms-bw-plot-1.png)](linear-models-inference_files/figure-html/centered-terms-bw-plot-1.png "Figure 5: Each covariate moves a baby’s predicted birthweight up or down from the average. The bars are the centered terms from the parallel-lines model for the birthweight data.")
+> > [![Bar chart in two panels, one for each baby, with grams on the horizontal axis. For the girl born at 36 weeks, both bars point left of zero, and the bar for age is about four times as long as the bar for sex. For the boy born at 40 weeks, both bars point right of zero, and the bar for age is about twice as long as the bar for sex.](linear-models-inference_files/figure-html/centered-terms-bw-plot-1.png)](linear-models-inference_files/figure-html/centered-terms-bw-plot-1.png "Figure 8: Each covariate moves a baby’s predicted birthweight up or down from the average. The bars are the centered terms from the parallel-lines model for the birthweight data.")
 > >
-> > Figure 5: Each [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) moves a baby’s predicted birthweight up or down from the average. The bars are the [centered terms](#def-centered-term) from the parallel-lines model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Figure 8: Each [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) moves a baby’s predicted birthweight up or down from the average. The bars are the [centered terms](#def-centered-term) from the parallel-lines model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 > **NOTE:**
 >
 > **Exercise 6 (Remainder after subtracting the centered terms)** Fit a linear model with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). What remains after subtracting every [centered term](#def-centered-term) from a [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value)?
 
-[Theorem 7](#thm-prediction-centered-terms) answers this question.
+[Theorem 11](#thm-prediction-centered-terms) answers this question.
 
 > **NOTE:**
 >
-> **Theorem 7 (A predicted value is the mean outcome plus the centered terms)** If a linear model has an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), then every [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) plus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [centered terms](#def-centered-term):
+> **Theorem 11 (A predicted value is the mean outcome plus the centered terms)** If a linear model has an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), then every [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) plus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [centered terms](#def-centered-term):
 >
 > $$\hat{y}= {\bar{y}}+ \sum_{j=1}^pc_j(x_j)
-> \tag{19}$$
+> \tag{39}$$
 >
 > Here $\hat{y}$ is the predicted value for [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $x_1, \ldots, x_p$.
 
@@ -1469,7 +1904,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > &= {\bar{y}}- \frac{1}{n}\sum_{i=1}^n\hat{y}_i
 > && \text{(sample mean)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{40}$$
 >
 > Adding the mean [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) to both sides and then writing each fitted value as a sum of products gives:
 >
@@ -1501,9 +1936,9 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > &= \hat{\beta}_0 + \sum_{j=1}^p\hat{\beta}_j {{\bar{x}}_{j}}
 > && \text{(sample mean)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{41}$$
 >
-> Subtract [Equation 21](#eq-mean-outcome-at-mean-covariates) from the [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value):
+> Subtract [Equation 41](#eq-mean-outcome-at-mean-covariates) from the [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value):
 >
 > $$\begin{aligned}
 > \hat{y}- {\bar{y}}
@@ -1521,13 +1956,13 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > &= \sum_{j=1}^pc_j(x_j)
 > && \text{(centered term)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{42}$$
 >
-> The last line uses the definition in [Equation 17](#eq-centered-term). Adding the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) to both sides gives [Equation 19](#eq-prediction-centered-terms).
+> The last line uses the definition in [Equation 37](#eq-centered-term). Adding the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) to both sides gives [Equation 39](#eq-prediction-centered-terms).
 
 > **NOTE:**
 >
-> **Example 12 (The `terms` option of [`predict()`](https://rdrr.io/r/stats/predict.html))**  
+> **Example 17 (The `terms` option of [`predict()`](https://rdrr.io/r/stats/predict.html))**  
 >
 > In R, [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "terms"` returns the [centered terms](#def-centered-term). It stores the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in an attribute named `constant`:
 >
@@ -1574,7 +2009,7 @@ These paper-and-pencil exercises use actual datasets. No numerical computation i
 >
 > **Exercise 7** Main-effects model interpretation.
 >
-> Adapted from the main-effects interpretation exercise in [\[5, Ch. 4\]](#ref-vittinghoff2e).
+> Adapted from the main-effects interpretation exercise in [\[7, Ch. 4\]](#ref-vittinghoff2e).
 >
 > Dataset summary: The `ToothGrowth` dataset contains one row per guinea pig. Variable definitions:
 >
@@ -1638,9 +2073,9 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 
 > **NOTE:**
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-main-effects-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-main-effects-1.png "Figure 6: ToothGrowth data with additive (parallel-lines) fit")
+> [![](linear-models-inference_files/figure-html/fig-eoc-lm-main-effects-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-main-effects-1.png "Figure 9: ToothGrowth data with additive (parallel-lines) fit")
 >
-> Figure 6: ToothGrowth data with additive (parallel-lines) fit
+> Figure 9: ToothGrowth data with additive (parallel-lines) fit
 
 > **NOTE:**
 >
@@ -1648,9 +2083,9 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > $\beta_0$ is the mean tooth length for guinea pigs given `OJ` at dose 0.
 >
-> $\beta_X$ is the change in mean tooth length for each one-unit increase in dose. In this additive model, that dose effect is the same for `OJ` and `VC`, so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in [Figure 6](#fig-eoc-lm-main-effects) are parallel.
+> $\beta_X$ is the change in mean tooth length for each one-unit increase in dose. In this additive model, that dose effect is the same for `OJ` and `VC`, so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in [Figure 9](#fig-eoc-lm-main-effects) are parallel.
 >
-> $\beta_Z$ is the mean tooth-length difference between `VC` and `OJ` at the same dose. In [Figure 6](#fig-eoc-lm-main-effects), the `VC` line is lower than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_Z$ is negative.
+> $\beta_Z$ is the mean tooth-length difference between `VC` and `OJ` at the same dose. In [Figure 9](#fig-eoc-lm-main-effects), the `VC` line is lower than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_Z$ is negative.
 
 > **NOTE:**
 >
@@ -1670,7 +2105,7 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > **Exercise 9** Interaction interpretation.
 >
-> Adapted from the interaction-slope interpretation example in [\[6, Sec. 6.7.1\]](#ref-dobson4e).
+> Adapted from the interaction-slope interpretation example in [\[8, Sec. 6.7.1\]](#ref-dobson4e).
 >
 > Use `ToothGrowth` as introduced in [Exercise 7](#exr-lm-eoc-main-effects). Variable definitions:
 >
@@ -1683,7 +2118,7 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 > $${\mathbb{E}\mathopen{}\left[Y|X=x,Z=z\right]\mathclose{}}
 > = \beta_0 + \beta_X x + \beta_Z z + \beta_{XZ}(x\cdot z).$$
 >
-> [Figure 7](#fig-eoc-lm-interaction) plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
+> [Figure 10](#fig-eoc-lm-interaction) plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
 >
 > Using the plot, write the slope with respect to $X$ for `OJ` and for `VC`.
 
@@ -1714,9 +2149,9 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 
 > **NOTE:**
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-interaction-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-interaction-1.png "Figure 7: ToothGrowth data with interaction (non-parallel-lines) fit")
+> [![](linear-models-inference_files/figure-html/fig-eoc-lm-interaction-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-interaction-1.png "Figure 10: ToothGrowth data with interaction (non-parallel-lines) fit")
 >
-> Figure 7: ToothGrowth data with interaction (non-parallel-lines) fit
+> Figure 10: ToothGrowth data with interaction (non-parallel-lines) fit
 
 > **NOTE:**
 >
@@ -1730,7 +2165,7 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > **Exercise 10** Interaction coefficient.
 >
-> Consider the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of [Exercise 9](#exr-lm-eoc-interaction), which [Figure 7](#fig-eoc-lm-interaction) displays.
+> Consider the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of [Exercise 9](#exr-lm-eoc-interaction), which [Figure 10](#fig-eoc-lm-interaction) displays.
 >
 > Interpret $\beta_{XZ}$.
 
@@ -1738,13 +2173,13 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > *Solution*.  
 >
-> The dose [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) is $\beta_X$ for `OJ` and $\beta_X + \beta_{XZ}$ for `VC`, so $\beta_{XZ}$ is the difference in dose slopes between `VC` and `OJ`. In [Figure 7](#fig-eoc-lm-interaction), the `VC` line is steeper than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_{XZ}$ is positive.
+> The dose [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) is $\beta_X$ for `OJ` and $\beta_X + \beta_{XZ}$ for `VC`, so $\beta_{XZ}$ is the difference in dose slopes between `VC` and `OJ`. In [Figure 10](#fig-eoc-lm-interaction), the `VC` line is steeper than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_{XZ}$ is positive.
 
 > **NOTE:**
 >
 > **Exercise 11** Centering and coefficient changes.
 >
-> Adapted from the centering/reparameterization exercise in [\[7, Ch. 14\]](#ref-kleinbaum2014applied).
+> Adapted from the centering/reparameterization exercise in [\[9, Ch. 14\]](#ref-kleinbaum2014applied).
 >
 > Dataset summary: The `PLOS` dataset contains one row per paper. Variable definitions:
 >
@@ -1825,9 +2260,9 @@ ggplot(eoc_plos, aes(x = authors, y = nchar)) +
 
 > **NOTE:**
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-centering-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-centering-1.png "Figure 8: PLOS data with original and centered parameterizations")
+> [![](linear-models-inference_files/figure-html/fig-eoc-lm-centering-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-centering-1.png "Figure 11: PLOS data with original and centered parameterizations")
 >
-> Figure 8: PLOS data with original and centered parameterizations
+> Figure 11: PLOS data with original and centered parameterizations
 
 > **NOTE:**
 >
@@ -1847,13 +2282,13 @@ ggplot(eoc_plos, aes(x = authors, y = nchar)) +
 > \quad
 > \gamma_X = \beta_X.$$
 >
-> Centering shifts the intercept, but does not change the slope. The two parameterizations give the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line, so their lines coincide in [Figure 8](#fig-eoc-lm-centering).
+> Centering shifts the intercept, but does not change the slope. The two parameterizations give the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line, so their lines coincide in [Figure 11](#fig-eoc-lm-centering).
 
 > **NOTE:**
 >
 > **Exercise 12** Diagnostics from observed residual patterns.
 >
-> Adapted from the residual-diagnostics example in [\[8, Ch. 3\]](#ref-dunn2018generalized).
+> Adapted from the residual-diagnostics example in [\[10, Ch. 3\]](#ref-dunn2018generalized).
 >
 > Dataset summary: The `mtcars` dataset contains one row per car model. Variable definitions:
 >
@@ -1866,7 +2301,7 @@ ggplot(eoc_plos, aes(x = authors, y = nchar)) +
 > $${\mathbb{E}\mathopen{}\left[Y|X=x,H=h\right]\mathclose{}}
 > = \beta_0 + \beta_Xx + \beta_Hh.$$
 >
-> Based on the residual-vs-fitted and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) in [Figure 9](#fig-eoc-lm-diagnostics), which assumptions look most questionable?
+> Based on the residual-vs-fitted and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) in [Figure 12](#fig-eoc-lm-diagnostics), which assumptions look most questionable?
 
 Show R code
 
@@ -1909,15 +2344,15 @@ glimpse(eoc_mtcars)
 > autoplot(eoc_mtcars_fit, which = 2, ncol = 1)
 > ```
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-1.png "Figure 9 (a): Residuals versus fitted")
+> [![](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-1.png "Figure 12 (a): Residuals versus fitted")
 >
 > \(a\) Residuals versus fitted
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-2.png)](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-2.png "Figure 9 (b): Normal Q-Q")
+> [![](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-2.png)](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-2.png "Figure 12 (b): Normal Q-Q")
 >
 > \(b\) Normal Q-Q
 >
-> Figure 9: Diagnostic plots for linear model fit to mtcars data
+> Figure 12: Diagnostic plots for linear model fit to mtcars data
 
 > **NOTE:**
 >
@@ -1953,25 +2388,33 @@ R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical infer
 
 \[3\]
 
-Wiktionary contributors, “Centered — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/centered>
+M. H. Kutner, C. J. Nachtsheim, J. Neter, and W. Li, *Applied linear statistical models*. McGraw-Hill, 2005.
 
 \[4\]
 
-Wiktionary contributors, “Term — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/term>
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 \[5\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+Wiktionary contributors, “Centered — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/centered>
 
 \[6\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+Wiktionary contributors, “Term — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/term>
 
 \[7\]
 
-D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, *Applied regression analysis and other multivariable methods*, 5th ed. Cengage Learning, 2014. Available: <https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/>
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
 
 \[8\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[9\]
+
+D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, *Applied regression analysis and other multivariable methods*, 5th ed. Cengage Learning, 2014. Available: <https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/>
+
+\[10\]
 
 P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
