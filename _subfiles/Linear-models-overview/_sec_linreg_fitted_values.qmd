@@ -18,7 +18,15 @@ $$
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-predicted-value-bw.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_def-fitted-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-fitted-values-bw.qmd >}}
 
 {{< slidebreak >}}
 
@@ -27,35 +35,3 @@ $$
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-fitted-vs-predicted-bw.qmd >}}
-
----
-
-#### Example: prediction for the `birthweight` data
-
-```{r}
-x <- c(1, 1, 40)
-sum(x * coef(bw_lm1))
-```
-
-R has built-in functions for prediction:
-
-```{r}
-x <- tibble(age = 40, sex = "male")
-bw_lm1 |> predict(newdata = x)
-```
-
-If you don't provide `newdata`, 
-R will use the covariate values from the original dataset:
-
-```{r}
-predict(bw_lm1)
-```
-
-These special predictions are called the **fitted values** of the dataset
-(see @def-fitted-value).
-
-R has an extra function to get these values:
-
-```{r}
-fitted(bw_lm1)
-```

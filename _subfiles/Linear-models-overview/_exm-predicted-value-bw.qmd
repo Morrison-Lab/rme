@@ -1,0 +1,50 @@
+:::{#exm-predicted-value-bw}
+#### Predicted birthweight of a boy born at 40 weeks
+
+<!-- no-figure: the example evaluates one linear predictor -->
+
+[Model @eq-lm-parallel] predicts birthweight from sex and gestational age.
+A boy born at 40 weeks has $m = 1$ and $a = 40$.
+
+```{r}
+#| label: predicted-value-bw-hand
+#| code-fold: show
+x <- c(1, 1, 40)
+b_hat <- coef(bw_lm1)
+sum(x * b_hat)
+```
+
+```{r}
+#| include: false
+b_show <- round(b_hat, 1)
+terms_show <- round(b_show * x, 1)
+```
+
+With the estimated coefficients rounded to one decimal place,
+the [predicted value](#def-predicted-value) is:
+
+$$
+\ba
+\hat y
+&= \hat\beta_0 \cdot 1 + \hat\beta_M \cdot 1 + \hat\beta_A \cdot 40
+&& \text{(set } m = 1 \text{ and } a = 40 \text{)} \\
+&= `r b_show[[1]]` + `r b_show[[2]]` + `r b_show[[3]]` \cdot 40
+&& \text{(substitute the estimates)} \\
+&= `r b_show[[1]]` + `r b_show[[2]]` + `r terms_show[[3]]`
+&& \text{(multiply)} \\
+&= `r round(sum(terms_show), 1)`
+&& \text{(add)}
+\ea
+$$ {#eq-predicted-value-bw}
+
+So the model predicts a birthweight of about `r round(sum(x * b_hat))` grams.
+
+`predict()` does the same calculation:
+
+```{r}
+#| label: predicted-value-bw-predict
+#| code-fold: show
+new_boy <- tibble(age = 40, sex = "male")
+bw_lm1 |> predict(newdata = new_boy)
+```
+:::
