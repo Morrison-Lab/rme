@@ -42,11 +42,14 @@ The [rows](@lads:def-matrix-row) of $\mX$ are $(1, a_i)$, so:
 $$
 \ba
 \stprod{\mX}
-&= \pmat{\sumin 1 \cdot 1 & \sumin 1 \cdot a_i \\ \sumin a_i \cdot 1 & \sumin a_i \cdot a_i}
-&& \text{(multiply the matrices)}
+&= \sumin \pmat{1 \\ a_i}\pmat{1 & a_i}
+&& \text{(sum over the rows of } \mX \text{)}
+\\
+&= \sumin \pmat{1 & a_i \\ a_i & a_i^2}
+&& \text{(multiply)}
 \\
 &= \pmat{\sumin 1 & \sumin a_i \\ \sumin a_i & \sumin a_i^2}
-&& \text{(simplify each product)}
+&& \text{(sum each entry)}
 \\
 &= \pmat{\nobs & \sumin a_i \\ \sumin a_i & \sumin a_i^2}
 && \text{(} \textstyle\sumin 1 = \nobs \text{)}

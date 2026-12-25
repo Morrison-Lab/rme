@@ -2,13 +2,20 @@
 #### The confidence band of a simple linear regression is narrowest at the average covariate value
 
 Suppose that the conditions of @thm-var-fitted-slr hold.
-Then the [confidence interval for the mean](#thm-ci-mean) is narrowest at the average [covariate](@sds:def-covariate) value.
+Then the 95% [confidence interval](#thm-ci-mean) for the [mean](@pds:def-expectation) $\mean(a)$ is narrowest at the average [covariate](@sds:def-covariate) value.
+In symbols, its [half-width](@sds:def-margin-error) at every value $a$ is at least its half-width at $\smean{a}$:
+
+$$
+t_{\nobs-2}(0.975) \cdot \HSE{\emean(a)}
+\ge
+t_{\nobs-2}(0.975) \cdot \HSE{\emean(\smean{a})}
+$$ {#eq-ci-narrowest}
 :::
 
 ::: proof
 The [half-width](@sds:def-margin-error) of the [confidence interval](@sds:def-confidence-interval) is the [estimated standard error](@sds:def-estimated-standard-error) in @eq-se-fitted-slr times a [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist).
 The quantile does not depend on $a$,
-so the [interval](@mcs:def-interval) is narrowest where the standard error is smallest.
+so the [interval](@mcs:def-interval) is narrowest where the [standard error](@sds:def-SE) is smallest.
 
 Under the [square root](@mds:def-square-root) in @eq-se-fitted-slr, only the squared [distance](@lads:def-euclidean-distance) $\sqf{a - \smean{a}}$ depends on $a$.
 This squared distance is zero at the average [covariate](@sds:def-covariate) value and positive at every other value.

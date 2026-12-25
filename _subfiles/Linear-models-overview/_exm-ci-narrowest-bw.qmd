@@ -27,15 +27,15 @@ ggplot2::ggplot(bw, ggplot2::aes(x = age, y = weight)) +
 The [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) in @fig-pred-int gives each sex its own [intercept term](@sds:def-slr-intercept) and [slope](@sds:def-slr-slope),
 so its [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) for one sex come only from the babies of that sex.
 The two sexes share only the [estimate](@sds:def-estimate) $\es$.
-For sex $s$, with $\nobs_s$ babies, average age $\smean{a}_s$, and [centered sum of squares](@sds:def-centered-sums) $S_{AA, s}$,
+For sex $s$, with $\nobs_s$ babies, average age $\samplemean{a}{s}$, and [centered sum of squares](@sds:def-centered-sums) $S_{AA}^{(s)}$,
 the [estimated standard error](@sds:def-estimated-standard-error) is therefore:
 
 $$
 \HSE{\emean_s(a)}
-= \es \sqrt{\frac{1}{\nobs_s} + \frac{\sqf{a - \smean{a}_s}}{S_{AA, s}}}
+= \es \sqrt{\frac{1}{\nobs_s} + \frac{\sqf{a - \samplemean{a}{s}}}{S_{AA}^{(s)}}}
 $$ {#eq-se-fitted-by-sex}
 
-For boys born at 40 weeks, this formula and `predict()` give the same value:
+For boys born at 40 weeks, @eq-se-fitted-by-sex and `predict()` give the same value:
 
 ```{r}
 #| label: ci-narrowest-by-sex
