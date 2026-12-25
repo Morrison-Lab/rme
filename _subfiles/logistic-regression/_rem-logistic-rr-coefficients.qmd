@@ -1,0 +1,15 @@
+:::{#rem-logistic-rr-coefficients}
+
+#### No single coefficient of a logistic model is the log risk ratio
+
+In a [logistic regression model](logistic-regression.qmd#def-logistic-regression) with one exposure coded 0 or 1,
+$\expf{\b_1}$ is the [odds ratio](binary-outcome-associations.qmd#def-OR),
+and the reference [risk](binary-outcome-associations.qmd#def-risk-epi) is $\expitf{\b_0}$.
+By @thm-logistic-rr-reference-risk,
+the [risk ratio](binary-outcome-associations.qmd#def-RR) needs both $\b_0$ and $\b_1$.
+With more [covariates](Intro-to-GLMs.qmd#def-predictors), it needs all of their values too.
+So two groups that share an odds ratio
+have different risk ratios if their reference risks differ,
+unless the odds ratio is 1.
+
+:::

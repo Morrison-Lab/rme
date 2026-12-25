@@ -15,7 +15,7 @@ If you haven't passed one of these courses, talk to me ASAP.
 
 - Characteristics of probability distributions
     - [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), median, mode, [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
-    - [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), [overdispersion](count-regression.qmd#def-overdispersion)
+    - [Variance](@pds:def-variance), [standard deviation](@pds:def-sd), [overdispersion](overdispersion-excess-zeros.qmd#def-overdispersion) <!-- check-forward-crossrefs: allow: this list links each term to the page that teaches it -->
 
 ---
 

@@ -50,6 +50,7 @@ book:
        - chapters/multiple-logistic-regression.qmd
        - chapters/odds-ratio-alternatives.qmd
        - chapters/count-regression.qmd
+       - chapters/overdispersion-excess-zeros.qmd
     - part: "Model Building and Extensions"
       chapters:
        - chapters/causal-inference.qmd
@@ -57,6 +58,7 @@ book:
        - chapters/automated-predictor-selection.qmd
        - chapters/intro-multilevel-models.qmd
        - chapters/generalized-additive-models.qmd
+       - chapters/spatial-statistics.qmd
     - part: chapters/time-to-event-models.qmd
       chapters:
        - chapters/intro-to-survival-analysis.qmd

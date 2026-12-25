@@ -1,0 +1,17 @@
+:::{#def-morans-i}
+#### Moran's I
+
+<!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited Wikipedia article defines it -->
+
+**Moran's I** describes the [spatial autocorrelation](#def-spatial-autocorrelation) of a set of values
+[@wikipedia_morans_i; @moran1950notes].
+For values $\dsn{\outvar}$, not all equal, with [mean](@sds:def-sample-mean) $\outbar$ and [spatial weights](#def-spatial-weights) $w_{ij}$ with a positive [sum](@mds:def-summation),
+
+$$
+I \eqdef
+\frac{\nobs}{\sumin \sumjn w_{ij}}
+\cdot
+\frac{\sumin \sumjn w_{ij} \devof{\outvar_i}{\outbar} \devof{\outvar_j}{\outbar}}{\sumin \sqf{\outvar_i - \outbar}}
+$$ {#eq-morans-i}
+
+:::

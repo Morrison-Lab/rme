@@ -1,0 +1,6 @@
+::::{#def-piecewise-polynomial}
+#### Piecewise polynomial
+
+Choose **knots** $\xi_1 < \xi_2 < \cdots < \xi_K$ on the support of $X$.
+A **piecewise polynomial of degree $d$** with knots $\xi_1, \ldots, \xi_K$ is a function that is a polynomial of degree $d$ on each of the intervals $(-\infty, \xi_1], (\xi_1, \xi_2], \ldots, (\xi_K, \infty)$ --- but the polynomials in different intervals can have different coefficients.
+::::

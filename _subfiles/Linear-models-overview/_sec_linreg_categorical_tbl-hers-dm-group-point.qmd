@@ -1,0 +1,12 @@
+::: {#tbl-hers-dm-group-point}
+
+```{r}
+#| code-fold: show
+formula(hers_dm_lm2_no_int)
+model.matrix(hers_dm_lm2_no_int) |>
+  as_tibble() |>
+  unique()
+```
+
+Distinct [rows](@lads:def-matrix-row) of the [design matrix](@sds:def-design-matrix) without an [intercept term](@mds:def-intercept-term)
+:::

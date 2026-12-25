@@ -1,0 +1,50 @@
+```{r}
+#| label: setup-minnesota
+#| code-fold: true
+load(here::here("inst/extdata/radon.rda"))
+minnesota <- readRDS(here::here("inst/extdata/minnesota_counties.rds"))
+
+# each house compared with the average of all houses measured on its floor
+floor_fit <- lm(log_radon ~ floor, data = radon)
+
+county_mean <- function(x, county) {
+  as.vector(tapply(x, county, mean))
+}
+# one row per county, with the center of the county in kilometers
+# from 46 degrees north, 94.5 degrees west
+counties <- data.frame(
+  county = levels(radon$county),
+  houses = as.vector(table(radon$county)),
+  log_radon = county_mean(resid(floor_fit), radon$county),
+  log_uranium = county_mean(radon$log_uranium, radon$county)
+)
+center_row <- match(counties$county, minnesota$centers$county)
+counties$east <- minnesota$centers$east[center_row]
+counties$north <- minnesota$centers$north[center_row]
+
+# 1 for two counties that share a border, 0 otherwise
+# (Hennepin and Sherburne only meet at a point, so they get 0)
+neighbors <- minnesota$neighbors[counties$county, counties$county]
+
+# a map of one value per county, grey where there is no value;
+# every map has the same color scale, so that colors can be compared
+plot_counties <- function(values, legend) {
+  outlines <- minnesota$outlines
+  outlines$value <- values[match(outlines$county, counties$county)]
+  ggplot2::ggplot(outlines) +
+    ggplot2::aes(
+      x = east, # nolint: object_usage_linter.
+      y = north, # nolint: object_usage_linter.
+      group = county, # nolint: object_usage_linter.
+      fill = value # nolint: object_usage_linter.
+    ) +
+    ggplot2::geom_polygon(colour = "white", linewidth = 0.2) +
+    ggplot2::scale_fill_gradient2(
+      low = "#1F82C0", mid = "grey95", high = "#D55E00",
+      na.value = "grey60", name = legend, limits = c(-1, 1.6)
+    ) +
+    ggplot2::coord_equal() +
+    ggplot2::labs(x = "Kilometers east", y = "Kilometers north") +
+    ggplot2::theme_bw()
+}
+```
