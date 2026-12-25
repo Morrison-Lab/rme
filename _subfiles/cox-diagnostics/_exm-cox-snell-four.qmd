@@ -1,0 +1,36 @@
+:::{#exm-cox-snell-four}
+#### Cox-Snell residuals for four subjects
+
+<!-- no-figure: one short table -->
+
+```{r}
+#| label: cox-four-cox-snell
+#| code-fold: true
+cox_four_totals <- c(2, 2, 1) + c(2, 1, 1) * cox_four_ratio
+cox_four_base <- cumsum(1 / cox_four_totals)[c(1, 2, 3, 3)]
+cox_four$cox_snell <- cox_four_base * cox_four_ratio^cox_four$exposed
+stopifnot(
+  all.equal(
+    cox_four$cox_snell,
+    unname(predict(cox_four_fit, type = "expected"))
+  )
+)
+```
+
+Take the four subjects in @exm-schoenfeld-four again.
+The [Breslow estimate](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz) at year 5 is `r sprintf("%.3f", cox_four_base[3])`,
+and subject C, who is exposed, failed then.
+So the [Cox-Snell residual](#def-CS-resid) of C is
+
+<!-- check-tautological-equations: allow: the numbers come from inline R -->
+$$
+r^{CS}_C
+= \ecuhaz_0(5) \cdot \ef{\eb}
+= `r sprintf("%.3f", cox_four_base[3])` \cdot `r sprintf("%.2f", cox_four_ratio)`
+\approx `r sprintf("%.2f", cox_four$cox_snell[3])`
+$$ {#eq-cox-four-cox-snell}
+
+The [Cox-Snell residuals](#def-CS-resid) of A, B, and D are `r sprintf("%.2f", cox_four$cox_snell[1])`, `r sprintf("%.2f", cox_four$cox_snell[2])`, and `r sprintf("%.2f", cox_four$cox_snell[4])`.
+The value for D belongs to a [censored](intro-to-survival-analysis.qmd#def-right-censor) time,
+so we treat it as a censored value from the [exponential distribution](@pds:def-exponential).
+:::

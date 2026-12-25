@@ -22,4 +22,7 @@ jobs:
     with:
       # Earlier sites in the course sequence: a match there fails.
       sites: 'mcs mds pds sds'
+      # Examples, exercises, solutions, remarks, figures and tables may share a
+      # title but not an id: a link reaches only the first copy (#258).
+      id-prefixes: 'exm exr sol rem fig tbl'
       paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'

@@ -1,0 +1,24 @@
+::: {#exr-prac-linreg-lik-ols}
+#### Maximizing the log-likelihood over the coefficients
+
+Consider the [log-likelihood](@sds:def-loglik) $\llik$ of [Exercise @exr-prac-linreg-lik-log],
+with [residual sum of squares](@sds:def-rss) $\RSS$.
+
+Explain why maximizing $\llik$ over the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $(\regcoef_0, \regcoef_1)$
+is equivalent to minimizing $\RSS$.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+Since $-\frac{\nobs}{2}\logf{2\pi\sigma^2}$ does not depend on $\regcoef_0$ or $\regcoef_1$,
+and $\sigma^2 > 0$,
+maximizing $\llik$ over $(\regcoef_0, \regcoef_1)$
+is equivalent to maximizing $-\frac{\RSS}{2\sigma^2}$,
+which is equivalent to minimizing $\RSS$.
+
+This equivalence shows that for Gaussian errors,
+the **[maximum likelihood estimator](@sds:def-mle)** equals the **[ordinary least squares](@sds:def-ols) estimator**.
+
+:::

@@ -43,3 +43,11 @@ and identifying [confounders](#def-confounder), [mediators](#def-mediator), [col
 and sufficient adjustment sets.
 
 {{< include _subfiles/causal-inference/_sec-pred-sel-dag.qmd >}}
+
+## Example: hormone therapy and LDL in HERS {#sec-pred-sel-hers-ldl}
+
+{{< include _subfiles/causal-inference/_sec-hers-ldl-effect.qmd >}}
+
+## An observational study example: WCGS {#sec-pred-sel-wcgs-dag}
+
+{{< include _subfiles/causal-inference/_sec-wcgs-dag.qmd >}}

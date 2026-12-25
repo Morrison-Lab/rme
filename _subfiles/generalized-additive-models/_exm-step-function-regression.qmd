@@ -1,0 +1,7 @@
+::::{#exm-step-function-regression}
+#### BMI categories as a step function
+
+Step-function regression is the regression-modeling equivalent of categorizing a continuous predictor.
+The familiar "age groups" or "BMI categories" used in many epidemiology tables are exactly this: cut the continuous predictor into bins, then enter the bin indicators as regressors.
+For example, WHO BMI categories --- underweight ($< 18.5$), normal weight ($18.5$--$24.9$), overweight ($25$--$29.9$), and obese ($\ge 30$) --- use $K = 3$ cutpoints producing four bin indicators, with three slope parameters estimating the mean response contrast between each non-reference category and the reference (here, normal weight).
+::::

@@ -1,0 +1,25 @@
+::: {#exr-prac-glm-components-count}
+#### Identifying GLM components for count data
+
+Consider modeling [count data](@sds:def-count) ([number of events](@sds:def-count) per [person-year](@mds:def-person-years))
+as a function of continuous predictors,
+using the log link.
+
+Identify the three components of the [GLM](Intro-to-GLMs.qmd#def-glm), <!-- check-term-links: allow: "Identify" is an instruction here -->
+as in [Exercise @exr-prac-glm-components].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+[Poisson](@pds:def-poisson) (log-linear) regression:
+
+1. **[Outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution)**: $\Outvar_i \given \vx_i \simind \Pois(\mean_i)$
+2. **[Link function](Intro-to-GLMs.qmd#def-link-function)**: [log link](Intro-to-GLMs.qmd#def-link-function), $\linkf{\mean} = \logf{\mean}$
+3. **[Linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)**: $\lincomp_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}$
+
+The [mean function](@sds:def-mean-function) is the [inverse link](Intro-to-GLMs.qmd#def-inverse-link) applied to the linear predictor:
+$\mean_i = \e{\lincomp_i}$.
+
+:::

@@ -6,7 +6,7 @@ with covariate vector $\vX$ and exposure magnitude $T$
 assumes that,
 given $\vX = \vx$ and $T = t$,
 $Y$ has a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb)
-with the same mean function as the [Poisson regression model](#def-poisson-reg),
+with the same mean function as the [Poisson regression model](count-regression.qmd#def-poisson-reg),
 
 $$\E{Y \mid \vX = \vx, T = t} = \mu(\vx, t) \eqdef t \expf{\eta(\vx)}$$
 

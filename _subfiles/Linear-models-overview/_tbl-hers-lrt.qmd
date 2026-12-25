@@ -1,0 +1,11 @@
+::: {#tbl-hers-lrt}
+
+```{r}
+#| code-fold: true
+hers_lrt <- lmtest::lrtest(hers_lm1, hers_lm2)
+hers_lrt
+```
+
+Likelihood ratio test comparing the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
+
+:::

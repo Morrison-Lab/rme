@@ -1,0 +1,23 @@
+:::{#sol-shuffled-product}
+#### Two places after a shuffle
+
+The values minus their [mean](@sds:def-sample-mean) are $-1$, $0$, and $1$.
+In four orders, one of the first two places gets a $0$,
+so the product is $0$.
+In the other two orders, the product is $-1$.
+The [expected value](@pds:def-expectation) of the product is
+
+$$
+\ba
+\frac{4 \cdot 0 + 2 \cdot (-1)}{6}
+&= \frac{-2}{6}
+\\ &\quad \text{(multiply and add)}
+\\ &= -\frac{1}{3}
+\\ &\quad \text{(cancel the 2)}
+\ea
+$$ {#eq-sol-shuffled-product}
+
+The answer is negative.
+If one place gets a high value,
+the values left for the others are smaller on average.
+:::
