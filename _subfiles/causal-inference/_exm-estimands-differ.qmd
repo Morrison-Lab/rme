@@ -38,11 +38,11 @@ share_treated <- with(estimand_groups, sum(treated) / sum(people))
 Each causal [estimand](@sds:def-estimand) is a different [weighted average](@lads:def-weighted-average) of the two effects,
 as @fig-estimands-differ shows:
 
-- The [ATE](#def-ate) weights by all patients:
+- The [ATE](#def-ate) is over all patients:
   $(600 \cdot 4 + 400 \cdot 12) / 1000 = `r estimand_ate`$ mmHg.
-- The [ATT](#def-att) weights by the treated patients:
+- The [ATT](#def-att) is over the treated patients:
   $(120 \cdot 4 + 280 \cdot 12) / 400 = `r estimand_att`$ mmHg.
-- The [ATU](#def-atu) weights by the untreated patients:
+- The [ATU](#def-atu) is over the untreated patients:
   $(480 \cdot 4 + 120 \cdot 12) / 600 = `r estimand_atu`$ mmHg.
 
 The three differ because severity affects both who is treated and how much the treatment helps.

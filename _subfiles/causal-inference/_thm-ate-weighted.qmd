@@ -1,7 +1,7 @@
 :::{#thm-ate-weighted}
 #### The ATE is a weighted average of the ATT and the ATU
 
-If the probability of treatment $\Pf{\Trtvar = 1}$ is strictly between 0 and 1,
+If the [probability](@pds:def-probability) of treatment $\Pf{\Trtvar = 1}$ is strictly between 0 and 1,
 then the [ATE](#def-ate) is the average of the [ATT](#def-att) and the [ATU](#def-atu),
 weighted by the shares of the [population](@sds:def-population) that are treated and untreated:
 $$\text{ATE} = \Pf{\Trtvar = 1} \cdot \text{ATT} + \Pf{\Trtvar = 0} \cdot \text{ATU}$$ {#eq-ate-weighted}
