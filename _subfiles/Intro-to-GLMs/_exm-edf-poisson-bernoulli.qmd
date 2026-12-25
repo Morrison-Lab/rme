@@ -1,27 +1,30 @@
 ::: {#exm-edf-poisson-bernoulli}
 #### Poisson and Bernoulli distributions in exponential dispersion form
 
-For a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) outcome with mean $\mu$,
+<!-- no-figure: the example rewrites two formulas and checks each at one point -->
+
+For a [Poisson](@pds:def-poisson) [outcome](Intro-to-GLMs.qmd#def-outcome) with mean $\mean$,
 
 $$
-f(y; \mu)
-= \frac{\mu^y e^{-\mu}}{y!}
-= \expf{y \logf{\mu} - \mu - \logf{y!}},
+\pdf\paren{\outvar; \mean}
+= \frac{\mean^\outvar \expf{-\mean}}{\outvar!}
+= \expf{\outvar \logf{\mean} - \mean - \logf{\outvar!}},
+$$ {#eq-edf-poisson-form}
+
+so $\param \eqdef \logf{\mean}$, $b(\param) \eqdef \expf{\param}$,
+and the [dispersion parameter](#def-dispersion-parameter) is $\phi \eqdef 1$.
+For a [Bernoulli](@pds:def-bernoulli) outcome with success [probability](@pds:def-probability) $\prob$,
+
 $$
+\pdf\paren{\outvar; \prob}
+= \prob^\outvar (1 - \prob)^{1 - \outvar}
+= \expf{\outvar \logf{\frac{\prob}{1 - \prob}} + \logf{1 - \prob}},
+$$ {#eq-edf-bernoulli-form}
 
-so $\theta \eqdef \logf{\mu}$, $b(\theta) \eqdef e^\theta$, and $\phi \eqdef 1$.
-For a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) outcome with success probability $\pi$,
+so $\param \eqdef \logitf{\prob}$, $b(\param) \eqdef \logf{1 + \expf{\param}}$, and $\phi \eqdef 1$.
 
-$$
-f(y; \pi)
-= \pi^y (1 - \pi)^{1 - y}
-= \expf{y \logf{\frac{\pi}{1 - \pi}} + \logf{1 - \pi}},
-$$
-
-so $\theta \eqdef \logit(\pi)$, $b(\theta) \eqdef \logf{1 + e^\theta}$, and $\phi \eqdef 1$.
-
-The code below checks both forms against R's built-in densities,
-at $\mu = 3$, $y = 2$ and at $\pi = 0.25$, $y = 1$.
+The code evaluates each form at one outcome value,
+and compares the result with R's built-in [density](@pds:def-pdf).
 
 ```{r}
 #| code-fold: true
@@ -40,15 +43,15 @@ bern_exp_form <- exp(y_bern * theta_bern - log1p(exp(theta_bern)))
 bern_check <- isTRUE(all.equal(bern_exp_form, dbinom(y_bern, 1, pi_bern)))
 ```
 
-- For the Poisson distribution with $\mu = 3$,
-  the natural parameter is $\theta = \log(3) =$ `r round(theta_pois, 4)`,
+- For the [Poisson distribution](@pds:def-poisson) with $\mean =$ `r mu`,
+  the [natural parameter](#def-natural-parameter) is $\param = \logf{\mean} =$ `r round(theta_pois, 4)`,
   and the exponential-family form gives
-  $f(2) =$ `r round(pois_exp_form, 4)`,
+  $\pdf\paren{2} =$ `r round(pois_exp_form, 4)`,
   which matches `dpois(2, 3)`: `r pois_check`.
 
-- For the Bernoulli distribution with $\pi = 0.25$,
-  the natural parameter is $\theta = \logit(0.25) =$ `r round(theta_bern, 4)`,
+- For the [Bernoulli distribution](@pds:def-bernoulli) with $\prob =$ `r pi_bern`,
+  the natural parameter is $\param = \logitf{\prob} =$ `r round(theta_bern, 4)`,
   and the exponential-family form gives
-  $f(1) =$ `r round(bern_exp_form, 4)`,
+  $\pdf\paren{1} =$ `r round(bern_exp_form, 4)`,
   which matches `dbinom(1, 1, 0.25)`: `r bern_check`.
 :::
