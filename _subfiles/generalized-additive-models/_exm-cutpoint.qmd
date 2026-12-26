@@ -1,0 +1,8 @@
+::::{#exm-cutpoint}
+#### Two cutpoints on BMI
+
+For body mass index (BMI) in $\text{kg}/\text{m}^2$, take the two [cutpoints](#def-cutpoint) $c_1 = 25$ and $c_2 = 30$.
+These cutpoints cut the BMI axis into three [bins](@sds:def-bin): BMI up to 25, BMI above 25 up to 30, and BMI above 30.
+A BMI of exactly 25 falls in the first bin, because each bin includes its upper cutpoint.
+<!-- no-figure: the example is a numeric illustration of where the cutpoints fall -->
+::::

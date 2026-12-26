@@ -1,0 +1,6 @@
+::::{#def-knot}
+#### Knot
+
+A **knot** is a value $\xi$ in the [support](@mds:def-support) of a [predictor](#def-predictors) $\Predvar$
+at which the form of a [fitted](#def-fitted-value) regression function is allowed to change.
+::::

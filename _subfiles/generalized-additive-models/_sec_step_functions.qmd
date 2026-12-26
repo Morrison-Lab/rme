@@ -7,6 +7,14 @@ The fit is piecewise-constant --- a staircase rather than a curve.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generalized-additive-models/_def-cutpoint.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-cutpoint.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generalized-additive-models/_def-step-function-regression.qmd >}}
 
 {{< slidebreak >}}

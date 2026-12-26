@@ -1,7 +1,7 @@
 ::::{#def-step-function-regression}
 #### Step-function regression
 
-Choose **cutpoints** $c_1 < c_2 < \cdots < c_K$ on the support of $X$,
+Choose [cutpoints](#def-cutpoint) $c_1 < c_2 < \cdots < c_K$ in the [support](@mds:def-support) of $\Predvar$,
 producing $K+1$ bins:
 $(-\infty, c_1]$, $(c_1, c_2]$, ..., $(c_K, \infty)$.
 Using the conventions $c_0 = -\infty$ and $c_{K+1} = \infty$, define indicator
