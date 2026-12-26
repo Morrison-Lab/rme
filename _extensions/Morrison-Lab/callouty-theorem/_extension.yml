@@ -1,7 +1,9 @@
 title: callouty-theorem
 author: sun123zxy
-version: 1.4.2
+version: 1.9.6
 quarto-required: ">=1.6.0"
 contributes:
   filters:
+    - def-list.lua
     - callouty-theorem.lua
+    - xref-previews.lua
