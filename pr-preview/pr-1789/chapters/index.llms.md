@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 6:26:34 (UTC)
+Last modified: 2026-12-26: 0:38:33 (UTC)
 
 # Preface
 
@@ -45,7 +45,7 @@ The three courses overlap with undergraduate courses at UC Davis:
 - Epi 202 and Epi 203 were designed as simplified versions of STA 130A and STA 130B.
 - Epi 204 shares some topics with STA 108 and STA 138, but it was not derived from either one.
 
-The [syllabus](../chapters/syllabus.llms.md#sec-after-epi-204) suggests what to do after Epi 204.
+The [syllabus](https://morrison-lab.github.io/epi204/chapters/syllabus.html#sec-after-epi-204) suggests what to do after Epi 204.
 
 ## Using these lecture notes
 
@@ -291,7 +291,11 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [Lecture notes for 36-707, Regression Analysis](https://www.refsmmat.com/courses/707/lecture-notes/), by Alex Reinhart. Course notes from Carnegie Mellon University. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md).
 
+- [Flexible Imputation of Missing Data](https://stefvanbuuren.name/fimd/), by Stef van Buuren. A free online book about multiple imputation, by an author of the R package `mice`. Related chapters: [Incomplete Data](../chapters/incomplete-data.llms.md).
+
 - [Applied Statistical Methods: Regression Analysis](https://chenshizhe.github.io/STA108_UCD/), by Shizhe Chen. R code for linear regression from UC Davis’s STA 108, including simulation, diagnostics and model selection. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Predictor Selection](../chapters/predictor-selection.llms.md).
+
+- [Statistical data science notes](https://github.com/ChenShizhe/StatDataScience), by Zhichao Jiang, Kean Ming Tan, and Shizhe Chen (editors). Notebooks in R, written for students at UC Davis. The chapters cover linear regression, analysis of variance, GLMs, prediction, study design, and causal inference. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Introduction to GLMs](../chapters/Intro-to-GLMs.llms.md), [Causal Inference](../chapters/causal-inference.llms.md).
 
 - [Course Notes for 431](https://thomaselove.github.io/431-notes/), by Thomas E. Love. The first half of a two-semester applied statistics course at Case Western Reserve University. One chapter builds prediction models for the `wcgs` data, which these notes also use. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Predictor Selection](../chapters/predictor-selection.llms.md).
 
@@ -328,6 +332,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 - [The STROBE Statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC2020495/). A 22-item checklist for reporting cohort, case-control and cross-sectional studies.
 
 - [The Book of OHDSI](https://ohdsi.github.io/TheBookOfOhdsi/), by Observational Health Data Sciences and Informatics. A guide to OHDSI’s open standards and open-source software for observational health data.
+
+- [Tidy R Programming with the OMOP Common Data Model](https://ohdsi.github.io/Tidy-R-programming-with-OMOP/), by Edward Burn and Martí Català. A free online book on analyzing health care databases from R with tidyverse code. The second part covers databases in the OMOP format, which *The Book of OHDSI* describes. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
 
 - [Mastering Statistical Process Control Charts in Healthcare](https://anhoej.github.io/spc4hc/), by Jacob Anhøj and Mohammed Amin Mohammed. The online version of a book on plotting health care data over time to detect unusual patterns. It builds each kind of control chart in R.
 
