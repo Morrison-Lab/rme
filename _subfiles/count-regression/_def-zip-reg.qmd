@@ -5,7 +5,7 @@
 
 A **zero-inflated Poisson regression model** for a [count](@sds:def-count) [outcome](#def-outcome) $\Outvar$
 with covariate vector $\vX$ and exposure magnitude $T$
-assumes a latent binary variable $Z$ such that
+assumes a latent [binary variable](@sds:def-binary-var) $Z$ such that
 [@wikipedia_poisson_regression;
 @wiktionary_model]:
 
