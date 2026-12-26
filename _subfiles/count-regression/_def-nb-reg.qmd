@@ -7,7 +7,7 @@ with covariate vector $\vX$ and exposure magnitude $T$
 assumes that,
 given $\vX = \vx$ and $T = t$,
 $\Outvar$ has a [negative binomial distribution](@pds:def-nb)
-with the same mean function as the [Poisson regression model](count-regression.qmd#def-poisson-reg)
+with the same [mean function](@sds:def-mean-function) as the [Poisson regression model](count-regression.qmd#def-poisson-reg)
 [@wikipedia_negative_binomial_regression;
 @wiktionary_model],
 
