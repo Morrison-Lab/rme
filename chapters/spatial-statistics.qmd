@@ -20,7 +20,7 @@ Much epidemiologic [data](@sds:def-data-set) comes with locations:
 a patient's county,
 a sampled well,
 a clinic with a reported case.
-Nearby places often have similar [outcomes](Intro-to-GLMs.qmd#def-outcome),
+Nearby places often have similar [outcomes](#def-outcome),
 because they share soil, weather, laws, and neighbors.
 Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) can then make [standard errors](@sds:def-standard-error) too small
 [@rms2e, Section 7.4],
@@ -31,16 +31,16 @@ The main sources are @wood2017generalized and @me4 [Chapter 30].
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Linear Models Overview](Linear-models-overview.qmd) chapter:
 
-- the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+- the [linear regression model](#def-lm-general-form)
 
 From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
 
-- [random effects](intro-multilevel-models.qmd#def-random-effect)
-- the [radon data](intro-multilevel-models.qmd#exm-radon-data)
+- [random effects](#def-random-effect)
+- the [radon data](#exm-radon-data)
 
 From the [Generalized Additive Models](generalized-additive-models.qmd) chapter:
 
-- [generalized additive models](generalized-additive-models.qmd#def-gam)
+- [generalized additive models](#def-gam)
 
 From [Probability for Data Science](https://morrison-lab.github.io/pds/):
 
@@ -139,7 +139,7 @@ Methods for [independent](@pds:def-indpt) [observations](@sds:def-observation) u
 
 # Modeling the correlation {#sec-correlation-by-distance}
 
-One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to let the [errors](@pds:def-deviation-pop-mean) of a [regression model](Intro-to-GLMs.qmd#def-regression-model) be [correlated](@pds:def-correlation),
+One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to let the [errors](@pds:def-deviation-pop-mean) of a [regression model](#def-regression-model) be [correlated](@pds:def-correlation),
 more strongly for nearby places than for distant ones.
 
 {{< slidebreak >}}
@@ -185,8 +185,8 @@ and to put the reason in the model.
 
 # Smooth terms for location {#sec-location-smooth}
 
-A third way is to let the mean [outcome](Intro-to-GLMs.qmd#def-outcome) vary smoothly over the map.
-A [generalized additive model](generalized-additive-models.qmd#def-gam) can include a smooth term in two variables,
+A third way is to let the mean [outcome](#def-outcome) vary smoothly over the map.
+A [generalized additive model](#def-gam) can include a smooth term in two variables,
 such as a place's east and north coordinates.
 The `mgcv` package fits one with the term `s(east, north, bs = "gp")`,
 a method also known as [Gaussian](@pds:def-normal) process regression or kriging
