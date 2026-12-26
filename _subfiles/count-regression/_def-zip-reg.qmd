@@ -1,15 +1,21 @@
 :::{#def-zip-reg}
 #### Zero-inflated Poisson regression model
+<!-- wiktionary-link: no-entry: zero-inflated -->
+<!-- def-prose-ok: the definition lists the model's assumptions, each with its own inline formula -->
 
-A **zero-inflated Poisson regression model** for a count outcome $Y$
+A **zero-inflated Poisson regression model** for a [count](@sds:def-count) [outcome](#def-outcome) $\Outvar$
 with covariate vector $\vX$ and exposure magnitude $T$
-assumes a latent binary variable $Z$ such that:
+assumes a latent [binary variable](@sds:def-binary-var) $Z$ such that
+[@wikipedia_poisson_regression;
+@wiktionary_model]:
 
-- $\P(Z = 1 \mid \vX = \vx, T = t) = \pi(\vx) \eqdef \expit(\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p)$
+- $\condPr{Z = 1}{\vX = \vx, T = t} = \probs(\vx) \eqdef \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)$
   for every $t$;
-- if $Z = 1$, then $Y = 0$;
-- if $Z = 0$, then $Y$ follows the [Poisson regression model](count-regression.qmd#def-poisson-reg):
-  $Y \mid Z = 0, \vX = \vx, T = t \sim \Pois(\mu_0(\vx, t))$,
-  with $\mu_0(\vx, t) \eqdef t \expf{\eta(\vx)}$.
+- if $Z = 1$, then $\Outvar = 0$;
+- if $Z = 0$, then $\Outvar$ follows the [Poisson regression model](count-regression.qmd#def-poisson-reg):
+  $\Outvar \given Z = 0, \vX = \vx, T = t \sim \Pois(\mean_0(\vx, t))$,
+  with $\mean_0(\vx, t) \eqdef t \expf{\eta(\vx)}$.
+
+Here $\P(A \given B) \eqdef \condPr{A}{B}$ denotes the [conditional probability](@pds:def-conditional-prob) of the [event](@pds:def-event) $A$ given the event $B$. <!-- check-term-links: allow: denotes is the plain verb that introduces notation, not a term to define -->
 
 :::

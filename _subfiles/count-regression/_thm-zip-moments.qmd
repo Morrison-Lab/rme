@@ -3,17 +3,17 @@
 #### Mean and variance of the zero-inflated Poisson model
 
 In a zero-inflated Poisson regression model (@def-zip-reg),
-let $\pi \eqdef \pi(\vx) = \P(Z=1 \mid \vX=\vx)$ be the probability of a structural zero,
-and let $\mu_0 \eqdef \E{Y \mid Z=0, \vX=\vx, T=t}$ be the mean count in the $Z=0$ arm.
+let $\probs \eqdef \probs(\vx) = \condPr{Z=1}{\vX=\vx}$ be the [probability](@pds:def-probability) of a [structural zero](#def-structural-zero),
+and let $\mean_0 \eqdef \condE{\Outvar}{Z=0, \vX=\vx, T=t}$ be the mean [count](@sds:def-count) in the $Z=0$ arm.
 Then:
 
 $$
 \ba
-\E{Y \mid \vX=\vx, T=t} &= (1-\pi)\mu_0
+\condE{\Outvar}{\vX=\vx, T=t} &= (1-\probs)\mean_0
 \\
-\Var{Y \mid \vX=\vx, T=t} &= (1-\pi)\mu_0(1+\pi\mu_0)
+\condVar{\Outvar}{\vX=\vx, T=t} &= (1-\probs)\mean_0(1+\probs\mean_0)
 \ea
-$$
+$$ {#eq-zip-moments}
 
 :::
 
