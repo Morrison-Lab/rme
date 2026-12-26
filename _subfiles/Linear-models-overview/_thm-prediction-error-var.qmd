@@ -26,20 +26,20 @@ $$
 &= \condVar{\eps^*}{\mX} + \condVar{-\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
 && \text{(variance of a sum of independent terms)}
 \\
-&= \condVar{\eps^*}{\mX} + (-1)^2\,\condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
+&= \ss + \condVar{-\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
+&& \text{(variance of } \eps^* \text{)}
+\\
+&= \ss + (-1)^2\,\condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
 && \text{(variance of a constant multiple)}
 \\
-&= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
+&= \ss + \condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
 && \text{(} (-1)^2 = 1 \text{)}
 \\
-&= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\evb - \tp{(\vxs)}\vb}{\mX}
+&= \ss + \condVar{\tp{(\vxs)}\evb - \tp{(\vxs)}\vb}{\mX}
 && \text{(distribute } \tp{(\vxs)} \text{)}
 \\
-&= \condVar{\eps^*}{\mX} + \condVar{\tp{(\vxs)}\evb}{\mX}
-&& \text{(shifting by a constant keeps the variance)}
-\\
 &= \ss + \condVar{\tp{(\vxs)}\evb}{\mX}
-&& \text{(variance of } \eps^* \text{)}
+&& \text{(shifting by a constant keeps the variance)}
 \\
 &= \ss + \bform{\Cov{\evb \given \mX}}{(\vxs)}{\vxs}
 && \text{(variance of a linear combination)}

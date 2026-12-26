@@ -1,21 +1,23 @@
 ::: proof
 Every [probability](@pds:def-probability) and [mean](@pds:def-expectation) in this proof is [conditional on](@pds:def-conditional-prob) $\vX = \vx$ and $T = t$,
 which we leave out of the notation.
+Denote the mean of the positive [counts](@sds:def-count) by $\mean_+ \eqdef \condE{\Outvar}{\Outvar > 0}$. <!-- check-term-links: allow: "denote" here names notation, as in the lab's style guide, and no definition div exists -->
+
 By the [law of total expectation](@pds:thm-lie):
 
 $$
 \ba
 \Ef{\Outvar}
-&= \Prf{\Outvar > 0} \, \condE{\Outvar}{\Outvar > 0} + \Prf{\Outvar = 0} \, \condE{\Outvar}{\Outvar = 0}
+&= \Prf{\Outvar > 0} \, \mean_+ + \Prf{\Outvar = 0} \, \condE{\Outvar}{\Outvar = 0}
 && \text{(total expectation)} \\
-&= \Prf{\Outvar > 0} \, \condE{\Outvar}{\Outvar > 0} + \Prf{\Outvar = 0} \cdot 0
+&= \Prf{\Outvar > 0} \, \mean_+ + \Prf{\Outvar = 0} \cdot 0
 && \text{(} \Outvar = 0 \text{)} \\
-&= \Prf{\Outvar > 0} \, \condE{\Outvar}{\Outvar > 0}
+&= \Prf{\Outvar > 0} \, \mean_+
 && \text{(drop the zero)} \\
-&= \probs_+ \, \condE{\Outvar}{\Outvar > 0}
+&= \probs_+ \, \mean_+
 && \text{(first part)} \\
 &= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
-&& \text{(second part)}
+&& \text{(second part, } \mean_+ \text{ is the truncated Poisson mean)}
 \ea
 $$ {#eq-hurdle-mean-proof}
 
