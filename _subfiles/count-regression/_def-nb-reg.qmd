@@ -1,12 +1,12 @@
 :::{#def-nb-reg}
-<!-- def-equiv-ok: the model is defined by its mean function and its variance function together -->
 #### Negative binomial regression model
+<!-- def-equiv-ok: the model is defined by its mean function and its variance function together -->
 
 A **negative binomial regression model** for a [count](@sds:def-count) [outcome](#def-outcome) $\Outvar$
 with covariate vector $\vX$ and exposure magnitude $T$
 assumes that,
 given $\vX = \vx$ and $T = t$,
-$\Outvar$ has a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb)
+$\Outvar$ has a [negative binomial distribution](@pds:def-nb)
 with the same mean function as the [Poisson regression model](count-regression.qmd#def-poisson-reg),
 
 $$\condE{\Outvar}{\vX = \vx, T = t} = \mean(\vx, t) \eqdef t \expf{\eta(\vx)}$$ {#eq-nb-reg-mean}
