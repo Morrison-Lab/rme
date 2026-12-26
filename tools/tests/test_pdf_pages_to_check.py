@@ -5,6 +5,8 @@ Run it with ``python3 tools/tests/test_pdf_pages_to_check.py``; no pytest.
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import re
 import subprocess
 import sys
@@ -13,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pdf_pages_to_check import pages_to_check, render_list  # noqa: E402
+from pdf_pages_to_check import is_global, pages_to_check, render_list  # noqa: E402
 
 WEBSITE = """\
 project:
@@ -37,8 +39,17 @@ def build(root: Path) -> None:
     )
     (root / "chapters" / "_subfiles" / "a" / "_outer.qmd").write_text(
         "{{< include _inner.qmd >}}\n"
+        "{{< include _subfiles/a/_from-page.qmd >}}\n"
+        "{{< include /chapters/_subfiles/a/_from-root.qmd >}}\n"
     )
     (root / "chapters" / "_subfiles" / "a" / "_inner.qmd").write_text("inner\n")
+    (root / "chapters" / "_subfiles" / "a" / "_from-page.qmd").write_text(
+        "{{< include _subfiles/a/_deep.qmd >}}\n"
+    )
+    (root / "chapters" / "_subfiles" / "a" / "_from-root.qmd").write_text("from the root\n")
+    (root / "chapters" / "_subfiles" / "a" / "_deep.qmd").write_text(
+        "{{< include _subfiles/a/_missing.qmd >}}\n"
+    )
     (root / "chapters" / "b.qmd").write_text(
         '# B\n\n```{r}\nread.csv("data/hers.csv")\n```\n'
     )
@@ -55,6 +66,13 @@ def publish_render_list(root: Path) -> list[str]:
     ).stdout.split()
 
 
+def pdf_header_files() -> set[str]:
+    """The `.tex` files that the site's configuration puts in every PDF."""
+    repo = Path(__file__).resolve().parents[2]
+    config = (repo / "_quarto-website.yml").read_text(encoding="utf-8")
+    return set(re.findall(r"- file: (\S+\.tex)", config))
+
+
 def check(label: str, got: list[str], want: list[str], failures: list[str]) -> None:
     if got != want:
         failures.append(f"{label}: got {got}, want {want}")
@@ -62,7 +80,8 @@ def check(label: str, got: list[str], want: list[str], failures: list[str]) -> N
 
 def main() -> int:
     failures: list[str] = []
-    with tempfile.TemporaryDirectory() as tmp:
+    messages = io.StringIO()
+    with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(messages):
         root = Path(tmp).resolve()
         build(root)
         both = ["chapters/a.qmd", "chapters/b.qmd"]
@@ -73,11 +92,21 @@ def main() -> int:
         check("nested subfile",
               pages_to_check(["chapters/_subfiles/a/_inner.qmd"], root),
               ["chapters/a.qmd"], failures)
+        for name in ("_from-page.qmd", "_deep.qmd", "_from-root.qmd"):
+            check(f"subfile {name}",
+                  pages_to_check([f"chapters/_subfiles/a/{name}"], root),
+                  ["chapters/a.qmd"], failures)
         check("data file", pages_to_check(["data/hers.csv"], root),
               ["chapters/b.qmd"], failures)
         check("unrelated", pages_to_check(["README.md"], root), [], failures)
         check("global path", pages_to_check(["latex-macros"], root), both, failures)
         check("global dir", pages_to_check(["filters/x.lua"], root), both, failures)
+    if "_missing.qmd" not in messages.getvalue():
+        failures.append("missing include: no message on stderr")
+    headers = pdf_header_files()
+    if not headers:
+        failures.append("PDF header files: none found in _quarto-website.yml")
+    check("PDF header files", sorted(h for h in headers if not is_global(h)), [], failures)
     print("\n".join(f"FAIL {f}" for f in failures) or "ok")
     return 1 if failures else 0
 
