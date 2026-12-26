@@ -1,5 +1,6 @@
 ::: {#def-nested-lm}
 #### Nested linear models
+<!-- local-definition-ok: here nested means the reduced linear model is the full model with a coefficient constraint, not effects nested within groups as in multilevel models -->
 
 A [reduced model](#def-reduced-model) and a [full model](#def-full-model) are **nested** <!-- check-term-links: allow: this div defines "nested" -->
 when the reduced model is a special case of the full model.

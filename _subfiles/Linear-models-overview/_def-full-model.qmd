@@ -1,5 +1,6 @@
 ::: {#def-full-model}
 #### Full model
+<!-- local-definition-ok: here the full model is the larger of two compared linear models, not the saturated model that fits each observation exactly -->
 
 The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors) $\vec{z}$ to the [reduced model](#def-reduced-model),
 so it has $p_2 = p_1 + q$ parameters:
