@@ -13,6 +13,14 @@ The result is much more flexible than a single global polynomial but much smooth
 heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
+{{< include _subfiles/generalized-additive-models/_def-knot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-knot.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generalized-additive-models/_def-piecewise-polynomial.qmd >}}
 
 {{< slidebreak >}}
