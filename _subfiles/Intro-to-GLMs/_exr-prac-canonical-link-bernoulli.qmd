@@ -3,8 +3,8 @@
 
 Consider $\Outvar \sim \Bernoulli(\prob)$.
 
-State the [canonical link function](canonical-links.qmd#def-canonical-link)
-and the corresponding [variance function](canonical-links.qmd#def-variance-function),
+State the [canonical link function](#def-canonical-link)
+and the corresponding [variance function](#def-variance-function),
 as in [Exercise @exr-prac-canonical-link].
 :::
 
@@ -12,11 +12,11 @@ as in [Exercise @exr-prac-canonical-link].
 
 ::: {.solution}
 
-The [canonical link](canonical-links.qmd#def-canonical-link) is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <!-- check-forward-crossrefs: allow: the logit function is defined in a later chapter, which this exercise anticipates -->
+The [canonical link](#def-canonical-link) is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <!-- check-forward-crossrefs: allow: the logit function is defined in a later chapter, which this exercise anticipates -->
 $\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}$,
-and the [variance function](canonical-links.qmd#def-variance-function) is $V(\prob) = \prob(1-\prob)$.
+and the [variance function](#def-variance-function) is $V(\prob) = \prob(1-\prob)$.
 
-The [dispersion parameter](canonical-links.qmd#def-dispersion-parameter) is $\phi = 1$ (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect -->
+The [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$ (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect -->
 
 For the [Bernoulli distribution](@pds:def-bernoulli),
 the [variance](@pds:def-variance) is maximized at $\prob = 0.5$.

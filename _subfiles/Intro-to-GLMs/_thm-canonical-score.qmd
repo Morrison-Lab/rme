@@ -1,8 +1,8 @@
 :::{#thm-canonical-score}
 #### Score function of a GLM with a canonical link
 
-Consider a [GLM](Intro-to-GLMs.qmd#def-glm)
-for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [outcomes](Intro-to-GLMs.qmd#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$
+Consider a [GLM](#def-glm)
+for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [outcomes](#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$
 with [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\vx_1, \ldots, \vx_{\nobs}$,
 whose outcome distribution is an exponential dispersion family
 (@def-exponential-dispersion-family)

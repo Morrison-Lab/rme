@@ -5,7 +5,7 @@ Suppose that level $a$ of a [categorical covariate](https://morrison-lab.github.
 of the [reference grid](#def-reference-grid): $\vx_1(a), \ldots, \vx_K(a)$.
 The **estimated marginal mean** for level $a$,
 also called the **least-squares mean**,
-is the average of the [fitted means](Linear-models-overview.qmd#def-fitted-value) for those patterns
+is the average of the [fitted means](#def-fitted-value) for those patterns
 [@searle1980population;
 @emmeans;
 @wikipedia_least-squares;
