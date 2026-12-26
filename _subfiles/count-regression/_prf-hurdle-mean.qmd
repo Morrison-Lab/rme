@@ -1,7 +1,7 @@
 ::: proof
 Every [probability](@pds:def-probability) and [mean](@pds:def-expectation) in this proof is [conditional on](@pds:def-conditional-prob) $\vX = \vx$ and $T = t$,
 which we leave out of the notation.
-Abbreviate the mean of the positive [counts](@sds:def-count) as $\mean_+ \eqdef \condE{\Outvar}{\Outvar > 0}$.
+Denote the mean of the positive [counts](@sds:def-count) by $\mean_+ \eqdef \condE{\Outvar}{\Outvar > 0}$.
 By the [law of total expectation](@pds:thm-lie):
 
 $$
