@@ -2,7 +2,7 @@
 Adapted from @james2021islr2e [§7.4] and @wood2017generalized [§5].
 :::
 
-A **regression spline** is a piecewise polynomial that's constrained to be smooth at the points where the pieces meet (the ["knots"](#def-knot)).
+A **regression spline** is a piecewise polynomial that's constrained to be smooth at the points where the pieces meet ("knots").
 The result is much more flexible than a single global polynomial but much smoother than a step function.
 
 {{< slidebreak >}}
