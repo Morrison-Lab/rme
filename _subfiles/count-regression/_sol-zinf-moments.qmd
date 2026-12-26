@@ -1,0 +1,99 @@
+::: {#sol-zinf-moments .solution}
+
+**Expected value.**
+By the [Law of Total Expectation](@pds:thm-conditional-lie)
+(conditioning on $Z$, within the subpopulation $\{\vX=\vx, T=t\}$):
+
+$$
+\ba
+\condE{\Outvar}{\vX=\vx, T=t}
+&= \probs \, \condE{\Outvar}{Z=1, \vX=\vx, T=t} \\
+&\phantom{={}} + (1-\probs) \, \condE{\Outvar}{Z=0, \vX=\vx, T=t} \\
+&\quad \text{(by Law of Total Expectation; } Z \ind T \given \vX\text{)} \\
+&= 0 \cdot \probs + \mean_0 (1-\probs) \\
+&\quad \text{(substituting the conditional means)} \\
+&= (1-\probs) \mean_0 \\
+&\quad \text{(simplifying arithmetic)}
+\ea
+$$ {#eq-zinf-mean}
+
+The substitution $\condE{\Outvar}{Z=0, \vX=\vx, T=t} = \mean_0$ follows immediately
+from the definition of $\mean_0$.
+
+**Variance.**
+Within this derivation,
+let $\condE{\cdot}{Z}$ and $\condVar{\cdot}{Z}$
+be the moments [conditional on](@pds:def-conditional-prob) $Z$ **and** on $\vX=\vx, T=t$;
+the outer operators keep their conditioning explicit.
+By the [Law of Total Variance](@pds:thm-total-variance):
+
+$$
+\ba
+\condVar{\Outvar}{\vX=\vx, T=t}
+&= \condE{\condVar{\Outvar}{Z}}{\vX=\vx, T=t} \\
+&\phantom{={}} + \condVar{\condE{\Outvar}{Z}}{\vX=\vx, T=t} \\
+&\quad \text{(by Law of Total Variance)}
+\ea
+$$ {#eq-zinf-total-variance}
+
+For the expected conditional variance term, note that
+
+$$\condVar{\Outvar}{Z=1} = 0 \quad\text{and}\quad \condVar{\Outvar}{Z=0} = \mean_0$$ {#eq-zinf-variance-given-z}
+
+since the $Z=0$ arm is Poisson, so:
+
+$$
+\ba
+\condE{\condVar{\Outvar}{Z}}{\vX=\vx, T=t}
+&= \probs \, \condVar{\Outvar}{Z=1} + (1-\probs) \, \condVar{\Outvar}{Z=0} \\
+&\quad \text{(expectation over } Z\text{; } Z \ind T \given \vX\text{)} \\
+&= 0 \cdot \probs + \mean_0 (1-\probs) \\
+&\quad \text{(substituting the conditional variances)} \\
+&= (1-\probs)\mean_0 \\
+&\quad \text{(simplifying arithmetic)}
+\ea
+$$ {#eq-zinf-expected-variance}
+
+For the variance of conditional expectation term,
+$\condE{\Outvar}{Z}$ takes value 0 (with [probability](@pds:def-probability) $\probs$)
+or $\mean_0$ (with probability $1-\probs$), so:
+
+$$
+\ba
+\condVar{\condE{\Outvar}{Z}}{\vX=\vx, T=t}
+&= \probs \paren{0 - (1-\probs)\mean_0}^2 + (1-\probs) \paren{\mean_0 - (1-\probs)\mean_0}^2 \\
+&\quad \text{(variance over } Z\text{; } Z \ind T \given \vX\text{)} \\
+&= \probs(1-\probs)^2 \mean_0^2 + (1-\probs)\probs^2 \mean_0^2 \\
+&\quad \text{(expanding squared terms)} \\
+&= \probs(1-\probs)\mean_0^2 \sb{(1-\probs) + \probs} \\
+&\quad \text{(factoring)} \\
+&= \probs(1-\probs)\mean_0^2 \\
+&\quad \text{(since } (1-\probs) + \probs = 1\text{)}
+\ea
+$$ {#eq-zinf-variance-of-expectation}
+
+Combining both terms gives:
+
+$$
+\ba
+\condVar{\Outvar}{\vX=\vx, T=t}
+&= (1-\probs)\mean_0 + \probs(1-\probs)\mean_0^2 \\
+&\quad \text{(summing expected variance and variance of expectation)} \\
+&= (1-\probs)\mean_0 \paren{1 + \probs\mean_0} \\
+&\quad \text{(factoring out } (1-\probs)\mean_0\text{)}
+\ea
+$$ {#eq-zinf-variance}
+
+<!-- hybrid-ok: the closing argument states each inequality in words and in symbols so that the overdispersion conclusion follows from them -->
+The [logistic model](@sds:def-logistic-regression) puts $\probs$ strictly between 0 and 1,
+since $\expit$ never attains its limits,
+and $\mean_0 = t \expf{\eta(\vx)} > 0$ whenever $t > 0$.
+Then $1 + \probs\mean_0 > 1$, so
+
+$$(1-\probs)\mean_0 (1+\probs\mean_0) > (1-\probs)\mean_0 = \condE{\Outvar}{\vX=\vx, T=t}$$ {#eq-zinf-overdispersion}
+
+and a zero-inflated count model is [overdispersed](#def-overdispersion)
+relative to a Poisson model with the same mean,
+at every covariate pattern with positive exposure.
+
+:::
