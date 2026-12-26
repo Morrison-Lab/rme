@@ -1,0 +1,10 @@
+::: notes
+
+The [Poisson distribution](@pds:def-poisson) model **forces** the [conditional variance](@pds:def-cond-variance)
+to equal the [conditional mean](@pds:def-cond-expectation)
+($\condVar{\Outvar}{\vX=\vx, T=t} = \condE{\Outvar}{\vX=\vx, T=t}$).
+In practice, observational count data frequently exhibit variance
+substantially larger than the mean
+(or occasionally smaller, termed underdispersion).
+
+:::

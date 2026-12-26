@@ -1,47 +1,14 @@
 ---
 
-::: notes
-
-The [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model **forces** the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance)
-to equal the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation)
-($\Var{Y \mid \vX=\vx, T=t} = \E{Y \mid \vX=\vx, T=t}$).
-In practice, observational count data frequently exhibit variance
-substantially larger than the mean
-(or occasionally smaller, termed underdispersion).
-
-:::
+{{< include _subfiles/count-regression/_notes-overdispersion.qmd >}}
 
 {{< slidebreak >}}
 
-:::: {#def-overdispersion}
-#### Overdispersion
-
-Write $m_{\P}(\vx, t)$ and $v_{\P}(\vx, t)$
-for the conditional mean and variance
-that a model $\P(Y=y \mid \vX=\vx, T=t)$ specifies;
-for a Poisson model, $v_{\P}(\vx, t) = m_{\P}(\vx, t) = \mu(\vx, t)$.
-Let $\P$ specify $Y$'s conditional mean correctly,
-so that $m_{\P}(\vx, t) = \E{Y \mid \vX=\vx, T=t}$
-for every $\vx$ and $t$.
-Then $Y$ is **overdispersed** relative to $\P$ if
-its conditional variance exceeds the one $\P$ specifies
-at some covariate pattern and exposure:
-
-$$\Var{Y \mid \vX=\vx, T=t} > v_{\P}(\vx, t)$$
-::::
+{{< include _subfiles/count-regression/_def-overdispersion.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#rem-overdispersion-same-mean}
-#### Why the model must specify the mean correctly
-
-The same-mean requirement is what makes this a statement about dispersion:
-without it, any model that simply understates the mean
-would look overdispersed.
-In practice we detect overdispersion by comparing
-the conditional empirical variance in a dataset
-against $v_{\est{\P}}(\vx, t)$, the variance a *fitted* model predicts.
-::::
+{{< include _subfiles/count-regression/_rem-overdispersion-same-mean.qmd >}}
 
 In Poisson regression, unmodeled heterogeneity, clustering,
 and omitted predictors all inflate the conditional variance.
@@ -53,7 +20,7 @@ the model is failing the correct-mean requirement @def-overdispersion imposes,
 which is a different problem requiring a different remedy.
 When overdispersion is present but ignored,
 the point estimates $\evb$ remain consistent,
-but the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) produced by standard [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+but the [standard errors](@sds:def-SE) produced by standard [maximum likelihood estimation](@sds:def-mle)
 are severely underestimated.
-This underestimation leads to overly narrow [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+This underestimation leads to overly narrow [confidence intervals](@sds:def-confidence-interval)
 and inflated false-positive (type I error) rates during hypothesis testing.
