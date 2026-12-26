@@ -24,7 +24,8 @@ $$
 \ea
 $$ {#eq-sol-hurdle-truncated-second-moment}
 
-Denote the left side of @eq-sol-hurdle-truncated-second-moment by $\mean_{2+} \eqdef \condE{\Outvar^2}{\Outvar > 0}$.
+Denote the left side of @eq-sol-hurdle-truncated-second-moment by $\mean_{2+} \eqdef \condE{\Outvar^2}{\Outvar > 0}$. <!-- check-term-links: allow: "denote" here names notation, as in the lab's style guide, and no definition div exists -->
+
 So the mean of $\Outvar^2$ is:
 
 $$
