@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-26: 13:37:44 (UTC)
+Last modified: 2026-12-26: 14:20:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1180,7 +1180,7 @@ where $$\begin{aligned}
 >
 > The substitution ${{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} = \mu_0$ holds immediately because $\mu_0$ is defined as that [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation).
 >
-> **Variance.** Within this derivation, let ${{\mathbb{E}\mathopen{}\left[\cdot \mid Z\right]\mathclose{}}}$ and ${{\operatorname{Var}\mathopen{}\left(\cdot \mid Z\right)\mathclose{}}}$ be the moments [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $Z$ **and** on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t$; the outer operators keep their conditioning explicit. By the [Law of Total Variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance):
+> **Variance.** Within this derivation, let ${{\mathbb{E}\mathopen{}\left[\cdot \mid Z\right]\mathclose{}}}$ and ${{\operatorname{Var}\mathopen{}\left(\cdot \mid Z\right)\mathclose{}}}$ be the moments [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $Z$ **and** on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t$. The outer operators keep their conditioning explicit. By the [Law of Total Variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance):
 >
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
