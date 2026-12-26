@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-26: 12:44:41 (UTC)
+Last modified: 2026-12-26: 13:16:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -146,7 +146,7 @@ We still model $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\s
 >
 > **Definition 2 (Negative binomial regression model)**  
 >
-> A **negative binomial regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and exposure magnitude $T$ assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) with the same mean function as the [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg),
+> A **negative binomial regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and exposure magnitude $T$ assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) with the same [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) as the [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) [\[3\]](#ref-wikipedia_negative_binomial_regression), [\[4\]](#ref-wiktionary_model),
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{3}$$
 >
@@ -349,7 +349,7 @@ glm1_nb <- glmmTMB::glmmTMB(
 )
 ```
 
-We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[3\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[4\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 4](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
+We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[5\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[6\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 4](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
 
 Show R code
 
@@ -532,7 +532,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Definition 4 (Sandwich variance estimator, robust variance estimator)**  
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ be the $(p + 1) \times 1$ [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), with first element 1 for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\hat{\mu}_i$ be its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), and let $\mathbf{A}$ be the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $\sum_{i=1}^{n} \hat{\mu}_i\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. The **sandwich variance estimator**, or **robust variance estimator**, of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [\[5, Sec. 4\]](#ref-zeileis2006sandwich), [\[6\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ be the $(p + 1) \times 1$ [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), with first element 1 for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\hat{\mu}_i$ be its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), and let $\mathbf{A}$ be the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $\sum_{i=1}^{n} \hat{\mu}_i\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. The **sandwich variance estimator**, or **robust variance estimator**, of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [\[7, Sec. 4\]](#ref-zeileis2006sandwich), [\[8\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
 >
 > $$\underbrace{\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}_{(p + 1) \times (p + 1)}
 > \stackrel{\text{def}}{=}
@@ -545,7 +545,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Definition 5 (Robust standard error)**  
 >
-> The **robust standard error** of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its diagonal element in the [sandwich variance estimate](#def-sandwich-variance) $\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}$ [\[5, Sec. 5.1\]](#ref-zeileis2006sandwich), [\[6\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
+> The **robust standard error** of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its diagonal element in the [sandwich variance estimate](#def-sandwich-variance) $\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}$ [\[7, Sec. 5.1\]](#ref-zeileis2006sandwich), [\[8\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
 >
 > $$\mathop{\widehat{\operatorname{SE}}}\nolimits_R\mathopen{}\left(\hat{\beta}_j\right)\mathclose{} \stackrel{\text{def}}{=}\sqrt{\mathopen{}\left[\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}\right]\mathclose{}_{jj}}
 > \tag{8}$$
@@ -1037,7 +1037,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Definition 7 (Structural zero)**  
 >
-> In a [zero-inflated Poisson regression model](#def-zip-reg), an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a **structural zero** if its latent [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) equals 1: $Z = 1$ [\[7\]](#ref-wiktionary_structural), [\[8\]](#ref-wiktionary_zero).
+> In a [zero-inflated Poisson regression model](#def-zip-reg), an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a **structural zero** if its latent [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) equals 1: $Z = 1$ [\[9\]](#ref-wiktionary_structural), [\[10\]](#ref-wiktionary_zero).
 
 > **NOTE:**
 >
@@ -1338,7 +1338,7 @@ zinf_pois |>
 >
 > Table 4: Zero-inflated Poisson model
 
-Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[9\]](#ref-pscl08)).
+Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[11\]](#ref-pscl08)).
 
 ## 2.3 Zero-inflated negative binomial model
 
@@ -1400,7 +1400,7 @@ A richer zero-inflation submodel is poorly identified here. With the [negative b
 
 # 3 Hurdle models
 
-A [zero-inflated Poisson model](#def-zip-reg) draws its zeros from two sources: the [structural zeros](#def-zip-reg), and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [counts](https://morrison-lab.github.io/sds/data.html#def-count) that happen to equal zero. A hurdle model [\[10\]](#ref-mullahy1986specification) has only one source of zeros. Its first part decides whether the count is positive, and its second part decides how large a positive count is. The name comes from the first part: a count has to clear the hurdle at zero before the second part applies.
+A [zero-inflated Poisson model](#def-zip-reg) draws its zeros from two sources: the [structural zeros](#def-zip-reg), and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [counts](https://morrison-lab.github.io/sds/data.html#def-count) that happen to equal zero. A hurdle model [\[12\]](#ref-mullahy1986specification) has only one source of zeros. Its first part decides whether the count is positive, and its second part decides how large a positive count is. The name comes from the first part: a count has to clear the hurdle at zero before the second part applies.
 
 The second part needs a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that cannot produce a zero, so we start with one.
 
@@ -1408,7 +1408,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Definition 8 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[11\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
+> **Definition 8 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[13\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
 >
 > $${\Pr\mathopen{}\left(Y= y\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
 > \tag{19}$$
@@ -1574,7 +1574,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > **Definition 9 (Hurdle Poisson regression model)** A **hurdle Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$ assumes that:
 >
 > - the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive count ([Equation 27](#eq-def-hurdle-reg)) is the same for every $t$, and follows a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression): $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p\right\}\mathclose{}}$;
-> - given that $Y> 0$, the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ [\[12\]](#ref-wiktionary_hurdle), [\[13\]](#ref-wikipedia_poisson_regression), [\[14\]](#ref-wiktionary_model).
+> - given that $Y> 0$, the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ [\[4\]](#ref-wiktionary_model), [\[14\]](#ref-wiktionary_hurdle), [\[15\]](#ref-wikipedia_poisson_regression).
 >
 > $$\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y> 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
 > \tag{27}$$
@@ -1596,7 +1596,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 >
 > *Remark 7* (Exposure magnitude in the first part of a hurdle model). In [Definition 9](#def-hurdle-reg), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) does not depend on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg), but there a longer exposure still makes a zero less probable, because the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part can produce a zero too. In the hurdle model, the probability of a zero, $1 - \pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, stays the same however long the exposure is. When exposure magnitudes differ between people, we can extend the hurdle model by adding ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in its first part, so that the probability of a positive count depends on $t$ too.
 
-The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](https://morrison-lab.github.io/sds/data.html#def-count), so any count [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can take the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) once its zeros are removed [\[9, Sec. 2.2\]](#ref-pscl08).
+The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](https://morrison-lab.github.io/sds/data.html#def-count), so any count [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can take the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) once its zeros are removed [\[11, Sec. 2.2\]](#ref-pscl08).
 
 > **NOTE:**
 >
@@ -2090,7 +2090,7 @@ Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a 
 - Use a [zero-inflated Poisson regression model](#def-zip-reg) when some people could not have had a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), and others could have but did not. For example, a person who never injects drugs cannot share syringes, while a person who injects may have shared none this month. The [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) then describe who could not have had a positive count, and the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) coefficients describe the counts of everyone else. We do not observe which group a person with a zero belongs to.
 - Use a [hurdle Poisson regression model](#def-hurdle-reg) when the question is about two steps that we do observe: whether a person had a positive count, and how large the positive counts are.
 
-Zeileis et al. [\[9, Sec. 2.2\]](#ref-pscl08) and 2.3 make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
+Zeileis et al. [\[11, Sec. 2.2\]](#ref-pscl08) and 2.3 make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
 
 ## 3.4 Fitting the two parts of a hurdle model
 
@@ -2194,7 +2194,7 @@ The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count)
 
 > **NOTE:**
 >
-> **Definition 10 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[12\]](#ref-wiktionary_hurdle), [\[14\]](#ref-wiktionary_model), [\[15\]](#ref-wikipedia_negative_binomial_distribution), [\[16\]](#ref-wikipedia_negative_binomial_regression). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
+> **Definition 10 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[3\]](#ref-wikipedia_negative_binomial_regression), [\[4\]](#ref-wiktionary_model), [\[14\]](#ref-wiktionary_hurdle), [\[16\]](#ref-wikipedia_negative_binomial_distribution). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
 > \tag{49}$$
@@ -2422,58 +2422,58 @@ E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression 
 
 \[3\]
 
-M. E. Brooks *et al.*, “glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling,” *The R Journal*, vol. 9, no. 2, pp. 378–400, 2017, doi: [10.32614/RJ-2017-066](https://doi.org/10.32614/RJ-2017-066).
+Wikipedia contributors, “Negative binomial regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_regression>
 
 \[4\]
 
-W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[5\]
 
-A. Zeileis, “Object-oriented computation of sandwich estimators,” *Journal of Statistical Software*, vol. 16, no. 9, pp. 1–16, 2006, doi: [10.18637/jss.v016.i09](https://doi.org/10.18637/jss.v016.i09).
+M. E. Brooks *et al.*, “glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling,” *The R Journal*, vol. 9, no. 2, pp. 378–400, 2017, doi: [10.32614/RJ-2017-066](https://doi.org/10.32614/RJ-2017-066).
 
 \[6\]
 
-Wikipedia contributors, “Heteroskedasticity-consistent standard errors — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Heteroskedasticity-consistent_standard_errors>
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
 
 \[7\]
 
-Wiktionary contributors, “Structural — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/structural>
+A. Zeileis, “Object-oriented computation of sandwich estimators,” *Journal of Statistical Software*, vol. 16, no. 9, pp. 1–16, 2006, doi: [10.18637/jss.v016.i09](https://doi.org/10.18637/jss.v016.i09).
 
 \[8\]
 
-Wiktionary contributors, “Zero — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/zero>
+Wikipedia contributors, “Heteroskedasticity-consistent standard errors — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Heteroskedasticity-consistent_standard_errors>
 
 \[9\]
 
-A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
+Wiktionary contributors, “Structural — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/structural>
 
 \[10\]
 
-J. Mullahy, “Specification and testing of some modified count data models,” *Journal of Econometrics*, vol. 33, no. 3, pp. 341–365, 1986, doi: [10.1016/0304-4076(86)90002-3](https://doi.org/10.1016/0304-4076(86)90002-3).
+Wiktionary contributors, “Zero — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/zero>
 
 \[11\]
 
-Wikipedia contributors, “Zero-truncated Poisson distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero-truncated_Poisson_distribution>
+A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
 
 \[12\]
 
-Wiktionary contributors, “Hurdle — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hurdle>
+J. Mullahy, “Specification and testing of some modified count data models,” *Journal of Econometrics*, vol. 33, no. 3, pp. 341–365, 1986, doi: [10.1016/0304-4076(86)90002-3](https://doi.org/10.1016/0304-4076(86)90002-3).
 
 \[13\]
 
-Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
+Wikipedia contributors, “Zero-truncated Poisson distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero-truncated_Poisson_distribution>
 
 \[14\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Hurdle — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hurdle>
 
 \[15\]
 
-Wikipedia contributors, “Negative binomial distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_distribution>
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
 
 \[16\]
 
-Wikipedia contributors, “Negative binomial regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_regression>
+Wikipedia contributors, “Negative binomial distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_distribution>
 
 Back to top
