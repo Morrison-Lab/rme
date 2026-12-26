@@ -1,12 +1,15 @@
 :::{#def-zip-reg}
 #### Zero-inflated Poisson regression model
+<!-- wiktionary-link: no-entry: zero-inflated -->
 <!-- def-prose-ok: the definition lists the model's assumptions, each with its own inline formula -->
 
 A **zero-inflated Poisson regression model** for a [count](@sds:def-count) [outcome](#def-outcome) $\Outvar$
 with covariate vector $\vX$ and exposure magnitude $T$
-assumes a latent binary variable $Z$ such that:
+assumes a latent binary variable $Z$ such that
+[@wikipedia_poisson_regression;
+@wiktionary_model]:
 
-- $\condPr{Z = 1}{\vX = \vx, T = t} = \probs(\vx) \eqdef \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)$
+- $\P(Z = 1 \given \vX = \vx, T = t) = \probs(\vx) \eqdef \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)$
   for every $t$;
 - if $Z = 1$, then $\Outvar = 0$;
 - if $Z = 0$, then $\Outvar$ follows the [Poisson regression model](count-regression.qmd#def-poisson-reg):
