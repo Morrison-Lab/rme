@@ -127,6 +127,12 @@ jobs:
         run: |
           pdf=$(find _site -name 'hers-linear-models-handout.pdf' | head -1)
           echo "pdf=$pdf"
+          ls -l "$pdf"
+          echo "BEGIN-PDF"
+          base64 -w0 "$pdf"
+          echo
+          echo "END-PDF"
+          sudo apt-get install -y poppler-utils
           pdftoppm -r 50 -png "$pdf" /tmp/hers
           for f in /tmp/hers*.png; do
             echo "BEGIN-PNG $f"
