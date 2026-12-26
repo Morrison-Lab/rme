@@ -120,6 +120,21 @@ jobs:
       # such as the 3D plotly plots, which show "WebGL is not supported"
       # in a PDF built on a machine with no GPU (rme#1805).
       # The message is part of a screenshot, so a text search of the PDF cannot find it.
+      # TEST ONLY: print the HERS handout pages as base64 PNGs in the job log,
+      # because the artifact host is not reachable from the author's session.
+      - name: Dump HERS handout pages to the log (test only)
+        if: ${{ !cancelled() }}
+        run: |
+          pdf=$(find _site -name 'hers-linear-models-handout.pdf' | head -1)
+          echo "pdf=$pdf"
+          pdftoppm -r 50 -png "$pdf" /tmp/hers
+          for f in /tmp/hers*.png; do
+            echo "BEGIN-PNG $f"
+            base64 -w0 "$f"
+            echo
+            echo "END-PNG"
+          done
+
       - name: Upload the rendered PDFs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
