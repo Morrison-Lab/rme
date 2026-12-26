@@ -1,0 +1,10 @@
+::: {#exr-zinf-moments}
+
+In a [zero-inflated Poisson regression model](#def-zip-reg),
+let $\probs$ be the [probability](@pds:def-probability) of a [structural zero](#def-structural-zero),
+and let $\mean_0$ be the mean [count](@sds:def-count) in the $Z=0$ arm.
+
+Derive the [expected value](@pds:def-expectation) and [variance](@pds:def-variance) of $\Outvar$,
+conditional on $\vX=\vx$ and $T=t$,
+as functions of $\probs$ and $\mean_0$. <!-- check-term-links: allow: functions is used in its everyday mathematical sense, not as a term this page defines -->
+:::
