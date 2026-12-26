@@ -214,6 +214,14 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_def-structural-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-structural-zero.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/count-regression/_sec_zero-inflation.qmd >}}
 
 {{< slidebreak >}}
