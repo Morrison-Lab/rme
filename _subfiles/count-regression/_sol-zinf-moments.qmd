@@ -17,8 +17,8 @@ $$
 \ea
 $$ {#eq-zinf-mean}
 
-The substitution $\condE{\Outvar}{Z=0, \vX=\vx, T=t} = \mean_0$ follows immediately
-from the definition of $\mean_0$.
+The substitution $\condE{\Outvar}{Z=0, \vX=\vx, T=t} = \mean_0$ holds immediately
+because $\mean_0$ is defined as that conditional mean.
 
 **Variance.**
 Within this derivation,

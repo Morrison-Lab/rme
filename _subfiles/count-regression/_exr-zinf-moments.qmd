@@ -6,5 +6,5 @@ and let $\mean_0$ be the mean [count](@sds:def-count) in the $Z=0$ arm.
 
 Derive the [expected value](@pds:def-expectation) and [variance](@pds:def-variance) of $\Outvar$,
 conditional on $\vX=\vx$ and $T=t$,
-as functions of $\probs$ and $\mean_0$.
+as functions of $\probs$ and $\mean_0$. <!-- check-term-links: allow: functions is used in its everyday mathematical sense, not as a term this page defines -->
 :::
