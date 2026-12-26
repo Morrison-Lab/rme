@@ -2,6 +2,7 @@
 #### Negative binomial variance
 <!-- no-figure: the example is a three-line variance calculation -->
 
+<!-- hybrid-ok: the sentence gives the two numeric inputs of the calculation, each beside the symbol it sets -->
 Suppose a negative binomial regression model (@def-nb-reg)
 has $\rho = 2$,
 and that at some covariate pattern and exposure
