@@ -64,6 +64,22 @@ knitr::opts_chunk$set(message = FALSE)
 if (knitr::is_latex_output()) knitr::opts_chunk$set(dev = "cairo_pdf")
 options(digits = 6)
 
+# In the PDF, `webshot2` screenshots each interactive `plotly` figure in headless Chrome.
+# The 3D traces (`scatter3d` and `surface`) need WebGL,
+# and the build machine has no GPU,
+# so without these flags the screenshot shows
+# "WebGL is not supported by your browser" in place of the plot.
+# The flags let Chrome draw WebGL with the software renderer.
+if (knitr::is_latex_output()) {
+  chrome_args <- c(
+    chromote::default_chrome_args(),
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader"
+  )
+  chromote::set_chrome_args(chrome_args)
+}
+
 panderOptions("big.mark", ",")
 pander::panderOptions("table.emphasize.rownames", FALSE)
 pander::panderOptions("table.split.table", Inf)
