@@ -3,6 +3,6 @@
 
 For the [predictor](#def-predictors) age in years, take the two [knots](#def-knot) $\xi_1 = 40$ and $\xi_2 = 60$.
 These knots divide the age axis into three intervals: ages up to 40, ages above 40 up to 60, and ages above 60. <!-- check-term-links: allow: "intervals" here names the three age ranges in plain words -->
-A [fitted](#def-fitted-value) function can change its form at age 40 and at age 60, and nowhere else.
+A [fitted](#def-fitted-value) function can change its form at age 40 and at age 60.
 <!-- no-figure: the example is a numeric illustration of where the knots fall -->
 ::::
