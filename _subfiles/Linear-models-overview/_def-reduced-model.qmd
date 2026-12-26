@@ -1,10 +1,10 @@
 ::: {#def-reduced-model}
 #### Reduced model
 <!-- def-equiv-ok: the second equality only writes the linear predictor out term by term -->
-<!-- check-example-placement: allow: exm-nested-lm-bw shows the reduced, full and nested models together -->
+<!-- check-example-placement: allow: exm-nested-lm-bw opens by applying this definition and the two that follow it -->
 
-When two [linear regression models](Linear-models-overview.qmd#def-lm-general-form) are compared,
-the **reduced model** is the one that leaves out some of the [predictors](Intro-to-GLMs.qmd#def-predictors) of the other
+In a comparison of two [linear regression models](Linear-models-overview.qmd#def-lm-general-form),
+the **reduced model** is the one with fewer [predictors](Intro-to-GLMs.qmd#def-predictors)
 [@wiktionary_reduced; @wiktionary_model].
 The reduced model (@eq-lm-reduced) has $p_1$ parameters:
 

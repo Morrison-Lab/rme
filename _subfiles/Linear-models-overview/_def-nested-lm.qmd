@@ -5,5 +5,5 @@
 
 A [reduced model](#def-reduced-model) and a [full model](#def-full-model) are **nested** <!-- check-term-links: allow: this div defines "nested" -->
 when the reduced model is a special case of the full model.
-Setting the constraint $\vec{\g} = \vec 0$ in @eq-lm-full gives @eq-lm-reduced.
+Imposing the constraint $\vec{\g} = \vec 0$ on @eq-lm-full gives @eq-lm-reduced.
 :::
