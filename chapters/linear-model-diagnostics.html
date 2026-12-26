@@ -283,6 +283,16 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -292,46 +302,6 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -343,25 +313,25 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -373,15 +343,15 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -393,15 +363,45 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1228,7 +1228,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-26: 7:06:18 (UTC)</p>
+      <p class="date">Last modified: 2026-12-26: 14:49:12 (UTC)</p>
     </div>
   </div>
   
@@ -1504,23 +1504,23 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
 </figcaption><div aria-describedby="tbl-hers-with-int-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="ofvqgaduim" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ofvqgaduim table {
+<div id="sbxqaetxut" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#sbxqaetxut table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ofvqgaduim thead, #ofvqgaduim tbody, #ofvqgaduim tfoot, #ofvqgaduim tr, #ofvqgaduim td, #ofvqgaduim th {
+#sbxqaetxut thead, #sbxqaetxut tbody, #sbxqaetxut tfoot, #sbxqaetxut tr, #sbxqaetxut td, #sbxqaetxut th {
   border-style: none;
 }
 
-#ofvqgaduim p {
+#sbxqaetxut p {
   margin: 0;
   padding: 0;
 }
 
-#ofvqgaduim .gt_table {
+#sbxqaetxut .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1546,12 +1546,12 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-left-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_caption {
+#sbxqaetxut .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ofvqgaduim .gt_title {
+#sbxqaetxut .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1563,7 +1563,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-width: 0;
 }
 
-#ofvqgaduim .gt_subtitle {
+#sbxqaetxut .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1575,7 +1575,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-width: 0;
 }
 
-#ofvqgaduim .gt_heading {
+#sbxqaetxut .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1587,13 +1587,13 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_bottom_border {
+#sbxqaetxut .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_col_headings {
+#sbxqaetxut .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1608,7 +1608,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_col_heading {
+#sbxqaetxut .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1628,7 +1628,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#ofvqgaduim .gt_column_spanner_outer {
+#sbxqaetxut .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1640,15 +1640,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 4px;
 }
 
-#ofvqgaduim .gt_column_spanner_outer:first-child {
+#sbxqaetxut .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ofvqgaduim .gt_column_spanner_outer:last-child {
+#sbxqaetxut .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ofvqgaduim .gt_column_spanner {
+#sbxqaetxut .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1660,11 +1660,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   width: 100%;
 }
 
-#ofvqgaduim .gt_spanner_row {
+#sbxqaetxut .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ofvqgaduim .gt_group_heading {
+#sbxqaetxut .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1690,7 +1690,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   text-align: left;
 }
 
-#ofvqgaduim .gt_empty_group_heading {
+#sbxqaetxut .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1705,15 +1705,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: middle;
 }
 
-#ofvqgaduim .gt_from_md > :first-child {
+#sbxqaetxut .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ofvqgaduim .gt_from_md > :last-child {
+#sbxqaetxut .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ofvqgaduim .gt_row {
+#sbxqaetxut .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1732,7 +1732,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#ofvqgaduim .gt_stub {
+#sbxqaetxut .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1745,7 +1745,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#ofvqgaduim .gt_stub_row_group {
+#sbxqaetxut .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1759,15 +1759,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: top;
 }
 
-#ofvqgaduim .gt_row_group_first td {
+#sbxqaetxut .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ofvqgaduim .gt_row_group_first th {
+#sbxqaetxut .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ofvqgaduim .gt_summary_row {
+#sbxqaetxut .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1777,16 +1777,16 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#ofvqgaduim .gt_first_summary_row {
+#sbxqaetxut .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_first_summary_row.thick {
+#sbxqaetxut .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ofvqgaduim .gt_last_summary_row {
+#sbxqaetxut .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1796,7 +1796,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_grand_summary_row {
+#sbxqaetxut .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1806,7 +1806,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#ofvqgaduim .gt_first_grand_summary_row {
+#sbxqaetxut .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1816,7 +1816,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_last_grand_summary_row_top {
+#sbxqaetxut .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1826,11 +1826,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_striped {
+#sbxqaetxut .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ofvqgaduim .gt_table_body {
+#sbxqaetxut .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1839,7 +1839,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_footnotes {
+#sbxqaetxut .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1853,7 +1853,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_footnote {
+#sbxqaetxut .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1862,7 +1862,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#ofvqgaduim .gt_sourcenotes {
+#sbxqaetxut .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1876,7 +1876,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#ofvqgaduim .gt_sourcenote {
+#sbxqaetxut .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1884,72 +1884,72 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#ofvqgaduim .gt_left {
+#sbxqaetxut .gt_left {
   text-align: left;
 }
 
-#ofvqgaduim .gt_center {
+#sbxqaetxut .gt_center {
   text-align: center;
 }
 
-#ofvqgaduim .gt_right {
+#sbxqaetxut .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ofvqgaduim .gt_font_normal {
+#sbxqaetxut .gt_font_normal {
   font-weight: normal;
 }
 
-#ofvqgaduim .gt_font_bold {
+#sbxqaetxut .gt_font_bold {
   font-weight: bold;
 }
 
-#ofvqgaduim .gt_font_italic {
+#sbxqaetxut .gt_font_italic {
   font-style: italic;
 }
 
-#ofvqgaduim .gt_super {
+#sbxqaetxut .gt_super {
   font-size: 65%;
 }
 
-#ofvqgaduim .gt_footnote_marks {
+#sbxqaetxut .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ofvqgaduim .gt_asterisk {
+#sbxqaetxut .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ofvqgaduim .gt_indent_1 {
+#sbxqaetxut .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ofvqgaduim .gt_indent_2 {
+#sbxqaetxut .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ofvqgaduim .gt_indent_3 {
+#sbxqaetxut .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ofvqgaduim .gt_indent_4 {
+#sbxqaetxut .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ofvqgaduim .gt_indent_5 {
+#sbxqaetxut .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ofvqgaduim .katex-display {
+#sbxqaetxut .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ofvqgaduim div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#sbxqaetxut div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2006,23 +2006,23 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
 </figcaption><div aria-describedby="tbl-hers-no-int-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="uyoibuboss" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uyoibuboss table {
+<div id="iqhcvaqemk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iqhcvaqemk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uyoibuboss thead, #uyoibuboss tbody, #uyoibuboss tfoot, #uyoibuboss tr, #uyoibuboss td, #uyoibuboss th {
+#iqhcvaqemk thead, #iqhcvaqemk tbody, #iqhcvaqemk tfoot, #iqhcvaqemk tr, #iqhcvaqemk td, #iqhcvaqemk th {
   border-style: none;
 }
 
-#uyoibuboss p {
+#iqhcvaqemk p {
   margin: 0;
   padding: 0;
 }
 
-#uyoibuboss .gt_table {
+#iqhcvaqemk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2048,12 +2048,12 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-left-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_caption {
+#iqhcvaqemk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uyoibuboss .gt_title {
+#iqhcvaqemk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2065,7 +2065,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-width: 0;
 }
 
-#uyoibuboss .gt_subtitle {
+#iqhcvaqemk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2077,7 +2077,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-width: 0;
 }
 
-#uyoibuboss .gt_heading {
+#iqhcvaqemk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2089,13 +2089,13 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_bottom_border {
+#iqhcvaqemk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_col_headings {
+#iqhcvaqemk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2110,7 +2110,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_col_heading {
+#iqhcvaqemk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2130,7 +2130,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#uyoibuboss .gt_column_spanner_outer {
+#iqhcvaqemk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2142,15 +2142,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 4px;
 }
 
-#uyoibuboss .gt_column_spanner_outer:first-child {
+#iqhcvaqemk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uyoibuboss .gt_column_spanner_outer:last-child {
+#iqhcvaqemk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uyoibuboss .gt_column_spanner {
+#iqhcvaqemk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2162,11 +2162,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   width: 100%;
 }
 
-#uyoibuboss .gt_spanner_row {
+#iqhcvaqemk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uyoibuboss .gt_group_heading {
+#iqhcvaqemk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2192,7 +2192,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   text-align: left;
 }
 
-#uyoibuboss .gt_empty_group_heading {
+#iqhcvaqemk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2207,15 +2207,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: middle;
 }
 
-#uyoibuboss .gt_from_md > :first-child {
+#iqhcvaqemk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uyoibuboss .gt_from_md > :last-child {
+#iqhcvaqemk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uyoibuboss .gt_row {
+#iqhcvaqemk .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2234,7 +2234,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#uyoibuboss .gt_stub {
+#iqhcvaqemk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2247,7 +2247,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyoibuboss .gt_stub_row_group {
+#iqhcvaqemk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2261,15 +2261,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: top;
 }
 
-#uyoibuboss .gt_row_group_first td {
+#iqhcvaqemk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uyoibuboss .gt_row_group_first th {
+#iqhcvaqemk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uyoibuboss .gt_summary_row {
+#iqhcvaqemk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2279,16 +2279,16 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyoibuboss .gt_first_summary_row {
+#iqhcvaqemk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_first_summary_row.thick {
+#iqhcvaqemk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uyoibuboss .gt_last_summary_row {
+#iqhcvaqemk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2298,7 +2298,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_grand_summary_row {
+#iqhcvaqemk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2308,7 +2308,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyoibuboss .gt_first_grand_summary_row {
+#iqhcvaqemk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2318,7 +2318,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_last_grand_summary_row_top {
+#iqhcvaqemk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2328,11 +2328,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_striped {
+#iqhcvaqemk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uyoibuboss .gt_table_body {
+#iqhcvaqemk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2341,7 +2341,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_footnotes {
+#iqhcvaqemk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2355,7 +2355,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_footnote {
+#iqhcvaqemk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2364,7 +2364,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyoibuboss .gt_sourcenotes {
+#iqhcvaqemk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2378,7 +2378,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyoibuboss .gt_sourcenote {
+#iqhcvaqemk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2386,72 +2386,72 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyoibuboss .gt_left {
+#iqhcvaqemk .gt_left {
   text-align: left;
 }
 
-#uyoibuboss .gt_center {
+#iqhcvaqemk .gt_center {
   text-align: center;
 }
 
-#uyoibuboss .gt_right {
+#iqhcvaqemk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uyoibuboss .gt_font_normal {
+#iqhcvaqemk .gt_font_normal {
   font-weight: normal;
 }
 
-#uyoibuboss .gt_font_bold {
+#iqhcvaqemk .gt_font_bold {
   font-weight: bold;
 }
 
-#uyoibuboss .gt_font_italic {
+#iqhcvaqemk .gt_font_italic {
   font-style: italic;
 }
 
-#uyoibuboss .gt_super {
+#iqhcvaqemk .gt_super {
   font-size: 65%;
 }
 
-#uyoibuboss .gt_footnote_marks {
+#iqhcvaqemk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uyoibuboss .gt_asterisk {
+#iqhcvaqemk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uyoibuboss .gt_indent_1 {
+#iqhcvaqemk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uyoibuboss .gt_indent_2 {
+#iqhcvaqemk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uyoibuboss .gt_indent_3 {
+#iqhcvaqemk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uyoibuboss .gt_indent_4 {
+#iqhcvaqemk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uyoibuboss .gt_indent_5 {
+#iqhcvaqemk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uyoibuboss .katex-display {
+#iqhcvaqemk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uyoibuboss div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#iqhcvaqemk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2928,13 +2928,13 @@ Figure&nbsp;3: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 <span><span class="fu"><a href="https://rdrr.io/r/base/crossprod.html">crossprod</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="va">bw_lm2</span><span class="op">)</span>, <span class="va">bw_resid</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                    [,1]</span></span>
 <span><span class="co">#&gt; (Intercept) 3.41061e-13</span></span>
-<span><span class="co">#&gt; sexmale     8.52651e-14</span></span>
-<span><span class="co">#&gt; age         1.45519e-11</span></span>
-<span><span class="co">#&gt; sexmale:age 3.63798e-12</span></span>
+<span><span class="co">#&gt; sexmale     1.13687e-13</span></span>
+<span><span class="co">#&gt; age         1.81899e-11</span></span>
+<span><span class="co">#&gt; sexmale:age 6.36646e-12</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">bw_resid</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 2.61124e-13</span></span>
+<span><span class="co">#&gt; [1] 2.45137e-13</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">bw_lm2</span><span class="op">)</span> <span class="op">*</span> <span class="va">bw_resid</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -5.02041e-10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] -5.09317e-10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>All three are zero up to floating-point rounding error, as <a href="#thm-ols-resid-orthogonal" class="quarto-xref">Theorem&nbsp;2</a> guarantees. Because the model includes an indicator for male babies, the entry of <span class="math inline">\({\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}\)</span> for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.</p>
@@ -2961,7 +2961,7 @@ Figure&nbsp;3: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">bw_lm0</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -75.7726</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">bw</span><span class="op">$</span><span class="va">age</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">bw_lm0</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -6.96332e-12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] -1.03171e-11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.</p>

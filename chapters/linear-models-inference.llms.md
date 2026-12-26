@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26: 7:06:18 (UTC)
+Last modified: 2026-12-26: 14:49:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -210,7 +210,7 @@ For Gaussian linear regression, the covariance formula holds exactly rather than
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 3.31085e-07
+> #> [1] 2.65427e-08
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
