@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-25: 22:16:52 (UTC)
+Last modified: 2026-12-26: 5:34:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1030,8 +1030,18 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > - $\mathbb{P}(Z = 1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t) = \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\operatorname{expit}(\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p)$ for every $t$;
 > - if $Z = 1$, then $Y = 0$;
 > - if $Z = 0$, then $Y$ follows the [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg): $Y \mid Z = 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t \sim \operatorname{Pois}(\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t))$, with $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$.
+
+> **NOTE:**
 >
-> Observations with $Z = 1$ are called **structural zeros**.
+> **Definition 7 (Structural zero)**  
+>
+> In a [zero-inflated Poisson regression model](#def-zip-reg), an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a **structural zero** if its latent [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) equals 1: $Z = 1$ [\[7\]](#ref-wiktionary_structural), [\[8\]](#ref-wiktionary_zero).
+
+> **NOTE:**
+>
+> **Example 9 (Structural zeros among 1000 observations)**  
+>
+> Suppose that 1000 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and exposure at which a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi = 0.3$ and $\mu_0 = 2$. About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$, so they are [structural zeros](#def-structural-zero). The other $0.7 \cdot 1000 = 700$ observations follow the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with mean $2$, and about $700 \cdot {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 700 \cdot 0.135 \approx 95$ of them are zero by chance. So about $300 + 95 = 395$ of the 1000 observations are zero, and only the first 300 are structural zeros.
 
 [Definition 6](#def-zip-reg) assumes a latent (unobserved) [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary), $Z$, which we model using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
 
@@ -1128,7 +1138,7 @@ where $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 9 (Zero-inflated Poisson probabilities for the first few counts)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. The code below applies [Theorem 5](#thm-zip-pmf) to the counts 0 through 3, and compares the result with a direct mixture of the two arms:
+> **Example 10 (Zero-inflated Poisson probabilities for the first few counts)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. The code below applies [Theorem 5](#thm-zip-pmf) to the counts 0 through 3, and compares the result with a direct mixture of the two arms:
 >
 > Show R code
 >
@@ -1238,7 +1248,7 @@ where $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 10 (Zero-inflated Poisson probabilities and moments)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. By [Theorem 5](#thm-zip-pmf),
+> **Example 11 (Zero-inflated Poisson probabilities and moments)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. By [Theorem 5](#thm-zip-pmf),
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y = 0 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t)
@@ -1326,7 +1336,7 @@ zinf_pois |>
 >
 > Table 4: Zero-inflated Poisson model
 
-Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[7\]](#ref-pscl08)).
+Another R package for zero-inflated models is [`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (Zeileis et al. [\[9\]](#ref-pscl08)).
 
 ## 2.3 Zero-inflated negative binomial model
 
@@ -1388,7 +1398,7 @@ A richer zero-inflation submodel is poorly identified here. With the [negative b
 
 # 3 Hurdle models
 
-A [zero-inflated Poisson model](#def-zip-reg) draws its zeros from two sources: the [structural zeros](#def-zip-reg), and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [counts](https://morrison-lab.github.io/sds/data.html#def-count) that happen to equal zero. A hurdle model [\[8\]](#ref-mullahy1986specification) has only one source of zeros. Its first part decides whether the count is positive, and its second part decides how large a positive count is. The name comes from the first part: a count has to clear the hurdle at zero before the second part applies.
+A [zero-inflated Poisson model](#def-zip-reg) draws its zeros from two sources: the [structural zeros](#def-zip-reg), and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [counts](https://morrison-lab.github.io/sds/data.html#def-count) that happen to equal zero. A hurdle model [\[10\]](#ref-mullahy1986specification) has only one source of zeros. Its first part decides whether the count is positive, and its second part decides how large a positive count is. The name comes from the first part: a count has to clear the hurdle at zero before the second part applies.
 
 The second part needs a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that cannot produce a zero, so we start with one.
 
@@ -1396,14 +1406,14 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Definition 7 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[9\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
+> **Definition 8 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[11\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
 >
 > $${\Pr\mathopen{}\left(Y= y\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
 > \tag{18}$$
 
 > **NOTE:**
 >
-> **Example 11 (Syringes shared by people who shared at least one)**  
+> **Example 12 (Syringes shared by people who shared at least one)**  
 >
 > Show R code
 >
@@ -1474,9 +1484,9 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Example 12 (Probability of sharing exactly one syringe, among people who shared)**  
+> **Example 13 (Probability of sharing exactly one syringe, among people who shared)**  
 >
-> In [Example 11](#exm-zero-truncated-poisson), $\mu_0 = 2$. By [Proposition 1](#prp-ztp-pmf):
+> In [Example 12](#exm-zero-truncated-poisson), $\mu_0 = 2$. By [Proposition 1](#prp-ztp-pmf):
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(Y= 1\right)\mathclose{}}
@@ -1536,9 +1546,9 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Example 13 (Mean number of syringes shared, among people who shared)**  
+> **Example 14 (Mean number of syringes shared, among people who shared)**  
 >
-> In [Example 11](#exm-zero-truncated-poisson), $\mu_0 = 2$. By [Theorem 7](#thm-ztp-mean):
+> In [Example 12](#exm-zero-truncated-poisson), $\mu_0 = 2$. By [Theorem 7](#thm-ztp-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -1559,17 +1569,17 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Definition 8 (Hurdle Poisson regression model)** A **hurdle Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$ assumes that:
+> **Definition 9 (Hurdle Poisson regression model)** A **hurdle Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$ assumes that:
 >
 > - the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive count ([Equation 26](#eq-def-hurdle-reg)) is the same for every $t$, and follows a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression): $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p\right\}\mathclose{}}$;
-> - given that $Y> 0$, the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ [\[10\]](#ref-wiktionary_hurdle), [\[11\]](#ref-wikipedia_poisson_regression), [\[12\]](#ref-wiktionary_model).
+> - given that $Y> 0$, the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ [\[12\]](#ref-wiktionary_hurdle), [\[13\]](#ref-wikipedia_poisson_regression), [\[14\]](#ref-wiktionary_model).
 >
 > $$\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y> 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
 > \tag{26}$$
 
 > **NOTE:**
 >
-> **Example 14 (A hurdle model for shared syringes)**  
+> **Example 15 (A hurdle model for shared syringes)**  
 >
 > Show R code
 >
@@ -1578,13 +1588,13 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > hurdle_mean0 <- 2
 > ```
 >
-> Let $Y$ be the number of syringes that a person shared in the past 30 days. Suppose that at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) a [hurdle Poisson regression model](#def-hurdle-reg) has $\pi_+ = 0.35$ and $\mu_0 = 2$. Then 35% of the people with that covariate pattern shared at least one syringe. The number that each of them shared has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) of [Example 11](#exm-zero-truncated-poisson). The other 65% shared none, and the model does not say why: it has no second group of people who could have shared but happened not to.
+> Let $Y$ be the number of syringes that a person shared in the past 30 days. Suppose that at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) a [hurdle Poisson regression model](#def-hurdle-reg) has $\pi_+ = 0.35$ and $\mu_0 = 2$. Then 35% of the people with that covariate pattern shared at least one syringe. The number that each of them shared has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) of [Example 12](#exm-zero-truncated-poisson). The other 65% shared none, and the model does not say why: it has no second group of people who could have shared but happened not to.
 
 > **NOTE:**
 >
-> *Remark 7* (Exposure magnitude in the first part of a hurdle model). In [Definition 8](#def-hurdle-reg), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) does not depend on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg), but there a longer exposure still makes a zero less probable, because the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part can produce a zero too. In the hurdle model, the probability of a zero, $1 - \pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, stays the same however long the exposure is. When exposure magnitudes differ between people, we can extend the hurdle model by adding ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in its first part, so that the probability of a positive count depends on $t$ too.
+> *Remark 7* (Exposure magnitude in the first part of a hurdle model). In [Definition 9](#def-hurdle-reg), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) does not depend on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg), but there a longer exposure still makes a zero less probable, because the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part can produce a zero too. In the hurdle model, the probability of a zero, $1 - \pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, stays the same however long the exposure is. When exposure magnitudes differ between people, we can extend the hurdle model by adding ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in its first part, so that the probability of a positive count depends on $t$ too.
 
-The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](https://morrison-lab.github.io/sds/data.html#def-count), so any count [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can take the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) once its zeros are removed [\[7, Sec. 2.2\]](#ref-pscl08).
+The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](https://morrison-lab.github.io/sds/data.html#def-count), so any count [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can take the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) once its zeros are removed [\[9, Sec. 2.2\]](#ref-pscl08).
 
 > **NOTE:**
 >
@@ -1629,7 +1639,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 
 > **NOTE:**
 >
-> **Example 15 (Probabilities of the first few counts of shared syringes)** In [Example 14](#exm-hurdle-reg), $\pi_+ = 0.35$ and $\mu_0 = 2$. The code applies [Theorem 8](#thm-hurdle-pmf) to the [counts](https://morrison-lab.github.io/sds/data.html#def-count) 0 through 8.
+> **Example 16 (Probabilities of the first few counts of shared syringes)** In [Example 15](#exm-hurdle-reg), $\pi_+ = 0.35$ and $\mu_0 = 2$. The code applies [Theorem 8](#thm-hurdle-pmf) to the [counts](https://morrison-lab.github.io/sds/data.html#def-count) 0 through 8.
 >
 > Show R code
 >
@@ -1670,9 +1680,9 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-14-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 6: The hurdle Poisson regression model of Example 14, and a Poisson distribution with the same mean")
+> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-14-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 6: The hurdle Poisson regression model of Example 15, and a Poisson distribution with the same mean")
 > >
-> > Figure 6: The [hurdle Poisson regression model](#def-hurdle-reg) of [Example 14](#exm-hurdle-reg), and a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with the same mean
+> > Figure 6: The [hurdle Poisson regression model](#def-hurdle-reg) of [Example 15](#exm-hurdle-reg), and a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with the same mean
 
 > **NOTE:**
 >
@@ -1705,9 +1715,9 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 
 > **NOTE:**
 >
-> **Example 16 (Mean number of shared syringes in a hurdle model)**  
+> **Example 17 (Mean number of shared syringes in a hurdle model)**  
 >
-> In [Example 14](#exm-hurdle-reg), $\pi_+ = 0.35$ and $\mu_0 = 2$. By [Theorem 9](#thm-hurdle-mean):
+> In [Example 15](#exm-hurdle-reg), $\pi_+ = 0.35$ and $\mu_0 = 2$. By [Theorem 9](#thm-hurdle-mean):
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}
@@ -1798,9 +1808,9 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 
 > **NOTE:**
 >
-> **Example 17 (Variance of the number of shared syringes)**  
+> **Example 18 (Variance of the number of shared syringes)**  
 >
-> In [Example 14](#exm-hurdle-reg), $\mu_0 = 2$, and [Example 16](#exm-hurdle-mean) found that $\mu\approx 0.81$. By [Theorem 10](#thm-hurdle-variance):
+> In [Example 15](#exm-hurdle-reg), $\mu_0 = 2$, and [Example 17](#exm-hurdle-mean) found that $\mu\approx 0.81$. By [Theorem 10](#thm-hurdle-variance):
 >
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
@@ -1864,7 +1874,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 
 > **NOTE:**
 >
-> **Example 18 (A hurdle model with too few zeros)**  
+> **Example 19 (A hurdle model with too few zeros)**  
 >
 > Show R code
 >
@@ -1965,7 +1975,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 
 > **NOTE:**
 >
-> **Example 19 (Two descriptions of the same counts of shared syringes)**  
+> **Example 20 (Two descriptions of the same counts of shared syringes)**  
 >
 > Show R code
 >
@@ -1974,7 +1984,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > zah_mean0 <- 2
 > ```
 >
-> In [Example 10](#exm-zip-reg), a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi= 0.3$ and $\mu_0 = 2$. The code finds the matching [hurdle Poisson regression model](#def-hurdle-reg) with [Theorem 11](#thm-zip-as-hurdle), and computes the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) 0 through 8 from both models:
+> In [Example 11](#exm-zip-reg), a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi= 0.3$ and $\mu_0 = 2$. The code finds the matching [hurdle Poisson regression model](#def-hurdle-reg) with [Theorem 11](#thm-zip-as-hurdle), and computes the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) 0 through 8 from both models:
 >
 > Show R code
 >
@@ -2058,7 +2068,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 
 > **NOTE:**
 >
-> **Example 20 (A hurdle model that no zero-inflated model matches)**  
+> **Example 21 (A hurdle model that no zero-inflated model matches)**  
 >
 > Show R code
 >
@@ -2067,7 +2077,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > few_mean0 <- 2
 > ```
 >
-> In [Example 18](#exm-hurdle-dispersion), $\pi_+ = 0.95$ and $\mu_0 = 2$. There, $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \approx 0.865$ is smaller than $\pi_+$, so by [Theorem 12](#thm-hurdle-as-zip) no [zero-inflated Poisson regression model](#def-zip-reg) matches this hurdle model. [Equation 44](#eq-prf-hurdle-as-zip) would give the negative value $\pi\approx -0.099$, which is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> In [Example 19](#exm-hurdle-dispersion), $\pi_+ = 0.95$ and $\mu_0 = 2$. There, $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \approx 0.865$ is smaller than $\pi_+$, so by [Theorem 12](#thm-hurdle-as-zip) no [zero-inflated Poisson regression model](#def-zip-reg) matches this hurdle model. [Equation 44](#eq-prf-hurdle-as-zip) would give the negative value $\pi\approx -0.099$, which is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 > **NOTE:**
 >
@@ -2078,7 +2088,7 @@ Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a 
 - Use a [zero-inflated Poisson regression model](#def-zip-reg) when some people could not have had a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), and others could have but did not. For example, a person who never injects drugs cannot share syringes, while a person who injects may have shared none this month. The [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) then describe who could not have had a positive count, and the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) coefficients describe the counts of everyone else. We do not observe which group a person with a zero belongs to.
 - Use a [hurdle Poisson regression model](#def-hurdle-reg) when the question is about two steps that we do observe: whether a person had a positive count, and how large the positive counts are.
 
-Zeileis et al. [\[7, Sec. 2.2\]](#ref-pscl08) and 2.3 make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
+Zeileis et al. [\[9, Sec. 2.2\]](#ref-pscl08) and 2.3 make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
 
 ## 3.4 Fitting the two parts of a hurdle model
 
@@ -2142,9 +2152,9 @@ The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separ
 
 > **NOTE:**
 >
-> **Example 21 (Fitting the two parts for the needle-sharing data)**  
+> **Example 22 (Fitting the two parts for the needle-sharing data)**  
 >
-> For the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), the code fits a [hurdle Poisson regression model](#def-hurdle-reg) in one call, and then fits its two parts separately. In [`glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html), `ziformula` describes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero, not of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), so the signs of its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are the reverse of the signs in [Definition 8](#def-hurdle-reg).
+> For the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), the code fits a [hurdle Poisson regression model](#def-hurdle-reg) in one call, and then fits its two parts separately. In [`glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html), `ziformula` describes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero, not of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), so the signs of its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are the reverse of the signs in [Definition 9](#def-hurdle-reg).
 >
 > Show R code
 >
@@ -2178,18 +2188,18 @@ The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separ
 
 ## 3.5 Hurdle models for needle-sharing
 
-The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count) of shared syringes in [Example 21](#exm-hurdle-loglik) have [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 10 and [variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) 252.2. A [zero-truncated Poisson distribution](#def-zero-truncated-poisson) has a variance smaller than its mean, as in [Example 18](#exm-hurdle-dispersion), because it has no zeros at all. The participants’ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can explain some of the extra variance. A second part that allows [overdispersion](#def-overdispersion) can take up the rest.
+The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count) of shared syringes in [Example 22](#exm-hurdle-loglik) have [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 10 and [variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) 252.2. A [zero-truncated Poisson distribution](#def-zero-truncated-poisson) has a variance smaller than its mean, as in [Example 19](#exm-hurdle-dispersion), because it has no zeros at all. The participants’ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can explain some of the extra variance. A second part that allows [overdispersion](#def-overdispersion) can take up the rest.
 
 > **NOTE:**
 >
-> **Definition 9 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[10\]](#ref-wiktionary_hurdle), [\[12\]](#ref-wiktionary_model), [\[13\]](#ref-wikipedia_negative_binomial_distribution), [\[14\]](#ref-wikipedia_negative_binomial_regression). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
+> **Definition 10 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[12\]](#ref-wiktionary_hurdle), [\[14\]](#ref-wiktionary_model), [\[15\]](#ref-wikipedia_negative_binomial_distribution), [\[16\]](#ref-wikipedia_negative_binomial_regression). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
 > \tag{48}$$
 
 > **NOTE:**
 >
-> **Example 22 (Two second parts with the same untruncated mean)**  
+> **Example 23 (Two second parts with the same untruncated mean)**  
 >
 > Show R code
 >
@@ -2426,33 +2436,41 @@ Wikipedia contributors, “Heteroskedasticity-consistent standard errors — Wik
 
 \[7\]
 
-A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
+Wiktionary contributors, “Structural — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/structural>
 
 \[8\]
 
-J. Mullahy, “Specification and testing of some modified count data models,” *Journal of Econometrics*, vol. 33, no. 3, pp. 341–365, 1986, doi: [10.1016/0304-4076(86)90002-3](https://doi.org/10.1016/0304-4076(86)90002-3).
+Wiktionary contributors, “Zero — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/zero>
 
 \[9\]
 
-Wikipedia contributors, “Zero-truncated Poisson distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero-truncated_Poisson_distribution>
+A. Zeileis, C. Kleiber, and S. Jackman, “Regression models for count data in R,” *Journal of Statistical Software*, vol. 27, no. 8, 2008, Available: <https://www.jstatsoft.org/v27/i08/>
 
 \[10\]
 
-Wiktionary contributors, “Hurdle — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hurdle>
+J. Mullahy, “Specification and testing of some modified count data models,” *Journal of Econometrics*, vol. 33, no. 3, pp. 341–365, 1986, doi: [10.1016/0304-4076(86)90002-3](https://doi.org/10.1016/0304-4076(86)90002-3).
 
 \[11\]
 
-Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
+Wikipedia contributors, “Zero-truncated Poisson distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero-truncated_Poisson_distribution>
 
 \[12\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Hurdle — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hurdle>
 
 \[13\]
 
-Wikipedia contributors, “Negative binomial distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_distribution>
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
 
 \[14\]
+
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+
+\[15\]
+
+Wikipedia contributors, “Negative binomial distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_distribution>
+
+\[16\]
 
 Wikipedia contributors, “Negative binomial regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_regression>
 

@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-25: 22:16:52 (UTC)
+Last modified: 2026-12-26: 5:34:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -107,7 +107,7 @@ The main sources are Vittinghoff et al. [\[1, Ch. 11\]](#ref-vittinghoff2e) and 
 >
 > From [Probability for Data Science](https://morrison-lab.github.io/pds/):
 >
-> - [conditional independence](https://morrison-lab.github.io/pds/independence.html#def-cind) and [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation)
+> - [conditional independence](https://morrison-lab.github.io/pds/independence.html#def-cind) and [conditional expectation](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation)
 
 Show R code
 

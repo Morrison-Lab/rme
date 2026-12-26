@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25: 22:16:52 (UTC)
+Last modified: 2026-12-26: 5:34:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2635,7 +2635,7 @@ How much pattern in a [residual](#def-resid-fitted) plot is too much? Even when 
 > >
 > > Panel 15 shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Its [points](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) follow a curve: on average they are above 0 on the calmest days, below 0 at middle wind speeds, and above 0 again on the windiest days. Its lower edge is also sharp, because ozone cannot be negative. No simulated panel has either pattern.
 > >
-> > A viewer who picks this panel, and who has not seen a plot of these [residuals](#def-resid-fitted) before, has evidence against the model, with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.05. The curve suggests what to change: the [mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of ozone is not a straight line in wind speed.
+> > A viewer who picks this panel, and who has not seen a plot of these [residuals](#def-resid-fitted) before, has evidence against the model, with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.05. The curve suggests what to change: the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of ozone is not a straight line in wind speed.
 
 The simulated panels come from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), so they use the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and $\hat{\sigma}$ and not the unknown true values. [Theorem 6](#thm-stred-parameter-free) shows why that substitution does no harm to a lineup of [standardized residuals](#def-stred).
 

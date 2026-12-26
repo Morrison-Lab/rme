@@ -6039,7 +6039,7 @@
    "kind": "cor",
    "title": "A hurdle Poisson model is overdispersed exactly when it has more zeros than its untruncated Poisson distribution",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-hurdle-nb-reg",
@@ -6049,7 +6049,7 @@
    "kind": "def",
    "title": "Hurdle negative binomial regression model",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-hurdle-reg",
@@ -6059,7 +6059,7 @@
    "kind": "def",
    "title": "Hurdle Poisson regression model",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-nb-reg",
@@ -6112,6 +6112,16 @@
    "position": 4
   },
   {
+   "id": "rme/overdispersion-excess-zeros#def-structural-zero",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "def-structural-zero",
+   "kind": "def",
+   "title": "Structural zero",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "rme/overdispersion-excess-zeros#def-zero-truncated-poisson",
    "site": "rme",
    "page": "overdispersion-excess-zeros",
@@ -6119,7 +6129,7 @@
    "kind": "def",
    "title": "Zero-truncated Poisson distribution",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-zip-reg",
@@ -6139,7 +6149,7 @@
    "kind": "prp",
    "title": "A zero-truncated Poisson probability is the Poisson probability divided by the probability of a positive count",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-count-design-se",
@@ -6169,7 +6179,7 @@
    "kind": "thm",
    "title": "A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
@@ -6179,7 +6189,7 @@
    "kind": "thm",
    "title": "The two parts of a hurdle Poisson model can be fitted separately",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-mean",
@@ -6189,7 +6199,7 @@
    "kind": "thm",
    "title": "The mean of a hurdle Poisson model is the probability of a positive count times the mean positive count",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-pmf",
@@ -6199,7 +6209,7 @@
    "kind": "thm",
    "title": "The two parts of a hurdle Poisson model multiply to give the probability of each positive count",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-variance",
@@ -6209,7 +6219,7 @@
    "kind": "thm",
    "title": "The variance of a hurdle Poisson model depends on its mean and its untruncated Poisson mean",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-nb-mixture-moments",
@@ -6239,7 +6249,7 @@
    "kind": "thm",
    "title": "At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-moments",
@@ -6249,7 +6259,7 @@
    "kind": "thm",
    "title": "Mean and variance of the zero-inflated Poisson model",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-pmf",
@@ -6259,7 +6269,7 @@
    "kind": "thm",
    "title": "Probability mass function of the zero-inflated Poisson model",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-ztp-mean",
@@ -6269,7 +6279,7 @@
    "kind": "thm",
    "title": "The mean of a zero-truncated Poisson distribution is larger than its parameter",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/parametric-survival-models#cor-time-unit-hr",
@@ -12226,6 +12236,10 @@
   [
    "rme/overdispersion-excess-zeros#def-sandwich-variance",
    "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-structural-zero",
+   "rme/overdispersion-excess-zeros#def-zip-reg"
   ],
   [
    "rme/overdispersion-excess-zeros#def-zip-reg",
