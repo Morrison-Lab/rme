@@ -1,5 +1,6 @@
 ::::{#def-step-function-regression}
 #### Step-function regression
+<!-- def-equiv-ok: the first display defines the bin indicators and the second states the model they enter -->
 
 Choose [cutpoints](#def-cutpoint) $c_1 < c_2 < \cdots < c_K$ in the [support](@mds:def-support) of $\Predvar$,
 producing $K+1$ bins:
