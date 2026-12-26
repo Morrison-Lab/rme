@@ -115,3 +115,18 @@ jobs:
             echo "PDF render failed for ${#failed[@]} page(s): ${failed[*]}"
             exit 1
           fi
+
+      # TEST ONLY: print the HERS handout pages as base64 PNGs in the job log,
+      # because the artifact host is not reachable from the author's session.
+      - name: Dump HERS handout pages to the log (test only)
+        if: ${{ !cancelled() }}
+        run: |
+          pdf=$(find _site -name 'hers-linear-models-handout.pdf' | head -1)
+          echo "pdf=$pdf"
+          pdftoppm -r 50 -png "$pdf" /tmp/hers
+          for f in /tmp/hers*.png; do
+            echo "BEGIN-PNG $f"
+            base64 -w0 "$f"
+            echo
+            echo "END-PNG"
+          done
