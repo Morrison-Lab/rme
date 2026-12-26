@@ -1,0 +1,14 @@
+::: {#def-reduced-model}
+#### Reduced model
+
+When two [linear regression models](Linear-models-overview.qmd#def-lm-general-form) are compared,
+the **reduced model** is the one that leaves out some of the [predictors](Intro-to-GLMs.qmd#def-predictors) of the other.
+The reduced model (@eq-lm-reduced) has $p_1$ parameters:
+
+$$
+\condE{\Outvar}{\vx}
+= \tp{\vx}\vb
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
+$${#eq-lm-reduced}
+
+:::

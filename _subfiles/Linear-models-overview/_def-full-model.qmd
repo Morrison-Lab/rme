@@ -1,0 +1,14 @@
+::: {#def-full-model}
+#### Full model
+
+The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors) $\vec{z}$ to the [reduced model](#def-reduced-model),
+so it has $p_2 = p_1 + q$ parameters:
+
+$$
+\condE{\Outvar}{\vx, \vec{z}}
+= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
+  + \gamma_1 z_1 + \cdots + \gamma_q z_q
+$${#eq-lm-full}
+
+:::

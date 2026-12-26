@@ -6,6 +6,16 @@
 
 Suppose we have two **nested** [linear regression models](Linear-models-overview.qmd#def-lm-general-form):
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-reduced-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-full-model.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_def-nested-lm.qmd >}}
 
 ---
