@@ -502,7 +502,7 @@ text-align: center;
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>bw_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
 <span id="cb4-2"><a aria-label="2"></a>bw_vcov_by_hand <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(bw_x))</span>
 <span id="cb4-3"><a aria-label="3"></a><span class="fu">max</span>(<span class="fu">abs</span>(bw_vcov_by_hand <span class="sc">-</span> <span class="fu">vcov</span>(bw_lm2)))</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 2.65427e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3.31085e-07</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The largest difference between the two matrices is zero, up to floating-point rounding error.</p>

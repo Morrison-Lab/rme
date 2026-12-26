@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26: 5:34:47 (UTC)
+Last modified: 2026-12-26: 7:06:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1946,22 +1946,36 @@ See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barn
 
 #### Setup
 
-Suppose we have two **nested** [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form):
+Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) that are [nested](#def-nested-lm) (defined in this section):
 
 > **NOTE:**
 >
-> **Definition 7 (Nested linear models)** $${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}
+> **Definition 7 (Reduced model)**  
+>
+> In a comparison of two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the **reduced model** is the one with fewer [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[17\]](#ref-wiktionary_reduced), [\[18\]](#ref-wiktionary_model). The reduced model ([Equation 18](#eq-lm-reduced)) has $p_1$ parameters:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}
 > = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > = \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
 > \tag{18}$$
+
+> **NOTE:**
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right]\mathclose{}}
+> **Definition 8 (Full model)**  
+>
+> The **full model** ([Equation 19](#eq-lm-full)) adds a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, to the [reduced model](#def-reduced-model), so it has $p_2 = p_1 + q$ parameters [\[18\]](#ref-wiktionary_model), [\[19\]](#ref-wiktionary_full):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right]\mathclose{}}}
 > = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}
 > = \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
 >   + \gamma_1 z_1 + \cdots + \gamma_q z_q
 > \tag{19}$$
+
+> **NOTE:**
 >
-> The **reduced model** ([Equation 18](#eq-lm-reduced)) has $p_1$ parameters. The **full model** ([Equation 19](#eq-lm-full)) adds $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and has $p_2 = p_1 + q$ parameters. The reduced model is a special case of the full model with the constraint $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> **Definition 9 (Nested linear models)**  
+>
+> A [reduced model](#def-reduced-model) and a [full model](#def-full-model) are **nested** when the reduced model is a special case of the full model. Imposing the constraint $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ on [Equation 19](#eq-lm-full) gives [Equation 18](#eq-lm-reduced).
 
 ------------------------------------------------------------------------
 
@@ -1973,7 +1987,7 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 >
 > **Example 13 (Nested models: `birthweight` data)**  
 >
-> In the `birthweight` example, the **reduced model** has $p_1 = 3$ parameters:
+> This example applies the [reduced model](#def-reduced-model), [full model](#def-full-model), and [nested models](#def-nested-lm) definitions to the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The reduced model has $p_1 = 3$ parameters:
 >
 > $${{\mathbb{E}\mathopen{}\left[\text{weight} \mid\text{sex}, \text{age}\right]\mathclose{}}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} \tag{20}$$
 >
@@ -1989,7 +2003,7 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 > **NOTE:**
 >
-> **Definition 8 (Partial F-statistic)** Let $\text{RSS}_0$ and $\text{RSS}_1$ denote the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) from the reduced and full models, respectively. The **partial F-statistic** is:
+> **Definition 10 (Partial F-statistic)** Let $\text{RSS}_0$ and $\text{RSS}_1$ denote the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) from the reduced and full models, respectively. The **partial F-statistic** is:
 >
 > $$F
 > = \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}
@@ -2307,7 +2321,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Theorem 2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[17, Sec. 3.2\]](#ref-hastie2009esl2e), p. 49:
+> **Theorem 2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[20, Sec. 3.2\]](#ref-hastie2009esl2e), p. 49:
 >
 > $$F \ \sim \ F_{q,\; n- p_2}
 > \tag{34}$$
@@ -3054,6 +3068,18 @@ G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistic
 G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
 
 \[17\]
+
+Wiktionary contributors, “Reduced — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reduced>
+
+\[18\]
+
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+
+\[19\]
+
+Wiktionary contributors, “Full — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/full>
+
+\[20\]
 
 T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 

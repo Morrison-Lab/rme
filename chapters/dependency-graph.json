@@ -4762,6 +4762,16 @@
    "position": 2
   },
   {
+   "id": "rme/linear-models-fit-and-selection#def-full-model",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "def-full-model",
+   "kind": "def",
+   "title": "Full model",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "rme/linear-models-fit-and-selection#def-nested-lm",
    "site": "rme",
    "page": "linear-models-fit-and-selection",
@@ -4769,7 +4779,7 @@
    "kind": "def",
    "title": "Nested linear models",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-null-deviance",
@@ -4799,7 +4809,17 @@
    "kind": "def",
    "title": "Partial F-statistic",
    "external": false,
-   "position": 10
+   "position": 12
+  },
+  {
+   "id": "rme/linear-models-fit-and-selection#def-reduced-model",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "def-reduced-model",
+   "kind": "def",
+   "title": "Reduced model",
+   "external": false,
+   "position": 9
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-replicates",
@@ -4839,7 +4859,7 @@
    "kind": "lem",
    "title": "Rotating independent Gaussian errors gives independent standard Gaussian variables",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/linear-models-fit-and-selection#lem-rss-one-coef",
@@ -4849,7 +4869,7 @@
    "kind": "lem",
    "title": "Setting one coefficient to a chosen value raises the residual sum of squares",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/linear-models-fit-and-selection#lem-rss-rotated",
@@ -4859,7 +4879,7 @@
    "kind": "lem",
    "title": "If the reduced model holds, each model's residual sum of squares is a sum of squared rotated errors",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/linear-models-fit-and-selection#thm-gaussian-deviance",
@@ -4879,7 +4899,7 @@
    "kind": "thm",
    "title": "If the reduced model holds, the partial F-statistic has an F-distribution",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/linear-models-fit-and-selection#thm-partial-f-t",
@@ -4889,7 +4909,7 @@
    "kind": "thm",
    "title": "With one extra coefficient, the partial F-statistic is the squared t-statistic",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/linear-models-inference#cor-se-fitted-slr-min",
@@ -11174,8 +11194,24 @@
    "sds/exponential-families#def-glm-deviance"
   ],
   [
-   "rme/linear-models-fit-and-selection#def-nested-lm",
+   "rme/linear-models-fit-and-selection#def-full-model",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-full-model",
    "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-full-model",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-nested-lm",
+   "rme/linear-models-fit-and-selection#def-full-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-nested-lm",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
   ],
   [
    "rme/linear-models-fit-and-selection#def-null-deviance",
@@ -11192,6 +11228,14 @@
   [
    "rme/linear-models-fit-and-selection#def-partial-F-statistic",
    "sds/correlation-regression#def-rss"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-reduced-model",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-reduced-model",
+   "rme/Linear-models-overview#def-lm-general-form"
   ],
   [
    "rme/linear-models-fit-and-selection#def-replicates",
