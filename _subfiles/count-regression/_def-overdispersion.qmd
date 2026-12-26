@@ -1,0 +1,18 @@
+:::: {#def-overdispersion}
+#### Overdispersion
+<!-- def-prose-ok: the definition names the model's mean and variance in the sentence that states them, and the display then states the inequality -->
+
+Let $m_{\P}(\vx, t)$ and $v_{\P}(\vx, t)$
+be the [conditional mean](@pds:def-cond-expectation) and [variance](@pds:def-variance)
+that a model $\P$ for the [count](@sds:def-count) $\Outvar$ specifies
+given $\vX=\vx$ and $T=t$.
+For a [Poisson model](#def-poisson-reg), $v_{\P}(\vx, t) = m_{\P}(\vx, t) = \mean(\vx, t)$.
+Let $\P$ specify the conditional mean of $\Outvar$ correctly,
+so that $m_{\P}(\vx, t) = \condE{\Outvar}{\vX=\vx, T=t}$
+for every $\vx$ and $t$.
+Then $\Outvar$ is **overdispersed** relative to $\P$ if
+its conditional variance exceeds the one $\P$ specifies
+at some covariate pattern and exposure:
+
+$$\condVar{\Outvar}{\vX=\vx, T=t} > v_{\P}(\vx, t)$$ {#eq-def-overdispersion}
+::::
