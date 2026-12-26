@@ -1,117 +1,67 @@
 
 
-@def-zip-reg assumes a latent (unobserved) [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary), $Z$,
+@def-zip-reg assumes a latent (unobserved) [binary variable](@sds:def-binary-var), $Z$,
 which we model using [logistic regression](logistic-regression.qmd#def-logistic-regression):
 
 $$
 \ba
-\pi(\vx)
-&\eqdef \P(Z=1 \mid \vX=\vx)\\
-&= \expit(\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p)
+\probs(\vx)
+&\eqdef \condPr{Z=1}{\vX=\vx}\\
+&= \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)
 \ea
-$$
+$$ {#eq-zinf-latent-prob}
 
 The model makes $Z$ depend on the covariates alone,
-not on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$,
-so $\P(Z=1 \mid \vX=\vx, T=t) = \pi(\vx)$ for every $t$
---- that is, $Z \ind T \mid \vX$.
+not on the [exposure magnitude](@pds:def-exposure) $T$,
+so $\condPr{Z=1}{\vX=\vx, T=t} = \probs(\vx)$ for every $t$
+--- that is, $Z \ind T \given \vX$.
 
 According to this model, if $Z=1$,
-then $Y$ will always be zero,
+then $\Outvar$ will always be zero,
 regardless of $\vX$ and $T$:
 
-$$\P(Y=0 \mid Z=1, \vX=\vx, T=t) = 1$$
+$$\condPr{\Outvar=0}{Z=1, \vX=\vx, T=t} = 1$$ {#eq-zinf-structural-zero}
 
-Otherwise (if $Z=0$), $Y$ follows a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson),
+Otherwise (if $Z=0$), $\Outvar$ follows a [Poisson distribution](@pds:def-poisson),
 conditional on $\vX$ and $T$,
 as in a standard Poisson regression model.
 
 Throughout this section, abbreviate
-$\pi \eqdef \pi(\vx)$
-and $\mu_0 \eqdef \E{Y \mid Z=0, \vX=\vx, T=t}$.
+$\probs \eqdef \probs(\vx)$
+and $\mean_0 \eqdef \condE{\Outvar}{Z=0, \vX=\vx, T=t}$.
 Since the $Z=0$ arm is an ordinary Poisson regression model,
-$\mean_0 = t \exp{\eta(\vx)}$ by the [Poisson regression mean](count-regression.qmd#eq-mean-poisson),
+$\mean_0 = t \expf{\eta(\vx)}$ by the [Poisson regression mean](count-regression.qmd#eq-mean-poisson),
 which is strictly positive whenever $t > 0$.
 
 Even though we never observe $Z$,
 we can estimate the parameters $\gamma_0, \dots, \gamma_p$
-via [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle):
+via [maximum likelihood](@sds:def-mle):
 
 $$
 \ba
-\P(Y=y \mid \vX=\vx, T=t)
-&= \P(Y=y, Z=1 \mid \vX=\vx, T=t) \\
-&\phantom{={}} + \P(Y=y, Z=0 \mid \vX=\vx, T=t) \\
+\condPr{\Outvar=\outvar}{\vX=\vx, T=t}
+&= \condPr{\Outvar=\outvar, Z=1}{\vX=\vx, T=t} \\
+&\phantom{={}} + \condPr{\Outvar=\outvar, Z=0}{\vX=\vx, T=t} \\
 &\quad \text{(by Law of Total Probability)}
 \ea
-$$
+$$ {#eq-zinf-total-probability}
 
 where
 $$
 \ba
-\P(Y=y, Z=z \mid \vX=\vx, T=t)
-&= \P(Y=y \mid Z=z, \vX=\vx, T=t) \P(Z=z \mid \vX=\vx) \\
-&\quad \text{(with } Z \ind T \mid \vX\text{)}
+\condPr{\Outvar=\outvar, Z=z}{\vX=\vx, T=t}
+&= \condPr{\Outvar=\outvar}{Z=z, \vX=\vx, T=t} \condPr{Z=z}{\vX=\vx} \\
+&\quad \text{(with } Z \ind T \given \vX\text{)}
 \ea
-$$
+$$ {#eq-zinf-joint}
 
 {{< slidebreak >}}
 
-::: {#exr-zinf-pmf}
-Expand $\P(Y=0 \mid \vX=\vx, T=t)$, $\P(Y=1 \mid \vX=\vx, T=t)$,
-and $\P(Y=y \mid \vX=\vx, T=t)$
-into expressions involving $\pi$ and $\mu_0$.
-:::
+{{< include _subfiles/count-regression/_exr-zinf-pmf.qmd >}}
 
-::: {#sol-zinf-pmf .solution}
+{{< slidebreak >}}
 
-**$\P(Y=0)$:** $Y=0$ occurs either because $Z=1$ (always zero)
-or because $Z=0$ and the Poisson draw equals 0:
-
-$$
-\ba
-\P(Y=0 \mid \vX=\vx, T=t)
-&= \pi \, \P(Y=0 \mid Z=1, \vX=\vx, T=t) \\
-&\phantom{={}} + (1-\pi) \, \P(Y=0 \mid Z=0, \vX=\vx, T=t) \\
-&\quad \text{(by Law of Total Probability; } Z \ind T \mid \vX\text{)} \\
-&= \pi \cdot 1 + (1-\pi) \exp{-\mu_0} \\
-&\quad \text{(substituting the two conditional PMFs)} \\
-&= \pi + (1-\pi) \exp{-\mu_0} \\
-&\quad \text{(simplifying arithmetic)}
-\ea
-$$
-
-**$\P(Y=1)$:** $Z=1$ can never produce $Y=1$, so:
-
-$$
-\ba
-\P(Y=1 \mid \vX=\vx, T=t)
-&= \pi \, \P(Y=1 \mid Z=1, \vX=\vx, T=t) \\
-&\phantom{={}} + (1-\pi) \, \P(Y=1 \mid Z=0, \vX=\vx, T=t) \\
-&\quad \text{(by Law of Total Probability; } Z \ind T \mid \vX\text{)} \\
-&= \pi \cdot 0 + (1-\pi) \mu_0 \exp{-\mu_0} \\
-&\quad \text{(since } \P(Y=1 \mid Z=1, \vX=\vx, T=t)=0\text{)} \\
-&= (1-\pi) \mu_0 \exp{-\mu_0} \\
-&\quad \text{(simplifying arithmetic)}
-\ea
-$$
-
-**$\P(Y=y)$ for $y \geq 1$:** Identical reasoning gives:
-
-$$
-\ba
-\P(Y=y \mid \vX=\vx, T=t)
-&= \pi \, \P(Y=y \mid Z=1, \vX=\vx, T=t) \\
-&\phantom{={}} + (1-\pi) \, \P(Y=y \mid Z=0, \vX=\vx, T=t) \\
-&\quad \text{(by Law of Total Probability; } Z \ind T \mid \vX\text{)} \\
-&= \pi \cdot 0 + (1-\pi) \frac{\mu_0^y \exp{-\mu_0}}{y!} \\
-&\quad \text{(since } \P(Y=y \mid Z=1, \vX=\vx, T=t)=0 \text{ for } y \geq 1\text{)} \\
-&= (1-\pi) \frac{\mu_0^y \exp{-\mu_0}}{y!} \\
-&\quad \text{(simplifying arithmetic)}
-\ea
-$$
-
-:::
+{{< include _subfiles/count-regression/_sol-zinf-pmf.qmd >}}
 
 {{< slidebreak >}}
 

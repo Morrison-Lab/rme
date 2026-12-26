@@ -1,0 +1,10 @@
+::: {#exr-zinf-pmf}
+
+In a [zero-inflated Poisson regression model](#def-zip-reg),
+let $\probs$ be the [probability](@pds:def-probability) of a [structural zero](#def-structural-zero),
+and let $\mean_0$ be the mean [count](@sds:def-count) in the $Z=0$ arm.
+
+Derive $\condPr{\Outvar=0}{\vX=\vx, T=t}$, $\condPr{\Outvar=1}{\vX=\vx, T=t}$,
+and $\condPr{\Outvar=\outvar}{\vX=\vx, T=t}$
+as expressions involving $\probs$ and $\mean_0$. <!-- check-term-links: allow: expressions is used in its everyday sense of a formula, not as a term this page defines -->
+:::
