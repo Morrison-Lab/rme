@@ -16,6 +16,7 @@ assumes a latent [binary variable](@sds:def-binary-var) $Z$ such that
   $\Outvar \given Z = 0, \vX = \vx, T = t \sim \Pois(\mean_0(\vx, t))$,
   with $\mean_0(\vx, t) \eqdef t \expf{\eta(\vx)}$.
 
-Here $\P(A \given B)$ denotes the conditional [probability](@pds:def-probability) of the event $A$ given the event $B$.
+Here $\P(A \given B)$ denotes the [conditional probability](@pds:def-conditional-prob) of the [event](@pds:def-event) $A$ given the event $B$. <!-- check-term-links: allow: denotes is the plain verb that introduces notation, not a term to define -->
+
 
 :::
