@@ -24,18 +24,19 @@ $$
 \ea
 $$ {#eq-sol-hurdle-truncated-second-moment}
 
+Abbreviate the left side of @eq-sol-hurdle-truncated-second-moment as $\mean_{2+} \eqdef \condE{\Outvar^2}{\Outvar > 0}$.
 So the mean of $\Outvar^2$ is:
 
 $$
 \ba
 \Ef{\Outvar^2}
-&= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0} + \Prf{\Outvar = 0} \, \condE{\Outvar^2}{\Outvar = 0}
+&= \Prf{\Outvar > 0} \, \mean_{2+} + \Prf{\Outvar = 0} \, \condE{\Outvar^2}{\Outvar = 0}
 && \text{(total expectation)} \\
-&= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0} + \Prf{\Outvar = 0} \cdot 0
+&= \Prf{\Outvar > 0} \, \mean_{2+} + \Prf{\Outvar = 0} \cdot 0
 && \text{(} \Outvar = 0 \text{)} \\
-&= \Prf{\Outvar > 0} \, \condE{\Outvar^2}{\Outvar > 0}
+&= \Prf{\Outvar > 0} \, \mean_{2+}
 && \text{(drop the zero)} \\
-&= \probs_+ \, \condE{\Outvar^2}{\Outvar > 0}
+&= \probs_+ \, \mean_{2+}
 && \text{(first part)} \\
 &= \probs_+ \frac{\mean_0 + \mean_0^2}{1 - \expf{-\mean_0}}
 && \text{(second part)} \\
