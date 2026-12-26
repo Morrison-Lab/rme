@@ -7,7 +7,7 @@ and $\veps$ is the $n \times 1$ error vector with components $\eps_i \eqdef y_i 
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-7.qmd >}}
 
-**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](fitting-logistic-regression-models.qmd#thm-logistic-score-fn))
+**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](#thm-logistic-score-fn))
 $$\vec{\llik'}(\vb) = \sumin \vx_i\eps_i
 = \underbrace{\tp{\mX}}_{(p+1) \times n}\underbrace{\veps}_{n \times 1}$$
 
@@ -41,11 +41,11 @@ $$\underbrace{\esttmp{\vb}}_{(p+1) \times 1} \leftarrow \underbrace{\esttmp{\vb}
 
 ## Inference for log-odds and odds ratios {.unnumbered}
 
-**Estimated SE of log-odds** ([thm](fitting-logistic-regression-models.qmd#thm-est-se-logodds))
+**Estimated SE of log-odds** ([thm](#thm-est-se-logodds))
 $$\eVar{\hat\logodds(\vx)} = \underbrace{\tp{\vx}}_{1 \times (p+1)}\underbrace{\eSigma}_{(p+1) \times (p+1)}\underbrace{\vx}_{(p+1) \times 1},
 \qquad \HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eSigma\vx}$$
 
-**Estimated SE of $\Delta\widehat{\logodds}$** ([thm](fitting-logistic-regression-models.qmd#thm-est-se-diff-logodds))
+**Estimated SE of $\Delta\widehat{\logodds}$** ([thm](#thm-est-se-diff-logodds))
 $$\eVar{\Delta{\hat\logodds}} = \underbrace{\tp{\diffvx}}_{1 \times (p+1)}\underbrace{\eSigma}_{(p+1) \times (p+1)}\underbrace{(\diffvx)}_{(p+1) \times 1},
 \qquad \HSE{\Delta{\hat\logodds}} = \sqrt{\tp{\diffvx}\eSigma(\diffvx)}$$
 
