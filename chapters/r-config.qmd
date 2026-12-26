@@ -71,8 +71,9 @@ options(digits = 6)
 # "WebGL is not supported by your browser" in place of the plot.
 # The flags let Chrome draw WebGL with the software renderer.
 if (knitr::is_latex_output()) {
+  default_args <- chromote::default_chrome_args()
   chrome_args <- c(
-    chromote::default_chrome_args(),
+    default_args,
     "--use-gl=angle",
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader"
