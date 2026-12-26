@@ -115,3 +115,16 @@ jobs:
             echo "PDF render failed for ${#failed[@]} page(s): ${failed[*]}"
             exit 1
           fi
+
+      # A reviewer can open the PDFs to look at figures the render cannot test,
+      # such as the 3D plotly plots, which show "WebGL is not supported"
+      # in a PDF built on a machine with no GPU (rme#1805).
+      # The message is part of a screenshot, so a text search of the PDF cannot find it.
+      - name: Upload the rendered PDFs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-pdfs
+          path: _site/**/*.pdf
+          if-no-files-found: ignore
+          retention-days: 7
