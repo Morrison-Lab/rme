@@ -14,7 +14,7 @@ still_event_free <- men - year1_deaths
 
 Follow `r men` men with nobody [censored](intro-to-survival-analysis.qmd#def-right-censor).
 In year 1, `r year1_deaths` men die without a fracture.
-In year 2, `r year2_fractures` man has a hip fracture.
+In year 2, `r year2_fractures` man has a fracture.
 For year 2:
 
 - the [cause-specific hazard](#def-cause-specific-hazard) of fracture is $`r year2_fractures`/`r still_event_free` = `r year2_fractures / still_event_free`$ per year,

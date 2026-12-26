@@ -1,0 +1,4 @@
+::: notes
+The LRT statistic $\lambda$ and $q \cdot F$ are close in value,
+illustrating the asymptotic equivalence @eq-F-LRT-approx.
+:::

@@ -1,0 +1,22 @@
+:::{#def-delta-adjustment}
+#### Delta adjustment
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited paper reviews the method -->
+
+For a numeric $\Outvar$,
+a **delta adjustment** adds a chosen number $\delta$ to each value $Z$
+that a [multiple imputation](#def-multiple-imputation) draws under the [missing at random](#def-mar) assumption.
+The equation shows one group:
+the number $\delta$ can differ between groups, such as treatment arms,
+if everyone's group is recorded
+[@leacy2017delta]:
+
+$$
+\tilde{\Outvar}_{\delta} \eqdef
+\begin{cases}
+\Outvar & \text{if } R = 1 \\
+Z + \delta & \text{if } R = 0
+\end{cases}
+$$ {#eq-delta-adjustment}
+
+:::

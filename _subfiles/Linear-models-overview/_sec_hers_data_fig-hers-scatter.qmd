@@ -1,17 +1,58 @@
 :::{#fig-hers-scatter}
 
+<!-- local-definition-ok: this figure plots LDL against age and BMI in 3D; the sds figure with this id plots glucose against BMI -->
+
 ```{r}
 #| code-fold: true
+#| fig-height: 8.5
+#| fig-alt: "Two three-dimensional scatterplots of LDL against age and BMI, one above the other, for patients not taking statins and patients taking statins. In both, the points form one wide cloud over ages from about 45 to 80 and BMI values from about 15 to 55, with no clear trend in LDL."
 hers_scatter_data <- hers |>
   dplyr::filter(!is.na(age), !is.na(BMI), !is.na(LDL), !is.na(statins))
 hers_scatter_no <- hers_scatter_data |> dplyr::filter(statins == "no")
 hers_scatter_yes <- hers_scatter_data |> dplyr::filter(statins == "yes")
 
-hers_scatter_axes <- list(
-  xaxis = list(title = "Age (yr)"),
-  yaxis = list(title = "BMI (kg/m²)"),
-  zaxis = list(title = "LDL (mg/dL)")
+# One set of axis ranges, so that the panels can be compared.
+# The figures of the fitted planes compute their own ranges (hers_ranges),
+# because they filter the rows separately.
+hers_scatter_ranges <-
+  lapply(hers_scatter_data[c("age", "BMI", "LDL")], extendrange)
+hers_scatter_eye <- list(x = 1.8, y = 1.8, z = 0.9)
+hers_scatter_camera <- list(eye = hers_scatter_eye)
+hers_scatter_x <- list(
+  title = "Age (yr)", range = hers_scatter_ranges$age, nticks = 5
 )
+hers_scatter_y <- list(
+  title = "BMI (kg/m²)", range = hers_scatter_ranges$BMI, nticks = 5
+)
+hers_scatter_z <- list(title = "LDL (mg/dL)", range = hers_scatter_ranges$LDL)
+hers_scatter_axes <- list(
+  aspectmode = "cube", camera = hers_scatter_camera,
+  xaxis = hers_scatter_x, yaxis = hers_scatter_y, zaxis = hers_scatter_z
+)
+
+# The panels are stacked, because the axis titles of two panels
+# side by side do not fit when the window is narrow.
+hers_scatter_width <- c(0, 1)
+hers_scatter_top <- c(0.51, 0.98)
+hers_scatter_bottom <- c(0, 0.47)
+hers_scatter_scene_no <- hers_scatter_axes
+hers_scatter_scene_no$domain <-
+  list(x = hers_scatter_width, y = hers_scatter_top)
+hers_scatter_scene_yes <- hers_scatter_axes
+hers_scatter_scene_yes$domain <-
+  list(x = hers_scatter_width, y = hers_scatter_bottom)
+hers_scatter_title_no <- list(
+  text = "No statins", x = 0.5, y = 1,
+  xref = "paper", yref = "paper", showarrow = FALSE
+)
+hers_scatter_title_yes <- list(
+  text = "Yes statins", x = 0.5, y = 0.49,
+  xref = "paper", yref = "paper", showarrow = FALSE
+)
+hers_scatter_titles <- list(hers_scatter_title_no, hers_scatter_title_yes)
+hers_scatter_margin <- list(l = 0, r = 0, t = 0, b = 0)
+hers_scatter_marker_no <- list(size = 3, opacity = 0.5, color = "steelblue")
+hers_scatter_marker_yes <- list(size = 3, opacity = 0.5, color = "darkorange")
 
 plotly::plot_ly() |>
   plotly::add_trace(
@@ -19,39 +60,27 @@ plotly::plot_ly() |>
     x = ~age, y = ~BMI, z = ~LDL,
     type = "scatter3d", mode = "markers",
     name = "No statins", scene = "scene",
-    marker = list(size = 3, opacity = 0.5, color = "steelblue")
+    marker = hers_scatter_marker_no
   ) |>
   plotly::add_trace(
     data = hers_scatter_yes,
     x = ~age, y = ~BMI, z = ~LDL,
     type = "scatter3d", mode = "markers",
     name = "Yes statins", scene = "scene2",
-    marker = list(size = 3, opacity = 0.5, color = "darkorange")
+    marker = hers_scatter_marker_yes
   ) |>
   plotly::layout(
-    annotations = list(
-      list(
-        text = "No statins", x = 0.22, y = 0.95,
-        xref = "paper", yref = "paper", showarrow = FALSE
-      ),
-      list(
-        text = "Yes statins", x = 0.78, y = 0.95,
-        xref = "paper", yref = "paper", showarrow = FALSE
-      )
-    ),
-    scene = c(
-      hers_scatter_axes,
-      list(domain = list(x = c(0, 0.48), y = c(0, 1)))
-    ),
-    scene2 = c(
-      hers_scatter_axes,
-      list(domain = list(x = c(0.52, 1), y = c(0, 1)))
-    )
-  )
+    showlegend = FALSE, # each panel has its own title
+    margin = hers_scatter_margin,
+    annotations = hers_scatter_titles,
+    scene = hers_scatter_scene_no,
+    scene2 = hers_scatter_scene_yes
+  ) |>
+  add_alt_text()
 ```
 
 `hers` data (@vittinghoff2e):
 age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL),
-split by statin use (left: no statins; right: statins).
+split by statin use (top: no statins; bottom: statins).
 
 :::

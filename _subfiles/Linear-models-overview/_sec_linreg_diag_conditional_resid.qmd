@@ -44,10 +44,38 @@ Regardless of whether we guessed the [mean function](https://morrison-lab.github
 
 #### Residuals versus leverage
 
+<!-- No slidebreak here: the heading shares its slide with the def-resid-vs-leverage-plot div. -->
+
+{{< include _subfiles/Linear-models-overview/_def-resid-vs-leverage-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-vs-leverage-point.qmd >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-3.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_fig-bw_lm2_resid-vs-leverage.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-4.qmd >}}
+
+{{< slidebreak >}}
+
+```{r}
+#| code-fold: true
+hers_leverage <- hatvalues(hers_lm_diag)
+hers_cooks <- cooks.distance(hers_lm_diag)
+hers_top <- which.max(hers_cooks) |> names()
+hers_cooks[hers_top]
+```
+
+@fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
+Every [leverage](@sds:def-leverage) is small:
+the largest is `r max(hers_leverage) |> round(3)`,
+compared with `r hatvalues(bw_lm2) |> max() |> round(2)` in the birthweight model,
+because no single woman matters much among `r format(n_hers_diag, big.mark = ",")`.
+The largest leverages belong to the youngest smokers.
+[Observation](@sds:def-observation) `r hers_top` combines a large leverage with a [standardized residual](#def-stred) of `r round(hers_std_resid[[hers_top]], 1)`.
+
+{{< include _subfiles/Linear-models-overview/_fig-hers-resid-vs-leverage.qmd >}}
 
 ---

@@ -1,0 +1,7 @@
+:::{#rem-fligner-null-distribution}
+#### Reading the Fligner--Killeen statistic
+
+Under the [null hypothesis](@sds:def-null-hypothesis) of equal variances,
+$\text{FK}$ has approximately a $\dchisq_{G-1}$ [distribution](@sds:def-chi-square-dist).
+Small [p-values](@sds:def-p-value) suggest [heteroskedasticity](@pds:def-heterosked).
+:::

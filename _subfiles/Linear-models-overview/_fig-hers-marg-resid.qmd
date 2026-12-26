@@ -1,0 +1,17 @@
+:::{#fig-hers-marg-resid}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Histogram of residuals with one peak a little to the left of 0, at about -10 mg/dL. The left side ends near -110, and the right side has a long thin tail that reaches past 250."
+hers_resid_values <- resid(hers_lm_diag)
+tibble::tibble(resid = hers_resid_values) |>
+  ggplot(aes(x = resid)) +
+  geom_histogram(binwidth = 10) +
+  labs(x = "Residual (mg/dL)", y = "Number of women") +
+  theme_bw()
+```
+
+[Residuals](#def-resid-fitted) of the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept),
+with bars 10 mg/dL wide, chosen to show the right tail
+
+:::

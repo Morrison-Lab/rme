@@ -1,0 +1,17 @@
+:::{.proof}
+
+@def-mar says that $R$ and $\Outvar$ are [conditionally independent given](@pds:def-cind) $\Predvar$.
+@thm-cc-conditional with $C = R$ therefore gives $m(\predvar) = \condE{\Outvar}{\Predvar = \predvar}$ for every $\predvar$.
+Then
+
+$$
+\ba
+\E{\Outvar}
+&= \E{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(law of iterated expectations)}
+\\ &= \E{m(\Predvar)}
+\\ &\quad \text{(the two conditional means are equal)}
+\ea
+$$ {#eq-standardize-missing-steps}
+
+:::

@@ -1,13 +1,15 @@
 ::: {#def-exponential-dispersion-family}
 #### Exponential dispersion family
 
+<!-- wiktionary-link: allow: the three words together name a class of distributions, which their separate dictionary entries do not describe -->
+
 A distribution belongs to the **exponential dispersion family**
 if its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) (or [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)) can be written as
 
 $$
-f(y; \theta, \phi)
-= \expf{\frac{y\,\theta - b(\theta)}{\phi} + c(y, \phi)}
-$$
+\pdf\paren{\outvar; \param, \phi}
+= \expf{\frac{\outvar\,\param - b(\param)}{\phi} + c(\outvar, \phi)}
+$$ {#eq-edf-density}
 
 for some functions $b(\cdot)$ and $c(\cdot, \cdot)$
 [@dobson4e, Chapter 3;

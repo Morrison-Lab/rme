@@ -34,6 +34,15 @@ entries:
     about: Course notes from Carnegie Mellon University.
     chapters: [Linear-models-overview]
 
+  - title: Flexible Imputation of Missing Data
+    url: https://stefvanbuuren.name/fimd/
+    by: Stef van Buuren
+    topic: regression
+    about: >-
+      A free online book about multiple imputation,
+      by an author of the R package `mice`.
+    chapters: [incomplete-data]
+
   - title: "Applied Statistical Methods: Regression Analysis"
     url: https://chenshizhe.github.io/STA108_UCD/
     by: Shizhe Chen
@@ -42,6 +51,16 @@ entries:
       R code for linear regression from UC Davis's STA 108,
       including simulation, diagnostics and model selection.
     chapters: [Linear-models-overview, predictor-selection]
+
+  - title: Statistical data science notes
+    url: https://github.com/ChenShizhe/StatDataScience
+    by: Zhichao Jiang, Kean Ming Tan, and Shizhe Chen (editors)
+    topic: regression
+    about: >-
+      Notebooks in R, written for students at UC Davis.
+      The chapters cover linear regression, analysis of variance, GLMs, prediction,
+      study design, and causal inference.
+    chapters: [Linear-models-overview, Intro-to-GLMs, causal-inference]
 
   - title: Course Notes for 431
     url: https://thomaselove.github.io/431-notes/
@@ -177,6 +196,15 @@ entries:
       A guide to OHDSI's open standards and open-source software
       for observational health data.
     chapters: []
+
+  - title: Tidy R Programming with the OMOP Common Data Model
+    url: https://ohdsi.github.io/Tidy-R-programming-with-OMOP/
+    by: Edward Burn and Martí Català
+    topic: epidemiology
+    about: >-
+      A free online book on analyzing health care databases from R with tidyverse code.
+      The second part covers databases in the OMOP format, which *The Book of OHDSI* describes.
+    chapters: [intro-to-R]
 
   - title: Mastering Statistical Process Control Charts in Healthcare
     url: https://anhoej.github.io/spc4hc/

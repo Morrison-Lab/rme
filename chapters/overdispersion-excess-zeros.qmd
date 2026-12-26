@@ -14,7 +14,7 @@ format:
 
 {{< include shared-config.qmd >}}
 
-<!-- check-sources-record: allow: the overdispersion and zero-inflation sections come from the Models for Count Outcomes page, whose sources cover them, and the hurdle section cites its own sources, Mullahy (1986) and Zeileis, Kleiber and Jackman (2008) -->
+<!-- check-sources-record: allow: the sources of the Models for Count Outcomes page cover the overdispersion, zero-inflation and robust standard error sections, and the hurdle section cites its own sources, Mullahy (1986) and Zeileis, Kleiber and Jackman (2008) -->
 
 A [Poisson regression model](count-regression.qmd#def-poisson-reg) sets the [variance](@pds:def-variance) of a [count](@sds:def-count) equal to its [mean](@pds:def-expectation).
 Observed counts often vary more than that,
@@ -35,6 +35,8 @@ This content is adapted from @dobson4e [Chapter 9] and @vittinghoff2e [Chapter 8
 # Over-dispersion
 
 {{< include _subfiles/count-regression/_sec-overdispersion.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-overdispersion-remedies.qmd >}}
 
 {{< slidebreak >}}
 
@@ -105,6 +107,102 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 {{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_sec-quasipoisson.qmd >}}
+
+{{< slidebreak >}}
+
+## Robust standard errors
+
+<!-- No slidebreak here: the heading shares its slide with the def-sandwich-variance div. -->
+
+{{< include _subfiles/count-regression/_def-sandwich-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-robust-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-robust-meaning.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-robust-two-group.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-robust-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-robust-agreement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-robust-needles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-robust-small-samples.qmd >}}
+
+## Sample size for comparing two mean counts
+
+<!-- No slidebreak here: the heading shares its slide with the exr-count-design-se div. -->
+
+{{< include _subfiles/count-regression/_exr-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-count-design-se.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-count-design-se.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-count-sample-size.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-count-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-count-sample-size-book.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-count-sample-size-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-count-sample-size-nb.qmd >}}
 
 # Zero-inflation
 
@@ -217,6 +315,146 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 {{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_exm-hurdle-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-variance.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_cor-hurdle-dispersion.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-dispersion.qmd >}}
+
+{{< slidebreak >}}
+
+## Hurdle and zero-inflated models compared
+
+{{< include _subfiles/count-regression/_sec-hurdle-vs-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-zip-as-hurdle.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-zip-as-hurdle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-as-zip.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-as-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-as-zip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-hurdle-zip-covariates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-hurdle-or-zip.qmd >}}
+
+{{< slidebreak >}}
+
+## Fitting the two parts of a hurdle model
+
+{{< include _subfiles/count-regression/_sec-hurdle-fitting.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_thm-hurdle-loglik.qmd >}}
+
+{{< include _subfiles/count-regression/_prf-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+## Hurdle models for needle-sharing
+
+{{< include _subfiles/count-regression/_sec-hurdle-nb-motivation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-hurdle-nb-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-hurdle-nb-reg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle.qmd >}}
+
+{{< include _subfiles/count-regression/_notes-needles-hurdle-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-hurdle-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-hurdle-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle-compare.qmd >}}
+
+{{< include _subfiles/count-regression/_tbl-needles-count-aic.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-needles-hurdle-choice.qmd >}}
+
+{{< include _subfiles/count-regression/_fig-needles-count-fit.qmd >}}
 
 # References {.unnumbered}
 

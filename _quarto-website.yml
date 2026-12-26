@@ -103,9 +103,9 @@ website:
       - text: "Course Logistics"
         menu:
           - text: "Syllabus"
-            href: chapters/syllabus.qmd
+            href: https://morrison-lab.github.io/epi204/chapters/syllabus.html
           - text: "Schedule"
-            href: chapters/schedule.qmd
+            href: https://morrison-lab.github.io/epi204/chapters/schedule.html
       - text: "Chapters"
         menu:
           - text: "Generalized Linear Models"
@@ -213,7 +213,7 @@ website:
   # order as the navbar and add each new page to both.
   # It leaves out Home on purpose: Quarto highlights the first navbar link
   # whose target appears anywhere in the sidebar, so a Home entry here would
-  # highlight "Home" on every page. So the chain starts at the syllabus,
+  # highlight "Home" on every page. So the chain starts at the first chapter,
   # and the home page has no "next" link. To put Home in the chain, add it
   # as the first entry and turn on page-navigation.html (see
   # `include-after-body` under `format.html`), which fixes the highlighting.
@@ -221,10 +221,6 @@ website:
     style: docked
     search: false # the navbar already has search
     contents:
-      - section: "Course Logistics"
-        contents:
-          - chapters/syllabus.qmd
-          - chapters/schedule.qmd
       - section: "Generalized Linear Models"
         contents:
           - chapters/Intro-to-GLMs.qmd
@@ -375,6 +371,10 @@ format:
     filters:
       - Morrison-Lab/callouty-theorem
       - coatless-quarto/custom-callout
+      # A button that folds, or opens, every box on a page (rme#763).
+      - _extensions/Morrison-Lab/qwx/collapse-all.lua
+      # Click a display equation to read it larger (rme#745).
+      - _extensions/Morrison-Lab/qwx/zoom-equations.lua
     theme:
       light: [cosmo, offwhite.scss, custom.scss]
       dark: [darkly, custom.scss]
@@ -460,6 +460,7 @@ format:
     number-depth: 3
     include-in-header:
       - file: pdf-koppa.tex
+      - file: pdf-box-footnotes.tex
       - file: pdf-tables.tex
       - file: pdf-fit-math.tex
       - text: |

@@ -1,0 +1,19 @@
+:::{#sol-standardize-missing}
+#### A mean from two groups
+
+By @thm-cc-conditional,
+the [mean](@pds:def-expectation) recorded height in each group is also the mean height of everyone in that group.
+Multiply each mean by its group's share of the [population](@sds:def-population),
+and add:
+
+$$
+\ba
+0.6 \cdot 162 + 0.4 \cdot 176
+&= 97.2 + 70.4
+\\ &\quad \text{(multiply)}
+\\ &= 167.6 \text{ cm}
+\\ &\quad \text{(add)}
+\ea
+$$ {#eq-sol-standardize-missing}
+
+:::

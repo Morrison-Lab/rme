@@ -57,19 +57,3 @@ but the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def
 are severely underestimated.
 This underestimation leads to overly narrow [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 and inflated false-positive (type I error) rates during hypothesis testing.
-
-When overdispersion is detected via residual diagnostics
-(such as the deviance or [Pearson $\chi^2$ statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm),
-divided by its residual degrees of freedom,
-substantially exceeding 1),
-practitioners can address it by incorporating missing predictors,
-using quasipoisson estimation, or fitting a [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression model.
-
-::: notes
-
-c.f.
-@dobson4e §3.2.1, 7.7, 9.8;
-@vittinghoff2e §8.1.5;
-and <https://en.wikipedia.org/wiki/Overdispersion>.
-
-:::

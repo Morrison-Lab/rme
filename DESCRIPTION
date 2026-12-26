@@ -88,6 +88,7 @@ Suggests:
     pkgdown,
     cmprsk,
     geepack,
+    sandwich,
     emmeans
 RoxygenNote: 7.3.3
 License: MIT + file LICENSE

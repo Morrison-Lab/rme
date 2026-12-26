@@ -1,0 +1,15 @@
+:::{#def-pooled-total-variance}
+#### Total variance of a pooled estimate
+
+<!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited textbook section gives the equation -->
+
+Let $\bar{\estimand}$ be the [pooled estimate](#def-pooled-estimate) from $M$ [imputations](#def-imputation).
+The **total variance of a pooled estimate** combines the [within-imputation variance](#def-within-variance) $W$ and the [between-imputation variance](#def-between-variance) $B$
+[@rms2e, Section 3.8]:
+
+$$
+T \eqdef W + \frac{M + 1}{M} B
+$$ {#eq-pooled-total-variance}
+
+The [square root](@mds:def-square-root) $\sqrt{T}$ is the [estimated standard error](@sds:def-estimated-standard-error) of $\bar{\estimand}$.
+:::

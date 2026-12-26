@@ -1,5 +1,5 @@
 :::::{#exm-fine-gray-mros}
-#### Low bone density, hip fracture, and death in the MrOS study
+#### Low bone density, fracture, and death in the MrOS study
 
 ```{r}
 #| label: mros-fine-gray-fits
@@ -49,8 +49,9 @@ subdist_ratio <- function(event) {
 ```
 
 Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men. <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
+Men in that third had less than 0.895 g/cm^2^ at enrollment [@vittinghoff2e, p. 245]. <!-- check-hardcoded-values: allow: the book gives this cutoff, and the data hold only the thirds -->
 The `crr()` function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray).
-The [ratios](@mds:def-ratio) for hip fracture are:
+The [ratios](@mds:def-ratio) for fracture are:
 
 - `r cause_ratio("fracture")` for the [cause-specific hazard](#def-cause-specific-hazard);
 - `r subdist_ratio("fracture")` for the [subdistribution hazard](#def-subdist-hazard).
@@ -61,7 +62,7 @@ The ratios for death without fracture are:
 - `r subdist_ratio("death")` for the subdistribution hazard.
 
 @fig-fine-gray-mros compares the Fine-Gray models with the [cumulative incidences](#def-cumulative-incidence) from `survfit()`.
-For hip fracture, the model's curve for each group nearly covers the curve without a model.
+For fracture, the model's curve for each group nearly covers the curve without a model.
 For death without fracture, the model's two curves are closer together in the first few years than the curves without a model.
 
 ::::{#fig-fine-gray-mros}
@@ -72,13 +73,13 @@ For death without fracture, the model's two curves are closer together in the fi
 #| fig-width: 8
 #| fig-alt: >
 #|   Two panels of rising step curves over six years of follow-up.
-#|   In the hip fracture panel, the curves for the lowest third of bone
+#|   In the fracture panel, the curves for the lowest third of bone
 #|   density rise more than twice as high as the curves for the other men,
 #|   and each solid line nearly covers its dashed line.
 #|   In the panel for death without fracture, the two groups are close,
 #|   with the lowest third a little higher. There the dashed lines are
 #|   further apart than the solid lines in the first few years.
-event_names <- c(fracture = "Hip fracture", death = "Death without fracture")
+event_names <- c(fracture = "Fracture", death = "Death without fracture")
 bmd_names <- c("Other men", "Lowest third of bone density")
 
 model_cif <- lapply(names(fine_gray_fits), \(event) {
@@ -122,7 +123,7 @@ bind_rows(model_cif, direct_cif) |>
   theme(legend.position = "bottom", legend.box = "vertical")
 ```
 
-[Cumulative incidences](#def-cumulative-incidence) of hip fracture and of death without fracture in the MrOS study,
+[Cumulative incidences](#def-cumulative-incidence) of fracture and of death without fracture in the MrOS study,
 by bone mineral density. <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
 Solid lines come from the two [Fine-Gray models](#def-fine-gray).
 Dashed lines are [estimates](@sds:def-estimate) without a model.

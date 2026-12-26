@@ -1,0 +1,11 @@
+:::{#rem-delta-binary}
+#### Binary variables shift on the log-odds scale
+
+If $\Outvar$ is 0 or 1,
+adding $\delta$ to an [imputed](#def-imputation) value would give values other than 0 and 1.
+The [delta adjustment](#def-delta-adjustment) then adds $\delta$ to the [log-odds](@pds:def-log-odds)
+that $\Outvar = 1$,
+before each value is drawn
+[@leacy2017delta].
+
+:::

@@ -20,95 +20,51 @@ when estimating the total causal effect.
 
 ## Key concepts from DAG theory {#sec-pred-sel-dag-concepts}
 
-:::{#rem-confounder-vs-mediator}
-#### Confounders compared with mediators
-
-Unlike a confounder (@def-confounder),
-a [mediator](#def-mediator) lies on the causal path
-from $X$ to $Y$
-and is not a common cause of $X$ and $Y$.
-
-Adjusting for confounders removes [confounding](#def-confounding-obs) bias.
-:::
+{{< include _subfiles/causal-inference/_rem-confounder-vs-mediator.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-mediator}
-#### Mediator
-
-A **mediator** $M$ is a variable that lies on the causal pathway
-from the exposure $X$ to the outcome $Y$:
-$$X \to M \to Y$$
-:::
+{{< include _subfiles/causal-inference/_def-mediator.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-mediator-adjustment}
-#### Adjusting for a mediator
-
-Adjusting for a mediator blocks the indirect causal pathway
-through $M$,
-so the estimated coefficient for $X$ reflects only
-the *direct* effect of $X$ on $Y$ not through $M$.
-
-Whether to adjust for mediators depends on the research question:
-
-- If you want the **total causal effect** of $X$ on $Y$,
-do **not** adjust for $M$.
-- If you want the **direct effect** of $X$ on $Y$ not through $M$,
-adjust for $M$.
-:::
+{{< include _subfiles/causal-inference/_rem-mediator-adjustment.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-collider}
-#### Collider
-
-A **collider** is a variable $L$ that is caused by two or more
-variables on a path:
-$$X \to L \leftarrow Y$$
-:::
+{{< include _subfiles/causal-inference/_def-collider.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-collider-adjustment}
-#### Adjusting for a collider
-
-Adjusting for a collider opens a non-causal ([backdoor](#def-backdoor-criterion)) path
-between $X$ and $Y$.
-:::
+{{< include _subfiles/causal-inference/_exm-collider.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-collider-bias}
-#### Collider bias
-
-Adjusting for a collider (@def-collider) introduces **collider bias**:
-the bias from the non-causal path that the adjustment opens between $X$ and $Y$.
-:::
+{{< include _subfiles/causal-inference/_rem-collider-adjustment.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-backdoor-criterion}
-#### Backdoor criterion
-
-A set of variables $\vec{L}$ satisfies the **backdoor criterion**
-with respect to the ordered pair $(A, Y)$ in a DAG if:
-
-1. No variable in $\vec{L}$ is a descendant of $A$.
-2. $\vec{L}$ blocks every path between $A$ and $Y$
-   that has an arrow into $A$ (a "backdoor" path).
-:::
+{{< include _subfiles/causal-inference/_def-collider-bias.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-backdoor-adjustment}
-#### Identification by backdoor adjustment
+{{< include _subfiles/causal-inference/_exm-collider-bias.qmd >}}
 
-If $\vec{L}$ satisfies the backdoor criterion,
-then adjusting for $\vec{L}$ identifies the causal effect of $A$ on $Y$:
-$$\E{Y(a)} = \sum_{\vec{l}} \E{Y \mid A = a, \vec{L} = \vec{l}} \Pf{\vec{L} = \vec{l}}$$
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-collider-selection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-collider-selection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_def-backdoor-criterion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-backdoor-adjustment.qmd >}}
 
 ## HERS study DAG {#sec-pred-sel-hers-dag}
 
@@ -128,24 +84,7 @@ The main goal of the HERS study was to estimate
 the causal effect of hormone therapy (HT)
 on recurrent CHD event [risk](binary-outcome-associations.qmd#def-risk-epi).
 
-::: {#tbl-hers-data-dictionary}
-
-Data dictionary for key HERS variables used in the DAG and examples.
-
-| Variable | Meaning | Type |
-|---|---|---|
-| `HT` | Hormone-therapy assignment (placebo vs estrogen+progestin) | [Binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) [categorical](https://morrison-lab.github.io/sds/data.html#def-categorical-var) |
-| `CHD` | Recurrent coronary heart disease event outcome | Binary categorical |
-| `age` | Baseline age (years) | [Continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) |
-| `smoking` | Baseline smoking status | Binary categorical |
-| `diabetes` | Baseline diabetes status | Binary categorical |
-| `BMI` | Body mass index | Continuous |
-| `LDL` | Low-density lipoprotein cholesterol | Continuous |
-| `HDL` | High-density lipoprotein cholesterol | Continuous |
-| `statins` | Baseline statin use | Binary categorical |
-| `SBP` | Systolic blood pressure | Continuous |
-
-:::
+{{< include _subfiles/causal-inference/_tbl-hers-data-dictionary.qmd >}}
 
 {{< include _subfiles/causal-inference/fig-hers-dag.qmd >}}
 
@@ -165,21 +104,4 @@ adjustmentSets(
 )
 ```
 
-::: notes
-
-Since HT was randomized in HERS,
-there are no [backdoor paths](#def-backdoor-criterion) from HT to CHD.
-The `adjustmentSets()` function confirms that no adjustment is needed
-to estimate the total causal effect of HT on CHD.
-
-The variables `LDL` and `HDL` are [mediators](#def-mediator) on the path
-HT → LDL/HDL → CHD,
-so they should **not** be included
-when estimating the *total* causal effect of HT on CHD.
-
-Including `LDL` and `HDL` in the model would block
-a part of the causal effect of HT,
-giving us only the *direct* effect of HT on CHD
-(not through lipids).
-
-:::
+{{< include _subfiles/causal-inference/_notes-hers-adjustment.qmd >}}

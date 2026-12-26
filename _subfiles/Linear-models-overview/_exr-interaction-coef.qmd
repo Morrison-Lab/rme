@@ -1,0 +1,70 @@
+::: {#exr-interaction-coef}
+What is the interpretation of $\b_{AM}$ in [Model @eq-BW-lm-interact]?
+:::
+
+---
+
+::: {.solution}
+\ 
+
+Slope among males:
+$$
+\begin{aligned}
+\deriv{a}\mu(1,a) &= \deriv{a}\paren{\b_0 + \b_M\cdot1 + \blue{\b_A}\cdot a + \red{\b_{AM}}\cdot 1 \cdot a}\\
+&= \deriv{a}\paren{\b_0 + \b_M + \blue{\b_A}\cdot a + \red{\b_{AM}} \cdot a}\\
+&= \blue{\b_A} + \red{\b_{AM}}
+\end{aligned}
+$$ {#eq-lm-interact-deriv-males}
+or
+$$
+\begin{aligned}
+ \condE{\Outvar}{M=1, A=a+1} - \condE{\Outvar}{M=1, A=a} = &\b_0 + \b_M \cdot 1 + \blue{\b_A}\cdot(a+1) + \red{\b_{AM}} \cdot 1 \cdot (a+1)\\
+  &- (\b_0 + \b_M \cdot 1 + \blue{\b_A}\cdot a + \red{\b_{AM}} \cdot 1 \cdot a)\\
+ = &\blue{\b_A} + \red{\b_{AM}}
+ \end{aligned}
+$$ {#eq-lm-interact-slope-males}
+
+Slope among females:
+$$
+\begin{aligned}
+\deriv{a}\mu(0,a) &= \deriv{a}\paren{\b_0 + \b_M\cdot0 + \blue{\b_A}\cdot a + \red{\b_{AM}}\cdot 0 \cdot a}\\
+&= \deriv{a}\paren{\b_0 + \blue{\b_A}\cdot a}\\
+&= \blue{\b_A} \\
+\end{aligned}
+$$ {#eq-lm-interact-deriv-females}
+or
+$$
+\begin{aligned}
+ \condE{\Outvar}{M=0, A=a+1} - \condE{\Outvar}{M=0, A=a} = &\b_0 + \b_M \cdot 0 + \blue{\b_A}\cdot(a+1) + \red{\b_{AM}} \cdot 0 \cdot (a+1) \\
+ &- (\b_0 + \b_M \cdot 0 + \blue{\b_A}\cdot a + \red{\b_{AM}} \cdot 0 \cdot a)\\
+ = &\b_0 + \blue{\b_A}\cdot(a+1) - (\b_0 + \blue{\b_A}\cdot a)\\
+ = &\blue{\b_A}
+\end{aligned}
+$$ {#eq-lm-interact-slope-females}
+
+Difference in slopes:
+$$
+\begin{aligned}
+ \deriv{a}\mu(1,a) - \deriv{a}\mu(0,a) &= \blue{\b_A} + \red{\b_{AM}} - \blue{\b_A}\\
+ &= \red{\b_{AM}}
+\end{aligned}
+$$ {#eq-lm-interact-deriv-diff}
+or
+$$
+\begin{aligned}
+ (\condE{\Outvar}{M=1, A=a+1} - \condE{\Outvar}{M=1, A=a}) - (\condE{\Outvar}{M=0, A=a+1} - \condE{\Outvar}{M=0, A=a}) &= \blue{\b_A} + \red{\b_{AM}} - \blue{\b_A}\\
+ &= \red{\b_{AM}}
+\end{aligned}
+$$ {#eq-lm-interact-slope-diff}
+
+Therefore
+$$
+\ba
+\b_{AM} = &\deriv{a}\mu(1,a) - \deriv{a}\mu(0,a)\\
+= &(\condE{\Outvar}{M=1, A=a+1} - \condE{\Outvar}{M=1, A=a})\\
+&- (\condE{\Outvar}{M=0, A=a+1} - \condE{\Outvar}{M=0, A=a})
+\ea
+$$ {#eq-lm-interact-coef}
+
+$\b_{AM}$ is the difference in slope of mean birthweight with respect to gestational age between males and females.
+:::

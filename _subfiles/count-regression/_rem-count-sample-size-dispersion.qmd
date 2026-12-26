@@ -1,0 +1,8 @@
+:::{#rem-count-sample-size-dispersion}
+#### The dispersion has to come from other data
+
+A pilot study or a published study of similar people can give an [estimate](@sds:def-estimate) of the dispersion $\param$.
+Longer [follow-up](@mds:def-follow-up) multiplies both [mean](@pds:def-expectation) [counts](@sds:def-count) by the same factor.
+If $\param$ stays the same,
+the trial then needs fewer people.
+:::

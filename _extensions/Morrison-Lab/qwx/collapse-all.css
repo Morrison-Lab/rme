@@ -1,0 +1,40 @@
+/* The floating "Collapse all" button (Morrison-Lab/rme#763). */
+.qwx-collapse-all {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  /* Under Quarto's open phone sidebar and its backdrop. */
+  z-index: 990;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  /* Opaque, so the page's text does not show through the label. */
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+}
+
+/* Room to scroll the last links clear of the button. */
+body:has(.qwx-collapse-all) {
+  padding-bottom: 4.5rem;
+}
+
+/* On a phone, an icon in a finger-sized square covers less of the text. */
+@media (max-width: 767.98px) {
+  .qwx-collapse-all {
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  .qwx-collapse-all-text {
+    display: none;
+  }
+}
+
+@media print {
+  .qwx-collapse-all {
+    display: none;
+  }
+}

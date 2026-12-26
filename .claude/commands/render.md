@@ -15,4 +15,4 @@ Report:
 - Any ERROR or WARNING messages, with the file and line number where each occurred (call out math/macro, missing-resource, link, and deprecated-syntax warnings explicitly)
 
 If the render fails, diagnose the root cause and suggest a fix before asking to proceed.
-Do not commit `_book/`, `_site/`, or `_freeze/` --- those are build artifacts.
+Do not commit `_site/` or `_freeze/` --- those are build artifacts.

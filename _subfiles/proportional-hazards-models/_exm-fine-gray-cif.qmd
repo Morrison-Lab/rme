@@ -7,7 +7,7 @@
 #| label: fine-gray-cif-by-hand
 #| code-fold: true
 base_five <- model_cif |>
-  filter(event == "Hip fracture", group == "Other men", time <= 5) |>
+  filter(event == "Fracture", group == "Other men", time <= 5) |>
   slice_max(time)
 base_cif <- round(base_five$estimate, 3)
 fracture_ratio <- round(exp(fine_gray_fits$fracture$coef[[1]]), 2)
@@ -17,7 +17,7 @@ stopifnot(low_cif / base_cif < fracture_ratio)
 ```
 
 In @exm-fine-gray-mros,
-the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of hip fracture of `r base_cif`,
+the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of fracture of `r base_cif`,
 and the [ratio](@mds:def-ratio) of [subdistribution hazards](#def-subdist-hazard) is `r fracture_ratio`.
 By @cor-fine-gray-cif, the men with low bone density have <!-- check-term-links: allow: bone density is a mass per area, not a probability density -->
 

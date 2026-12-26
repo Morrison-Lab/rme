@@ -1,0 +1,75 @@
+:::{#exm-lrt-false-positives-bw}
+#### False positives of the likelihood ratio test at the birthweight sample size
+
+We compute the [likelihood ratio statistic](@sds:def-lrt-stat) in @eq-gaussian-LRT for the 10,000 simulated [samples](@sds:def-sample) in @exm-partial-F-null-bw,
+in which $H_0$ is true.
+
+```{r}
+#| label: lrt-null-sim
+#| code-fold: true
+lrt_null <- n_bw * log(rss0_null / rss1_null)
+lrt_crit <- qchisq(0.95, 1)
+lrt_false_pos <- mean(lrt_null > lrt_crit)
+lrt_crit_as_f <- df_full * (exp(lrt_crit / n_bw) - 1)
+lrt_false_pos_exact <- pf(lrt_crit_as_f, 1, df_full, lower.tail = FALSE)
+c(simulated = lrt_false_pos, exact = lrt_false_pos_exact)
+```
+
+@fig-lrt-false-positives-bw compares them with the [chi-square distribution](@sds:def-chi-square-dist) that the approximate [test](@sds:def-lrt-stat) uses.
+The bars are 0.5 wide,
+because @fig-partial-F-null-bw uses the same width.
+
+::: {#fig-lrt-false-positives-bw}
+
+```{r}
+#| label: lrt-null-plot
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Histogram of 10,000 simulated likelihood ratio statistics
+#|   with a density curve and a dashed line at the 5% critical value, 3.84.
+#|   The bars fall steeply from zero.
+#|   To the right of the dashed line, most bars reach above the curve.
+plot_null_stats(
+  lrt_null, \(x) dchisq(x, 1), lrt_crit, "Likelihood ratio statistic"
+)
+```
+
+[Likelihood ratio statistics](@sds:def-lrt-stat) from the simulated [samples](@sds:def-sample) in @fig-partial-F-null-bw,
+with the [density](@pds:def-pdf) of the [chi-square distribution](@sds:def-chi-square-dist) with 1 [degree of freedom](@sds:def-chi-square-dist) (curve) and its 5% critical value (dashed line).
+The vertical axis stops at 0.3, to show the tail.
+
+:::
+
+The [likelihood ratio test](@sds:def-lrt-stat) rejects $H_0$ in `r round(100 * lrt_false_pos, 1)`% of the simulated [samples](@sds:def-sample),
+instead of the intended 5%.
+
+We can also find this [probability](@pds:def-probability) without a [simulation](@sds:def-simulation-study).
+Let $c$ be the critical value, `r round(lrt_crit, 2)`.
+By @eq-partial-F, the [ratio](@mds:def-ratio) $\RSS_0/\RSS_1$ equals $1 + \frac{q}{\nobs - p_2} F$, so:
+
+$$
+\ba
+\lambda > c
+&\iff \nobs \logf{\frac{\RSS_0}{\RSS_1}} > c
+&& \text{(formula for } \lambda \text{)}
+\\
+&\iff \nobs \logf{1 + \frac{q}{\nobs - p_2} F} > c
+&& \text{(substitute the ratio)}
+\\
+&\iff \logf{1 + \frac{q}{\nobs - p_2} F} > \frac{c}{\nobs}
+&& \text{(divide by } \nobs \text{)}
+\\
+&\iff 1 + \frac{q}{\nobs - p_2} F > \expf{\frac{c}{\nobs}}
+&& \text{(exponentiate)}
+\\
+&\iff \frac{q}{\nobs - p_2} F > \expf{\frac{c}{\nobs}} - 1
+&& \text{(subtract 1)}
+\\
+&\iff F > \frac{\nobs - p_2}{q}\paren{\expf{\frac{c}{\nobs}} - 1}
+&& \text{(multiply by } (\nobs - p_2)/q \text{)}
+\ea
+$$ {#eq-lrt-rejection-as-f}
+
+By @thm-partial-F-null-dist, the [probability](@pds:def-probability) of the last line is an area under the [F-distribution](@sds:def-f-dist) with 1 and `r df_full` [degrees of freedom](@sds:def-f-dist):
+`r round(100 * lrt_false_pos_exact, 1)`%.
+:::
