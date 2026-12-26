@@ -15,7 +15,7 @@ on:
       - '_subfiles/**'
       - '_quarto.yml'
       - '_quarto-website.yml'
-      - 'pdf-koppa.tex'
+      - 'pdf-*.tex'
       - '_extensions/**'
       - 'filters/**'
       - 'latex-macros'
@@ -28,6 +28,7 @@ on:
       - 'inst/**'
       - '.github/workflows/check-pdf.yml'
       - 'tools/pdf_pages_to_check.py'
+      - 'tools/tests/test_pdf_pages_to_check.py'
 
 permissions:
   contents: read
@@ -47,6 +48,9 @@ jobs:
           # The merge commit and its first parent (the base tip) suffice.
           fetch-depth: 2
           persist-credentials: false
+
+      - name: Test the page list
+        run: python3 tools/tests/test_pdf_pages_to_check.py
 
       - name: List the pages to render
         id: pages

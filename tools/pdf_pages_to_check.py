@@ -15,6 +15,7 @@ the way `publish.yml` reads it. Standard library only.
     python3 tools/pdf_pages_to_check.py BASE [--root .]   # one page per line
 """
 import argparse
+import fnmatch
 import re
 import subprocess
 import sys
@@ -27,9 +28,10 @@ INCLUDE_RE = re.compile(
 PAGE_SUFFIXES = {".qmd", ".rmd", ".ipynb", ".md"}
 
 # Paths that can alter every page's LaTeX (keep in step with check-pdf.yml's
-# `paths:`). A trailing `/` matches a directory prefix, others match exactly.
+# `paths:`). A trailing `/` matches a directory prefix, the others are
+# file names or `*` patterns.
 GLOBAL = (
-    "_quarto.yml", "_quarto-website.yml", "pdf-koppa.tex",
+    "_quarto.yml", "_quarto-website.yml", "pdf-*.tex",
     "_extensions/", "filters/",
     "latex-macros", "latex-macros/", "references.bib", "renv.lock",
     "DESCRIPTION", "NAMESPACE", "R/",
@@ -56,27 +58,49 @@ def render_list(root):
     return pages
 
 
-def dependencies(page, root, seen=None):
+def included_file(target, including, page_dir, root):
+    """The file an include path names, or None when no file has that name.
+
+    Quarto resolves a leading `/` against the project root,
+    and any other path against the folder of the page being rendered,
+    even when the include sits in a subfile (#1804).
+    A file beside the including file counts too,
+    because listing a page too many only costs a render.
+    """
+    if target.startswith("/"):
+        candidates = [root / target.lstrip("/")]
+    else:
+        candidates = [page_dir / target, including.parent / target]
+    return next((path.resolve() for path in candidates if path.is_file()), None)
+
+
+def dependencies(page, root):
     """The page plus every file it includes, recursively, as resolved paths."""
-    seen = set() if seen is None else seen
-    page = page.resolve()
-    if page in seen:
-        return seen
-    seen.add(page)
-    try:
-        text = page.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
-        return seen
-    for match in INCLUDE_RE.finditer(text):
-        target = next(g for g in match.groups() if g)
-        # Quarto resolves a leading `/` against the project root.
-        base = root if target.startswith("/") else page.parent
-        dependencies(base / target.lstrip("/"), root, seen)
+    page_dir = page.parent
+    seen, queue = set(), [page.resolve()]
+    while queue:
+        current = queue.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        try:
+            text = current.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for match in INCLUDE_RE.finditer(text):
+            target = next(g for g in match.groups() if g)
+            included = included_file(target, current, page_dir, root)
+            if included is not None:
+                queue.append(included)
+            elif not is_global(target.lstrip("/")):  # CI doesn't check out latex-macros/
+                print(f"{current}: no file found for the include {target}", file=sys.stderr)
     return seen
 
 
 def is_global(path):
-    return any(path.startswith(e) if e.endswith("/") else path == e for e in GLOBAL)
+    return any(
+        path.startswith(e) if e.endswith("/") else fnmatch.fnmatchcase(path, e) for e in GLOBAL
+    )
 
 
 def names_changed_file(deps, changed_names):
