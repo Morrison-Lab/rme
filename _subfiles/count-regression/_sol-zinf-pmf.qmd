@@ -1,0 +1,52 @@
+::: {#sol-zinf-pmf .solution}
+
+<!-- hybrid-ok: the heading label and the case split name each probability in symbols and the cause in words -->
+**$\condPr{\Outvar=0}{\vX=\vx, T=t}$:** $\Outvar=0$ occurs either because $Z=1$ (always zero) <!-- check-term-links: allow: occurs is the plain verb for an event happening, not a term this page defines -->
+or because $Z=0$ and the Poisson draw equals 0:
+
+
+$$
+\ba
+\condPr{\Outvar=0}{\vX=\vx, T=t}
+&= \probs \, \condPr{\Outvar=0}{Z=1, \vX=\vx, T=t} \\
+&\phantom{={}} + (1-\probs) \, \condPr{\Outvar=0}{Z=0, \vX=\vx, T=t} \\
+&\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\
+&= \probs \cdot 1 + (1-\probs) \expf{-\mean_0} \\
+&\quad \text{(substituting the two conditional PMFs)} \\
+&= \probs + (1-\probs) \expf{-\mean_0} \\
+&\quad \text{(simplifying arithmetic)}
+\ea
+$$ {#eq-zinf-pmf-zero}
+
+**$\condPr{\Outvar=1}{\vX=\vx, T=t}$:** $Z=1$ can never produce $\Outvar=1$, so:
+
+$$
+\ba
+\condPr{\Outvar=1}{\vX=\vx, T=t}
+&= \probs \, \condPr{\Outvar=1}{Z=1, \vX=\vx, T=t} \\
+&\phantom{={}} + (1-\probs) \, \condPr{\Outvar=1}{Z=0, \vX=\vx, T=t} \\
+&\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\
+&= \probs \cdot 0 + (1-\probs) \mean_0 \expf{-\mean_0} \\
+&\quad \text{(since } \condPr{\Outvar=1}{Z=1, \vX=\vx, T=t}=0\text{)} \\
+&= (1-\probs) \mean_0 \expf{-\mean_0} \\
+&\quad \text{(simplifying arithmetic)}
+\ea
+$$ {#eq-zinf-pmf-one}
+
+**$\condPr{\Outvar=\outvar}{\vX=\vx, T=t}$ for $\outvar \geq 1$:** Identical reasoning gives: <!-- check-term-links: allow: identical is the plain adjective, not a term this page defines -->
+
+
+$$
+\ba
+\condPr{\Outvar=\outvar}{\vX=\vx, T=t}
+&= \probs \, \condPr{\Outvar=\outvar}{Z=1, \vX=\vx, T=t} \\
+&\phantom{={}} + (1-\probs) \, \condPr{\Outvar=\outvar}{Z=0, \vX=\vx, T=t} \\
+&\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\
+&= \probs \cdot 0 + (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!} \\
+&\quad \text{(since } \condPr{\Outvar=\outvar}{Z=1, \vX=\vx, T=t}=0 \text{ for } \outvar \geq 1\text{)} \\
+&= (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!} \\
+&\quad \text{(simplifying arithmetic)}
+\ea
+$$ {#eq-zinf-pmf-positive}
+
+:::
