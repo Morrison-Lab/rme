@@ -1,34 +1,36 @@
 :::{#exm-nb-reg}
 #### Negative binomial variance
+<!-- no-figure: the example is a three-line variance calculation -->
 
+<!-- hybrid-ok: the sentence gives the two numeric inputs of the calculation, each beside the symbol it sets -->
 Suppose a negative binomial regression model (@def-nb-reg)
 has $\rho = 2$,
 and that at some covariate pattern and exposure
-the mean count is $\mu(\vx, t) = 4$.
+the mean [count](@sds:def-count) is $\mean(\vx, t) = 4$.
 By @eq-nb-reg-var:
 
 $$
 \ba
-\Var{Y \mid \vX = \vx, T = t}
+\condVar{\Outvar}{\vX = \vx, T = t}
 &= 4 + \frac{4^2}{2}
-&& \text{(substitute } \mu = 4 \text{ and } \rho = 2 \text{)} \\
+&& \text{(substitute } \mean = 4 \text{ and } \rho = 2 \text{)} \\
 &= 4 + 8
 && \text{(square and divide)} \\
 &= 12
 && \text{(add)}
 \ea
-$$
+$$ {#eq-nb-reg-var-example}
 
 A Poisson regression model with the same mean
 would specify variance $4$,
 so this negative binomial model allows three times as much variance at this mean.
-At a covariate pattern with mean $\mu(\vx, t) = 1$,
+At a covariate pattern with mean $\mean(\vx, t) = 1$,
 the same model gives variance $1 + 1^2 / 2 = 1.5$,
 only $1.5$ times the Poisson variance:
-the extra variance $\mu^2 / \rho$ grows faster than the mean,
+the extra variance $\mean^2 / \rho$ grows faster than the mean,
 so negative binomial overdispersion is largest where counts are large.
 As $\rho \to \infty$,
-$\mu^2 / \rho \to 0$
-and the variance approaches the Poisson variance $\mu$.
+$\mean^2 / \rho \to 0$
+and the variance approaches the Poisson variance $\mean$.
 
 :::
