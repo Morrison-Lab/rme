@@ -68,6 +68,7 @@ Suggests:
     palmerpenguins,
     parameters,
     plotly,
+    chromote,
     rjags,
     runjags,
     datawizard (>= 1.3.1),
