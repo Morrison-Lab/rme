@@ -5,7 +5,8 @@
 <!-- check-example-placement: allow: exm-nested-lm-bw shows the reduced, full and nested models together -->
 
 The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors) $\vec{z}$ to the [reduced model](#def-reduced-model),
-so it has $p_2 = p_1 + q$ parameters [@wiktionary_full; @wiktionary_model]:
+so it has $p_2 = p_1 + q$ parameters
+[@wiktionary_full; @wiktionary_model]:
 
 $$
 \condE{\Outvar}{\vx, \vec{z}}
