@@ -1,9 +1,11 @@
 ::: {#def-full-model}
 #### Full model
 <!-- local-definition-ok: here the full model is the larger of two compared linear models, not the saturated model that fits each observation exactly -->
+<!-- def-equiv-ok: the later equalities only write the linear predictor out term by term -->
+<!-- check-example-placement: allow: exm-nested-lm-bw shows the reduced, full and nested models together -->
 
 The **full model** (@eq-lm-full) adds $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors) $\vec{z}$ to the [reduced model](#def-reduced-model),
-so it has $p_2 = p_1 + q$ parameters:
+so it has $p_2 = p_1 + q$ parameters [@wiktionary_full; @wiktionary_model]:
 
 $$
 \condE{\Outvar}{\vx, \vec{z}}
