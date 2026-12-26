@@ -1,0 +1,17 @@
+::: {#def-reduced-model}
+#### Reduced model
+<!-- def-equiv-ok: the second equality only writes the linear predictor out term by term -->
+<!-- check-example-placement: allow: exm-nested-lm-bw opens by applying this definition and the two that follow it -->
+
+In a comparison of two [linear regression models](Linear-models-overview.qmd#def-lm-general-form),
+the **reduced model** is the one with fewer [predictors](Intro-to-GLMs.qmd#def-predictors)
+[@wiktionary_reduced; @wiktionary_model].
+The reduced model (@eq-lm-reduced) has $p_1$ parameters:
+
+$$
+\condE{\Outvar}{\vx}
+= \tp{\vx}\vb
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
+$${#eq-lm-reduced}
+
+:::

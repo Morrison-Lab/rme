@@ -1,0 +1,20 @@
+::: {#def-full-model}
+#### Full model
+<!-- local-definition-ok: here the full model is the larger of two compared linear models, not the saturated model that fits each observation exactly -->
+<!-- def-equiv-ok: the later equalities only write the linear predictor out term by term -->
+<!-- check-example-placement: allow: exm-nested-lm-bw opens by applying this definition and the one before it -->
+
+The **full model** (@eq-lm-full) adds a [vector](@lads:def-column-vector) $\vec{z}$ of $q$ extra [predictors](Intro-to-GLMs.qmd#def-predictors),
+with [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) vector $\vec{\g}$,
+to the [reduced model](#def-reduced-model),
+so it has $p_2 = p_1 + q$ parameters
+[@wiktionary_full; @wiktionary_model]:
+
+$$
+\condE{\Outvar}{\vx, \vec{z}}
+= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
+  + \gamma_1 z_1 + \cdots + \gamma_q z_q
+$${#eq-lm-full}
+
+:::

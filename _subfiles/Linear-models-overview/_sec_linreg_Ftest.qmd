@@ -4,7 +4,17 @@
 
 #### Setup {#sec-partial-F-test-setup}
 
-Suppose we have two **nested** [linear regression models](Linear-models-overview.qmd#def-lm-general-form):
+Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [linear regression model](Linear-models-overview.qmd#def-lm-general-form) that are [nested](#def-nested-lm) (defined in this section):
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-reduced-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-full-model.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_def-nested-lm.qmd >}}
 
