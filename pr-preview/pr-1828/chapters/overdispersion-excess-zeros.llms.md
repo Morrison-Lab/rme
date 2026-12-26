@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-26: 15:18:33 (UTC)
+Last modified: 2026-12-26: 15:44:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1765,7 +1765,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 >
 > Denote the left side of [Equation 33](#eq-sol-hurdle-truncated-second-moment) by $\mu_{2+} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y^2 \mid Y> 0\right]\mathclose{}}}$.
 >
-> So the mean of $Y^2$ is:
+> By the [law of total expectation](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), the mean of $Y^2$ is:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}
