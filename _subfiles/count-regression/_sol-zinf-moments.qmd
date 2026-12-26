@@ -23,8 +23,8 @@ because $\mean_0$ is defined as that [conditional mean](@pds:def-cond-expectatio
 **Variance.**
 Within this derivation,
 let $\condE{\cdot}{Z}$ and $\condVar{\cdot}{Z}$
-be the moments [conditional on](@pds:def-conditional-prob) $Z$ **and** on $\vX=\vx, T=t$;
-the outer operators keep their conditioning explicit.
+be the moments [conditional on](@pds:def-conditional-prob) $Z$ **and** on $\vX=\vx, T=t$.
+The outer operators keep their conditioning explicit.
 By the [Law of Total Variance](@pds:thm-total-variance):
 
 $$
