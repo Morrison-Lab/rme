@@ -1,14 +1,11 @@
 
 
-@def-zip-reg assumes a latent (unobserved) [binary variable](@sds:def-binary-var), $Z$,
+@def-zip-reg assumes a latent (unobserved) [binary variable](@sds:def-binary-var), $Z$.
+Let $\probs(\vx) \eqdef \condPr{Z=1}{\vX=\vx}$ be its success [probability](@pds:def-probability),
 which we model using [logistic regression](logistic-regression.qmd#def-logistic-regression):
 
 $$
-\ba
-\probs(\vx)
-&\eqdef \condPr{Z=1}{\vX=\vx}\\
-&= \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)
-\ea
+\probs(\vx) = \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)
 $$ {#eq-zinf-latent-prob}
 
 The model makes $Z$ depend on the covariates alone,
@@ -26,9 +23,8 @@ Otherwise (if $Z=0$), $\Outvar$ follows a [Poisson distribution](@pds:def-poisso
 conditional on $\vX$ and $T$,
 as in a standard Poisson regression model.
 
-Throughout this section, abbreviate
-$\probs \eqdef \probs(\vx)$
-and $\mean_0 \eqdef \condE{\Outvar}{Z=0, \vX=\vx, T=t}$.
+Throughout this section, abbreviate $\probs \eqdef \probs(\vx)$
+and abbreviate $\mean_0 \eqdef \condE{\Outvar}{Z=0, \vX=\vx, T=t}$.
 Since the $Z=0$ arm is an ordinary Poisson regression model,
 $\mean_0 = t \expf{\eta(\vx)}$ by the [Poisson regression mean](count-regression.qmd#eq-mean-poisson),
 which is strictly positive whenever $t > 0$.
