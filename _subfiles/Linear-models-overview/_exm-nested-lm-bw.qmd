@@ -3,7 +3,7 @@
 
 <!-- no-figure: this example only writes out two model formulas, with no data or results to plot -->
 
-This example applies the [reduced model](#def-reduced-model), [full model](#def-full-model) and [nested models](#def-nested-lm) definitions to the `birthweight` [data](@sds:def-data-set).
+This example applies the [reduced model](#def-reduced-model), [full model](#def-full-model), and [nested models](#def-nested-lm) definitions to the `birthweight` [data](@sds:def-data-set).
 The reduced model has $p_1 = 3$ parameters:
 
 $$\condE{\text{weight}}{\text{sex}, \text{age}} = \b_0 + \b_{\text{sex}} \cdot \text{sex} + \b_A \cdot \text{age}$$ {#eq-nested-bw-reduced}
