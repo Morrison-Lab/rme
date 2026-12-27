@@ -1,4 +1,3 @@
-
 {{< include _subfiles/logistic-regression/_sec-d_odds-d_logodds.qmd >}}
 
 {{< slidebreak >}}
@@ -7,78 +6,8 @@
 
 {{< slidebreak >}}
 
-:::{#cor-deriv-expit}
-
-#### Derivative of expit
-
-$$\dexpitf{\logodds} = \expitf{\logodds}(1 - \expitf{\logodds})$$
-
-:::
+{{< include _subfiles/logistic-regression/_cor-deriv-expit.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
-
-Using [probability via the expit function](binary-outcome-associations.qmd#thm-expit-prob-logodds) and @thm-d_prob-d_logodds:
-
-$$
-\ba
-\dexpitf{\logodds}
-&= \derivf{\prob}{\logodds}
-&& \text{(probability via the expit function: } \prob = \expitf{\logodds}\text{)}
-\\ &= \prob(1-\prob)
-&& \text{(derivative of probability w.r.t. log-odds)}
-\\ &= \expitf{\logodds}(1 - \expitf{\logodds})
-&& \text{(substitute } \prob = \expitf{\logodds}\text{)}
-\ea
-$$
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-deriv-expit-beetles}
-
-#### Slope of expit for the beetles model
-
-```{r}
-#| label: deriv-expit-beetles
-#| code-fold: true
-
-beetles_mid_row <- ceiling(nrow(beetles) / 2)
-beetles_dose_mid <- beetles$dose[beetles_mid_row]
-beetles_eta_mid <-
-  predict(beetles_glm_grouped, type = "link")[beetles_mid_row] |>
-  unname()
-beetles_pi_mid <-
-  predict(beetles_glm_grouped, type = "response")[beetles_mid_row] |>
-  unname()
-beetles_slope_mid <- beetles_pi_mid * (1 - beetles_pi_mid)
-```
-
-Consider the grouped-data [logistic regression model](#def-logistic-regression)
-for the beetles data (@tbl-beetles-model-grouped).
-At the middle (`r beetles_mid_row`th of `r nrow(beetles)`) dose in the dataset,
-$x = `r beetles_dose_mid`$,
-the fitted [log-odds](binary-outcome-associations.qmd#def-logodds) of death is
-$\est{\logodds} = `r round(beetles_eta_mid, 4)`$,
-and the fitted probability of death is
-$\est{\prob} = \expitf{`r round(beetles_eta_mid, 4)`} = `r round(beetles_pi_mid, 4)`$.
-By @cor-deriv-expit,
-the slope of the [expit function](binary-outcome-associations.qmd#def-expit) at this fitted log-odds value is:
-
-$$
-\dexpitf{`r round(beetles_eta_mid, 4)`}
-= `r round(beetles_pi_mid, 4)` \times (1 - `r round(beetles_pi_mid, 4)`)
-= `r round(beetles_slope_mid, 4)`
-$$
-
-::: notes
-Specifically, near dose $x = `r beetles_dose_mid`$,
-a small increase of $\Delta\logodds$ in the fitted log-odds
-corresponds to an increase of approximately
-$`r round(beetles_slope_mid, 4)` \times \Delta\logodds$
-in the fitted probability of death.
-:::
-
-:::
+{{< include _subfiles/logistic-regression/_exm-deriv-expit-beetles.qmd >}}

@@ -1,0 +1,28 @@
+:::{#thm-d_odds-d_logodds}
+
+#### The derivative of odds w.r.t. log-odds is the probability of the event over the probability of no event
+
+If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
+then the [derivative](@mds:def-derivative) of its [odds](#def-odds) $\odds$ with respect to its [log-odds](#def-logodds) $\logodds$
+is the probability of the event divided by the probability of no event:
+
+$$\dif{\odds}{\logodds} = \frac{\prob}{1-\prob}$$ {#eq-d_omega-d_eta}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use @lem-deriv-invodds and then express the [odds in terms of the probability](#thm-prob-to-odds):
+
+$$
+\ba
+\dif{\odds}{\logodds} &= \odds
+&& \text{(derivative of odds w.r.t. log-odds)}
+\\ &= \frac{\prob}{1-\prob}
+&& \text{(odds as a function of probability)}
+\ea
+$$ {#eq-prf-d_omega-d_eta}
+
+:::

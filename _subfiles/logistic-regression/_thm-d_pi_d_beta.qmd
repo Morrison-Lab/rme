@@ -14,19 +14,19 @@ $$ {#eq-d-pi-d-beta}
 
 ::: proof
 By @lem-d_logodds-d_vb and
-[the derivative $\derivf{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](logistic-regression.qmd#thm-d_prob-d_logodds):
+[the derivative $\dif{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](logistic-regression.qmd#thm-d_prob-d_logodds):
 
 $$
 \ba
 \derivf{\prob}{\vb}
-&= \red{\derivf{\logodds}{\vb}} \teal{\derivf{\prob}{\logodds}}
+&= \red{\derivf{\logodds}{\vb}} \teal{\dif{\prob}{\logodds}}
 && \text{(vector chain rule, through } \logodds \text{)}
 \\
-&= \red{\vx} \teal{\derivf{\prob}{\logodds}}
+&= \red{\vx} \teal{\dif{\prob}{\logodds}}
 && \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\logodds}{\vb} = \vx \text{)}
 \\
 &= \red{\vx} \teal{\prob (1-\prob)}
-&& \text{(derivative of probability w.r.t. log-odds: } \derivf{\prob}{\logodds} = \prob(1-\prob) \text{)}
+&& \text{(derivative of probability w.r.t. log-odds: } \dif{\prob}{\logodds} = \prob(1-\prob) \text{)}
 \ea
 $$ {#eq-d-pi-d-beta-proof}
 :::

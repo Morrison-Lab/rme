@@ -1,0 +1,29 @@
+:::{#lem-deriv-invodds}
+
+#### Derivative of odds w.r.t. log-odds
+
+The [derivative](@mds:def-derivative) of the [odds](#def-odds) $\odds$ with respect to the [log-odds](#def-logodds) $\logodds$ is the odds:
+
+$$\dif{\odds}{\logodds} = \odds$$ {#eq-d_odds-d_logodds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use [the odds from the log-odds](#lem-odds-from-logodds)
+and [the derivative of the exponential function](@mds:thm-deriv-exp):
+
+$$
+\ba
+\dif{\odds}{\logodds} &= \dif{}{\logodds} \expf{\logodds}
+&& \text{(odds from log-odds)}
+\\ &= \expf{\logodds}
+&& \text{(derivative of the exponential)}
+\\ &= \odds
+&& \text{(odds from log-odds)}
+\ea
+$$ {#eq-prf-d_odds-d_logodds}
+
+:::

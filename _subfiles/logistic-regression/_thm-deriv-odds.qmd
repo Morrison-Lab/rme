@@ -1,0 +1,38 @@
+:::{#thm-deriv-odds}
+
+#### Derivative of odds function
+
+If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, neither 0 nor 1, and [odds](#def-odds) $\odds$,
+then the [derivative](@mds:def-derivative) $\dif{\odds}{\prob}$ of the odds with respect to the probability
+is the [reciprocal](@mds:def-reciprocal) of the squared probability $\sqf{1-\prob}$ of no event:
+
+$$\dif{\odds}{\prob} = \frac{1}{\sqf{1-\prob}}$$ {#eq-deriv-odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Express the [odds in terms of the probability](#thm-prob-to-odds), then use the [quotient rule](@mds:thm-quotient-rule):
+
+$$
+\ba
+\dif{\odds}{\prob} &= \dif{}{\prob}\paren{\frac{\prob}{1-\prob}}
+\\ &\quad \text{(odds as a function of probability)}
+\\ &= \frac{1}{1-\prob} \cd \dif{\prob}{\prob} - \frac{\prob}{\sqf{1-\prob}} \cd \dif{(1-\prob)}{\prob}
+\\ &\quad \text{(quotient rule)}
+\\ &= \frac{1}{1-\prob} \cd 1 - \frac{\prob}{\sqf{1-\prob}} \cd (-1)
+\\ &\quad \text{(differentiate each part)}
+\\ &= \frac{1}{1-\prob} + \frac{\prob}{\sqf{1-\prob}}
+\\ &\quad \text{(multiply)}
+\\ &= \frac{1-\prob}{\sqf{1-\prob}} + \frac{\prob}{\sqf{1-\prob}}
+\\ &\quad \text{(common denominator)}
+\\ &= \frac{1-\prob + \prob}{\sqf{1-\prob}}
+\\ &\quad \text{(add the fractions)}
+\\ &= \frac{1}{\sqf{1-\prob}}
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-prf-deriv-odds}
+
+:::

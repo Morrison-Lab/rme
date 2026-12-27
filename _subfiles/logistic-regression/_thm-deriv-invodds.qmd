@@ -1,0 +1,30 @@
+:::{#thm-deriv-invodds}
+
+#### Derivative of inverse odds function
+
+If an [event](@pds:def-event) has [odds](#def-odds) $\odds$ and [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
+then the [derivative](@mds:def-derivative) $\dif{\prob}{\odds}$ of the probability with respect to the odds
+is the squared probability $\sqf{1-\prob}$ of no event:
+
+$$\dif{\prob}{\odds} = \sqf{1-\prob}$$ {#eq-d_prob-d_odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule) and @thm-deriv-odds:
+
+$$
+\ba
+\dif{\prob}{\odds} &= \invf{\dif{\odds}{\prob}}
+&& \text{(inverse function rule)}
+\\ &= \invf{\frac{1}{\sqf{1-\prob}}}
+&& \text{(derivative of odds function)}
+\\ &= \sqf{1-\prob}
+&& \text{(reciprocal of a reciprocal)}
+\ea
+$$ {#eq-prf-deriv-invodds}
+
+:::

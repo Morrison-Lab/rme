@@ -1,0 +1,30 @@
+:::{#cor-deriv-logit}
+
+#### Derivative of logit function
+
+By @thm-d_logodds-d_prob,
+the [derivative](@mds:def-derivative) $\logit'(\prob)$ of the [logit function](#def-logit-fn) at a [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
+is the [reciprocal](@mds:def-reciprocal) of that probability times one minus it:
+
+$$\logit'(\prob) = \frac{1}{\prob(1-\prob)}$$ {#eq-deriv-logit}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use the [logit form of the log-odds](#cor-logodds-logit):
+
+$$
+\ba
+\logit'(\prob) &= \dif{}{\prob} \logitf{\prob}
+\\ &\quad \text{(Lagrange notation rewritten in Leibniz notation)}
+\\ &= \dif{\logodds}{\prob}
+\\ &\quad \text{(log-odds via the logit function)}
+\\ &= \frac{1}{\prob(1-\prob)}
+\\ &\quad \text{(derivative of log-odds by probability)}
+\ea
+$$ {#eq-prf-deriv-logit}
+
+:::

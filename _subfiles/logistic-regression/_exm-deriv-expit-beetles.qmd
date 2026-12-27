@@ -1,0 +1,93 @@
+:::{#exm-deriv-expit-beetles}
+
+#### Slope of expit for the beetles model
+
+```{r}
+#| label: deriv-expit-beetles
+#| code-fold: true
+
+beetles_mid_row <- ceiling(nrow(beetles) / 2)
+beetles_dose_mid <- beetles$dose[beetles_mid_row]
+beetles_eta_mid <-
+  predict(beetles_glm_grouped, type = "link")[beetles_mid_row] |>
+  unname()
+beetles_pi_mid <-
+  predict(beetles_glm_grouped, type = "response")[beetles_mid_row] |>
+  unname()
+beetles_slope_mid <- beetles_pi_mid * (1 - beetles_pi_mid)
+```
+
+Consider the grouped-data [logistic regression model](#def-logistic-regression)
+for the beetles data (@tbl-beetles-model-grouped).
+At the middle (`r beetles_mid_row`th of `r nrow(beetles)`) dose in the dataset,
+$x = `r beetles_dose_mid`$,
+the fitted [log-odds](binary-outcome-associations.qmd#def-logodds) of death is
+$\est{\logodds} = `r round(beetles_eta_mid, 4)`$,
+and the fitted probability of death is
+$\est{\prob} = \expitf{`r round(beetles_eta_mid, 4)`} = `r round(beetles_pi_mid, 4)`$.
+By @cor-deriv-expit,
+the slope of the [expit function](binary-outcome-associations.qmd#def-expit) at this fitted log-odds value is:
+
+$$
+\dexpitf{`r round(beetles_eta_mid, 4)`}
+= `r round(beetles_pi_mid, 4)` \times (1 - `r round(beetles_pi_mid, 4)`)
+= `r round(beetles_slope_mid, 4)`
+$$ {#eq-expit-slope-beetles}
+
+@fig-expit-slope-beetles draws this [slope](@mds:def-slope) as a line that touches the [expit](#def-expit) curve at the fitted log-odds.
+
+:::{#fig-expit-slope-beetles}
+
+```{r}
+#| label: expit-slope-beetles
+#| code-fold: true
+#| fig-alt: >-
+#|   S-shaped expit curve of probability against log-odds from -4 to 4.
+#|   A dashed straight line touches the curve at a dot,
+#|   where the log-odds are about 0.43 and the probability is about 0.61.
+#|   The line and the curve almost coincide near the dot,
+#|   and separate farther from it.
+
+expit_log_odds <- seq(-4, 4, by = 0.05)
+expit_curve <-
+  tibble::tibble(log_odds = expit_log_odds) |>
+  dplyr::mutate(
+    probability = plogis(log_odds),
+    tangent = beetles_pi_mid +
+      beetles_slope_mid * (log_odds - beetles_eta_mid)
+  )
+expit_tangent <- expit_curve |>
+  dplyr::filter(tangent >= 0, tangent <= 1)
+expit_touch <- tibble::tibble(
+  log_odds = beetles_eta_mid,
+  probability = beetles_pi_mid
+)
+
+ggplot2::ggplot(expit_curve) +
+  ggplot2::aes(x = log_odds, y = probability) +
+  ggplot2::geom_line() +
+  ggplot2::geom_line(
+    data = expit_tangent,
+    ggplot2::aes(y = tangent),
+    linetype = "dashed",
+    color = "darkred"
+  ) +
+  ggplot2::geom_point(data = expit_touch, size = 3, color = "darkred") +
+  ggplot2::labs(x = "Log-odds of death", y = "Probability of death") +
+  ggplot2::theme_bw()
+```
+
+The [expit function](#def-expit) (solid curve) and its [slope](@mds:def-slope) (dashed line)
+at the [fitted log-odds](#def-logodds) of death for the middle dose in the beetles [data](@sds:def-data-set) (dot).
+
+:::
+
+::: notes
+Specifically, near dose $x = `r beetles_dose_mid`$,
+a small increase of $\Delta\logodds$ in the fitted log-odds
+corresponds to an increase of approximately
+$`r round(beetles_slope_mid, 4)` \times \Delta\logodds$
+in the fitted probability of death.
+:::
+
+:::
