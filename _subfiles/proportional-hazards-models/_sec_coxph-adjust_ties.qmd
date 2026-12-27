@@ -1,94 +1,52 @@
+The [Cox partial likelihood](#def-ph-partial-lik) assumes that no two subjects fail at the same time.
+Recorded times are rounded to a day, a week, or a month,
+so tied failure times are common.
+With ties, we do not know the order of the tied failures,
+so we do not know the set of subjects still [at risk](#def-number-at-risk) at each one.
+[Breslow's method](#def-breslow-ties) and [Efron's method](#def-efron-ties) are approximations,
+and two [exact methods](#sec-exact-ties) use no approximation.
+
+## Breslow's method for ties
+
+{{< include _subfiles/proportional-hazards-models/_def-breslow-ties.qmd >}}
 
 {{< slidebreak >}}
 
-At each time $t_i$ at which more than one of the subjects has an event,
-let $d_i$ be the number of events at that time, $D_i$ the set of
-subjects with events at that time, and let $s_i$ be a [covariate vector](@sds:def-slr-covariate-vector)
-for an artificial subject obtained by adding up the covariate values for
-the subjects with an event at time $t_i$.
-Let
-$$\overline{\diffloghaz}_i = \beta_1s_{i1}+\cdots+\beta_ps_{ip}$$ and
-$\bar\theta_i = \expf{\overline{\diffloghaz}_i}$.
+{{< include _subfiles/proportional-hazards-models/_rem-breslow-ties.qmd >}}
 
-Note that
+{{< slidebreak >}}
 
-$$
-\ba
-\overline{\diffloghaz}_i &=\sum_{j \in D_i}\beta_1x_{j1}+\cdots+\beta_px_{jp}\\
-&= \beta_1s_{i1}+\cdots+\beta_ps_{ip}\\
-\bar\theta_i &= \expf{\overline{\diffloghaz}_i}\\
-&= \prod_{j \in D_i}\theta_i
-\ea
-$$
+{{< include _subfiles/proportional-hazards-models/_rem-breslow-ties-sum.qmd >}}
 
-#### Breslow's method for ties
+{{< slidebreak >}}
 
-Breslow's method estimates the [partial likelihood](#def-ph-partial-lik) as
+{{< include _subfiles/proportional-hazards-models/_exm-breslow-ties.qmd >}}
 
-$$
-\ba
-L(\beta|T) &=
-\prod_i \frac{\bar\theta_i}{[\sum_{k \in R(t_i)} \theta_k]^{d_i}}\\
-&= \prod_i \prod_{j \in D_i}\frac{\theta_j}{\sum_{k \in R(t_i)} \theta_k}
-\ea
-$$
+[Breslow's method](#def-breslow-ties) works best when few failures are tied.
+It is the default in some software, including PROC PHREG in SAS.
 
-This method is equivalent to treating each event as distinct and using the non-ties formula.
-It works best when the number of ties is small.
-It is the default in many statistical packages, including PROC PHREG in SAS.
+## Efron's method for ties
 
-#### Efron's method for ties
+{{< include _subfiles/proportional-hazards-models/_def-efron-ties.qmd >}}
 
-The other common method is Efron's, which is the default in R.
+{{< slidebreak >}}
 
-$$L(\beta|T)=
-\prod_i \frac{\bar\theta_i}{\prod_{j=1}^{d_i}[\sum_{k \in R(t_i)} \theta_k-\frac{j-1}{d_i}\sum_{k \in D_i} \theta_k]}$$
-This Efron approximation is closer to the exact discrete partial likelihood when there are
-many ties.
+{{< include _subfiles/proportional-hazards-models/_exm-efron-ties.qmd >}}
 
-The third option in R (and an option also in SAS as `discrete`) is the
-"exact" method, which is the same one used for matched logistic
-regression.
+## Exact methods for ties {#sec-exact-ties}
 
-#### Example: Breslow's method
+The two methods without an approximation answer two different questions [@therneau2026survival]:
 
-Suppose as an example we have a time $t$ where there are 20 individuals
-at risk and three failures.
-Let the three individuals have risk
-parameters $\theta_1, \theta_2, \theta_3$ and let the sum of the risk
-parameters of the remaining 17 individuals be $\theta_R$.
-Then the factor in the partial likelihood at time $t$ using Breslow's method is
+- **`exact` in SAS:** the failures happened one at a time, in an order that we did not record.
+  This method adds up the [partial likelihood](#def-ph-partial-lik) over all possible orders,
+  which is the average in @exm-breslow-ties times a constant.
+  R's `coxph()` does not offer it.
+- **`exact` in R and `discrete` in SAS:** time moves in whole steps,
+  so the failures did happen together.
+  This method conditions on how many subjects failed at each time,
+  so it has the same form as [conditional logistic regression](#def-conditional-logistic)
+  with one [matched set](#def-matched-set) for each failure time.
 
-::: smaller
-$$
-\paren{\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}}
-\paren{\frac{\theta_2}{\theta_R+\theta_1+\theta_2+\theta_3}}
-\paren{\frac{\theta_3}{\theta_R+\theta_1+\theta_2+\theta_3}}
-$$
-:::
+## Compare the methods on the leukemia trial
 
-If on the other hand, they had died in the order 1, 2, 3, then the
-contribution to the partial likelihood would be:
-
-::: smaller
-$$
-\paren{\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}}
-\paren{\frac{\theta_2}{\theta_R+\theta_2+\theta_3}}
-\paren{\frac{\theta_3}{\theta_R+\theta_3}}
-$$
-:::
-
-as the [risk set](#def-risk-set) got smaller with each failure.
-The exact method roughly averages the results for the six possible orderings of the failures.
-
-#### Example: Efron's method
-
-Because the exact failure order among tied event times is unobserved,
-rather than reducing the denominator by one risk coefficient at each step,
-Efron's method reduces it by a uniform fractional amount.
-
-::: smaller
-$$\paren{\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}}
-\paren{\frac{\theta_2}{\theta_R+2(\theta_1+\theta_2+\theta_3)/3}}
-\paren{\frac{\theta_3}{\theta_R+(\theta_1+\theta_2+\theta_3)/3}}$$
-:::
+{{< include _subfiles/proportional-hazards-models/_exm-ties-methods.qmd >}}
