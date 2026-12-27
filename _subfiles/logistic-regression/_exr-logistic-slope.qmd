@@ -1,0 +1,19 @@
+:::{#exr-logistic-slope}
+
+#### Slope of the probability in a one-predictor logistic model
+
+Consider a [logistic regression model](#def-logistic-regression) with a single [predictor](#def-predictors), $\Predvar$:
+
+$$
+\ba
+\Outvar_\iobs \given \Predvar_\iobs &\simind \Ber(\prob(\Predvar_\iobs))
+\\
+\prob(\predvar) &= \expitf{\logodds(\predvar)} = \prob(\odds(\logodds(\predvar)))
+\\
+\logodds(\predvar) &= \alpha + \regcoef \predvar
+\ea
+$$ {#eq-unipredictor-logreg}
+
+Find the [derivative](@mds:def-derivative) $\dif{\prob}{\predvar}$ of $\prob(\predvar) = \condE{\Outvar}{\Predvar=\predvar}$ with respect to $\predvar$.
+
+:::

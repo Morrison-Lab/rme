@@ -1,0 +1,33 @@
+:::{#lem-d_logodds-d_x}
+
+#### Derivative of log-odds w.r.t. predictor
+
+In a [logistic regression model](#def-logistic-regression),
+the [derivative](@mds:def-derivative) $\derivf{\logodds}{\vx}$ of the [log-odds](#def-logodds) $\logodds$
+with respect to the [covariate vector](#def-predictors) $\vx$
+is the [vector](@lads:def-column-vector) $\vb$ of [coefficients](#def-linear-predictor):
+
+$$
+\ub{\derivf{\logodds}{\vx}}_{(p+1) \times 1}
+= \ub{\vb}_{(p+1) \times 1}
+$$ {#eq-d-logodds-d-x}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+[Differentiate](@mds:def-derivative) the [linear predictor](#def-linear-predictor) $\logodds(\vx) = \vx \cdot \vb$ with respect to the [covariate vector](#def-predictors) $\vx$,
+using [the derivative of a linear combination](@mds:thm-deriv-lincom):
+
+$$
+\ba
+\derivf{\logodds}{\vx} &= \deriv{\vx} (\vx \cdot \vb)
+\\ &\quad \text{(logistic regression's linear-predictor assumption)}
+\\ &= \vb
+\\ &\quad \text{(derivative of a linear combination w.r.t. covariate vector)}
+\ea
+$$ {#eq-deriv-lincom-proof}
+
+:::

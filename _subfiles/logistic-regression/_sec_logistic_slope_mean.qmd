@@ -1,103 +1,16 @@
-:::{#lem-d_logodds-d_x}
-
-#### Derivative of log-odds w.r.t. predictor
-
-$$
-\ub{\derivf{\logodds}{\vx}}_{(p+1) \times 1}
-= \ub{\vb}_{(p+1) \times 1}
-$$ {#eq-d-logodds-d-x}
-
-:::
-
-::: proof
-Differentiating the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\logodds(\vx) = \vx \cdot \vb$ with respect to the covariate vector $\vx$,
-using [the derivative of a linear combination](https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom):
-
-$$
-\ba
-\derivf{\logodds}{\vx} &= \deriv{\vx} (\vx \cdot \vb)
-&& \text{(logistic regression's linear-predictor assumption)}
-\\
-&= \vb
-&& \text{(derivative of a linear combination w.r.t. covariate vector)}
-\ea
-$$ {#eq-deriv-lincom-proof}
-:::
+{{< include _subfiles/logistic-regression/_lem-d_logodds-d_x.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-d-logodds-d-x}
-
-#### Evaluating the gradient of the log-odds
-
-Consider a [logistic regression model](#def-logistic-regression) with an intercept and one predictor,
-so $\vx = (1, x)'$,
-and coefficients $\vb = (-2, 0.5)'$.
-By @lem-d_logodds-d_x:
-
-$$
-\ba
-\derivf{\logodds}{\vx}
-&= \vb
-&& \text{(gradient of the log-odds w.r.t. the covariates)}
-\\
-&= \ub{\pmat{-2 \\ 0.5}}_{2 \times 1}
-&& \text{(substitute } \vb = (-2, 0.5)' \text{)}
-\ea
-$$ {#eq-d-logodds-d-x-example}
-
-The second entry says that increasing the predictor $x$ by one unit
-changes the [log-odds](binary-outcome-associations.qmd#def-logodds) by $0.5$,
-whatever the values of $x$ and the intercept term.
-:::
+{{< include _subfiles/logistic-regression/_exm-d-logodds-d-x.qmd >}}
 
 {{< slidebreak >}}
 
-
-:::{#exr-logistic-slope}
-Consider a logistic regression model with a single predictor, $X$:
-
-$$
-\ba
-Y_i|X_i &\simind \Ber(\pi(X_i))
-\\
-\pi(x) &= \expitf{\eta(x)} = \pi(\omega(\eta(x)))
-\\
-\eta(x) &= \alpha + \beta x
-\ea
-$${#eq-unipredictor-logreg}
-
-Find the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\pi(x) = \Expf{Y|X=x}$ with respect to $x$:
-
-$$\derivf{\pi}{x} = ?$$
-
-:::
+{{< include _subfiles/logistic-regression/_exr-logistic-slope.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-logistic-slope}
-
-By @thm-d_prob-d_logodds, @lem-d_logodds-d_x, and the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule):
-
-$$
-\ba
-\derivf{\prob}{x} 
-&=\red{\derivf{\prob}{\logodds}} \teal{\derivf{\logodds}{x}}
-\\
-&= \red{\pi (1-\pi)} \teal{\beta}
-\\
-&= \red{\Varf{Y|X=x}} \cdot \teal{\beta}
-\ea
-$$
-
-::: notes
-The slope is steepest at $\pi = 0.5$, i.e., at $\eta = 0$,
-which for a unipredictor model occurs at $x = -\alpha/\beta$.
-The slope goes to 0 as $x$ goes to $-\infty$ or $+\infty$
-(compare with [the graph of the expit function](binary-outcome-associations.qmd#fig-expit-plot)).
-:::
-
-:::
+{{< include _subfiles/logistic-regression/_sol-logistic-slope.qmd >}}
 
 {{< slidebreak >}}
 

@@ -2,15 +2,21 @@
 
 #### Derivative of the probability with respect to the predictor
 
-In the single-predictor logistic regression model of @eq-unipredictor-logreg:
+By @thm-d_prob-d_logodds,
+in the [logistic regression model](#def-logistic-regression) of @eq-unipredictor-logreg,
+the [derivative](@mds:def-derivative) $\dif{\prob}{\predvar}$ of the [probability](@pds:def-probability) $\prob$ with respect to the [predictor](#def-predictors) $\predvar$
+is the [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar}{\Predvar=\predvar}$ of the [outcome](#def-outcome)
+times the [coefficient](#def-linear-predictor) $\regcoef$ of the predictor:
 
 $$
-\derivf{\prob}{x}
-= \pi (1-\pi) \beta
-= \Varf{Y|X=x} \cdot \beta
-$$
+\dif{\prob}{\predvar}
+= \prob (1-\prob) \regcoef
+= \condVar{\Outvar}{\Predvar=\predvar} \cd \regcoef
+$$ {#eq-logistic-slope}
 
 :::
+
+{{< slidebreak >}}
 
 ::: proof
 
