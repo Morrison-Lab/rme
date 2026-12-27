@@ -1,0 +1,76 @@
+:::{#exm-pbc-left-truncation}
+#### Survival by age in the PBC study
+
+The `pbc` dataset from the `rmb` package
+contains data from a clinical trial
+of D-penicillamine treatment in primary biliary cholangitis (PBC)
+[@dickson1989prognosis].
+If time is the patient's age,
+the ages at death are [left-truncated](#def-left-truncation),
+because each patient is only observed from the age at enrollment.
+We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age,
+and the [estimate](@sds:def-estimate) that ignores it:
+
+```{r}
+#| code-fold: show
+library(survival)
+library(ggplot2)
+library(dplyr)
+pbc_ages <- rmb::pbc |>
+  transmute(
+    age_entry = as.numeric(age),
+    age_exit = age_entry + as.numeric(years),
+    died = as.numeric(status)
+  )
+km_age <- survfit(Surv(age_entry, age_exit, died) ~ 1, data = pbc_ages)
+km_age_ignored <- survfit(Surv(age_exit, died) ~ 1, data = pbc_ages)
+age_60 <- summary(km_age, times = 60)
+age_60_ignored <- summary(km_age_ignored, times = 60)
+tribble(
+  ~method, ~survival_to_60,
+  "With delayed entry", age_60$surv,
+  "Entry ages ignored", age_60_ignored$surv
+)
+```
+
+::: {#fig-pbc-km-truncation}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death."
+curve_with <- tibble(
+  age = km_age$time, estimate = km_age$surv,
+  method = "With delayed entry"
+)
+curve_ignored <- tibble(
+  age = km_age_ignored$time, estimate = km_age_ignored$surv,
+  method = "Entry ages ignored"
+)
+bind_rows(curve_with, curve_ignored) |>
+  ggplot() +
+  aes(x = age, y = estimate, color = method, linetype = method) +
+  geom_step(linewidth = 1) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Age (years)", y = "Estimated survival probability",
+    color = NULL, linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Kaplan-Meier estimates](#def-KM-estimator) of [survival](#def-surv-fn) by age in the PBC study, with and without the ages at enrollment
+
+:::
+
+The estimate of [survival](#def-surv-fn) to age 60 is `r scales::percent(age_60_ignored$surv, accuracy = 0.1)` if we ignore the entry ages,
+and `r scales::percent(age_60$surv, accuracy = 0.1)` if we use them.
+The first estimate is too high,
+because it includes patients [at risk](#def-number-at-risk) at ages before they enrolled,
+when their deaths could not have been recorded.
+@fig-pbc-km-truncation shows both curves.
+
+If time 0 is the enrollment instead,
+every patient enters at time 0,
+and the times to death are not left-truncated.
+:::

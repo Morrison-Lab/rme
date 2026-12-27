@@ -40,7 +40,7 @@ https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
   - [JAGS](https://mcmc-jags.sourceforge.io/), which the statistics notes use for their Bayesian examples
 
 * Books:
-  - @dobson4e [Chapter 11](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315182780-11/clustered-longitudinal-data-annette-dobson-adrian-barnett?context=ubx&refId=95f6c50e-093a-4488-a042-92a9f151a4b5)
+  - @dobson4e, Chapter 11, on clustered and longitudinal data
   - @vittinghoff2e [Chapter 7](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7)
   - @gelman2006data
   - @jiming2021

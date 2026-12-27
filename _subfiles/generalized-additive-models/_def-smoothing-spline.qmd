@@ -3,10 +3,14 @@
 
 Among all twice-differentiable functions $g$, the **smoothing
 spline with smoothing parameter $\l \ge 0$** is the minimizer of
+[@wikipedia_smoothing_spline]:
 
-$$\underbrace{\sum_{i=1}^n (y_i - g(x_i))^2}_{\text{fit to data}}
-+ \l \underbrace{\int g''(t)^2 \, dt}_{\text{penalty on wiggliness}}.$$
+$$
+\ub{\sumin \devof{\outvari}{g(\predvari)}^2}_{\text{fit to data}}
++ \l \ub{\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
+$$ {#eq-smoothing-spline}
 
-The first term rewards close fit to the data; the second term
-penalizes large second derivatives, i.e. fast changes in slope.
+The first term rewards close fit to the [data](@sds:def-data-set).
+The second term penalizes a large [second derivative](@mds:def-second-derivative) $g''(t)$,
+that is, a fast change in [slope](@mds:def-slope).
 ::::
