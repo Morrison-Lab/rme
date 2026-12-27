@@ -29,7 +29,8 @@ $$
 \ea
 $$ {#eq-three-point-fit-pieces}
 
-so $\tp{\mat{B}}\mat{B} + \l\mat{P} = \sbmat{3 & 0 \\ 0 & 2 + \l}$, which is diagonal, and
+Then $\tp{\mat{B}}\mat{B} + \l\mat{P} = \sbmat{3 & 0 \\ 0 & 2 + \l}$.
+This matrix is diagonal, so its inverse is easy to write down:
 
 $$
 \ba
@@ -39,7 +40,7 @@ $$
 \\ &= \sbmat{1 \\ 1/(2 + \l)}
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-three-point-fit-coefficients}
 
 - With $\l = 0$, the slope is $1/2 = 0.5$: the ordinary least-squares slope.
 - With $\l = 2$, the slope shrinks to $1/4 = 0.25$.
