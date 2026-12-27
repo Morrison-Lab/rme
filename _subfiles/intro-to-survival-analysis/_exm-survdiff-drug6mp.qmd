@@ -44,4 +44,12 @@ data_v4 <-
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-survdiff-drug6mp-logrank.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-survdiff-drug6mp-logrank-stat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-survdiff-drug6mp-logrank-paired.qmd >}}
+
 :::::
