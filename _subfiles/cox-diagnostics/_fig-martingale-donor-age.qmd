@@ -1,0 +1,18 @@
+::: {#fig-martingale-donor-age}
+
+```{r}
+#| label: martingale-donor-age-plot
+#| code-fold: true
+#| fig-alt: "Points of martingale residuals against donor age, with a straight line and a loess curve. The line is nearly flat. The loess curve is U-shaped: it falls from about 0.7 at age 2 to about -0.2 at age 36, then rises to about 1 at age 56."
+bmt1$mres <-
+  bmt_coxph_TF |>
+  update(. ~ . - `donor age`) |>
+  residuals(type = "martingale")
+
+# `plot_martingale()` is defined in _fig-martingale-score.qmd
+plot_martingale(bmt1, `donor age`, "Donor age (years)")
+```
+
+[Martingale residuals](#def-martingale-residual) of the model without the main effect of donor age, against donor age
+
+:::

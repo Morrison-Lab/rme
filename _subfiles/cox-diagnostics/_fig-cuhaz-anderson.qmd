@@ -1,0 +1,27 @@
+::: {#fig-cuhaz-anderson}
+
+```{r}
+#| label: cuhaz-anderson-plot
+#| code-fold: true
+#| fig-alt: "Step curves of cumulative hazard against weeks, both on log scales. The male curve is higher until week 12, and the female curve is higher after that."
+anderson_na_model <- survfit(
+  formula = surv ~ sex,
+  data = anderson,
+  type = "fleming"
+)
+
+anderson_na_model |>
+  autoplot(
+    fun = "cumhaz",
+    conf.int = FALSE
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom") +
+  scale_y_log10(name = "Cumulative hazard H(t) (log scale)") +
+  scale_x_log10(name = "Time (weeks, log scale)") +
+  labs(col = NULL)
+```
+
+[Nelson-Aalen estimates](#def-na-cuhaz-est) of the [cumulative hazard](#def-cuhaz) in the `anderson` [data](@sds:def-data-set), by sex, on [log](@mds:def-natural-log)-spaced axes
+
+:::
