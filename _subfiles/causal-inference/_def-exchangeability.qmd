@@ -1,7 +1,7 @@
 :::{#def-exchangeability}
 #### Exchangeability, no unmeasured confounding, ignorability
 
-<!-- wiktionary-link: wrong-sense: exchangeability -->
+<!-- wiktionary-link: wrong-sense: exchangeability, ignorability -->
 <!-- wiktionary-link: no-entry: exchangeability, no unmeasured confounding -->
 **Exchangeability**, also called **no unmeasured [confounding](#def-confounding-obs)** or **ignorability**,
 says that the [treatment](@pds:def-exposure) $\Trtvar$
