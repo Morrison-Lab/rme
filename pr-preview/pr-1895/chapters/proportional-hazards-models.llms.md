@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 16:07:03 (UTC)
+Last modified: 2026-12-27: 18:02:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1223,19 +1223,19 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 > &= \frac{\mathbb{p}(t \mid a)}{\mathbb{S}(t \mid a)}
 > && \text{(hazard)}
 > \\
-> &= \frac{\sum_{g} \mathbb{P}(G = g \mid a) \, \mathbb{p}(t \mid g, a)}{\mathbb{S}(t \mid a)}
+> &= \frac{\sum_{g=1}^{K} \mathbb{P}(G = g \mid a) \, \mathbb{p}(t \mid g, a)}{\mathbb{S}(t \mid a)}
 > && \text{(total prob.)}
 > \\
-> &= \frac{\sum_{g} \mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a) \, {\mathbb{h}}(t \mid g, a)}{\mathbb{S}(t \mid a)}
+> &= \frac{\sum_{g=1}^{K} \mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a) \, {\mathbb{h}}(t \mid g, a)}{\mathbb{S}(t \mid a)}
 > && (\mathbb{p}= \mathbb{S}{\mathbb{h}})
 > \\
-> &= \sum_{g} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a)}{\mathbb{S}(t \mid a)} \, {\mathbb{h}}(t \mid g, a)
+> &= \sum_{g=1}^{K} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a)}{\mathbb{S}(t \mid a)} \, {\mathbb{h}}(t \mid g, a)
 > && \text{(distribute)}
 > \\
-> &= \sum_{g} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{P}(T \ge t \mid g, a)}{\mathbb{P}(T \ge t \mid a)} \, {\mathbb{h}}(t \mid g, a)
+> &= \sum_{g=1}^{K} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{P}(T \ge t \mid g, a)}{\mathbb{P}(T \ge t \mid a)} \, {\mathbb{h}}(t \mid g, a)
 > && \text{(continuous)}
 > \\
-> &= \sum_{g} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
+> &= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
 > && \text{(Bayes)}
 > \end{aligned}
 > \tag{40}$$
@@ -1351,23 +1351,23 @@ Hernán [\[5\]](#ref-hernan2010hazards) calls the result a “built-in selection
 >
 > *Solution 2* (The hazard ratio at baseline).
 >
-> Everyone is still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time 0, so conditioning on $T \ge 0$ changes nothing. Randomization gives both arms the same mix of [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups, so $\mathbb{P}(G = g \mid T \ge 0, A = a) = \mathbb{P}(G = g)$. Then:
+> Everyone is still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time 0, so conditioning on $T \ge 0$ changes nothing. Randomization gives both arms the same mix of the $K$ [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups, so $\mathbb{P}(G = g \mid T \ge 0, A = a) = \mathbb{P}(G = g)$. Then:
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(0 \mid 1)
-> &= \sum_{g} \mathbb{P}(G = g \mid T \ge 0, A = 1) \, {\mathbb{h}}(0 \mid g, 1)
+> &= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge 0, A = 1) \, {\mathbb{h}}(0 \mid g, 1)
 > && \text{(theorem)}
 > \\
-> &= \sum_{g} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 1)
+> &= \sum_{g=1}^{K} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 1)
 > && \text{(same mix)}
 > \\
-> &= \sum_{g} \mathbb{P}(G = g) \, \theta\, {\mathbb{h}}(0 \mid g, 0)
+> &= \sum_{g=1}^{K} \mathbb{P}(G = g) \, \theta\, {\mathbb{h}}(0 \mid g, 0)
 > && \text{(effect)}
 > \\
-> &= \theta\sum_{g} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 0)
+> &= \theta\sum_{g=1}^{K} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 0)
 > && \text{(factor out } \theta\text{)}
 > \\
-> &= \theta\sum_{g} \mathbb{P}(G = g \mid T \ge 0, A = 0) \, {\mathbb{h}}(0 \mid g, 0)
+> &= \theta\sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge 0, A = 0) \, {\mathbb{h}}(0 \mid g, 0)
 > && \text{(same mix)}
 > \\
 > &= \theta\, {\mathbb{h}}(0 \mid 0)
