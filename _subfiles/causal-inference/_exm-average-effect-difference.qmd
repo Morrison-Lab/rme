@@ -8,5 +8,6 @@ Their [potential outcomes](#def-potential-outcomes) with the treatment average $
 and those without it average $(5 + 10) / 2 = 7.5$ mmHg.
 By @thm-average-effect-difference,
 the [ATT](#def-att) is $13.5 - 7.5 = 6$ mmHg,
-which is also the mean of their two [individual causal effects](#def-individual-causal-effect), $(10 + 2) / 2$.
+which is also the mean of their two [individual causal effects](#def-individual-causal-effect),
+$(10 + 2) / 2$.
 :::
