@@ -2,7 +2,7 @@
 #### First-order interval failure probability
 
 The **first-order interval failure probability** is
-the [hazard](intro-to-survival-analysis.qmd#def-hazard) times the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width:
+the [hazard](#def-hazard) times the [interval](@mcs:def-interval) width:
 
 $$
 q^*_j(\tau) \eqdef \haz(\tau)\,\Delta t
@@ -10,7 +10,7 @@ $$ {#eq-first-order-interval-fail-prob}
 :::
 
 To first order in $\Delta t$, it approximates the
-[interval failure probability](nonparametric-survival-analysis.qmd#def-interval-fail-prob):
+[interval failure probability](#def-interval-fail-prob):
 
 $$
 q_j(\tau) \approx q^*_j(\tau)

@@ -7,17 +7,17 @@ $$
 \Outvar_i = \a + \b \predvar_i + \eps_i,
 $$ {#eq-omit-model}
 
-where the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $\predvar_i$ are constants that aren't all equal,
-and the errors $\eps_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$.
-Let $\eb$ be the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b$, and define:
+where the [covariate](@sds:def-covariate) values $\predvar_i$ are constants that aren't all equal,
+and the errors $\eps_i$ are [independent](@pds:def-indpt) with mean 0 and [variance](@pds:def-variance) $\sigma^2$.
+Let $\eb$ be the [least squares](@sds:def-ols) [estimate](@sds:def-estimate) of $\b$, and define:
 
 $$
 S \eqdef \sumin \sqf{\predvar_i - \xbar}
 $$ {#eq-omit-spread}
 
 A new person's covariate value differs from the mean $\xbar$ by a nonzero amount $d$,
-and their [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar_0$ follows the same model, independently of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
-We can [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\Outvar_0$ with the covariate or without it:
+and their [outcome](#def-outcome) $\Outvar_0$ follows the same model, independently of the [sample](@sds:def-sample).
+We can [predict](@pds:def-prediction) $\Outvar_0$ with the covariate or without it:
 
 $$
 \ba
@@ -28,21 +28,21 @@ P_1 &\eqdef \smean{\Outvar} + \eb d
 \ea
 $$ {#eq-omit-predictions}
 
-Then the two [expected squared prediction errors](https://morrison-lab.github.io/sds/model-validation.html#def-epe) differ by:
+Then the two [expected squared prediction errors](@sds:def-epe) differ by:
 
 $$
 \E{\sqf{\Outvar_0 - P_1}} - \E{\sqf{\Outvar_0 - P_0}}
 = d^2 \paren{\frac{\sigma^2}{S} - \b^2}
 $$ {#eq-omit-difference}
 
-The [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) without the covariate has the smaller [expected squared error](https://morrison-lab.github.io/sds/model-validation.html#def-epe)
-exactly when the squared [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\b^2$ is less than the variance $\sigma^2 / S$ of its estimate.
+The [prediction](@pds:def-prediction) without the covariate has the smaller [expected squared error](@sds:def-epe)
+exactly when the squared [slope](@sds:def-slr-slope) $\b^2$ is less than the variance $\sigma^2 / S$ of its estimate.
 :::
 
 :::{.proof}
 
-**The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).**
-The [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) $\predvar_i - \xbar$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0, so:
+**The [slope](@sds:def-slr-slope) [estimate](@sds:def-estimate).**
+The [deviations](@pds:def-deviation) $\predvar_i - \xbar$ [sum](@mds:def-summation) to 0, so:
 
 $$
 \ba
@@ -91,7 +91,7 @@ U \eqdef \eps_0 - \smean{\eps}
 $$ {#eq-omit-u}
 
 Then $\E{U} = 0$.
-The new error $\eps_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$, so:
+The new error $\eps_0$ is [independent](@pds:def-indpt) of $V$, so:
 
 $$
 \ba
@@ -107,8 +107,8 @@ $$
 \ea
 $$ {#eq-omit-uv}
 
-**The two [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error).**
-Without the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):
+**The two [prediction errors](@pds:def-prediction-error).**
+Without the [covariate](@sds:def-covariate):
 
 $$
 \ba
@@ -136,7 +136,7 @@ $$
 \ea
 $$ {#eq-omit-error-with}
 
-**Their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).**
+**Their [expected](@pds:def-expectation) [squares](@mds:def-square).**
 
 $$
 \ba
@@ -173,5 +173,5 @@ $$
 $$ {#eq-omit-difference-proof}
 
 The right side is positive exactly when the squared slope is less than $\sigma^2 / S$,
-which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\eb$ by @eq-omit-slope-variance.
+which is the [variance](@pds:def-variance) of $\eb$ by @eq-omit-slope-variance.
 :::

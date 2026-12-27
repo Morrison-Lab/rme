@@ -30,24 +30,24 @@ pct <- function(x) paste0(round(100 * x), "%")
 ```
 
 In a large randomized trial,
-half of the people have a low constant [hazard](intro-to-survival-analysis.qmd#def-hazard), `r haz_low` [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per year without treatment.
+half of the people have a low constant [hazard](#def-hazard), `r haz_low` [events](@pds:def-event) per year without treatment.
 The other half have a high constant hazard, `r format(haz_high, nsmall = 2)` events per year without treatment.
 The treatment multiplies everyone's hazard by `r theta`, at every time.
 So the treatment harms every person throughout the trial,
-and [proportional hazards](#def-ph-model) hold within each [risk](binary-outcome-associations.qmd#def-risk-epi) group.
+and [proportional hazards](#def-ph-model) hold within each [risk](#def-risk-epi) group.
 
-@fig-depletion-susceptibles shows what happens in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+@fig-depletion-susceptibles shows what happens in the whole [population](@sds:def-population):
 
 - *High-risk share.*
   High-risk people have events first, and they have them faster under treatment.
-  At 5 years, they are `r pct(year5$high[1])` of the treated people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk)
+  At 5 years, they are `r pct(year5$high[1])` of the treated people still [at risk](#def-number-at-risk)
   and `r pct(year5$high[2])` of the untreated people still at risk.
-- *[Hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio).*
+- *[Hazard ratio](#def-hazard-ratio).*
   By @thm-population-hazard, the treated hazard is now a mean over mostly low-risk people.
   The population hazard ratio starts at `r theta`,
   and it is `r round(hr5, 2)` at 5 years,
   although the treatment helps nobody.
-- *[Survival](intro-to-survival-analysis.qmd#def-surv-fn).*
+- *[Survival](#def-surv-fn).*
   Survival is worse under treatment at every time after baseline:
   `r pct(year5$surv[1])` of the treated group and `r pct(year5$surv[2])` of the untreated group
   have no event by 5 years.
@@ -95,7 +95,7 @@ ggplot(curves) +
   theme(legend.position = "bottom")
 ```
 
-[Depletion of susceptibles](#def-depletion-susceptibles) in a hypothetical trial, where treatment doubles every person's [hazard](intro-to-survival-analysis.qmd#def-hazard).
+[Depletion of susceptibles](#def-depletion-susceptibles) in a hypothetical trial, where treatment doubles every person's [hazard](#def-hazard).
 
 ::::
 

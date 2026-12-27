@@ -4,7 +4,7 @@
 <!-- no-figure: two terms read from a table -->
 
 In @tbl-cox-four, A is exposed and fails at year 2,
-and D is unexposed and is [censored](intro-to-survival-analysis.qmd#def-right-censor) at year 7.
+and D is unexposed and is [censored](#def-right-censor) at year 7.
 By @thm-ph-full-loglik, their terms are
 
 $$

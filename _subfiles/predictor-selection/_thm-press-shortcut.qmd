@@ -1,33 +1,33 @@
 :::{#thm-press-shortcut}
 #### PRESS shortcut: each left-out error is the residual divided by one minus the leverage
 
-For a linear model whose [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
-[fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols),
-with [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\resid_i$
-and [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $\leverage{ii} < 1$,
+For a linear model whose [design matrix](@sds:def-design-matrix) has [linearly independent](@lads:def-linearly-independent) [columns](@lads:def-matrix-column),
+[fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols),
+with [residuals](#def-resid-fitted) $\resid_i$
+and [leverages](@sds:def-leverage) $\leverage{ii} < 1$,
 each left-out error is the residual divided by one minus the leverage,
-and [PRESS](#def-press) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
+and [PRESS](#def-press) is the [sum](@mds:def-summation) of their [squares](@mds:def-square):
 
 $$\text{PRESS} = \sumin \sqf{\frac{\resid_i}{1 - \leverage{ii}}}.$$ {#eq-press-shortcut}
 
-The right side of @eq-press-shortcut needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+The right side of @eq-press-shortcut needs only the fit to all $n$ [observations](@sds:def-observation)
 [@james2021islr2e, section 5.1.2].
 
 :::
 
 ::: proof
-Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$,
-and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](Linear-models-overview.qmd#def-predicted-value) from the fit without it.
+Choose an [observation](@sds:def-observation) $i$,
+and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](#def-predicted-value) from the fit without it.
 
-First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are.
-The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$:
-that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n - 1$ observations,
+First, replace $y_i$ by $u$ and leave the other [outcomes](@pds:def-outcome) as they are.
+The [least squares](@sds:def-ols) fit to these modified [data](@sds:def-data-set) is the fit without observation $i$:
+that fit minimizes the [sum](@mds:def-summation) of [squares](@mds:def-square) over the other $n - 1$ observations,
 and it makes the added term for observation $i$, $\sqf{u - u}$, equal to zero.
-So the [fitted value](Linear-models-overview.qmd#def-fitted-value) for observation $i$ in the modified data is $u$.
+So the [fitted value](#def-fitted-value) for observation $i$ in the modified data is $u$.
 
 Next, a least squares fitted value is a sum of the outcomes,
-each multiplied by $\leverage{ij}$ from [row $i$ of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix).
-These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+each multiplied by $\leverage{ij}$ from [row $i$ of](@lads:def-matrix-row) the [hat matrix](#def-hat-matrix).
+These multipliers depend only on the [covariates](@sds:def-covariate), so they are the same for both [data sets](@sds:def-data-set):
 
 $$
 \ba
