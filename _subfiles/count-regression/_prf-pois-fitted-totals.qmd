@@ -1,5 +1,6 @@
 ::: proof
-Let $\mean_\iobs \eqdef t_\iobs \expf{\lincomp(\vx_\iobs)}$ be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
+Let $\mean_\iobs \eqdef t_\iobs \expf{\lincomp(\vx_\iobs)}$
+be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
 Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
 so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 
@@ -47,7 +48,8 @@ $$
 $$ {#eq-prf-fitted-totals-solve}
 
 For $j = 0$, every $\predvar_{\iobs 0} = 1$,
-so @eq-prf-fitted-totals-solve says that the [fitted](@sds:def-fitted-model) [counts](@sds:def-count) and the observed counts have the same [total](@mds:def-summation).
+so @eq-prf-fitted-totals-solve says
+that the [fitted](@sds:def-fitted-model) [counts](@sds:def-count) and the observed counts have the same [total](@mds:def-summation).
 If $\predvar_j$ is a group [indicator](@sds:def-indicator-variable),
 the terms with $\predvar_{\iobs j} = 0$ vanish from both sides,
 and the terms with $\predvar_{\iobs j} = 1$ are exactly the group's observations.

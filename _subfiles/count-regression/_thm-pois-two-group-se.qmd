@@ -23,7 +23,7 @@ $$
 \emean_{\cdot 0} + \emean_{\cdot 1} & \emean_{\cdot 1} \\
 \emean_{\cdot 1} & \emean_{\cdot 1}
 \end{bmatrix}}_{2 \times 2}
-$$ {#eq-prf-two-group-oinf}
+$$ {#eq-pois-two-group-oinf}
 
 where $\emean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} t_\iobs \erate(k)$
 is group $k$'s total fitted count.
@@ -40,7 +40,7 @@ $$
 &= D_k
 && \text{(cancel } T_k \text{)}
 \ea
-$$ {#eq-prf-two-group-fitted-count}
+$$ {#eq-pois-two-group-fitted-count}
 
 so
 
@@ -50,7 +50,7 @@ $$
 D_0 + D_1 & D_1 \\
 D_1 & D_1
 \end{bmatrix}}_{2 \times 2}
-$$ {#eq-prf-two-group-oinf-counts}
+$$ {#eq-pois-two-group-oinf-counts}
 
 Its determinant is
 
@@ -64,7 +64,7 @@ $$
 &= D_0 D_1
 && \text{(cancel)}
 \ea
-$$ {#eq-prf-two-group-oinf-det}
+$$ {#eq-pois-two-group-oinf-det}
 
 and the $2 \times 2$ inverse formula
 $\inv{\begin{bmatrix} a & b \\ c & d \end{bmatrix}}
@@ -78,7 +78,7 @@ $$
 D_1 & -D_1 \\
 -D_1 & D_0 + D_1
 \end{bmatrix}}_{2 \times 2}
-$$ {#eq-prf-two-group-oinf-inverse}
+$$ {#eq-pois-two-group-oinf-inverse}
 
 The estimated variance of $\eb_1$ is the lower-right entry:
 
@@ -92,7 +92,7 @@ $$
 &= \frac{1}{D_1} + \frac{1}{D_0}
 && \text{(cancel)}
 \ea
-$$ {#eq-prf-two-group-var}
+$$ {#eq-pois-two-group-var}
 
 Taking the square root gives @eq-pois-two-group-se.
 :::
