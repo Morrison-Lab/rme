@@ -126,7 +126,7 @@ the closed-form estimates are
 $\eb_0 \approx$ `r sprintf("%.4f", b0_hat)`
 and $\eb_1 \approx$ `r sprintf("%.4f", b1_hat)`,
 matching the coefficients that `glm()` finds numerically.
-The [fitted means](#def-fitted-value) are the group [sample means](@sds:def-sample-mean):
+The [fitted means](#def-fitted-value) are the group [sample means](@sds:def-sample-mean): <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 $\est{\mu}_i = \bar{y}_{\text{town}}$ for town women
 and $\est{\mu}_i = \bar{y}_{\text{country}}$ for country women.
 :::

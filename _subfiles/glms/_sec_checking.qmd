@@ -1,6 +1,6 @@
 @dobson4e [§2.3.4] describes checking a fitted model's adequacy
-by examining [residuals](#def-resid-fitted):
-summaries of how far each observation falls from its [fitted value](#def-fitted-value).
+by examining [residuals](#def-resid-fitted): <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+summaries of how far each observation falls from its [fitted value](#def-fitted-value). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean,
 so raw differences $y_i - \est{\mu}_i$ are not on a common scale;
 dividing by an estimated [standard deviation](@pds:def-sd) puts them on one.
