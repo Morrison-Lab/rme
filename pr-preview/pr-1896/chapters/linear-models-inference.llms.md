@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 16:02:36 (UTC)
+Last modified: 2026-12-27: 21:57:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -160,7 +160,7 @@ For Gaussian linear regression, the covariance formula holds exactly rather than
 
 > **NOTE:**
 >
-> **Theorem 1 (Exact mean and covariance of** $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$) Under the [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), let $\mathbf{X}$ be the $n \times (p+1)$ design matrix whose rows are ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and suppose $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank). Then, conditional on $\mathbf{X}$, the maximum likelihood estimator $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ is unbiased for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and has covariance matrix $\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}$:
+> **Theorem 1 (Exact mean and covariance of** $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$) Under the [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), let $\mathbf{X}$ be the $n \times (p+1)$ design matrix whose rows are ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and suppose $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Then, conditional on $\mathbf{X}$, the maximum likelihood estimator $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ is unbiased for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and has covariance matrix $\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}$:
 >
 > $${\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid \mathbf{X}\right]\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},
 > \qquad
@@ -272,7 +272,7 @@ $$\frac{\hat\beta_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimit
 
 #### Interpreting the layout of the covariance matrix
 
-The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\widehat{\operatorname{Cov}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$ is a $p \times p$ [symmetric matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix), where $p$ is the number of regression coefficients (including the intercept, if present). Its rows and columns correspond to those $p$ coefficient estimates. When an intercept is included, the coefficients are typically written $\hat\beta_0, \hat\beta_1, \ldots$, with $\hat\beta_0$ denoting the intercept. The matrix entries themselves are still indexed by position, so matrix row/column index $1$ corresponds to the intercept term when one is included.
+The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\widehat{\operatorname{Cov}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$ is a $p \times p$ [symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), where $p$ is the number of regression coefficients (including the intercept, if present). Its rows and columns correspond to those $p$ coefficient estimates. When an intercept is included, the coefficients are typically written $\hat\beta_0, \hat\beta_1, \ldots$, with $\hat\beta_0$ denoting the intercept. The matrix entries themselves are still indexed by position, so matrix row/column index $1$ corresponds to the intercept term when one is included.
 
 The general layout is:
 
@@ -2066,36 +2066,33 @@ glimpse(eoc_tg)
 #> $ dose <dbl> 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 1.0, 1.0, …
 ```
 
-Show R code
-
-``` downlit
-eoc_tg_add <-
-  lm(len ~ dose + supp, data = eoc_tg)
-
-eoc_tg_grid <-
-  expand_grid(
-    dose = seq(min(eoc_tg$dose), max(eoc_tg$dose), length.out = 100),
-    supp = levels(eoc_tg$supp)
-  )
-
-eoc_tg_grid <-
-  eoc_tg_grid |>
-  mutate(len_hat = predict(eoc_tg_add, newdata = eoc_tg_grid))
-
-ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
-  geom_point(alpha = 0.7) +
-  geom_line(
-    data = eoc_tg_grid,
-    aes(y = len_hat)
-  ) +
-  labs(color = "supplement")
-```
-
 > **NOTE:**
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-main-effects-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-main-effects-1.png "Figure 9: ToothGrowth data with additive (parallel-lines) fit")
+> Show R code
 >
-> Figure 9: ToothGrowth data with additive (parallel-lines) fit
+> ``` downlit
+> eoc_tg_add <- lm(len ~ dose + supp, data = eoc_tg)
+>
+> dose_ends <- range(eoc_tg$dose)
+> supp_levels <- levels(eoc_tg$supp)
+> eoc_tg_grid <-
+>   expand_grid(dose = dose_ends, supp = supp_levels) |>
+>   mutate(len_hat = predict(eoc_tg_add, newdata = pick(dose, supp)))
+>
+> ggplot(eoc_tg) +
+>   aes(x = dose, y = len, color = supp) +
+>   geom_point(alpha = 0.7) +
+>   geom_line(data = eoc_tg_grid, aes(y = len_hat)) +
+>   labs(
+>     x = "Dose (mg per day)",
+>     y = "Tooth length",
+>     color = "Supplement"
+>   )
+> ```
+>
+> [![Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two parallel fitted lines. The OJ line rises from about 14 to 29, and the VC line from about 10 to 25.](linear-models-inference_files/figure-html/unnamed-chunk-14-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-14-1.png "Figure 9: Tooth length against dose for each supplement in the ToothGrowth data, with the parallel fitted lines of the additive model")
+>
+> Figure 9: Tooth length against dose for each supplement in the `ToothGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the parallel [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) of the additive model
 
 > **NOTE:**
 >
@@ -2140,38 +2137,35 @@ ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
 >
 > [Figure 10](#fig-eoc-lm-interaction) plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
 >
-> Using the plot, write the slope with respect to $X$ for `OJ` and for `VC`.
-
-Show R code
-
-``` downlit
-eoc_tg_int <-
-  lm(len ~ dose * supp, data = eoc_tg)
-
-eoc_tg_grid2 <-
-  expand_grid(
-    dose = seq(min(eoc_tg$dose), max(eoc_tg$dose), length.out = 100),
-    supp = levels(eoc_tg$supp)
-  )
-
-eoc_tg_grid2 <-
-  eoc_tg_grid2 |>
-  mutate(len_hat = predict(eoc_tg_int, newdata = eoc_tg_grid2))
-
-ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
-  geom_point(alpha = 0.7) +
-  geom_line(
-    data = eoc_tg_grid2,
-    aes(y = len_hat)
-  ) +
-  labs(color = "supplement")
-```
-
-> **NOTE:**
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > eoc_tg_int <- lm(len ~ dose * supp, data = eoc_tg)
+> >
+> > dose_ends <- range(eoc_tg$dose)
+> > supp_levels <- levels(eoc_tg$supp)
+> > eoc_tg_grid2 <-
+> >   expand_grid(dose = dose_ends, supp = supp_levels) |>
+> >   mutate(len_hat = predict(eoc_tg_int, newdata = pick(dose, supp)))
+> >
+> > ggplot(eoc_tg) +
+> >   aes(x = dose, y = len, color = supp) +
+> >   geom_point(alpha = 0.7) +
+> >   geom_line(data = eoc_tg_grid2, aes(y = len_hat)) +
+> >   labs(
+> >     x = "Dose (mg per day)",
+> >     y = "Tooth length",
+> >     color = "Supplement"
+> >   )
+> > ```
+> >
+> > [![Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two fitted lines. The OJ line rises from about 15 to 27. The VC line is steeper, from about 9 to 27, so the lines almost meet at dose 2.](linear-models-inference_files/figure-html/unnamed-chunk-15-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-15-1.png "Figure 10: Tooth length against dose for each supplement in the ToothGrowth data, with the fitted lines of the interaction model")
+> >
+> > Figure 10: Tooth length against dose for each supplement in the `ToothGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) of the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-interaction-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-interaction-1.png "Figure 10: ToothGrowth data with interaction (non-parallel-lines) fit")
->
-> Figure 10: ToothGrowth data with interaction (non-parallel-lines) fit
+> Find the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) with respect to $X$ for `OJ` and for `VC`, using the plot.
 
 > **NOTE:**
 >
@@ -2238,51 +2232,39 @@ glimpse(eoc_plos)
 #> $ authors_centered <dbl> -4, 7, -7, 20, -1, -7, 0, -9, -9, -7, -7, -7, -9, 20,…
 ```
 
-Show R code
-
-``` downlit
-eoc_plos_orig <-
-  lm(nchar ~ authors, data = eoc_plos)
-
-eoc_plos_cent <-
-  lm(nchar ~ authors_centered, data = eoc_plos)
-
-eoc_plos_grid <-
-  tibble(
-    authors = seq(
-      min(eoc_plos$authors),
-      max(eoc_plos$authors),
-      length.out = 100
-    )
-  ) |>
-  mutate(authors_centered = authors - 10)
-
-eoc_plos_grid <-
-  eoc_plos_grid |>
-  mutate(
-    fit_original = predict(eoc_plos_orig, newdata = eoc_plos_grid),
-    fit_centered = predict(eoc_plos_cent, newdata = eoc_plos_grid)
-  )
-
-ggplot(eoc_plos, aes(x = authors, y = nchar)) +
-  geom_point(alpha = 0.7) +
-  geom_line(
-    data = eoc_plos_grid,
-    aes(y = fit_original, color = "original parameterization")
-  ) +
-  geom_line(
-    data = eoc_plos_grid,
-    aes(y = fit_centered, color = "centered parameterization"),
-    linetype = 2
-  ) +
-  labs(color = "")
-```
-
 > **NOTE:**
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-centering-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-centering-1.png "Figure 11: PLOS data with original and centered parameterizations")
+> Show R code
 >
-> Figure 11: PLOS data with original and centered parameterizations
+> ``` downlit
+> eoc_plos_orig <- lm(nchar ~ authors, data = eoc_plos)
+> eoc_plos_cent <- lm(nchar ~ authors_centered, data = eoc_plos)
+>
+> eoc_plos_fits <-
+>   eoc_plos |>
+>   mutate(
+>     fit_original = fitted(eoc_plos_orig),
+>     fit_centered = fitted(eoc_plos_cent)
+>   )
+>
+> line_types <- c(original = "solid", centered = "dashed")
+> ggplot(eoc_plos_fits) +
+>   aes(x = authors) +
+>   geom_point(aes(y = nchar), alpha = 0.7) +
+>   geom_line(aes(y = fit_original, color = "original", linetype = "original")) +
+>   geom_line(aes(y = fit_centered, color = "centered", linetype = "centered")) +
+>   scale_linetype_manual(values = line_types) +
+>   labs(
+>     x = "Number of authors",
+>     y = "Title length (characters)",
+>     color = "Covariate",
+>     linetype = "Covariate"
+>   )
+> ```
+>
+> [![Scatter plot of title length against number of authors, from 1 to 30. The solid and dashed fitted lines lie on top of each other and rise from about 98 to about 162 characters.](linear-models-inference_files/figure-html/unnamed-chunk-17-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-17-1.png "Figure 11: Title length against number of authors in the PLOS data, with the fitted lines from the original covariate and the centered one")
+>
+> Figure 11: Title length against number of authors in the `PLOS` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) from the original [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and the centered one
 
 > **NOTE:**
 >
@@ -2321,58 +2303,61 @@ ggplot(eoc_plos, aes(x = authors, y = nchar)) +
 > $${\mathbb{E}\mathopen{}\left[Y|X=x,H=h\right]\mathclose{}}
 > = \beta_0 + \beta_Xx + \beta_Hh.$$
 >
-> Based on the residual-vs-fitted and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) in [Figure 12](#fig-eoc-lm-diagnostics), which assumptions look most questionable?
-
-Show R code
-
-``` downlit
-eoc_mtcars <-
-  mtcars |>
-  as_tibble()
-
-eoc_mtcars
-```
-
-Show R code
-
-``` downlit
-glimpse(eoc_mtcars)
-#> Rows: 32
-#> Columns: 11
-#> $ mpg  <dbl> 21.0, 21.0, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8,…
-#> $ cyl  <dbl> 6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 8,…
-#> $ disp <dbl> 160.0, 160.0, 108.0, 258.0, 360.0, 225.0, 360.0, 146.7, 140.8, 16…
-#> $ hp   <dbl> 110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180…
-#> $ drat <dbl> 3.90, 3.90, 3.85, 3.08, 3.15, 2.76, 3.21, 3.69, 3.92, 3.92, 3.92,…
-#> $ wt   <dbl> 2.620, 2.875, 2.320, 3.215, 3.440, 3.460, 3.570, 3.190, 3.150, 3.…
-#> $ qsec <dbl> 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00, 22.90, 18…
-#> $ vs   <dbl> 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0,…
-#> $ am   <dbl> 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0,…
-#> $ gear <dbl> 4, 4, 4, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4, 4, 3, 3,…
-#> $ carb <dbl> 4, 4, 1, 1, 2, 1, 4, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 1, 2, 1, 1, 2,…
-```
-
-> **NOTE:**
+> Show R code
+>
+> ``` downlit
+> eoc_mtcars <-
+>   mtcars |>
+>   as_tibble()
+>
+> eoc_mtcars
+> ```
 >
 > Show R code
 >
 > ``` downlit
-> eoc_mtcars_fit <-
->   lm(mpg ~ wt + hp, data = eoc_mtcars)
->
-> autoplot(eoc_mtcars_fit, which = 1, ncol = 1)
-> autoplot(eoc_mtcars_fit, which = 2, ncol = 1)
+> glimpse(eoc_mtcars, width = 70)
+> #> Rows: 32
+> #> Columns: 11
+> #> $ mpg  <dbl> 21.0, 21.0, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 1…
+> #> $ cyl  <dbl> 6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4…
+> #> $ disp <dbl> 160.0, 160.0, 108.0, 258.0, 360.0, 225.0, 360.0, 146.7,…
+> #> $ hp   <dbl> 110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180…
+> #> $ drat <dbl> 3.90, 3.90, 3.85, 3.08, 3.15, 2.76, 3.21, 3.69, 3.92, 3…
+> #> $ wt   <dbl> 2.620, 2.875, 2.320, 3.215, 3.440, 3.460, 3.570, 3.190,…
+> #> $ qsec <dbl> 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00,…
+> #> $ vs   <dbl> 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1…
+> #> $ am   <dbl> 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1…
+> #> $ gear <dbl> 4, 4, 4, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4…
+> #> $ carb <dbl> 4, 4, 1, 1, 2, 1, 4, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 1, 2…
 > ```
 >
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-1.png)](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-1.png "Figure 12 (a): Residuals versus fitted")
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > eoc_mtcars_fit <- lm(mpg ~ wt + hp, data = eoc_mtcars)
+> > autoplot(eoc_mtcars_fit, which = 1, ncol = 1)
+> > ```
+> >
+> > [![Scatter plot of residuals against fitted values with a U-shaped smooth curve. The curve starts near 2, falls to about -1 at a fitted value of 22, and rises back to about 2. The three largest residuals, near 6, are at the two ends.](linear-models-inference_files/figure-html/unnamed-chunk-19-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-19-1.png "Figure 12 (a): Residuals versus fitted values")
+> >
+> > \(a\) [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value)
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > autoplot(eoc_mtcars_fit, which = 2, ncol = 1)
+> > ```
+> >
+> > [![Quantile-quantile plot of the standardized residuals. Most are close to the reference line, but the three largest, near 2.3, are well over it.](linear-models-inference_files/figure-html/unnamed-chunk-20-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-20-1.png "Figure 12 (b): QQ plot of the standardized residuals")
+> >
+> > \(b\) [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of the [standardized residuals](../chapters/linear-model-diagnostics.llms.md#def-stred)
+> >
+> > Figure 12: Diagnostic plots for the linear model of fuel economy in the `mtcars` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 >
-> \(a\) Residuals versus fitted
->
-> [![](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-2.png)](linear-models-inference_files/figure-html/fig-eoc-lm-diagnostics-2.png "Figure 12 (b): Normal Q-Q")
->
-> \(b\) Normal Q-Q
->
-> Figure 12: Diagnostic plots for linear model fit to mtcars data
+> Based on the plot of [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) ([Figure 12 (a)](#fig-eoc-lm-diagnostics-resid)) and the [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) ([Figure 12 (b)](#fig-eoc-lm-diagnostics-qq)) in [Figure 12](#fig-eoc-lm-diagnostics), which assumptions look most questionable?
 
 > **NOTE:**
 >
