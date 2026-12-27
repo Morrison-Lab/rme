@@ -11,13 +11,13 @@ with more than one possible choice of origin.
 
 ## What is Left-Truncation?
 
-<!-- No slidebreak here: the heading shares its slide with the def-staggered-entry div. -->
+<!-- No slidebreak here: the heading shares its slide with the def-left-truncation div. -->
 
-{{< include _subfiles/intro-to-survival-analysis/_def-staggered-entry.qmd >}}
+{{< include _subfiles/intro-to-survival-analysis/_def-left-truncation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/intro-to-survival-analysis/_def-left-truncation.qmd >}}
+{{< include _subfiles/intro-to-survival-analysis/_def-staggered-entry.qmd >}}
 
 {{< slidebreak >}}
 
@@ -35,7 +35,7 @@ with more than one possible choice of origin.
 
 {{< include _subfiles/intro-to-survival-analysis/_rem-truncation-censoring.qmd >}}
 
-## Risk sets with delayed entry
+## Risk Sets with Delayed Entry
 
 <!-- No slidebreak here: the heading shares its slide with the def-delayed-entry-risk-set div. -->
 

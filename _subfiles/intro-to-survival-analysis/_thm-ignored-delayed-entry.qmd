@@ -3,11 +3,11 @@
 
 In a [data set](@sds:def-data-set) with delayed entry,
 let $\eskmf{t}$ be the [Kaplan-Meier estimate](#def-KM-estimator) from the [risk sets with delayed entry](#def-delayed-entry-risk-set),
-and let $\eskm^*(t)$ be the [estimate](@sds:def-estimate) that treats everyone as if they had entered at time 0.
+and let $\eskm^*\paren{t}$ be the [estimate](@sds:def-estimate) that treats everyone as if they had entered at time 0.
 At every time $t$, the estimate that ignores the entry times is at least as large as the one that uses them:
 
 $$
-\eskm^*(t) \ge \eskmf{t}
+\eskm^*\paren{t} \ge \eskmf{t}
 $$ {#eq-ignored-delayed-entry}
 :::
 

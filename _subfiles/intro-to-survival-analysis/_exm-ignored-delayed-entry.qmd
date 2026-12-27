@@ -2,12 +2,13 @@
 #### Kaplan-Meier estimates for the four patients
 
 @tbl-ignored-delayed-entry computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of @exm-delayed-entry-risk-set.
-Patient D is in the first two [risk sets](#def-risk-set) only if we ignore the entry times,
-and patient C has entered by time 4 either way.
+Patient D is in the first two [risk sets](#def-risk-set)
+only if we ignore the entry times.
+Patient C has entered by time 4 either way.
 
 ::: {#tbl-ignored-delayed-entry}
 
-| Death time $t_i$ | $r_i$ with delayed entry | $\eskmf{t_i}$ | $r^*_i$ without entry times | $\eskm^*(t_i)$ |
+| Death time $t_i$ | $r_i$ with delayed entry | $\eskmf{t_i}$ | $r^*_i$ without entry times | $\eskm^*\paren{t_i}$ |
 |:-:|:-:|:-:|:-:|:-:|
 | 4 | 3 (A, B, C) | $2/3 \approx 0.67$ | 4 (A, B, C, D) | $3/4 = 0.75$ |
 | 6 | 2 (B, C) | $2/3 \cdot 1/2 \approx 0.33$ | 3 (B, C, D) | $3/4 \cdot 2/3 = 0.50$ |

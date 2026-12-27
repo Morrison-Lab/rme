@@ -6,8 +6,9 @@
 In the [population](@sds:def-population) of @exm-delayed-entry-hazard,
 suppose that every patient enters the study one year before death, $V = T - 1$.
 The truncation is not [independent](#def-independent-truncation).
-A patient is [under observation](#def-delayed-entry-risk-set) at time $t \in \cb{1, 2, 3}$ only if $t \in (T - 1, T]$,
-and then $T = t$.
+A patient is [under observation](#def-delayed-entry-risk-set) at time $t \in \cb{1, 2, 3}$
+only if $t \in (T - 1, T]$.
+Then $T = t$.
 Everyone under observation dies at that time,
 so the chance of death among them is 1 at each year,
 although it is 0.2 in the population at year 1.

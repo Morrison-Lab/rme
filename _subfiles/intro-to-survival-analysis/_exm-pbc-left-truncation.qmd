@@ -13,6 +13,9 @@ and the [estimate](@sds:def-estimate) that ignores it:
 
 ```{r}
 #| code-fold: show
+library(survival)
+library(ggplot2)
+library(dplyr)
 pbc_ages <- rmb::pbc |>
   transmute(
     age_entry = as.numeric(age),
