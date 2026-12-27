@@ -2,6 +2,8 @@
 :::::{#exm-survdiff-drug6mp}
 #### `survdiff()` with `drug6mp` data
 
+<!-- no-figure: the Kaplan-Meier curves are in an included subfile -->
+
 Now we are going to compare the placebo and 6-MP data. We need to
 reshape the data to make it usable with the standard `survival`
 workflow:

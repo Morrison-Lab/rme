@@ -1,5 +1,4 @@
-@tbl-sum-obs-exp shows the summed observed $O_g$ and expected $E_g$ totals,
-with one column per group:
+@tbl-sum-obs-exp shows $O_g$ and $E_g$ for each group:
 
 :::{#tbl-sum-obs-exp}
 ```{r}
@@ -18,10 +17,12 @@ Sums of observed and expected events for the 6-MP data.
 Let group $g = 1$ be 6-MP and group $g = 2$ be placebo.
 The Pearson-style approximation to @eq-logrank-stat-2grp is
 
+<!-- check-literal-math-letters: allow -->
 $$X^2 \approx \sumto{g}{2} \frac{\devof{O_g}{E_g}^2}{E_g},$$ {#eq-logrank-pearson-approx}
 
-which we compute directly from @tbl-sum-obs-exp:
+which @tbl-logrank-pearson computes from @tbl-sum-obs-exp:
 
+:::{#tbl-logrank-pearson}
 ```{r}
 #| code-fold: show
 o_e_summ |>
@@ -33,6 +34,9 @@ o_e_summ |>
   ) |>
   pander::pander()
 ```
+Pearson-style approximation to the log-rank statistic for the 6-MP data:
+each group's term, and their sum.
+:::
 
 {{< slidebreak >}}
 
