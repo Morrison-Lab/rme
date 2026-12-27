@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-27: 20:46:17 (UTC)
+Last modified: 2026-12-27: 21:11:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -795,8 +795,11 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 >
 > $$\begin{aligned}
 > {{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} &= \frac{d \pi}{d \omega}
+> && \text{(two notations for the derivative)}
 > \\ &= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
+> && \text{(in terms of the probability)}
 > \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
+> && \text{(in terms of the odds)}
 > \end{aligned}
 > \tag{7}$$
 

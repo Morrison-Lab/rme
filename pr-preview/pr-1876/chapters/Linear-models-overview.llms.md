@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 20:46:17 (UTC)
+Last modified: 2026-12-27: 21:11:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2662,7 +2662,9 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Remark 3* (Fitted values versus predicted values). [Fitted values](#def-fitted-value) and predicted values use the same formula, but they answer different questions:
+> *Remark 3* (Fitted values versus predicted values).
+>
+> [Fitted values](#def-fitted-value) and predicted values use the same formula, but they answer different questions:
 >
 > - A **fitted value** $\hat y_i$ describes an observation that is already in the dataset. Its outcome $y_i$ helped determine $\hat{\beta}$, so the model has already “seen” $y_i$.
 > - A **predicted value** $\hat y$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
@@ -2844,7 +2846,7 @@ $$\begin{aligned}
 >
 > **Exercise 20 (Interpreting regression coefficients)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapters 5–6, and Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4)
 >
-> Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form)
+> Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
 > \tag{52}$$
@@ -2885,7 +2887,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Solution*. $\hat{\beta}_{C} = 6$ mmHg is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.
+> *Solution*. $\hat{\beta}_{C} = 6$ mmHg is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [difference](#def-coef-interp-procedure) in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.
 
 > **NOTE:**
 >
@@ -2912,7 +2914,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Solution*. The [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) assumes that the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean blood pressure with respect to age is the same ($\beta_A$, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as 0.4 mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) $a \cdot c$, with its own [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{AC}$, would be needed to allow different slopes.
+> *Solution*. The [linear regression model](#def-lm-general-form) assumes that the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean blood pressure with respect to age is the same ($\beta_A$, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as 0.4 mmHg/year) for both smokers and non-smokers (*parallel slopes* or *no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction)*). An [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) $a \cdot c$, with its own [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{AC}$, would be needed to allow different slopes.
 
 # References
 
