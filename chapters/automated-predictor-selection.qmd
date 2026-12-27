@@ -394,11 +394,13 @@ the right dashed line marks `lambda.1se` (largest $\lambda$ within 1 SE of the m
 
 ```{r}
 
-data.frame(
-  lambda.min = as.vector(coef(cv_lasso, s = "lambda.min")),
-  lambda.1se = as.vector(coef(cv_lasso, s = "lambda.1se")),
-  row.names = rownames(coef(cv_lasso))
-)
+coef_min <- coef(cv_lasso, s = "lambda.min")
+coef_1se <- coef(cv_lasso, s = "lambda.1se")
+
+term <- rownames(coef_min)
+lambda.min <- as.vector(coef_min)
+lambda.1se <- as.vector(coef_1se)
+tibble::tibble(term, lambda.min, lambda.1se)
 ```
 
 LASSO coefficients at two values of the regularization parameter.
