@@ -58,8 +58,17 @@ $$
 \ea
 $$ {#eq-poisson-reg-smoking-zero}
 
-The same follow-up time for smokers gives
-$\mean(1, 500) = 0.003 \cdot 500 = 1.5$
-expected hospitalizations.
+For smokers,
+the same follow-up time gives 1.5 expected hospitalizations:
+
+$$
+\ba
+\mean(1, 500)
+&= 0.003 \cdot 500
+&& \text{(substitute the rate and the follow-up time)} \\
+&= 1.5
+&& \text{(multiply)}
+\ea
+$$ {#eq-poisson-reg-smoking-mean}
 
 :::
