@@ -2,9 +2,9 @@
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-1.qmd >}}
 
 ::: notes
-@fig-bw-interaction2 draws the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from the [interaction](Intro-to-GLMs.qmd#def-interaction) model
+@fig-bw-interaction2 draws the [fitted](@sds:def-fitted-model) lines from the [interaction](#def-interaction) model
 over the observed birthweights.
-For each sex, the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) scatter on both sides of the line.
+For each sex, the [observations](@sds:def-observation) scatter on both sides of the line.
 :::
 
 ```{r}

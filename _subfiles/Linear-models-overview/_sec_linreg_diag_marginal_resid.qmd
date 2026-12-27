@@ -77,7 +77,7 @@ bw |>
 
 ::: notes
 
-Now let's build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram).
+Now let's build [histograms](@sds:def-histogram).
 In @fig-marg-dist-resid,
 one group of [residuals](#def-resid-fitted) lies below zero and another lies well above zero,
 with very few in between:
@@ -124,7 +124,7 @@ hers_std_resid <- rstandard(hers_lm_diag)
 n_hers_diag <- length(hers_std_resid)
 ```
 
-@fig-hers-marg-resid and @fig-hers-marg-stresd show the same two plots for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
+@fig-hers-marg-resid and @fig-hers-marg-stresd show the same two plots for the HERS [interaction](#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
 With `r format(n_hers_diag, big.mark = ",")` women,
 the shape is much easier to see:
 the [distribution](@pds:def-distribution) has one peak and a long right tail.
