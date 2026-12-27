@@ -1,0 +1,8 @@
+```{r}
+#| label: beetles-zoom-out
+#| fig-alt: >-
+#|   The same straight line and band, drawn for doses of 40 to 100 mg/L.
+#|   At 40 mg/L the whole band is below 0%, near minus 40%.
+#|   At 100 mg/L the whole band is above 100%, near 170%.
+plot2
+```

@@ -1,34 +1,6 @@
 :::{#fig-beetles_5}
 
-```{r}
-#| label: beetles-logistic
-#| fig-alt: >-
-#|   The two nearly straight curves of the linear models,
-#|   and an S-shaped logistic regression curve, each with a shaded band.
-#|   The logistic curve starts near 0% at 40 mg/L,
-#|   rises steeply between 50 and 70 mg/L, and levels off near 100%.
-#|   Its band stays between 0% and 100%,
-#|   and narrows to almost nothing at both ends.
-beetles_glm_grouped <- beetles |>
-  glm(formula = cbind(died, survived) ~ dose, family = "binomial")
-stopifnot(beetles_glm_grouped$converged)
-
-# the interval is computed on the log-odds scale,
-# and plogis() converts its limits to probabilities
-logistic_link <- beetles_glm_grouped |>
-  predict(newdata = dose_grid, type = "link", se.fit = TRUE)
-logistic_band <- dose_grid |>
-  mutate(
-    model = "Logistic regression",
-    fit = plogis(logistic_link$fit),
-    lwr = plogis(logistic_link$fit - qnorm(0.975) * logistic_link$se.fit),
-    upr = plogis(logistic_link$fit + qnorm(0.975) * logistic_link$se.fit)
-  )
-
-plot4 <- plot3 +
-  stat_identity(band_aes, logistic_band, geom = "smooth", inherit.aes = FALSE)
-plot4
-```
+{{< include _subfiles/logistic-regression/_code-beetles-logistic.qmd >}}
 
 [Logistic regression model](#def-logistic-regression) of beetle mortality [@bliss1935beetles]
 beside the two linear models from @fig-beetles_4,

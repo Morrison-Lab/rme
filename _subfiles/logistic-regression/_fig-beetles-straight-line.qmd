@@ -1,59 +1,6 @@
 :::{#fig-beetles_2}
 
-```{r}
-#| label: beetles-straight-line
-#| fig-alt: >-
-#|   Percent of beetles that died against dose, for doses of 49 to 77 mg/L,
-#|   with a rising straight line and a narrow shaded band around it.
-#|   The eight points follow an S shape around the line:
-#|   above it at the lowest dose, below it at the third and fourth doses,
-#|   above it at the fifth to seventh doses,
-#|   and below it at the highest dose, where the line is above 100%.
-beetles_long <- beetles |>
-  reframe(
-    .by = everything(),
-    outcome = c(
-      rep(1, times = died),
-      rep(0, times = survived)
-    )
-  ) |>
-  as_tibble()
-
-# `dose` is log10 of the dose in mg/L, and the models use it as is;
-# the figures show the dose itself, in mg/L
-mg_per_l_grid <- seq(40, 100, by = 0.5)
-dose_grid <- tibble::tibble(mg_per_l = mg_per_l_grid) |>
-  mutate(dose = log10(mg_per_l))
-
-lm1 <- beetles_long |> lm(formula = outcome ~ dose)
-line_band <- lm1 |>
-  predict(newdata = dose_grid, interval = "confidence") |>
-  as_tibble() |>
-  bind_cols(dose_grid, model = "Straight line")
-
-# the "smooth" geom draws a fitted curve and its band from these columns
-band_aes <- aes(
-  x = mg_per_l, y = fit, ymin = lwr, ymax = upr,
-  colour = model, fill = model
-)
-
-# one color per model, the same in every figure
-model_colours <- c(
-  "Straight line" = "#D55E00",
-  "Log-transform dose" = "#0072B2",
-  "Logistic regression" = "#009E73"
-)
-colour_scales <- c("colour", "fill")
-
-plot2 <- plot1 +
-  stat_identity(band_aes, line_band, geom = "smooth", inherit.aes = FALSE) +
-  scale_colour_manual(values = model_colours, aesthetics = colour_scales) +
-  labs(colour = "Model", fill = "Model", size = "")
-
-study_doses <- c(49, 77)
-shown_risks <- c(0, 1.1)
-plot2 + coord_cartesian(xlim = study_doses, ylim = shown_risks)
-```
+{{< include _subfiles/logistic-regression/_code-beetles-straight-line.qmd >}}
 
 Straight-line model for the mortality of adult flour beetles
 after five hours' [exposure](@pds:def-exposure) to gaseous carbon disulphide [@bliss1935beetles],
