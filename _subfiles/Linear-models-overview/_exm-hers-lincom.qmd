@@ -26,10 +26,10 @@ $$
 \ea
 $$ {#eq-hers-lincom}
 
-This effect is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
-so no single line of the regression table shows its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE).
-We compute the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by the
-[formula for a difference in means](linear-models-inference.qmd#thm-ci-diff-means),
+This effect is a [sum](@mds:def-summation) of two [coefficients](#def-linear-predictor),
+so no single line of the regression table shows its [standard error](@sds:def-SE).
+We compute the [estimate](@sds:def-estimate) and its 95% [confidence interval](@sds:def-confidence-interval) by the
+[formula for a difference in means](#thm-ci-diff-means),
 with $\diffvx = (0, 1, 0, 1)$:
 
 ```{r}
@@ -47,11 +47,11 @@ ht_ci <- ht_est + c(-1, 1) * qt(0.975, ht_df) * ht_se
 ```
 
 Hormone therapy reduces mean LDL cholesterol among statin users
-by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) `r round(-ht_est, 1)` mg/dL
+by an [estimated](@sds:def-estimate) `r round(-ht_est, 1)` mg/dL
 (95% confidence interval `r round(-ht_ci[2], 1)` to `r round(-ht_ci[1], 1)`).
 
 As a check,
-we make statin users the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) and refit the model.
+we make statin users the [reference level](@sds:def-reference-level) and refit the model.
 The hormone therapy coefficient is then the effect among statin users,
 and it has the same confidence interval:
 
@@ -89,7 +89,7 @@ dplyr::bind_rows(
 
 Hormone therapy reduces mean LDL cholesterol more among participants who do not use statins.
 Each dot is the mean year 1 LDL cholesterol on hormone therapy minus the mean on placebo.
-Bars are 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+Bars are 95% [confidence intervals](@sds:def-confidence-interval).
 
 :::
 

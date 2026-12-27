@@ -3,7 +3,7 @@ For the systematic part of the model,
 here $\vb \eqdef (\beta_0,\beta_1,\ldots,\beta_p)$
 is the coefficient vector.
 
-Here $p$ is the number of [covariates](Intro-to-GLMs.qmd#def-predictors)
+Here $p$ is the number of [covariates](#def-predictors)
 excluding the intercept.
 The vector $\vx_i$ includes an intercept entry equal to 1,
 so $\vx_i$ has length $p+1$.

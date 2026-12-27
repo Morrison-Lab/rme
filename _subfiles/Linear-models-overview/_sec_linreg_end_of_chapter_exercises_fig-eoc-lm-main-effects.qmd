@@ -1,0 +1,28 @@
+::: {#fig-eoc-lm-main-effects}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two parallel fitted lines. The OJ line rises from about 14 to 29, and the VC line from about 10 to 25."
+eoc_tg_add <- lm(len ~ dose + supp, data = eoc_tg)
+
+dose_ends <- range(eoc_tg$dose)
+supp_levels <- levels(eoc_tg$supp)
+eoc_tg_grid <-
+  expand_grid(dose = dose_ends, supp = supp_levels) |>
+  mutate(len_hat = predict(eoc_tg_add, newdata = pick(dose, supp)))
+
+ggplot(eoc_tg) +
+  aes(x = dose, y = len, color = supp) +
+  geom_point(alpha = 0.7) +
+  geom_line(data = eoc_tg_grid, aes(y = len_hat)) +
+  labs(
+    x = "Dose (mg per day)",
+    y = "Tooth length",
+    color = "Supplement"
+  )
+```
+
+Tooth length against dose for each supplement in the `ToothGrowth` [data](@sds:def-data-set),
+with the parallel [fitted lines](@sds:def-fitted-model) of the additive model
+
+:::

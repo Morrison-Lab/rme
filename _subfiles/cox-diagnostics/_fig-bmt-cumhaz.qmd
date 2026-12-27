@@ -1,0 +1,46 @@
+::: {#fig-bmt-cumhaz}
+
+```{r}
+#| label: bmt-cumhaz-plot
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: "Four panels, one for each disease and graft group, of cumulative hazard against days, both on log scales. Each panel has a Cox model curve and a Nelson-Aalen curve. They are farthest apart for Hodgkins allogenic and nearly coincide for non-Hodgkins autologous."
+# `na_model` is fitted in _fig-cloglog-na.qmd
+cph_curves <- stack_surv_ph(cox_model)
+na_and_cph <-
+  na_model |>
+  fortify(fun = "cumhaz") |>
+  # `fortify.survfit()` doesn't name cumhaz correctly:
+  rename(cumhaz = surv) |>
+  mutate(
+    surv = exp(-cumhaz),
+    strata = trimws(strata)
+  ) |>
+  mutate(model = "Nelson-Aalen") |>
+  bind_rows(cph_curves)
+
+na_and_cph |>
+  ggplot(
+    aes(
+      x = time,
+      y = cumhaz,
+      col = model
+    )
+  ) +
+  geom_step() +
+  facet_wrap(~strata) +
+  theme_bw() +
+  scale_y_continuous(
+    trans = "log10",
+    name = "Cumulative hazard H(t) (log scale)"
+  ) +
+  scale_x_continuous(
+    trans = "log10",
+    name = "Survival time (t, days, log-scale)"
+  ) +
+  theme(legend.position = "bottom")
+```
+
+[Nelson-Aalen](#def-na-cuhaz-est) and [Cox model](#def-ph-model) [estimates](@sds:def-estimate) of the [cumulative hazard](#def-cuhaz) for the `hodg2` [data](@sds:def-data-set), on [log](@mds:def-natural-log)-spaced axes
+
+:::

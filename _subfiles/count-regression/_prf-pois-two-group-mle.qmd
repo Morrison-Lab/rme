@@ -1,62 +1,63 @@
 ::: proof
-Write $\mu_i \eqdef t_i \expf{\b_0 + \b_1 x_i}$ for observation $i$'s mean.
-Each $y_i$ has a Poisson distribution with mean $\mu_i$,
+Let $\mean_\iobs \eqdef t_\iobs \expf{\b_0 + \b_1 \predvar_\iobs}$
+be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
+Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
 so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 
 $$
 \ba
 \llik(\b_0, \b_1)
-&= \sumin \logf{\frac{\mu_i^{y_i} \expf{-\mu_i}}{y_i!}}
+&= \sumin \logf{\frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\factorial{\outvar_\iobs}}}
 && \text{(independence; Poisson PMF)} \\
-&= \sumin \paren{y_i \logf{\mu_i} - \mu_i - \logf{y_i!}}
+&= \sumin \paren{\outvar_\iobs \logf{\mean_\iobs} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
 && \text{(log of a product and quotient)} \\
-&= \sumin \paren{y_i \paren{\logf{t_i} + \b_0 + \b_1 x_i} - \mu_i - \logf{y_i!}}
-&& \text{(} \logf{\mu_i} = \logf{t_i} + \b_0 + \b_1 x_i \text{)}
+&= \sumin \paren{\outvar_\iobs \paren{\logf{t_\iobs} + \b_0 + \b_1 \predvar_\iobs} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
+&& \text{(} \logf{\mean_\iobs} = \logf{t_\iobs} + \b_0 + \b_1 \predvar_\iobs \text{)}
 \ea
-$$
+$$ {#eq-prf-two-group-llik}
 
 Each mean has derivatives
-$\deriv{\b_0} \mu_i = \mu_i$
+$\deriv{\b_0} \mean_\iobs = \mean_\iobs$
 and
-$\deriv{\b_1} \mu_i = \mu_i x_i$
+$\deriv{\b_1} \mean_\iobs = \mean_\iobs \predvar_\iobs$
 (chain rule for $\expf{\cdot}$),
 so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) are:
 
 $$
 \ba
 0 = \deriv{\b_0} \llik
-&= \sumin \paren{y_i - \mu_i}
+&= \sumin \paren{\outvar_\iobs - \mean_\iobs}
 && \text{(differentiate term by term)} \\
 0 = \deriv{\b_1} \llik
-&= \sumin x_i \paren{y_i - \mu_i}
+&= \sumin \predvar_\iobs \paren{\outvar_\iobs - \mean_\iobs}
 && \text{(differentiate term by term)}
 \ea
-$$
+$$ {#eq-prf-two-group-score}
 
-In the second score equation, the terms with $x_i = 0$ vanish,
-and every remaining term has mean $\mu_i = t_i \expf{\b_0 + \b_1}$:
+In the second score equation, the terms with $\predvar_\iobs = 0$ vanish,
+and every remaining term has mean $\mean_\iobs = t_\iobs \expf{\b_0 + \b_1}$:
 
 $$
 \ba
 0
-&= \sum_{i: x_i = 1} \paren{y_i - t_i \expf{\b_0 + \b_1}}
-&& \text{(drop the } x_i = 0 \text{ terms)} \\
+&= \sum_{\iobs: \predvar_\iobs = 1} \paren{\outvar_\iobs - t_\iobs \expf{\b_0 + \b_1}}
+&& \text{(drop the } \predvar_\iobs = 0 \text{ terms)} \\
 &= D_1 - T_1 \expf{\b_0 + \b_1}
 && \text{(definitions of } D_1 \text{ and } T_1 \text{)} \\
 \expf{\b_0 + \b_1}
 &= \frac{D_1}{T_1}
 && \text{(solve for } \expf{\b_0 + \b_1} \text{)}
 \ea
-$$
+$$ {#eq-prf-two-group-exposed}
 
 Subtracting the second score equation from the first
-leaves the terms with $x_i = 0$,
-whose means are $\mu_i = t_i \expf{\b_0}$:
+leaves the terms with $\predvar_\iobs = 0$,
+whose [means](@pds:def-expectation) are $\mean_\iobs = t_\iobs \expf{\b_0}$:
 
 $$
 \ba
 0
-&= \sum_{i: x_i = 0} \paren{y_i - t_i \expf{\b_0}}
+&= \sum_{\iobs: \predvar_\iobs = 0} \paren{\outvar_\iobs - t_\iobs \expf{\b_0}}
 && \text{(first equation minus second)} \\
 &= D_0 - T_0 \expf{\b_0}
 && \text{(definitions of } D_0 \text{ and } T_0 \text{)} \\
@@ -64,69 +65,71 @@ $$
 &= \frac{D_0}{T_0}
 && \text{(solve for } \expf{\b_0} \text{)}
 \ea
-$$
+$$ {#eq-prf-two-group-unexposed}
 
 Both solutions are positive because $D_k > 0$,
 so the logarithm gives a unique stationary point $(\eb_0, \eb_1)$.
 That stationary point is the maximum,
 because $\llik$ is strictly concave.
 To see this concavity,
-write $x_{i0} \eqdef 1$ and $x_{i1} \eqdef x_i$,
+let $\predvar_{\iobs 0} \eqdef 1$ and $\predvar_{\iobs 1} \eqdef \predvar_\iobs$,
 so that both score equations read
-$\deriv{\b_j} \llik = \sumin x_{ij} \paren{y_i - \mu_i}$.
+$\deriv{\b_j} \llik = \sumin \predvar_{\iobs j} \paren{\outvar_\iobs - \mean_\iobs}$.
 Differentiating again:
 
 $$
 \ba
 \frac{\partial^2 \llik}{\partial \b_j \, \partial \b_k}
-&= \deriv{\b_k} \sumin x_{ij} \paren{y_i - \mu_i}
+&= \deriv{\b_k} \sumin \predvar_{\iobs j} \paren{\outvar_\iobs - \mean_\iobs}
 && \text{(differentiate the score)} \\
-&= -\sumin x_{ij} \deriv{\b_k} \mu_i
-&& \text{(} y_i \text{ and } x_{ij} \text{ do not depend on } \b_k \text{)} \\
-&= -\sumin x_{ij} x_{ik} \mu_i
-&& \text{(} \deriv{\b_k} \mu_i = \mu_i x_{ik} \text{)}
+&= -\sumin \predvar_{\iobs j} \deriv{\b_k} \mean_\iobs
+&& \text{(} \outvar_\iobs \text{ and } \predvar_{\iobs j} \text{ do not depend on } \b_k \text{)} \\
+&= -\sumin \predvar_{\iobs j} \predvar_{\iobs k} \mean_\iobs
+&& \text{(} \deriv{\b_k} \mean_\iobs = \mean_\iobs \predvar_{\iobs k} \text{)}
 \ea
-$$
+$$ {#eq-prf-two-group-second-derivative}
 
-Let $\mu_{\cdot k} \eqdef \sum_{i: x_i = k} \mu_i > 0$ be group $k$'s total mean.
-Because $x_i^2 = x_i$ for $x_i \in \cb{0, 1}$,
-$\sumin x_i^2 \mu_i = \sumin x_i \mu_i = \mu_{\cdot 1}$
-and $\sumin \mu_i = \mu_{\cdot 0} + \mu_{\cdot 1}$,
-so the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) of $\llik$ is
+Let $\mean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} \mean_\iobs > 0$
+be group $k$'s [total](@mds:def-summation) mean.
+Because $\predvar_\iobs^2 = \predvar_\iobs$
+for $\predvar_\iobs \in \cb{0, 1}$,
+$\sumin \predvar_\iobs^2 \mean_\iobs = \sumin \predvar_\iobs \mean_\iobs = \mean_{\cdot 1}$
+and $\sumin \mean_\iobs = \mean_{\cdot 0} + \mean_{\cdot 1}$,
+so the [Hessian](@mds:def-hessian) of $\llik$ is
 
 $$
 \underbrace{\hessian}_{2 \times 2}
 = -\underbrace{\begin{bmatrix}
-\sumin \mu_i & \sumin x_i \mu_i \\
-\sumin x_i \mu_i & \sumin x_i^2 \mu_i
+\sumin \mean_\iobs & \sumin \predvar_\iobs \mean_\iobs \\
+\sumin \predvar_\iobs \mean_\iobs & \sumin \predvar_\iobs^2 \mean_\iobs
 \end{bmatrix}}_{2 \times 2}
 = -\underbrace{\begin{bmatrix}
-\mu_{\cdot 0} + \mu_{\cdot 1} & \mu_{\cdot 1} \\
-\mu_{\cdot 1} & \mu_{\cdot 1}
+\mean_{\cdot 0} + \mean_{\cdot 1} & \mean_{\cdot 1} \\
+\mean_{\cdot 1} & \mean_{\cdot 1}
 \end{bmatrix}}_{2 \times 2}
 $$ {#eq-pois-two-group-hessian}
 
-Its upper-left entry $-(\mu_{\cdot 0} + \mu_{\cdot 1})$ is negative
+Its upper-left entry $-(\mean_{\cdot 0} + \mean_{\cdot 1})$ is negative
 and its determinant is
 
 $$
 \ba
 \det \hessian
 &= (-1)^2 \det \begin{bmatrix}
-\mu_{\cdot 0} + \mu_{\cdot 1} & \mu_{\cdot 1} \\
-\mu_{\cdot 1} & \mu_{\cdot 1}
+\mean_{\cdot 0} + \mean_{\cdot 1} & \mean_{\cdot 1} \\
+\mean_{\cdot 1} & \mean_{\cdot 1}
 \end{bmatrix}
 && \text{(} \det(-\mat{A}) = (-1)^2 \det \mat{A} \text{ for a } 2 \times 2 \text{ matrix)} \\
-&= (\mu_{\cdot 0} + \mu_{\cdot 1}) \mu_{\cdot 1} - \mu_{\cdot 1}^2
+&= (\mean_{\cdot 0} + \mean_{\cdot 1}) \mean_{\cdot 1} - \mean_{\cdot 1}^2
 && \text{(} 2 \times 2 \text{ determinant formula; } (-1)^2 = 1 \text{)} \\
-&= \mu_{\cdot 0} \mu_{\cdot 1} + \mu_{\cdot 1}^2 - \mu_{\cdot 1}^2
+&= \mean_{\cdot 0} \mean_{\cdot 1} + \mean_{\cdot 1}^2 - \mean_{\cdot 1}^2
 && \text{(distribute)} \\
-&= \mu_{\cdot 0} \mu_{\cdot 1}
+&= \mean_{\cdot 0} \mean_{\cdot 1}
 && \text{(cancel)} \\
 &> 0
 && \text{(both group totals are positive)}
 \ea
-$$
+$$ {#eq-prf-two-group-det}
 
 so $\hessian$ is negative definite at every $(\b_0, \b_1)$,
 which makes $\llik$ strictly concave.
@@ -136,7 +139,7 @@ Finally, the rate ratio estimate follows by division:
 $$
 \ba
 \erateratio(1 : 0)
-&= \frac{\el(1)}{\el(0)}
+&= \frac{\erate(1)}{\erate(0)}
 && \text{(definition of rate ratio)} \\
 &= \frac{\expf{\eb_0 + \eb_1}}{\expf{\eb_0}}
 && \text{(fitted rate function)} \\
@@ -145,6 +148,6 @@ $$
 &= \frac{D_1 / T_1}{D_0 / T_0}
 && \text{(substitute the two solutions)}
 \ea
-$$
+$$ {#eq-prf-two-group-rr}
 
 :::

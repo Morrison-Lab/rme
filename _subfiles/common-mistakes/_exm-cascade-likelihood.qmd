@@ -1,7 +1,7 @@
 :::{#exm-cascade-likelihood}
 #### A log-likelihood as a cascade
 
-The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the model in @exm-cascade-model fits on one line:
+The [log-likelihood](@sds:def-loglik) of the model in @exm-cascade-model fits on one line:
 
 $$
 \llik(\vb) = \sumin \cb{
@@ -49,7 +49,7 @@ loglik_i <- function(beta) log(lik_i(beta))
 loglik <- function(beta) sum(loglik_i(beta))
 ```
 
-At the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from @exm-cascade-model,
+At the [estimates](@sds:def-estimate) from @exm-cascade-model,
 `loglik()` returns `r round(loglik(coef(chd_fit)), 2)`,
 and R's own `logLik()` returns `r round(as.numeric(logLik(chd_fit)), 2)`.
 If the two numbers had differed,
@@ -79,9 +79,9 @@ ggplot2::ggplot(loglik_curve) +
   ggplot2::labs(x = "Coefficient of age", y = "Log-likelihood")
 ```
 
-[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of age in the WCGS model,
-with the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
-The dashed line marks the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+[Log-likelihood](@sds:def-loglik) of the [coefficient](#def-linear-predictor) of age in the WCGS model,
+with the [intercept](@mds:def-intercept) held at its [estimate](@sds:def-estimate).
+The dashed line marks the [maximum likelihood estimate](@sds:def-mle).
 
 ::::
 :::

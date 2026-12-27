@@ -5,7 +5,7 @@
 ```{r}
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
-[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](Intro-to-GLMs.qmd#def-interaction))
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](#def-interaction))
 :::
 
 :::{#fig-max-vs-intxn-fits-max}
@@ -16,7 +16,7 @@ plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 Saturated model
 :::
 
-[Model](Linear-models-overview.qmd#eq-BW-lm-interact) and [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
-with confidence and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) and [saturated model](#def-saturated-model) for `birthweight` [data](@sds:def-data-set),
+with confidence and [prediction intervals](@sds:def-prediction-interval)
 
 :::

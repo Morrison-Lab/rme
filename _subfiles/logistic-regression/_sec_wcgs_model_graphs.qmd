@@ -1,7 +1,7 @@
 ### Models superimposed on data
 
-We can graph our fitted models on each scale (probability, [odds](binary-outcome-associations.qmd#def-odds),
-[log-odds](binary-outcome-associations.qmd#def-logodds)).
+We can graph our fitted models on each scale (probability, [odds](#def-odds),
+[log-odds](#def-logodds)).
 
 To draw a [confidence band](@sds:def-confidence-interval) around each curve,
 we compute the [fitted log-odds](#def-logodds) and its [standard error](@sds:def-SE) at each age.

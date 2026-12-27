@@ -1,0 +1,19 @@
+::: {#fig-marg-dist-resid}
+
+```{r}
+#| label: marg-dist-resid-plot
+#| code-fold: true
+#| fig-alt: "Histogram of 24 residuals from about -250 to 280 grams. Most lie in a group between -250 and 0. A second group lies between 150 and 280, and only one residual lies between the two groups."
+bw |>
+  ggplot() +
+  aes(x = resid_lm2) +
+  geom_histogram(bins = 30) +
+  theme_bw() +
+  labs(x = "Residual (grams)", y = "Number of babies")
+```
+
+[Histogram](@sds:def-histogram) of the [residuals](#def-resid-fitted) of the [interaction](#def-interaction) model for the `birthweight` [data](@sds:def-data-set),
+with 30 bars, the `ggplot2` default,
+chosen because bars this narrow show the gap between the two groups
+
+:::

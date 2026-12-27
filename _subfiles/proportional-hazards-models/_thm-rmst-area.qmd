@@ -1,7 +1,7 @@
 :::{#thm-rmst-area}
 #### The restricted mean is an area under the survival curve
 
-If $T$ is a nonnegative time-to-event variable with [survival function](intro-to-survival-analysis.qmd#def-surv-fn) $\surv(t)$,
+If $T$ is a nonnegative time-to-event variable with [survival function](#def-surv-fn) $\surv(t)$,
 then its [restricted mean survival time](#def-rmst) up to a horizon $\tau > 0$ is the area under $\surv(t)$ from 0 to $\tau$:
 
 $$
@@ -11,7 +11,7 @@ $$ {#eq-rmst-area}
 :::
 
 ::: proof
-Let $T_\tau \eqdef \minf{T, \tau}$, with [survival function](intro-to-survival-analysis.qmd#def-surv-fn) $\surv_{T_\tau}(t)$.
+Let $T_\tau \eqdef \minf{T, \tau}$, with [survival function](#def-surv-fn) $\surv_{T_\tau}(t)$.
 If $t < \tau$, then $T_\tau > t$ exactly when $T > t$.
 If $t \ge \tau$, then $T_\tau$ can't exceed $t$,
 because $T_\tau$ is at most the horizon.
@@ -49,6 +49,6 @@ $$
 $$ {#eq-rmst-area-proof}
 
 The second line applies the result
-that the [mean is the integral of the survival function](intro-to-survival-analysis.qmd#thm-surv-and-mean)
+that the [mean is the integral of the survival function](#thm-surv-and-mean)
 to $T_\tau$.
 :::

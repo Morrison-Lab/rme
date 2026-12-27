@@ -73,8 +73,13 @@ The GAM is then allowed to "discover" that a predictor's smooth shouldn't be the
 After fitting, run `gam.check()` to verify:
 
 ```{r}
+#| fig-show: hide
 gam.check(m)
 ```
+
+It also draws the four plots in @fig-gam-check.
+
+{{< include _subfiles/generalized-additive-models/_fig-gam-check.qmd >}}
 
 Output includes:
 
@@ -88,12 +93,10 @@ Output includes:
 
 ## Plotting smooths
 
-```{r}
-#| code-fold: true
-plot(m, pages = 1, shade = TRUE)
-```
+{{< include _subfiles/generalized-additive-models/_fig-gam-smooths.qmd >}}
 
-produces a panel of partial-effect plots --- one per smooth term --- with a 2-SE pointwise confidence band.
+@fig-gam-smooths has one partial-effect plot for each smooth term,
+with a 2-SE pointwise [confidence band](@sds:def-confidence-interval).
 The y-axis is on the **linear predictor scale** by default, centered to mean zero (the smooth's contribution to $g(\E{Y})$ above its mean), not on the response scale.
 
 For a publication-quality plot on the response scale, use

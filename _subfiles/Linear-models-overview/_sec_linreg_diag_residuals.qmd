@@ -69,12 +69,12 @@ For terminology in this course,
 we use:
 
 - **deviation**
-  for deviation of an observation from its population mean (typically conditional on [covariates](Intro-to-GLMs.qmd#def-predictors)).
+  for deviation of an observation from its population mean (typically conditional on [covariates](#def-predictors)).
   This quantity is often called **error** in other sources,
   even though it doesn't directly involve an estimate;
   cf., <https://en.wikipedia.org/wiki/Errors_and_residuals>;
-- **[estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)** for deviation of an estimate from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand);
-- **residual** for deviation of an observed value from a [fitted value](Linear-models-overview.qmd#def-fitted-value).
+- **[estimation error](@sds:def-estimation-error)** for deviation of an estimate from its [estimand](@sds:def-estimand);
+- **residual** for deviation of an observed value from a [fitted value](#def-fitted-value).
 
 ---
 
@@ -143,7 +143,7 @@ $$
 
 Using the [hat matrix](#def-hat-matrix) (@def-hat-matrix),
 the residual vector is $\vec{\resid} = (\idmat_n-\hatmat)\vY$,
-so the $i$-th residual is a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the observations:
+so the $i$-th residual is a [linear combination](@lads:def-linear-combination) of the observations:
 
 $$\resid_i = [(\idmat_n-\hatmat)\vY]_i = \sum_{j=1}^n (\delta_{ij} - \leverage{ij})\, Y_j$$
 
@@ -151,14 +151,14 @@ where $\delta_{ij}$ is the Kronecker delta
 ($\delta_{ij} = 1$ if $i = j$, else $\delta_{ij} = 0$).
 
 Given $\mX$,
-the [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $Y_1, \ldots, Y_n$ are [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) Gaussians
+the [random variables](@pds:def-random-variable) $Y_1, \ldots, Y_n$ are [conditionally independent](@pds:def-cind) Gaussians
 by the Gaussian model assumption.
 Therefore,
 conditional on $\mX$,
-the residual $\resid_i$ is a linear combination of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) Gaussians,
+the residual $\resid_i$ is a linear combination of [independent](@pds:def-indpt) Gaussians,
 so $\resid_i$ is Gaussian.
 
-The mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) follow from @thm-resid-unbiased:
+The mean and [variance](@pds:def-variance) follow from @thm-resid-unbiased:
 
 $$
 \ba
@@ -196,8 +196,8 @@ resid(bw_lm2)
 
 ::: notes
 @fig-resid-bw shows the same [residuals](#def-resid-fitted) in two ways.
-In @fig-bw-resids1-c2, they are the dotted segments between the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines.
-In @fig-resids-intxn-bw, the [fitted values](Linear-models-overview.qmd#def-fitted-value) have been subtracted,
+In @fig-bw-resids1-c2, they are the dotted segments between the [observations](@sds:def-observation) and the [fitted](@sds:def-fitted-model) lines.
+In @fig-resids-intxn-bw, the [fitted values](#def-fitted-value) have been subtracted,
 so both lines become horizontal at zero
 and the vertical axis shows the residuals themselves.
 :::
@@ -247,41 +247,16 @@ hers <- hers |>
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-2.qmd >}}
 
 
-```{r}
-#| label: fig-resids-intxn-hers
-#| fig-cap: "Residuals of interaction model for `hers` data"
-
-library(ggfortify)
-hers_lm_no_int |>
-  update(na.action = na.omit) |>
-  autoplot(
-    which = 1,
-    ncol = 1,
-    smooth.colour = NA
-  ) +
-  geom_hline(yintercept = 0, col = "red")
-```
+{{< include _subfiles/Linear-models-overview/_fig-resids-intxn-hers.qmd >}}
 
 ---
 
 We can add a LOESS smooth to visualize where the [residual](#def-resid-fitted) mean is nonzero.
 In @fig-resids-intxn-hers-smooth-no-int,
 the smooth (blue) declines steadily and crosses the zero line (red)
-near the middle of the [fitted values](Linear-models-overview.qmd#def-fitted-value):
+near the middle of the [fitted values](#def-fitted-value):
 
-```{r}
-#| label: fig-resids-intxn-hers-smooth-no-int
-#| fig-cap: "Residuals of interaction model for `hers` data, no intercept term"
-
-library(ggfortify)
-hers_lm_no_int |>
-  update(na.action = na.omit) |>
-  autoplot(
-    which = 1,
-    ncol = 1
-  ) +
-  geom_hline(yintercept = 0, col = "red")
-```
+{{< include _subfiles/Linear-models-overview/_fig-resids-intxn-hers-smooth-no-int.qmd >}}
 
 ---
 
@@ -302,14 +277,14 @@ hers_lm_no_int |>
 {{< include _subfiles/Linear-models-overview/_exm-stred-bw.qmd >}}
 
 Because we divide by $\eSD{\resid_i}$, with enough [data](@sds:def-data-set) and a correct model,
-each [standardized residual](#def-stred) has an approximately [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) **marginal** distribution;
+each [standardized residual](#def-stred) has an approximately [standard Gaussian](@pds:def-std-normal) **marginal** distribution;
 that is,
 
 $$
 \stdresid_i \ddist N(0,1)
 $$
 
-but they are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+but they are not [independent](@pds:def-indpt).
 If $\hatmat$ is the [hat matrix](#def-hat-matrix) with entries $\leverage{ij}$,
 then
 
@@ -335,5 +310,5 @@ $$
 
 In particular,
 for $i \neq j$,
-these [covariances](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) are generally nonzero.
+these [covariances](@pds:def-cov) are generally nonzero.
 
