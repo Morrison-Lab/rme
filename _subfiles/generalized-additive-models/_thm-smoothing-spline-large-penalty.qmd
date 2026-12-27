@@ -3,9 +3,11 @@
 #### Smoothing spline with an infinite penalty is the least-squares line
 
 Let $(x_1, y_1), \ldots, (x_n, y_n)$ be data with at least two distinct values of $x_i$.
-For $\l \ge 0$, let $\est{g}_\l$ be the smoothing spline that minimizes
+For $\l \ge 0$, let $\est{g}_\l$ be the [smoothing spline](#def-smoothing-spline) that minimizes
 
-$$\sumin (y_i - g(x_i))^2 + \l \int g^{\prime\prime}(t)^2 \, dt.$$
+$$
+\sumin \devof{\outvari}{g(\predvari)}^2 + \l \int_{t=-\infty}^{\infty} \sqf{g^{\prime\prime}(t)} \, dt
+$$ {#eq-smoothing-spline-large-penalty}
 
 As $\l \to \infty$, $\est{g}_\l$ converges to the ordinary least-squares line $g(x) = a + bx$.
 
@@ -13,7 +15,7 @@ As $\l \to \infty$, $\est{g}_\l$ converges to the ordinary least-squares line $g
 
 ::: proof
 
-Write $\RSS(g) \eqdef \sumin \devof{\outvari}{g(\predvari)}^2$ and $\text{Rough}(g) \eqdef \int g^{\prime\prime}(t)^2 \, dt$,
+Write $\RSS(g) \eqdef \sumin \devof{\outvari}{g(\predvari)}^2$ and $\text{Rough}(g) \eqdef \int_{t=-\infty}^{\infty} g^{\prime\prime}(t)^2 \, dt$,
 and let $g_{\text{line}}$ be the [least-squares](@sds:def-ols) line,
 which is unique
 because at least two of the $\predvari$ are different.

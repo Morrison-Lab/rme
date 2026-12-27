@@ -1,0 +1,36 @@
+:::{#thm-delayed-entry-hazard}
+#### With independent truncation, the people under observation have the population's chance of an event
+
+Let the [event](@pds:def-event) time $T$ be [independently truncated](#def-independent-truncation) by the entry time $V$.
+At any time $t$ at which it is possible to be [under observation](#def-delayed-entry-risk-set), so that $\Prf{t \in (V, T]} > 0$,
+<!-- check-prose-symbols: allow: the display equation gives both conditional probabilities -->
+the people under observation have the same [conditional probability](@pds:def-conditional-prob) of an event in the next $\Delta$ units of time
+as everyone in the [population](@sds:def-population) who is still event-free,
+for every positive length $\Delta$:
+
+$$
+\condPr{T \in [t, t + \Delta)}{t \in (V, T]} = \condPr{T \in [t, t + \Delta)}{T \ge t}
+$$ {#eq-delayed-entry-hazard}
+:::
+
+::: proof
+Everyone with $t \in (V, T]$ has $T > V$,
+so these people are all in the study.
+Then:
+
+$$
+\ba
+\condPr{T \in [t, t + \Delta)}{t \in (V, T]}
+&= \frac{\Prf{T \in [t, t + \Delta), t \in (V, T]}}{\Prf{t \in (V, T]}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{\Prf{T \in [t, t + \Delta), V < t}}{\Prf{T \ge t, V < t}}
+\\ &\quad \text{(} t \in (V, T] \text{ means } V < t \text{ and } T \ge t \text{; the first event already has } T \ge t \text{)}
+\\ &= \frac{\Prf{T \in [t, t + \Delta)} \Prf{V < t}}{\Prf{T \ge t} \Prf{V < t}}
+\\ &\quad \text{(independence of } T \text{ and } V \text{)}
+\\ &= \frac{\Prf{T \in [t, t + \Delta)}}{\Prf{T \ge t}}
+\\ &\quad \text{(cancel } \Prf{V < t} \text{)}
+\\ &= \condPr{T \in [t, t + \Delta)}{T \ge t}
+\\ &\quad \text{(definition of conditional probability)}
+\ea
+$$ {#eq-prf-delayed-entry-hazard}
+:::
