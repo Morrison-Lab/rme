@@ -37,14 +37,14 @@ It is the default in some software, including PROC PHREG in SAS.
 
 The two methods without an approximation answer two different questions [@therneau2026survival]:
 
-- **Exact marginal likelihood:** the failures happened one at a time, in an order that we did not record.
+- **`exact` in SAS:** the failures happened one at a time, in an order that we did not record.
   This method adds up the [partial likelihood](#def-ph-partial-lik) over all possible orders,
   which is the average in @exm-breslow-ties times a constant.
-  It is the `exact` option in SAS, and R's `coxph()` does not offer it.
-- **Exact partial likelihood:** time is truly discrete, so the failures did happen together.
+  R's `coxph()` does not offer it.
+- **`exact` in R and `discrete` in SAS:** time moves in whole steps, so the failures did happen together.
   This method conditions on how many subjects failed at each time,
-  so it has the same form as [conditional logistic regression](#def-conditional-logistic) for matched data.
-  It is the `exact` option in R and the `discrete` option in SAS.
+  so it has the same form as [conditional logistic regression](#def-conditional-logistic)
+  with one [matched set](#def-matched-set) for each failure time.
 
 ## Compare the methods on the leukemia trial
 

@@ -23,7 +23,7 @@ ties_formula <- Surv(weeks, relapse) ~ on_6mp
 ties_options <- c(
   "Breslow" = "breslow",
   "Efron" = "efron",
-  "Exact partial" = "exact"
+  "Exact (R)" = "exact"
 )
 ties_fits <- purrr::map(
   ties_options,
@@ -43,11 +43,11 @@ The [estimated](@sds:def-estimate) [log hazard ratio](#def-loghaz) for 6-MP agai
 
 - **[Breslow's method](#def-breslow-ties):** `r sprintf("%.2f", ties_estimates[["Breslow"]])`
 - **[Efron's method](#def-efron-ties):** `r sprintf("%.2f", ties_estimates[["Efron"]])`
-- **[Exact partial likelihood](#sec-exact-ties):** `r sprintf("%.2f", ties_estimates[["Exact partial"]])`
+- **[`exact` in R](#sec-exact-ties):** `r sprintf("%.2f", ties_estimates[["Exact (R)"]])`
 
 @fig-ties-methods shows the function that each method maximizes.
 R's `coxph()` uses Efron's method unless told otherwise.
-Its help page says that Efron's method is more accurate than Breslow's
+Its help page says that Efron's method is more accurate than [Breslow's](#def-breslow-ties)
 and takes no longer to compute [@therneau2026survival].
 With few ties, the methods give nearly the same answer.
 
@@ -62,7 +62,7 @@ With few ties, the methods give nearly the same answer.
 #|   each measured from its own maximum,
 #|   against the log hazard ratio from minus 3 to 0.
 #|   Dotted lines mark the maxima:
-#|   Breslow's is closest to 0, then Efron's, then the exact partial likelihood's.
+#|   Breslow's is closest to 0, then Efron's, then the one for R's exact option.
 ties_methods <- names(ties_options)
 log_hr_grid <- seq(-3, 0, by = 0.05)
 ties_curves <- tidyr::expand_grid(

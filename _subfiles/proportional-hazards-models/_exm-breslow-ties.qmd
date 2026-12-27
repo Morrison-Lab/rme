@@ -97,7 +97,7 @@ breslow_totals <- tibble::tibble(
 ties_colours <- c(
   "Breslow" = "#D55E00",
   "Efron" = "#0072B2",
-  "Exact partial" = "#009E73"
+  "Exact (R)" = "#009E73"
 )
 
 ties_plot <- ggplot2::ggplot(order_totals) +
