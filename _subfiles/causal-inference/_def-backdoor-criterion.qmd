@@ -1,10 +1,14 @@
 :::{#def-backdoor-criterion}
 #### Backdoor criterion
 
+<!-- def-prose-ok: a condition on a diagram, which no equation states -->
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
 A set of variables $\vec{L}$ satisfies the **backdoor criterion**
-with respect to the ordered pair $(A, Y)$ in a DAG if:
+for the effect of the treatment $\Trtvar$ on the [outcome](#def-outcome) $\Outvar$
+if two conditions hold in a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) [@wikipedia_backdoor_criterion]:
 
-1. No variable in $\vec{L}$ is a descendant of $A$.
-2. $\vec{L}$ blocks every path between $A$ and $Y$
-   that has an arrow into $A$ (a "backdoor" path).
+1. No variable in the set is a descendant of $\Trtvar$,
+   so no chain of arrows leads from $\Trtvar$ to a variable in the set.
+2. The set [blocks](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) every [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path),
+   meaning every [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) between $\Trtvar$ and $\Outvar$ that has an arrow into $\Trtvar$.
 :::

@@ -1,0 +1,23 @@
+:::{#exm-practical-positivity-violation}
+#### A stratum that will probably hold no treated people
+<!-- no-figure: one probability, which the equation computes -->
+
+Suppose a [stratum](@sds:def-stratum) of a [sample](@sds:def-sample) holds 20 people,
+and each of them [independently](@pds:def-indpt) receives the treatment
+with [probability](@pds:def-probability) 0.02.
+Then [positivity](#def-positivity) holds in this stratum, because 0.02 is above 0 and below 1.
+The probability that none of the 20 people receives the treatment is
+
+$$
+\ba
+(1 - 0.02)^{20}
+&= 0.98^{20}
+&& \text{(subtraction)}
+\\ &\approx 0.668
+&& \text{(power)}
+\ea
+$$ {#eq-practical-positivity-violation-exm}
+
+So about two samples in three would hold no treated person in this stratum,
+which is a [practical positivity violation](#def-practical-positivity-violation).
+:::
