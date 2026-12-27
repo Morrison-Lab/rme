@@ -10,7 +10,7 @@ and [PRESS](#def-press) is the [sum](https://morrison-lab.github.io/mds/algebra-
 
 $$\text{PRESS} = \sumin \sqf{\frac{\resid_i}{1 - \leverage{ii}}}.$$ {#eq-press-shortcut}
 
-The right side of @eq-press-shortcut needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+The right side of @eq-press-shortcut needs only the fit to all $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 [@james2021islr2e, section 5.1.2].
 
 :::
@@ -19,9 +19,9 @@ The right side of @eq-press-shortcut needs only the fit to all $n$ [observations
 Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$,
 and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](Linear-models-overview.qmd#def-predicted-value) from the fit without it.
 
-First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are.
+First, replace $\outvar_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are.
 The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$:
-that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n - 1$ observations,
+that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $\nobs - 1$ observations,
 and it makes the added term for observation $i$, $\sqf{u - u}$, equal to zero.
 So the [fitted value](Linear-models-overview.qmd#def-fitted-value) for observation $i$ in the modified data is $u$.
 
@@ -34,28 +34,28 @@ $$
 u
 &= \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} u
 \\ &\quad \text{(fitted value in the modified data)}
-\\ &= \sum_{j=1}^n \leverage{ij} y_j - \leverage{ii} y_i + \leverage{ii} u
-\\ &\quad \text{(add and subtract } \leverage{ii} y_i \text{)}
-\\ &= \ey_i - \leverage{ii} y_i + \leverage{ii} u
+\\ &= \sumto{j}{\nobs} \leverage{ij} \outvar_j - \leverage{ii} \outvar_i + \leverage{ii} u
+\\ &\quad \text{(add and subtract } \leverage{ii} \outvar_i \text{)}
+\\ &= \ey_i - \leverage{ii} \outvar_i + \leverage{ii} u
 \\ &\quad \text{(fitted value in the original data)}
-\\ &= \ey_i - \leverage{ii} \paren{y_i - u}
+\\ &= \ey_i - \leverage{ii} \paren{\outvar_i - u}
 \\ &\quad \text{(factor out } -\leverage{ii} \text{)}
 \ea
 $$ {#eq-press-shortcut-fitted}
 
-Subtract both sides of @eq-press-shortcut-fitted from $y_i$:
+Subtract both sides of @eq-press-shortcut-fitted from $\outvar_i$:
 
 $$
 \ba
-y_i - u
-&= y_i - \ey_i + \leverage{ii} \paren{y_i - u}
-\\ &\quad \text{(subtract from } y_i \text{)}
-\\ &= \resid_i + \leverage{ii} \paren{y_i - u}
+\outvar_i - u
+&= \outvar_i - \ey_i + \leverage{ii} \paren{\outvar_i - u}
+\\ &\quad \text{(subtract from } \outvar_i \text{)}
+\\ &= \resid_i + \leverage{ii} \paren{\outvar_i - u}
 \\ &\quad \text{(definition of the residual)}
-\\ \paren{1 - \leverage{ii}} \paren{y_i - u}
+\\ \paren{1 - \leverage{ii}} \paren{\outvar_i - u}
 &= \resid_i
-\\ &\quad \text{(subtract } \leverage{ii} \paren{y_i - u} \text{ from both sides)}
-\\ y_i - u
+\\ &\quad \text{(subtract } \leverage{ii} \paren{\outvar_i - u} \text{ from both sides)}
+\\ \outvar_i - u
 &= \frac{\resid_i}{1 - \leverage{ii}}
 \\ &\quad \text{(divide by } 1 - \leverage{ii} > 0 \text{)}
 \ea
