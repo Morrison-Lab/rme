@@ -28,10 +28,10 @@ $$
 
 By @lem-ph-single-subj-fail, the failure probability of each subject $m$ is $q_m(t_i)$,
 which is $O(\Delta t)$.
-The product of the survival probabilities is therefore close to 1:
+The probability that nobody else fails is therefore close to 1:
 
 $$
-\prod_{m \in R(t_i),\, m \ne k} \paren{1 - O(\Delta t)} = 1 - O(\Delta t)
+\prod_{m \in R(t_i),\, m \ne k} (1 - O(\Delta t)) = 1 - O(\Delta t)
 $$ {#eq-ph-survivors-product}
 
 Dropping the $O(\Delta t^2)$ cross-terms (each pair of co-failures has probability $O(\Delta t^2)$)
