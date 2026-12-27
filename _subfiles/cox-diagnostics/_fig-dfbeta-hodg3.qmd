@@ -1,0 +1,30 @@
+::: {#fig-dfbeta-hodg3}
+
+```{r}
+#| label: dfbeta-hodg3-plot
+#| code-fold: true
+#| fig-alt: "Three panels of dfbeta against observation index. The graft type values lie between about -0.12 and 0.13. In the score panel, observations 1 and 18 are the largest. In the waiting time panel, observation 15 is near 0.57, and all others lie between about -0.23 and 0.16."
+coef_names <- hodg_cox3 |>
+  coef() |>
+  names()
+colnames(hodg3_dfb) <- coef_names
+
+hodg3_dfb |>
+  as_tibble() |>
+  mutate(obs = row_number()) |>
+  tidyr::pivot_longer(
+    cols = -obs,
+    names_to = "coefficient",
+    values_to = "dfbeta"
+  ) |>
+  ggplot(aes(x = obs, y = dfbeta)) +
+  geom_point() +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  facet_wrap(~coefficient, scales = "free_y") +
+  theme_bw() +
+  labs(x = "Observation index", y = "dfbeta")
+```
+
+[dfbeta](#def-dfbeta) for each [coefficient](#def-linear-predictor) of the stratified model `hodg_cox3`, by [observation](@sds:def-observation)
+
+:::

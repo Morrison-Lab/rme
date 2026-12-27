@@ -1,0 +1,21 @@
+::: {#fig-cuhaz-bmt-km}
+
+```{r}
+#| label: cuhaz-bmt-km-plot
+#| code-fold: true
+#| fig-alt: "Three rising step curves over about 2600 days. The curve for high-risk AML is highest and levels off at 1.4. The curve for ALL levels off at 1.0. The curve for low-risk AML reaches 0.6, then steps up to 0.8 near day 2200."
+autoplot(
+  km_model1,
+  fun = "cumhaz",
+  conf.int = FALSE,
+  ylab = "Cumulative hazard (disease-free survival)",
+  xlab = "Time since transplant (days)"
+) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) [cumulative hazard](#def-cuhaz) of relapse or death by disease group: minus the [log](@mds:def-natural-log) of each [Kaplan-Meier curve](#def-KM-estimator).
+Plus signs mark [censored](#def-right-censor) patients.
+
+:::
