@@ -1,15 +1,15 @@
 :::{.panel-tabset}
 #### R
-`smooth.spline()` doesn't return [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE),
+`smooth.spline()` doesn't return [standard errors](@sds:def-SE),
 but we can compute them.
 If the penalty stays the same,
-each [fitted value](Linear-models-overview.qmd#def-fitted-value) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the wages:
+each [fitted value](#def-fitted-value) is a weighted [sum](@mds:def-summation) of the wages:
 
 $$
 \est{g}(\predvar) = \sumin w_i(\predvar) \, \outvar_i
 $$ {#eq-linear-smoother}
 
-If the wages are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\s^2$,
+If the wages are [independent](@pds:def-indpt) with the same [variance](@pds:def-variance) $\s^2$,
 then the standard error of the fitted value is:
 
 $$
@@ -17,7 +17,7 @@ $$
 $$ {#eq-linear-smoother-se}
 
 To find each $w_i(\predvar)$,
-we refit the [spline](#def-spline) to an [outcome](Intro-to-GLMs.qmd#def-outcome)
+we refit the [spline](#def-spline) to an [outcome](#def-outcome)
 that is 1 at one age and 0 at every other age.
 
 ```{r}
@@ -85,8 +85,8 @@ ggplot(df_sm) +
   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 ```
 
-[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean wage by age from three smoothers,
-with bands of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
+[Estimated](@sds:def-estimate) mean wage by age from three smoothers,
+with bands of two [standard errors](@sds:def-SE) on each side.
 The bands treat the amount of smoothing as known in advance.
 
 ::::

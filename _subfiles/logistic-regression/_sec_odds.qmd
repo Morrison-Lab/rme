@@ -22,6 +22,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_sol-graph-odds-fn.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_thm_est_odds_shortcut.qmd >}}
 
 {{< slidebreak >}}

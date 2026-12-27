@@ -25,8 +25,19 @@ $$
 = \b_0 + \b_Xx + \b_Hh.
 $$
 
-Based on the residual-vs-fitted
-and [Q-Q plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot)
+```{r}
+eoc_mtcars <-
+  mtcars |>
+  as_tibble()
+
+eoc_mtcars
+glimpse(eoc_mtcars, width = 70)
+```
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-diagnostics.qmd >}}
+
+Based on the plot of [residuals](#def-resid-fitted) against [fitted values](#def-fitted-value) (@fig-eoc-lm-diagnostics-resid)
+and the [QQ plot](@sds:def-qq-plot) (@fig-eoc-lm-diagnostics-qq)
 in @fig-eoc-lm-diagnostics,
 which assumptions look most questionable?
 :::

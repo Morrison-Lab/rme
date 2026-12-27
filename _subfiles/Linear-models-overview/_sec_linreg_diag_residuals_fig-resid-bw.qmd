@@ -3,6 +3,7 @@
 :::{#fig-bw-resids1-c2}
 
 ```{r}
+#| fig-alt: "Scatter plots of birthweight against gestational age in two panels, one for each sex. Each panel has a rising fitted line, and a dotted vertical segment joins each point to the line."
 plot1_interact +
   facet_wrap(~sex) +
   geom_segment(
@@ -18,12 +19,13 @@ plot1_interact +
   )
 ```
 
-[fitted values](Linear-models-overview.qmd#def-fitted-value)
+[fitted values](#def-fitted-value)
 
 :::
 
 :::{#fig-resids-intxn-bw}
 ```{r}
+#| fig-alt: "Scatter plots of residuals against gestational age in two panels, one for each sex. A dotted vertical segment joins each point to the horizontal line at 0, and points lie on both sides of the line."
 
 bw <- bw |>
   mutate(
@@ -61,6 +63,6 @@ print(plot_bw_resid + facet_wrap(~sex))
 
 :::
 
-Fitted values and residuals for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
+Fitted values and residuals for [interaction](#def-interaction) model for `birthweight` data
 
 :::

@@ -1,0 +1,11 @@
+::::{#def-tricube-kernel}
+#### Tricube kernel
+
+<!-- wiktionary-link: allow: the cited article gives the formula of this weight function -->
+The **tricube kernel** is the function
+that gives weight 1 to $u = 0$,
+less weight to a $u$ with a larger [absolute value](@mds:def-absolute-value) $\abs{u}$,
+and weight 0 once $\abs{u}$ reaches 1 [@wikipedia_local_regression]:
+
+$$K(u) \eqdef (1 - \abs{u}^3)^3 \indicp{\abs{u} \le 1}$$ {#eq-tricube-kernel}
+::::

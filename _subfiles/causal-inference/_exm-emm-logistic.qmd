@@ -1,8 +1,8 @@
 :::{#exm-emm-logistic}
 #### A logistic model without an interaction term
 
-We fit a [logistic regression model](logistic-regression.qmd#def-logistic-regression) for CHD in the WCGS,
-with smoking and age as [covariates](Intro-to-GLMs.qmd#def-predictors) and no [interaction term](Intro-to-GLMs.qmd#def-interaction-term):
+We fit a [logistic regression model](#def-logistic-regression) for CHD in the WCGS,
+with smoking and age as [covariates](#def-predictors) and no [interaction term](#def-interaction-term):
 
 ```{r}
 #| label: emm-wcgs-logistic
@@ -39,13 +39,13 @@ emm_ends <- emm_grid |>
 ```
 
 In this model,
-smoking multiplies the [odds](binary-outcome-associations.qmd#def-odds) of CHD by the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor at every age,
+smoking multiplies the [odds](#def-odds) of CHD by the same [estimated](@sds:def-estimate) factor at every age,
 `r sprintf("%.2f", exp(coef(emm_fit)[["smokerSmokers"]]))`.
-So age does not modify the [odds ratio](binary-outcome-associations.qmd#def-OR).
-The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](binary-outcome-associations.qmd#def-risk-epi) behave differently.
+So age does not modify the [odds ratio](#def-OR).
+The [fitted](@sds:def-fitted-model) [risks](#def-risk-epi) behave differently.
 Between ages `r min(emm_grid$age)` and `r max(emm_grid$age)`,
-the [risk difference](binary-outcome-associations.qmd#def-RD) rises from `r emm_ends$rd[1]` to `r emm_ends$rd[2]`,
-and the [risk ratio](binary-outcome-associations.qmd#def-RR) falls from `r sprintf("%.2f", emm_ends$rr[1])` to `r sprintf("%.2f", emm_ends$rr[2])`.
+the [risk difference](#def-RD) rises from `r emm_ends$rd[1]` to `r emm_ends$rd[2]`,
+and the [risk ratio](#def-RR) falls from `r sprintf("%.2f", emm_ends$rr[1])` to `r sprintf("%.2f", emm_ends$rr[2])`.
 @fig-emm-logistic shows the widening gap.
 
 ::::{#fig-emm-logistic}
@@ -72,8 +72,8 @@ ggplot2::ggplot(emm_grid) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](binary-outcome-associations.qmd#def-risk-epi) for smokers and nonsmokers move apart as age increases,
-although the [logistic model](logistic-regression.qmd#def-logistic-regression) has no [interaction term](Intro-to-GLMs.qmd#def-interaction-term).
+The [fitted](@sds:def-fitted-model) [risks](#def-risk-epi) for smokers and nonsmokers move apart as age increases,
+although the [logistic model](#def-logistic-regression) has no [interaction term](#def-interaction-term).
 The shaded regions are [pointwise 95% confidence bands](@sds:def-confidence-interval).
 
 ::::

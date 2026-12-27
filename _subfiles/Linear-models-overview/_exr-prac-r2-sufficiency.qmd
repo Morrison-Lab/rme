@@ -11,15 +11,15 @@ Explain briefly whether a large $R^2$ is sufficient to conclude the model is cor
 ::: {.solution}
 
 No: a large $R^2$ is not sufficient to conclude the model is correct. <!-- check-term-links: allow: "sufficient" is ordinary English here -->
-A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained,
+A high $R^2$ indicates good fit in terms of [variance](@pds:def-variance) explained,
 but does not guarantee the model is correctly specified.
 For example:
 
 - The true relationship may be nonlinear,
   and a high $R^2$ can still be achieved with a linear model over a limited range.
-- Important [confounders](causal-inference.qmd#def-confounder) or interaction terms may be omitted.
-- The [residuals](linear-model-diagnostics.qmd#def-resid-fitted) may violate the model assumptions
-  (non-normality, [heteroscedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked), dependence),
+- Important [confounders](#def-confounder) or [interaction terms](#def-interaction-term) may be omitted. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+- The [residuals](#def-resid-fitted) may violate the model assumptions <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+  (non-normality, [heteroscedasticity](@pds:def-heterosked), dependence),
   which would invalidate inference even with high $R^2$.
 
 :::

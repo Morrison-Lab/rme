@@ -1,7 +1,7 @@
 :::{#exm-radon-map}
 #### Radon in the counties of Minnesota
 
-The [radon data](intro-multilevel-models.qmd#exm-radon-data) hold `r nrow(radon)` houses in `r nrow(counties)` counties.
+The [radon data](#exm-radon-data) hold `r nrow(radon)` houses in `r nrow(counties)` counties.
 Basement readings run higher than first-floor readings,
 so we compare each house with all houses measured on the same floor.
 A county's relative radon is the [mean](@sds:def-sample-mean) [natural log](@mds:def-natural-log) of radon in its houses,

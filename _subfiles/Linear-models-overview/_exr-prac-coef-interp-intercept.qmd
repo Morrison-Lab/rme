@@ -3,7 +3,7 @@
 (adapted from @kleinbaum2014applied, Chapters 5--6, and @vittinghoff2e, Chapter 4)
 
 Let $\mean(a, c) \eqdef \condE{\Outvar}{A=a, C=c}$.
-Consider the [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+Consider the [linear regression model](#def-lm-general-form)
 
 $$
 \mean(a, c) = \regcoef_0 + \regcoef_A a + \regcoef_C c,

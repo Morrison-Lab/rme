@@ -2,6 +2,11 @@
 
 ```{r}
 #| code-fold: true
+#| fig-alt: >
+#|   The logit function rises from left to right as p goes from 0 to 1.
+#|   It crosses 0 at p = 0.5.
+#|   It is steep near both ends, where arrows show
+#|   that it goes to minus infinity at 0 and to infinity at 1.
 
 odds <- function(pi) pi / (1 - pi)
 
@@ -21,6 +26,8 @@ logit_plot <-
 print(logit_plot)
 ```
 
-The [logit function](#def-logit-fn)
+The [logit function](#def-logit-fn) $\logitf{\prob}$.
+It is 0 at $\prob = 0.5$.
+It takes every value from $-\infty$ to $\infty$.
 
 :::

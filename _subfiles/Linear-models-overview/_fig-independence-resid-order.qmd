@@ -1,0 +1,22 @@
+::: {#fig-independence-resid-order}
+
+```{r}
+#| label: independence-resid-order-plot
+#| code-fold: true
+#| fig-alt: "Line plot of 120 residuals in observation order, with a dashed line at 0. The line stays on one side of 0 for long runs, such as mostly above 0 from about observation 7 to 34 and mostly below 0 from about 36 to 68."
+serial_dep_exm |>
+  dplyr::mutate(resid = resid(serial_dep_exm_lm)) |>
+  ggplot() +
+  aes(x = time_index, y = resid) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_line(color = "steelblue") +
+  theme_classic() +
+  labs(
+    x = "Observation order",
+    y = "Residual"
+  )
+```
+
+[Residuals](#def-resid-fitted) versus [observation](@sds:def-observation) order for simulated [data](@sds:def-data-set) with [AR(1) errors](#def-autoregressive-errors)
+
+:::
