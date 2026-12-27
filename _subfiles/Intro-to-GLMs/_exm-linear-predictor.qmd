@@ -1,0 +1,52 @@
+:::{#exm-linear-predictor}
+#### Computing a linear predictor
+
+Suppose a [regression model](#def-regression-model) has one [covariate](#def-predictors), dose $\predvar$,
+with [coefficients](#def-linear-predictor) $\b_0 = -60$ and $\b_1 = 34$.
+At dose $\predvar = 1.8$:
+
+$$
+\ba
+\lincomp(1.8)
+&= \b_0 + \b_1 \cdot 1.8
+&& \text{(definition of } \lincomp\text{, with } p = 1\text{)}
+\\ &= -60 + 34 \cdot 1.8
+&& \text{(substitute the coefficients)}
+\\ &= -60 + 61.2
+&& \text{(multiply)}
+\\ &= 1.2
+&& \text{(add)}
+\ea
+$$ {#eq-exm-linear-predictor}
+
+@fig-linear-predictor-dose shows this [linear predictor](#def-linear-predictor) as the dose rises.
+
+::: {#fig-linear-predictor-dose}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >-
+#|   A straight line rising from about -2.5 at dose 1.69
+#|   to about 4 at dose 1.88,
+#|   with a point at dose 1.8 and height 1.2.
+doses <- tibble::tibble(dose = c(1.69, 1.8, 1.88)) |>
+  dplyr::mutate(eta = -60 + 34 * dose)
+
+dose_of_interest <- doses |>
+  dplyr::filter(dose == 1.8)
+
+doses |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = dose, y = eta) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = dose_of_interest, size = 3) +
+  ggplot2::labs(x = "Dose", y = "Linear predictor") +
+  ggplot2::theme_bw()
+```
+
+The [linear predictor](#def-linear-predictor) with [coefficients](#def-linear-predictor) $\b_0 = -60$ and $\b_1 = 34$.
+The [point](@lads:def-real-coordinate-space) marks dose 1.8, where the linear predictor is 1.2.
+
+:::
+
+:::

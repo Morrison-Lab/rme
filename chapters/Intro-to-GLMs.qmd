@@ -241,6 +241,30 @@ What is the general structure of a generalized linear model?
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Intro-to-GLMs/_exm-linear-predictor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_thm-linear-predictor-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-linear-predictor-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-linear-predictor-linear-in-coefficients.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-linear-predictor-transformed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-not-linear-predictor.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Intro-to-GLMs/_def-link-function.qmd >}}
 
 {{< slidebreak >}}
