@@ -14,12 +14,14 @@ The QQ plot is still usable:
 when the number of observations at each covariate pattern is large,
 the grouped residuals should be approximately Gaussian.
 
-In that panel, `plot()` draws the [absolute values](@mds:def-absolute-value) of the standardized [deviance residuals](#def-deviance-residual-logistic),
-so the horizontal axis shows [quantiles](@pds:def-quantile-function) of the absolute value of a [standard Gaussian](@pds:def-std-normal) variable.
+For a [generalized linear model](#def-glm), the QQ panel of `plot()` draws the [absolute values](@mds:def-absolute-value) of the standardized [deviance residuals](#def-deviance-residual-logistic),
+so the horizontal axis shows [quantiles](@pds:def-quantile-function) of the absolute value of a [standard Gaussian](@pds:def-std-normal) variable
+(see the [help page for `plot.lm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/plot.lm.html)).
 
 We use `plot()` here instead of `ggfortify::autoplot()`,
 because `autoplot()` mis-scales two panels for grouped [data](@sds:def-data-set).
-In its QQ and scale-location panels, it multiplies each residual by the [square root](@mds:def-square-root) of the number of observations in that covariate pattern.
+In its QQ and scale-location panels, it multiplies each residual by the [square root](@mds:def-square-root) of the number of observations in that covariate pattern
+(see `.wresid` in [its source code](https://github.com/sinhrks/ggfortify/blob/master/R/fortify_stats_lm.R)).
 
 :::
 
