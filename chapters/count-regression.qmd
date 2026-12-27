@@ -182,6 +182,10 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_def-pois-deviance-residual.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/count-regression/_thm-pois-deviance-residual.qmd >}}
 
 {{< slidebreak >}}
