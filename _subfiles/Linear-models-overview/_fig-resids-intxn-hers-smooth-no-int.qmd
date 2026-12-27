@@ -1,0 +1,19 @@
+::: {#fig-resids-intxn-hers-smooth-no-int}
+
+```{r}
+#| label: resids-intxn-hers-smooth-no-int-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of residuals against fitted values with a red line at 0 and a blue smooth curve. The curve falls steadily from about 45 to -45 mg/dL and crosses the red line near a fitted value of 142."
+library(ggfortify)
+hers_lm_no_int |>
+  update(na.action = na.omit) |>
+  autoplot(
+    which = 1,
+    ncol = 1
+  ) +
+  geom_hline(yintercept = 0, col = "red")
+```
+
+[Residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value) for the [interaction](#def-interaction) model of the `hers` [data](@sds:def-data-set), without an [intercept term](@mds:def-intercept), with a LOESS smooth in blue
+
+:::
