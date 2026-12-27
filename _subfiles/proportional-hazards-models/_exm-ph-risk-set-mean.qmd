@@ -3,7 +3,7 @@
 
 <!-- no-figure: three fractions -->
 
-In @exm-ph-partial-loglik, only the exposed subjects [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) add to the weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
+In @exm-ph-partial-loglik, only the exposed subjects [at risk](#def-number-at-risk) add to the weighted [sum](@mds:def-summation),
 so the [risk-set covariate mean](#def-ph-risk-set-mean) is the exposed subjects' share of the [risk-set score total](#def-ph-risk-set-score):
 
 $$
@@ -13,6 +13,6 @@ $$
 $$ {#eq-cox-four-means}
 
 If exposure has no effect ($\regcoef = 0$), the first mean is $1/2$,
-the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the four subjects who are exposed.
-If exposure doubles the [hazard](intro-to-survival-analysis.qmd#def-hazard), it is $2/3$.
+the [proportion](@mds:def-proportion) of the four subjects who are exposed.
+If exposure doubles the [hazard](#def-hazard), it is $2/3$.
 :::

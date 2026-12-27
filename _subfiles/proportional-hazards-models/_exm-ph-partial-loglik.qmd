@@ -3,12 +3,12 @@
 
 <!-- no-figure: the figure of this function is in exm-ph-partial-score, beside the estimate it determines -->
 
-@tbl-cox-four lists four subjects and one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
+@tbl-cox-four lists four subjects and one [covariate](@sds:def-covariate),
 which is 1 for exposed subjects and 0 for unexposed subjects.
 
 :::{#tbl-cox-four}
 
-| Subject | Years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) | Failed? | Exposed? |
+| Subject | Years of [follow-up](@mds:def-follow-up) | Failed? | Exposed? |
 |:-------:|:------------------:|:-------:|:--------:|
 | A       | 2                  | yes    | 1        |
 | B       | 4                  | yes    | 0        |
@@ -19,9 +19,9 @@ Follow-up of four subjects
 
 :::
 
-Exposed subjects have [risk score](proportional-hazards-models.qmd#def-risk-score) $\ef{\regcoef}$,
+Exposed subjects have [risk score](#def-risk-score) $\ef{\regcoef}$,
 and unexposed subjects have risk score 1.
-At year 2, all four subjects are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+At year 2, all four subjects are [at risk](#def-number-at-risk).
 At year 4, B, C, and D are still at risk.
 At year 5, only C and D are.
 So the [risk-set score totals](#def-ph-risk-set-score) are
