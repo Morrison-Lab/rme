@@ -1,8 +1,14 @@
 :::{#thm-h-logS}
 
-#### transform survival to hazard
+#### The hazard is minus the derivative of the log of survival
 
-$$\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$$
+Suppose that the [event](@pds:def-event) time $T$ is a [continuous random variable](@pds:def-continuous-rv)
+whose [density function](@pds:def-pdf) is [continuous at](@mds:def-continuous) time $t$.
+Suppose also that some people survive past time $t$.
+Then the [hazard](#def-hazard) at time $t$ is the [derivative](@mds:def-derivative)
+of minus the [logarithm](@mds:def-natural-log) of the [survival function](#def-surv-fn):
+
+$$\haz(t) = \dif{}{t}\cb{-\log{\surv(t)}}$$ {#eq-h-logS}
 :::
 
 ---
@@ -11,11 +17,16 @@ $$\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$$
 $$
 \begin{aligned}
 \haz(t)
-&= \frac{f(t)}{\surv(t)}\\
-&= \frac{-S'(t)}{\surv(t)}\\
-&= -\frac{S'(t)}{\surv(t)}\\
-&=-\deriv{t}\log{\surv(t)}\\
-&=\deriv{t}\cb{-\log{\surv(t)}}
+&= \frac{\pdf(t)}{\surv(t)}
+\\ &\quad \text{(hazard equals density over survival)}
+\\ &= \frac{-\surv'(t)}{\surv(t)}
+\\ &\quad \text{(the density is minus the derivative of survival)}
+\\ &= -\frac{\surv'(t)}{\surv(t)}
+\\ &\quad \text{(move the minus sign out)}
+\\ &= -\dif{}{t}\log{\surv(t)}
+\\ &\quad \text{(chain rule for a logarithm, read backward)}
+\\ &= \dif{}{t}\cb{-\log{\surv(t)}}
+\\ &\quad \text{(move the minus sign in)}
 \end{aligned}
-$$
+$$ {#eq-prf-h-logS}
 ::::
