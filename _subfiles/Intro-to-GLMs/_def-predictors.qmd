@@ -1,9 +1,14 @@
 :::{#def-predictors}
-
 #### Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)
+<!-- local-definition-ok: rme defines the predictors by their place in a regression model and lists each field's name for them; sds defines a covariate and a feature for prediction models -->
+<!-- def-prose-ok: the predictors are named by their role in the model; no formula defines them -->
 
-The **predictor variables** in a regression model are the conditioning variables
-defining subpopulations among which the outcome distribution might vary.
+The **predictor variables** in a [regression model](#def-regression-model) are the conditioning variables
+defining [subpopulations](@sds:def-population) among which the [distribution](@pds:def-distribution)
+of the [outcome](#def-outcome) might vary
+[@wiktionary_predictor_variable;
+@wikipedia_dependent_independent_variables].
+They are the variables on the right-hand side of the "|" ("pipe") symbol.
 
 Predictors are also called
 **regressors**,
@@ -14,13 +19,13 @@ Predictors are also called
 **exposure variables**,
 **input variables**,
 **exogenous variables**,
-**candidate variables** (@dunn2018generalized),
-**carriers** (@dunn2018generalized),
+**candidate variables**,
+**carriers**,
 **manipulated variables**,
 or
 **features**
-and are typically denoted $\vX$.
-^[The "~" ("tilde") symbol in the notation $\vX$ indicates that $\vX$ is a vector.
+and are typically denoted $\vPredvar$.
+^[The "~" ("tilde") symbol in the notation $\vPredvar$ indicates that $\vPredvar$ is a [column vector](@lads:def-column-vector).
 See [the notation page of the lab's math notes](https://morrison-lab.github.io/mds/notation.html) for a table of notation used in these notes.]
-
+The names *candidate variables* and *carriers* are from @dunn2018generalized.
 :::
