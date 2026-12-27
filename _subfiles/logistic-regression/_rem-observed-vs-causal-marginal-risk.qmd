@@ -15,15 +15,19 @@ $$
 \ba
 \text{observed: } \quad \pi(a)
 &= \condPr{\Outvar = 1}{\red{A = a}}
-&&= \condE{\teal{\pi(a, Z)}}{\red{A = a}}
-&&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\condp{z}{a}}\, dz
+\\
+&= \condE{\teal{\pi(a, Z)}}{\red{A = a}}
+\\
+&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\condp{z}{a}}\, dz
 \\
 \text{causal: } \quad \pi_a
 &= \Prf{\red{\Outvar^a} = 1}
-&&= \E{\teal{\pi(a, Z)}}
-&&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\pf{z}}\, dz
+\\
+&= \E{\teal{\pi(a, Z)}}
+\\
+&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\pf{z}}\, dz
 \ea
-$$
+$$ {#eq-observed-vs-causal-marginal-risk}
 
 The [observed marginal risk](#def-observed-marginal-risk) $\pi(a)$ (@thm-observed-marginal-risk)
 weights $\teal{\pi(a, z)}$ by the covariate distribution
