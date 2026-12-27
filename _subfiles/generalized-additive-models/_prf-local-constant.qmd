@@ -24,7 +24,7 @@ $$
 \\ a &= \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
 && \text{(divide by } 2 \textstyle\sumin w_i > 0\text{)}
 \ea
-$$
+$$ {#eq-local-constant-minimizer}
 
 The second derivative $Q''(a) = 2\sum_{i=1}^n w_i$ is positive,
 so this stationary point is the minimizer.

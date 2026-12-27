@@ -1,5 +1,6 @@
 ::::{#exr-backfitting}
 
+<!-- check-literal-math-letters: allow -->
 The **backfitting algorithm** [@hastie2009esl2e, §9.1.1] fits an additive model
 $\Outvar = \a + \sumto{j}{p} f_j(\Predvar_j) + \eps$ by iteratively smoothing partial residuals. <!-- check-term-links: allow: ordinary English in an exercise statement -->
 Consider $p=2$ [predictors](#def-predictors) with linear component smoothers $\est{f_j}(\Predvar_j) = \eb_j \Predvar_j$. <!-- check-term-links: allow: ordinary English in an exercise statement -->

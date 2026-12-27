@@ -3,7 +3,7 @@
 #### Smoothing spline with an infinite penalty is the least-squares line
 
 Let $(x_1, y_1), \ldots, (x_n, y_n)$ be data with at least two distinct values of $x_i$.
-For $\l \ge 0$, let $\est{g}_\l$ be the smoothing spline that minimizes
+For $\l \ge 0$, let $\est{g}_\l$ be the [smoothing spline](#def-smoothing-spline) that minimizes
 
 $$
 \sumin \sqf{\devof{\outvari}{g(\predvari)}} + \l \int_{t=-\infty}^{\infty} \sqf{g^{\prime\prime}(t)} \, dt

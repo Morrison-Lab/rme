@@ -2,7 +2,10 @@
 #### What counts as a smooth function
 
 A "smooth function" in practice means a regression spline,
-smoothing spline, or other smoother --- anything that can be written
-as a basis expansion $f_j(\predvar_j) = \sumto{k}{K_j} \b_{jk} b_{jk}(\predvar_j)$ with
+smoothing spline, or other smoother --- anything that has the form of
+a [basis expansion](#def-basis-expansion)
+<!-- check-literal-math-letters: allow -->
+<!-- check-macro-expansions: allow: b_{jk} is a basis function, not a matrix entry -->
+$f_j(\predvar_j) = \sumto{k}{K_j} \b_{jk} b_{jk}(\predvar_j)$ with
 the coefficients $\b_{jk}$ estimated jointly across all predictors.
 ::::
