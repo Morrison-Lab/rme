@@ -3,10 +3,10 @@
 
 <!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited Wikipedia article defines the estimator -->
 
-Take [outcomes](Intro-to-GLMs.qmd#def-outcome) $\vOutvar$ with mean $\mX \vb$,
-as in a [linear regression model](Linear-models-overview.qmd#def-lm-general-form),
+Take [outcomes](#def-outcome) $\vOutvar$ with mean $\mX \vb$,
+as in a [linear regression model](#def-lm-general-form),
 where the [design matrix](@sds:def-design-matrix) $\mX$ has [full column rank](@lads:def-full-column-rank)
-and $\vb$ holds the $p + 1$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+and $\vb$ holds the $p + 1$ [coefficients](#def-linear-predictor).
 Let the [errors](@pds:def-deviation-pop-mean) $\vNoise$ have any [covariance matrix](@pds:def-cov-vec-x) $\covmat$ with an [inverse](@lads:def-matrix-inverse),
 so they need not be [independent](@pds:def-indpt) or have equal [variances](@pds:def-variance).
 **Generalized least squares** (**GLS**) [estimates](@sds:def-estimate) $\vb$ by

@@ -3,7 +3,7 @@
 
 At each time $t_i$ at which more than one of the subjects has an event,
 let $d_i$ be the number of events at that time, $D_i$ the set of
-subjects with events at that time, and let $s_i$ be a [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector)
+subjects with events at that time, and let $s_i$ be a [covariate vector](@sds:def-slr-covariate-vector)
 for an artificial subject obtained by adding up the covariate values for
 the subjects with an event at time $t_i$.
 Let
@@ -78,7 +78,7 @@ $$
 $$
 :::
 
-as the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) got smaller with each failure.
+as the [risk set](#def-risk-set) got smaller with each failure.
 The exact method roughly averages the results for the six possible orderings of the failures.
 
 #### Example: Efron's method

@@ -1,7 +1,7 @@
-A [hazard](intro-to-survival-analysis.qmd#def-hazard) at time $t$ describes only the people who are still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at time $t$.
-A treatment that causes [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) also changes who is still at risk.
+A [hazard](#def-hazard) at time $t$ describes only the people who are still [at risk](#def-number-at-risk) at time $t$.
+A treatment that causes [events](@pds:def-event) also changes who is still at risk.
 So even in a [randomized experiment](causal-inference.qmd#sec-causal-rct),
-a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) after baseline compares two groups
+a [hazard ratio](#def-hazard-ratio) after baseline compares two groups
 that may no longer be alike
 [@hernan2010hazards].
 
@@ -17,7 +17,7 @@ that may no longer be alike
 
 {{< include _subfiles/proportional-hazards-models/_def-depletion-susceptibles.qmd >}}
 
-@hernan2010hazards calls the result a "built-in selection bias" <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio):
+@hernan2010hazards calls the result a "built-in selection bias" <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the [hazard ratio](#def-hazard-ratio):
 a hazard ratio at time $t$ selects the people who survived to time $t$,
 and the treatment affects that selection.
 
