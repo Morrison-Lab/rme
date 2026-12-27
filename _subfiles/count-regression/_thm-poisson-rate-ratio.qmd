@@ -3,11 +3,11 @@
 <!-- local-definition-ok: restates the sds theorem (https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio) with this chapter's linear predictor in place of the log rate (rme#1523) -->
 
 In a Poisson regression model (@def-poisson-reg),
-suppose covariate $x_j$ enters the linear predictor $\eta(\vx)$
-only through the single term $\b_j x_j$
-(no interactions or transformations involving $x_j$).
+suppose covariate $\predvar_j$ enters the linear predictor $\eta(\vx)$
+only through the single term $\b_j \predvar_j$
+(no interactions or transformations involving $\predvar_j$).
 Let $\vx$ and $\vxs$ be two covariate patterns
-that are identical except that $x_j = a$ and $x^*_j = b$.
+that are identical except that $\predvar_j = a$ and $\predvar^*_j = b$.
 Then
 
 $$\rateratio(\vx : \vxs) = \expf{\b_j (a - b)}$$ {#eq-poisson-rate-ratio}
@@ -15,33 +15,33 @@ $$\rateratio(\vx : \vxs) = \expf{\b_j (a - b)}$$ {#eq-poisson-rate-ratio}
 and for any common exposure magnitude $t > 0$,
 the ratio of expected counts equals the same rate ratio:
 
-$$\frac{\mu(\vx, t)}{\mu(\vxs, t)} = \rateratio(\vx : \vxs)$$
+$$\frac{\mean(\vx, t)}{\mean(\vxs, t)} = \rateratio(\vx : \vxs)$$ {#eq-poisson-mean-ratio}
 
 :::
 
 ::: proof
-Because $\vx$ and $\vxs$ agree on every covariate except $x_j$,
-every term of $\eta(\vx)$ except $\b_j x_j$ is shared with $\eta(\vxs)$:
+Because $\vx$ and $\vxs$ agree on every covariate except $\predvar_j$,
+every term of $\eta(\vx)$ except $\b_j \predvar_j$ is shared with $\eta(\vxs)$:
 
 $$
 \ba
 \eta(\vx) - \eta(\vxs)
-&= \paren{\b_0 + \b_1 x_1 + \lds + \red{\b_j a} + \lds + \b_p x_p} \\
-&\phantom{={}} - \paren{\b_0 + \b_1 x_1 + \lds + \red{\b_j b} + \lds + \b_p x_p}
+&= \paren{\b_0 + \b_1 \predvar_1 + \lds + \red{\b_j a} + \lds + \b_p \predvar_p} \\
+&\phantom{={}} - \paren{\b_0 + \b_1 \predvar_1 + \lds + \red{\b_j b} + \lds + \b_p \predvar_p}
 && \text{(substitute the linear predictor)} \\
 &= \red{\b_j a} - \red{\b_j b}
 && \text{(cancel the shared terms)} \\
 &= \red{\b_j (a - b)}
 && \text{(factor out } \b_j \text{)}
 \ea
-$$
+$$ {#eq-poisson-rate-ratio-lincomp}
 
 Then the rate ratio is:
 
 $$
 \ba
 \rateratio(\vx : \vxs)
-&= \frac{\lambda(\vx)}{\lambda(\vxs)}
+&= \frac{\rate(\vx)}{\rate(\vxs)}
 && \text{(definition of rate ratio)} \\
 &= \frac{\expf{\eta(\vx)}}{\expf{\eta(\vxs)}}
 && \text{(Poisson regression rate function)} \\
@@ -50,20 +50,20 @@ $$
 &= \expf{\b_j (a - b)}
 && \text{(substitute the difference of linear predictors)}
 \ea
-$$
+$$ {#eq-poisson-rate-ratio-steps}
 
 For the expected counts at a common exposure $t > 0$:
 
 $$
 \ba
-\frac{\mu(\vx, t)}{\mu(\vxs, t)}
-&= \frac{\lambda(\vx) \cdot t}{\lambda(\vxs) \cdot t}
+\frac{\mean(\vx, t)}{\mean(\vxs, t)}
+&= \frac{\rate(\vx) \cdot t}{\rate(\vxs) \cdot t}
 && \text{(Poisson regression mean function)} \\
-&= \frac{\lambda(\vx)}{\lambda(\vxs)}
+&= \frac{\rate(\vx)}{\rate(\vxs)}
 && \text{(cancel } t > 0 \text{)} \\
 &= \rateratio(\vx : \vxs)
 && \text{(definition of rate ratio)}
 \ea
-$$
+$$ {#eq-poisson-mean-ratio-steps}
 
 :::

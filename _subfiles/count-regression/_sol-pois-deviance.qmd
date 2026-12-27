@@ -1,6 +1,6 @@
 :::{#sol-pois-deviance}
 Let $\llik_{\text{full}}(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model),
-and let $\emean_\iobs$, which @thm-pois-deviance-residual calls $\ey_\iobs$, be the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the observation in the [Poisson regression model](#def-poisson-reg).
+and let $\emean_\iobs$ be the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the observation in the [Poisson regression model](#def-poisson-reg).
 As in that result, $\outvar_\iobs \logf{\outvar_\iobs / \emean_\iobs}$ is taken to be 0 when $\outvar_\iobs = 0$.
 
 $$

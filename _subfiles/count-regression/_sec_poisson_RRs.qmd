@@ -1,13 +1,13 @@
-Applying the [general procedure for interpreting a regression coefficient](Linear-models-overview.qmd#def-coef-interp-procedure) to the log-rate linear predictor $\eta(\vx) = \logf{\lambda(\vx)}$ shows that $\b_j$ is the difference in log-rates per one-unit increase in $x_j$, holding all other covariates fixed (and equal to their reference values when interactions are present).
+Applying the [general procedure for interpreting a regression coefficient](Linear-models-overview.qmd#def-coef-interp-procedure) to the log-rate linear predictor $\eta(\vx) = \logf{\rate(\vx)}$ shows that $\b_j$ is the difference in log-rates per one-unit increase in $\predvar_j$, holding all other covariates fixed (and equal to their reference values when interactions are present).
 
 ::: notes
 Differences on the log-rate scale become ratios on the rate scale,
 because exponentiating a difference yields a quotient:
 :::
 
-$$\exp{a-b} = \frac{\exp{a}}{\exp{b}}$$
+$$\expf{a - b} = \frac{\expf{a}}{\expf{b}}$$ {#eq-exp-difference}
 
-(recall from [Algebra 2](https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum))
+(recall from [Algebra 2](@mds:cor-exp-sum))
 
 So Poisson regression coefficients are naturally interpreted through rate ratios.
 

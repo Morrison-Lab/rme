@@ -1,8 +1,8 @@
 :::{#exm-pois-deviance-residual}
 #### Residuals for two observations
 
-Suppose an observation has $y_i = 5$ events
-and fitted mean $\ey_i = 2.5$.
+Suppose an observation has $\outvar_i = 5$ events
+and fitted mean $\emean_i = 2.5$.
 Its Pearson residual is
 
 $$
@@ -33,9 +33,9 @@ d_i
 &\approx 1.390
 && \text{(square root)}
 \ea
-$$
+$$ {#eq-exm-pois-deviance-residual}
 
-An observation with $y_i = 0$ and the same fitted mean
+An observation with $\outvar_i = 0$ and the same fitted mean
 has Pearson residual $-2.5 / \sqrt{2.5} \approx -1.581$
 and deviance residual
 
@@ -43,13 +43,13 @@ $$
 \ba
 d_i
 &= \signt(0 - 2.5) \sqrt{2\sb{0 - (0 - 2.5)}}
-&& \text{(deviance residual formula with } y_i = 0 \text{)} \\
+&& \text{(deviance residual formula with } \outvar_i = 0 \text{)} \\
 &= -\sqrt{5}
 && \text{(} \signt(-2.5) = -1 \text{; simplify)} \\
 &\approx -2.236
 && \text{(square root)}
 \ea
-$$
+$$ {#eq-exm-pois-deviance-residual-zero}
 
 The two Pearson residuals have equal magnitude,
 but the deviance residuals do not.

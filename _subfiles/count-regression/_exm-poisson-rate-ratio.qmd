@@ -1,8 +1,10 @@
 :::{#exm-poisson-rate-ratio}
 #### Rate ratio for a ten-year age difference
 
+<!-- no-figure: the example is a short calculation from one coefficient -->
+
 Suppose a Poisson regression model for emergency-room visits
-includes age in years, $x_1$,
+includes age in years, $\predvar_1$,
 with coefficient $\b_1 = 0.03$
 and no interactions involving age.
 By @thm-poisson-rate-ratio with $a = 60$ and $b = 50$,
@@ -11,7 +13,7 @@ with the same values of every other covariate is:
 
 $$
 \ba
-\rateratio(x_1 = 60 : x_1 = 50)
+\rateratio(60 : 50)
 &= \expf{\b_1 (60 - 50)}
 && \text{(rate ratio theorem)} \\
 &= \expf{0.03 \cdot 10}
@@ -21,7 +23,7 @@ $$
 &\approx 1.350
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-exm-poisson-rate-ratio}
 
 A one-year age difference instead gives
 $\expf{0.03} \approx 1.030$,
