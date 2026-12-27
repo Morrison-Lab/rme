@@ -1,0 +1,14 @@
+:::{#exm-independent-truncation}
+#### Two reasons for a late referral
+
+<!-- no-figure: the example contrasts two reasons for the entry time, with no data -->
+
+Suppose that patients reach a referral center late because the center has a long waiting list,
+and that the list is in order of arrival.
+The length of the wait then has nothing to do with how long a patient will live,
+so the truncation is [independent](#def-independent-truncation).
+
+Suppose instead that doctors refer patients whose condition gets worse.
+The entry time then says something about the time of death,
+and the truncation is not independent.
+:::
