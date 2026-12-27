@@ -31,8 +31,8 @@ A richer zero-inflation submodel is poorly identified here.
 With the [negative binomial](@pds:def-nb) in particular,
 the overdispersion parameter and the zero-inflation component
 both compete to explain the excess zeros.
-So adding several [covariates](@sds:def-covariate) to the submodel makes the [logistic](logistic-regression.qmd#def-logistic-regression) fit
-*separate*: its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) diverge and the exponentiated estimates
-([odds ratios](binary-outcome-associations.qmd#def-OR)) run off to $\pm\infty$.
+So adding several [covariates](@sds:def-covariate) to the submodel makes the [logistic](#def-logistic-regression) fit
+*separate*: its [coefficients](#def-linear-predictor) diverge and the exponentiated estimates
+([odds ratios](#def-OR)) run off to $\pm\infty$.
 Keeping the submodel small avoids that.
 :::

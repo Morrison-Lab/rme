@@ -1,5 +1,5 @@
 In @tbl-needles-count-aic, the three [negative binomial models](#def-nb-reg) have nearly equal [AIC](@sds:def-aic) values,
-and all three fit much better than the three [Poisson models](count-regression.qmd#def-poisson-reg).
+and all three fit much better than the three [Poisson models](#def-poisson-reg).
 These [data](@sds:def-data-set) therefore do not favor either account of the zeros:
 the plain [negative binomial](@pds:def-nb) model already allows enough of them.
 The choice between them has to come from the question that we want to answer.
