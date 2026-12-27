@@ -1722,7 +1722,8 @@ D = 2\sum_{k=1}^q
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><h3 id="dags-for-variable-selection">DAGs for variable selection</h3>
+      }</style></aside></section><section id="dags-for-variable-selection" class="slide level2" data-number="2.1"><h2>
+<span class="header-section-number">2.1</span> DAGs for variable selection</h2>
 <p>For explanatory models, variable inclusion should not rely on automated algorithms alone. Directed acyclic graphs (DAGs) can help us encode substantive assumptions about which variables are <a href="../chapters/causal-inference.html#def-confounder">confounders</a>, <a href="../chapters/causal-inference.html#def-mediator">mediators</a>, or <a href="../chapters/causal-inference.html#def-collider">colliders</a>.</p>
 <p>In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression models</a> within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.</p>
 <p>In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise</a>, <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
@@ -1799,7 +1800,8 @@ Figure&nbsp;8: DAG for the salmonellosis and weather example.
 <p>Likewise, season may cause both temperature and rainfall, but if season has no direct path to salmonellosis beyond those weather variables, including season can obscure interpretation of the proximal weather effects <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
 <p>Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
 </div>
-<h3 id="mean-squared-error">Mean squared error</h3>
+</section><section id="mean-squared-error" class="slide level2" data-number="2.2"><h2>
+<span class="header-section-number">2.2</span> Mean squared error</h2>
 <p>We might want to minimize the <strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-mse">population mean squared error (pMSE)</a></strong>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[(y-\hat y)^2\right]\mathclose{}}\)</span>, for new observations that weren’t in our data set when we fit the model.</p>
 <p>Unfortunately, <span id="eqn-06d3ef91" class="equation-anchor-auto"><span class="math display">\[\frac{1}{n}\sum_{i=1}^n (y_i-\hat y_i)^2\]</span></span> gives a biased estimate of <span class="math inline">\({\mathbb{E}\mathopen{}\left[(y-\hat y)^2\right]\mathclose{}}\)</span> for new data. If we want an <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased</a> estimate, we will have to be clever.</p>
 <p>This optimism in sample fit is one reason that <span class="math inline">\(R^2\)</span> is not enough for model selection. <span class="math inline">\(R^2\)</span> does not decrease as we add explanatory variables, even when those variables do not improve out-of-sample prediction. Selecting a model by maximizing <span class="math inline">\(R^2\)</span> alone can lead to <a href="../chapters/predictor-selection.html#def-overfitting">overfitting</a>, since <span class="math inline">\(R^2\)</span> does not penalize this non-decreasing property.</p>
@@ -1824,8 +1826,8 @@ y_{\text{test},i} -
 \sum_{i \in \text{test set}} (\hat e_{i,\text{test}})^2
 }
 \]</span></span></p>
-</section><section id="trainvalidationtest-splits" class="slide level2" data-number="2.1"><h2>
-<span class="header-section-number">2.1</span> Train/validation/test splits</h2>
+</section><section id="trainvalidationtest-splits" class="slide level2" data-number="2.3"><h2>
+<span class="header-section-number">2.3</span> Train/validation/test splits</h2>
 <p>In many applications, we split the data into training, validation, and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-test-set">test sets</a>. This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[15, pp. 198–201]</a></span>.</p>
 <ul>
 <li>Use the <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">training set</a></strong> to estimate model parameters.</li>
@@ -2176,8 +2178,8 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 </figure>
 </div>
 </div>
-</section><section id="cross-validation" class="slide level2" data-number="2.2"><h2>
-<span class="header-section-number">2.2</span> Cross-validation</h2>
+</section><section id="cross-validation" class="slide level2" data-number="2.4"><h2>
+<span class="header-section-number">2.4</span> Cross-validation</h2>
 <p>Rather than one arbitrary split, <a href="../chapters/predictor-selection.html#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a> repeatedly partitions the data into training and test folds. For each split we compute <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>, then summarize errors across folds and replications. The preferred model has lower prediction error, with simpler models favored when errors are similar.</p>
 <p>When the number of candidate explanatory variables is small, we can compare all possible subsets (<span class="math inline">\(2^p\)</span> models) using the same cross-validation metric.</p>
 <div class="cell">
@@ -2261,8 +2263,9 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 </div>
 </div>
 </div>
-</section><section id="best-subset-selection" class="slide level2" data-number="2.3"><h2>
-<span class="header-section-number">2.3</span> Best subset selection</h2>
+</section><section id="automated-selection" class="slide level2" data-number="2.5"><h2>
+<span class="header-section-number">2.5</span> Automated selection</h2>
+<h3 id="best-subset-selection">Best subset selection</h3>
 <p>When the number of candidate <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> is modest, we can use <strong>best subset selection</strong>. For each model size <span class="math inline">\(k = 0, 1, \ldots, p\)</span>, we fit all <span class="math inline">\(\binom{p}{k}\)</span> models and keep the best model of size <span class="math inline">\(k\)</span> (e.g., by lowest RSS in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">training data</a>).</p>
 <p>Best subset selection yields at most <span class="math inline">\(p+1\)</span> candidate models to compare across model sizes, using criteria such as cross-validated <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>, <span class="math inline">\(C_p\)</span>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>/BIC, or adjusted <span class="math inline">\(R^2\)</span>. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise selection</a>. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p>
 <aside class="notes"><p>For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection <span class="citation" data-cites="james2013introduction"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
@@ -2299,8 +2302,7 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 </div>
 </div>
 </div>
-</section><section id="stepwise-regression" class="slide level2" data-number="2.4"><h2>
-<span class="header-section-number">2.4</span> Stepwise regression</h2>
+</section><section class="slide level2"><h3 id="stepwise-regression">Stepwise regression</h3>
 <p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">Stepwise</a> methods are another common approach. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
@@ -2373,8 +2375,7 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 <span id="cb51-47"><a aria-label="47"></a><span class="co">#&gt; ----------------------------------------------------------------------------------------</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section><section id="lasso" class="slide level2" data-number="2.5"><h2>
-<span class="header-section-number">2.5</span> Lasso</h2>
+</section><section class="slide level2"><h3 id="lasso">Lasso</h3>
 <p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">Lasso</a> is a penalized regression method <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> that shrinks coefficient estimates toward zero. It adds an <span class="math inline">\(L_1\)</span> penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.</p>
 <p>As the tuning parameter <span class="math inline">\(\lambda\)</span> increases, more coefficients are shrunken strongly, and some become exactly zero. So lasso both regularizes the model and performs variable selection. In practice, <span class="math inline">\(\lambda\)</span> is usually chosen by <a href="../chapters/predictor-selection.html#sec-pred-sel-cv">cross-validation</a> to minimize <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>.</p>
 <p>For <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Gaussian linear models</a>, the penalized least-squares forms are:</p>
@@ -2472,7 +2473,9 @@ Figure&nbsp;13: Lasso selection
 <span id="cb55-7"><a aria-label="7"></a><span class="co">#&gt; protein      0.5472281</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section><section class="slide level2"><h3 id="sec-linreg-LRT">Likelihood ratio test for nested models</h3>
+</section><section id="comparing-nested-models" class="slide level2" data-number="2.6"><h2>
+<span class="header-section-number">2.6</span> Comparing nested models</h2>
+<h3 id="sec-linreg-LRT">Likelihood ratio test for nested models</h3>
 <p>For a general MLE-focused discussion of likelihood-ratio tests, see <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles">Likelihood ratio tests for MLEs</a>.</p>
 <p>A <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles">likelihood ratio test</a> (LRT)</strong> compares two <a href="#/def-nested-lm">nested models</a> by computing twice the difference in their <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihoods</a>:</p>
 <p><span id="eqn-fcadf8da" class="equation-anchor-auto"><span class="math display">\[2(\ell_1 - \ell_0) \dot \sim \chi^2_q \quad \text{(asymptotically under } H_0 \text{)}\]</span></span></p>

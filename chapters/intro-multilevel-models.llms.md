@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 17:34:47 (UTC)
+Last modified: 2026-12-27: 18:49:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -880,9 +880,9 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 
 > **NOTE:**
 >
-> **Definition 11 (Complete pooling)** Suppose that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[12\]](#ref-wiktionary_complete), [\[13\]](#ref-wiktionary_pooling):
+> **Definition 11 (Complete pooling)** Suppose that there are $G$ groups, that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[12\]](#ref-wiktionary_complete), [\[13\]](#ref-wiktionary_pooling):
 >
-> $$\hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_j \sum_{i=1}^{n_j} y_{ij}
+> $$\hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{j=1}^{G} \sum_{i=1}^{n_j} y_{ij}
 > \tag{25}$$
 
 > **NOTE:**

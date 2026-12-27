@@ -968,8 +968,8 @@ Table&nbsp;2: Two <a href="#/def-matched-set">matched sets</a> from the infertil
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\omega_j \stackrel{\text{def}}{=}\pi_{sj} / (1 - \pi_{sj})\)</span> be the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> that person <span class="math inline">\(j\)</span> is a case, so that <span class="math inline">\(\pi_{sj} = \omega_j (1 - \pi_{sj})\)</span>. Let <span class="math inline">\(C \stackrel{\text{def}}{=}\prod_{j=1}^{m} (1 - \pi_{sj})\)</span>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that person <span class="math inline">\(k\)</span> is the only case is:</p>
 <p><span id="eq-matched-set-only-case"><span class="math display">\[
 \begin{aligned}
-\pi_{sk} \prod_{j \ne k} (1 - \pi_{sj})
-&amp;= \omega_k (1 - \pi_{sk}) \prod_{j \ne k} (1 - \pi_{sj}) &amp;&amp; \text{(use the odds)}
+\pi_{sk} \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj})
+&amp;= \omega_k (1 - \pi_{sk}) \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj}) &amp;&amp; \text{(use the odds)}
 \\
 &amp;= \omega_k \prod_{j=1}^{m} (1 - \pi_{sj}) &amp;&amp; \text{(combine)}
 \\

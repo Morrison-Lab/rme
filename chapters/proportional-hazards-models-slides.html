@@ -1627,19 +1627,19 @@ Figure&nbsp;9: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-r
 &amp;= \frac{\mathbb{p}(t \mid a)}{\mathbb{S}(t \mid a)}
 &amp;&amp; \text{(hazard)}
 \\
-&amp;= \frac{\sum_{g} \mathbb{P}(G = g \mid a) \, \mathbb{p}(t \mid g, a)}{\mathbb{S}(t \mid a)}
+&amp;= \frac{\sum_{g=1}^{K} \mathbb{P}(G = g \mid a) \, \mathbb{p}(t \mid g, a)}{\mathbb{S}(t \mid a)}
 &amp;&amp; \text{(total prob.)}
 \\
-&amp;= \frac{\sum_{g} \mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a) \, {\mathbb{h}}(t \mid g, a)}{\mathbb{S}(t \mid a)}
+&amp;= \frac{\sum_{g=1}^{K} \mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a) \, {\mathbb{h}}(t \mid g, a)}{\mathbb{S}(t \mid a)}
 &amp;&amp; (\mathbb{p}= \mathbb{S}{\mathbb{h}})
 \\
-&amp;= \sum_{g} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a)}{\mathbb{S}(t \mid a)} \, {\mathbb{h}}(t \mid g, a)
+&amp;= \sum_{g=1}^{K} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a)}{\mathbb{S}(t \mid a)} \, {\mathbb{h}}(t \mid g, a)
 &amp;&amp; \text{(distribute)}
 \\
-&amp;= \sum_{g} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{P}(T \ge t \mid g, a)}{\mathbb{P}(T \ge t \mid a)} \, {\mathbb{h}}(t \mid g, a)
+&amp;= \sum_{g=1}^{K} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{P}(T \ge t \mid g, a)}{\mathbb{P}(T \ge t \mid a)} \, {\mathbb{h}}(t \mid g, a)
 &amp;&amp; \text{(continuous)}
 \\
-&amp;= \sum_{g} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
+&amp;= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
 &amp;&amp; \text{(Bayes)}
 \end{aligned}
 \tag{40}\]</span></span></p>
@@ -1750,23 +1750,23 @@ Figure&nbsp;10: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 </section><section class="slide level2"><div id="sol-hr-at-baseline" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em> (The hazard ratio at baseline). </span></p>
 <!-- restated-ok: an answer for the setting of this exercise only -->
-<p>Everyone is still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time 0, so conditioning on <span class="math inline">\(T \ge 0\)</span> changes nothing. Randomization gives both arms the same mix of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups, so <span class="math inline">\(\mathbb{P}(G = g \mid T \ge 0, A = a) = \mathbb{P}(G = g)\)</span>. Then:</p>
+<p>Everyone is still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time 0, so conditioning on <span class="math inline">\(T \ge 0\)</span> changes nothing. Randomization gives both arms the same mix of the <span class="math inline">\(K\)</span> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups, so <span class="math inline">\(\mathbb{P}(G = g \mid T \ge 0, A = a) = \mathbb{P}(G = g)\)</span>. Then:</p>
 <p><span id="eq-hr-at-baseline"><span class="math display">\[
 \begin{aligned}
 {\mathbb{h}}(0 \mid 1)
-&amp;= \sum_{g} \mathbb{P}(G = g \mid T \ge 0, A = 1) \, {\mathbb{h}}(0 \mid g, 1)
+&amp;= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge 0, A = 1) \, {\mathbb{h}}(0 \mid g, 1)
 &amp;&amp; \text{(theorem)}
 \\
-&amp;= \sum_{g} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 1)
+&amp;= \sum_{g=1}^{K} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 1)
 &amp;&amp; \text{(same mix)}
 \\
-&amp;= \sum_{g} \mathbb{P}(G = g) \, \theta\, {\mathbb{h}}(0 \mid g, 0)
+&amp;= \sum_{g=1}^{K} \mathbb{P}(G = g) \, \theta\, {\mathbb{h}}(0 \mid g, 0)
 &amp;&amp; \text{(effect)}
 \\
-&amp;= \theta\sum_{g} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 0)
+&amp;= \theta\sum_{g=1}^{K} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 0)
 &amp;&amp; \text{(factor out } \theta\text{)}
 \\
-&amp;= \theta\sum_{g} \mathbb{P}(G = g \mid T \ge 0, A = 0) \, {\mathbb{h}}(0 \mid g, 0)
+&amp;= \theta\sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge 0, A = 0) \, {\mathbb{h}}(0 \mid g, 0)
 &amp;&amp; \text{(same mix)}
 \\
 &amp;= \theta\, {\mathbb{h}}(0 \mid 0)
