@@ -20,7 +20,7 @@ age1 <- 1:109
 plot(
   age1[yrs], s1[yrs],
   type = "l", lwd = 2,
-  xlab = "Age", ylab = "Daily Hazard Rate"
+  xlab = "Age (years)", ylab = "Daily Hazard Rate"
 )
 lines(age1[yrs], s2[yrs], col = 2, lwd = 2)
 sexes <- c("Males", "Females")

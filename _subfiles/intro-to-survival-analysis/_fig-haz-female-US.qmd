@@ -35,7 +35,7 @@ cols[3] <- 4
 plot(
   age1, s1,
   type = "b", lwd = 2,
-  xlab = "Age", ylab = "Daily Hazard Rate",
+  xlab = "Age (years)", ylab = "Daily Hazard Rate",
   col = cols
 )
 
