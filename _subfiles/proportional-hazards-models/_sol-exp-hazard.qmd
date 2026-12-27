@@ -15,7 +15,8 @@ $$
 \ea
 $$ {#eq-sol-exp-hazard}
 
-The first step uses @thm-hazard-dens-surv, and the survival function comes from @thm-exp-surv.
+The first step uses @thm-hazard-dens-surv,
+and the survival function comes from @thm-exp-surv.
 
 ::: notes
 The [exponential distribution](@pds:def-exponential) has **constant [hazard](#def-hazard)**:

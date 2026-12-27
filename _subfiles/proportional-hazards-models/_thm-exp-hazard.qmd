@@ -2,10 +2,10 @@
 
 #### Constant hazard of the exponential distribution
 
-If $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate $\lambda > 0$,
-then for $t \ge 0$:
+If $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$,
+then for $t \ge 0$, its [hazard function](#def-hazard) is:
 
-$$\haz(t) = \lambda$$
+$$\haz(t) = \rate$$ {#eq-exp-hazard}
 
 In other words, the exponential distribution has **constant hazard**.
 

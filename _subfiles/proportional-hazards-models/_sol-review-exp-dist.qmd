@@ -14,8 +14,8 @@ $$
 \\ &\quad \text{(definition of an improper integral)}
 \\ &= \lim_{b \to \infty} \sb{-\ef{-\rate u}}_{u=t}^{b}
 \\ &\quad \text{(} -\ef{-\rate u} \text{ has derivative } \rate \ef{-\rate u} \text{)}
-\\ &= \lim_{b \to \infty} \devof{\ef{-\rate t}}{\ef{-\rate b}}
-\\ &\quad \text{(evaluate at both ends)}
+\\ &= \ef{-\rate t} - \lim_{b \to \infty} \ef{-\rate b}
+\\ &\quad \text{(evaluate at both ends; only one term depends on } b \text{)}
 \\ &= \ef{-\rate t} - 0
 \\ &\quad \text{(} \ef{-\rate b} \to 0 \text{, because } \rate > 0 \text{)}
 \\ &= \ef{-\rate t}
