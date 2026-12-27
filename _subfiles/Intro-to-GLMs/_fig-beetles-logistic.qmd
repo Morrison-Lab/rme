@@ -1,0 +1,9 @@
+:::{#fig-beetles4b}
+
+{{< include _subfiles/logistic-regression/_code-beetles-logistic.qmd >}}
+
+S-shaped model of beetle mortality [@bliss1935beetles]
+beside the two linear models from @fig-beetles3,
+with pointwise 95% [confidence bands](@sds:def-confidence-interval).
+
+:::
