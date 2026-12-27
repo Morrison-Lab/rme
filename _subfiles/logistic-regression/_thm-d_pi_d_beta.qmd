@@ -14,7 +14,7 @@ $$ {#eq-d-pi-d-beta}
 
 ::: proof
 By @lem-d_logodds-d_vb and
-[the derivative $\derivf{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](logistic-regression.qmd#thm-d_prob-d_logodds):
+[the derivative $\derivf{\prob}{\logodds}$ of the probability $\prob$ with respect to the log-odds $\logodds$](#thm-d_prob-d_logodds):
 
 $$
 \ba
