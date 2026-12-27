@@ -1,0 +1,32 @@
+::: {#fig-haz-mf}
+
+```{r}
+#| fig-pos: "H"
+#| code-fold: true
+#| fig-alt: >
+#|   Two lines of the daily hazard rate against age from 1 to 40 years.
+#|   Both fall from about 0.0000013 at age 1 to 0.0000003 at age 10.
+#|   The line for males then climbs to about 0.0000039 at age 22,
+#|   levels off until about age 30, and climbs again.
+#|   The line for females climbs slowly
+#|   and is about one third as high as the line for males at age 22.
+yrs <- 1:40
+s1 <- survexp.us[5:113, "male", "2004"]
+s2 <- survexp.us[5:113, "female", "2004"]
+
+age1 <- 1:109
+
+plot(
+  age1[yrs], s1[yrs],
+  type = "l", lwd = 2,
+  xlab = "Age", ylab = "Daily Hazard Rate"
+)
+lines(age1[yrs], s2[yrs], col = 2, lwd = 2)
+sexes <- c("Males", "Females")
+legend("topleft", sexes, col = 1:2, lwd = 2, bty = "n")
+```
+
+Daily [hazard rates](#def-hazard) by age
+for US males and females aged 1 to 40 in 2004.
+
+:::

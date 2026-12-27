@@ -11,70 +11,9 @@ by comparing analyses using two different time scales:
 2. Age as the time scale (introduces left-truncation,
    since patients are observed from their current age, not from birth)
 
-::: {#fig-pbc-km-truncation}
+@fig-pbc-km-truncation shows the two [survival curves](#def-surv-fn).
 
-```{r}
-#| code-fold: true
-library(rmb)
-library(survival)
-library(ggplot2)
-library(dplyr)
-
-pbc_data <- rmb::pbc
-
-# Analysis 1: time from enrollment (no truncation)
-km_enroll <- survfit(
-  Surv(years, as.numeric(status) == 1) ~ 1,
-  data = pbc_data
-)
-
-# Analysis 2: age as time scale (left-truncated)
-km_age <- survfit(
-  Surv(time = age, time2 = age + years, event = as.numeric(status) == 1) ~ 1,
-  data = pbc_data
-)
-
-# Extract KM estimates at specific times for each analysis
-km1_summary <- summary(km_enroll, times = seq(0, 12, by = 0.5))
-km2_summary <- summary(km_age, times = seq(26, 78, by = 0.5))
-
-km1_df <- tibble(
-  time = km1_summary$time,
-  surv = km1_summary$surv,
-  analysis = "Time from enrollment"
-)
-
-km2_df <- tibble(
-  time = km2_summary$time - median(pbc_data$age),
-  surv = km2_summary$surv,
-  analysis = paste0(
-    "Age as time scale\n",
-    "(left-truncated; centered at median enrollment age)"
-  )
-)
-
-km_combined <- bind_rows(km1_df, km2_df)
-
-ggplot(km_combined) +
-  aes(x = time, y = surv, color = analysis) +
-  geom_step() +
-  labs(
-    x = "Time (years)",
-    y = "Estimated survival probability",
-    color = "Analysis",
-    caption = "Data: rmb::pbc (PBC clinical trial, Dickson et al. 1989)"
-  ) +
-  scale_y_continuous(limits = c(0, 1)) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
-
-[Kaplan-Meier](#def-KM-estimator) survival curves for the PBC study
-using two different time scales:
-time from enrollment (no truncation)
-vs. age centered at the median enrollment age (left-truncated).
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_fig-pbc-km-truncation.qmd >}}
 
 ::: {.notes}
 The curve using age as the time scale
