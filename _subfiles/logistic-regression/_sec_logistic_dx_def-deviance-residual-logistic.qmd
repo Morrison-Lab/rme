@@ -10,7 +10,8 @@ Summing over the $q$ covariate patterns gives that model's log-likelihood:
 
 $$\llik_{\text{full}} \eqdef \sumto{k}{q} \llik_{\text{full}}(\vx_k)$$ {#eq-loglik-full-by-pattern}
 
-The **deviance residual** for covariate pattern $k$ is [@wiktionary_deviance; @wiktionary_residual]
+The **deviance residual** for covariate pattern $k$ is
+[@wiktionary_deviance; @wiktionary_residual]
 
 $$d_k \eqdef \signt(\outvar_k - \nobs_k \est{\pi}_k)
 \set{\sqrt{2[\llik_{\text{full}}(\vx_k) - \llik(\evb; \vx_k)]}}$$ {#eq-deviance-residual-logistic}
