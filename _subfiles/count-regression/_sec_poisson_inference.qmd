@@ -1,4 +1,4 @@
-A [Wald 95% confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for a single coefficient $\b_j$ is:
+A [Wald 95% confidence interval](@sds:def-wald-ci) for a single [coefficient](#def-linear-predictor) $\b_j$ is:
 
 $$
 \b_j \in \sb{\eb_j \pm \ciradf{\eb_j}}
@@ -7,7 +7,7 @@ $$ {#eq-pois-coef-ci}
 where $z_{1-\alpha/2} \approx 1.96$ for $\alpha = 0.05$.
 
 Because the log-rate scale is related to the rate scale by exponentiation,
-we obtain a confidence interval for the rate ratio $\expf{\b_j}$
+we obtain a confidence interval for the [rate ratio](#def-rate-ratio-patterns) $\expf{\b_j}$
 by exponentiating both endpoints:
 
 $$
@@ -28,7 +28,7 @@ $$ {#eq-pois-rate-ratio-ci}
 
 ### Hypothesis tests for regression coefficients
 
-To test $H_0: \b_j = \b_{j,0}$ against a one- or [two-sided alternative](@sds:def-two-sided-alternative),
+To [test](@sds:sec-hypothesis-tests) $H_0: \b_j = \b_{j,0}$ against a one- or [two-sided alternative](@sds:def-two-sided-alternative),
 compute the [Wald $z$-statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test):
 
 $$
