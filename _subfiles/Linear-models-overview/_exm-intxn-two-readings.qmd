@@ -13,9 +13,9 @@ gap_40 <- round(gap_at(40), 1)
 ci <- round(confint(bw_lm2)["sexmale:age", ])
 ```
 
-@fig-intxn-two-readings shows both readings of $\eb_{AM}$ in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) (@tbl-bw-model-coefs-interact).
+@fig-intxn-two-readings shows both readings of $\eb_{AM}$ in the [fitted model](@sds:def-fitted-model) (@tbl-bw-model-coefs-interact).
 
-*[Difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)* (left panel):
+*[Difference of](#def-coef-interp-procedure) [slopes](@mds:def-slope)* (left panel):
 mean birthweight rises by `r slope_m` grams per week among males
 and by `r slope_f` grams per week among females.
 The [difference](#def-coef-interp-procedure) is
@@ -28,7 +28,7 @@ $$ {#eq-bw-diff-of-slopes}
 *[Slope of differences](#def-coef-interp-procedure)* (right panel):
 the gap between the lines is `r gap_36` grams at 36 weeks
 and `r gap_40` grams at 40 weeks.
-The gap changes at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of
+The gap changes at a [rate](@mds:def-rate) of
 
 $$
 \eb_{AM} = \frac{`r gap_40` - `r gap_36`}{40 - 36} = `r round((gap_40 - gap_36) / 4, 1)`
@@ -36,9 +36,9 @@ $$
 $$ {#eq-bw-slope-of-diffs}
 
 In this model, males are heavier than females on average at both ages,
-and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap narrows by about `r abs(round(b2[["sexmale:age"]]))` grams with each extra week.
-The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don't settle the direction of this change:
-the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\b_{AM}$ runs from `r ci[1]` to `r ci[2]` grams per week,
+and the [estimated](@sds:def-estimate) gap narrows by about `r abs(round(b2[["sexmale:age"]]))` grams with each extra week.
+The [data](@sds:def-data-set) don't settle the direction of this change:
+the 95% [confidence interval](@sds:def-confidence-interval) for $\b_{AM}$ runs from `r ci[1]` to `r ci[2]` grams per week,
 which includes 0 (parallel lines).
 
 ::::{#fig-intxn-two-readings}
@@ -97,10 +97,10 @@ ggplot() +
   theme(legend.position = "bottom")
 ```
 
-Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](Intro-to-GLMs.qmd#def-interaction) model.
+Mean birthweight by sex, and the gap between the sexes, in the [fitted](@sds:def-fitted-model) [interaction](#def-interaction) model.
 Left: the two lines from [Model @eq-BW-lm-interact].
 Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks.
-Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+Right: the same gaps, plotted against gestational age, with a 95% [confidence band](@sds:def-confidence-interval).
 
 ::::
 :::

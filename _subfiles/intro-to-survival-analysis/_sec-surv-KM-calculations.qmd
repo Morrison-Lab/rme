@@ -78,18 +78,4 @@ is $17-1=16$.
 
 Now, let's [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival curve](intro-to-survival-analysis.qmd#def-surv-fn) using `ggplot()` (@fig-km-by-hand):
 
-```{r}
-#| label: fig-km-by-hand
-#| fig-alt: "A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 100%, first drops at week 6, and ends near 45% after week 23. Crosses mark the censoring times."
-#| fig-cap: "KM curve for 6MP patients, calculated by hand"
-library(ggplot2)
-conflicts_prefer(dplyr::filter)
-km_table |>
-  ggplot(aes(x = t2, y = `KM Survival Curve`)) +
-  geom_step() +
-  geom_point(data = km_table |> filter(Censored > 0), shape = 3) +
-  expand_limits(y = c(0, 1), x = 0) +
-  xlab("Time in remission (weeks)") +
-  ylab("KM Survival Curve") +
-  scale_y_continuous(labels = scales::percent)
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-km-by-hand.qmd >}}

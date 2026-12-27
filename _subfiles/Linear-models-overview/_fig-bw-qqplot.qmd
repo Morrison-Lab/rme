@@ -1,0 +1,23 @@
+::: {#fig-bw-qqplot}
+
+```{r}
+#| label: bw-qqplot-plot
+#| code-fold: true
+#| fig-alt: "Normal QQ plot of standardized residuals with a dashed reference line. The leftmost points lie above the line, and the rightmost points lie below it."
+library(ggfortify)
+# needed to make ggplot2::autoplot() work for `lm` objects
+
+qqplot_lm2_auto <-
+  bw_lm2 |>
+  autoplot(
+    which = 2, # options are 1:6; can do multiple at once
+    ncol = 1
+  ) +
+  theme_classic()
+
+print(qqplot_lm2_auto)
+```
+
+[QQ plot](@sds:def-qq-plot) of the [standardized residuals](#def-stred) of the [interaction](#def-interaction) model for the `birthweight` [data](@sds:def-data-set)
+
+:::

@@ -90,39 +90,3 @@ By @thm-prob-to-odds and @def-odds-fn.
 :::{#exr-graph-odds-fn}
 Graph the odds function.
 :::
-
-{{< slidebreak >}}
-
-:::{#sol-graph-odds-fn}
-
-::: notes
-@fig-odds-probs graphs the odds function.
-:::
-
-```{r}
-#| code-fold: true
-#| label: fig-odds-probs
-#| fig-cap: "Odds versus probability"
-
-odds <- function(pi) pi / (1 - pi)
-library(ggplot2)
-ggplot() +
-  geom_function(
-    fun = odds,
-    arrow = arrow(ends = "last"),
-    mapping = aes(col = "odds function")
-  ) +
-  xlim(0, .99) +
-  xlab("Probability") +
-  ylab("Odds") +
-  geom_abline(aes(
-    intercept = 0,
-    slope = 1,
-    col = "y=x"
-  )) +
-  theme_bw() +
-  labs(colour = "") +
-  theme(legend.position = "bottom")
-```
-
-:::

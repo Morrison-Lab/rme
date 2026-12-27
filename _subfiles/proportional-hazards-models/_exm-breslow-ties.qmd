@@ -1,0 +1,124 @@
+::: {#exm-breslow-ties}
+#### Three of 20 subjects fail in the same week
+
+Three of the 20 subjects [at risk](#def-number-at-risk) fail in the same week.
+Their [risk scores](#def-risk-score) are:
+
+$$
+\ba
+\factor_1 &= 1 \\
+\factor_2 &= 2 \\
+\factor_3 &= 6
+\ea
+$$ {#eq-ties-scores}
+
+The other 17 subjects have a risk score of 1 each,
+which adds up to $\factor_R = 17$.
+
+[Breslow's partial likelihood](#def-breslow-ties) divides by all 20 scores three times:
+
+::: smaller
+$$
+\paren{\frac{\factor_1}{\factor_R+\factor_1+\factor_2+\factor_3}}
+\paren{\frac{\factor_2}{\factor_R+\factor_1+\factor_2+\factor_3}}
+\paren{\frac{\factor_3}{\factor_R+\factor_1+\factor_2+\factor_3}}
+$$ {#eq-breslow-ties-three}
+:::
+
+If the subjects had failed in the order 1, 2, 3,
+each one would have left the [risk set](#def-risk-set) before the next failure:
+
+::: smaller
+$$
+\paren{\frac{\factor_1}{\factor_R+\factor_1+\factor_2+\factor_3}}
+\paren{\frac{\factor_2}{\factor_R+\factor_2+\factor_3}}
+\paren{\frac{\factor_3}{\factor_R+\factor_3}}
+$$ {#eq-ordered-ties-three}
+:::
+
+There are six possible orders.
+
+```{r}
+#| label: breslow-ties-three
+#| code-fold: true
+tied_scores <- c(1, 2, 6)
+score_total <- 17 + sum(tied_scores)
+
+tied_orders <- tidyr::expand_grid(
+  first = tied_scores,
+  second = tied_scores,
+  third = tied_scores
+) |>
+  dplyr::filter(first != second, first != third, second != third) |>
+  dplyr::mutate(
+    order = dplyr::row_number(),
+    total_1 = score_total,
+    total_2 = total_1 - first,
+    total_3 = total_2 - second,
+    contribution = first * second * third / (total_1 * total_2 * total_3)
+  )
+
+order_average <- mean(tied_orders$contribution)
+breslow_three <- prod(tied_scores) / score_total^3
+breslow_shortfall <- 1 - breslow_three / order_average
+tied_orders
+```
+
+Averaged over those orders, the contribution is `r sprintf("%.6f", order_average)`.
+The product in @eq-breslow-ties-three is `r sprintf("%.6f", breslow_three)`,
+which is `r round(100 * breslow_shortfall)`% too small.
+@fig-breslow-ties shows why:
+its [denominators](@mds:def-denominator) do not shrink as subjects fail.
+
+:::: {#fig-breslow-ties}
+
+```{r}
+#| label: breslow-ties-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Denominator against failure number, 1 to 3.
+#|   Six gray lines, one for each order of the failures,
+#|   start at 26 and fall to between 18 and 23.
+#|   The line for Breslow's method stays at 26.
+order_totals <- tied_orders |>
+  tidyr::pivot_longer(
+    total_1:total_3,
+    names_to = "failure",
+    names_prefix = "total_",
+    names_transform = as.integer,
+    values_to = "total"
+  )
+breslow_totals <- tibble::tibble(
+  failure = 1:3,
+  total = score_total,
+  method = "Breslow"
+)
+ties_colours <- c(
+  "Breslow" = "#D55E00",
+  "Efron" = "#0072B2",
+  "Exact (R)" = "#009E73"
+)
+
+ties_plot <- ggplot2::ggplot(order_totals) +
+  ggplot2::aes(x = failure, y = total) +
+  ggplot2::geom_line(ggplot2::aes(group = order), colour = "gray60") +
+  ggplot2::geom_line(
+    ggplot2::aes(colour = method),
+    data = breslow_totals,
+    linewidth = 1
+  ) +
+  ggplot2::scale_x_continuous(breaks = 1:3) +
+  ggplot2::scale_colour_manual(values = ties_colours) +
+  ggplot2::labs(x = "Failure", y = "Denominator", colour = "Method") +
+  ggplot2::theme_bw()
+ties_plot
+```
+
+[Denominators](@mds:def-denominator) of the three factors for three tied failures
+in [Breslow's partial likelihood](#def-breslow-ties),
+and in each of the six possible orders of the failures (gray).
+
+::::
+
+:::

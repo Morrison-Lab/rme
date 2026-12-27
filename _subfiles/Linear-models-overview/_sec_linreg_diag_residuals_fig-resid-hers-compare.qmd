@@ -3,6 +3,7 @@
 :::{#fig-resids-intxn-hers-smooth-no-int-2}
 
 ```{r}
+#| fig-alt: "Scatter plot of residuals against fitted values with a red line at 0. The blue smooth curve falls steadily from about 45 to -45 mg/dL."
 library(ggfortify)
 hers_lm_no_int |>
   update(na.action = na.omit) |>
@@ -20,6 +21,7 @@ no intercept term
 :::{#fig-resids-intxn-hers-smooth-with-int}
 
 ```{r}
+#| fig-alt: "Scatter plot of residuals against fitted values with a red line at 0. Most fitted values lie between 143 and 147 mg/dL, and the blue smooth curve stays close to the red line."
 hers_lm_with_int |>
   update(na.action = na.omit) |>
   autoplot(

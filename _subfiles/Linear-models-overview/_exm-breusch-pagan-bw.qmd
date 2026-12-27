@@ -2,7 +2,7 @@
 #### Breusch--Pagan test for the `birthweight` interaction model
 
 For the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact),
-$z_i$ holds sex, gestational age, and their [interaction](Intro-to-GLMs.qmd#def-interaction),
+$z_i$ holds sex, gestational age, and their [interaction](#def-interaction),
 so $q = 3$.
 We fit both auxiliary regressions by hand
 and compare the results with `lmtest::bptest()`:
@@ -72,7 +72,7 @@ and $p \approx `r round(bp_orig_p, 2)`$
 for the original statistic,
 which match `bptest()`.
 Neither test gives evidence
-that the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) changes with sex or gestational age.
+that the error [variance](@pds:def-variance) changes with sex or gestational age.
 The two statistics differ noticeably.
 The original statistic divides the explained sum of squares by 2,
 which is the variance of $\eps_i^2 / \sigma^2$ when the errors are Gaussian,

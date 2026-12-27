@@ -1,5 +1,17 @@
 :::{#def-resid-fitted}
 #### Residuals
 
-{{< include _subfiles/shared/_def-residual-observed-minus-fitted.qmd >}}
+<!-- local-definition-ok: this definition names the fitted value of any regression model, while the lds definition covers prediction functions -->
+The **residual** $\resid_i$ of an [observation](@sds:def-observation) $i$ is
+its [observed value](@pds:def-realization) $\outvari$ of the [outcome](#def-outcome)
+minus its [fitted value](#def-fitted-value) $\eoutvar_i$ [@wiktionary_residual]:
+
+$$\resid_i \eqdef \outvari - \eoutvar_i$$ {#eq-resid-fitted}
+
+The fitted value $\eoutvar_i$ is often
+a [sample mean](@sds:def-sample-mean) $\bar{\outvar}$
+or an [estimate](@sds:def-estimate) of the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar_i}{\vPredvar = \vpredvar_i}$,
+but not always.
+For a single observation, the index is often dropped:
+$\resid = \outvar - \eoutvar$.
 :::
