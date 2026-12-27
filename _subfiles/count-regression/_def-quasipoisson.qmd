@@ -1,27 +1,17 @@
 :::{#def-quasipoisson}
 #### Quasipoisson regression
 
-**Quasipoisson regression** assumes the Poisson regression mean function
-$\condE{\Outvar}{\vX = \vx, T = t} = \mean(\vx, t) \eqdef t \expf{\eta(\vx)}$
-and the variance function
+<!-- wiktionary-link: no-entry: quasipoisson regression -->
+**Quasipoisson regression** assumes the [mean function](@sds:def-mean-function) of a [Poisson regression model](#def-poisson-reg),
+$\mean(\vx, t) = t \expf{\eta(\vx)}$,
+and a [variance](@pds:def-variance) that is [proportional](@mds:def-proportional) to the mean:
 
-$$\condVar{\Outvar}{\vX = \vx, T = t} = \theta \, \mean(\vx, t)$$ {#eq-quasipoisson-var}
+$$\condVar{\Outvar}{\vX = \vx, T = t} = \param \, \mean(\vx, t)$$ {#eq-quasipoisson-var}
 
-for a dispersion parameter $\theta > 0$,
-without assuming a full distribution for $\Outvar$.
-It estimates $\vb$ with the Poisson regression estimate $\evb$,
-and estimates $\theta$ by the
-[Pearson $\chi^2$ statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm)
-divided by its residual degrees of freedom:
-
-$$
-\eth \eqdef \frac{1}{\nobs - (p + 1)} \sumin \frac{\devof{\outvar_i}{\emean_i}^2}{\emean_i}
-$$ {#eq-quasipoisson-theta}
-
-where $\nobs$ is the number of observations
-and $p + 1$ is the number of estimated coefficients
-(an intercept and $p$ covariate coefficients).
-The quasipoisson standard error of each $\eb_j$
-is the Poisson regression standard error multiplied by $\sqrt{\eth}$.
+It does not assume a complete [distribution](@pds:def-distribution) for $\Outvar$.
+It [estimates](@sds:def-estimate) $\vb$ with the Poisson regression estimate $\evb$,
+and $\param$ with the [Pearson dispersion estimate](#def-pearson-dispersion) $\eparam$.
+The quasipoisson [standard error](@sds:def-standard-error) of each $\eb_j$
+is the Poisson regression standard error multiplied by $\sqrt{\eparam}$.
 
 :::

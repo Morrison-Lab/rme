@@ -5,14 +5,14 @@ It assumes less *model structure* than the negative binomial does:
 rather than committing to a complete probability distribution
 and estimating by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
 it assumes only the mean-variance relationship
-$\condVar{\Outvar}{\vX = \vx, T = t} = \theta \, \mean(\vx, t)$,
-for a dispersion parameter $\theta$.
+$\condVar{\Outvar}{\vX = \vx, T = t} = \param \, \mean(\vx, t)$,
+for a dispersion parameter $\param$.
 It pairs that single assumption with a moment-based *inference method*,
-estimating $\theta$ from the [Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm).
+estimating $\param$ from the [Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm).
 
 While point estimates for regression coefficients $\evb$
 remain identical to standard Poisson regression,
-their estimated [standard errors](@sds:def-SE) are scaled by $\sqrt{\eth}$.
+their estimated [standard errors](@sds:def-SE) are scaled by $\sqrt{\eparam}$.
 This approach provides valid standard errors and [$p$-values](@sds:def-p-value)
 when overdispersion is multiplicative.
 That validity comes from the assumed mean-variance relationship itself:

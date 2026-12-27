@@ -1,13 +1,15 @@
 :::{#exm-nb-mixture-moments}
 #### Simulating a Poisson mixture
 
+<!-- no-figure: the example compares four simulated moments with two formulas -->
+
 In @exm-nb-reg, $\mean = 4$ and $\rho = 2$.
 By @thm-nb-mixture-moments,
 any positive $\Lambda$ with mean $4$ and variance $4^2 / 2 = 8$
 mixes Poisson counts into counts with mean $4$ and variance $4 + 8 = 12$,
 matching @exm-nb-reg.
-The first term, $4$, is the Poisson variation around each $\Lambda$;
-the second term, $8$, is the variation of $\Lambda$ itself.
+The first term, $4$, is the Poisson variation around each $\Lambda$.
+The second term, $8$, is the variation of $\Lambda$ itself.
 
 We can check this result by simulation,
 drawing $\Lambda$ from a distribution with mean $4$ and variance $8$

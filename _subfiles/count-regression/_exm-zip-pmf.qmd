@@ -2,6 +2,8 @@
 
 #### Zero-inflated Poisson probabilities for the first few counts
 
+<!-- no-figure: the example compares four probabilities computed two ways -->
+
 Suppose that at some covariate pattern and exposure,
 a zero-inflated Poisson regression model (@def-zip-reg)
 has $\probs = 0.3$ and $\mean_0 = 2$.
