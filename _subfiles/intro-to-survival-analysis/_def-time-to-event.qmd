@@ -1,0 +1,14 @@
+:::{#def-time-to-event}
+
+#### Time-to-event variable
+
+<!-- wiktionary-link: allow: the cited article describes the time to an event as the outcome that survival analysis studies -->
+<!-- def-lhs-ok: the display gives the support of T, which every later definition in this chapter uses -->
+A **time-to-event variable** $T$ is a [random variable](@pds:def-random-variable)
+that records how long after a starting time
+an event of interest happens [@wikipedia_survival_analysis]: <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+
+$$T \in [0, \infty)$$ {#eq-time-to-event}
+
+Examples are the time until death, a relapse, a recovery, or the failure of a device.
+:::

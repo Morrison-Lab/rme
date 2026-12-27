@@ -1,0 +1,49 @@
+:::{#exm-time-to-event}
+
+#### Time from remission to relapse
+
+@freireich1963effect studied children whose acute leukemia was in remission.
+For each child who took the placebo,
+the [time-to-event variable](#def-time-to-event) $T$ is the number of weeks
+that the remission lasted before the relapse.
+@fig-time-to-event shows these times in four-week bars,
+because narrower bars would hold only one or two children each.
+
+::::{#fig-time-to-event}
+
+```{r}
+#| label: time-to-event-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Histogram of time in remission for 21 children on placebo,
+#|   in bars four weeks wide from 0 to 24 weeks.
+#|   The bars below 12 weeks hold 5, 4, and 6 children,
+#|   and the bars from 12 to 24 weeks hold 3, 1, and 2.
+library(ggplot2)
+data("drug6mp", package = "KMsurv")
+median_weeks <- median(drug6mp$t1)
+mean_weeks <- mean(drug6mp$t1)
+relapse_breaks <- seq(0, 24, by = 4)
+
+ggplot(drug6mp) +
+  aes(x = t1) +
+  geom_histogram(
+    breaks = relapse_breaks,
+    closed = "left",
+    fill = "#0072B2",
+    color = "white"
+  ) +
+  scale_x_continuous(breaks = relapse_breaks) +
+  labs(x = "Time in remission (weeks)", y = "Number of children") +
+  theme_bw()
+```
+
+Time in remission for the `r nrow(drug6mp)` children who took the placebo.
+
+::::
+
+The [distribution](@pds:def-distribution) has a long right tail:
+the [median](@sds:def-sample-median) is `r median_weeks` weeks,
+and the mean is `r round(mean_weeks, 1)` weeks.
+:::
