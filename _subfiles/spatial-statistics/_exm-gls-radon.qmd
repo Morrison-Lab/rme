@@ -147,7 +147,7 @@ ggplot2::ggplot(bands) +
   ggplot2::theme_bw()
 ```
 
-Average product of the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of two counties,
+Average product of the [residuals](#def-resid-fitted) of two counties,
 each divided by the [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) of its [error](@pds:def-deviation-pop-mean),
 grouped by the [distance](@lads:def-euclidean-distance) between the counties (dots).
 The curve is the estimated [exponential correlation function](#def-exponential-correlation) without a [nugget](#def-nugget).

@@ -92,7 +92,7 @@ ggplot(residual_curves) +
 ```
 
 [Pearson residuals](#def-pois-pearson-residual) and [deviance residuals](#thm-pois-deviance-residual)
-of a [Poisson](@pds:def-poisson) [observation](@sds:def-observation) with [fitted value](Linear-models-overview.qmd#def-fitted-value) `r residual_mean`
+of a [Poisson](@pds:def-poisson) [observation](@sds:def-observation) with [fitted value](#def-fitted-value) `r residual_mean`
 
 :::
 

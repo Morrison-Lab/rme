@@ -1,4 +1,4 @@
-Applying the [general procedure for interpreting a regression coefficient](Linear-models-overview.qmd#def-coef-interp-procedure) to the log-rate [linear predictor](#def-linear-predictor) $\eta(\vx) = \logf{\rate(\vx)}$ shows that $\b_j$ is the [difference](@mds:def-difference) in log-rates per one-unit increase in $\predvar_j$,
+Applying the [general procedure for interpreting a regression coefficient](#def-coef-interp-procedure) to the log-rate [linear predictor](#def-linear-predictor) $\eta(\vx) = \logf{\rate(\vx)}$ shows that $\b_j$ is the [difference](@mds:def-difference) in log-rates per one-unit increase in $\predvar_j$,
 when every other [covariate](@sds:def-covariate) keeps the same value
 (its reference value, if the model has [interactions](#def-interaction)).
 

@@ -12,7 +12,7 @@ assumes a latent [binary variable](@sds:def-binary-var) $Z$ such that
 - $\condPr{Z = 1}{\vX = \vx, T = t} = \probs(\vx) \eqdef \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)$
   for every $t$;
 - if $Z = 1$, then $\Outvar = 0$;
-- if $Z = 0$, then $\Outvar$ follows the [Poisson regression model](count-regression.qmd#def-poisson-reg):
+- if $Z = 0$, then $\Outvar$ follows the [Poisson regression model](#def-poisson-reg):
   $\Outvar \given Z = 0, \vX = \vx, T = t \sim \Pois(\mean_0(\vx, t))$,
   with $\mean_0(\vx, t) \eqdef t \expf{\eta(\vx)}$.
 

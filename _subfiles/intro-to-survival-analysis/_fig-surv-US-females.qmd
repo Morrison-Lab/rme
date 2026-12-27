@@ -1,0 +1,24 @@
+::: {#fig-surv-US-females}
+
+```{r}
+#| fig-pos: "H"
+#| code-fold: true
+#| fig-alt: >
+#|   A survival curve against age from birth to 110 years.
+#|   It stays above 0.95 until age 50, is about 0.81 at age 70
+#|   and 0.61 at age 80, and nearly reaches 0 at age 105.
+
+# `_fig-haz-female-US.qmd` loads `survexp.us`
+s1 <- survexp.us[, "female", "2004"]
+
+s2 <- 365.25 * s1[5:113]
+s2 <- c(s1[1], 6 * s1[2], 21 * s1[3], 337.25 * s1[4], s2)
+surv <- exp(-cumsum(s2))
+age2 <- c(1 / 365.25, 7 / 365.25, 28 / 365.25, 1:110)
+plot(age2, surv, type = "l", lwd = 2, xlab = "Age (years)", ylab = "Survival")
+```
+
+[Survival curve](#def-surv-fn) for US females,
+computed from the 2004 [hazard rates](#def-hazard) at each age.
+
+:::

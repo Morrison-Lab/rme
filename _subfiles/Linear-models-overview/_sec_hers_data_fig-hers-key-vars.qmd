@@ -24,6 +24,6 @@ hers |>
 ```
 
 Key variables in `hers` data: outcome (LDL),
-treatment (HT), and [covariates](Intro-to-GLMs.qmd#def-predictors) (BMI, statins, age)
+treatment (HT), and [covariates](#def-predictors) (BMI, statins, age)
 
 :::

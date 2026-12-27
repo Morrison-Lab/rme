@@ -1,7 +1,7 @@
 :::{#exm-marginal-model}
 #### A typical herd and the average herd
 
-The [mixed model](#def-mixed-model) in @exm-cbpp has a separate [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new case for each herd.
+The [mixed model](#def-mixed-model) in @exm-cbpp has a separate [probability](@pds:def-probability) of a new case for each herd.
 A typical herd has $\alpha_j = 0$.
 
 ```{r}
@@ -22,18 +22,18 @@ cbpp_average_or <- odds_ratio(cbpp_average[4], cbpp_average[1])
 ```
 
 In period 1,
-its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) probability is $\expitf{`r sprintf("%.3f", cbpp_eta[1])`} = `r sprintf("%.3f", cbpp_typical[1])`$.
-Averaging the probability over the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the herd effects,
+its [estimated](@sds:def-estimate) probability is $\expitf{`r sprintf("%.3f", cbpp_eta[1])`} = `r sprintf("%.3f", cbpp_typical[1])`$.
+Averaging the probability over the [distribution](@pds:def-distribution) of the herd effects,
 $\ndist{0, `r sprintf("%.3f", cbpp_sd)`^2}$,
 gives `r sprintf("%.3f", cbpp_average[1])`.
 The average is larger
-because the [inverse logit function](binary-outcome-associations.qmd#def-expit) is not linear:
+because the [inverse logit function](#def-expit) is not linear:
 a herd with a large positive effect gains more probability
 than a herd with an equally negative effect loses.
 
 In period 4,
 the two probabilities are `r sprintf("%.3f", cbpp_typical[4])` and `r sprintf("%.3f", cbpp_average[4])`.
-The [odds ratio](binary-outcome-associations.qmd#def-OR) for period 4 versus period 1
+The [odds ratio](#def-OR) for period 4 versus period 1
 is therefore `r sprintf("%.3f", odds_ratio(cbpp_typical[4], cbpp_typical[1]))` for a typical herd,
 and `r sprintf("%.3f", cbpp_average_or)` for the population-averaged probabilities.
 @fig-marginal-model shows both sets of probabilities.
@@ -70,7 +70,7 @@ ggplot2::ggplot(cbpp_probs) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new case by period.
+[Estimated](@sds:def-estimate) [probability](@pds:def-probability) of a new case by period.
 Each thin line is one herd.
 
 :::

@@ -14,7 +14,7 @@ where $\outvar_\iobs \logf{\outvar_\iobs / \emean_\iobs}$ is taken to be $0$ whe
 :::
 
 ::: proof
-The [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) fits each observation's mean exactly,
+The [saturated model](#def-saturated-model) fits each observation's mean exactly,
 so its [fitted value](#def-fitted-value) for observation $\iobs$ is $\outvar_\iobs$,
 while the fitted value of the [Poisson regression model](#def-poisson-reg) is $\emean_\iobs$.
 A [Poisson](@pds:def-poisson) observation with mean $\mean$ contributes the [log-likelihood](@sds:def-loglik) term
