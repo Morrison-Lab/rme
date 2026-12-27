@@ -36,7 +36,7 @@ exit_times <- c(0, data_v3$t2)
 summary(km_model, times = exit_times)
 ```
 
-@fig-km-6mp draws this curve.
+@fig-km-6mp draws this curve. <!-- check-forward-crossrefs: allow: the figure comes right after this example, in the section on plotting -->
 
 {{< slidebreak >}}
 
