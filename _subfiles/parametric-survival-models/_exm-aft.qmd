@@ -1,7 +1,7 @@
 :::{#exm-aft}
 #### An acceleration factor of 4
 
-Suppose the baseline survival function is exponential with mean 40 weeks,
+Suppose the [baseline survival function](#def-baseline-surv) is exponential with mean 40 weeks,
 $\surv_0(t) = \expf{-t/40}$,
 and a covariate pattern $\vx$ has acceleration factor $\hazfactor(\vx) = 4$.
 By @eq-aft-surv,
@@ -21,7 +21,7 @@ $$
 &\approx 0.368
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-aft-surv-at-10}
 
 A subject with covariates $\vx$ has the same chance of lasting 10 weeks
 that a baseline subject has of lasting 40 weeks.
