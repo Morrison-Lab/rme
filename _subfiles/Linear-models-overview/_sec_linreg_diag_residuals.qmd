@@ -143,7 +143,7 @@ $$
 
 Using the [hat matrix](#def-hat-matrix) (@def-hat-matrix),
 the residual vector is $\vec{\resid} = (\idmat_n-\hatmat)\vY$,
-so the $i$-th residual is a [linear combination](@mds:def-linear-combination) of the observations:
+so the $i$-th residual is a [linear combination](@lads:def-linear-combination) of the observations:
 
 $$\resid_i = [(\idmat_n-\hatmat)\vY]_i = \sum_{j=1}^n (\delta_{ij} - \leverage{ij})\, Y_j$$
 

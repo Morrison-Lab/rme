@@ -13,7 +13,7 @@ equivalently:
 $$ \E{\hat{\vY} \mid \mX} = \E{\vY \mid \mX}$$
 
 and if the errors are [homoskedastic](@pds:def-homosked) so that
-$\Var{\vY \mid \mX} = \ss \idmat_n$ where $\idmat_n$ is the $n \times n$ [identity matrix](@mds:def-identity-matrix),
+$\Var{\vY \mid \mX} = \ss \idmat_n$ where $\idmat_n$ is the $n \times n$ [identity matrix](@lads:def-identity-matrix),
 then,
 treating $\mX$ as fixed in this derivation,
 the residual moments are:

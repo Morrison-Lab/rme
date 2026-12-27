@@ -11,7 +11,7 @@ $\eta(\vx) = \eta(x_1, \ldots, x_p)$:
 2. **Differentiate or difference** $\eta$ with respect to $x_j$:
 
    a. If $x_j$ is **continuous**:
-      compute the [partial derivative](@mds:def-partial-derivative) $\deriv{x_j}\eta(\vx)$.
+      compute the [partial derivative](@vcods:def-partial-derivative) $\deriv{x_j}\eta(\vx)$.
 
    b. If $x_j$ is **discrete**:
       compute the one-unit difference
