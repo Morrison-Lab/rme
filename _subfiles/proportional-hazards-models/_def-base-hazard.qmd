@@ -1,0 +1,16 @@
+:::{#def-base-hazard}
+
+#### baseline hazard (base hazard, reference hazard)
+
+:::: notes
+The **baseline hazard**, **base hazard**, or **reference hazard**,
+denoted $\haz_0(t)$ or $\lambda_0(t)$,
+is the [hazard function](intro-to-survival-analysis.qmd#def-hazard)
+for the subpopulation of individuals
+whose covariates are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level):
+
+::::
+
+{{< include _subfiles/proportional-hazards-models/_eq-def-baseline-haz.qmd >}}
+
+:::

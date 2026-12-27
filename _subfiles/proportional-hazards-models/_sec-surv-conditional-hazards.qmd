@@ -1,33 +1,8 @@
-:::{#def-cond-hazard}
-#### conditional hazard
-
-The **conditional hazard** of [outcome](Intro-to-GLMs.qmd#def-outcome) $T$ at value $t$,
-given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\vx$,
-is the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$,
-given $T \ge t$ and $\vX = \vx$:
-
-{{< include _subfiles/proportional-hazards-models/_eq-def-cond-haz.qmd >}}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-cond-hazard.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-base-hazard}
-
-#### baseline hazard (base hazard, reference hazard)
-
-:::: notes
-The **baseline hazard**, **base hazard**, or **reference hazard**,
-denoted $\haz_0(t)$ or $\lambda_0(t)$,
-is the [hazard function](intro-to-survival-analysis.qmd#def-hazard)
-for the subpopulation of individuals
-whose covariates are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level):
-
-::::
-
-{{< include _subfiles/proportional-hazards-models/_eq-def-baseline-haz.qmd >}}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-base-hazard.qmd >}}
 
 ::: notes
 The baseline hazard is *somewhat* analogous to
@@ -49,16 +24,7 @@ Similarly:
 Also:
 :::
 
-:::{#def-baseline-surv}
-#### Baseline survival function
-
-The **baseline survival function**
-is the [survival function](intro-to-survival-analysis.qmd#def-surv-fn)
-for an individual whose covariates
-are all equal to their default values.
-
-$$\surv_0(t) \eqdef \surv(t | \vX = \vzero)$$
-:::
+{{< include _subfiles/proportional-hazards-models/_def-baseline-surv.qmd >}}
 
 {{< slidebreak >}}
 
