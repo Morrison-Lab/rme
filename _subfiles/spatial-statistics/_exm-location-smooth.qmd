@@ -17,7 +17,7 @@ stopifnot(location_gam$converged)
 ```
 
 This model has a smooth term for the location of the county's center,
-and a [random effect](intro-multilevel-models.qmd#def-random-effect) for the county.
+and a [random effect](#def-random-effect) for the county.
 The random effect lets a county differ from the counties around it,
 however many houses it has.
 @fig-location-smooth maps the smooth term.

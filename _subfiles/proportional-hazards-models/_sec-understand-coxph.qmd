@@ -4,8 +4,8 @@
 
 ::: notes
 Let's make two generalizations. 
-First, we let the [hazard](intro-to-survival-analysis.qmd#def-hazard) depend on some
-[covariates](Intro-to-GLMs.qmd#def-predictors) $x_1,x_2, \dots, x_p$; 
+First, we let the [hazard](#def-hazard) depend on some
+[covariates](#def-predictors) $x_1,x_2, \dots, x_p$; 
 we will indicate this dependence by extending our notation for hazard:
 :::
 
