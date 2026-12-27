@@ -1,0 +1,46 @@
+<script>
+// Shrink a displayed formula that is wider than its slide.
+// A slide cuts off whatever runs past its right edge.
+// MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+// so its own setting for wide formulas (displayOverflow) has no effect here.
+// This waits until a slide is shown, and then measures its formulas.
+(function () {
+  function edges(elements) {
+    const boxes = elements.map((element) => element.getBoundingClientRect());
+    return {
+      left: Math.min(...boxes.map((box) => box.left)),
+      right: Math.max(...boxes.map((box) => box.right)),
+    };
+  }
+
+  // The width of the symbols alone: a formula's own box can be as wide as its list.
+  function symbolWidth(formula) {
+    const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+    return right - left;
+  }
+
+  function fitFormula(formula, slideRight) {
+    const { left } = formula.getBoundingClientRect();
+    const room = slideRight - left;
+    const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+    if (room <= 0 || needed <= room) return;
+    const size = parseFloat(getComputedStyle(formula).fontSize);
+    formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+  }
+
+  function fitSlide(slide) {
+    if (!slide) return;
+    const slideRight = slide.getBoundingClientRect().right;
+    // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+    [...slide.querySelectorAll('mjx-container[display="true"]')]
+      .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+      .forEach((formula) => fitFormula(formula, slideRight));
+  }
+
+  window.addEventListener('load', function () {
+    if (!window.Reveal) return;
+    Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+    window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+  });
+})();
+</script>
