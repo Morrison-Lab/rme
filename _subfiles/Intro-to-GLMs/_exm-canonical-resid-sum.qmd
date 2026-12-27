@@ -6,7 +6,7 @@
 The [logistic model](#def-logistic-regression) for the [beetles](Intro-to-GLMs.qmd#fig-beetles4b) <!-- check-forward-crossrefs: allow: the introduction already shows this model -->
 has an [intercept term](#def-linear-predictor).
 The [logit function](#def-logit-fn) is the [canonical link](#def-canonical-link) <!-- check-forward-crossrefs: allow: @exm-canonical-links already covers this link -->
-for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (@exm-canonical-links).
+for a [binary outcome](@sds:def-binary-var) (@exm-canonical-links).
 We refit the model to the individual beetles,
 so that each [residual](#def-resid-fitted) is for one beetle: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 

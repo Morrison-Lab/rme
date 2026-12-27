@@ -1,4 +1,4 @@
-The goal of **[prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)** is to forecast an outcome $Y$ for new observations,
+The goal of **[prediction](@pds:def-prediction)** is to forecast an outcome $Y$ for new observations,
 given observed predictor variables $X_1, \ldots, X_p$.
 In a prediction problem,
 the model is often treated as a "black box":
@@ -20,7 +20,7 @@ the goal is that,
 by including enough informative predictors and combining them flexibly,
 we can reduce as much as possible the residual randomness in our forecasts.
 
-**[Statistical inference](https://morrison-lab.github.io/sds/inference.html#def-inference)** also studies the relationship between $Y$ and $X_1, \ldots, X_p$,
+**[Statistical inference](@sds:def-inference)** also studies the relationship between $Y$ and $X_1, \ldots, X_p$,
 but the goal shifts from accuracy to understanding:
 which predictors are associated with the response,
 in what direction,
@@ -32,7 +32,7 @@ and by how much
 :::{#exm-inference-smoking-cohort}
 For example,
 a cohort study might estimate the association between smoking and lung cancer incidence,
-along with a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) quantifying uncertainty about the magnitude of that association.
+along with a [confidence interval](@sds:def-confidence-interval) quantifying uncertainty about the magnitude of that association.
 :::
 
 Unlike prediction,

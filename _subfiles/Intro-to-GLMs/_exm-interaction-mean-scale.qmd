@@ -1,7 +1,7 @@
 :::{#exm-interaction-mean-scale}
 #### Differences in the mean without an interaction term
 
-Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate.
+Let $x$ be a numeric [covariate](@sds:def-covariate) and $z \in \{0, 1\}$ a binary covariate.
 Suppose a [logistic regression](#def-logistic-regression) has [linear predictor](#def-linear-predictor)
 
 $$\eta(x, z) = -2 + x + z,$$ {#eq-interaction-mean-scale-eta}

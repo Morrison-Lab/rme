@@ -5,7 +5,7 @@
 
 In an exponential dispersion family (@def-exponential-dispersion-family),
 <!-- check-literal-math-letters: allow -->
-the **[canonical link](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link)** is the [link function](#def-link-function) $g(\cdot)$
+the **[canonical link](@sds:def-canonical-link)** is the [link function](#def-link-function) $g(\cdot)$
 that sets the [linear predictor](#def-linear-predictor) equal to the natural parameter:
 $g(\mu) \eqdef \theta$
 [@dobson4e, Chapter 3;
