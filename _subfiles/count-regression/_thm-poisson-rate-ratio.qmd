@@ -28,11 +28,11 @@ $$
 \eta(\vx) - \eta(\vxs)
 &= \paren{\b_0 + \b_1 \predvar_1 + \lds + \red{\b_j a} + \lds + \b_p \predvar_p} \\
 &\phantom{={}} - \paren{\b_0 + \b_1 \predvar_1 + \lds + \red{\b_j b} + \lds + \b_p \predvar_p}
-&& \text{(substitute the linear predictor)} \\
+\\ &\quad \text{(substitute the linear predictor)} \\
 &= \red{\b_j a} - \red{\b_j b}
-&& \text{(cancel the shared terms)} \\
+\\ &\quad \text{(cancel the shared terms)} \\
 &= \red{\b_j (a - b)}
-&& \text{(factor out } \b_j \text{)}
+\\ &\quad \text{(factor out } \b_j \text{)}
 \ea
 $$ {#eq-poisson-rate-ratio-lincomp}
 

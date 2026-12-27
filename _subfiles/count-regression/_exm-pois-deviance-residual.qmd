@@ -35,7 +35,7 @@ d_i
 \ea
 $$ {#eq-exm-pois-deviance-residual}
 
-An observation with $\outvar_i = 0$ and the same fitted mean
+An observation with $\outvar_i = 0$ and the same [fitted value](#def-fitted-value)
 has Pearson residual $-2.5 / \sqrt{2.5} \approx -1.581$
 and deviance residual
 
