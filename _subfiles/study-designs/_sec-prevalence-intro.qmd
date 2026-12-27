@@ -3,7 +3,7 @@ It records who has the disease at that time,
 but not who develops the disease later.
 So it can [estimate](@sds:def-estimate) [prevalence](@sds:def-prevalence),
 which is the [probability](@pds:def-probability) of having the disease at a given time.
-[Risk](binary-outcome-associations.qmd#def-risk-epi) is a different quantity:
+[Risk](#def-risk-epi) is a different quantity:
 it is the probability of developing the disease during a period.
 
 In this section,
@@ -13,5 +13,5 @@ and $E$ is the event that a person is exposed.
 ::: notes
 Only [some cross-sectional samples](binary-outcome-associations.qmd#odds-ratios-in-cross-sectional-studies) can [estimate](@sds:def-estimate) [prevalence](@sds:def-prevalence).
 This section asks a different question:
-what a prevalence comparison says about [risk](binary-outcome-associations.qmd#def-risk-epi).
+what a prevalence comparison says about [risk](#def-risk-epi).
 :::

@@ -25,11 +25,11 @@ chapter.
 
 ## Expected counts under the null
 
-The [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is
+The [null hypothesis](@sds:def-null-hypothesis) is
 
 $$H_0:\; \text{all $G$ groups have the same survival function.}$$
 
-Under $H_0$, the pooled marginal [hazard](intro-to-survival-analysis.qmd#def-hazard) estimate at time $t_i$ is
+Under $H_0$, the pooled marginal [hazard](#def-hazard) estimate at time $t_i$ is
 
 $$\hat{\haz}_i = \frac{d_i}{r_i}.$$
 

@@ -9,8 +9,8 @@ horizon <- 10
 restricted <- pmin(event_time, horizon)
 ```
 
-Suppose that a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has five people,
-who have [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at `r paste(head(event_time, -1), collapse = ", ")`, and `r tail(event_time, 1)` years.
+Suppose that a [population](@sds:def-population) has five people,
+who have [events](@pds:def-event) at `r paste(head(event_time, -1), collapse = ", ")`, and `r tail(event_time, 1)` years.
 With a horizon of `r horizon` years,
 the last two people contribute `r horizon` years each.
 So the [restricted mean survival time](#def-rmst) is
@@ -24,7 +24,7 @@ $$ {#eq-rmst-five}
 @fig-rmst-five draws each person as a bar.
 Each bar is one fifth of a unit high,
 so the shaded area is also `r mean(restricted)`.
-The outline of the bars is the [survival function](intro-to-survival-analysis.qmd#def-surv-fn):
+The outline of the bars is the [survival function](#def-surv-fn):
 at time $t$, its height is the share of people
 who have no event by time $t$.
 
@@ -55,7 +55,7 @@ ggplot() +
 ```
 
 Event-free time before 10 years for five hypothetical people, one bar per person.
-The step curve is their [survival function](intro-to-survival-analysis.qmd#def-surv-fn),
+The step curve is their [survival function](#def-surv-fn),
 and the dashed line is the horizon.
 
 ::::

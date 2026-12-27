@@ -1,8 +1,8 @@
 :::{#exm-potential-outcomes-toy}
 #### Potential outcomes and observed outcomes in a toy sample
 
-Consider a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of three individuals being evaluated for a medication ($A \in \{0, 1\}$)
-where the [outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ is blood pressure reduction (mmHg):
+Consider a [sample](@sds:def-sample) of three individuals being evaluated for a medication ($A \in \{0, 1\}$)
+where the [outcome](#def-outcome) $Y$ is blood pressure reduction (mmHg):
 
 | Unit $i$ | $Y_i(0)$ | $Y_i(1)$ | $\tau_i = Y_i(1) - Y_i(0)$ | Observed $A_i$ | Observed $Y_i$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|

@@ -18,7 +18,7 @@ beetles_partial <- data.frame(
 
 The beetle [data](@sds:def-data-set) have several beetles at each dose.
 For such groups,
-the [proportion](@mds:def-proportion) of deaths at a dose takes the place of the yes-or-no [outcome](Intro-to-GLMs.qmd#def-outcome) in @def-partial-residual.
+the [proportion](@mds:def-proportion) of deaths at a dose takes the place of the yes-or-no [outcome](#def-outcome) in @def-partial-residual.
 
 :::{#fig-partial-residual-beetles}
 
@@ -50,7 +50,7 @@ The dashed line is the straight term in the model.
 
 In @fig-partial-residual-beetles,
 the dots bend around the line.
-The [log-odds](binary-outcome-associations.qmd#def-logodds) of death doesn't look like a straight function of dose,
+The [log-odds](#def-logodds) of death doesn't look like a straight function of dose,
 as @exm-beetles-pearson-resid also found.
 A [likelihood ratio test](#def-lrt) agrees:
 adding the [square](@mds:def-square) of dose to the model gives $p = `r sprintf("%.3f", curve_p)`$.

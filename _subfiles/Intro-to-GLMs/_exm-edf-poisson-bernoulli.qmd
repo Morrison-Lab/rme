@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example rewrites two formulas and checks each at one point -->
 
-For a [Poisson](@pds:def-poisson) [outcome](Intro-to-GLMs.qmd#def-outcome) with mean $\mean$,
+For a [Poisson](@pds:def-poisson) [outcome](#def-outcome) with mean $\mean$,
 
 $$
 \pdf\paren{\outvar; \mean}

@@ -8,7 +8,7 @@ People with the disease recover or die at a rate of $1/m$ per person-year,
 where $m$ is the mean duration of the disease in years,
 and a person without the disease replaces each person who dies.
 
-Then the [odds](binary-outcome-associations.qmd#def-odds) of having the disease equal
+Then the [odds](#def-odds) of having the disease equal
 the rate of new [cases](@sds:def-case) times the mean duration:
 
 $$
@@ -34,7 +34,7 @@ $$
 \ea
 $$ {#eq-prevalence-balance}
 
-The [odds](binary-outcome-associations.qmd#def-odds) of having the disease are:
+The [odds](#def-odds) of having the disease are:
 
 $$
 \ba

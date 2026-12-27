@@ -9,7 +9,7 @@ $$\derivf{\odds}{\logodds} = \odds$$
 
 ::: proof
 
-Using [the odds-from-log-odds lemma](binary-outcome-associations.qmd#lem-odds-from-logodds) and [the derivative of the exponential function](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-deriv-exp):
+Using [the odds-from-log-odds lemma](#lem-odds-from-logodds) and [the derivative of the exponential function](@mds:thm-deriv-exp):
 
 $$
 \ba
@@ -38,7 +38,7 @@ $$\derivf{\odds}{\logodds} = \frac{\pi}{1-\pi}$${#eq-d_omega-d_eta}
 
 ::: proof
 
-Using @lem-deriv-invodds and [odds as a function of probability](binary-outcome-associations.qmd#thm-prob-to-odds):
+Using @lem-deriv-invodds and [odds as a function of probability](#thm-prob-to-odds):
 
 $$
 \ba

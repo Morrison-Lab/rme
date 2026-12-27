@@ -6,7 +6,7 @@ Under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
 the [complete cases](#def-complete-case) have the same group [means](@pds:def-expectation) as all women,
 as @thm-cc-conditional says.
 Under the mechanism of @exm-mnar,
-completeness depends on the [outcome](Intro-to-GLMs.qmd#def-outcome),
+completeness depends on the [outcome](#def-outcome),
 and the complete cases' means are too low in both groups.
 
 :::{#fig-cc-conditional}

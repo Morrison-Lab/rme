@@ -21,7 +21,7 @@ f_k(t)
 \ea
 $$ {#eq-cause-density}
 
-Then divide by the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) of $T_k^*$, as in @eq-subdist-log-deriv:
+Then divide by the [survival function](#def-surv-fn) of $T_k^*$, as in @eq-subdist-log-deriv:
 
 $$
 \ba

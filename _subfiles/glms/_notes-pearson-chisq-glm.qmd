@@ -1,10 +1,10 @@
 ::: notes
 If the model is adequate and the fitted means are not too small,
-$X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom,
+$X^2$ is approximately [chi-squared distributed](@sds:def-chi-square-dist) with $n - p$ degrees of freedom,
 where $p$ is the number of regression coefficients,
 <!-- check-literal-math-letters: allow: the notation of the linked definition -->
 so $X^2 / (n - p)$ should be close to 1.
-A [ratio](@mds:def-ratio) well above 1 suggests [overdispersion](overdispersion-excess-zeros.qmd#def-overdispersion) <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it -->
+A [ratio](@mds:def-ratio) well above 1 suggests [overdispersion](#def-overdispersion) <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it -->
 [@dunn2018generalized, Chapter 7].
 The [Overdispersion and Excess Zeros](overdispersion-excess-zeros.qmd) page returns to overdispersion.
 :::

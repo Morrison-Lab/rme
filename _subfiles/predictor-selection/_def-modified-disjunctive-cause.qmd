@@ -3,7 +3,7 @@
 
 <!-- def-prose-ok: a procedure for choosing covariates -->
 
-The **modified disjunctive cause criterion** chooses the [covariates](Intro-to-GLMs.qmd#def-predictors) to adjust for
+The **modified disjunctive cause criterion** chooses the [covariates](#def-predictors) to adjust for
 from what we know about causes, in three steps
 [@vanderweele2019principles;
 @wiktionary_modified;
@@ -12,7 +12,7 @@ from what we know about causes, in three steps
 @wiktionary_criterion]:
 
 1. Include each covariate
-   that causes the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), or both.
+   that causes the exposure, the [outcome](#def-outcome), or both.
 2. Leave out any variable
    that we know is an [instrumental variable](#def-instrumental-variable).
 3. Include any proxy (a measured stand-in)

@@ -1,11 +1,11 @@
 :::{#thm-ph-full-loglik}
 #### The full log-likelihood is a sum over the subjects
 
-Suppose censoring is [noninformative](intro-to-survival-analysis.qmd#def-noninformative-censoring).
-Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model)
+Suppose censoring is [noninformative](#def-noninformative-censoring).
+Then the [log-likelihood](@sds:def-loglik) of the [proportional hazards model](#def-ph-model)
 has one term per subject:
-the [log hazard](proportional-hazards-models.qmd#def-loghaz) at the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $\Outvar_j$, if the subject failed then ($D_j = 1$),
-minus the subject's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at $\Outvar_j$:
+the [log hazard](#def-loghaz) at the [follow-up](@mds:def-follow-up) time $\Outvar_j$, if the subject failed then ($D_j = 1$),
+minus the subject's [cumulative hazard](#def-cuhaz) at $\Outvar_j$:
 
 $$
 \llikf{\vb, \blue{\haz_0}} = \sumjn \cb{

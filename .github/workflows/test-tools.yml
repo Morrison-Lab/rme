@@ -1,0 +1,26 @@
+# Runs this site's self-tests for its own scripts: every
+# tools/tests/test_*.py. A new test file is picked up by its name, with no
+# change here. Reference page:
+# https://morrison-lab.github.io/gha/reference/test-tools.html
+name: Test Tools
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/**'
+      - '.github/workflows/test-tools.yml'
+  pull_request:
+    paths:
+      - 'tools/**'
+      - '.github/workflows/test-tools.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/test-tools.yml@v3

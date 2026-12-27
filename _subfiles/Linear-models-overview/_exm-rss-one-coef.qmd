@@ -1,7 +1,7 @@
 :::{#exm-rss-one-coef}
 #### Setting the interaction coefficient to 0 in the birthweight model
 
-The [full model](#def-nested-lm) in @exm-nested-lm-bw has a [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) for the [interaction term](Intro-to-GLMs.qmd#def-interaction-term), $\b_{AM}$.
+The [full model](#def-nested-lm) in @exm-nested-lm-bw has a [coefficient](#def-linear-predictor) for the [interaction term](#def-interaction-term), $\b_{AM}$.
 
 ```{r}
 #| label: rss-one-coef-calc
@@ -13,13 +13,13 @@ rss_full <- deviance(bw_lm2)
 rss_reduced <- deviance(bw_lm1)
 ```
 
-Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is `r round(b_j, 2)`,
+Its [estimate](@sds:def-estimate) is `r round(b_j, 2)`,
 and $v_j$ is `r signif(v_j, 4)`.
 If we set the coefficient to 0,
 @lem-rss-one-coef says
 that the [residual sum of squares](@sds:def-rss) goes up
 by `r format(round(b_j^2 / v_j), big.mark = ",")`.
-The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree:
+The two [fitted models](@sds:def-fitted-model) agree:
 the [reduced model](#def-nested-lm) has a residual sum of squares of `r format(round(rss_reduced), big.mark = ",")`,
 and the full model has `r format(round(rss_full), big.mark = ",")`.
 @fig-rss-one-coef shows the residual sum of squares for other values of the coefficient.
@@ -48,10 +48,10 @@ ggplot(rss_curve) +
   )
 ```
 
-[Residual sum of squares](@sds:def-rss) after setting the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) to a chosen value
-and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again.
+[Residual sum of squares](@sds:def-rss) after setting the [interaction coefficient](#def-interaction-coefficient) to a chosen value
+and [estimating](@sds:def-estimate) the others again.
 The line comes from @eq-rss-one-coef,
-and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+and the two dots come from the [fitted models](@sds:def-fitted-model).
 
 ::::
 :::

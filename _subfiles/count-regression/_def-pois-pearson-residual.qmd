@@ -6,14 +6,14 @@
 <!-- check-example-placement: allow: exm-pois-deviance-residual computes this residual beside the deviance residual, which needs a theorem first -->
 
 The **Pearson residual** $r_i$ of [observation](@sds:def-observation) $i$ in a [Poisson regression model](#def-poisson-reg)
-is the general [Pearson residual $r_i$](Intro-to-GLMs.qmd#def-pearson-residual-glm)
+is the general [Pearson residual $r_i$](#def-pearson-residual-glm)
 with the [Poisson](@pds:def-poisson) [variance](@pds:def-variance) $\mean_i$:
 
 $$
 r_i \eqdef \frac{\outvar_i - \emean_i}{\sqrt{\emean_i}}
 $$ {#eq-pois-pearson-residual}
 
-where $\emean_i$ is the [fitted value](Linear-models-overview.qmd#def-fitted-value) of observation $i$,
+where $\emean_i$ is the [fitted value](#def-fitted-value) of observation $i$,
 which this page also calls $\ey_i$
 [@dunn2018generalized, §8.3.2].
 

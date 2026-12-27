@@ -21,17 +21,17 @@ stopifnot(all.equal(hr_one$late, hr_one$causal(8, phi = 1)))
 ```
 
 @martinussen2020subtleties study a trial like this one.
-We use the [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) and the time of the change in their simulation,
+We use the [hazard ratios](#def-hazard-ratio) and the time of the change in their simulation,
 but fewer deaths and a different kind of [frailty](#def-frailty).
-The untreated group has a constant [hazard](intro-to-survival-analysis.qmd#def-hazard) of `r hr_one$control` deaths per [person-year](@mds:def-person-years).
-The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is `r hr_one$early` for the first `r hr_one$change` years,
+The untreated group has a constant [hazard](#def-hazard) of `r hr_one$control` deaths per [person-year](@mds:def-person-years).
+The [hazard ratio](#def-hazard-ratio) is `r hr_one$early` for the first `r hr_one$change` years,
 and 1 from then on.
 It is tempting to conclude that the treatment stops working after year `r hr_one$change`.
 
 Suppose that the conditions of @thm-gamma-frailty-hr hold,
 and that the [frailties](#def-frailty) have [variance](@pds:def-variance) 1.
 After year `r hr_one$change`, the two hazards are equal,
-so the gap between the two [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) no longer changes.
+so the gap between the two [cumulative hazards](#def-cuhaz) no longer changes.
 At any such time $t$:
 
 $$
@@ -98,10 +98,10 @@ ggplot(hr_one_curves) +
 ```
 
 [Causal hazard ratios](#def-causal-hazard-ratio) in a hypothetical trial, for three [variances](@pds:def-variance) of the [frailty](#def-frailty).
-All three give the same [hazards](intro-to-survival-analysis.qmd#def-hazard) in the two groups,
+All three give the same [hazards](#def-hazard) in the two groups,
 so [data](@sds:def-data-set) can't tell them apart.
 With variance 0, everyone has the same frailty,
-and the causal hazard ratio is the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of the two groups.
+and the causal hazard ratio is the [hazard ratio](#def-hazard-ratio) of the two groups.
 
 ::::
 :::

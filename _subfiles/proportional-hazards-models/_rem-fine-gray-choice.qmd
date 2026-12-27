@@ -8,9 +8,9 @@
   The [Fine-Gray model](#def-fine-gray) is recommended for these questions [@austin2016introduction].
 - *Don't read a [ratio](@mds:def-ratio) of [subdistribution hazards](#def-subdist-hazard) as a [risk ratio](@sds:def-risk-ratio).*
   By @cor-fine-gray-cif, it gives the direction of the change in cumulative incidence.
-  The size of that change also depends on the [baseline](proportional-hazards-models.qmd#def-base-hazard).
-- *If one kind of [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is constant over time, the other usually isn't.*
-  By @thm-subdist-cause, the two [hazards](intro-to-survival-analysis.qmd#def-hazard) differ by a share that changes over time,
+  The size of that change also depends on the [baseline](#def-base-hazard).
+- *If one kind of [hazard ratio](#def-hazard-ratio) is constant over time, the other usually isn't.*
+  By @thm-subdist-cause, the two [hazards](#def-hazard) differ by a share that changes over time,
   and usually by different amounts in different groups.
 
 In either case, fit a model for each event type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->

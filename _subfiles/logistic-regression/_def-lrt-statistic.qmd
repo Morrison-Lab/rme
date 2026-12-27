@@ -1,0 +1,16 @@
+:::{#def-lrt-statistic}
+
+#### Likelihood ratio test statistic
+
+<!-- local-definition-ok: restates the sds likelihood ratio statistic for two nested models, in the full and reduced notation that this section uses -->
+Suppose a [reduced model](#def-reduced-model) with $p_{\text{red}}$ [coefficients](#def-linear-predictor)
+is [nested](#def-nested-regression) in a [full model](#def-full-model) with $p_{\text{full}} > p_{\text{red}}$ coefficients.
+Let $\eth_{\text{full}}$ and $\eth_{\text{red}}$ be
+the [maximum likelihood estimates](@sds:def-mle)
+of the full and reduced models, respectively.
+The **likelihood ratio test statistic** is twice the gap
+between the two maximized [log-likelihoods](@sds:def-loglik)
+[@wikipedia_likelihood_ratio_test]:
+
+$$\lrstat \eqdef 2\devof{\llik_{\text{full}}(\eth_{\text{full}})}{\llik_{\text{red}}(\eth_{\text{red}})}$$ {#eq-lrt-statistic}
+:::

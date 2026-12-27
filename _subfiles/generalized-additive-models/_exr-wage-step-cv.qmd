@@ -1,9 +1,9 @@
 ::::{#exr-wage-step-cv}
 
 Use the `Wage` data from @exr-wage-polynomial-cv,
-with [outcome](Intro-to-GLMs.qmd#def-outcome) `wage` and [predictor](Intro-to-GLMs.qmd#def-predictors) `age`.
+with [outcome](#def-outcome) `wage` and [predictor](#def-predictors) `age`.
 
-Use [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the number of cut-points $K^*$ for a step-function model of `wage` on `age`,
+Use [cross-validation](@sds:def-kfold) to choose the number of cut-points $K^*$ for a step-function model of `wage` on `age`,
 and plot the chosen step-function fit.
 
 ::::
@@ -13,7 +13,7 @@ and plot the chosen step-function fit.
 
 ::::{#sol-wage-step-cv}
 
-A step function with $K$ cut-points has $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+A step function with $K$ cut-points has $K + 1$ [intervals](@mcs:def-interval),
 so `cut(age, K + 1)` makes it.
 
 ::: {.panel-tabset}
@@ -55,21 +55,21 @@ ggplot(Wage, aes(age, wage)) +
 ```
 
 Step-function fit of wage on age,
-with the number of cut-points chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold)
-and a 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) band.
+with the number of cut-points chosen by [cross-validation](@sds:def-kfold)
+and a 95% [confidence](@sds:def-confidence-interval) band.
 
 :::::
 
 #### Python
 
-The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality -->
-over the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) `age`,
+The [bins](@sds:def-bin) are $K + 1$ [intervals](@mcs:def-interval) of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality -->
+over the [range of](@pds:def-range) `age`,
 which is what `cut()` makes in R and what `pd.cut()` makes in Python,
 so both tabs try the same cut-points.
 Equal-width bins follow the step-function lab in @james2021islr2e [§7.8.1].
-[Quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives;
+[Quantile](@sds:def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives;
 neither is needed here,
-because [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
+because [cross-validation](@sds:def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
 
 ```{python}
 #| eval: false

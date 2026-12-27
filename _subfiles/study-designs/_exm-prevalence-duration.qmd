@@ -14,13 +14,13 @@ prev_ratio <- prev[["exposed"]] / prev[["unexposed"]]
 
 Suppose that exposed and unexposed people both develop a disease
 at a [rate](@mds:def-rate) of `r new_case_rate` per [person-year](@mds:def-person-years).
-The exposure doesn't change the [risk](binary-outcome-associations.qmd#def-risk-epi) of getting the disease.
+The exposure doesn't change the [risk](#def-risk-epi) of getting the disease.
 But the disease lasts `r duration[["unexposed"]]` years on average in unexposed people,
 and `r duration[["exposed"]]` years on average in exposed people,
 perhaps because the exposure helps patients to live longer.
 
 By @thm-prevalence-odds,
-the [odds](binary-outcome-associations.qmd#def-odds) of having the disease are:
+the [odds](#def-odds) of having the disease are:
 
 $$
 \ba
@@ -29,7 +29,7 @@ $$
 \ea
 $$ {#eq-prevalence-duration-odds}
 
-We use the [inverse odds function](binary-outcome-associations.qmd#def-inv-odds)
+We use the [inverse odds function](#def-inv-odds)
 to turn these odds into [prevalences](@sds:def-prevalence):
 
 $$
@@ -40,7 +40,7 @@ $$
 $$ {#eq-prevalence-duration-prev}
 
 The [prevalence ratio](#def-prevalence-ratio) is `r round(prev_ratio, 2)`,
-although the [risk ratio](binary-outcome-associations.qmd#def-RR) is 1.
+although the [risk ratio](#def-RR) is 1.
 @fig-prevalence-duration shows both groups on the same curve.
 
 ::::{#fig-prevalence-duration}
