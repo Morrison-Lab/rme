@@ -13,54 +13,26 @@ bw <-
 
 ##### Residuals vs fitted
 
-```{r}
-resid_vs_fit <- bw |>
-  ggplot(
-    aes(x = predlm2, y = residlm2, col = sex, shape = sex)
-  ) +
-  geom_point() +
-  theme_classic() +
-  geom_hline(yintercept = 0)
+@fig-bw-hand-resid-fitted plots the [residuals](#def-resid-fitted) against the [fitted values](#def-fitted-value):
 
-print(resid_vs_fit)
-```
+{{< include _subfiles/Linear-models-overview/_fig-bw-hand-resid-fitted.qmd >}}
 
 
 ##### Standardized residuals vs fitted
 
-```{r}
-bw |>
-  ggplot(
-    aes(x = predlm2, y = std_resid, col = sex, shape = sex)
-  ) +
-  geom_point() +
-  theme_classic() +
-  geom_hline(yintercept = 0)
-```
+@fig-bw-hand-stred-fitted plots the [standardized residuals](#def-stred):
+
+{{< include _subfiles/Linear-models-overview/_fig-bw-hand-stred-fitted.qmd >}}
 
 ##### Standardized residuals vs gestational age
 
-```{r}
-bw |>
-  ggplot(
-    aes(x = age, y = std_resid, col = sex, shape = sex)
-  ) +
-  geom_point() +
-  theme_classic() +
-  geom_hline(yintercept = 0)
-```
+@fig-bw-hand-stred-age puts gestational age on the horizontal axis instead:
+
+{{< include _subfiles/Linear-models-overview/_fig-bw-hand-stred-age.qmd >}}
 
 ##### `sqrt(abs(std_resid))` vs fitted
 
-This plot shows the same points as `autoplot(bw_lm2, 3)`. <!-- check-term-links: allow: "points" here are marks on the plot, in their everyday sense -->
+@fig-bw-hand-scale-loc shows the same points as `autoplot(bw_lm2, 3)`. <!-- check-term-links: allow: "points" here are marks on the plot, in their everyday sense -->
 
-```{r}
-bw |>
-  ggplot(
-    aes(x = predlm2, y = sqrt_abs_std_resid, col = sex, shape = sex)
-  ) +
-  geom_point() +
-  theme_classic() +
-  geom_hline(yintercept = 0)
-```
+{{< include _subfiles/Linear-models-overview/_fig-bw-hand-scale-loc.qmd >}}
 

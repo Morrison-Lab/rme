@@ -45,6 +45,13 @@ so the data show no sign of more variability than the Poisson model allows.
 
 ```{r}
 #| code-fold: true
+#| fig-alt: >-
+#|   Dot plot of Pearson residuals for town women and country women,
+#|   with a dashed line at 0.
+#|   The residuals fall on a few levels, one for each number of conditions.
+#|   The town levels run from about -1.2 to 2.2,
+#|   and the country levels from about -1.0 to 2.2.
+#|   Each group has a single residual above 2.
 library(ggplot2)
 chronic$pearson <- r_pearson
 ggplot(chronic, aes(x = residence, y = pearson)) +

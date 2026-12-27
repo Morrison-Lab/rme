@@ -7,13 +7,13 @@ $$ {#eq-ph-time-varying-intercept}
 {{< slidebreak >}}
 
 For two different individuals
-with covariate patterns $\vx_1$ and $\vx_2$,
-the ratio of the hazard functions
-(a.k.a. **hazard ratio**, a.k.a. **relative hazard**) is:
+with [covariate patterns](@sds:def-covariate-pattern) $\vx_1$ and $\vx_2$,
+the [hazard ratio](#def-hazard-ratio) is:
 
 $$
 \ba
-\frac{\haz(t|\vx_1)}{\haz(t|\vx_2)}
+\hr(t|\vx_1 : \vx_2)
+&=\frac{\haz(t|\vx_1)}{\haz(t|\vx_2)} && \text{(definition of the hazard ratio)} \\
 &=\frac{\haz_0(t)\hazfactor(\vx_1)}{\haz_0(t)\hazfactor(\vx_2)} && \text{(hazard decomposition)} \\
 &=\frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)} && \text{(cancel } \haz_0(t)\text{)}
 \ea

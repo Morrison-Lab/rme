@@ -1,0 +1,18 @@
+::: {#fig-smoothing-spline-age}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Smooth of age in the cholesterol model, from age 39 to 59, with a shaded band. The curve rises from about -6 at age 39 to about 8 at age 59, and is less steep after age 52. The band is widest at the oldest ages."
+plot(
+  m_ss,
+  scheme = 1,
+  xlab = "Age (years)",
+  ylab = "Smooth of age (mg/dL)"
+)
+```
+
+[Estimated](@sds:def-estimate) smooth of age in the model of cholesterol.
+The smooth has mean zero over the [data](@sds:def-data-set),
+and the band extends two [standard errors](@sds:def-SE) to each side.
+
+:::

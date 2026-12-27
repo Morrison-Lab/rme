@@ -1,6 +1,7 @@
 :::{#fig-bw_lm2-resid-vs-fitted}
 
 ```{r}
+#| fig-alt: "Scatter plot of residuals against fitted values with a dashed line at 0 and a blue smooth curve. The curve wanders between about -55 and 50 grams with no steady trend."
 autoplot(bw_lm2, which = 1, ncol = 1) |> print()
 ```
 
