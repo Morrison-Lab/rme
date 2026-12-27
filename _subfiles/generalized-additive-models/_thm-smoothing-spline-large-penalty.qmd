@@ -6,7 +6,7 @@ Let $(x_1, y_1), \ldots, (x_n, y_n)$ be data with at least two distinct values o
 For $\l \ge 0$, let $\est{g}_\l$ be the [smoothing spline](#def-smoothing-spline) that minimizes
 
 $$
-\sumin \sqf{\devof{\outvari}{g(\predvari)}} + \l \int_{t=-\infty}^{\infty} \sqf{g^{\prime\prime}(t)} \, dt
+\sumin \devof{\outvari}{g(\predvari)}^2 + \l \int_{t=-\infty}^{\infty} \sqf{g^{\prime\prime}(t)} \, dt
 $$ {#eq-smoothing-spline-large-penalty}
 
 As $\l \to \infty$, $\est{g}_\l$ converges to the ordinary least-squares line $g(x) = a + bx$.

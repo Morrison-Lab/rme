@@ -3,9 +3,10 @@
 
 Among all twice-differentiable functions $g$, the **smoothing
 spline with smoothing parameter $\l \ge 0$** is the minimizer of
+[@wikipedia_smoothing_spline]:
 
 $$
-\ub{\sumin \sqf{\devof{\outvari}{g(\predvari)}}}_{\text{fit to data}}
+\ub{\sumin \devof{\outvari}{g(\predvari)}^2}_{\text{fit to data}}
 + \l \ub{\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
 $$ {#eq-smoothing-spline}
 

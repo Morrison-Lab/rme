@@ -30,7 +30,7 @@ $$
 $$ {#eq-three-point-fit-pieces}
 
 Then $\gram{\mat{B}} + \l\mat{P} = \sbmat{3 & 0 \\ 0 & 2 + \l}$.
-This matrix is diagonal, so inverting it takes one reciprocal per diagonal entry:
+This matrix is diagonal, so its [inverse](@lads:def-matrix-inverse) is diagonal too:
 
 $$
 \ba
