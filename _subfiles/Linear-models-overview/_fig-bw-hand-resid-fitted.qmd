@@ -1,0 +1,22 @@
+::: {#fig-bw-hand-resid-fitted}
+
+```{r}
+#| label: bw-hand-resid-fitted-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of residuals against fitted values from about 2550 to 3340 grams, with a line at 0. The points for girls and boys scatter between -250 and 280 grams on both sides of the line, with no clear trend."
+bw |>
+  ggplot(
+    aes(x = predlm2, y = residlm2, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0) +
+  labs(
+    x = "Fitted value (grams)",
+    y = "Residual (grams)"
+  )
+```
+
+[Residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value) for the [interaction](#def-interaction) model of the `birthweight` [data](@sds:def-data-set)
+
+:::

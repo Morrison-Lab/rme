@@ -1,0 +1,114 @@
+::::{#exm-b-spline-basis}
+#### Two ways to build the same spline of age
+
+The ages in the WCGS [data](@sds:def-data-set) run from 39 to 59.
+We build two [bases](@lads:def-basis) for a [cubic spline](@lds:def-cubic-spline) of age with [knots](#def-knot) at 45, 50, and 55:
+the [truncated power basis](@lds:def-truncated-power-basis) and the [B-spline basis](#def-b-spline-basis).
+Each one has $K + d + 1 = 3 + 3 + 1 = 7$ [basis functions](@lds:def-basis-function).
+
+:::{#fig-b-spline-basis}
+
+```{r}
+#| label: b-spline-basis-functions
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two panels of seven curves against age from 39 to 59 years,
+#|   with dotted vertical lines at ages 45, 50, and 55.
+#|   In the truncated power panel, one curve is flat at 1,
+#|   three rise slowly across all ages and nearly overlap,
+#|   and three are 0 until ages 45, 50, and 55 and then climb to 1.
+#|   In the B-spline panel, the curves are seven separate humps
+#|   whose peaks are spread from age 39 to age 59.
+basis_knots <- c(45, 50, 55)
+age_grid <- seq(39, 59, by = 0.1)
+
+make_truncated_power <- function(age) {
+  polynomial <- outer(age, 0:3, `^`)
+  past_knot <- outer(age, basis_knots, `-`)
+  past_knot[past_knot < 0] <- 0
+  cbind(polynomial, past_knot^3)
+}
+
+make_b_spline <- function(age) {
+  splines::bs(age, knots = basis_knots, intercept = TRUE)
+}
+
+basis_curves <- function(basis, name) {
+  largest <- apply(basis, 2, max)
+  scaled <- sweep(basis, 2, largest, "/")
+  column_index <- col(scaled)
+  column <- as.vector(column_index)
+  value <- as.vector(scaled)
+  data.frame(
+    age = age_grid,
+    value = value,
+    column = column,
+    name = name
+  )
+}
+
+grid_truncated <- make_truncated_power(age_grid)
+grid_b_spline <- make_b_spline(age_grid)
+curves_truncated <- basis_curves(grid_truncated, "Truncated power basis")
+curves_b_spline <- basis_curves(grid_b_spline, "B-spline basis")
+curves <- rbind(curves_truncated, curves_b_spline)
+basis_names <- unique(curves$name)
+curves$name <- factor(curves$name, levels = basis_names)
+
+ggplot(curves) +
+  aes(x = age, y = value, group = column) +
+  geom_vline(xintercept = basis_knots, linetype = "dotted") +
+  geom_line(color = "#0072B2", linewidth = 0.8) +
+  facet_wrap(~name) +
+  labs(x = "Age (years)", y = "Basis function (largest value = 1)") +
+  theme_bw()
+```
+
+The seven [basis functions](@lds:def-basis-function) of each [basis](@lads:def-basis) for a [cubic spline](@lds:def-cubic-spline) of age.
+The dotted lines mark the [knots](#def-knot).
+Each curve is divided by its largest value,
+so that all of them fit on one axis.
+
+:::
+
+In @fig-b-spline-basis,
+several [basis functions](@lds:def-basis-function) in the left panel have nearly the same shape.
+Each one in the right panel is a hump that is 0 away from its own [knots](#def-knot),
+so no two of them look alike.
+
+The [condition number](@lds:def-condition-number) of a [design matrix](@sds:def-design-matrix)
+shows how close it comes to being singular.
+Its smallest possible value is 1.
+When it is large,
+rounding in the computer's arithmetic can change the [estimates](@sds:def-estimate) $\evb$ a lot:
+
+```{r}
+#| label: b-spline-condition-number
+#| code-fold: show
+design_truncated <- make_truncated_power(wcgs$age)
+design_b_spline <- make_b_spline(wcgs$age)
+condition_truncated <- kappa(design_truncated, exact = TRUE)
+condition_b_spline <- kappa(design_b_spline, exact = TRUE)
+condition_numbers <- c(
+  truncated_power = condition_truncated,
+  b_spline = condition_b_spline
+)
+signif(condition_numbers, 2)
+```
+
+Both bases describe the same [splines](#def-spline),
+so they give the same [fitted values](#def-fitted-value) of cholesterol, up to rounding:
+
+```{r}
+#| label: b-spline-same-fit
+#| code-fold: show
+fit_truncated <- lm(wcgs$chol ~ design_truncated - 1)
+fit_b_spline <- lm(wcgs$chol ~ design_b_spline - 1)
+fit_gap <- fitted(fit_truncated) - fitted(fit_b_spline)
+absolute_gap <- abs(fit_gap)
+largest_gap <- max(absolute_gap)
+signif(largest_gap, 1)
+```
+
+::::

@@ -1,6 +1,7 @@
 ::: {#fig-bw_lm2_resid-vs-leverage}
 
 ```{r}
+#| fig-alt: "Scatter plot of standardized residuals against leverage from about 0.09 to 0.37, with a blue smooth curve near 0. The largest residual, 1.9, belongs to observation 13, whose leverage is about 0.37."
 autoplot(bw_lm2, which = 5, ncol = 1) |> print()
 ```
 

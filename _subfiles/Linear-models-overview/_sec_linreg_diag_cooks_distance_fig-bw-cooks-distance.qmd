@@ -1,9 +1,10 @@
 :::{#fig-bw-cooks-distance}
 
 ```{r}
+#| fig-alt: "Spike plot of Cook's distance for each of 24 observations. Observation 13 has the largest value, about 0.54. Every other value is below 0.15."
 #| code-fold: true
 autoplot(bw_lm2, which = 4, ncol = 1) |> print()
 ```
 
-[Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) for `birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact)
+[Cook's distance](#def-cooks-distance) for `birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact)
 :::

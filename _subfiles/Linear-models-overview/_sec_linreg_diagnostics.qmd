@@ -1,5 +1,5 @@
 :::{.callout-tip}
-Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-general-form) are adapted from @dobson4e [§6.2-6.3] and
+Diagnostics for [linear regression models](#def-lm-general-form) are adapted from @dobson4e [§6.2-6.3] and
 @dunn2018generalized [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
 :::
 
@@ -53,7 +53,7 @@ Diagnostics for [linear regression models](Linear-models-overview.qmd#def-lm-gen
 
 ## Outliers {#sec-lm-outliers}
 
-A single unusual [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can come from a mistake in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+A single unusual [observation](@sds:def-observation) can come from a mistake in the [data](@sds:def-data-set),
 or it can be the most interesting observation in the study.
 
 {{< slidebreak >}}
@@ -62,7 +62,7 @@ or it can be the most interesting observation in the study.
 
 A large [residual](#def-resid-fitted) can show that an observation is an [outlier](#def-lm-outlier).
 To say how large is unusual,
-we compare the residual with its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd).
+we compare the residual with its [standard deviation](@pds:def-sd).
 The [standardized residual](#def-stred) does so,
 but an extreme observation also makes $\es$ larger,
 which makes its own standardized residual smaller.
@@ -72,11 +72,11 @@ The next definition avoids this problem.
 
 {{< include _subfiles/Linear-models-overview/_def-external-stred.qmd >}}
 
-If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) linear model is correct and has $p$ [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+If the [Gaussian](@pds:def-normal) linear model is correct and has $p$ [coefficients](#def-linear-predictor),
 then $t_i$ has a t distribution with $\nobs - p - 1$ degrees of freedom <!-- check-term-links: allow: degrees of freedom, not the degree of a polynomial -->
 [@faraway2002practical, section 7.3].
 We usually look at the largest of the $\nobs$ residuals,
-so each [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) needs a correction for making $\nobs$ comparisons.
+so each [p-value](@sds:def-p-value) needs a correction for making $\nobs$ comparisons.
 
 {{< slidebreak >}}
 

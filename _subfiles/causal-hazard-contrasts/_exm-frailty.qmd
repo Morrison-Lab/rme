@@ -12,7 +12,7 @@ frailties <- c(low = 0.5, high = 2)
 own_hazard <- frailties * base_hazard
 ```
 
-In a hypothetical trial, suppose that treated people with [frailty](#def-frailty) 1 have [hazard](intro-to-survival-analysis.qmd#def-hazard) $g_1(t) = `r base_hazard`$ deaths per [person-year](@mds:def-person-years).
+In a hypothetical trial, suppose that treated people with [frailty](#def-frailty) 1 have [hazard](#def-hazard) $g_1(t) = `r base_hazard`$ deaths per [person-year](@mds:def-person-years).
 A treated person with frailty $z = `r frailties[["high"]]`$ then has hazard
 
 $$

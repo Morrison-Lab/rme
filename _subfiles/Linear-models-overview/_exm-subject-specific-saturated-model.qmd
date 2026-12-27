@@ -2,12 +2,12 @@
 #### Subject-specific saturated model for a small dataset
 
 @fig-subject-specific-saturated-model compares two models
-for the $\nobs = 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in @exm-saturated-model.
+for the $\nobs = 6$ [observations](@sds:def-observation) in @exm-saturated-model.
 The [saturated model](#def-saturated-model) has 3 mean parameters,
-one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+one for each [covariate pattern](@sds:def-covariate-pattern).
 The [subject-specific saturated model](#def-subject-specific-saturated-model) has 6 mean parameters,
 one for each observation.
-The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](Intro-to-GLMs.qmd#def-outcome) of that observation:
+The [maximum likelihood estimate](@sds:def-mle) of each mean is the [outcome](#def-outcome) of that observation:
 
 $$\emean_i = \outvar_i$$ {#eq-subject-specific-saturated-mle}
 
@@ -48,8 +48,8 @@ ggplot(small_fits) +
   theme(legend.position = "bottom")
 ```
 
-The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern),
-and the [subject-specific saturated model](#def-subject-specific-saturated-model) fits every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exactly.
+The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](@sds:def-covariate-pattern),
+and the [subject-specific saturated model](#def-subject-specific-saturated-model) fits every [observation](@sds:def-observation) exactly.
 The horizontal axis is marked only at the three covariate patterns.
 
 ::::

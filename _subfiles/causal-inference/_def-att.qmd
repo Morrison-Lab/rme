@@ -1,8 +1,10 @@
 :::{#def-att}
 #### Average Treatment Effect on the Treated (ATT)
 
-The **Average Treatment Effect on the Treated** is the expected
-difference in potential outcomes
-among units who actually received treatment:
-$$\text{ATT} \eqdef \E{Y(1) - Y(0) \mid A = 1} = \E{Y(1) \mid A = 1} - \E{Y(0) \mid A = 1}$$
+<!-- wiktionary-link: allow: no entry defines this name; it is the average treatment effect among part of the population -->
+The **Average Treatment Effect on the Treated** $\ATT$ is <!-- check-term-links: allow: part of the longer name that this div defines -->
+the [mean](@pds:def-expectation) of the [individual causal effects](#def-individual-causal-effect)
+among the units that received the treatment, $\Trtvar = 1$:
+
+$$\ATT \eqdef \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 1}$$ {#eq-att}
 :::

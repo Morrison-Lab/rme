@@ -18,7 +18,7 @@ stopifnot(
 ```
 
 Take the four subjects in @exm-schoenfeld-four again.
-The [Breslow estimate](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](proportional-hazards-models.qmd#def-base-cuhaz) at year 5 is `r sprintf("%.3f", cox_four_base[3])`,
+The [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz) at year 5 is `r sprintf("%.3f", cox_four_base[3])`,
 and subject C, who is exposed, failed then.
 So the [Cox-Snell residual](#def-CS-resid) of C is
 
@@ -31,6 +31,6 @@ r^{CS}_C
 $$ {#eq-cox-four-cox-snell}
 
 The [Cox-Snell residuals](#def-CS-resid) of A, B, and D are `r sprintf("%.2f", cox_four$cox_snell[1])`, `r sprintf("%.2f", cox_four$cox_snell[2])`, and `r sprintf("%.2f", cox_four$cox_snell[4])`.
-The value for D belongs to a [censored](intro-to-survival-analysis.qmd#def-right-censor) time,
+The value for D belongs to a [censored](#def-right-censor) time,
 so we treat it as a censored value from the [exponential distribution](@pds:def-exponential).
 :::

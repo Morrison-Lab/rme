@@ -44,13 +44,13 @@ emm_risks |>
   )
 ```
 
-[Risk](binary-outcome-associations.qmd#def-risk-epi) of CHD by age and smoking in the WCGS.
+[Risk](#def-risk-epi) of CHD by age and smoking in the WCGS.
 
 ::::
 
-The [risk difference](binary-outcome-associations.qmd#def-RD) for smoking is `r emm_risks$rd[1]` in the younger men and `r emm_risks$rd[2]` in the older men,
-so age modifies the risk difference in this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
-Age also modifies the [risk ratio](binary-outcome-associations.qmd#def-RR),
+The [risk difference](#def-RD) for smoking is `r emm_risks$rd[1]` in the younger men and `r emm_risks$rd[2]` in the older men,
+so age modifies the risk difference in this [sample](@sds:def-sample).
+Age also modifies the [risk ratio](#def-RR),
 but in the opposite direction:
 the risk ratio is `r sprintf("%.2f", emm_risks$rr[1])` in the younger men
 and `r sprintf("%.2f", emm_risks$rr[2])` in the older men.

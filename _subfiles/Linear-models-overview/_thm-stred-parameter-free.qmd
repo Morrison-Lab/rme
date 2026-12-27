@@ -1,7 +1,7 @@
 :::{#thm-stred-parameter-free}
 #### Standardized residuals do not depend on the parameters
 
-Suppose that the [Gaussian linear model](Linear-models-overview.qmd#def-lm-general-form) is correct:
+Suppose that the [Gaussian linear model](#def-lm-general-form) is correct:
 
 $$
 \dims{\vY}{\nobs \times 1} \given \mX

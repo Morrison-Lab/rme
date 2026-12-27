@@ -1,0 +1,36 @@
+:::{#sol-graph-odds-fn}
+
+@fig-odds-probs graphs the [odds function](#def-odds-fn).
+
+::::{#fig-odds-probs}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   The odds function stays close to the line y = x
+#|   for small probabilities and then curves away from it.
+#|   It is 1 at probability 0.5, 3 at 0.75, and 99 at 0.99,
+#|   where an arrow shows that it keeps rising.
+library(ggplot2)
+odds <- function(pi) pi / (1 - pi)
+last_end <- arrow(ends = "last")
+ggplot() +
+  geom_function(
+    fun = odds,
+    arrow = last_end,
+    mapping = aes(col = "odds function")
+  ) +
+  xlim(0, .99) +
+  geom_abline(aes(intercept = 0, slope = 1, col = "y=x")) +
+  labs(x = "Probability", y = "Odds", colour = "") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+The [odds function](#def-odds-fn) $\oddsf{\prob}$,
+with the line where the [odds](#def-odds) would equal the [probability](@pds:def-probability).
+The two are close when $\prob$ is small.
+
+::::
+
+:::

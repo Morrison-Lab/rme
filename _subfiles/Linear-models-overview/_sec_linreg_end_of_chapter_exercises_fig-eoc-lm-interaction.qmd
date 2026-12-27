@@ -1,0 +1,28 @@
+::: {#fig-eoc-lm-interaction}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two fitted lines. The OJ line rises from about 15 to 27. The VC line is steeper, from about 9 to 27, so the lines almost meet at dose 2."
+eoc_tg_int <- lm(len ~ dose * supp, data = eoc_tg)
+
+dose_ends <- range(eoc_tg$dose)
+supp_levels <- levels(eoc_tg$supp)
+eoc_tg_grid2 <-
+  expand_grid(dose = dose_ends, supp = supp_levels) |>
+  mutate(len_hat = predict(eoc_tg_int, newdata = pick(dose, supp)))
+
+ggplot(eoc_tg) +
+  aes(x = dose, y = len, color = supp) +
+  geom_point(alpha = 0.7) +
+  geom_line(data = eoc_tg_grid2, aes(y = len_hat)) +
+  labs(
+    x = "Dose (mg per day)",
+    y = "Tooth length",
+    color = "Supplement"
+  )
+```
+
+Tooth length against dose for each supplement in the `ToothGrowth` [data](@sds:def-data-set),
+with the [fitted lines](@sds:def-fitted-model) of the [interaction](#def-interaction) model
+
+:::

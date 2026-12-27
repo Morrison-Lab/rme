@@ -3,6 +3,7 @@
 :::{#fig-resid-hers-pred-no-intcpt} 
 
 ```{r}
+#| fig-alt: "Scatter plots of residuals against age in two panels, for nonsmokers and smokers. In both panels the blue smooth curve starts above 0 at the youngest ages and falls below 0 at the oldest."
 hers |>
   arrange(age) |>
   ggplot() +
@@ -25,6 +26,7 @@ no intercept
 :::{#fig-resid-hers-pred-with-intcpt}
 
 ```{r}
+#| fig-alt: "Scatter plots of residuals against age in two panels, for nonsmokers and smokers. In both panels the blue smooth curve stays on the line at 0."
 hers |>
   arrange(age) |>
   ggplot() +
@@ -45,6 +47,6 @@ hers |>
 with intercept
 :::
 
-[Residuals](#def-resid-fitted) of `hers` data vs [predictors](Intro-to-GLMs.qmd#def-predictors)
+[Residuals](#def-resid-fitted) of `hers` data vs [predictors](#def-predictors)
 
 :::

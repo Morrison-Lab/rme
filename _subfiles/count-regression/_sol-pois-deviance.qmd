@@ -1,6 +1,6 @@
 :::{#sol-pois-deviance}
-Let $\llik_{\text{full}}(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model),
-and let $\emean_\iobs$, which @thm-pois-deviance-residual calls $\ey_\iobs$, be the [fitted value](Linear-models-overview.qmd#def-fitted-value) of the observation in the [Poisson regression model](#def-poisson-reg).
+Let $\llik_{\text{full}}(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](#def-saturated-model),
+and let $\emean_\iobs$, which @thm-pois-deviance-residual calls $\ey_\iobs$, be the [fitted value](#def-fitted-value) of the observation in the [Poisson regression model](#def-poisson-reg).
 As in that result, $\outvar_\iobs \logf{\outvar_\iobs / \emean_\iobs}$ is taken to be 0 when $\outvar_\iobs = 0$.
 
 $$
@@ -21,5 +21,5 @@ D &= 2 \sumto{\iobs}{\nobs} \sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb;
 $$ {#eq-sol-pois-deviance}
 
 The third step uses @eq-pois-deviance-residual.
-The step before the last uses @eq-pois-fitted-totals for the [intercept term](Intro-to-GLMs.qmd#def-linear-predictor).
+The step before the last uses @eq-pois-fitted-totals for the [intercept term](#def-linear-predictor).
 :::
