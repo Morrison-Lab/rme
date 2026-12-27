@@ -183,16 +183,16 @@ plot1 <-
 print(plot1)
 ```
 
-Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles].
+Mortality [rates](@mds:def-rate) of adult flour beetles after five hours' [exposure](@pds:def-exposure) to gaseous carbon disulphide [@bliss1935beetles].
 The `dose` column holds the base-10 logarithm of the dose in mg/L,
-and the models use it as is;
-the figures show the dose itself, in mg/L, on a log-spaced axis.
+and the models use it as is.
+The figures show the dose itself, in mg/L, on a log-spaced axis.
 
 :::
 
 ## Why don't we use linear regression?
 
-In @fig-beetles-plot1, the observed percentages follow an S shape around the fitted line.
+In @fig-beetles-plot1, the observed percentages follow an S shape around the straight line.
 
 {{< include _subfiles/Intro-to-GLMs/_fig-beetles-straight-line.qmd >}}
 
@@ -210,7 +210,7 @@ The two curves in @fig-beetles3 are almost the same.
 
 ## Logistic regression
 
-The logistic curve in @fig-beetles4b follows the S shape,
+The curve that this section adds in @fig-beetles4b follows the S shape,
 and its band stays between 0% and 100%.
 
 {{< include _subfiles/Intro-to-GLMs/_fig-beetles-logistic.qmd >}}

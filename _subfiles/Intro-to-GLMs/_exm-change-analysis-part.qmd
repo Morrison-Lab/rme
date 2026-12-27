@@ -47,7 +47,8 @@ fit_ls <- nls(
 )
 
 # Probability model: complementary log-log link
-fit_cloglog <- update(beetles_glm_grouped, family = binomial(link = "cloglog"))
+cloglog_family <- binomial(link = "cloglog")
+fit_cloglog <- update(beetles_glm_grouped, family = cloglog_family)
 
 # Stop if any of the fits did not converge
 stopifnot(
@@ -58,13 +59,17 @@ stopifnot(
   fit_cloglog$converged
 )
 
+b_original <- coef(beetles_glm_grouped)
+half_dose <- lethal_dose(b_original)
+lethal_dose_90pct <- lethal_dose(b_original, p = 0.9)
+half_dose_cholesky <- lethal_dose(b_cholesky)
 half_doses <- c(
-  original = lethal_dose(coef(beetles_glm_grouped)),
-  cholesky = lethal_dose(b_cholesky),
+  original = half_dose,
+  cholesky = half_dose_cholesky,
   optim = lethal_dose(fit_optim$par),
   ls = lethal_dose(coef(fit_ls)),
   cloglog = lethal_dose(coef(fit_cloglog), link = "cloglog"),
-  dose_90 = lethal_dose(coef(beetles_glm_grouped), p = 0.9)
+  dose_90 = lethal_dose_90pct
 )
 half_doses <- sprintf("%.2f", half_doses) |> setNames(names(half_doses))
 ```

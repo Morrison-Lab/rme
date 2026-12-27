@@ -7,14 +7,15 @@
 #|   above it at the lowest dose, below it at the third and fourth doses,
 #|   above it at the fifth to seventh doses,
 #|   and below it at the highest dose, where the line is above 100%.
-beetles_long <- beetles |>
-  reframe(
-    .by = everything(),
-    outcome = c(
-      rep(1, times = died),
-      rep(0, times = survived)
-    )
-  ) |>
+# one row for each beetle: outcome 1 for a death, 0 for a survival
+deaths <- beetles |>
+  tidyr::uncount(died, .remove = FALSE) |>
+  mutate(outcome = 1)
+survivals <- beetles |>
+  tidyr::uncount(survived, .remove = FALSE) |>
+  mutate(outcome = 0)
+beetles_long <- bind_rows(deaths, survivals) |>
+  arrange(dose, desc(outcome)) |>
   as_tibble()
 
 # `dose` is log10 of the dose in mg/L, and the models use it as is;
@@ -46,7 +47,8 @@ colour_scales <- c("colour", "fill")
 plot2 <- plot1 +
   stat_identity(band_aes, line_band, geom = "smooth", inherit.aes = FALSE) +
   scale_colour_manual(values = model_colours, aesthetics = colour_scales) +
-  labs(colour = "Model", fill = "Model", size = "")
+  labs(colour = "Model", fill = "Model", size = "") +
+  theme(legend.box = "vertical")
 
 study_doses <- c(49, 77)
 shown_risks <- c(0, 1.1)
