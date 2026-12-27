@@ -1,6 +1,7 @@
 :::{#def-predictors}
 #### Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)
 <!-- local-definition-ok: rme defines the predictors by their place in a regression model and lists each field's name for them; sds defines a covariate and a feature for prediction models -->
+<!-- wiktionary-link: allow: the names are synonyms of one term; the cited Wikipedia article lists most of them, and the cited textbook names "candidate variables" and "carriers" -->
 <!-- def-prose-ok: the predictors are named by their role in the model; no formula defines them -->
 
 The **predictor variables** in a [regression model](#def-regression-model) are the conditioning variables
