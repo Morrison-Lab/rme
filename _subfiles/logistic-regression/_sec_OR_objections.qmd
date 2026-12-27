@@ -81,7 +81,7 @@ $$ {#eq-or-objections-identity-marginal-mean}
 If the [covariates](@sds:def-covariate) $\Predvar$ and $C$ are [independent](@pds:def-indpt),
 the [conditional mean](@pds:def-cond-expectation) of $C$ no longer depends on $\predvar$,
 and we can simplify further.
-Let $\eta_0^* \eqdef \eta_0 + \b_C \E{C}$ be the new intercept.
+Let $\eta_0^* \eqdef \eta_0 + \b_C \E{C}$ be the new [intercept term](@mds:def-intercept-term).
 Then:
 
 $$
@@ -96,7 +96,7 @@ $$
 \ea
 $$ {#eq-or-objections-identity-independent-mean}
 
-The marginal slope is:
+Then:
 
 $$
 \ba
