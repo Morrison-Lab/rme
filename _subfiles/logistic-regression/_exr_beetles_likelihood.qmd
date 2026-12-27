@@ -1,6 +1,6 @@
 :::{#exr-beetles-likelihood}
 
-Compute and graph the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) for the `beetles` data model:
+Compute and graph the [likelihood](@sds:def-lik) for the `beetles` data model:
 
 :::{#tbl-beetles-data-recap}
 
@@ -52,7 +52,7 @@ beetles_glm |>
   parameters::print_md()
 ```
 
-Fitted [logistic regression model](logistic-regression.qmd#def-logistic-regression) for `beetles` data
+Fitted [logistic regression model](#def-logistic-regression) for `beetles` data
 
 :::
 

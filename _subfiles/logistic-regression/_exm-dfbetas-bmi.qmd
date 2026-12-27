@@ -52,7 +52,7 @@ ggplot2::ggplot(influence_bmi) +
   ggplot2::theme_bw()
 ```
 
-The [dfbetas](#def-dfbetas) for the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of the `chd_individual` model,
+The [dfbetas](#def-dfbetas) for the BMI [coefficient](#def-linear-predictor) of the `chd_individual` model,
 one dot per man.
 
 :::
@@ -63,7 +63,7 @@ He has the largest BMI of all the men,
 `r sprintf("%.1f", influence_bmi$bmi[most_influential])`,
 and he developed heart disease.
 With him,
-the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is `r sprintf("%.3f", bmi_coefs[["with"]])`,
+the BMI [coefficient](#def-linear-predictor) is `r sprintf("%.3f", bmi_coefs[["with"]])`,
 and without him it is `r sprintf("%.3f", bmi_coefs[["without"]])`.
 His [dfbeta](#def-dfbeta) from `dfbeta()` is `r sprintf("%.3f", influence_bmi$dfbeta[most_influential])`,
 about the same as this change.

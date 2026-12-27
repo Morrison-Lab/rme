@@ -1,7 +1,7 @@
 ::: {#exr-link-function-bound}
 #### Bounding the log-link probability
 
-Consider the [log-link](Intro-to-GLMs.qmd#def-link-function) model of Researcher B
+Consider the [log-link](#def-link-function) model of Researcher B
 in [Exercise @exr-link-function-choice].
 
 For this model,
@@ -16,7 +16,7 @@ For the log-link model,
 $\pi(x) \leq 1$ requires
 $e^{\beta_0 + \beta_1 x} \leq 1$.
 
-Since the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is increasing,
+Since the [exponential function](@mds:def-exponential-function) is increasing,
 this requirement is equivalent to
 $$
 \beta_0 + \beta_1 x \leq 0

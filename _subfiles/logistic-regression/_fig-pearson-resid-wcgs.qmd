@@ -1,0 +1,13 @@
+::: {#fig-pearson-resid-wcgs}
+
+```{r}
+#| label: pearson-resid-wcgs-plot
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: "Pearson residuals against predicted values on the logit scale, from about -3.4 to -1.3. The residuals scatter between about -1.7 and 2.9 with similar spread throughout, and the smooth curve stays near zero."
+plot(chd_glm_contrasts_grouped, which = 1)
+```
+
+[Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](#def-fitted-value) on the [logit scale](#def-logit-fn), with one dot per [covariate pattern](@sds:def-covariate-pattern)
+
+:::

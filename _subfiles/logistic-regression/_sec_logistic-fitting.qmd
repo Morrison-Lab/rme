@@ -1,6 +1,6 @@
 ## Model
 
-We estimate the coefficients $\vb$ of the [logistic regression model](logistic-regression.qmd#def-logistic-regression), which has three parts:
+We estimate the coefficients $\vb$ of the [logistic regression model](#def-logistic-regression), which has three parts:
 
 - $Y_i|\vX_i \simind \Ber(\pi(\vX_i))$
 - $\pi(\vx) = \expitf{\eta(\vx)}$
@@ -109,7 +109,7 @@ We estimate the coefficients $\vb$ of the [logistic regression model](logistic-r
 
 {{< slidebreak >}}
 
-Setting the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) to zero gives the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
+Setting the [score function](@sds:def-score) to zero gives the [score equation](@sds:def-score-equation):
 
 $$\sumin \cb{\ub{\vx_i}_{(p+1) \times 1} \ub{\paren{y_i - \expitf{\tp{\vx_i}\vb}}}_{1 \times 1} } = \mathbf{0}_{(p+1) \times 1}$$ {#eq-score-logistic}
 
@@ -148,7 +148,7 @@ beetles_glm_ungrouped <-
 {{< slidebreak >}}
 
 @tbl-beetles-glm-ungrouped and @tbl-beetles-glm-ungrouped-vcov show 
-the fitted model and the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the estimates, respectively.
+the fitted model and the [covariance matrix](@pds:def-cov-vec-x) of the estimates, respectively.
 
 {{< include _subfiles/logistic-regression/_tbl_beetles_glm.qmd >}}
 

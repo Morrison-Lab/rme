@@ -14,7 +14,7 @@ The notation is:
 
 The two models are:
 
-- Researcher A uses the **[logit](binary-outcome-associations.qmd#def-logit-fn)** link:
+- Researcher A uses the **[logit](#def-logit-fn)** link:
   $\logit(\pi) = \beta_0 + \beta_1 x$
 - Researcher B uses the **log** link:
   $\logf{\pi} = \beta_0 + \beta_1 x$

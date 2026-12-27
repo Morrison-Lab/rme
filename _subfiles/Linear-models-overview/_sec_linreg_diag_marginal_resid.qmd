@@ -21,30 +21,10 @@ rstandard(bw_lm2)
 
 ---
 
-```{r}
-rstandard_compare_plot <-
-  tibble(
-    x = resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii)),
-    y = rstandard(bw_lm2)
-  ) |>
-  ggplot(aes(x = x, y = y)) +
-  geom_point() +
-  theme_bw() +
-  coord_equal() +
-  xlab("resid(bw_lm2)/(sigma(bw_lm2)*sqrt(1-h_ii))") +
-  ylab("rstandard(bw_lm2)") +
-  geom_abline(
-    aes(
-      intercept = 0,
-      slope = 1,
-      col = "x=y"
-    )
-  ) +
-  labs(colour = "") +
-  scale_colour_manual(values = "red")
+In @fig-rstandard-compare,
+the two calculations agree for every baby:
 
-print(rstandard_compare_plot)
-```
+{{< include _subfiles/Linear-models-overview/_fig-rstandard-compare.qmd >}}
 
 ---
 
@@ -77,39 +57,21 @@ bw |>
 
 ::: notes
 
-Now let's build [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram).
+Now let's build [histograms](@sds:def-histogram).
 In @fig-marg-dist-resid,
 one group of [residuals](#def-resid-fitted) lies below zero and another lies well above zero,
 with very few in between:
 
 :::
 
-```{r}
-#| fig-cap: "Marginal distribution of (nonstandardized) residuals"
-#| label: fig-marg-dist-resid
-resid_marginal_hist <-
-  bw |>
-  ggplot(aes(x = resid_lm2)) +
-  geom_histogram()
-
-print(resid_marginal_hist)
-```
+{{< include _subfiles/Linear-models-overview/_fig-marg-dist-resid.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-3.qmd >}}
 
 ---
 
 
-```{r}
-#| fig-cap: "Marginal distribution of standardized residuals"
-#| label: fig-marg-stresd
-std_resid_marginal_hist <-
-  bw |>
-  ggplot(aes(x = std_resid_lm2)) +
-  geom_histogram()
-
-print(std_resid_marginal_hist)
-```
+{{< include _subfiles/Linear-models-overview/_fig-marg-stresd.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-4.qmd >}}
 
@@ -124,7 +86,7 @@ hers_std_resid <- rstandard(hers_lm_diag)
 n_hers_diag <- length(hers_std_resid)
 ```
 
-@fig-hers-marg-resid and @fig-hers-marg-stresd show the same two plots for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
+@fig-hers-marg-resid and @fig-hers-marg-stresd show the same two plots for the HERS [interaction](#def-interaction) model with an [intercept term](@mds:def-intercept) (@fig-hers-with-intercept).
 With `r format(n_hers_diag, big.mark = ",")` women,
 the shape is much easier to see:
 the [distribution](@pds:def-distribution) has one peak and a long right tail.

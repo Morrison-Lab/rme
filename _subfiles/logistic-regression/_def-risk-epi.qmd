@@ -4,7 +4,7 @@
 <!-- local-definition-ok: restates the sds risk of a binary outcome for an outcome event over a stated period, with the symbol pi this chapter uses (rme#1523) -->
 
 In epidemiology,
-the **[risk](@sds:def-outcome-risk)** of an [outcome event](Intro-to-GLMs.qmd#def-outcome-event)
+the **[risk](@sds:def-outcome-risk)** of an [outcome event](#def-outcome-event)
 in a population (or a subgroup of a population)
 over a specified time period
 is the probability that a member of that population

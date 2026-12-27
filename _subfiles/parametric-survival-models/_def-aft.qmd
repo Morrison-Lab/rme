@@ -12,7 +12,7 @@ $$ {#eq-aft-surv}
 where:
 
 - $\surv_0(t) \eqdef \P(T > t \mid \vx = \vzero)$ is the
-  [baseline survival function](proportional-hazards-models.qmd#def-baseline-surv), and
+  [baseline survival function](#def-baseline-surv), and
 - $\hazfactor(\vx)$ is the acceleration factor (@def-acceleration-factor).
 
 :::

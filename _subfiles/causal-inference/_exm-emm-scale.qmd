@@ -8,10 +8,10 @@ emm_base <- c(low = 0.05, high = 0.20)
 emm_added <- 0.05
 ```
 
-Suppose that a treatment adds `r emm_added` to the [risk](binary-outcome-associations.qmd#def-risk-epi) in two groups,
+Suppose that a treatment adds `r emm_added` to the [risk](#def-risk-epi) in two groups,
 whose untreated risks are `r emm_base[["low"]]` and `r sprintf("%.2f", emm_base[["high"]])`.
-The [covariate](Intro-to-GLMs.qmd#def-predictors) that defines the groups does not modify the [risk difference](binary-outcome-associations.qmd#def-RD).
-By @thm-emm-scale, it does modify the [risk ratio](binary-outcome-associations.qmd#def-RR):
+The [covariate](#def-predictors) that defines the groups does not modify the [risk difference](#def-RD).
+By @thm-emm-scale, it does modify the [risk ratio](#def-RR):
 
 - $`r emm_base[["low"]] + emm_added` / `r emm_base[["low"]]` = `r (emm_base[["low"]] + emm_added) / emm_base[["low"]]`$ in the low-risk group
 - $`r emm_base[["high"]] + emm_added` / `r sprintf("%.2f", emm_base[["high"]])` = `r (emm_base[["high"]] + emm_added) / emm_base[["high"]]`$ in the high-risk group

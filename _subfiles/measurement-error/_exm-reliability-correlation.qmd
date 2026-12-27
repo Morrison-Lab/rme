@@ -15,14 +15,14 @@ HERS measured HDL cholesterol at baseline and again after one year.
 We use the `r format(nrow(hers_hdl), big.mark = ",")` women in the placebo group who had both measurements,
 because hormone therapy could have changed HDL in the other group.
 
-The [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at the two visits are almost equal (`r sprintf("%.1f", sd(hers_hdl$HDL))` and `r sprintf("%.1f", sd(hers_hdl$HDL1))` mg/dL),
+The [standard deviations](@pds:def-sd) at the two visits are almost equal (`r sprintf("%.1f", sd(hers_hdl$HDL))` and `r sprintf("%.1f", sd(hers_hdl$HDL1))` mg/dL),
 as @thm-reliability-correlation requires.
-The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the visits is `r sprintf("%.2f", hdl_cor)` (@fig-reliability-correlation),
-so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is `r sprintf("%.2f", hdl_cor)`.
-This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) assumes that each woman's usual HDL did not change during the year,
-and that the errors at the two visits are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The [correlation](@pds:def-correlation) between the visits is `r sprintf("%.2f", hdl_cor)` (@fig-reliability-correlation),
+so the [estimated](@sds:def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is `r sprintf("%.2f", hdl_cor)`.
+This [estimate](@sds:def-estimate) assumes that each woman's usual HDL did not change during the year,
+and that the errors at the two visits are [independent](@pds:def-indpt).
 By @thm-regression-dilution,
-if the errors are also independent of an [outcome](Intro-to-GLMs.qmd#def-outcome),
+if the errors are also independent of an [outcome](#def-outcome),
 then the [slope of](#def-population-slope) that outcome on a single HDL measurement would be about three quarters of the [slope](#def-population-slope) on usual HDL.
 Dividing by `r sprintf("%.2f", hdl_cor)` would correct it.
 

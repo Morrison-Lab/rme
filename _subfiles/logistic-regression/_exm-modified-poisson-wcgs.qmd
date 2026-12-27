@@ -4,7 +4,7 @@
 
 We fit three models of coronary heart disease on behavior pattern and age
 to the `wcgs` [data](@sds:def-data-set),
-all with a [log link](Intro-to-GLMs.qmd#def-link-function).
+all with a [log link](#def-link-function).
 `geepack::geeglm()` reports robust [standard errors](@sds:def-SE)
 when each person is their own cluster.
 
@@ -57,7 +57,7 @@ rr_models
 ```
 
 In @fig-modified-poisson-wcgs,
-the three [risk ratio](binary-outcome-associations.qmd#def-RR) [estimates](@sds:def-estimate) agree to two digits.
+the three [risk ratio](#def-RR) [estimates](@sds:def-estimate) agree to two digits.
 The [standard error](@sds:def-SE) of the [log](@mds:def-natural-log) risk ratio is `r sprintf("%.3f", rr_models$se[2])` from the [Poisson model](@sds:def-poisson-regression),
 and `r sprintf("%.3f", rr_models$se[3])` from the modified Poisson model.
 The log-binomial model gives `r sprintf("%.3f", rr_models$se[1])`.
@@ -78,7 +78,7 @@ rr_models |>
   theme_bw(base_size = 14)
 ```
 
-Age-adjusted [risk ratios](binary-outcome-associations.qmd#def-RR) of coronary heart disease for Type A against Type B behavior,
+Age-adjusted [risk ratios](#def-RR) of coronary heart disease for Type A against Type B behavior,
 with 95% [confidence intervals](@sds:def-confidence-interval).
 The horizontal axis is [logarithmic](@mds:def-natural-log), so that each estimate sits in the middle of its interval, <!-- check-term-links: allow: the interval is the confidence interval linked in the sentence before -->
 and its tick marks are half a unit apart, which keeps the numbers from crowding.

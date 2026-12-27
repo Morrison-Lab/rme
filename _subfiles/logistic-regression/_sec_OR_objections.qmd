@@ -1,194 +1,148 @@
-Some scholars have raised objections to the use of [odds ratios](binary-outcome-associations.qmd#def-OR) as 
-an effect measurement [@sackett1996down; @norton2024requiem]. 
+@sackett1996down and @norton2024requiem object to the use of [odds ratios](#def-OR) as
+an effect measurement.
 
 As we saw in [the figure comparing risk differences, risk ratios, and odds ratios](binary-outcome-associations.qmd#fig-rd-rr-or),
-the odds ratio is not very closely correlated with the [risk difference](binary-outcome-associations.qmd#def-RD), 
-and the risk difference is typically the metric 
+the odds ratio is not very closely correlated with the [risk difference](#def-RD),
+and the risk difference is typically the metric
 that ultimately matters for policy decisions.
 
 {{< slidebreak >}}
 
 ::: notes
 
-Another objection is that odds ratios (and [risk ratios](binary-outcome-associations.qmd#def-RR), and risk differences) 
+Another objection is that odds ratios (and [risk ratios](#def-RR), and risk differences)
 depend on the set of covariates
-in a [logistic regression model](logistic-regression.qmd#def-logistic-regression),
-even when those covariates are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the exposure of interest
+in a [logistic regression model](#def-logistic-regression),
+even when those covariates are [independent](@pds:def-indpt) of the exposure of interest
 and do not interact with that exposure.
 For example, consider the following model:
 
 :::
 
-$$\P(Y=y|X=x,C=c) = \red{\pi(x,c)}^y (1-\red{\pi(x,c)})^{1-y}$$
+$$\condPr{\Outvar=\outvar}{\Predvar=\predvar, C=c} = \red{\risk(\predvar,c)}^\outvar (1-\red{\risk(\predvar,c)})^{1-\outvar}$$ {#eq-or-objections-logistic-bernoulli}
 
-$$\red{\pi(x,c)} = \expitf{\eta_0 + \b_Xx + \b_Cc}$$ {#eq-or-objections-expit-model}
+$$\red{\risk(\predvar,c)} = \expitf{\eta_0 + \b_\Predvar\predvar + \b_Cc}$$ {#eq-or-objections-expit-model}
 
 Then:
 
 $$
 \ba
-\Ef{Y|X=x} &= \Expf{\Ef{Y | X, C} | X=x}
-&& \text{(law of total expectation)}
-\\ &= \Expf{\red{\pi(X,C)} | X=x}
-&& \text{(Bernoulli conditional mean: } \Ef{Y|X,C} = \pi(X,C) \text{)}
-\\ &= \Expf{\expitf{\eta_0 + \b_X X + \b_C C} | X=x}
-&& \text{(model definition of } \pi \text{)}
-\\ &= \Expf{\expitf{\eta_0 + \b_X x + \b_C C} | X=x}
-&& \text{(conditioning on } X = x \text{ fixes } X \text{ at } x \text{)}
-\\ &= \int_c{\expitf{\eta_0 + \b_X x + \b_C c} ~\p(C=c|X=x)~ \partial c}
-&& \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
-\\ &= \int_c{\red{\pi(x,c)}~ \p(C=c|X=x)~ \partial c}
-&& \text{(model definition of } \pi \text{, in reverse)}
+\condE{\Outvar}{\Predvar=\predvar} &= \condE{\condE{\Outvar}{\Predvar, C}}{\Predvar=\predvar}
+\\ &\quad \text{(law of total expectation)}
+\\ &= \condE{\red{\risk(\Predvar,C)}}{\Predvar=\predvar}
+\\ &\quad \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
+\\ &= \condE{\expitf{\eta_0 + \b_\Predvar \Predvar + \b_C C}}{\Predvar=\predvar}
+\\ &\quad \text{(model definition of } \risk \text{)}
+\\ &= \condE{\expitf{\eta_0 + \b_\Predvar \predvar + \b_C C}}{\Predvar=\predvar}
+\\ &\quad \text{(conditioning on } \Predvar = \predvar \text{ fixes } \Predvar \text{ at } \predvar \text{)}
+\\ &= \int_{c \in \rangef{C}} \expitf{\eta_0 + \b_\Predvar \predvar + \b_C c}\, \condp{C=c}{\Predvar=\predvar}\, dc
+\\ &\quad \text{(average over the conditional distribution of } C \text{)}
+\\ &= \int_{c \in \rangef{C}} \red{\risk(\predvar,c)}\, \condp{C=c}{\Predvar=\predvar}\, dc
+\\ &\quad \text{(model definition of } \risk \text{, in reverse)}
 \ea
-$$
+$$ {#eq-or-objections-logistic-marginal-mean}
 
-::: notes
-Since the $\expitf{}$ function is nonlinear, 
-we can't change the order of the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and $\expitf{}$ operators:
-:::
+Since the $\expitf{}$ function is nonlinear,
+we can't change the order of the [expectation](@pds:def-expectation) and $\expitf{}$ operators:
 
-$$\Expf{\expitf{\eta_0 + \b_XX + \b_CC} | X} \neq \expitf{\Expf{\eta_0 + \b_XX + \b_CC} | X}$$
+$$\condE{\expitf{\eta_0 + \b_\Predvar\Predvar + \b_CC}}{\Predvar} \neq \expitf{\condE{\eta_0 + \b_\Predvar\Predvar + \b_CC}{\Predvar}}$$ {#eq-or-objections-expit-not-linear}
 
 {{< slidebreak >}}
 
 In contrast, consider a model with an identity [link function](Intro-to-GLMs.qmd#sec-why-link):
 
-$$\P(Y=y|X=x,C=c) = \red{\pi(x,c)}^y (1-\red{\pi(x,c)})^{1-y}$$
+$$\condPr{\Outvar=\outvar}{\Predvar=\predvar, C=c} = \red{\risk(\predvar,c)}^\outvar (1-\red{\risk(\predvar,c)})^{1-\outvar}$$ {#eq-or-objections-identity-bernoulli}
 
-$$\red{\pi(x,c)} = \eta_0 + \b_Xx + \b_Cc$$ {#eq-or-objections-identity-model}
+$$\red{\risk(\predvar,c)} = \eta_0 + \b_\Predvar\predvar + \b_Cc$$ {#eq-or-objections-identity-model}
 
 Then:
 
 $$
 \ba
-\Ef{Y|X=x} &= \Expf{\Ef{Y | X, C} | X=x}
-&& \text{(law of total expectation)}
-\\ &= \Expf{\red{\pi(X,C)} | X=x}
-&& \text{(Bernoulli conditional mean: } \Ef{Y|X,C} = \pi(X,C) \text{)}
-\\ &= \Expf{\eta_0 + \b_X X + \b_C C | X=x}
-&& \text{(identity-link model definition of } \pi \text{)}
-\\ &= \Expf{\eta_0 | X=x} + \Expf{\b_X X | X=x} + \Expf{\b_C C | X=x}
-&& \text{(linearity of expectation)}
-\\ &= \eta_0 + \Expf{\b_X X | X=x} + \Expf{\b_C C | X=x}
-&& \text{(expectation of a constant)}
-\\ &= \eta_0 + \b_X \Expf{X | X=x} + \b_C \Expf{C | X=x}
-&& \text{(constant factors move outside expectations)}
-\\ &= \eta_0 + \b_X x + \b_C \Expf{C | X=x}
-&& \text{(} \Expf{X | X=x} = x \text{)}
-\\ &= \red{(\eta_0 + \b_C\Ef{C | X=x})} + \teal{\b_Xx}
-&& \text{(commute and regroup the terms)}
+\condE{\Outvar}{\Predvar=\predvar} &= \condE{\condE{\Outvar}{\Predvar, C}}{\Predvar=\predvar}
+\\ &\quad \text{(law of total expectation)}
+\\ &= \condE{\red{\risk(\Predvar,C)}}{\Predvar=\predvar}
+\\ &\quad \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
+\\ &= \condE{\eta_0 + \b_\Predvar \Predvar + \b_C C}{\Predvar=\predvar}
+\\ &\quad \text{(identity-link model definition of } \risk \text{)}
+\\ &= \condE{\eta_0}{\Predvar=\predvar} + \condE{\b_\Predvar \Predvar}{\Predvar=\predvar} + \condE{\b_C C}{\Predvar=\predvar}
+\\ &\quad \text{(linearity of expectation)}
+\\ &= \eta_0 + \condE{\b_\Predvar \Predvar}{\Predvar=\predvar} + \condE{\b_C C}{\Predvar=\predvar}
+\\ &\quad \text{(expectation of a constant)}
+\\ &= \eta_0 + \b_\Predvar \condE{\Predvar}{\Predvar=\predvar} + \b_C \condE{C}{\Predvar=\predvar}
+\\ &\quad \text{(constant factors move outside expectations)}
+\\ &= \eta_0 + \b_\Predvar \predvar + \b_C \condE{C}{\Predvar=\predvar}
+\\ &\quad \text{(} \condE{\Predvar}{\Predvar=\predvar} = \predvar \text{)}
+\\ &= \red{(\eta_0 + \b_C\condE{C}{\Predvar=\predvar})} + \teal{\b_\Predvar\predvar}
+\\ &\quad \text{(commute and regroup the terms)}
 \ea
-$$
+$$ {#eq-or-objections-identity-marginal-mean}
 
-If $C \ind X$, then $\Ef{C|X=x} = \Ef{C}$,
-and we can simplify further:
+If the [covariates](@sds:def-covariate) $\Predvar$ and $C$ are [independent](@pds:def-indpt),
+the [conditional mean](@pds:def-cond-expectation) of $C$ no longer depends on $\predvar$,
+and we can simplify further.
+Let $\eta_0^* \eqdef \eta_0 + \b_C \E{C}$ be the new [intercept term](@mds:def-intercept-term).
+Then:
 
 $$
 \ba
-\Ef{Y|X=x} &= \red{(\eta_0 + \b_C \Ef{C|X=x})} + \teal{\b_Xx}
-&& \text{(marginal mean under the identity link)}
+\condE{\Outvar}{\Predvar=\predvar} &= \red{(\eta_0 + \b_C \condE{C}{\Predvar=\predvar})} + \teal{\b_\Predvar\predvar}
+\\ &\quad \text{(marginal mean under the identity link)}
 \\
-&= \red{(\eta_0 + \b_C \Ef{C})} + \teal{\b_Xx}
-&& \text{(} C \ind X \text{, so } \Ef{C|X=x} = \Ef{C} \text{)}
-\\&= \red{\eta_0^*}  + \teal{\b_Xx}
-&& \text{(definition: } \eta_0^* \eqdef \eta_0 + \b_C \Ef{C} \text{)}
+&= \red{(\eta_0 + \b_C \E{C})} + \teal{\b_\Predvar\predvar}
+\\ &\quad \text{(} C \ind \Predvar \text{, so } \condE{C}{\Predvar=\predvar} = \E{C} \text{)}
+\\&= \red{\eta_0^*}  + \teal{\b_\Predvar\predvar}
+\\ &\quad \text{(definition of } \eta_0^* \text{)}
 \ea
-$$
+$$ {#eq-or-objections-identity-independent-mean}
 
 Then:
 
 $$
 \ba
-\deriv{x} \Ef{Y|X=x}
-&= \deriv{x} \paren{\red{\eta_0^*} + \teal{\b_Xx}}
-&& \text{(marginal mean when } C \ind X \text{)}
-\\ &= \deriv{x}\eta_0^* + \deriv{x}\paren{\b_X x}
-&& \text{(linearity of differentiation)}
-\\ &= 0 + \deriv{x}\paren{\b_X x}
-&& \text{(} \eta_0^* \text{ does not depend on } x \text{)}
-\\ &= 0 + \b_X
-&& \text{(derivative of a linear term)}
-\\ &= \teal{\b_X}
-&& \text{(additive identity)}
+\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar}
+&= \deriv{\predvar} \paren{\red{\eta_0^*} + \teal{\b_\Predvar\predvar}}
+\\ &\quad \text{(marginal mean when } C \ind \Predvar \text{)}
+\\ &= \deriv{\predvar}\eta_0^* + \deriv{\predvar}\paren{\b_\Predvar \predvar}
+\\ &\quad \text{(linearity of differentiation)}
+\\ &= 0 + \deriv{\predvar}\paren{\b_\Predvar \predvar}
+\\ &\quad \text{(} \eta_0^* \text{ does not depend on } \predvar \text{)}
+\\ &= 0 + \b_\Predvar
+\\ &\quad \text{(derivative of a linear term)}
+\\ &= \teal{\b_\Predvar}
+\\ &\quad \text{(additive identity)}
 \ea
-$$
+$$ {#eq-or-objections-identity-marginal-slope}
 
 The conditional slope is the same:
 
 $$
 \ba
-\deriv{x} \Ef{Y|X=x,C=c}
-&= \deriv{x} \paren{\eta_0 + \b_Xx + \b_Cc}
-&& \text{(identity-link model definition of } \pi \text{)}
-\\ &= 0 + \b_X + 0
-&& \text{(term-by-term: only } \b_X x \text{ depends on } x \text{)}
-\\ &= \teal{\b_X}
-&& \text{(additive identity)}
+\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar,C=c}
+&= \deriv{\predvar} \paren{\eta_0 + \b_\Predvar\predvar + \b_Cc}
+\\ &\quad \text{(identity-link model definition of } \risk \text{)}
+\\ &= 0 + \b_\Predvar + 0
+\\ &\quad \text{(term-by-term: only } \b_\Predvar \predvar \text{ depends on } \predvar \text{)}
+\\ &= \teal{\b_\Predvar}
+\\ &\quad \text{(additive identity)}
 \ea
-$$
+$$ {#eq-or-objections-identity-conditional-slope}
 
 Therefore:
 
 $$
-\deriv{x} \Ef{Y|X=x} = \teal{\b_X} = \deriv{x} \Ef{Y|X=x,C=c}
-$$
+\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar} = \teal{\b_\Predvar} = \deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar,C=c}
+$$ {#eq-or-objections-identity-same-slope}
 
 In other words, for a model with an identity link function,
-if covariates $X$ and $C$ are independent, 
-then the slope with respect to $X$ doesn't depend on 
+if covariates $\Predvar$ and $C$ are independent,
+then the [slope](@mds:def-slope) with respect to $\Predvar$ doesn't depend on
 whether $C$ is included in the model
-(and an analogous result holds if $X$ is discrete or categorical).
+(and an analogous result holds if $\Predvar$ is [discrete](@sds:def-discrete-var) or [categorical](@sds:def-categorical-var)).
 
 {{< slidebreak >}}
 
-:::{#exr-marginal-model-non-indep}
-
-What are the expressions for $\Ef{Y|X=x}$ and $\deriv{x} \Ef{Y|X=x}$
-for the identity-link model in @eq-or-objections-identity-model,
-if $\Ef{C|X=x} = \gamma_0 + \gamma_x x$?
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-marginal-model-non-indep}
-
-$$
-\ba
-\Ef{Y|X=x}
-&= \Ef{\pi(x, C)|X=x}
-&& \text{(law of total expectation, conditional on } X = x \text{)}
-\\ &= \Ef{\eta_0 + \b_Xx + \b_C C|X=x}
-&& \text{(identity-link model)}
-\\ &= \eta_0 + \b_Xx + \b_C \Ef{C|X=x}
-&& \text{(linearity of expectation)}
-\\ &= \eta_0 + \b_Xx + \b_C (\gamma_0 + \gamma_x x)
-&& \text{(substitute } \Ef{C|X=x} = \gamma_0 + \gamma_x x \text{)}
-\\ &= \eta_0 + \b_Xx + \b_C \gamma_0 + \b_C \gamma_x x
-&& \text{(distribute)}
-\\ &= (\eta_0 + \b_C \gamma_0) + (\b_X + \b_C \gamma_x) x
-&& \text{(commute and regroup the terms)}
-\ea
-$$
-
-$$
-\ba
-\deriv{x}\Ef{Y|X=x}
-&= \deriv{x}\cb{(\eta_0 + \b_C \gamma_0) + (\b_X + \b_C \gamma_x) x}
-&& \text{(marginal mean from the derivation of } \Ef{Y|X=x} \text{)}
-\\ &= \deriv{x}(\eta_0 + \b_C \gamma_0) + \deriv{x}\cb{(\b_X + \b_C \gamma_x) x}
-&& \text{(linearity of differentiation)}
-\\ &= \b_X + \b_C \gamma_x
-&& \text{(constants have derivative 0; derivative of a linear term)}
-\ea
-$$
-
-The marginal mean is still linear in $x$,
-but its slope $\b_X + \b_C \gamma_x$ differs from
-the conditional slope $\b_X$
-unless $\b_C = 0$ or $\gamma_x = 0$.
-
-:::
+{{< include _subfiles/logistic-regression/_exr-marginal-model-non-indep.qmd >}}
 
 {{< slidebreak >}}
 
@@ -208,60 +162,7 @@ unless $\b_C = 0$ or $\gamma_x = 0$.
 
 {{< slidebreak >}}
 
-:::{#exr-marginal-model-non-indep-interaction}
-
-What are the expressions for $\Ef{Y|X=x}$ and $\deriv{x} \Ef{Y|X=x}$,
-if instead of the identity-link model in @eq-or-objections-identity-model,
-$$\pi(x,c) = \eta_0 + \b_Xx + \b_Cc +\b_{XC}xc$$
-and $\Ef{C|X=x} = \gamma_0 + \gamma_x x$?
-
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-marginal-model-non-indep-interaction}
-
-$$
-\ba
-\Ef{Y|X=x}
-&= \Ef{\pi(x, C)|X=x}
-&& \text{(law of total expectation, conditional on } X = x \text{)}
-\\ &= \Ef{\eta_0 + \b_Xx + \b_C C + \b_{XC}xC|X=x}
-&& \text{(interaction model)}
-\\ &= \eta_0 + \b_Xx + \b_C \Ef{C|X=x} + \b_{XC}x \Ef{C|X=x}
-&& \text{(linearity of expectation)}
-\\ &= \eta_0 + \b_Xx + (\b_C + \b_{XC}x)\Ef{C|X=x}
-&& \text{(factor out } \Ef{C|X=x} \text{)}
-\\ &= \eta_0 + \b_Xx + (\b_C + \b_{XC}x)(\gamma_0 + \gamma_x x)
-&& \text{(substitute } \Ef{C|X=x} = \gamma_0 + \gamma_x x \text{)}
-\\ &= \eta_0 + \b_Xx + \b_C\gamma_0 + \b_C\gamma_x x + \b_{XC}\gamma_0 x + \b_{XC}\gamma_x x^2
-&& \text{(distribute)}
-\\ &= (\eta_0 + \b_C\gamma_0) + (\b_X + \b_C\gamma_x + \b_{XC}\gamma_0) x + \b_{XC}\gamma_x x^2
-&& \text{(commute and regroup the terms)}
-\ea
-$$
-
-$$
-\ba
-\deriv{x}\Ef{Y|X=x}
-&= \deriv{x}\cb{(\eta_0 + \b_C\gamma_0) + (\b_X + \b_C\gamma_x + \b_{XC}\gamma_0) x + \b_{XC}\gamma_x x^2}
-&& \text{(marginal mean from the derivation of } \Ef{Y|X=x} \text{)}
-\\ &= \deriv{x}(\eta_0 + \b_C\gamma_0) + \deriv{x}\cb{(\b_X + \b_C\gamma_x + \b_{XC}\gamma_0) x} + \deriv{x}\paren{\b_{XC}\gamma_x x^2}
-&& \text{(linearity of differentiation)}
-\\ &= (\b_X + \b_C\gamma_x + \b_{XC}\gamma_0) + 2\b_{XC}\gamma_x x
-&& \text{(constants have derivative 0; derivative of a linear term; power rule)}
-\ea
-$$
-
-So, answering the hint:
-yes --- adding the interaction term changes the functional form of $\Ef{Y|X=x}$.
-The marginal mean is now quadratic in $x$
-(whenever $\b_{XC} \neq 0$ and $\gamma_x \neq 0$),
-even though the conditional model is linear in $x$ for each fixed $c$,
-and the marginal slope now varies with $x$.
-
-:::
+{{< include _subfiles/logistic-regression/_exr-marginal-model-non-indep-interaction.qmd >}}
 
 {{< slidebreak >}}
 
