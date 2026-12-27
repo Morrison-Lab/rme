@@ -2,7 +2,8 @@
 #### Predictors of coronary heart disease
 <!-- no-figure: the example sorts variables by their role in a model, and it reports no quantities -->
 
-The Western Collaborative Group Study recorded each man's behavior pattern (`dibpat`),
+Investigators in the [Western Collaborative Group Study](#exm-outcome-event-wcgs)
+recorded each man's behavior pattern (`dibpat`),
 age (`age`), and cholesterol level (`chol`) at the start of the study,
 and whether he later had coronary heart disease (`chd69`) [@rosenman1975coronary].
 
