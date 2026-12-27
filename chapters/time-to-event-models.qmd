@@ -24,7 +24,7 @@ or if they will stay cancer-free for the rest of their lives.
 It is important to clearly define whether we are interested in outcome status at end of study, at end of life, or at some other time.]
 Their recurrence status at end-of-life is *missing data*.
 If some study participants withdraw from a study before the scheduled end date, additional missing data arise.
-Standard [logistic regression](#def-logistic-regression) cannot handle such [right-censored](#def-right-censor) data directly without introducing [bias](@sds:def-bias).
+Standard [logistic regression](#def-logistic-regression) cannot handle such [right-censored](#def-right-censor) data directly without introducing [bias](@sds:def-bias). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 However, these outcome observations are not *entirely* missing.
 We know that those patients stayed relapse-free *at least* until the time point when they were last observed.
