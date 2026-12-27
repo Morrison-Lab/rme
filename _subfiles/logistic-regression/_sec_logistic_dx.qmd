@@ -90,10 +90,10 @@ chd_glm_contrasts_grouped |> autoplot()
 ## Pearson residuals
 
 The fan-shape in the [response residuals](#def-response-residual-logistic) plot isn't necessarily a concern
-here, since we haven't made an assumption of constant residual [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+here, since we haven't made an assumption of constant residual [variance](@pds:def-variance),
 as we did for linear regression.
 
-However, we might want to divide by the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) in order to make
+However, we might want to divide by the [standard error](@sds:def-SE) in order to make
 the graph easier to interpret. Here's one way to do that:
 
 {{< slidebreak >}}
@@ -137,7 +137,7 @@ With a single binary observation per covariate pattern,
 the residuals have no meaningful reference distribution
 to assess the model fit against;
 this lack of a reference distribution is why
-[logistic regression](logistic-regression.qmd#def-logistic-regression) residuals only work for grouped data,
+[logistic regression](#def-logistic-regression) residuals only work for grouped data,
 with multiple observations per covariate pattern.
 
 ### Residuals plot by hand
@@ -192,7 +192,7 @@ wcgs_resid_plot1 |> print()
 The Pearson chi-squared goodness of fit statistic is:
 $$X^2 = \sum_{k=1}^q X_k^2$$
 
-Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the model in question is correct
+Under the [null hypothesis](@sds:def-null-hypothesis) that the model in question is correct
 (i.e., sufficiently complex), $X^2\ \dot \sim\ \chi^2(q-p)$.
 
 ```{r}
@@ -208,7 +208,7 @@ pval <- pchisq(
 )
 ```
 
-For our CHD model, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for this test is `r pval`;
+For our CHD model, the [p-value](@sds:def-p-value) for this test is `r pval`;
 no significant
 evidence of a lack of fit at the 0.05 level.
 
@@ -237,7 +237,7 @@ evidence of a lack of fit at the 0.05 level.
 For large sample sizes, the Pearson and [deviance residuals](#def-deviance-residual-logistic) will be
 approximately the same. For small sample sizes, the deviance residuals
 from covariate patterns with small sample sizes can be unreliable (high
-[variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)).
+[variance](@pds:def-variance)).
 
 {{< slidebreak >}}
 

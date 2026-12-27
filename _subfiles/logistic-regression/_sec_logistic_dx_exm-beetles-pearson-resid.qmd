@@ -25,7 +25,7 @@ autoplot(beetles_glm_grouped, which = 1, ncol = 1) |> print()
 ```
 
 The clear pattern in the residuals
-signals that the straight-line [logit](binary-outcome-associations.qmd#def-logit-fn) model
+signals that the straight-line [logit](#def-logit-fn) model
 does not fit the beetle-mortality data well.
 
 :::

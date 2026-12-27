@@ -6,7 +6,7 @@ Find a general formula for converting probabilities into [odds](#def-odds).
 
 :::{#sol-prob-to-odds}
 
-Using @def-odds and [the complementary probability](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg):
+Using @def-odds and [the complementary probability](@pds:cor-p-neg):
 
 $$
 \ba
@@ -38,7 +38,7 @@ By @sol-prob-to-odds. <!-- check-solution-citations: allow -->
 ::: notes
 The mathematical relationship between odds $\odds$ and probabilities $\pi$, 
 which is represented in @eq-odds-prob,
-is a core component of [logistic regression models](logistic-regression.qmd#def-logistic-regression),
+is a core component of [logistic regression models](#def-logistic-regression),
 as we will see in the rest of this chapter.
 Let's give the expression on the righthand side of @eq-odds-prob
 its own name and symbol,

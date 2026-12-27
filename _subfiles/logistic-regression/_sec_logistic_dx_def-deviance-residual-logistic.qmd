@@ -2,9 +2,9 @@
 
 #### Deviance residual
 
-Here $\llik_{\text{full}}(x_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s log-likelihood contribution
+Here $\llik_{\text{full}}(x_k)$ is the [saturated model](#def-saturated-model)'s log-likelihood contribution
 from covariate pattern $k$,
-so that summing over the covariate patterns gives the full [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+so that summing over the covariate patterns gives the full [log-likelihood](@sds:def-loglik):
 
 $$\llik_{\text{full}} \eqdef \sum_{k} \llik_{\text{full}}(x_k)$$
 

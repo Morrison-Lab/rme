@@ -4,7 +4,7 @@
 
 Let's take a look at the Pearson residuals (@def-pearson-residual)
 for our CHD model from the
-WCGS data (graphed against the [fitted values](Linear-models-overview.qmd#def-fitted-value) on the [logit](binary-outcome-associations.qmd#def-logit-fn) scale):
+WCGS data (graphed against the [fitted values](#def-fitted-value) on the [logit](#def-logit-fn) scale):
 
 ```{r}
 library(ggfortify)
