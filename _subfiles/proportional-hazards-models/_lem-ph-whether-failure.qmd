@@ -27,7 +27,7 @@ $$
 $$
 
 By @lem-ph-single-subj-fail, $\Pr\sb{m \text{ fails} \mid R(t_i)} = q_m(t_i) = O(\Delta t)$,
-so each surviving product is $\prod_{m \ne k}(1 - O(\Delta t)) = 1 - O(\Delta t)$,
+so each surviving product is $\prod_{m \in R(t_i),\, m \ne k}(1 - O(\Delta t)) = 1 - O(\Delta t)$,
 and dropping the $O(\Delta t^2)$ cross-terms (each pair of co-failures has probability $O(\Delta t^2)$)
 leaves the sum of the single-subject pieces.
 Factoring out the shared baseline,
@@ -55,19 +55,5 @@ $$
 \blue{\haz_0(t_i)\,\Delta t}\;\red{S_i}.
 && \text{(definition of } \red{S_i}\text{)}
 \ea
-$$
-:::
-
-:::{#exm-ph-whether-failure}
-#### One-failure probability in the three-subject risk set
-
-Continue the running scenario of @exm-ph-single-subj-fail,
-with $\blue{\haz_0(4)\,\Delta t} = 0.05$ and risk-set score total
-$\red{S_i} = 6$ (@exm-ph-risk-set-score).
-By @eq-ph-one-failure, the probability that *some* one subject fails at $t_i = 4$ is
-
-$$
-\Pr\sb{1 \text{ failure at } 4 \mid R(4)}
-\approx \blue{0.05} \times \red{6} = 0.30 .
 $$
 :::

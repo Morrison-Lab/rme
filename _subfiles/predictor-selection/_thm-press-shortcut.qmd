@@ -32,7 +32,7 @@ These multipliers depend only on the [covariates](https://morrison-lab.github.io
 $$
 \ba
 u
-&= \sum_{j \neq i} \leverage{ij} y_j + \leverage{ii} u
+&= \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} u
 \\ &\quad \text{(fitted value in the modified data)}
 \\ &= \sum_{j=1}^n \leverage{ij} y_j - \leverage{ii} y_i + \leverage{ii} u
 \\ &\quad \text{(add and subtract } \leverage{ii} y_i \text{)}
