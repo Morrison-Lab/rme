@@ -1,7 +1,9 @@
 :::{#exr-odds-probs-difference}
 #### Gap between an odds of 1 and its probability
 
-Consider the [event](@pds:def-event) of @exr-odds-probs, whose [odds](#def-odds) are $\odds = 1$.
+Consider the [event](@pds:def-event) of @exr-odds-probs,
+whose [odds](#def-odds) are $\odds = 1$.
 
-Find $\odds - \prob$, where $\prob$ is the [probability](@pds:def-probability) of the event.
+Find $\odds - \prob$,
+where $\prob$ is the [probability](@pds:def-probability) of the event.
 :::

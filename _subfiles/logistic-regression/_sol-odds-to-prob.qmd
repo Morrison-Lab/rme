@@ -1,7 +1,8 @@
 :::{#sol-odds-to-prob}
 #### Solving for the probability
 
-Start from @thm-prob-to-odds, and solve @eq-odds-prob for $\prob$:
+Start from @thm-prob-to-odds,
+and solve @eq-odds-prob for $\prob$:
 
 $$
 \ba
