@@ -82,7 +82,7 @@ representing the assumed causal structure among key variables.
 
 The main goal of the HERS study was to estimate
 the causal effect of hormone therapy (HT)
-on recurrent CHD event [risk](binary-outcome-associations.qmd#def-risk-epi).
+on recurrent CHD event [risk](#def-risk-epi).
 
 {{< include _subfiles/causal-inference/_tbl-hers-data-dictionary.qmd >}}
 

@@ -9,8 +9,8 @@ followed from 1960 to 1969 [@rosenman1975coronary].
 The exposure of primary interest is **Type A behavior pattern**
 (a personality trait characterized by competitive drive,
 time urgency, and hostility),
-hypothesized to increase CHD [risk](binary-outcome-associations.qmd#def-risk-epi)
-independently of classic cardiovascular [risk factors](Intro-to-GLMs.qmd#def-predictors).
+hypothesized to increase CHD [risk](#def-risk-epi)
+independently of classic cardiovascular [risk factors](#def-predictors).
 
 ::: {#tbl-wcgs-data-dictionary}
 
