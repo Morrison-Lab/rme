@@ -4,11 +4,11 @@
 Suppose a study follows six cancer patients in remission for up to 12 months,
 and we want to estimate the 12-month relapse risk,
 $1 - \survf{12}$,
-where $\surv$ is the [survival function](#def-surv-fn) of time to relapse
+where $\surv$ is the [survival function](#def-surv-fn) of time to relapse <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 (in months).
 @tbl-tte-overview-patients shows each patient's observed follow-up time
 and event indicator
-(1 = relapse observed; 0 = [right-censored](#def-right-censor)).
+(1 = relapse observed; 0 = [right-censored](#def-right-censor)). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 ::: {#tbl-tte-overview-patients}
 
@@ -40,8 +40,8 @@ and D for 9 months,
 so in this example it *over*estimates the risk.
 
 **Using the censored observations.**
-The [Kaplan-Meier estimator](#def-KM-estimator)
-keeps each censored patient in the [risk set](#def-risk-set)
+The [Kaplan-Meier estimator](#def-KM-estimator) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+keeps each censored patient in the [risk set](#def-risk-set) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 until their censoring time
 [@kleinbaum2012survival, Chapter 2].
 Relapses occur at 3 months (6 patients at risk)
@@ -68,7 +68,7 @@ $$
 and the estimated 12-month risk is
 $1 - 0.625 = 0.375$.
 That estimate lies between the two naive estimates,
-and it is valid under [non-informative censoring](#def-noninformative-censoring)
+and it is valid under [non-informative censoring](#def-noninformative-censoring) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 [@kleinbaum2012survival, Chapter 1].
 
 :::
