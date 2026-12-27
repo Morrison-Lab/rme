@@ -1,8 +1,8 @@
 :::{#thm-pois-deviance-residual}
 #### Deviance residuals in Poisson regression
 
-In a Poisson regression model,
-the deviance residual of observation $\iobs$ is
+In a [Poisson regression model](#def-poisson-reg),
+the [deviance residual](#def-deviance-residual) of [observation](@sds:def-observation) $\iobs$ is
 
 $$
 d_\iobs = \signt(\outvar_\iobs - \emean_\iobs)
@@ -15,9 +15,9 @@ where $\outvar_\iobs \logf{\outvar_\iobs / \emean_\iobs}$ is taken to be $0$ whe
 
 ::: proof
 The [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) fits each observation's mean exactly,
-so its fitted mean for observation $\iobs$ is $\outvar_\iobs$,
-while the fitted Poisson regression model has fitted mean $\emean_\iobs$.
-A Poisson observation with mean $\mean$ contributes the log-likelihood term
+so its [fitted value](#def-fitted-value) for observation $\iobs$ is $\outvar_\iobs$,
+while the fitted value of the [Poisson regression model](#def-poisson-reg) is $\emean_\iobs$.
+A [Poisson](@pds:def-poisson) observation with mean $\mean$ contributes the [log-likelihood](@sds:def-loglik) term
 
 $$
 \ba
@@ -29,7 +29,7 @@ $$
 \ea
 $$ {#eq-pois-llik-one-obs}
 
-For $\outvar_\iobs > 0$, the difference between the saturated and fitted terms is
+For $\outvar_\iobs > 0$, the [difference](@mds:def-difference) between the saturated and fitted terms is
 
 $$
 \ba

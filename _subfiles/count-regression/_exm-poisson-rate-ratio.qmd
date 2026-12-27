@@ -3,6 +3,7 @@
 
 <!-- no-figure: the example is a short calculation from one coefficient -->
 
+<!-- hybrid-ok: the sentence names the covariate and gives its coefficient beside the symbol -->
 Suppose a Poisson regression model for emergency-room visits
 includes age in years, $\predvar_1$,
 with coefficient $\b_1 = 0.03$

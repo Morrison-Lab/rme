@@ -3,11 +3,11 @@
 <!-- local-definition-ok: restates the sds theorem (https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio) with this chapter's linear predictor in place of the log rate (rme#1523) -->
 
 In a Poisson regression model (@def-poisson-reg),
-suppose covariate $\predvar_j$ enters the linear predictor $\eta(\vx)$
+suppose [covariate](@sds:def-covariate) $\predvar_j$ enters the [linear predictor](#def-linear-predictor) $\eta(\vx)$
 only through the single term $\b_j \predvar_j$
-(no interactions or transformations involving $\predvar_j$).
+(no [interactions](#def-interaction) or transformations involving $\predvar_j$).
 Let $\vx$ and $\vxs$ be two covariate patterns
-that are identical except that $\predvar_j = a$ and $\predvar^*_j = b$.
+that differ only in that $\predvar_j = a$ and $\predvar^*_j = b$.
 Then
 
 $$\rateratio(\vx : \vxs) = \expf{\b_j (a - b)}$$ {#eq-poisson-rate-ratio}
@@ -20,7 +20,7 @@ $$\frac{\mean(\vx, t)}{\mean(\vxs, t)} = \rateratio(\vx : \vxs)$$ {#eq-poisson-m
 :::
 
 ::: proof
-Because $\vx$ and $\vxs$ agree on every covariate except $\predvar_j$,
+Because $\vx$ and $\vxs$ agree on every [covariate](@sds:def-covariate) except $\predvar_j$,
 every term of $\eta(\vx)$ except $\b_j \predvar_j$ is shared with $\eta(\vxs)$:
 
 $$

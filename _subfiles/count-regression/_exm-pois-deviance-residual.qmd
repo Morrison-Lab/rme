@@ -1,8 +1,8 @@
 :::{#exm-pois-deviance-residual}
 #### Residuals for two observations
 
-Suppose an observation has $\outvar_i = 5$ events
-and fitted mean $\emean_i = 2.5$.
+Suppose an [observation](@sds:def-observation) has $\outvar_i = 5$ [events](@pds:def-event)
+and [fitted](#def-fitted-value) mean $\emean_i = 2.5$. <!-- check-hardcoded-values: allow: the worked example states its input, which the later figure reuses -->
 Its Pearson residual is
 
 $$

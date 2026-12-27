@@ -4,7 +4,7 @@
 <!-- no-figure: the example is a ratio of two numbers -->
 
 In @exm-poisson-reg,
-smokers ($\predvar_1 = 1$) have hospitalization rate $0.003$ per person-year
+smokers ($\predvar_1 = 1$) have hospitalization [rate](@pds:def-event-rate) $0.003$ per [person-year](@mds:def-person-years)
 and non-smokers ($\predvar_1 = 0$) have rate $0.002$ per person-year,
 so by @def-rate-ratio-patterns:
 
